@@ -174,7 +174,10 @@ const faunaFactProfiles={
     },
     "diet": "Små bunnlevende fisker, blekksprut og krepsdyr.",
     "dietSource": "https://fishbase.se/summary/Lepidorhombus_whiffiagonis.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 16 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=620&genusname=Lepidorhombus&speciesname=whiffiagonis",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_sandflyndre": {
     "latin": "Limanda limanda",
@@ -976,7 +979,10 @@ const faunaFactProfiles={
     },
     "diet": "Ulike typer bunndyr.",
     "dietSource": "https://snl.no/sm%C3%B8rflyndre",
-    "dietSourceLabel": "Store norske leksikon"
+    "dietSourceLabel": "Store norske leksikon",
+    "lifespan": "Maksimalt rapportert alder: 25 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Glyptocephalus-cynoglossus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_stor_havnaal": {
     "latin": "Entelurus aequoreus",
@@ -1466,7 +1472,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/19753"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 23 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Microstomus-kitt",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_lyr": {
     "latin": "Pollachius pollachius",
@@ -1693,7 +1702,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/8326"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 10 år (internasjonale data).",
+    "lifespanSource": "https://fishbase.se/summary/231",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_gjors": {
     "latin": "Sander lucioperca",
@@ -1728,7 +1740,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10460"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 10 år. FishBase bruker artsnavnet Gymnocephalus cernua.",
+    "lifespanSource": "https://www.fishbase.se/summary/Gymnocephalus-cernuus",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_steinsmett": {
     "latin": "Cottus poecilopus",
@@ -1760,7 +1775,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12920"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 5 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=124&genusname=Pungitius&speciesname=pungitius",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_regnbueorret": {
     "latin": "Oncorhynchus mykiss",
@@ -1776,7 +1794,10 @@ const faunaFactProfiles={
       "year": 2023,
       "area": "Fastlands-Norge med havområder",
       "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/1762"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 11 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=056&genusname=Oncorhynchus&lang=English&speciesname=mykiss",
+    "lifespanSourceLabel": "FishBase"
   }
 ,
 
@@ -1831,7 +1852,10 @@ const faunaFactProfiles={
     },
     "diet": "Insektlarver, bløtdyr og krepsdyr.",
     "dietSource": "https://www.fishbase.org/Ecology/Gobio_gobio",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 8 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=620&genusname=Gobio&speciesname=gobio",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_vederbuk": {
     "latin": "Leuciscus idus",
@@ -1847,7 +1871,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9316"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 29 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/Summary/Leuciscus-idus",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_hvitfinnet_steinulke": {
     "latin": "Cottus gobio",
@@ -1865,7 +1892,10 @@ const faunaFactProfiles={
     },
     "diet": "Små virvelløse bunndyr, særlig insekter og krepsdyr; også fiskeegg og fiskelarver.",
     "dietSource": "https://www.fishbase.se/Ecology/Cottus_gobio",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 10 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=752&genusname=Cottus&speciesname=gobio",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_karpe": {
     "latin": "Cyprinus carpio",
@@ -2391,7 +2421,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27796"
-    }
+    },
+    "lifespan": "FishBase oppgir 25 år som maksimal rapportert alder. En studie fra 2021 har aldersestimater opptil 40 år; estimatene avhenger av aldersbestemmelsesmetoden.",
+    "lifespanSource": "https://www.fishbase.org/summary/Macrourus-berglax.html",
+    "lifespanSourceLabel": "FishBase",
+    "lifespanSource2": "https://onlinelibrary.wiley.com/doi/full/10.1111/jfb.14801"
   },
   "emne_fauna_vassild": {
     "latin": "Argentina silus",
