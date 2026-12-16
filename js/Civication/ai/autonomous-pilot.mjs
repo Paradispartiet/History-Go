@@ -755,6 +755,7 @@ function initializeBusinesses(s,initial=false){
  validateBusinessShareTrades(s,contracts);
  validateBusinessDividends(s,contracts);
  validateBusinessLoanAccounts(s,contracts);
+ validateBusinessWindDown(s,contracts);
 }
 function saleDefinition(w,e,p){
  const q=e?.outfitSale,policy=p?.wardrobePolicy?.sale,target=w.catalog[q?.listingId];
@@ -1122,7 +1123,7 @@ function planOutfitShopping(s,limit){
   if(!shop||a.placeId!==a.homeId||p.needs.hunger>=65||p.needs.fatigue>=75||w.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status))||w.archive&&week*10080<w.archive.throughMinute)continue;
   const v=wardrobeState(s,id),owned=outfitKinds.reduce((n,k)=>n+outfitOwned(v,k),0),used=outfitShoppingLegs(s,id,week).reduce((n,l)=>n+l.priceOre,0),options=[];
   for(const eventId of shop.eventIds){
-   const e=w.catalog[eventId];if(!outfitPurchase(e,p)||e.placeId===a.homeId)continue;
+   const e=w.catalog[eventId];if(!outfitPurchase(e,p)||e.placeId===a.homeId||businessWindDownAt(w,e.outfitPurchase?.secondhand?.business?.id))continue;
    const q=e.outfitPurchase,deficit=shop.targetOwned[q.kind]-outfitOwned(v,q.kind);
    if(q.count>deficit||owned+q.count>shop.maxOwned||q.secondhand&&(w.archive||usedCommitted(w,e.id)+q.count>q.secondhand.stock+donatedStock(w,e.id)+acquiredStock(w,e)))continue;
    const out=route(w,a,a.homeId,e.placeId),back=route(w,a,e.placeId,a.homeId);if(!out||!back)continue;
@@ -1151,7 +1152,7 @@ function planOutfitDonations(s,limit){
   if(count>=policy.maxWeeklyDonations)continue;
   const v=wardrobeState(s,id),options=[];
   for(const eventId of policy.eventIds){
-   const e=w.catalog[eventId],target=donationDefinition(w,e,p);if(!target||e.placeId===a.homeId)continue;
+   const e=w.catalog[eventId],target=donationDefinition(w,e,p);if(!target||e.placeId===a.homeId||businessWindDownAt(w,target.outfitPurchase?.secondhand?.business?.id))continue;
    const k=target.outfitPurchase.kind;
    if(outfitOwned(v,k)<=policy.minRetained[k]||donationIndex(v,target)<0)continue;
    const out=route(w,a,a.homeId,e.placeId),back=route(w,a,e.placeId,a.homeId);if(!out||!back)continue;
@@ -1181,7 +1182,7 @@ function planOutfitSales(s,limit){
   if(count>=policy.maxWeeklySales)continue;
   const v=wardrobeState(s,id),options=[];
   for(const eventId of policy.eventIds){
-   const e=w.catalog[eventId],target=saleDefinition(w,e,p);if(!target||e.placeId===a.homeId||merchantState(w,target).availableOre<e.outfitSale.payoutOre)continue;
+   const e=w.catalog[eventId],target=saleDefinition(w,e,p);if(!target||e.placeId===a.homeId||businessWindDownAt(w,target.outfitPurchase?.secondhand?.business?.id)||merchantState(w,target).availableOre<e.outfitSale.payoutOre)continue;
    const k=target.outfitPurchase.kind;
    if(outfitOwned(v,k)<=policy.minRetained[k]||donationIndex(v,target)<0)continue;
    const out=route(w,a,a.homeId,e.placeId),back=route(w,a,e.placeId,a.homeId);if(!out||!back)continue;
@@ -1216,6 +1217,7 @@ function businessFunding(s,id,e,wage){
  const fixed=(s.businessEmployees??[]).some(a=>a.actorId===id&&a.businessId===h?.businessId&&a.work.eventId===e.id);
  const actor=s.career.actors[id],job=s.career.catalog.jobs.find(j=>j.id===actor?.jobId);
  const market=s.businessCareer?.businessId===h?.businessId&&s.businessCareer?.actorIds.includes(id)&&job?.eventId===e.id;
+ if(h&&businessWindDownAt(s.calendar,h.businessId))return false;
  const recipe=q?.production?.freightInputs;
  if(recipe){
   if(!s.calendar.freight)return false;
@@ -1223,7 +1225,7 @@ function businessFunding(s,id,e,wage){
   if(!recipe.every(x=>(inventory.availableStock.find(r=>r.businessId===q.businessId&&r.productId===x.productId)?.units??0)>=x.units))return false;
  }
  const input=materialTerms(s.calendar,e);
- if(input){const supplier=(s.businessContracts??[]).find(x=>x.businessId===input.supplierId),product=supplier?.products.find(p=>p.eventId===input.productId);if(!product||productState(s.calendar,supplier,product).available<input.units)return false;}
+ if(input){const supplier=(s.businessContracts??[]).find(x=>x.businessId===input.supplierId),product=supplier?.products.find(p=>p.eventId===input.productId);if(!product||businessWindDownAt(s.calendar,supplier.businessId)||productState(s.calendar,supplier,product).available<input.units)return false;}
  return !!h&&(fixed||market)&&businessState(s.calendar,h,s.businessStartedMinute).availableOre>=wage+(input?.costOre??0);
 }
 // Admission is a conservative one-work-block affordability check, not
@@ -1234,6 +1236,7 @@ function fundedVacancies(s,job,free){
  if(!q)return free;
  const h=(s.businessContracts??[]).find(x=>x.businessId===q.businessId);
  const cash=businessState(s.calendar,h,s.businessStartedMinute);
+ if(businessWindDownAt(s.calendar,h.businessId))return 0;
  const block=j=>Math.floor(j.wageOrePerHour*s.calendar.catalog[j.eventId].durationMinutes/60)+(materialTerms(s.calendar,s.calendar.catalog[j.eventId])?.costOre??0);
  let occupied=0;
  for(const a of Object.values(s.career.actors)){
@@ -1287,7 +1290,7 @@ function planBusinessDemand(s,limit){
   const options=[];
   for(const eventId of q.eventIds){
    const h=(s.businessContracts??[]).find(h=>h.products?.some(e=>e.eventId===eventId)),product=h?.products.find(e=>e.eventId===eventId),e=w.catalog[eventId];
-   if(!product||e.placeId===a.homeId||productState(w,h,product).available<product.units)continue;
+   if(!product||businessWindDownAt(w,h.businessId)||e.placeId===a.homeId||productState(w,h,product).available<product.units)continue;
    const out=route(w,a,a.homeId,e.placeId),back=route(w,a,e.placeId,a.homeId);if(!out||!back)continue;
    const start=Math.max(now+out.minutes,e.startMinute??0),end=start+e.durationMinutes,finish=end+back.minutes,total=e.priceOre+out.costOre+back.costOre;
    if(finish>Math.min(now+limit,base+1440)||e.endMinute!=null&&end>e.endMinute||job&&job.weekdays.includes(day%7)&&start-out.minutes<base+job.endMinute&&finish>base+job.startMinute||!int(total)||total>q.maxTripOre||total>q.weeklyBudgetOre-used||!canSpendDiscretionary(s,id,total))continue;
@@ -1335,12 +1338,13 @@ function freightInventory(w){
 function planPilotFreight(s){
  const w=s.calendar,f=w.freight;if(!f)return;
  const old=new Set(f.orders.map(o=>o.shipmentId)),now=w.minute;
- const demands=f.demands.filter(d=>!old.has(d.id)&&(d.earliestMinute??0)<=now&&d.deadlineMinute>=now);
+ const demands=f.demands.filter(d=>!businessWindDownAt(w,d.buyerId)&&!businessWindDownAt(w,d.supplierId)&&!old.has(d.id)&&(d.earliestMinute??0)<=now&&d.deadlineMinute>=now);
  if(f.replenishment?.length){
   const projection=freightInventory(w);
   demands.push(...freightReorderReview(projection,f.replenishment,now).demands);
  }
- const offers=f.offers.filter(o=>o.contract.departMinute>=now&&o.contract.departMinute<now+STEP);
+ for(let i=demands.length-1;i>=0;i--){const d=demands[i];if(businessWindDownAt(w,d.buyerId)||businessWindDownAt(w,d.supplierId)){demands.splice(i,1);continue;}if(d.alternativeSuppliers)d.alternativeSuppliers=d.alternativeSuppliers.filter(a=>!businessWindDownAt(w,a.supplierId));}
+ const offers=f.offers.filter(o=>!businessWindDownAt(w,o.contract.carrierId)&&o.contract.departMinute>=now&&o.contract.departMinute<now+STEP);
  if(!demands.length||!offers.length)return;
  const reviews=(s.businessContracts??[]).filter(h=>h.operations).map(h=>({synthetic:true,ok:true,businessId:h.businessId,availableOre:businessState(w,h,s.businessStartedMinute).availableOre}));
  const consumption=freightWorkCommitments(w);
@@ -1370,6 +1374,7 @@ export function pilotFreightReview(s){
  return {synthetic:true,projection,materialCommitments,ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReorderReview(projection,f.replenishment,w.minute).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
 }
 function choose(s){
+ settleWindDownEmployment(s);
  planPilotFreight(s);
  runLaborMarket(s,fundedVacancies);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
@@ -1772,6 +1777,7 @@ export function settleBusinessDividend(s,{synthetic,businessId,roundId,amountOre
  if((w.businessCapital??[]).some(e=>e.businessId===businessId&&e.minute===now)||(w.businessShareTrades??[]).some(e=>e.businessId===businessId&&e.minute===now))throw Error('Close capital or share round before distribution');
  const owners=dividendAllocation(w,businessId,now,amountOre);
  if(JSON.stringify([...acceptedActorIds].sort(cmp))!==JSON.stringify(owners.map(x=>x.actorId)))throw Error('Dividend requires all capital participants to consent');
+ if(businessWindDownAt(w,h.businessId))throw Error('Business is winding down');
  const before=businessState(w,h,next.businessStartedMinute);
  if(amountOre>(before.distributableOre??0))throw Error('Insufficient distributable surplus');
  const records=owners.filter(x=>x.amountOre>0).map(x=>({synthetic:true,ref:JSON.stringify(['9d50-dividend',businessId,roundId,x.actorId]),businessId,roundId,actorId:x.actorId,amountOre:x.amountOre,minute:now}));
@@ -1836,6 +1842,7 @@ export function settleBusinessShareTrade(s,{synthetic,businessId,tradeId,buyerId
  const next=structuredClone(s);initializeBusinesses(next);
  const w=next.calendar,now=w.minute,h=(next.businessContracts??[]).find(x=>x.businessId===businessId&&x.operations);
  if(!h)throw Error('Missing authored operating business');
+ if(businessWindDownAt(w,h.businessId))throw Error('Business is winding down');
  const rows=w.businessShareTrades??[],ref=JSON.stringify(['9d50-share',businessId,tradeId]);
  if(rows.some(e=>e.ref===ref||e.businessId===businessId&&e.minute===now)||(w.businessCapital??[]).some(e=>e.businessId===businessId&&e.minute===now)||(w.businessDividends??[]).some(e=>e.businessId===businessId&&e.minute===now))throw Error('Duplicate trade or ownership decision minute');
  if((equityAt(w,businessId,now,false).get(sellerId)??0)<units)throw Error('Insufficient seller units');
@@ -1884,6 +1891,7 @@ export function settleBusinessBankLoan(s,terms){
  const w=next.calendar,h=(next.businessContracts??[]).find(h=>h.businessId===terms.businessId&&h.operations);
  if(!h)throw Error('Missing operating business');
  const before=businessState(w,h,next.businessStartedMinute),now=w.minute;
+ if(businessWindDownAt(w,h.businessId))throw Error('Business is winding down');
  const banking=savingsBankReview(next),active=banking.loans.filter(q=>q.businessId===h.businessId&&q.outstandingPrincipalOre>0);
  const periods=Math.floor(now/10080)-Math.floor(next.businessStartedMinute/10080);
  if(periods<1||before.operations.arrearsOre>0||before.operations.netTradingLessAssessedOre<=0||active.some(q=>q.status==='overdue'||q.restructure))throw Error('Insufficient observed business repayment capacity');
@@ -1921,4 +1929,59 @@ export function businessCreditReview(s,businessId){
  const h=(s.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);if(!h)return null;
  const cash=businessState(s.calendar,h,s.businessStartedMinute),loans=savingsBankReview(s).loans.filter(q=>q.businessId===businessId);
  return {synthetic:true,businessId,loans,principalOutstandingOre:cash.financing?.loanPrincipalOre??0,interestPaidOre:cash.financing?.loanInterestPaidOre??0,principalPaidOre:cash.financing?.loanPrincipalPaidOre??0,overdueOre:loans.reduce((n,q)=>n+q.dueOre,0),ok:true};
+}
+
+// 9D-50V: controlled wind-down, not legal liquidation. All authored contracts
+// and accrued liabilities remain in place; new trade and work stop. Career
+// employees exit only after their already committed calendar legs settle.
+function businessWindDownAt(w,id){
+ return (w.businessWindDowns??[]).find(e=>e.businessId===id&&e.minute<=w.minute)??null;
+}
+function validateBusinessWindDown(s,contracts){
+ const w=s.calendar,rows=w.businessWindDowns??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore wind-down history');
+ for(const e of rows){
+  if(e?.synthetic!==true||e.accepted!==true||typeof e.decisionId!=='string'||!e.decisionId.trim()||seen.has(e.businessId)||!contracts.some(h=>h.businessId===e.businessId&&h.operations)||!int(e.minute)||e.minute<s.businessStartedMinute||e.minute>w.minute||!['persistent-arrears','nonperforming-credit'].includes(e.reason))throw Error('Invalid wind-down evidence');
+  seen.add(e.businessId);
+ }
+}
+export function beginBusinessWindDown(s,{synthetic,businessId,decisionId,accepted}={}){
+ validate(s);
+ if(synthetic!==true||accepted!==true||typeof decisionId!=='string'||!decisionId.trim()||s.calendar.archive)throw Error('Invalid wind-down consent');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);
+ if(!h||businessWindDownAt(w,businessId))throw Error('Missing active business');
+ const cash=businessState(w,h,next.businessStartedMinute),banking=savingsBankReview(next);
+ const badCredit=banking.banks.some(b=>b.creditRisk.some(q=>q.businessId===businessId&&q.riskClass==='nonperforming'));
+ // Two assessed operating cycles plus a negative trading result and arrears
+ // are conservative warning criteria, not a statutory insolvency finding.
+ const arrears=cash.operations.cycles>=2&&cash.operations.arrearsOre>0&&cash.operations.netTradingLessAssessedOre<0;
+ if(!arrears&&!badCredit)throw Error('No verified financial distress');
+ (w.businessWindDowns??=[]).push({synthetic:true,businessId,decisionId,accepted:true,minute:w.minute,reason:badCredit?'nonperforming-credit':'persistent-arrears'});
+ validateBusinessWindDown(next,next.businessContracts);
+ settleWindDownEmployment(next);
+ return next;
+}
+function settleWindDownEmployment(s){
+ if(!s.businessCareer||!businessWindDownAt(s.calendar,s.businessCareer.businessId))return;
+ const c=s.career,w=s.calendar,now=w.minute,day=Math.floor(now/1440),jobs=new Set(s.businessCareer.jobs.map(j=>j.id));
+ for(const id of Object.keys(c.actors).sort(cmp)){
+  const a=c.actors[id],jobId=a.jobId;
+  if(!jobs.has(jobId)||w.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status)))continue;
+  a.jobId=null;s.profiles[id].economyPolicy.work=null;
+  (c.losses??=[]).push({actorId:id,jobId,day,reason:'business-wind-down'});
+  w.agents[id].memory.push({eventId:JSON.stringify(['9d50-wind-down',s.businessCareer.businessId,id,now]),minute:now,kind:'job-loss',jobId,outcome:'completed'});
+ }
+}
+export function businessWindDownReview(s,businessId){
+ validate(s);initializeBusinesses(s);
+ const h=(s.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);if(!h)return null;
+ const w=s.calendar,cash=businessState(w,h,s.businessStartedMinute),decision=businessWindDownAt(w,businessId);
+ const loans=savingsBankReview(s).loans.filter(q=>q.businessId===businessId);
+ const principalOre=loans.reduce((n,q)=>n+q.outstandingPrincipalOre,0);
+ const workforce=s.businessCareer?.businessId===businessId?Object.entries(s.career.actors).filter(([,a])=>s.businessCareer.jobs.some(j=>j.id===a.jobId)).map(([id])=>id).sort(cmp):[];
+ const fixedEmployees=(s.businessEmployees??[]).filter(e=>e.businessId===businessId).map(e=>e.actorId).sort(cmp);
+ const claimOre=cash.operations.arrearsOre+(cash.payroll?.reservedWageOre??0)+cash.reservedPayoutOre+(cash.materials?.reservedOre??0)+(cash.freight?.reservedOre??0)+principalOre+loans.reduce((n,q)=>n+q.dueInterestOre,0);
+ if(!int(claimOre))throw Error('Unsafe creditor claims');
+ return {synthetic:true,businessId,minute:w.minute,status:decision?'winding-down':'operating',decision:decision?{...decision}:null,cashOre:cash.balanceOre,knownClaimsOre:claimOre,uncoveredClaimsOre:Math.max(0,claimOre-cash.balanceOre),remainingCareerEmployees:workforce,fixedEmployees,employmentLosses:(s.career.losses??[]).filter(e=>e.reason==='business-wind-down'&&s.businessCareer?.businessId===businessId).map(e=>({...e})),principalOre,liquidationComplete:false,scope:'Controlled admission freeze; existing obligations and operating costs remain; not statutory bankruptcy or creditor priority settlement'};
 }
