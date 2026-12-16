@@ -1,0 +1,42 @@
+// Shared authoritative operating-cash reducer; freight events are opt-in.
+export function replayOperatingCash(h,events){
+ const int=n=>Number.isSafeInteger(n)&&n>=0;
+ const q=h.operations;
+ if(!q||!int(h.openingCashOre)||!int(q.cashReserveOre)||!Array.isArray(events))throw Error('Invalid operating account');
+ let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0,reservedWageOre=0,earnedWageOre=0,paidWageOre=0,materialReservedOre=0,materialPaidOre=0,wholesaleReceiptsOre=0,consumedUnits=0;
+ let freightReservedOre=0,freightPaidOre=0,freightReceivedOre=0;
+ const freightRefs=new Map(),freightCredits=new Set();
+ events=[...events].sort((a,b)=>a.minute-b.minute||a.order-b.order);
+ let balanceOre=h.openingCashOre,assessedOre=0,paidOre=0,arrearsOre=0;
+ for(const e of events){
+  if(e.kind==='receipt'||e.kind==='wholesale-receipt'){balanceOre+=e.amount;receiptsOre+=e.amount;if(e.kind==='wholesale-receipt')wholesaleReceiptsOre+=e.amount;}
+  else if(e.kind==='reserve'||e.kind==='wage-reserve'||e.kind==='material-reserve'){if(e.amount>balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre)throw Error('Unfunded business commitment');if(e.kind==='reserve')reservedPayoutOre+=e.amount;else if(e.kind==='wage-reserve')reservedWageOre+=e.amount;else materialReservedOre+=e.amount;continue;}
+  else if(e.kind==='freight-reserve'){
+   if(!int(e.amount)||e.amount===0||typeof e.ref!=='string'||freightRefs.has(e.ref)||e.amount>balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre)throw Error('Unfunded or duplicate freight commitment');
+   freightRefs.set(e.ref,e.amount);freightReservedOre+=e.amount;
+   if(!int(freightReservedOre))throw Error('Unsafe freight reservation');
+   continue;
+  }
+  else if(e.kind==='freight-debit'||e.kind==='freight-release'){
+   const remaining=freightRefs.get(e.ref);
+   if(!int(e.amount)||e.amount===0||!int(remaining)||remaining<e.amount)throw Error('Unfunded or duplicate freight settlement');
+   freightRefs.set(e.ref,remaining-e.amount);freightReservedOre-=e.amount;
+   if(e.kind==='freight-debit'){balanceOre-=e.amount;freightPaidOre+=e.amount;}
+  }
+  else if(e.kind==='freight-credit'){
+   if(!int(e.amount)||e.amount===0||typeof e.ref!=='string'||freightCredits.has(e.ref))throw Error('Invalid or duplicate freight receipt');
+   freightCredits.add(e.ref);balanceOre+=e.amount;freightReceivedOre+=e.amount;
+  }
+  else if(e.kind==='material-pay'){balanceOre-=e.amount;materialReservedOre-=e.amount;materialPaidOre+=e.amount;consumedUnits+=e.units;}
+  else if(e.kind==='wage-earned'){earnedWageOre+=e.amount;continue;}
+  else if(e.kind==='wage-pay'){balanceOre-=e.amount;reservedWageOre-=e.amount;paidWageOre+=e.amount;}
+  else if(e.kind==='payout'){balanceOre-=e.amount;reservedPayoutOre-=e.amount;payoutOre+=e.amount;acquired++;}
+  else if(e.kind==='bill'){assessedOre+=e.amount;arrearsOre+=e.amount;}else throw Error('Unknown operating ledger event');
+  const payment=Math.min(arrearsOre,Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre));
+  balanceOre-=payment;paidOre+=payment;arrearsOre-=payment;
+  if(![balanceOre,reservedPayoutOre,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,assessedOre,paidOre,arrearsOre,freightReservedOre,freightPaidOre,freightReceivedOre].every(int))throw Error('Unsafe business settlement');
+ }
+ const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre);
+
+ return {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
+}
