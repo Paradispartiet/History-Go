@@ -862,7 +862,10 @@ const faunaFactProfiles={
     },
     "diet": "Plankton.",
     "dietSource": "https://www.fishbase.se/summary/Gymnammodytes-semisquamatus.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "En forskningsartikkel fra 2025 omtaler eldre undersøkelser med individer på opptil fire år og enkelte på fem år. Eldre undersøkelser skilte ikke alltid tydelig mellom glattsil og Gymnammodytes cicerelus; artsmaksimum er derfor usikkert.",
+    "lifespanSource": "https://www.sciencedirect.com/science/article/abs/pii/S0165783625003078",
+    "lifespanSourceLabel": "Fisheries Research (2025)"
   },
   "emne_fauna_havsil": {
     "latin": "Ammodytes marinus",
@@ -2044,7 +2047,10 @@ const faunaFactProfiles={
     },
     "diet": "Bunndyr, særlig virvelløse dyr som hoppekreps, tanglopper og mysider.",
     "dietSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=826B&genusname=Rajella&speciesname=fyllae",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "IUCNs vurdering fra 2020 opplyser at artsbestemte aldersdata manglet. Beregnet generasjonslengde på 11,5 år bygger på en annen skateart og er ikke et mål på maksimal levealder.",
+    "lifespanSource": "https://www.researchgate.net/publication/353523440_Rajella_fyllae-Round_Skate_The_IUCN_Red_List_of_Threatened_Species_2020",
+    "lifespanSourceLabel": "IUCN (2020)"
   },
   "emne_fauna_spisskate": {
     "latin": "Dipturus oxyrinchus",
@@ -2105,7 +2111,10 @@ const faunaFactProfiles={
     "sizeSource": "https://www.fisheriesireland.ie/fish-species/common-skate-species-complex",
     "diet": "I en studie fra Keltiske hav dominerte reker hos små umodne individer, krabber hos mellomstore og fisk hos store kjønnsmodne individer. Studien brukte navnet Dipturus cf. flossada.",
     "dietSource": "https://pubmed.ncbi.nlm.nih.gov/32447756/",
-    "dietSourceLabel": "Journal of Fish Biology"
+    "dietSourceLabel": "Journal of Fish Biology",
+    "lifespan": "Langlivet og saktevoksende. Sikker artsbestemt maksimalalder ikke fastslått i den konsulterte NatureScot-omtalen; historiske data kan omfatte storskate (Dipturus intermedius).",
+    "lifespanSource": "https://www.nature.scot/doc/sharks-and-skates-scotland-report-common-blue-skate-dipturus-batis",
+    "lifespanSourceLabel": "NatureScot"
   },
   "emne_fauna_storskate": {
     "latin": "Dipturus intermedius",
@@ -2834,7 +2843,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27760"
-    }
+    },
+    "lifespan": "Eldste undersøkte individer i Oslofjorden var 6+ år; kjønnsmodning ved 3–5 år. Resultater fra prøver i 1981, publisert i 2005 under navnet Lycenchelys sarsi.",
+    "lifespanSource": "https://vliz.be/nl/imis?module=ref&refid=72888",
+    "lifespanSourceLabel": "Nash og Geffen (2005), Marine Biology Research"
   },
   "emne_fauna_skjellbrosme": {
     "latin": "Phycis blennoides",
@@ -2912,7 +2924,10 @@ const faunaFactProfiles={
     },
     "diet": "Børstemark og små bløtdyr; små krepsdyr bare sjelden.",
     "dietSource": "https://www.fishbase.se/summary/Artediellus-atlanticus.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Barentshavets fiskeatlas omtaler individer på 13 cm med alder 17 år og individer på 9,5 cm med alder åtte år. Ikke en absolutt artsgrense.",
+    "lifespanSource": "https://www.academia.edu/50139134/Atlas_of_the_Barents_Sea_Fishes_based_on_the_winter_survey",
+    "lifespanSourceLabel": "IMR/PINRO, Atlas of the Barents Sea Fishes based on the winter survey, s. 105"
   },
   "emne_fauna_villsvinfisk": {
     "latin": "Capros aper",
@@ -3033,7 +3048,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11027"
-    }
+    },
+    "lifespan": "En studie fra 2011 av fisk vest for Svalbard anslo maksimalalderen til 33 år ved analyse av vekstsoner i otolitter.",
+    "lifespanSource": "https://www.researchgate.net/publication/248563487_Systematics_of_Polar_Fishes",
+    "lifespanSourceLabel": "Hildebrandt, Bergmann og Knust (2011), Polar Biology"
   },
   "emne_fauna_ulvefisk": {
     "latin": "Lycodes esmarkii",
@@ -3124,7 +3142,10 @@ const faunaFactProfiles={
     },
     "diet": "Foreløpige mageinnholdsanalyser vest for Svalbard dokumenterer krepsdyr og børstemark. Fødegrunnlaget er ikke fullstendig kartlagt.",
     "dietSource": "https://epic.awi.de/id/eprint/13088/1/Trophic%20ecol%20black.pdf",
-    "dietSourceLabel": "Alfred Wegener Institute (foreløpige forskningsresultater)"
+    "dietSourceLabel": "Alfred Wegener Institute (foreløpige forskningsresultater)",
+    "lifespan": "En studie fra 2011 vest for Svalbard og ved Håkon Mosby-muddervulkanen anslo maksimalalderen til 21 år ved otolittanalyse. Vekst og alder varierte mellom lokalitetene.",
+    "lifespanSource": "https://www.researchgate.net/publication/248563487_Systematics_of_Polar_Fishes",
+    "lifespanSourceLabel": "Hildebrandt, Bergmann og Knust (2011), Polar Biology"
   },
   "emne_fauna_vortekjeks": {
     "latin": "Eumicrotremus spinosus",
