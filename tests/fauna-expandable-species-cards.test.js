@@ -559,3 +559,35 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_glattsil.latin,"Gymnammodytes semisquamatus");
  assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_glattsil.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/5697"});
  });
+
+ test("redlist extension four preserves official Norwegian assessments",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_havsil.latin,"Ammodytes marinus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_havsil.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/18191"});
+ assert.equal(p.emne_fauna_hornkvabbe.latin,"Chirolophis ascanii");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_hornkvabbe.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/17624"});
+ assert.equal(p.emne_fauna_panserulke.latin,"Agonus cataphractus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_panserulke.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/10645"});
+ assert.equal(p.emne_fauna_piggvar.latin,"Scophthalmus maximus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_piggvar.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/21425"});
+ assert.equal(p.emne_fauna_smaavar.latin,"Phrynorhombus norvegicus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_smaavar.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/11200"});
+ assert.equal(p.emne_fauna_smorflyndre.latin,"Glyptocephalus cynoglossus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_smorflyndre.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/1304"});
+ assert.equal(p.emne_fauna_stor_havnaal.latin,"Entelurus aequoreus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_stor_havnaal.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/1952"});
+ assert.equal(p.emne_fauna_storsil.latin,"Hyperoplus lanceolatus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_storsil.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/6975"});
+ assert.equal(p.emne_fauna_stromsild.latin,"Argentina sphyraena");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_stromsild.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/10344"});
+ assert.equal(p.emne_fauna_tangsnelle.latin,"Syngnathus typhle");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_tangsnelle.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/29063"});
+ assert.equal(p.emne_fauna_tangsprell.latin,"Pholis gunnellus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_tangsprell.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/9141"});
+ assert.equal(p.emne_fauna_tretradet_tangbrosme.latin,"Gaidropsarus vulgaris");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_tretradet_tangbrosme.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/14344"});
+ assert.equal(p.emne_fauna_uflekket_storsil.latin,"Hyperoplus immaculatus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_uflekket_storsil.redlist)),{"code":"NA","label":"Ikke egnet","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/24023"});
+ });
