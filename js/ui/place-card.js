@@ -20,7 +20,12 @@ function renderPlaceCardGallery(host, gallery, placeId = "") {
   if (!rows.length) { oldDialog?.remove(); oldButton?.remove(); return; }
   // Progressive place hydration can redraw the same card while its gallery is open.
   // Keep the existing dialog and selection for identical place/media data only.
-  const galleryKey = JSON.stringify([placeId, rows]);
+  // Runtime projection sorts JSON object keys; field ordering is not a media change.
+  const galleryKey = JSON.stringify([placeId, rows], (_key, value) =>
+    value && typeof value === "object" && !Array.isArray(value)
+      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]]))
+      : value
+  );
   if (oldDialog && oldDialog.dataset.galleryKey !== galleryKey) oldDialog.remove();
   if (oldButton instanceof HTMLButtonElement && oldButton.dataset.galleryKey === galleryKey) {
     if (oldButton.parentElement !== host) host.append(oldButton);
