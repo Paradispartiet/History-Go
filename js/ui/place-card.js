@@ -1,3 +1,123 @@
+/** @param {HTMLElement|null} host @param {unknown} gallery */
+function renderPlaceCardGallery(host, gallery) {
+  const doc = host?.ownerDocument || document;
+  doc.getElementById("pcMediaGalleryDialog")?.remove();
+  doc.getElementById("pcMediaGalleryButton")?.remove();
+  if (!host || !Array.isArray(gallery)) return;
+  const seen = new Set();
+  const rows = gallery.filter(row => {
+    if (!row || row.editorialApproved !== true || !row.sourceId || seen.has(row.sourceId)) return false;
+    if (typeof row.image !== "string" || !/^bilder\/places\/galleries\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_/-]+\.webp$/.test(row.image)) return false;
+    if (!row.imageMeta?.credit || !row.imageMeta?.license || !row.imageMeta?.sourcePage || !row.imageMeta?.licenseUrl) return false;
+    for (const value of [row.imageMeta.sourcePage,row.imageMeta.licenseUrl]) {
+      try { if (new URL(value).protocol !== "https:") return false; } catch { return false; }
+    }
+    seen.add(row.sourceId);
+    return true;
+  });
+  if (!rows.length) return;
+  const makeButton = (/** @type {string} */ text) => {
+    const b = doc.createElement("button");
+    b.type = "button"; b.textContent = text;
+    return b;
+  };
+  const trigger = makeButton("Bilder (" + rows.length + ")");
+  trigger.id = "pcMediaGalleryButton";
+  trigger.className = "pc-media-gallery-button";
+  trigger.setAttribute("aria-haspopup","dialog");
+  host.append(trigger);
+  trigger.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (doc.getElementById("pcMediaGalleryDialog")) return;
+    const dialog = doc.createElement("dialog");
+    dialog.id = "pcMediaGalleryDialog";
+    dialog.setAttribute("aria-label","Bildegalleri");
+    Object.assign(dialog.style,{width:"min(92vw, 900px)",maxHeight:"85dvh",overflow:"auto",borderRadius:"12px",padding:"16px",boxSizing:"border-box",color:"CanvasText",background:"Canvas"});
+    const close = makeButton("Lukk");
+    const heading = doc.createElement("h2");
+    heading.textContent = "Bildegalleri";
+    const filter = doc.createElement("select");
+    filter.setAttribute("aria-label","Velg bildeserie");
+    const groups = new Map([["","Alle bilder"]]);
+    const labels = {"main":"Musikk og arkitektur","standup2016":"Standup 2016","standup2017":"Standup 2017"};
+    for (const row of rows) {
+      const key = String(row.section || "other");
+      groups.set(key, labels[/** @type {keyof typeof labels} */ (key)] || key);
+    }
+    for (const [key,label] of groups) {
+      const opt = doc.createElement("option"); opt.value = key; opt.textContent = label; filter.append(opt);
+    }
+    const grid = doc.createElement("div");
+    Object.assign(grid.style,{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(100px,1fr))",gap:"8px",marginTop:"12px"});
+    const figure = doc.createElement("figure");
+    figure.style.margin = "12px 0";
+    const image = doc.createElement("img");
+    Object.assign(image.style,{width:"100%",maxHeight:"50dvh",objectFit:"contain"});
+    const caption = doc.createElement("figcaption");
+    caption.setAttribute("aria-live","polite");
+    figure.append(image,caption);
+    const prev = makeButton("Forrige");
+    const next = makeButton("Neste");
+    const prevPage = makeButton("Forrige side");
+    const nextPage = makeButton("Neste side");
+    const count = doc.createElement("span");
+    count.setAttribute("aria-live","polite");
+    const nav = doc.createElement("div");
+    Object.assign(nav.style,{display:"flex",gap:"8px",flexWrap:"wrap",alignItems:"center"});
+    nav.append(prev,next,count,prevPage,nextPage);
+    dialog.append(close,heading,filter,figure,nav,grid);
+    let active = rows, index = 0;
+    const pageSize = 12;
+    function render() {
+      const row = active[index];
+      if (!row) return;
+      image.src = row.image;
+      image.alt = String(row.title || "Fotografi");
+      caption.replaceChildren();
+      const text = doc.createElement("p");
+      text.textContent = [row.title,row.imageMeta.credit,row.imageMeta.license,row.imageMeta.transformation].filter(Boolean).join(" · ");
+      caption.append(text);
+      for (const [label,href] of [["Kilde",row.imageMeta.sourcePage],["Lisens",row.imageMeta.licenseUrl]]) {
+        const link = doc.createElement("a"); link.textContent = label; link.href = href;
+        link.target = "_blank"; link.rel = "noopener noreferrer"; link.style.marginRight = "12px"; caption.append(link);
+      }
+      count.textContent = (index+1) + " / " + active.length;
+      prev.disabled = index === 0; next.disabled = index === active.length-1;
+      const start = Math.floor(index/pageSize)*pageSize;
+      prevPage.disabled = start === 0; nextPage.disabled = start+pageSize >= active.length;
+      grid.replaceChildren();
+      active.slice(start,start+pageSize).forEach((item,offset) => {
+        const button = makeButton("");
+        button.setAttribute("aria-label",String(item.title || ("Bilde " + (start+offset+1))));
+        button.setAttribute("aria-pressed",String(index === start+offset));
+        const thumb = doc.createElement("img");
+        thumb.src=item.image; thumb.alt=""; thumb.loading="lazy";
+        Object.assign(thumb.style,{width:"100%",height:"85px",objectFit:"contain"});
+        button.append(thumb);
+        button.addEventListener("click",()=>{index=start+offset;render();/** @type {HTMLButtonElement|null} */ (grid.querySelector("button[aria-pressed='true']"))?.focus();});
+        grid.append(button);
+      });
+    }
+    filter.addEventListener("change",()=>{active=rows.filter(row=>!filter.value||String(row.section||"other")===filter.value);index=0;render();});
+    prev.onclick=()=>{if(index>0){index--;render();}};
+    next.onclick=()=>{if(index<active.length-1){index++;render();}};
+    prevPage.onclick=()=>{index=Math.max(0,Math.floor(index/pageSize)*pageSize-pageSize);render();};
+    nextPage.onclick=()=>{index=Math.min(active.length-1,Math.floor(index/pageSize)*pageSize+pageSize);render();};
+    dialog.addEventListener("keydown",event=>{
+      if(event.target===filter)return;
+      if(event.key==="ArrowLeft"){event.preventDefault();prev.click();}
+      if(event.key==="ArrowRight"){event.preventDefault();next.click();}
+    });
+    close.onclick=()=>dialog.close();
+    dialog.addEventListener("close",()=>{dialog.remove();trigger.focus();},{once:true});
+    doc.body.append(dialog);
+    render();
+    dialog.showModal();
+    close.focus();
+  });
+}
+
 /** @param {HTMLElement|null} host @param {unknown} metadata */
 function renderPlaceCardPhotoCaption(host, metadata) {
   if (!host) return;
@@ -1604,6 +1724,7 @@ if (!card) return;
     }
   }
   renderPlaceCardPhotoCaption(headerHeroEl?.querySelector(".pc-heading-content") || null, place.imageMeta);
+  renderPlaceCardGallery(headerHeroEl?.querySelector(".pc-heading-content") || null, place.mediaGallery);
   // The editor chooses focal points per surface. Never carry one place's
   // inline position into the next place when a player switches cards.
   const imageComposition = /** @type {{ portraitPosition?: string, heroPosition?: string, portraitFit?: string }} */ (place.imageComposition || {});
