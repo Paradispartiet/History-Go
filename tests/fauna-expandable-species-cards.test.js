@@ -437,3 +437,25 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_ansjos.localEvidence.source,"https://www.hi.no/hi/nettrapporter/toktrapport-2025-5");
  assert.equal(p.emne_fauna_lusuer.redlist.code,"LC");
  });
+
+ test("pulse nineteen preserves sourced biological qualifications",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_mulle.distribution,"Middelhavet og farvann fra Kanariøyene til Nordsjøen; jevnlig registrert fra svenskegrensen til Vestland. Bunnlevende stimfisk på sand- og leirbunn.");
+ assert.equal(p.emne_fauna_skjellbrosme.distribution,"Middelhavet og langs atlanterhavskysten til Færøyene, Island og Norge; bunnlevende på 100–1000 m. Relativt fåtallig i norske farvann.");
+ assert.equal(p.emne_fauna_krokulke.distribution,"På begge sider av nordlige Atlanterhav, langs hele norskekysten på bløtbunn på 35–900 m dyp.");
+ assert.equal(p.emne_fauna_krokulke.distributionSource,"https://snl.no/krokulke");
+ assert.equal(p.emne_fauna_langhalet_langebarn.distribution,"Store deler av Nord-Atlanteren, også hele norskekysten; vanligvis 50–200 m dyp. Oppholder seg ofte nedgravd i sedimentet.");
+ assert.equal(p.emne_fauna_arktisk_aalebrosme.size,"Opptil 70 cm");
+ assert.equal(p.emne_fauna_ulvefisk.distribution,"Varangerfjorden og sørover mot Troms på 100–400 m dyp; også Norskehavet, Island, Sør-Grønland og Newfoundland.");
+ assert.equal(p.emne_fauna_halvnaken_aalebrosme.distribution,"Arktiske farvann fra Alaska og Canada via Grønland og Island til Norskehavet, Barentshavet og Karahavet; hovedsakelig mudderbunn på 350–1400 m.");
+ assert.equal(p.emne_fauna_rosa_aalebrosme.distribution,"Arktis og Nordøst-Atlanteren, fra Nunavut og Grønland til Spitsbergen; bunnlevende på 112–1463 m. Norsk rødlistevurdering fra 2021 bekrefter reproduksjon, men beskriver bestandsutviklingen som dårlig kjent.");
+ assert.equal(p.emne_fauna_rosa_aalebrosme.distributionSource,"https://www.fishbase.se/summary/Lycodes-luetkenii.html");
+ assert.equal(p.emne_fauna_vortekjeks.distribution,"Barentshavet, Norskehavet og havområdene mellom Grønland og Canada; nær bunnen på 60–400 m dyp.");
+ assert.equal(p.emne_fauna_vortekjeks.distributionSource,"https://snl.no/vortekjeks");
+ assert.equal(Object.keys(p).length,159);
+ assert.equal(p.emne_fauna_liten_laksetobis.redlist.code,"LC");
+ assert.equal(p.emne_fauna_rosa_aalebrosme.redlist.code,"LC");
+ assert.equal(p.emne_fauna_fireflekket_var.latin,"Lepidorhombus boscii");
+ });
