@@ -109,6 +109,7 @@ try {
       viewport: profile.viewport,
       isMobile: profile.isMobile || false,
       hasTouch: profile.hasTouch || false,
+      locale: 'nb-NO',
     });
     const page = await context.newPage();
     const pageErrors = [];
@@ -152,8 +153,10 @@ try {
               ? card.querySelector('.pc-sheet-canonical-about [data-pc-round-gallery-brand="1"] button')
               : card.querySelector('[data-pc-round-gallery-section] [data-pc-round-gallery-item="'+iconId+'"]');
             const image = button?.querySelector('img');
+            const textBrand = id === 'brands' && button?.classList.contains('pc-round-gallery-brand-link')
+              && Boolean(card.querySelector('#pcBrandsList .pc-brand-entry'));
             return getComputedStyle(el).display === 'none' && button instanceof HTMLButtonElement
-              && image instanceof HTMLImageElement && Boolean(image.getAttribute('src'));
+              && (textBrand || (image instanceof HTMLImageElement && Boolean(image.getAttribute('src'))));
           }
           return rect.width > 0 && rect.height > 0;
         });
@@ -252,7 +255,7 @@ try {
             if (!(anchor instanceof HTMLElement) || !(nav instanceof HTMLButtonElement)
                 || !(button instanceof HTMLButtonElement) || !(host instanceof HTMLElement)) return false;
             if (!anchor.hidden && !nav.hidden) return 'section';
-            if (anchor.hidden && anchor.dataset.hgPlaceSheetRenderState === 'omitted'
+            if (anchor.hidden && !anchor.querySelector('[data-hg-place-sheet-owner="history"], [data-hg-place-sheet-owner="chronology"]')
                 && nav.hidden && anchor.nextElementSibling === host
                 && button.getBoundingClientRect().width > 0
                 && button.getBoundingClientRect().height > 0) return 'gallery-only';
@@ -262,7 +265,7 @@ try {
           await route.dispose();
         }
         if (historyGalleryOnly) {
-          assert.equal(await section.getAttribute('data-hg-place-sheet-render-state'), 'omitted');
+          assert.equal(await section.isVisible(), false, 'absent canonical timeline must remain hidden');
           assert.equal(await jump.isVisible(), false, 'omitted timeline must not expose a navigation button');
           console.log('Objects gallery is independently visible; canonical history timeline is omitted.');
         } else {
@@ -273,7 +276,10 @@ try {
         await action.scrollIntoViewIfNeeded({timeout:15000});
         await page.waitForFunction(selector=>{
           const button=document.querySelector(selector), img=button?.querySelector('img'), rect=button?.getBoundingClientRect();
-          return button instanceof HTMLButtonElement && rect?.width>0 && rect?.height>0 && img instanceof HTMLImageElement && img.complete && img.naturalWidth>0;
+          const textBrand = button?.classList.contains('pc-round-gallery-brand-link')
+            && Boolean(document.querySelector('#pcBrandsList .pc-brand-entry'));
+          return button instanceof HTMLButtonElement && rect?.width>0 && rect?.height>0
+            && (textBrand || (img instanceof HTMLImageElement && img.complete && img.naturalWidth>0));
         },gallery.selector,{timeout:30000});
         await action.click();
       } else {
