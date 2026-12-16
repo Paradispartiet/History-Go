@@ -1,3 +1,5 @@
+import {reconcileEconomy} from './household-economy.mjs';
+
 // 9D-50D: deterministic procurement proposals from a freight projection.
 // No calendar reservation, ledger mutation or automatic second order for overdue stock.
 export function planProductionSupply(projection,policy,offers,headroomOre){
@@ -178,4 +180,53 @@ export function businessLifecycleReview(periods,cyclePolicy,cash,policy,investme
  const action=persistent?'review-restructuring':cash.arrearsOre>0?'protect-existing-obligations':best?'review-funded-investment':cycle.action==='reduce-planned-blocks'?'reduce-uncommitted-production':'continue-monitoring';
  const proposal=action==='review-funded-investment'?{investmentId:best.id,amountOre:best.costOre,capacityAfter:best.newCapacity}:null;
  return {synthetic:true,authority:'proposal-only',businessId:cycle.businessId,minute:last.end,losses,arrears,profits,commitmentsOre,availableInvestmentOre,action,options,investmentProposal:proposal,employmentChanges:[],closureAuthorized:false,newBusinessAuthorized:false,cycle};
+}
+
+// 9D-50K: founder financing proposal using existing personal reconciliation.
+// No debit, new company account, job or ownership is committed in this review.
+// Cash contributions buy equity; unpaid wages and future credit are not cash.
+export function enterpriseFormationReview(s,plans){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0, pos=n=>nat(n)&&n>0;
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const safe=n=>{req(nat(n),'Unsafe formation amount');return n};
+ const cmp=(a,b)=>a<b?-1:a>b?1:0;
+ req(s?.synthetic===true&&s.calendar?.version===1&&!s.calendar.archive&&nat(s.calendar.minute)&&s.economy?.version===1&&Array.isArray(s.businessContracts)&&Array.isArray(plans),'Invalid enterprise formation context');
+ const now=s.calendar.minute,used=new Set(s.businessContracts.map(b=>b.businessId)),seenPlans=new Set(),usedVenues=new Set(s.businessContracts.map(b=>b.placeId)),headroom=new Map(),founders=new Map(),rows=[];
+ for(const p of plans){
+  req(p?.synthetic===true&&id(p.businessId)&&!used.has(p.businessId)&&!seenPlans.has(p.businessId)&&id(p.placeId)&&Object.hasOwn(s.calendar.places,p.placeId)&&Array.isArray(p.founders)&&p.founders.length>0&&Array.isArray(p.requiredCertificates)&&new Set(p.requiredCertificates).size===p.requiredCertificates.length&&p.requiredCertificates.every(id)&&pos(p.equipmentOre)&&nat(p.setupOre)&&pos(p.workingCapitalOre)&&nat(p.firstPayrollOre)&&nat(p.firstMaterialOre)&&nat(p.firstFixedOre)&&nat(p.observedDemandUnits)&&pos(p.minimumDemandUnits)&&pos(p.outputCapacityUnits),'Invalid enterprise plan');
+  seenPlans.add(p.businessId);
+  const fids=new Set();
+  for(const f of p.founders){
+   req(f?.synthetic===true&&id(f.actorId)&&!fids.has(f.actorId)&&pos(f.contributionOre)&&typeof f.accepted==='boolean','Invalid founder commitment');fids.add(f.actorId);
+   if(founders.has(f.actorId))continue;
+   const a=Object.hasOwn(s.calendar.agents,f.actorId)?s.calendar.agents[f.actorId]:null;
+   const l=Object.hasOwn(s.economy.accounts,f.actorId)?s.economy.accounts[f.actorId]:null,p=s.profiles[f.actorId]?.economyPolicy;
+   req(a?.kind==='npc'&&l&&p&&['foodReserveOre','rentOre','fixedOre'].every(k=>nat(p[k]))&&nat(l.arrearsOre)&&nat(a.balanceOre)&&reconcileEconomy(s,f.actorId)?.ok,'Unreconciled or ineligible founder');
+   const pending=s.calendar.legs.filter(q=>q.actorId===f.actorId&&q.status==='pending').reduce((n,q)=>safe(n+safe(q.priceOre)),0);
+   const receivedToday=l.entries.filter(e=>e.kind==='family-gift-received'&&e.minute>=Math.floor(now/1440)*1440).reduce((n,e)=>safe(n+safe(e.amountOre)),0);
+   const protectedOre=safe(pending+p.foodReserveOre+p.rentOre+p.fixedOre+l.arrearsOre+receivedToday);
+   const availableOre=Math.max(0,a.balanceOre-protectedOre);
+   headroom.set(f.actorId,availableOre);
+   founders.set(f.actorId,{actorId:f.actorId,balanceOre:a.balanceOre,protectedOre,availableOre});
+  }
+ }
+ for(const p of [...plans].sort((a,b)=>cmp(a.businessId,b.businessId))){
+  const owners=[...p.founders].sort((a,b)=>cmp(a.actorId,b.actorId));
+  const capitalOre=owners.reduce((n,f)=>safe(n+f.contributionOre),0);
+  const operatingNeedOre=safe(p.firstPayrollOre+p.firstMaterialOre+p.firstFixedOre);
+  const openingCostOre=safe(p.equipmentOre+p.setupOre),requiredCapitalOre=safe(openingCostOre+p.workingCapitalOre);
+  const certified=p.requiredCertificates.every(c=>owners.some(f=>s.career?.actors?.[f.actorId]?.certificates?.some(x=>x.certificate===c&&nat(x.minute)&&x.minute<=now)));
+  const venue=s.calendar.places[p.placeId];
+  const venueAvailable=!usedVenues.has(p.placeId)&&pos(venue.capacity)&&Array.isArray(venue.opening)&&venue.opening.some(x=>Array.isArray(x)&&nat(x[0])&&nat(x[1])&&x[1]>x[0]);
+  const constraints={consent:owners.every(f=>f.accepted),funding:owners.every(f=>headroom.get(f.actorId)>=f.contributionOre),capital:capitalOre>=requiredCapitalOre&&p.workingCapitalOre>=operatingNeedOre,competence:certified,venue:venueAvailable,demand:p.observedDemandUnits>=p.minimumDemandUnits&&p.outputCapacityUnits>=p.minimumDemandUnits};
+  const eligible=Object.values(constraints).every(Boolean);
+  const ownership=owners.map(f=>({actorId:f.actorId,contributionOre:f.contributionOre,shareNumerator:f.contributionOre,shareDenominator:capitalOre}));
+  if(eligible){
+   usedVenues.add(p.placeId);
+   for(const f of owners)headroom.set(f.actorId,headroom.get(f.actorId)-f.contributionOre);
+  }
+  rows.push({businessId:p.businessId,placeId:p.placeId,eligible,constraints,capitalOre,requiredCapitalOre,openingCostOre,operatingNeedOre,openingCashProposalOre:eligible?capitalOre-openingCostOre:0,ownership,capitalTransferProposals:eligible?owners.map(f=>({ref:JSON.stringify(['9d50-founder',p.businessId,f.actorId]),actorId:f.actorId,businessId:p.businessId,amountOre:f.contributionOre,minute:now})):[],companyCreated:false});
+ }
+ return {synthetic:true,authority:'proposal-only',minute:now,founders:[...founders.values()].sort((a,b)=>cmp(a.actorId,b.actorId)),plans:rows,remainingHeadroomOre:Object.fromEntries([...headroom].sort(([a],[b])=>cmp(a,b)))};
 }
