@@ -2,6 +2,10 @@
   "version": 1,
   "approved": [
     {
+      "placeId": "tanum_kirke_larvik",
+      "src": "bilder/kart/steder/tanum_kirke_larvik-v1.webp"
+    },
+    {
       "placeId": "sandar_kirke_sandefjord",
       "src": "bilder/kart/steder/sandar_kirke_sandefjord-v1.webp"
     },
@@ -642,10 +646,6 @@
       "src": "bilder/kart/steder/fredriksvern_verft_stavern-v1.webp"
     },
     {
-      "placeId": "papirhuset_teater",
-      "src": "bilder/kart/steder/papirhuset_teater-v1.webp"
-    },
-    {
       "placeId": "faerder_fyr",
       "src": "bilder/kart/steder/faerder_fyr-v1.webp"
     }
@@ -1031,6 +1031,33 @@
     }
   ],
   "intakeVariants": [
+    {
+      "variantId": "tanum_kirke_larvik-v1",
+      "placeId": "tanum_kirke_larvik",
+      "src": "bilder/kart/steder/tanum_kirke_larvik-v1.webp",
+      "placeFile": "data/places/historie/vestfold/places_historie_vestfold_batch6/tanum_kirke_larvik.json",
+      "canonicalName": "Tanum kirke Larvik",
+      "originalFilename": "Tanum-kirke-Larvik-V1-original.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "c7ba487c256e974dd73a7a633f9f1612f48581ebdc10fe22bb3d64ce2e6d3983",
+      "width": 512,
+      "height": 347,
+      "sha256": "05a37d02e8c1fccf35e8fa1cfd164e172515ad1b68a5ec51eac3e0e1b8f3a8d4",
+      "gitBlob": "44a27713da49eb35382f842840b3c327a6743fe2",
+      "bytes": 118650,
+      "approved": true,
+      "review": "reference_review",
+      "visualReview": {
+        "approved": true,
+        "reviewedGitBlob": "44a27713da49eb35382f842840b3c327a6743fe2",
+        "date": "2026-12-15",
+        "reference": "https://www.kirken.no/nn-NO/fellesrad/larvik/menighetsside/tanum_kjose_menigheter/nyheter%20for%20tanum%20kirke/tanum%20kirke%20restaureres/ ; https://commons.wikimedia.org/wiki/File:Tanum_kirke_ute.JPG ; https://commons.wikimedia.org/wiki/File:Larvik_Tanum_kirke.jpg ; https://www.openstreetmap.org/way/558315295",
+        "note": "Hvitkalket steinkirke med grå takflater, smalere kor og apsis. Tanum i Brunlanes, ikke Tanum i Bærum. Visningspunktet er ca. 18 m utenfor kirkebyggets omriss og 25 m fra riktig Larvik-adresse. Ikke besøks- eller opplåsingsbevis."
+      }
+    },
     {
       "variantId": "sandar_kirke_sandefjord-v1",
       "placeId": "sandar_kirke_sandefjord",
@@ -6877,7 +6904,7 @@
     {
       "placeId": "papirhuset_teater",
       "variantId": "papirhuset_teater-v1",
-      "approved": true,
+      "approved": false,
       "review": "reference_review",
       "src": "bilder/kart/steder/papirhuset_teater-v1.webp",
       "width": 512,
@@ -6900,11 +6927,8 @@
       "placeFile": "data/places/scenekunst/vestfold/papirhuset_teater/papirhuset_teater.json",
       "canonicalName": "Papirhuset Teater",
       "visualReview": {
-        "approved": true,
-        "reviewedGitBlob": "b7a33d716accc27396cfe717cf8a81f2376d6422",
-        "date": "2026-12-15",
-        "reference": "https://www.papirhusetteater.no/wp-content/uploads/2019/02/Papirhuset-3.jpg",
-        "note": "Inngangsfasaden med tette vindusfelt, tegl, buet dør og rekkverk i operatørens foto. St. Olavs gate 16B; uendret adressepunkt."
+        "approved": false,
+        "status": "awaiting_reference_review"
       }
     },
     {
