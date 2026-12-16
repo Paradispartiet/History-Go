@@ -273,7 +273,8 @@ try {
           await section.waitFor({state:'visible',timeout:15000});
         }
         const action=page.locator(gallery.selector);
-        await action.scrollIntoViewIfNeeded({timeout:15000});
+        // Wait for the hydrated gallery before interacting. Locator.click performs
+        // its own scrolling and retries if a render replaces the target element.
         await page.waitForFunction(selector=>{
           const button=document.querySelector(selector), img=button?.querySelector('img'), rect=button?.getBoundingClientRect();
           const textBrand = button?.classList.contains('pc-round-gallery-brand-link')
