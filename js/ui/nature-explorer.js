@@ -194,7 +194,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 16 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=620&genusname=Lepidorhombus&speciesname=whiffiagonis",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyting er rapportert på dypt vann utenfor Island og vest for De britiske øyer.",
+    "reproductionSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=250&id=28",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_sandflyndre": {
     "latin": "Limanda limanda",
@@ -215,7 +218,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 12 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=724&genusname=Limanda&speciesname=limanda",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Porsjonsgyter: hunnen frigjør egg i flere omganger i løpet av gyteperioden.",
+    "reproductionSource": "https://fishbase.se/country/CountrySpeciesSummary.php?c_code=250&genusname=Limanda&speciesname=limanda",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_skrubbe": {
     "latin": "Platichthys flesus",
@@ -236,7 +242,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 15 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Platichthys-flesus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Voksne fisk trekker ut på dypere vann om vinteren og gyter om våren. FishBase rapporterer 400 000–2 millioner egg per hunn.",
+    "reproductionSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=191&genusname=Platichthys&speciesname=flesus",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_lange": {
     "latin": "Molva molva",
@@ -253,7 +262,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/284"
-    }
+    },
+    "reproduction": "I norske farvann skjer gytingen i april–juni på 100–300 meters dyp. Voksne fisk antas å vandre til gyteområder på sokkelen og bankene.",
+    "reproductionSource": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2021-41",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_brisling": {
     "latin": "Sprattus sprattus",
@@ -291,7 +303,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/15247"
-    }
+    },
+    "reproduction": "Gyter fra april til august, senere i nord. Langs Sør- og Midt-Norge og ved Færøyene og Island er gyting på 100–400 meters dyp beskrevet.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/brosme",
+    "reproductionSourceLabel": "Havforskningsinstituttet",
+    "reproductionSource2": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2021-41"
   },
   "emne_fauna_sild": {
     "latin": "Clupea harengus",
@@ -351,7 +367,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1346"
-    }
+    },
+    "reproduction": "Gyteperioden strekker seg over flere måneder. Eggene frigjøres i flere porsjoner i løpet av sesongen.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/hvitting",
+    "reproductionSourceLabel": "Havforskningsinstituttet",
+    "reproductionSource2": "https://fishbase.se/summary/Merlangius-merlangus"
   },
   "emne_fauna_makrell": {
     "latin": "Scomber scombrus",
@@ -649,7 +669,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 5 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Trisopterus-minutus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "En undersøkelse fra det sentrale Egeerhavet rapporterte gyting fra desember til april, med topp i januar. Perioden gjelder den undersøkte bestanden og kan avvike fra norske farvann.",
+    "reproductionSource": "https://journals.tubitak.gov.tr/zoology/vol32/iss1/6/",
+    "reproductionSourceLabel": "Turkish Journal of Zoology (2008)"
   },
   "emne_fauna_oyepal": {
     "latin": "Trisopterus esmarkii",
@@ -666,7 +689,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10423"
-    }
+    },
+    "reproduction": "Gyter mellom Shetland og Norge i perioden januar–mai.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/oyepal",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_gapeflyndre": {
     "latin": "Hippoglossoides platessoides",
@@ -687,7 +713,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 30 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Hippoglossoides-platessoides",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Porsjonsgyter; eggene frigjøres i flere omganger i løpet av gytesesongen.",
+    "reproductionSource": "https://www.fishbase.se/summary/Hippoglossoides-platessoides",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_rodspette": {
     "latin": "Pleuronectes platessa",
@@ -1089,7 +1118,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Store norske leksikon",
     "lifespan": "Maksimalt rapportert alder: 25 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Glyptocephalus-cynoglossus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "NOAA beskriver gyting i kaldt vann fra mars til november, med størst aktivitet om sommeren, i nordvestatlantisk sammenheng. Norske bestander kan ha en annen gyteperiode.",
+    "reproductionSource": "https://www.fisheries.noaa.gov/species/witch-flounder/resources",
+    "reproductionSourceLabel": "NOAA Fisheries"
   },
   "emne_fauna_stor_havnaal": {
     "latin": "Entelurus aequoreus",
@@ -1486,7 +1518,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10651"
-    }
+    },
+    "reproduction": "Danner konsentrerte gyteansamlinger. Langs Storegga foregår gytingen i mai–juni på 350–700 meters dyp; sesong og dyp varierer mellom gyteområder.",
+    "reproductionSource": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2021-41",
+    "reproductionSourceLabel": "Havforskningsinstituttet",
+    "reproductionSource2": "https://www.hi.no/hi/temasider/arter/blalange"
   },
   "emne_fauna_habrann": {
     "latin": "Lamna nasus",
@@ -1652,7 +1688,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 23 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Microstomus-kitt",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyteområdene ligger på omkring 40–100 meters dyp. Gytingen starter tidligere i sørlige områder.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/lomre",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_lyr": {
     "latin": "Pollachius pollachius",
@@ -1765,7 +1804,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/16389"
-    }
+    },
+    "reproduction": "Gyteområdene ligger kystnært, blant annet i fjorder på 50–150 meters dyp. Eggene samles i en sammenhengende masse på steinbunnen.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/steinbit",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_flekksteinbit": {
     "latin": "Anarhichas minor",
@@ -1782,7 +1824,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11259"
-    }
+    },
+    "reproduction": "Viktige antatte gyteområder ligger i sørvestlige Barentshavet på 300–400 meters dyp. Eggene utvikles i en samlet eggmasse på bunnen.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/steinbit",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_blaasteinbit": {
     "latin": "Anarhichas denticulatus",
@@ -1799,7 +1844,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/23328"
-    }
+    },
+    "reproduction": "Gyter langs kontinentalskråningen på dyp over 400 meter. Reproduksjonssyklusen antas å strekke seg over to år, og enkelte individer hopper over gyting.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/steinbit",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_svartha": {
     "latin": "Etmopterus spinax",
@@ -3246,7 +3294,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Fishes",
     "lifespan": "I en studie fra Egeerhavet ble individer aldersbestemt til opptil 14 år; dette er en regional observasjon, ikke en absolutt artsgrense.",
     "lifespanSource": "https://www.egejfas.org/en/pub/article/1248586",
-    "lifespanSourceLabel": "Ege Journal of Fisheries and Aquatic Sciences"
+    "lifespanSourceLabel": "Ege Journal of Fisheries and Aquatic Sciences",
+    "reproduction": "En studie fra det østlige Adriaterhavet fant en lang gytesesong med hovedaktivitet fra november til mars. Eggstokkene inneholder egg på ulike utviklingsstadier. Resultatet gjelder den undersøkte bestanden.",
+    "reproductionSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9855830/",
+    "reproductionSourceLabel": "Biology (2023)"
   },
   "emne_fauna_tverrhalet_langebarn": {
     "latin": "Leptoclinus maculatus",
