@@ -1438,16 +1438,17 @@ const faunaFactProfiles={
   },
   "emne_fauna_nordlig_lysprikkfisk": {
     "latin": "Benthosema glaciale",
-    "size": "Opptil 10 cm",
-    "distribution": "Nord-Atlanteren, inkludert norske fjorder og åpent hav; genetiske hovedgrupper er også påvist i Middelhavet.",
+    "size": "Opptil 10,3 cm standardlengde (FishBase)",
+    "distribution": "Mesopelagisk i Nord-Atlanteren, inkludert norske fjorder og åpent hav, samt Middelhavet. Genetiske forskjeller mellom fjordbestandene kan henge sammen med fjordtersklenes dybde.",
     "biologySource": "https://www.hi.no/hi/nyheter/2026/juni/undersjoiske-dorstokker-pavirker-genmiksen-hos-tussmorkets-herskarer",
     "distributionSource": "https://www.hi.no/hi/nyheter/2026/juni/undersjoiske-dorstokker-pavirker-genmiksen-hos-tussmorkets-herskarer",
     "sourceLabel": "Havforskningsinstituttet",
-    "sizeSource": "https://snl.no/prikkfisker"
+    "sizeSource": "https://www.fishbase.se/summary/Benthosema-glaciale.html"
   },
   "emne_fauna_solvkveite": {
     "latin": "Trachipterus arcticus",
     "distribution": "Østlige Nord-Atlanteren; sjelden, men funnet langs hele norskekysten.",
+    "size": "Opptil 3 m",
     "biologySource": "https://snl.no/s%C3%B8lvkveite",
     "distributionSource": "https://snl.no/s%C3%B8lvkveite",
     "sourceLabel": "Store norske leksikon"
@@ -1455,18 +1456,18 @@ const faunaFactProfiles={
   "emne_fauna_svart_ringbuk": {
     "latin": "Paraliparis bathybius",
     "size": "Opptil 25 cm",
-    "distribution": "Forekommer i norske saltvann; nærmere geografisk utbredelse er ikke avklart i denne profilen.",
+    "distribution": "Norskehavet dypere enn 600 m og kalde arktiske farvann; både ved bunnen og i dype frie vannmasser.",
     "biologySource": "https://snl.no/svart_ringbuk",
-    "distributionSource": "https://artsdatabanken.no/arter/takson/26414",
+    "distributionSource": "https://snl.no/svart_ringbuk",
     "sourceLabel": "Store norske leksikon"
   },
   "emne_fauna_vanlig_ringbuk": {
     "latin": "Liparis liparis",
     "size": "Opptil 15 cm",
-    "distribution": "Reproduserer i norske havområder; detaljert geografisk utbredelse er mangelfullt kjent.",
+    "distribution": "Langs hele norskekysten og Europas kyster; blant tang og tare og ned til 300 m.",
     "diet": "Alger, bunndyr og fiskeyngel.",
     "biologySource": "https://snl.no/vanlig_ringbuk",
-    "distributionSource": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11423",
+    "distributionSource": "https://snl.no/vanlig_ringbuk",
     "sourceLabel": "Store norske leksikon",
     "redlist": {
       "code": "LC",
@@ -1488,6 +1489,7 @@ const faunaFactProfiles={
     "latin": "Lycodes gracilis",
     "distribution": "Nordlige Atlanterhav, særlig omkring Grønland og Canada, på omtrent 65–1200 m dyp.",
     "diet": "Krepsdyr, blant annet reker og krill.",
+    "size": "Vanligvis 25–30 cm; opptil 52 cm",
     "biologySource": "https://snl.no/vanlig_%C3%A5lebrosme",
     "distributionSource": "https://snl.no/vanlig_%C3%A5lebrosme",
     "sourceLabel": "Store norske leksikon"
@@ -1509,7 +1511,7 @@ const faunaFactProfiles={
   "emne_fauna_ansjos": {
     "latin": "Engraulis encrasicolus",
     "size": "Opptil 20 cm",
-    "distribution": "Fra De britiske øyer til Sør-Afrika, også Middelhavet og Svartehavet.",
+    "distribution": "Fra De britiske øyer til Sør-Afrika, også Middelhavet og Svartehavet. Registrert i Suezkanalen og mot Rødehavet.",
     "biologySource": "https://snl.no/ansjos",
     "distributionSource": "https://snl.no/ansjos",
     "sourceLabel": "Store norske leksikon",
@@ -1529,9 +1531,10 @@ const faunaFactProfiles={
   },
   "emne_fauna_lusuer": {
     "latin": "Sebastes viviparus",
-    "distribution": "Vanlig langs norskekysten ned til 450 m dyp.",
+    "distribution": "Nordøst-Atlanteren fra Kattegat til Finnmark, rundt Færøyene og Island; vanlig langs norskekysten ned til 450 m.",
+    "size": "Opptil omkring 35 cm",
     "biologySource": "https://snl.no/lusuer",
-    "distributionSource": "https://snl.no/lusuer",
+    "distributionSource": "https://www.fishbase.se/summary/Sebastes_viviparus.html",
     "sourceLabel": "Store norske leksikon",
     "redlist": {
       "code": "LC",
