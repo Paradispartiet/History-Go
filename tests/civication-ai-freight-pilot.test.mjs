@@ -201,3 +201,55 @@ test('9D-54 30 day weekly reload preserves every account and stock checkpoint',(
  const a=advanceLongMarket(longMarketFixture(),30),b=advanceLongMarket(longMarketFixture(),30,{reload:true});
  assert.deepEqual(a.checkpoints,b.checkpoints);assert.deepEqual(a.s.calendar,b.s.calendar);assert.deepEqual(a.s.economy,b.s.economy);
 });
+
+
+function recurringMarketFixture(population=3){
+ const s=productionFreightFixture((w,p,c)=>{
+  for(const id of Object.keys(p))if(Number(id.slice(1))>=population){delete p[id];delete w.agents[id];}
+  p.d1.economyPolicy.work.weekdays=[0,1,2,3,4,5,6];
+  w.agents.d2.balanceOre=2000000;
+  // Only the recurring customer has access to this synthetic home. Free
+  // meals and rest isolate the commercial cash flows under test.
+  w.places.customerHome={opening:[[0,10080]],capacity:1};
+  w.agents.d2.placeId='customerHome';w.agents.d2.homeId='customerHome';
+  w.routes.push({id:'cb',from:'customerHome',to:'b',mode:'truck',minutes:10,costOre:0},{id:'bc',from:'b',to:'customerHome',mode:'truck',minutes:10,costOre:0});
+  w.catalog.customerMeal={id:'customerMeal',kind:'meal',placeId:'customerHome',durationMinutes:30,priceOre:0,relief:100};
+  w.catalog.customerRest={id:'customerRest',kind:'rest',placeId:'customerHome',durationMinutes:60,priceOre:0,relief:100};
+  p.d2.businessDemand={eventIds:['finished'],synthetic:true,weeklyBudgetOre:90000,maxTripOre:90000,maxWeeklyPurchases:1};
+  c.opening[0].units=9*90;
+  const first=c.offers[0];c.offers=Array.from({length:90},(_,day)=>({...structuredClone(first),id:'day'+day,contract:{...first.contract,departMinute:day*1440+10}}));
+  for(const [id,listing] of Object.entries(w.catalog))if(id.startsWith('listing-'))listing.outfitPurchase.secondhand.business.operations.rentOre=1000;
+ });
+ return demandControlledFreight(s,{periodDays:7,maximumStockUnits:2,maximumProductionUnits:2});
+}
+function recurringMarketAudit(population,days){
+ const {s,checkpoints}=advanceLongMarket(recurringMarketFixture(population),days,{reload:true});
+ const f=pilotFreightReview(s),buyer=businessEconomyReview(s,'buyer'),carrier=businessEconomyReview(s,'c0'),supplier=businessEconomyReview(s,'supplier');
+ const retail=buyer.production[0],shipments=f.projection.shipments.filter(x=>x.status==='delivered'),goods=shipments.reduce((n,x)=>n+x.goodsOre,0),freight=shipments.reduce((n,x)=>n+x.freightOre,0);
+ const fuel=shipments.length*2500,driver=s.economy.accounts.d0,worker=s.economy.accounts.d1,customer=s.economy.accounts.d2;
+ const expectedSales=Math.ceil(days/7);
+ assert.equal(Object.keys(s.economy.accounts).length,population);
+ assert.equal(retail.sold,expectedSales);
+ assert.equal(retail.produced,retail.sold+retail.available+retail.reserved);
+ assert.ok(retail.available<=2);
+ assert.equal(supplier.freight.receivedOre,goods);assert.equal(carrier.freight.receivedOre,freight);assert.equal(buyer.freight.paidOre,goods+freight);
+ assert.equal(carrier.freight.paidOre,fuel+driver.paidWagesOre);
+ assert.equal(f.paidWageOre,driver.paidWagesOre);assert.equal(buyer.payroll.paidWageOre,worker.paidWagesOre);
+ assert.equal(retail.receiptsOre,expectedSales*90000);assert.equal(customer.openingBalanceOre-s.calendar.agents.d2.balanceOre,retail.receiptsOre);
+ assert.equal(buyer.balanceOre,buyer.openingCashOre+retail.receiptsOre-goods-freight-worker.paidWagesOre-buyer.operations.paidOre);
+ assert.equal(carrier.balanceOre,carrier.openingCashOre+freight-fuel-driver.paidWagesOre-carrier.operations.paidOre);
+ assert.equal(supplier.balanceOre,supplier.openingCashOre+goods-supplier.operations.paidOre);
+ const businessOpening=buyer.openingCashOre+carrier.openingCashOre+supplier.openingCashOre;
+ const personalOpening=Object.values(s.economy.accounts).reduce((n,a)=>n+a.openingBalanceOre,0);
+ const personalClosing=Object.values(s.calendar.agents).reduce((n,a)=>n+a.balanceOre,0);
+ const businessClosing=buyer.balanceOre+carrier.balanceOre+supplier.balanceOre;
+ assert.equal(businessOpening+personalOpening-businessClosing-personalClosing,fuel+buyer.operations.paidOre+carrier.operations.paidOre+supplier.operations.paidOre);
+ assert.ok(Object.keys(s.profiles).every(id=>reconcileEconomy(s,id).ok));
+ return {days,population,checkpoints,sales:retail.sold,produced:retail.produced,stock:retail.available,orders:f.ordered,goods,freight,fuel,driverPaid:driver.paidWagesOre,driverUnpaid:driver.unpaidOre,workerPaid:worker.paidWagesOre,workerUnpaid:worker.unpaidOre,retailReceipts:retail.receiptsOre,buyerBalance:buyer.balanceOre,carrierBalance:carrier.balanceOre,supplierBalance:supplier.balanceOre,externalExpenses:fuel+buyer.operations.paidOre+carrier.operations.paidOre+supplier.operations.paidOre};
+}
+test('9D-55 recurring weekly demand over 90 days reconciles companies and people',()=>{
+ const r=recurringMarketAudit(3,90);assert.equal(r.sales,13);assert.ok(r.orders>=13&&r.orders<=15);
+});
+test('9D-55 108-character economy over 30 days preserves business and personal cash',()=>{
+ const r=recurringMarketAudit(108,30);assert.equal(r.sales,5);assert.ok(r.orders>=5&&r.orders<=7);
+});
