@@ -3089,3 +3089,20 @@ test('9D-45 108 residents and shared business reconcile after fixed expenses',()
  assert.equal(r.balanceOre,645000);assert.equal(r.operations.netCashFlowOre,213000);assert.ok(r.ok);
  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
+
+test('9D-45 later merchant receipts settle outstanding operating arrears before freeing capital',()=>{
+ const s=operatingFixture(4,(c,p)=>{
+  c.minute=1320;
+  for(const id of ['used-work','used-work-b']){
+   const e=c.catalog[id];e.outfitPurchase.secondhand.business.openingCashOre=1000;
+   e.outfitPurchase.secondhand.stock=id==='used-work'?1:0;
+   e.startMinute=1570;
+  }
+  for(const q of Object.values(p))if(q.wardrobePolicy.sale)q.wardrobePolicy.sale.eventIds=[];
+ });
+ const a=advancePilot(s,1440),r=businessEconomyReview(a,'reuse-store');
+ assert.equal(r.operations.arrearsOre,2000);assert.equal(r.balanceOre,0);
+ const t=advancePilot(a,1680),v=businessEconomyReview(t,'reuse-store');
+ assert.equal(v.receiptsOre,12000);assert.equal(v.operations.paidOre,3000);assert.equal(v.operations.arrearsOre,0);
+ assert.equal(v.balanceOre,10000);assert.equal(v.availableOre,10000);assert.ok(v.ok);
+});
