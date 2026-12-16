@@ -8,7 +8,7 @@ import {replayOperatingCash} from './operating-cash.mjs';
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
-import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy,savingsBankReview,validateBankBusinessJournal} from './household-economy.mjs';
+import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy,savingsBankReview,validateBankBusinessJournal,estatePurchaseHeadroom} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
 import {initializeCulture,planCulture,observeCulture,planFutureCulture,settleFutureCulture} from './culture-invitations.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -756,6 +756,7 @@ function initializeBusinesses(s,initial=false){
  validateBusinessDividends(s,contracts);
  validateBusinessLoanAccounts(s,contracts);
  validateBusinessWindDown(s,contracts);
+ validateBusinessEstateSales(s,contracts);
  validateBusinessLiquidations(s,contracts);
 }
 function saleDefinition(w,e,p){
@@ -813,7 +814,7 @@ function materialWorkRef(l){
 function productState(w,h,product){
  if(w.archive)throw Error('Restore production history');
  const bookings=new Map(w.bookings.map(b=>[b.id,b])),jobs=new Map((h.employmentEvents??[]).filter(j=>j.production?.eventId===product.eventId).map(j=>[j.eventId,j.production.units])),events=[];
- let produced=0,sold=0,reserved=0,receiptsOre=0,wholesaleSold=0,wholesaleReserved=0,wholesaleReceiptsOre=0;
+ let produced=0,sold=0,reserved=0,receiptsOre=0,wholesaleSold=0,wholesaleReserved=0,wholesaleReceiptsOre=0,estateSold=0,estateReceiptsOre=0;
  const wholesale=Object.values(w.catalog).some(e=>e.businessEmployment?.production?.input?.eventId===product.eventId);
  for(const l of w.legs){
   if(l.type!=='event'||l.status==='cancelled')continue;
@@ -832,17 +833,19 @@ function productState(w,h,product){
    if(l.status==='completed')events.push({minute:l.end,order:1,kind:'sell',units:product.units});
   }
  }
+ for(const e of w.businessEstateSales??[])if(e.businessId===h.businessId&&e.productId===product.eventId)events.push({minute:e.minute,order:3,kind:'estate-sale',units:e.units,amount:e.amountOre});
  events.sort((a,b)=>a.minute-b.minute||a.order-b.order);
  for(const e of events){
   if(e.kind==='produce')produced+=e.units;
   else if(e.kind==='reserve'||e.kind==='wholesale-reserve'){
-   if(produced-sold-reserved-wholesaleSold-wholesaleReserved<e.units)throw Error('Product stock exceeded');
+   if(produced-sold-reserved-wholesaleSold-wholesaleReserved-estateSold<e.units)throw Error('Product stock exceeded');
    if(e.kind==='reserve')reserved+=e.units;else wholesaleReserved+=e.units;
   }else if(e.kind==='wholesale-sell'){wholesaleReserved-=e.units;wholesaleSold+=e.units;wholesaleReceiptsOre+=e.amount;}
+  else if(e.kind==='estate-sale'){if(!int(e.units)||!e.units||produced-sold-reserved-wholesaleSold-wholesaleReserved-estateSold<e.units)throw Error('Estate stock exceeded');estateSold+=e.units;estateReceiptsOre+=e.amount;}
   else{reserved-=e.units;sold+=e.units;receiptsOre+=product.priceOre;}
-  if(![produced,sold,reserved,receiptsOre,wholesaleSold,wholesaleReserved,wholesaleReceiptsOre].every(int))throw Error('Unsafe production totals');
+  if(![produced,sold,reserved,receiptsOre,wholesaleSold,wholesaleReserved,wholesaleReceiptsOre,estateSold,estateReceiptsOre].every(int))throw Error('Unsafe production totals');
  }
- return {eventId:product.eventId,produced,sold,reserved,available:produced-sold-reserved-wholesaleSold-wholesaleReserved,receiptsOre,...(wholesale?{wholesaleSold,wholesaleReserved,wholesaleReceiptsOre}:{})};
+ return {eventId:product.eventId,produced,sold,reserved,available:produced-sold-reserved-wholesaleSold-wholesaleReserved-estateSold,receiptsOre,...(estateSold?{estateSold,estateReceiptsOre}:{}),...(wholesale?{wholesaleSold,wholesaleReserved,wholesaleReceiptsOre}:{})};
 }
 function operatingBusinessState(w,h,origin){
  if(w.archive||!int(origin)||origin>w.minute)throw Error('Restore operating business history');
@@ -894,10 +897,11 @@ function operatingBusinessState(w,h,origin){
   if(e.kind==='business-loan-payment')events.push({minute:e.minute,order:4,kind:'business-loan-debit',loanRef,ref:JSON.stringify([loanRef,e.installment]),amount:e.amountOre,principalOre:e.principalOre,interestOre:e.interestOre});
  }
  for(const e of w.businessDividends??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'dividend-debit',amount:e.amountOre,ref:e.ref});
+ for(const e of w.businessEstateSales??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'estate-receipt',amount:e.amountOre,ref:e.ref});
  if(closure)events.push({minute:closure.minute,order:6,kind:'liquidation-close',billsWrittenOffOre:closure.billsWrittenOffOre});
- const {liquidation,receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
+ const {liquidation,estateReceiptsOre,receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
  const production=h.products?.map(p=>productState(w,h,p));
- return {...(liquidation?{liquidation}:{}), ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ return {...(estateReceiptsOre!==undefined?{estateReceiptsOre}:{}),...(liquidation?{liquidation}:{}), ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -2036,4 +2040,48 @@ export function settleBusinessLiquidation(s,{synthetic,businessId,decisionId,cre
  for(const q of bankClaims)(w.savingsBankEvents??=[]).push({synthetic:true,kind:'business-loan-close',businessId,decisionId,minute:w.minute,...q});
  validateBankBusinessJournal(next);validateBusinessLoanAccounts(next,next.businessContracts);validateBusinessLiquidations(next,next.businessContracts);
  return next;
+}
+
+// 9D-50X: physical handover of already produced, uncommitted inventory.
+// Explicit price is a negotiated estate price, not ordinary sales revenue.
+// No transport is inferred: buyer must be present at the authored venue.
+function validateBusinessEstateSales(s,contracts){
+ const w=s.calendar,rows=w.businessEstateSales??[],seen=new Set(),actors=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore estate inventory history');
+ for(const e of rows){
+  const h=contracts.find(h=>h.businessId===e?.businessId&&h.operations),wind=businessWindDownAt(w,e?.businessId),closed=(w.businessLiquidations??[]).find(x=>x.businessId===e?.businessId);
+  if(e?.synthetic!==true||e.buyerAccepted!==true||e.estateAccepted!==true||typeof e.saleId!=='string'||!e.saleId.trim()||e.ref!==JSON.stringify(['9d50-estate-stock',e.businessId,e.saleId])||seen.has(e.ref)||!h||!wind||!h.products?.some(p=>p.eventId===e.productId)||e.placeId!==h.placeId||!own(s.economy.accounts,e.buyerId)||w.agents[e.buyerId]?.kind!=='npc'||!int(e.minute)||e.minute<wind.minute||e.minute>w.minute||closed&&e.minute>closed.minute||!int(e.units)||!e.units||!int(e.amountOre)||!e.amountOre)throw Error('Invalid estate sale evidence');
+  seen.add(e.ref);actors.add(e.buyerId);
+ }
+ for(const [id,l] of Object.entries(s.economy.accounts))if(l.entries.some(e=>e.kind==='estate-stock-purchase'))actors.add(id);
+ for(const id of actors)if(!reconcileEconomy(s,id)?.ok)throw Error('Unreconciled estate purchase');
+ for(const h of contracts)if(rows.some(e=>e.businessId===h.businessId)){
+  const cash=businessState(w,h,s.businessStartedMinute),proceeds=rows.filter(e=>e.businessId===h.businessId).reduce((n,e)=>n+e.amountOre,0);
+  if(!int(proceeds)||cash.estateReceiptsOre!==proceeds||cash.production.reduce((n,p)=>n+(p.estateReceiptsOre??0),0)!==proceeds)throw Error('Unbalanced estate proceeds');
+ }
+}
+export function settleEstateStockSale(s,{synthetic,businessId,saleId,productId,buyerId,units,amountOre,buyerAccepted,estateAccepted}={}){
+ validate(s);
+ if(synthetic!==true||buyerAccepted!==true||estateAccepted!==true||typeof saleId!=='string'||!saleId.trim()||!int(units)||!units||!int(amountOre)||!amountOre||s.calendar.archive)throw Error('Invalid accepted estate sale');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations),a=w.agents[buyerId],p=h?.products?.find(x=>x.eventId===productId);
+ if(!p||!businessWindDownAt(w,businessId)||(w.businessLiquidations??[]).some(e=>e.businessId===businessId)||a?.kind!=='npc'||a.placeId!==h.placeId||w.legs.some(l=>l.actorId===buyerId&&['active','pending'].includes(l.status)))throw Error('Missing settled buyer at estate venue');
+ const before=businessState(w,h,next.businessStartedMinute);
+ if(productState(w,h,p).available<units||amountOre>estatePurchaseHeadroom(next,buyerId))throw Error('Insufficient available goods or buyer surplus');
+ const ref=JSON.stringify(['9d50-estate-stock',businessId,saleId]);
+ if((w.businessEstateSales??[]).some(e=>e.ref===ref))throw Error('Duplicate estate sale');
+ const e={synthetic:true,buyerAccepted:true,estateAccepted:true,ref,saleId,businessId,productId,buyerId,placeId:h.placeId,units,amountOre,minute:w.minute};
+ (w.businessEstateSales??=[]).push(e);
+ a.balanceOre-=amountOre;
+ next.economy.accounts[buyerId].entries.push({kind:'estate-stock-purchase',ref,businessId,productId,units,amountOre,minute:w.minute,placeId:h.placeId});
+ validateBusinessEstateSales(next,next.businessContracts);
+ const after=businessState(w,h,next.businessStartedMinute);
+ if(after.receiptsOre!==before.receiptsOre||after.balanceOre-before.balanceOre+after.operations.paidOre-before.operations.paidOre!==amountOre)throw Error('Unbalanced estate stock settlement');
+ return next;
+}
+export function estateStockReview(s,businessId){
+ validate(s);initializeBusinesses(s);
+ const h=(s.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);if(!h)return null;
+ const sales=(s.calendar.businessEstateSales??[]).filter(e=>e.businessId===businessId),cash=businessState(s.calendar,h,s.businessStartedMinute);
+ return {synthetic:true,businessId,availableProducts:(cash.production??[]).map(p=>({productId:p.eventId,units:p.available})),sales:sales.map(e=>({...e})),proceedsOre:cash.estateReceiptsOre??0,ok:true,scope:'Produced stock transferred to consenting buyers at the estate venue; no equipment, freight inventory or secondhand garment liquidation'};
 }
