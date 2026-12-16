@@ -11554,5 +11554,40 @@
     "activation": false,
     "formalTestsRun": false,
     "next": "Read workflow results and candidate bytes; review output images, attribution and hashes; independently source frontImage."
+  },
+  "phase175": {
+    "date": "2026-12-16",
+    "status": "three_image_candidates_downloaded_artifact_preserved_branch_push_conflict",
+    "baseBlob": "5b978544a2496a019a8d7136ea5072ae555b1467",
+    "run": {
+      "id": 49730157093,
+      "jobId": 153194099663,
+      "conclusion": "failure",
+      "downloadStep": "success",
+      "artifactUpload": "success",
+      "pushStep": "failure",
+      "candidateIds": [
+        "cliff_a_moustache",
+        "jarl_solberg",
+        "parkteatret_facade_2020"
+      ],
+      "artifactId": 16968175718,
+      "artifactBytes": 553628,
+      "artifactSha256": "272e013a29af206aec5fe89ae341b8a7b6cad1cea8f231afb12728bfcc5cc3fb",
+      "artifactFiles": 4,
+      "failedPushReason": "non-fast-forward: remote branch advanced after checkout"
+    },
+    "branchVerification": {
+      "provenanceReturned404": true,
+      "canonicalImageBindingsAdded": 0
+    },
+    "repair": "Fetch full history and rebase generated commit on current remote branch; bounded retries for concurrent branch advances, no force push; abort on merge conflict. Record report before retriggering to avoid introducing a known race.",
+    "frontImage": {
+      "status": "blocked",
+      "reason": "No independent approved portrait-oriented place source"
+    },
+    "visualApproval": false,
+    "formalTestsRun": false,
+    "next": "Verify repaired workflow run and read committed candidate provenance before canonical image binding."
   }
 }
