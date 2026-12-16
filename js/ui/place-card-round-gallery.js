@@ -383,7 +383,7 @@
       // Paragraph anchors take priority; otherwise place the item at an
       // appropriate visible section, or at a distinct point in About.
       const target = relevant || (section && !section.hidden ? section : null) || paragraphs[Math.min(index, paragraphs.length - 1)];
-      if (target && slot.parentElement !== target.parentElement) target.insertAdjacentElement("beforebegin", slot);
+      if (target && slot.nextElementSibling !== target) target.insertAdjacentElement("beforebegin", slot);
       else if (!slot.isConnected) about.appendChild(slot);
       source.dataset.pcEditorialSource = "1";
     });
@@ -394,6 +394,11 @@
   function sync() {
     const shell = card.querySelector('[data-hg-place-sheet-shell="1"]');
     const placeId = card.dataset.currentPlaceId || "";
+    if (placeId !== "youngstorget") {
+      delete card.dataset.pcEditorialRounds;
+      card.querySelectorAll("[data-pc-editorial-source]").forEach(source => delete source.dataset.pcEditorialSource);
+      card.querySelectorAll("[data-pc-editorial-round]").forEach(slot => slot.remove());
+    }
     if (!card.classList.contains("is-place-sheet-direct")
         || !card.classList.contains("is-unified-place")
         || !(shell instanceof HTMLElement) || !placeId || shell.dataset.placeId !== placeId) return;
