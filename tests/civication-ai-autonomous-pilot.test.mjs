@@ -4135,3 +4135,54 @@ test('9D-51A macro periods from actual calendar snapshots handle absent price ev
  assert.deepEqual(societyMacroReview(JSON.parse(JSON.stringify(advanceTo(s,10080)))),c);
  const bad=advanceTo(s,10080);bad.calendar.agents['npc:0'].balanceOre++;assert.throws(()=>societyMacroReview(bad));
 });
+
+import {recordSocietyMacroCheckpoint,societyCycleReview} from '../js/Civication/ai/society-metrics.mjs';
+test('9D-51B chronological observations are replayable, read-only and require exact intervals',()=>{
+ const s=supplyChainFixture(),a=advanceTo(s,9120),b=advanceTo(a,9600),c=advanceTo(b,10080),before=JSON.stringify(c),options={intervalMinutes:480};
+ const h1=recordSocietyMacroCheckpoint(a,[],options),h2=recordSocietyMacroCheckpoint(b,h1,options),h3=recordSocietyMacroCheckpoint(c,h2,options);
+ assert.equal(h1.length,1);assert.equal(h2.length,2);assert.equal(h3.length,3);assert.equal(JSON.stringify(c),before);
+ assert.deepEqual(recordSocietyMacroCheckpoint(c,h3,options),h3);
+ assert.throws(()=>recordSocietyMacroCheckpoint(c,h1,options));
+ assert.throws(()=>recordSocietyMacroCheckpoint(a,h3,options));
+ const r=societyCycleReview(h3);assert.equal(r.intervalMinutes,480);assert.equal(r.observations,3);
+ assert.equal(r.latest.phase,'insufficient-price-evidence');assert.equal(r.latest.realWageGrowth,null);
+ assert.deepEqual(societyCycleReview(JSON.parse(JSON.stringify(h3))),r);
+});
+function cycleSample({minute,retail=0,wages=0,produced=0,sold=0,employed=2,result=0,sales=[],cash=100000,arrears=0}){
+ return {synthetic:true,authority:'read-only',ok:true,minute,population:4,
+  labor:{observedEmployed:employed,careerParticipants:4,careerUnemployed:4-employed,careerUnemploymentRate:(4-employed)/4},
+  stocks:{householdCashOre:cash,bankDepositsOre:1000,householdArrearsOre:0,businessArrearsOre:arrears,bankLossAllowanceOre:0},
+  flows:{householdRetailOre:retail,householdWagesOre:wages,secondhandRetailOre:0},
+  outputs:[{businessId:'shop',productId:'goods',produced,retailSold:sold,wholesaleSold:0,estateSold:0,available:produced-sold,reserved:0}],
+  enterpriseResults:[{businessId:'shop',operatingResultOre:result,arrearsOre:arrears,liquidated:false}],sales};
+}
+const cycleSale=(ref,minute,units,amountOre)=>({ref,minute,units,amountOre,kind:'produced',businessId:'shop',productId:'goods'});
+test('9D-51B falling real turnover and employment reveal contraction with inventory accumulation',()=>{
+ const a=cycleSample({minute:0}),sale=cycleSale('a',5,10,1000);
+ const b=cycleSample({minute:10,retail:1000,wages:1000,produced:10,sold:10,result:200,sales:[sale]});
+ const c=cycleSample({minute:20,retail:1600,wages:2100,produced:20,sold:15,employed:1,result:100,arrears:250,cash:95000,sales:[sale,cycleSale('b',15,5,600)]});
+ const r=societyCycleReview([a,b,c]).latest;
+ assert.equal(r.phase,'contraction');assert.equal(r.matchedProducedPriceIndex,120);
+ assert.ok(Math.abs(r.realRetailGrowth+.5)<1e-9);assert.ok(Math.abs(r.realWageGrowth-(1.1/1.2-1))<1e-9);
+ assert.equal(r.products[0].stockChange,5);assert.equal(r.products[0].inventoryPressure,'building');
+ assert.equal(r.previousOperatingResultOre,200);assert.equal(r.operatingResultOre,-100);assert.equal(r.lossMakingBusinesses,1);
+ assert.equal(r.businessArrearsChangeOre,250);assert.equal(r.householdLiquidFundsChangeOre,-5000);
+});
+test('9D-51B rising real turnover and employment classify expansion and stock drawdown',()=>{
+ const a=cycleSample({minute:0}),sale=cycleSale('a',5,5,500);
+ const b=cycleSample({minute:10,retail:500,wages:500,produced:10,sold:5,result:-100,sales:[sale]});
+ const c=cycleSample({minute:20,retail:1500,wages:1100,produced:17,sold:15,employed:3,result:300,sales:[sale,cycleSale('b',15,10,1000)]});
+ const r=societyCycleReview([a,b,c]).latest;
+ assert.equal(r.phase,'expansion');assert.equal(r.realRetailGrowth,1);assert.equal(r.products[0].inventoryPressure,'drawing-down');assert.equal(r.products[0].stockChange,-3);
+ assert.equal(r.operatingResultOre,400);assert.equal(r.careerUnemploymentRate,.25);
+ const bad=structuredClone(c);bad.outputs[0].produced=16;assert.throws(()=>societyCycleReview([a,b,bad]));
+ const missing=structuredClone(c);missing.outputs=[];assert.throws(()=>societyCycleReview([a,b,missing]));
+});
+test('9D-51B new business appears in real observations without backdated inventory or fictitious operating results',()=>{
+ const s=formationFixture(),a=societyMacroReview(s),t=establishEnterprise(s,formationTerms()),b=societyMacroReview(advanceTo(t,20160)),c=societyMacroReview(advanceTo(t,28800));
+ const r=societyCycleReview([a,b,c]).latest;
+ assert.equal(r.products[0].businessId,'new-store');assert.equal(r.products[0].previousCommercialSales,2);
+ assert.equal(r.firmResults.length,2);assert.equal(r.careerUnemploymentRate,.5);
+ assert.equal(b.enterpriseResults.find(x=>x.businessId==='new-store').operatingResultOre,4000);
+ assert.equal(b.enterpriseResults.find(x=>x.businessId==='new-store').formationExpenseOre,15000);
+});
