@@ -1,0 +1,91 @@
+name: Parkteatret guarded Knowledge materialization
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths: ['.github/workflows/parkteatret-phase198-knowledge-materialize.yml']
+permissions:
+  contents: write
+concurrency:
+  group: parkteatret-knowledge-materialization
+  cancel-in-progress: false
+jobs:
+  materialize:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/production/parkteatret-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Generate against checked-out branch and validate reproducibility
+        run: |
+          npm run knowledge:canonical:write
+          npm run knowledge:canonical:check
+      - name: Verify strictly additive materialization
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const root='data/knowledge/';
+          const registry=root+'knowledge_units.generated.json';
+          const manifest=read(root+'knowledge_manifest.json');
+          const paths=[manifest.runtime.canonicalRegistries.knowledge_units,...Object.values(manifest.runtime.subjectCanonicalRegistries).map(x=>x.knowledge_units)].map(x=>root+x);
+          const before=paths.flatMap(p=>JSON.parse(execFileSync('git',['show','HEAD:'+p],{maxBuffer:128*1024*1024,encoding:'utf8'})).units);
+          const after=paths.flatMap(p=>read(p).units);
+          const old=new Map(before.map(x=>[x.knowledge_unit_id,x]));
+          const now=new Map(after.map(x=>[x.knowledge_unit_id,x]));
+          assert.equal(old.size,before.length);
+          assert.equal(now.size,after.length);
+          for(const [id,row] of old)assert.deepEqual(now.get(id),row,id);
+          const linksPath='reports/place-production/parkteatret-phase193-knowledge-links.json';
+          const links=read(linksPath);
+          const facts=read('data/places/production/parkteatret.json');
+          const handoff=read('reports/place-production/parkteatret-phase188-music-evidence-handoff-20261216.json');
+          const map=new Map(links.claims.map(x=>[x.claim_id,x.knowledge_unit_id]));
+          assert.equal(map.size,32);
+          assert.equal(new Set(map.values()).size,32);
+          assert.deepEqual([...map.keys()].sort(),[...new Set(handoff.cards.flatMap(x=>x.proposedClaimIds))].sort());
+          const added=after.filter(x=>!old.has(x.knowledge_unit_id));
+          assert.ok(added.length===32||added.length===0,'unexpected additional rows');
+          assert.deepEqual(added.map(x=>x.knowledge_unit_id).sort(),[...map.values()].filter(id=>!old.has(id)).sort());
+          for(const [claimId,id] of map){
+            const unit=now.get(id),fact=facts.claims.find(x=>x.id===claimId);
+            assert.ok(unit&&fact);
+            assert.equal(unit.canonical_claim,fact.claim.trim());
+            assert.equal(unit.subject_id,'musikk');
+            assert.equal(unit.status,'reviewed');
+            assert.deepEqual(unit.quiz_refs,[]);
+            assert.ok(unit.targets.place_ids.includes('parkteatret'));
+            assert.ok(unit.sources.some(x=>x.url===fact.sourceUrl));
+          }
+          assert.equal(links.cards.length,29);
+          for(const card of handoff.cards){
+            const target=links.cards.find(x=>x.candidate_id===card.candidateId);
+            assert.ok(target);
+            assert.equal(target.proposed_id,card.proposedId);
+            assert.deepEqual(target.knowledge_unit_ids,card.proposedClaimIds.map(id=>map.get(id)));
+          }
+          assert.equal(links.quiz_reserves.length,6);
+          for(const quiz of handoff.quizReserveLinks){
+            const target=links.quiz_reserves.find(x=>x.candidate_id===quiz.candidateId);
+            assert.ok(target);
+            assert.equal(target.knowledge_unit_id,map.get(quiz.claimId));
+            assert.equal(target.status,'reserve_not_playable');
+          }
+          const allowed=new Set([registry,linksPath,'reports/knowledge-id-backfill.json']);
+          const changed=execFileSync('git',['status','--porcelain','--untracked-files=all'],{encoding:'utf8'}).trimEnd().split('\n').filter(Boolean).map(x=>x.slice(3));
+          assert.ok(changed.every(x=>allowed.has(x)),JSON.stringify(changed));
+          console.log(JSON.stringify({before:old.size,after:now.size,added:added.length,preserved:old.size,changed}));
+          NODE
+      - name: Commit only approved generated files; never force push
+        run: |
+          git add data/knowledge/knowledge_units.generated.json reports/knowledge-id-backfill.json reports/place-production/parkteatret-phase193-knowledge-links.json
+          if git diff --cached --quiet; then echo "Already materialized"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Parkteatret: materialize verified canonical Knowledge units"
+          git push origin HEAD:refs/heads/production/parkteatret-recovery-20261215
