@@ -4490,3 +4490,40 @@ test('9D-51E4 productivity rejects material recipes, duplicate consent and inval
  assert.throws(()=>enableBusinessProductivity(a,{...productivityTerms,accepted:false}));
  assert.throws(()=>enableBusinessProductivity(supplyChainFixture(),productivityTerms));
 });
+
+import {enableBusinessSpecialization} from '../js/Civication/ai/autonomous-pilot.mjs';
+const specializationTerms={synthetic:true,accepted:true,businessId:'career-store',eventId:'retail-work',certificate:'advanced-retail-cert',extraUnits:1};
+function specialistFixture(count=4){return businessCareerFixture(count,(c,p,k)=>{
+ c.catalog['used-stock'].outfitPurchase.secondhand.business.openingCashOre=count*100000;
+ c.catalog['retail-work'].businessEmployment.production={synthetic:true,eventId:'retail-product',units:1};
+ c.catalog['retail-product']={id:'retail-product',kind:'business-purchase',placeId:'clothingshop',durationMinutes:20,priceOre:18000,businessProduct:{synthetic:true,businessId:'career-store',units:1}};
+ c.catalog['advanced-retail-study']={...structuredClone(c.catalog['retail-study']),id:'advanced-retail-study'};
+ k.courses.push({...structuredClone(k.courses[0]),id:'advanced-retail-course',eventId:'advanced-retail-study',certificate:'advanced-retail-cert',topicId:'advanced-retail',prerequisites:['retail-cert']});
+ for(const [id,q] of Object.entries(p))if(Number(id.split(':')[1])%2===0)q.interests.push('advanced-retail');
+ });}
+test('9D-51E5 certified specialists produce more with identical paid work and reconciled stock',()=>{
+ const a=specialistFixture(),b=enableBusinessSpecialization(a,specializationTerms),t=advanceTo(b,10080),r=businessProductivityReview(t,'career-store');
+ assert.equal(r.totalUnits,6);assert.equal(r.totalWorkMinutes,240);assert.equal(r.totalProductionWagesOre,48000);
+ assert.ok(r.rows.filter(x=>x.certificates.includes('advanced-retail-cert')).every(x=>x.units===2&&x.wageCostPerUnitOre===6000));
+ assert.ok(r.rows.filter(x=>!x.certificates.includes('advanced-retail-cert')).every(x=>x.units===1&&x.wageCostPerUnitOre===12000));
+ assert.equal(businessEconomyReview(t,'career-store').production[0].available,6);assert.ok(businessEconomyReview(t,'career-store').ok);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ assert.deepEqual(businessProductivityReview(JSON.parse(JSON.stringify(t)),'career-store'),r);
+});
+test('9D-51E5 prospective certificate policy cannot rewrite completed output',()=>{
+ const a=advanceTo(specialistFixture(),10080),before=JSON.stringify(a),b=enableBusinessSpecialization(a,specializationTerms);
+ assert.equal(businessProductivityReview(a,'career-store').totalUnits,4);
+ const t=advanceTo(b,20160),r=businessProductivityReview(t,'career-store');
+ assert.equal(r.totalUnits,10);assert.equal(r.totalProductionWagesOre,96000);
+ assert.equal(JSON.stringify(a),before);
+});
+test('9D-51E5 forged exam and changed certificate memory fail closed; total bonuses bounded',()=>{
+ const a=enableBusinessSpecialization(specialistFixture(),specializationTerms),t=advanceTo(a,10080);
+ const bad=structuredClone(t);bad.career.actors['npc:0'].attempts.find(x=>x.courseId==='advanced-retail-course').answers=[1,1,1,1];
+ assert.throws(()=>businessProductivityReview(bad,'career-store'));
+ const missing=structuredClone(t);missing.calendar.agents['npc:0'].memory=missing.calendar.agents['npc:0'].memory.filter(x=>x.certificate!=='advanced-retail-cert');
+ assert.throws(()=>businessProductivityReview(missing,'career-store'));
+ assert.throws(()=>enableBusinessSpecialization(t,specializationTerms));
+ assert.throws(()=>enableBusinessProductivity(t,{...productivityTerms,businessId:'career-store',eventId:'retail-work'}));
+ assert.throws(()=>enableBusinessSpecialization(specialistFixture(),{...specializationTerms,certificate:'unknown'}));
+});

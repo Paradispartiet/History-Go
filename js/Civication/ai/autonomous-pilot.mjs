@@ -11,7 +11,7 @@ import {reviewMarketPrice} from './market-price-review.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy,savingsBankReview,validateBankBusinessJournal,estatePurchaseHeadroom} from './household-economy.mjs';
-import {initializeCareer,runLaborMarket,planStudy,observeCareer,validateCareerCatalog} from './career-education.mjs';
+import {initializeCareer,runLaborMarket,planStudy,observeCareer,validateCareerCatalog,gradeExam} from './career-education.mjs';
 import {initializeCulture,planCulture,observeCulture,planFutureCulture,settleFutureCulture} from './culture-invitations.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const int=n=>Number.isSafeInteger(n)&&n>=0;
@@ -767,6 +767,7 @@ function initializeBusinesses(s,initial=false){
  validateBusinessLiquidations(s,contracts);
  validateProductionResponsePolicies(s,contracts);
  validateProductivityPolicies(s,contracts);
+ validateSpecializationPolicies(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -2562,10 +2563,12 @@ export function publishBusinessWageOffer(s,{synthetic,employerAccepted,offerId,v
 // blocks, never the worker's later experience or a mutable skill counter.
 function productionUnitsAt(w,eventId,actorId,minute,baseUnits){
  const p=(w.productivityPolicies??[]).find(q=>q.eventId===eventId&&q.effectiveMinute<=minute);
- if(!p)return baseUnits;
+ const specialization=(w.specializationPolicies??[]).find(q=>q.eventId===eventId&&q.effectiveMinute<=minute);
+ if(!p&&!specialization)return baseUnits;
  const bookings=new Map(w.bookings.map(b=>[b.id,b]));
- const prior=w.legs.filter(l=>l.type==='event'&&l.actorId===actorId&&l.status==='completed'&&l.end<=minute&&l.bookingId.startsWith('["work8g",')&&bookings.get(l.bookingId)?.eventId===eventId).length;
- const units=baseUnits+Math.min(p.maximumExtraUnits,Math.floor(prior/p.blocksPerExtraUnit));
+ const prior=p?w.legs.filter(l=>l.type==='event'&&l.actorId===actorId&&l.status==='completed'&&l.end<=minute&&l.bookingId.startsWith('["work8g",')&&bookings.get(l.bookingId)?.eventId===eventId).length:0;
+ const certified=specialization&&w.agents[actorId]?.memory.some(m=>m.kind==='certificate'&&m.outcome==='completed'&&m.certificate===specialization.certificate&&m.minute<=minute);
+ const units=baseUnits+(p?Math.min(p.maximumExtraUnits,Math.floor(prior/p.blocksPerExtraUnit)):0)+(certified?specialization.extraUnits:0);
  if(!int(units)||units>100)throw Error('Unsafe productivity output');return units;
 }
 function validateProductivityPolicies(s,contracts){
@@ -2583,7 +2586,7 @@ export function enableBusinessProductivity(s,terms){
  const w=next.calendar;
  if(businessWindDownAt(w,terms.businessId))throw Error('Business winding down');
  (w.productivityPolicies??=[]).push({synthetic:true,accepted:true,businessId:terms.businessId,eventId:terms.eventId,publishedMinute:w.minute,effectiveMinute:w.minute+1,blocksPerExtraUnit:terms.blocksPerExtraUnit,maximumExtraUnits:terms.maximumExtraUnits});
- validateProductivityPolicies(next,next.businessContracts??[]);return next;
+ validateProductivityPolicies(next,next.businessContracts??[]);validateSpecializationPolicies(next,next.businessContracts??[]);return next;
 }
 export function businessProductivityReview(s,businessId){
  validate(s);const next=structuredClone(s);initializeBusinesses(next);
@@ -2601,5 +2604,44 @@ export function businessProductivityReview(s,businessId){
   }
  }
  for(const p of cash.production??[])if(rows.filter(r=>r.productId===p.eventId).reduce((n,r)=>n+r.units,0)!==p.produced)throw Error('Unreconciled productivity output');
- return {synthetic:true,authority:'read-only',businessId,minute:w.minute,rows,totalUnits:rows.reduce((n,r)=>n+r.units,0),totalWorkMinutes:rows.reduce((n,r)=>n+r.minutes,0),totalProductionWagesOre:rows.reduce((n,r)=>n+r.wagesOre,0),scope:'Completed production work, wage cost per unit only; experience bonus only for explicitly enabled input-free roles; certificates are descriptive, not an automatic bonus'};
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,rows,totalUnits:rows.reduce((n,r)=>n+r.units,0),totalWorkMinutes:rows.reduce((n,r)=>n+r.minutes,0),totalProductionWagesOre:rows.reduce((n,r)=>n+r.wagesOre,0),scope:'Completed production work, wage cost per unit only; experience bonus only for explicitly enabled input-free roles; explicit specialization policies can grant a bounded bonus from verified certification'};
+}
+
+
+// 9D-51E5: role-specific certificate bonuses, effective prospectively.
+// The calendar's certificate memories are the time-indexed production
+// evidence; verify them against actual study bookings and exam results.
+function validateSpecializationPolicies(s,contracts){
+ const w=s.calendar,rows=w.specializationPolicies??[],seen=new Set(),certificates=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore specialization history');
+ for(const p of rows){
+  const h=contracts.find(h=>h.businessId===p?.businessId),j=h?.employmentEvents?.find(j=>j.eventId===p.eventId),q=j?.production,course=s.career.catalog.courses.find(c=>c.certificate===p?.certificate),experience=(w.productivityPolicies??[]).find(x=>x.eventId===p?.eventId);
+  if(p?.synthetic!==true||p.accepted!==true||!q||q.input!==undefined||q.freightInputs!==undefined||!course||!s.career.catalog.jobs.some(k=>k.eventId===p.eventId)||seen.has(p.eventId)||!int(p.publishedMinute)||p.publishedMinute<businessOrigin(w,h.businessId,s.businessStartedMinute)||p.publishedMinute>w.minute||p.effectiveMinute!==p.publishedMinute+1||!int(p.extraUnits)||p.extraUnits<1||p.extraUnits+(experience?.maximumExtraUnits??0)>q.units||q.units+p.extraUnits+(experience?.maximumExtraUnits??0)>100)throw Error('Invalid certificate specialization policy');
+  seen.add(p.eventId);certificates.add(p.certificate);
+ }
+ if(!rows.length)return;
+ const bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ for(const [id,agent] of Object.entries(w.agents)){
+  const a=s.career.actors[id];
+  for(const certificate of certificates){
+   const records=(a?.certificates??[]).filter(x=>x.certificate===certificate),memories=agent.memory.filter(x=>x.kind==='certificate'&&x.certificate===certificate);
+   if(records.length!==memories.length||records.length>1)throw Error('Changed specialization certificate evidence');
+   if(!records.length)continue;
+   const r=records[0],m=memories[0],course=s.career.catalog.courses.find(c=>c.id===r.courseId&&c.certificate===certificate);
+   if(!course||!int(r.minute)||r.minute>w.minute||m.minute!==r.minute||m.outcome!=='completed')throw Error('Invalid specialization certificate chronology');
+   const attempts=a.attempts.filter(x=>x.courseId===course.id&&x.attempt===r.attempt&&x.minute===r.minute),attempt=attempts[0];
+   if(attempts.length!==1||attempt.passed!==true||!int(attempt.minutes)||attempt.minutes<course.requiredMinutes||!gradeExam(course,attempt.answers).passed)throw Error('Unverified specialization exam');
+   const key=JSON.parse(m.eventId),b=bookings.get(key[0]);
+   if(key[1]!=='certificate'||b?.eventId!==course.eventId||b.members.length!==1||b.members[0]!==id||!w.legs.some(l=>l.bookingId===b.id&&l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end===r.minute))throw Error('Missing specialization study evidence');
+   const studied=w.legs.filter(l=>l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end<=r.minute&&l.bookingId.startsWith('["study8g",')&&JSON.parse(l.bookingId)[3]===course.id&&bookings.get(l.bookingId)?.eventId===course.eventId).reduce((n,l)=>n+l.end-l.start,0);
+   if(studied!==attempt.minutes)throw Error('Changed specialization study duration');
+  }
+ }
+}
+export function enableBusinessSpecialization(s,terms){
+ validate(s);if(terms?.synthetic!==true||terms.accepted!==true||s.calendar.archive)throw Error('Accepted synthetic specialization required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,terms.businessId))throw Error('Business winding down');
+ (w.specializationPolicies??=[]).push({synthetic:true,accepted:true,businessId:terms.businessId,eventId:terms.eventId,certificate:terms.certificate,extraUnits:terms.extraUnits,publishedMinute:w.minute,effectiveMinute:w.minute+1});
+ validateSpecializationPolicies(next,next.businessContracts??[]);return next;
 }
