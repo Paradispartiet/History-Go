@@ -1,4 +1,6 @@
 import { resolvePlaceKnowledgeContext } from "../place-section-context";
+import { canonicalStoriesForPlace } from "./stories";
+import { collectPlaceContextSourceGroups } from "./source-context-inventory";
 
 type SourceLike = Record<string, any>;
 type PlaceLike = Record<string, any>;
@@ -108,6 +110,7 @@ function renderPlaceImageCredits(place: PlaceLike): string {
 
 export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLike[] = []): string {
   const imageCredits = renderPlaceImageCredits(place);
+  const contextGroups = collectPlaceContextSourceGroups(text(place?.id), canonicalStoriesForPlace(place), articles);
   const sourceProfile = place?.source_summary && typeof place.source_summary === "object"
     ? place.source_summary
     : (place?.sourceSummary || {});
@@ -150,7 +153,8 @@ export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLik
       </section>` : ""}
       ${labels.length ? `<section class="hg-section hg-place-section hg-place-tab-section"><h4>Kilder i stedprofilen</h4><ul class="hg-place-source-list">${labels.map(label => `<li>${escapeHtml(label)}</li>`).join("")}</ul></section>` : ""}
       ${links.length ? `<section class="hg-section hg-place-section hg-place-tab-section"><h4>Kilder og eksterne oppslag</h4><div class="hg-place-source-link-list">${links.map(link => `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(link.label || link.url)}</strong><span>${escapeHtml(humanize(link.type))} ↗</span></a>`).join("")}</div></section>` : ""}
-      ${!labels.length && !links.length && !imageCredits ? '<div class="hg-place-tab-empty">Ingen brukerrettede kilder er registrert for dette stedet ennå.</div>' : ""}
+      ${contextGroups.map(group => `<section class="hg-section hg-place-section hg-place-tab-section pc-context-sources" data-source-context-kind="${group.kind}" data-source-context-id="${escapeHtml(group.id)}"><h4>${group.kind === "story" ? "Fortelling" : "Kronologi"}: ${escapeHtml(group.title)}</h4><ul class="hg-place-source-list">${group.sources.map(source => `<li>${source.url ? `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>` : escapeHtml(source.label)}${source.detail ? `<small> · ${escapeHtml(source.detail)}</small>` : ""}</li>`).join("")}</ul></section>`).join("")}
+      ${!labels.length && !links.length && !imageCredits && !contextGroups.length ? '<div class="hg-place-tab-empty">Ingen brukerrettede kilder er registrert for dette stedet ennå.</div>' : ""}
     </section>
   `;
 }
