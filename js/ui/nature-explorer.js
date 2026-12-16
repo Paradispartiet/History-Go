@@ -303,7 +303,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20772"
-    }
+    },
+    "lifespan": "Maksimumsalderen er minst 30 år.",
+    "lifespanSource": "https://snl.no/havmus",
+    "lifespanSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_hvitting": {
     "latin": "Merlangius merlangus",
@@ -580,7 +583,10 @@ const faunaFactProfiles={
     },
     "diet": "Krepsdyr, småfisk og børstemark.",
     "dietSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=826&id=481",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 5 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Trisopterus-minutus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_oyepal": {
     "latin": "Trisopterus esmarkii",
@@ -1069,7 +1075,10 @@ const faunaFactProfiles={
     },
     "diet": "Små krepsdyr, børstemark, bløtdyr og fiskeegg.",
     "dietSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=233&genusname=Pholis&speciesname=gunnellus",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 5 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Pholis-gunnellus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_tretradet_tangbrosme": {
     "latin": "Gaidropsarus vulgaris",
@@ -1139,7 +1148,10 @@ const faunaFactProfiles={
     },
     "diet": "Små virvelløse dyr, særlig mark og krepsdyr.",
     "dietSource": "https://fishbase.se/summary/SpeciesSummary.php?id=23&lang=English",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 7 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/callionymus-lyra",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_firetradet_tangbrosme": {
     "latin": "Enchelyopus cimbrius",
@@ -1939,7 +1951,10 @@ const faunaFactProfiles={
     },
     "diet": "Bunndyr, særlig krepsdyr, samt fisk.",
     "dietSource": "https://www.fishbase.se/summary/raja-clavata.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 15 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/raja-clavata.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_kloskate": {
     "latin": "Amblyraja radiata",
@@ -1955,7 +1970,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/19957"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 28 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/2565",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_rundskate": {
     "latin": "Rajella fyllae",
@@ -2443,7 +2461,10 @@ const faunaFactProfiles={
     },
     "diet": "Krepsdyr, pilormer, ribbemaneter, blekksprut og småfisk.",
     "dietSource": "https://www.fishbase.se/Ecology/Argentina_silus",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Kan bli over 40 år gammel.",
+    "lifespanSource": "https://www.hi.no/hi/temasider/arter/vassild",
+    "lifespanSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_laksesild": {
     "latin": "Maurolicus muelleri",
@@ -2550,7 +2571,10 @@ const faunaFactProfiles={
     },
     "diet": "Snegler, fjærmygglarver, krepsdyr, fiskeegg og yngel.",
     "dietSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109471",
-    "dietSourceLabel": "Naturalis"
+    "dietSourceLabel": "Naturalis",
+    "lifespan": "Maksimalt rapportert alder: 10 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Zoarces-viviparus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_vanlig_aalebrosme": {
     "latin": "Lycodes gracilis",
@@ -2585,7 +2609,10 @@ const faunaFactProfiles={
     "sizeSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=620B&id=76",
     "diet": "Bunnlevende og pelagiske organismer, blant annet krepsdyr, fisk, blekksprut og pigghuder.",
     "dietSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=300&id=76",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 43 år (FishBase).",
+    "lifespanSource": "https://fishbase.se/summary/Helicolenus-dactylopterus",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_ansjos": {
     "latin": "Engraulis encrasicolus",
@@ -2607,7 +2634,10 @@ const faunaFactProfiles={
     },
     "diet": "Dyreplankton, blant annet hoppekreps og tifotkrepslarver. Fødesammensetningen varierer med størrelse og område; fiskeegg og krill er også dokumentert i Adriaterhavet.",
     "dietSource": "https://acta.izor.hr/ojs/index.php/acta/article/view/570",
-    "dietSourceLabel": "Acta Adriatica"
+    "dietSourceLabel": "Acta Adriatica",
+    "lifespan": "Maksimalt rapportert alder: 5 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=246&genusname=Engraulis&lang=English&speciesname=encrasicolus",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_sardin": {
     "latin": "Sardina pilchardus",
@@ -2623,7 +2653,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/23243"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 15 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=760&id=1350",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_lusuer": {
     "latin": "Sebastes viviparus",
@@ -2659,7 +2692,10 @@ const faunaFactProfiles={
     },
     "diet": "Bunndyr som reker, tanglopper, børstemark og bløtdyr, samt bunnlevende fisk.",
     "dietSource": "https://www.fishbase.se/Ecology/Mullus_surmuletus",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 11 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Mullus_surmuletus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_sorlig_aalebrosme": {
     "latin": "Lycenchelys sarsii",
