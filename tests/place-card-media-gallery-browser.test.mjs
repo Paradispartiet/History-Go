@@ -55,6 +55,9 @@ for (const width of [375,1440]) {
       await dialog.getByText("Bildet kunne ikke lastes. Velg et annet bilde.").waitFor({state:"visible"});
       await page.keyboard.press("ArrowRight");
       assert.equal(await dialog.locator("figure img").getAttribute("alt"),"Testbilde 2");
+      await page.evaluate(rows=>window.renderPlaceCardGallery(document.getElementById("host"),structuredClone(rows)),fixtures);
+      assert.equal(await dialog.evaluate(d=>d.open),true,"same gallery redraw preserves modal");
+      assert.equal(await dialog.locator("figure img").getAttribute("alt"),"Testbilde 2","same gallery redraw preserves selection");
       await dialog.getByRole("button",{name:"Neste side",exact:true}).click();
       assert.equal(await dialog.locator("figure img").getAttribute("alt"),"Testbilde 12");
       await dialog.getByRole("combobox",{name:"Velg bildeserie"}).selectOption("standup2017");
@@ -77,5 +80,5 @@ for (const width of [375,1440]) {
 test("Canonical PlaceCard includes gallery cleanup and renderer hook",()=>{
   assert.match(source,/function collapsePlaceCard\([^)]*\) \{\s*document\.getElementById\("pcMediaGalleryDialog"\)\?\.remove\(\)/);
   assert.match(source,/function hidePlaceCardUntilReady\(\) \{\s*document\.getElementById\("pcMediaGalleryDialog"\)\?\.remove\(\)/);
-  assert.match(source,/renderPlaceCardGallery\(headerHeroEl\?\.querySelector\("\.pc-heading-content"\) \|\| null, place\.mediaGallery\)/);
+  assert.match(source,/renderPlaceCardGallery\(headerHeroEl\?\.querySelector\("\.pc-heading-content"\) \|\| null, place\.mediaGallery, nextPlaceId\)/);
 });

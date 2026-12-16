@@ -1,9 +1,11 @@
-/** @param {HTMLElement|null} host @param {unknown} gallery */
-function renderPlaceCardGallery(host, gallery) {
+/** @param {HTMLElement|null} host @param {unknown} gallery @param {string} [placeId] */
+function renderPlaceCardGallery(host, gallery, placeId = "") {
   const doc = host?.ownerDocument || document;
-  doc.getElementById("pcMediaGalleryDialog")?.remove();
-  doc.getElementById("pcMediaGalleryButton")?.remove();
-  if (!host || !Array.isArray(gallery)) return;
+  const oldDialog = doc.getElementById("pcMediaGalleryDialog");
+  const oldButton = doc.getElementById("pcMediaGalleryButton");
+  if (!host || !Array.isArray(gallery)) {
+    oldDialog?.remove(); oldButton?.remove(); return;
+  }
   const seen = new Set();
   const rows = gallery.filter(row => {
     if (!row || row.editorialApproved !== true || !row.sourceId || seen.has(row.sourceId)) return false;
@@ -15,7 +17,16 @@ function renderPlaceCardGallery(host, gallery) {
     seen.add(row.sourceId);
     return true;
   });
-  if (!rows.length) return;
+  if (!rows.length) { oldDialog?.remove(); oldButton?.remove(); return; }
+  // Progressive place hydration can redraw the same card while its gallery is open.
+  // Keep the existing dialog and selection for identical place/media data only.
+  const galleryKey = JSON.stringify([placeId, rows]);
+  if (oldDialog && oldDialog.dataset.galleryKey !== galleryKey) oldDialog.remove();
+  if (oldButton instanceof HTMLButtonElement && oldButton.dataset.galleryKey === galleryKey) {
+    if (oldButton.parentElement !== host) host.append(oldButton);
+    return;
+  }
+  oldButton?.remove();
   const makeButton = (/** @type {string} */ text) => {
     const b = doc.createElement("button");
     b.type = "button"; b.textContent = text;
@@ -23,6 +34,7 @@ function renderPlaceCardGallery(host, gallery) {
   };
   const trigger = makeButton("Bilder (" + rows.length + ")");
   trigger.id = "pcMediaGalleryButton";
+  trigger.dataset.galleryKey = galleryKey;
   trigger.className = "pc-media-gallery-button";
   trigger.setAttribute("aria-haspopup","dialog");
   host.append(trigger);
@@ -32,6 +44,7 @@ function renderPlaceCardGallery(host, gallery) {
     if (doc.getElementById("pcMediaGalleryDialog")) return;
     const dialog = doc.createElement("dialog");
     dialog.id = "pcMediaGalleryDialog";
+    dialog.dataset.galleryKey = galleryKey;
     dialog.setAttribute("aria-label","Bildegalleri");
     Object.assign(dialog.style,{width:"min(92vw, 900px)",maxHeight:"85dvh",overflow:"auto",borderRadius:"12px",padding:"16px",boxSizing:"border-box",color:"CanvasText",background:"Canvas"});
     const close = makeButton("Lukk");
@@ -117,7 +130,7 @@ function renderPlaceCardGallery(host, gallery) {
       if(event.key==="ArrowRight"){event.preventDefault();next.click();}
     });
     close.onclick=()=>dialog.close();
-    dialog.addEventListener("close",()=>{dialog.remove();trigger.focus();},{once:true});
+    dialog.addEventListener("close",()=>{dialog.remove();const current=doc.getElementById("pcMediaGalleryButton");if(current instanceof HTMLElement && current.dataset.galleryKey===galleryKey)current.focus();},{once:true});
     doc.body.append(dialog);
     render();
     dialog.showModal();
@@ -1733,7 +1746,7 @@ if (!card) return;
     }
   }
   renderPlaceCardPhotoCaption(headerHeroEl?.querySelector(".pc-heading-content") || null, place.imageMeta);
-  renderPlaceCardGallery(headerHeroEl?.querySelector(".pc-heading-content") || null, place.mediaGallery);
+  renderPlaceCardGallery(headerHeroEl?.querySelector(".pc-heading-content") || null, place.mediaGallery, nextPlaceId);
   // The editor chooses focal points per surface. Never carry one place's
   // inline position into the next place when a player switches cards.
   const imageComposition = /** @type {{ portraitPosition?: string, heroPosition?: string, portraitFit?: string }} */ (place.imageComposition || {});
