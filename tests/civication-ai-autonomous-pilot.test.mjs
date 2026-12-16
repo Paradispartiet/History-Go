@@ -4527,3 +4527,23 @@ test('9D-51E5 forged exam and changed certificate memory fail closed; total bonu
  assert.throws(()=>enableBusinessProductivity(t,{...productivityTerms,businessId:'career-store',eventId:'retail-work'}));
  assert.throws(()=>enableBusinessSpecialization(specialistFixture(),{...specializationTerms,certificate:'unknown'}));
 });
+
+import {sponsorBusinessTraining,businessTrainingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const trainingTerms={synthetic:true,employerAccepted:true,workerAccepted:true,businessId:'career-store',actorId:'npc:1',courseId:'advanced-retail-course',ref:'training:npc1:advanced',tuitionOre:15000};
+test('9D-51E6 employer tuition funds actual education and is counted in business and society accounts',()=>{
+ const a=advanceTo(specialistFixture(),8641),cash=businessEconomyReview(a,'career-store'),before=JSON.stringify(a),b=sponsorBusinessTraining(a,trainingTerms),r=businessEconomyReview(b,'career-store');
+ assert.equal(r.trainingExpenseOre,15000);assert.equal(r.balanceOre,cash.balanceOre-15000);assert.equal(r.operations.netTradingLessAssessedOre,cash.operations.netTradingLessAssessedOre-15000);
+ assert.equal(societyMacroReview(b).flows.trainingExpenseOre,15000);assert.equal(JSON.stringify(a),before);
+ const c=advanceTo(b,10080),q=businessTrainingReview(c,'career-store');
+ assert.equal(q.tuitionOre,15000);assert.equal(q.certified,1);assert.equal(q.rows[0].status,'certified');
+ assert.ok(Object.keys(c.profiles).every(id=>reconcileEconomy(c,id).ok));assert.ok(businessEconomyReview(c,'career-store').ok);
+ assert.deepEqual(businessTrainingReview(JSON.parse(JSON.stringify(c)),'career-store'),q);
+});
+test('9D-51E6 sponsorship requires consent, prerequisites, employment and available payroll headroom',()=>{
+ const a=advanceTo(specialistFixture(),8641);
+ assert.throws(()=>sponsorBusinessTraining(a,{...trainingTerms,workerAccepted:false}));
+ assert.throws(()=>sponsorBusinessTraining(a,{...trainingTerms,tuitionOre:100000000}));
+ assert.throws(()=>sponsorBusinessTraining(a,{...trainingTerms,actorId:'missing'}));
+ const b=sponsorBusinessTraining(a,trainingTerms);assert.throws(()=>sponsorBusinessTraining(b,{...trainingTerms,ref:'duplicate'}));
+ const forged=structuredClone(b);forged.calendar.businessTrainingSponsorships[0].workerAccepted=false;assert.throws(()=>businessTrainingReview(forged,'career-store'));
+});
