@@ -244,3 +244,18 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_hornkvabbe.distributionSource,"https://snl.no/hornkvabbe");
  assert.equal(p.emne_fauna_glattsil.diet,undefined);
  });
+
+ test("marine pulse eight preserves documented range and biological fields",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_sandkutling.distribution,"Kysten nord til Troms, Atlanterhavet til Færøyene, Østersjøen, Middelhavet og Svartehavet; grunt vann og brakkvann, også ned til 200 m.");
+ assert.equal(p.emne_fauna_smorflyndre.size,"Vanligvis høyst 50 cm; opptil 62 cm / 2,5 kg");
+ assert.equal(p.emne_fauna_smorflyndre.distribution,"Begge sider av Nord-Atlanteren, i Europa fra Portugal til Murmansk; bløtbunn på 50–1400 m, i Norge særlig 100–300 m.");
+ assert.equal(p.emne_fauna_storsil.distribution,"Nordlige Atlanterhav; vanligvis i kystsonen ned til 30 m.");
+ assert.equal(p.emne_fauna_tangsnelle.size,"Opptil 35 cm; hunnene blir størst");
+ assert.equal(p.emne_fauna_tangsnelle.distribution,"Østlige Atlanterhav fra Nord-Afrika til Nord-Norge, også Østersjøen, Middelhavet og Svartehavet; i strandsonen med ålegress og tang.");
+ assert.equal(p.emne_fauna_tangsprell.distribution,"Begge sider av nordlige Atlanterhav; hele norskekysten, ofte blant tang og tare. Trekker gjerne dypere om vinteren.");
+ assert.equal(p.emne_fauna_storsil.lifespan,"Opptil 5 år");
+ assert.equal(p.emne_fauna_storsil.diet,"Dyreplankton og fiskelarver.");
+ });
