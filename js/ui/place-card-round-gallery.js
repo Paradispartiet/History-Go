@@ -433,7 +433,7 @@
         if (card.dataset.currentPlaceId !== placeId || !button.isConnected) return;
         const current = Array.from(original("pcPeopleList")?.querySelectorAll("button[data-person]") || [])
           .find(source => source.dataset.person === row.id);
-        current?.click();
+        if (current instanceof HTMLButtonElement) current.click();
       };
       members.appendChild(button);
     });
