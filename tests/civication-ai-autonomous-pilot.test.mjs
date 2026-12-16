@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview,secondhandMarketReview,wardrobeDonationReview,wardrobeSaleReview,businessEconomyReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview,secondhandMarketReview,wardrobeDonationReview,wardrobeSaleReview,businessEconomyReview,businessLaborReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -3168,4 +3168,66 @@ test('9D-46 population employer pays 108 actual workers with fully reconciled wa
  assert.equal(fundedWork(t).length,108);assert.equal(r.payroll.paidWageOre,1296000);assert.equal(r.payroll.reservedWageOre,0);
  assert.equal(r.openingCashOre,2160000);assert.equal(r.balanceOre,861000);assert.ok(r.ok);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).paidWagesOre===12000));
+});
+
+function businessCareerFixture(count=4,mutate=()=>{}){
+ const {c,profiles}=rhythmFixture(count);c.minute=5*1440+360;c.catalog={};
+ c.places.clothingshop={opening:[[0,10080]],capacity:count};
+ c.routes.push({id:'career-store-out',from:'home',to:'clothingshop',mode:'walk',minutes:10,costOre:500},{id:'career-store-back',from:'clothingshop',to:'home',mode:'walk',minutes:10,costOre:500});
+ c.catalog['used-stock']={id:'used-stock',kind:'outfit-purchase',placeId:'clothingshop',durationMinutes:20,priceOre:12000,outfitPurchase:{synthetic:true,kind:'work',count:1,secondhand:{synthetic:true,stock:0,conditionPercent:60,referencePriceOre:24000,acceptsSales:true,business:{synthetic:true,id:'career-store',openingCashOre:count*12000+6000,operations:{synthetic:true,cycleDays:1,rentOre:2000,utilitiesOre:500,otherOre:500,cashReserveOre:0}}}}};
+ c.catalog['retail-study']={id:'retail-study',kind:'study',placeId:'home',durationMinutes:60,priceOre:0};
+ c.catalog['retail-work']={id:'retail-work',kind:'work',placeId:'clothingshop',durationMinutes:60,priceOre:0,businessEmployment:{synthetic:true,businessId:'career-store',wageOrePerHour:12000}};
+ for(const p of Object.values(profiles)){p.interests=['retail'];p.needs.hunger=0;p.careerPolicy={enabled:true,aptitude:1};}
+ const catalog={courses:[{id:'retail-course',eventId:'retail-study',certificate:'retail-cert',topicId:'retail',requiredMinutes:60,prerequisites:[],questions:Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Synthetic retail question '+i,options:['Correct','Wrong A','Wrong B'],correct:0})),passCount:3}],jobs:[{id:'retail-job',eventId:'retail-work',topicId:'retail',requires:['retail-cert'],positions:count,wageOrePerHour:12000,weekdays:[6],startMinute:360,endMinute:480,opensDay:6}]};
+ mutate(c,profiles,catalog);return startPilot(c,profiles,{synthetic:true,careerCatalog:catalog});
+}
+test('9D-47 completed study and exam qualify real applicants for funded jobs and weekly payroll',()=>{
+ const s=businessCareerFixture(),a=advanceTo(s,8640),t=advanceTo(a,10080),r=businessLaborReview(t,'career-store'),b=businessEconomyReview(t,'career-store');
+ assert.equal(Object.values(a.career.actors).filter(x=>x.certificates.length===1).length,4);
+ assert.equal(a.career.hires.length,0);assert.equal(r.hires.length,4);assert.equal(r.jobs[0].employed.length,4);
+ assert.equal(b.payroll.paidWageOre,48000);assert.equal(b.payrollOk,true);assert.ok(b.ok);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).paidWagesOre===12000));
+});
+test('9D-47 available capital caps admissions and unqualified candidates remain unemployed',()=>{
+ const t=advanceTo(businessCareerFixture(4,(c,p)=>{
+  c.catalog['used-stock'].outfitPurchase.secondhand.business.openingCashOre=27000;
+  p['npc:0'].interests=[];
+ }),9120),r=businessLaborReview(t,'career-store');
+ assert.equal(r.jobs[0].latestFunding.fundedPositions,2);assert.equal(r.hires.length,2);
+ assert.ok(!r.hires.some(x=>x.actorId==='npc:0'));assert.equal(businessEconomyReview(t,'career-store').payroll.earnedWageOre,24000);
+});
+test('9D-47 funded vacancies share business capital across distinct job roles',()=>{
+ const t=advanceTo(businessCareerFixture(4,(c,p,k)=>{
+  c.catalog['used-stock'].outfitPurchase.secondhand.business.openingCashOre=27000;
+  c.catalog['retail-work-b']={...structuredClone(c.catalog['retail-work']),id:'retail-work-b'};
+  k.jobs[0].positions=1;k.jobs.push({...structuredClone(k.jobs[0]),id:'retail-job-b',eventId:'retail-work-b',positions:3});
+ }),9120),r=businessLaborReview(t,'career-store');
+ assert.equal(r.hires.length,2);assert.equal(r.jobs[0].employed.length,1);assert.equal(r.jobs[1].latestFunding.fundedPositions,1);
+ assert.equal(businessEconomyReview(t,'career-store').payroll.earnedWageOre,24000);
+});
+test('9D-47 demand reduction retains historical wages and does not erase former employees',()=>{
+ const s=businessCareerFixture(4,(_c,_p,k)=>{k.marketChanges=[{jobId:'retail-job',day:7,positions:2}];});
+ const t=advanceTo(s,10081),r=businessLaborReview(t,'career-store'),b=businessEconomyReview(t,'career-store');
+ assert.equal(r.losses.length,2);assert.equal(r.jobs[0].employed.length,2);assert.equal(b.payroll.paidWageOre,48000);assert.ok(b.payrollOk);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-47 invalid employer wage and changed market contract fail closed',()=>{
+ assert.throws(()=>businessCareerFixture(4,(_c,_p,k)=>{k.jobs[0].wageOrePerHour++;}));
+ const s=businessCareerFixture();s.career.catalog.jobs[0].positions++;
+ assert.throws(()=>advancePilot(s,s.calendar.minute+1));
+});
+test('9D-47 career, funding, wage and employment evidence replay deterministically',()=>{
+ const s=businessCareerFixture(),a=advanceTo(s,10081);
+ for(const minute of [7570,8641,9010,9070,10079]){
+  const b=advanceTo(JSON.parse(JSON.stringify(advanceTo(s,minute))),10081);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(a.career,b.career);
+  assert.deepEqual(businessLaborReview(a,'career-store'),businessLaborReview(b,'career-store'));
+  assert.deepEqual(businessEconomyReview(a,'career-store'),businessEconomyReview(b,'career-store'));
+ }
+});
+test('9D-47 108 applicants complete exams and 54 funded vacancies produce reconciled payroll',()=>{
+ const t=advanceTo(businessCareerFixture(108,(_c,_p,k)=>{k.jobs[0].positions=54;}),10080),r=businessLaborReview(t,'career-store'),b=businessEconomyReview(t,'career-store');
+ assert.equal(Object.values(t.career.actors).filter(x=>x.certificates.length===1).length,108);
+ assert.equal(r.hires.length,54);assert.equal(b.payroll.paidWageOre,648000);assert.ok(b.ok);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
