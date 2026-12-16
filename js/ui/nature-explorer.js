@@ -1339,7 +1339,7 @@ const faunaFactProfiles={
   "emne_fauna_svartkutling": {
     "latin": "Gobius niger",
     "lifespan": "4–5 år",
-    "distribution": "Kysten av det østlige Atlanterhavet fra Nord-Afrika til minst Trondheimsfjorden, også Middelhavet, Svartehavet og Østersjøen.",
+    "distribution": "Kysten av det østlige Atlanterhavet fra Nord-Afrika til minst Trondheimsfjorden, også Middelhavet, Svartehavet og Østersjøen. På grunt vann over sand, mudder eller stein med alger.",
     "diet": "Krepsdyr, bløtdyr, børstemark og av og til småfisk.",
     "biologySource": "https://artsdatabanken.no/arter/takson/26593/beskrivelse",
     "distributionSource": "https://artsdatabanken.no/arter/takson/26593/beskrivelse",
@@ -1348,7 +1348,7 @@ const faunaFactProfiles={
   "emne_fauna_mudderkutling": {
     "latin": "Pomatoschistus norvegicus",
     "size": "Ca. 6 cm; opptil 8 cm",
-    "distribution": "Øst-Atlanteren fra De britiske øyer til Troms, med enkelte funn i nordlige Middelhavet. Lever typisk på 30–300 m dyp.",
+    "distribution": "Øst-Atlanteren fra De britiske øyer til Troms, med enkelte funn i nordlige Middelhavet. Lever typisk på 30–300 m dyp, på mudder, grov sand eller skjellsand.",
     "diet": "Små krepsdyr, blant annet tanglopper og reker.",
     "biologySource": "https://artsdatabanken.no/arter/takson/26587/beskrivelse",
     "distributionSource": "https://artsdatabanken.no/arter/takson/26587/beskrivelse",
@@ -1358,7 +1358,7 @@ const faunaFactProfiles={
     "latin": "Pomatoschistus flavescens",
     "size": "Opptil 6 cm",
     "lifespan": "Vanligvis ca. 1 år; opptil 2 år lengst nord",
-    "distribution": "Kystfarvann fra Portugal til Troms samt deler av Østersjøen; ofte blant tare og over ålegress.",
+    "distribution": "Kystfarvann fra Portugal til Troms, unntatt Nordsjøen, samt Østersjøen til Åland. Stimer i vannsøylen ved tare og ålegress ned til 20 m; trekker dypere om vinteren.",
     "diet": "Dyreplankton, særlig hoppekreps.",
     "biologySource": "https://artsdatabanken.no/arter/takson/161542/beskrivelse",
     "distributionSource": "https://artsdatabanken.no/arter/takson/161542/beskrivelse",
@@ -1368,6 +1368,7 @@ const faunaFactProfiles={
     "latin": "Pomatoschistus microps",
     "distribution": "Fra Middelhavet til Sørvestlandet, også Østersjøen; ofte i fjæra og i brakkvann.",
     "diet": "Små krepsdyr.",
+    "size": "Opptil 9 cm",
     "biologySource": "https://snl.no/leirkutling",
     "distributionSource": "https://snl.no/leirkutling",
     "sourceLabel": "Store norske leksikon"
@@ -1376,6 +1377,7 @@ const faunaFactProfiles={
     "latin": "Aphia minuta",
     "distribution": "Fra Marokko til Troms, samt Middelhavet og Svartehavet; nær kysten ned til omkring 80 m.",
     "diet": "Dyreplankton, særlig hoppekreps, mysider og virvelløse larver.",
+    "lifespan": "Omtrent ett år; dør etter gyteperioden",
     "biologySource": "https://artsdatabanken.no/arter/takson/26584/beskrivelse",
     "distributionSource": "https://artsdatabanken.no/arter/takson/26584/beskrivelse",
     "sourceLabel": "Artsdatabanken"
@@ -1384,7 +1386,7 @@ const faunaFactProfiles={
     "latin": "Lesueurigobius friesii",
     "size": "Omtrent 10 cm",
     "lifespan": "Opptil 11 år",
-    "distribution": "Skagerrak, Kattegat, vest for De britiske øyer til Spania og Middelhavet; lever i mudder.",
+    "distribution": "Skagerrak, Kattegat, vest for De britiske øyer til Spania og Middelhavet; graver ganger i mudder på 10 til over 100 m dyp.",
     "diet": "Børstemark og andre virvelløse bunndyr.",
     "biologySource": "https://artsdatabanken.no/arter/takson/26599/beskrivelse",
     "distributionSource": "https://artsdatabanken.no/arter/takson/26599/beskrivelse",
@@ -1393,7 +1395,7 @@ const faunaFactProfiles={
   "emne_fauna_krystallkutling": {
     "latin": "Crystallogobius linearis",
     "size": "Hanner ca. 5 cm; hunner ca. 4 cm",
-    "lifespan": "Litt over 1 år",
+    "lifespan": "Litt over ett år; dør etter én reproduksjonsrunde",
     "distribution": "Nordøstlige Atlanterhav fra Gibraltar til Lofoten samt nordlige Middelhavet; i frie vannmasser ned til 400 m.",
     "diet": "Dyreplankton.",
     "biologySource": "https://artsdatabanken.no/arter/takson/26582/beskrivelse",
@@ -1403,7 +1405,7 @@ const faunaFactProfiles={
   "emne_fauna_skolest": {
     "latin": "Coryphaenoides rupestris",
     "lifespan": "Opptil 70 år i Skagerrak",
-    "distribution": "Begge sider av Nord-Atlanteren; i Norge særlig Norskerenna, dype fjorder og sokkelområder sør for Vestfjorden.",
+    "distribution": "Begge sider av Nord-Atlanteren; i Norge særlig Norskerenna, dype fjorder og sokkelområder sør for Vestfjorden. Hovedsakelig nær bunnen, men kan finnes opptil 300 m over den.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/skolest",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/skolest",
     "sourceLabel": "Havforskningsinstituttet"
@@ -1420,7 +1422,7 @@ const faunaFactProfiles={
   "emne_fauna_vassild": {
     "latin": "Argentina silus",
     "size": "Opptil ca. 60 cm",
-    "distribution": "Dype vannmasser utenfor norskekysten og i fjordene.",
+    "distribution": "Pelagisk på dypt vann langs hele norskekysten og inne i fjordene.",
     "biologySource": "https://snl.no/vassild",
     "distributionSource": "https://snl.no/vassild",
     "sourceLabel": "Store norske leksikon"
