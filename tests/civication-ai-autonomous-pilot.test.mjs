@@ -3702,3 +3702,41 @@ test('9D-50R loan debt and receivables balance in wealth accounts without counti
  assert.equal(after.totals.observedNetFinancialPositionOre,before.totals.observedNetFinancialPositionOre);
  assert.equal(after.people.find(x=>x.actorId==='npc:0').observedNetFinancialPositionOre,before.people.find(x=>x.actorId==='npc:0').observedNetFinancialPositionOre);
 });
+
+import {settleBankLoan} from '../js/Civication/ai/household-economy.mjs';
+const bankLoanTerms=(overrides={})=>({synthetic:true,bankId:'bank1',loanId:'bl1',borrowerId:'npc:1',principalOre:2000,weeks:2,weeklyRateBps:25,maxDebtServiceBps:5000,borrowerAccepted:true,bankAccepted:true,...overrides});
+test('9D-50S bank lends existing cash without using deposit backing or increasing net wealth',()=>{
+ const s=savingsFixture(),before=JSON.stringify(s),t=settleBankLoan(s,bankLoanTerms()),r=savingsBankReview(t),w=societyWealthReview(t);
+ assert.equal(r.cashOre,28000);assert.equal(r.depositLiabilityOre,20000);assert.equal(r.equityOre,10000);assert.equal(r.banks[0].loanPrincipalOre,2000);
+ assert.equal(w.totals.bankLoanDebtOre,2000);assert.equal(w.totals.observedNetFinancialPositionOre,societyWealthReview(s).totals.observedNetFinancialPositionOre);
+ assert.equal(w.totals.cashOre+r.cashOre,societyWealthReview(s).totals.cashOre+savingsBankReview(s).cashOre);
+ assert.equal(reconcileEconomy(t,'npc:1').bankBorrowedOre,2000);assert.equal(JSON.stringify(s),before);
+});
+test('9D-50S weekly installments replenish cash and bank equity increases only by net interest',()=>{
+ const s=settleBankLoan(savingsFixture(),bankLoanTerms()),t=advanceTo(s,30240),r=savingsBankReview(t);
+ assert.equal(r.loans[0].status,'repaid');assert.equal(r.banks[0].loanPrincipalOre,0);assert.equal(r.banks[0].loanInterestReceivedOre,7);
+ assert.equal(r.banks[0].interestCreditedOre,40);assert.equal(r.cashOre,30007);assert.equal(r.equityOre,9967);
+ assert.equal(reconcileEconomy(t,'npc:1').bankRepaidOre,2007);assert.deepEqual(savingsBankReview(JSON.parse(JSON.stringify(t))),r);
+});
+test('9D-50S inadequate bank liquidity or borrower capacity prevents lending',()=>{
+ const s=savingsFixture();
+ for(const q of [{principalOre:10001},{principalOre:10000},{bankAccepted:false},{borrowerAccepted:false},{borrowerId:'npc:0'}])assert.throws(()=>settleBankLoan(s,bankLoanTerms(q)));
+ const t=settleBankLoan(s,bankLoanTerms());
+ assert.throws(()=>settleBankLoan(t,bankLoanTerms()));assert.throws(()=>settleBankLoan(t,bankLoanTerms({loanId:'bl2'})));
+});
+test('9D-50S deposit withdrawal remains fully backed while bank loans are outstanding',()=>{
+ const s=settleBankLoan(savingsFixture(),bankLoanTerms()),t=settleSavingsTransfer(s,depositTerms({kind:'withdrawal',transferId:'w1'})),r=savingsBankReview(t);
+ assert.equal(r.cashOre,8000);assert.equal(r.depositLiabilityOre,0);assert.equal(r.equityOre,10000);assert.equal(r.loans[0].outstandingPrincipalOre,2000);
+});
+test('9D-50S delinquency protects household essentials and blocks fresh credit',()=>{
+ const s=settleBankLoan(savingsFixture(),bankLoanTerms());s.profiles['npc:1'].economyPolicy.foodReserveOre=200000;
+ const t=advanceTo(s,20160),r=savingsBankReview(t);assert.equal(r.loans[0].dueOre,1005);assert.equal(r.loans[0].status,'overdue');
+ assert.throws(()=>settleBankLoan(t,bankLoanTerms({loanId:'bl2',principalOre:100})));
+ t.profiles['npc:1'].economyPolicy.foodReserveOre=10000;
+ const u=advancePilot(t,21600);assert.equal(savingsBankReview(u).loans[0].outstandingPrincipalOre,1000);
+ assert.ok(Object.keys(u.profiles).every(id=>reconcileEconomy(u,id).ok));
+});
+test('9D-50S tampered bank credit evidence fails reconciliation',()=>{
+ const s=settleBankLoan(savingsFixture(),bankLoanTerms()),a=structuredClone(s);
+ a.calendar.savingsBankEvents.find(e=>e.kind==='loan-open').principalOre++;assert.throws(()=>savingsBankReview(a));
+});
