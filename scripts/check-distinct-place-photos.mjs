@@ -26,6 +26,20 @@ export const normalizedOrigin = value => {
     const url = new URL(raw);
     url.hash = '';
     url.search = '';
+    // Commons file titles are case-sensitive after the first character.
+    // Preserve that distinction while canonicalizing equivalent title syntax.
+    if (url.hostname === 'commons.wikimedia.org') {
+      const pathname = decodeURIComponent(url.pathname);
+      const match = pathname.match(/^\/wiki\/File:(.+)$/iu);
+      if (match) {
+        const title = match[1].replace(/[_ ]+/gu, '_');
+        return url.origin + '/wiki/File:' + title.charAt(0).toUpperCase() + title.slice(1);
+      }
+    }
+    // Wikimedia original asset paths are also case-sensitive.
+    if (url.hostname === 'upload.wikimedia.org') {
+      return url.origin + decodeURIComponent(url.pathname).replace(/\/+$/u, '');
+    }
     return decodeURIComponent(url.href).toLowerCase().replace(/\/+$/u, '');
   } catch {
     return raw.toLowerCase().replace(/\/+$/u, '');

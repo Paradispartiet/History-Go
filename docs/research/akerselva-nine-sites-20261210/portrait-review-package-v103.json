@@ -1,0 +1,84 @@
+{
+  "schema": "akerselva_portrait_review_package_v1",
+  "baseline": "ce3a7dec34d153b6895c9fc0240b08d3dec46a08",
+  "date": "2026-12-14",
+  "status": "awaiting_explicit_manual_approval",
+  "technicalEvidence": {
+    "testedHead": "c2cebaa0f4b5e9d188cec2b67287c42ccc8538ce",
+    "run": "https://github.com/Paradispartiet/History-Go/actions/runs/49380249057",
+    "job": 151976653767,
+    "actualWriteExitCode": 0,
+    "originalHashesMatched": 2,
+    "originalBytes": 10690567,
+    "priorCreditsPreserved": 288,
+    "changedFiles": [
+      "data/people/by/oslo/people_by_oslo.json",
+      "data/people/historie/oslo/akershus_festning/karl_xii.json",
+      "data/people/people_image_attributions.json"
+    ],
+    "checkoutUnchanged": true
+  },
+  "people": [
+    {
+      "personId": "karl_xii",
+      "candidateId": "karl_xii__david_von_krafft_karl_xii_1682_1718_kung_av_sverige_nmgrh_1114_nationalmuseum_jpg",
+      "sourceFile": "data/people/historie/oslo/akershus_festning/karl_xii.json",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:David_von_Krafft_-_Karl_XII,_1682-1718,_kung_av_Sverige_-_NMGrh_1114_-_Nationalmuseum.jpg",
+      "reviewAsset": "bilder/kort/people/akerselva-20261212-candidates/karl_xii.webp",
+      "reviewAssetGitBlob": "3317ed37358cc34d9e8b16ce1fe835a16650e43d",
+      "reviewAssetSha256": "9dc53f1fb84cb9a2380668aae9ea348b51a34e1132eb9620737e4921c721c703",
+      "originalSha256": "3b91c2ae448e1f45df2c02f26683aa4749bc68b5770fbfab9113c7f4aa76c795",
+      "originalBytes": 138922,
+      "creator": "Tilskrevet David von Krafft",
+      "credit": "Nationalmuseum, NMGrh 1114",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "mediaType": "portrait_painting",
+      "disclosure": "Historisk portrettmaleri, ikke fotografi.",
+      "approved": false
+    },
+    {
+      "personId": "hagbarth_schytte_berg",
+      "candidateId": "hagbarth_schytte_berg__hagbarth_schytte_berg_mr_05718_jpg",
+      "sourceFile": "data/people/by/oslo/people_by_oslo.json",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Hagbarth_Schytte-Berg_MR-05718.jpg",
+      "reviewAsset": "bilder/kort/people/akerselva-20261212-candidates/hagbarth_schytte_berg.webp",
+      "reviewAssetGitBlob": "a3709a20c36741d1cd303e9896a01ed0540cb6ee",
+      "reviewAssetSha256": "7aa410d6f7731e8b671eb9f2303c15c2dde1598e98632f0c335475006bf789f1",
+      "originalSha256": "e30bec71b5077f101e1a362156784a8a3c1275c8b94f74fc3a9d0f367673484c",
+      "originalBytes": 10551645,
+      "creator": "Mathias Røstad / NTNU UB",
+      "credit": "NTNU UB, MR-05718",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "mediaType": "photo",
+      "disclosure": "Historisk portrettfotografi.",
+      "approved": false
+    }
+  ],
+  "reviewPayloadPreview": {
+    "version": 2,
+    "selections": [
+      {
+        "personId": "karl_xii",
+        "candidateId": "karl_xii__david_von_krafft_karl_xii_1682_1718_kung_av_sverige_nmgrh_1114_nationalmuseum_jpg",
+        "approvalMode": "normal"
+      },
+      {
+        "personId": "hagbarth_schytte_berg",
+        "candidateId": "hagbarth_schytte_berg__hagbarth_schytte_berg_mr_05718_jpg",
+        "approvalMode": "normal"
+      }
+    ]
+  },
+  "applyRestrictions": [
+    "Preview payload is not an approval or a push-trigger request. Do not execute write in the canonical checkout without explicit human approval.",
+    "Original Karl XII is a painting; preserve disclosure when applying.",
+    "Existing legacy WebP files must not be overwritten. Prefer approved optimized derivative only through canonical workflow with recorded original/derivative hashes.",
+    "No active place or person record changed."
+  ],
+  "museumApiNote": {
+    "source": "https://github.com/nasjonalmuseet/DiMu-API-documentation",
+    "rule": "artifact.ingress.license is object license, not picture license. Image-level license must be verified separately before image download for reuse."
+  }
+}

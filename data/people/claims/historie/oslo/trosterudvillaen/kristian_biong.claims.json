@@ -81,6 +81,39 @@
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
+    },
+    {
+      "id": "training",
+      "claim": "Biong gikk på Den kongelige tegneskole og arbeidet for arkitekter i England i 1890-årene.",
+      "status": "verified",
+      "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
+      "source_location": "Utdannelse og biografisk hovedtekst",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-14",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "style",
+      "claim": "Biongs arkitektur omfattet blant annet nyklassisisme, romantikk og funksjonalisme.",
+      "status": "verified",
+      "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
+      "source_location": "Biografisk hovedtekst, andre avsnitt",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-14",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "villa_date",
+      "claim": "Trosterudvillaen sto ferdig i 1901; den var overlegebolig ved privatasyl åpnet samme år.",
+      "status": "verified",
+      "source_url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/trosterudvillaen/",
+      "source_location": "Om kultureiendommen",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-14",
+      "evidence_level": "direct"
     }
   ],
   "field_claim_map": {
@@ -98,6 +131,9 @@
     ],
     "image": [
       "portrait"
+    ],
+    "kindLabel": [
+      "identity"
     ]
   },
   "sentence_claim_map": {
@@ -110,11 +146,63 @@
           "clinic"
         ]
       }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "training"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "practice"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "villa",
+          "clinic",
+          "villa_date"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "villa",
+          "clinic",
+          "villa_date"
+        ]
+      },
+      {
+        "sentence": 5,
+        "claim_ids": [
+          "style",
+          "other"
+        ]
+      },
+      {
+        "sentence": 6,
+        "claim_ids": [
+          "practice",
+          "villa",
+          "villa_date"
+        ]
+      },
+      {
+        "sentence": 7,
+        "claim_ids": [
+          "portrait"
+        ]
+      }
     ]
   },
   "completion": {
     "completed_under": "people_profile_v1.0",
-    "claims_verified": "6/6",
+    "claims_verified": "9/9",
     "fact_review": "passed",
     "editorial_review": "passed",
     "source_verified_at": "2026-10-28",

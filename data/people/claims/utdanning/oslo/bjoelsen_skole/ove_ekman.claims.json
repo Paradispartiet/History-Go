@@ -1,0 +1,144 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "ove_ekman",
+  "profile_file": "data/people/utdanning/oslo/bjoelsen_skole/ove_ekman.json",
+  "identity": {
+    "canonical_identity": "Ove Laurentius Ekman, norsk arkitekt.",
+    "name_variants": [
+      "Ove Laurentius Ekman",
+      "Ove Ekman"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "identity",
+      "claim": "Ove Laurentius Ekman var norsk arkitekt.",
+      "source_url": "https://snl.no/Ove_Laurentius_Ekman",
+      "source_location": "Innledningen",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "practice",
+      "claim": "Ekman tegnet skoler og forretningsgårder i Kristiania, blant annet en rekke forretningsgårder i 1890-årene.",
+      "source_url": "https://nkl.snl.no/Ove_Laurentius_Ekman",
+      "source_location": "Biografisk hovedtekst: avsnittene om skolebygg og forretningsgårder på 1890-tallet",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "school",
+      "claim": "Ekman tegnet Bjølsen skoles bygning innviet i 1886.",
+      "source_url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+      "source_location": "Innledende avsnitt",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "division",
+      "claim": "Skolegården og trappeløpene ved Bjølsen skole var opprinnelig delt for å skille jenter og gutter.",
+      "source_url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+      "source_location": "Første avsnitt om skolebygningen og den opprinnelige delingen",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "portrait",
+      "claim": "Hans Heyerdahl malte portrettet av Ove Ekman i 1898; Rune Aakvik / Oslo Museum har fotografikreditering, CC BY-SA 3.0.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hans_Heyerdahl_Portrett_av_Ove_Ekman_OB.00560.jpg",
+      "source_location": "Filbeskrivelse, kilde, opphavsperson og lisensseksjon",
+      "source_type": "archive",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "identity"
+    ],
+    "placeId": [
+      "school"
+    ],
+    "places[bjoelsen_skole]": [
+      "school"
+    ],
+    "tags": [
+      "practice",
+      "school"
+    ],
+    "year": [
+      "school"
+    ],
+    "image": [
+      "portrait"
+    ],
+    "cardImage": [
+      "portrait"
+    ],
+    "imageMeta": [
+      "portrait"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "practice"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "school"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "division"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "practice"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "portrait"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "5/5",
+    "fact_review": "passed",
+    "editorial_review": "passed",
+    "source_verified_at": "2026-12-13",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}

@@ -743,7 +743,7 @@ function bindPlaceCardQuizFlip(card, quizImgEl) {
 
   const hasRenderedQuizBack = () => {
     const content = document.getElementById("pcQuizCardContent");
-    return Boolean(content && !content.hidden && content.querySelector(".pc-rendered-quiz-card"));
+    return Boolean(content && content.dataset.placeId === card.dataset.currentPlaceId && !content.hidden && content.querySelector(".pc-rendered-quiz-card"));
   };
 
   const toggle = (event) => {
@@ -910,7 +910,9 @@ const PLACE_CARD_QUIZ_CARD_MANIFEST_PATHS = Object.freeze([
   "data/quizcards/subkultur/manifest.json",
   "data/quizcards/naeringsliv/manifest.json",
   "data/quizcards/politikk/manifest.json",
-  "data/quizcards/sport/manifest.json"
+  "data/quizcards/sport/manifest.json",
+  "data/quizcards/religion/manifest.json",
+  "data/quizcards/utdanning/manifest.json"
 ]);
 const PLACE_CARD_QUIZ_CARD_FALLBACK_COLLECTIONS = Object.freeze([
   "by/topp10_by_kort_batch1.json",
@@ -924,9 +926,13 @@ let placeCardQuizCollectionsPromise = null;
 async function loadPlaceCardQuizCollectionPaths() {
   try {
     const manifests = await Promise.all(PLACE_CARD_QUIZ_CARD_MANIFEST_PATHS.map(async path => {
-      const response = await fetch(path, { cache: "default" });
-      if (!response.ok) throw new Error(`Kunne ikke laste quizkort-manifest (${response.status})`);
-      return { path, manifest: await response.json() };
+      try {
+        const response = await fetch(path, { cache: "default" });
+        if (!response.ok) return { path, manifest: null };
+        return { path, manifest: await response.json() };
+      } catch {
+        return { path, manifest: null };
+      }
     }));
 
     const files = manifests.flatMap(({ path, manifest }) => {
@@ -1127,7 +1133,9 @@ async function setPlaceCardQuizBack(card, quizImgEl, quizContentEl, place) {
       quizImgEl.style.display = "none";
     }
     card.classList.add("has-quiz-card");
-    card.setAttribute("aria-label", tUI("ui.attr.showQuizCard", "Vis quizkort"));
+    card.setAttribute("aria-label", card.classList.contains("is-flipped")
+      ? tUI("ui.place.showFrontImage", "Vis frontbilde")
+      : tUI("ui.attr.showQuizCard", "Vis quizkort"));
     return;
   }
 
@@ -1242,7 +1250,13 @@ const nextPlaceId = String(place.id || "").trim();
 const samePlace = previousPlaceId && previousPlaceId === nextPlaceId;
 if (!samePlace) {
   frontCardFlipEl?.dispatchEvent(new Event("hg:quiz-expanded-close"));
-  frontCardFlipEl?.classList.remove("is-flipped");
+  frontCardFlipEl?.classList.remove("is-flipped", "has-quiz-card");
+  if (quizCardContentEl) {
+    quizCardContentEl.hidden = true;
+    quizCardContentEl.replaceChildren();
+    delete quizCardContentEl.dataset.placeId;
+    delete quizCardContentEl.dataset.quizCardSignature;
+  }
   const scrollBody = card.querySelector(".pc-body");
   if (scrollBody instanceof HTMLElement) scrollBody.scrollTop = 0;
 }

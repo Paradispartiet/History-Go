@@ -1,0 +1,138 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "balthazar_lange",
+  "profile_file": "data/people/by/oslo/sagene_brannstasjon/balthazar_lange.json",
+  "identity": {
+    "canonical_identity": "Balthazar Conrad Lange, norsk arkitekt og stadsarkitekt i Kristiania.",
+    "name_variants": [
+      "Balthazar Lange",
+      "Balthazar Conrad Lange"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "identity",
+      "claim": "Balthazar Conrad Lange var norsk arkitekt.",
+      "source_url": "https://snl.no/Balthazar_Conrad_Lange",
+      "source_location": "Innledningen",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "railway",
+      "claim": "Lange tegnet stasjonsbygninger for jernbanen i begynnelsen av karrieren.",
+      "source_url": "https://nbl.snl.no/Balthazar_Lange",
+      "source_location": "Avsnitt om Statsbanenes anleggskontor",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "city_architect",
+      "claim": "Lange var stadsarkitekt i Kristiania 1898–1920.",
+      "source_url": "https://nbl.snl.no/Balthazar_Lange",
+      "source_location": "Biografisk hovedtekst, avsnitt som begynner «1898 ble Lange stadsarkitekt»",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "station",
+      "claim": "Lange tegnet Sagene brannstasjon, oppført 1913 og tatt i bruk 1914.",
+      "source_url": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+      "source_location": "Innledende avsnitt",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "portrait",
+      "claim": "Commons katalogiserer portrettet som Balthazar Conrad Lange; kilden er Norske arkitekter før 1914, med public-domain-status.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Balthazar_Lange.jpg",
+      "source_location": "Filbeskrivelse, kilde, opphavsperson og lisensseksjon",
+      "source_type": "archive",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "identity"
+    ],
+    "placeId": [
+      "station"
+    ],
+    "places[sagene_brannstasjon]": [
+      "station"
+    ],
+    "tags": [
+      "identity",
+      "station"
+    ],
+    "year": [
+      "station"
+    ],
+    "image": [
+      "portrait"
+    ],
+    "cardImage": [
+      "portrait"
+    ],
+    "imageMeta": [
+      "portrait"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "city_architect"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "railway"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "city_architect"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "station"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "5/5",
+    "fact_review": "passed",
+    "editorial_review": "passed",
+    "source_verified_at": "2026-12-13",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}

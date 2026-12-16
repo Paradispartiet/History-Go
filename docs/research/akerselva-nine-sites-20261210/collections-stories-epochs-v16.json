@@ -1,0 +1,1462 @@
+{
+  "status": "research_only_not_canonical_activation",
+  "baseline": "6ccc41ce5f3ae8151e3f37016decf8b83157669b",
+  "classification": "K1: source-linked research data only; no runtime edits",
+  "scope": "Seven sites, source packet rebind, candidate audit and original narrative drafts.",
+  "count": {
+    "sites": 7,
+    "people": 13,
+    "existingPeople": 3,
+    "objects": 11,
+    "storyDrafts": 6,
+    "epochCandidates": 37,
+    "exactOwnPlaceCandidates": 13
+  },
+  "notes": [
+    "Claim links resolved to current production packets, not prior V6 claims; source pages not independently reopened in this pass.",
+    "Three existing People IDs identified in manifest-loaded files; no profile mutations or primary anchor moves. Other registry searches were inconclusive.",
+    "Approximate chronology intervals are research bounds only and must not become invented exact dates. Epoch candidate matching uses inclusive overlap; canonical builder controls final boundary behavior. Neighbor context must not become own-place anchors.",
+    "V15 preserved unchanged; its stikkledning and salmaker now have current packet references claim_voyenbrua_v13_06 and claim_sagene_brannstasjon_v12_07. V15 folkebad 1996 remains in earlier claims only, needs current packet reconciliation.",
+    "No final collection PASS or N/A, no profile confirmation, no full READ-FIRST preflight, source re-review, image audit or runtime/CI evidence. Story duplicate check across full source registry pending."
+  ],
+  "sites": [
+    {
+      "placeId": "bentsebrua",
+      "placeFile": "data/places/by/oslo/bentsebrua/bentsebrua.json",
+      "category": "by",
+      "claimPacket": "data/places/production/bentsebrua.json",
+      "claimBlob": "37a53ea008f9b12d5be9899fb063ad7cef31673c",
+      "people": [
+        {
+          "name": "Inger Munch",
+          "role": "Fotograf av trikk på broen, dokumentert bilde fra 1920-årene",
+          "evidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_09",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tram_Bentsebrugata.jpg",
+              "claim": "Inger Munch fotograferte trikk på Bentsebrua på 1920-tallet."
+            }
+          ],
+          "existingId": null,
+          "decision": "hold: vurder om fotografisk enkeltbesøk er tilstrekkelig; ikke opprett relasjon",
+          "status": "candidate_not_activated"
+        }
+      ],
+      "objects": [
+        {
+          "name": "Trikken på fotografiet",
+          "decision": "Ingen individidentifikasjon eller dokumentert fysisk objekt ved broen.",
+          "evidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_08",
+              "sourceUrl": "https://oslobyleksikon.no/side/Bentsebrua",
+              "claim": "Trikkelinjen Sagene Ring gikk tidligere over broen."
+            },
+            {
+              "claimId": "claim_bentsebrua_v13_09",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tram_Bentsebrugata.jpg",
+              "claim": "Inger Munch fotograferte trikk på Bentsebrua på 1920-tallet."
+            }
+          ],
+          "status": "candidate_or_holdback_not_activated"
+        }
+      ],
+      "brands": {
+        "decision": "Bentse Brug er navnekilde og nabo, ikke broens virksomhet.",
+        "status": "research_pending"
+      },
+      "categoryExpression": {
+        "kind": "structures",
+        "decision": "Hoved- og sidespenn er deler av samme Place, ikke selvstendige navngitte anlegg.",
+        "status": "research_pending"
+      },
+      "story": {
+        "title": "Fra papirbruk til trikkebro",
+        "body": "Papirproduksjonen ved Bentse Brug opphørte i 1898. Da jernbroen åpnet tre år senere, levde fabrikkens navn videre i en ny forbindelse mellom Sagene, Bjølsen og Torshov. På 1920-tallet fotograferte Inger Munch en trikk på broen. Bildet dokumenterer at forbindelsen ikke bare var en konstruksjon over elva, men også en del av byens trikkenett. Navnet og fotografiet er to forskjellige spor etter hvordan området ble brukt; de viser ikke at fabrikken og trikken var i samtidig drift.",
+        "evidence": [
+          {
+            "claimId": "claim_bentsebrua_v13_03",
+            "sourceUrl": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+            "claim": "Broen åpnet i 1901, og Bentsebrugata fikk navn etter broen samme år."
+          },
+          {
+            "claimId": "claim_bentsebrua_v13_04",
+            "sourceUrl": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+            "claim": "Broen har navn etter Bentse Brug."
+          },
+          {
+            "claimId": "claim_bentsebrua_v13_05",
+            "sourceUrl": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+            "claim": "Broen forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden."
+          },
+          {
+            "claimId": "claim_bentsebrua_v13_08",
+            "sourceUrl": "https://oslobyleksikon.no/side/Bentsebrua",
+            "claim": "Trikkelinjen Sagene Ring gikk tidligere over broen."
+          },
+          {
+            "claimId": "claim_bentsebrua_v13_09",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tram_Bentsebrugata.jpg",
+            "claim": "Inger Munch fotograferte trikk på Bentsebrua på 1920-tallet."
+          },
+          {
+            "claimId": "claim_bentsebrua_v13_11",
+            "sourceUrl": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+            "claim": "Papirproduksjonen ved Bentse Brug opphørte i 1898."
+          }
+        ],
+        "status": "editorial_candidate_duplicate_and_source_review_pending"
+      },
+      "epochCandidates": [
+        {
+          "from": 1898,
+          "to": 1898,
+          "scope": "neighbor_context",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_11",
+              "sourceUrl": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+              "claim": "Papirproduksjonen ved Bentse Brug opphørte i 1898."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1898,
+          "to": 1901,
+          "scope": "construction_range",
+          "precision": "range_not_exact",
+          "evidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_02",
+              "sourceUrl": "https://oslobyleksikon.no/side/Bentsebrua",
+              "claim": "Jernbroen ble oppført i perioden 1898–1901."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1901,
+          "to": 1901,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_03",
+              "sourceUrl": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+              "claim": "Broen åpnet i 1901, og Bentsebrugata fikk navn etter broen samme år."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        },
+        {
+          "from": 1920,
+          "to": 1929,
+          "scope": "decade",
+          "precision": "range_not_exact",
+          "evidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_09",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tram_Bentsebrugata.jpg",
+              "claim": "Inger Munch fotograferte trikk på Bentsebrua på 1920-tallet."
+            }
+          ],
+          "epochIds": [
+            "historie_nasjon_massepolitikk_og_moderne_institusjoner"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        }
+      ]
+    },
+    {
+      "placeId": "grunerbrua",
+      "placeFile": "data/places/by/oslo/grunerbrua/grunerbrua.json",
+      "category": "by",
+      "claimPacket": "data/places/production/grunerbrua.json",
+      "claimBlob": "515d20e61b4c5e717d9417ff868e524f27550f3e",
+      "people": [
+        {
+          "name": "Karl XII",
+          "role": "Felttog og brenning av forgjengerbroen",
+          "evidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_05",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "claim": "Trebroen ble brent ned av Karl XII under felttoget i 1716."
+            }
+          ],
+          "existingId": "karl_xii",
+          "decision": "existing profile; preserve Akershus as primary anchor; historical crossing only",
+          "status": "candidate_not_activated"
+        }
+      ],
+      "objects": [
+        {
+          "name": "Trebroen",
+          "decision": "Forgjengerkonstruksjon, ikke en bevart gjenstand.",
+          "evidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_05",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "claim": "Trebroen ble brent ned av Karl XII under felttoget i 1716."
+            },
+            {
+              "claimId": "claim_grunerbrua_v13_09",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "claim": "Dagens bro erstattet trebroen i 1953."
+            }
+          ],
+          "status": "candidate_or_holdback_not_activated"
+        }
+      ],
+      "brands": {
+        "decision": "Kongens Mølle er eldre nabofunksjon, ikke bro-eid Brand.",
+        "status": "research_pending"
+      },
+      "categoryExpression": {
+        "kind": "structures",
+        "decision": "Dagens bro er selve Place; tidligere broer er kronologi, ikke duplikate Structures.",
+        "status": "research_pending"
+      },
+      "story": {
+        "title": "Fra privat møllebro til kommunal forbindelse",
+        "body": "Den private broen ved Nedre Foss førte til Kongens Mølle og hadde navn som Akers Bro og Møllebroen. Passering mot byen kunne tidligere koste bompenger. Grünerfamilien eide gården og broen, men i 1865 overtok kommunen forbindelsen. Ombyggingen hang sammen med utbyggingen av gatenettet på søndre Grünerløkka. I 1953 ble trebroen erstattet. Dette er historien om hvordan en eldre privat ferdselsåre ble del av byens kommunale gatenett, ikke historien om én uforandret middelalderbro.",
+        "evidence": [
+          {
+            "claimId": "claim_grunerbrua_v13_03",
+            "sourceUrl": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+            "claim": "Tidligere navn omfatter Frysja bru, Akers Bro og Møllebroen."
+          },
+          {
+            "claimId": "claim_grunerbrua_v13_04",
+            "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+            "claim": "Den private broen førte til Kongens Mølle."
+          },
+          {
+            "claimId": "claim_grunerbrua_v13_06",
+            "sourceUrl": "https://lokalhistoriewiki.no/wiki/Gr%C3%BCnerbrua",
+            "claim": "Grünerfamilien eide gården og broen, og har gitt broen navn."
+          },
+          {
+            "claimId": "claim_grunerbrua_v13_07",
+            "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+            "claim": "Kommunen overtok broen i 1865."
+          },
+          {
+            "claimId": "claim_grunerbrua_v13_08",
+            "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+            "claim": "Broen ble ombygd i forbindelse med utbyggingen av gatenettet på søndre Grünerløkka."
+          },
+          {
+            "claimId": "claim_grunerbrua_v13_09",
+            "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+            "claim": "Dagens bro erstattet trebroen i 1953."
+          },
+          {
+            "claimId": "claim_grunerbrua_v13_11",
+            "sourceUrl": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+            "claim": "Det ble tidligere krevd bompenger ved passering inn mot byen."
+          }
+        ],
+        "status": "editorial_candidate_duplicate_and_source_review_pending"
+      },
+      "epochCandidates": [
+        {
+          "from": 1200,
+          "to": 1299,
+          "scope": "century_predecessor",
+          "precision": "range_not_exact",
+          "evidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_02",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "claim": "Krysningsstedet er kjent fra 1200-tallet."
+            }
+          ],
+          "epochIds": [
+            "historie_middelalder_makt_kirke_og_by"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1716,
+          "to": 1716,
+          "scope": "predecessor",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_05",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "claim": "Trebroen ble brent ned av Karl XII under felttoget i 1716."
+            }
+          ],
+          "epochIds": [
+            "historie_tidlig_moderne_stat_handel_og_reformasjon"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1865,
+          "to": 1865,
+          "scope": "predecessor",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_07",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "claim": "Kommunen overtok broen i 1865."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1953,
+          "to": 1953,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_09",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "claim": "Dagens bro erstattet trebroen i 1953."
+            }
+          ],
+          "epochIds": [
+            "historie_velferdsstat_kald_krig_og_sosialdemokrati"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        }
+      ]
+    },
+    {
+      "placeId": "voyenbrua",
+      "placeFile": "data/places/by/oslo/voyenbrua/voyenbrua.json",
+      "category": "by",
+      "claimPacket": "data/places/production/voyenbrua.json",
+      "claimBlob": "0c5b9610f90bafd911cbbb1a0828af1df0717865",
+      "people": [
+        {
+          "name": "Petter Alexander Hepsø",
+          "role": "Skaper av nabokunstverket Memini Aqua",
+          "evidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_10",
+              "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "claim": "Petter Alexander Hepsø laget bronseskulpturen Memini Aqua i 2015."
+            },
+            {
+              "claimId": "claim_voyenbrua_v13_11",
+              "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "claim": "Skulpturen har form av en elefant med snabelen ned i en granittplate og er knyttet til minnet om vanninntaket."
+            }
+          ],
+          "existingId": null,
+          "decision": "reject direct bridge association; resolve artwork owner first",
+          "status": "candidate_not_activated"
+        }
+      ],
+      "objects": [
+        {
+          "name": "Memini Aqua",
+          "decision": "Selvstendig kunstverk eksplisitt utenfor broens identitet.",
+          "evidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_10",
+              "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "claim": "Petter Alexander Hepsø laget bronseskulpturen Memini Aqua i 2015."
+            },
+            {
+              "claimId": "claim_voyenbrua_v13_11",
+              "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "claim": "Skulpturen har form av en elefant med snabelen ned i en granittplate og er knyttet til minnet om vanninntaket."
+            }
+          ],
+          "status": "candidate_or_holdback_not_activated"
+        },
+        {
+          "name": "Uthulte trestokker",
+          "decision": "Historisk ledningstype, intet identifisert fysisk eksemplar.",
+          "evidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_05",
+              "sourceUrl": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+              "claim": "Vann ble ført gjennom uthulte trestokker til Akershus festning og vannposter i byen."
+            }
+          ],
+          "status": "candidate_or_holdback_not_activated"
+        }
+      ],
+      "brands": {
+        "decision": "Ingen bro-eid virksomhetsidentitet dokumentert i materialet.",
+        "status": "research_pending"
+      },
+      "categoryExpression": {
+        "kind": "structures",
+        "decision": "Vanninntaket er separat historisk anlegg; broen er selve Place.",
+        "status": "research_pending"
+      },
+      "story": {
+        "status": "holdback",
+        "reason": "Vannforsyningens fortelling bør eies av vanninntaket hvis egen Place finnes eller opprettes. Ikke gjenbruk som broens Story; veiens egen narrativkilde mangler."
+      },
+      "epochCandidates": [
+        {
+          "from": 1600,
+          "to": 1633,
+          "scope": "early_century_neighbor_context",
+          "precision": "approximate_not_exact",
+          "evidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_04",
+              "sourceUrl": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+              "claim": "Ved brostedet lå et offentlig vanninntak fra begynnelsen av 1600-tallet."
+            }
+          ],
+          "epochIds": [
+            "historie_tidlig_moderne_stat_handel_og_reformasjon"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1867,
+          "to": 1867,
+          "scope": "neighbor_context",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_08",
+              "sourceUrl": "https://lokalhistoriewiki.no/wiki/V%C3%B8yenbrua",
+              "claim": "Vanninntaket ble flyttet til Maridalsvannet i 1867."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1879,
+          "to": 1879,
+          "scope": "neighbor_context",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_09",
+              "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "claim": "Det gamle vanninntaket ved brostedet ble nedlagt i 1879."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1949,
+          "to": 1950,
+          "scope": "construction_range",
+          "precision": "range_not_exact",
+          "evidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_02",
+              "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "claim": "Broen ble oppført 1949–1950."
+            }
+          ],
+          "epochIds": [
+            "historie_krig_okkupasjon_og_etterkrigsoppgjor",
+            "historie_velferdsstat_kald_krig_og_sosialdemokrati"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 2015,
+          "to": 2015,
+          "scope": "neighbor_context",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_10",
+              "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "claim": "Petter Alexander Hepsø laget bronseskulpturen Memini Aqua i 2015."
+            }
+          ],
+          "epochIds": [
+            "historie_digital_samtid_kriser_og_ny_offentlighet"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_brannstasjon",
+      "placeFile": "data/places/by/oslo/sagene_brannstasjon/sagene_brannstasjon.json",
+      "category": "by",
+      "claimPacket": "data/places/production/sagene_brannstasjon.json",
+      "claimBlob": "2bb73785bc8ca4fad1e3f510c1d148077d084e75",
+      "people": [
+        {
+          "name": "Balthazar Lange",
+          "role": "Arkitekt for anlegget",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_04",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+              "claim": "Balthazar Lange tegnet bygningen i Sandakerveien 58A."
+            }
+          ],
+          "existingId": null,
+          "decision": "identity and registry lookup pending",
+          "status": "candidate_not_activated"
+        },
+        {
+          "name": "Leif Juster",
+          "role": "Bodde i stasjonsbygningen med familien",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_08",
+              "sourceUrl": "https://brannredning.no/100-ar-operativ-tjeneste/",
+              "claim": "Leif Juster flyttet med familien til den nye stasjonen i 1914."
+            },
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_10",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+              "claim": "Familien bodde i tjenesteleiligheten i andre etasje."
+            }
+          ],
+          "existingId": "leif_juster",
+          "decision": "existing profile; preserve Edderkoppen primary anchor",
+          "status": "candidate_not_activated"
+        },
+        {
+          "name": "Just Nikolai Nilsen",
+          "role": "Brannformann og beboer",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_09",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+              "claim": "Just Nikolai Nilsen var brannformann."
+            },
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_10",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+              "claim": "Familien bodde i tjenesteleiligheten i andre etasje."
+            }
+          ],
+          "existingId": null,
+          "decision": "identity and registry lookup pending",
+          "status": "candidate_not_activated"
+        }
+      ],
+      "objects": [
+        {
+          "name": "Hestetrukne brannvogner",
+          "decision": "Type dokumentert i eldre research; intet navngitt eller bevart eksemplar i gjeldende pakke.",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_06",
+              "sourceUrl": "https://brannredning.no/100-ar-operativ-tjeneste/",
+              "claim": "Bygningen var opprinnelig innrettet for fire hester."
+            }
+          ],
+          "status": "candidate_or_holdback_not_activated"
+        },
+        {
+          "name": "Salmakerverkstedets redskaper",
+          "decision": "Verksted dokumentert, konkrete redskaper ikke identifisert.",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_07",
+              "sourceUrl": "https://brannredning.no/100-ar-operativ-tjeneste/",
+              "claim": "Andre etasje rommet salmakerverksted og høyloft."
+            }
+          ],
+          "status": "candidate_or_holdback_not_activated"
+        }
+      ],
+      "brands": {
+        "decision": "Brannstasjonen er offentlig institusjon; eget Brand må dokumentere kvalifisert identitet, ikke bare navn.",
+        "status": "research_pending"
+      },
+      "categoryExpression": {
+        "kind": "structures",
+        "decision": "Hesterom og høyloft er bygningsdeler; ingen separat gruppe av navngitte anlegg dokumentert.",
+        "status": "research_pending"
+      },
+      "story": {
+        "title": "Da brannstasjonen hadde stall",
+        "body": "Da stasjonen flyttet til Sandaker i 1914, var den nye bygningen innrettet for fire hester. I andre etasje var det høyloft og salmakerverksted, men også tjenesteleilighet for familien til brannformann Just Nikolai Nilsen. Sønnen Leif Juster flyttet inn sammen med familien. Senere ble tidligere hesterom omgjort til kontorer og personalrom. Stasjonens rom forteller dermed både om en eldre utrykningsteknologi og om en tid da arbeidsstedet også kunne være hjemmet.",
+        "evidence": [
+          {
+            "claimId": "claim_sagene_brannstasjon_v12_05",
+            "sourceUrl": "https://brannmuseet.no/brannstasjoner/",
+            "claim": "Stasjonen flyttet til Sandaker i 1914."
+          },
+          {
+            "claimId": "claim_sagene_brannstasjon_v12_06",
+            "sourceUrl": "https://brannredning.no/100-ar-operativ-tjeneste/",
+            "claim": "Bygningen var opprinnelig innrettet for fire hester."
+          },
+          {
+            "claimId": "claim_sagene_brannstasjon_v12_07",
+            "sourceUrl": "https://brannredning.no/100-ar-operativ-tjeneste/",
+            "claim": "Andre etasje rommet salmakerverksted og høyloft."
+          },
+          {
+            "claimId": "claim_sagene_brannstasjon_v12_08",
+            "sourceUrl": "https://brannredning.no/100-ar-operativ-tjeneste/",
+            "claim": "Leif Juster flyttet med familien til den nye stasjonen i 1914."
+          },
+          {
+            "claimId": "claim_sagene_brannstasjon_v12_09",
+            "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+            "claim": "Just Nikolai Nilsen var brannformann."
+          },
+          {
+            "claimId": "claim_sagene_brannstasjon_v12_10",
+            "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+            "claim": "Familien bodde i tjenesteleiligheten i andre etasje."
+          },
+          {
+            "claimId": "claim_sagene_brannstasjon_v12_13",
+            "sourceUrl": "https://brannredning.no/100-ar-operativ-tjeneste/",
+            "claim": "Tidligere hesterom ble ombygd til blant annet kontorer og personalrom."
+          }
+        ],
+        "status": "editorial_candidate_duplicate_and_source_review_pending"
+      },
+      "epochCandidates": [
+        {
+          "from": 1861,
+          "to": 1861,
+          "scope": "institution_predecessor",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_01",
+              "sourceUrl": "https://brannmuseet.no/brannstasjoner/",
+              "claim": "Sagene brannstasjon ble opprettet i 1861."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1872,
+          "to": 1872,
+          "scope": "institution_predecessor",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_03",
+              "sourceUrl": "https://brannmuseet.no/brannstasjoner/",
+              "claim": "Stasjonen flyttet til Sagveien 23 i 1872."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1914,
+          "to": 1914,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_05",
+              "sourceUrl": "https://brannmuseet.no/brannstasjoner/",
+              "claim": "Stasjonen flyttet til Sandaker i 1914."
+            },
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_08",
+              "sourceUrl": "https://brannredning.no/100-ar-operativ-tjeneste/",
+              "claim": "Leif Juster flyttet med familien til den nye stasjonen i 1914."
+            }
+          ],
+          "epochIds": [
+            "historie_nasjon_massepolitikk_og_moderne_institusjoner"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        },
+        {
+          "from": 2010,
+          "to": 2010,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_11",
+              "sourceUrl": "https://brannmuseet.no/brannstasjoner/",
+              "claim": "En omfattende rehabilitering ble ferdig i 2010."
+            }
+          ],
+          "epochIds": [
+            "historie_digital_samtid_kriser_og_ny_offentlighet"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        }
+      ]
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "placeFile": "data/places/utdanning/oslo/bjoelsen_skole/bjoelsen_skole.json",
+      "category": "utdanning",
+      "claimPacket": "data/places/production/bjoelsen_skole.json",
+      "claimBlob": "105ba22d4275f223f0b3104a1fc21f64c8659aa8",
+      "people": [
+        {
+          "name": "Ove Ekman",
+          "role": "Arkitekt for eldste skolebygning",
+          "evidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_03",
+              "sourceUrl": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+              "claim": "Ove Ekman tegnet den eldste bygningen i nyrenessansestil."
+            }
+          ],
+          "existingId": null,
+          "decision": "identity and registry lookup pending",
+          "status": "candidate_not_activated"
+        }
+      ],
+      "objects": [
+        {
+          "name": "Skolekorpsets instrumenter",
+          "decision": "Korpsets stiftelse er dokumentert; bestemte instrumenter eller bevarte skoleobjekter ikke identifisert.",
+          "evidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_08",
+              "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "claim": "Skolekorpset ble stiftet i 1909."
+            }
+          ],
+          "status": "candidate_or_holdback_not_activated"
+        }
+      ],
+      "brands": {
+        "decision": "Skolekorpset er en mulig selvstendig organisasjon; egen visuell identitet og eiergrense uavklart.",
+        "status": "research_pending"
+      },
+      "categoryExpression": {
+        "kind": "productions",
+        "decision": "Undervisningsskift er organisering, ikke automatisk canonical utdanningsproduksjon. Okkupasjon er historisk kontekst, ikke kategoriens produksjon.",
+        "status": "research_pending"
+      },
+      "story": {
+        "title": "Da klasserommene forsvant",
+        "body": "Under okkupasjonen tok tyske styrker Bjølsen skole i bruk. Elevene måtte få undervisning andre steder, blant annet i private hjem og hos Frelsesarmeen. Da krigen var over, fikk skolebygningen enda en midlertidig oppgave: Røde Kors brukte den til mottak av flyktninger og frigitte fanger. Først i november 1945 ble bygningen igjen tatt i bruk til undervisning. Skolens historie viser hvordan en offentlig bygning kunne skifte funksjon under krig og frigjøring, mens undervisningen måtte organiseres utenfor den.",
+        "evidence": [
+          {
+            "claimId": "claim_bjoelsen_skole_v12_09",
+            "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+            "claim": "Tyske styrker brukte skolen under okkupasjonen."
+          },
+          {
+            "claimId": "claim_bjoelsen_skole_v12_10",
+            "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+            "claim": "Elevene fikk undervisning hos Frelsesarmeen og i private hjem."
+          },
+          {
+            "claimId": "claim_bjoelsen_skole_v12_11",
+            "sourceUrl": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+            "claim": "Røde Kors brukte skolen for flyktninger og frigitte fanger etter krigen."
+          },
+          {
+            "claimId": "claim_bjoelsen_skole_v12_12",
+            "sourceUrl": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+            "claim": "I november 1945 ble bygningen igjen brukt til undervisning."
+          }
+        ],
+        "status": "editorial_candidate_duplicate_and_source_review_pending"
+      },
+      "epochCandidates": [
+        {
+          "from": 1872,
+          "to": 1872,
+          "scope": "institution_predecessor",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_01",
+              "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "claim": "Undervisning foregikk i andre bygninger fra 1872."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1886,
+          "to": 1886,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_02",
+              "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "claim": "Skolebygningen ved Advokat Dehlis plass ble innviet i 1886."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        },
+        {
+          "from": 1909,
+          "to": 1909,
+          "scope": "institution",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_08",
+              "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "claim": "Skolekorpset ble stiftet i 1909."
+            }
+          ],
+          "epochIds": [
+            "historie_nasjon_massepolitikk_og_moderne_institusjoner"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1921,
+          "to": 1921,
+          "scope": "institution",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_06",
+              "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "claim": "I 1921 hadde skolen over 2000 elever."
+            }
+          ],
+          "epochIds": [
+            "historie_nasjon_massepolitikk_og_moderne_institusjoner"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1945,
+          "to": 1945,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_12",
+              "sourceUrl": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+              "claim": "I november 1945 ble bygningen igjen brukt til undervisning."
+            }
+          ],
+          "epochIds": [
+            "historie_krig_okkupasjon_og_etterkrigsoppgjor"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        },
+        {
+          "from": 1976,
+          "to": 1976,
+          "scope": "institution",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_16",
+              "sourceUrl": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+              "claim": "Skolekorpset var et rent guttekorps frem til 1976."
+            }
+          ],
+          "epochIds": [
+            "historie_velferdsstat_kald_krig_og_sosialdemokrati"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 2008,
+          "to": 2010,
+          "scope": "range",
+          "precision": "range_not_exact",
+          "evidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_13",
+              "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "claim": "Utvendige arbeider ble gjort i 2008–2010."
+            }
+          ],
+          "epochIds": [
+            "historie_senmoderne_globalisering_og_markedsvending",
+            "historie_digital_samtid_kriser_og_ny_offentlighet"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 2015,
+          "to": 2017,
+          "scope": "range",
+          "precision": "range_not_exact",
+          "evidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_14",
+              "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "claim": "Innvendig renovering og ventilasjonsoppgradering foregikk i 2015–2017."
+            }
+          ],
+          "epochIds": [
+            "historie_digital_samtid_kriser_og_ny_offentlighet"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_folkebad",
+      "placeFile": "data/places/historie/oslo/sagene_folkebad/sagene_folkebad.json",
+      "category": "historie",
+      "claimPacket": "data/places/production/sagene_folkebad.json",
+      "claimBlob": "c51bdb4250b148e48dde7b2a21bf72327af110b9",
+      "people": [
+        {
+          "name": "Hagbart Schytte-Berg",
+          "role": "Arkitekt for folkebadet",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_01",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad",
+              "claim": "Badet ble tegnet av Hagbart Schytte-Berg."
+            }
+          ],
+          "existingId": "hagbarth_schytte_berg",
+          "decision": "existing candidate spelling Hagbarth; verify identity before secondary link; preserve Stensparken primary anchor",
+          "status": "candidate_not_activated"
+        }
+      ],
+      "objects": [
+        {
+          "name": "Gamle fliser og fargerester",
+          "decision": "Restaureringsspor; ingen selvstendig identifisert gjenstand eller proveniens for samling.",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_10",
+              "sourceUrl": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "claim": "Gamle fliser og rester av original farge ble funnet under restaureringen."
+            }
+          ],
+          "status": "candidate_or_holdback_not_activated"
+        },
+        {
+          "name": "Karbad og fotbad",
+          "decision": "Funksjonstyper, ikke identifiserte bevarte enkeltgjenstander.",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_04",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad",
+              "claim": "Anlegget hadde dusj, karbad og fotbad."
+            }
+          ],
+          "status": "candidate_or_holdback_not_activated"
+        }
+      ],
+      "brands": {
+        "decision": "Kristiania Brændevinssamlag finansierte anlegget via legat; Oslo Badstuforening gjenåpnet det. Undersøk eksisterende ID og direkte kvalifikasjon, ikke automatisk aktivering.",
+        "status": "research_pending"
+      },
+      "categoryExpression": {
+        "kind": "historical_events",
+        "decision": "Åpningen i 1900, stengingen i 2000 og gjenåpningen i 2025 er avgrensede hendelseskandidater; fredningen i 1996 krever eget vedtaksspor i gjeldende pakke.",
+        "status": "research_pending"
+      },
+      "story": {
+        "title": "Fra vaskested til svømmehall og tilbake",
+        "body": "Folkebadet åpnet i 1900 for arbeidere som ikke hadde innlagt vann hjemme. Kommunen stilte tomten til rådighet, og et legat fra Kristiania Brændevinssamlag finansierte anlegget. Dusj, karbad og fotbad var del av tilbudet. På 1920-tallet kom et basseng knyttet til Sagene skole. Etter stengingen i 2000 ble gamle fliser og fargerester viktige spor i restaureringen, som tok utgangspunkt i 1926-utformingen. Våren 2025 åpnet Oslo Badstuforening badet for allmennheten igjen. Bygningen har fått nytt liv, men dens opprinnelige funksjon som svar på manglende vann i boligen hører til en annen historisk situasjon.",
+        "evidence": [
+          {
+            "claimId": "claim_sagene_folkebad_v12_02",
+            "sourceUrl": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+            "claim": "Folkebadet åpnet i mai 1900."
+          },
+          {
+            "claimId": "claim_sagene_folkebad_v12_03",
+            "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad",
+            "claim": "Badet ble anlagt for arbeidere uten innlagt vann i boligen."
+          },
+          {
+            "claimId": "claim_sagene_folkebad_v12_04",
+            "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad",
+            "claim": "Anlegget hadde dusj, karbad og fotbad."
+          },
+          {
+            "claimId": "claim_sagene_folkebad_v12_05",
+            "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad",
+            "claim": "Kommunen avga tomten; Kristiania Brændevinssamlags legat finansierte badet."
+          },
+          {
+            "claimId": "claim_sagene_folkebad_v12_06",
+            "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad",
+            "claim": "På 1920-tallet fikk anlegget et basseng på 12,5 meter."
+          },
+          {
+            "claimId": "claim_sagene_folkebad_v12_07",
+            "sourceUrl": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+            "claim": "Bassenget ble knyttet til Sagene skole."
+          },
+          {
+            "claimId": "claim_sagene_folkebad_v12_08",
+            "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad",
+            "claim": "Badet stengte i 2000."
+          },
+          {
+            "claimId": "claim_sagene_folkebad_v12_09",
+            "sourceUrl": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+            "claim": "Restaureringen tok utgangspunkt i utformingen fra 1926."
+          },
+          {
+            "claimId": "claim_sagene_folkebad_v12_10",
+            "sourceUrl": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+            "claim": "Gamle fliser og rester av original farge ble funnet under restaureringen."
+          },
+          {
+            "claimId": "claim_sagene_folkebad_v12_11",
+            "sourceUrl": "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
+            "claim": "Oslo Badstuforening gjenåpnet badet for allmennheten våren 2025."
+          }
+        ],
+        "status": "editorial_candidate_duplicate_and_source_review_pending"
+      },
+      "epochCandidates": [
+        {
+          "from": 1900,
+          "to": 1900,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_02",
+              "sourceUrl": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "claim": "Folkebadet åpnet i mai 1900."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        },
+        {
+          "from": 1920,
+          "to": 1929,
+          "scope": "decade",
+          "precision": "range_not_exact",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_06",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad",
+              "claim": "På 1920-tallet fikk anlegget et basseng på 12,5 meter."
+            }
+          ],
+          "epochIds": [
+            "historie_nasjon_massepolitikk_og_moderne_institusjoner"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1926,
+          "to": 1926,
+          "scope": "design_reference_not_restoration_date",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_09",
+              "sourceUrl": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "claim": "Restaureringen tok utgangspunkt i utformingen fra 1926."
+            }
+          ],
+          "epochIds": [
+            "historie_nasjon_massepolitikk_og_moderne_institusjoner"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 2000,
+          "to": 2000,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_08",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad",
+              "claim": "Badet stengte i 2000."
+            }
+          ],
+          "epochIds": [
+            "historie_senmoderne_globalisering_og_markedsvending"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        },
+        {
+          "from": 2025,
+          "to": 2025,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_11",
+              "sourceUrl": "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
+              "claim": "Oslo Badstuforening gjenåpnet badet for allmennheten våren 2025."
+            }
+          ],
+          "epochIds": [
+            "historie_digital_samtid_kriser_og_ny_offentlighet"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_kirke",
+      "placeFile": "data/places/religion/oslo/sagene_kirke/sagene_kirke.json",
+      "category": "religion",
+      "claimPacket": "data/places/production/sagene_kirke.json",
+      "claimBlob": "d7ebd563eac3de7ed690bc7ce3ef0fab6ea93140",
+      "people": [
+        {
+          "name": "Christian Fürst",
+          "role": "Arkitekt",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_02",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "claim": "Christian Fürst tegnet Sagene kirke, som ble innviet i 1891."
+            }
+          ],
+          "existingId": null,
+          "decision": "registry lookup pending",
+          "status": "candidate_not_activated"
+        },
+        {
+          "name": "Christen Brun",
+          "role": "Maler av alterbildet",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_07",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "claim": "Christen Brun malte alterbildet med motivet nedtakelsen fra korset."
+            }
+          ],
+          "existingId": null,
+          "decision": "registry lookup pending",
+          "status": "candidate_not_activated"
+        },
+        {
+          "name": "Carl Peter Parelius Essendrop",
+          "role": "Biskop ved innvielsen",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_13",
+              "sourceUrl": "https://lokalhistoriewiki.no/wiki/Sagene_kirke",
+              "claim": "Innvielsen 23. desember 1891 ble ledet av biskop Carl Peter Parelius Essendrop."
+            }
+          ],
+          "existingId": null,
+          "decision": "registry lookup pending",
+          "status": "candidate_not_activated"
+        },
+        {
+          "name": "Sigurd Nilsen",
+          "role": "Tegnet glassmaleriene",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_15",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "claim": "Glassmaleriene ble tegnet av Sigurd Nilsen og bestilt i 1906."
+            }
+          ],
+          "existingId": null,
+          "decision": "identity lookup pending",
+          "status": "candidate_not_activated"
+        },
+        {
+          "name": "Albert Hollenbach",
+          "role": "Orgelbygger knyttet til navngitt instrument",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_09",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "claim": "Hollenbach-orgelet har vært i kirken siden innvielsen i 1891."
+            },
+            {
+              "claimId": "claim_sagene_kirke_16",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/hollenbach/",
+              "claim": "Orgelbyggeren Albert Hollenbach holdt til i Neuruppin."
+            }
+          ],
+          "existingId": null,
+          "decision": "identity and source linkage review pending",
+          "status": "candidate_not_activated"
+        }
+      ],
+      "objects": [
+        {
+          "name": "Hollenbach-orgelet",
+          "decision": "Identifiserbart instrument fra innvielsen; senere utvidelser.",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_09",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "claim": "Hollenbach-orgelet har vært i kirken siden innvielsen i 1891."
+            },
+            {
+              "claimId": "claim_sagene_kirke_10",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/hollenbach/",
+              "claim": "Hovedorgelet er senere utvidet med ryggpositiv."
+            },
+            {
+              "claimId": "claim_sagene_kirke_17",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/hollenbach/",
+              "claim": "Orgelbygger J. H. Jørgensen utførte reparasjoner og utvidelser i 1956 og 1980."
+            }
+          ],
+          "status": "candidate_or_holdback_not_activated"
+        },
+        {
+          "name": "Christen Bruns alterbilde",
+          "decision": "Identifiserbart fysisk alterbilde med dokumentert motiv og forbilde.",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_07",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "claim": "Christen Brun malte alterbildet med motivet nedtakelsen fra korset."
+            },
+            {
+              "claimId": "claim_sagene_kirke_08",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "claim": "Bruns alterbilde er basert på Rubens' maleri i katedralen i Antwerpen."
+            }
+          ],
+          "status": "candidate_or_holdback_not_activated"
+        }
+      ],
+      "brands": {
+        "decision": "Menigheten er dokumentert; egen Brand-identitet og kvalifikasjon må kontrolleres.",
+        "status": "research_pending"
+      },
+      "categoryExpression": {
+        "kind": "productions",
+        "decision": "Prosesjon ved innvielsen er dokumentert religiøs praksis; vurder riktig kategoriuttrykk etter kontrakt, ikke dupliser alterbildet som verk.",
+        "status": "research_pending"
+      },
+      "story": {
+        "title": "Fra Effata til Sagene kirke",
+        "body": "Da Sagene fikk eget sogn i 1880, hadde menigheten ennå ikke sin nye kirkebygning. En sal i bedehuset Effata ble brukt som midlertidig kirke. Den 23. desember 1891 gikk en prosesjon fra Effata til den ferdige Sagene kirke, hvor biskop Carl Peter Parelius Essendrop ledet innvielsen. Prosesjonen markerer overgangen fra midlertidige lokaler til et eget kirkerom. Effata er forhistorien til menighetens nye kirke, ikke en del av selve kirkebygningen.",
+        "evidence": [
+          {
+            "claimId": "claim_sagene_kirke_01",
+            "sourceUrl": "https://snl.no/Sagene_kirke",
+            "claim": "Sagene ble eget sogn i 1880."
+          },
+          {
+            "claimId": "claim_sagene_kirke_02",
+            "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+            "claim": "Christian Fürst tegnet Sagene kirke, som ble innviet i 1891."
+          },
+          {
+            "claimId": "claim_sagene_kirke_12",
+            "sourceUrl": "https://oslobyleksikon.no/side/Sagene_kirke",
+            "claim": "Menigheten brukte en sal i bedehuset Effata som midlertidig kirke før den nye kirken stod ferdig."
+          },
+          {
+            "claimId": "claim_sagene_kirke_13",
+            "sourceUrl": "https://lokalhistoriewiki.no/wiki/Sagene_kirke",
+            "claim": "Innvielsen 23. desember 1891 ble ledet av biskop Carl Peter Parelius Essendrop."
+          },
+          {
+            "claimId": "claim_sagene_kirke_14",
+            "sourceUrl": "https://lokalhistoriewiki.no/wiki/Sagene_kirke",
+            "claim": "Det var prosesjon fra Effata til Sagene kirke ved innvielsen."
+          }
+        ],
+        "status": "editorial_candidate_duplicate_and_source_review_pending"
+      },
+      "epochCandidates": [
+        {
+          "from": 1880,
+          "to": 1880,
+          "scope": "institution_predecessor",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_01",
+              "sourceUrl": "https://snl.no/Sagene_kirke",
+              "claim": "Sagene ble eget sogn i 1880."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1891,
+          "to": 1891,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_02",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "claim": "Christian Fürst tegnet Sagene kirke, som ble innviet i 1891."
+            },
+            {
+              "claimId": "claim_sagene_kirke_13",
+              "sourceUrl": "https://lokalhistoriewiki.no/wiki/Sagene_kirke",
+              "claim": "Innvielsen 23. desember 1891 ble ledet av biskop Carl Peter Parelius Essendrop."
+            }
+          ],
+          "epochIds": [
+            "historie_revolusjoner_industri_og_demokratisering"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        },
+        {
+          "from": 1906,
+          "to": 1906,
+          "scope": "order_not_installation",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_15",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "claim": "Glassmaleriene ble tegnet av Sigurd Nilsen og bestilt i 1906."
+            }
+          ],
+          "epochIds": [
+            "historie_nasjon_massepolitikk_og_moderne_institusjoner"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 1956,
+          "to": 1956,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_17",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/hollenbach/",
+              "claim": "Orgelbygger J. H. Jørgensen utførte reparasjoner og utvidelser i 1956 og 1980."
+            }
+          ],
+          "epochIds": [
+            "historie_velferdsstat_kald_krig_og_sosialdemokrati"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        },
+        {
+          "from": 1980,
+          "to": 1980,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_17",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/hollenbach/",
+              "claim": "Orgelbygger J. H. Jørgensen utførte reparasjoner og utvidelser i 1956 og 1980."
+            }
+          ],
+          "epochIds": [
+            "historie_senmoderne_globalisering_og_markedsvending"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        },
+        {
+          "from": 2005,
+          "to": 2010,
+          "scope": "range",
+          "precision": "range_not_exact",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_11",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "claim": "Kirken var stengt fra 2005 til 2010 under omfattende arbeid mot hussopp."
+            }
+          ],
+          "epochIds": [
+            "historie_senmoderne_globalisering_og_markedsvending",
+            "historie_digital_samtid_kriser_og_ny_offentlighet"
+          ],
+          "eligibleForExactOwnPlaceAnchor": false,
+          "status": "research_only"
+        },
+        {
+          "from": 2010,
+          "to": 2010,
+          "scope": "own",
+          "precision": "year",
+          "evidence": [
+            {
+              "claimId": "claim_sagene_kirke_19",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "claim": "Sagene kirke åpnet igjen i 2010 etter rehabilitering."
+            }
+          ],
+          "epochIds": [
+            "historie_digital_samtid_kriser_og_ny_offentlighet"
+          ],
+          "eligibleForExactOwnPlaceAnchor": true,
+          "status": "research_only"
+        }
+      ]
+    }
+  ]
+}

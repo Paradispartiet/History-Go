@@ -1,0 +1,52 @@
+{
+  "status": "concept_metadata_prepared_on_separate_branch",
+  "baseline": "40307380a61c4801a03da4b085306da023fbe010",
+  "sites": [
+    {
+      "id": "bentsebrua",
+      "questions": 21,
+      "conceptReferences": 40,
+      "matchingExistingRegistryLabels": 25
+    },
+    {
+      "id": "grunerbrua",
+      "questions": 21,
+      "conceptReferences": 36,
+      "matchingExistingRegistryLabels": 23
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "questions": 21,
+      "conceptReferences": 38,
+      "matchingExistingRegistryLabels": 9
+    },
+    {
+      "id": "bjoelsen_skole",
+      "questions": 21,
+      "conceptReferences": 37,
+      "matchingExistingRegistryLabels": 0
+    },
+    {
+      "id": "sagene_folkebad",
+      "questions": 21,
+      "conceptReferences": 38,
+      "matchingExistingRegistryLabels": 10
+    },
+    {
+      "id": "sagene_kirke",
+      "questions": 21,
+      "conceptReferences": 35,
+      "matchingExistingRegistryLabels": 1
+    }
+  ],
+  "totals": {
+    "questions": 126,
+    "conceptReferences": 224,
+    "existingLabelMatches": 68
+  },
+  "notes": [
+    "Knowledge warning codes in actual canonical generator: missing_concept_ids and editorial_emne_review_required. All 21 Bentsebrua draft questions had no concept metadata; earlier isolated run linked all 21 with no new unresolved emne links. Missing concepts is the supported explanation, exact per-question diagnostics awaited.",
+    "Editorial labels only; generator is authoritative for IDs, no generated registry or manifest changes. Added target-specific diagnostic and require zero warnings for this target. No change to global warning policy.",
+    "Separate branch preserves queued CI on PR 7847. No CI result, merge or activation yet. Bjølsen category production profile still not established."
+  ]
+}

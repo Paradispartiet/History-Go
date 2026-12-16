@@ -1,0 +1,134 @@
+{
+  "schema": "akerselva_object_identity_source_review_v1",
+  "date": "2026-12-14",
+  "baseline": "55ad9fd7c5922bb4dfd8ce87465b12a2825e2d74",
+  "scope": "K0 research; two candidate card texts and individual vehicle identities, not canonical activation",
+  "placeId": "sagene_brannstasjon",
+  "previous": "vehicle-and-portrait-evidence-v92.json",
+  "candidates": [
+    {
+      "id": "sagene_brannstasjon_vann_roykdykkerbil_ra41585",
+      "title": "Vann- og røykdykkerbilen fra 2008",
+      "type": "historical_fire_rescue_vehicle",
+      "registration": "RA 41585",
+      "vehicleModel": "Mercedes-Benz Sprinter 518/43 KA",
+      "year": 2008,
+      "desc": "Denne vann- og røykdykkerbilen, en Mercedes-Benz Sprinter fra 2008, var tilknyttet Sagene brannstasjon. Kjøretøyet viser hvordan brannvesenets arbeid omfatter mer enn selve brannslokkingen: spesialutstyr og støtte til røykdykking har også krevd egne biler.",
+      "why_here": "Kjøretøyregistrering RA 41585 og stasjonstilknytning samsvarer i to kjøretøykatalogers tilgjengelige opplysninger.",
+      "physicalObject": true,
+      "placeSpecific": true,
+      "collectable": false,
+      "whereToFind": "Historisk kjøretøy; ikke oppfordre til å lete etter det ved dagens brannstasjon. Nåværende oppholdssted ikke bekreftet.",
+      "sourceEvidence": [
+        {
+          "url": "https://modell-utrykning.com/utskiftet-kjoretoy-oslo-brann-og-redningsetat/",
+          "locator": "O 32, RA 41585",
+          "status": "full text opened",
+          "supports": [
+            "registration",
+            "model year",
+            "vehicle function",
+            "station"
+          ],
+          "notes": "Reports donation to Ukraine via aid organization; not independently confirmed, omit from card text."
+        },
+        {
+          "url": "https://bos-fahrzeuge.info/einsatzfahrzeuge/96423/Oslo_-_Oslo_Brann-_og_Redningsetat_-_GW-AtemschutzWasser_-_32_aD/photo/302241",
+          "locator": "indexed registration and station fields",
+          "status": "indexed result only; direct page blocked by verification challenge",
+          "supports": [
+            "registration",
+            "station"
+          ]
+        }
+      ],
+      "imageStatus": "No rights-cleared photograph; source photo credited to Egenes. Need full independent source and original marked member illustration or licensed photograph.",
+      "decision": "individual identity strengthened; retain candidate pending complete independent review and media"
+    },
+    {
+      "id": "sagene_brannstasjon_brannlift_ra42508",
+      "title": "Brannliften fra 2010",
+      "type": "historical_aerial_rescue_vehicle",
+      "registration": "RA 42508",
+      "vehicleModel": "Scania P380",
+      "year": 2010,
+      "desc": "En Scania P380 fra 2010 med redningskurv er dokumentert i den tidligere kjøretøyparken ved Sagene. Høyderedskap som dette gjorde det mulig å arbeide og redde mennesker over bakkenivå. I januar 2024 dokumenterte leverandøren at Sagene hadde erstattet en eldre brannlift med en stigebil.",
+      "why_here": "Registreringsnummeret identifiserer den eldre bilen i kjøretøykatalogene. Leverandøren bekrefter utskiftingen, men oppgir ikke registreringsnummer for bilen som ble erstattet.",
+      "physicalObject": true,
+      "placeSpecific": true,
+      "collectable": false,
+      "whereToFind": "Historisk kjøretøy; dagens oppholdssted er ikke bekreftet.",
+      "sourceEvidence": [
+        {
+          "url": "https://modell-utrykning.com/utskiftet-kjoretoy-oslo-brann-og-redningsetat/",
+          "locator": "RA 42508, Scania P380, duplicate entries consolidated",
+          "status": "full text opened",
+          "supports": [
+            "registration",
+            "model year",
+            "rescue basket"
+          ],
+          "notes": "Duplicate entries refer to the same vehicle; do not create duplicate objects. One reports donation, unconfirmed."
+        },
+        {
+          "url": "https://bos-fahrzeuge.info/einsatzfahrzeuge/117520/Oslo_-_Oslo_Brann-_og_Redningsetat_-_TLK_-_33",
+          "locator": "indexed registration and description naming Sagene",
+          "status": "indexed result only; direct page blocked",
+          "supports": [
+            "registration",
+            "station",
+            "aerial rescue function"
+          ]
+        },
+        {
+          "url": "https://www.egenes.as/enda-en-stigebil-til-oslo?PageSpeed=noscript",
+          "locator": "delivery January 2024",
+          "status": "indexed supplier record",
+          "supports": [
+            "station replaced older lift with ladder truck"
+          ],
+          "doesNotSupport": [
+            "registration of replaced lift"
+          ]
+        }
+      ],
+      "imageStatus": "No established reuse license; no photo copied.",
+      "decision": "individual identity strengthened; retain pending independent full-page verification and member image"
+    }
+  ],
+  "otherLead": {
+    "registration": "A BV 25 (T 22243)",
+    "model": "Dodge T 222",
+    "year": 1944,
+    "stationYears": "1946–1955",
+    "source": "https://modell-utrykning.com/utskiftet-kjoretoy-oslo-brann-og-redningsetat/",
+    "decision": "Single specialist catalogue only, vehicle function unspecified; no third object accepted."
+  },
+  "christenBrun": {
+    "source": "https://slaegtsbibliotek.dk/2025/944411.pdf#page=138",
+    "finding": "Full indexed text confirms the portrait caption Konservator Christen Brun occurs after the printed page 133 marker and before the printed page 134 marker in the same biographical entry. Correct printed image page is 134, not 133 as V93 claimed. Adjacent entry identifies the painter 1828–1905.",
+    "identityCrosscheck": "https://nkl.snl.no/Christen_Brun",
+    "status": "PDF text accessible via indexed link; screenshots for PDF pages 138 and 139 both failed. Image and rights remain unverified."
+  },
+  "counts": {
+    "newIndividualVehicleCandidates": 2,
+    "newCandidateTexts": 2,
+    "additionalUnverifiedLead": 1,
+    "canonicalMembersAdded": 0,
+    "newImages": 0
+  },
+  "quality": {
+    "correctness": 4,
+    "coverage": 2,
+    "editorial": 4,
+    "technical": 3,
+    "responsibility": 5,
+    "maintainability": 4,
+    "total": 22
+  },
+  "limits": [
+    "Two source domains, but independent BOS full page is inaccessible and independent authorship not established. Do not treat indexed fields as fully reviewed documentary sources.",
+    "No changes to active Place profiles, manifests, runtime, image or prior V96 test.",
+    "No claims about current emergency vehicle deployment or access."
+  ]
+}

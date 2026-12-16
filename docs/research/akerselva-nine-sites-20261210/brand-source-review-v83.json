@@ -1,0 +1,60 @@
+{
+  "schema": "akerselva_brand_source_review_v1",
+  "status": "visual_identity_reviewed_transfer_pending",
+  "priorHead": "61c607286789e1c8d1ba092a8e5130b8053cd727",
+  "sourceRun": 49266719501,
+  "sourceArtifact": 16739299366,
+  "sourceArtifactSha256": "9918309ff8174c632a8e2910a2adde1defa066a00df9d19a9729607a776d5761",
+  "reviewDate": "2026-12-14",
+  "reviewMethod": "Downloaded archive; exact SHA-256 verified locally; PDF page one rendered and compared with its sole embedded image; JPEG opened directly.",
+  "candidates": [
+    {
+      "id": "oslo_badstuforening",
+      "sourceFile": "oslo_badstuforening.pdf",
+      "sourceSha256": "109a740fa439ec779724dd3e507dd8f098a9e17db0c9e042fdb6f5605dbca6ab",
+      "sourcePage": "https://oslobadstuforening.no/wp-content/uploads/2025/09/Horingssvar-Oslo-Kommune-Behovsplan-for-friluftsliv-park-og-naernatur-2026-2035.pdf",
+      "page": 1,
+      "dimensions": [
+        529,
+        95
+      ],
+      "visual": "Complete circular emblem with three stylized birds and OSLO BADSTUFORENING wordmark; matches rendered official document.",
+      "transformation": "Extract sole embedded image from page one without rescaling, redrawing or modifying mark.",
+      "proposedAsset": "bilder/kort/brands/oslo_badstuforening.png"
+    },
+    {
+      "id": "bjoelsen_skoles_musikkorps",
+      "sourceFile": "bjoelsen_skoles_musikkorps.jpg",
+      "sourceSha256": "9c0f838e39e2ef2baca51d8c18e189655254e63f3aff77e12ae562c4f59b20e2",
+      "sourcePage": "https://bsmk.skolemusikk.no/",
+      "sourceAsset": "https://bsmk.skolemusikk.no/data/files/bsmk_logo1.jpg",
+      "dimensions": [
+        121,
+        117
+      ],
+      "visual": "Round black and white lyre emblem with Bjølsen Skoles Musikkorps text; identity matches.",
+      "transformation": "Preserve original JPEG bytes; limited native resolution.",
+      "proposedAsset": "bilder/kort/brands/bjoelsen_skoles_musikkorps.jpg"
+    }
+  ],
+  "rightsAssessment": {
+    "basis": "official_brand_site_referential_identification",
+    "separateReuseLicense": "Not established",
+    "usageContext": "referential_identification",
+    "noEndorsement": true,
+    "limits": "Only identifying mark, not endorsement or reproduction of PDF body; final registry and runtime review pending."
+  },
+  "checks": {
+    "originalsDownloaded": 2,
+    "originalHashesMatched": 2,
+    "visualIdentityReviewed": 2,
+    "permanentAssetsImported": 0,
+    "activeMappingsChanged": 0,
+    "actualMemberPreview": "not_run"
+  },
+  "otherBlocker": {
+    "run": 49266719116,
+    "job": 151574245415,
+    "description": "WebKit iPad Explore tap timeout; phone Chromium and both map/place taps passed. Cause not established; no unrelated UI edits."
+  }
+}

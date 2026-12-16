@@ -1,0 +1,40 @@
+{
+  "status": "partial_source_review_and_quiz_contract_repair_not_activated",
+  "baseline": "f05a195d00cabb0d15ca6e49cbe226d11b971ce5",
+  "observedMain": "af2b29ce264e0eaba98dc402a1fe781a1832884c",
+  "classification": "K1 quiz draft and source data; no shared runtime or CI changes",
+  "counts": {
+    "sites": 6,
+    "questions": 126,
+    "questionClaimParity": 126,
+    "correctAnswerIndices": 126,
+    "directOpeningQuestions": 84,
+    "sourceDocumentsReopened": 4,
+    "canonicalSourceBriefsAdded": 1
+  },
+  "checks": {
+    "claimFamilies": "Aligned with existing Grini staging family function; optional method and theory bindings copied into paired brief claims.",
+    "answerPositions": "Each package has 5–6 answers in each of four slots; 5–7 of 20 adjacent transitions follow cyclic pattern instead of 20/20. Deterministic schedules repeat across some packages; runtime shuffling remains mandatory.",
+    "exactNormalizedQuestionDuplicateAudit": "0 within each package; semantic overlap review incomplete.",
+    "existingMainComparison": "Compared base-to-main and base-to-branch: no same-path changes among returned file lists, 20 main paths and 83 PR paths. Not a merge or rebase proof.",
+    "manifestAudit": "No matching seven place or quiz targets in observed main manifest. Full archive and global IDs audit pending."
+  },
+  "sourceReview": {
+    "target": "bentsebrua",
+    "path": "data/quiz/production_briefs/by/bentsebrua.json",
+    "status": "partial",
+    "reviewedDocuments": 4,
+    "sourceUrls": [
+      "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+      "https://oslobyleksikon.no/side/Bentsebrua",
+      "https://commons.wikimedia.org/wiki/File:Tram_Bentsebrugata.jpg",
+      "https://mitpress.mit.edu/9780262561495/studies-in-tectonic-culture/"
+    ],
+    "review": "Reopened all four documents, verified source coverage; three prompts revised. Provisional narrow decision only; complete quiz and archive audit not signed."
+  },
+  "remaining": [
+    "No active quiz targets or place targets. No Knowledge IDs fabricated. No Knowledge-only input added because canonical generator requires reviewed per-question sources AND stable existing KU IDs; current drafts do not satisfy this gate.",
+    "Official context builder, canonical quiz audits and Knowledge generator not run: no repository checkout or gh in active shell. Existing CI runs only their configured checks; don't treat them as new quiz integration tests.",
+    "Full source review remaining for five sites, Vøyenbrua separate ten candidate bank, semantic duplicates, method/theory gap for Grünerbrua and Sagene brannstasjon; utdanning profile gap. All seven still inactive."
+  ]
+}

@@ -141,3 +141,81 @@ test("Villa Romsli loads QuizCard through the art-category manifest", async () =
   assert.equal(window.document.querySelectorAll("#pcQuizCardContent .pc-rendered-quiz-card li").length,10);
   dom.window.close();
 });
+
+
+test("Religion and Utdanning are loaded via the category manifests, independently of other failures", async () => {
+  const real = JSON.parse(fs.readFileSync("data/quizcards/religion/topp10_religion_oslo_minimum_v1_batch1.json", "utf8"));
+  const manifest = JSON.parse(fs.readFileSync("data/quizcards/religion/manifest.json", "utf8"));
+  const education = JSON.parse(fs.readFileSync("data/quizcards/utdanning/manifest.json", "utf8"));
+  assert.deepEqual(education.collections, [], "No education candidate may be activated yet");
+  for (const [category, id, collectionName, collection, categoryManifest] of [
+    ["religion", "akershus_slottskirke", "topp10_religion_oslo_minimum_v1_batch1.json", real, manifest],
+    ["utdanning", "fixture_school", "fixture.json", {cards:[{categoryId:"utdanning",targetId:"fixture_school",title:"Fixture school",questions:[{number:1,question:"Fixture?",answer:"Yes"}]}]}, {collections:["fixture.json"]}]
+  ]) {
+    const dom = new JSDOM('<!doctype html><body><button id="pcFrontCardFlip"></button><div id="pcQuizCardContent" hidden></div><img id="pcQuizCardImage" alt=""></body>', {url:"https://history-go.test/",runScripts:"outside-only"});
+    try {
+      const {window}=dom, requests=[];
+      window.TEST_MODE=true;window.visited={};window.HG_I18N={t:(_k,fallback)=>fallback};window.openPlaceCard=async()=>true;
+      window.DataHub={loadQuizCardsCollection:async p=>{requests.push(p);if(p==="sport/manifest.json")throw Error("fixture network failure");if(p===category+"/manifest.json")return categoryManifest;if(p===category+"/"+collectionName)return collection;return null;}};
+      window.eval(bundle);
+      await window.openPlaceCard({id,category,name:id});
+      assert.ok(requests.includes(category+"/manifest.json"));
+      assert.ok(requests.includes(category+"/"+collectionName));
+      const content=window.document.getElementById("pcQuizCardContent");
+      assert.equal(content.hidden,false);
+      assert.equal(content.querySelectorAll(".pc-rendered-quiz-list li").length,category==="religion"?10:1);
+      assert.ok(window.document.getElementById("pcFrontCardFlip").classList.contains("has-quiz-card"));
+    } finally {dom.window.close()}
+  }
+});
+test("legacy loader lists both manifests and tolerates one unavailable manifest",async()=>{
+  const source=fs.readFileSync("js/ui/place-card.js","utf8");
+  // Run exactly the shipped manifest resolver without bootstrapping unrelated UI.
+  const start=source.indexOf("const PLACE_CARD_QUIZ_CARD_MANIFEST_PATHS =");
+  const end=source.indexOf("function loadPlaceCardQuizCollections()",start);
+  assert.ok(start>=0&&end>start);
+  const dom=new JSDOM("<!doctype html>",{runScripts:"outside-only"});
+  try{
+    const {window}=dom;
+    window.fetch=async p=>{
+      if(p.includes("/sport/"))throw Error("fixture failure");
+      if(p.includes("/religion/"))return {ok:true,json:async()=>({collections:["religion-fixture.json"]})};
+      if(p.includes("/utdanning/"))return {ok:true,json:async()=>({collections:["education-fixture.json"]})};
+      return {ok:true,json:async()=>({collections:[]})};
+    };
+    const paths=await window.eval(source.slice(start,end)+"\nloadPlaceCardQuizCollectionPaths();");
+    assert.deepEqual(Array.from(paths).sort(),["religion/religion-fixture.json","utdanning/education-fixture.json"]);
+  }finally{dom.window.close()}
+});
+
+test("rendered quiz ownership survives same-place progressive image refresh, but not a different place", async () => {
+  const source = fs.readFileSync("js/ui/place-card.js", "utf8");
+  const start = source.indexOf("function setPlaceCardQuizImage(");
+  const end = source.indexOf("// Data-renderet quizkort", start);
+  assert.ok(start >= 0 && end > start);
+  const dom = new JSDOM('<!doctype html><body><div id="placeCard" data-current-place-id="fixture_school"><button id="pcFrontCardFlip"></button><div id="pcQuizCardContent" hidden></div><img id="pcQuizCardImage" alt=""></div></body>', {url:"https://history-go.test/",runScripts:"outside-only"});
+  try {
+    const {window}=dom;
+    window.TEST_MODE=true;window.visited={};window.HG_I18N={t:(_k,fallback)=>fallback};
+    window.openPlaceCard=async()=>true;
+    window.DataHub={loadQuizCardsCollection:async p=>p==="utdanning/manifest.json"?{collections:["fixture.json"]}:p==="utdanning/fixture.json"?{cards:[{categoryId:"utdanning",targetId:"fixture_school",title:"Fixture school",questions:[{number:1,question:"Fixture?",answer:"Yes"}]}]}:null};
+    window.resolveQuizCardImage=()=>"";window.tUI=(_key,fallback)=>fallback;
+    window.eval(source.slice(start,end));
+    window.eval(bundle);
+    const card=window.document.getElementById("pcFrontCardFlip"),content=window.document.getElementById("pcQuizCardContent"),img=window.document.getElementById("pcQuizCardImage");
+    const place={id:"fixture_school",category:"utdanning",name:"Fixture school"};
+    await window.openPlaceCard(place);
+    assert.equal(content.dataset.placeId,place.id);
+    card.dataset.currentPlaceId=place.id;
+    card.classList.add("is-flipped");
+    window.setPlaceCardQuizImage(card,img,place);
+    assert.ok(card.classList.contains("is-flipped"));
+    assert.ok(card.classList.contains("has-quiz-card"));
+    assert.equal(card.getAttribute("aria-label"),"Vis frontbilde");
+    await window.openPlaceCard(place);
+    assert.equal(card.getAttribute("aria-label"),"Vis frontbilde");
+    window.setPlaceCardQuizImage(card,img,{id:"different_place"});
+    assert.equal(card.classList.contains("is-flipped"),false);
+    assert.equal(card.classList.contains("has-quiz-card"),false);
+  } finally {dom.window.close()}
+});

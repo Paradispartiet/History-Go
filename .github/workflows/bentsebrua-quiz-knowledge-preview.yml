@@ -1,0 +1,96 @@
+name: Bentsebrua quiz Knowledge disposable preview
+on:
+  pull_request:
+    paths:
+      - 'data/quiz/production_briefs/**'
+      - 'docs/research/akerselva-nine-sites-20261210/bjoelsen-skole-profile-overlay-v29.json'
+      - 'docs/research/akerselva-nine-sites-20261210/quiz-v*/**'
+      - 'scripts/simulate-bentsebrua-quiz-knowledge.mjs'
+      - 'scripts/simulate-akerselva-quiz-knowledge.mjs'
+      - 'scripts/simulate-akerselva-place-preview.mjs'
+      - 'scripts/preview-sagene-kirke-placecard.mjs'
+      - 'tests/akerselva-place-preview.test.mjs'
+      - 'scripts/akerselva-quizcard-candidates.mjs'
+      - 'scripts/verify-akerselva-quizcard-candidate-dom.mjs'
+      - 'tests/place-quizcards-category-manifests.test.mjs'
+      - 'js/ui/placeQuizCards.ts'
+      - 'js/ui/place-card-quizcards-patch.js'
+      - 'js/ui/place-card.js'
+      - 'data/quizcards/utdanning/manifest.json'
+      - 'tests/bentsebrua-quiz-knowledge-preflight.test.mjs'
+      - 'tests/akerselva-quiz-knowledge-preflight.test.mjs'
+      - '.github/workflows/bentsebrua-quiz-knowledge-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: bentsebrua-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.event.pull_request.number == 7847 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - run: git diff --exit-code -- js/ui/place-card-quizcards-patch.js dist/web/place-card-quizcards-patch.js
+      - run: node --test tests/bentsebrua-quiz-knowledge-preflight.test.mjs tests/akerselva-quiz-knowledge-preflight.test.mjs tests/place-quizcards-category-manifests.test.mjs
+      - run: npm run build:scripts
+      - name: Run disposable seven-target canonical context and Knowledge probe
+        env:
+          AKERSELVA_DISPOSABLE_PREVIEW: '1'
+        run: node scripts/simulate-akerselva-quiz-knowledge.mjs
+      - name: Retain diagnostic JSON only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: akerselva-quiz-knowledge-preview
+          path: ${{ runner.temp }}/akerselva-preview/result.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Retain generated review candidate only after all checks pass
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: akerselva-quiz-knowledge-candidate
+          path: ${{ runner.temp }}/akerselva-preview/candidate/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify temporary place index and place-open materialization
+        env:
+          AKERSELVA_DISPOSABLE_PREVIEW: '1'
+        run: |
+          node --test tests/akerselva-place-preview.test.mjs
+          node scripts/simulate-akerselva-place-preview.mjs
+      - name: Retain place materialization diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: akerselva-place-materialization-preview
+          path: ${{ runner.temp }}/akerselva-place-preview/result.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Install Chromium once for focused church preview
+        if: success()
+        run: npx playwright install --with-deps chromium
+      - name: Preview Sagene kirke in the actual app (mobile, tablet, desktop)
+        if: success()
+        env:
+          AKERSELVA_DISPOSABLE_PREVIEW: '1'
+        run: node scripts/preview-sagene-kirke-placecard.mjs
+      - name: Retain church PlaceCard visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sagene-kirke-placecard-preview
+          path: ${{ runner.temp }}/sagene-kirke-placecard-preview/
+          if-no-files-found: warn
+          retention-days: 7

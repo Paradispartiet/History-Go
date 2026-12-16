@@ -1,0 +1,830 @@
+{
+  "status": "research_draft_not_canonical_review",
+  "baseline": "6636e2dec0d0759090f7471a133d92d770f6a301",
+  "scope": "Seven V6 drafts; no runtime or manifest activation. Brenna and spinneriet held back.",
+  "priorWork": {
+    "fagverkRegistry": "No exact place ID in main registry at inspection",
+    "languageManifest": "No exact place ID in main place_files at inspection",
+    "priorPR": "7342 identified; per-site alias and prior accepted subsystem audit remains incomplete"
+  },
+  "count": {
+    "sites": 7,
+    "claimsRead": 71,
+    "lenses": 21,
+    "questions": 28,
+    "terms": 21,
+    "collectionCandidates": 19
+  },
+  "notes": [
+    "Claim links validated against each exact V6 claim file, not independently reverified. Definitions and chapter/emne bindings are candidates, not approved.",
+    "Folkebad and church require complete canonical topic resolution; all seven require per-lens links, profile and own-place audit.",
+    "No canonical data, images, geometry, quiz or manifests are changed."
+  ],
+  "sites": [
+    {
+      "placeId": "bentsebrua",
+      "placeFile": "data/places/by/oslo/bentsebrua/bentsebrua.json",
+      "status": "research_draft_not_runtime",
+      "fagverk": {
+        "title": "Broen som forbindelse og konstruksjon",
+        "article": "Bentsebrua knytter vestbredden til Torshov. Hovedspennet og det mindre sidespennet viser to ulike måter å bære en ferdselslinje på. Den tidligere trikkelinjen gir broen en ekstra transporthistorisk dimensjon.",
+        "claimIds": [
+          "claim_bentsebrua_02",
+          "claim_bentsebrua_04",
+          "claim_bentsebrua_06",
+          "claim_bentsebrua_07",
+          "claim_bentsebrua_08"
+        ],
+        "bindingCandidate": {
+          "subject": "by",
+          "chapter": "urbanisme-idealer-forbindelser-fortetting",
+          "domain": "urbanisme",
+          "emne": "em_by_infrastruktur_mobilitet",
+          "status": "candidate_not_manifest_validated"
+        },
+        "lenses": [
+          {
+            "title": "To spenn, ulike bæresystemer",
+            "claimIds": [
+              "claim_bentsebrua_04",
+              "claim_bentsebrua_06",
+              "claim_bentsebrua_07"
+            ]
+          },
+          {
+            "title": "Elva som skille og forbindelse",
+            "claimIds": [
+              "claim_bentsebrua_02"
+            ]
+          },
+          {
+            "title": "Trikkens historiske trasé",
+            "claimIds": [
+              "claim_bentsebrua_08"
+            ]
+          }
+        ],
+        "investigationQuestions": [
+          "Hvor skifter broen mellom fagverk og bjelker?",
+          "Hvordan knytter broen de to breddene sammen?",
+          "Hvilke kilder kan dokumentere den tidligere trikketraseen?",
+          "Hvorfor kan ikke dagens trafikk alene forklare broens historiske funksjon?"
+        ],
+        "observation": {
+          "text": "Se etter forskjellen mellom hovedspennet og sidespennet fra offentlig gangareal.",
+          "claimIds": [
+            "claim_bentsebrua_06",
+            "claim_bentsebrua_07"
+          ]
+        }
+      },
+      "languageCandidates": [
+        {
+          "id": "bentsebrua_research_term_1",
+          "term": "Bentsebrua",
+          "meaning": "Navn på broen med forbindelse til Bentse Brug.",
+          "placeEvidence": "claim_bentsebrua_03",
+          "sourceUrl": "https://oslobyleksikon.no/side/Bentsebrua",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "bentsebrua_research_term_2",
+          "term": "fagverk",
+          "meaning": "Bæresystem sammensatt av staver; her knyttet til hovedspennet.",
+          "placeEvidence": "claim_bentsebrua_06",
+          "sourceUrl": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "bentsebrua_research_term_3",
+          "term": "spenn",
+          "meaning": "Den delen av en bro som ligger mellom to understøttelser.",
+          "placeEvidence": "claim_bentsebrua_04",
+          "sourceUrl": "https://oslobyleksikon.no/side/Bentsebrua",
+          "definitionReview": "pending lexical source; place relevance traced"
+        }
+      ],
+      "collectionCandidates": [
+        {
+          "kind": "structures",
+          "label": "Broens hoved- og sidespenn",
+          "claimIds": [
+            "claim_bentsebrua_04",
+            "claim_bentsebrua_06",
+            "claim_bentsebrua_07"
+          ],
+          "decision": "Egenskaper ved selve Place; ikke opprett duplikat-Structure uten kontraktgrunnlag.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "brands",
+          "label": "Bentse Brug",
+          "claimIds": [
+            "claim_bentsebrua_03"
+          ],
+          "decision": "Navneforbindelse, ikke dokumentert egen virksomhet på broflaten. Ikke aktiver.",
+          "status": "not_activated"
+        }
+      ]
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "placeFile": "data/places/utdanning/oslo/bjoelsen_skole/bjoelsen_skole.json",
+      "status": "research_draft_not_runtime",
+      "fagverk": {
+        "title": "Skolebygningen som historisk læringsmiljø",
+        "article": "Den gamle skolebygningen og den senere utvidelsen forteller om skiftende behov. Delingen av skolegården etter kjønn, undervisning i skift og bruk av andre lokaler under okkupasjonen viser at skolehverdag også formes av plass, organisering og historiske hendelser.",
+        "claimIds": [
+          "claim_bjoelsen_skole_02",
+          "claim_bjoelsen_skole_03",
+          "claim_bjoelsen_skole_04",
+          "claim_bjoelsen_skole_05",
+          "claim_bjoelsen_skole_06",
+          "claim_bjoelsen_skole_08",
+          "claim_bjoelsen_skole_09"
+        ],
+        "bindingCandidate": {
+          "subject": "utdanning",
+          "chapter": "utdanningshistorie-fellesskole-reformer-og-historisk-dommekraft",
+          "domain": "utdanningshistorie",
+          "emne": "em_utdanning_utdanningshistorie",
+          "status": "candidate_not_manifest_validated"
+        },
+        "lenses": [
+          {
+            "title": "Kjønn og romfordeling",
+            "claimIds": [
+              "claim_bjoelsen_skole_03"
+            ]
+          },
+          {
+            "title": "Elevtall og kapasitet",
+            "claimIds": [
+              "claim_bjoelsen_skole_05",
+              "claim_bjoelsen_skole_06"
+            ]
+          },
+          {
+            "title": "Skolegang uten ordinære lokaler",
+            "claimIds": [
+              "claim_bjoelsen_skole_08",
+              "claim_bjoelsen_skole_09"
+            ]
+          }
+        ],
+        "investigationQuestions": [
+          "Hvordan var skolegården opprinnelig delt?",
+          "Hvordan kan undervisningsskift avhjelpe plassmangel?",
+          "Hva skiller arkitekturtrekkene i de to byggefasene?",
+          "Hva må andre kilder fortelle om elevenes erfaringer under okkupasjonen?"
+        ],
+        "observation": {
+          "text": "Sammenlign bygningenes fasader fra offentlig areal; historisk kjønnsdeling kan ikke antas synlig i dag.",
+          "claimIds": [
+            "claim_bjoelsen_skole_02",
+            "claim_bjoelsen_skole_03",
+            "claim_bjoelsen_skole_04"
+          ]
+        }
+      },
+      "languageCandidates": [
+        {
+          "id": "bjoelsen_skole_research_term_1",
+          "term": "undervisningsskift",
+          "meaning": "Fordeling av undervisning på ulike tider av dagen.",
+          "placeEvidence": "claim_bjoelsen_skole_06",
+          "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "bjoelsen_skole_research_term_2",
+          "term": "nyrenessanse",
+          "meaning": "Historiserende stil som bruker former fra renessansen.",
+          "placeEvidence": "claim_bjoelsen_skole_02",
+          "sourceUrl": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "bjoelsen_skole_research_term_3",
+          "term": "mellomtrinn",
+          "meaning": "Skoletrinn mellom småskole og ungdomstrinn.",
+          "placeEvidence": "claim_bjoelsen_skole_12",
+          "sourceUrl": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "definitionReview": "pending lexical source; place relevance traced"
+        }
+      ],
+      "collectionCandidates": [
+        {
+          "kind": "people",
+          "label": "Ove Ekman",
+          "claimIds": [
+            "claim_bjoelsen_skole_02"
+          ],
+          "decision": "Arkitekt; slå opp eksisterende People-ID og dokumenter direkte relasjon.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "brands",
+          "label": "Bjølsen skolekorps",
+          "claimIds": [
+            "claim_bjoelsen_skole_07"
+          ],
+          "decision": "Stiftelse dokumentert; vurder institusjonskontrakt og eget stedsscope.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "historical_events",
+          "label": "Skolens bruk under okkupasjonen",
+          "claimIds": [
+            "claim_bjoelsen_skole_08",
+            "claim_bjoelsen_skole_09"
+          ],
+          "decision": "Undersøk nøyaktig hendelsesavgrensning; ikke anta egen event-ID.",
+          "status": "not_activated"
+        }
+      ]
+    },
+    {
+      "placeId": "grunerbrua",
+      "placeFile": "data/places/by/oslo/grunerbrua/grunerbrua.json",
+      "status": "research_draft_not_runtime",
+      "fagverk": {
+        "title": "Ett brosted, flere historiske broer",
+        "article": "Brostedets historie strekker seg tilbake til middelalderen. Navnene Akers Bro og Møllebroen peker mot tidligere forbindelser og mølledrift. Dagens bro erstattet trebroen i 1953; alder på brostedet må derfor skilles fra alder på dagens byggverk.",
+        "claimIds": [
+          "claim_grunerbrua_02",
+          "claim_grunerbrua_03",
+          "claim_grunerbrua_04",
+          "claim_grunerbrua_09"
+        ],
+        "bindingCandidate": {
+          "subject": "by",
+          "chapter": "urbanisme-idealer-forbindelser-fortetting",
+          "domain": "urbanisme",
+          "emne": "em_by_barrierer_forbindelser",
+          "status": "candidate_not_manifest_validated"
+        },
+        "lenses": [
+          {
+            "title": "Brosted kontra nåværende bro",
+            "claimIds": [
+              "claim_grunerbrua_02",
+              "claim_grunerbrua_09"
+            ]
+          },
+          {
+            "title": "Mølle og privat forbindelse",
+            "claimIds": [
+              "claim_grunerbrua_03",
+              "claim_grunerbrua_04"
+            ]
+          },
+          {
+            "title": "Kommunal overtakelse og gatenett",
+            "claimIds": [
+              "claim_grunerbrua_07",
+              "claim_grunerbrua_08"
+            ]
+          }
+        ],
+        "investigationQuestions": [
+          "Hvorfor er ikke en middelalderomtale bevis for dagens bros alder?",
+          "Hva forteller navnet Møllebroen om tidligere bruk?",
+          "Hva endret seg da byen overtok broen?",
+          "Hvordan kan historiske kart brukes til å undersøke gatenettet?"
+        ],
+        "observation": {
+          "text": "Følg forbindelsen mellom Møllerveien og Nordre gate; skill den fra fossen.",
+          "claimIds": [
+            "claim_grunerbrua_01"
+          ]
+        }
+      },
+      "languageCandidates": [
+        {
+          "id": "grunerbrua_research_term_1",
+          "term": "Akers Bro",
+          "meaning": "Historisk navn på den eldre forbindelsen ved Nedre Foss.",
+          "placeEvidence": "claim_grunerbrua_03",
+          "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "grunerbrua_research_term_2",
+          "term": "Møllebroen",
+          "meaning": "Senere historisk navn på den gamle forbindelsen.",
+          "placeEvidence": "claim_grunerbrua_03",
+          "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "grunerbrua_research_term_3",
+          "term": "Grünerbrua",
+          "meaning": "Bronavn knyttet til Grüner-slekten.",
+          "placeEvidence": "claim_grunerbrua_06",
+          "sourceUrl": "https://lokalhistoriewiki.no/wiki/Gr%C3%BCnerbrua",
+          "definitionReview": "pending lexical source; place relevance traced"
+        }
+      ],
+      "collectionCandidates": [
+        {
+          "kind": "people",
+          "label": "Karl XII",
+          "claimIds": [
+            "claim_grunerbrua_05"
+          ],
+          "decision": "Hendelse gjelder forgjengerbro; historisk brostedskobling, ikke dagens konstruksjon.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "structures",
+          "label": "Dagens bro",
+          "claimIds": [
+            "claim_grunerbrua_09"
+          ],
+          "decision": "Selve Place; ikke dupliser.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "brands",
+          "label": "Kongens Mølle",
+          "claimIds": [
+            "claim_grunerbrua_04"
+          ],
+          "decision": "Nabofunksjon og eldre forbindelse; ikke aktiver som egen bro-eid Brand.",
+          "status": "not_activated"
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_brannstasjon",
+      "placeFile": "data/places/by/oslo/sagene_brannstasjon/sagene_brannstasjon.json",
+      "status": "research_draft_not_runtime",
+      "fagverk": {
+        "title": "Beredskap, teknologi og tjenestebolig",
+        "article": "Stasjonen flyttet mellom flere adresser før bygningen tegnet av Balthazar Lange ble tatt i bruk i 1914. Hestetrukne brannvogner viser en eldre teknologisk ramme. Tjenesteleiligheten der Leif Juster bodde med familien knytter beredskapsarbeidet til hverdagsliv.",
+        "claimIds": [
+          "claim_sagene_brannstasjon_01",
+          "claim_sagene_brannstasjon_02",
+          "claim_sagene_brannstasjon_03",
+          "claim_sagene_brannstasjon_04",
+          "claim_sagene_brannstasjon_05",
+          "claim_sagene_brannstasjon_07",
+          "claim_sagene_brannstasjon_08",
+          "claim_sagene_brannstasjon_09"
+        ],
+        "bindingCandidate": {
+          "subject": "by",
+          "chapter": "administrasjon-plan-kontroll-beredskap",
+          "domain": "administrasjon_og_plan",
+          "emne": "em_by_risiko_beredskap_robusthet",
+          "status": "candidate_not_manifest_validated"
+        },
+        "lenses": [
+          {
+            "title": "Beredskapens lokalisering",
+            "claimIds": [
+              "claim_sagene_brannstasjon_01",
+              "claim_sagene_brannstasjon_02",
+              "claim_sagene_brannstasjon_04"
+            ]
+          },
+          {
+            "title": "Utrykning før motorisering",
+            "claimIds": [
+              "claim_sagene_brannstasjon_05"
+            ]
+          },
+          {
+            "title": "Arbeid og bolig i samme bygg",
+            "claimIds": [
+              "claim_sagene_brannstasjon_07",
+              "claim_sagene_brannstasjon_08",
+              "claim_sagene_brannstasjon_09"
+            ]
+          }
+        ],
+        "investigationQuestions": [
+          "Hvordan kan stasjonens ulike adresser undersøkes historisk?",
+          "Hvilke plassbehov kan hestetrukne brannvogner ha gitt?",
+          "Hva betyr tjenesteboligen for forståelsen av arbeidsstedet?",
+          "Hvilke kilder må til for å si noe om dagens beredskap?"
+        ],
+        "observation": {
+          "text": "Undersøk fasaden fra offentlig område; ikke anta at historiske stall- eller boligfunksjoner er synlige.",
+          "claimIds": [
+            "claim_sagene_brannstasjon_03",
+            "claim_sagene_brannstasjon_04",
+            "claim_sagene_brannstasjon_05",
+            "claim_sagene_brannstasjon_09"
+          ]
+        }
+      },
+      "languageCandidates": [
+        {
+          "id": "sagene_brannstasjon_research_term_1",
+          "term": "brannformann",
+          "meaning": "En formannsrolle i brannvesenet, her dokumentert gjennom Just Nikolai Nilsen.",
+          "placeEvidence": "claim_sagene_brannstasjon_08",
+          "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "sagene_brannstasjon_research_term_2",
+          "term": "tjenesteleilighet",
+          "meaning": "Bolig knyttet til et arbeids- eller tjenesteforhold.",
+          "placeEvidence": "claim_sagene_brannstasjon_09",
+          "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "sagene_brannstasjon_research_term_3",
+          "term": "brannvogn",
+          "meaning": "Vogn brukt i brannvesenets utrykning; her opprinnelig hestetrukket.",
+          "placeEvidence": "claim_sagene_brannstasjon_05",
+          "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+          "definitionReview": "pending lexical source; place relevance traced"
+        }
+      ],
+      "collectionCandidates": [
+        {
+          "kind": "people",
+          "label": "Balthazar Lange; Leif Juster; Just Nikolai Nilsen",
+          "claimIds": [
+            "claim_sagene_brannstasjon_03",
+            "claim_sagene_brannstasjon_07",
+            "claim_sagene_brannstasjon_08",
+            "claim_sagene_brannstasjon_09"
+          ],
+          "decision": "Tre direkte relasjoner; kontroller eksisterende People-ID-er og rolle.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "objects",
+          "label": "Hestetrukne brannvogner",
+          "claimIds": [
+            "claim_sagene_brannstasjon_05"
+          ],
+          "decision": "Type dokumentert, men intet identifisert bevart enkeltobjekt. Ikke aktiver.",
+          "status": "not_activated"
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_folkebad",
+      "placeFile": "data/places/historie/oslo/sagene_folkebad/sagene_folkebad.json",
+      "status": "research_draft_not_runtime",
+      "fagverk": {
+        "title": "Hygiene, svømmeopplæring og vern",
+        "article": "Folkebadet ble opprettet for arbeidere i boliger uten innlagt vann. Dusj, karbad og fotbad viser funksjonen, mens utvidelsen med svømmebasseng også ga skolebarn en arena for svømmeopplæring. Bevarte fliser og fargerester ble senere brukt som dokumentasjon for tilbakeføring.",
+        "claimIds": [
+          "claim_sagene_folkebad_01",
+          "claim_sagene_folkebad_03",
+          "claim_sagene_folkebad_06",
+          "claim_sagene_folkebad_07",
+          "claim_sagene_folkebad_10",
+          "claim_sagene_folkebad_11"
+        ],
+        "bindingCandidate": {
+          "subject": "historie",
+          "chapter": "velferd_rett_hverdagsliv",
+          "domain": null,
+          "emne": null,
+          "status": "candidate_not_manifest_validated"
+        },
+        "lenses": [
+          {
+            "title": "Hygiene og boligforhold",
+            "claimIds": [
+              "claim_sagene_folkebad_01",
+              "claim_sagene_folkebad_03"
+            ]
+          },
+          {
+            "title": "Finansiering og adgang",
+            "claimIds": [
+              "claim_sagene_folkebad_04"
+            ]
+          },
+          {
+            "title": "Restaurering som kildearbeid",
+            "claimIds": [
+              "claim_sagene_folkebad_08",
+              "claim_sagene_folkebad_09",
+              "claim_sagene_folkebad_10",
+              "claim_sagene_folkebad_11"
+            ]
+          }
+        ],
+        "investigationQuestions": [
+          "Hvorfor var et folkebad relevant for boliger uten vann?",
+          "Hvordan skiller svømmeopplæring seg fra den første badefunksjonen?",
+          "Hva kan gamle fliser og fargerester fortelle?",
+          "Hvorfor må restaurert interiør skilles fra uendret originalinteriør?"
+        ],
+        "observation": {
+          "text": "Se på bygningen utenfra; interiørspor undersøkes bare ved lovlig adgang eller dokumenterte bilder.",
+          "claimIds": [
+            "claim_sagene_folkebad_09",
+            "claim_sagene_folkebad_10",
+            "claim_sagene_folkebad_11"
+          ]
+        }
+      },
+      "languageCandidates": [
+        {
+          "id": "sagene_folkebad_research_term_1",
+          "term": "folkebad",
+          "meaning": "Badeanlegg for allmennheten; her opprettet for arbeidere uten innlagt vann.",
+          "placeEvidence": "claim_sagene_folkebad_01",
+          "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "sagene_folkebad_research_term_2",
+          "term": "karbad",
+          "meaning": "Bad der kroppen vaskes i et badekar.",
+          "placeEvidence": "claim_sagene_folkebad_03",
+          "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "sagene_folkebad_research_term_3",
+          "term": "tilbakeføring",
+          "meaning": "Restaurering mot en dokumentert tidligere tilstand; her 1926-utformingen.",
+          "placeEvidence": "claim_sagene_folkebad_11",
+          "sourceUrl": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+          "definitionReview": "pending lexical source; place relevance traced"
+        }
+      ],
+      "collectionCandidates": [
+        {
+          "kind": "people",
+          "label": "Hagbart Schytte-Berg",
+          "claimIds": [
+            "claim_sagene_folkebad_02"
+          ],
+          "decision": "Arkitekt; eksisterende People-ID må undersøkes.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "objects",
+          "label": "Fliser og fargerester",
+          "claimIds": [
+            "claim_sagene_folkebad_10"
+          ],
+          "decision": "Materialspor, ikke individuelt identifiserte samleobjekter.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "historical_events",
+          "label": "Fredning i 1996",
+          "claimIds": [
+            "claim_sagene_folkebad_09"
+          ],
+          "decision": "Undersøk fredningsvedtak og eksisterende event før materialisering.",
+          "status": "not_activated"
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_kirke",
+      "placeFile": "data/places/religion/oslo/sagene_kirke/sagene_kirke.json",
+      "status": "research_draft_not_runtime",
+      "fagverk": {
+        "title": "Kirkerom, arkitektur og religiøs kunst",
+        "article": "Sagene kirke ble innviet i 1891 etter at bydelen hadde fått eget sogn. Hovedtårnet over krysset mellom skipene og rosevinduet viser hvordan arkitekturen organiserer kirkerommet. Alterbildet og Hollenbach-orgelet gir konkrete innganger til religiøs kunst og musikk.",
+        "claimIds": [
+          "claim_sagene_kirke_01",
+          "claim_sagene_kirke_02",
+          "claim_sagene_kirke_04",
+          "claim_sagene_kirke_05",
+          "claim_sagene_kirke_07",
+          "claim_sagene_kirke_09"
+        ],
+        "bindingCandidate": {
+          "subject": "religion",
+          "chapter": null,
+          "domain": null,
+          "emne": null,
+          "status": "candidate_not_manifest_validated"
+        },
+        "lenses": [
+          {
+            "title": "Sogn og lokal kirke",
+            "claimIds": [
+              "claim_sagene_kirke_01",
+              "claim_sagene_kirke_02"
+            ]
+          },
+          {
+            "title": "Nygotisk arkitektur og romform",
+            "claimIds": [
+              "claim_sagene_kirke_03",
+              "claim_sagene_kirke_04",
+              "claim_sagene_kirke_05"
+            ]
+          },
+          {
+            "title": "Alterbilde og orgel",
+            "claimIds": [
+              "claim_sagene_kirke_07",
+              "claim_sagene_kirke_08",
+              "claim_sagene_kirke_09",
+              "claim_sagene_kirke_10"
+            ]
+          }
+        ],
+        "investigationQuestions": [
+          "Hvor er hovedtårnet plassert i forhold til skipene?",
+          "Hvordan skiller rosevinduet seg fra de mindre tårnene?",
+          "Hva viser alterbildet, og hvilken kilde oppgir forbildet?",
+          "Hvordan kan vi skille opprinnelig orgel fra senere utvidelse?"
+        ],
+        "observation": {
+          "text": "Se rosevindu og tårn fra utsiden; interiøret bare ved åpen kirke eller dokumenterte bilder.",
+          "claimIds": [
+            "claim_sagene_kirke_04",
+            "claim_sagene_kirke_05"
+          ]
+        }
+      },
+      "languageCandidates": [
+        {
+          "id": "sagene_kirke_research_term_1",
+          "term": "sogn",
+          "meaning": "Et kirkelig geografisk område med tilhørende menighet.",
+          "placeEvidence": "claim_sagene_kirke_01",
+          "sourceUrl": "https://snl.no/Sagene_kirke",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "sagene_kirke_research_term_2",
+          "term": "tverrskip",
+          "meaning": "Tverrgående del av kirkerommet som krysser hovedskipet.",
+          "placeEvidence": "claim_sagene_kirke_04",
+          "sourceUrl": "https://snl.no/Sagene_kirke",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "sagene_kirke_research_term_3",
+          "term": "ryggpositiv",
+          "meaning": "Orgelverk plassert bak organisten; her omtalt som senere utvidelse.",
+          "placeEvidence": "claim_sagene_kirke_10",
+          "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+          "definitionReview": "pending lexical source; place relevance traced"
+        }
+      ],
+      "collectionCandidates": [
+        {
+          "kind": "people",
+          "label": "Christian Fürst; Christen Brun",
+          "claimIds": [
+            "claim_sagene_kirke_02",
+            "claim_sagene_kirke_07"
+          ],
+          "decision": "Arkitekt og kunstner; kontroller eksisterende People-ID-er.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "objects",
+          "label": "Hollenbach-orgelet; alterbildet",
+          "claimIds": [
+            "claim_sagene_kirke_07",
+            "claim_sagene_kirke_09",
+            "claim_sagene_kirke_10"
+          ],
+          "decision": "To konkrete identifiserbare gjenstander; verifiser eierskap, eksisterende ID og bildelisens.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "productions",
+          "label": "Alterbildets motiv og forbilde",
+          "claimIds": [
+            "claim_sagene_kirke_07",
+            "claim_sagene_kirke_08"
+          ],
+          "decision": "Vurder kun kvalifisert kunstobjekt; ikke dobbeltfør samme verk.",
+          "status": "not_activated"
+        }
+      ]
+    },
+    {
+      "placeId": "voyenbrua",
+      "placeFile": "data/places/by/oslo/voyenbrua/voyenbrua.json",
+      "status": "research_draft_not_runtime",
+      "fagverk": {
+        "title": "Transportforbindelse og vannforsyningens historiske spor",
+        "article": "Vøyenbrua fører Ring 2 over elva. Kildene knytter området til et eldre vanninntak og treledninger, samt senere flytting av inntaket. Dette gir to ulike infrastruktursystemer å undersøke: transport over elva og vannforsyning fra elva. De må holdes geografisk fra hverandre.",
+        "claimIds": [
+          "claim_voyenbrua_01",
+          "claim_voyenbrua_04",
+          "claim_voyenbrua_05",
+          "claim_voyenbrua_06",
+          "claim_voyenbrua_08"
+        ],
+        "bindingCandidate": {
+          "subject": "by",
+          "chapter": "urbanisme-idealer-forbindelser-fortetting",
+          "domain": "urbanisme",
+          "emne": "em_by_infrastruktur_mobilitet",
+          "status": "candidate_not_manifest_validated"
+        },
+        "lenses": [
+          {
+            "title": "Ring 2 som forbindelse",
+            "claimIds": [
+              "claim_voyenbrua_01",
+              "claim_voyenbrua_02"
+            ]
+          },
+          {
+            "title": "Vannledningens materialteknikk",
+            "claimIds": [
+              "claim_voyenbrua_05",
+              "claim_voyenbrua_06"
+            ]
+          },
+          {
+            "title": "Forurensning, flytting og minne",
+            "claimIds": [
+              "claim_voyenbrua_07",
+              "claim_voyenbrua_08",
+              "claim_voyenbrua_09",
+              "claim_voyenbrua_10"
+            ]
+          }
+        ],
+        "investigationQuestions": [
+          "Hvilke gater knytter dagens bro sammen?",
+          "Hvordan kunne uthulte stokker brukes i vannledninger?",
+          "Hva oppgir kildene om forurensning i vannet?",
+          "Hvorfor bør vanninntaket og skulpturen ikke få samme sted-ID som broen?"
+        ],
+        "observation": {
+          "text": "Følg Ring 2-forbindelsen fra lovlig gangareal; det historiske skiltet står nord for broen.",
+          "claimIds": [
+            "claim_voyenbrua_01",
+            "claim_voyenbrua_04"
+          ]
+        }
+      },
+      "languageCandidates": [
+        {
+          "id": "voyenbrua_research_term_1",
+          "term": "Vøyenbrua",
+          "meaning": "Bronavn som viser til Vøyen.",
+          "placeEvidence": "claim_voyenbrua_03",
+          "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "voyenbrua_research_term_2",
+          "term": "vanninntak",
+          "meaning": "Punkt der vann tas inn i et forsyningssystem; historisk spor nord for broen.",
+          "placeEvidence": "claim_voyenbrua_04",
+          "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+          "definitionReview": "pending lexical source; place relevance traced"
+        },
+        {
+          "id": "voyenbrua_research_term_3",
+          "term": "Ring 2",
+          "meaning": "Betegnelse for ringveiforbindelsen som går over broen.",
+          "placeEvidence": "claim_voyenbrua_01",
+          "sourceUrl": "https://lokalhistoriewiki.no/wiki/V%C3%B8yenbrua",
+          "definitionReview": "pending lexical source; place relevance traced"
+        }
+      ],
+      "collectionCandidates": [
+        {
+          "kind": "structures",
+          "label": "Broflaten",
+          "claimIds": [
+            "claim_voyenbrua_01",
+            "claim_voyenbrua_02"
+          ],
+          "decision": "Selve Place; ikke dupliser.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "objects",
+          "label": "Memini Aqua",
+          "claimIds": [
+            "claim_voyenbrua_10"
+          ],
+          "decision": "Skulptur i områdets vannhistorie; exact own-place må avklares før eventuell kobling.",
+          "status": "not_activated"
+        },
+        {
+          "kind": "people",
+          "label": "Petter Alexander Hepsø",
+          "claimIds": [
+            "claim_voyenbrua_10"
+          ],
+          "decision": "Skulptør, ikke broarkitekt; ikke aktiver direkte brorelasjon uten scope-belegg.",
+          "status": "not_activated"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "status": "source_and_media_metadata_reviewed_not_activated",
+  "baseline": "4f61b66298f8e0bf049b334ded02be6e580ae070",
+  "classification": "K1, research only; no canonical registries changed",
+  "count": {
+    "people": 7,
+    "reusedIds": 3,
+    "provisionalNewIds": 4,
+    "objects": 2,
+    "media": 9
+  },
+  "notes": [
+    "Source pages and Commons metadata inspected on 2026-12-12. Image pixels not independently visually reviewed; no downloaded local assets, approval or publication asserted.",
+    "Existing person IDs verified in manifest. New IDs are provisional pending exhaustive registry and claim profile work. Person sources include general identity sources and direct place connection sources; no complete profile approval claimed.",
+    "Object identity/owner/function evidence reviewed; runtime object schema and registry resolution, image byte import and preview remain pending. No fake objects. All seven site IDs remain unactivated.",
+    "Leif Juster's existing image candidate registry refers to old popkultur path; use current manifest sourceFile before pipeline apply.",
+    "Hagbarth profile lists the folkebad work as 1903, consistent with NBL listing but conflicting with SNL 1899 and venue's 1900 opening. Propose separating design/build year from opening date; no silent overwrite of canonical profile."
+  ],
+  "people": [
+    {
+      "id": "karl_xii",
+      "name": "Karl XII",
+      "placeId": "grunerbrua",
+      "existingFile": "data/people/historie/oslo/akershus_festning/karl_xii.json",
+      "primaryAnchor": "akershus_festning",
+      "role": "Svensk konge i 1716",
+      "connection": "Den gamle trebroen ved Nedre Foss ble brent under Karl XIIs felttog i 1716.",
+      "sources": [
+        "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+        "https://lokalhistoriewiki.no/wiki/Gr%C3%BCnerbrua"
+      ],
+      "placeClaimId": "claim_grunerbrua_v13_05",
+      "portraitCandidate": "karl_xii",
+      "decision": "reuse_existing_id_preserve_primary_anchor",
+      "status": "connection_source_reviewed_not_materialized"
+    },
+    {
+      "id": "leif_juster",
+      "name": "Leif Juster",
+      "placeId": "sagene_brannstasjon",
+      "existingFile": "data/people/scenekunst/oslo/edderkoppen_scene/leif_juster.json",
+      "primaryAnchor": "edderkoppen_scene",
+      "role": "Skuespiller og teatersjef",
+      "connection": "Vokste opp i brannformannsleiligheten på Sagene brannstasjon fra fireårsalderen.",
+      "sources": [
+        "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+        "https://snl.no/Leif_Juster"
+      ],
+      "placeClaimId": "claim_sagene_brannstasjon_v12_08",
+      "portraitCandidate": "leif_juster",
+      "decision": "reuse_existing_id_preserve_primary_anchor",
+      "status": "connection_source_reviewed_not_materialized"
+    },
+    {
+      "id": "hagbarth_schytte_berg",
+      "name": "Hagbarth Martin Schytte-Berg",
+      "placeId": "sagene_folkebad",
+      "existingFile": "data/people/by/oslo/people_by_oslo.json",
+      "primaryAnchor": "stensparken",
+      "role": "Arkitekt",
+      "connection": "Tegnet Sagene folkebad, oppført i 1899 og åpnet i mai 1900.",
+      "sources": [
+        "https://sagenefolkebad.no/historie",
+        "https://snl.no/Hagbarth_Martin_Schytte-Berg",
+        "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/"
+      ],
+      "placeClaimId": "claim_sagene_folkebad_v12_01",
+      "portraitCandidate": "hagbarth_schytte_berg",
+      "decision": "reuse_existing_id_preserve_primary_anchor",
+      "status": "connection_source_reviewed_not_materialized"
+    },
+    {
+      "id": "balthazar_lange",
+      "name": "Balthazar Conrad Lange",
+      "placeId": "sagene_brannstasjon",
+      "existingFile": null,
+      "primaryAnchor": null,
+      "role": "Arkitekt",
+      "connection": "Tegnet Sagene brannstasjon, tatt i bruk i 1914.",
+      "sources": [
+        "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+        "https://nbl.snl.no/Balthazar_Lange"
+      ],
+      "placeClaimId": "claim_sagene_brannstasjon_v12_04",
+      "portraitCandidate": "balthazar_lange",
+      "decision": "provisional_id_full_registry_identity_audit_pending",
+      "status": "connection_source_reviewed_not_materialized"
+    },
+    {
+      "id": "ove_ekman",
+      "name": "Ove Laurentius Ekman",
+      "placeId": "bjoelsen_skole",
+      "existingFile": null,
+      "primaryAnchor": null,
+      "role": "Arkitekt",
+      "connection": "Tegnet Bjølsen skoles eldste skolebygning fra 1886.",
+      "sources": [
+        "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+        "https://snl.no/Ove_Laurentius_Ekman"
+      ],
+      "placeClaimId": "claim_bjoelsen_skole_v12_03",
+      "portraitCandidate": "ove_ekman",
+      "decision": "provisional_id_full_registry_identity_audit_pending",
+      "status": "connection_source_reviewed_not_materialized"
+    },
+    {
+      "id": "christian_furst",
+      "name": "Christian Fürst",
+      "placeId": "sagene_kirke",
+      "existingFile": null,
+      "primaryAnchor": null,
+      "role": "Arkitekt",
+      "connection": "Tegnet Sagene kirke, innviet i 1891.",
+      "sources": [
+        "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+        "https://snl.no/Christian_F%C3%BCrst"
+      ],
+      "placeClaimId": "claim_sagene_kirke_02",
+      "portraitCandidate": "christian_furst",
+      "decision": "provisional_id_full_registry_identity_audit_pending",
+      "status": "connection_source_reviewed_not_materialized"
+    },
+    {
+      "id": "christen_brun",
+      "name": "Christen Brun",
+      "placeId": "sagene_kirke",
+      "existingFile": null,
+      "primaryAnchor": null,
+      "role": "Maler",
+      "connection": "Malte alterbildet i Sagene kirke etter Rubens' original i Antwerpen.",
+      "sources": [
+        "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+        "https://snl.no/Sagene_kirke",
+        "https://nkl.snl.no/Christen_Brun"
+      ],
+      "placeClaimId": "claim_sagene_kirke_07",
+      "portraitCandidate": "christen_brun",
+      "decision": "provisional_id_full_registry_identity_audit_pending",
+      "status": "connection_source_reviewed_not_materialized"
+    }
+  ],
+  "objects": [
+    {
+      "id": "sagene_kirke_hollenbach_orgel",
+      "name": "Hollenbach-orgelet",
+      "placeId": "sagene_kirke",
+      "kind": "pipe_organ",
+      "physicalIdentity": "Hovedorgelet i Sagene kirke, levert av Albert Hollenbach i 1891; ikke det mindre kororgelet.",
+      "function": "Instrument for kirkemusikk og gudstjeneste.",
+      "dating": "1891, med senere reparasjoner og utvidelser",
+      "location": "Orgelgalleriet i Sagene kirke",
+      "condition": "Menigheten opplyser at fasaden og 16 av de 18 opprinnelige stemmene er relativt godt bevart.",
+      "sources": [
+        "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+        "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/hollenbach/",
+        "https://lokalhistoriewiki.no/wiki/Sagene_kirke"
+      ],
+      "placeClaimIds": [
+        "claim_sagene_kirke_09",
+        "claim_sagene_kirke_10",
+        "claim_sagene_kirke_17"
+      ],
+      "imageCandidate": "sagene_kirke_hollenbach_orgel",
+      "ownerBoundary": "Fysisk instrument, ikke musikalsk verk eller bygningsdel.",
+      "status": "source_reviewed_candidate_local_image_and_registry_pending"
+    },
+    {
+      "id": "sagene_kirke_alterbilde",
+      "name": "Nedtakelsen fra korset – Sagene kirkes alterbilde",
+      "placeId": "sagene_kirke",
+      "kind": "physical_altarpiece_painting",
+      "physicalIdentity": "Christen Bruns fysiske maleri i altertavlen i Sagene kirke; kopi etter Rubens i Antwerpens domkirke, ikke originalen.",
+      "function": "Religiøst bilde ved kirkens alter.",
+      "dating": "Nøyaktig utførelsesår ikke fastslått i denne pakken.",
+      "location": "Alteret i Sagene kirke",
+      "condition": "Fotografert i kirken 4. august 2011; nåværende fysisk tilstand ikke separat undersøkt.",
+      "sources": [
+        "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+        "https://snl.no/Sagene_kirke",
+        "https://oslobyleksikon.no/side/Sagene_kirke"
+      ],
+      "placeClaimIds": [
+        "claim_sagene_kirke_07",
+        "claim_sagene_kirke_08"
+      ],
+      "imageCandidate": "sagene_kirke_alterbilde",
+      "ownerBoundary": "Det fysiske alterbildet som liturgisk inventar; ikke opprett et duplikat av det abstrakte verket.",
+      "status": "source_reviewed_candidate_local_image_and_registry_pending"
+    }
+  ],
+  "images": [
+    {
+      "id": "karl_xii",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:David_von_Krafft_-_Karl_XII,_1682-1718,_kung_av_Sverige_-_NMGrh_1114_-_Nationalmuseum.jpg",
+      "creator": "Tilskrevet David von Krafft",
+      "credit": "Nationalmuseum, NMGrh 1114",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 762,
+      "height": 1000,
+      "mediaType": "portrait_painting",
+      "approved": false,
+      "status": "source_metadata_reviewed_visual_and_download_pending"
+    },
+    {
+      "id": "leif_juster",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Leif_Juster_teaterdirekt%C3%B8r_-_L0026_422Fo30141605270089.jpg",
+      "creator": "Arne F. Køpke",
+      "credit": "Arkivverket, RA/PA-0797/U/Ua/L0026/0422",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 6243,
+      "height": 7581,
+      "mediaType": "photo",
+      "approved": false,
+      "status": "source_metadata_reviewed_visual_and_download_pending"
+    },
+    {
+      "id": "hagbarth_schytte_berg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hagbarth_Schytte-Berg_MR-05718.jpg",
+      "creator": "Mathias Røstad / NTNU UB",
+      "credit": "NTNU UB, MR-05718",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 5868,
+      "height": 8751,
+      "mediaType": "photo",
+      "approved": false,
+      "status": "source_metadata_reviewed_visual_and_download_pending"
+    },
+    {
+      "id": "balthazar_lange",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Balthazar_Lange.jpg",
+      "creator": "Ukjent fotograf",
+      "credit": "Norske arkitekter før 1914, s. 28, Nasjonalbiblioteket",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 556,
+      "height": 747,
+      "mediaType": "photo",
+      "approved": false,
+      "status": "source_metadata_reviewed_visual_and_download_pending"
+    },
+    {
+      "id": "ove_ekman",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hans_Heyerdahl_Portrett_av_Ove_Ekman_OB.00560.jpg",
+      "creator": "Hans Heyerdahl",
+      "credit": "Oslo Museum, OB.00560",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 864,
+      "height": 1200,
+      "mediaType": "portrait_painting",
+      "approved": false,
+      "status": "source_metadata_reviewed_visual_and_download_pending"
+    },
+    {
+      "id": "christian_furst",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Christian_F%C3%BCrst.jpg",
+      "creator": "Ukjent fotograf",
+      "credit": "Norske arkitekter før 1914, s. 23, Nasjonalbiblioteket",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 484,
+      "height": 645,
+      "mediaType": "photo",
+      "approved": false,
+      "status": "source_metadata_reviewed_visual_and_download_pending"
+    },
+    {
+      "id": "christen_brun",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chr._Brun.jpg",
+      "creator": "Ukjent fotograf",
+      "credit": "Norges kunst: jubilæumsutstillingen 1814–1914, s. 20",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 748,
+      "height": 1051,
+      "mediaType": "photo",
+      "approved": false,
+      "status": "source_metadata_reviewed_visual_and_download_pending",
+      "rightsNote": "Commons marks PD, but page requests US PD tag; confirm publication in 1914 and license before apply."
+    },
+    {
+      "id": "sagene_kirke_hollenbach_orgel",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sagene_kirke_orgel.jpg",
+      "creator": "Anne-Sophie Ofrim",
+      "credit": "Wikimedia Commons, eget arbeid, 4. august 2011",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 3028,
+      "height": 2002,
+      "mediaType": "photo",
+      "approved": false,
+      "status": "source_metadata_reviewed_visual_and_download_pending"
+    },
+    {
+      "id": "sagene_kirke_alterbilde",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sagene_kirke_alter.jpg",
+      "creator": "Anne-Sophie Ofrim",
+      "credit": "Wikimedia Commons, eget arbeid, 4. august 2011",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 2002,
+      "height": 3028,
+      "mediaType": "photo",
+      "approved": false,
+      "status": "source_metadata_reviewed_visual_and_download_pending"
+    }
+  ],
+  "holdbacks": [
+    {
+      "placeId": "bentsebrua",
+      "people": [
+        {
+          "name": "Inger Munch",
+          "decision": "hold: vurder om fotografisk enkeltbesøk er tilstrekkelig; ikke opprett relasjon"
+        }
+      ],
+      "objects": [
+        {
+          "name": "Trikken på fotografiet",
+          "decision": "Ingen individidentifikasjon eller dokumentert fysisk objekt ved broen."
+        }
+      ]
+    },
+    {
+      "placeId": "grunerbrua",
+      "people": [],
+      "objects": [
+        {
+          "name": "Trebroen",
+          "decision": "Forgjengerkonstruksjon, ikke en bevart gjenstand."
+        }
+      ]
+    },
+    {
+      "placeId": "voyenbrua",
+      "people": [
+        {
+          "name": "Petter Alexander Hepsø",
+          "decision": "reject direct bridge association; resolve artwork owner first"
+        }
+      ],
+      "objects": [
+        {
+          "name": "Memini Aqua",
+          "decision": "Selvstendig kunstverk eksplisitt utenfor broens identitet."
+        },
+        {
+          "name": "Uthulte trestokker",
+          "decision": "Historisk ledningstype, intet identifisert fysisk eksemplar."
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_brannstasjon",
+      "people": [
+        {
+          "name": "Just Nikolai Nilsen",
+          "decision": "identity and registry lookup pending"
+        }
+      ],
+      "objects": [
+        {
+          "name": "Hestetrukne brannvogner",
+          "decision": "Type dokumentert i eldre research; intet navngitt eller bevart eksemplar i gjeldende pakke."
+        },
+        {
+          "name": "Salmakerverkstedets redskaper",
+          "decision": "Verksted dokumentert, konkrete redskaper ikke identifisert."
+        }
+      ]
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "people": [],
+      "objects": [
+        {
+          "name": "Skolekorpsets instrumenter",
+          "decision": "Korpsets stiftelse er dokumentert; bestemte instrumenter eller bevarte skoleobjekter ikke identifisert."
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_folkebad",
+      "people": [],
+      "objects": [
+        {
+          "name": "Gamle fliser og fargerester",
+          "decision": "Restaureringsspor; ingen selvstendig identifisert gjenstand eller proveniens for samling."
+        },
+        {
+          "name": "Karbad og fotbad",
+          "decision": "Funksjonstyper, ikke identifiserte bevarte enkeltgjenstander."
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_kirke",
+      "people": [
+        {
+          "name": "Carl Peter Parelius Essendrop",
+          "decision": "registry lookup pending"
+        },
+        {
+          "name": "Sigurd Nilsen",
+          "decision": "identity lookup pending"
+        },
+        {
+          "name": "Albert Hollenbach",
+          "decision": "identity and source linkage review pending"
+        }
+      ],
+      "objects": [],
+      "additionalObjectResearch": [
+        {
+          "name": "Granittdøpefont",
+          "source": "https://oslobyleksikon.no/side/Sagene_kirke",
+          "decision": "Strong liturgical object candidate; exact image and duplicate check pending."
+        },
+        {
+          "name": "Kirkeklokkene",
+          "source": "https://oslobyleksikon.no/side/Sagene_kirke",
+          "decision": "Investigate individual inscriptions and casting identity; not a generic object."
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "id": "hagbarth_schytte_berg",
+      "existingFile": "data/people/by/oslo/people_by_oslo.json",
+      "field": "works[id=sagene_folkebad].year",
+      "current": 1903,
+      "proposedOpeningYear": 1900,
+      "proposedConstructionYear": 1899,
+      "sources": [
+        {
+          "url": "https://nbl.snl.no/Hagbarth_Schytte-Berg",
+          "statement": "lists work in 1903"
+        },
+        {
+          "url": "https://snl.no/Hagbarth_Martin_Schytte-Berg",
+          "statement": "lists 1899"
+        },
+        {
+          "url": "https://sagenefolkebad.no/historie",
+          "statement": "built 1899, opened 10 May 1900"
+        }
+      ],
+      "decision": "Resolve date semantics in canonical person claim and work field before materialization; preserve conflict evidence."
+    }
+  ]
+}

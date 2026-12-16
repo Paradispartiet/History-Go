@@ -1,0 +1,102 @@
+name: Akerselva media original preview
+on:
+  pull_request:
+    paths:
+      - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v35.json'
+      - 'scripts/preview-akerselva-media.py'
+      - 'scripts/preview-akerselva-archive-metadata.py'
+      - 'docs/research/akerselva-nine-sites-20261210/archive-metadata-preview-v102.json'
+      - 'scripts/audit-akerselva-people-identity.py'
+      - 'docs/research/akerselva-nine-sites-20261210/people-portrait-materialization-v42.json'
+      - 'scripts/preview-akerselva-additional-media.py'
+      - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v38.json'
+      - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v40.json'
+      - 'scripts/preview-akerselva-brand-sources.py'
+      - 'scripts/prepare-akerselva-brand-transfer.py'
+      - 'docs/research/akerselva-nine-sites-20261210/brand-members-v79.json'
+      - '.github/workflows/akerselva-media-original-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: akerselva-media-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.event.pull_request.number == 7847 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Fetch and verify original images only
+        env:
+          AKERSELVA_MEDIA_PREVIEW: '1'
+        run: python3 scripts/preview-akerselva-media.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-media-originals-unapproved
+          path: ${{ runner.temp }}/akerselva-media-preview/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Discover and fetch independent additional photographs
+        env:
+          AKERSELVA_MEDIA_PREVIEW: '1'
+        run: python3 scripts/preview-akerselva-additional-media.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-additional-media-unapproved
+          path: ${{ runner.temp }}/akerselva-additional-media-preview/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Fetch portrait and bridge identity review candidates
+        env:
+          AKERSELVA_MEDIA_PREVIEW: '1'
+        run: python3 scripts/preview-akerselva-additional-media.py v40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-v40-media-unapproved
+          path: ${{ runner.temp }}/akerselva-v40-media-preview/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Audit full manifest for existing people identities
+        run: python3 scripts/audit-akerselva-people-identity.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-people-identity-v42
+          path: ${{ runner.temp }}/akerselva-people-identity-v42.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Fetch official brand originals for review
+        env:
+          AKERSELVA_MEDIA_PREVIEW: '1'
+        run: python3 scripts/preview-akerselva-brand-sources.py
+      - name: Prepare visually reviewed brand candidates for transfer
+        env:
+          AKERSELVA_MEDIA_PREVIEW: '1'
+        run: |
+          command -v pdfimages || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python3 scripts/prepare-akerselva-brand-transfer.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-brand-source-originals-unapproved
+          path: ${{ runner.temp }}/akerselva-brand-source-preview/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Inspect exact museum archive metadata (no image download)
+        run: |
+          python3 scripts/preview-akerselva-archive-metadata.py --self-test
+          python3 scripts/preview-akerselva-archive-metadata.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-archive-metadata-unapproved
+          path: ${{ runner.temp }}/akerselva-archive-metadata-v102.json
+          if-no-files-found: warn
+          retention-days: 7

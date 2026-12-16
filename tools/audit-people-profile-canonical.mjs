@@ -65,6 +65,12 @@ function containsTerm(sentence, terms) {
   return terms.some((term) => lower.includes(term));
 }
 
+function containsCurrentTerm(sentence) {
+  const lower = sentence.toLocaleLowerCase('nb');
+  return CURRENT_TERMS.some((term) =>
+    new RegExp('(?:^|[^\\p{L}\\p{N}])' + term + '(?=$|[^\\p{L}\\p{N}])', 'u').test(lower));
+}
+
 function daysBetween(later, earlier) {
   return Math.floor((later.getTime() - earlier.getTime()) / 86_400_000);
 }
@@ -268,7 +274,7 @@ export function validatePeopleClaimsDocument(document, profile, options = {}) {
       if (containsTerm(sentence, STRONG_TERMS) && !mappedClaims.some((claim) => claim.evidence_level === 'explicit')) {
         errors.push(`${prefix}: sterk påstand i ${surface} setning ${number} mangler explicit claim`);
       }
-      if (containsTerm(sentence, CURRENT_TERMS)) {
+      if (containsCurrentTerm(sentence)) {
         const currentClaims = mappedClaims.filter((claim) => claim.temporal_status === 'current');
         if (!currentClaims.length) {
           errors.push(`${prefix}: nåtidspåstand i ${surface} setning ${number} mangler current claim`);

@@ -1,0 +1,31 @@
+{
+  "schema": "akerselva_epoch_context_review_v1",
+  "date": "2026-12-15",
+  "baseline": "d3cb79fa128477b991c80d7eb73e4d2b60028ade",
+  "priorBrowserRun": 49491980950,
+  "findings": [
+    {
+      "placeId": "sagene_kirke",
+      "year": 1891,
+      "category": "religion"
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "year": 1886,
+      "category": "utdanning"
+    }
+  ],
+  "cause": "No domain catalogues in EPOKER_FILES or data/epoker; prior result year_only, not an invalid year.",
+  "historicalContext": {
+    "id": "historie_revolusjoner_industri_og_demokratisering",
+    "label": "Revolusjoner, industri og demokratisering",
+    "range": [
+      1814,
+      1905
+    ],
+    "source": "data/epoker/epoker_historie.json"
+  },
+  "scope": "K2 UI-only context fallback. Does not define religion or education epochs; no canonical source or shared resolver mutation. Existing domain-specific epoch wins. Undated places remain unknown.",
+  "status": "staged_not_executed",
+  "publicationAllowed": false
+}

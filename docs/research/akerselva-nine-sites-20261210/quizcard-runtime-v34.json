@@ -1,0 +1,22 @@
+{
+  "status": "runtime_category_support_implemented_pending_ci",
+  "baseline": "621da37c51881d66dbddb85edcb42e8fadb282af",
+  "verifiedPriorRun": 49004211797,
+  "verifiedExport": {
+    "files": 23,
+    "fullQuizQuestions": 147,
+    "cardQuestions": 70,
+    "cardCount": 7,
+    "ci": "19/19"
+  },
+  "changes": [
+    "Both PlaceCard manifest resolvers now include religion and utdanning, keeping existing categories. Legacy loader preserves other collections if one manifest fails.",
+    "Empty education manifest only; no new candidate activated. Existing religion cards can become visible after eventual merge, not just Akerselva.",
+    "Candidate card includes canonical id and quiz_id fields as well as sourceQuestionId/sourceQuizId. Actual shipped compatibility renderer verified on all seven generated cards in disposable DOM fixtures after Knowledge generation.",
+    "CI rebuilds the TypeScript bundle and checks both committed outputs match; adds tests for existing religion and synthetic education card, missing manifest isolation, and candidate DOM render."
+  ],
+  "limits": [
+    "New tests not run yet; no browser/iPad or image approval. In-memory candidate manifest overlay only. Neither active place nor quiz nor candidate card manifest edited. No publication."
+  ],
+  "risk": "Runtime K4 change scoped to category discovery and isolated error handling. Existing religion cards in previously unread registry may become accessible upon merge."
+}

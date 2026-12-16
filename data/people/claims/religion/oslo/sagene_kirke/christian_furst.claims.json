@@ -1,0 +1,175 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "christian_furst",
+  "profile_file": "data/people/religion/oslo/sagene_kirke/christian_furst.json",
+  "identity": {
+    "canonical_identity": "Christian Fürst (1860–1910), norsk arkitekt.",
+    "name_variants": [
+      "Christian Fürst"
+    ],
+    "not": [
+      "Hans Backer Fürst"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "identity",
+      "claim": "Christian Fürst (1860–1910) var norsk arkitekt.",
+      "source_url": "https://snl.no/Christian_F%C3%BCrst",
+      "source_location": "Faktaboks og innledning",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "competition",
+      "claim": "Christian Fürst vant arkitektkonkurransen om Sagene kirke.",
+      "source_url": "https://snl.no/Sagene_kirke",
+      "source_location": "Arkitekturen; konkurransedato utelatt fordi SNL oppgir 1887 og Norsk kunstnerleksikon oppgir første premie i 1888.",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "design",
+      "claim": "Sagene kirke ble oppført 1888–1891 i nygotisk stil med korsformet grunnplan og hovedtårn over sentralrommet.",
+      "source_url": "https://snl.no/Sagene_kirke",
+      "source_location": "Arkitekturen",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "arendal",
+      "claim": "Fürst tegnet Trefoldighetskirken i Arendal i nygotisk stil.",
+      "source_url": "https://nkl.snl.no/Christian_F%C3%BCrst",
+      "source_location": "Innledningen om tidlige arbeider og Utførte arbeider: Kirker",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "alesund",
+      "claim": "Christian Fürst og broren Hans Backer Fürst deltok i gjenoppbyggingen av Ålesund 1904–1907.",
+      "source_url": "https://nkl.snl.no/Christian_F%C3%BCrst",
+      "source_location": "Innledningen om brødrenes kompaniskap, 1904–1907",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "portrait",
+      "claim": "Commons katalogiserer portrettet som Christian Fürst; kilden er Norske arkitekter før 1914, med public-domain-status.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Christian_F%C3%BCrst.jpg",
+      "source_location": "Filbeskrivelse, kilde, opphavsperson og lisensseksjon",
+      "source_type": "archive",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "competition_year_conflict",
+      "claim": "Konkurranseåret er angitt ulikt i to fagkilder.",
+      "status": "source_conflict",
+      "sources": [
+        {
+          "url": "https://snl.no/Sagene_kirke",
+          "value": "Konkurranse avholdt 1887"
+        },
+        {
+          "url": "https://nkl.snl.no/Christian_F%C3%BCrst",
+          "value": "Første premie 1888"
+        }
+      ],
+      "publication_decision": "omit"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "identity"
+    ],
+    "placeId": [
+      "competition"
+    ],
+    "places[sagene_kirke]": [
+      "competition"
+    ],
+    "tags": [
+      "identity",
+      "design",
+      "arendal"
+    ],
+    "year": [
+      "design"
+    ],
+    "image": [
+      "portrait"
+    ],
+    "cardImage": [
+      "portrait"
+    ],
+    "imageMeta": [
+      "portrait"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "design",
+          "arendal"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "competition"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "design"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "arendal"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "alesund"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "6/7",
+    "fact_review": "passed",
+    "editorial_review": "passed",
+    "source_verified_at": "2026-12-13",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}

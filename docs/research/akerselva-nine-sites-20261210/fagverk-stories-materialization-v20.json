@@ -1,0 +1,339 @@
+{
+  "status": "inactive_place_owned_fagverk_and_episode_candidates",
+  "baseline": "a9f4564c64c7a354f1f1458709e4ab35c24c4909",
+  "observedMain": "551008dd4c7096ee96091cdedead4b5bf6b0048c",
+  "classification": "K1 inactive data; no manifest activation",
+  "counts": {
+    "placeFiles": 7,
+    "stories": 6,
+    "storyHoldbacks": 1,
+    "lenses": 21,
+    "questions": 28
+  },
+  "checks": [
+    "All existing Place fields preserved; only fagverk appended with status in_production. Place manifests and Fagverk registry untouched.",
+    "V14 and V16 claim mappings retained, no fresh source reinspection or new claim validation in this write pass; interpretive and level/profile confirmation pending.",
+    "Episode payloads use the inspected type list and runtimeScore algorithm, distinct HTTPS sources; global story ID/semantic duplicate check, dating validator and actual npm check:stories pending.",
+    "Checked branch story directory and manifests before this write; candidate paths absent. Story files remain inactive; no new People IDs or invented related places.",
+    "Fresh main observed but branch not rebased. Existing READ-FIRST workcards provisional. No full runtime or browser verification."
+  ],
+  "sites": [
+    {
+      "placeId": "bentsebrua",
+      "placeFile": "data/places/by/oslo/bentsebrua/bentsebrua.json",
+      "fagverk": {
+        "status": "in_production",
+        "lenses": 3,
+        "questions": 4,
+        "subjects": [
+          "by"
+        ],
+        "emneIds": [
+          "em_by_materialitet_og_sanseerfaring",
+          "em_by_barrierer_forbindelser",
+          "em_by_infrastruktur_mobilitet"
+        ],
+        "chapterIds": [
+          "byliv-stemning-mikrokomfort",
+          "urbanisme-idealer-forbindelser-fortetting"
+        ],
+        "claimPacketBlob": "37a53ea008f9b12d5be9899fb063ad7cef31673c"
+      },
+      "story": {
+        "id": "st_bentsebrua_fra_papirbruk_til_trikkebro",
+        "path": "data/stories/stories_bentsebrua.json",
+        "claimIds": [
+          "claim_bentsebrua_v13_03",
+          "claim_bentsebrua_v13_04",
+          "claim_bentsebrua_v13_05",
+          "claim_bentsebrua_v13_08",
+          "claim_bentsebrua_v13_09",
+          "claim_bentsebrua_v13_11"
+        ],
+        "score": {
+          "narrative": 3,
+          "historical": 2,
+          "source": 5,
+          "play_value": 3,
+          "originality": 3,
+          "total": 16
+        },
+        "manifestCandidate": {
+          "category": "by",
+          "entity_id": "bentsebrua",
+          "path": "data/stories/stories_bentsebrua.json"
+        },
+        "status": "inactive_episode_candidate"
+      }
+    },
+    {
+      "placeId": "grunerbrua",
+      "placeFile": "data/places/by/oslo/grunerbrua/grunerbrua.json",
+      "fagverk": {
+        "status": "in_production",
+        "lenses": 3,
+        "questions": 4,
+        "subjects": [
+          "by"
+        ],
+        "emneIds": [
+          "em_by_historiske_lag_i_hverdagsrom",
+          "em_by_barrierer_forbindelser",
+          "em_by_infrastruktur_mobilitet"
+        ],
+        "chapterIds": [
+          "arkitektur-type-skala-byform",
+          "urbanisme-idealer-forbindelser-fortetting"
+        ],
+        "claimPacketBlob": "b8b0d6bb1298bfc9026ff51328ffea98a0b1d7c5"
+      },
+      "story": {
+        "id": "st_grunerbrua_fra_mollebro_til_kommunal_forbindelse",
+        "path": "data/stories/stories_grunerbrua.json",
+        "claimIds": [
+          "claim_grunerbrua_v13_03",
+          "claim_grunerbrua_v13_04",
+          "claim_grunerbrua_v13_06",
+          "claim_grunerbrua_v13_07",
+          "claim_grunerbrua_v13_08",
+          "claim_grunerbrua_v13_09",
+          "claim_grunerbrua_v13_11"
+        ],
+        "score": {
+          "narrative": 3,
+          "historical": 2,
+          "source": 5,
+          "play_value": 3,
+          "originality": 3,
+          "total": 16
+        },
+        "manifestCandidate": {
+          "category": "by",
+          "entity_id": "grunerbrua",
+          "path": "data/stories/stories_grunerbrua.json"
+        },
+        "status": "inactive_episode_candidate"
+      }
+    },
+    {
+      "placeId": "voyenbrua",
+      "placeFile": "data/places/by/oslo/voyenbrua/voyenbrua.json",
+      "fagverk": {
+        "status": "in_production",
+        "lenses": 3,
+        "questions": 4,
+        "subjects": [
+          "by"
+        ],
+        "emneIds": [
+          "em_by_infrastruktur_mobilitet",
+          "em_by_barrierer_forbindelser",
+          "em_by_historiske_lag_i_hverdagsrom"
+        ],
+        "chapterIds": [
+          "arkitektur-type-skala-byform",
+          "urbanisme-idealer-forbindelser-fortetting"
+        ],
+        "claimPacketBlob": "0c5b9610f90bafd911cbbb1a0828af1df0717865"
+      },
+      "story": {
+        "status": "holdback",
+        "reason": "Vannforsyningens fortelling bør eies av vanninntaket hvis egen Place finnes eller opprettes. Ikke gjenbruk som broens Story; veiens egen narrativkilde mangler."
+      }
+    },
+    {
+      "placeId": "sagene_brannstasjon",
+      "placeFile": "data/places/by/oslo/sagene_brannstasjon/sagene_brannstasjon.json",
+      "fagverk": {
+        "status": "in_production",
+        "lenses": 3,
+        "questions": 4,
+        "subjects": [
+          "by"
+        ],
+        "emneIds": [
+          "em_by_risiko_beredskap_robusthet",
+          "em_by_infrastruktur_mobilitet",
+          "em_by_historiske_lag_i_hverdagsrom"
+        ],
+        "chapterIds": [
+          "arkitektur-type-skala-byform",
+          "administrasjon-plan-kontroll-beredskap",
+          "urbanisme-idealer-forbindelser-fortetting"
+        ],
+        "claimPacketBlob": "2bb73785bc8ca4fad1e3f510c1d148077d084e75"
+      },
+      "story": {
+        "id": "st_sagene_brannstasjon_da_brannstasjonen_hadde_stall",
+        "path": "data/stories/stories_sagene_brannstasjon.json",
+        "claimIds": [
+          "claim_sagene_brannstasjon_v12_05",
+          "claim_sagene_brannstasjon_v12_06",
+          "claim_sagene_brannstasjon_v12_07",
+          "claim_sagene_brannstasjon_v12_08",
+          "claim_sagene_brannstasjon_v12_09",
+          "claim_sagene_brannstasjon_v12_10",
+          "claim_sagene_brannstasjon_v12_13"
+        ],
+        "score": {
+          "narrative": 3,
+          "historical": 2,
+          "source": 5,
+          "play_value": 3,
+          "originality": 3,
+          "total": 16
+        },
+        "manifestCandidate": {
+          "category": "by",
+          "entity_id": "sagene_brannstasjon",
+          "path": "data/stories/stories_sagene_brannstasjon.json"
+        },
+        "status": "inactive_episode_candidate"
+      }
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "placeFile": "data/places/utdanning/oslo/bjoelsen_skole/bjoelsen_skole.json",
+      "fagverk": {
+        "status": "in_production",
+        "lenses": 3,
+        "questions": 4,
+        "subjects": [
+          "utdanning"
+        ],
+        "emneIds": [
+          "em_utdanning_utdanningshistorie",
+          "em_utdanning_skoleledelse_organisasjon",
+          "em_utdanning_grunnskole"
+        ],
+        "chapterIds": [
+          "grunnskole-fag-progresjon-fellesskap-og-institusjon",
+          "utdanningshistorie-fellesskole-reformer-og-historisk-dommekraft",
+          "skoleledelse-organisasjon-ansvar-profesjonsfellesskap-og-utvikling"
+        ],
+        "claimPacketBlob": "105ba22d4275f223f0b3104a1fc21f64c8659aa8"
+      },
+      "story": {
+        "id": "st_bjoelsen_skole_da_klasserommene_forsvant",
+        "path": "data/stories/stories_bjoelsen_skole.json",
+        "claimIds": [
+          "claim_bjoelsen_skole_v12_09",
+          "claim_bjoelsen_skole_v12_10",
+          "claim_bjoelsen_skole_v12_11",
+          "claim_bjoelsen_skole_v12_12"
+        ],
+        "score": {
+          "narrative": 3,
+          "historical": 4,
+          "source": 4,
+          "play_value": 3,
+          "originality": 3,
+          "total": 17
+        },
+        "manifestCandidate": {
+          "category": "utdanning",
+          "entity_id": "bjoelsen_skole",
+          "path": "data/stories/stories_bjoelsen_skole.json"
+        },
+        "status": "inactive_episode_candidate"
+      }
+    },
+    {
+      "placeId": "sagene_folkebad",
+      "placeFile": "data/places/historie/oslo/sagene_folkebad/sagene_folkebad.json",
+      "fagverk": {
+        "status": "in_production",
+        "lenses": 3,
+        "questions": 4,
+        "subjects": [
+          "historie"
+        ],
+        "emneIds": [
+          "em_his_sosialhistorie_hverdagsliv",
+          "em_his_boligpolitikk_materiell_velferd",
+          "em_his_kulturminner_bevaring"
+        ],
+        "chapterIds": [
+          "industri_arbeid_sosialhistorie",
+          "velferd_rett_hverdagsliv",
+          "minne_kulturarv_historiebruk"
+        ],
+        "claimPacketBlob": "c51bdb4250b148e48dde7b2a21bf72327af110b9"
+      },
+      "story": {
+        "id": "st_sagene_folkebad_fra_vaskested_til_svommeanlegg",
+        "path": "data/stories/stories_sagene_folkebad.json",
+        "claimIds": [
+          "claim_sagene_folkebad_v12_02",
+          "claim_sagene_folkebad_v12_03",
+          "claim_sagene_folkebad_v12_04",
+          "claim_sagene_folkebad_v12_05",
+          "claim_sagene_folkebad_v12_06",
+          "claim_sagene_folkebad_v12_07",
+          "claim_sagene_folkebad_v12_08",
+          "claim_sagene_folkebad_v12_09",
+          "claim_sagene_folkebad_v12_10",
+          "claim_sagene_folkebad_v12_11"
+        ],
+        "score": {
+          "narrative": 3,
+          "historical": 2,
+          "source": 5,
+          "play_value": 3,
+          "originality": 3,
+          "total": 16
+        },
+        "manifestCandidate": {
+          "category": "historie",
+          "entity_id": "sagene_folkebad",
+          "path": "data/stories/stories_sagene_folkebad.json"
+        },
+        "status": "inactive_episode_candidate"
+      }
+    },
+    {
+      "placeId": "sagene_kirke",
+      "placeFile": "data/places/religion/oslo/sagene_kirke/sagene_kirke.json",
+      "fagverk": {
+        "status": "in_production",
+        "lenses": 3,
+        "questions": 4,
+        "subjects": [
+          "religion"
+        ],
+        "emneIds": [
+          "em_religion_religionshistorie_lokalt",
+          "em_religion_hellige_rom",
+          "em_religion_ritualer_praksis"
+        ],
+        "chapterIds": [],
+        "claimPacketBlob": "d7ebd563eac3de7ed690bc7ce3ef0fab6ea93140"
+      },
+      "story": {
+        "id": "st_sagene_kirke_fra_effata_til_sagene_kirke",
+        "path": "data/stories/stories_sagene_kirke.json",
+        "claimIds": [
+          "claim_sagene_kirke_01",
+          "claim_sagene_kirke_02",
+          "claim_sagene_kirke_12",
+          "claim_sagene_kirke_13",
+          "claim_sagene_kirke_14"
+        ],
+        "score": {
+          "narrative": 3,
+          "historical": 2,
+          "source": 5,
+          "play_value": 3,
+          "originality": 3,
+          "total": 16
+        },
+        "manifestCandidate": {
+          "category": "religion",
+          "entity_id": "sagene_kirke",
+          "path": "data/stories/stories_sagene_kirke.json"
+        },
+        "status": "inactive_episode_candidate"
+      }
+    }
+  ]
+}

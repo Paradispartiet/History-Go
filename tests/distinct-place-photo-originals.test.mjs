@@ -79,3 +79,15 @@ test('diagnostic: compute SHA256 for two independently licensed Politihuset sour
     }
   }
 });
+
+test('distinct Commons titles with case-sensitive suffixes remain distinct, without allowing equivalent aliases', () => {
+  const p=fixture();
+  p.imageMeta.sourcePage='https://commons.wikimedia.org/wiki/File:Sagene_Brannstasjon.jpg';
+  p.frontImageMeta.sourcePage='https://commons.wikimedia.org/wiki/File:Sagene_brannstasjon.jpg';
+  assert.deepEqual(validateDistinctPhotoPair(p,{requireBoth:true}),[]);
+  p.frontImageMeta.sourcePage='https://commons.wikimedia.org/wiki/file:sagene%20Brannstasjon.jpg?oldid=123';
+  assert.match(validateDistinctPhotoPair(p).join(' '),/same original sourcePage/);
+  p.frontImageMeta.sourcePage='https://commons.wikimedia.org/wiki/File:Sagene_brannstasjon.jpg';
+  p.frontImageMeta.sourceSha256=p.imageMeta.sourceSha256;
+  assert.match(validateDistinctPhotoPair(p).join(' '),/same original sourceSha256/);
+});

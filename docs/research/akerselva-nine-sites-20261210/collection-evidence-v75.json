@@ -1,0 +1,203 @@
+{
+  "schema": "akerselva_collection_evidence_candidate_v1",
+  "status": "source_reviewed_candidates_not_activated",
+  "baseline": "0cdfb8906d19e20c82082bd804299a818d453168",
+  "priorPlan": "docs/research/akerselva-nine-sites-20261210/collection-plan-and-fagverk-gate-v46.json",
+  "verifiedPriorCI": {
+    "commit": "976b8a69c29d54e046972f00bddb74958d51af30",
+    "passed": 32,
+    "total": 32
+  },
+  "reviewDate": "2026-12-14",
+  "candidateCount": {
+    "brandIdentities": 3,
+    "historicalEvents": 2,
+    "objectResearchLeads": 1
+  },
+  "candidates": [
+    {
+      "placeId": "sagene_kirke",
+      "collection": "brands",
+      "decision": "reuse_existing_identity",
+      "entityId": "den_norske_kirke",
+      "identity": "Den norske kirke",
+      "sources": [
+        {
+          "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+          "location": "Menighetens egen kirkepresentasjon",
+          "claim": "Sagene kirke er kirke i den navngitte menigheten i Den norske kirke."
+        }
+      ],
+      "logo": {
+        "path": "bilder/kort/brands/den_norske_kirke_nasjonal.webp",
+        "status": "existing_manually_approved",
+        "reuse": true
+      },
+      "materialization": {
+        "masterPath": "data/brands/brands_master.json",
+        "appendPlaceId": "sagene_kirke",
+        "mappingPath": "data/brands/brands_by_place.json",
+        "appendBrandId": "den_norske_kirke",
+        "preserveExistingPlaces": [
+          "trefoldighetskirken",
+          "gronland_kirke"
+        ]
+      },
+      "remaining": [
+        "Apply both registry changes atomically with place activation",
+        "Actual member preview"
+      ]
+    },
+    {
+      "placeId": "sagene_folkebad",
+      "collection": "brands",
+      "decision": "qualified_new_candidate_logo_pending",
+      "proposedId": "oslo_badstuforening",
+      "identity": "Oslo Badstuforening",
+      "criteria": [
+        "identity_autonomy",
+        "recognition",
+        "repeatability_beyond_one_building"
+      ],
+      "sources": [
+        {
+          "url": "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
+          "location": "Innledning",
+          "claim": "Foreningen åpnet badet for allmennheten våren 2025 og presenterer det som egen lokasjon."
+        },
+        {
+          "url": "https://oslobyleksikon.no/side/Sagene_bad",
+          "location": "Siste avsnitt",
+          "claim": "Badet ble gjenåpnet i 2025; Oslo Badstuforening driver badet."
+        },
+        {
+          "url": "https://www.vartoslo.no/byantikvaren-bydel-sagene-marit-kristine-vea/fredag-apnet-sagene-folkebad-for-allmennheten-jeg-liker-det-nakenbadeinitiativet-det-er-det-deiligste-a-holde-pa-med/822503",
+          "location": "Reportasje om gjenåpningen",
+          "claim": "Foreningens nabolagsbadstuer er en identitet på tvers av lokasjoner."
+        }
+      ],
+      "scope": "Operator since public reopening in 2025, not original founder of the 1900 bath",
+      "remaining": [
+        "Alias audit",
+        "Official logo and rights evidence",
+        "Canonical brand record and mapping",
+        "Actual preview"
+      ]
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "collection": "brands",
+      "decision": "qualified_new_candidate_logo_pending",
+      "proposedId": "bjoelsen_skoles_musikkorps",
+      "identity": "Bjølsen Skoles Musikkorps",
+      "criteria": [
+        "identity_autonomy",
+        "recognition",
+        "memory_value"
+      ],
+      "sources": [
+        {
+          "url": "https://bjolsen.osloskolen.no/fagtilbud/andre-tilbud-til-elevene/bjolsen-skoles-musikkorps/",
+          "location": "School's own presentation",
+          "claim": "The school presents its music corps, founded in 1909 and re-established independently in 2007."
+        },
+        {
+          "url": "https://bsmk.skolemusikk.no/115-ars-jubileet-1",
+          "location": "Lang tradisjon og mye historie",
+          "claim": "The corps traces its founding to 18 March 1909 and documents its 115-year anniversary in 2024."
+        },
+        {
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "location": "School history",
+          "claim": "The corps was founded 18 March 1909."
+        }
+      ],
+      "scope": "Distinct association affiliated with the school; not the school itself",
+      "remaining": [
+        "Alias audit",
+        "Authentic official logo or historical mark and rights",
+        "Canonical brand record and mapping",
+        "Actual preview"
+      ]
+    },
+    {
+      "placeId": "sagene_folkebad",
+      "collection": "historical_events",
+      "decision": "two_source_backed_candidates_image_pending",
+      "members": [
+        {
+          "id": "sagene_folkebad_apning_1900",
+          "title": "Sagene folkebad åpner",
+          "date": "1900-05-10",
+          "year": 1900,
+          "description": "Det offentlige badet åpnet som byens tredje folkebad. Arbeidere uten innlagt vann hjemme fikk et eget badetilbud.",
+          "sources": [
+            {
+              "url": "https://sagenefolkebad.no/historie",
+              "location": "Historie",
+              "claim": "10. mai 1900 åpnet Sagene folkebad."
+            },
+            {
+              "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "location": "Historiske fakta",
+              "claim": "Badet åpnet i mai 1900 som byens tredje folkebad."
+            }
+          ],
+          "datingPrecision": "exact date from venue history; independent source confirms month and year"
+        },
+        {
+          "id": "sagene_folkebad_gjenapning_2025",
+          "title": "Folkebadet åpner igjen for allmennheten",
+          "date": "2025-03-21",
+          "year": 2025,
+          "description": "Etter restaureringen åpnet badet for allmennheten igjen i samarbeid med Oslo Badstuforening. Dette var en gjenåpning for publikum, ikke første bruk av bassenget etter restaureringen.",
+          "sources": [
+            {
+              "url": "https://www.vartoslo.no/byantikvaren-bydel-sagene-marit-kristine-vea/fredag-apnet-sagene-folkebad-for-allmennheten-jeg-liker-det-nakenbadeinitiativet-det-er-det-deiligste-a-holde-pa-med/822503",
+              "location": "Opening-day reporting",
+              "claim": "Friday reopening for the public."
+            },
+            {
+              "url": "https://dinside.dagbladet.no/fritid/massiv-pagang-apner-for-nakenbading/82851368",
+              "location": "Published 21 March 2025",
+              "claim": "The restored bath reopens to the public Friday."
+            },
+            {
+              "url": "https://sagenefolkebad.no/historie",
+              "location": "Historie",
+              "claim": "School swimming instruction resumed in autumn 2021."
+            }
+          ]
+        }
+      ],
+      "remaining": [
+        "Global ID/semantic duplicate audit",
+        "Separate documented event image or labelled illustration for each",
+        "Embed in inactive Place in canonical schema and validate",
+        "Actual preview"
+      ]
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "collection": "objects",
+      "decision": "research_lead_not_accepted",
+      "identity": "Historiske korpsuniformer",
+      "sources": [
+        {
+          "url": "https://bsmk.skolemusikk.no/historien-2",
+          "location": "Historisk jubileumsomtale",
+          "claim": "Older uniforms were presented, with descriptions of year and appearance."
+        }
+      ],
+      "reason": "Potential physical objects, but no individual garment ID, current location or clear rights/image established. A uniform type is not a canonical Object."
+    }
+  ],
+  "limits": [
+    "No active place, people, brand or event manifest changed.",
+    "No new logos generated or inferred.",
+    "No complete collection PASS before assets, canonical registry and actual preview.",
+    "Other previous source-bounded holdbacks retained; no N/A promotion.",
+    "Existing brand master checked for candidate IDs; exhaustive alias and global duplicate checks remain.",
+    "Source links for church reuse were reviewed in the prior place claim package; public sources for new candidates inspected in this round."
+  ]
+}

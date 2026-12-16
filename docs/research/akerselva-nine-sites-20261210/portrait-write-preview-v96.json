@@ -1,0 +1,39 @@
+{
+  "schema": "akerselva_portrait_write_preview_v1",
+  "baseline": "bde0fccd63ba55a6a9eb22833430fcc643eed3b2",
+  "date": "2026-12-14",
+  "scope": "K2 disposable exact-source write test, no active data change",
+  "verifiedV95": {
+    "run": "https://github.com/Paradispartiet/History-Go/actions/runs/49375284984",
+    "job": 151958803500,
+    "canonicalDryRun": {
+      "exitCode": 0,
+      "matched": true,
+      "unchanged": true,
+      "passed": true,
+      "selected": [
+        "karl_xii",
+        "hagbarth_schytte_berg"
+      ]
+    }
+  },
+  "newTest": {
+    "mode": "actual canonical CLI apply --write with two exact candidate IDs in RUNNER_TEMP copy",
+    "checks": [
+      "original SHA-256 against prior independently reviewed bytes",
+      "unique attribution rows",
+      "prior attributions preserved",
+      "only expected source and credit files modified",
+      "selected person non-image fields and other persons unchanged",
+      "existing destination file bytes retained",
+      "checkout People and portrait files byte-identical",
+      "temporary files removed"
+    ]
+  },
+  "limits": [
+    "New test authored; not executed yet.",
+    "No new source approval or production write. The canonical CLI's temporary approval metadata exists only inside the isolated copy.",
+    "A network failure or changed original stops this write gate.",
+    "Christen Brun source access still blocked; no guessed likeness."
+  ]
+}

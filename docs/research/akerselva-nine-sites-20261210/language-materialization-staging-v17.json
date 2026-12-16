@@ -1,0 +1,563 @@
+{
+  "status": "source_reviewed_schema_shaped_staging_not_activated",
+  "baseline": "9bcbaefbb3025583e2a314f86a489c0707edbc86",
+  "classification": "K1 research staging; no manifest or runtime changes",
+  "schema": "https://history-go.local/schemas/sprakleksikon-v2.json",
+  "schemaBlob": "3be2d9177c6e84cb528e6cc967694d2e89cd6da2",
+  "manifestBlob": "eb8dd2ba48fdd0529603ac4dbe41247c488a22eb",
+  "count": {
+    "sites": 7,
+    "entries": 14,
+    "claimLinks": 20,
+    "sourceLinks": 24,
+    "correctionGroups": 3
+  },
+  "notes": [
+    "All fourteen entries reviewed against opened public sources; distinct definition and local context. V15 candidate IDs retained.",
+    "No canonical manifest mapping exists for the seven place IDs at baseline. Staging payloads are not active canonical files. Explicit Knowledge unit IDs, cross-place deduplication and complete JSON Schema/runtime validation remain pending; static required-field, HTTPS and claim-ID checks only.",
+    "No invented dialect. V16 preserved, corrections supersede only identified candidate statements. No production profile confirmation or full READ-FIRST claim."
+  ],
+  "blocks": [
+    {
+      "targetPath": "data/leksikon/sprak/places/europe/norway/oslo/bentsebrua.json",
+      "claimPacket": "bentsebrua",
+      "claimBlob": "37a53ea008f9b12d5be9899fb063ad7cef31673c",
+      "payload": {
+        "place_id": "bentsebrua",
+        "title": "Språk ved Bentsebrua",
+        "subject_id": "by",
+        "verified_at": "2026-12-11",
+        "entries": [
+          {
+            "id": "bentsebrua_v15_term_1",
+            "term": "Bentsebrua",
+            "type": "stedsnavn",
+            "meaning": "Bronavn som viser tilbake til papirbruket Bentse Brug.",
+            "context": "Broen mellom Torshov og Sagene fikk navn etter industrivirksomheten.",
+            "layer": "language",
+            "subject_id": "by",
+            "sources": [
+              {
+                "label": "Oslo byleksikon",
+                "url": "https://oslobyleksikon.no/side/Bentsebrua",
+                "note": "Navneforklaring i hovedavsnittet"
+              }
+            ]
+          },
+          {
+            "id": "bentsebrua_v15_term_2",
+            "term": "spenn",
+            "type": "fagord",
+            "meaning": "Bærende del av en bro som strekker seg fra én understøttelse til den neste.",
+            "context": "Bentsebruas jernkonstruksjon består av to spenn.",
+            "layer": "language",
+            "subject_id": "by",
+            "sources": [
+              {
+                "label": "Bokmålsordboka",
+                "url": "https://ordbokene.no/bm/spenn",
+                "note": "Spenn 1, betydning 2"
+              },
+              {
+                "label": "Oslo byleksikon",
+                "url": "https://oslobyleksikon.no/side/Bentsebrua",
+                "note": "Broens to spenn"
+              }
+            ]
+          }
+        ]
+      },
+      "claimMapping": [
+        {
+          "id": "bentsebrua_v15_term_1",
+          "claimIds": [
+            "claim_bentsebrua_v13_04"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        },
+        {
+          "id": "bentsebrua_v15_term_2",
+          "claimIds": [
+            "claim_bentsebrua_v13_06"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        }
+      ]
+    },
+    {
+      "targetPath": "data/leksikon/sprak/places/europe/norway/oslo/grunerbrua.json",
+      "claimPacket": "grunerbrua",
+      "claimBlob": "515d20e61b4c5e717d9417ff868e524f27550f3e",
+      "payload": {
+        "place_id": "grunerbrua",
+        "title": "Språk ved Grünerbrua",
+        "subject_id": "by",
+        "verified_at": "2026-12-11",
+        "entries": [
+          {
+            "id": "grunerbrua_v15_term_1",
+            "term": "Akers Bro",
+            "type": "historisk_navn",
+            "meaning": "Et eldre navn på broforbindelsen ved Nedre Foss.",
+            "context": "Navnet gjelder det historiske krysningsstedet, ikke bare konstruksjonen fra 1953.",
+            "layer": "language",
+            "subject_id": "by",
+            "status": "historical",
+            "sources": [
+              {
+                "label": "Oslo byleksikon",
+                "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+                "note": "Tidligere bronavn"
+              }
+            ]
+          },
+          {
+            "id": "grunerbrua_v15_term_2",
+            "term": "Møllebroen",
+            "type": "historisk_navn",
+            "meaning": "Tidligere navn på broen som ga adgang til Kongens Mølle.",
+            "context": "Navnet viser til broens forbindelse med mølledriften.",
+            "layer": "language",
+            "subject_id": "by",
+            "status": "historical",
+            "sources": [
+              {
+                "label": "Oslo byleksikon",
+                "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+                "note": "Navn og mølleforbindelse"
+              }
+            ]
+          }
+        ]
+      },
+      "claimMapping": [
+        {
+          "id": "grunerbrua_v15_term_1",
+          "claimIds": [
+            "claim_grunerbrua_v13_03"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        },
+        {
+          "id": "grunerbrua_v15_term_2",
+          "claimIds": [
+            "claim_grunerbrua_v13_03",
+            "claim_grunerbrua_v13_04"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        }
+      ]
+    },
+    {
+      "targetPath": "data/leksikon/sprak/places/europe/norway/oslo/voyenbrua.json",
+      "claimPacket": "voyenbrua",
+      "claimBlob": "0c5b9610f90bafd911cbbb1a0828af1df0717865",
+      "payload": {
+        "place_id": "voyenbrua",
+        "title": "Språk ved Vøyenbrua",
+        "subject_id": "by",
+        "verified_at": "2026-12-11",
+        "entries": [
+          {
+            "id": "voyenbrua_v15_term_1",
+            "term": "Vøyenbrua",
+            "type": "stedsnavn",
+            "meaning": "Navnet på broen for Ring 2 over Akerselva, med opphav i navnet Vøyen.",
+            "context": "Navnet er ikke det samme som navnet på det tidligere vanninntaket.",
+            "layer": "language",
+            "subject_id": "by",
+            "sources": [
+              {
+                "label": "Oslo byleksikon",
+                "url": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+                "note": "Bronavn og plassering"
+              }
+            ]
+          },
+          {
+            "id": "voyenbrua_v15_term_2",
+            "term": "stikkledning",
+            "type": "fagord",
+            "meaning": "Rørforbindelse fra hovedledningen til en bygning eller eiendom.",
+            "context": "Ved det gamle vanninntaket i området kunne borgere betale for en egen tilkobling til gårdsplassen.",
+            "layer": "language",
+            "subject_id": "by",
+            "sources": [
+              {
+                "label": "Oslo kommune",
+                "url": "https://www.oslo.kommune.no/vann-og-avlop/arbeider-pa-vann-og-avlopsnettet/lekkasje-pa-drikkevannsledning/",
+                "note": "Definisjon under Stikkledninger"
+              },
+              {
+                "label": "Lokalhistoriewiki",
+                "url": "https://lokalhistoriewiki.no/wiki/V%C3%B8yenbrua",
+                "note": "Historisk tilkobling mot avgift"
+              }
+            ]
+          }
+        ]
+      },
+      "claimMapping": [
+        {
+          "id": "voyenbrua_v15_term_1",
+          "claimIds": [
+            "claim_voyenbrua_v13_01",
+            "claim_voyenbrua_v13_03"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        },
+        {
+          "id": "voyenbrua_v15_term_2",
+          "claimIds": [
+            "claim_voyenbrua_v13_06"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        }
+      ]
+    },
+    {
+      "targetPath": "data/leksikon/sprak/places/europe/norway/oslo/sagene_brannstasjon.json",
+      "claimPacket": "sagene_brannstasjon",
+      "claimBlob": "2bb73785bc8ca4fad1e3f510c1d148077d084e75",
+      "payload": {
+        "place_id": "sagene_brannstasjon",
+        "title": "Språk ved Sagene brannstasjon",
+        "subject_id": "by",
+        "verified_at": "2026-12-11",
+        "entries": [
+          {
+            "id": "sagene_brannstasjon_v15_term_1",
+            "term": "salmaker",
+            "type": "fagord",
+            "meaning": "Håndverker som fremstiller saler, seletøy og andre lærvarer.",
+            "context": "Stasjonsbygningen hadde et salmakerverksted for den hestebaserte utrykningstjenesten.",
+            "layer": "language",
+            "subject_id": "by",
+            "sources": [
+              {
+                "label": "Bokmålsordboka",
+                "url": "https://ordbokene.no/bm/salmaker",
+                "note": "Betydning og bruk"
+              },
+              {
+                "label": "Brann & Redning",
+                "url": "https://brannredning.no/100-ar-operativ-tjeneste/",
+                "note": "Beskrivelse av opprinnelig verksted"
+              }
+            ]
+          },
+          {
+            "id": "sagene_brannstasjon_v15_term_2",
+            "term": "tjenestebolig",
+            "type": "fagord",
+            "meaning": "Bolig knyttet til innehaveren av en offentlig stilling.",
+            "context": "Brannformann Just Nikolai Nilsen bodde med familien i stasjonens andre etasje.",
+            "layer": "language",
+            "subject_id": "by",
+            "sources": [
+              {
+                "label": "NAOB",
+                "url": "https://naob.no/ordbok/tjenestebolig",
+                "note": "Betydning"
+              },
+              {
+                "label": "Oslo byleksikon",
+                "url": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+                "note": "Brannformannsleiligheten"
+              }
+            ]
+          }
+        ]
+      },
+      "claimMapping": [
+        {
+          "id": "sagene_brannstasjon_v15_term_1",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_07"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        },
+        {
+          "id": "sagene_brannstasjon_v15_term_2",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_09",
+            "claim_sagene_brannstasjon_v12_10"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        }
+      ]
+    },
+    {
+      "targetPath": "data/leksikon/sprak/places/europe/norway/oslo/bjoelsen_skole.json",
+      "claimPacket": "bjoelsen_skole",
+      "claimBlob": "105ba22d4275f223f0b3104a1fc21f64c8659aa8",
+      "payload": {
+        "place_id": "bjoelsen_skole",
+        "title": "Språk ved Bjølsen skole",
+        "subject_id": "utdanning",
+        "verified_at": "2026-12-11",
+        "entries": [
+          {
+            "id": "bjoelsen_skole_v15_term_1",
+            "term": "nyrenessanse",
+            "type": "fagord",
+            "meaning": "Arkitektur- og brukskunstretning fra 1800-tallet som hentet forbilder fra renessansen.",
+            "context": "Ove Ekmans skolebygning fra 1886 ble oppført i nyrenessansestil.",
+            "layer": "language",
+            "subject_id": "utdanning",
+            "sources": [
+              {
+                "label": "Store norske leksikon",
+                "url": "https://snl.no/nyrenessanse",
+                "note": "Stilens historiske avgrensning"
+              },
+              {
+                "label": "Oslo byleksikon",
+                "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+                "note": "Eldste skolebygning"
+              }
+            ]
+          },
+          {
+            "id": "bjoelsen_skole_v15_term_2",
+            "term": "undervisningsskift",
+            "type": "fagord",
+            "meaning": "Fordeling av elevgrupper på ulike undervisningsøkter gjennom dagen.",
+            "context": "I 1921 hadde skolen over 2000 elever og brukte formiddags- og ettermiddagsundervisning.",
+            "layer": "language",
+            "subject_id": "utdanning",
+            "sources": [
+              {
+                "label": "Bjølsen skole",
+                "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+                "note": "Historieavsnitt om 1921"
+              },
+              {
+                "label": "Bokmålsordboka",
+                "url": "https://ordbokene.no/bm/skift",
+                "note": "Skift som tidsavgrenset økt; støtte for sammensetningen"
+              }
+            ]
+          }
+        ]
+      },
+      "claimMapping": [
+        {
+          "id": "bjoelsen_skole_v15_term_1",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_03"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        },
+        {
+          "id": "bjoelsen_skole_v15_term_2",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_06",
+            "claim_bjoelsen_skole_v12_07"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        }
+      ]
+    },
+    {
+      "targetPath": "data/leksikon/sprak/places/europe/norway/oslo/sagene_folkebad.json",
+      "claimPacket": "sagene_folkebad",
+      "claimBlob": "c51bdb4250b148e48dde7b2a21bf72327af110b9",
+      "payload": {
+        "place_id": "sagene_folkebad",
+        "title": "Språk ved Sagene folkebad",
+        "subject_id": "historie",
+        "verified_at": "2026-12-11",
+        "entries": [
+          {
+            "id": "sagene_folkebad_v15_term_1",
+            "term": "folkebad",
+            "type": "fagord",
+            "meaning": "Badeanlegg som er åpent for allmennheten.",
+            "context": "Badet på Sagene ble opprettet for arbeidere uten innlagt vann hjemme.",
+            "layer": "language",
+            "subject_id": "historie",
+            "sources": [
+              {
+                "label": "NAOB",
+                "url": "https://naob.no/ordbok/folkebad",
+                "note": "Betydning"
+              },
+              {
+                "label": "Oslo byleksikon",
+                "url": "https://oslobyleksikon.no/side/Sagene_bad",
+                "note": "Badets opprinnelige funksjon"
+              }
+            ]
+          },
+          {
+            "id": "sagene_folkebad_v15_term_2",
+            "term": "legat",
+            "type": "fagord",
+            "meaning": "Pengeordning der avsatte midler eller avkastningen skal brukes til et bestemt formål.",
+            "context": "Et legat fra Kristiania Brændevinssamlag var finansieringsgrunnlaget for badet.",
+            "layer": "language",
+            "subject_id": "historie",
+            "sources": [
+              {
+                "label": "Bokmålsordboka",
+                "url": "https://ordbokene.no/bm/legat",
+                "note": "Legat 2, økonomisk betydning"
+              },
+              {
+                "label": "Oslo byleksikon",
+                "url": "https://oslobyleksikon.no/side/Sagene_bad",
+                "note": "Finansieringen"
+              }
+            ]
+          }
+        ]
+      },
+      "claimMapping": [
+        {
+          "id": "sagene_folkebad_v15_term_1",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_03",
+            "claim_sagene_folkebad_v12_04"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        },
+        {
+          "id": "sagene_folkebad_v15_term_2",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_05"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        }
+      ]
+    },
+    {
+      "targetPath": "data/leksikon/sprak/places/europe/norway/oslo/sagene_kirke.json",
+      "claimPacket": "sagene_kirke",
+      "claimBlob": "d7ebd563eac3de7ed690bc7ce3ef0fab6ea93140",
+      "payload": {
+        "place_id": "sagene_kirke",
+        "title": "Språk ved Sagene kirke",
+        "subject_id": "religion",
+        "verified_at": "2026-12-11",
+        "entries": [
+          {
+            "id": "sagene_kirke_v15_term_1",
+            "term": "rosevindu",
+            "type": "fagord",
+            "meaning": "Stort, rundt vindu med glassfelt og dekorativt masverk, karakteristisk for gotisk arkitektur.",
+            "context": "Hovedfasaden på Sagene kirke har et rosevindu mellom mindre tårn.",
+            "layer": "language",
+            "subject_id": "religion",
+            "sources": [
+              {
+                "label": "Store norske leksikon",
+                "url": "https://snl.no/rosevindu",
+                "note": "Arkitekturdefinisjon"
+              },
+              {
+                "label": "Store norske leksikon",
+                "url": "https://snl.no/Sagene_kirke",
+                "note": "Kirkebygget"
+              }
+            ]
+          },
+          {
+            "id": "sagene_kirke_v15_term_2",
+            "term": "ryggpositiv",
+            "type": "fagord",
+            "meaning": "Del av et orgel med eget pipeverk plassert bak organisten.",
+            "context": "Hollenbach-orgelet i Sagene kirke ble senere utvidet med et ryggpositiv.",
+            "layer": "language",
+            "subject_id": "religion",
+            "sources": [
+              {
+                "label": "Store norske leksikon",
+                "url": "https://snl.no/positiv_-_musikk",
+                "note": "Positiv som del av et større orgel"
+              },
+              {
+                "label": "Sagene og Iladalen menighet",
+                "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/hollenbach/",
+                "note": "Orgelverkets plassering og utvidelser"
+              }
+            ]
+          }
+        ]
+      },
+      "claimMapping": [
+        {
+          "id": "sagene_kirke_v15_term_1",
+          "claimIds": [
+            "claim_sagene_kirke_05"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        },
+        {
+          "id": "sagene_kirke_v15_term_2",
+          "claimIds": [
+            "claim_sagene_kirke_09",
+            "claim_sagene_kirke_10"
+          ],
+          "review": "definition and place relevance inspected 2026-12-11"
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "placeId": "voyenbrua",
+      "issue": "name_decision_year_conflict",
+      "sources": [
+        {
+          "url": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+          "finding": "1951"
+        },
+        {
+          "url": "https://lokalhistoriewiki.no/wiki/V%C3%B8yenbrua",
+          "finding": "1950"
+        }
+      ],
+      "decision": "Do not publish an exact naming year before municipal naming resolution is found. Keep 1949–1950 construction range. Water intake before 1624 per Oslo byleksikon; do not assign a guessed lower bound.",
+      "prior": "V16 approximate 1600–1633 is superseded as a numerical interval by an open upper bound before 1624."
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "issue": "west_building_year_conflict",
+      "sources": [
+        {
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "finding": "1911"
+        },
+        {
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "finding": "1913"
+        }
+      ],
+      "decision": "Keep west building undated pending archival evidence; 1886 first building remains separate."
+    },
+    {
+      "placeId": "sagene_folkebad",
+      "issue": "missing_current_claim_and_chronology",
+      "sources": [
+        {
+          "url": "https://oslobyleksikon.no/side/Sagene_bad",
+          "finding": "Building protected in 1996; school swimming resumed in 2019; public reopening in 2025."
+        }
+      ],
+      "decision": "Add 1996 and 2019 as distinct candidate claims before chronology activation; do not conflate school swimming with public reopening.",
+      "proposedClaims": [
+        {
+          "id": "claim_sagene_folkebad_v17_01",
+          "claim": "Bygningen ble fredet i 1996.",
+          "year": 1996
+        },
+        {
+          "id": "claim_sagene_folkebad_v17_02",
+          "claim": "Bassenget åpnet for skolesvømming i 2019.",
+          "year": 2019
+        }
+      ]
+    }
+  ]
+}

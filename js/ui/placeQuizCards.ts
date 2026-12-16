@@ -58,7 +58,9 @@ const QUIZ_CARD_MANIFESTS = Object.freeze([
   "naeringsliv/manifest.json",
   "natur/manifest.json",
   "politikk/manifest.json",
-  "sport/manifest.json"
+  "sport/manifest.json",
+  "religion/manifest.json",
+  "utdanning/manifest.json"
 ]);
 
 const FALLBACK_COLLECTIONS = Object.freeze([
@@ -289,7 +291,7 @@ export function createPlaceQuizCardsController(options: {
     return null;
   };
 
-  const applyQuizCard = (cardData: QuizCardData): boolean => {
+  const applyQuizCard = (cardData: QuizCardData, placeId: string): boolean => {
     const flipElement = document.getElementById("pcFrontCardFlip");
     const contentElement = document.getElementById("pcQuizCardContent");
     const imageElement = document.getElementById(
@@ -307,6 +309,7 @@ export function createPlaceQuizCardsController(options: {
         ? runtime.renderPlaceCardQuizData(cardData) : renderQuizCard(view, translate);
       contentElement.dataset.quizCardSignature = signature;
     }
+    contentElement.dataset.placeId = placeId;
     contentElement.hidden = false;
 
     if (imageElement) {
@@ -318,7 +321,7 @@ export function createPlaceQuizCardsController(options: {
     }
 
     flipElement.classList.add("has-quiz-card");
-    flipElement.setAttribute("aria-label", translate("ui.attr.showQuizCard", "Vis quizkort"));
+    flipElement.setAttribute("aria-label", flipElement.classList.contains("is-flipped") ? translate("ui.place.showFrontImage", "Vis frontbilde") : translate("ui.attr.showQuizCard", "Vis quizkort"));
     return true;
   };
 
@@ -330,7 +333,7 @@ export function createPlaceQuizCardsController(options: {
     const cardData = await resolveQuizCard(place);
     const showingId = String(document.getElementById("placeCard")?.dataset?.currentPlaceId || "").trim();
     if (showingId && showingId !== String(place?.id || "").trim()) return false;
-    return cardData ? applyQuizCard(cardData) : false;
+    return cardData ? applyQuizCard(cardData, showingId || String(place.id || "").trim()) : false;
   };
 
   return { prewarm, applyForPlace };

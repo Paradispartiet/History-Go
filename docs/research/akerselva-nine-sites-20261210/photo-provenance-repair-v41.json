@@ -1,0 +1,102 @@
+{
+  "status": "provenance_repair_pending_ci",
+  "baseline": "64dabd722cc0987d27705ca087c2ef7d0a558899",
+  "failedRun": 49026338719,
+  "failedJob": 150802182784,
+  "verifiedOriginals": "V37 and V39 independently verified original bytes; no new photos substituted",
+  "repaired": [
+    {
+      "id": "bentsebrua",
+      "fields": [
+        "image",
+        "frontImage"
+      ]
+    },
+    {
+      "id": "grunerbrua",
+      "fields": [
+        "image"
+      ]
+    },
+    {
+      "id": "voyenbrua",
+      "fields": [
+        "image"
+      ]
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "fields": [
+        "image",
+        "frontImage"
+      ]
+    },
+    {
+      "id": "bjoelsen_skole",
+      "fields": [
+        "image",
+        "frontImage"
+      ]
+    },
+    {
+      "id": "sagene_folkebad",
+      "fields": [
+        "image",
+        "frontImage"
+      ]
+    },
+    {
+      "id": "sagene_kirke",
+      "fields": [
+        "image",
+        "frontImage"
+      ]
+    }
+  ],
+  "sourceFields": 12,
+  "caseCollision": {
+    "id": "sagene_brannstasjon",
+    "hero": {
+      "source": "wikimedia_commons",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sagene_Brannstasjon.jpg",
+      "creator": "C. Hill",
+      "credit": "C. Hill / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "date": "2007-10-03",
+      "verifiedAt": "2026-12-12",
+      "transformation": "Full frame, EXIF orientation, downsample only, WebP quality 82, no crop; no upscaling.",
+      "assetType": "documentary_place_photo",
+      "outputDimensions": "1400x805",
+      "sourceSha256": "45bd606315cf7f0eb3c432a304b36102ca41f3db9db4259cb4f12fc04e582b94",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Sagene_Brannstasjon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    "front": {
+      "source": "wikimedia_commons",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sagene_brannstasjon.jpg",
+      "creator": "Jan-Tore Egge",
+      "credit": "Jan-Tore Egge / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "date": "2016-09-25",
+      "verifiedAt": "2026-12-12",
+      "transformation": "Subject-led portrait crop from independent original photo; EXIF orientation, WebP quality 82, no upscale.",
+      "assetType": "documentary_place_portrait",
+      "outputDimensions": "973x1459",
+      "cropBox": [
+        786,
+        0,
+        1759,
+        1459
+      ],
+      "orientation": "portrait",
+      "sourceSha256": "b4172dace86bc49688596048fc0d5273703259cfb974edb9a8ee2fb83f05fa5e",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Sagene_brannstasjon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    "fix": "Commons title case preserved beyond first character; equivalent namespace, first-letter, space/underscore and query aliases remain rejected; equal original hashes remain rejected."
+  },
+  "limits": [
+    "New regression test not yet executed; no guard relaxation for equal source hashes.",
+    "No active manifests, coordinates, photos or objects changed."
+  ]
+}
