@@ -670,12 +670,30 @@ function businessContracts(w){
   const q=e.businessEmployment;if(q===undefined)continue;
   const h=groups.get(q?.businessId);
   if(!h?.operations||q.synthetic!==true||e.kind!=='work'||e.placeId!==h.placeId||e.priceOre!==0||!int(e.durationMinutes)||e.durationMinutes<1||e.durationMinutes>120||!int(q.wageOrePerHour)||q.wageOrePerHour<1||!int(q.wageOrePerHour*e.durationMinutes)||Math.floor(q.wageOrePerHour*e.durationMinutes/60)<1)throw Error('Invalid business employment event');
-  (h.employmentEvents??=[]).push({eventId:e.id,wageOrePerHour:q.wageOrePerHour,durationMinutes:e.durationMinutes});
+  const production=q.production;
+  if(production!==undefined&&(production?.synthetic!==true||typeof production.eventId!=='string'||!int(production.units)||production.units<1||production.units>100))throw Error('Invalid work production');
+  (h.employmentEvents??=[]).push({eventId:e.id,wageOrePerHour:q.wageOrePerHour,durationMinutes:e.durationMinutes,...(production?{production:structuredClone(production)}:{})});
  }
- return [...groups.values()].sort((a,b)=>cmp(a.businessId,b.businessId)).map(h=>({...h,listingIds:h.listingIds.sort(cmp),...(h.employmentEvents?{employmentEvents:h.employmentEvents.sort((a,b)=>cmp(a.eventId,b.eventId))}:{})}));
+ for(const e of Object.values(w.catalog)){
+  const q=e.businessProduct;if(q===undefined)continue;
+  const h=groups.get(q?.businessId);
+  if(!h?.operations||q.synthetic!==true||e.kind!=='business-purchase'||e.placeId!==h.placeId||!int(e.priceOre)||e.priceOre<1||!int(e.durationMinutes)||e.durationMinutes<10||e.durationMinutes>90||!int(q.units)||q.units<1||q.units>100||!h.employmentEvents?.some(j=>j.production?.eventId===e.id))throw Error('Invalid business product');
+  (h.products??=[]).push({eventId:e.id,units:q.units,priceOre:e.priceOre,durationMinutes:e.durationMinutes});
+ }
+ for(const h of groups.values())for(const j of h.employmentEvents??[])if(j.production&&!h.products?.some(x=>x.eventId===j.production.eventId))throw Error('Missing business production target');
+ return [...groups.values()].sort((a,b)=>cmp(a.businessId,b.businessId)).map(h=>({...h,listingIds:h.listingIds.sort(cmp),...(h.employmentEvents?{employmentEvents:h.employmentEvents.sort((a,b)=>cmp(a.eventId,b.eventId))}:{}),...(h.products?{products:h.products.sort((a,b)=>cmp(a.eventId,b.eventId))}:{})}));
 }
 function initializeBusinesses(s,initial=false){
  const contracts=businessContracts(s.calendar);
+ const customers=[];
+ for(const [id,p] of Object.entries(s.profiles)){
+  const q=p.businessDemand;if(q===undefined)continue;
+  if(q?.synthetic!==true||!s.economy.accounts[id]||!Array.isArray(q.eventIds)||q.eventIds.length>40||new Set(q.eventIds).size!==q.eventIds.length||!q.eventIds.every(x=>contracts.some(h=>h.products?.some(e=>e.eventId===x)))||!int(q.weeklyBudgetOre)||!int(q.maxTripOre)||!int(q.maxWeeklyPurchases)||q.maxWeeklyPurchases>20)throw Error('Invalid business demand');
+  customers.push({actorId:id,policy:structuredClone(q)});
+ }
+ customers.sort((a,b)=>cmp(a.actorId,b.actorId));
+ if(initial&&customers.length)s.businessCustomers=customers;
+ if(JSON.stringify(s.businessCustomers??[])!==JSON.stringify(customers))throw Error('Changed business demand requires new pilot');
  const careerJobs=s.career.catalog.jobs;
  const linked=careerJobs.filter(j=>s.calendar.catalog[j.eventId]?.businessEmployment!==undefined);
  const careerEmployer=linked.length?s.calendar.catalog[linked[0].eventId].businessEmployment.businessId:null;
@@ -746,6 +764,32 @@ function businessState(w,h,origin){
 // Replay receipts, acquisitions and daily obligations in chronological order.
  // Existing acquisition commitments are protected; unpaid bills accumulate
  // as arrears. New acquisitions cannot spend the operating reserve or arrears.
+// 9D-48: work completion produces stock, customer reservation holds it,
+// and actual purchase completion transfers it. No automatic sales revenue.
+function productState(w,h,product){
+ if(w.archive)throw Error('Restore production history');
+ const bookings=new Map(w.bookings.map(b=>[b.id,b])),jobs=new Map((h.employmentEvents??[]).filter(j=>j.production?.eventId===product.eventId).map(j=>[j.eventId,j.production.units])),events=[];
+ let produced=0,sold=0,reserved=0,receiptsOre=0;
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status==='cancelled')continue;
+  const eventId=bookings.get(l.bookingId)?.eventId;
+  if(jobs.has(eventId)&&l.status==='completed'&&l.bookingId.startsWith('["work8g",'))events.push({minute:l.end,order:0,kind:'produce',units:jobs.get(eventId)});
+  if(eventId===product.eventId&&l.bookingId.startsWith('["9d48-product",')){
+   const ref=JSON.parse(l.bookingId);
+   if(ref[2]!==l.actorId||!int(ref[1])||ref[1]>w.minute||l.priceOre!==product.priceOre||l.end-l.start!==product.durationMinutes)throw Error('Invalid product booking');
+   events.push({minute:ref[1],order:2,kind:'reserve',units:product.units});
+   if(l.status==='completed')events.push({minute:l.end,order:1,kind:'sell',units:product.units});
+  }
+ }
+ events.sort((a,b)=>a.minute-b.minute||a.order-b.order);
+ for(const e of events){
+  if(e.kind==='produce')produced+=e.units;
+  else if(e.kind==='reserve'){if(produced-sold-reserved<e.units)throw Error('Product stock exceeded');reserved+=e.units;}
+  else{reserved-=e.units;sold+=e.units;receiptsOre+=product.priceOre;}
+  if(![produced,sold,reserved,receiptsOre].every(int))throw Error('Unsafe production totals');
+ }
+ return {eventId:product.eventId,produced,sold,reserved,available:produced-sold-reserved,receiptsOre};
+}
 function operatingBusinessState(w,h,origin){
  if(w.archive||!int(origin)||origin>w.minute)throw Error('Restore operating business history');
  const q=h.operations,events=[],bookings=new Map(w.bookings.map(b=>[b.id,b]));
@@ -765,6 +809,7 @@ function operatingBusinessState(w,h,origin){
    }
   }
   if(h.listingIds.includes(e?.id)&&l.bookingId.startsWith('["9d40-outfit",')&&l.status==='completed')events.push({minute:l.end,order:0,kind:'receipt',amount:l.priceOre});
+  if(h.products?.some(x=>x.eventId===e?.id)&&l.bookingId.startsWith('["9d48-product",')&&l.status==='completed')events.push({minute:l.end,order:0,kind:'receipt',amount:l.priceOre});
   if(e?.kind==='outfit-sale'&&h.listingIds.includes(e.outfitSale?.listingId)&&l.bookingId.startsWith('["9d43-sale",')){
    // The reservation is made at the decision minute encoded in the ID.
    const minute=JSON.parse(l.bookingId)[1],amount=e.outfitSale.payoutOre;
@@ -790,7 +835,8 @@ function operatingBusinessState(w,h,origin){
   if(![balanceOre,reservedPayoutOre,reservedWageOre,earnedWageOre,paidWageOre,assessedOre,paidOre,arrearsOre].every(int))throw Error('Unsafe business settlement');
  }
  const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-arrearsOre-q.cashReserveOre);
- return {openingCashOre:h.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ const production=h.products?.map(p=>productState(w,h,p));
+ return { ...(production?{production}:{}),openingCashOre:h.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -1145,6 +1191,38 @@ export function businessLaborReview(s,businessId){
  });
  return {synthetic:true,businessId,jobs,hires:s.career.hires.filter(h=>jobs.some(j=>j.jobId===h.jobId)),losses:s.career.losses.filter(h=>jobs.some(j=>j.jobId===h.jobId)),scope:'one-block admission check; actual work requires separate wage funding'};
 }
+function productPurchaseLegs(w,id,week){
+ return w.legs.filter(l=>l.actorId===id&&l.status!=='cancelled'&&l.start>=week*10080&&l.start<(week+1)*10080&&l.bookingId.startsWith('["9d48-product",'));
+}
+export function businessDemandReview(s,id,{week=Math.floor(s.calendar.minute/10080)}={}){
+ validate(s);initializeBusinesses(s);const q=s.profiles[id]?.businessDemand;if(!q)return null;
+ if(!int(week)||!int((week+1)*10080)||s.calendar.archive)throw Error('Invalid demand history');
+ const legs=productPurchaseLegs(s.calendar,id,week),spentOre=legs.filter(l=>['active','completed'].includes(l.status)).reduce((n,l)=>n+l.priceOre,0),reservedOre=legs.filter(l=>l.status==='pending').reduce((n,l)=>n+l.priceOre,0);
+ return {synthetic:true,actorId:id,week,spentOre,reservedOre,remainingOre:q.weeklyBudgetOre-spentOre-reservedOre,purchases:legs.filter(l=>l.type==='event'&&l.status==='completed').length};
+}
+function planBusinessDemand(s,limit){
+ const now=s.calendar.minute,day=Math.floor(now/1440),base=day*1440,week=Math.floor(now/10080);
+ for(const {actorId:id,policy:q} of s.businessCustomers??[]){
+  const w=s.calendar,p=s.profiles[id],a=w.agents[id],job=p.economyPolicy.work;
+  if(w.archive||a.placeId!==a.homeId||p.needs.hunger>=65||p.needs.fatigue>=75||w.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status)))continue;
+  const legs=productPurchaseLegs(w,id,week),used=legs.reduce((n,l)=>n+l.priceOre,0);
+  if(legs.filter(l=>l.type==='event').length>=q.maxWeeklyPurchases)continue;
+  const options=[];
+  for(const eventId of q.eventIds){
+   const h=(s.businessContracts??[]).find(h=>h.products?.some(e=>e.eventId===eventId)),product=h?.products.find(e=>e.eventId===eventId),e=w.catalog[eventId];
+   if(!product||e.placeId===a.homeId||productState(w,h,product).available<product.units)continue;
+   const out=route(w,a,a.homeId,e.placeId),back=route(w,a,e.placeId,a.homeId);if(!out||!back)continue;
+   const start=Math.max(now+out.minutes,e.startMinute??0),end=start+e.durationMinutes,finish=end+back.minutes,total=e.priceOre+out.costOre+back.costOre;
+   if(finish>Math.min(now+limit,base+1440)||e.endMinute!=null&&end>e.endMinute||job&&job.weekdays.includes(day%7)&&start-out.minutes<base+job.endMinute&&finish>base+job.startMinute||!int(total)||total>q.maxTripOre||total>q.weeklyBudgetOre-used||!canSpendDiscretionary(s,id,total))continue;
+   options.push({e,start,out,back,total});
+  }
+  options.sort((a,b)=>a.total-b.total||cmp(a.e.id,b.e.id));
+  for(const {e,start,out,back} of options){
+   const r=reserve(w,{bookingId:JSON.stringify(['9d48-product',now,id,e.id]),eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:{outRoute:out.id,returnRoute:back.id}}});
+   if(r.ok){s.calendar=r.world;break;}
+  }
+ }
+}
 function choose(s){
  runLaborMarket(s,fundedVacancies);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
@@ -1167,6 +1245,7 @@ function choose(s){
  planOutfitDonations(s,STEP);
  planOutfitRepairs(s,STEP);
  planOutfitShopping(s,STEP);
+ planBusinessDemand(s,STEP);
  const w=s.calendar,ids=Object.keys(w.agents).sort(cmp);
  const offset=s.decisions%Math.max(1,ids.length);
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
@@ -1238,6 +1317,7 @@ function settle(s,target){
    const e=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId).eventId];
    expireFood(p,s.calendar.agents[id],l.end);
    settlePantry(s,id,p,e,l);
+   if(e.kind==='business-purchase'&&l.bookingId.startsWith('["9d48-product",'))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'business-purchase']),kind:'business-purchase',bookingId:l.bookingId,minute:l.end,productId:e.id,units:e.businessProduct.units,priceOre:l.priceOre,outcome:'completed'});
    if(e.kind==='outfit-sale'&&l.bookingId.startsWith('["9d43-sale",')){
     const listing=saleDefinition(s.calendar,e,p);if(!listing)throw Error('Invalid sale settlement');
     wardrobeState(s,id);merchantState(s.calendar,listing);
@@ -1291,7 +1371,7 @@ export function advancePilot(state,target){
   // keeps meal memory chronology independent of a save during the return.
   let boundary=Math.min(target,s.nextDecision);
   for(const l of s.calendar.legs){
-   if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",')||l.bookingId.startsWith('["9d10-hosted",')||l.bookingId.startsWith('["9d37-supply",')||l.bookingId.startsWith('["9d40-outfit",')||l.bookingId.startsWith('["9d42-donation",')||l.bookingId.startsWith('["9d43-sale",')||l.bookingId.startsWith('["9d28-support",')&&s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId]?.familySupport?.task==='food-delivery')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
+   if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",')||l.bookingId.startsWith('["9d10-hosted",')||l.bookingId.startsWith('["9d37-supply",')||l.bookingId.startsWith('["9d40-outfit",')||l.bookingId.startsWith('["9d42-donation",')||l.bookingId.startsWith('["9d43-sale",')||l.bookingId.startsWith('["9d48-product",')||l.bookingId.startsWith('["9d28-support",')&&s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId]?.familySupport?.task==='food-delivery')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
   }
   // A shared pantry must settle at each stock operation's end before
   // another resident's clock advancement can expire or reorder its lots.
