@@ -551,6 +551,78 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
     mergePreservedKnowledgeUnits({ units, concepts, terms, stories }, snapshot);
   }
 
+  // Source-reviewed venue music facts contribute directly to the canonical
+  // registry; no playable question or synthetic quiz owner is created.
+  const parkteatretHandoff = await readJson<JsonObject>(path.join(ROOT, 'reports/place-production/parkteatret-phase188-music-evidence-handoff-20261216.json'));
+  const parkteatretFacts = await readJson<JsonObject>(path.join(ROOT, 'data/places/production/parkteatret.json'));
+  const parkteatretReview = await readJson<JsonObject>(path.join(ROOT, 'reports/place-production/parkteatret-phase190-source-review-20261216.json'));
+  const parkteatretIds = unique(parkteatretHandoff.cards.flatMap((card: JsonObject) => list(card.proposedClaimIds)));
+  if (parkteatretFacts.placeId !== 'parkteatret' || parkteatretIds.length !== 32
+    || parkteatretHandoff.cards.length !== 29 || parkteatretHandoff.quizReserveLinks.length !== 6
+    || new Set(parkteatretFacts.claims.map((fact: JsonObject) => fact.id)).size !== parkteatretFacts.claims.length) {
+    throw new Error('Parkteatret music Knowledge input failed identity/coverage validation.');
+  }
+  const parkteatretLive = new Set(['42','49','52','55','57','58','59','67','68','69','71','72','74','75','79','80','106'].map(n => 'pt_recovery_c' + n));
+  const parkteatretRelease = new Set(['108','109','110','111','112','113','114','115','116','117','118','119','120','121','122'].map(n => 'pt_recovery_c' + n));
+  const parkteatretSubject = 'musikk';
+  const parkteatretEmneCatalog = new Set((catalogs.get(parkteatretSubject) || []).map(emne => emne.id));
+  const parkteatretByText = new Map<string, JsonObject[]>();
+  for (const unit of units.values()) {
+    const key = normalize(unit.canonical_claim);
+    if (key) parkteatretByText.set(key, [...(parkteatretByText.get(key) || []), unit]);
+  }
+  const parkteatretLinks: JsonObject[] = [];
+  for (const claimId of parkteatretIds) {
+    const fact = parkteatretFacts.claims.find((row: JsonObject) => row.id === claimId);
+    if (!fact || fact.status !== 'verified' || !clean(fact.claim) || !/^https:\/\//.test(clean(fact.sourceUrl))
+      || parkteatretLive.has(claimId) === parkteatretRelease.has(claimId)) {
+      throw new Error('Unverified or unclassified Parkteatret claim: ' + claimId);
+    }
+    const statement = clean(fact.claim);
+    const matches = parkteatretByText.get(normalize(statement)) || [];
+    if (matches.length > 1) throw new Error('Ambiguous existing Knowledge identity: ' + claimId);
+    const id = matches.length ? clean(matches[0].knowledge_unit_id) : stableId('ku', parkteatretSubject, statement);
+    if (!ID_PATTERN.knowledge.test(id)) throw new Error('Invalid Parkteatret Knowledge identity: ' + claimId);
+    if (!matches.length) {
+      if (units.has(id)) throw new Error('Parkteatret Knowledge ID collision: ' + id);
+      const eids = parkteatretLive.has(claimId) ? ['em_musikk_scene_live_performativitet'] : ['em_musikk_plater_streaming_sirkulasjon'];
+      if (claimId === 'pt_recovery_c110') eids.push('em_musikk_scene_live_performativitet');
+      if (eids.some(emne => !parkteatretEmneCatalog.has(emne))) throw new Error('Unknown Parkteatret music emne: ' + claimId);
+      const review = parkteatretReview.added.find((row: JsonObject) => row.id === claimId);
+      const urls = unique([fact.sourceUrl, review?.additional || []]);
+      if (urls.some(url => !/^https:\/\//.test(url))) throw new Error('Invalid Parkteatret source: ' + claimId);
+      const unit: JsonObject = {
+        schema: 'history_go_knowledge_unit_v1', version: 1, knowledge_unit_id: id,
+        subject_id: parkteatretSubject, emne_ids: eids,
+        unit_type: parkteatretLive.has(claimId) ? 'event' : 'fact',
+        title: statement.slice(0,160), summary: statement, canonical_claim: statement,
+        concept_ids: [], term_ids: [], delivery_surfaces: ['knowledge_page'],
+        targets: { place_ids: ['parkteatret'] }, quiz_refs: [],
+        sources: urls.map(url => ({
+          source_id: 'src_' + digest(url, 16), source_type: 'web', title: url, url,
+          claim_basis: clean(fact.sourceLocation) || 'Verifisert factuality-påstand: ' + claimId,
+        })), status: 'reviewed',
+      };
+      units.set(id, unit);
+      parkteatretByText.set(normalize(statement), [unit]);
+    }
+    parkteatretLinks.push({ claim_id: claimId, knowledge_unit_id: id, resolution: matches.length ? 'reuse_exact_claim' : 'generated_from_verified_factuality' });
+  }
+  if (new Set(parkteatretLinks.map(link => link.knowledge_unit_id)).size !== 32) {
+    throw new Error('Parkteatret claim mapping is not one-to-one; editorial review required.');
+  }
+  const parkteatretLinkMap = new Map(parkteatretLinks.map(link => [link.claim_id, link.knowledge_unit_id]));
+  await writeOrCheck(path.join(ROOT, 'reports/place-production/parkteatret-phase193-knowledge-links.json'), {
+    schema: 'history_go_parkteatret_knowledge_link_audit_v1',
+    place_id: 'parkteatret', status: 'generated_links_not_runtime_activation',
+    claims: parkteatretLinks,
+    cards: parkteatretHandoff.cards.map((card: JsonObject) => ({ candidate_id: card.candidateId, proposed_id: card.proposedId, knowledge_unit_ids: list(card.proposedClaimIds).map(id => parkteatretLinkMap.get(id)) })),
+    quiz_reserves: parkteatretHandoff.quizReserveLinks.map((quiz: JsonObject) => {
+      if (!parkteatretLinkMap.has(quiz.claimId)) throw new Error('Missing reserve quiz Knowledge link: ' + quiz.candidateId);
+      return { candidate_id: quiz.candidateId, knowledge_unit_id: parkteatretLinkMap.get(quiz.claimId), status: 'reserve_not_playable' };
+    }),
+  }, changedFiles);
+
   for (const [relative, data] of fileData) await writeOrCheck(path.resolve(ROOT, relative), data, changedFiles);
   const unitList = [...units.values()].sort((a, b) => a.knowledge_unit_id.localeCompare(b.knowledge_unit_id, 'en'));
   const conceptList = [...concepts.values()].sort((a, b) => a.concept_id.localeCompare(b.concept_id, 'en'));
