@@ -714,7 +714,15 @@ export function businessEconomyReview(s,businessId){
  const totals=Object.fromEntries(['openingStock','donated','sold','reserved','available'].map(k=>[k,listings.reduce((n,r)=>n+(r[k]??0),0)]));
  totals.acquired=cash.acquired;
  const inventoryOk=totals.openingStock+totals.donated+totals.acquired===totals.sold+totals.reserved+totals.available;
- return {synthetic:true,businessId,placeId:h.placeId,listingIds:[...h.listingIds],...cash,netTradingCashOre:cash.receiptsOre-cash.payoutOre,inventory:totals,ok:inventoryOk,scope:'shared trading cash before operating expenses; no duplicate listing cash'};
+ const w=s.calendar,bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ const acquisitions=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&l.bookingId.startsWith('["9d43-sale",')&&h.listingIds.includes(w.catalog[bookings.get(l.bookingId)?.eventId]?.outfitSale?.listingId));
+ const entries=Object.entries(s.economy.accounts).flatMap(([actorId,a])=>a.entries.filter(e=>e.kind==='outfit-sale'&&h.listingIds.includes(e.listingId)).map(e=>({...e,actorId})));
+ const matched=acquisitions.every(l=>{
+  const q=w.catalog[bookings.get(l.bookingId).eventId].outfitSale;
+  return entries.filter(e=>e.ref===l.id&&e.actorId===l.actorId&&e.listingId===q.listingId&&e.amountOre===q.payoutOre&&e.minute===l.end).length===1;
+ });
+ const payoutsOk=matched&&entries.length===acquisitions.length&&entries.reduce((n,e)=>n+e.amountOre,0)===cash.payoutOre;
+ return {synthetic:true,businessId,placeId:h.placeId,listingIds:[...h.listingIds],...cash,netTradingCashOre:cash.receiptsOre-cash.payoutOre,inventory:totals,inventoryOk,payoutsOk,ok:inventoryOk&&payoutsOk,scope:'shared trading cash before operating expenses; no duplicate listing cash'};
 
 }
 function acquiredStock(w,e){return merchantListing(e)?merchantState(w,e).acquired:0;}
