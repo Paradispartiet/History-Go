@@ -391,7 +391,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9054"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 20 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Labrus-mixtus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_smaaflekket_rodhai": {
     "latin": "Scyliorhinus canicula",
@@ -909,7 +912,10 @@ const faunaFactProfiles={
     },
     "diet": "Bunnlevende krepsdyr og børstemark.",
     "dietSource": "https://www.fishbase.se/summary/Agonus_cataphractus.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 3 år (FishBase).",
+    "lifespanSource": "https://fishbase.se/summary/Agonus_cataphractus.html",
+    "lifespanSourceLabel": "FishBase"
   }
 ,
 
@@ -1041,7 +1047,10 @@ const faunaFactProfiles={
     },
     "diet": "Børstemark, bløtdyr og krepsdyr ved bunnen; også pelagiske virvelløse dyr og fisk.",
     "dietSource": "https://www.fishbase.se/summary/Argentina-sphyraena.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 16 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Argentina-sphyraena.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_tangsnelle": {
     "latin": "Syngnathus typhle",
@@ -1203,7 +1212,10 @@ const faunaFactProfiles={
     },
     "diet": "Bunndyr, særlig små krepsdyr, muslinger og børstemark.",
     "dietSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=724&genusname=Buglossidium&speciesname=luteum",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 13 år (FishBase).",
+    "lifespanSource": "https://fishbase.se/summary/Buglossidium-luteum",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_gressgylte": {
     "latin": "Centrolabrus exoletus",
@@ -1415,7 +1427,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5509"
-    }
+    },
+    "lifespan": "Maksimal alder er estimert til 15–16 år i franske atlanterhavsområder; lavere aldersestimater er rapportert fra Middelhavet.",
+    "lifespanSource": "https://cris.unibo.it/handle/11585/597996",
+    "lifespanSourceLabel": "Vallisneri mfl. (2017)"
   },
   "emne_fauna_kolmule": {
     "latin": "Micromesistius poutassou",
@@ -2079,7 +2094,10 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/13492"
     },
     "size": "Opptil 90 cm.",
-    "sizeSource": "https://snl.no/vanlig_ulke"
+    "sizeSource": "https://snl.no/vanlig_ulke",
+    "lifespan": "Maksimalt rapportert alder: 18 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/1329",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_dvergulke": {
     "latin": "Taurulus bubalis",
@@ -2180,7 +2198,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9067"
-    }
+    },
+    "lifespan": "Larvestadiet varer 4–5 år ifølge Store norske leksikon. Svenske kilder angir 5–8 år som larve og 1–3 år i havet før gyting. Dør etter gyting.",
+    "lifespanSource": "https://snl.no/havni%C3%B8ye",
+    "lifespanSourceLabel": "Store norske leksikon",
+    "lifespanSource2": "https://www.havochvatten.se/arter-och-livsmiljoer/arter-och-naturtyper/havsnejonoga.html"
   },
   "emne_fauna_elvenioye": {
     "latin": "Lampetra fluviatilis",
@@ -2197,7 +2219,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7071"
-    }
+    },
+    "lifespan": "Larvestadium på 3–5 år, etterfulgt av omkring 1–3 år som voksen. Dør etter gyting.",
+    "lifespanSource": "https://snl.no/elveni%C3%B8ye",
+    "lifespanSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_bekkenioye": {
     "latin": "Lampetra planeri",
@@ -2482,7 +2507,10 @@ const faunaFactProfiles={
     },
     "diet": "Nesten utelukkende plankton.",
     "dietSource": "https://www.fishbase.se/Ecology/Maurolicus_muelleri",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 3 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Maurolicus-muelleri",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_nordlig_lysprikkfisk": {
     "latin": "Benthosema glaciale",
@@ -2501,7 +2529,10 @@ const faunaFactProfiles={
     },
     "diet": "Særlig calanoide hoppekreps, også krill og annet dyreplankton; fødesammensetningen varierer mellom havbassenger.",
     "dietSource": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1086607/full",
-    "dietSourceLabel": "Frontiers in Marine Science"
+    "dietSourceLabel": "Frontiers in Marine Science",
+    "lifespan": "Maksimalt rapportert alder: 8 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Benthosema-glaciale.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_solvkveite": {
     "latin": "Trachipterus arcticus",
@@ -2674,7 +2705,10 @@ const faunaFactProfiles={
     },
     "diet": "Små krepsdyr og fiskeyngel.",
     "dietSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?id=109920",
-    "dietSourceLabel": "Naturalis"
+    "dietSourceLabel": "Naturalis",
+    "lifespan": "Maksimalt rapportert alder: 40 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Sebastes_viviparus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_mulle": {
     "latin": "Mullus surmuletus",
@@ -2729,7 +2763,10 @@ const faunaFactProfiles={
     },
     "diet": "Hovedsakelig krepsdyr og fisk.",
     "dietSource": "https://fishbase.se/country/CountrySpeciesSummary.php?c_code=620&id=1340",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 20 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Phycis-blennoides",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_hvitskate": {
     "latin": "Rajella lintea",
