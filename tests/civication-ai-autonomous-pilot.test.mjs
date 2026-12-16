@@ -3779,3 +3779,37 @@ test('9D-50T loan evidence is replayed consistently and cannot be duplicated',()
  a.calendar.savingsBankEvents.find(e=>e.kind==='business-loan-payment').amountOre++;
  assert.throws(()=>businessCreditReview(a,'reuse-store'));
 });
+
+function distressedBankFixture(){
+ const s=settleBankLoan(savingsFixture(),bankLoanTerms());
+ s.profiles['npc:1'].economyPolicy.foodReserveOre=200000;
+ return s;
+}
+test('9D-50U bank recognizes staged losses without cancelling contractual debt',()=>{
+ const s=distressedBankFixture(),t=advanceTo(s,20160+7*1440),r=savingsBankReview(t),b=r.banks[0];
+ assert.equal(b.creditRisk[0].riskClass,'impaired');assert.equal(b.lossAllowanceOre,500);
+ assert.equal(b.riskAdjustedEquityOre,b.equityOre-500);assert.equal(r.loans[0].outstandingPrincipalOre,2000);
+ const w=societyWealthReview(t);assert.equal(w.totals.bankLossAllowanceOre,500);assert.equal(w.totals.bankLoanDebtOre,2000);
+ assert.ok(b.cashOre>=b.depositLiabilityOre);
+});
+test('9D-50U prolonged delinquency triggers full allowance and credit restriction',()=>{
+ const s=advanceTo(distressedBankFixture(),20160+30*1440),r=savingsBankReview(s),b=r.banks[0];
+ assert.equal(b.creditRisk[0].riskClass,'nonperforming');assert.equal(b.lossAllowanceOre,2000);
+ assert.equal(b.nonperformingLoanRatioBps,10000);assert.equal(b.creditRestricted,true);
+ assert.equal(b.riskAdjustedEquityOre,b.equityOre-2000);
+ assert.throws(()=>settleBankLoan(s,bankLoanTerms({loanId:'another',principalOre:100})));
+ assert.deepEqual(savingsBankReview(JSON.parse(JSON.stringify(s))),r);
+});
+test('9D-50U recovery reverses impairment when actual payments clear the overdue schedule',()=>{
+ const t=advanceTo(distressedBankFixture(),20160+7*1440);
+ t.profiles['npc:1'].economyPolicy.foodReserveOre=0;t.profiles['npc:1'].economyPolicy.rentOre=0;t.profiles['npc:1'].economyPolicy.fixedOre=0;
+ const u=advanceTo(t,20160+8*1440),r=savingsBankReview(u);
+ assert.equal(r.loans[0].status,'repaid');assert.equal(r.banks[0].lossAllowanceOre,0);
+ assert.equal(r.banks[0].riskAdjustedEquityOre,r.banks[0].equityOre);
+ assert.equal(r.banks[0].loanInterestReceivedOre,7);
+ assert.ok(Object.keys(u.profiles).every(id=>reconcileEconomy(u,id).ok));
+});
+test('9D-50U risk review is read-only and exposes realized bank interest margin',()=>{
+ const s=advanceTo(settleBankLoan(savingsFixture(),bankLoanTerms()),30240),before=JSON.stringify(s),r=savingsBankReview(s);
+ assert.equal(r.banks[0].netInterestOre,-33);assert.equal(r.banks[0].creditRisk[0].riskClass,'repaid');assert.equal(JSON.stringify(s),before);
+});
