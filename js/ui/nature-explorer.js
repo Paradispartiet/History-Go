@@ -2371,7 +2371,14 @@ const faunaFactProfiles={
     "diet": "Børstemark, krepsdyr og muslinger.",
     "biologySource": "https://snl.no/s%C3%B8rlig_%C3%A5lebrosme",
     "distributionSource": "https://snl.no/s%C3%B8rlig_%C3%A5lebrosme",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27760"
+    }
   },
   "emne_fauna_skjellbrosme": {
     "latin": "Phycis blennoides",
@@ -2519,7 +2526,14 @@ const faunaFactProfiles={
     "size": "Opptil 70 cm",
     "biologySource": "https://snl.no/arktisk_%C3%A5lebrosme",
     "distributionSource": "https://snl.no/arktisk_%C3%A5lebrosme",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11027"
+    }
   },
   "emne_fauna_ulvefisk": {
     "latin": "Lycodes esmarkii",
@@ -2591,7 +2605,14 @@ const faunaFactProfiles={
     "distribution": "Norskehavet, Karahavet og Alaska, på 350–1800 m og omkring −1 til 0 °C.",
     "biologySource": "https://snl.no/skjell%C3%A5lebrosme",
     "distributionSource": "https://snl.no/skjell%C3%A5lebrosme",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/14381"
+    }
   },
   "emne_fauna_vortekjeks": {
     "latin": "Eumicrotremus spinosus",
