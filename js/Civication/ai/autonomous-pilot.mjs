@@ -8,7 +8,7 @@ import {replayOperatingCash} from './operating-cash.mjs';
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
-import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy} from './household-economy.mjs';
+import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy,savingsBankReview,validateBankBusinessJournal} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
 import {initializeCulture,planCulture,observeCulture,planFutureCulture,settleFutureCulture} from './culture-invitations.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -754,6 +754,7 @@ function initializeBusinesses(s,initial=false){
  validateBusinessCapital(s,contracts);
  validateBusinessShareTrades(s,contracts);
  validateBusinessDividends(s,contracts);
+ validateBusinessLoanAccounts(s,contracts);
 }
 function saleDefinition(w,e,p){
  const q=e?.outfitSale,policy=p?.wardrobePolicy?.sale,target=w.catalog[q?.listingId];
@@ -882,10 +883,16 @@ function operatingBusinessState(w,h,origin){
  for(let i=1;i<=cycles;i++)events.push({minute:(Math.floor(origin/1440)+i*q.cycleDays)*1440,order:2,kind:'bill',amount:cycleOre});
  if(w.freight)events.push(...(freightEventPlan(w,w.freight).events[h.businessId]??[]));
  for(const e of w.businessCapital??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:0,kind:'capital-credit',amount:e.amountOre,ref:e.ref});
+ for(const e of w.savingsBankEvents??[]){
+  if(e.businessId!==h.businessId)continue;
+  const loanRef=JSON.stringify(['9d50-business-loan',e.bankId,e.loanId]);
+  if(e.kind==='business-loan-open')events.push({minute:e.minute,order:0,kind:'business-loan-credit',ref:loanRef,amount:e.principalOre});
+  if(e.kind==='business-loan-payment')events.push({minute:e.minute,order:4,kind:'business-loan-debit',loanRef,ref:JSON.stringify([loanRef,e.installment]),amount:e.amountOre,principalOre:e.principalOre,interestOre:e.interestOre});
+ }
  for(const e of w.businessDividends??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'dividend-debit',amount:e.amountOre,ref:e.ref});
- const {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre}=replayOperatingCash(h,events);
+ const {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
  const production=h.products?.map(p=>productState(w,h,p));
- return { ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ return { ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -1494,6 +1501,7 @@ function settle(s,target){
  observeGroups(s);
  observePilotFreight(s);
  observeEconomy(s);
+ if(Math.floor(before/1440)<Math.floor(target/1440)&&s.calendar.savingsBanks?.length)payDueBusinessLoans(s);
  observeCareer(s);
  observeCulture(s);
 }
@@ -1853,4 +1861,64 @@ export function businessOwnershipReview(s,businessId){
  const trades=(s.calendar.businessShareTrades??[]).filter(x=>x.businessId===businessId),last=trades.at(-1);
  const impliedValueOre=last?Number(BigInt(last.priceOre)*BigInt(totalUnits)/BigInt(last.units)):null;
  return {synthetic:true,businessId,totalUnits,owners:[...units].sort(([a],[b])=>cmp(a,b)).map(([actorId,units])=>({actorId,units,shareNumerator:units,shareDenominator:totalUnits})),trades:trades.map(x=>({...x})),lastTradeImpliedValueOre:Number.isSafeInteger(impliedValueOre)?impliedValueOre:null,ok:totalUnits===(businessState(s.calendar,h,s.businessStartedMinute).contributedCapitalOre??0),scope:'Transferable paid-in-capital units only; last trade price extrapolation is not a full asset valuation'};
+}
+
+// 9D-50T: Bank-funded business working capital, not revenue. Loans require
+// an observed profitable accounting period, explicit consent and cash backing.
+// No equipment purchase, collateral, credit-loss recognition or refinancing.
+function validateBusinessLoanAccounts(s,contracts){
+ const rows=(s.calendar.savingsBankEvents??[]).filter(e=>['business-loan-open','business-loan-payment'].includes(e.kind));
+ if(!rows.length)return;
+ validateBankBusinessJournal(s);
+ for(const h of contracts){
+  if(!rows.some(e=>e.businessId===h.businessId))continue;
+  const cash=businessState(s.calendar,h,s.businessStartedMinute);
+  const outstanding=savingsBankReview(s).loans.filter(q=>q.businessId===h.businessId).reduce((n,q)=>n+q.outstandingPrincipalOre,0);
+  if(!int(outstanding)||cash.financing?.loanPrincipalOre!==outstanding)throw Error('Unreconciled business loan account');
+ }
+}
+export function settleBusinessBankLoan(s,terms){
+ validate(s);
+ if(terms?.synthetic!==true||terms.businessAccepted!==true||terms.bankAccepted!==true||!int(terms.maxDebtServiceBps)||terms.maxDebtServiceBps>10000||s.calendar.archive)throw Error('Invalid accepted business loan');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(h=>h.businessId===terms.businessId&&h.operations);
+ if(!h)throw Error('Missing operating business');
+ const before=businessState(w,h,next.businessStartedMinute),now=w.minute;
+ const banking=savingsBankReview(next),active=banking.loans.filter(q=>q.businessId===h.businessId&&q.outstandingPrincipalOre>0);
+ const periods=Math.floor(now/10080)-Math.floor(next.businessStartedMinute/10080);
+ if(periods<1||before.operations.arrearsOre>0||before.operations.netTradingLessAssessedOre<=0||active.some(q=>q.status==='overdue'))throw Error('Insufficient observed business repayment capacity');
+ if((w.businessDividends??[]).some(e=>e.businessId===h.businessId&&e.minute===now))throw Error('Loan and dividend require separate decision minutes');
+ const q={synthetic:true,kind:'business-loan-open',bankId:terms.bankId,loanId:terms.loanId,businessId:h.businessId,principalOre:terms.principalOre,weeks:terms.weeks,weeklyRateBps:terms.weeklyRateBps,minute:now};
+ (w.savingsBankEvents??=[]).push(q);validateBankBusinessJournal(next);
+ const created=savingsBankReview(next).loans.find(x=>x.bankId===q.bankId&&x.loanId===q.loanId);
+ const capacity=Number(BigInt(before.operations.netTradingLessAssessedOre)*BigInt(terms.maxDebtServiceBps)/(BigInt(periods)*10000n));
+ const burden=active.reduce((n,x)=>n+Math.max(...x.installments.filter(t=>t.paidMinute===null).map(t=>t.amountOre)),0)+Math.max(...created.installments.map(t=>t.amountOre));
+ if(!int(burden)||burden>capacity)throw Error('Business loan exceeds repayment capacity');
+ validateBusinessLoanAccounts(next,next.businessContracts);
+ const after=businessState(w,h,next.businessStartedMinute);
+ // Existing arrears are already prohibited; disbursement adds only cash/debt.
+ if(after.balanceOre-before.balanceOre!==q.principalOre||after.receiptsOre!==before.receiptsOre||after.financing.loanPrincipalOre-(before.financing?.loanPrincipalOre??0)!==q.principalOre)throw Error('Unbalanced business loan');
+ return next;
+}
+function payDueBusinessLoans(s){
+ const w=s.calendar,due=[],blocked=new Set();
+ for(const q of savingsBankReview(s).loans.filter(q=>q.kind==='business-loan-open'))for(const t of q.installments)if(t.paidMinute===null&&t.dueMinute<=w.minute)due.push({q,t});
+ due.sort((a,b)=>a.t.dueMinute-b.t.dueMinute||cmp(a.q.bankId,b.q.bankId)||cmp(a.q.loanId,b.q.loanId)||a.t.installment-b.t.installment);
+ for(const {q,t} of due){
+  const key=JSON.stringify([q.bankId,q.loanId]);
+  if(blocked.has(key))continue;
+  const h=s.businessContracts.find(h=>h.businessId===q.businessId&&h.operations),cash=businessState(w,h,s.businessStartedMinute);
+  if(t.amountOre>cash.availableOre){blocked.add(key);continue;}
+  (w.savingsBankEvents??=[]).push({synthetic:true,kind:'business-loan-payment',bankId:q.bankId,loanId:q.loanId,businessId:q.businessId,installment:t.installment,minute:w.minute,principalOre:t.principalOre,interestOre:t.interestOre,amountOre:t.amountOre});
+  validateBankBusinessJournal(s);
+  const after=businessState(w,h,s.businessStartedMinute);
+  if(cash.balanceOre-after.balanceOre!==t.amountOre||cash.financing.loanPrincipalOre-after.financing.loanPrincipalOre!==t.principalOre)throw Error('Unbalanced business repayment');
+ }
+ validateBusinessLoanAccounts(s,s.businessContracts??[]);
+}
+export function businessCreditReview(s,businessId){
+ validate(s);initializeBusinesses(s);
+ const h=(s.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);if(!h)return null;
+ const cash=businessState(s.calendar,h,s.businessStartedMinute),loans=savingsBankReview(s).loans.filter(q=>q.businessId===businessId);
+ return {synthetic:true,businessId,loans,principalOutstandingOre:cash.financing?.loanPrincipalOre??0,interestPaidOre:cash.financing?.loanInterestPaidOre??0,principalPaidOre:cash.financing?.loanPrincipalPaidOre??0,overdueOre:loans.reduce((n,q)=>n+q.dueOre,0),ok:true};
 }
