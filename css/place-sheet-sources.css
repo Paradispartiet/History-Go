@@ -123,3 +123,16 @@ body.hg-app #placeCard.is-unified-place .pc-sheet-sources .hg-place-source-photo
   color:#ffe168;
   font-weight:750;
 }
+
+/* Sources are documentation, not a visible reading section. */
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1 dialog.pc-sheet-sources:not([open]) { display:none !important; }
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1 dialog.pc-sheet-sources[open] {
+  display:block !important; position:fixed; inset:0; box-sizing:border-box;
+  width:min(680px, calc(100% - 32px)); max-width:calc(100% - 32px);
+  max-height: min(82dvh, 760px); margin:auto; padding:16px; overflow:auto;
+  overscroll-behavior:contain; border:1px solid rgba(255,255,255,.16);
+  border-radius:18px; background:#151920; color:#fff;
+}
+dialog.pc-sheet-sources::backdrop { background:rgba(0,0,0,.62); }
+.pc-sources-close { display:block; margin:0 0 12px auto; padding:8px 12px; color:inherit; background:transparent; border:1px solid currentColor; border-radius:8px; }
+#placeCard [data-hg-place-sheet-jump="sources"] { text-decoration:underline; font-weight:normal; }
