@@ -4461,3 +4461,32 @@ test('9D-51E3 existing individual wage is respected in job comparison and offers
  assert.equal(t.career.actors['npc:2'].jobId,'recovery-job');assert.equal(t.career.actors['npc:3'].jobId,'recovery-job');
  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
+
+import {enableBusinessProductivity,businessProductivityReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const productivityTerms={synthetic:true,accepted:true,businessId:'reuse-store',eventId:'store-work',blocksPerExtraUnit:1,maximumExtraUnits:1};
+function learningProductionFixture(){return productionFixture(4,(c,p)=>{
+ for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=300000;
+ for(const q of Object.values(p))if(q.economyPolicy.work)q.economyPolicy.work.weekdays=[0,6];
+});}
+test('9D-51E4 completed work raises prospective output while historical wages and units remain unchanged',()=>{
+ const a=advanceTo(learningProductionFixture(),9001),before=JSON.stringify(a),b=enableBusinessProductivity(a,productivityTerms),c=advanceTo(b,10080);
+ assert.equal(JSON.stringify(a),before);assert.equal(businessEconomyReview(c,'reuse-store').production[0].produced,2);
+ const t=advanceTo(JSON.parse(JSON.stringify(c)),10600),r=businessProductivityReview(t,'reuse-store');
+ assert.equal(r.totalUnits,6);assert.equal(r.totalWorkMinutes,240);assert.equal(r.totalProductionWagesOre,48000);
+ assert.ok(r.rows.every(x=>x.units===3&&x.completedBlocks===2&&x.nextBlockUnits===2&&x.wageCostPerUnitOre===8000));
+ assert.equal(businessEconomyReview(t,'reuse-store').production[0].produced,6);assert.ok(businessEconomyReview(t,'reuse-store').ok);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.deepEqual(businessProductivityReview(JSON.parse(JSON.stringify(t)),'reuse-store'),r);
+});
+test('9D-51E4 experience output cannot bypass period production cap',()=>{
+ const a=enableBusinessProductivity(learningProductionFixture(),productivityTerms),b=advanceTo(a,10080),c=enableProductionResponse(b,responseTerms({bootstrapUnits:4,maximumStockUnits:4,maximumProductionUnits:1})),t=advanceTo(c,10600);
+ assert.equal(businessEconomyReview(t,'reuse-store').production[0].produced,2);
+ assert.equal(productionResponseReview(t,'reuse-store').products[0].committedProductionUnits,0);
+ assert.ok(businessProductivityReview(t,'reuse-store').rows.every(x=>x.nextBlockUnits===2));
+});
+test('9D-51E4 productivity rejects material recipes, duplicate consent and invalid caps',()=>{
+ const a=learningProductionFixture(),b=enableBusinessProductivity(a,productivityTerms);
+ assert.throws(()=>enableBusinessProductivity(b,productivityTerms));
+ assert.throws(()=>enableBusinessProductivity(a,{...productivityTerms,maximumExtraUnits:2}));
+ assert.throws(()=>enableBusinessProductivity(a,{...productivityTerms,accepted:false}));
+ assert.throws(()=>enableBusinessProductivity(supplyChainFixture(),productivityTerms));
+});

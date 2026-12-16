@@ -766,6 +766,7 @@ function initializeBusinesses(s,initial=false){
  validateBusinessEstateSales(s,contracts);
  validateBusinessLiquidations(s,contracts);
  validateProductionResponsePolicies(s,contracts);
+ validateProductivityPolicies(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -834,7 +835,7 @@ function productState(w,h,product){
    events.push({minute,order:2,kind:'wholesale-reserve',units:input.units});
    if(l.status==='completed')events.push({minute:l.end,order:1,kind:'wholesale-sell',units:input.units,amount:input.costOre});
   }
-  if(jobs.has(eventId)&&l.status==='completed'&&l.bookingId.startsWith('["work8g",'))events.push({minute:l.end,order:0,kind:'produce',units:jobs.get(eventId)});
+  if(jobs.has(eventId)&&l.status==='completed'&&l.bookingId.startsWith('["work8g",'))events.push({minute:l.end,order:0,kind:'produce',units:productionUnitsAt(w,eventId,l.actorId,materialWorkRef(l),jobs.get(eventId))});
   if(eventId===product.eventId&&l.bookingId.startsWith('["9d48-product",')){
    const ref=JSON.parse(l.bookingId);
    if(ref[2]!==l.actorId||!int(ref[1])||ref[1]>w.minute||ref[3]!==product.eventId||l.priceOre!==retailPriceAt(w,product.eventId,ref[1])||l.end-l.start!==product.durationMinutes)throw Error('Invalid product booking');
@@ -1248,7 +1249,7 @@ function businessFunding(s,id,e,wage){
  const actor=s.career.actors[id],job=s.career.catalog.jobs.find(j=>j.id===actor?.jobId);
  const market=!!h&&s.businessCareer?.actorIds.includes(id)&&businessCareerJobs(s,h.businessId).some(j=>j.id===job?.id&&j.eventId===e.id);
  if(h&&businessWindDownAt(s.calendar,h.businessId))return false;
- if(h&&q.production){const p=(s.calendar.productionResponsePolicies??[]).find(x=>x.businessId===h.businessId&&x.productId===q.production.eventId);if(p&&!productionResponseRow(s,h,p,q.production.units).allowNextBlock)return false;}
+ if(h&&q.production){const p=(s.calendar.productionResponsePolicies??[]).find(x=>x.businessId===h.businessId&&x.productId===q.production.eventId);if(p&&!productionResponseRow(s,h,p,productionUnitsAt(s.calendar,e.id,id,s.calendar.minute,q.production.units)).allowNextBlock)return false;}
  const recipe=q?.production?.freightInputs;
  if(recipe){
   if(!s.calendar.freight)return false;
@@ -2293,7 +2294,7 @@ function productionResponseRow(s,h,p,nextUnits){
    const input=materialTerms(w,w.catalog[eventId]);if(input?.productId===p.productId)priorWholesaleUnits+=input.units;
   }
   if(jobs.has(eventId)&&l.bookingId.startsWith('["work8g",')){
-   const decision=JSON.parse(l.bookingId)[2],units=jobs.get(eventId);
+   const decision=materialWorkRef(l),units=productionUnitsAt(w,eventId,l.actorId,decision,jobs.get(eventId));
    if(!int(decision)||decision>now)throw Error('Invalid production decision history');
    if(decision>=Math.max(periodStart,p.minute))committedProductionUnits+=units;
    if(['pending','active'].includes(l.status))pendingProductionUnits+=units;
@@ -2553,4 +2554,52 @@ export function publishBusinessWageOffer(s,{synthetic,employerAccepted,offerId,v
  if(r.availableOre-existing<Math.floor(rate*e.durationMinutes/60))throw Error('No funded vacancy at offered wage');
  (w.businessWageOffers??=[]).push({synthetic:true,employerAccepted:true,offerId,businessId:r.businessId,jobId:r.jobId,publishedMinute:w.minute,effectiveMinute:w.minute+1,expiresMinute:w.minute+1+validDays*1440,wageOrePerHour:rate});
  validateBusinessWageOffers(next,next.businessContracts);return next;
+}
+
+
+// 9D-51E4: prospective, bounded learning-by-doing on input-free roles.
+// Output is derived at the work reservation minute from prior completed
+// blocks, never the worker's later experience or a mutable skill counter.
+function productionUnitsAt(w,eventId,actorId,minute,baseUnits){
+ const p=(w.productivityPolicies??[]).find(q=>q.eventId===eventId&&q.effectiveMinute<=minute);
+ if(!p)return baseUnits;
+ const bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ const prior=w.legs.filter(l=>l.type==='event'&&l.actorId===actorId&&l.status==='completed'&&l.end<=minute&&l.bookingId.startsWith('["work8g",')&&bookings.get(l.bookingId)?.eventId===eventId).length;
+ const units=baseUnits+Math.min(p.maximumExtraUnits,Math.floor(prior/p.blocksPerExtraUnit));
+ if(!int(units)||units>100)throw Error('Unsafe productivity output');return units;
+}
+function validateProductivityPolicies(s,contracts){
+ const w=s.calendar,rows=w.productivityPolicies??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore productivity history');
+ for(const p of rows){
+  const h=contracts.find(h=>h.businessId===p?.businessId),j=h?.employmentEvents?.find(j=>j.eventId===p.eventId),q=j?.production;
+  if(p?.synthetic!==true||p.accepted!==true||!q||q.input!==undefined||q.freightInputs!==undefined||seen.has(p.eventId)||!int(p.publishedMinute)||p.publishedMinute<businessOrigin(w,h.businessId,s.businessStartedMinute)||p.publishedMinute>w.minute||!int(p.effectiveMinute)||p.effectiveMinute!==p.publishedMinute+1||!int(p.blocksPerExtraUnit)||p.blocksPerExtraUnit<1||p.blocksPerExtraUnit>1000||!int(p.maximumExtraUnits)||p.maximumExtraUnits<1||p.maximumExtraUnits>q.units||q.units+p.maximumExtraUnits>100)throw Error('Invalid input-free productivity policy');
+  seen.add(p.eventId);
+ }
+}
+export function enableBusinessProductivity(s,terms){
+ validate(s);if(terms?.synthetic!==true||terms.accepted!==true||s.calendar.archive)throw Error('Accepted synthetic productivity policy required');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar;
+ if(businessWindDownAt(w,terms.businessId))throw Error('Business winding down');
+ (w.productivityPolicies??=[]).push({synthetic:true,accepted:true,businessId:terms.businessId,eventId:terms.eventId,publishedMinute:w.minute,effectiveMinute:w.minute+1,blocksPerExtraUnit:terms.blocksPerExtraUnit,maximumExtraUnits:terms.maximumExtraUnits});
+ validateProductivityPolicies(next,next.businessContracts??[]);return next;
+}
+export function businessProductivityReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(h=>h.businessId===businessId);
+ if(!h)return null;
+ const cash=businessEconomyReview(next,businessId),bookings=new Map(w.bookings.map(b=>[b.id,b])),rows=[];
+ for(const j of h.employmentEvents??[]){
+  if(!j.production)continue;
+  const completed=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&l.bookingId.startsWith('["work8g",')&&bookings.get(l.bookingId)?.eventId===j.eventId);
+  const actors=new Set([...completed.map(l=>l.actorId),...(next.businessEmployees??[]).filter(x=>x.work.eventId===j.eventId).map(x=>x.actorId),...Object.entries(next.career.actors).filter(([,a])=>next.career.catalog.jobs.find(k=>k.id===a.jobId)?.eventId===j.eventId).map(([id])=>id)]);
+  for(const actorId of [...actors].sort(cmp)){
+   const work=completed.filter(l=>l.actorId===actorId),units=work.reduce((n,l)=>n+productionUnitsAt(w,j.eventId,actorId,materialWorkRef(l),j.production.units),0),minutes=work.reduce((n,l)=>n+l.end-l.start,0),wagesOre=work.reduce((n,l)=>n+Math.floor(employmentWageAt(w,j.eventId,actorId,materialWorkRef(l),j.wageOrePerHour)*(l.end-l.start)/60),0);
+   if(![units,minutes,wagesOre].every(int))throw Error('Unsafe productivity totals');
+   rows.push({actorId,eventId:j.eventId,productId:j.production.eventId,certificates:(next.career.actors[actorId]?.certificates??[]).map(x=>x.certificate).sort(cmp),completedBlocks:work.length,minutes,units,wagesOre,unitsPerHour:minutes?units*60/minutes:null,wageCostPerUnitOre:units?wagesOre/units:null,nextBlockUnits:productionUnitsAt(w,j.eventId,actorId,w.minute,j.production.units)});
+  }
+ }
+ for(const p of cash.production??[])if(rows.filter(r=>r.productId===p.eventId).reduce((n,r)=>n+r.units,0)!==p.produced)throw Error('Unreconciled productivity output');
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,rows,totalUnits:rows.reduce((n,r)=>n+r.units,0),totalWorkMinutes:rows.reduce((n,r)=>n+r.minutes,0),totalProductionWagesOre:rows.reduce((n,r)=>n+r.wagesOre,0),scope:'Completed production work, wage cost per unit only; experience bonus only for explicitly enabled input-free roles; certificates are descriptive, not an automatic bonus'};
 }
