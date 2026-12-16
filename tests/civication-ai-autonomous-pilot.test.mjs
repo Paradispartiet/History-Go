@@ -3024,3 +3024,17 @@ test('9D-44 108 residents trade across two listings with one shared merchant acc
  assert.equal(r.inventory.acquired,54);assert.equal(r.inventory.sold,54);assert.equal(r.inventory.available,0);assert.ok(r.ok);
  assert.equal(ids.reduce((n,id)=>n+wardrobeReview(t,id).totalOwned,0),378);assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
+
+test('9D-44 merchant payout reconciliation detects missing, duplicated and altered seller credits',()=>{
+ const t=advancePilot(businessFixture(),900);
+ assert.equal(businessEconomyReview(t,'reuse-store').payoutsOk,true);
+ for(const mutate of [
+  a=>{a.entries=a.entries.filter(e=>e.kind!=='outfit-sale');},
+  a=>{a.entries.push(structuredClone(a.entries.find(e=>e.kind==='outfit-sale')));},
+  a=>{a.entries.find(e=>e.kind==='outfit-sale').amountOre++;}
+ ]){
+  const copy=structuredClone(t);mutate(copy.economy.accounts['npc:0']);
+  const r=businessEconomyReview(copy,'reuse-store');
+  assert.equal(r.inventoryOk,true);assert.equal(r.payoutsOk,false);assert.equal(r.ok,false);
+ }
+});
