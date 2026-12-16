@@ -1985,7 +1985,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29290"
-    }
+    },
+    "diet": "Små bunnlevende tanglopper og børstemark.",
+    "dietSource": "https://fishbase.se/Ecology/Gymnocanthus_tricuspis",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_rognkjeks": {
     "latin": "Cyclopterus lumpus",
@@ -2117,7 +2120,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/30506"
-    }
+    },
+    "diet": "Fødesammensetningen er ikke fullt kartlagt. Arten antas å spise ulike bunnlevende organismer.",
+    "dietSource": "https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/arcticskate-raieboreale-eng.html",
+    "dietSourceLabel": "Fisheries and Oceans Canada"
   },
   "emne_fauna_flekkskate": {
     "latin": "Raja montagui",
@@ -2323,7 +2329,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1640"
-    }
+    },
+    "diet": "Nesten utelukkende plankton.",
+    "dietSource": "https://www.fishbase.se/Ecology/Maurolicus_muelleri",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_nordlig_lysprikkfisk": {
     "latin": "Benthosema glaciale",
@@ -2339,7 +2348,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/4748"
-    }
+    },
+    "diet": "Særlig calanoide hoppekreps, også krill og annet dyreplankton; fødesammensetningen varierer mellom havbassenger.",
+    "dietSource": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1086607/full",
+    "dietSourceLabel": "Frontiers in Marine Science"
   },
   "emne_fauna_solvkveite": {
     "latin": "Trachipterus arcticus",
@@ -2369,7 +2381,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5223"
-    }
+    },
+    "diet": "Pelagiske tanglopper, bunnlevende snegler og mysider.",
+    "dietSource": "https://fishbase.se/Ecology/Paraliparis_bathybius",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_vanlig_ringbuk": {
     "latin": "Liparis liparis",
@@ -2400,7 +2415,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29213"
-    }
+    },
+    "diet": "Snegler, fjærmygglarver, krepsdyr, fiskeegg og yngel.",
+    "dietSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109471",
+    "dietSourceLabel": "Naturalis"
   },
   "emne_fauna_vanlig_aalebrosme": {
     "latin": "Lycodes gracilis",
@@ -2432,7 +2450,10 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7935"
     },
     "size": "Opptil 50 cm totallengde rapportert; vanlig lengde omkring 25 cm i FishBase.",
-    "sizeSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=620B&id=76"
+    "sizeSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=620B&id=76",
+    "diet": "Bunnlevende og pelagiske organismer, blant annet krepsdyr, fisk, blekksprut og pigghuder.",
+    "dietSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=300&id=76",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_ansjos": {
     "latin": "Engraulis encrasicolus",
@@ -2451,7 +2472,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/16645"
-    }
+    },
+    "diet": "Dyreplankton, blant annet hoppekreps og tifotkrepslarver. Fødesammensetningen varierer med størrelse og område; fiskeegg og krill er også dokumentert i Adriaterhavet.",
+    "dietSource": "https://acta.izor.hr/ojs/index.php/acta/article/view/570",
+    "dietSourceLabel": "Acta Adriatica"
   },
   "emne_fauna_sardin": {
     "latin": "Sardina pilchardus",
@@ -2482,7 +2506,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20155"
-    }
+    },
+    "diet": "Små krepsdyr og fiskeyngel.",
+    "dietSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?id=109920",
+    "dietSourceLabel": "Naturalis"
   },
   "emne_fauna_mulle": {
     "latin": "Mullus surmuletus",
@@ -2497,7 +2524,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/25578"
-    }
+    },
+    "diet": "Bunndyr som reker, tanglopper, børstemark og bløtdyr, samt bunnlevende fisk.",
+    "dietSource": "https://www.fishbase.se/Ecology/Mullus_surmuletus",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_sorlig_aalebrosme": {
     "latin": "Lycenchelys sarsii",
@@ -2528,7 +2558,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/6342"
-    }
+    },
+    "diet": "Hovedsakelig krepsdyr og fisk.",
+    "dietSource": "https://fishbase.se/country/CountrySpeciesSummary.php?c_code=620&id=1340",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_hvitskate": {
     "latin": "Rajella lintea",
@@ -2591,7 +2624,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20416"
-    }
+    },
+    "diet": "Krepsdyr som hoppekreps og mysider; i Middelhavet også mark og bløtdyr.",
+    "dietSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=110013",
+    "dietSourceLabel": "Naturalis"
   },
   "emne_fauna_horngjel": {
     "latin": "Belone belone",
@@ -2637,7 +2673,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/26373"
-    }
+    },
+    "diet": "Krepsdyr, fisk og blekksprut; dokumentert blant annet i Adriaterhavet.",
+    "dietSource": "https://www.mdpi.com/2410-3888/10/5/211",
+    "dietSourceLabel": "Fishes"
   },
   "emne_fauna_tverrhalet_langebarn": {
     "latin": "Leptoclinus maculatus",
@@ -2652,7 +2691,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/28147"
-    }
+    },
+    "diet": "Børstemark og krepsdyr.",
+    "dietSource": "https://nrm-fishbaselinux01.nrm.se/summary/3788",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_arktisk_aalebrosme": {
     "latin": "Lycodes frigidus",
@@ -2762,7 +2804,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/26301"
-    }
+    },
+    "diet": "Føden er dårlig kjent; tanglopper er dokumentert.",
+    "dietSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109957",
+    "dietSourceLabel": "Naturalis"
   }
 
 };
