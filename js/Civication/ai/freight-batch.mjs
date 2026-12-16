@@ -76,12 +76,15 @@ export function allocateFreightMarket(w,opening,demands,offers,businessReviews,h
  for(const d of [...demands].sort((a,b)=>a.deadlineMinute-b.deadlineMinute||cmp(a.id,b.id))){
   req(!oldIds.has(d.id),'Repeated historical demand identity');
   const candidates=[];
-  for(const o of offers){
-   if(usedOffers.has(o.id)||o.contract.carrierId===d.supplierId||o.contract.carrierId===d.buyerId)continue;
+  const alternatives=d.alternativeSuppliers??[];
+  req(Array.isArray(alternatives)&&alternatives.every(x=>x?.synthetic===true&&str(x.supplierId)&&x.supplierId!==d.buyerId&&str(x.originPlaceId)&&x.originPlaceId!==d.destinationPlaceId&&nat(x.goodsOre)&&x.goodsOre>0)&&new Set([d.supplierId,...alternatives.map(x=>x.supplierId)]).size===alternatives.length+1,'Invalid alternative supplier');
+  const sources=[{supplierId:d.supplierId,originPlaceId:d.originPlaceId,goodsOre:d.goodsOre},...alternatives];
+  for(const supplier of sources)for(const o of offers){
+   if(usedOffers.has(o.id)||o.contract.carrierId===supplier.supplierId||o.contract.carrierId===d.buyerId)continue;
    const route=world.routes.find(r=>r.id===o.contract.routeId);
-   if(!route||route.from!==d.originPlaceId||route.to!==d.destinationPlaceId)continue;
+   if(!route||route.from!==supplier.originPlaceId||route.to!==d.destinationPlaceId)continue;
    try{
-    const order={id:JSON.stringify(['9d50-market-order',d.id]),kind:'order',minute:w.minute,shipmentId:d.id,supplierId:d.supplierId,buyerId:d.buyerId,carrierId:o.contract.carrierId,productId:d.productId,originPlaceId:d.originPlaceId,destinationPlaceId:d.destinationPlaceId,units:d.units,goodsOre:d.goodsOre,freightOre:1,durationMinutes:route.minutes};
+    const order={id:JSON.stringify(['9d50-market-order',d.id]),kind:'order',minute:w.minute,shipmentId:d.id,supplierId:supplier.supplierId,buyerId:d.buyerId,carrierId:o.contract.carrierId,productId:d.productId,originPlaceId:supplier.originPlaceId,destinationPlaceId:d.destinationPlaceId,units:d.units,goodsOre:supplier.goodsOre,freightOre:1,durationMinutes:route.minutes};
     const cost=freightCostQuote(world,{...order,status:'reserved',orderedMinute:w.minute},o.contract,o.terms);
     const markupNumerator=cost.carrierReserveOre*o.markupBps;
     if(!nat(markupNumerator))continue;
@@ -91,7 +94,7 @@ export function allocateFreightMarket(w,opening,demands,offers,businessReviews,h
     const shipment=projection.shipments.find(s=>s.shipmentId===d.id);
     const quote=freightCostQuote(world,shipment,o.contract,o.terms);
     const buyer=headroom.get(d.buyerId),carrier=headroom.get(order.carrierId);
-    if(!headroom.has(d.supplierId)||!nat(buyer)||!nat(carrier)||buyer<quote.buyerReserveOre||carrier<quote.carrierReserveOre)continue;
+    if(!headroom.has(supplier.supplierId)||!nat(buyer)||!nat(carrier)||buyer<quote.buyerReserveOre||carrier<quote.carrierReserveOre)continue;
     const request=freightCalendarRequest(world,shipment,o.contract),arrival=request.start+world.catalog[request.eventId].durationMinutes;
     if(!nat(arrival)||arrival>d.deadlineMinute)continue;
     const reservation=reserve(world,request);
@@ -99,7 +102,7 @@ export function allocateFreightMarket(w,opening,demands,offers,businessReviews,h
     candidates.push({o,order,quote,arrival,reservation});
    }catch(error){if(!(error instanceof Error))throw error;/* invalid candidate fails closed */}
   }
-  candidates.sort((a,b)=>a.order.freightOre-b.order.freightOre||a.arrival-b.arrival||cmp(a.o.id,b.o.id));
+  candidates.sort((a,b)=>a.quote.buyerReserveOre-b.quote.buyerReserveOre||a.arrival-b.arrival||cmp(a.order.supplierId,b.order.supplierId)||cmp(a.o.id,b.o.id));
   const best=candidates[0];
   if(!best){unfilled.push({demandId:d.id,reason:'no-feasible-funded-offer'});continue}
   const {o,order,quote,arrival,reservation}=best;
@@ -216,4 +219,49 @@ export function freightDemandForecast(consumption,policies,now){
   const targetUnits=Math.max(p.targetUnits,safe(reorderUnits+1));
   return {synthetic:true,buyerId:p.buyerId,productId:p.productId,observedUnits,observations,dailyUnits,leadUnits,safetyUnits:p.safetyUnits,reorderUnits,targetUnits,basis:sufficient?'observed-with-baseline':'authored-baseline'};
  });
+}
+
+// 9D-50G: supplier service observations. Timeliness describes the entire
+// delivery chain, not proven supplier fault. Unknown samples stay unknown.
+export function freightSupplierReliability(projection,promises,now){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0;
+ const str=x=>typeof x==='string'&&x.length>0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ req(projection?.synthetic===true&&projection.authority==='proposal-only'&&projection.throughMinute===now&&nat(now)&&Array.isArray(projection.shipments)&&Array.isArray(promises),'Invalid service history');
+ const byId=new Map(),groups=new Map(),seen=new Set();
+ for(const p of promises){
+  req(str(p.shipmentId)&&nat(p.promisedMinute)&&!byId.has(p.shipmentId),'Invalid delivery promise');byId.set(p.shipmentId,p.promisedMinute);
+ }
+ for(const s of projection.shipments){
+  req(str(s.shipmentId)&&!seen.has(s.shipmentId)&&str(s.supplierId)&&str(s.productId)&&nat(s.orderedMinute)&&s.orderedMinute<=now&&['reserved','in-transit','delivered','cancelled'].includes(s.status),'Invalid service shipment');
+  seen.add(s.shipmentId);
+  const due=byId.get(s.shipmentId);
+  req(nat(due)&&due>=s.orderedMinute,'Missing or invalid delivery promise');
+  const k=JSON.stringify([s.supplierId,s.productId]),r=groups.get(k)??{supplierId:s.supplierId,productId:s.productId,onTime:0,late:0,overdue:0,pending:0,cancelled:0};
+  if(s.status==='delivered'){
+   req(nat(s.deliveredMinute)&&s.deliveredMinute>=s.orderedMinute&&s.deliveredMinute<=now,'Invalid delivery minute');
+   r[s.deliveredMinute<=due?'onTime':'late']++;
+  }else if(s.status==='cancelled')r.cancelled++;
+  else r[now>due?'overdue':'pending']++;
+  groups.set(k,r);
+ }
+ req(byId.size===seen.size,'Unmatched delivery promise');
+ return [...groups.entries()].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([,r])=>{
+  const measured=r.onTime+r.late+r.overdue;
+  return {...r,measured,onTimeRateBps:measured?Math.floor(r.onTime*10000/measured):null};
+ });
+}
+
+// Adapt the existing 9D-49 completed wholesale transfers for forecasting
+// ONLY. They are already consumed by that engine, not additional freight
+// consumption events. Never feed these rows back into the freight stock replay.
+export function observedProductionDemand(supplyReview,now){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0;
+ if(supplyReview?.synthetic!==true||supplyReview.ok!==true||!nat(now)||!Array.isArray(supplyReview.completed))throw Error('Invalid production supply review');
+ const seen=new Set(),events=[];
+ for(const t of supplyReview.completed){
+  if(t.status!=='completed'||typeof t.bookingId!=='string'||!t.bookingId||seen.has(t.bookingId)||typeof t.buyerId!=='string'||!t.buyerId||typeof t.productId!=='string'||!t.productId||!nat(t.units)||t.units===0||!nat(t.minute)||t.minute>now)throw Error('Invalid completed production material evidence');
+  seen.add(t.bookingId);events.push({id:JSON.stringify(['9d49-observed',t.bookingId]),kind:'consume',minute:t.minute,businessId:t.buyerId,inputs:[{productId:t.productId,units:t.units}]});
+ }
+ return events.sort((a,b)=>a.minute-b.minute||(a.id<b.id?-1:a.id>b.id?1:0));
 }
