@@ -824,7 +824,10 @@ const faunaFactProfiles={
     },
     "diet": "Små krepsdyr, særlig hoppekreps og tanglopper.",
     "dietSource": "https://artsdatabanken.no/Widgets/237673/Bergkutling",
-    "dietSourceLabel": "Artsdatabanken"
+    "dietSourceLabel": "Artsdatabanken",
+    "lifespan": "Blir vanligvis litt over ett år gammel.",
+    "lifespanSource": "https://artsdatabanken.no/Widgets/237673/Bergkutling",
+    "lifespanSourceLabel": "Artsdatabanken"
   },
   "emne_fauna_breiflabb": {
     "latin": "Lophius piscatorius",
@@ -1178,7 +1181,10 @@ const faunaFactProfiles={
     },
     "diet": "Flatfisk og krepsdyr, blant annet tanglopper, hoppekreps, mysider og reker.",
     "dietSource": "https://fishbase.se/summary/Enchelyopus-cimbrius.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 9 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Enchelyopus-cimbrius.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_flekket_floyfisk": {
     "latin": "Callionymus maculatus",
@@ -1251,7 +1257,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/18721"
-    }
+    },
+    "lifespan": "FishBase oppgir maksimalt rapportert alder på 11 år, men påpeker at flere arter er blitt sammenblandet under dette artsnavnet. Verdien må tolkes med dette forbeholdet.",
+    "lifespanSource": "https://www.fishbase.se/summary/phoxinus-phoxinus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_brasme": {
     "latin": "Abramis brama",
@@ -1660,7 +1669,11 @@ const faunaFactProfiles={
     },
     "diet": "Krill, særlig storkrill, samt fisk, blekksprut og andre krepsdyr. Fødesammensetningen endres med alder og størrelse.",
     "dietSource": "https://www.sciencedirect.com/science/article/pii/S0967063722000218",
-    "dietSourceLabel": "Deep-Sea Research Part I"
+    "dietSourceLabel": "Deep-Sea Research Part I",
+    "lifespan": "Maksimal alder er estimert til 20 år i portugisiske farvann; i Tyrrenhavet er det rapportert estimater på 9 år for hunner og 7 år for hanner.",
+    "lifespanSource": "https://www.nature.scot/doc/sharks-and-skates-scotland-report-velvet-belly-lanternshark-etmopterus-spinax",
+    "lifespanSourceLabel": "NatureScot",
+    "lifespanSource2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10936796/"
   },
   "emne_fauna_snabeluer": {
     "latin": "Sebastes mentella",
@@ -1694,7 +1707,10 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/22944"
     },
     "size": "Opptil 73 cm totallengde rapportert internasjonalt; betydelig variasjon mellom bestander.",
-    "sizeSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=246&genusname=Coregonus&speciesname=lavaretus"
+    "sizeSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=246&genusname=Coregonus&speciesname=lavaretus",
+    "lifespan": "I lite beskattede bestander kan siken bli over 30 år.",
+    "lifespanSource": "https://snl.no/sik",
+    "lifespanSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_harr": {
     "latin": "Thymallus thymallus",
@@ -2024,7 +2040,10 @@ const faunaFactProfiles={
     },
     "diet": "Bunndyr, særlig blekksprut og krepsdyr.",
     "dietSource": "https://www.fishbase.se/summary/Dipturus_oxyrinchus.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "I en studie fra Gabèsbukta var eldste aldersbestemte hunn 25 år og hann 22 år; beregnet potensiell levealder var henholdsvis omkring 39 og 26 år.",
+    "lifespanSource": "https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/abs/age-growth-longevity-mortality-and-reproductive-biology-of-dipturus-oxyrinchus-chondrichthyes-rajidae-off-the-gulf-of-gabes-southern-tunisia-central-mediterranean/31EBBB098ECA94366ADBC90EE8A28403",
+    "lifespanSourceLabel": "Journal of the Marine Biological Association of the United Kingdom"
   },
   "emne_fauna_svartskate": {
     "latin": "Dipturus nidarosiensis",
@@ -2131,7 +2150,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/28848"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 14 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/Summary/Myoxocephalus-quadricornis",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_glattulke": {
     "latin": "Gymnocanthus tricuspis",
@@ -2307,7 +2329,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/26070"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 18 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Raja_montagui.html",
+    "lifespanSourceLabel": "FishBase"
   }
 ,
 
@@ -2376,7 +2401,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/8456"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 2,6 år (FishBase).",
+    "lifespanSource": "https://www.fishbase.se/summary/Pomatoschistus-microps.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_glasskutling": {
     "latin": "Aphia minuta",
@@ -2841,7 +2869,11 @@ const faunaFactProfiles={
     },
     "diet": "Krepsdyr som hoppekreps og mysider; i Middelhavet også mark og bløtdyr.",
     "dietSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=110013",
-    "dietSourceLabel": "Naturalis"
+    "dietSourceLabel": "Naturalis",
+    "lifespan": "En studie fra Nordøst-Atlanteren rapporterte en hunn estimert til 30 år. Aldersestimater kan variere med metode og område.",
+    "lifespanSource": "https://academic.oup.com/icesjms/article/69/10/1729/623663",
+    "lifespanSourceLabel": "ICES Journal of Marine Science",
+    "lifespanSource2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365939/"
   },
   "emne_fauna_horngjel": {
     "latin": "Belone belone",
