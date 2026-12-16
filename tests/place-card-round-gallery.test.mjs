@@ -91,7 +91,7 @@ test("PlaceCard keeps People and Badges in the right-hand collection grid while 
   assert.equal(people.querySelector("img").getAttribute("src"), "/people-portrait.jpg");
   assert.match(htmlEntry, /css\/place-card-editorial-polish\.css\?v=20261103-editorial1/,
     "The editorial stylesheet loads in the entrypoint");
-  assert.match(htmlEntry, /js\/ui\/place-card-round-gallery\.js\?v=20261202-aerial-local1/,
+  assert.match(htmlEntry, /js\/ui\/place-card-round-gallery\.js\?v=20261216-editorial-rounds-pilot1/,
     "The gallery script is cache-busted for updated captions");
   assert.doesNotMatch(editorialStylesheet, /#pcPeopleIcon|#pcBadgesIcon|\.pc-side-stack|\.pc-icons-quad/,
     "Editorial polish does not change the original People and Badges layout");
