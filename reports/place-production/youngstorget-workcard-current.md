@@ -53,3 +53,18 @@ Seksdimensjonal vurdering: korrekthet/evidens 5, dekning/ferdigstillelse 5, fagl
 ## Neste handling
 
 Merge PR #5316 og verifiser at GitHub viser den som merget og at `main` peker på mergecommit. Storgata/Brugata starter først etter verifisert merge.
+
+
+## Gjenåpnet visuell sluttkontroll – 2026-12-16
+
+Status: **PÅGÅENDE – ikke publisert eller sluttgodkjent**. Brukers skjermbilde av iPad viser en tom frontbildeflate og en separat høyrekolonne med gjenstandsrunding.
+
+- Originalfotoet fra 23.08.2019 (Nemo bis, CC BY-SA 3.0) er beholdt. Tidligere Wikimedia-adresse hadde feil mappe `7/70`; korrekt originalfil ligger i `2/28`. [Kilde](https://commons.wikimedia.org/wiki/File:2019-08-23_Oslo_09_-_Youngstorget.jpg).
+- Ny separat stående frontbildeflate: Anders Castus Svarstad, *Youngstorget* (1927), Oslo Museum OB.11032, foto Rune Aakvik, CC BY 4.0. [Kilde](https://commons.wikimedia.org/wiki/File:Anders_Svarstad_-_Youngstorget_-_1927_-_Oslo_Museum_-_OB.11032.jpg). Bildet er et maleri, ikke et historisk fotografi.
+- Canonical place, places_index og place-open er samordnet; gammelt cardImage-felt er fjernet for Youngstorget.
+- Gjenstandsrunding: Fontenen har nå et bilde fra 26.09.2025, Gunnar Klack, CC BY-SA 4.0. Pioneren, Fredsmonumentet og fotoutstillingen mangler fortsatt godkjente egne bilder.
+- Checklist v2.7: individuell, faglig integrert plassering av samlingsrundinger; ingen høyrekolonne. Youngstorget er første pilot. Stedsmerket beholder identitetsrollen ved tittelen; samlingskontrollene flyttes redaksjonelt.
+- Nye regresjonstester er skrevet for kilde-/runtime-samsvar, individuelle plasseringer og popupvideresending. Testresultat, faktisk nettleserkontroll på mobil/iPad/desktop og produksjonsmerge gjenstår.
+- Tidligere sluttgodkjenning kan ikke brukes som bevis for nåværende visuell tilstand. Tidligere historikk og quizinnhold bevares.
+
+Neste gate: test av eksakt PR-head, korrekt lastet bildeflate og faktiske popupåpninger; kontroll av quizflip og gjenstående objektbilder; revisjon av legacy-samlingsprofil før endelig closeout.
