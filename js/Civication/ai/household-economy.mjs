@@ -90,6 +90,7 @@ export function initializeEconomy(s){
  const contracts=housingContracts(s);
  if(s.economy){
   if(JSON.stringify(contracts)!==JSON.stringify(s.economy.housingContracts??[]))throw Error('Shared housing contract changes require a new pilot');
+  validatePersonalCredit(s);
   return;
  }
  const accounts=Object.create(null);
@@ -279,6 +280,7 @@ export function observeEconomy(s){
   const paid=Math.min(l.arrearsOre,Math.max(0,a.balanceOre-p.foodReserveOre-committed));
   if(paid){a.balanceOre-=paid;l.billsPaidOre=sum(l.billsPaidOre,paid);l.arrearsOre-=paid;entry(l,'bills-paid',now,paid);}
  }
+ if(Math.floor(now/DAY)>s.economy.lastDay&&s.calendar.personalLoans?.length)payDuePersonalLoans(s);
  s.economy.lastDay=Math.floor(now/DAY);
 }
 // 9D-30: gifts are internal transfers, never wages, public assistance or
@@ -344,8 +346,13 @@ export function reconcileEconomy(s,id){
  const equityValid=equity.length===equityRows.length&&equity.every(e=>money(e.amountOre)&&e.amountOre>0&&l.entries.filter(x=>x.ref===e.ref).length===1&&equityRows.filter(x=>x.ref===e.ref&&x.businessId===e.businessId&&x.priceOre===e.amountOre&&x.minute===e.minute&&(e.kind==='business-share-purchase'?x.buyerId===id&&x.sellerId===e.partnerId:x.sellerId===id&&x.buyerId===e.partnerId)&&x.units===e.units).length===1);
  const sharesPurchasedOre=equity.filter(e=>e.kind==='business-share-purchase').reduce((n,e)=>sum(n,e.amountOre),0);
  const sharesSoldOre=equity.filter(e=>e.kind==='business-share-sale').reduce((n,e)=>sum(n,e.amountOre),0);
- const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre+dividendsReceivedOre-sharesPurchasedOre+sharesSoldOre;
- return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),...(dividends.length?{dividendsReceivedOre}:{}),...(equity.length?{sharesPurchasedOre,sharesSoldOre}:{}),ok:paired&&salesValid&&capitalValid&&dividendsValid&&equityValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
+ const credit=l.entries.filter(e=>['loan-principal-received','loan-principal-lent','loan-payment-given','loan-payment-received'].includes(e.kind));
+ const expectedCredit=creditEntries(s.calendar,id);
+ const creditValid=credit.length===expectedCredit.length&&credit.every(e=>l.entries.filter(x=>x.ref===e.ref).length===1&&expectedCredit.filter(x=>['kind','ref','partnerId','minute','amountOre','principalOre','interestOre'].every(k=>x[k]===e[k])).length===1);
+ const received=credit.filter(e=>e.kind==='loan-principal-received').reduce((n,e)=>sum(n,e.amountOre),0),lent=credit.filter(e=>e.kind==='loan-principal-lent').reduce((n,e)=>sum(n,e.amountOre),0);
+ const repaid=credit.filter(e=>e.kind==='loan-payment-given').reduce((n,e)=>sum(n,e.amountOre),0),collected=credit.filter(e=>e.kind==='loan-payment-received').reduce((n,e)=>sum(n,e.amountOre),0);
+ const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre+dividendsReceivedOre-sharesPurchasedOre+sharesSoldOre+received-lent-repaid+collected;
+ return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),...(dividends.length?{dividendsReceivedOre}:{}),...(equity.length?{sharesPurchasedOre,sharesSoldOre}:{}),...(credit.length?{loanReceivedOre:received,loanLentOre:lent,loanRepaidOre:repaid,loanCollectedOre:collected}:{}),ok:paired&&salesValid&&capitalValid&&dividendsValid&&equityValid&&creditValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
 }
 
 // A view of the single agreed bill and separate personal contributions.
@@ -388,4 +395,97 @@ export function sharedFoodReview(s,id,{week=Math.floor(s.calendar.minute/(7*DAY)
  });
  const totals=Object.fromEntries(['weeklyBudgetOre','spentOre','reservedOre','groceryOre','otherFoodOre','transportOre','remainingOre'].map(k=>[k,members.reduce((n,m)=>n+m[k],0)]));
  return {synthetic:true,householdId:h.householdId,week,members,totals,scope:'individual food budget shares; direct purchases and their travel; no pooled inventory or reimbursement'};
+}
+
+// 9D-50Q: funded bilateral credit, not bank-created deposits. Equal principal
+// installments, fixed weekly interest on scheduled opening principal.
+// No extra default interest, collateral or automatic refinancing.
+function creditSchedule(q){
+ const out=[];let principal=q.principalOre;
+ for(let i=1;i<=q.weeks;i++){
+  const principalOre=i===q.weeks?principal:Math.floor(q.principalOre/q.weeks);
+  const interestOre=Number(BigInt(principal)*BigInt(q.weeklyRateBps)/10000n);
+  const dueMinute=sum(q.minute,i*10080);
+  out.push({installment:i,dueMinute,principalOre,interestOre,amountOre:sum(principalOre,interestOre)});
+  principal-=principalOre;
+ }
+ return out;
+}
+function creditEntries(w,id){
+ const entries=[];
+ for(const q of w.personalLoans??[])if(id===q.borrowerId||id===q.lenderId)entries.push({kind:id===q.borrowerId?'loan-principal-received':'loan-principal-lent',ref:JSON.stringify(['9d50-loan',q.loanId]),partnerId:id===q.borrowerId?q.lenderId:q.borrowerId,minute:q.minute,amountOre:q.principalOre,principalOre:q.principalOre,interestOre:0});
+ for(const q of w.personalLoanPayments??[])if(id===q.borrowerId||id===q.lenderId)entries.push({kind:id===q.borrowerId?'loan-payment-given':'loan-payment-received',ref:JSON.stringify(['9d50-loan-pay',q.loanId,q.installment]),partnerId:id===q.borrowerId?q.lenderId:q.borrowerId,minute:q.minute,amountOre:q.amountOre,principalOre:q.principalOre,interestOre:q.interestOre});
+ return entries;
+}
+function creditRecords(s){
+ const w=s.calendar,loans=w.personalLoans??[],payments=w.personalLoanPayments??[],ids=new Map(),paid=new Map(),actors=new Set();
+ if(!Array.isArray(loans)||!Array.isArray(payments)||(loans.length||payments.length)&&w.archive)throw Error('Restore personal credit history');
+ for(const q of loans){
+  if(q?.synthetic!==true||typeof q.loanId!=='string'||!q.loanId.trim()||ids.has(q.loanId)||q.borrowerId===q.lenderId||![q.borrowerId,q.lenderId].every(id=>account(s,id)&&w.agents[id]?.kind==='npc')||!money(q.minute)||q.minute>w.minute||!money(q.weeks)||q.weeks<1||q.weeks>52||!money(q.principalOre)||q.principalOre<q.weeks||!money(q.weeklyRateBps)||q.weeklyRateBps>100)throw Error('Invalid loan contract');
+  const schedule=creditSchedule(q);ids.set(q.loanId,{q,schedule});actors.add(q.borrowerId);actors.add(q.lenderId);
+ }
+ for(const p of payments){
+  const v=ids.get(p.loanId),q=v?.q,term=v?.schedule[p.installment-1],key=JSON.stringify([p.loanId,p.installment]);
+  if(p?.synthetic!==true||!q||!term||paid.has(key)||p.borrowerId!==q.borrowerId||p.lenderId!==q.lenderId||!money(p.minute)||p.minute<term.dueMinute||p.minute>w.minute||['principalOre','interestOre','amountOre'].some(k=>p[k]!==term[k]))throw Error('Invalid loan payment');
+  paid.set(key,p);
+ }
+ for(const {q,schedule} of ids.values()){
+  let previous=-1,unpaid=false;
+  for(const t of schedule){const p=paid.get(JSON.stringify([q.loanId,t.installment]));if(!p){unpaid=true;continue;}if(unpaid||p.minute<previous)throw Error('Loan payments out of order');previous=p.minute;}
+ }
+ return {ids,paid,actors};
+}
+function validatePersonalCredit(s){
+ const v=creditRecords(s);
+ for(const [id,l] of Object.entries(s.economy.accounts))if(l.entries.some(e=>['loan-principal-received','loan-principal-lent','loan-payment-given','loan-payment-received'].includes(e.kind)))v.actors.add(id);
+ for(const id of v.actors)if(!reconcileEconomy(s,id)?.ok)throw Error('Unreconciled personal credit');
+ return v;
+}
+export function personalCreditReview(s){
+ if(s?.synthetic!==true||s.authority!=='minute-calendar')throw Error('Synthetic pilot required');
+ const {ids,paid}=validatePersonalCredit(s),now=s.calendar.minute,loans=[];
+ for(const {q,schedule} of ids.values()){
+  const installments=schedule.map(t=>({...t,paidMinute:paid.get(JSON.stringify([q.loanId,t.installment]))?.minute??null}));
+  const remaining=installments.filter(t=>t.paidMinute===null),due=remaining.filter(t=>t.dueMinute<=now);
+  loans.push({...q,installments,outstandingPrincipalOre:remaining.reduce((n,t)=>sum(n,t.principalOre),0),dueOre:due.reduce((n,t)=>sum(n,t.amountOre),0),dueInterestOre:due.reduce((n,t)=>sum(n,t.interestOre),0),interestPaidOre:installments.filter(t=>t.paidMinute!==null).reduce((n,t)=>sum(n,t.interestOre),0),status:!remaining.length?'repaid':due.length?'overdue':'current'});
+ }
+ return {synthetic:true,minute:now,loans,principalOutstandingOre:loans.reduce((n,q)=>sum(n,q.outstandingPrincipalOre),0),overdueOre:loans.reduce((n,q)=>sum(n,q.dueOre),0),interestPaidOre:loans.reduce((n,q)=>sum(n,q.interestPaidOre),0),ok:true};
+}
+function creditFree(s,id){
+ const l=account(s,id),p=s.profiles[id].economyPolicy,a=s.calendar.agents[id];
+ const gifts=l.entries.filter(e=>e.kind==='family-gift-received'&&e.minute>=Math.floor(s.calendar.minute/DAY)*DAY).reduce((n,e)=>sum(n,e.amountOre),0);
+ const protectedOre=[pending(s.calendar,id),p.foodReserveOre,p.rentOre,p.fixedOre,l.arrearsOre,gifts].reduce(sum,0);
+ return Math.max(0,a.balanceOre-protectedOre);
+}
+export function settlePersonalLoan(s,terms){
+ if(s?.synthetic!==true||s.authority!=='minute-calendar'||terms?.synthetic!==true||terms.borrowerAccepted!==true||terms.lenderAccepted!==true||!money(terms.maxDebtServiceBps)||terms.maxDebtServiceBps>10000)throw Error('Invalid accepted loan');
+ const next=structuredClone(s),w=next.calendar,review=personalCreditReview(next),q={synthetic:true,loanId:terms.loanId,borrowerId:terms.borrowerId,lenderId:terms.lenderId,principalOre:terms.principalOre,weeks:terms.weeks,weeklyRateBps:terms.weeklyRateBps,minute:w.minute};
+ w.personalLoans=[...(w.personalLoans??[]),q];
+ const {ids}=creditRecords(next),schedule=ids.get(q.loanId).schedule,borrower=account(next,q.borrowerId);
+ const recentWages=borrower.entries.filter(e=>e.kind==='payroll'&&e.minute>w.minute-40320&&e.minute<=w.minute).reduce((n,e)=>sum(n,e.amountOre),0);
+ const weeklyCapacity=Number(BigInt(recentWages)*BigInt(terms.maxDebtServiceBps)/40000n);
+ const active=review.loans.filter(x=>x.borrowerId===q.borrowerId&&x.outstandingPrincipalOre>0);
+ const existing=active.reduce((n,x)=>sum(n,Math.max(...x.installments.filter(t=>t.paidMinute===null).map(t=>t.amountOre))),0);
+ const lenderDebt=review.loans.filter(x=>x.borrowerId===q.lenderId&&x.status==='overdue');
+ if(borrower.arrearsOre>0||active.some(x=>x.status==='overdue')||lenderDebt.length||sum(existing,Math.max(...schedule.map(t=>t.amountOre)))>weeklyCapacity||q.principalOre>creditFree(next,q.lenderId))throw Error('Credit affordability or funding failed');
+ w.agents[q.lenderId].balanceOre-=q.principalOre;w.agents[q.borrowerId].balanceOre=sum(w.agents[q.borrowerId].balanceOre,q.principalOre);
+ for(const id of [q.borrowerId,q.lenderId])account(next,id).entries.push(creditEntries(w,id).find(e=>e.ref===JSON.stringify(['9d50-loan',q.loanId])));
+ validatePersonalCredit(next);return next;
+}
+function payDuePersonalLoans(s){
+ const review=personalCreditReview(s),w=s.calendar,headroom=new Map(),due=[];
+ for(const q of review.loans)for(const t of q.installments)if(t.paidMinute===null&&t.dueMinute<=w.minute)due.push({q,t});
+ due.sort((a,b)=>a.t.dueMinute-b.t.dueMinute||cmp(a.q.loanId,b.q.loanId)||a.t.installment-b.t.installment);
+ const blocked=new Set();
+ for(const {q,t} of due){
+  if(blocked.has(q.loanId))continue;
+  if(!headroom.has(q.borrowerId))headroom.set(q.borrowerId,creditFree(s,q.borrowerId));
+  const free=Math.min(headroom.get(q.borrowerId),creditFree(s,q.borrowerId));
+  if(t.amountOre>free){blocked.add(q.loanId);continue;}
+  const p={synthetic:true,loanId:q.loanId,borrowerId:q.borrowerId,lenderId:q.lenderId,installment:t.installment,minute:w.minute,principalOre:t.principalOre,interestOre:t.interestOre,amountOre:t.amountOre};
+  w.agents[q.borrowerId].balanceOre-=p.amountOre;w.agents[q.lenderId].balanceOre=sum(w.agents[q.lenderId].balanceOre,p.amountOre);
+  (w.personalLoanPayments??=[]).push(p);headroom.set(q.borrowerId,headroom.get(q.borrowerId)-p.amountOre);
+  for(const id of [q.borrowerId,q.lenderId])account(s,id).entries.push(creditEntries(w,id).find(e=>e.ref===JSON.stringify(['9d50-loan-pay',q.loanId,t.installment])));
+ }
+ validatePersonalCredit(s);
 }
