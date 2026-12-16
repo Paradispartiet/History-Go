@@ -3607,3 +3607,53 @@ test('9D-50P duplicate policies and offers are rejected before settlement',()=>{
  assert.throws(()=>runInvestmentMarket(s,[investorRule(),investorRule()],[investorOffer()]));
  assert.throws(()=>runInvestmentMarket(s,[investorRule()],[investorOffer(),investorOffer()]));
 });
+
+import {settlePersonalLoan,personalCreditReview} from '../js/Civication/ai/household-economy.mjs';
+function creditFixture(){
+ return advancePilot(settleBusinessCapital(capitalFixture(),round([40000,20000])),10080);
+}
+const loanTerms=(overrides={})=>({synthetic:true,loanId:'loan1',borrowerId:'npc:0',lenderId:'npc:1',principalOre:2000,weeks:2,weeklyRateBps:25,maxDebtServiceBps:5000,borrowerAccepted:true,lenderAccepted:true,...overrides});
+test('9D-50Q funded credit transfers existing cash without creating income',()=>{
+ const s=creditFixture(),before=JSON.stringify(s),t=settlePersonalLoan(s,loanTerms()),r=personalCreditReview(t);
+ assert.equal(r.principalOutstandingOre,2000);assert.equal(r.loans[0].installments[0].amountOre,1005);assert.equal(r.loans[0].installments[1].amountOre,1002);
+ assert.equal(t.calendar.agents['npc:0'].balanceOre,s.calendar.agents['npc:0'].balanceOre+2000);
+ assert.equal(t.calendar.agents['npc:1'].balanceOre,s.calendar.agents['npc:1'].balanceOre-2000);
+ assert.equal(reconcileEconomy(t,'npc:0').loanReceivedOre,2000);assert.equal(reconcileEconomy(t,'npc:1').loanLentOre,2000);
+ assert.equal(reconcileEconomy(t,'npc:0').paidWagesOre,reconcileEconomy(s,'npc:0').paidWagesOre);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.equal(JSON.stringify(s),before);
+});
+test('9D-50Q ordinary calendar settles installments and interest exactly once',()=>{
+ const s=settlePersonalLoan(creditFixture(),loanTerms()),a=advanceTo(s,20159),b=advancePilot(a,20160),t=advanceTo(b,30240),r=personalCreditReview(t);
+ assert.equal(personalCreditReview(a).principalOutstandingOre,2000);
+ assert.equal(personalCreditReview(b).principalOutstandingOre,1000);
+ assert.equal(r.principalOutstandingOre,0);assert.equal(r.interestPaidOre,7);assert.equal(r.loans[0].status,'repaid');
+ assert.equal(reconcileEconomy(t,'npc:0').loanRepaidOre,2007);assert.equal(reconcileEconomy(t,'npc:1').loanCollectedOre,2007);
+ assert.equal(t.calendar.personalLoanPayments.length,2);assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ assert.deepEqual(personalCreditReview(JSON.parse(JSON.stringify(t))),r);
+});
+test('9D-50Q credit affordability and consent reject excessive commitments',()=>{
+ const s=creditFixture(),before=JSON.stringify(s);
+ for(const q of [{principalOre:10000},{maxDebtServiceBps:0},{borrowerAccepted:false},{lenderAccepted:false},{weeklyRateBps:101},{lenderId:'npc:0'}])assert.throws(()=>settlePersonalLoan(s,loanTerms(q)));
+ const t=settlePersonalLoan(s,loanTerms());assert.throws(()=>settlePersonalLoan(t,loanTerms()));
+ assert.throws(()=>settlePersonalLoan(t,loanTerms({loanId:'loan2'})));assert.equal(JSON.stringify(s),before);
+});
+test('9D-50Q overdue installment preserves essentials and is retried at next daily boundary',()=>{
+ const s=settlePersonalLoan(creditFixture(),loanTerms());s.profiles['npc:0'].economyPolicy.foodReserveOre=200000;
+ const t=advanceTo(s,20160),r=personalCreditReview(t);
+ assert.equal(r.overdueOre,1005);assert.equal(r.principalOutstandingOre,2000);assert.equal(r.loans[0].status,'overdue');
+ assert.throws(()=>settlePersonalLoan(t,loanTerms({loanId:'loan2',principalOre:100})));
+ t.profiles['npc:0'].economyPolicy.foodReserveOre=10000;
+ const u=advancePilot(t,21600),paid=personalCreditReview(u);
+ assert.equal(paid.overdueOre,0);assert.equal(paid.principalOutstandingOre,1000);assert.equal(paid.loans[0].installments[0].paidMinute,21600);
+ assert.ok(Object.keys(u.profiles).every(id=>reconcileEconomy(u,id).ok));
+});
+test('9D-50Q lending cannot spend protected household reserves',()=>{
+ const s=creditFixture();s.profiles['npc:1'].economyPolicy.foodReserveOre=200000;
+ assert.throws(()=>settlePersonalLoan(s,loanTerms()));
+});
+test('9D-50Q tampered loan contracts and paired repayment entries are rejected',()=>{
+ const t=settlePersonalLoan(creditFixture(),loanTerms()),a=structuredClone(t);
+ a.calendar.personalLoans[0].principalOre++;assert.throws(()=>personalCreditReview(a));
+ const u=advanceTo(t,20160),b=structuredClone(u);b.economy.accounts['npc:1'].entries=b.economy.accounts['npc:1'].entries.filter(e=>e.kind!=='loan-payment-received');
+ assert.throws(()=>personalCreditReview(b));assert.throws(()=>advancePilot(b,b.calendar.minute+1));
+});
