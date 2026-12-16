@@ -1,4 +1,4 @@
-# History GO — Place Production Checklist v2.7
+# History GO — Place Production Checklist v2.8
 
 Status: **canonical produksjonsarbeidsflyt**  
 Eier: `place_by_place_production_workflow`  
@@ -208,6 +208,9 @@ For nye og fullproduserte ordinære Places gjelder:
 - `bilder/QuizCards/**` er kun QuizCard/flip-support og skal aldri brukes som `image` eller `frontImage`; quizkortet skal være en separat visuell flate, og det utgåtte `cardImage`-feltet skal aldri brukes som alias eller reserve;
 - manglende QuizCard, manglende runtime-binding eller en flip som ikke virker med faktisk input er BLOCKED for ordinær fullproduksjon;
 - hvert samlingspreview er et faktisk bilde av ett canonical medlem, aldri `frontImage` brukt som falskt samlingspreview;
+- Når dokumentarisk foto med avklarte bruksrettigheter ikke kan skaffes, er en naturtro, selvstendig, kildebasert redaksjonell illustrasjon et godkjent alternativ for gjenstander. Den må vise det identifiserte medlemmet, ikke en generisk erstatning. Dokumenter kildegrunnlag, opphav, visuell kontroll og relevante rettigheter til motivet; generering er ikke i seg selv en rettighetsklarering av et eksisterende kunstverk.
+- Kontroller form, materiale, proporsjoner, karakteristiske detaljer og eventuelt dokumentert kontekst mot pålitelige visuelle kilder. Avvis oppdiktede eller misvisende detaljer. Hvis eksakt utseende ikke kan dokumenteres, hold medlemmet BLOCKED eller bruk en uttrykkelig skjematisk fagillustrasjon bare der subsystemkontrakten tillater det.
+- Registrer `imageMeta.imageKind: "illustration"`, redaksjonell opphavskreditering, kildeadresse og tydelig disclosure. «Illustrasjon» skal være synlig på preview og medlemskort; ikke presenter syntetiske motiver som fotografisk dokumentasjon eller originale arkivbilder. Behold verifisert dokumentarfoto når det finnes.
 - ikon-/statusvisning er bare runtime-fallback ved lastingsfeil og kan aldri lukke produksjonsgaten;
 - gamle Places kan beholde kompatibilitetsvisningen til de faktisk fullproduseres/revideres; ny/full produksjon migrerer til den stedsavhengige samlingskontrakten;
 - ved enhver endring av Place-bilder skal source og genererte avledninger (`places_index`, `place-open` og andre relevante runtime-payloads) regenereres og kontrolleres slik at `cardImage` ikke overlever som stale generated data, og slik at `frontImage` aldri syntetiseres fra `image`.
