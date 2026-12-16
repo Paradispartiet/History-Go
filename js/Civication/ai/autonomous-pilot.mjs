@@ -650,7 +650,11 @@ function merchantListing(e){
 }
 // 9D-44: each explicitly authored business owns one cash account.
 function validBusiness(q){
- return q?.synthetic===true&&typeof q.id==='string'&&q.id.trim().length>0&&int(q.openingCashOre);
+ return q?.synthetic===true&&typeof q.id==='string'&&q.id.trim().length>0&&int(q.openingCashOre)&&(q.operations===undefined||validBusinessOperations(q.operations));
+}
+// 9D-45: fixed operating obligations accrue by completed calendar day.
+function validBusinessOperations(q){
+ return q?.synthetic===true&&int(q.rentOre)&&int(q.utilitiesOre)&&int(q.otherOre)&&int(q.cashReserveOre)&&int(q.rentOre+q.utilitiesOre+q.otherOre)&&int(q.cycleDays)&&q.cycleDays>=1&&q.cycleDays<=90&&q.rentOre+q.utilitiesOre+q.otherOre>0;
 }
 function businessContracts(w){
  const groups=new Map();
@@ -658,8 +662,8 @@ function businessContracts(w){
   const q=e.outfitPurchase?.secondhand?.business;if(q===undefined)continue;
   if(!merchantListing(e)||e.kind!=='outfit-purchase'||!own(w.places,e.placeId))throw Error('Invalid business listing');
   const prev=groups.get(q.id);
-  if(prev&&(prev.placeId!==e.placeId||prev.openingCashOre!==q.openingCashOre))throw Error('Inconsistent business account');
-  const h=prev??{businessId:q.id,placeId:e.placeId,openingCashOre:q.openingCashOre,listingIds:[]};
+  if(prev&&(prev.placeId!==e.placeId||prev.openingCashOre!==q.openingCashOre||JSON.stringify(prev.operations)!==JSON.stringify(q.operations)))throw Error('Inconsistent business account');
+  const h=prev??{businessId:q.id,placeId:e.placeId,openingCashOre:q.openingCashOre,listingIds:[],...(q.operations?{operations:structuredClone(q.operations)}:{})};
   h.listingIds.push(e.id);groups.set(q.id,h);
  }
  return [...groups.values()].sort((a,b)=>cmp(a.businessId,b.businessId)).map(h=>({...h,listingIds:h.listingIds.sort(cmp)}));
@@ -667,6 +671,9 @@ function businessContracts(w){
 function initializeBusinesses(s,initial=false){
  const contracts=businessContracts(s.calendar);
  if(initial&&contracts.length)s.businessContracts=contracts;
+ if(initial&&contracts.some(h=>h.operations))s.businessStartedMinute=s.calendar.minute;
+ if(contracts.some(h=>h.operations)){if(initial)s.calendar.businessStartedMinute=s.businessStartedMinute;if(s.calendar.businessStartedMinute!==s.businessStartedMinute)throw Error('Changed operating start');}
+ if(contracts.some(h=>h.operations)&&(!int(s.businessStartedMinute)||s.businessStartedMinute>s.calendar.minute))throw Error('Invalid business operating history');
  if(JSON.stringify(s.businessContracts??[])!==JSON.stringify(contracts))throw Error('Changed business account requires a new pilot');
 }
 function saleDefinition(w,e,p){
@@ -694,23 +701,62 @@ function cashReview(openingCashOre,trade){
  if(![openingCashOre,balanceOre,availableOre,...Object.values(trade)].every(int))throw Error('Merchant cash exceeded');
  return {openingCashOre,...trade,balanceOre,availableOre};
 }
-function businessState(w,h){
+function businessState(w,h,origin){
+ const operations=h.operations;
+ if(operations)return operatingBusinessState(w,h,origin);
+
  const trade={receiptsOre:0,payoutOre:0,reservedPayoutOre:0,acquired:0};
  for(const id of h.listingIds){const t=merchantTrade(w,w.catalog[id]);for(const k of Object.keys(trade))trade[k]+=t[k];}
  return cashReview(h.openingCashOre,trade);
+}
+// Replay receipts, acquisitions and daily obligations in chronological order.
+ // Existing acquisition commitments are protected; unpaid bills accumulate
+ // as arrears. New acquisitions cannot spend the operating reserve or arrears.
+function operatingBusinessState(w,h,origin){
+ if(w.archive||!int(origin)||origin>w.minute)throw Error('Restore operating business history');
+ const q=h.operations,events=[],bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0;
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status==='cancelled')continue;
+  const b=bookings.get(l.bookingId),e=w.catalog[b?.eventId];
+  if(h.listingIds.includes(e?.id)&&l.bookingId.startsWith('["9d40-outfit",')&&l.status==='completed')events.push({minute:l.end,order:0,kind:'receipt',amount:l.priceOre});
+  if(e?.kind==='outfit-sale'&&h.listingIds.includes(e.outfitSale?.listingId)&&l.bookingId.startsWith('["9d43-sale",')){
+   // The reservation is made at the decision minute encoded in the ID.
+   const minute=JSON.parse(l.bookingId)[1],amount=e.outfitSale.payoutOre;
+   if(!int(minute)||minute<origin||minute>w.minute||!int(amount))throw Error('Invalid acquisition commitment');
+   events.push({minute,order:3,kind:'reserve',amount});
+   if(l.status==='completed')events.push({minute:l.end,order:1,kind:'payout',amount});
+  }
+ }
+ const elapsed=Math.floor(w.minute/1440)-Math.floor(origin/1440),cycles=Math.floor(elapsed/q.cycleDays),cycleOre=q.rentOre+q.utilitiesOre+q.otherOre;
+ if(!int(cycles*cycleOre))throw Error('Unsafe operating costs');
+ for(let i=1;i<=cycles;i++)events.push({minute:(Math.floor(origin/1440)+i*q.cycleDays)*1440,order:2,kind:'bill',amount:cycleOre});
+ events.sort((a,b)=>a.minute-b.minute||a.order-b.order);
+ let balanceOre=h.openingCashOre,assessedOre=0,paidOre=0,arrearsOre=0;
+ for(const e of events){
+  if(e.kind==='receipt'){balanceOre+=e.amount;receiptsOre+=e.amount;}
+  else if(e.kind==='reserve'){if(e.amount>balanceOre-reservedPayoutOre-arrearsOre-q.cashReserveOre)throw Error('Unfunded operating acquisition');reservedPayoutOre+=e.amount;continue;}
+  else if(e.kind==='payout'){balanceOre-=e.amount;reservedPayoutOre-=e.amount;payoutOre+=e.amount;acquired++;}
+  else{assessedOre+=e.amount;arrearsOre+=e.amount;}
+  const payment=Math.min(arrearsOre,Math.max(0,balanceOre-reservedPayoutOre));
+  balanceOre-=payment;paidOre+=payment;arrearsOre-=payment;
+  if(![balanceOre,reservedPayoutOre,assessedOre,paidOre,arrearsOre].every(int))throw Error('Unsafe business settlement');
+ }
+ const availableOre=Math.max(0,balanceOre-reservedPayoutOre-arrearsOre-q.cashReserveOre);
+ return {openingCashOre:h.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
  if(!q.business)return cashReview(q.openingCashOre,trade);
  const h=businessContracts(w).find(x=>x.businessId===q.business.id);
  if(!h)throw Error('Missing business account');
- const cash=businessState(w,h);
+ const cash=businessState(w,h,w.businessStartedMinute);
  return {...trade,businessId:h.businessId,availableOre:cash.availableOre};
 }
 export function businessEconomyReview(s,businessId){
  validate(s);initializeBusinesses(s);
  const h=(s.businessContracts??[]).find(x=>x.businessId===businessId);if(!h)return null;
- const cash=businessState(s.calendar,h),listings=secondhandMarketReview(s).filter(r=>h.listingIds.includes(r.eventId));
+ const cash=businessState(s.calendar,h,s.businessStartedMinute),listings=secondhandMarketReview(s).filter(r=>h.listingIds.includes(r.eventId));
  const totals=Object.fromEntries(['openingStock','donated','sold','reserved','available'].map(k=>[k,listings.reduce((n,r)=>n+(r[k]??0),0)]));
  totals.acquired=cash.acquired;
  const inventoryOk=totals.openingStock+totals.donated+totals.acquired===totals.sold+totals.reserved+totals.available;
@@ -722,7 +768,7 @@ export function businessEconomyReview(s,businessId){
   return entries.filter(e=>e.ref===l.id&&e.actorId===l.actorId&&e.listingId===q.listingId&&e.amountOre===q.payoutOre&&e.minute===l.end).length===1;
  });
  const payoutsOk=matched&&entries.length===acquisitions.length&&entries.reduce((n,e)=>n+e.amountOre,0)===cash.payoutOre;
- return {synthetic:true,businessId,placeId:h.placeId,listingIds:[...h.listingIds],...cash,netTradingCashOre:cash.receiptsOre-cash.payoutOre,inventory:totals,inventoryOk,payoutsOk,ok:inventoryOk&&payoutsOk,scope:'shared trading cash before operating expenses; no duplicate listing cash'};
+ return {synthetic:true,businessId,placeId:h.placeId,listingIds:[...h.listingIds],...cash,netTradingCashOre:cash.receiptsOre-cash.payoutOre,inventory:totals,inventoryOk,payoutsOk,ok:inventoryOk&&payoutsOk,scope:h.operations?'trading cash and assessed fixed operating expenses; no inventory valuation or payroll':'shared trading cash before operating expenses; no duplicate listing cash'};
 
 }
 function acquiredStock(w,e){return merchantListing(e)?merchantState(w,e).acquired:0;}
