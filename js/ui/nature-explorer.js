@@ -993,7 +993,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "En forskningsartikkel fra 2025 omtaler eldre undersøkelser med individer på opptil fire år og enkelte på fem år. Eldre undersøkelser skilte ikke alltid tydelig mellom glattsil og Gymnammodytes cicerelus; artsmaksimum er derfor usikkert.",
     "lifespanSource": "https://www.sciencedirect.com/science/article/abs/pii/S0165783625003078",
-    "lifespanSourceLabel": "Fisheries Research (2025)"
+    "lifespanSourceLabel": "Fisheries Research (2025)",
+    "reproduction": "FishBase rapporterer gyting fra april til juli; perioden er ikke nødvendigvis representativ for alle bestander.",
+    "reproductionSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=833&genusname=Gymnammodytes&speciesname=semisquamatus",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_havsil": {
     "latin": "Ammodytes marinus",
@@ -1031,7 +1034,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/17624"
-    }
+    },
+    "reproduction": "Gyter vanligvis i oktober–november. Eggene legges i flate klaser på steiner, med eggdiameter på 2,3–2,8 mm.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109438",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_panserulke": {
     "latin": "Agonus cataphractus",
@@ -1052,7 +1058,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 3 år (FishBase).",
     "lifespanSource": "https://fishbase.se/summary/Agonus_cataphractus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "I Nordsjøen er gyting rapportert fra februar til mai. Kjønnsmodning ved 3–4 år; eggene legges i klaser blant festestrukturene til tare og andre brunalger.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109934",
+    "reproductionSourceLabel": "Naturalis"
   }
 ,
 
@@ -1181,7 +1190,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/6975"
-    }
+    },
+    "reproduction": "FishBase rapporterer gyting fra april til august, muligens også september.",
+    "reproductionSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=833&genusname=Hyperoplus&speciesname=lanceolatus",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_stromsild": {
     "latin": "Argentina sphyraena",
@@ -1202,7 +1214,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 16 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Argentina-sphyraena.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Egg og larver lever i vannmassene. Gyting er rapportert vinter og vår i Middelhavet og mars–juli ved De britiske øyer.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109015",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_tangsnelle": {
     "latin": "Syngnathus typhle",
@@ -1270,7 +1285,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Seks år rapportert for Nordøst-Atlanteren i FishBases populasjonsregister.",
     "lifespanSource": "https://www.fishbase.se/popdyn/PopCharList.php?GenusName=Gaidropsarus&ID=1876&SpeciesName=vulgaris&fc=778",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Vår- og sommergyting er rapportert i Middelhavet. Norsk gyteperiode er ikke fastslått av denne opplysningen.",
+    "reproductionSource": "https://fishbase.se/summary/Gaidropsarus_vulgaris.html",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_uflekket_storsil": {
     "latin": "Hyperoplus immaculatus",
@@ -1311,7 +1329,10 @@ const faunaFactProfiles={
     "lifespan": "Minst to år ifølge Naturalis; FishBase oppgir to år som rapportert maksimalalder.",
     "lifespanSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=109391",
     "lifespanSourceLabel": "Naturalis",
-    "lifespanSource2": "https://www.fishbase.org/summary/456"
+    "lifespanSource2": "https://www.fishbase.org/summary/456",
+    "reproduction": "Kjønnsmodning ved ett eller to år. Gyting er rapportert februar–oktober i vestlige Engelske kanal og mars–august ved Isle of Man.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109391",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_vanlig_floyfisk": {
     "latin": "Callionymus lyra",
@@ -1356,7 +1377,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 9 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Enchelyopus-cimbrius.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyting er rapportert fra januar til oktober, vanligst mai–august, i Naturalis' artsomtale under synonymet Rhinonemus cimbrius.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109173",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_flekket_floyfisk": {
     "latin": "Callionymus maculatus",
@@ -1375,7 +1399,10 @@ const faunaFactProfiles={
     },
     "lifespan": "En skotsk studie (1979) anslo minst tre år for hanner og minst fem år for hunner. Otolitter og radiale knokler viste seg uegnet til aldersbestemmelse, så estimatene bygger på indirekte data.",
     "lifespanSource": "https://www.researchgate.net/publication/230182818_Aspects_of_the_biology_of_the_Spotted_Dragnet_Callionymus_maculatus_Rafinesque_Schmaltz_from_the_West_Coast_of_Scotland",
-    "lifespanSourceLabel": "Gibson og Ezzi (1979), Journal of Fish Biology"
+    "lifespanSourceLabel": "Gibson og Ezzi (1979), Journal of Fish Biology",
+    "reproduction": "Egg og larver er pelagiske. Gyting fra april til august er rapportert i Nordsjøen, og januar–august i Middelhavet.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109349",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_glasstunge": {
     "latin": "Buglossidium luteum",
@@ -1418,7 +1445,10 @@ const faunaFactProfiles={
     },
     "diet": "Små virvelløse dyr.",
     "dietSource": "https://fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=250&genusname=Centrolabrus&speciesname=exoletus",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "reproduction": "Gyting fra mai til juli er oppgitt i Naturalis' artsomtale.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109592",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_orekyt": {
     "latin": "Phoxinus phoxinus",
@@ -3343,7 +3373,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Barentshavets fiskeatlas omtaler individer på 13 cm med alder 17 år og individer på 9,5 cm med alder åtte år. Ikke en absolutt artsgrense.",
     "lifespanSource": "https://www.academia.edu/50139134/Atlas_of_the_Barents_Sea_Fishes_based_on_the_winter_survey",
-    "lifespanSourceLabel": "IMR/PINRO, Atlas of the Barents Sea Fishes based on the winter survey, s. 105"
+    "lifespanSourceLabel": "IMR/PINRO, Atlas of the Barents Sea Fishes based on the winter survey, s. 105",
+    "reproduction": "Gyting i august–september er rapportert fra Barentshavet. Omkring 50–150 bunnlevende egg med diameter på 4 mm.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109937",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_villsvinfisk": {
     "latin": "Capros aper",
@@ -3412,7 +3445,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Opptil 9 år i en studie fra Skottlands vestkyst.",
     "lifespanSource": "https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/abs/some-notes-on-the-biology-of-the-snake-blenny-lumpenus-lampretaeformis-on-the-west-coast-of-scotland/3B3DC051CC8B63739CCA9C4B213AF79F",
-    "lifespanSourceLabel": "Gordon og Duncan, Journal of the Marine Biological Association"
+    "lifespanSourceLabel": "Gordon og Duncan, Journal of the Marine Biological Association",
+    "reproduction": "Gyting i desember–januar er rapportert i danske farvann. Eggproduksjon på 600–1100 egg; larvene lever først i vannmassene og går over til bunnliv ved 3–4 cm.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=109434",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_fireflekket_var": {
     "latin": "Lepidorhombus boscii",
@@ -3564,7 +3600,10 @@ const faunaFactProfiles={
     },
     "lifespan": "I en undersøkelse av fisk fra Barentshavet i september 2008 ble to individer aldersbestemt til henholdsvis ett og tre år. Maksimal levealder er ikke fastslått av denne undersøkelsen.",
     "lifespanSource": "https://www.ksc.ru/docs/vestnik/vestnik-4-2013.pdf#page=94",
-    "lifespanSourceLabel": "Vestnik Kola Science Centre (2013), tabell over morfometri og alder"
+    "lifespanSourceLabel": "Vestnik Kola Science Centre (2013), tabell over morfometri og alder",
+    "reproduction": "Gytemodne hunner er registrert i Karahavet i september. Arten produserer få, store bunnlevende egg; omkring 35 egg med diameter 6,1 mm er rapportert.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109458",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_skjellaalebrosme": {
     "latin": "Lycodes squamiventer",
