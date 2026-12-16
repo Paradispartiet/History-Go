@@ -109,3 +109,32 @@ export function productionCapacityReview(w,projection,policy,offers,headroomOre,
  const blockedBatches=targetBatches-plannedBatches,outputUnits=safe(plannedBatches*policy.outputUnitsPerBatch);
  return {synthetic:true,authority:'proposal-only',minute:now,businessId:policy.businessId,observedUnits,observations,dailyUnits,demandUnits,neededUnits,requestedBatches,targetBatches,materialBatches,laborBatches,affordableBatches,plannedBatches,blockedBatches,outputUnits,protectedPayrollOre,plannedWageOre:safe(plannedBatches*policy.wageOrePerBatch),potentialSalesGapOre:safe(Math.max(0,demandUnits-finishedProduct.available-outputUnits)*policy.retailPriceOrePerUnit),constraints:{materials:materialBatches<targetBatches,labor:laborBatches<targetBatches,funding:affordableBatches<targetBatches,capacity:requestedBatches>targetBatches},proposedWork:chosen.slice(0,plannedBatches).map(b=>({...b})),supply};
 }
+
+// 9D-50I: closed accounting periods only. Economic recommendation, not an
+// employment action or a new financial ledger. Inventory uses acquisition cost.
+export function businessCycleReview(periods,policy){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const safe=n=>{req(Number.isSafeInteger(n),'Unsafe cycle amount');return n};
+ req(Array.isArray(periods)&&periods.length>0&&policy?.synthetic===true&&nat(policy.periodMinutes)&&policy.periodMinutes>0&&nat(policy.minimumPeriods)&&policy.minimumPeriods>=2&&nat(policy.stockCoverPeriods)&&policy.stockCoverPeriods>0&&nat(policy.holdingCostOrePerUnitPeriod)&&nat(policy.maxWorkBlocks)&&policy.maxWorkBlocks>0&&nat(policy.outputUnitsPerBlock)&&policy.outputUnitsPerBlock>0,'Invalid cycle policy');
+ let previous=null;const rows=[];
+ for(const p of periods){
+  req(p?.synthetic===true&&p.closed===true&&p.businessId===policy.businessId&&typeof p.businessId==='string'&&p.businessId.length>0&&nat(p.start)&&nat(p.end)&&p.end-p.start===policy.periodMinutes&&(!previous||previous.end===p.start&&previous.closingUnits===p.openingUnits)&&['openingUnits','producedUnits','soldUnits','closingUnits','salesOre','costOfGoodsSoldOre','fixedExpenseOre','otherExpenseOre','workedBlocks'].every(k=>nat(p[k])),'Invalid or discontinuous accounting period');
+  req(safe(p.openingUnits+p.producedUnits-p.soldUnits)===p.closingUnits,'Inventory not reconciled');
+  req(p.producedUnits===safe(p.workedBlocks*policy.outputUnitsPerBlock),'Production and work mismatch');
+  const holdingCostOre=safe(p.closingUnits*policy.holdingCostOrePerUnitPeriod);
+  // costOfGoodsSoldOre includes production wages and materials attributable to sold goods.
+  // Holding cost is a separate hypothetical management charge, not a booked cash expense.
+  const operatingResultOre=safe(p.salesOre-p.costOfGoodsSoldOre-p.fixedExpenseOre-p.otherExpenseOre);
+  rows.push({...p,holdingCostOre,operatingResultOre,adjustedResultOre:safe(operatingResultOre-holdingCostOre)});
+  previous=p;
+ }
+ const recent=rows.slice(-policy.minimumPeriods),last=rows.at(-1),enough=rows.length>=policy.minimumPeriods;
+ const averageSalesUnits=Math.ceil(recent.reduce((n,p)=>safe(n+p.soldUnits),0)/recent.length);
+ const desiredStockUnits=safe(averageSalesUnits*policy.stockCoverPeriods);
+ const desiredProductionUnits=Math.max(0,safe(averageSalesUnits+desiredStockUnits-last.closingUnits));
+ const recommendedBlocks=Math.min(policy.maxWorkBlocks,Math.ceil(desiredProductionUnits/policy.outputUnitsPerBlock));
+ const trend=!enough?'insufficient-history':last.soldUnits<recent[0].soldUnits?'falling':last.soldUnits>recent[0].soldUnits?'rising':'stable';
+ const action=!enough?'observe':recommendedBlocks<last.workedBlocks?'reduce-planned-blocks':recommendedBlocks>last.workedBlocks?'review-additional-blocks':'maintain-planned-blocks';
+ return {synthetic:true,authority:'proposal-only',businessId:policy.businessId,periods:rows,trend,averageSalesUnits,desiredStockUnits,recommendedBlocks,action,employmentChanges:[],totalOperatingResultOre:rows.reduce((n,p)=>safe(n+p.operatingResultOre),0),totalHoldingEstimateOre:rows.reduce((n,p)=>safe(n+p.holdingCostOre),0)};
+}
