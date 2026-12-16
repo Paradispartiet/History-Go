@@ -2654,3 +2654,87 @@ test('9D-40 108 residents purchase 108 outfits with fully reconciled individual 
  assert.equal(ids.reduce((n,id)=>n+wardrobeShoppingReview(t,id).spentOre,0),2700000);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&wardrobeShoppingReview(t,id).purchasedOutfits===1));
 });
+
+function lifecycleFixture(count=2,mutate=()=>{}){
+ return wardrobeFixture(count,(c,p)=>{
+  c.catalog.repair={id:'repair',kind:'outfit-repair',placeId:'home',durationMinutes:20,priceOre:0,outfitRepair:{synthetic:true,kind:'casual'}};
+  for(const q of Object.values(p))q.wardrobePolicy.lifecycle={synthetic:true,maximumCondition:10,openingWornCondition:4,minutesPerWearUnit:60,repairThreshold:3,repairGain:4,repairEventIds:['repair']};
+  mutate(c,p);
+ });
+}
+const repairBookings=s=>s.calendar.bookings.filter(b=>b.id.startsWith('["9d41-repair",'));
+test('9D-41 elapsed wear survives laundering and completed repair restores only bounded condition',()=>{
+ const s=lifecycleFixture(),a=advancePilot(s,570),b=advancePilot(a,620);
+ assert.equal(wardrobeReview(a,'npc:0').lifecycle.cleanCondition.casual[0],3);
+ assert.equal(wardrobeReview(a,'npc:0').lifecycle.repairs,0);
+ for(const id of Object.keys(b.profiles)){
+  const r=wardrobeReview(b,id);
+  assert.equal(r.lifecycle.cleanCondition.casual[0],7);assert.equal(r.lifecycle.repairs,1);
+  assert.equal(r.totalOwned,3);assert.ok(reconcileEconomy(b,id).ok);
+ }
+});
+test('9D-41 retirement follows a completed change and never creates dirty inventory or laundry need',()=>{
+ const s=lifecycleFixture(2,(_c,p)=>{for(const q of Object.values(p))q.wardrobePolicy.lifecycle.openingWornCondition=1;});
+ const a=advancePilot(s,361),b=advancePilot(a,480);
+ assert.equal(wardrobeReview(a,'npc:0').totalOwned,3);assert.equal(wardrobeReview(a,'npc:0').lifecycle.retired,0);
+ for(const id of Object.keys(b.profiles)){
+  const r=wardrobeReview(b,id);
+  assert.equal(r.totalOwned,2);assert.equal(r.lifecycle.retired,1);assert.equal(r.dirty.casual,0);
+ }
+ assert.equal(needTask(b,'npc:0','laundry').needUnits,0);
+});
+test('9D-41 retired outfit creates actual replacement deficit, purchase reconciles inventory and cash',()=>{
+ const s=lifecycleFixture(2,(c,p)=>{
+  c.places.clothingshop={opening:[[0,10080]],capacity:2};
+  c.routes.push({id:'life-out',from:'home',to:'clothingshop',mode:'walk',minutes:10,costOre:500},{id:'life-back',from:'clothingshop',to:'home',mode:'walk',minutes:10,costOre:500});
+  c.catalog['buy-casual']={id:'buy-casual',kind:'outfit-purchase',placeId:'clothingshop',durationMinutes:20,priceOre:24000,outfitPurchase:{synthetic:true,kind:'casual',count:1}};
+  for(const q of Object.values(p)){
+   q.wardrobePolicy.lifecycle.openingWornCondition=1;
+   q.wardrobePolicy.shopping={synthetic:true,eventIds:['buy-casual'],weeklyBudgetOre:25000,maxTripOre:25000,maxOwned:3,targetOwned:{casual:1,work:1,formal:1}};
+  }
+ });
+ const t=advancePilot(s,600);
+ assert.equal(outfitBookings(t).length,2);
+ for(const id of Object.keys(t.profiles)){
+  const r=wardrobeReview(t,id);
+  assert.equal(r.totalOwned,3);assert.equal(r.lifecycle.retired,1);assert.equal(r.lifecycle.cleanCondition.casual[0],10);
+  assert.equal(wardrobeShoppingReview(t,id).purchasedOutfits,1);
+  assert.equal(reconcileEconomy(t,id).spentOre,25000);assert.ok(reconcileEconomy(t,id).ok);
+ }
+});
+test('9D-41 unaccepted repair opportunities do not silently restore condition',()=>{
+ const t=advancePilot(lifecycleFixture(2,(_c,p)=>{p['npc:1'].wardrobePolicy.lifecycle.repairEventIds=[];}),620);
+ assert.equal(repairBookings(t).length,1);
+ assert.equal(wardrobeReview(t,'npc:0').lifecycle.cleanCondition.casual[0],7);
+ assert.equal(wardrobeReview(t,'npc:1').lifecycle.cleanCondition.casual[0],3);
+});
+test('9D-41 repair is incomplete until its calendar event completes',()=>{
+ const s=lifecycleFixture(),a=advancePilot(s,601),b=advancePilot(a,620);
+ assert.equal(wardrobeReview(a,'npc:0').lifecycle.repairs,0);assert.equal(wardrobeReview(a,'npc:0').lifecycle.cleanCondition.casual[0],3);
+ assert.equal(wardrobeReview(b,'npc:0').lifecycle.repairs,1);
+});
+test('9D-41 invalid or modified condition policies fail closed',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:0'].wardrobePolicy.lifecycle.minutesPerWearUnit=0;},
+  (_c,p)=>{p['npc:0'].wardrobePolicy.lifecycle.openingWornCondition=11;},
+  (_c,p)=>{p['npc:0'].wardrobePolicy.lifecycle.repairThreshold=10;}
+ ])assert.throws(()=>lifecycleFixture(2,mutate));
+ const s=lifecycleFixture();s.profiles['npc:0'].wardrobePolicy.lifecycle.repairGain--;
+ assert.throws(()=>advancePilot(s,480));
+});
+test('9D-41 exact condition history after reloading during change, wash and repair',()=>{
+ const s=lifecycleFixture(),a=advancePilot(s,1320);
+ for(const minute of [361,541,601,619,1205]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),1320);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+  assert.deepEqual(wardrobeReview(a,'npc:0'),wardrobeReview(b,'npc:0'));
+ }
+});
+test('9D-41 population repairs 108 outfits and accounts for 108 retired outfits without disappearance',()=>{
+ const t=advancePilot(lifecycleFixture(108),1320),ids=Object.keys(t.profiles),r=ids.map(id=>wardrobeReview(t,id));
+ assert.equal(repairBookings(t).filter(b=>b.status==='completed').length,108);
+ assert.equal(r.reduce((n,v)=>n+v.lifecycle.retired,0),108);
+ assert.equal(r.reduce((n,v)=>n+v.totalOwned,0),216);
+ assert.equal(r.reduce((n,v)=>n+v.totalOwned+v.lifecycle.retired,0),324);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+});
