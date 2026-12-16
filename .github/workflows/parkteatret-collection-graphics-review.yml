@@ -1,0 +1,51 @@
+name: Parkteatret collection graphics review
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-collection-graphics-review.yml'
+      - 'scripts/review-parkteatret-collection-graphics.py'
+permissions:
+  contents: write
+concurrency:
+  group: parkteatret-collection-graphics-review
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/production/parkteatret-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/parkteatret-recovery-20261215
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check CairoSVG==2.8.2 Pillow==11.3.0
+      - run: python scripts/review-parkteatret-collection-graphics.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parkteatret-collection-contact-sheets
+          path: reports/place-production/parkteatret-graphics-review/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Save review materials without overwriting concurrent work
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- reports/place-production/parkteatret-graphics-review/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Parkteatret: preserve rendered collection contact sheets and review report"
+          for attempt in 1 2 3; do
+            git fetch origin refs/heads/production/parkteatret-recovery-20261215
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort
+              exit 1
+            fi
+            if git push origin HEAD:refs/heads/production/parkteatret-recovery-20261215; then exit 0; fi
+          done
+          exit 1
