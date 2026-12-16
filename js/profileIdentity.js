@@ -420,6 +420,7 @@
       .hg-personal-profile-dialog input[type=file]::file-selector-button{margin-inline-end:8px}
       .hg-personal-profile-dialog [data-personal-form] .hg-profile-actions{position:sticky;bottom:-20px;background:#141824;padding:12px 0 20px;margin-bottom:-20px;border-top:1px solid rgba(255,255,255,.12);z-index:1}
       .hg-personal-profile-dialog button:focus-visible,.hg-personal-profile-dialog textarea:focus-visible{outline:2px solid var(--hg-user-color,#f6c800);outline-offset:2px}
+      @media(max-width:350px){.hg-personal-featured [data-personal-featured]{grid-template-columns:minmax(0,1fr)}.hg-personal-featured label{min-height:32px}.hg-personal-featured label input,.hg-personal-featured label img{flex:none}.hg-personal-view-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hg-personal-view-badges>span{max-width:none}}
       .hg-personal-local-note{font-size:.8rem;color:#c9cdd6}.hg-personal-profile-dialog [data-personal-status]:empty{display:none}
       .hg-profile-editor-backdrop{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(10px)}
       .hg-profile-editor{width:min(520px,100%);border:1px solid rgba(255,255,255,.16);border-radius:28px;background:rgba(15,18,28,.96);box-shadow:0 30px 90px rgba(0,0,0,.45);color:#fff;padding:22px;font-family:inherit}
