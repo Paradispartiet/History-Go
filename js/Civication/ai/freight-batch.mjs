@@ -24,16 +24,19 @@ export function reserveFreightBatch(w,opening,requests,availableCashOre){
  }
  return {synthetic:true,authority:'proposal-only',world,orders,contracts,remainingHeadroomOre:Object.fromEntries(cash),postings:replayFreight(opening,orders,w.minute).postings};
 }
-export function projectFreightBatch(w,opening,orders,contracts,cancellations=[]){
+export function projectFreightBatch(w,opening,orders,contracts,cancellations=[],consumption=[]){
  const nat=n=>Number.isSafeInteger(n)&&n>=0;
  const req=(ok,msg)=>{if(!ok)throw Error(msg)};
- req(w?.version===1&&!w.archive&&Array.isArray(orders)&&orders.length>0&&Array.isArray(contracts)&&Array.isArray(cancellations),'Invalid freight batch history');
- // One atomic batch shares a single ordering minute. Later batches must be
- // fed through the authoritative ledger, not restart from opening stock.
- req(orders.every(o=>o.kind==='order'&&o.minute===orders[0].minute)&&contracts.length===orders.length,'Invalid batch order chronology');
- const base=replayFreight(opening,orders,w.minute),events=[...orders],ids=new Set(),cancels=new Map();
+ req(w?.version===1&&!w.archive&&Array.isArray(orders)&&orders.length>0&&Array.isArray(contracts)&&Array.isArray(cancellations)&&Array.isArray(consumption),'Invalid freight batch history');
+ // All historical orders share the original opening stock and are replayed
+ // chronologically with calendar evidence. Consumption is explicit synthetic
+ // evidence supplied by the caller, not inferred from ordinary work.
+ req(orders.every(o=>o.kind==='order'&&nat(o.minute)&&o.minute<=w.minute)&&new Set(orders.map(o=>o.shipmentId)).size===orders.length&&contracts.length===orders.length,'Invalid batch order chronology');
+ req(consumption.every(e=>e?.kind==='consume'&&nat(e.minute)&&e.minute<=w.minute),'Invalid consumption evidence');
+ const events=[...orders,...consumption],ids=new Set(),cancels=new Map();
  for(const e of cancellations){req(e?.kind==='cancel'&&nat(e.minute)&&e.minute<=w.minute&&!cancels.has(e.shipmentId),'Invalid cancellation evidence');cancels.set(e.shipmentId,e);}
- for(const s of base.shipments){
+ for(const order of orders){
+  const s={...order,orderedMinute:order.minute,status:'reserved'};
   const matches=contracts.filter(c=>c.shipmentId===s.shipmentId);req(matches.length===1,'Missing or duplicate freight contract');
   const contract=matches[0],id=JSON.stringify(['9d50-freight',s.shipmentId,contract.driverId]);
   ids.add(id);
@@ -46,27 +49,32 @@ export function projectFreightBatch(w,opening,orders,contracts,cancellations=[])
  }
  req(cancels.size===0,'Unknown cancellation');
  req(w.bookings.filter(b=>b.id.startsWith('["9d50-freight",')).every(b=>ids.has(b.id)),'Unmatched freight calendar booking');
- // Stable ordering preserves order before dispatch at the same minute.
- const priority={order:0,dispatch:1,deliver:2,cancel:3};
- events.sort((a,b)=>a.minute-b.minute||priority[a.kind]-priority[b.kind]);
+ // Complete existing deliveries/cancellations before new orders; new
+ // same-minute orders must precede their own dispatch or cancellation.
+ const orderedAt=new Map(orders.map(o=>[o.shipmentId,o.minute]));
+ const priority=e=>e.kind==='consume'?2:e.kind==='order'?3:e.kind==='dispatch'?4:e.minute===orderedAt.get(e.shipmentId)?5:1;
+ events.sort((a,b)=>a.minute-b.minute||priority(a)-priority(b));
  return replayFreight(opening,events,w.minute);
 }
 
 // 9D-50D: deterministic opt-in spot-market batch. One authoritative
 // headroom snapshot; cumulative reservations for both sides, not new wallets.
 // Only authored driver/route offers. No multi-stop routing or ledger mutation.
-export function allocateFreightMarket(w,opening,demands,offers,businessReviews){
+export function allocateFreightMarket(w,opening,demands,offers,businessReviews,history=null){
  const nat=n=>Number.isSafeInteger(n)&&n>=0;
  const str=x=>typeof x==='string'&&x.trim().length>0;
  const req=(ok,msg)=>{if(!ok)throw Error(msg)};
  const cmp=(a,b)=>a<b?-1:a>b?1:0;
- req(w?.version===1&&!w.archive&&Array.isArray(demands)&&Array.isArray(offers)&&Array.isArray(businessReviews)&&!w.bookings.some(b=>b.id.startsWith('["9d50-freight",')),'Invalid or already allocated freight market batch');
+ req(w?.version===1&&!w.archive&&Array.isArray(demands)&&Array.isArray(offers)&&Array.isArray(businessReviews)&&(history!==null||!w.bookings.some(b=>b.id.startsWith('["9d50-freight",'))),'Invalid or already allocated freight market batch');
+ const past=history===null?null:projectFreightBatch(w,opening,history.orders,history.contracts,history.cancellations??[],history.consumption??[]);
+ const availableOpening=past?.availableStock??opening,oldIds=new Set(past?.shipments.map(s=>s.shipmentId)??[]);
  const headroom=new Map(),usedOffers=new Set(),orders=[],contracts=[],accepted=[],unfilled=[];
  for(const r of businessReviews){req(r?.synthetic===true&&r.ok===true&&str(r.businessId)&&nat(r.availableOre)&&!headroom.has(r.businessId),'Invalid authoritative business review');headroom.set(r.businessId,r.availableOre)}
  req(demands.every(d=>d?.synthetic===true&&str(d.id)&&str(d.supplierId)&&str(d.buyerId)&&d.buyerId!==d.supplierId&&str(d.productId)&&str(d.originPlaceId)&&str(d.destinationPlaceId)&&d.originPlaceId!==d.destinationPlaceId&&nat(d.units)&&d.units>0&&nat(d.goodsOre)&&d.goodsOre>0&&nat(d.maxFreightOre)&&d.maxFreightOre>0&&nat(d.deadlineMinute)&&d.deadlineMinute>=w.minute)&&new Set(demands.map(d=>d.id)).size===demands.length,'Invalid market demand');
  req(offers.every(o=>o?.synthetic===true&&str(o.id)&&o.contract?.synthetic===true&&o.terms?.synthetic===true&&o.terms.driverId===o.contract.driverId&&o.terms.carrierId===o.contract.carrierId&&nat(o.markupBps)&&o.markupBps<=10000)&&new Set(offers.map(o=>o.id)).size===offers.length,'Invalid market offer');
  let world=w;
  for(const d of [...demands].sort((a,b)=>a.deadlineMinute-b.deadlineMinute||cmp(a.id,b.id))){
+  req(!oldIds.has(d.id),'Repeated historical demand identity');
   const candidates=[];
   for(const o of offers){
    if(usedOffers.has(o.id)||o.contract.carrierId===d.supplierId||o.contract.carrierId===d.buyerId)continue;
@@ -79,7 +87,7 @@ export function allocateFreightMarket(w,opening,demands,offers,businessReviews){
     if(!nat(markupNumerator))continue;
     order.freightOre=cost.carrierReserveOre+Math.ceil(markupNumerator/10000);
     if(!nat(order.freightOre)||order.freightOre<1||order.freightOre>d.maxFreightOre)continue;
-    const projection=replayFreight(opening,[...orders,order],w.minute);
+    const projection=replayFreight(availableOpening,[...orders,order],w.minute);
     const shipment=projection.shipments.find(s=>s.shipmentId===d.id);
     const quote=freightCostQuote(world,shipment,o.contract,o.terms);
     const buyer=headroom.get(d.buyerId),carrier=headroom.get(order.carrierId);
@@ -100,7 +108,12 @@ export function allocateFreightMarket(w,opening,demands,offers,businessReviews){
   headroom.set(order.carrierId,headroom.get(order.carrierId)-quote.carrierReserveOre);
   accepted.push({demandId:d.id,offerId:o.id,arrivalMinute:arrival,quote,terms:structuredClone(o.terms)});
  }
- return {synthetic:true,authority:'proposal-only',world,orders,contracts,accepted,unfilled,remainingHeadroomOre:Object.fromEntries(headroom),postings:replayFreight(opening,orders,w.minute).postings};
+ const result={synthetic:true,authority:'proposal-only',world,orders,contracts,accepted,unfilled,remainingHeadroomOre:Object.fromEntries(headroom),postings:replayFreight(availableOpening,orders,w.minute).postings};
+ if(past){
+  result.history={orders:[...history.orders,...orders],contracts:[...history.contracts,...contracts],cancellations:structuredClone(history.cancellations??[]),consumption:structuredClone(history.consumption??[])};
+  projectFreightBatch(world,opening,result.history.orders,result.history.contracts,result.history.cancellations,result.history.consumption);
+ }
+ return result;
 }
 
 // 9D-50E: canonical batch purchasing preview from inventory position.
@@ -170,4 +183,37 @@ export function freightBatchSettlementReview(w,opening,orders,contracts,accepted
  const wageOre=costs.filter(x=>x.kind==='wage-earned-request').reduce((n,x)=>add(n,x.amountOre),0);
  const freightOre=projection.shipments.filter(s=>s.status==='delivered').reduce((n,s)=>add(n,s.freightOre),0);
  return {synthetic:true,authority:'proposal-only',projection,trade,operatingObligations:costs,freightOre,fuelOre,wageOre,contributionOre:freightOre-fuelOre-wageOre,tradeBalanced:true};
+}
+
+// 9D-50F: rolling consumption forecast. Only explicitly observed consumption
+// is counted; a zero-history window is not evidence of future zero demand.
+export function freightDemandForecast(consumption,policies,now){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const safe=n=>{req(nat(n),'Unsafe forecast');return n};
+ const key=(b,p)=>JSON.stringify([b,p]),seen=new Set(),rules=new Set();
+ req(nat(now)&&Array.isArray(consumption)&&Array.isArray(policies),'Invalid forecast context');
+ for(const e of consumption){
+  req(e?.kind==='consume'&&typeof e.id==='string'&&e.id.length>0&&!seen.has(e.id)&&nat(e.minute)&&e.minute<=now&&typeof e.businessId==='string'&&Array.isArray(e.inputs)&&e.inputs.length>0&&new Set(e.inputs.map(x=>x.productId)).size===e.inputs.length&&e.inputs.every(x=>typeof x.productId==='string'&&nat(x.units)&&x.units>0),'Invalid consumption history');
+  seen.add(e.id);
+ }
+ return policies.map(p=>{
+  const k=key(p.buyerId,p.productId);
+  req(p.synthetic===true&&typeof p.buyerId==='string'&&typeof p.productId==='string'&&!rules.has(k)&&nat(p.windowDays)&&p.windowDays>=1&&p.windowDays<=90&&nat(p.leadMinutes)&&p.leadMinutes>0&&nat(p.safetyUnits)&&nat(p.baselineDailyUnits)&&nat(p.targetUnits)&&p.targetUnits>0&&nat(p.reorderUnits)&&p.reorderUnits<p.targetUnits,'Invalid forecast policy');
+  rules.add(k);
+  const window=safe(p.windowDays*1440),from=now-window;
+  let observedUnits=0,observations=0;
+  for(const e of consumption)if(e.businessId===p.buyerId&&e.minute>from){
+   const x=e.inputs.find(x=>x.productId===p.productId);
+   if(x){observedUnits=safe(observedUnits+x.units);observations++}
+  }
+  // Require a full observation window before extrapolation. Authored baseline
+  // protects against under-ordering when little or no history is available.
+  const sufficient=now>=window&&observations>0;
+  const dailyUnits=sufficient?Math.max(p.baselineDailyUnits,Math.ceil(observedUnits/p.windowDays)):p.baselineDailyUnits;
+  const leadUnits=Math.ceil(safe(dailyUnits*p.leadMinutes)/1440);
+  const reorderUnits=Math.max(p.reorderUnits,safe(leadUnits+p.safetyUnits));
+  const targetUnits=Math.max(p.targetUnits,safe(reorderUnits+1));
+  return {synthetic:true,buyerId:p.buyerId,productId:p.productId,observedUnits,observations,dailyUnits,leadUnits,safetyUnits:p.safetyUnits,reorderUnits,targetUnits,basis:sufficient?'observed-with-baseline':'authored-baseline'};
+ });
 }
