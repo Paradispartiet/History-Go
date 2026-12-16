@@ -2473,7 +2473,14 @@ const faunaFactProfiles={
     "distribution": "Store deler av Nord-Atlanteren, også hele norskekysten; vanligvis 50–200 m dyp. Oppholder seg ofte nedgravd i sedimentet.",
     "biologySource": "https://snl.no/langebarn",
     "distributionSource": "https://snl.no/langebarn",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://artsdatabanken.no/arter/takson/26532"
+    }
   },
   "emne_fauna_fireflekket_var": {
     "latin": "Lepidorhombus boscii",
@@ -2536,7 +2543,14 @@ const faunaFactProfiles={
     "diet": "Krepsdyr og muslinger.",
     "biologySource": "https://snl.no/halvnaken_%C3%A5lebrosme",
     "distributionSource": "https://snl.no/halvnaken_%C3%A5lebrosme",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://artsdatabanken.no/arter/takson/26524"
+    }
   },
   "emne_fauna_rosa_aalebrosme": {
     "latin": "Lycodes luetkenii",
@@ -2562,7 +2576,14 @@ const faunaFactProfiles={
     "biologySource": "https://snl.no/blek_%C3%A5lebrosme",
     "distributionSource": "https://snl.no/blek_%C3%A5lebrosme",
     "sourceLabel": "Store norske leksikon",
-    "sizeSource": "https://www.fishbase.se/summary/lycodes-pallidus.html"
+    "sizeSource": "https://www.fishbase.se/summary/lycodes-pallidus.html",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://artsdatabanken.no/arter/takson/26520"
+    }
   },
   "emne_fauna_skjellaalebrosme": {
     "latin": "Lycodes squamiventer",
