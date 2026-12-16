@@ -1,0 +1,36 @@
+name: Parkteatret licensed gallery intake
+
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-gallery-intake.yml'
+      - 'scripts/prepare-parkteatret-gallery-batch.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: parkteatret-gallery-intake
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/production/parkteatret-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - run: python -m py_compile scripts/prepare-parkteatret-gallery-batch.py
+      - run: python scripts/prepare-parkteatret-gallery-batch.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parkteatret-gallery-originals-and-webp
+          path: parkteatret-gallery-batch/
+          if-no-files-found: error
+          retention-days: 30
