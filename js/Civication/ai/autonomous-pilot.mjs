@@ -686,7 +686,7 @@ export function personalCareReview(s,id,{week=Math.floor(s.calendar.minute/10080
  validatePersonalCare(p,s.calendar.minute);
  if(!int(week)||!int((week+1)*10080))throw Error('Invalid personal care week');
  const q=p.personalCarePolicy,v=personalCareState(s,id),from=week*10080,to=from+10080,legs=v.legs.filter(l=>l.start>=from&&l.start<to);
- return {synthetic:true,actorId:id,week,asOfMinute:s.calendar.minute,tasks:careTasks.map(task=>({task,needUnits:v.need[task],threshold:q.threshold[task],supplies:v.supplies[task],due:v.need[task]>=q.threshold[task],suppliesAvailable:v.supplies[task]>=q.unitsPerUse[task]})),completedMinutes:legs.filter(l=>l.status==='completed').reduce((n,l)=>n+l.end-l.start,0),reservedMinutes:legs.filter(l=>['pending','active'].includes(l.status)).reduce((n,l)=>n+l.end-l.start,0),completedRoutines:legs.filter(l=>l.status==='completed').length,scope:'synthetic personal routine needs, not medical assessment'};
+ return {synthetic:true,actorId:id,week,asOfMinute:s.calendar.minute,tasks:careTasks.map(task=>({task,needUnits:v.need[task],threshold:q.threshold[task],supplies:v.supplies[task],due:v.need[task]>=q.threshold[task],suppliesAvailable:task==='clothes'&&p.wardrobePolicy?p.wardrobePolicy.acceptedKinds.some(k=>wardrobeState(s,id).clean[k]>0):v.supplies[task]>=q.unitsPerUse[task]})),completedMinutes:legs.filter(l=>l.status==='completed').reduce((n,l)=>n+l.end-l.start,0),reservedMinutes:legs.filter(l=>['pending','active'].includes(l.status)).reduce((n,l)=>n+l.end-l.start,0),completedRoutines:legs.filter(l=>l.status==='completed').length,scope:'synthetic personal routine needs, not medical assessment'};
 }
 function planPersonalCare(s,limit){
  const now=s.calendar.minute,day=Math.floor(now/1440),base=day*1440;
