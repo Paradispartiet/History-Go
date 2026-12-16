@@ -336,8 +336,11 @@ export function reconcileEconomy(s,id){
  const capitalRows=records.filter(e=>e.actorId===id);
  const capitalValid=capital.length===capitalRows.length&&capital.every(e=>money(e.amountOre)&&e.amountOre>0&&l.entries.filter(x=>x.ref===e.ref).length===1&&capitalRows.filter(x=>x.ref===e.ref&&x.businessId===e.businessId&&x.amountOre===e.amountOre&&x.minute===e.minute).length===1);
  const capitalGivenOre=capital.reduce((n,e)=>sum(n,e.amountOre),0);
- const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre;
- return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),ok:paired&&salesValid&&capitalValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
+ const dividends=l.entries.filter(e=>e.kind==='business-dividend-received'),dividendRows=(s.calendar.businessDividends??[]).filter(e=>e.actorId===id);
+ const dividendsValid=dividends.length===dividendRows.length&&dividends.every(e=>money(e.amountOre)&&e.amountOre>0&&l.entries.filter(x=>x.ref===e.ref).length===1&&dividendRows.filter(x=>x.ref===e.ref&&x.businessId===e.businessId&&x.amountOre===e.amountOre&&x.minute===e.minute).length===1);
+ const dividendsReceivedOre=dividends.reduce((n,e)=>sum(n,e.amountOre),0);
+ const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre+dividendsReceivedOre;
+ return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),...(dividends.length?{dividendsReceivedOre}:{}),ok:paired&&salesValid&&capitalValid&&dividendsValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
 }
 
 // A view of the single agreed bill and separate personal contributions.
