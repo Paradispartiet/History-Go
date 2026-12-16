@@ -68,7 +68,13 @@ export function freightCalendarRequest(w,shipment,contract) {
  req(a?.kind==='npc'&&carrierId===shipment.carrierId&&a.modes.includes(r?.mode)&&routes.length===1&&r.from===shipment.originPlaceId&&r.to===shipment.destinationPlaceId&&r.minutes===shipment.durationMinutes&&r.costOre===0&&nat(r.minutes)&&r.minutes>0,'Invalid company-funded freight route');
  req(e?.kind==='freight-unload'&&e.freight?.synthetic===true&&e.freight.carrierId===carrierId&&e.placeId===r.to&&e.priceOre===0&&nat(e.durationMinutes)&&e.durationMinutes>0,'Invalid unloading event');
  req(nat(departMinute)&&departMinute>=w.minute&&departMinute>=shipment.orderedMinute&&nat(departMinute+r.minutes+e.durationMinutes),'Invalid departure');
- return {bookingId:JSON.stringify(['9d50-freight',shipment.shipmentId,driverId]),eventId:unloadEventId,start:departMinute+r.minutes,members:[driverId],accepted:[driverId],travel:{[driverId]:{outRoute:routeId}}};
+ const travel={outRoute:routeId};
+ if(contract.returnRouteId!==undefined){
+  const matches=w.routes.filter(x=>x.id===contract.returnRouteId),back=matches[0];
+  req(matches.length===1&&back.from===r.to&&back.to===a.homeId&&a.modes.includes(back.mode)&&back.costOre===0&&nat(back.minutes)&&back.minutes>0&&nat(departMinute+r.minutes+e.durationMinutes+back.minutes),'Invalid company-funded return');
+  travel.returnRoute=back.id;
+ }
+ return {bookingId:JSON.stringify(['9d50-freight',shipment.shipmentId,driverId]),eventId:unloadEventId,start:departMinute+r.minutes,members:[driverId],accepted:[driverId],travel:{[driverId]:travel}};
 }
 
 export function freightCalendarEvidence(w,shipment,contract) {
@@ -82,13 +88,57 @@ export function freightCalendarEvidence(w,shipment,contract) {
  const booking=b[0],e=w.catalog[booking.eventId],routes=w.routes.filter(r=>r.id===contract.routeId),r=routes[0];
  req(contract.carrierId===shipment.carrierId&&booking.eventId===contract.unloadEventId&&booking.members.length===1&&booking.members[0]===contract.driverId&&e?.kind==='freight-unload'&&e.freight?.synthetic===true&&e.freight.carrierId===shipment.carrierId&&e.priceOre===0&&e.placeId===shipment.destinationPlaceId&&routes.length===1&&r.from===shipment.originPlaceId&&r.to===shipment.destinationPlaceId&&r.minutes===shipment.durationMinutes&&r.costOre===0&&nat(contract.departMinute)&&contract.departMinute>=shipment.orderedMinute,'Freight booking contract mismatch');
  const legs=w.legs.filter(l=>l.bookingId===id),out=legs.find(l=>l.type==='travel-out'),unload=legs.find(l=>l.type==='event');
- req(legs.length===2&&out&&unload&&legs.every(l=>l.actorId===contract.driverId&&l.priceOre===0&&['pending','active','completed','cancelled'].includes(l.status))&&out.from===r.from&&out.to===r.to&&out.start===contract.departMinute&&out.end===out.start+r.minutes&&unload.from===r.to&&unload.to===r.to&&unload.start===out.end&&unload.end===unload.start+e.durationMinutes&&booking.start===unload.start&&booking.end===unload.end&&booking.placeId===r.to,'Invalid freight legs');
+ const back=legs.find(l=>l.type==='travel-home'),hasReturn=contract.returnRouteId!==undefined;
+ req(legs.length===(hasReturn?3:2)&&out&&unload&&legs.every(l=>l.actorId===contract.driverId&&l.priceOre===0&&['pending','active','completed','cancelled'].includes(l.status))&&out.from===r.from&&out.to===r.to&&out.start===contract.departMinute&&out.end===out.start+r.minutes&&unload.from===r.to&&unload.to===r.to&&unload.start===out.end&&unload.end===unload.start+e.durationMinutes&&booking.start===unload.start&&booking.end===unload.end&&booking.placeId===r.to,'Invalid freight legs');
+ if(hasReturn){
+  const matches=w.routes.filter(x=>x.id===contract.returnRouteId),route=matches[0];
+  req(matches.length===1&&back&&route.from===r.to&&route.to===w.agents[contract.driverId]?.homeId&&route.costOre===0&&nat(route.minutes)&&route.minutes>0&&back.from===route.from&&back.to===route.to&&back.start===unload.end&&back.end===back.start+route.minutes,'Invalid freight return leg');
+ }
  if(booking.status==='cancelled'){req(legs.every(l=>l.status==='cancelled'),'Partial freight cancellation');return []}
  req(legs.every(l=>l.status!=='cancelled')&&legs.every(l=>l.status==='completed'?l.end<=w.minute:l.status==='active'?l.start<=w.minute&&w.minute<l.end:l.start>=w.minute),'Invalid freight leg timing');
- req(unload.status==='pending'||out.status==='completed','Unloading before arrival');
+ req((unload.status==='pending'||out.status==='completed')&&(!back||back.status==='pending'||unload.status==='completed'),'Freight legs out of sequence');
  req((booking.status==='completed')===(legs.every(l=>l.status==='completed')),'Freight completion mismatch');
  const result=[];
  if(out.status==='active'||out.status==='completed')result.push({id:id+':dispatch',kind:'dispatch',shipmentId:shipment.shipmentId,minute:out.start});
- if(booking.status==='completed')result.push({id:id+':deliver',kind:'deliver',shipmentId:shipment.shipmentId,minute:unload.end,placeId:r.to});
+ if(unload.status==='completed')result.push({id:id+':deliver',kind:'deliver',shipmentId:shipment.shipmentId,minute:unload.end,placeId:r.to});
  return result;
+}
+
+// 9D-50C: pricing and posting proposals only. No wallet, payroll or stock mutation.
+// Both funding snapshots must be provided by the caller's authoritative ledger.
+// Quotes include explicitly authored route lengths, not inferred real driving costs.
+export function freightCostQuote(w,shipment,contract,terms){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const safe=n=>{req(nat(n),'Unsafe freight cost');return n};
+ req(terms?.synthetic===true&&terms.driverId===contract.driverId&&terms.carrierId===shipment.carrierId&&terms.routeId===contract.routeId&&terms.returnRouteId===contract.returnRouteId&&nat(terms.capacityUnits)&&terms.capacityUnits>0&&nat(shipment.units)&&shipment.units>0&&shipment.units<=terms.capacityUnits,'Invalid freight terms or capacity');
+ const out=w.routes.filter(r=>r.id===contract.routeId),back=contract.returnRouteId===undefined?[]:w.routes.filter(r=>r.id===contract.returnRouteId);
+ const e=w.catalog[contract.unloadEventId];
+ req(out.length===1&&out[0].minutes===shipment.durationMinutes&&out[0].from===shipment.originPlaceId&&out[0].to===shipment.destinationPlaceId&&out[0].costOre===0&&e?.kind==='freight-unload'&&e.freight?.carrierId===shipment.carrierId&&e.priceOre===0&&nat(e.durationMinutes)&&e.durationMinutes>0&&(contract.returnRouteId===undefined||back.length===1&&back[0].from===out[0].to&&back[0].to===w.agents[contract.driverId]?.homeId&&back[0].costOre===0&&nat(back[0].minutes)&&back[0].minutes>0),'Invalid quote route');
+ req(nat(terms.outDistanceMeters)&&terms.outDistanceMeters>0&&nat(terms.returnDistanceMeters)&&(back.length?terms.returnDistanceMeters>0:terms.returnDistanceMeters===0)&&nat(terms.fuelOrePerKm)&&nat(terms.wageOrePerHour)&&terms.wageOrePerHour>0&&nat(shipment.goodsOre)&&nat(shipment.freightOre)&&shipment.freightOre>0,'Invalid quote prices');
+ const minutes=safe(out[0].minutes+e.durationMinutes+(back[0]?.minutes??0)),distanceMeters=safe(terms.outDistanceMeters+terms.returnDistanceMeters);
+ const wageOre=Math.floor(safe(minutes*terms.wageOrePerHour)/60),fuelOre=Math.ceil(safe(distanceMeters*terms.fuelOrePerKm)/1000);
+ req(wageOre>0,'Zero freight wage');
+ const carrierReserveOre=safe(wageOre+fuelOre),buyerReserveOre=safe(shipment.goodsOre+shipment.freightOre);
+ return {synthetic:true,authority:'proposal-only',shipmentId:shipment.shipmentId,driverId:contract.driverId,carrierId:shipment.carrierId,buyerId:shipment.buyerId,minutes,distanceMeters,wageOre,fuelOre,carrierReserveOre,buyerReserveOre,freightOre:shipment.freightOre,contributionOre:shipment.freightOre-carrierReserveOre};
+}
+export function freightFundingCheck(quote,buyerReview,carrierReview){
+ const valid=(r,id)=>r?.ok===true&&r.businessId===id&&Number.isSafeInteger(r.availableOre)&&r.availableOre>=0;
+ if(quote?.authority!=='proposal-only'||!valid(buyerReview,quote.buyerId)||!valid(carrierReview,quote.carrierId)||!Number.isSafeInteger(quote.buyerReserveOre)||quote.buyerReserveOre<0||!Number.isSafeInteger(quote.carrierReserveOre)||quote.carrierReserveOre<0)throw Error('Missing valid business funding evidence');
+ return {synthetic:true,authority:'proposal-only',buyerFunded:buyerReview.availableOre>=quote.buyerReserveOre,carrierFunded:carrierReview.availableOre>=quote.carrierReserveOre,ok:buyerReview.availableOre>=quote.buyerReserveOre&&carrierReview.availableOre>=quote.carrierReserveOre};
+}
+// Completion-based wage obligation uses the same weekly boundary as 9D-47.
+// Fuel is a proposed company expense on dispatch; no simulated fuel seller yet.
+export function freightOperatingEvidence(w,shipment,contract,terms){
+ const quote=freightCostQuote(w,shipment,contract,terms),evidence=freightCalendarEvidence(w,shipment,contract),ref=JSON.stringify(['9d50-freight',shipment.shipmentId,contract.driverId]),postings=[];
+ const dispatch=evidence.find(e=>e.kind==='dispatch'),delivery=evidence.find(e=>e.kind==='deliver');
+ if(dispatch&&quote.fuelOre>0)postings.push({ref:ref+':fuel',kind:'fuel-expense-request',businessId:quote.carrierId,amountOre:quote.fuelOre,minute:dispatch.minute});
+ if(delivery)postings.push({ref:ref+':freight-receipt',kind:'freight-receipt-evidence',businessId:quote.carrierId,amountOre:quote.freightOre,minute:delivery.minute});
+ const booking=w.bookings.find(b=>b.id===ref);
+ if(delivery&&booking?.status==='completed'){
+  const minute=Math.max(...w.legs.filter(l=>l.bookingId===ref).map(l=>l.end)),payday=Math.ceil(minute/10080)*10080;
+  if(!Number.isSafeInteger(payday))throw Error('Unsafe freight payday');
+  postings.push({ref:ref+':wage',kind:'wage-earned-request',businessId:quote.carrierId,actorId:quote.driverId,amountOre:quote.wageOre,minute,payday});
+ }
+ return {quote,postings};
 }
