@@ -29,3 +29,49 @@ function cases(replayFreight,planProductionSupply,assert){
  ];
 }
 for(const [name,fn] of cases(replayFreight,planProductionSupply,assert))test('9D-50D '+name,fn);
+
+import {productionCapacityReview} from '../js/Civication/ai/production-supply-planner.mjs';
+function capacityFixture(){
+ const minute=10080,productId='finished',businessId='buyer';
+ const place={opening:[[0,10080]],capacity:27};
+ const w={version:1,minute,places:{factory:place},agents:Object.fromEntries(Array.from({length:108},(_,i)=>['a'+i,{kind:'npc',placeId:'factory'}])),catalog:{finished:{id:productId,priceOre:18000,businessProduct:{businessId,units:1}},work:{id:'work',placeId:'factory',durationMinutes:60,businessEmployment:{businessId,wageOrePerHour:12000,production:{eventId:productId,units:1}}}},bookings:[],legs:[]};
+ for(let i=0;i<27;i++){
+  const bookingId=JSON.stringify(['9d48-product',9000+i,'a'+i]);
+  w.bookings.push({id:bookingId,eventId:productId,placeId:'factory',start:9000+i,end:9001+i,members:['a'+i],status:'completed'});
+  w.legs.push({id:'sale'+i,bookingId,actorId:'a'+i,type:'event',status:'completed',start:9000+i,end:9001+i,priceOre:18000});
+ }
+ const policy={synthetic:true,businessId,outputEventId:productId,outputUnitsPerBatch:1,windowDays:7,horizonDays:7,baselineDailySales:3,finishedSafetyUnits:0,maxBatches:27,wageOrePerBatch:12000,workMinutesPerBatch:60,retailPriceOrePerUnit:18000,inputs:[{productId:'fabric',unitsPerBatch:1,safetyStockUnits:0},{productId:'thread',unitsPerBatch:1,safetyStockUnits:0}]};
+ const opening=[{businessId,productId:'fabric',units:27},{businessId,productId:'thread',units:27}];
+ const blocks=Array.from({length:27},(_,i)=>({synthetic:true,actorId:'a'+i,eventId:'work',start:minute+10,end:minute+70}));
+ const finished={eventId:productId,available:0,sold:27},cash={buyer:324000};
+ return {w,policy,opening,blocks,finished,cash};
+}
+const capacity=f=>productionCapacityReview(f.w,replayFreight(f.opening,[],f.w.minute),f.policy,[],f.cash,f.finished,f.blocks);
+test('9D-50H completed sales drive 27 funded production blocks in 108 actor snapshot',()=>{
+ const f=capacityFixture(),before=JSON.stringify(f),r=capacity(f);
+ assert.equal(r.observedUnits,27);assert.equal(r.dailyUnits,4);assert.equal(r.requestedBatches,28);assert.equal(r.plannedBatches,27);assert.equal(r.plannedWageOre,324000);assert.equal(r.outputUnits,27);assert.equal(r.potentialSalesGapOre,18000);assert.equal(r.constraints.capacity,true);assert.equal(JSON.stringify(f),before);
+});
+test('9D-50H shortage limits production to complete material recipes',()=>{
+ const f=capacityFixture();f.opening[1].units=12;const r=capacity(f);
+ assert.equal(r.plannedBatches,12);assert.equal(r.blockedBatches,15);assert.equal(r.potentialSalesGapOre,288000);assert.equal(r.constraints.materials,true);
+});
+test('9D-50H insufficient wages limit funded production without changing employment',()=>{
+ const f=capacityFixture();f.cash.buyer=120000;const r=capacity(f);
+ assert.equal(r.affordableBatches,10);assert.equal(r.plannedBatches,10);assert.equal(r.plannedWageOre,120000);assert.equal(r.constraints.funding,true);assert.equal(r.supply.remainingHeadroomOre.buyer,0);
+});
+test('9D-50H busy workers and workplace capacity reduce feasible work blocks',()=>{
+ const f=capacityFixture();f.w.places.factory.capacity=5;
+ f.w.legs.push({id:'busy',actorId:'a0',type:'event',status:'pending',start:f.w.minute+10,end:f.w.minute+70});
+ const r=capacity(f);assert.equal(r.laborBatches,5);assert.equal(r.plannedBatches,5);assert.equal(r.constraints.labor,true);assert.ok(r.proposedWork.every(b=>b.actorId!=='a0'));
+});
+test('9D-50H finished inventory and incomplete sales suppress excess production',()=>{
+ const f=capacityFixture();f.finished.available=28;assert.equal(capacity(f).plannedBatches,0);
+ f.finished.available=0;f.w.legs[0].status='active';assert.equal(capacity(f).observedUnits,26);
+});
+test('9D-50H closed workplace and duplicate work blocks fail safely',()=>{
+ const f=capacityFixture();f.w.places.factory.opening=[];assert.equal(capacity(f).plannedBatches,0);
+ f.blocks.push(f.blocks[0]);assert.throws(()=>capacity(f));
+});
+test('9D-50H forecast and production review survive serialized reload',()=>{
+ const f=capacityFixture();assert.deepEqual(capacity(JSON.parse(JSON.stringify(f))),capacity(f));
+});
