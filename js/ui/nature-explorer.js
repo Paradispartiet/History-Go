@@ -86,7 +86,11 @@ const faunaFactProfiles={
   diet:"Insekter i ferskvann; plankton, fiskeyngel og etter hvert pelagisk fisk i havet.",
   redlist:{code:"NT",label:"Nær truet",year:2021,area:"Norge",source:"https://lister.artsdatabanken.no/rodlisteforarter/2021/8149"},
   biologySource:"https://www.hi.no/hi/temasider/arter/laks",
-  distributionSource:"https://www.hi.no/hi/temasider/arter/laks"
+  distributionSource:"https://www.hi.no/hi/temasider/arter/laks",
+  "reproduction": "Sjøvandrende bestander vender tilbake til ferskvann for å gyte om høsten. Eggene utvikles i grus på elvebunnen.",
+  "reproductionSource": "https://snl.no/laks",
+  "reproductionSourceLabel": "Store norske leksikon",
+  "reproductionSource2": "https://snl.no/fisk"
  },
  emne_fauna_orret:{
   latin:"Salmo trutta",
@@ -96,7 +100,10 @@ const faunaFactProfiles={
   diet:"Insektlarver i ferskvann; blant annet sild og brisling i sjøen.",
   redlist:{code:"LC",label:"Livskraftig",year:2021,area:"Norge",source:"https://lister.artsdatabanken.no/rodlisteforarter/2021/15990"},
   biologySource:"https://www.hi.no/hi/temasider/arter/orret-aure",
-  distributionSource:"https://www.hi.no/hi/temasider/arter/orret-aure"
+  distributionSource:"https://www.hi.no/hi/temasider/arter/orret-aure",
+  "reproduction": "Gyter normalt om høsten. Hunnen graver gytegrop i grus; de fleste bestander gyter i rennende vann, men noen gyter i innsjøer.",
+  "reproductionSource": "https://snl.no/%C3%B8rret",
+  "reproductionSourceLabel": "Store norske leksikon"
  },
 
   "emne_fauna_al": {
@@ -114,7 +121,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1381"
-    }
+    },
+    "reproduction": "Europeisk ål vandrer til Sargassohavet for å formere seg. Norske åler tilhører den samme europeiske bestanden.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/al",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_roye": {
     "latin": "Salvelinus alpinus",
@@ -134,7 +144,10 @@ const faunaFactProfiles={
     "sizeSource": "https://snl.no/r%C3%B8ye",
     "lifespan": "Maksimalt rapportert alder: 40 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Salvelinus-alpinus",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyter vanligvis om høsten, ofte i innsjøer. Hunnen legger egg i grus på bunnen.",
+    "reproductionSource": "https://lille.snl.no/r%C3%B8ye",
+    "reproductionSourceLabel": "Lille norske leksikon"
   },
   "emne_fauna_trepigget_stingsild": {
     "latin": "Gasterosteus aculeatus",
@@ -156,7 +169,11 @@ const faunaFactProfiles={
     "dietSourceLabel": "Atlanterhavsparken",
     "lifespan": "Maksimalt rapportert alder: 8 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Gasterosteus-aculeatus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Hannen bygger reir av plantemateriale. Hunnen kan legge egg i flere omganger i løpet av gytesesongen.",
+    "reproductionSource": "https://snl.no/stingsild",
+    "reproductionSourceLabel": "Store norske leksikon",
+    "reproductionSource2": "https://snl.no/gyting"
   },
   "emne_fauna_glassvar": {
     "latin": "Lepidorhombus whiffiagonis",
@@ -253,7 +270,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/878"
-    }
+    },
+    "reproduction": "Gyter pelagisk i Nordsjøen, Skagerrak–Kattegat og norske fjorder. Egg og larver føres med strømmen til oppvekstområder.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/brisling",
+    "reproductionSourceLabel": "Havforskningsinstituttet",
+    "reproductionSource2": "https://www.hi.no/hi/temasider/arter/brisling/brisling-i-nordsjoen"
   },
   "emne_fauna_brosme": {
     "latin": "Brosme brosme",
@@ -287,7 +308,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21289"
-    }
+    },
+    "reproduction": "Gyteperioden varierer mellom bestander; høstgyting dominerer i Nordsjøen, mens norsk vårgytende sild gyter om våren. Eggene fester seg til bunnsubstrat som stein og grus.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/nordsjosild",
+    "reproductionSourceLabel": "Havforskningsinstituttet",
+    "reproductionSource2": "https://snl.no/fisk"
   },
   "emne_fauna_havmus": {
     "latin": "Chimaera monstrosa",
@@ -340,7 +365,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1978"
-    }
+    },
+    "reproduction": "I Nordsjøen og Norskehavet gyter makrellen fra omtrent midten av mai til slutten av juli, med størst gyteaktivitet omkring midten av juni.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/makrell",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_hestmakrell": {
     "latin": "Trachurus trachurus",
@@ -428,7 +456,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21421"
-    }
+    },
+    "reproduction": "Føder levende larver på omkring 4–6 mm i april–mai ifølge Havforskningsinstituttets artsomtale.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/uer/vanleg-uer",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   }
 ,
 
@@ -1386,7 +1417,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21334"
-    }
+    },
+    "reproduction": "Nordøstarktisk blåkveite gyter hovedsakelig om høsten og vinteren langs eggakanten mellom 70 og 75 grader nord, på omtrent 500–800 meters dyp.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/nordostarktisk-blakveite",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_blaalange": {
     "latin": "Molva dypterygia",
@@ -1516,7 +1550,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/17199"
-    }
+    },
+    "reproduction": "Store hunner kan produsere flere millioner egg; eggdiameteren er omkring 3,0–3,5 mm.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/atlantisk-kveite",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_lodde": {
     "latin": "Mallotus villosus",
@@ -1533,7 +1570,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12860"
-    }
+    },
+    "reproduction": "I Barentshavsområdet gyter lodda på sand-, singel- og grusbunn langs kysten av Troms, Finnmark og Kola, vanligvis på 20–90 meters dyp. De fleste individene dør etter gyting.",
+    "reproductionSource": "https://www.hi.no/en/hi/nettrapporter/rapport-fra-havforskningen-2021-26",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_lomre": {
     "latin": "Microstomus kitt",
@@ -1622,7 +1662,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12133"
-    }
+    },
+    "reproduction": "Føder levende unger etter en drektighet på omkring to år. Havforskningsinstituttet oppgir kull på 7–20 unger.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/piggha",
+    "reproductionSourceLabel": "Havforskningsinstituttet",
+    "reproductionSource2": "https://www.hi.no/hi/nyheter/2024/oktober/gravide-haier-er-mer-aktive-om-vinteren"
   },
   "emne_fauna_polartorsk": {
     "latin": "Boreogadus saida",
@@ -1734,7 +1778,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5049"
-    }
+    },
+    "reproduction": "I Barentshavet og Norskehavet føder arten levende larver på omkring 4–6 mm i mars–april. Yngleområdet ligger langs eggakanten fra Shetland til Tromsøflaket.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/uer/snabeluer",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_sik": {
     "latin": "Coregonus lavaretus",
@@ -1868,7 +1915,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 5 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=124&genusname=Pungitius&speciesname=pungitius",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Hannen bygger reir, og hunnen legger egg i reiret etter kurtise. Hunner kan legge egg i flere forskjellige reir gjennom sesongen.",
+    "reproductionSource": "https://snl.no/nipigget_stingsild",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_regnbueorret": {
     "latin": "Oncorhynchus mykiss",
@@ -2254,7 +2304,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/2374"
-    }
+    },
+    "reproduction": "Vandrer fra beiteområder i havet til gyteområder langs kysten. Hannen vokter gyteplassen og eggene frem til klekking.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/rognkjeks-rognkall",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_slimaal": {
     "latin": "Myxine glutinosa",
