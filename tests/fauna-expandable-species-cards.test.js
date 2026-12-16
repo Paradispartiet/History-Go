@@ -348,3 +348,25 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_gulringskate.size,undefined);
  assert.equal(p.emne_fauna_storskate.redlist.code,"CR");
  });
+
+ test("pulse fourteen preserves sourced fish and lamprey qualifications",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_rognkjeks.lifespan,"Vanligvis 7–8 år");
+ assert.equal(p.emne_fauna_rognkjeks.diet,"Plankton, inkludert maneter; ungfisk oppholder seg i tarebeltet det første året.");
+ assert.equal(p.emne_fauna_slimaal.size,"Vanligvis ca. 35 cm; opptil 80 cm");
+ assert.equal(p.emne_fauna_havnioye.size,"Opptil 1 m / ca. 2,5 kg");
+ assert.equal(p.emne_fauna_havnioye.diet,"Larver filtrerer alger, bakterier og organisk materiale; voksne lever av blod og vev fra andre fisk.");
+ assert.equal(p.emne_fauna_elvenioye.diet,"Larver filtrerer bakterier og organiske partikler; voksne suger blod og kroppsvæske fra fisk.");
+ assert.equal(p.emne_fauna_bekkenioye.distribution,"Store deler av Europa; i Norge på Østlandet, Sørlandet og Sørvestlandet. Hele livssyklusen i bekker og øvre elvepartier.");
+ assert.equal(p.emne_fauna_arktisk_nioye.distribution,"Nordlige områder; i Norge dokumentert fra Pasvikelva. Nyere, upubliserte larveobservasjoner fra andre elver i Finnmark er omtalt i SNL; også registrert i Barentshavet.");
+ assert.equal(p.emne_fauna_nebbskate.size,"Opptil 1,2 m");
+ assert.equal(p.emne_fauna_nebbskate.distribution,"Historisk fra Madeira og Marokko til nordlige farvann; nå svært sjelden i Norge, trolig ikke nord for Trondheimsfjorden. Vanligvis dypere enn 200 m.");
+ assert.equal(p.emne_fauna_flekkskate.size,"Opptil 100 cm");
+ assert.equal(p.emne_fauna_flekkskate.distribution,"Nordøst-Atlanteren, vanlig utbredelse nord til Shetland; sjelden i norske farvann. Kystnært, ned til ca. 500 m. Ikke egnet for norsk rødlistevurdering i 2021.");
+ assert.equal(p.emne_fauna_glattulke.diet,undefined);
+ assert.equal(p.emne_fauna_isskate.size,"Under 1 m");
+ assert.equal(p.emne_fauna_arktisk_nioye.redlist.code,"VU");
+ assert.equal(p.emne_fauna_flekkskate.redlist.code,"NA");
+ });
