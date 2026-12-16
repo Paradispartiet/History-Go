@@ -53,3 +53,42 @@ export function replayFreight(opening, events, throughMinute) {
  const rows=m=>[...m.entries()].map(([k,units])=>{const [businessId,productId]=JSON.parse(k);return {businessId,productId,units}});
  return {synthetic:true,authority:'proposal-only',throughMinute,availableStock:rows(stock),consumed:rows(consumed),shipments:[...shipments.values()].map(s=>({...s,overdue:s.status==='in-transit'&&throughMinute>s.expectedArrival})),postings};
 }
+
+// 9D-50B: the existing minute calendar owns the driver's time and location.
+// Zero personal route costs are explicitly authored; the business freight quote
+// carries the company cost. No wage or cash is credited by this adapter.
+export function freightCalendarRequest(w,shipment,contract) {
+ const nat=n=>Number.isSafeInteger(n)&&n>=0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ req(w?.version===1&&!w.archive&&nat(w.minute)&&shipment?.status==='reserved'&&contract?.synthetic===true,'Invalid freight calendar context');
+ const {driverId,carrierId,routeId,unloadEventId,departMinute}=contract;
+ const a=Object.hasOwn(w.agents,driverId)?w.agents[driverId]:null;
+ const e=Object.hasOwn(w.catalog,unloadEventId)?w.catalog[unloadEventId]:null;
+ const routes=w.routes.filter(r=>r.id===routeId),r=routes[0];
+ req(a?.kind==='npc'&&carrierId===shipment.carrierId&&a.modes.includes(r?.mode)&&routes.length===1&&r.from===shipment.originPlaceId&&r.to===shipment.destinationPlaceId&&r.minutes===shipment.durationMinutes&&r.costOre===0&&nat(r.minutes)&&r.minutes>0,'Invalid company-funded freight route');
+ req(e?.kind==='freight-unload'&&e.freight?.synthetic===true&&e.freight.carrierId===carrierId&&e.placeId===r.to&&e.priceOre===0&&nat(e.durationMinutes)&&e.durationMinutes>0,'Invalid unloading event');
+ req(nat(departMinute)&&departMinute>=w.minute&&departMinute>=shipment.orderedMinute&&nat(departMinute+r.minutes+e.durationMinutes),'Invalid departure');
+ return {bookingId:JSON.stringify(['9d50-freight',shipment.shipmentId,driverId]),eventId:unloadEventId,start:departMinute+r.minutes,members:[driverId],accepted:[driverId],travel:{[driverId]:{outRoute:routeId}}};
+}
+
+export function freightCalendarEvidence(w,shipment,contract) {
+ const nat=n=>Number.isSafeInteger(n)&&n>=0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ req(w?.version===1&&!w.archive&&nat(w.minute)&&contract?.synthetic===true,'Invalid freight calendar history');
+ const id=JSON.stringify(['9d50-freight',shipment.shipmentId,contract.driverId]);
+ const b=w.bookings.filter(b=>b.id===id);
+ if(!b.length)return [];
+ req(b.length===1,'Duplicate freight booking');
+ const booking=b[0],e=w.catalog[booking.eventId],routes=w.routes.filter(r=>r.id===contract.routeId),r=routes[0];
+ req(contract.carrierId===shipment.carrierId&&booking.eventId===contract.unloadEventId&&booking.members.length===1&&booking.members[0]===contract.driverId&&e?.kind==='freight-unload'&&e.freight?.synthetic===true&&e.freight.carrierId===shipment.carrierId&&e.priceOre===0&&e.placeId===shipment.destinationPlaceId&&routes.length===1&&r.from===shipment.originPlaceId&&r.to===shipment.destinationPlaceId&&r.minutes===shipment.durationMinutes&&r.costOre===0&&nat(contract.departMinute)&&contract.departMinute>=shipment.orderedMinute,'Freight booking contract mismatch');
+ const legs=w.legs.filter(l=>l.bookingId===id),out=legs.find(l=>l.type==='travel-out'),unload=legs.find(l=>l.type==='event');
+ req(legs.length===2&&out&&unload&&legs.every(l=>l.actorId===contract.driverId&&l.priceOre===0&&['pending','active','completed','cancelled'].includes(l.status))&&out.from===r.from&&out.to===r.to&&out.start===contract.departMinute&&out.end===out.start+r.minutes&&unload.from===r.to&&unload.to===r.to&&unload.start===out.end&&unload.end===unload.start+e.durationMinutes&&booking.start===unload.start&&booking.end===unload.end&&booking.placeId===r.to,'Invalid freight legs');
+ if(booking.status==='cancelled'){req(legs.every(l=>l.status==='cancelled'),'Partial freight cancellation');return []}
+ req(legs.every(l=>l.status!=='cancelled')&&legs.every(l=>l.status==='completed'?l.end<=w.minute:l.status==='active'?l.start<=w.minute&&w.minute<l.end:l.start>=w.minute),'Invalid freight leg timing');
+ req(unload.status==='pending'||out.status==='completed','Unloading before arrival');
+ req((booking.status==='completed')===(legs.every(l=>l.status==='completed')),'Freight completion mismatch');
+ const result=[];
+ if(out.status==='active'||out.status==='completed')result.push({id:id+':dispatch',kind:'dispatch',shipmentId:shipment.shipmentId,minute:out.start});
+ if(booking.status==='completed')result.push({id:id+':deliver',kind:'deliver',shipmentId:shipment.shipmentId,minute:unload.end,placeId:r.to});
+ return result;
+}
