@@ -1,6 +1,7 @@
 // Phase 8D: isolated browser-compatible pilot adapter to the ported 7B calendar.
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
+import {replayOperatingCash} from './operating-cash.mjs';
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
@@ -833,7 +834,7 @@ function productState(w,h,product){
 function operatingBusinessState(w,h,origin){
  if(w.archive||!int(origin)||origin>w.minute)throw Error('Restore operating business history');
  const q=h.operations,events=[],bookings=new Map(w.bookings.map(b=>[b.id,b]));
- let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0,reservedWageOre=0,earnedWageOre=0,paidWageOre=0,materialReservedOre=0,materialPaidOre=0,wholesaleReceiptsOre=0,consumedUnits=0;
+
  for(const l of w.legs){
   if(l.type!=='event'||l.status==='cancelled')continue;
   const b=bookings.get(l.bookingId),e=w.catalog[b?.eventId];
@@ -869,21 +870,7 @@ function operatingBusinessState(w,h,origin){
  const elapsed=Math.floor(w.minute/1440)-Math.floor(origin/1440),cycles=Math.floor(elapsed/q.cycleDays),cycleOre=q.rentOre+q.utilitiesOre+q.otherOre;
  if(!int(cycles*cycleOre))throw Error('Unsafe operating costs');
  for(let i=1;i<=cycles;i++)events.push({minute:(Math.floor(origin/1440)+i*q.cycleDays)*1440,order:2,kind:'bill',amount:cycleOre});
- events.sort((a,b)=>a.minute-b.minute||a.order-b.order);
- let balanceOre=h.openingCashOre,assessedOre=0,paidOre=0,arrearsOre=0;
- for(const e of events){
-  if(e.kind==='receipt'||e.kind==='wholesale-receipt'){balanceOre+=e.amount;receiptsOre+=e.amount;if(e.kind==='wholesale-receipt')wholesaleReceiptsOre+=e.amount;}
-  else if(e.kind==='reserve'||e.kind==='wage-reserve'||e.kind==='material-reserve'){if(e.amount>balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-arrearsOre-q.cashReserveOre)throw Error('Unfunded business commitment');if(e.kind==='reserve')reservedPayoutOre+=e.amount;else if(e.kind==='wage-reserve')reservedWageOre+=e.amount;else materialReservedOre+=e.amount;continue;}
-  else if(e.kind==='material-pay'){balanceOre-=e.amount;materialReservedOre-=e.amount;materialPaidOre+=e.amount;consumedUnits+=e.units;}
-  else if(e.kind==='wage-earned'){earnedWageOre+=e.amount;continue;}
-  else if(e.kind==='wage-pay'){balanceOre-=e.amount;reservedWageOre-=e.amount;paidWageOre+=e.amount;}
-  else if(e.kind==='payout'){balanceOre-=e.amount;reservedPayoutOre-=e.amount;payoutOre+=e.amount;acquired++;}
-  else{assessedOre+=e.amount;arrearsOre+=e.amount;}
-  const payment=Math.min(arrearsOre,Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre));
-  balanceOre-=payment;paidOre+=payment;arrearsOre-=payment;
-  if(![balanceOre,reservedPayoutOre,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,assessedOre,paidOre,arrearsOre].every(int))throw Error('Unsafe business settlement');
- }
- const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-arrearsOre-q.cashReserveOre);
+ const {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre}=replayOperatingCash(h,events);
  const production=h.products?.map(p=>productState(w,h,p));
  return { ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
