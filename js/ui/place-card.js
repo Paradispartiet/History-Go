@@ -54,9 +54,14 @@ function renderPlaceCardGallery(host, gallery) {
     figure.style.margin = "12px 0";
     const image = doc.createElement("img");
     Object.assign(image.style,{width:"100%",maxHeight:"50dvh",objectFit:"contain"});
+    const unavailable = doc.createElement("p");
+    unavailable.hidden = true;
+    unavailable.textContent = "Bildet kunne ikke lastes. Velg et annet bilde.";
+    image.addEventListener("error",()=>{image.hidden=true;unavailable.hidden=false;});
+    image.addEventListener("load",()=>{image.hidden=false;unavailable.hidden=true;});
     const caption = doc.createElement("figcaption");
     caption.setAttribute("aria-live","polite");
-    figure.append(image,caption);
+    figure.append(image,unavailable,caption);
     const prev = makeButton("Forrige");
     const next = makeButton("Neste");
     const prevPage = makeButton("Forrige side");
@@ -72,6 +77,8 @@ function renderPlaceCardGallery(host, gallery) {
     function render() {
       const row = active[index];
       if (!row) return;
+      unavailable.hidden = true;
+      image.hidden = false;
       image.src = row.image;
       image.alt = String(row.title || "Fotografi");
       caption.replaceChildren();
@@ -545,6 +552,8 @@ function isPlacesDataReady() {
 }
 
 function hidePlaceCardUntilReady() {
+  document.getElementById("pcMediaGalleryDialog")?.remove();
+  document.getElementById("pcMediaGalleryButton")?.remove();
   const card = document.getElementById("placeCard");
   if (!card) return;
   card.setAttribute("aria-hidden", "true");
@@ -3047,6 +3056,7 @@ function requestMapResize() {}
  * @returns {void}
  */
 function collapsePlaceCard(explicitUserAction = true) {
+  document.getElementById("pcMediaGalleryDialog")?.remove();
   const pc = getPlaceCardEl();
   if (!pc) return;
   // Only user clicks, not init-time restored collapse, prevent late same-place repaints.
