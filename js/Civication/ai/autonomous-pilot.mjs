@@ -1992,7 +1992,7 @@ export function businessWindDownReview(s,businessId){
  const fixedEmployees=(s.businessEmployees??[]).filter(e=>e.businessId===businessId).map(e=>e.actorId).sort(cmp);
  const claimOre=cash.operations.arrearsOre+(cash.payroll?.reservedWageOre??0)+cash.reservedPayoutOre+(cash.materials?.reservedOre??0)+(cash.freight?.reservedOre??0)+principalOre+loans.reduce((n,q)=>n+q.dueInterestOre,0);
  if(!int(claimOre))throw Error('Unsafe creditor claims');
- return {synthetic:true,businessId,minute:w.minute,status:cash.liquidation?'liquidated':decision?'winding-down':'operating',decision:decision?{...decision}:null,cashOre:cash.balanceOre,knownClaimsOre:claimOre,uncoveredClaimsOre:Math.max(0,claimOre-cash.balanceOre),remainingCareerEmployees:workforce,fixedEmployees,employmentLosses:(s.career.losses??[]).filter(e=>e.reason==='business-wind-down'&&s.businessCareer?.businessId===businessId).map(e=>({...e})),principalOre,liquidationComplete:!!cash.liquidation,...(cash.liquidation?{liquidation:cash.liquidation}:{}),scope:cash.liquidation?'Consensual cash-only estate settlement; no physical asset sale or statutory priority claim':'Controlled admission freeze; existing obligations and operating costs remain; not statutory bankruptcy or creditor priority settlement'};
+ return {synthetic:true,businessId,minute:w.minute,status:cash.liquidation?'liquidated':decision?'winding-down':'operating',decision:decision?{...decision}:null,cashOre:cash.balanceOre,knownClaimsOre:claimOre,uncoveredClaimsOre:Math.max(0,claimOre-cash.balanceOre),remainingCareerEmployees:workforce,fixedEmployees,employmentLosses:(s.career.losses??[]).filter(e=>e.reason==='business-wind-down'&&s.businessCareer?.businessId===businessId).map(e=>({...e})),principalOre,liquidationComplete:!!cash.liquidation,...(cash.liquidation?{liquidation:cash.liquidation}:{}),scope:cash.liquidation?'Consensual estate settlement after available goods are resolved; no statutory priority claim':'Controlled admission freeze; existing obligations and operating costs remain; not statutory bankruptcy or creditor priority settlement'};
 }
 
 // 9D-50W: cash-only estate closure. Requires all physical stock and work
@@ -2008,7 +2008,7 @@ function validateBusinessLiquidations(s,contracts){
   const bankEvents=(w.savingsBankEvents??[]).filter(x=>x.kind==='business-loan-close'&&x.businessId===e.businessId);
   if(bankEvents.length!==e.bankClaims.length||e.bankClaims.some(q=>bankEvents.filter(x=>x.bankId===q.bankId&&x.loanId===q.loanId&&x.decisionId===e.decisionId&&x.minute===e.minute&&['recoveryOre','writeOffOre','interestWaivedOre'].every(k=>x[k]===q[k])).length!==1))throw Error('Unpaired liquidation claims');
   const cash=businessState(w,h,s.businessStartedMinute);
-  if(!cash.liquidation||cash.balanceOre||cash.financing?.loanPrincipalOre>0||cash.operations.arrearsOre)throw Error('Unclosed estate');
+  if(!cash.liquidation||cash.balanceOre||cash.financing?.loanPrincipalOre>0||cash.operations.arrearsOre||cash.production?.some(p=>p.available||p.reserved||p.wholesaleReserved))throw Error('Unclosed estate');
  }
 }
 export function settleBusinessLiquidation(s,{synthetic,businessId,decisionId,creditorsAccepted}={}){
