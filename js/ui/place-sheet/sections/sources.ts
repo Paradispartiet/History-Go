@@ -249,6 +249,7 @@ async function hydrate(placeId: string): Promise<void> {
   slot.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk ×</button>` + renderCanonicalSourcesHtml(place, context.visibleArticles);
   slot.dataset.placeId = id;
   slot.hidden = false;
+  syncLanguageSources();
 }
 
 export function adoptCanonicalSources(placeId: string): HTMLElement | null {
@@ -261,6 +262,42 @@ export function adoptCanonicalSources(placeId: string): HTMLElement | null {
   return null;
 }
 
+// Language is loaded asynchronously by its own canonical owner. Copy only its
+// rendered documentation references, not atlas navigation or other links.
+// Retain the inline originals until the source-parity tests pass.
+function syncLanguageSources(): void {
+  const root = shell();
+  const id = text(root?.dataset.placeId);
+  const language = root?.querySelector<HTMLElement>('[data-hg-place-sheet-section="language"]');
+  const dialog = root?.closest("#placeCard")?.querySelector<HTMLElement>('dialog[data-hg-place-sheet-sources="1"]');
+  const owner = dialog?.querySelector<HTMLElement>('[data-hg-place-sheet-owner="sources"]');
+  if (!id || !owner || !dialog || text(dialog.dataset.placeId) !== id) return;
+  const previous = owner.querySelector('[data-source-context-kind="language"]');
+  const groups: string[] = [];
+  if (language && !language.hidden && text(language.dataset.placeId) === id) {
+    language.querySelectorAll<HTMLElement>(".hg-language-sources").forEach(container => {
+      const context = container.closest("article, .hg-language-hero, section");
+      const title = text(context?.querySelector("h2,h3,h4,strong")?.textContent) || "Språk";
+      const sources = Array.from(container.querySelectorAll<HTMLAnchorElement>("a[href]"))
+        .map(link => ({ url: safeHttpsUrl(link.href), label: text(link.textContent) }))
+        .filter(link => link.url);
+      if (!sources.length) return;
+      groups.push(`<h5>${escapeHtml(title)}</h5><ul class="hg-place-source-list">${sources.map(link => `<li><a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a></li>`).join("")}</ul>`);
+    });
+  }
+  if (groups.length) {
+    const html = `<section class="hg-section hg-place-section hg-place-tab-section pc-context-sources" data-source-context-kind="language"><h4>Språkkilder</h4>${groups.join("")}</section>`;
+    if (previous) previous.outerHTML = html;
+    else owner.insertAdjacentHTML("beforeend", html);
+    owner.querySelector(".hg-place-tab-empty")?.remove();
+  } else {
+    previous?.remove();
+    if (!owner.querySelector(".hg-place-source-list li, .hg-place-source-link-list a, .hg-place-image-credit, .hg-place-tab-empty")) {
+      owner.insertAdjacentHTML("beforeend", '<div class="hg-place-tab-empty">Ingen brukerrettede kilder er registrert for dette stedet ennå.</div>');
+    }
+  }
+}
+
 function onUnifiedReady(event: Event): void {
   const id = text((event as CustomEvent<{ placeId?: string }>).detail?.placeId);
   if (id) adoptCanonicalSources(id);
@@ -268,6 +305,7 @@ function onUnifiedReady(event: Event): void {
 
 ensureStylesheet();
 runtime.addEventListener("hg:place-unified-ready", onUnifiedReady);
+runtime.addEventListener("hg:place-sheet-language-sources-ready", syncLanguageSources);
 
 runtime.HGPlaceSheetSections = {
   ...(runtime.HGPlaceSheetSections || {}),
