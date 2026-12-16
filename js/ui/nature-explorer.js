@@ -131,7 +131,10 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10064"
     },
     "size": "Stor variasjon; normalrøye i tette bestander sjelden over 30 cm, dvergformer ofte mindre. Enkelte storvokste former kan veie omkring 10 kg.",
-    "sizeSource": "https://snl.no/r%C3%B8ye"
+    "sizeSource": "https://snl.no/r%C3%B8ye",
+    "lifespan": "Maksimalt rapportert alder: 40 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Salvelinus-alpinus",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_trepigget_stingsild": {
     "latin": "Gasterosteus aculeatus",
@@ -150,7 +153,10 @@ const faunaFactProfiles={
     "sizeSource": "https://snl.no/stingsild",
     "diet": "Små krepsdyr, insektlarver, leddormer og fiskeegg.",
     "dietSource": "https://www.atlanterhavsparken.no/arter/trepigget-stingsild",
-    "dietSourceLabel": "Atlanterhavsparken"
+    "dietSourceLabel": "Atlanterhavsparken",
+    "lifespan": "Maksimalt rapportert alder: 8 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Gasterosteus-aculeatus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_glassvar": {
     "latin": "Lepidorhombus whiffiagonis",
@@ -425,7 +431,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20542"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 22 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Perca-fluviatilis.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_gjedde": {
     "latin": "Esox lucius",
@@ -441,7 +450,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27354"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 30 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Esox-lucius",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_mort": {
     "latin": "Rutilus rutilus",
@@ -457,7 +469,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/31989"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 14 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Rutilus_rutilus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_suter": {
     "latin": "Tinca tinca",
@@ -480,7 +495,10 @@ const faunaFactProfiles={
       "year": 2023,
       "area": "Fastlands-Norge med havområder",
       "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/2197"
-    }
+    },
+    "lifespan": "Opptil 18 år registrert i en undersøkelse av bestanden i Jorkjenn i Sør-Norge; ikke en absolutt artsgrense.",
+    "lifespanSource": "https://www.ntnu.no/ojs/index.php/fauna_norvegica/article/view/6110",
+    "lifespanSourceLabel": "Fauna norvegica"
   },
   "emne_fauna_sorv": {
     "latin": "Scardinius erythrophthalmus",
@@ -496,7 +514,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7852"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 19 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Scardinius-erythrophthalmus",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_torsk": {
     "latin": "Gadus morhua",
@@ -512,7 +533,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29760"
-    }
+    },
+    "lifespan": "Kysttorsk nord for 62° N kan bli 20 år, men sjelden over 15 år. Levealderen varierer mellom bestander.",
+    "lifespanSource": "https://www.hi.no/hi/temasider/arter/kysttorsk-nord-for-62n",
+    "lifespanSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_hyse": {
     "latin": "Melanogrammus aeglefinus",
@@ -600,7 +624,10 @@ const faunaFactProfiles={
     },
     "diet": "Ungfisk spiser blant annet små muslinger, børstemark og krepsdyr den første sommeren.",
     "dietSource": "https://snl.no/r%C3%B8dspette",
-    "dietSourceLabel": "Store norske leksikon"
+    "dietSourceLabel": "Store norske leksikon",
+    "lifespan": "Kan leve i over 20 år.",
+    "lifespanSource": "https://www.hi.no/hi/temasider/arter/rodspette",
+    "lifespanSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_sei": {
     "latin": "Pollachius virens",
@@ -616,7 +643,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29106"
-    }
+    },
+    "lifespan": "Opptil 30 år i nordøstarktiske bestander; opptil 20 år i Nordsjøen.",
+    "lifespanSource": "https://www.hi.no/hi/temasider/arter/nordaustarktisk-sei",
+    "lifespanSourceLabel": "Havforskningsinstituttet",
+    "lifespanSource2": "https://www.hi.no/hi/temasider/arter/sei-i-nordsjoen"
   },
   "emne_fauna_bergnebb": {
     "latin": "Ctenolabrus rupestris",
@@ -632,7 +663,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/14070"
-    }
+    },
+    "lifespan": "Kan bli opptil 25 år.",
+    "lifespanSource": "https://www.hi.no/hi/nettrapporter/fisken-og-havet-2020-6",
+    "lifespanSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_gronngylt": {
     "latin": "Symphodus melops",
@@ -648,7 +682,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/6180"
-    }
+    },
+    "lifespan": "Opptil 10 år, vanligvis ikke over 7–8 år; betydelig kortere levealder på Sørlandet.",
+    "lifespanSource": "https://www.hi.no/hi/nettrapporter/fisken-og-havet-2020-6",
+    "lifespanSourceLabel": "Havforskningsinstituttet",
+    "lifespanSource2": "https://www.hi.no/en/hi/nettrapporter/rapport-fra-havforskningen-2024-31"
   },
   "emne_fauna_slettvar": {
     "latin": "Scophthalmus rhombus",
@@ -735,7 +773,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27864"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 20 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Lota_lota.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_bergkutling": {
     "latin": "Pomatoschistus pictus",
@@ -1207,7 +1248,10 @@ const faunaFactProfiles={
       "year": 2023,
       "area": "Fastlands-Norge med havområder",
       "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/2003"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 50 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Salvelinus-namaycush.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_pukkellaks": {
     "latin": "Oncorhynchus gorbuscha",
@@ -1342,7 +1386,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/14595"
-    }
+    },
+    "lifespan": "Opptil 20 år, men sjelden mer enn 10 år.",
+    "lifespanSource": "https://www.hi.no/hi/temasider/arter/kolmule",
+    "lifespanSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_kveite": {
     "latin": "Hippoglossus hippoglossus",
@@ -2859,7 +2906,7 @@ function speciesFacts(a){
   const item=node("div","ne-metric");item.appendChild(node("span","ne-metric-label",label));item.appendChild(node("strong","",value));metrics.appendChild(item);
  });
  summary.appendChild(metrics);
- factLink(summary,"Kilde: "+sourceLabel,p.biologySource);if(p.sizeSource&&p.sizeSource!==p.biologySource)factLink(summary,"Størrelseskilde",p.sizeSource);detailTarget.appendChild(summary);
+ factLink(summary,"Kilde: "+sourceLabel,p.biologySource);if(p.sizeSource&&p.sizeSource!==p.biologySource)factLink(summary,"Størrelseskilde",p.sizeSource);if(p.lifespanSource&&p.lifespanSource!==p.biologySource)factLink(summary,"Levealderskilde: "+(p.lifespanSourceLabel||"fagkilde"),p.lifespanSource);if(p.lifespanSource2&&p.lifespanSource2!==p.lifespanSource)factLink(summary,"Supplerende levealderskilde",p.lifespanSource2);detailTarget.appendChild(summary);
  }
  if(p.redlist){
   const s=node("section","ne-detail-section ne-redlist");
