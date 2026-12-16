@@ -8,6 +8,7 @@ on:
       - 'js/ui/place-popup-tabs.js'
       - 'tests/r2-place-photo-credits.test.mjs'
       - 'tests/mir-quizcard-knowledge-integration.test.mjs'
+      - 'tests/mir-photo-provenance.test.mjs'
       - 'bilder/places/mir_grunerlokka_lufthavn/**'
       - 'bilder/kort/objects/mir_*'
       - 'data/quiz/subkultur/mir_grunerlokka_lufthavn_sets.json'
@@ -37,7 +38,7 @@ jobs:
       - run: npm ci
       - run: npm run build:web
       - run: npx playwright install --with-deps chromium
-      - run: node --test tests/mir-quizcard-knowledge-integration.test.mjs tests/r2-place-photo-credits.test.mjs
+      - run: node --test tests/mir-quizcard-knowledge-integration.test.mjs tests/r2-place-photo-credits.test.mjs tests/mir-photo-provenance.test.mjs
       - run: node tests/mir-fagverk-browser.mjs
       - run: node tests/mir-place-completion-browser.mjs
       - uses: actions/upload-artifact@v4
