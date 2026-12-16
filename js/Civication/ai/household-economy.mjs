@@ -528,7 +528,7 @@ function bankReplay(s){
    else v.skippedWeeks++;
    v.floor=new Map(v.accounts);v.nextClose=sum(v.nextClose,10080);
   }else if(e.kind==='loan-open'||e.kind==='business-loan-open'){
-   if(e.minute>=v.nextClose||typeof e.loanId!=='string'||!e.loanId.trim()||v.loans.has(e.loanId)||(e.kind==='loan-open'?(e.borrowerId===v.b.founderId||!account(s,e.borrowerId)||w.agents[e.borrowerId]?.kind!=='npc'||e.businessId!==undefined):(!s.businessContracts?.some(h=>h.businessId===e.businessId&&h.operations)||e.borrowerId!==undefined))||!money(e.weeks)||e.weeks<1||e.weeks>52||!money(e.principalOre)||e.principalOre<e.weeks||!money(e.weeklyRateBps)||e.weeklyRateBps>100||e.principalOre>v.cashOre-v.depositOre)throw Error('Invalid or unfunded bank loan');
+   if(bankRiskAt(v,e.minute).some(q=>q.riskClass==='nonperforming')||e.minute>=v.nextClose||typeof e.loanId!=='string'||!e.loanId.trim()||v.loans.has(e.loanId)||(e.kind==='loan-open'?(e.borrowerId===v.b.founderId||!account(s,e.borrowerId)||w.agents[e.borrowerId]?.kind!=='npc'||e.businessId!==undefined):(!s.businessContracts?.some(h=>h.businessId===e.businessId&&h.operations)||e.borrowerId!==undefined))||!money(e.weeks)||e.weeks<1||e.weeks>52||!money(e.principalOre)||e.principalOre<e.weeks||!money(e.weeklyRateBps)||e.weeklyRateBps>100||e.principalOre>v.cashOre-v.depositOre)throw Error('Invalid or unfunded bank loan');
    v.loans.set(e.loanId,{q:e,schedule:creditSchedule(e),payments:[]});v.cashOre-=e.principalOre;if(e.kind==='loan-open')actors.add(e.borrowerId);
   }else if(e.kind==='loan-payment'||e.kind==='business-loan-payment'){
    const l=v.loans.get(e.loanId),term=l?.schedule[l.payments.length];
@@ -555,8 +555,8 @@ function validateSavingsBanks(s){
 export function savingsBankReview(s){
  if(s?.synthetic!==true||s.authority!=='minute-calendar')throw Error('Synthetic pilot required');
  const {states}=validateSavingsBanks(s),loans=bankLoanRows({states},s.calendar.minute);
- const banks=[...states.values()].map(v=>({bankId:v.b.bankId,founderId:v.b.founderId,cashOre:v.cashOre,depositLiabilityOre:v.depositOre,equityOre:sum(v.cashOre-v.depositOre,loans.filter(q=>q.bankId===v.b.bankId).reduce((n,q)=>sum(n,q.outstandingPrincipalOre),0)),loanPrincipalOre:loans.filter(q=>q.bankId===v.b.bankId).reduce((n,q)=>sum(n,q.outstandingPrincipalOre),0),loanInterestReceivedOre:v.loanInterestOre,liquidSurplusOre:v.cashOre-v.depositOre,interestCreditedOre:v.interestOre,weeklyRateBps:v.b.weeklyRateBps,skippedWeeks:v.skippedWeeks,nextCloseMinute:v.nextClose,accounts:[...v.accounts].sort(([a],[b])=>cmp(a,b)).map(([actorId,balanceOre])=>({actorId,balanceOre})),ok:true}));
- return {synthetic:true,minute:s.calendar.minute,banks,loans,cashOre:banks.reduce((n,b)=>sum(n,b.cashOre),0),depositLiabilityOre:banks.reduce((n,b)=>sum(n,b.depositLiabilityOre),0),equityOre:banks.reduce((n,b)=>sum(n,b.equityOre),0),ok:true,scope:'Cash-backed deposits; lending only from liquid surplus; loans at outstanding principal; no deposit creation or loan-loss write-downs'};
+ const banks=[...states.values()].map(v=>({bankId:v.b.bankId,founderId:v.b.founderId,cashOre:v.cashOre,depositLiabilityOre:v.depositOre,equityOre:sum(v.cashOre-v.depositOre,loans.filter(q=>q.bankId===v.b.bankId).reduce((n,q)=>sum(n,q.outstandingPrincipalOre),0)),loanPrincipalOre:loans.filter(q=>q.bankId===v.b.bankId).reduce((n,q)=>sum(n,q.outstandingPrincipalOre),0),loanInterestReceivedOre:v.loanInterestOre,...bankRiskSummary(v,s.calendar.minute),liquidSurplusOre:v.cashOre-v.depositOre,interestCreditedOre:v.interestOre,weeklyRateBps:v.b.weeklyRateBps,skippedWeeks:v.skippedWeeks,nextCloseMinute:v.nextClose,accounts:[...v.accounts].sort(([a],[b])=>cmp(a,b)).map(([actorId,balanceOre])=>({actorId,balanceOre})),ok:true}));
+ return {synthetic:true,minute:s.calendar.minute,banks,loans,cashOre:banks.reduce((n,b)=>sum(n,b.cashOre),0),depositLiabilityOre:banks.reduce((n,b)=>sum(n,b.depositLiabilityOre),0),equityOre:banks.reduce((n,b)=>sum(n,b.equityOre),0),ok:true,scope:'Cash-backed deposits; lending only from liquid surplus; loans at contractual principal plus separate prudential loss allowances; no deposit creation or legal debt forgiveness'};
 }
 export function openSavingsBank(s,terms){
  if(s?.synthetic!==true||s.authority!=='minute-calendar'||terms?.synthetic!==true||terms.accepted!==true)throw Error('Invalid accepted bank opening');
@@ -634,3 +634,26 @@ function payDueBankLoans(s){
 // 9D-50T: shared bank journal, validated by the existing bank replay.
 // Business cash is independently replayed by the authoritative operating ledger.
 export function validateBankBusinessJournal(s){validateSavingsBanks(s);}
+
+// 9D-50U: prudential impairment, separate from contractual outstanding debt.
+// Fixed synthetic policy: 25% allowance after 7 days past due, 100% after 30.
+// No cash event, debt cancellation, or claim that this is regulatory IFRS.
+function bankRiskAt(v,now){
+ const rows=[];
+ for(const l of v.loans.values()){
+  const remaining=l.schedule.slice(l.payments.length),principalOre=remaining.reduce((n,t)=>sum(n,t.principalOre),0);
+  const first=remaining[0]?.dueMinute??null;
+  const overdueDays=first===null?0:Math.max(0,Math.floor((now-first)/DAY));
+  const riskClass=!principalOre?'repaid':overdueDays>=30?'nonperforming':overdueDays>=7?'impaired':first<=now?'past-due':'performing';
+  const allowanceBps=riskClass==='nonperforming'?10000:riskClass==='impaired'?2500:0;
+  const allowanceOre=Number(BigInt(principalOre)*BigInt(allowanceBps)/10000n);
+  rows.push({bankId:v.b.bankId,loanId:l.q.loanId,...(l.q.businessId!==undefined?{businessId:l.q.businessId}:{borrowerId:l.q.borrowerId}),principalOre,overdueDays,riskClass,allowanceBps,allowanceOre,carryingValueOre:principalOre-allowanceOre});
+ }
+ return rows;
+}
+function bankRiskSummary(v,now){
+ const creditRisk=bankRiskAt(v,now),grossPrincipalOre=creditRisk.reduce((n,q)=>sum(n,q.principalOre),0),lossAllowanceOre=creditRisk.reduce((n,q)=>sum(n,q.allowanceOre),0);
+ const nonperformingPrincipalOre=creditRisk.filter(q=>q.riskClass==='nonperforming').reduce((n,q)=>sum(n,q.principalOre),0);
+ const riskAdjustedEquityOre=sum(v.cashOre-v.depositOre,grossPrincipalOre-lossAllowanceOre);
+ return {creditRisk,lossAllowanceOre,riskAdjustedEquityOre,nonperformingPrincipalOre,nonperformingLoanRatioBps:grossPrincipalOre?Number(BigInt(nonperformingPrincipalOre)*10000n/BigInt(grossPrincipalOre)):0,creditRestricted:nonperformingPrincipalOre>0,netInterestOre:v.loanInterestOre-v.interestOre};
+}
