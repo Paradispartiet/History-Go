@@ -29,7 +29,7 @@ for key,name,kind in items:
     disclosure="Ikke originalomslag" if kind=="music" else "Illustrasjon – ikke fotografi"
     assert disclosure in raw.decode(),name
     if kind=="music":
-        artist_nodes=[e for e in svg.iter(ns+"text") if e.attrib.get("y")=="382"]
+        artist_nodes=[e for e in svg.iter(ns+"text") if e.attrib.get("y") in {"382","388"}]
         assert len(artist_nodes)==1 and "".join(artist_nodes[0].itertext())==artists[key], (key, "artist credit mismatch")
     png=cairosvg.svg2png(bytestring=raw,output_width=900,output_height=600)
     im=Image.open(io.BytesIO(png)).convert("RGB")
