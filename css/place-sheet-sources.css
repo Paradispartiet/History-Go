@@ -135,4 +135,10 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1 dialog.pc-sheet-so
 }
 dialog.pc-sheet-sources::backdrop { background:rgba(0,0,0,.62); }
 .pc-sources-close { display:block; margin:0 0 12px auto; padding:8px 12px; color:inherit; background:transparent; border:1px solid currentColor; border-radius:8px; }
-#placeCard [data-hg-place-sheet-jump="sources"] { text-decoration:underline; font-weight:normal; }
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1 .pc-sheet-section-nav button[data-hg-place-sheet-jump="sources"] {
+  background:transparent; border-color:transparent; border-radius:4px;
+  text-decoration:underline; text-underline-offset:3px; font-weight:400;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1 .pc-sheet-section-nav button[data-hg-place-sheet-jump="sources"]:focus-visible {
+  outline:2px solid #f6c800; outline-offset:-3px;
+}
