@@ -3657,3 +3657,48 @@ test('9D-50Q tampered loan contracts and paired repayment entries are rejected',
  const u=advanceTo(t,20160),b=structuredClone(u);b.economy.accounts['npc:1'].entries=b.economy.accounts['npc:1'].entries.filter(e=>e.kind!=='loan-payment-received');
  assert.throws(()=>personalCreditReview(b));assert.throws(()=>advancePilot(b,b.calendar.minute+1));
 });
+
+import {openSavingsBank,settleSavingsTransfer,savingsBankReview} from '../js/Civication/ai/household-economy.mjs';
+const bankTerms=(overrides={})=>({synthetic:true,bankId:'bank1',founderId:'npc:0',capitalOre:10000,weeklyRateBps:20,accepted:true,...overrides});
+const depositTerms=(overrides={})=>({synthetic:true,bankId:'bank1',transferId:'deposit1',actorId:'npc:1',kind:'deposit',amountOre:20000,accepted:true,...overrides});
+function savingsFixture(){return settleSavingsTransfer(openSavingsBank(creditFixture(),bankTerms()),depositTerms());}
+test('9D-50R founder capitalization and deposits transfer cash without creating money',()=>{
+ const s=creditFixture(),before=JSON.stringify(s),t=settleSavingsTransfer(openSavingsBank(s,bankTerms()),depositTerms()),r=savingsBankReview(t),w=societyWealthReview(t);
+ assert.equal(r.cashOre,30000);assert.equal(r.depositLiabilityOre,20000);assert.equal(r.equityOre,10000);
+ assert.equal(t.calendar.agents['npc:0'].balanceOre,s.calendar.agents['npc:0'].balanceOre-10000);
+ assert.equal(t.calendar.agents['npc:1'].balanceOre,s.calendar.agents['npc:1'].balanceOre-20000);
+ assert.equal(w.totals.cashOre+r.cashOre,societyWealthReview(s).totals.cashOre);
+ assert.equal(w.totals.savingsDepositsOre,20000);assert.equal(w.totals.savingsBankEquityOre,10000);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.equal(JSON.stringify(s),before);
+});
+test('9D-50R weekly interest is funded from equity after a full eligible week',()=>{
+ const s=savingsFixture(),a=advanceTo(s,20160),t=advanceTo(a,30240),r=savingsBankReview(t);
+ assert.equal(savingsBankReview(a).banks[0].interestCreditedOre,0);
+ assert.equal(r.banks[0].interestCreditedOre,40);assert.equal(r.depositLiabilityOre,20040);assert.equal(r.cashOre,30000);assert.equal(r.equityOre,9960);
+ const u=settleSavingsTransfer(t,depositTerms({kind:'withdrawal',transferId:'withdraw1',amountOre:20040})),v=savingsBankReview(u);
+ assert.equal(v.cashOre,9960);assert.equal(v.depositLiabilityOre,0);
+ assert.equal(reconcileEconomy(u,'npc:1').bankWithdrawnOre,20040);
+ assert.ok(Object.keys(u.profiles).every(id=>reconcileEconomy(u,id).ok));assert.deepEqual(savingsBankReview(JSON.parse(JSON.stringify(u))),v);
+});
+test('9D-50R midweek withdrawals lower interest base and late deposits do not inflate it',()=>{
+ const a=advanceTo(savingsFixture(),20160),b=advancePilot(a,20161);
+ const c=settleSavingsTransfer(b,depositTerms({kind:'withdrawal',transferId:'w1',amountOre:10000}));
+ const d=settleSavingsTransfer(c,depositTerms({transferId:'d2',amountOre:10000}));
+ const r=savingsBankReview(advanceTo(d,30240));assert.equal(r.banks[0].interestCreditedOre,20);assert.equal(r.depositLiabilityOre,20020);
+});
+test('9D-50R interest cannot exceed bank equity or create unbacked deposits',()=>{
+ const s=settleSavingsTransfer(openSavingsBank(creditFixture(),bankTerms({capitalOre:1})),depositTerms());
+ const r=savingsBankReview(advanceTo(s,30240));assert.equal(r.banks[0].skippedWeeks,1);assert.equal(r.equityOre,1);assert.equal(r.depositLiabilityOre,20000);assert.equal(r.cashOre,20001);
+});
+test('9D-50R rejects unfunded deposits, withdrawals, repeated IDs and altered evidence',()=>{
+ const s=savingsFixture(),before=JSON.stringify(s);
+ for(const q of [{transferId:'d2',amountOre:1000000},{kind:'withdrawal',transferId:'w2',amountOre:20001},{accepted:false},{}])assert.throws(()=>settleSavingsTransfer(s,depositTerms(q)));
+ assert.throws(()=>openSavingsBank(s,bankTerms()));assert.equal(JSON.stringify(s),before);
+ const t=structuredClone(s);t.calendar.savingsBankEvents[0].amountOre++;assert.throws(()=>savingsBankReview(t));
+});
+test('9D-50R loan debt and receivables balance in wealth accounts without counting borrowed funds as net wealth',()=>{
+ const s=creditFixture(),before=societyWealthReview(s),t=settlePersonalLoan(s,loanTerms()),after=societyWealthReview(t);
+ assert.equal(after.totals.receivablesOre,2000);assert.equal(after.totals.loanDebtOre,2000);
+ assert.equal(after.totals.observedNetFinancialPositionOre,before.totals.observedNetFinancialPositionOre);
+ assert.equal(after.people.find(x=>x.actorId==='npc:0').observedNetFinancialPositionOre,before.people.find(x=>x.actorId==='npc:0').observedNetFinancialPositionOre);
+});
