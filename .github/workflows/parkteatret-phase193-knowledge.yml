@@ -82,7 +82,29 @@ jobs:
             assert.equal(quiz.knowledge_unit_id,claimMap.get(source.claimId));
             assert.equal(quiz.status,'reserve_not_playable');
           }
-          assert.equal(place.music_profile,undefined);
+          // Integration phase: verify the actual source and generated runtime cards.
+          const profile=place.music_profile;
+          assert.equal(profile.tracks.length,20);
+          assert.equal(profile.releases.length,9);
+          const cards=[...profile.tracks,...profile.releases];
+          assert.equal(new Set(cards.map(x=>x.id)).size,29);
+          assert.equal(new Set(cards.map(x=>x.candidateId)).size,29);
+          assert.equal(cards.reduce((n,x)=>n+x.knowledge_unit_ids.length,0),59);
+          assert.equal(new Set(cards.flatMap(x=>x.knowledge_unit_ids)).size,32);
+          for(const expected of links.cards){
+            const card=cards.find(x=>x.candidateId===expected.candidate_id);
+            assert.ok(card,expected.candidate_id);
+            assert.equal(card.id,expected.proposed_id);
+            assert.deepEqual(card.knowledge_unit_ids,expected.knowledge_unit_ids);
+            assert.deepEqual(card.claimIds.map(id=>claimMap.get(id)),expected.knowledge_unit_ids);
+            assert.ok(card.knowledge_unit_ids.every(id=>ids.has(id)));
+          }
+          const runtime=read('data/runtime/place-open/parkteatret.json');
+          assert.deepEqual(runtime.place.music_profile,profile);
+          assert.deepEqual(runtime.place.place_card_profile,place.place_card_profile);
+          assert.deepEqual(runtime.place.mediaGallery,place.mediaGallery);
+          assert.equal(place.mediaGallery.length,89);
+          assert.equal(runtime.events.length,0,'Unpublished calendar candidates must stay inactive');
           console.log(JSON.stringify({claims:32,cards:29,reserves:6,newUnits:links.claims.filter(x=>x.resolution==='generated_from_verified_factuality').length,reusedUnits:links.claims.filter(x=>x.resolution==='reuse_exact_claim').length},null,2));
           NODE
           git diff --exit-code -- data/quiz/manifest.json data/places/musikk/oslo/places_musikk/parkteatret.json
