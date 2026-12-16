@@ -11648,5 +11648,49 @@
     "placeManifestRegistered": false,
     "activation": false,
     "next": "Acquire independent standing frontImage; review object assets and canonical quiz references; regenerate runtime only after all owners complete."
+  },
+  "phase177": {
+    "date": "2026-12-16",
+    "status": "independent_frontimage_source_verified_portrait_generation_configured",
+    "baseBlob": "a3ed78c0ce24ed7e589c049659c8748371b8ce43",
+    "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Parkteatret.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/10/Parkteatret.jpg",
+      "creator": "Jan-Tore Egge",
+      "date": "2009-12-13",
+      "license": "CC BY-SA 4.0",
+      "dimensions": [
+        3072,
+        2304
+      ],
+      "sha1": "5c3dccc25ddaa3f4528f7b85e59d616d29ead4f7",
+      "originalVisuallyInspected": true,
+      "independentOfHero2020": true
+    },
+    "audit": {
+      "commonsCategoryFiles": 81,
+      "scope": "Category listing and selected venue-photo pages, not exhaustive external search",
+      "otherVenuePhotograph": "https://commons.wikimedia.org/wiki/File:Parkteatret_(203918).jpg",
+      "otherPhotographDimensions": [
+        900,
+        600
+      ],
+      "reason": "2009 original preferred for resolution and different historical appearance"
+    },
+    "plannedVariants": 2,
+    "dimensions": [
+      900,
+      1200
+    ],
+    "script": {
+      "path": "scripts/prepare-parkteatret-independent-frontimage.py",
+      "commit": "ea15962c2876eb851919b9ab1fba31bafb1ff7a1"
+    },
+    "workflow": ".github/workflows/parkteatret-independent-frontimage.yml",
+    "imagesGeneratedAtReportTime": 0,
+    "frontImageBound": false,
+    "activation": false,
+    "formalTestsRun": false,
+    "next": "Read workflow status and actual output bytes, visually compare crops and bind one independent standing asset with attribution."
   }
 }
