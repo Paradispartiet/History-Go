@@ -1,4 +1,7 @@
 import { resolvePlaceKnowledgeContext } from "../place-section-context";
+import { canonicalStoriesForPlace } from "./stories";
+import { canonicalBeforeAfterData } from "./before-after";
+import { collectPlaceContextSourceGroups } from "./source-context-inventory";
 
 type SourceLike = Record<string, any>;
 type PlaceLike = Record<string, any>;
@@ -77,16 +80,19 @@ function humanize(value: unknown): string {
 
 function renderPlaceImageCredits(place: PlaceLike): string {
   // Keep each asset's attribution separate: the portrait may be a different work.
+  const comparison = canonicalBeforeAfterData(place) || {};
   const assets = [
-    { label: "Hovedbilde", image: place?.image, meta: place?.imageMeta, flat: true },
-    { label: "Portrettbilde", image: place?.frontImage, meta: place?.frontImageMeta, flat: false }
+    { key: "image", label: "Hovedbilde", image: place?.image, meta: place?.imageMeta, flat: true },
+    { key: "frontImage", label: "Portrettbilde", image: place?.frontImage, meta: place?.frontImageMeta, flat: false },
+    { key: "beforeImage", label: "Før/etter – " + text(comparison.beforeImageLabel || comparison.before_image_label || "Før"), image: comparison.beforeImage || comparison.before_image || comparison.imageBefore, meta: comparison.beforeImageMeta || comparison.before_image_meta, flat: false },
+    { key: "nowImage", label: "Før/etter – " + text(comparison.nowImageLabel || comparison.now_image_label || "Nå"), image: comparison.nowImage || comparison.now_image || comparison.imageNow, meta: comparison.nowImageMeta || comparison.now_image_meta, flat: false }
   ];
   const credits = assets.flatMap(asset => {
     if (!text(asset.image)) return [];
     const meta = asset.meta && typeof asset.meta === "object" ? asset.meta : {};
-    const credit = text(meta.credit || meta.creator || (asset.flat ? place.imageCredit : ""));
+    const credit = text(meta.credit || meta.creator || meta.author || (asset.flat ? place.imageCredit : ""));
     const license = text(meta.license || (asset.flat ? place.imageLicense : ""));
-    const sourceUrl = safeHttpsUrl(meta.sourcePage || (asset.flat ? place.imageSourceUrl : ""));
+    const sourceUrl = safeHttpsUrl(meta.sourcePage || meta.sourceUrl || (asset.flat ? place.imageSourceUrl : ""));
     const transformation = text(meta.transformation);
     if (!credit && !license && !sourceUrl && !transformation) return [];
     // Only exact, versioned labels can supply a missing license URL.
@@ -95,8 +101,8 @@ function renderPlaceImageCredits(place: PlaceLike): string {
       ? `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/${cc[3] ? "no/" : ""}`
       : license === "CC0 1.0" ? "https://creativecommons.org/publicdomain/zero/1.0/" : "");
     const versionMissing = /^CC (?:BY|BY-SA)$/.test(license);
-    return [`<article class="hg-place-image-credit" data-image-credit="${asset.flat ? "image" : "frontImage"}">
-      <h5>${asset.label}</h5>
+    return [`<article class="hg-place-image-credit" data-image-credit="${escapeHtml(asset.key)}">
+      <h5>${escapeHtml(asset.label)}</h5>
       ${credit ? `<p>${escapeHtml(credit)}</p>` : ""}
       ${license ? `<p>Lisens: ${licenseUrl ? `<a href="${escapeHtml(licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(license)}</a>` : escapeHtml(license)}${versionMissing ? " (versjon ikke oppgitt i kilden)" : ""}</p>` : ""}
       ${sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Åpne originalkilde ↗</a>` : ""}
@@ -108,10 +114,12 @@ function renderPlaceImageCredits(place: PlaceLike): string {
 
 export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLike[] = []): string {
   const imageCredits = renderPlaceImageCredits(place);
+  const contextGroups = collectPlaceContextSourceGroups(text(place?.id), canonicalStoriesForPlace(place), articles);
   const sourceProfile = place?.source_summary && typeof place.source_summary === "object"
     ? place.source_summary
     : (place?.sourceSummary || {});
-  const comparisonSources = strings(place?.for_na?.sources || place?.for_na?.kilder || place?.for_na?.source);
+  const comparison = canonicalBeforeAfterData(place) || {};
+  const comparisonSources = strings(comparison.sources || comparison.kilder || comparison.source);
   const labels = uniqueBy([...strings(sourceProfile?.safe_sources || sourceProfile?.sources), ...comparisonSources.filter(value => !/^https:\/\//i.test(value))], value => value);
   const configuredLinks: SourceLink[] = [place, ...list(articles)].flatMap(value => list(value?.externalLinks)).map(link => ({
     type: text(link?.type || "source"),
@@ -124,8 +132,8 @@ export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLik
   }));
   const beforeAfterLinks: SourceLink[] = [
     ...comparisonSources.filter(value => /^https:\/\//i.test(value)),
-    text(place?.for_na?.beforeImageMeta?.sourcePage || place?.for_na?.beforeImageMeta?.sourceUrl || place?.for_na?.before_image_meta?.sourcePage || place?.for_na?.before_image_meta?.sourceUrl),
-    text(place?.for_na?.nowImageMeta?.sourcePage || place?.for_na?.nowImageMeta?.sourceUrl || place?.for_na?.now_image_meta?.sourcePage || place?.for_na?.now_image_meta?.sourceUrl)
+    text(comparison?.beforeImageMeta?.sourcePage || comparison?.beforeImageMeta?.sourceUrl || comparison?.before_image_meta?.sourcePage || comparison?.before_image_meta?.sourceUrl),
+    text(comparison?.nowImageMeta?.sourcePage || comparison?.nowImageMeta?.sourceUrl || comparison?.now_image_meta?.sourcePage || comparison?.now_image_meta?.sourceUrl)
   ].map(url => ({ type: "image_source", label: "Bilde- og sammenligningskilde", url: safeHttpsUrl(url) }));
   const links: SourceLink[] = uniqueBy([...configuredLinks, ...beforeAfterLinks].filter(link => link.url), link => link.url);
   const photos = links.filter(link =>
@@ -150,7 +158,8 @@ export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLik
       </section>` : ""}
       ${labels.length ? `<section class="hg-section hg-place-section hg-place-tab-section"><h4>Kilder i stedprofilen</h4><ul class="hg-place-source-list">${labels.map(label => `<li>${escapeHtml(label)}</li>`).join("")}</ul></section>` : ""}
       ${links.length ? `<section class="hg-section hg-place-section hg-place-tab-section"><h4>Kilder og eksterne oppslag</h4><div class="hg-place-source-link-list">${links.map(link => `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(link.label || link.url)}</strong><span>${escapeHtml(humanize(link.type))} ↗</span></a>`).join("")}</div></section>` : ""}
-      ${!labels.length && !links.length && !imageCredits ? '<div class="hg-place-tab-empty">Ingen brukerrettede kilder er registrert for dette stedet ennå.</div>' : ""}
+      ${contextGroups.map(group => `<section class="hg-section hg-place-section hg-place-tab-section pc-context-sources" data-source-context-kind="${group.kind}" data-source-context-id="${escapeHtml(group.id)}"><h4>${group.kind === "story" ? "Fortelling" : group.kind === "chronology" ? "Kronologi" : "Artikkel og nyhet"}: ${escapeHtml(group.title)}</h4><ul class="hg-place-source-list">${group.sources.map(source => `<li>${source.url ? `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>` : escapeHtml(source.label)}${source.detail ? `<small> · ${escapeHtml(source.detail)}</small>` : ""}</li>`).join("")}</ul></section>`).join("")}
+      ${!labels.length && !links.length && !imageCredits && !contextGroups.length ? '<div class="hg-place-tab-empty">Ingen brukerrettede kilder er registrert for dette stedet ennå.</div>' : ""}
     </section>
   `;
 }
@@ -240,6 +249,7 @@ async function hydrate(placeId: string): Promise<void> {
   slot.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk ×</button>` + renderCanonicalSourcesHtml(place, context.visibleArticles);
   slot.dataset.placeId = id;
   slot.hidden = false;
+  syncLanguageSources();
 }
 
 export function adoptCanonicalSources(placeId: string): HTMLElement | null {
@@ -252,6 +262,42 @@ export function adoptCanonicalSources(placeId: string): HTMLElement | null {
   return null;
 }
 
+// Language is loaded asynchronously by its own canonical owner. Copy only its
+// rendered documentation references, not atlas navigation or other links.
+// Retain the inline originals until the source-parity tests pass.
+function syncLanguageSources(): void {
+  const root = shell();
+  const id = text(root?.dataset.placeId);
+  const language = root?.querySelector<HTMLElement>('[data-hg-place-sheet-section="language"]');
+  const dialog = root?.closest("#placeCard")?.querySelector<HTMLElement>('dialog[data-hg-place-sheet-sources="1"]');
+  const owner = dialog?.querySelector<HTMLElement>('[data-hg-place-sheet-owner="sources"]');
+  if (!id || !owner || !dialog || text(dialog.dataset.placeId) !== id) return;
+  const previous = owner.querySelector('[data-source-context-kind="language"]');
+  const groups: string[] = [];
+  if (language && !language.hidden && text(language.dataset.placeId) === id) {
+    language.querySelectorAll<HTMLElement>(".hg-language-sources").forEach(container => {
+      const context = container.closest("article, .hg-language-hero, section");
+      const title = text(context?.querySelector("h2,h3,h4,strong")?.textContent) || "Språk";
+      const sources = Array.from(container.querySelectorAll<HTMLAnchorElement>("a[href]"))
+        .map(link => ({ url: safeHttpsUrl(link.href), label: text(link.textContent) }))
+        .filter(link => link.url);
+      if (!sources.length) return;
+      groups.push(`<h5>${escapeHtml(title)}</h5><ul class="hg-place-source-list">${sources.map(link => `<li><a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a></li>`).join("")}</ul>`);
+    });
+  }
+  if (groups.length) {
+    const html = `<section class="hg-section hg-place-section hg-place-tab-section pc-context-sources" data-source-context-kind="language"><h4>Språkkilder</h4>${groups.join("")}</section>`;
+    if (previous) previous.outerHTML = html;
+    else owner.insertAdjacentHTML("beforeend", html);
+    owner.querySelector(".hg-place-tab-empty")?.remove();
+  } else {
+    previous?.remove();
+    if (!owner.querySelector(".hg-place-source-list li, .hg-place-source-link-list a, .hg-place-image-credit, .hg-place-tab-empty")) {
+      owner.insertAdjacentHTML("beforeend", '<div class="hg-place-tab-empty">Ingen brukerrettede kilder er registrert for dette stedet ennå.</div>');
+    }
+  }
+}
+
 function onUnifiedReady(event: Event): void {
   const id = text((event as CustomEvent<{ placeId?: string }>).detail?.placeId);
   if (id) adoptCanonicalSources(id);
@@ -259,6 +305,7 @@ function onUnifiedReady(event: Event): void {
 
 ensureStylesheet();
 runtime.addEventListener("hg:place-unified-ready", onUnifiedReady);
+runtime.addEventListener("hg:place-sheet-language-sources-ready", syncLanguageSources);
 
 runtime.HGPlaceSheetSections = {
   ...(runtime.HGPlaceSheetSections || {}),
