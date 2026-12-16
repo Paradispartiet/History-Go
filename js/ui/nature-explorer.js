@@ -331,7 +331,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimumsalderen er minst 30 år.",
     "lifespanSource": "https://snl.no/havmus",
-    "lifespanSourceLabel": "Store norske leksikon"
+    "lifespanSourceLabel": "Store norske leksikon",
+    "reproduction": "Indre befruktning. Hunnen legger egg i karakteristiske kapsler på grunt vann om våren.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/havmus",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_hvitting": {
     "latin": "Merlangius merlangus",
@@ -443,7 +446,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27423"
-    }
+    },
+    "reproduction": "Eggleggende art. Eggene legges parvis og kapslene festes til blant annet makroalger, sjøgress og fastsittende virvelløse dyr.",
+    "reproductionSource": "https://fishbase.se/country/CountrySpeciesSummary.php?c_code=826&genusname=Scyliorhinus&lang=English&speciesname=canicula",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_vanlig_uer": {
     "latin": "Sebastes norvegicus",
@@ -1484,7 +1490,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/8463"
-    }
+    },
+    "reproduction": "Føder levende unger uten morkake. Fostrene får næring fra ubefruktede egg som moren produserer (oofagi). Kull på 1–5 unger, oftest fire, er rapportert.",
+    "reproductionSource": "https://www.fishbase.org/Summary/Lamna-nasus",
+    "reproductionSourceLabel": "FishBase",
+    "reproductionSource2": "https://www.cms.int/species/lamna-nasus"
   }
 ,
 
@@ -1505,7 +1515,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Levealderen er ukjent; Havforskningsinstituttet anslår 10–15 år.",
     "lifespanSource": "https://www.hi.no/en/hi/temasider/species/blackmouth-catshark",
-    "lifespanSourceLabel": "Havforskningsinstituttet"
+    "lifespanSourceLabel": "Havforskningsinstituttet",
+    "reproduction": "Indre befruktning og egglegging. Eggkapslene er omkring 5–6 cm lange og mangler slyngtråder i hjørnene.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/hagjel",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_hakjerring": {
     "latin": "Somniosus microcephalus",
@@ -1522,7 +1535,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/31034"
-    }
+    },
+    "reproduction": "Føder levende unger. En studie fra 2020 estimerte lengden ved 50 % kjønnsmodning til 2,84 m for hanner og 4,19 m for hunner. Kullstørrelse og drektighet er fortsatt usikre; beregninger av antall unger er ikke bekreftet ved fødselsobservasjoner.",
+    "reproductionSource": "https://pubmed.ncbi.nlm.nih.gov/33027263/",
+    "reproductionSourceLabel": "Nielsen mfl. (2020), PLOS ONE",
+    "reproductionSource2": "https://pubmed.ncbi.nlm.nih.gov/32792058/"
   },
   "emne_fauna_knurr": {
     "latin": "Eutrigla gurnardus",
@@ -1791,7 +1808,10 @@ const faunaFactProfiles={
     "lifespan": "Maksimal alder er estimert til 20 år i portugisiske farvann; i Tyrrenhavet er det rapportert estimater på 9 år for hunner og 7 år for hanner.",
     "lifespanSource": "https://www.nature.scot/doc/sharks-and-skates-scotland-report-velvet-belly-lanternshark-etmopterus-spinax",
     "lifespanSourceLabel": "NatureScot",
-    "lifespanSource2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10936796/"
+    "lifespanSource2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10936796/",
+    "reproduction": "Føder levende unger. NatureScot sammenfatter rapporterte kull på 1–21 unger og drektighet omkring tolv måneder, etterfulgt av en omtrent like lang hvileperiode.",
+    "reproductionSource": "https://www.nature.scot/doc/sharks-and-skates-scotland-report-velvet-belly-lanternshark-etmopterus-spinax",
+    "reproductionSourceLabel": "NatureScot"
   },
   "emne_fauna_snabeluer": {
     "latin": "Sebastes mentella",
@@ -2124,7 +2144,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 15 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/raja-clavata.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Eggleggende art. Avlange eggkapsler med stive, spisse hjørneutvekster inneholder ett foster hver.",
+    "reproductionSource": "https://www.fishbase.se/summary/Raja-clavata",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_kloskate": {
     "latin": "Amblyraja radiata",
@@ -2143,7 +2166,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 28 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/2565",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Eggleggende art. Eggkapslenes lengde er rapportert til 3,4–8,9 cm og bredde til 2,3–6,8 cm.",
+    "reproductionSource": "https://fishbase.se/summary/SpeciesSummary.php?id=2565&lang=English",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_rundskate": {
     "latin": "Rajella fyllae",
@@ -2164,7 +2190,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "IUCNs vurdering fra 2020 opplyser at artsbestemte aldersdata manglet. Beregnet generasjonslengde på 11,5 år bygger på en annen skateart og er ikke et mål på maksimal levealder.",
     "lifespanSource": "https://www.researchgate.net/publication/353523440_Rajella_fyllae-Round_Skate_The_IUCN_Red_List_of_Threatened_Species_2020",
-    "lifespanSourceLabel": "IUCN (2020)"
+    "lifespanSourceLabel": "IUCN (2020)",
+    "reproduction": "Eggleggende art. Rapporterte eggkapsler er 3,8–4,2 cm lange og 2,4–2,6 cm brede.",
+    "reproductionSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=826B&genusname=Rajella&speciesname=fyllae",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_spisskate": {
     "latin": "Dipturus oxyrinchus",
@@ -2185,7 +2214,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "I en studie fra Gabèsbukta var eldste aldersbestemte hunn 25 år og hann 22 år; beregnet potensiell levealder var henholdsvis omkring 39 og 26 år.",
     "lifespanSource": "https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/abs/age-growth-longevity-mortality-and-reproductive-biology-of-dipturus-oxyrinchus-chondrichthyes-rajidae-off-the-gulf-of-gabes-southern-tunisia-central-mediterranean/31EBBB098ECA94366ADBC90EE8A28403",
-    "lifespanSourceLabel": "Journal of the Marine Biological Association of the United Kingdom"
+    "lifespanSourceLabel": "Journal of the Marine Biological Association of the United Kingdom",
+    "reproduction": "Eggleggende art. Egglegging fra februar til mai er rapportert, men i Middelhavet kan reproduksjonsaktivitet forekomme gjennom hele året. Eggkapslene er omkring 10–15 cm lange.",
+    "reproductionSource": "https://www.nature.scot/doc/sharks-and-skates-scotland-report-longnosed-skate-dipturus-oxyrinchus",
+    "reproductionSourceLabel": "NatureScot"
   },
   "emne_fauna_svartskate": {
     "latin": "Dipturus nidarosiensis",
@@ -2206,7 +2238,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Eldste aldersbestemte hunn og hann i en undersøkelse fra det sentrale og vestlige Middelhavet ble begge estimert til 12 år. Foreløpige aldersdata, ikke en absolutt artsgrense.",
     "lifespanSource": "https://www.mdpi.com/2075-1729/11/9/871",
-    "lifespanSourceLabel": "Life (2021)"
+    "lifespanSourceLabel": "Life (2021)",
+    "reproduction": "Eggleggende art. Rapporterte eggkapsler er 18,2–26 cm lange og 9,2–11,3 cm brede.",
+    "reproductionSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=752&genusname=Dipturus&speciesname=nidarosiensis",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_gulringskate": {
     "latin": "Dipturus batis",
@@ -2228,7 +2263,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Journal of Fish Biology",
     "lifespan": "Langlivet og saktevoksende. Sikker artsbestemt maksimalalder ikke fastslått i den konsulterte NatureScot-omtalen; historiske data kan omfatte storskate (Dipturus intermedius).",
     "lifespanSource": "https://www.nature.scot/doc/sharks-and-skates-scotland-report-common-blue-skate-dipturus-batis",
-    "lifespanSourceLabel": "NatureScot"
+    "lifespanSourceLabel": "NatureScot",
+    "reproduction": "NatureScot oppgir kjønnsmodning ved omkring 115 cm hos hanner og 123 cm hos hunner, og eggkapsler på omkring 20–25 cm. Historiske data for det tidligere skatekomplekset må tolkes med taksonomisk forbehold.",
+    "reproductionSource": "https://www.nature.scot/doc/sharks-and-skates-scotland-report-common-blue-skate-dipturus-batis",
+    "reproductionSourceLabel": "NatureScot"
   },
   "emne_fauna_storskate": {
     "latin": "Dipturus intermedius",
@@ -2247,7 +2285,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Aldersestimater over 40 år for de største individene i en studie av arten; basert på vekstmodellering, ikke en fastslått maksimal levealder.",
     "lifespanSource": "https://pure.uhi.ac.uk/en/publications/age-and-growth-of-the-critically-endangered-flapper-skateidipturu/",
-    "lifespanSourceLabel": "University of the Highlands and Islands"
+    "lifespanSourceLabel": "University of the Highlands and Islands",
+    "reproduction": "Kjønnsmodning omkring 15–20 år er estimert i forskning sammenstilt av NatureScot. Eggleggingen er særlig konsentrert om vinteren, og utvikling i kapslene kan ta opptil 18 måneder.",
+    "reproductionSource": "https://www.nature.scot/doc/sharks-and-skates-scotland-report-flapper-skate-dipturus-intermedius",
+    "reproductionSourceLabel": "NatureScot"
   },
   "emne_fauna_vanlig_ulke": {
     "latin": "Myoxocephalus scorpius",
@@ -2502,7 +2543,11 @@ const faunaFactProfiles={
     "dietSourceLabel": "Fisheries and Oceans Canada",
     "lifespan": "Maksimal levealder er ukjent ifølge den australske fiskerifaglige artsrapporten. Ingen tallfestet maksimalalder registrert.",
     "lifespanSource": "https://www.fish.gov.au/docs/SharkReport/2023_FRDC_Amblyraja_hyperborea_Final.pdf#page=2",
-    "lifespanSourceLabel": "Fisheries Research and Development Corporation"
+    "lifespanSourceLabel": "Fisheries Research and Development Corporation",
+    "reproduction": "Eggleggende art. Egg kan utvikles i polare vannmasser ved temperaturer ned mot 0 °C. En studie fra 2026 identifiserte områder ved Island med gjentatt forekomst av eggkapsler, ungfisk og reproduktivt aktive hunner.",
+    "reproductionSource": "https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/arcticskate-raieboreale-eng.html",
+    "reproductionSourceLabel": "Fisheries and Oceans Canada",
+    "reproductionSource2": "https://link.springer.com/article/10.1007/s00300-026-03545-3"
   },
   "emne_fauna_flekkskate": {
     "latin": "Raja montagui",
@@ -2521,7 +2566,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 18 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Raja_montagui.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Eggleggende art. Naturalis beskriver egglegging om sommeren og fosterutvikling i kapslene på fem–seks måneder.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108813",
+    "reproductionSourceLabel": "Naturalis"
   }
 ,
 
