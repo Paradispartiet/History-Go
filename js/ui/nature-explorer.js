@@ -162,7 +162,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/22077"
-    }
+    },
+    "diet": "Små bunnlevende fisker, blekksprut og krepsdyr.",
+    "dietSource": "https://fishbase.se/summary/Lepidorhombus_whiffiagonis.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_sandflyndre": {
     "latin": "Limanda limanda",
@@ -177,7 +180,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1602"
-    }
+    },
+    "diet": "Blant annet krepsdyr og småfisk.",
+    "dietSource": "https://www.fishbase.se/summary/Limanda_limanda.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_skrubbe": {
     "latin": "Platichthys flesus",
@@ -192,7 +198,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/16040"
-    }
+    },
+    "diet": "Første leveår plankton og insektlarver; eldre ungfisk og voksne spiser bunndyr, blant annet virvelløse dyr og småfisk.",
+    "dietSource": "https://www.fishbase.se/summary/platichthys-flesus.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_lange": {
     "latin": "Molva molva",
@@ -576,7 +585,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10436"
-    }
+    },
+    "diet": "Ungfisk spiser blant annet små muslinger, børstemark og krepsdyr den første sommeren.",
+    "dietSource": "https://snl.no/r%C3%B8dspette",
+    "dietSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_sei": {
     "latin": "Pollachius virens",
@@ -639,7 +651,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20657"
-    }
+    },
+    "diet": "Bunnlevende fisk og større krepsdyr.",
+    "dietSource": "https://fishbase.se/summary/Scophthalmus-rhombus",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_berggylt": {
     "latin": "Labrus bergylta",
@@ -671,7 +686,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9374"
-    }
+    },
+    "diet": "Plankton, virvelløse bunndyr, plantemateriale og dødt organisk materiale (detritus).",
+    "dietSource": "https://www.fishbase.se/summary/Carassius-carassius.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_krokle": {
     "latin": "Osmerus eperlanus",
@@ -686,7 +704,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9165"
-    }
+    },
+    "diet": "Små krepsdyr og reker; større individer tar også småfisk.",
+    "dietSource": "https://www.fishbase.se/summary/Osmerus_eperlanus.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_lake": {
     "latin": "Lota lota",
@@ -765,7 +786,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/18191"
-    }
+    },
+    "diet": "Små planktoniske krepsdyr, blant annet raudåte, samt fiskeegg og yngel. Havsilen er hovedarten omtalt på kilden om tobis.",
+    "dietSource": "https://www.hi.no/hi/temasider/arter/tobis",
+    "dietSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_hornkvabbe": {
     "latin": "Chirolophis ascanii",
@@ -813,7 +837,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21425"
-    }
+    },
+    "diet": "Hovedsakelig bunnlevende fisk som sil og kutlinger; i mindre grad større krepsdyr og muslinger.",
+    "dietSource": "https://www.fishbase.se/summary/scophthalmus-maximus.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_sandkutling": {
     "latin": "Pomatoschistus minutus",
@@ -860,7 +887,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1304"
-    }
+    },
+    "diet": "Ulike typer bunndyr.",
+    "dietSource": "https://snl.no/sm%C3%B8rflyndre",
+    "dietSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_stor_havnaal": {
     "latin": "Entelurus aequoreus",
@@ -1394,7 +1424,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/6475"
-    }
+    },
+    "diet": "Hovedsakelig større dyreplankton; unge individer spiser blant annet hoppekreps.",
+    "dietSource": "https://www.hi.no/hi/temasider/arter/polartorsk",
+    "dietSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_grasteinbit": {
     "latin": "Anarhichas lupus",
@@ -2160,7 +2193,10 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29880"
     },
     "size": "Opptil 110 cm totallengde.",
-    "sizeSource": "https://www.hi.no/hi/temasider/arter/skolest"
+    "sizeSource": "https://www.hi.no/hi/temasider/arter/skolest",
+    "diet": "Krepsdyr, særlig reker.",
+    "dietSource": "https://www.hi.no/hi/temasider/arter/skolest",
+    "dietSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_isgalt": {
     "latin": "Macrourus berglax",
@@ -2191,7 +2227,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9052"
-    }
+    },
+    "diet": "Krepsdyr, pilormer, ribbemaneter, blekksprut og småfisk.",
+    "dietSource": "https://www.fishbase.se/Ecology/Argentina_silus",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_laksesild": {
     "latin": "Maurolicus muelleri",
@@ -2697,7 +2736,7 @@ function speciesFacts(a){
  }
  if(p.diet){
   const s=node("section","ne-detail-section");s.appendChild(node("h3","","Føde"));s.appendChild(node("p","",p.diet));
-  factLink(s,"Kilde: "+sourceLabel,p.biologySource);detailTarget.appendChild(s);
+  factLink(s,"Kilde: "+(p.dietSourceLabel||sourceLabel),p.dietSource||p.biologySource);detailTarget.appendChild(s);
  }
 }
 function practiceQuiz(a){
