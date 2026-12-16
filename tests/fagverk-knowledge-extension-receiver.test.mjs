@@ -155,3 +155,33 @@ test('general candidate distinguishes base drift and exact label matches from su
  const x=generalCandidate();x.base.blob='f'.repeat(40);assert.equal(inspectEditorialCandidate(candidateBytes(x)).status,'base-drift-reconciliation-required');
  const y=generalCandidate();const module=JSON.parse(readFileSync(y.base.path,'utf8'));y.article[0].heading=module.sections.find(s=>s.id===y.base.section).title;const r=inspectEditorialCandidate(candidateBytes(y));assert.equal(r.status,'label-reconciliation-required');assert.deepEqual(r.exactLabelSubstringMatches,['article-1']);assert.equal(r.registerImportAllowed,false);
 });
+
+import {stageEditorialCandidate,inspectCandidateRegister} from '../scripts/register-fagverk-editorial-candidate.mjs';
+test('general staging preserves candidate bytes, deduplicates replay, appends revision and detects tampering',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hg-candidate-')),database=join(dir,'candidate.sqlite');
+ try{
+  const bytes=candidateBytes(generalCandidate()),a=stageEditorialCandidate(bytes,{database}),b=stageEditorialCandidate(bytes,{database});
+  assert.equal(a.status,'staged-for-editorial-review');assert.equal(b.status,'already-staged');assert.equal(a.head,b.head);assert.equal(b.receiptCount,1);
+  const rev=generalCandidate();rev.article[0].text='Revised synthetic text';const c=stageEditorialCandidate(candidateBytes(rev),{database});
+  assert.equal(c.sequence,2);assert.notEqual(c.head,a.head);
+  const r=inspectCandidateRegister(database);assert.equal(r.receiptCount,2);assert.equal(r.entries[0].candidateSha256,a.candidateSha256);assert.equal(r.productionRegisterImported,false);
+  const db=new DatabaseSync(database);assert.deepEqual(Buffer.from(db.prepare('SELECT candidate_bytes FROM candidate_receipts WHERE seq=1').get().candidate_bytes),bytes);db.exec("UPDATE candidate_receipts SET previous='broken' WHERE seq=2");db.close();
+  assert.throws(()=>inspectCandidateRegister(database),/Broken candidate receipt chain/);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('general staging refuses legacy register, in-repository destination and drift without writes',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hg-candidate-scope-')),legacy=join(dir,'legacy.sqlite'),fresh=join(dir,'fresh.sqlite');
+ try{
+  registerExtension(seal(fixture()),{database:legacy});const before=inspectRegister(legacy);
+  // Existing legacy file may be non-private; force private mode for identity test.
+  chmodSync(legacy,0o600);
+  assert.throws(()=>stageEditorialCandidate(candidateBytes(generalCandidate()),{database:legacy}),/Not a general candidate register/);
+  assert.deepEqual(inspectRegister(legacy),before);
+  assert.throws(()=>stageEditorialCandidate(candidateBytes(generalCandidate()),{database:resolve('candidate-forbidden.sqlite')}),/outside repository/);
+  const drift=generalCandidate();drift.base.blob='f'.repeat(40);
+  assert.throws(()=>stageEditorialCandidate(candidateBytes(drift),{database:fresh}),/requires reconciliation/);
+  assert.throws(()=>inspectCandidateRegister(fresh),/ENOENT/);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+import {chmodSync} from 'node:fs';
+import {resolve} from 'node:path';

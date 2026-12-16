@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'scripts/inspect-fagverk-knowledge-extension.mjs'
+      - 'scripts/inspect-fagverk-editorial-candidate.mjs'
+      - 'scripts/register-fagverk-editorial-candidate.mjs'
+      - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json'
       - 'scripts/register-fagverk-knowledge-extension.mjs'
       - 'scripts/review-fagverk-knowledge-extension.mjs'
       - 'tools/fagverk-knowledge-review.html'
@@ -42,6 +45,7 @@ jobs:
             scripts
             tests
             tools
+            reports/fagverk
             data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap
       - uses: actions/setup-node@v5
         with:
@@ -54,6 +58,16 @@ jobs:
       - run: node scripts/build-fagverk-online-panel.mjs --check
       - run: node --check tools/fagverk-editorial-web.js
       - run: node --test tests/fagverk-knowledge-extension-receiver.test.mjs
+      - name: Stage actual second candidate in a private disposable register
+        run: |
+          set -euo pipefail
+          D="$(mktemp -d)"
+          trap 'rm -rf "$D"' EXIT
+          P=reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json
+          node scripts/register-fagverk-editorial-candidate.mjs stage "$P" "$D/candidates.sqlite" > "$D/first.json"
+          node scripts/register-fagverk-editorial-candidate.mjs stage "$P" "$D/candidates.sqlite" > "$D/replay.json"
+          node scripts/register-fagverk-editorial-candidate.mjs inspect "$D/candidates.sqlite" > "$D/inventory.json"
+          node -e 'const [a,b,c]=process.argv.slice(1).map(require);if(a.counts.products!==12||a.counts.claims!==5||a.status!=="staged-for-editorial-review"||b.status!=="already-staged"||c.receiptCount!==1||a.head!==b.head||b.head!==c.head||c.productionRegisterImported!==false||c.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify({candidateProducts:a.counts.products,claims:a.counts.claims,receipts:c.receiptCount,productionRegisterImported:false,head:c.head}))' "$D/first.json" "$D/replay.json" "$D/inventory.json"
   panel:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
