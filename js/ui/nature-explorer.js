@@ -893,7 +893,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11200"
-    }
+    },
+    "diet": "Småfisk og små virvelløse dyr.",
+    "dietSource": "https://nrm-fishbaselinux01.nrm.se/summary/2360",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_smorflyndre": {
     "latin": "Glyptocephalus cynoglossus",
@@ -1047,7 +1050,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10419"
-    }
+    },
+    "diet": "Små krepsdyr, blant annet tanglopper og tifotkreps, samt børstemark og muslinger.",
+    "dietSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=109391",
+    "dietSourceLabel": "Naturalis"
   },
   "emne_fauna_vanlig_floyfisk": {
     "latin": "Callionymus lyra",
@@ -1903,7 +1909,10 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/34844"
     },
     "size": "Minst 143 cm totallengde dokumentert for arten etter oppdelingen av det tidligere artskomplekset.",
-    "sizeSource": "https://www.fisheriesireland.ie/fish-species/common-skate-species-complex"
+    "sizeSource": "https://www.fisheriesireland.ie/fish-species/common-skate-species-complex",
+    "diet": "I en studie fra Keltiske hav dominerte reker hos små umodne individer, krabber hos mellomstore og fisk hos store kjønnsmodne individer. Studien brukte navnet Dipturus cf. flossada.",
+    "dietSource": "https://pubmed.ncbi.nlm.nih.gov/32447756/",
+    "dietSourceLabel": "Journal of Fish Biology"
   },
   "emne_fauna_storskate": {
     "latin": "Dipturus intermedius",
@@ -2366,7 +2375,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7348"
-    }
+    },
+    "diet": "Småfisk og blekksprut.",
+    "dietSource": "https://www.fishbase.org/summary/3265",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_svart_ringbuk": {
     "latin": "Paraliparis bathybius",
@@ -2576,7 +2588,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21507"
-    }
+    },
+    "diet": "Bunnlevende virvelløse dyr og fisk.",
+    "dietSource": "https://fishbase.se/summary/Rajella-lintea",
+    "dietSourceLabel": "FishBase"
   }
 ,
 
@@ -2594,7 +2609,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/3852"
-    }
+    },
+    "diet": "Fisk, reker, krill, fiskelarver og krepsdyrlarver er dokumentert i internasjonale undersøkelser.",
+    "dietSource": "https://fishbase.se/TrophicEco/FoodItemsList.php?genus=Arctozenus&species=risso&vstockcode=7297",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_krokulke": {
     "latin": "Artediellus atlanticus",
@@ -2609,7 +2627,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27537"
-    }
+    },
+    "diet": "Børstemark og små bløtdyr; små krepsdyr bare sjelden.",
+    "dietSource": "https://www.fishbase.se/summary/Artediellus-atlanticus.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_villsvinfisk": {
     "latin": "Capros aper",
@@ -2658,7 +2679,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://artsdatabanken.no/arter/takson/26532"
-    }
+    },
+    "diet": "Små krepsdyr, bløtdyr, slangestjerner og mark.",
+    "dietSource": "https://www.fishbase.se/summary/Lumpenus_lampretaeformis",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_fireflekket_var": {
     "latin": "Lepidorhombus boscii",
@@ -2725,7 +2749,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/22215"
-    }
+    },
+    "diet": "Hos undersøkte ungfisk ved Island dominerte slangestjerner, med mindre innslag av krepsdyr og muslinger. Dette er en lokal undersøkelse av ungfisk.",
+    "dietSource": "https://fishbase.se/TrophicEco/DietCompoSummary.php?dietcode=2092&genusname=Lycodes&speciesname=esmarkii",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_halvnaken_aalebrosme": {
     "latin": "Lycodes seminudus",
@@ -2789,7 +2816,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/14381"
-    }
+    },
+    "diet": "Foreløpige mageinnholdsanalyser vest for Svalbard dokumenterer krepsdyr og børstemark. Fødegrunnlaget er ikke fullstendig kartlagt.",
+    "dietSource": "https://epic.awi.de/id/eprint/13088/1/Trophic%20ecol%20black.pdf",
+    "dietSourceLabel": "Alfred Wegener Institute (foreløpige forskningsresultater)"
   },
   "emne_fauna_vortekjeks": {
     "latin": "Eumicrotremus spinosus",
