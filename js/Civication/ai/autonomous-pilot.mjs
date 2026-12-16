@@ -4,7 +4,7 @@
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
-import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash} from './household-economy.mjs';
+import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
 import {initializeCulture,planCulture,observeCulture,planFutureCulture,settleFutureCulture} from './culture-invitations.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -607,6 +607,8 @@ function validateWardrobe(p,now,initial=false){
  if(used!==undefined&&(!life||used?.synthetic!==true||!int(used.minimumConditionPercent)||used.minimumConditionPercent<1||used.minimumConditionPercent>99||typeof used.preferUsed!=='boolean'))throw Error('Invalid secondhand preference');
  const donation=q.donation;
  if(donation!==undefined&&(!life||!p.economyPolicy||donation?.synthetic!==true||!Array.isArray(donation.eventIds)||donation.eventIds.length>40||new Set(donation.eventIds).size!==donation.eventIds.length||!donation.eventIds.every(x=>typeof x==='string'&&x.trim())||!int(donation.maxTripOre)||!int(donation.maxWeeklyDonations)||donation.maxWeeklyDonations>20||!donation.minRetained||Object.keys(donation.minRetained).length!==outfitKinds.length||!outfitKinds.every(k=>own(donation.minRetained,k)&&int(donation.minRetained[k])&&donation.minRetained[k]>=Math.max(1,shop?.targetOwned[k]??0)&&donation.minRetained[k]<=1000)))throw Error('Invalid wardrobe donation policy');
+ const sale=q.sale;
+ if(sale!==undefined&&(!life||!p.economyPolicy||sale?.synthetic!==true||!Array.isArray(sale.eventIds)||sale.eventIds.length>40||new Set(sale.eventIds).size!==sale.eventIds.length||!sale.eventIds.every(x=>typeof x==='string'&&x.trim())||!int(sale.maxTripOre)||!int(sale.maxWeeklySales)||sale.maxWeeklySales>20||!sale.minRetained||Object.keys(sale.minRetained).length!==outfitKinds.length||!outfitKinds.every(k=>own(sale.minRetained,k)&&int(sale.minRetained[k])&&sale.minRetained[k]>=Math.max(1,shop?.targetOwned[k]??0)&&sale.minRetained[k]<=1000)))throw Error('Invalid wardrobe sale policy');
  if(initial)p.wardrobe={startedMinute:now,policy:structuredClone(q)};
  if(!p.wardrobe||!int(p.wardrobe.startedMinute)||p.wardrobe.startedMinute>now||JSON.stringify(q)!==JSON.stringify(p.wardrobe.policy))throw Error('Invalid wardrobe history or changed policy');
 }
@@ -621,7 +623,7 @@ function wardrobeHousehold(s,id){return (s.economy?.housingContracts??[]).find(h
 // the price ceiling is a synthetic proportional reference-price rule.
 function usedListing(e){
  const q=e?.outfitPurchase?.secondhand;
- return q?.synthetic===true&&int(q.stock)&&(q.stock>0||q.stock===0&&q.acceptsDonations===true)&&q.stock<=10000&&int(q.conditionPercent)&&q.conditionPercent>=1&&q.conditionPercent<100&&int(q.referencePriceOre)&&q.referencePriceOre>0&&int(q.referencePriceOre*q.conditionPercent)&&int(e.priceOre)&&e.priceOre>0&&e.priceOre<=Math.floor(q.referencePriceOre*q.conditionPercent/100);
+ return q?.synthetic===true&&int(q.stock)&&(q.stock>0||q.stock===0&&(q.acceptsDonations===true||q.acceptsSales===true))&&q.stock<=10000&&int(q.conditionPercent)&&q.conditionPercent>=1&&q.conditionPercent<100&&int(q.referencePriceOre)&&q.referencePriceOre>0&&int(q.referencePriceOre*q.conditionPercent)&&int(e.priceOre)&&e.priceOre>0&&e.priceOre<=Math.floor(q.referencePriceOre*q.conditionPercent/100);
 }
 function usedCommitted(w,eventId){
  const ids=new Set(w.bookings.filter(b=>b.eventId===eventId).map(b=>b.id));
@@ -641,6 +643,33 @@ function donationIndex(v,target){
  const k=target.outfitPurchase.kind,percent=target.outfitPurchase.secondhand.conditionPercent;
  return v.life.clean[k].findIndex(n=>n*100===percent*v.life.policy.maximumCondition);
 }
+// 9D-43: listing-specific merchant account with explicit opening cash.
+function merchantListing(e){
+ const q=e?.outfitPurchase?.secondhand;
+ return usedListing(e)&&q.acceptsSales===true&&int(q.openingCashOre)&&e.outfitPurchase.count===1;
+}
+function saleDefinition(w,e,p){
+ const q=e?.outfitSale,policy=p?.wardrobePolicy?.sale,target=w.catalog[q?.listingId];
+ return !!policy&&e?.kind==='outfit-sale'&&q?.synthetic===true&&policy.eventIds.includes(e.id)&&merchantListing(target)&&target.placeId===e.placeId&&p.wardrobePolicy.acceptedKinds.includes(target.outfitPurchase.kind)&&int(q.payoutOre)&&q.payoutOre>0&&q.payoutOre<target.priceOre&&e.priceOre===0&&int(e.durationMinutes)&&e.durationMinutes>=10&&e.durationMinutes<=90?target:null;
+}
+function merchantState(w,e){
+ if(w.archive)throw Error('Restore merchant history');
+ const b=new Map(w.bookings.map(b=>[b.id,b])),q=e.outfitPurchase.secondhand;
+ let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0;
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status==='cancelled')continue;
+  const event=w.catalog[b.get(l.bookingId)?.eventId];
+  if(event?.id===e.id&&l.status==='completed'&&l.bookingId.startsWith('["9d40-outfit",'))receiptsOre+=l.priceOre;
+  if(event?.kind==='outfit-sale'&&event.outfitSale?.listingId===e.id&&l.bookingId.startsWith('["9d43-sale",')){
+   if(l.status==='completed'){payoutOre+=event.outfitSale.payoutOre;acquired++;}
+   else if(['active','pending'].includes(l.status))reservedPayoutOre+=event.outfitSale.payoutOre;
+  }
+ }
+ const balanceOre=q.openingCashOre+receiptsOre-payoutOre,availableOre=balanceOre-reservedPayoutOre;
+ if(![receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired].every(int))throw Error('Merchant cash exceeded');
+ return {openingCashOre:q.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired};
+}
+function acquiredStock(w,e){return merchantListing(e)?merchantState(w,e).acquired:0;}
 function outfitPurchase(e,p){
  const q=e?.outfitPurchase,shop=p?.wardrobePolicy?.shopping;
  return !!shop&&e?.kind==='outfit-purchase'&&q?.synthetic===true&&p.wardrobePolicy.acceptedKinds.includes(q.kind)&&int(q.count)&&q.count>=1&&q.count<=10&&int(e.priceOre)&&e.priceOre>0&&int(e.durationMinutes)&&e.durationMinutes>=10&&e.durationMinutes<=90&&shop.eventIds.includes(e.id)&&(q.secondhand===undefined||usedListing(e)&&!!shop.secondhand&&q.secondhand.conditionPercent>=shop.secondhand.minimumConditionPercent&&Math.floor(p.wardrobePolicy.lifecycle.maximumCondition*q.secondhand.conditionPercent/100)>=1);
@@ -666,9 +695,9 @@ function wardrobeStates(s,ids){
   const p=s.profiles[id],q=p?.wardrobePolicy;if(!q)continue;
   const origin=p.wardrobe.startedMinute;
   if(w.archive&&w.archive.throughMinute>origin)throw Error('Restore wardrobe history');
-  states.set(id,{clean:{...q.openingClean},worn:q.openingWorn,dirty:[],changes:0,washed:0,purchased:0,purchasedUsed:0,donated:0,...(q.lifecycle?{life:{policy:q.lifecycle,clean:Object.fromEntries(outfitKinds.map(k=>[k,Array(q.openingClean[k]).fill(q.lifecycle.maximumCondition)])),wornCondition:q.lifecycle.openingWornCondition,wornSince:origin,retired:0,retiredChanges:[],repairs:0}}:{})});
+  states.set(id,{clean:{...q.openingClean},worn:q.openingWorn,dirty:[],changes:0,washed:0,purchased:0,purchasedUsed:0,donated:0,sold:0,...(q.lifecycle?{life:{policy:q.lifecycle,clean:Object.fromEntries(outfitKinds.map(k=>[k,Array(q.openingClean[k]).fill(q.lifecycle.maximumCondition)])),wornCondition:q.lifecycle.openingWornCondition,wornSince:origin,retired:0,retiredChanges:[],repairs:0}}:{})});
  }
- const events=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&(states.has(l.actorId)&&(l.bookingId.startsWith('["9d38-care",')||l.bookingId.startsWith('["9d40-outfit",')||l.bookingId.startsWith('["9d41-repair",')||l.bookingId.startsWith('["9d42-donation",'))||l.bookingId.startsWith('["9d35-chore",'))).sort((a,b)=>a.end-b.end||cmp(a.id,b.id));
+ const events=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&(states.has(l.actorId)&&(l.bookingId.startsWith('["9d38-care",')||l.bookingId.startsWith('["9d40-outfit",')||l.bookingId.startsWith('["9d41-repair",')||l.bookingId.startsWith('["9d42-donation",')||l.bookingId.startsWith('["9d43-sale",'))||l.bookingId.startsWith('["9d35-chore",'))).sort((a,b)=>a.end-b.end||cmp(a.id,b.id));
  for(const l of events){
   const b=bookings.get(l.bookingId),e=w.catalog[b?.eventId];if(!e)throw Error('Missing wardrobe event');
   if(l.bookingId.startsWith('["9d40-outfit",')){
@@ -676,10 +705,16 @@ function wardrobeStates(s,ids){
    if(!outfitPurchase(e,p)||l.priceOre!==e.priceOre||e.placeId===w.agents[l.actorId].homeId||outfitOwned(v,q.kind)+q.count>shop.targetOwned[q.kind]||outfitKinds.reduce((n,k)=>n+outfitOwned(v,k),0)+q.count>shop.maxOwned)throw Error('Invalid completed outfit purchase');
    v.clean[q.kind]+=q.count;v.purchased+=q.count;
    if(q.secondhand!==undefined){
-    if(w.archive||usedCommitted(w,e.id)>q.secondhand.stock+donatedStock(w,e.id))throw Error('Secondhand stock cannot be reconciled');
+    if(w.archive||usedCommitted(w,e.id)>q.secondhand.stock+donatedStock(w,e.id)+acquiredStock(w,e))throw Error('Secondhand stock cannot be reconciled');
     v.purchasedUsed+=q.count;
    }
    if(v.life)v.life.clean[q.kind].push(...Array(q.count).fill(q.secondhand?Math.floor(v.life.policy.maximumCondition*q.secondhand.conditionPercent/100):v.life.policy.maximumCondition));
+  }else if(l.bookingId.startsWith('["9d43-sale",')){
+   const p=s.profiles[l.actorId],v=states.get(l.actorId),target=saleDefinition(w,e,p),policy=p.wardrobePolicy.sale;
+   if(!target||!v.life||e.placeId===w.agents[l.actorId].homeId||l.priceOre!==0)throw Error('Invalid completed outfit sale');
+   const k=target.outfitPurchase.kind,i=donationIndex(v,target);
+   if(i<0||outfitOwned(v,k)<=policy.minRetained[k])throw Error('Sale exceeds accepted surplus or condition');
+   v.life.clean[k].splice(i,1);v.clean[k]--;v.sold++;
   }else if(l.bookingId.startsWith('["9d42-donation",')){
    const p=s.profiles[l.actorId],v=states.get(l.actorId),target=donationDefinition(w,e,p),policy=p.wardrobePolicy.donation;
    if(!target||!v.life||e.placeId===w.agents[l.actorId].homeId||l.priceOre!==0)throw Error('Invalid completed outfit donation');
@@ -810,10 +845,11 @@ export function secondhandMarketReview(s){
  return Object.values(s.calendar.catalog).filter(e=>e.kind==='outfit-purchase'&&usedListing(e)).sort((a,b)=>cmp(a.id,b.id)).map(e=>{
   const q=e.outfitPurchase.secondhand,committed=usedCommitted(s.calendar,e.id);
   const donated=donatedStock(s.calendar,e.id);
-  if(committed>q.stock+donated)throw Error('Secondhand stock exceeded');
+  const acquired=acquiredStock(s.calendar,e);
+  if(committed>q.stock+donated+acquired)throw Error('Secondhand stock exceeded');
   const ids=new Set(s.calendar.bookings.filter(b=>b.eventId===e.id).map(b=>b.id));
   const sold=s.calendar.legs.filter(l=>l.type==='event'&&l.status==='completed'&&ids.has(l.bookingId)).length*e.outfitPurchase.count;
-  return {eventId:e.id,placeId:e.placeId,kind:e.outfitPurchase.kind,conditionPercent:q.conditionPercent,priceOre:e.priceOre,referencePriceOre:q.referencePriceOre,openingStock:q.stock,...(q.acceptsDonations?{donated}:{}),sold,reserved:committed-sold,available:q.stock+donated-committed};
+  return {eventId:e.id,placeId:e.placeId,kind:e.outfitPurchase.kind,conditionPercent:q.conditionPercent,priceOre:e.priceOre,referencePriceOre:q.referencePriceOre,openingStock:q.stock,...(q.acceptsDonations?{donated}:{}),sold,reserved:committed-sold,available:q.stock+donated+acquired-committed,...(merchantListing(e)?{merchant:merchantState(s.calendar,e)}:{})};
  });
 }
 function planOutfitShopping(s,limit){
@@ -825,7 +861,7 @@ function planOutfitShopping(s,limit){
   for(const eventId of shop.eventIds){
    const e=w.catalog[eventId];if(!outfitPurchase(e,p)||e.placeId===a.homeId)continue;
    const q=e.outfitPurchase,deficit=shop.targetOwned[q.kind]-outfitOwned(v,q.kind);
-   if(q.count>deficit||owned+q.count>shop.maxOwned||q.secondhand&&(w.archive||usedCommitted(w,e.id)+q.count>q.secondhand.stock+donatedStock(w,e.id)))continue;
+   if(q.count>deficit||owned+q.count>shop.maxOwned||q.secondhand&&(w.archive||usedCommitted(w,e.id)+q.count>q.secondhand.stock+donatedStock(w,e.id)+acquiredStock(w,e)))continue;
    const out=route(w,a,a.homeId,e.placeId),back=route(w,a,e.placeId,a.homeId);if(!out||!back)continue;
    const start=Math.max(now+out.minutes,e.startMinute??0),end=start+e.durationMinutes,finish=end+back.minutes,total=e.priceOre+out.costOre+back.costOre;
    if(finish>Math.min(now+limit,base+1440)||e.endMinute!=null&&end>e.endMinute||job&&job.weekdays.includes(day%7)&&start-out.minutes<base+job.endMinute&&finish>base+job.startMinute||!int(total)||total>shop.maxTripOre||total>shop.weeklyBudgetOre-used||!canSpendDiscretionary(s,id,total))continue;
@@ -867,6 +903,36 @@ function planOutfitDonations(s,limit){
   }
  }
 }
+export function wardrobeSaleReview(s,id){
+ validate(s);const p=s.profiles[id];if(!p?.wardrobePolicy?.sale)return null;
+ validateWardrobe(p,s.calendar.minute);const v=wardrobeState(s,id),entries=s.economy.accounts[id].entries.filter(e=>e.kind==='outfit-sale');
+ const legs=s.calendar.legs.filter(l=>l.actorId===id&&l.status!=='cancelled'&&l.bookingId.startsWith('["9d43-sale",'));
+ return {synthetic:true,actorId:id,soldOutfits:v.sold,proceedsOre:entries.reduce((n,e)=>n+e.amountOre,0),travelSpentOre:legs.filter(l=>['active','completed'].includes(l.status)).reduce((n,l)=>n+l.priceOre,0),reservedOre:legs.filter(l=>l.status==='pending').reduce((n,l)=>n+l.priceOre,0)};
+}
+function planOutfitSales(s,limit){
+ const now=s.calendar.minute,day=Math.floor(now/1440),base=day*1440,week=Math.floor(now/10080);
+ for(const id of Object.keys(s.profiles).sort(cmp)){
+  const p=s.profiles[id],policy=p.wardrobePolicy?.sale,w=s.calendar,a=w.agents[id],job=p.economyPolicy?.work;
+  if(!policy||w.archive||a.placeId!==a.homeId||p.needs.hunger>=65||p.needs.fatigue>=75||w.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status)))continue;
+  const count=w.legs.filter(l=>l.actorId===id&&l.type==='event'&&l.status!=='cancelled'&&l.start>=week*10080&&l.bookingId.startsWith('["9d43-sale",')).length;
+  if(count>=policy.maxWeeklySales)continue;
+  const v=wardrobeState(s,id),options=[];
+  for(const eventId of policy.eventIds){
+   const e=w.catalog[eventId],target=saleDefinition(w,e,p);if(!target||e.placeId===a.homeId||merchantState(w,target).availableOre<e.outfitSale.payoutOre)continue;
+   const k=target.outfitPurchase.kind;
+   if(outfitOwned(v,k)<=policy.minRetained[k]||donationIndex(v,target)<0)continue;
+   const out=route(w,a,a.homeId,e.placeId),back=route(w,a,e.placeId,a.homeId);if(!out||!back)continue;
+   const start=Math.max(now+out.minutes,e.startMinute??0),end=start+e.durationMinutes,finish=end+back.minutes,total=out.costOre+back.costOre;
+   if(finish>Math.min(now+limit,base+1440)||e.endMinute!=null&&end>e.endMinute||job&&job.weekdays.includes(day%7)&&start-out.minutes<base+job.endMinute&&finish>base+job.startMinute||!int(total)||total>policy.maxTripOre||total>=e.outfitSale.payoutOre||!canSpendDiscretionary(s,id,total))continue;
+   options.push({e,start,out,back,total,net:e.outfitSale.payoutOre-total});
+  }
+  options.sort((a,b)=>b.net-a.net||cmp(a.e.id,b.e.id));
+  for(const {e,start,out,back} of options){
+   const r=reserve(w,{bookingId:JSON.stringify(['9d43-sale',now,id,e.id]),eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:{outRoute:out.id,returnRoute:back.id}}});
+   if(r.ok){s.calendar=r.world;break;}
+  }
+ }
+}
 function planOutfitRepairs(s,limit){
  const now=s.calendar.minute,day=Math.floor(now/1440),base=day*1440;
  for(const id of Object.keys(s.profiles).sort(cmp)){
@@ -900,6 +966,7 @@ function choose(s){
  planPersonalCare(s,STEP);
  planHouseholdChores(s,STEP);
  planHouseholdSupplies(s,STEP);
+ planOutfitSales(s,STEP);
  planOutfitDonations(s,STEP);
  planOutfitRepairs(s,STEP);
  planOutfitShopping(s,STEP);
@@ -974,6 +1041,12 @@ function settle(s,target){
    const e=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId).eventId];
    expireFood(p,s.calendar.agents[id],l.end);
    settlePantry(s,id,p,e,l);
+   if(e.kind==='outfit-sale'&&l.bookingId.startsWith('["9d43-sale",')){
+    const listing=saleDefinition(s.calendar,e,p);if(!listing)throw Error('Invalid sale settlement');
+    wardrobeState(s,id);merchantState(s.calendar,listing);
+    creditOutfitSale(s,id,l,listing.id,e.outfitSale.payoutOre);
+    s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'outfit-sale']),kind:'outfit-sale',bookingId:l.bookingId,minute:l.end,listingId:listing.id,proceedsOre:e.outfitSale.payoutOre,outcome:'completed'});
+   }
    if(e.kind==='outfit-donation'&&l.bookingId.startsWith('["9d42-donation",')&&donationDefinition(s.calendar,e,p))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'outfit-donation']),kind:'outfit-donation',bookingId:l.bookingId,minute:l.end,listingId:e.outfitDonation.listingId,outcome:'completed'});
    if(e.kind==='outfit-repair'&&l.bookingId.startsWith('["9d41-repair",')&&repairDefinition(e,p))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'outfit-repair']),kind:'outfit-repair',bookingId:l.bookingId,minute:l.end,outfitKind:e.outfitRepair.kind,durationMinutes:l.end-l.start,outcome:'completed'});
    if(e.kind==='outfit-purchase'&&l.bookingId.startsWith('["9d40-outfit",')&&outfitPurchase(e,p))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'outfit-purchase']),kind:'outfit-purchase',bookingId:l.bookingId,minute:l.end,outfitKind:e.outfitPurchase.kind,count:e.outfitPurchase.count,priceOre:l.priceOre,...(e.outfitPurchase.secondhand?{secondhand:true,conditionPercent:e.outfitPurchase.secondhand.conditionPercent}:{}),outcome:'completed'});
@@ -1021,7 +1094,7 @@ export function advancePilot(state,target){
   // keeps meal memory chronology independent of a save during the return.
   let boundary=Math.min(target,s.nextDecision);
   for(const l of s.calendar.legs){
-   if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",')||l.bookingId.startsWith('["9d10-hosted",')||l.bookingId.startsWith('["9d37-supply",')||l.bookingId.startsWith('["9d40-outfit",')||l.bookingId.startsWith('["9d42-donation",')||l.bookingId.startsWith('["9d28-support",')&&s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId]?.familySupport?.task==='food-delivery')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
+   if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",')||l.bookingId.startsWith('["9d10-hosted",')||l.bookingId.startsWith('["9d37-supply",')||l.bookingId.startsWith('["9d40-outfit",')||l.bookingId.startsWith('["9d42-donation",')||l.bookingId.startsWith('["9d43-sale",')||l.bookingId.startsWith('["9d28-support",')&&s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId]?.familySupport?.task==='food-delivery')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
   }
   // A shared pantry must settle at each stock operation's end before
   // another resident's clock advancement can expire or reorder its lots.
