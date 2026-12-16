@@ -2,7 +2,7 @@
 // Do not remove existing inline sources until the integrated popup passes parity.
 type RecordLike = Record<string, unknown>;
 export type ContextSource = { label: string; url: string; detail: string };
-export type ContextSourceGroup = { kind: "story" | "chronology"; id: string; title: string; sources: ContextSource[] };
+export type ContextSourceGroup = { kind: "story" | "chronology" | "article"; id: string; title: string; sources: ContextSource[] };
 
 const text = (v: unknown): string => typeof v === "string" || typeof v === "number" ? String(v).trim() : "";
 const records = (v: unknown): RecordLike[] => Array.isArray(v) ? v.filter((r): r is RecordLike => !!r && typeof r === "object" && !Array.isArray(r)) : [];
@@ -44,6 +44,8 @@ export function collectPlaceContextSourceGroups(placeId: string, stories: unknow
   records(articles).forEach(article => {
     const owner = text(article.place_id || article.place);
     if (owner && owner !== placeId) return;
+    const articleSources = collectContextSources(article.sources);
+    if (articleSources.length) groups.push({kind:"article",id:text(article.id) || "article-" + groups.length,title:text(article.title || article.name || article.label) || "Artikkel",sources:articleSources});
     records(article.chronology).forEach(row => {
       const period = text(row.year || row.date || row.period);
       const title = text(row.title || row.text || row.event);
