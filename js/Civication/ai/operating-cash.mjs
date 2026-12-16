@@ -6,7 +6,8 @@ export function replayOperatingCash(h,events){
  let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0,reservedWageOre=0,earnedWageOre=0,paidWageOre=0,materialReservedOre=0,materialPaidOre=0,wholesaleReceiptsOre=0,consumedUnits=0;
  let freightReservedOre=0,freightPaidOre=0,freightReceivedOre=0;
  const freightRefs=new Map(),freightCredits=new Set(),capitalRefs=new Set(),dividendRefs=new Set();
- let contributedCapitalOre=0,dividendsPaidOre=0;
+ let contributedCapitalOre=0,dividendsPaidOre=0,loanPrincipalOre=0,loanInterestPaidOre=0,loanPrincipalPaidOre=0,loanReceivedOre=0;
+ const loanRefs=new Map(),loanPayments=new Set();
  events=[...events].sort((a,b)=>a.minute-b.minute||a.order-b.order);
  let balanceOre=h.openingCashOre,assessedOre=0,paidOre=0,arrearsOre=0;
  for(const e of events){
@@ -33,13 +34,22 @@ export function replayOperatingCash(h,events){
    capitalRefs.add(e.ref);balanceOre+=e.amount;contributedCapitalOre+=e.amount;
    if(!int(contributedCapitalOre))throw Error('Unsafe contributed capital');
   }
+  else if(e.kind==='business-loan-credit'){
+   if(!int(e.amount)||!e.amount||typeof e.ref!=='string'||loanRefs.has(e.ref))throw Error('Invalid business loan credit');
+   loanRefs.set(e.ref,e.amount);balanceOre+=e.amount;loanPrincipalOre+=e.amount;loanReceivedOre+=e.amount;
+  }
+  else if(e.kind==='business-loan-debit'){
+   const remaining=loanRefs.get(e.loanRef),free=balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre;
+   if(!int(remaining)||!int(e.principalOre)||!e.principalOre||e.principalOre>remaining||!int(e.interestOre)||!int(e.amount)||e.amount!==e.principalOre+e.interestOre||typeof e.ref!=='string'||loanPayments.has(e.ref)||e.amount>free)throw Error('Unfunded or duplicate business loan repayment');
+   loanPayments.add(e.ref);loanRefs.set(e.loanRef,remaining-e.principalOre);balanceOre-=e.amount;loanPrincipalOre-=e.principalOre;loanPrincipalPaidOre+=e.principalOre;loanInterestPaidOre+=e.interestOre;
+  }
   else if(e.kind==='dividend-debit'){
    // Conservative cash distribution limit: cover accrued costs, committed
    // freight and wages, existing cash reserve and all paid-in principal.
-   const profit=receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre;
+   const profit=receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre-loanInterestPaidOre;
    const headroom=balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre;
    const principalFloor=balanceOre-h.openingCashOre-contributedCapitalOre;
-   if(!int(e.amount)||e.amount===0||typeof e.ref!=='string'||dividendRefs.has(e.ref)||arrearsOre>0||e.amount>Math.min(profit,headroom,principalFloor))throw Error('Unfunded or duplicate dividend');
+   if(!int(e.amount)||e.amount===0||typeof e.ref!=='string'||dividendRefs.has(e.ref)||arrearsOre>0||loanPrincipalOre>0||e.amount>Math.min(profit,headroom,principalFloor))throw Error('Unfunded or duplicate dividend');
    dividendRefs.add(e.ref);balanceOre-=e.amount;dividendsPaidOre+=e.amount;
    if(!int(dividendsPaidOre))throw Error('Unsafe dividends');
   }
@@ -50,11 +60,11 @@ export function replayOperatingCash(h,events){
   else if(e.kind==='bill'){assessedOre+=e.amount;arrearsOre+=e.amount;}else throw Error('Unknown operating ledger event');
   const payment=Math.min(arrearsOre,Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre));
   balanceOre-=payment;paidOre+=payment;arrearsOre-=payment;
-  if(![balanceOre,reservedPayoutOre,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,assessedOre,paidOre,arrearsOre,freightReservedOre,freightPaidOre,freightReceivedOre].every(int))throw Error('Unsafe business settlement');
+  if(![balanceOre,reservedPayoutOre,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,assessedOre,paidOre,arrearsOre,freightReservedOre,freightPaidOre,freightReceivedOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre].every(int))throw Error('Unsafe business settlement');
  }
  const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre);
 
- const distributableOre=arrearsOre>0?0:Math.max(0,Math.min(availableOre,balanceOre-h.openingCashOre-contributedCapitalOre,receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre));
+ const distributableOre=arrearsOre>0||loanPrincipalOre>0?0:Math.max(0,Math.min(availableOre,balanceOre-h.openingCashOre-contributedCapitalOre,receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre-loanInterestPaidOre));
  if(!int(distributableOre))throw Error('Unsafe dividend headroom');
- return {...(capitalRefs.size?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
+ return {...(loanRefs.size?{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}:{}),...(capitalRefs.size?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
 }
