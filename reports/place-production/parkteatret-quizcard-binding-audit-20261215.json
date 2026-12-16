@@ -1,0 +1,188 @@
+{
+  "schema": "parkteatret_quizcard_binding_audit_v1",
+  "date": "2026-12-15",
+  "status": "unpublished_static_audit",
+  "sourceBlobs": {
+    "recovery": "00f4ec4323cda1085b5f856050bdf9b669180050",
+    "quizCard": "0256bf3828985a3d36bc1dd64618714a389d2814",
+    "legacyFlat": "29d4685e0986d55701615cc234ed689a6067b1de"
+  },
+  "checks": [
+    {
+      "number": 1,
+      "candidate": "pt_recovery_q01",
+      "claim": "pt_recovery_c02",
+      "candidateExists": true,
+      "claimExists": true,
+      "candidateClaimMatches": true,
+      "candidateAnswerMatches": true,
+      "answerKeyMatches": true,
+      "optionMatches": true,
+      "canonicalFullquizId": null,
+      "legacyReuseCandidate": "parkteatret_quiz_1"
+    },
+    {
+      "number": 2,
+      "candidate": "pt_recovery_q29",
+      "claim": "pt_recovery_c02",
+      "candidateExists": true,
+      "claimExists": true,
+      "candidateClaimMatches": true,
+      "candidateAnswerMatches": true,
+      "answerKeyMatches": true,
+      "optionMatches": true,
+      "canonicalFullquizId": null,
+      "legacyReuseCandidate": "parkteatret_quiz_2"
+    },
+    {
+      "number": 3,
+      "candidate": "pt_recovery_q02",
+      "claim": "pt_recovery_c03",
+      "candidateExists": true,
+      "claimExists": true,
+      "candidateClaimMatches": true,
+      "candidateAnswerMatches": true,
+      "answerKeyMatches": true,
+      "optionMatches": true,
+      "canonicalFullquizId": null,
+      "legacyReuseCandidate": null
+    },
+    {
+      "number": 4,
+      "candidate": "pt_recovery_q03",
+      "claim": "pt_recovery_c05",
+      "candidateExists": true,
+      "claimExists": true,
+      "candidateClaimMatches": true,
+      "candidateAnswerMatches": true,
+      "answerKeyMatches": true,
+      "optionMatches": true,
+      "canonicalFullquizId": null,
+      "legacyReuseCandidate": null
+    },
+    {
+      "number": 5,
+      "candidate": "pt_recovery_q04",
+      "claim": "pt_recovery_c06",
+      "candidateExists": true,
+      "claimExists": true,
+      "candidateClaimMatches": true,
+      "candidateAnswerMatches": true,
+      "answerKeyMatches": true,
+      "optionMatches": true,
+      "canonicalFullquizId": null,
+      "legacyReuseCandidate": null
+    },
+    {
+      "number": 6,
+      "candidate": "pt_recovery_q07",
+      "claim": "pt_recovery_c11",
+      "candidateExists": true,
+      "claimExists": true,
+      "candidateClaimMatches": true,
+      "candidateAnswerMatches": true,
+      "answerKeyMatches": true,
+      "optionMatches": true,
+      "canonicalFullquizId": null,
+      "legacyReuseCandidate": null
+    },
+    {
+      "number": 7,
+      "candidate": "pt_recovery_q10",
+      "claim": "pt_recovery_c15",
+      "candidateExists": true,
+      "claimExists": true,
+      "candidateClaimMatches": true,
+      "candidateAnswerMatches": true,
+      "answerKeyMatches": true,
+      "optionMatches": true,
+      "canonicalFullquizId": null,
+      "legacyReuseCandidate": null
+    },
+    {
+      "number": 8,
+      "candidate": "pt_recovery_q11",
+      "claim": "pt_recovery_c16",
+      "candidateExists": true,
+      "claimExists": true,
+      "candidateClaimMatches": true,
+      "candidateAnswerMatches": true,
+      "answerKeyMatches": true,
+      "optionMatches": true,
+      "canonicalFullquizId": null,
+      "legacyReuseCandidate": null
+    },
+    {
+      "number": 9,
+      "candidate": "pt_recovery_q17",
+      "claim": "pt_recovery_c27",
+      "candidateExists": true,
+      "claimExists": true,
+      "candidateClaimMatches": true,
+      "candidateAnswerMatches": true,
+      "answerKeyMatches": true,
+      "optionMatches": true,
+      "canonicalFullquizId": null,
+      "legacyReuseCandidate": "parkteatret_quiz_4"
+    },
+    {
+      "number": 10,
+      "candidate": "pt_recovery_q24",
+      "claim": "pt_recovery_c33",
+      "candidateExists": true,
+      "claimExists": true,
+      "candidateClaimMatches": true,
+      "candidateAnswerMatches": true,
+      "answerKeyMatches": true,
+      "optionMatches": true,
+      "canonicalFullquizId": null,
+      "legacyReuseCandidate": null
+    }
+  ],
+  "legacyDecisions": [
+    {
+      "id": "parkteatret_quiz_1",
+      "cardNumber": 1,
+      "decision": "same fact; preserve ID if reuse is approved"
+    },
+    {
+      "id": "parkteatret_quiz_2",
+      "cardNumber": 2,
+      "decision": "same opening-date question; existing answer 1921 differs from sourced 1907; correction and progression review before binding"
+    },
+    {
+      "id": "parkteatret_quiz_3",
+      "cardNumber": null,
+      "decision": "different renovation period from card 4; do not bind"
+    },
+    {
+      "id": "parkteatret_quiz_4",
+      "cardNumber": 9,
+      "decision": "same capacity topic but revised question explicitly standing capacity; preserve only after migration review"
+    },
+    {
+      "id": "parkteatret_quiz_5",
+      "cardNumber": null,
+      "decision": "no matching card item; retain legacy record pending separate evidence review"
+    }
+  ],
+  "newIdCandidates": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+  ],
+  "canonicalIdsAllocated": 0,
+  "activation": false,
+  "formalRuntimeTestsRun": false,
+  "media": {
+    "network": "DNS resolution failed for commons.wikimedia.org; direct download also failed",
+    "newPhotos": 0,
+    "existingLogoBackup": "https://drive.google.com/open?id=1wESQdgGqqSIpWn8eC5fOnuEr89ClO_",
+    "logoGitBlob": "21eef8fbcd3f32e2d0958b459802ae6eb59ffd05"
+  },
+  "note": "Candidate matches are not canonical fullquiz bindings; preserve historical 30-question set and active flat records. No manifest changes."
+}

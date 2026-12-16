@@ -1,0 +1,34 @@
+name: Parkteatret full app gallery review
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-gallery-app-review.yml'
+      - 'scripts/verify-parkteatret-gallery-app.mjs'
+      - 'js/ui/place-card.js'
+      - 'tests/place-card-media-gallery-browser.test.mjs'
+      - 'data/places/musikk/oslo/places_musikk/parkteatret.json'
+      - 'data/runtime/place-open/parkteatret.json'
+permissions:
+  contents: read
+jobs:
+  app:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/production/parkteatret-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node --check scripts/verify-parkteatret-gallery-app.mjs
+      - run: node --test tests/place-card-media-gallery-browser.test.mjs
+      - run: node scripts/verify-parkteatret-gallery-app.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parkteatret-gallery-app-review
+          path: artifacts/parkteatret-gallery-app
+          if-no-files-found: warn

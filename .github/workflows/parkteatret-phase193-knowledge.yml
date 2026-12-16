@@ -1,0 +1,121 @@
+name: Parkteatret canonical Knowledge review
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-phase193-knowledge.yml'
+      - 'scripts/knowledge-canonical-data.mts'
+      - 'tests/parkteatret-music-evidence-handoff.test.mjs'
+      - 'tests/parkteatret-runtime-handoff.test.mjs'
+      - 'data/places/production/parkteatret.json'
+      - 'reports/place-production/parkteatret-phase188-music-evidence-handoff-20261216.json'
+      - 'reports/place-production/parkteatret-phase190-source-review-20261216.json'
+      - 'reports/place-production/parkteatret-phase186-music-profile-candidate-20261216.json'
+      - 'data/places/musikk/oslo/places_musikk/parkteatret.json'
+      - 'data/runtime/place-open/parkteatret.json'
+      - 'data/events/musikk/events_parkteatret.json'
+      - 'reports/place-production/parkteatret-phase172-calendar-handoff-20261215.json'
+permissions:
+  contents: read
+jobs:
+  canonical-knowledge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/parkteatret-music-evidence-handoff.test.mjs tests/parkteatret-runtime-handoff.test.mjs
+      - name: Generate canonical units and verify reproducibility
+        run: |
+          npm run knowledge:canonical:write
+          npm run knowledge:canonical:check
+      - name: Verify generated references and unchanged quiz manifest
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const root='data/knowledge/';
+          const manifest=read(root+'knowledge_manifest.json');
+          const paths=[manifest.runtime.canonicalRegistries.knowledge_units,...Object.values(manifest.runtime.subjectCanonicalRegistries).map(x=>x.knowledge_units)];
+          const all=paths.flatMap(p=>read(root+p).units);
+          const links=read('reports/place-production/parkteatret-phase193-knowledge-links.json');
+          const facts=read('data/places/production/parkteatret.json');
+          const handoff=read('reports/place-production/parkteatret-phase188-music-evidence-handoff-20261216.json');
+          const place=read('data/places/musikk/oslo/places_musikk/parkteatret.json');
+          assert.equal(links.claims.length,32);
+          assert.equal(links.cards.length,29);
+          assert.equal(links.quiz_reserves.length,6);
+          const ids=new Set(links.claims.map(x=>x.knowledge_unit_id));
+          assert.equal(ids.size,32);
+          const claimMap=new Map(links.claims.map(x=>[x.claim_id,x.knowledge_unit_id]));
+          assert.equal(claimMap.size,32);
+          assert.deepEqual([...claimMap.keys()].sort(),[...new Set(handoff.cards.flatMap(x=>x.proposedClaimIds))].sort());
+          for(const link of links.claims){
+            const hits=all.filter(x=>x.knowledge_unit_id===link.knowledge_unit_id);
+            assert.equal(hits.length,1,link.knowledge_unit_id);
+            if(link.resolution==='generated_from_verified_factuality'){
+              const fact=facts.claims.find(x=>x.id===link.claim_id);
+              assert.equal(hits[0].canonical_claim,fact.claim.trim());
+              assert.equal(hits[0].status,'reviewed');
+              assert.equal(hits[0].subject_id,'musikk');
+              assert.ok(hits[0].targets.place_ids.includes('parkteatret'));
+              assert.ok(hits[0].sources.some(x=>x.url===fact.sourceUrl));
+              assert.deepEqual(hits[0].quiz_refs,[]);
+            }
+          }
+          assert.equal(new Set(links.cards.map(x=>x.candidate_id)).size,29);
+          for(const source of handoff.cards){
+            const card=links.cards.find(x=>x.candidate_id===source.candidateId);
+            assert.ok(card,source.candidateId);
+            assert.equal(card.proposed_id,source.proposedId);
+            assert.deepEqual(card.knowledge_unit_ids,source.proposedClaimIds.map(id=>claimMap.get(id)),source.candidateId);
+            assert.ok(card.knowledge_unit_ids.every(id=>ids.has(id)));
+          }
+          assert.equal(new Set(links.quiz_reserves.map(x=>x.candidate_id)).size,6);
+          for(const source of handoff.quizReserveLinks){
+            const quiz=links.quiz_reserves.find(x=>x.candidate_id===source.candidateId);
+            assert.ok(quiz,source.candidateId);
+            assert.equal(quiz.knowledge_unit_id,claimMap.get(source.claimId));
+            assert.equal(quiz.status,'reserve_not_playable');
+          }
+          // Integration phase: verify the actual source and generated runtime cards.
+          const profile=place.music_profile;
+          assert.equal(profile.tracks.length,20);
+          assert.equal(profile.releases.length,9);
+          const cards=[...profile.tracks,...profile.releases];
+          assert.equal(new Set(cards.map(x=>x.id)).size,29);
+          assert.equal(new Set(cards.map(x=>x.candidateId)).size,29);
+          assert.equal(cards.reduce((n,x)=>n+x.knowledge_unit_ids.length,0),59);
+          assert.equal(new Set(cards.flatMap(x=>x.knowledge_unit_ids)).size,32);
+          for(const expected of links.cards){
+            const card=cards.find(x=>x.candidateId===expected.candidate_id);
+            assert.ok(card,expected.candidate_id);
+            assert.equal(card.id,expected.proposed_id);
+            assert.deepEqual(card.knowledge_unit_ids,expected.knowledge_unit_ids);
+            assert.deepEqual(card.claimIds.map(id=>claimMap.get(id)),expected.knowledge_unit_ids);
+            assert.ok(card.knowledge_unit_ids.every(id=>ids.has(id)));
+          }
+          const runtime=read('data/runtime/place-open/parkteatret.json');
+          assert.deepEqual(runtime.place.music_profile,profile);
+          assert.deepEqual(runtime.place.place_card_profile,place.place_card_profile);
+          assert.deepEqual(runtime.place.mediaGallery,place.mediaGallery);
+          assert.equal(place.mediaGallery.length,89);
+          assert.equal(runtime.events.length,0,'Unpublished calendar candidates must stay inactive');
+          console.log(JSON.stringify({claims:32,cards:29,reserves:6,newUnits:links.claims.filter(x=>x.resolution==='generated_from_verified_factuality').length,reusedUnits:links.claims.filter(x=>x.resolution==='reuse_exact_claim').length},null,2));
+          NODE
+          git diff --exit-code -- data/quiz/manifest.json data/places/musikk/oslo/places_musikk/parkteatret.json
+      - name: Save generated review patch
+        run: |
+          mkdir -p /tmp/parkteatret-knowledge-review
+          git status --short > /tmp/parkteatret-knowledge-review/status.txt
+          git diff --binary > /tmp/parkteatret-knowledge-review/generated.patch
+          cp reports/place-production/parkteatret-phase193-knowledge-links.json /tmp/parkteatret-knowledge-review/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parkteatret-phase193-canonical-knowledge-review
+          path: /tmp/parkteatret-knowledge-review/
+          retention-days: 30

@@ -1,0 +1,48 @@
+name: Parkteatret complete licensed gallery intake
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-gallery-full.yml'
+      - 'scripts/prepare-parkteatret-gallery-full.py'
+permissions:
+  contents: read
+concurrency:
+  group: parkteatret-gallery-full
+  cancel-in-progress: false
+jobs:
+  intake:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/production/parkteatret-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {category: 'Parkteatret, Oslo', group: main, shard: 0, shards: 2}
+          - {category: 'Parkteatret, Oslo', group: main, shard: 1, shards: 2}
+          - {category: 'Crap åppå park 2016', group: standup2016, shard: 0, shards: 2}
+          - {category: 'Crap åppå park 2016', group: standup2016, shard: 1, shards: 2}
+          - {category: 'Crap åppå park 2017', group: standup2017, shard: 0, shards: 3}
+          - {category: 'Crap åppå park 2017', group: standup2017, shard: 1, shards: 3}
+          - {category: 'Crap åppå park 2017', group: standup2017, shard: 2, shards: 3}
+    env:
+      PARK_CATEGORY: ${{ matrix.category }}
+      PARK_SHARD: ${{ matrix.shard }}
+      PARK_SHARDS: ${{ matrix.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - run: python -m py_compile scripts/prepare-parkteatret-gallery-full.py
+      - run: python scripts/prepare-parkteatret-gallery-full.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parkteatret-${{ matrix.group }}-${{ matrix.shard }}
+          path: parkteatret-gallery-full/
+          if-no-files-found: error
+          retention-days: 30

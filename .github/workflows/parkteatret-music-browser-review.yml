@@ -1,0 +1,27 @@
+name: Parkteatret isolated music collection browser review
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-music-browser-review.yml'
+      - 'tests/parkteatret-music-collection-browser.test.mjs'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/parkteatret-music-collection-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parkteatret-music-browser-review
+          path: parkteatret-music-browser-review/
+          if-no-files-found: warn

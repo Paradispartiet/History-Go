@@ -1,0 +1,49 @@
+{
+  "schema": "history_go_parkteatret_merge_preflight_v1",
+  "date": "2026-12-16",
+  "status": "read_only_three_way_preflight_not_merged",
+  "commonAncestor": "0dbf39db86dc7478ec9cead72e551e8574df7a89",
+  "mainSnapshot": "61b2508a01ec027dbdfb85a3f695dc8878804492",
+  "comparison": {
+    "productionAhead": 118,
+    "productionBehind": 100,
+    "productionChangedFiles": 204,
+    "mainChangedFiles": 105,
+    "sharedPaths": [
+      "data/places/places_index.json",
+      "js/ui/personal-collection-v1.js"
+    ]
+  },
+  "placeIndex": {
+    "baselineRows": 1538,
+    "mainRows": 1538,
+    "productionRows": 1539,
+    "mainChangedIds": [
+      "larvik_kirke",
+      "notteroy_kirke_faerder",
+      "tonsberg_domkirke"
+    ],
+    "productionChangedCount": 29,
+    "overlappingIds": [],
+    "resolution": "Regenerate index from merged canonical sources; do not select either generated index wholesale. Investigate incidental production index changes against merged canonical source."
+  },
+  "collectors": {
+    "baselineBlob": "f9fc7f13b973c20519bceddcf69a093b8159dc8a",
+    "mainBlob": "a96fa1bb86866a451361da15c5fb457d3079f71b",
+    "productionBlob": "274361fe2687b485b6e2d56cb68ef75838635304",
+    "pendingEntries": 2,
+    "productionEqualsBaselineAfterRemovingInsertions": true,
+    "uniqueMatchingMainAnchors": 2,
+    "simulatedMergePreservesMainAfterRemovingInsertions": true,
+    "resolution": "Preserve main collector career and insert both pending entries; do not activate memberships without separate gate."
+  },
+  "knowledge": {
+    "runId": 49772770629,
+    "jobId": 153335487737,
+    "statusAtCheck": "queued"
+  },
+  "limitations": [
+    "No actual Git merge or CI execution in this preflight.",
+    "Comparison applies only to observed snapshots; repeat before merging."
+  ]
+}

@@ -1,0 +1,58 @@
+name: Parkteatret licensed image staging
+
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-licensed-image-staging.yml'
+      - 'scripts/prepare-parkteatret-licensed-image-candidates.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: parkteatret-licensed-image-staging
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/production/parkteatret-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/parkteatret-recovery-20261215
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - run: python scripts/prepare-parkteatret-licensed-image-candidates.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parkteatret-licensed-image-candidates
+          path: bilder/kort/candidates/parkteatret-licensed/
+          retention-days: 14
+      - name: Save candidates only to production branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- bilder/kort/candidates/parkteatret-licensed/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage Parkteatret licensed image candidates and provenance (not activated)"
+          for attempt in 1 2 3; do
+            git fetch origin refs/heads/production/parkteatret-recovery-20261215
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort
+              echo "Concurrent candidate-file conflict; preserve review artifact and stop."
+              exit 1
+            fi
+            if git push origin HEAD:refs/heads/production/parkteatret-recovery-20261215; then
+              exit 0
+            fi
+          done
+          echo "Concurrent branch updates persisted; review artifact retained."
+          exit 1

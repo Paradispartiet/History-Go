@@ -1,0 +1,102 @@
+{
+  "schema": "history_go_parkteatret_gallery_merge_preflight_v1",
+  "date": "2026-12-16",
+  "branch": "production/parkteatret-recovery-20261215",
+  "baseCommit": "61b2508a01ec027dbdfb85a3f695dc8878804492",
+  "mergeBase": "0dbf39db86dc7478ec9cead72e551e8574df7a89",
+  "branchComparison": {
+    "status": "diverged",
+    "ahead": 118,
+    "behind": 100,
+    "reportedFiles": 204,
+    "tooLarge": null
+  },
+  "blobs": {
+    "place": "dadeff5d12e240033ee6ed11d79b5925266fd138",
+    "runtime": "ed4eb493b378d440637bd0cc217ddafa59232928",
+    "renderer": "a98f7281b8fa509c7d9b8aac155c5bb51cc3fa40",
+    "production": "1a234e2b0480f45943b5e394f53bccca287921f1"
+  },
+  "checks": {
+    "galleryCount": 87,
+    "runtimeGalleryMatches": true,
+    "mainRendererUnchangedFromGalleryBase": true,
+    "registeredManifest": true,
+    "metadataCoordinateSnapshotMatches": false,
+    "collectionProfilePresent": false,
+    "musicProfilePresent": false
+  },
+  "priorBrowserRun": {
+    "id": 49768574084,
+    "conclusion": "success",
+    "scope": "isolated renderer"
+  },
+  "currentRuntimeRun": {
+    "id": 49772612892,
+    "status": "queued at latest read"
+  },
+  "mergeDecision": "HOLD",
+  "blockers": [
+    "Runtime CI not yet completed",
+    "Recovery branch includes other unfinished Parkteatret work; do not merge entire branch based on gallery alone",
+    "Production coordinate snapshot differs from canonical place; reconcile through place production validation",
+    "Canonical collection and music profiles not present in place source at observed revision"
+  ],
+  "next": [
+    "Complete runtime CI",
+    "Coordinate with ongoing music and Knowledge production",
+    "Reconcile branch on latest main with ordinary Git merge/rebase, no force push",
+    "Rebuild generated indices and runtime; validate full app before merge"
+  ],
+  "scope": "Read-only comparison and preflight; no production activation or conflict resolution performed.",
+  "phase191": {
+    "date": "2026-12-16",
+    "runtimeRun": {
+      "id": 49772612892,
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Run node --test tests/parkteatret-gallery-runtime.test.mjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:place-open",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run place-open:check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node --test tests/place-card-media-gallery-browser.test.mjs",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "appRun": {
+      "id": 49773611051,
+      "status": "queued",
+      "conclusion": null
+    },
+    "coordinateSnapshotMatches": true,
+    "galleryCount": 87,
+    "canonicalWorkflowRecord": "not found at data/places/workflow/parkteatret.json on observed branch",
+    "collectionsConfigured": false,
+    "musicProfileConfigured": false,
+    "mergeDecision": "HOLD",
+    "remaining": [
+      "Actual full app gallery test",
+      "Complete canonical place workflow record and collection/music/Knowledge integration in coordinated production",
+      "Reconcile latest main and verify all required checks"
+    ],
+    "scope": "No new production activation; earlier observations retained for audit."
+  }
+}

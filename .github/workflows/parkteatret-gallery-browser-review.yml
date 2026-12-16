@@ -1,0 +1,48 @@
+name: Parkteatret gallery browser review
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-gallery-browser-review.yml'
+      - 'tests/place-card-media-gallery-browser.test.mjs'
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/production/parkteatret-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node --check js/ui/place-card.js
+      - name: Gallery browser regression
+        run: |
+          set -o pipefail
+          node --test tests/place-card-media-gallery-browser.test.mjs | tee gallery-browser-review.txt
+      - name: Verify candidate media manifest
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import crypto from 'node:crypto';
+          const report=JSON.parse(fs.readFileSync('reports/place-production/parkteatret-gallery-candidates-20261216.json','utf8'));
+          assert.equal(report.rows.length,89);
+          assert.equal(new Set(report.rows.map(r=>r.sourceId)).size,89);
+          assert.equal(new Set(report.rows.map(r=>r.imageMeta.sha256)).size,89);
+          for(const row of report.rows){
+            assert.equal(crypto.createHash('sha256').update(fs.readFileSync(row.image)).digest('hex'),row.imageMeta.sha256);
+            assert.ok(row.imageMeta.credit && row.imageMeta.licenseUrl && row.imageMeta.sourcePage);
+          }
+          console.log('89/89 candidate checksums and attribution fields verified');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parkteatret-gallery-browser-review
+          path: gallery-browser-review.txt
+          if-no-files-found: warn
