@@ -422,7 +422,11 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 20 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Labrus-mixtus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Noen hunner (rødnebb) skifter kjønn til sekundære hanner (blåstål) fra omkring sju års alder. Hannene utøver yngelpleie.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/leppefisk/blastal-og-rodnebb",
+    "reproductionSourceLabel": "Havforskningsinstituttet",
+    "reproductionSource2": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2023-59"
   },
   "emne_fauna_smaaflekket_rodhai": {
     "latin": "Scyliorhinus canicula",
@@ -480,7 +484,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 22 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Perca-fluviatilis.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyter tidlig om våren etter isgang på grunt vann. Eggene ligger i geléaktige strenger som festes til vannplanter og kvister.",
+    "reproductionSource": "https://snl.no/abbor",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_gjedde": {
     "latin": "Esox lucius",
@@ -499,7 +506,11 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 30 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Esox-lucius",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyter om våren. Store gyteklare hunner kan inneholde flere hundre tusen egg.",
+    "reproductionSource": "https://snl.no/gjedde",
+    "reproductionSourceLabel": "Store norske leksikon",
+    "reproductionSource2": "https://snl.no/gyting"
   },
   "emne_fauna_mort": {
     "latin": "Rutilus rutilus",
@@ -518,7 +529,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 14 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Rutilus_rutilus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gytingen foregår om våren på grunne områder eller i bekker og elver.",
+    "reproductionSource": "https://snl.no/mort",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_suter": {
     "latin": "Tinca tinca",
@@ -563,7 +577,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 19 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Scardinius-erythrophthalmus",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Varmekjær art som trenger forholdsvis høy vanntemperatur for å gyte.",
+    "reproductionSource": "https://snl.no/s%C3%B8rv",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_torsk": {
     "latin": "Gadus morhua",
@@ -731,7 +748,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Kan bli opptil 25 år.",
     "lifespanSource": "https://www.hi.no/hi/nettrapporter/fisken-og-havet-2020-6",
-    "lifespanSourceLabel": "Havforskningsinstituttet"
+    "lifespanSourceLabel": "Havforskningsinstituttet",
+    "reproduction": "Eggene flyter fritt i vannmassene, i motsetning til de øvrige norske leppefiskartene ifølge Havforskningsinstituttet.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/leppefisk/bergnebb",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_gronngylt": {
     "latin": "Symphodus melops",
@@ -751,7 +771,10 @@ const faunaFactProfiles={
     "lifespan": "Opptil 10 år, vanligvis ikke over 7–8 år; betydelig kortere levealder på Sørlandet.",
     "lifespanSource": "https://www.hi.no/hi/nettrapporter/fisken-og-havet-2020-6",
     "lifespanSourceLabel": "Havforskningsinstituttet",
-    "lifespanSource2": "https://www.hi.no/en/hi/nettrapporter/rapport-fra-havforskningen-2024-31"
+    "lifespanSource2": "https://www.hi.no/en/hi/nettrapporter/rapport-fra-havforskningen-2024-31",
+    "reproduction": "Hannene utøver yngelpleie. Størrelsesselektivt uttak av større hanner kan derfor påvirke reproduksjonen.",
+    "reproductionSource": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2023-59",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_slettvar": {
     "latin": "Scophthalmus rhombus",
@@ -789,7 +812,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29377"
-    }
+    },
+    "reproduction": "Individene utvikles først som hunner; noen skifter senere kjønn til hann. Kjønnsmodning som hunn er rapportert rundt 22 cm og kjønnsskifte ved 34–40 cm. Hannene utøver yngelpleie.",
+    "reproductionSource": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2023-59",
+    "reproductionSourceLabel": "Havforskningsinstituttet",
+    "reproductionSource2": "https://www.hi.no/hi/temasider/arter/leppefisk"
   },
   "emne_fauna_karuss": {
     "latin": "Carassius carassius",
@@ -850,7 +877,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 20 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Lota_lota.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Hunnen produserer svært mange egg, fra omkring 30 000 til fem millioner ifølge Store norske leksikon.",
+    "reproductionSource": "https://snl.no/lake_-_fiskeart",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_bergkutling": {
     "latin": "Pomatoschistus pictus",
@@ -1801,7 +1831,10 @@ const faunaFactProfiles={
     "sizeSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=246&genusname=Coregonus&speciesname=lavaretus",
     "lifespan": "I lite beskattede bestander kan siken bli over 30 år.",
     "lifespanSource": "https://snl.no/sik",
-    "lifespanSourceLabel": "Store norske leksikon"
+    "lifespanSourceLabel": "Store norske leksikon",
+    "reproduction": "Gyter vanligvis i oktober–november, men enkelte bestander gyter om vinteren eller våren. Gyting skjer både i rennende vann og på gytegrunner i innsjøer.",
+    "reproductionSource": "https://snl.no/sik",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_harr": {
     "latin": "Thymallus thymallus",
@@ -1820,7 +1853,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 14 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=208&genusname=Thymallus&speciesname=thymallus",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Hunnen velger et egnet gytested, og gytingen foregår parvis. Arten kan vandre betydelige avstander i elver for å gyte; opptil 125 km er registrert i Glomma.",
+    "reproductionSource": "https://snl.no/harr",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_lagesild": {
     "latin": "Coregonus albula",
@@ -1839,7 +1875,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 10 år (internasjonale data).",
     "lifespanSource": "https://fishbase.se/summary/231",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "I Mjøsa vandrer lagesilda om høsten til nedre Gudbrandsdalslågen for å gyte. Dette beskriver den lokale bestanden, ikke alle bestander.",
+    "reproductionSource": "https://snl.no/lagesild",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_gjors": {
     "latin": "Sander lucioperca",
@@ -1858,7 +1897,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 17 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=276&genusname=Sander&speciesname=lucioperca",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Hannen lager en gytegrop der hunnen legger eggene.",
+    "reproductionSource": "https://snl.no/gj%C3%B8rs",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_hork": {
     "latin": "Gymnocephalus cernuus",
@@ -2346,7 +2388,10 @@ const faunaFactProfiles={
     "lifespan": "Larvestadiet varer 4–5 år ifølge Store norske leksikon. Svenske kilder angir 5–8 år som larve og 1–3 år i havet før gyting. Dør etter gyting.",
     "lifespanSource": "https://snl.no/havni%C3%B8ye",
     "lifespanSourceLabel": "Store norske leksikon",
-    "lifespanSource2": "https://www.havochvatten.se/arter-och-livsmiljoer/arter-och-naturtyper/havsnejonoga.html"
+    "lifespanSource2": "https://www.havochvatten.se/arter-och-livsmiljoer/arter-och-naturtyper/havsnejonoga.html",
+    "reproduction": "Etter opphold i havet vandrer voksne individer tilbake til vassdrag for å gyte.",
+    "reproductionSource": "https://snl.no/havni%C3%B8ye",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_elvenioye": {
     "latin": "Lampetra fluviatilis",
@@ -2366,7 +2411,11 @@ const faunaFactProfiles={
     },
     "lifespan": "Larvestadium på 3–5 år, etterfulgt av omkring 1–3 år som voksen. Dør etter gyting.",
     "lifespanSource": "https://snl.no/elveni%C3%B8ye",
-    "lifespanSourceLabel": "Store norske leksikon"
+    "lifespanSourceLabel": "Store norske leksikon",
+    "reproduction": "Etter larvestadiet vandrer individer ut i større vassdrag eller innsjøer og vender tilbake til gyteområder. Voksne individer dør etter gyting.",
+    "reproductionSource": "https://snl.no/elveni%C3%B8ye",
+    "reproductionSourceLabel": "Store norske leksikon",
+    "reproductionSource2": "https://snl.no/ni%C3%B8yer"
   },
   "emne_fauna_bekkenioye": {
     "latin": "Lampetra planeri",
@@ -2386,7 +2435,11 @@ const faunaFactProfiles={
     "lifespan": "Larvestadiet varer omkring 3–7 år; voksne former gyter og dør deretter.",
     "lifespanSource": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/fish/brook-lamprey/",
     "lifespanSourceLabel": "Woodland Trust",
-    "lifespanSource2": "https://www.fishbase.se/summary/Lampetra-planeri.html"
+    "lifespanSource2": "https://www.fishbase.se/summary/Lampetra-planeri.html",
+    "reproduction": "Etter larvestadiet i bekkesedimentet omdannes individene til kjønnsmodne fisk og vandrer til gyteplassen. Arten blir kjønnsmoden direkte etter omdanningen.",
+    "reproductionSource": "https://snl.no/bekkeni%C3%B8ye",
+    "reproductionSourceLabel": "Store norske leksikon",
+    "reproductionSource2": "https://snl.no/ni%C3%B8yer"
   },
   "emne_fauna_arktisk_nioye": {
     "latin": "Lethenteron camtschaticum",
