@@ -565,7 +565,14 @@ const faunaFactProfiles={
     "distribution": "Nordøst-Atlanteren, fra Portugal til Barentshavet, særlig Nordsjøen; også sørlige Østersjøen, Island og Færøyene. Eldre middelhavsangivelser er trolig feilbestemmelser.",
     "biologySource": "https://snl.no/r%C3%B8dspette",
     "distributionSource": "https://snl.no/r%C3%B8dspette",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10436"
+    }
   },
   "emne_fauna_sei": {
     "latin": "Pollachius virens",
@@ -574,7 +581,14 @@ const faunaFactProfiles={
     "diet": "Ung sei lever av dyreplankton som krill og raudåte; større individer tar stadig mer fisk, blant annet sild og øyepål.",
     "biologySource": "https://snl.no/sei",
     "distributionSource": "https://snl.no/sei",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29106"
+    }
   },
   "emne_fauna_bergnebb": {
     "latin": "Ctenolabrus rupestris",
@@ -583,7 +597,14 @@ const faunaFactProfiles={
     "diet": "Muslinger og krepsdyr.",
     "biologySource": "https://snl.no/bergnebb",
     "distributionSource": "https://snl.no/bergnebb",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/14070"
+    }
   },
   "emne_fauna_gronngylt": {
     "latin": "Symphodus melops",
@@ -592,7 +613,14 @@ const faunaFactProfiles={
     "diet": "Små organismer i strandsonen.",
     "biologySource": "https://snl.no/gr%C3%B8nngylt",
     "distributionSource": "https://snl.no/gr%C3%B8nngylt",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/6180"
+    }
   },
   "emne_fauna_slettvar": {
     "latin": "Scophthalmus rhombus",
@@ -600,7 +628,14 @@ const faunaFactProfiles={
     "distribution": "Fra Middelhavet til Nordland, ofte på sand eller blandet bunn på 5–75 m.",
     "biologySource": "https://snl.no/slettvar",
     "distributionSource": "https://snl.no/slettvar",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20657"
+    }
   },
   "emne_fauna_berggylt": {
     "latin": "Labrus bergylta",
@@ -610,7 +645,14 @@ const faunaFactProfiles={
     "diet": "Børstemark, bløtdyr og krepsdyr.",
     "biologySource": "https://snl.no/berggylt",
     "distributionSource": "https://snl.no/berggylt",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29377"
+    }
   },
   "emne_fauna_karuss": {
     "latin": "Carassius carassius",
@@ -618,7 +660,14 @@ const faunaFactProfiles={
     "distribution": "Spredt i norske dammer og tjern, også på Vestlandet og nord til Tromsø; naturlig innvandring er omdiskutert.",
     "biologySource": "https://snl.no/karuss",
     "distributionSource": "https://snl.no/karuss",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9374"
+    }
   },
   "emne_fauna_krokle": {
     "latin": "Osmerus eperlanus",
@@ -626,7 +675,14 @@ const faunaFactProfiles={
     "distribution": "I Norge innsjøer og større elver på Østlandet, sørover til Vegårvassdraget; enkelte bestander vandrer mellom ferskvann og sjø.",
     "biologySource": "https://snl.no/kr%C3%B8kle",
     "distributionSource": "https://snl.no/kr%C3%B8kle",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9165"
+    }
   },
   "emne_fauna_lake": {
     "latin": "Lota lota",
@@ -635,7 +691,14 @@ const faunaFactProfiles={
     "diet": "Bunnlevende krepsdyr og småfisk.",
     "biologySource": "https://snl.no/lake_-_fiskeart",
     "distributionSource": "https://snl.no/lake_-_fiskeart",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27864"
+    }
   },
   "emne_fauna_bergkutling": {
     "latin": "Pomatoschistus pictus",
@@ -643,7 +706,14 @@ const faunaFactProfiles={
     "distribution": "Fra Kanariøyene til Nordland, også Middelhavet og Kattegat. Oftest nær bunnen, men svømmer også i de frie vannmassene.",
     "biologySource": "https://artsdatabanken.no/Widgets/237673/Bergkutling",
     "distributionSource": "https://artsdatabanken.no/Widgets/237673/Bergkutling",
-    "sourceLabel": "Artsdatabanken"
+    "sourceLabel": "Artsdatabanken",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/19646"
+    }
   },
   "emne_fauna_breiflabb": {
     "latin": "Lophius piscatorius",
@@ -653,7 +723,14 @@ const faunaFactProfiles={
     "diet": "Mest fisk; også krepsdyr og blekksprut.",
     "biologySource": "https://snl.no/breiflabb",
     "distributionSource": "https://snl.no/breiflabb",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/13842"
+    }
   },
   "emne_fauna_glattsil": {
     "latin": "Gymnammodytes semisquamatus",
@@ -661,7 +738,14 @@ const faunaFactProfiles={
     "distribution": "Fra Portugal til Shetland og Vest-Norge.",
     "biologySource": "https://snl.no/glattsil",
     "distributionSource": "https://snl.no/glattsil",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5697"
+    }
   },
   "emne_fauna_havsil": {
     "latin": "Ammodytes marinus",
