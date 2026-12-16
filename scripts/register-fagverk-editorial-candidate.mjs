@@ -50,12 +50,12 @@ function verifyRows(db){
  }
  return {entries,head:previous};
 }
-function openRegister(database,root,create){
+function openRegister(database,root,create,exclusive=false){
  const path=externalPath(database,root);
  let created=false,db;
  if(create){
   try{closeSync(openSync(path,'wx',0o600));created=true;}
-  catch(e){if(e.code!=='EEXIST')throw e;}
+  catch(e){if(e.code!=='EEXIST'||exclusive)throw e;}
  }
  try{
   privateFile(path);
@@ -95,6 +95,54 @@ export function inspectCandidateRegister(database,{root=ROOT}={}){
   return {schema:'hg-fagverk-candidate-staging-v1',receiptCount:entries.length,head,entries,productionRegisterImported:false,publicationAllowed:false,runtimeAllowed:false,canonicalWrites:0};
  }finally{db.close();}
 }
+
+const archiveLimit=64*1024*1024;
+const hex=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
+const rowKeys=['seq','candidate_sha256','receipt_sha256','previous','chain_digest','candidate_base64','receipt_json'];
+function archiveRows(db){
+ const {entries,head}=verifyRows(db),rows=[];
+ let total=0;
+ for(const row of db.prepare('SELECT * FROM candidate_receipts ORDER BY seq').iterate()){
+  const candidate_base64=Buffer.from(row.candidate_bytes).toString('base64');
+  total+=candidate_base64.length+Buffer.byteLength(row.receipt_json)+1024;
+  assert(total<=archiveLimit,'Candidate archive too large');
+  rows.push({seq:row.seq,candidate_sha256:row.candidate_sha256,receipt_sha256:row.receipt_sha256,previous:row.previous,chain_digest:row.chain_digest,candidate_base64,receipt_json:row.receipt_json});
+ }
+ return {schema:'hg-fagverk-candidate-archive-v1',head,receiptCount:entries.length,rows,productionRegisterImported:false,publicationAllowed:false,runtimeAllowed:false,canonicalWrites:0};
+}
+export function exportCandidateArchive(database,{root=ROOT}={}){
+ const db=openRegister(database,root,false);
+ try{
+  db.exec('BEGIN');
+  const archive=archiveRows(db),bytes=Buffer.from(JSON.stringify(archive)+'\n');
+  assert(bytes.length<=archiveLimit,'Candidate archive too large');
+  db.exec('COMMIT');
+  return {bytes,sha256:digest(bytes),head:archive.head,receiptCount:archive.receiptCount};
+ }finally{db.close();}
+}
+export function restoreCandidateArchive(bytes,{database,expectedSha256,root=ROOT}={}){
+ assert(Buffer.isBuffer(bytes)&&bytes.length>0&&bytes.length<=archiveLimit&&hex(expectedSha256)&&digest(bytes)===expectedSha256,'Archive SHA-256 mismatch or invalid bounds');
+ const archive=JSON.parse(bytes.toString('utf8'));
+ assert(archive&&Object.keys(archive).length===8&&archive.schema==='hg-fagverk-candidate-archive-v1'&&hex(archive.head)&&Number.isSafeInteger(archive.receiptCount)&&archive.receiptCount>=0&&Array.isArray(archive.rows)&&archive.receiptCount===archive.rows.length&&archive.productionRegisterImported===false&&archive.publicationAllowed===false&&archive.runtimeAllowed===false&&archive.canonicalWrites===0,'Invalid candidate archive scope');
+ const path=externalPath(database,root);
+ const db=openRegister(path,root,true,true);
+ let ok=false;
+ try{
+  db.exec('BEGIN IMMEDIATE');
+  const insert=db.prepare('INSERT INTO candidate_receipts VALUES(?,?,?,?,?,?,?)');
+  for(const [i,row] of archive.rows.entries()){
+   assert(row&&Object.keys(row).length===rowKeys.length&&rowKeys.every(k=>Object.hasOwn(row,k))&&row.seq===i+1&&[row.candidate_sha256,row.receipt_sha256,row.previous,row.chain_digest].every(hex)&&typeof row.candidate_base64==='string'&&typeof row.receipt_json==='string','Invalid archive row');
+   const candidate=Buffer.from(row.candidate_base64,'base64');
+   assert(candidate.length>0&&candidate.length<=maxBytes&&candidate.toString('base64')===row.candidate_base64,'Invalid candidate encoding');
+   insert.run(row.seq,row.candidate_sha256,row.receipt_sha256,row.previous,row.chain_digest,candidate,row.receipt_json);
+  }
+  const restored=archiveRows(db);
+  assert(restored.head===archive.head&&restored.receiptCount===archive.receiptCount&&digest(Buffer.from(JSON.stringify(restored)+'\n'))===expectedSha256,'Restored archive differs');
+  db.exec('COMMIT');ok=true;
+  return {sha256:expectedSha256,head:restored.head,receiptCount:restored.receiptCount,productionRegisterImported:false,publicationAllowed:false,runtimeAllowed:false,canonicalWrites:0};
+ }finally{db.close();if(!ok)rmSync(path,{force:true});}
+}
+
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{
   const [action,input,database]=process.argv.slice(2);

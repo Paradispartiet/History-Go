@@ -185,3 +185,25 @@ test('general staging refuses legacy register, in-repository destination and dri
 });
 import {chmodSync} from 'node:fs';
 import {resolve} from 'node:path';
+
+import {exportCandidateArchive,restoreCandidateArchive} from '../scripts/register-fagverk-editorial-candidate.mjs';
+test('candidate backup preserves two revisions and external digest, forbids overwrite and rejects resealed corruption',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hg-candidate-backup-')),source=join(dir,'source.sqlite'),dest=join(dir,'restore.sqlite'),bad=join(dir,'bad.sqlite');
+ try{
+  stageEditorialCandidate(candidateBytes(generalCandidate()),{database:source});
+  const rev=generalCandidate();rev.article[0].text='Second synthetic revision';
+  stageEditorialCandidate(candidateBytes(rev),{database:source});
+  const a=exportCandidateArchive(source);
+  assert.equal(a.receiptCount,2);
+  assert.throws(()=>restoreCandidateArchive(a.bytes,{database:dest,expectedSha256:'f'.repeat(64)}),/SHA-256/);
+  const r=restoreCandidateArchive(a.bytes,{database:dest,expectedSha256:a.sha256});
+  assert.equal(r.head,a.head);assert.equal(r.publicationAllowed,false);
+  assert.deepEqual(exportCandidateArchive(dest),a);assert.deepEqual(inspectCandidateRegister(dest),inspectCandidateRegister(source));
+  assert.throws(()=>restoreCandidateArchive(a.bytes,{database:dest,expectedSha256:a.sha256}),/EEXIST/);
+  const altered=JSON.parse(a.bytes.toString('utf8'));altered.rows[1].previous='f'.repeat(64);
+  const corrupted=Buffer.from(JSON.stringify(altered)+'\n');
+  assert.throws(()=>restoreCandidateArchive(corrupted,{database:bad,expectedSha256:createHash('sha256').update(corrupted).digest('hex')}),/Broken candidate receipt chain/);
+  restoreCandidateArchive(a.bytes,{database:bad,expectedSha256:a.sha256});
+  assert.deepEqual(exportCandidateArchive(bad),a);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
