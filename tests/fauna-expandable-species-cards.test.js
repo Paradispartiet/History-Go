@@ -387,3 +387,18 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_tangkutling.latin,"Pomatoschistus flavescens");
  assert.equal(p.emne_fauna_isgalt.size,"Opptil 110 cm");
  });
+
+ test("pulse sixteen preserves sourced biological qualifications",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_al.distribution,"Fra nordvestlige Afrika og Kanariøyene til Murmansk, i ferskvann og sjø; gyter i Sargassohavet.");
+ assert.equal(p.emne_fauna_al.lifespan,"5–30 år, avhengig av kjønn og levevilkår");
+ assert.equal(p.emne_fauna_roye.diet,"Varierer mellom bestander og former: dyreplankton, bunndyr eller fisk; enkelte former er kannibaler.");
+ assert.equal(p.emne_fauna_brisling.distribution,"Fra Svartehavet og Middelhavet til norske kystfarvann og Østersjøen; sjelden nord for Helgeland. Pelagisk stimfisk, sjelden dypere enn 150 m.");
+ assert.equal(p.emne_fauna_brosme.distribution,"Nord-Atlanteren, fra Irland til Island, Skagerrak, Kattegat og vestlige Barentshavet, også Nordvest-Atlanteren; på sokkel, skråninger og i fjorder.");
+ assert.equal(p.emne_fauna_brosme.diet,"Fisk og krepsdyr, blant annet sjøkreps, trollhummer og reker.");
+ assert.equal(p.emne_fauna_havmus.distribution,"Nordøstlige og østlige Atlanterhav samt vestlige Middelhavet; vanligvis 200–500 m, ned til 1000 m dyp.");
+ assert.equal(p.emne_fauna_trepigget_stingsild.redlist.code,"LC");
+ assert.equal(p.emne_fauna_havmus.lifespan,undefined);
+ });
