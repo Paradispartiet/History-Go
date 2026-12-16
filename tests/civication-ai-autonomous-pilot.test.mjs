@@ -4230,7 +4230,10 @@ import {retailPriceAt,validateRetailPrices} from '../js/Civication/ai/calendar-e
 const retailTerms={synthetic:true,accepted:true,businessId:'reuse-store',productId:'repaired-kit',minPriceOre:10000,maxPriceOre:25000,unitCostOre:12000,stepBps:500};
 test('9D-51D2 observed excess stock publishes lower price without rewriting catalog or input',()=>{
  const s=productionFixture(4,(_c,p)=>{for(const q of Object.values(p))if(q.businessDemand){q.businessDemand.maxTripOre=18500;q.businessDemand.weeklyBudgetOre=18500;}});
- const a=enableProductionResponse(s,responseTerms({bootstrapUnits:2,maximumStockUnits:2,maximumProductionUnits:2})),b=advanceTo(a,10440),before=JSON.stringify(b);
+ const a=enableProductionResponse(s,responseTerms({bootstrapUnits:2,maximumStockUnits:2,maximumProductionUnits:2})),b=advanceTo(a,10440);
+ // Isolate the affordability response: the synthetic fixture has no meals over this day.
+ for(const p of Object.values(b.profiles))if(p.businessDemand)p.needs.hunger=0;
+ const before=JSON.stringify(b);
  const t=publishRetailPrice(b,retailTerms);
  assert.equal(t.calendar.catalog['repaired-kit'].priceOre,18000);
  assert.equal(retailPriceAt(t.calendar,'repaired-kit',t.calendar.minute),18000);
