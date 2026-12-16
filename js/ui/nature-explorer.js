@@ -2067,7 +2067,10 @@ const faunaFactProfiles={
     },
     "diet": "Bunndyr, særlig virvelløse dyr og småfisk.",
     "dietSource": "https://www.fishbase.se/summary/Dipturus_nidarosiensis.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Eldste aldersbestemte hunn og hann i en undersøkelse fra det sentrale og vestlige Middelhavet ble begge estimert til 12 år. Foreløpige aldersdata, ikke en absolutt artsgrense.",
+    "lifespanSource": "https://www.mdpi.com/2075-1729/11/9/871",
+    "lifespanSourceLabel": "Life (2021)"
   },
   "emne_fauna_gulringskate": {
     "latin": "Dipturus batis",
@@ -2102,7 +2105,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/28490"
-    }
+    },
+    "lifespan": "Aldersestimater over 40 år for de største individene i en studie av arten; basert på vekstmodellering, ikke en fastslått maksimal levealder.",
+    "lifespanSource": "https://pure.uhi.ac.uk/en/publications/age-and-growth-of-the-critically-endangered-flapper-skateidipturu/",
+    "lifespanSourceLabel": "University of the Highlands and Islands"
   },
   "emne_fauna_vanlig_ulke": {
     "latin": "Myoxocephalus scorpius",
@@ -2177,7 +2183,11 @@ const faunaFactProfiles={
     },
     "diet": "Små bunnlevende tanglopper og børstemark.",
     "dietSource": "https://fishbase.se/Ecology/Gymnocanthus_tricuspis",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Alder opptil 9 år rapportert fra Tsjuktsjerhavet i litteraturen sammenstilt av Forster mfl. (2020). I Karahavet ble individer på 1+ til 7+ år undersøkt.",
+    "lifespanSource": "https://www.sciencedirect.com/science/article/pii/S0967064519302668",
+    "lifespanSourceLabel": "Forster mfl. (2020), Deep-Sea Research Part II",
+    "lifespanSource2": "https://rio.ksc.ru/zhurnaly/trudy-ksc/seriya-estestvennye-i-gumanitarnye-nauki/?ELEMENT_ID=21547"
   },
   "emne_fauna_rognkjeks": {
     "latin": "Cyclopterus lumpus",
@@ -2210,7 +2220,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/801"
-    }
+    },
+    "lifespan": "Ukjent maksimal levealder. En kanadisk fiskerifaglig rapport fra 2018 opplyser at total levealder ikke var fastslått.",
+    "lifespanSource": "https://publications.gc.ca/collections/collection_2019/mpo-dfo/fs70-7/Fs70-7-2018-048-eng.pdf",
+    "lifespanSourceLabel": "Fisheries and Oceans Canada (2018)"
   },
   "emne_fauna_havnioye": {
     "latin": "Petromyzon marinus",
@@ -2287,7 +2300,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11973"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 7 år (FishBase). Anadrome former kan ha omtrent fem år som larve og to år i havet før gyting og død.",
+    "lifespanSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=578&genusname=Lethenteron&speciesname=camtschaticum",
+    "lifespanSourceLabel": "FishBase",
+    "lifespanSource2": "https://academic.oup.com/beheco/article/35/6/arae073/7763040"
   },
   "emne_fauna_nebbskate": {
     "latin": "Leucoraja fullonica",
@@ -2622,7 +2639,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11423"
-    }
+    },
+    "lifespan": "Maksimal levealder oppgitt til 2–3 år i HELCOMs artsomtale, med henvisning til Stein (2010).",
+    "lifespanSource": "https://helcom.fi/wp-content/uploads/2025/12/HELCOM-Red-List-Liparis-liparis_II.pdf",
+    "lifespanSourceLabel": "HELCOM"
   },
   "emne_fauna_aalekvabbe": {
     "latin": "Zoarces viviparus",
@@ -2923,7 +2943,10 @@ const faunaFactProfiles={
     },
     "diet": "Små krepsdyr, bløtdyr, slangestjerner og mark.",
     "dietSource": "https://www.fishbase.se/summary/Lumpenus_lampretaeformis",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Opptil 9 år i en studie fra Skottlands vestkyst.",
+    "lifespanSource": "https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/abs/some-notes-on-the-biology-of-the-snake-blenny-lumpenus-lampretaeformis-on-the-west-coast-of-scotland/3B3DC051CC8B63739CCA9C4B213AF79F",
+    "lifespanSourceLabel": "Gordon og Duncan, Journal of the Marine Biological Association"
   },
   "emne_fauna_fireflekket_var": {
     "latin": "Lepidorhombus boscii",
@@ -3019,7 +3042,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://artsdatabanken.no/arter/takson/26524"
-    }
+    },
+    "lifespan": "I en undersøkelse fra 2020 ble individer i Beaufort-havet aldersbestemt til opptil 24 år. Regionalt aldersestimat.",
+    "lifespanSource": "https://www.sciencedirect.com/science/article/pii/S0967064519302668",
+    "lifespanSourceLabel": "Forster mfl. (2020), Deep-Sea Research Part II"
   },
   "emne_fauna_rosa_aalebrosme": {
     "latin": "Lycodes luetkenii",
