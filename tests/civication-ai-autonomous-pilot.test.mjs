@@ -4096,3 +4096,42 @@ test('9D-50Z formation reload preserves new venue, ownership, production and emp
  assert.deepEqual(enterpriseEstablishmentReview(a),enterpriseEstablishmentReview(b));assert.deepEqual(businessEconomyReview(a,'new-store'),businessEconomyReview(b,'new-store'));
  const t=structuredClone(a);t.calendar.businessFormations[0].capitalOre++;assert.throws(()=>enterpriseEstablishmentReview(t));
 });
+
+import {societyMacroReview,societyMacroPeriods} from '../js/Civication/ai/society-metrics.mjs';
+test('9D-51A macro sector accounts exclude intermediate wholesale from final retail turnover',()=>{
+ const s=advancePilot(supplyChainFixture(108),10080),before=JSON.stringify(s),r=societyMacroReview(s);
+ assert.equal(r.population,108);assert.equal(r.labor.observedEmployed,54);
+ assert.equal(r.flows.grossBusinessSalesOre,621000);assert.equal(r.flows.intermediateWholesaleOre,135000);assert.equal(r.flows.householdRetailOre,486000);
+ assert.equal(r.flows.businessWagesOre,405000);assert.equal(r.outputs.reduce((n,x)=>n+x.produced,0),54);
+ assert.equal(r.outputs.reduce((n,x)=>n+x.wholesaleSold,0),27);
+ assert.equal(r.outputs.reduce((n,x)=>n+x.retailSold,0),27);
+ assert.ok(r.ok);assert.equal(JSON.stringify(s),before);
+});
+test('9D-51A capital and new production remain distinct from turnover and employment recovers',()=>{
+ const s=formationFixture(),a=societyMacroReview(s),t=establishEnterprise(s,formationTerms()),b=societyMacroReview(t),c=societyMacroReview(advanceTo(t,20160));
+ assert.equal(a.labor.careerUnemployed,4);assert.equal(a.labor.careerUnemploymentRate,1);
+ assert.equal(b.flows.paidInCapitalOre-a.flows.paidInCapitalOre,100000);
+ assert.equal(b.flows.formationExpenseOre-a.flows.formationExpenseOre,15000);
+ assert.equal(b.stocks.observedCashOre,a.stocks.observedCashOre-15000);
+ assert.equal(b.flows.householdRetailOre,0);
+ assert.equal(c.labor.careerEmployed,2);assert.equal(c.labor.careerUnemploymentRate,.5);
+ assert.equal(c.businesses.newlyEstablished,1);assert.equal(c.flows.householdRetailOre,36000);
+});
+test('9D-51A observed price comparison uses matched base-period quantities and excludes missing products',()=>{
+ const sample=(minute,rows)=>({synthetic:true,authority:'read-only',ok:true,minute,flows:{householdRetailOre:rows.reduce((n,x)=>n+x.amountOre,0)},labor:{observedEmployed:2},sales:rows});
+ const item=(ref,productId,units,amountOre,minute)=>({ref,businessId:'shop',productId,kind:'produced',units,amountOre,minute});
+ const a=sample(0,[]),b=sample(10,[item('a','one',2,200,5),item('b','two',1,100,8)]),c=sample(20,[...b.sales,item('c','one',1,120,12),item('d','three',1,300,18)]);
+ const r=societyMacroPeriods(a,b,c);
+ assert.equal(r.first.flows.householdRetailOre,300);assert.equal(r.second.flows.householdRetailOre,420);
+ assert.equal(r.matchedProducedPriceIndex,120);assert.equal(r.baseBasketCoverage,2/3);assert.equal(r.matchedProducts,1);
+ const missing=sample(20,[...b.sales,item('d','three',1,300,18)]);
+ assert.equal(societyMacroPeriods(a,b,missing).matchedPriceChange,null);
+ const bad=structuredClone(c);bad.sales[0].amountOre++;assert.throws(()=>societyMacroPeriods(a,b,bad));
+});
+test('9D-51A macro periods from actual calendar snapshots handle absent price evidence and preserve replay',()=>{
+ const s=supplyChainFixture(),a=societyMacroReview(advanceTo(s,9120)),b=societyMacroReview(advanceTo(s,9600)),c=societyMacroReview(advanceTo(s,10080)),r=societyMacroPeriods(a,b,c);
+ assert.equal(r.first.flows.householdRetailOre+r.second.flows.householdRetailOre,c.flows.householdRetailOre-a.flows.householdRetailOre);
+ assert.equal(r.matchedProducedPriceIndex,null);
+ assert.deepEqual(societyMacroReview(JSON.parse(JSON.stringify(advanceTo(s,10080)))),c);
+ const bad=advanceTo(s,10080);bad.calendar.agents['npc:0'].balanceOre++;assert.throws(()=>societyMacroReview(bad));
+});
