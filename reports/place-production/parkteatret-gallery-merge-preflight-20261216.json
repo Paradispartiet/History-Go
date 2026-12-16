@@ -48,5 +48,55 @@
     "Reconcile branch on latest main with ordinary Git merge/rebase, no force push",
     "Rebuild generated indices and runtime; validate full app before merge"
   ],
-  "scope": "Read-only comparison and preflight; no production activation or conflict resolution performed."
+  "scope": "Read-only comparison and preflight; no production activation or conflict resolution performed.",
+  "phase191": {
+    "date": "2026-12-16",
+    "runtimeRun": {
+      "id": 49772612892,
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Run node --test tests/parkteatret-gallery-runtime.test.mjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:place-open",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run place-open:check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node --test tests/place-card-media-gallery-browser.test.mjs",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "appRun": {
+      "id": 49773611051,
+      "status": "queued",
+      "conclusion": null
+    },
+    "coordinateSnapshotMatches": true,
+    "galleryCount": 87,
+    "canonicalWorkflowRecord": "not found at data/places/workflow/parkteatret.json on observed branch",
+    "collectionsConfigured": false,
+    "musicProfileConfigured": false,
+    "mergeDecision": "HOLD",
+    "remaining": [
+      "Actual full app gallery test",
+      "Complete canonical place workflow record and collection/music/Knowledge integration in coordinated production",
+      "Reconcile latest main and verify all required checks"
+    ],
+    "scope": "No new production activation; earlier observations retained for audit."
+  }
 }
