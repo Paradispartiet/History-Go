@@ -2,7 +2,7 @@
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
 import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
-import {allocateFreightMarket,projectFreightBatch,freightReorderReview} from './freight-batch.mjs';
+import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWorkCommitments} from './freight-batch.mjs';
 import {replayFreight} from './business-freight.mjs';
 import {replayOperatingCash} from './operating-cash.mjs';
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
@@ -438,7 +438,7 @@ export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
  validateFamily(s);
  syncFoodBudgets(s);
- initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);initializeCulture(s);initializeBusinesses(s,true);if(freightConfig!==null)initializeFreightPilot(s,freightConfig);return s;
+ initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);initializeCulture(s);initializeBusinesses(s,true);if(freightConfig!==null)initializeFreightPilot(s,freightConfig);else if(Object.values(s.calendar.catalog).some(e=>e.businessEmployment?.production?.freightInputs))throw Error('Delivered material recipe requires freight pilot');return s;
 }
 function route(w,a,from,to){
  return w.routes.filter(r=>r.from===from&&r.to===to&&a.modes.includes(r.mode)&&int(r.costOre)&&Number.isSafeInteger(r.minutes)&&r.minutes>0).sort((a,b)=>a.costOre-b.costOre||a.minutes-b.minutes||cmp(a.id,b.id))[0];
@@ -676,6 +676,10 @@ function businessContracts(w){
   if(!h?.operations||q.synthetic!==true||e.kind!=='work'||e.placeId!==h.placeId||e.priceOre!==0||!int(e.durationMinutes)||e.durationMinutes<1||e.durationMinutes>120||!int(q.wageOrePerHour)||q.wageOrePerHour<1||!int(q.wageOrePerHour*e.durationMinutes)||Math.floor(q.wageOrePerHour*e.durationMinutes/60)<1)throw Error('Invalid business employment event');
   const production=q.production;
   if(production!==undefined&&(production?.synthetic!==true||typeof production.eventId!=='string'||!int(production.units)||production.units<1||production.units>100))throw Error('Invalid work production');
+  if(production?.freightInputs!==undefined){
+   const r=production.freightInputs;
+   if(production.input!==undefined||!Array.isArray(r)||!r.length||r.length>20||new Set(r.map(x=>x.productId)).size!==r.length||!r.every(x=>x?.synthetic===true&&typeof x.productId==='string'&&x.productId.startsWith('freight:')&&!own(w.catalog,x.productId)&&int(x.units)&&x.units>0&&x.units<=10000))throw Error('Invalid delivered material recipe');
+  }
   (h.employmentEvents??=[]).push({eventId:e.id,wageOrePerHour:q.wageOrePerHour,durationMinutes:e.durationMinutes,...(production?{production:structuredClone(production)}:{})});
  }
  for(const e of Object.values(w.catalog)){
@@ -1200,6 +1204,12 @@ function businessFunding(s,id,e,wage){
  const fixed=(s.businessEmployees??[]).some(a=>a.actorId===id&&a.businessId===h?.businessId&&a.work.eventId===e.id);
  const actor=s.career.actors[id],job=s.career.catalog.jobs.find(j=>j.id===actor?.jobId);
  const market=s.businessCareer?.businessId===h?.businessId&&s.businessCareer?.actorIds.includes(id)&&job?.eventId===e.id;
+ const recipe=q?.production?.freightInputs;
+ if(recipe){
+  if(!s.calendar.freight)return false;
+  const inventory=freightInventory(s.calendar);
+  if(!recipe.every(x=>(inventory.availableStock.find(r=>r.businessId===q.businessId&&r.productId===x.productId)?.units??0)>=x.units))return false;
+ }
  const input=materialTerms(s.calendar,e);
  if(input){const supplier=(s.businessContracts??[]).find(x=>x.businessId===input.supplierId),product=supplier?.products.find(p=>p.eventId===input.productId);if(!product||productState(s.calendar,supplier,product).available<input.units)return false;}
  return !!h&&(fixed||market)&&businessState(s.calendar,h,s.businessStartedMinute).availableOre>=wage+(input?.costOre??0);
@@ -1306,18 +1316,23 @@ function initializeFreightPilot(s,config){
  }
  w.freight={synthetic:true,opening:structuredClone(config.opening),demands:structuredClone(config.demands),offers:structuredClone(config.offers),...(replenishment.length?{replenishment:structuredClone(replenishment)}:{}),orders:[],contracts:[],accepted:[],cancellations:[]};
 }
+function freightInventory(w){
+ const f=w.freight;if(!f)throw Error('Missing freight inventory');
+ return projectFreightBatch(w,f.opening,f.orders,f.contracts,f.cancellations,freightWorkCommitments(w));
+}
 function planPilotFreight(s){
  const w=s.calendar,f=w.freight;if(!f)return;
  const old=new Set(f.orders.map(o=>o.shipmentId)),now=w.minute;
  const demands=f.demands.filter(d=>!old.has(d.id)&&(d.earliestMinute??0)<=now&&d.deadlineMinute>=now);
  if(f.replenishment?.length){
-  const projection=f.orders.length?projectFreightBatch(w,f.opening,f.orders,f.contracts,f.cancellations):replayFreight(f.opening,[],now);
+  const projection=freightInventory(w);
   demands.push(...freightReorderReview(projection,f.replenishment,now).demands);
  }
  const offers=f.offers.filter(o=>o.contract.departMinute>=now&&o.contract.departMinute<now+STEP);
  if(!demands.length||!offers.length)return;
  const reviews=(s.businessContracts??[]).filter(h=>h.operations).map(h=>({synthetic:true,ok:true,businessId:h.businessId,availableOre:businessState(w,h,s.businessStartedMinute).availableOre}));
- const r=allocateFreightMarket(w,f.opening,demands,offers,reviews,f.orders.length?f:null);
+ const consumption=freightWorkCommitments(w);
+ const r=allocateFreightMarket(w,f.opening,demands,offers,reviews,f.orders.length||consumption.length?{...f,consumption}:null);
  if(!r.orders.length)return;
  r.world.freight={...structuredClone(f),orders:[...f.orders,...r.orders],contracts:[...f.contracts,...r.contracts],accepted:[...f.accepted,...r.accepted]};
  // Revalidate actual canonical commitments before adopting calendar.
@@ -1327,6 +1342,7 @@ function planPilotFreight(s){
 }
 function observePilotFreight(s){
  const w=s.calendar;if(!w.freight)return;
+ freightInventory(w);
  const plan=freightEventPlan(w,w.freight);
  const h=(s.businessContracts??[]).filter(x=>x.operations);
  if(plan.businessIds.some(id=>!h.some(x=>x.businessId===id)))throw Error('Missing canonical freight business');
@@ -1337,8 +1353,9 @@ export function pilotFreightReview(s){
  validate(s);
  if(!s.calendar.freight)return null;
  const w=s.calendar,f=w.freight,plan=freightEventPlan(w,f);
- const projection=f.orders.length?projectFreightBatch(w,f.opening,f.orders,f.contracts,f.cancellations):replayFreight(f.opening,[],w.minute);
- return {synthetic:true,projection,ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReorderReview(projection,f.replenishment,w.minute).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
+ const projection=freightInventory(w);
+ const materialCommitments=freightWorkCommitments(w);
+ return {synthetic:true,projection,materialCommitments,ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReorderReview(projection,f.replenishment,w.minute).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
 }
 function choose(s){
  planPilotFreight(s);
