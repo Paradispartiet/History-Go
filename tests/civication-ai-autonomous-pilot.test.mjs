@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -2409,4 +2409,85 @@ test('9D-37 108 residents in 54 households replenish supplies and reconcile 54 p
  assert.equal(reviews.reduce((n,r)=>n+r.totals.spentOre,0),270000);
  assert.equal(reviews.reduce((n,r)=>n+r.stock.dishes,0),108);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+});
+
+function personalCareFixture(count=2,mutate=()=>{}){
+ const {c,profiles}=rhythmFixture(count);c.catalog={};
+ const row=n=>({shower:n,teeth:n,clothes:n});
+ for(const [id,task,slot,start,end,duration] of [
+  ['shower','shower','morning',360,480,15],
+  ['morning-teeth','teeth','morning',480,600,5],
+  ['clothes','clothes','morning',600,720,10],
+  ['evening-teeth','teeth','evening',1200,1320,5]
+ ])c.catalog[id]={id,kind:'personal-care',placeId:'home',durationMinutes:duration,priceOre:0,personalCare:{synthetic:true,task,slot,windowStart:start,windowEnd:end}};
+ for(const p of Object.values(profiles)){
+  p.needs.hunger=0;
+  p.personalCarePolicy={synthetic:true,eventIds:Object.keys(c.catalog),openingNeed:row(3),increasePer120Minutes:row(1),threshold:row(3),relief:row(6),openingSupplies:row(4),unitsPerUse:row(1),maxDailyMinutes:45};
+ }
+ mutate(c,profiles);
+ return startPilot(c,profiles,{synthetic:true});
+}
+const careBookings=s=>s.calendar.bookings.filter(b=>b.id.startsWith('["9d38-care",'));
+const careTask=(s,id,task)=>personalCareReview(s,id).tasks.find(q=>q.task===task);
+test('9D-38 completed personal care routines consume individual supplies and record actual minutes',()=>{
+ const t=advancePilot(personalCareFixture(),1320);
+ assert.equal(careBookings(t).length,8);
+ for(const id of Object.keys(t.profiles)){
+  const r=personalCareReview(t,id);
+  assert.equal(r.completedRoutines,4);assert.equal(r.completedMinutes,35);assert.equal(r.reservedMinutes,0);
+  assert.equal(careTask(t,id,'shower').supplies,3);assert.equal(careTask(t,id,'teeth').supplies,2);assert.equal(careTask(t,id,'clothes').supplies,3);
+  assert.equal(socialWeek(t,id).totals.personalCareMinutes,35);
+  assert.equal(t.calendar.agents[id].memory.filter(m=>m.kind==='personal-care').length,4);
+  assert.equal(reconcileEconomy(t,id).spentOre,0);assert.ok(reconcileEconomy(t,id).ok);
+ }
+});
+test('9D-38 active routine does not reduce need or use supplies until completion',()=>{
+ const t=advancePilot(personalCareFixture(),361);
+ assert.equal(personalCareReview(t,'npc:0').completedMinutes,0);assert.equal(personalCareReview(t,'npc:0').reservedMinutes,15);
+ assert.equal(careTask(t,'npc:0','shower').needUnits,3);assert.equal(careTask(t,'npc:0','shower').supplies,4);
+ const u=advancePilot(t,375);
+ assert.equal(careTask(u,'npc:0','shower').needUnits,0);assert.equal(careTask(u,'npc:0','shower').supplies,3);
+ assert.equal(personalCareReview(u,'npc:0').completedMinutes,15);
+});
+test('9D-38 hygiene supplies remain personal and missing supplies block only the affected resident',()=>{
+ const t=advancePilot(personalCareFixture(2,(_c,p)=>{p['npc:0'].personalCarePolicy.openingSupplies.shower=0;}),1320);
+ assert.equal(careTask(t,'npc:0','shower').supplies,0);
+ assert.equal(careTask(t,'npc:1','shower').supplies,3);
+ assert.equal(personalCareReview(t,'npc:0').completedRoutines,3);
+ assert.equal(personalCareReview(t,'npc:1').completedRoutines,4);
+});
+test('9D-38 accepted routines, daily minute ceiling and need threshold restrict bookings',()=>{
+ const t=advancePilot(personalCareFixture(2,(_c,p)=>{
+  p['npc:0'].personalCarePolicy.maxDailyMinutes=15;
+  p['npc:1'].personalCarePolicy.eventIds=['shower'];
+  p['npc:1'].personalCarePolicy.openingNeed.shower=0;
+ }),1320);
+ assert.equal(personalCareReview(t,'npc:0').completedMinutes,15);
+ assert.equal(personalCareReview(t,'npc:1').completedMinutes,0);
+});
+test('9D-38 malformed or changed private routine policy is rejected',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:0'].personalCarePolicy.threshold.teeth=0;},
+  (_c,p)=>{p['npc:0'].personalCarePolicy.openingSupplies.clothes=-1;},
+  (_c,p)=>{p['npc:0'].personalCarePolicy.maxDailyMinutes=181;}
+ ])assert.throws(()=>personalCareFixture(2,mutate));
+ const s=personalCareFixture();s.profiles['npc:0'].personalCarePolicy.openingSupplies.teeth++;
+ assert.throws(()=>advancePilot(s,480));
+});
+test('9D-38 private care state reconstructs exactly after reload and respects capacity',()=>{
+ const s=personalCareFixture(),a=advancePilot(s,1320);
+ for(const minute of [361,375,482,605,1202]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),1320);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+  assert.deepEqual(personalCareReview(a,'npc:0'),personalCareReview(b,'npc:0'));
+ }
+ const c=advancePilot(personalCareFixture(2,c=>{c.places.home.capacity=1;}),480);
+ assert.equal(careBookings(c).length,1);
+});
+test('9D-38 108 residents complete 432 private routines and reconcile time and supplies',()=>{
+ const t=advancePilot(personalCareFixture(108),1320),ids=Object.keys(t.profiles);
+ assert.equal(careBookings(t).filter(b=>b.status==='completed').length,432);
+ assert.equal(ids.reduce((n,id)=>n+personalCareReview(t,id).completedMinutes,0),3780);
+ assert.ok(ids.every(id=>personalCareReview(t,id).completedRoutines===4&&reconcileEconomy(t,id).ok));
+ assert.ok(ids.every(id=>personalCareReview(t,id).tasks.reduce((n,q)=>n+q.supplies,0)===8));
 });
