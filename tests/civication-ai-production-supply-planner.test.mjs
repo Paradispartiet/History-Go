@@ -157,3 +157,40 @@ test('9D-50J inconsistent or stale cash evidence and duplicate investment reject
  }
  f.investments.push(f.investments[0]);assert.throws(()=>lifecycle(f));
 });
+
+import {enterpriseFormationReview} from '../js/Civication/ai/production-supply-planner.mjs';
+import {initializeEconomy} from '../js/Civication/ai/household-economy.mjs';
+function enterpriseFixture(){
+ const ids=['founder-a','founder-b'],profiles=Object.fromEntries(ids.map(id=>[id,{economyPolicy:{foodReserveOre:200000,rentOre:800000,fixedOre:100000,aidDailyCapOre:0,work:null}}]));
+ const s={synthetic:true,calendar:{version:1,minute:10080,agents:Object.fromEntries(ids.map((id,i)=>[id,{kind:'npc',balanceOre:i?1600000:2100000}])),places:{shop:{capacity:8,opening:[[0,10080]]},second:{capacity:4,opening:[[0,10080]]}},legs:[],bookings:[],catalog:{}},profiles,businessContracts:[],career:{actors:{'founder-a':{certificates:[{certificate:'retail-basic',minute:100}]},'founder-b':{certificates:[]}}}};
+ initializeEconomy(s);
+ const p={synthetic:true,businessId:'new-shop',placeId:'shop',founders:[{synthetic:true,actorId:ids[0],contributionOre:800000,accepted:true},{synthetic:true,actorId:ids[1],contributionOre:400000,accepted:true}],requiredCertificates:['retail-basic'],equipmentOre:300000,setupOre:100000,workingCapitalOre:800000,firstPayrollOre:300000,firstMaterialOre:250000,firstFixedOre:150000,observedDemandUnits:40,minimumDemandUnits:20,outputCapacityUnits:40};
+ return {s,p};
+}
+test('9D-50K founding capital is sourced from reconciled household cash and equity is proportional',()=>{
+ const {s,p}=enterpriseFixture(),before=JSON.stringify(s),r=enterpriseFormationReview(s,[p]),a=r.plans[0];
+ assert.equal(a.eligible,true);assert.equal(a.capitalOre,1200000);assert.equal(a.openingCashProposalOre,800000);assert.equal(a.operatingNeedOre,700000);
+ assert.equal(a.ownership[0].shareNumerator,800000);assert.equal(a.ownership[0].shareDenominator,1200000);assert.equal(r.remainingHeadroomOre['founder-a'],200000);assert.equal(r.remainingHeadroomOre['founder-b'],100000);
+ assert.equal(a.capitalTransferProposals.reduce((n,x)=>n+x.amountOre,0),a.capitalOre);assert.equal(a.companyCreated,false);assert.equal(JSON.stringify(s),before);
+});
+test('9D-50K commitments and protected household costs constrain startup financing',()=>{
+ const {s,p}=enterpriseFixture();s.calendar.legs.push({actorId:'founder-a',status:'pending',priceOre:250000});
+ const r=enterpriseFormationReview(s,[p]);assert.equal(r.plans[0].constraints.funding,false);assert.equal(r.plans[0].capitalTransferProposals.length,0);
+});
+test('9D-50K founder funds cannot be allocated twice across competing ventures',()=>{
+ const {s,p}=enterpriseFixture(),q={...p,businessId:'z-shop',placeId:'second'};
+ const r=enterpriseFormationReview(s,[q,p]);assert.equal(r.plans[0].eligible,true);assert.equal(r.plans[1].constraints.funding,false);
+ assert.deepEqual(enterpriseFormationReview(s,[p,q]),r);
+});
+test('9D-50K consent, certificate, market and operating budget each gate formation',()=>{
+ const cases=[['consent',p=>p.founders[0].accepted=false],['competence',p=>p.requiredCertificates=['missing']],['demand',p=>p.observedDemandUnits=0],['capital',p=>p.workingCapitalOre=600000]];
+ for(const [key,mutate] of cases){const {s,p}=enterpriseFixture();mutate(p);const a=enterpriseFormationReview(s,[p]).plans[0];assert.equal(a.constraints[key],false);assert.equal(a.eligible,false);}
+});
+test('9D-50K occupied premises and duplicate company IDs fail safely',()=>{
+ const {s,p}=enterpriseFixture();s.businessContracts.push({businessId:'existing',placeId:'shop'});assert.equal(enterpriseFormationReview(s,[p]).plans[0].constraints.venue,false);
+ assert.throws(()=>enterpriseFormationReview(s,[{...p,businessId:'existing'}]));assert.throws(()=>enterpriseFormationReview(s,[p,p]));
+});
+test('9D-50K unreconciled funds and future certificates cannot finance an enterprise',()=>{
+ const {s,p}=enterpriseFixture();s.calendar.agents['founder-a'].balanceOre++;assert.throws(()=>enterpriseFormationReview(s,[p]));
+ s.calendar.agents['founder-a'].balanceOre--;s.career.actors['founder-a'].certificates[0].minute=s.calendar.minute+1;assert.equal(enterpriseFormationReview(s,[p]).plans[0].constraints.competence,false);
+});
