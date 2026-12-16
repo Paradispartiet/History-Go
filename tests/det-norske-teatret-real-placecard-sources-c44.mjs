@@ -54,6 +54,12 @@ try {
     });
     const page = await context.newPage();
     const errors = [], caseResult = {name,width,height,outcome:"PENDING"};
+    await page.addInitScript(() => {
+      window.__sourceDialogEvents = [];
+      for (const eventName of ["close", "cancel"]) document.addEventListener(eventName, event => {
+        if (event.target?.matches?.("dialog.pc-sheet-sources")) window.__sourceDialogEvents.push({event:eventName, reason:event.target.returnValue, placeId:event.target.dataset.placeId});
+      }, true);
+    });
     page.on("pageerror",error=>errors.push(error.message));
     try {
       const res = await page.goto(base+"index.html#/map",{waitUntil:"domcontentloaded",timeout:40000});
@@ -160,6 +166,7 @@ try {
       process.exitCode=1;
     }finally{
       caseResult.page_errors=errors.slice(0,8);
+      caseResult.source_dialog_state=await page.evaluate(()=>{const root=document.getElementById("placeCard"),d=root?.querySelector("dialog.pc-sheet-sources");return {events:window.__sourceDialogEvents,open:d?.open,placeId:d?.dataset.placeId,cardId:root?.dataset.currentPlaceId,cardClass:root?.className,hidden:root?.getAttribute("aria-hidden")};}).catch(()=>null);
       report.cases.push(caseResult);
       await context.close();
     }
