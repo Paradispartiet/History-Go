@@ -752,6 +752,7 @@ function initializeBusinesses(s,initial=false){
  if(contracts.some(h=>h.operations)&&(!int(s.businessStartedMinute)||s.businessStartedMinute>s.calendar.minute))throw Error('Invalid business operating history');
  if(JSON.stringify(s.businessContracts??[])!==JSON.stringify(contracts))throw Error('Changed business account requires a new pilot');
  validateBusinessCapital(s,contracts);
+ validateBusinessShareTrades(s,contracts);
  validateBusinessDividends(s,contracts);
 }
 function saleDefinition(w,e,p){
@@ -1680,6 +1681,7 @@ export function settleBusinessCapital(s,{synthetic,businessId,roundId,contributi
  if(!h)throw Error('Missing authored operating business');
  const rows=next.calendar.businessCapital??[],now=next.calendar.minute,seen=new Set();
  if(rows.some(e=>e.businessId===businessId&&e.roundId===roundId))throw Error('Capital round already settled');
+ if((next.calendar.businessShareTrades??[]).some(e=>e.businessId===businessId&&e.minute===now)||(next.calendar.businessDividends??[]).some(e=>e.businessId===businessId&&e.minute===now))throw Error('Capital round requires separate decision minute');
  const records=[];
  for(const f of contributions){
   if(f?.synthetic!==true||f.accepted!==true||typeof f.actorId!=='string'||seen.has(f.actorId)||!int(f.amountOre)||!f.amountOre)throw Error('Invalid accepted contribution');
@@ -1712,14 +1714,13 @@ export function businessCapitalReview(s,businessId){
  for(const e of records){totalOre+=e.amountOre;totals.set(e.actorId,(totals.get(e.actorId)??0)+e.amountOre);}
  if(!int(totalOre))throw Error('Unsafe owner capital');
  const cash=businessState(s.calendar,h,s.businessStartedMinute);
- return {synthetic:true,businessId,totalOre,contributions:records.map(e=>({...e})),owners:[...totals].sort(([a],[b])=>cmp(a,b)).map(([actorId,contributionOre])=>({actorId,contributionOre,shareNumerator:contributionOre,shareDenominator:totalOre})),ok:totalOre===(cash.contributedCapitalOre??0),scope:'Shares of newly paid-in capital only; not a valuation or legal ownership of pre-existing assets'};
+ return {synthetic:true,businessId,totalOre,contributions:records.map(e=>({...e})),owners:[...totals].sort(([a],[b])=>cmp(a,b)).map(([actorId,contributionOre])=>({actorId,contributionOre,shareNumerator:contributionOre,shareDenominator:totalOre})),ok:totalOre===(cash.contributedCapitalOre??0),scope:'Historical contributions only; use businessOwnershipReview for current transferable units'};
 }
 
 // 9D-50M: exact integer dividend allocation to paid-in-capital participants.
 // This synthetic rule does not claim legal ownership of pre-existing assets.
 function dividendAllocation(w,businessId,minute,amountOre){
- const owners=new Map();
- for(const e of w.businessCapital??[])if(e.businessId===businessId&&e.minute<minute)owners.set(e.actorId,(owners.get(e.actorId)??0)+e.amountOre);
+ const owners=equityAt(w,businessId,minute,false);
  const total=[...owners.values()].reduce((n,x)=>n+x,0);
  if(!int(total)||!total||!int(amountOre)||!amountOre)throw Error('Missing dividend capital or amount');
  const rows=[...owners].map(([actorId,contributionOre])=>{
@@ -1760,7 +1761,7 @@ export function settleBusinessDividend(s,{synthetic,businessId,roundId,amountOre
  if(!h)throw Error('Missing authored operating business');
  const rows=w.businessDividends??[],now=w.minute;
  if(rows.some(e=>e.businessId===businessId&&e.roundId===roundId))throw Error('Dividend round already settled');
- if((w.businessCapital??[]).some(e=>e.businessId===businessId&&e.minute===now))throw Error('Close capital round before distribution');
+ if((w.businessCapital??[]).some(e=>e.businessId===businessId&&e.minute===now)||(w.businessShareTrades??[]).some(e=>e.businessId===businessId&&e.minute===now))throw Error('Close capital or share round before distribution');
  const owners=dividendAllocation(w,businessId,now,amountOre);
  if(JSON.stringify([...acceptedActorIds].sort(cmp))!==JSON.stringify(owners.map(x=>x.actorId)))throw Error('Dividend requires all capital participants to consent');
  const before=businessState(w,h,next.businessStartedMinute);
@@ -1785,4 +1786,71 @@ export function businessDividendReview(s,businessId){
  const h=(s.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);if(!h)return null;
  const cash=businessState(s.calendar,h,s.businessStartedMinute),records=(s.calendar.businessDividends??[]).filter(e=>e.businessId===businessId),paidOre=records.reduce((n,e)=>n+e.amountOre,0);
  return {synthetic:true,businessId,distributableOre:cash.distributableOre??0,paidOre,records:records.map(e=>({...e})),ok:paidOre===(cash.dividendsPaidOre??0),scope:'Conservative distribution from realized trading surplus, after preserving principal and commitments'};
+}
+
+// 9D-50N: one ownership unit per ore of original paid-in capital. The units
+// are conserved through secondary trades; the agreed price is independent.
+function equityAt(w,businessId,minute,inclusive=true){
+ const owners=new Map(),events=[];
+ for(const e of w.businessCapital??[])if(e.businessId===businessId&&(inclusive?e.minute<=minute:e.minute<minute))events.push({kind:'capital',e});
+ for(const e of w.businessShareTrades??[])if(e.businessId===businessId&&(inclusive?e.minute<=minute:e.minute<minute))events.push({kind:'trade',e});
+ events.sort((a,b)=>a.e.minute-b.e.minute||cmp(a.kind,b.kind));
+ for(const {kind,e} of events){
+  if(kind==='capital'){
+   const n=(owners.get(e.actorId)??0)+e.amountOre;if(!int(n))throw Error('Unsafe ownership units');owners.set(e.actorId,n);
+  }else{
+   const held=owners.get(e.sellerId)??0,bought=(owners.get(e.buyerId)??0)+e.units;
+   if(!int(held)||held<e.units||!int(bought))throw Error('Oversold ownership units');
+   owners.set(e.sellerId,held-e.units);owners.set(e.buyerId,bought);
+  }
+ }
+ return new Map([...owners].filter(([,n])=>n>0));
+}
+function validateBusinessShareTrades(s,contracts){
+ const w=s.calendar,rows=w.businessShareTrades??[],refs=new Set(),minutes=new Set(),actors=new Set(),businesses=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore share trade history');
+ for(const e of rows){
+  const key=JSON.stringify([e.businessId,e.minute]);
+  if(e?.synthetic!==true||typeof e.tradeId!=='string'||!e.tradeId.trim()||e.ref!==JSON.stringify(['9d50-share',e.businessId,e.tradeId])||refs.has(e.ref)||minutes.has(key)||e.buyerId===e.sellerId||!contracts.some(h=>h.businessId===e.businessId&&h.operations)||![e.buyerId,e.sellerId].every(id=>own(s.economy.accounts,id)&&w.agents[id]?.kind==='npc')||!int(e.units)||!e.units||!int(e.priceOre)||!e.priceOre||!int(e.minute)||e.minute<s.businessStartedMinute||e.minute>w.minute)throw Error('Invalid share trade evidence');
+  if((w.businessCapital??[]).some(x=>x.businessId===e.businessId&&x.minute===e.minute)||(w.businessDividends??[]).some(x=>x.businessId===e.businessId&&x.minute===e.minute))throw Error('Overlapping ownership decision minute');
+  refs.add(e.ref);minutes.add(key);actors.add(e.buyerId);actors.add(e.sellerId);businesses.add(e.businessId);
+ }
+ for(const [id,l] of Object.entries(s.economy.accounts))if(l.entries.some(e=>['business-share-purchase','business-share-sale'].includes(e.kind)))actors.add(id);
+ for(const id of actors)if(!reconcileEconomy(s,id)?.ok)throw Error('Unreconciled share payment');
+ for(const id of businesses){
+  const total=[...equityAt(w,id,w.minute).values()].reduce((n,x)=>n+x,0),issued=(w.businessCapital??[]).filter(x=>x.businessId===id).reduce((n,x)=>n+x.amountOre,0);
+  if(!int(total)||total!==issued)throw Error('Unbalanced ownership units');
+ }
+}
+export function settleBusinessShareTrade(s,{synthetic,businessId,tradeId,buyerId,sellerId,units,priceOre,buyerAccepted,sellerAccepted}={}){
+ validate(s);
+ if(synthetic!==true||buyerAccepted!==true||sellerAccepted!==true||typeof tradeId!=='string'||!tradeId.trim()||buyerId===sellerId||!int(units)||!units||!int(priceOre)||!priceOre||s.calendar.archive)throw Error('Invalid accepted share trade');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,now=w.minute,h=(next.businessContracts??[]).find(x=>x.businessId===businessId&&x.operations);
+ if(!h)throw Error('Missing authored operating business');
+ const rows=w.businessShareTrades??[],ref=JSON.stringify(['9d50-share',businessId,tradeId]);
+ if(rows.some(e=>e.ref===ref||e.businessId===businessId&&e.minute===now)||(w.businessCapital??[]).some(e=>e.businessId===businessId&&e.minute===now)||(w.businessDividends??[]).some(e=>e.businessId===businessId&&e.minute===now))throw Error('Duplicate trade or ownership decision minute');
+ if((equityAt(w,businessId,now,false).get(sellerId)??0)<units)throw Error('Insufficient seller units');
+ const buyer=w.agents[buyerId],seller=w.agents[sellerId],l=next.economy.accounts[buyerId],p=next.profiles[buyerId]?.economyPolicy;
+ if(buyer?.kind!=='npc'||seller?.kind!=='npc'||!l||!p||!reconcileEconomy(next,buyerId)?.ok||!reconcileEconomy(next,sellerId)?.ok)throw Error('Invalid share counterparties');
+ const pending=w.legs.filter(q=>q.actorId===buyerId&&q.status==='pending').reduce((n,q)=>n+q.priceOre,0);
+ const gifts=l.entries.filter(e=>e.kind==='family-gift-received'&&e.minute>=Math.floor(now/1440)*1440).reduce((n,e)=>n+e.amountOre,0);
+ const protectedOre=pending+gifts+p.foodReserveOre+p.rentOre+p.fixedOre+l.arrearsOre;
+ if(!int(protectedOre)||priceOre>buyer.balanceOre-protectedOre||!int(seller.balanceOre+priceOre))throw Error('Insufficient buyer surplus');
+ const before=businessState(w,h,next.businessStartedMinute);
+ w.businessShareTrades=[...rows,{synthetic:true,ref,businessId,tradeId,buyerId,sellerId,units,priceOre,minute:now}];
+ buyer.balanceOre-=priceOre;seller.balanceOre+=priceOre;
+ for(const [id,partnerId,kind] of [[buyerId,sellerId,'business-share-purchase'],[sellerId,buyerId,'business-share-sale']])next.economy.accounts[id].entries.push({kind,ref,businessId,partnerId,units,amountOre:priceOre,minute:now});
+ validateBusinessShareTrades(next,next.businessContracts);validateBusinessDividends(next,next.businessContracts);
+ const after=businessState(w,h,next.businessStartedMinute);
+ if(JSON.stringify(before)!==JSON.stringify(after))throw Error('Secondary sale changed company account');
+ return next;
+}
+export function businessOwnershipReview(s,businessId){
+ validate(s);initializeBusinesses(s);
+ const h=(s.businessContracts??[]).find(x=>x.businessId===businessId&&x.operations);if(!h)return null;
+ const units=equityAt(s.calendar,businessId,s.calendar.minute),totalUnits=[...units.values()].reduce((n,x)=>n+x,0);
+ const trades=(s.calendar.businessShareTrades??[]).filter(x=>x.businessId===businessId),last=trades.at(-1);
+ const impliedValueOre=last?Number(BigInt(last.priceOre)*BigInt(totalUnits)/BigInt(last.units)):null;
+ return {synthetic:true,businessId,totalUnits,owners:[...units].sort(([a],[b])=>cmp(a,b)).map(([actorId,units])=>({actorId,units,shareNumerator:units,shareDenominator:totalUnits})),trades:trades.map(x=>({...x})),lastTradeImpliedValueOre:Number.isSafeInteger(impliedValueOre)?impliedValueOre:null,ok:totalUnits===(businessState(s.calendar,h,s.businessStartedMinute).contributedCapitalOre??0),scope:'Transferable paid-in-capital units only; last trade price extrapolation is not a full asset valuation'};
 }
