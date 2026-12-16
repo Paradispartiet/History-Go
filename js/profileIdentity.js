@@ -318,7 +318,8 @@
       if (owner !== personalOwner()) { dialog.close(); return; }
       view.hidden = true;
       form.hidden = false;
-      dialog.querySelector("[data-personal-close]").focus({ preventScroll: true });
+      const closeButton = dialog.querySelector("[data-personal-close]");
+      if (closeButton instanceof HTMLButtonElement) closeButton.focus({ preventScroll: true });
       dialog.scrollTop = 0;
     });
     const featuredRoot = dialog.querySelector("[data-personal-featured]");
