@@ -3106,3 +3106,66 @@ test('9D-45 later merchant receipts settle outstanding operating arrears before 
  assert.equal(v.receiptsOre,12000);assert.equal(v.operations.paidOre,3000);assert.equal(v.operations.arrearsOre,0);
  assert.equal(v.balanceOre,10000);assert.equal(v.availableOre,10000);assert.ok(v.ok);
 });
+
+function payrollFixture(count=2,mutate=()=>{}){
+ return operatingFixture(count,(c,p)=>{
+  c.minute=6*1440+360;
+  for(const id of ['used-work','used-work-b']){
+   c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=count*20000;
+  }
+  c.catalog['store-work']={id:'store-work',kind:'work',placeId:'clothingshop',durationMinutes:60,priceOre:0,businessEmployment:{synthetic:true,businessId:'reuse-store',wageOrePerHour:12000}};
+  for(const q of Object.values(p)){
+   q.economyPolicy.work={eventId:'store-work',wageOrePerHour:12000,weekdays:[6],startMinute:360,endMinute:480};
+   q.economyPolicy.sharedHousing.chores.eventIds=[];q.economyPolicy.sharedHousing.chores.acceptedEventIds=[];
+   q.personalCarePolicy.eventIds=[];q.wardrobePolicy.laundryEventIds=[];q.wardrobePolicy.shopping.eventIds=[];
+   if(q.wardrobePolicy.sale)q.wardrobePolicy.sale.eventIds=[];
+  }
+  mutate(c,p);
+ });
+}
+const fundedWork=s=>s.calendar.bookings.filter(b=>b.eventId==='store-work');
+test('9D-46 employer reserves wages before work and pays exactly the existing weekly payroll',()=>{
+ const s=payrollFixture(),a=advancePilot(s,9001),b=advancePilot(a,9120),t=advancePilot(b,10080);
+ const pending=businessEconomyReview(a,'reuse-store'),earned=businessEconomyReview(b,'reuse-store'),paid=businessEconomyReview(t,'reuse-store');
+ assert.equal(fundedWork(a).length,2);assert.equal(pending.payroll.reservedWageOre,24000);assert.equal(pending.payroll.earnedWageOre,0);
+ assert.equal(pending.availableOre,16000);assert.equal(earned.payroll.earnedWageOre,24000);assert.equal(earned.payroll.unpaidWageOre,24000);
+ assert.equal(earned.payroll.paidWageOre,0);assert.equal(paid.payroll.paidWageOre,24000);assert.equal(paid.payroll.reservedWageOre,0);
+ assert.equal(paid.balanceOre,13000);assert.equal(paid.operations.paidOre,3000);assert.equal(paid.payrollOk,true);assert.ok(paid.ok);
+ for(const id of Object.keys(t.profiles)){assert.equal(reconcileEconomy(t,id).paidWagesOre,12000);assert.equal(reconcileEconomy(t,id).workMinutes,60);assert.ok(reconcileEconomy(t,id).ok);}
+});
+test('9D-46 simultaneous applicants cannot reserve the same employer wage funds',()=>{
+ const t=advancePilot(payrollFixture(2,c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=12000;}),9001);
+ const r=businessEconomyReview(t,'reuse-store');
+ assert.equal(fundedWork(t).length,1);assert.equal(r.payroll.reservedWageOre,12000);assert.equal(r.availableOre,0);
+});
+test('9D-46 insufficient funding or protected operating reserve prevents work and phantom wages',()=>{
+ for(const mutate of [
+  c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=11999;},
+  c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.operations.cashReserveOre=28001;}
+ ]){
+  const t=advancePilot(payrollFixture(2,mutate),10080),r=businessEconomyReview(t,'reuse-store');
+  assert.equal(fundedWork(t).length,0);assert.equal(r.payroll.earnedWageOre,0);assert.equal(r.payroll.paidWageOre,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).paidWagesOre===0&&reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-46 immutable employer contracts reject wrong employer, wage or unsupported continuous shift',()=>{
+ assert.throws(()=>payrollFixture(2,c=>{c.catalog['store-work'].businessEmployment.businessId='unknown';}));
+ assert.throws(()=>payrollFixture(2,(_c,p)=>{p['npc:0'].economyPolicy.work.wageOrePerHour++;}));
+ const s=payrollFixture();s.profiles['npc:0'].economyPolicy.work.endMinute++;
+ assert.throws(()=>advancePilot(s,9120));
+});
+test('9D-46 payroll survives reload and audit detects altered employee earnings',()=>{
+ const s=payrollFixture(),a=advancePilot(s,10080);
+ for(const minute of [9001,9030,9070,10079]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),10080);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(businessEconomyReview(a,'reuse-store'),businessEconomyReview(b,'reuse-store'));
+ }
+ const b=structuredClone(a);b.economy.accounts['npc:0'].entries.find(e=>e.kind==='wage-earned').amountOre++;
+ assert.equal(businessEconomyReview(b,'reuse-store').payrollOk,false);
+});
+test('9D-46 population employer pays 108 actual workers with fully reconciled wages and fixed costs',()=>{
+ const t=advancePilot(payrollFixture(108),10080),r=businessEconomyReview(t,'reuse-store'),ids=Object.keys(t.profiles);
+ assert.equal(fundedWork(t).length,108);assert.equal(r.payroll.paidWageOre,1296000);assert.equal(r.payroll.reservedWageOre,0);
+ assert.equal(r.openingCashOre,2160000);assert.equal(r.balanceOre,861000);assert.ok(r.ok);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).paidWagesOre===12000));
+});
