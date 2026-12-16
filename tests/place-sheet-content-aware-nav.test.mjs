@@ -100,8 +100,11 @@ test("navigation uses actual rendered sections rather than the fixed list", asyn
     await until(() => window.HGPlaceSheetState?.snapshot?.()?.phase === "full-ready");
     assert.equal(nav.parentElement?.id, "placeCard", "section navigation must stay at card bottom");
     const shell = window.document.querySelector('[data-hg-place-sheet-shell="1"]');
-    const sources = shell.querySelector('[data-hg-place-sheet-section="sources"]');
+    const sources = window.document.querySelector('#placeCard > dialog[data-hg-place-sheet-section="sources"]');
     assert.ok(sources);
+    assert.equal(sources.tagName,"DIALOG");
+    assert.equal(sources.hasAttribute("open"),false);
+    assert.equal(nav.querySelector('[data-hg-place-sheet-jump="sources"]').getAttribute("aria-haspopup"),"dialog");
     sources.dataset.placeId = grabein.id;
     sources.hidden = false;
     sources.innerHTML = '<section data-hg-place-sheet-owner="sources"><h3>Kilder</h3><div class="hg-place-tab-empty">Ingen brukerrettede kilder er registrert.</div></section>';
@@ -109,6 +112,9 @@ test("navigation uses actual rendered sections rather than the fixed list", asyn
     assert.equal(nav.querySelector('[data-hg-place-sheet-jump="sources"]').hidden, true, "empty-state text is not a source");
     sources.innerHTML = '<section data-hg-place-sheet-owner="sources"><h3>Kilder</h3><ul class="hg-place-source-list"><li>Byarkivet</li></ul></section>';
     await until(() => nav.querySelector('[data-hg-place-sheet-jump="sources"]').hidden === false);
+    sources.innerHTML = '<article class="hg-place-image-credit">Fotograf</article>';
+    await delay(40);
+    assert.equal(nav.querySelector('[data-hg-place-sheet-jump="sources"]').hidden,false,"image credit alone must expose the sources entry");
     sources.hidden = true;
     await until(() => nav.querySelector('[data-hg-place-sheet-jump="sources"]').hidden === true);
 

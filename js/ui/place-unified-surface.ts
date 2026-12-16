@@ -153,6 +153,13 @@ type HistoryGoUnifiedRuntime = Window & typeof globalThis & {
     const section = placeSheetSectionTarget(id);
     if (!(section instanceof HTMLElement)) return false;
 
+    if (id === "sources") {
+      const root = card();
+      if (!(section instanceof HTMLDialogElement) || !root || !root.classList.contains("is-open") || root.getAttribute("aria-hidden") === "true" || text(section.dataset.placeId) !== text(root.dataset.currentPlaceId || root.dataset.hgUnifiedPlaceId) || !section.querySelector(".hg-place-source-list li, .hg-place-source-link-list a, .hg-place-image-credit")) return false;
+      if (!section.open) section.showModal();
+      return true;
+    }
+
     const scroller = card()?.querySelector<HTMLElement>(":scope > .pc-body");
     // Section jumps must uncover the reading pane, not pin an entire photo
     // between the text and the bottom navigation. Reset for About.
@@ -183,6 +190,8 @@ type HistoryGoUnifiedRuntime = Window & typeof globalThis & {
     }
 
     const id = canonicalSection(target);
+    const currentRoot = card();
+    if (id === "sources" && text(currentRoot?.dataset.currentPlaceId || currentRoot?.dataset.hgUnifiedPlaceId) === placeId(place) && scrollToSection(id)) return true;
     const promotion = promoteAutomaticPlaceSheetSection(placeId(place), id);
     const root = card();
     const samePlace = text(root?.dataset?.currentPlaceId || root?.dataset?.hgUnifiedPlaceId) === placeId(place);
