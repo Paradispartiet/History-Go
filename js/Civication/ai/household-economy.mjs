@@ -359,8 +359,11 @@ export function reconcileEconomy(s,id){
  const bankValid=bank.length===expectedBank.length&&bank.every(e=>l.entries.filter(x=>x.ref===e.ref).length===1&&expectedBank.filter(x=>['kind','ref','bankId','minute','amountOre','principalOre','interestOre'].every(k=>x[k]===e[k])).length===1);
  const bankCapital=bank.filter(e=>e.kind==='bank-capital-given').reduce((n,e)=>sum(n,e.amountOre),0),deposited=bank.filter(e=>e.kind==='bank-deposit').reduce((n,e)=>sum(n,e.amountOre),0),withdrawn=bank.filter(e=>e.kind==='bank-withdrawal').reduce((n,e)=>sum(n,e.amountOre),0);
  const bankBorrowed=bank.filter(e=>e.kind==='bank-loan-received').reduce((n,e)=>sum(n,e.amountOre),0),bankRepaid=bank.filter(e=>e.kind==='bank-loan-payment').reduce((n,e)=>sum(n,e.amountOre),0);
- const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre+dividendsReceivedOre-sharesPurchasedOre+sharesSoldOre+received-lent-repaid+collected-bankCapital-deposited+withdrawn+bankBorrowed-bankRepaid;
- return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),...(dividends.length?{dividendsReceivedOre}:{}),...(equity.length?{sharesPurchasedOre,sharesSoldOre}:{}),...(credit.length?{loanReceivedOre:received,loanLentOre:lent,loanRepaidOre:repaid,loanCollectedOre:collected}:{}),...(bank.length?{bankCapitalOre:bankCapital,bankDepositedOre:deposited,bankWithdrawnOre:withdrawn,...(bankBorrowed||bankRepaid?{bankBorrowedOre:bankBorrowed,bankRepaidOre:bankRepaid}:{})}:{}),ok:paired&&salesValid&&capitalValid&&dividendsValid&&equityValid&&creditValid&&bankValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
+ const estate=l.entries.filter(e=>e.kind==='estate-stock-purchase'),estateRows=(s.calendar.businessEstateSales??[]).filter(e=>e.buyerId===id);
+ const estateValid=estate.length===estateRows.length&&estate.every(e=>money(e.amountOre)&&e.amountOre>0&&l.entries.filter(x=>x.ref===e.ref).length===1&&estateRows.filter(x=>['ref','businessId','productId','units','amountOre','minute','placeId'].every(k=>x[k]===e[k])).length===1);
+ const estateSpentOre=estate.reduce((n,e)=>sum(n,e.amountOre),0);
+ const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre+dividendsReceivedOre-sharesPurchasedOre+sharesSoldOre+received-lent-repaid+collected-bankCapital-deposited+withdrawn+bankBorrowed-bankRepaid-estateSpentOre;
+ return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),...(dividends.length?{dividendsReceivedOre}:{}),...(equity.length?{sharesPurchasedOre,sharesSoldOre}:{}),...(credit.length?{loanReceivedOre:received,loanLentOre:lent,loanRepaidOre:repaid,loanCollectedOre:collected}:{}),...(bank.length?{bankCapitalOre:bankCapital,bankDepositedOre:deposited,bankWithdrawnOre:withdrawn,...(bankBorrowed||bankRepaid?{bankBorrowedOre:bankBorrowed,bankRepaidOre:bankRepaid}:{})}:{}),...(estate.length?{estateSpentOre}:{}),ok:paired&&salesValid&&capitalValid&&dividendsValid&&equityValid&&creditValid&&bankValid&&estateValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
 }
 
 // A view of the single agreed bill and separate personal contributions.
@@ -685,4 +688,10 @@ export function restructureBankLoan(s,terms){
  const after=savingsBankReview(next),r=after.loans.find(x=>x.bankId===q.bankId&&x.loanId===q.loanId);
  if(after.cashOre!==before.cashOre||after.depositLiabilityOre!==before.depositLiabilityOre||after.equityOre!==before.equityOre||r.outstandingPrincipalOre!==q.outstandingPrincipalOre||r.interestPaidOre!==q.interestPaidOre)throw Error('Unbalanced restructuring');
  return next;
+}
+
+ // Funded estate purchases use the same protected cash as credit transactions.
+export function estatePurchaseHeadroom(s,id){
+ if(!account(s,id)||!reconcileEconomy(s,id)?.ok)return 0;
+ return creditFree(s,id);
 }
