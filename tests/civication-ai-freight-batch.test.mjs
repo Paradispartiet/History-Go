@@ -76,3 +76,54 @@ test('9D-50D 108 actor snapshot with 27 loads reconciles proposed trade and mate
  assert.ok(Object.values(end.agents).every(x=>x.balanceOre===10000&&x.placeId==='a'));
  assert.deepEqual(projectFreightBatch(advanceCalendar(JSON.parse(JSON.stringify(mid)),75),f.opening,r.orders,r.contracts),a);
 });
+
+import {freightReorderReview,freightBatchSettlementReview} from '../js/Civication/ai/freight-batch.mjs';
+function reorderFixture(){
+ const f=marketFixture(1);
+ f.opening[0].units=54;
+ const policy={synthetic:true,buyerId:'buyer',supplierId:'supplier',productId:'raw',originPlaceId:'a',destinationPlaceId:'b',reorderUnits:9,targetUnits:27,packUnits:9,maxOrderUnits:27,unitPriceOre:5000,maxFreightOre:20000,leadMinutes:45};
+ return {f,policy};
+}
+test('9D-50E replenishment creates exact pack demand from stock position',()=>{
+ const {f,policy}=reorderFixture(),p={synthetic:true,authority:'proposal-only',throughMinute:0,availableStock:f.opening,shipments:[]};
+ const r=freightReorderReview(p,[policy],0);
+ assert.equal(r.rows[0].orderUnits,27);assert.equal(r.demands[0].goodsOre,135000);
+ const allocated=allocateFreightMarket(f.w,f.opening,r.demands,f.offers,f.reviews);assert.equal(allocated.accepted.length,1);
+});
+test('9D-50E pending and in-transit stock suppress duplicate replenishment but are not usable',()=>{
+ const {f,policy}=reorderFixture(),r=runMarket(f);
+ for(const minute of [0,20,45]){
+  const p=projectFreightBatch(advanceCalendar(r.world,minute),f.opening,r.orders,r.contracts),a=freightReorderReview(p,[policy],minute);
+  assert.equal(a.rows[0].availableUnits,minute<45?0:27);assert.equal(a.rows[0].incomingUnits,minute<45?27:0);assert.equal(a.demands.length,0);
+ }
+});
+test('9D-50E shortage and pack bounds produce partial or no demand',()=>{
+ const {f,policy}=reorderFixture(),p={synthetic:true,authority:'proposal-only',throughMinute:0,availableStock:[{...f.opening[0],units:20}],shipments:[]};
+ const r=freightReorderReview(p,[policy],0);assert.equal(r.rows[0].orderUnits,18);assert.equal(r.rows[0].status,'partial-replenishment');
+ p.availableStock[0].units=8;assert.equal(freightReorderReview(p,[policy],0).rows[0].status,'shortage-no-feasible-pack');
+ assert.throws(()=>freightReorderReview(p,[policy,policy],0));
+});
+test('9D-50E cancellation restores order eligibility',()=>{
+ const {f,policy}=reorderFixture(),r=runMarket(f),id=r.world.bookings[0].id,x=cancel(r.world,id);assert.ok(x.ok);
+ const p=projectFreightBatch(x.world,f.opening,r.orders,r.contracts,[{id:'cx',kind:'cancel',shipmentId:r.orders[0].shipmentId,minute:0}]);
+ assert.equal(freightReorderReview(p,[policy],0).demands[0].units,27);
+});
+test('9D-50E settlement does not double count freight receipt or pay incomplete return',()=>{
+ const f=marketFixture(1),r=runMarket(f);
+ const review=t=>freightBatchSettlementReview(advanceCalendar(r.world,t),f.opening,r.orders,r.contracts,r.accepted);
+ assert.equal(review(0).operatingObligations.length,0);
+ assert.equal(review(20).fuelOre,2500);assert.equal(review(20).freightOre,0);
+ assert.equal(review(45).freightOre,17050);assert.equal(review(45).wageOre,0);
+ const end=review(75);assert.equal(end.trade.length,3);assert.equal(end.trade.reduce((n,p)=>n+p.amountOre,0),0);
+ assert.equal(end.operatingObligations.length,2);assert.equal(end.wageOre,13000);assert.equal(end.contributionOre,1550);
+});
+test('9D-50E 27 shipments conserve settlement proposals across 108 actor calendar',()=>{
+ const f=marketFixture(27),r=runMarket(f),w=advanceCalendar(r.world,75);
+ const a=freightBatchSettlementReview(w,f.opening,r.orders,r.contracts,r.accepted);
+ assert.equal(a.trade.length,81);assert.equal(a.operatingObligations.length,54);assert.equal(a.freightOre,460907);
+ assert.equal(a.wageOre,351000);assert.equal(a.fuelOre,67500);assert.equal(a.contributionOre,42407);assert.ok(a.tradeBalanced);
+ assert.deepEqual(freightBatchSettlementReview(JSON.parse(JSON.stringify(w)),f.opening,r.orders,r.contracts,r.accepted),a);
+ const changed=structuredClone(r.accepted);changed[0].terms.wageOrePerHour++;
+ // Large enough to affect integer wage rounding in every runtime.
+ changed[0].terms.wageOrePerHour+=100;assert.throws(()=>freightBatchSettlementReview(w,f.opening,r.orders,r.contracts,changed));
+});
