@@ -223,8 +223,9 @@ export function societyMacroReview(s){
  return {synthetic:true,authority:'read-only',minute:now,population:Object.keys(w.agents).length,
   labor:{careerParticipants,careerEmployed:activeCareer.size,careerUnemployed:unemployed,careerUnemploymentRate:careerParticipants?unemployed/careerParticipants:null,observedEmployed:employed.size,fixedJobs:fixed.size,freightContracts:drivers.size,paidWorkMinutes:sum(accounts,x=>x.workMinutes)},
   businesses:{total:firms.length,operating:firms.filter(f=>!winding.has(f.businessId)).length,windingDown:firms.filter(f=>winding.has(f.businessId)&&!closed.has(f.businessId)).length,liquidated:closed.size,newlyEstablished:(w.businessFormations??[]).length},
-  stocks:{householdCashOre:cash,businessCashOre:firmCash,bankCashOre:bankCash,observedCashOre:totalCash,bankDepositsOre:banking.depositLiabilityOre,bankEquityOre:banking.equityOre,bankLoanPrincipalOre:sum(banking.loans,x=>x.outstandingPrincipalOre),personalLoanPrincipalOre:credit.principalOutstandingOre,householdArrearsOre:sum(accounts,x=>x.arrearsOre),businessArrearsOre:sum(firms,x=>x.operations?.arrearsOre??0)},
+  stocks:{householdCashOre:cash,businessCashOre:firmCash,bankCashOre:bankCash,observedCashOre:totalCash,bankDepositsOre:banking.depositLiabilityOre,bankEquityOre:banking.equityOre,bankLossAllowanceOre:sum(banking.banks,x=>x.lossAllowanceOre??0),bankLoanPrincipalOre:sum(banking.loans,x=>x.outstandingPrincipalOre),personalLoanPrincipalOre:credit.principalOutstandingOre,householdArrearsOre:sum(accounts,x=>x.arrearsOre),businessArrearsOre:sum(firms,x=>x.operations?.arrearsOre??0)},
   flows:{grossBusinessSalesOre:gross,intermediateWholesaleOre:wholesale,householdRetailOre:retail,producedRetailOre:producedSales,secondhandRetailOre:usedSales,intermediateFreightOre:freightPaid,usedGoodsAcquisitionOre:acquisition,estateProceedsOre:estate,householdCalendarDebitsOre:householdSpent,householdWagesOre:householdWages,householdEarnedOre:householdEarned,businessWagesOre:wages,businessEarnedOre:earned,aidOre:sum(accounts,x=>x.aidOre),paidInCapitalOre:capital,dividendsOre:dividends,formationExpenseOre:formation,businessBillsPaidOre:sum(firms,x=>x.operations?.paidOre??0),householdBillsPaidOre:sum(accounts,x=>x.billsPaidOre)},
+  enterpriseResults:firms.map(f=>({businessId:f.businessId,operatingCostsAssessedOre:f.operations?.assessedOre??0,formationExpenseOre:f.formationCostOre??0,earnedWagesOre:f.payroll?.earnedWageOre??0,operatingResultOre:safe(f.receiptsOre-f.payoutOre-(f.operations?.assessedOre??0)-(f.payroll?.earnedWageOre??0)-(f.materials?.paidOre??0)+(f.freight?.receivedOre??0)-(f.freight?.paidOre??0)),arrearsOre:f.operations?.arrearsOre??0,bankInterestPaidOre:f.financing?.loanInterestPaidOre??0,liquidated:closed.has(f.businessId)})),
   outputs,sales:sales.sort((a,b)=>a.minute-b.minute||cmp(a.ref,b.ref)),ok:true,scope:'Observed synthetic sector stocks and cumulative flows; retail turnover net of intermediate sales is not GDP; excludes unpriced inventory, external sectors and unobserved services. Career unemployment is not a population-wide official rate.'};
 }
 // Compare equal length, consecutive observed periods using three snapshots.
@@ -248,4 +249,85 @@ export function societyMacroPeriods(a,b,c){
  for(const [key,v] of p){baseAll=safe(baseAll+v.amountOre);const w=q.get(key);if(!w||!w.units||!v.units)continue;matched++;baseValue=safe(baseValue+v.amountOre);currentValue+=v.units*w.amountOre/w.units;}
  const index=baseValue?100*currentValue/baseValue:null;
  return {synthetic:true,authority:'read-only',first,second,retailTurnoverGrowth:first.flows.householdRetailOre?second.flows.householdRetailOre/first.flows.householdRetailOre-1:null,matchedProducedPriceIndex:index,matchedPriceChange:index===null?null:index/100-1,matchedProducts:matched,baseBasketCoverage:baseAll?baseValue/baseAll:null,scope:'Matched produced-goods transaction prices weighted by first-period quantities; not a consumer price index. No observed common basket means no price-change estimate.'};
+}
+
+// 9D-51B: immutable chronological checkpoints and descriptive cycle signals.
+// A checkpoint is an observation, not a stimulus to the economic engine.
+// Missing observations and unmatched prices cannot be filled by forecasts.
+export function recordSocietyMacroCheckpoint(s,history=[],{intervalMinutes=10080}={}){
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ req(Array.isArray(history)&&Number.isSafeInteger(intervalMinutes)&&intervalMinutes>0,'Invalid macro checkpoint interval');
+ const current=societyMacroReview(s);
+ for(let i=0;i<history.length;i++){
+  const h=history[i];
+  req(h?.synthetic===true&&h.authority==='read-only'&&h.ok&&Number.isSafeInteger(h.minute)&&h.minute>=0&&Array.isArray(h.outputs)&&Array.isArray(h.enterpriseResults)&&Array.isArray(h.sales)&&h.flows&&h.stocks&&h.labor,'Invalid historical checkpoint');
+  if(i)req(h.minute-history[i-1].minute===intervalMinutes,'Missing or unordered historical checkpoint');
+ }
+ const last=history.at(-1);
+ if(last&&last.minute===current.minute){
+  req(JSON.stringify(last)===JSON.stringify(current),'Conflicting observation at same minute');
+  return structuredClone(history);
+ }
+ if(last)req(current.minute-last.minute===intervalMinutes,'Next checkpoint must be exactly one interval later');
+ const next=[...structuredClone(history),current];
+ if(next.length>=3)societyCycleReview(next.slice(-3));
+ return next;
+}
+export function societyCycleReview(history,{minimumBasketCoverage=.75,changeThreshold=.02}={}){
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)},nat=x=>Number.isSafeInteger(x)&&x>=0,safe=x=>{req(Number.isSafeInteger(x),'Unsafe cycle amount');return x},sum=(a,f)=>a.reduce((n,x)=>safe(n+f(x)),0);
+ const cmp=(a,b)=>a<b?-1:a>b?1:0;
+ req(Array.isArray(history)&&history.length>=3&&Number.isFinite(minimumBasketCoverage)&&minimumBasketCoverage>=0&&minimumBasketCoverage<=1&&Number.isFinite(changeThreshold)&&changeThreshold>=0&&changeThreshold<=1,'Invalid cycle parameters');
+ const step=history[1].minute-history[0].minute;
+ req(Number.isSafeInteger(step)&&step>0,'Invalid cycle interval');
+ const key=r=>JSON.stringify([r.businessId,r.productId]);
+ for(let i=0;i<history.length;i++){
+  const h=history[i];
+  req(h?.synthetic===true&&h.authority==='read-only'&&h.ok&&nat(h.minute)&&nat(h.population)&&h.labor&&h.stocks&&h.flows&&Array.isArray(h.outputs)&&Array.isArray(h.enterpriseResults)&&Array.isArray(h.sales),'Invalid cycle checkpoint');
+  if(i)req(h.minute-history[i-1].minute===step&&h.population===history[0].population&&h.labor.careerParticipants===history[0].labor.careerParticipants,'Inconsistent time interval or population');
+  req(new Set(h.outputs.map(key)).size===h.outputs.length&&h.outputs.every(p=>['produced','retailSold','wholesaleSold','estateSold','available','reserved'].every(k=>nat(p[k]))&&p.produced===p.retailSold+p.wholesaleSold+p.estateSold+p.available+p.reserved),'Invalid output history');
+  req(new Set(h.enterpriseResults.map(x=>x.businessId)).size===h.enterpriseResults.length&&h.enterpriseResults.every(x=>Number.isSafeInteger(x.operatingResultOre)&&nat(x.arrearsOre)&&typeof x.liquidated==='boolean'),'Invalid enterprise history');
+  req(['householdCashOre','bankDepositsOre','householdArrearsOre','businessArrearsOre','bankLossAllowanceOre'].every(k=>nat(h.stocks[k]))&&nat(h.labor.observedEmployed)&&h.labor.observedEmployed<=h.population&&nat(h.labor.careerUnemployed),'Invalid sector stocks');
+  req(new Set(h.sales.map(x=>x.ref)).size===h.sales.length&&h.sales.every(x=>nat(x.minute)&&x.minute<=h.minute&&nat(x.units)&&x.units>0&&nat(x.amountOre)),'Invalid price history');
+ }
+ function outputPeriod(a,b){
+  const old=new Map(a.outputs.map(x=>[key(x),x])),next=new Map(b.outputs.map(x=>[key(x),x]));
+  req([...old.keys()].every(k=>next.has(k)),'Missing historical product');
+  return [...next].sort(([x],[y])=>cmp(x,y)).map(([k,p])=>{
+   const q=old.get(k)??{produced:0,retailSold:0,wholesaleSold:0,estateSold:0,available:0,reserved:0};
+   const produced=safe(p.produced-q.produced),retail=safe(p.retailSold-q.retailSold),wholesale=safe(p.wholesaleSold-q.wholesaleSold),estate=safe(p.estateSold-q.estateSold);
+   req([produced,retail,wholesale,estate].every(nat),'Reversed production history');
+   const stockChange=safe(p.available+p.reserved-q.available-q.reserved);
+   req(stockChange===produced-retail-wholesale-estate,'Unbalanced period inventory');
+   return {businessId:p.businessId,productId:p.productId,produced,retailSold:retail,wholesaleSold:wholesale,estateSold:estate,stockChange,endingStock:p.available+p.reserved,commercialSales:retail+wholesale};
+  });
+ }
+ function firmsPeriod(a,b){
+  const old=new Map(a.enterpriseResults.map(x=>[x.businessId,x])),next=new Map(b.enterpriseResults.map(x=>[x.businessId,x]));
+  req([...old.keys()].every(k=>next.has(k)),'Missing historical enterprise');
+  const rows=[...next].sort(([x],[y])=>cmp(x,y)).map(([id,p])=>({businessId:id,resultOre:safe(p.operatingResultOre-(old.get(id)?.operatingResultOre??0)),arrearsOre:p.arrearsOre,liquidated:p.liquidated}));
+  return {rows,resultOre:sum(rows,x=>x.resultOre),lossMaking:rows.filter(x=>x.resultOre<0).length,withArrears:rows.filter(x=>x.arrearsOre>0).length};
+ }
+ const growth=(a,b)=>a>0?b/a-1:null,signal=x=>x===null?null:x>changeThreshold?1:x< -changeThreshold?-1:0;
+ const series=[];
+ for(let i=2;i<history.length;i++){
+  const a=history[i-2],b=history[i-1],c=history[i],m=societyMacroPeriods(a,b,c);
+  const first=outputPeriod(a,b),second=outputPeriod(b,c),previous=new Map(first.map(x=>[key(x),x]));
+  const products=second.map(p=>{
+   const q=previous.get(key(p)),prior=q?.commercialSales??0;
+   return {...p,previousCommercialSales:prior,salesGrowth:growth(prior,p.commercialSales),inventoryPressure:p.stockChange>0&&p.produced>p.commercialSales?'building':p.stockChange<0?'drawing-down':'stable'};
+  });
+  const priorFirms=firmsPeriod(a,b),currentFirms=firmsPeriod(b,c);
+  const nominalWageGrowth=growth(m.first.flows.householdWagesOre,m.second.flows.householdWagesOre);
+  const usablePrices=m.matchedProducedPriceIndex!==null&&m.matchedProducedPriceIndex>0&&m.baseBasketCoverage>=minimumBasketCoverage;
+  const realWageGrowth=usablePrices&&nominalWageGrowth!==null?(1+nominalWageGrowth)/(m.matchedProducedPriceIndex/100)-1:null;
+  const realRetailGrowth=usablePrices&&m.retailTurnoverGrowth!==null&&m.first.flows.secondhandRetailOre===0&&m.second.flows.secondhandRetailOre===0?(1+m.retailTurnoverGrowth)/(m.matchedProducedPriceIndex/100)-1:null;
+  const employmentChange=c.labor.observedEmployed-b.labor.observedEmployed;
+  const employmentSignal=employmentChange>0?1:employmentChange<0?-1:0;
+  // Require two independent, directional observations. Nominal turnover
+  // alone cannot establish a real economic expansion or recession.
+  const direction=signal(realRetailGrowth),phase=direction===null?'insufficient-price-evidence':direction===1&&employmentSignal>=0?'expansion':direction===-1&&employmentSignal<=0?'contraction':direction===0&&employmentSignal===0?'stable':'mixed';
+  const cashChange=safe(c.stocks.householdCashOre-b.stocks.householdCashOre),depositChange=safe(c.stocks.bankDepositsOre-b.stocks.bankDepositsOre);
+  series.push({fromMinute:b.minute,toMinute:c.minute,phase,retailTurnoverGrowth:m.retailTurnoverGrowth,realRetailGrowth,nominalWageGrowth,realWageGrowth,matchedProducedPriceIndex:m.matchedProducedPriceIndex,baseBasketCoverage:m.baseBasketCoverage,priceEvidenceSufficient:usablePrices,employmentChange,careerUnemploymentRate:c.labor.careerUnemploymentRate,householdLiquidFundsChangeOre:safe(cashChange+depositChange),householdArrearsChangeOre:safe(c.stocks.householdArrearsOre-b.stocks.householdArrearsOre),businessArrearsChangeOre:safe(c.stocks.businessArrearsOre-b.stocks.businessArrearsOre),bankLossAllowanceChangeOre:safe(c.stocks.bankLossAllowanceOre-b.stocks.bankLossAllowanceOre),previousOperatingResultOre:priorFirms.resultOre,operatingResultOre:currentFirms.resultOre,lossMakingBusinesses:currentFirms.lossMaking,businessesWithArrears:currentFirms.withArrears,products,firmResults:currentFirms.rows});
+ }
+ return {synthetic:true,authority:'read-only',intervalMinutes:step,observations:history.length,minimumBasketCoverage,changeThreshold,series,latest:series.at(-1),scope:'Descriptive matched-produced-goods turnover and wage indicators, not GDP, CPI or statutory recession. Liquid funds changes include financing and transfers, not measured savings. Observations do not modify behavior or prices.'};
 }
