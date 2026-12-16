@@ -100,7 +100,7 @@ test("navigation uses actual rendered sections rather than the fixed list", asyn
     await until(() => window.HGPlaceSheetState?.snapshot?.()?.phase === "full-ready");
     assert.equal(nav.parentElement?.id, "placeCard", "section navigation must stay at card bottom");
     const shell = window.document.querySelector('[data-hg-place-sheet-shell="1"]');
-    const sources = shell.querySelector('[data-hg-place-sheet-section="sources"]');
+    const sources = window.document.querySelector('#placeCard > dialog[data-hg-place-sheet-section="sources"]');
     assert.ok(sources);
     assert.equal(sources.tagName,"DIALOG");
     assert.equal(sources.hasAttribute("open"),false);
