@@ -1,0 +1,102 @@
+{
+  "schema": "history_go_film_academy_resource_audit_v1",
+  "status": "draft_inventory",
+  "activation": "none",
+  "institutionId": "film_tv",
+  "parentInventory": "data/education/film_academy_inventory_v1.json",
+  "source": {
+    "repository": "Paradispartiet/HG_Film_Producer",
+    "ref": "396914bba8e9da05534118a7b82268aeb369385e"
+  },
+  "catalogue": {
+    "auditedCore": 614,
+    "provisionalNorwegian": 32,
+    "publicCatalogue": 646,
+    "productionMissionPhases": [
+      "case_orientation",
+      "screenplay",
+      "cinematography",
+      "editing",
+      "sound",
+      "reflection"
+    ],
+    "derivedCoreMissionOccurrences": 3684,
+    "evidenceStatus": "assertions_in_pinned_source_not_executed_here",
+    "paths": [
+      "scripts/production-case-runtime-audit.mjs",
+      "scripts/film-info-runtime-coverage-audit.mjs"
+    ],
+    "provisionalPolicy": "exclude_from_verified_assessment_until_source_verified"
+  },
+  "filmHistory": {
+    "chapterAuditScripts": 19,
+    "evidencePath": "package.json",
+    "chapterCountInterpretation": "19 named chapter audit commands; not proof of complete curriculum"
+  },
+  "existingStudyResources": {
+    "paths": [
+      "src/ui/components/FilmAtlasExperience.tsx",
+      "src/ui/components/FilmWorkshopCatalogue.tsx",
+      "src/ui/components/FilmAcademyCapstone.tsx",
+      "src/ui/components/FilmAcademyHandbook.tsx"
+    ],
+    "features": [
+      "study plan",
+      "journal",
+      "portfolio",
+      "competence overview",
+      "review",
+      "learning report",
+      "timeline",
+      "goals",
+      "specialization",
+      "journey",
+      "dashboard",
+      "personal studio",
+      "study workspace",
+      "handbook",
+      "library",
+      "calendar"
+    ],
+    "featureEvidence": "imports in FilmWorkshopCatalogue; not all component implementations inspected",
+    "workshopAreas": [
+      "camera",
+      "sound",
+      "editing",
+      "animation",
+      "research"
+    ],
+    "capstoneSteps": [
+      "concept",
+      "research",
+      "direction",
+      "camera",
+      "production",
+      "sound",
+      "delivery"
+    ],
+    "completionSemantics": "workshop completion means answered exercises; capstone is self-marked and not an exam",
+    "privacy": "existing device-local personal texts, study notes and projects remain in Filmverket; no cross-app transfer"
+  },
+  "assessmentPolicy": {
+    "knowledge": "canonical Fagverk",
+    "practice": "Film Producer and film-specific workshops",
+    "history": "Film History and Film Atlas",
+    "certification": "require reviewed multiple-choice assessment with verified question identities; practice is supplementary and game scores do not confer credentials",
+    "questionIdentity": "workshopId + questionId; global uniqueness and scoring semantics pending",
+    "storage": "preserve original storage; no sync or activation"
+  },
+  "qa": {
+    "source": "docs/PLAYABLE_MODES_QA_STATUS.md",
+    "productionCases": "stable MVP candidate",
+    "studioCareer": "experimental",
+    "priorAgentBrowserRun": "documented 2026-07-17; five findings fixed and rerun; human gate remains open",
+    "newRuntimeTests": "not_run"
+  },
+  "limitations": [
+    "Source scripts assert expected counts; no runtime execution in this audit.",
+    "Historical QA catalogue counts are older than the pinned runtime assertions.",
+    "Question inventory, Film School and Film Director route-level mapping, Fagverk semantic mapping and certification design remain open.",
+    "No external project changes, private records, runtime activation, merge or deploy."
+  ]
+}
