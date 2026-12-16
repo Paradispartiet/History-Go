@@ -68,3 +68,48 @@ test('9D-51 replenishment survives JSON reload between orders',()=>{
  const s=replenishmentFixture(),a=advancePilot(s,480),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,121))),480);
  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
 });
+
+
+function productionFreightFixture(mutate=()=>{}){
+ return replenishmentBase(1,(w,p,c)=>{
+  c.demands=[];c.replenishment=[{synthetic:true,buyerId:'buyer',supplierId:'supplier',productId:'freight:raw',originPlaceId:'a',destinationPlaceId:'b',reorderUnits:0,targetUnits:9,packUnits:9,maxOrderUnits:9,unitPriceOre:5000,maxFreightOre:20000,leadMinutes:45}];
+  const first=c.offers[0];c.offers=[first,...[240,480].map(offset=>({...structuredClone(first),id:'offer'+offset,contract:{...first.contract,departMinute:first.contract.departMinute+offset}}))];
+  w.catalog.make={id:'make',kind:'work',placeId:'b',durationMinutes:60,priceOre:0,businessEmployment:{synthetic:true,businessId:'buyer',wageOrePerHour:12000,production:{synthetic:true,eventId:'finished',units:1,freightInputs:[{synthetic:true,productId:'freight:raw',units:9}]}}};
+  w.catalog.finished={id:'finished',kind:'business-purchase',placeId:'b',durationMinutes:20,priceOre:90000,businessProduct:{synthetic:true,businessId:'buyer',units:1}};
+  p.d1.economyPolicy.work={eventId:'make',wageOrePerHour:12000,weekdays:[0],startMinute:0,endMinute:720};
+  mutate(w,p,c);
+ });
+}
+test('9D-52 delivery enables ordinary production and consumption triggers replenishment',()=>{
+ const s=productionFreightFixture(),early=advancePilot(s,120);
+ assert.equal(businessEconomyReview(early,'buyer').production[0].produced,0);
+ const reserved=advancePilot(early,121),review=pilotFreightReview(reserved);
+ assert.equal(review.materialCommitments.length,1);assert.equal(review.materialCommitments[0].status,'pending');
+ assert.equal(review.replenishment[0].availableUnits,0);
+ const end=advancePilot(reserved,720),r=pilotFreightReview(end),b=businessEconomyReview(end,'buyer');
+ assert.equal(r.ordered,3);assert.equal(b.production[0].produced,3);
+ assert.equal(r.materialCommitments.length,3);assert.ok(r.materialCommitments.every(x=>x.status==='completed'));
+ assert.equal(r.projection.consumed.find(x=>x.businessId==='buyer').units,27);
+ assert.equal(b.freight.paidOre,186150);assert.equal(end.economy.accounts.d1.earnedOre,36000);
+ assert.ok(b.ok&&reconcileEconomy(end,'d1').ok);
+});
+test('9D-52 concurrent workers cannot reserve the same delivered stock',()=>{
+ const s=productionFreightFixture((_w,p)=>{p.d2.economyPolicy.work=structuredClone(p.d1.economyPolicy.work)});
+ const r=pilotFreightReview(advancePilot(s,121));assert.equal(r.materialCommitments.length,1);
+});
+test('9D-52 no transport or incomplete recipe blocks production',()=>{
+ for(const change of [(_w,_p,c)=>{c.offers=[]},(w)=>{w.catalog.make.businessEmployment.production.freightInputs.push({synthetic:true,productId:'freight:thread',units:1})}]){
+  const t=advancePilot(productionFreightFixture(change),720);assert.equal(businessEconomyReview(t,'buyer').production[0].produced,0);assert.equal(pilotFreightReview(t).materialCommitments.length,0);
+ }
+});
+test('9D-52 opening stock is usable without any shipment and not charged again',()=>{
+ const t=advancePilot(productionFreightFixture((_w,_p,c)=>{c.offers=[];c.opening.push({businessId:'buyer',productId:'freight:raw',units:9})}),120);
+ assert.equal(businessEconomyReview(t,'buyer').production[0].produced,1);assert.equal(pilotFreightReview(t).ordered,0);assert.equal(businessEconomyReview(t,'buyer').freight.paidOre,0);
+});
+test('9D-52 direct wholesale input and delivered input cannot overlap',()=>{
+ assert.throws(()=>productionFreightFixture(w=>{w.catalog.make.businessEmployment.production.input={synthetic:true,eventId:'finished',packs:1}}));
+});
+test('9D-52 mid-production reload preserves inventory and wages',()=>{
+ const s=productionFreightFixture(),a=advancePilot(s,720),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,150))),720);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(pilotFreightReview(a),pilotFreightReview(b));
+});
