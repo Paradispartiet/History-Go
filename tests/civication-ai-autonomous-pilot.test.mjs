@@ -3740,3 +3740,42 @@ test('9D-50S tampered bank credit evidence fails reconciliation',()=>{
  const s=settleBankLoan(savingsFixture(),bankLoanTerms()),a=structuredClone(s);
  a.calendar.savingsBankEvents.find(e=>e.kind==='loan-open').principalOre++;assert.throws(()=>savingsBankReview(a));
 });
+
+import {settleBusinessBankLoan,businessCreditReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const businessLoanTerms=(overrides={})=>({synthetic:true,bankId:'bank1',loanId:'enterprise1',businessId:'reuse-store',principalOre:2000,weeks:2,weeklyRateBps:25,maxDebtServiceBps:5000,businessAccepted:true,bankAccepted:true,...overrides});
+function businessCreditFixture(){
+ const s=advancePilot(dividendFixture(),10080);
+ return openSavingsBank(s,bankTerms({founderId:'npc:0'}));
+}
+test('9D-50T operating business receives bank funds as debt rather than revenue or equity',()=>{
+ const s=businessCreditFixture(),before=JSON.stringify(s),a=businessEconomyReview(s,'reuse-store'),b=savingsBankReview(s);
+ const t=settleBusinessBankLoan(s,businessLoanTerms()),r=businessEconomyReview(t,'reuse-store'),bank=savingsBankReview(t);
+ assert.equal(r.balanceOre,a.balanceOre+2000);assert.equal(r.receiptsOre,a.receiptsOre);assert.equal(r.contributedCapitalOre,a.contributedCapitalOre);
+ assert.equal(r.operations.netTradingLessAssessedOre,a.operations.netTradingLessAssessedOre);
+ assert.equal(r.financing.loanPrincipalOre,2000);assert.equal(bank.cashOre,b.cashOre-2000);assert.equal(bank.equityOre,b.equityOre);
+ assert.equal(r.distributableOre,0);assert.equal(JSON.stringify(s),before);
+});
+test('9D-50T loan repayments reconcile bank and company on ordinary calendar',()=>{
+ const s=settleBusinessBankLoan(businessCreditFixture(),businessLoanTerms()),t=advanceTo(s,30240),r=businessCreditReview(t,'reuse-store'),b=savingsBankReview(t);
+ assert.equal(r.principalOutstandingOre,0);assert.equal(r.principalPaidOre,2000);assert.equal(r.interestPaidOre,7);assert.equal(b.banks[0].loanInterestReceivedOre,7);assert.equal(b.loans[0].status,'repaid');
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ assert.deepEqual(businessCreditReview(JSON.parse(JSON.stringify(t)),'reuse-store'),r);
+});
+test('9D-50T credit approval requires genuine operating income and available bank funds',()=>{
+ const s=businessCreditFixture();
+ for(const q of [{principalOre:10001},{principalOre:10000},{maxDebtServiceBps:0},{businessAccepted:false},{bankAccepted:false}])assert.throws(()=>settleBusinessBankLoan(s,businessLoanTerms(q)));
+ const t=settleBusinessBankLoan(s,businessLoanTerms());assert.throws(()=>settleBusinessBankLoan(t,businessLoanTerms()));
+ assert.throws(()=>settleBusinessDividend(t,dividend(1)));
+});
+test('9D-50T combined existing business debt service limits additional lending',()=>{
+ const s=settleBusinessBankLoan(businessCreditFixture(),businessLoanTerms({principalOre:6000}));
+ assert.throws(()=>settleBusinessBankLoan(s,businessLoanTerms({loanId:'enterprise2',principalOre:4000})));
+});
+test('9D-50T loan evidence is replayed consistently and cannot be duplicated',()=>{
+ const s=settleBusinessBankLoan(businessCreditFixture(),businessLoanTerms()),t=structuredClone(s);
+ t.calendar.savingsBankEvents.push({...t.calendar.savingsBankEvents.find(e=>e.kind==='business-loan-open')});
+ assert.throws(()=>businessCreditReview(t,'reuse-store'));
+ const u=advanceTo(s,20160),a=structuredClone(u);
+ a.calendar.savingsBankEvents.find(e=>e.kind==='business-loan-payment').amountOre++;
+ assert.throws(()=>businessCreditReview(a,'reuse-store'));
+});
