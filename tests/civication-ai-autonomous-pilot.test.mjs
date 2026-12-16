@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview,secondhandMarketReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview,secondhandMarketReview,wardrobeDonationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -2824,5 +2824,75 @@ test('9D-42 108 residents compete for 54 used outfits, remaining purchases new, 
  assert.equal(ids.reduce((n,id)=>n+wardrobeShoppingReview(t,id).purchasedUsedOutfits,0),54);
  assert.equal(ids.reduce((n,id)=>n+wardrobeShoppingReview(t,id).spentOre,0),2052000);
  assert.equal(ids.reduce((n,id)=>n+wardrobeReview(t,id).totalOwned,0),432);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+});
+
+function donationFixture(count=2,mutate=()=>{}){
+ return secondhandFixture(count,(c,p)=>{
+  c.catalog['used-work'].outfitPurchase.secondhand={synthetic:true,stock:0,conditionPercent:60,referencePriceOre:24000,acceptsDonations:true};
+  c.catalog.donate={id:'donate',kind:'outfit-donation',placeId:'clothingshop',durationMinutes:20,priceOre:0,outfitDonation:{synthetic:true,listingId:'used-work'}};
+  // Donors wash the previously worn work outfit at 09:00. At completion
+  // it has 60% condition and can be contributed to the empty listing.
+  c.catalog.change={id:'change',kind:'personal-care',placeId:'home',durationMinutes:10,priceOre:0,personalCare:{synthetic:true,task:'clothes',slot:'morning',windowStart:360,windowEnd:480,outfitKind:'casual'}};
+  c.catalog.laundry={id:'laundry',kind:'household-chore',placeId:'home',durationMinutes:30,priceOre:0,householdChore:{synthetic:true,task:'laundry',weekdays:[0],minuteOfDay:540,wardrobeLaundry:{synthetic:true,capacity:2}}};
+  for(const [id,q] of Object.entries(p)){
+   const donor=Number(id.split(':')[1])%2===0,policy=q.economyPolicy.sharedHousing.chores;
+   policy.eventIds=['laundry'];policy.acceptedEventIds=['laundry'];policy.needs.opening.laundry=0;policy.needs.threshold.laundry=1;
+   q.wardrobePolicy.lifecycle.openingWornCondition=donor?7:10;
+   q.wardrobePolicy.lifecycle.minutesPerWearUnit=60;
+   if(donor){
+    q.wardrobePolicy.openingWorn='work';q.wardrobePolicy.openingClean={casual:1,work:1,formal:1};
+    q.wardrobePolicy.shopping.eventIds=[];q.wardrobePolicy.shopping.targetOwned={casual:1,work:1,formal:1};
+    q.wardrobePolicy.laundryEventIds=['laundry'];q.personalCarePolicy.eventIds=['change'];
+    q.wardrobePolicy.donation={synthetic:true,eventIds:['donate'],maxTripOre:1000,maxWeeklyDonations:1,minRetained:{casual:1,work:1,formal:1}};
+   }else{
+    q.wardrobePolicy.shopping.eventIds=['used-work'];
+    q.wardrobePolicy.shopping.targetOwned={casual:1,work:2,formal:1};
+   }
+  }
+  mutate(c,p);
+ });
+}
+const donationBookings=s=>s.calendar.bookings.filter(b=>b.id.startsWith('["9d42-donation",'));
+test('9D-42B donated outfit is subsequently purchased with its original condition and owner accounting',()=>{
+ const t=advancePilot(donationFixture(),900);
+ const r=secondhandMarketReview(t)[0];
+ assert.equal(r.openingStock,0);assert.equal(r.donated,1);assert.equal(r.sold,1);assert.equal(r.available,0);
+ assert.equal(wardrobeDonationReview(t,'npc:0').donatedOutfits,1);assert.equal(wardrobeReview(t,'npc:0').totalOwned,3);
+ assert.deepEqual(wardrobeReview(t,'npc:1').lifecycle.cleanCondition.work,[10,6]);assert.equal(wardrobeReview(t,'npc:1').totalOwned,4);
+ assert.equal(reconcileEconomy(t,'npc:0').spentOre,1000);assert.equal(reconcileEconomy(t,'npc:1').spentOre,13000);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-42B pending donation neither removes an outfit nor adds market availability',()=>{
+ const s=donationFixture(),a=advancePilot(s,601);
+ assert.equal(donationBookings(a).length,1);assert.equal(secondhandMarketReview(a)[0].donated,0);
+ assert.equal(wardrobeReview(a,'npc:0').totalOwned,4);assert.equal(wardrobeDonationReview(a,'npc:0').donatedOutfits,0);
+ const b=advancePilot(a,630);assert.equal(secondhandMarketReview(b)[0].available,1);assert.equal(wardrobeReview(b,'npc:0').totalOwned,3);
+});
+test('9D-42B surplus, explicit consent, exact condition, routes and trip budget guard donations',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:0'].wardrobePolicy.donation.minRetained.work=2;},
+  (_c,p)=>{p['npc:0'].wardrobePolicy.donation.eventIds=[];},
+  c=>{c.catalog['used-work'].outfitPurchase.secondhand.conditionPercent=70;},
+  c=>{c.routes=c.routes.filter(r=>r.id!=='clothing-back');},
+  (_c,p)=>{p['npc:0'].wardrobePolicy.donation.maxTripOre=999;},
+  (_c,p)=>{p['npc:0'].wardrobePolicy.donation.maxWeeklyDonations=0;}
+ ]){
+  const t=advancePilot(donationFixture(2,mutate),900);assert.equal(donationBookings(t).length,0);assert.equal(outfitBookings(t).length,0);
+ }
+});
+test('9D-42B exact donation and resale replay preserves market stock and both accounts',()=>{
+ const s=donationFixture(),a=advancePilot(s,900);
+ for(const minute of [601,615,630,635,725]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),900);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(secondhandMarketReview(a),secondhandMarketReview(b));
+  assert.deepEqual(wardrobeReview(a,'npc:1'),wardrobeReview(b,'npc:1'));
+ }
+});
+test('9D-42B 54 donated outfits circulate to 54 buyers while total ownership and accounts reconcile',()=>{
+ const t=advancePilot(donationFixture(108),900),ids=Object.keys(t.profiles),r=secondhandMarketReview(t)[0];
+ assert.equal(r.donated,54);assert.equal(r.sold,54);assert.equal(r.available,0);
+ assert.equal(ids.reduce((n,id)=>n+wardrobeReview(t,id).totalOwned,0),378);
+ assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),756000);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
