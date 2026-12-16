@@ -5,8 +5,8 @@ export function replayOperatingCash(h,events){
  if(!q||!int(h.openingCashOre)||!int(q.cashReserveOre)||!Array.isArray(events))throw Error('Invalid operating account');
  let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0,reservedWageOre=0,earnedWageOre=0,paidWageOre=0,materialReservedOre=0,materialPaidOre=0,wholesaleReceiptsOre=0,consumedUnits=0;
  let freightReservedOre=0,freightPaidOre=0,freightReceivedOre=0;
- const freightRefs=new Map(),freightCredits=new Set(),capitalRefs=new Set();
- let contributedCapitalOre=0;
+ const freightRefs=new Map(),freightCredits=new Set(),capitalRefs=new Set(),dividendRefs=new Set();
+ let contributedCapitalOre=0,dividendsPaidOre=0;
  events=[...events].sort((a,b)=>a.minute-b.minute||a.order-b.order);
  let balanceOre=h.openingCashOre,assessedOre=0,paidOre=0,arrearsOre=0;
  for(const e of events){
@@ -33,6 +33,16 @@ export function replayOperatingCash(h,events){
    capitalRefs.add(e.ref);balanceOre+=e.amount;contributedCapitalOre+=e.amount;
    if(!int(contributedCapitalOre))throw Error('Unsafe contributed capital');
   }
+  else if(e.kind==='dividend-debit'){
+   // Conservative cash distribution limit: cover accrued costs, committed
+   // freight and wages, existing cash reserve and all paid-in principal.
+   const profit=receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre;
+   const headroom=balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre;
+   const principalFloor=balanceOre-h.openingCashOre-contributedCapitalOre;
+   if(!int(e.amount)||e.amount===0||typeof e.ref!=='string'||dividendRefs.has(e.ref)||arrearsOre>0||e.amount>Math.min(profit,headroom,principalFloor))throw Error('Unfunded or duplicate dividend');
+   dividendRefs.add(e.ref);balanceOre-=e.amount;dividendsPaidOre+=e.amount;
+   if(!int(dividendsPaidOre))throw Error('Unsafe dividends');
+  }
   else if(e.kind==='material-pay'){balanceOre-=e.amount;materialReservedOre-=e.amount;materialPaidOre+=e.amount;consumedUnits+=e.units;}
   else if(e.kind==='wage-earned'){earnedWageOre+=e.amount;continue;}
   else if(e.kind==='wage-pay'){balanceOre-=e.amount;reservedWageOre-=e.amount;paidWageOre+=e.amount;}
@@ -44,5 +54,7 @@ export function replayOperatingCash(h,events){
  }
  const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre);
 
- return {...(capitalRefs.size?{contributedCapitalOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
+ const distributableOre=arrearsOre>0?0:Math.max(0,Math.min(availableOre,balanceOre-h.openingCashOre-contributedCapitalOre,receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre));
+ if(!int(distributableOre))throw Error('Unsafe dividend headroom');
+ return {...(capitalRefs.size?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
 }
