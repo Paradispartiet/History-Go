@@ -49,3 +49,63 @@ export function planProductionSupply(projection,policy,offers,headroomOre){
  }
  return {synthetic:true,authority:'proposal-only',minute:now,businessId:business,targetBatches:policy.targetBatches,feasibleBatches,blockedBatches:policy.targetBatches-feasibleBatches,materials,orders,remainingHeadroomOre:Object.fromEntries(cash),overdueRisk:materials.some(x=>x.overdueUnits>0),okToProduceFullTarget:feasibleBatches===policy.targetBatches};
 }
+
+// 9D-50H: read-only production decision from demand, completed retail sales,
+// usable materials, eligible work blocks and available payroll funding.
+// The existing production planner remains responsible for purchasing proposals.
+// No job, wage, product, or cash is created by this review.
+export function productionCapacityReview(w,projection,policy,offers,headroomOre,finishedProduct,workBlocks){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0, pos=n=>nat(n)&&n>0;
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const safe=n=>{req(nat(n),'Unsafe production capacity');return n};
+ req(w?.version===1&&!w.archive&&nat(w.minute)&&projection?.throughMinute===w.minute&&Array.isArray(w.legs)&&Array.isArray(w.bookings)&&policy?.synthetic===true&&id(policy.businessId)&&id(policy.outputEventId)&&pos(policy.outputUnitsPerBatch)&&pos(policy.windowDays)&&policy.windowDays<=90&&pos(policy.horizonDays)&&policy.horizonDays<=90&&nat(policy.baselineDailySales)&&nat(policy.finishedSafetyUnits)&&pos(policy.maxBatches)&&pos(policy.wageOrePerBatch)&&pos(policy.workMinutesPerBatch)&&pos(policy.retailPriceOrePerUnit)&&Array.isArray(workBlocks),'Invalid production review context');
+ const product=w.catalog[policy.outputEventId];
+ req(product?.businessProduct?.businessId===policy.businessId&&pos(product.businessProduct.units)&&nat(product.priceOre)&&product.priceOre===safe(policy.retailPriceOrePerUnit*product.businessProduct.units),'Invalid output catalog product');
+ req(finishedProduct?.eventId===policy.outputEventId&&nat(finishedProduct.available)&&nat(finishedProduct.sold),'Invalid finished product review');
+ const now=w.minute,window=policy.windowDays*1440,bookings=new Map(),seen=new Set();
+ for(const b of w.bookings){req(id(b.id)&&!bookings.has(b.id),'Duplicate calendar booking');bookings.set(b.id,b);}
+ let observedUnits=0,observations=0;
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status!=='completed'||!l.bookingId.startsWith('["9d48-product",')||bookings.get(l.bookingId)?.eventId!==policy.outputEventId)continue;
+  req(id(l.id)&&!seen.has(l.id)&&nat(l.end)&&l.end<=now&&l.priceOre===product.priceOre,'Invalid completed sales evidence');
+  seen.add(l.id);
+  if(l.end>now-window){observedUnits=safe(observedUnits+product.businessProduct.units);observations++;}
+ }
+ const dailyUnits=now>=window&&observations>0?Math.max(policy.baselineDailySales,Math.ceil(observedUnits/policy.windowDays)):policy.baselineDailySales;
+ const demandUnits=safe(dailyUnits*policy.horizonDays),neededUnits=Math.max(0,safe(demandUnits+policy.finishedSafetyUnits)-finishedProduct.available);
+ const requestedBatches=Math.ceil(neededUnits/policy.outputUnitsPerBatch),targetBatches=Math.min(policy.maxBatches,requestedBatches);
+ const workers=new Set(),eligible=[];
+ const horizonEnd=safe(now+policy.horizonDays*1440);
+ for(const b of workBlocks){
+  req(b?.synthetic===true&&id(b.actorId)&&id(b.eventId)&&nat(b.start)&&nat(b.end)&&b.end-b.start===policy.workMinutesPerBatch&&b.start>=now&&b.end<=horizonEnd,'Invalid production work block');
+  const a=w.agents[b.actorId],e=w.catalog[b.eventId],key=JSON.stringify([b.actorId,b.start,b.end]);
+  req(!workers.has(key),'Duplicate production work block');workers.add(key);
+  req(a?.kind==='npc'&&e?.businessEmployment?.businessId===policy.businessId&&e.businessEmployment.production?.eventId===policy.outputEventId&&e.businessEmployment.production.units===policy.outputUnitsPerBatch&&e.durationMinutes===policy.workMinutesPerBatch&&e.businessEmployment.wageOrePerHour>0&&Math.floor(e.businessEmployment.wageOrePerHour*e.durationMinutes/60)===policy.wageOrePerBatch,'Invalid production employment evidence');
+  if(a.placeId!==e.placeId||w.legs.some(l=>l.actorId===b.actorId&&['pending','active'].includes(l.status)))continue;
+  eligible.push(b);
+ }
+ const chosen=[];
+ for(const b of eligible.sort((a,b)=>a.start-b.start||a.end-b.end||(a.actorId<b.actorId?-1:a.actorId>b.actorId?1:0))){
+  if(chosen.some(x=>x.actorId===b.actorId&&x.start<b.end&&b.start<x.end))continue;
+  const e=w.catalog[b.eventId],place=w.places[e.placeId];
+  if(!place||!nat(place.capacity)||place.capacity===0||!Array.isArray(place.opening))continue;
+  let open=true;for(let m=b.start;m<b.end;m++)if(!place.opening.some(([a,z])=>a<=m%10080&&m%10080<z)){open=false;break}
+  if(!open)continue;
+  const overlapping=chosen.filter(x=>w.catalog[x.eventId].placeId===e.placeId&&x.start<b.end&&b.start<x.end);
+  const booked=w.bookings.filter(x=>x.placeId===e.placeId&&x.status!=='cancelled'&&x.start<b.end&&b.start<x.end);
+  const times=[b.start,...overlapping.map(x=>Math.max(b.start,x.start)),...booked.map(x=>Math.max(b.start,x.start))];
+  if(times.some(t=>1+overlapping.filter(x=>x.start<=t&&t<x.end).length+booked.filter(x=>x.start<=t&&t<x.end).reduce((n,x)=>n+x.members.length,0)>place.capacity))continue;
+  chosen.push(b);
+ }
+ req(headroomOre&&Object.hasOwn(headroomOre,policy.businessId)&&nat(headroomOre[policy.businessId]),'Missing production funding');
+ const laborBatches=chosen.length,affordableBatches=Math.floor(headroomOre[policy.businessId]/policy.wageOrePerBatch);
+ // Protect the intended payroll before generating additional purchase proposals.
+ const payrollTarget=Math.min(targetBatches,laborBatches,affordableBatches);
+ const protectedPayrollOre=safe(payrollTarget*policy.wageOrePerBatch);
+ const procurementHeadroom={...headroomOre,[policy.businessId]:headroomOre[policy.businessId]-protectedPayrollOre};
+ const supply=targetBatches?planProductionSupply(projection,{...policy,targetBatches},offers,procurementHeadroom):null;
+ const materialBatches=supply?.feasibleBatches??0,plannedBatches=Math.min(payrollTarget,materialBatches);
+ const blockedBatches=targetBatches-plannedBatches,outputUnits=safe(plannedBatches*policy.outputUnitsPerBatch);
+ return {synthetic:true,authority:'proposal-only',minute:now,businessId:policy.businessId,observedUnits,observations,dailyUnits,demandUnits,neededUnits,requestedBatches,targetBatches,materialBatches,laborBatches,affordableBatches,plannedBatches,blockedBatches,outputUnits,protectedPayrollOre,plannedWageOre:safe(plannedBatches*policy.wageOrePerBatch),potentialSalesGapOre:safe(Math.max(0,demandUnits-finishedProduct.available-outputUnits)*policy.retailPriceOrePerUnit),constraints:{materials:materialBatches<targetBatches,labor:laborBatches<targetBatches,funding:affordableBatches<targetBatches,capacity:requestedBatches>targetBatches},proposedWork:chosen.slice(0,plannedBatches).map(b=>({...b})),supply};
+}
