@@ -666,10 +666,26 @@ function businessContracts(w){
   const h=prev??{businessId:q.id,placeId:e.placeId,openingCashOre:q.openingCashOre,listingIds:[],...(q.operations?{operations:structuredClone(q.operations)}:{})};
   h.listingIds.push(e.id);groups.set(q.id,h);
  }
- return [...groups.values()].sort((a,b)=>cmp(a.businessId,b.businessId)).map(h=>({...h,listingIds:h.listingIds.sort(cmp)}));
+ for(const e of Object.values(w.catalog)){
+  const q=e.businessEmployment;if(q===undefined)continue;
+  const h=groups.get(q?.businessId);
+  if(!h?.operations||q.synthetic!==true||e.kind!=='work'||e.placeId!==h.placeId||e.priceOre!==0||!int(e.durationMinutes)||e.durationMinutes<1||e.durationMinutes>120||!int(q.wageOrePerHour)||q.wageOrePerHour<1||!int(q.wageOrePerHour*e.durationMinutes)||Math.floor(q.wageOrePerHour*e.durationMinutes/60)<1)throw Error('Invalid business employment event');
+  (h.employmentEvents??=[]).push({eventId:e.id,wageOrePerHour:q.wageOrePerHour,durationMinutes:e.durationMinutes});
+ }
+ return [...groups.values()].sort((a,b)=>cmp(a.businessId,b.businessId)).map(h=>({...h,listingIds:h.listingIds.sort(cmp),...(h.employmentEvents?{employmentEvents:h.employmentEvents.sort((a,b)=>cmp(a.eventId,b.eventId))}:{})}));
 }
 function initializeBusinesses(s,initial=false){
  const contracts=businessContracts(s.calendar);
+ const employees=[];
+ for(const [id,p] of Object.entries(s.profiles)){
+  const work=p.economyPolicy?.work,e=s.calendar.catalog[work?.eventId],q=e?.businessEmployment;
+  if(q===undefined)continue;
+  if(!s.economy?.accounts[id]||p.careerPolicy!=null||work.lunchBreak!==undefined||work.continuousShift===true||work.wageOrePerHour!==q.wageOrePerHour)throw Error('Business employment requires fixed ordinary work contract');
+  employees.push({actorId:id,businessId:q.businessId,work:structuredClone(work)});
+ }
+ employees.sort((a,b)=>cmp(a.actorId,b.actorId));
+ if(initial&&employees.length)s.businessEmployees=employees;
+ if(JSON.stringify(s.businessEmployees??[])!==JSON.stringify(employees))throw Error('Changed business employment requires a new pilot');
  if(initial&&contracts.length)s.businessContracts=contracts;
  if(initial&&contracts.some(h=>h.operations))s.businessStartedMinute=s.calendar.minute;
  if(contracts.some(h=>h.operations)){if(initial)s.calendar.businessStartedMinute=s.businessStartedMinute;if(s.calendar.businessStartedMinute!==s.businessStartedMinute)throw Error('Changed operating start');}
@@ -715,10 +731,21 @@ function businessState(w,h,origin){
 function operatingBusinessState(w,h,origin){
  if(w.archive||!int(origin)||origin>w.minute)throw Error('Restore operating business history');
  const q=h.operations,events=[],bookings=new Map(w.bookings.map(b=>[b.id,b]));
- let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0;
+ let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0,reservedWageOre=0,earnedWageOre=0,paidWageOre=0;
  for(const l of w.legs){
   if(l.type!=='event'||l.status==='cancelled')continue;
   const b=bookings.get(l.bookingId),e=w.catalog[b?.eventId];
+  const job=h.employmentEvents?.find(x=>x.eventId===e?.id);
+  if(job){
+   const ref=JSON.parse(l.bookingId),minute=ref[2],amount=Math.floor(job.wageOrePerHour*job.durationMinutes/60);
+   if(ref[0]!=='work8g'||ref[1]!==l.actorId||!int(minute)||minute<origin||minute>w.minute||l.end-l.start!==job.durationMinutes||!int(amount)||amount<1)throw Error('Invalid employer wage commitment');
+   events.push({minute,order:3,kind:'wage-reserve',amount});
+   if(l.status==='completed'){
+    events.push({minute:l.end,order:0,kind:'wage-earned',amount});
+    const payday=Math.ceil(l.end/10080)*10080;
+    if(payday<=w.minute)events.push({minute:payday,order:1,kind:'wage-pay',amount});
+   }
+  }
   if(h.listingIds.includes(e?.id)&&l.bookingId.startsWith('["9d40-outfit",')&&l.status==='completed')events.push({minute:l.end,order:0,kind:'receipt',amount:l.priceOre});
   if(e?.kind==='outfit-sale'&&h.listingIds.includes(e.outfitSale?.listingId)&&l.bookingId.startsWith('["9d43-sale",')){
    // The reservation is made at the decision minute encoded in the ID.
@@ -735,15 +762,17 @@ function operatingBusinessState(w,h,origin){
  let balanceOre=h.openingCashOre,assessedOre=0,paidOre=0,arrearsOre=0;
  for(const e of events){
   if(e.kind==='receipt'){balanceOre+=e.amount;receiptsOre+=e.amount;}
-  else if(e.kind==='reserve'){if(e.amount>balanceOre-reservedPayoutOre-arrearsOre-q.cashReserveOre)throw Error('Unfunded operating acquisition');reservedPayoutOre+=e.amount;continue;}
+  else if(e.kind==='reserve'||e.kind==='wage-reserve'){if(e.amount>balanceOre-reservedPayoutOre-reservedWageOre-arrearsOre-q.cashReserveOre)throw Error('Unfunded business commitment');if(e.kind==='reserve')reservedPayoutOre+=e.amount;else reservedWageOre+=e.amount;continue;}
+  else if(e.kind==='wage-earned'){earnedWageOre+=e.amount;continue;}
+  else if(e.kind==='wage-pay'){balanceOre-=e.amount;reservedWageOre-=e.amount;paidWageOre+=e.amount;}
   else if(e.kind==='payout'){balanceOre-=e.amount;reservedPayoutOre-=e.amount;payoutOre+=e.amount;acquired++;}
   else{assessedOre+=e.amount;arrearsOre+=e.amount;}
-  const payment=Math.min(arrearsOre,Math.max(0,balanceOre-reservedPayoutOre));
+  const payment=Math.min(arrearsOre,Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre));
   balanceOre-=payment;paidOre+=payment;arrearsOre-=payment;
-  if(![balanceOre,reservedPayoutOre,assessedOre,paidOre,arrearsOre].every(int))throw Error('Unsafe business settlement');
+  if(![balanceOre,reservedPayoutOre,reservedWageOre,earnedWageOre,paidWageOre,assessedOre,paidOre,arrearsOre].every(int))throw Error('Unsafe business settlement');
  }
- const availableOre=Math.max(0,balanceOre-reservedPayoutOre-arrearsOre-q.cashReserveOre);
- return {openingCashOre:h.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-arrearsOre-q.cashReserveOre);
+ return {openingCashOre:h.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -768,7 +797,16 @@ export function businessEconomyReview(s,businessId){
   return entries.filter(e=>e.ref===l.id&&e.actorId===l.actorId&&e.listingId===q.listingId&&e.amountOre===q.payoutOre&&e.minute===l.end).length===1;
  });
  const payoutsOk=matched&&entries.length===acquisitions.length&&entries.reduce((n,e)=>n+e.amountOre,0)===cash.payoutOre;
- return {synthetic:true,businessId,placeId:h.placeId,listingIds:[...h.listingIds],...cash,netTradingCashOre:cash.receiptsOre-cash.payoutOre,inventory:totals,inventoryOk,payoutsOk,ok:inventoryOk&&payoutsOk,scope:h.operations?'trading cash and assessed fixed operating expenses; no inventory valuation or payroll':'shared trading cash before operating expenses; no duplicate listing cash'};
+ const employees=(s.businessEmployees??[]).filter(e=>e.businessId===businessId);
+ const payrollOk=!cash.payroll||(()=>{
+  const jobs=new Map(h.employmentEvents.map(j=>[j.eventId,j])),legs=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&jobs.has(bookings.get(l.bookingId)?.eventId));
+  const ledgers=employees.map(e=>s.economy.accounts[e.actorId]);
+  return legs.every(l=>{
+   const j=jobs.get(bookings.get(l.bookingId).eventId),a=s.economy.accounts[l.actorId],amount=Math.floor(j.wageOrePerHour*j.durationMinutes/60);
+   return employees.some(e=>e.actorId===l.actorId)&&a?.entries.filter(e=>e.kind==='wage-earned'&&e.ref===l.bookingId&&e.amountOre===amount&&e.minute===l.end).length===1;
+  })&&ledgers.reduce((n,l)=>n+l.earnedOre,0)===cash.payroll.earnedWageOre&&ledgers.reduce((n,l)=>n+l.paidWagesOre,0)===cash.payroll.paidWageOre&&ledgers.reduce((n,l)=>n+l.unpaidOre,0)===cash.payroll.unpaidWageOre;
+ })();
+ return {synthetic:true,businessId,placeId:h.placeId,listingIds:[...h.listingIds],...cash,netTradingCashOre:cash.receiptsOre-cash.payoutOre,inventory:totals,inventoryOk,payoutsOk,...(cash.payroll?{payrollOk,employeeIds:employees.map(e=>e.actorId)}:{}),ok:inventoryOk&&payoutsOk&&payrollOk,scope:h.operations?(cash.payroll?'trading cash, fixed expenses and funded ordinary payroll; no inventory valuation':'trading cash and assessed fixed operating expenses; no inventory valuation or payroll'):'shared trading cash before operating expenses; no duplicate listing cash'};
 
 }
 function acquiredStock(w,e){return merchantListing(e)?merchantState(w,e).acquired:0;}
@@ -1050,9 +1088,13 @@ function planOutfitRepairs(s,limit){
   }
  }
 }
+function businessFunding(s,id,e,wage){
+ const q=e.businessEmployment,h=(s.businessContracts??[]).find(h=>h.businessId===q?.businessId);
+ return !!h&&(s.businessEmployees??[]).some(a=>a.actorId===id&&a.businessId===h.businessId&&a.work.eventId===e.id)&&businessState(s.calendar,h,s.businessStartedMinute).availableOre>=wage;
+}
 function choose(s){
  runLaborMarket(s);
- planWork(s,STEP,afterWorkGroceryEligible);
+ planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
  planColleagueDinners(s);
  planStudy(s,STEP);
  planFamilyCash(s,familyContactAllowed);
