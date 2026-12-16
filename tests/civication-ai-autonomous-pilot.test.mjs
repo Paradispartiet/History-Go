@@ -3412,3 +3412,10 @@ test('9D-50L forged capital receipt or missing owner debit cannot reconcile',()=
  a.calendar.businessCapital[0].amountOre++;assert.throws(()=>businessCapitalReview(a,'reuse-store'));
  b.economy.accounts['npc:0'].entries=[];assert.equal(reconcileEconomy(b,'npc:0').ok,false);assert.throws(()=>advancePilot(b,b.calendar.minute+1));
 });
+
+test('9D-50L population capitalization funds 108 actual workers from 27 owner accounts',()=>{
+ const s=capitalFixture(108),t=settleBusinessCapital(s,round(Array(27).fill(60000))),end=advancePilot(t,10080),r=businessEconomyReview(end,'reuse-store'),e=businessCapitalReview(end,'reuse-store');
+ assert.equal(e.owners.length,27);assert.equal(e.totalOre,1620000);assert.equal(r.contributedCapitalOre,1620000);
+ assert.equal(fundedWork(end).length,108);assert.equal(r.payroll.paidWageOre,1296000);assert.equal(r.balanceOre,321000);
+ assert.ok(e.ok&&r.ok&&Object.keys(end.profiles).every(id=>reconcileEconomy(end,id).ok));
+});
