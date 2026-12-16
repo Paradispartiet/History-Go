@@ -1,6 +1,9 @@
 // Phase 8D: isolated browser-compatible pilot adapter to the ported 7B calendar.
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
+import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
+import {allocateFreightMarket,projectFreightBatch} from './freight-batch.mjs';
+import {replayFreight} from './business-freight.mjs';
 import {replayOperatingCash} from './operating-cash.mjs';
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
@@ -417,7 +420,7 @@ function settleHostedDinner(s,id,p,e,l){
  a.memory.push({eventId:JSON.stringify([l.id,'daily-meal']),kind:'daily-meal',day:Math.floor(l.start/1440),slot:'dinner',setting:id===h.hostId?'home':'guest-home',placeId:e.placeId,minute:l.end,priceOre:0,outcome:'completed'});
 }
 
-export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null}={}){
+export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null,freightConfig=null}={}){
  if(!synthetic||calendar?.version!==1||!int(calendar.minute)||calendar.minute%STEP||calendar.legs.length||calendar.bookings.length||Object.keys(calendar.agents).length!==Object.keys(profiles).length)throw Error('Settled synthetic pilot required');
  const copy=structuredClone(profiles);
  for(const [id,a] of Object.entries(calendar.agents)){
@@ -435,7 +438,7 @@ export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
  validateFamily(s);
  syncFoodBudgets(s);
- initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);initializeCulture(s);initializeBusinesses(s,true);return s;
+ initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);initializeCulture(s);initializeBusinesses(s,true);if(freightConfig!==null)initializeFreightPilot(s,freightConfig);return s;
 }
 function route(w,a,from,to){
  return w.routes.filter(r=>r.from===from&&r.to===to&&a.modes.includes(r.mode)&&int(r.costOre)&&Number.isSafeInteger(r.minutes)&&r.minutes>0).sort((a,b)=>a.costOre-b.costOre||a.minutes-b.minutes||cmp(a.id,b.id))[0];
@@ -870,9 +873,10 @@ function operatingBusinessState(w,h,origin){
  const elapsed=Math.floor(w.minute/1440)-Math.floor(origin/1440),cycles=Math.floor(elapsed/q.cycleDays),cycleOre=q.rentOre+q.utilitiesOre+q.otherOre;
  if(!int(cycles*cycleOre))throw Error('Unsafe operating costs');
  for(let i=1;i<=cycles;i++)events.push({minute:(Math.floor(origin/1440)+i*q.cycleDays)*1440,order:2,kind:'bill',amount:cycleOre});
- const {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre}=replayOperatingCash(h,events);
+ if(w.freight)events.push(...(freightEventPlan(w,w.freight).events[h.businessId]??[]));
+ const {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre}=replayOperatingCash(h,events);
  const production=h.products?.map(p=>productState(w,h,p));
- return { ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ return { ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -1274,7 +1278,58 @@ function planBusinessDemand(s,limit){
   }
  }
 }
+// 9D-50G: opt-in freight market on the existing decision clock.
+function initializeFreightPilot(s,config){
+ const w=s.calendar;
+ if(config?.synthetic!==true||!Array.isArray(config.opening)||!Array.isArray(config.demands)||!Array.isArray(config.offers))throw Error('Invalid freight pilot configuration');
+ const businesses=new Map((s.businessContracts??[]).filter(b=>b.operations).map(b=>[b.businessId,b]));
+ const validStock=(businessId,productId)=>businesses.has(businessId)&&typeof productId==='string'&&productId.startsWith('freight:')&&!Object.hasOwn(w.catalog,productId);
+ for(const x of config.opening)if(!validStock(x.businessId,x.productId)||!int(x.units))throw Error('Freight stock must be distinct from ordinary production');
+ replayFreight(config.opening,[],w.minute);
+ const ids=new Set();
+ for(const d of config.demands){
+  if(d.synthetic!==true||typeof d.id!=='string'||!d.id||ids.has(d.id)||!validStock(d.buyerId,d.productId)||!validStock(d.supplierId,d.productId)||businesses.get(d.supplierId).placeId!==d.originPlaceId||businesses.get(d.buyerId).placeId!==d.destinationPlaceId||!int(d.deadlineMinute)||d.deadlineMinute<w.minute||d.earliestMinute!==undefined&&(!int(d.earliestMinute)||d.earliestMinute>d.deadlineMinute))throw Error('Invalid freight demand contract');
+  for(const a of d.alternativeSuppliers??[])if(!validStock(a.supplierId,d.productId)||businesses.get(a.supplierId).placeId!==a.originPlaceId)throw Error('Invalid alternative supplier place');
+  ids.add(d.id);
+ }
+ for(const o of config.offers){
+  const p=s.profiles[o.contract?.driverId];
+  if(o.synthetic!==true||!businesses.has(o.contract?.carrierId)||!p?.economyPolicy||p.economyPolicy.work!=null||p.careerPolicy!=null||p.freightEmployment?.synthetic!==true||p.freightEmployment.carrierId!==o.contract.carrierId)throw Error('Freight driver needs exclusive authored employment');
+ }
+ w.freight={synthetic:true,opening:structuredClone(config.opening),demands:structuredClone(config.demands),offers:structuredClone(config.offers),orders:[],contracts:[],accepted:[],cancellations:[]};
+}
+function planPilotFreight(s){
+ const w=s.calendar,f=w.freight;if(!f)return;
+ const old=new Set(f.orders.map(o=>o.shipmentId)),now=w.minute;
+ const demands=f.demands.filter(d=>!old.has(d.id)&&(d.earliestMinute??0)<=now&&d.deadlineMinute>=now);
+ const offers=f.offers.filter(o=>o.contract.departMinute>=now&&o.contract.departMinute<now+STEP);
+ if(!demands.length||!offers.length)return;
+ const reviews=(s.businessContracts??[]).filter(h=>h.operations).map(h=>({synthetic:true,ok:true,businessId:h.businessId,availableOre:businessState(w,h,s.businessStartedMinute).availableOre}));
+ const r=allocateFreightMarket(w,f.opening,demands,offers,reviews,f.orders.length?f:null);
+ if(!r.orders.length)return;
+ r.world.freight={...structuredClone(f),orders:[...f.orders,...r.orders],contracts:[...f.contracts,...r.contracts],accepted:[...f.accepted,...r.accepted]};
+ // Revalidate actual canonical commitments before adopting calendar.
+ const plan=freightEventPlan(r.world,r.world.freight);
+ for(const h of s.businessContracts.filter(h=>h.operations))businessState(r.world,h,s.businessStartedMinute);
+ s.calendar=r.world;
+}
+function observePilotFreight(s){
+ const w=s.calendar;if(!w.freight)return;
+ const plan=freightEventPlan(w,w.freight);
+ const h=(s.businessContracts??[]).filter(x=>x.operations);
+ if(plan.businessIds.some(id=>!h.some(x=>x.businessId===id)))throw Error('Missing canonical freight business');
+ for(const x of h)businessState(w,x,s.businessStartedMinute);
+ recordFreightWages(s,plan.wages);
+}
+export function pilotFreightReview(s){
+ validate(s);
+ if(!s.calendar.freight)return null;
+ const w=s.calendar,f=w.freight,plan=freightEventPlan(w,f);
+ const projection=f.orders.length?projectFreightBatch(w,f.opening,f.orders,f.contracts,f.cancellations):replayFreight(f.opening,[],w.minute);
+ return {synthetic:true,projection,ordered:f.orders.length,wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
+}
 function choose(s){
+ planPilotFreight(s);
  runLaborMarket(s,fundedVacancies);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
  planColleagueDinners(s);
@@ -1403,6 +1458,7 @@ function settle(s,target){
  observeFamilyVisits(s);
  observeFamilySupport(s);
  observeGroups(s);
+ observePilotFreight(s);
  observeEconomy(s);
  observeCareer(s);
  observeCulture(s);
@@ -1438,6 +1494,7 @@ export function advancePilot(state,target){
    const finish=Math.max(b.end,...s.calendar.legs.filter(l=>l.bookingId===b.id).map(l=>l.end));
    if(finish>s.calendar.minute&&finish<boundary)boundary=finish;
   }
+  if(s.calendar.freight)for(const l of s.calendar.legs)if(l.bookingId.startsWith('["9d50-freight",')&&['active','pending'].includes(l.status)&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
   settle(s,boundary);
  }
  return s;
