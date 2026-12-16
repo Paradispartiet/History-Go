@@ -80,3 +80,56 @@ test('9D-50B rejects mismatched and fabricated calendar legs',()=>{
   const tampered=structuredClone(full);change(tampered);assert.throws(()=>freightCalendarEvidence(tampered,shipment,contract));
  }
 });
+
+import {freightCostQuote,freightFundingCheck,freightOperatingEvidence} from '../js/Civication/ai/business-freight.mjs';
+function operatingFreightFixture(){
+ const f=calendarFreightFixture();
+ f.w.routes.push({id:'ba',from:'b',to:'a',mode:'truck',minutes:30,costOre:0});
+ f.contract.returnRouteId='ba';
+ f.terms={synthetic:true,driverId:'d',carrierId:'c',routeId:'ab',returnRouteId:'ba',capacityUnits:27,outDistanceMeters:5000,returnDistanceMeters:5000,fuelOrePerKm:250,wageOrePerHour:12000};
+ return f;
+}
+test('9D-50C quotes round trip wages and fuel without creating cash',()=>{
+ const {w,shipment,contract,terms}=operatingFreightFixture();
+ const before=JSON.stringify(w),q=freightCostQuote(w,shipment,contract,terms);
+ assert.equal(q.minutes,65);assert.equal(q.distanceMeters,10000);assert.equal(q.wageOre,13000);assert.equal(q.fuelOre,2500);assert.equal(q.carrierReserveOre,15500);assert.equal(q.buyerReserveOre,148500);assert.equal(q.contributionOre,-2000);assert.equal(JSON.stringify(w),before);
+});
+test('9D-50C reserves buyer and carrier headroom independently in funding review',()=>{
+ const {w,shipment,contract,terms}=operatingFreightFixture(),q=freightCostQuote(w,shipment,contract,terms);
+ const buyer={businessId:'buyer',availableOre:148500,ok:true},carrier={businessId:'c',availableOre:15500,ok:true};
+ assert.ok(freightFundingCheck(q,buyer,carrier).ok);
+ assert.equal(freightFundingCheck(q,{...buyer,availableOre:148499},carrier).ok,false);
+ assert.equal(freightFundingCheck(q,buyer,{...carrier,availableOre:15499}).ok,false);
+ assert.throws(()=>freightFundingCheck(q,buyer,{...carrier,ok:false}));
+ assert.throws(()=>freightFundingCheck(q,buyer,{...carrier,businessId:'wrong'}));
+});
+test('9D-50C delivery is available before return but wage only after completed return',()=>{
+ const {w,shipment,contract,terms}=operatingFreightFixture(),r=reserve(w,freightCalendarRequest(w,shipment,contract));assert.ok(r.ok);
+ const at0=freightOperatingEvidence(r.world,shipment,contract,terms);assert.equal(at0.postings.length,0);
+ const at10=freightOperatingEvidence(advanceCalendar(r.world,10),shipment,contract,terms);assert.equal(at10.postings[0].kind,'fuel-expense-request');
+ const mid=advanceCalendar(r.world,45),at45=freightOperatingEvidence(mid,shipment,contract,terms);assert.equal(at45.postings.length,2);assert.equal(mid.agents.d.placeId,null);assert.equal(freightCalendarEvidence(mid,shipment,contract)[1].minute,45);
+ const end=advanceCalendar(mid,75),at75=freightOperatingEvidence(end,shipment,contract,terms);assert.equal(at75.postings.length,3);assert.equal(at75.postings[2].amountOre,13000);assert.equal(at75.postings[2].payday,10080);assert.equal(end.agents.d.placeId,'a');assert.equal(end.agents.d.balanceOre,10000);
+});
+test('9D-50C vehicle capacity, mismatched route terms and unsafe quote inputs rejected',()=>{
+ for(const change of [t=>{t.capacityUnits=26},t=>{t.returnRouteId='wrong'},t=>{t.outDistanceMeters=Number.MAX_SAFE_INTEGER},t=>{t.wageOrePerHour=-1},t=>{t.returnDistanceMeters=0}]){
+  const {w,shipment,contract,terms}=operatingFreightFixture();change(terms);assert.throws(()=>freightCostQuote(w,shipment,contract,terms));
+ }
+});
+test('9D-50C a driver cannot accept work during return transport',()=>{
+ const {w,shipment,contract}=operatingFreightFixture(),r=reserve(w,freightCalendarRequest(w,shipment,contract));assert.ok(r.ok);
+ assert.equal(reserve(r.world,{bookingId:'overlap',eventId:'work',start:60,members:['d'],accepted:['d']}).ok,false);
+ assert.ok(reserve(r.world,{bookingId:'later',eventId:'work',start:75,members:['d'],accepted:['d']}).ok);
+});
+test('9D-50C cancelled trip creates no fuel or payroll requests',()=>{
+ const {w,shipment,contract,terms}=operatingFreightFixture(),req=freightCalendarRequest(w,shipment,contract),r=reserve(w,req);assert.ok(r.ok);
+ const x=cancel(r.world,req.bookingId);assert.ok(x.ok);assert.deepEqual(freightOperatingEvidence(advanceCalendar(x.world,75),shipment,contract,terms).postings,[]);
+});
+test('9D-50C round trip reload preserves stable posting identifiers and wage evidence',()=>{
+ const {w,shipment,contract,terms}=operatingFreightFixture(),r=reserve(w,freightCalendarRequest(w,shipment,contract));assert.ok(r.ok);
+ const expected=freightOperatingEvidence(advanceCalendar(r.world,75),shipment,contract,terms);
+ for(const minute of [0,10,40,45,74]){
+  const end=advanceCalendar(JSON.parse(JSON.stringify(advanceCalendar(r.world,minute))),75);
+  assert.deepEqual(freightOperatingEvidence(end,shipment,contract,terms),expected);
+ }
+ assert.equal(new Set(expected.postings.map(x=>x.ref)).size,3);
+});
