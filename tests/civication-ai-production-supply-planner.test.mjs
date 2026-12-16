@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {replayFreight} from '../js/Civication/ai/business-freight.mjs';
+import {planProductionSupply} from '../js/Civication/ai/production-supply-planner.mjs';
+function cases(replayFreight,planProductionSupply,assert){
+ const opening=[{businessId:'s1',productId:'fabric',units:27},{businessId:'s2',productId:'fabric',units:27},{businessId:'s1',productId:'thread',units:27}];
+ const policy={synthetic:true,businessId:'buyer',targetBatches:27,inputs:[{productId:'fabric',unitsPerBatch:1,safetyStockUnits:0},{productId:'thread',unitsPerBatch:1,safetyStockUnits:0}]};
+ const offer={synthetic:true,offerId:'f1',supplierId:'s1',carrierId:'c',productId:'fabric',unitPriceOre:3000,freightOre:15000,carrierReserveOre:10000,maxUnits:27,leadMinutes:35,validThroughMinute:100};
+ const offers=[offer,{...offer,offerId:'f2',supplierId:'s2',unitPriceOre:3500},{...offer,offerId:'t1',productId:'thread',unitPriceOre:2000}];
+ const cash={buyer:165000,c:20000};
+ const order={id:'o',kind:'order',minute:0,shipmentId:'ship',supplierId:'s1',buyerId:'buyer',carrierId:'c',productId:'fabric',originPlaceId:'a',destinationPlaceId:'b',units:27,goodsOre:81000,freightOre:15000,durationMinutes:30};
+ const dispatch={id:'d',kind:'dispatch',minute:5,shipmentId:'ship'};
+ const deliver={id:'v',kind:'deliver',minute:40,shipmentId:'ship',placeId:'b'};
+ const run=(events=[],minute=0,p=policy,o=offers,c=cash,stock=opening)=>planProductionSupply(replayFreight(stock,events,minute),p,o,c);
+ return [
+ ['two materials planned against shared buyer and carrier funding',()=>{const r=run();assert(r.orders.length===2&&r.orders.reduce((n,x)=>n+x.totalOre,0)===165000&&r.remainingHeadroomOre.buyer===0&&r.remainingHeadroomOre.c===0&&r.blockedBatches===27)}],
+ ['cheapest feasible alternative supplier selected',()=>{const stock=opening.filter(x=>x.businessId!=='s1'||x.productId!=='fabric');const r=run([],0,policy,offers,{buyer:200000,c:20000},stock);assert(r.orders.find(x=>x.productId==='fabric').supplierId==='s2')}],
+ ['pending shipment prevents duplicate procurement and cannot enable production',()=>{const r=run([order,dispatch],20);assert(r.orders.length===1&&r.orders[0].productId==='thread'&&r.feasibleBatches===0&&r.materials[0].pendingUnits===27)}],
+ ['overdue delivery flagged without duplicate ordering',()=>{const r=run([order,dispatch],36);assert(r.overdueRisk&&r.materials[0].overdueUnits===27&&r.orders.every(x=>x.productId!=='fabric')&&r.blockedBatches===27)}],
+ ['delivery alone insufficient for multi-input recipe',()=>{const r=run([order,dispatch,deliver],40);assert(r.materials[0].onHand===27&&r.feasibleBatches===0)}],
+ ['both on-hand inputs enable target and no unnecessary order',()=>{const r=run([order,dispatch,deliver],40,policy,offers,cash,[...opening,{businessId:'buyer',productId:'thread',units:27}]);assert(r.okToProduceFullTarget&&r.feasibleBatches===27&&r.orders.length===0)}],
+ ['partial stock enables only complete recipes',()=>{const r=run([],0,policy,[],cash,[...opening,{businessId:'buyer',productId:'fabric',units:20},{businessId:'buyer',productId:'thread',units:12}]);assert(r.feasibleBatches===12&&r.blockedBatches===15)}],
+ ['cancelled shipment becomes eligible for replacement',()=>{const r=run([order,{id:'x',kind:'cancel',minute:1,shipmentId:'ship'}],1);assert(r.orders.some(x=>x.productId==='fabric')&&!r.overdueRisk)}],
+ ['expired offer and insufficient carrier funding block purchases',()=>{const r=run([],101);assert(r.orders.length===0);const b=run([],0,policy,offers,{buyer:165000,c:9999});assert(b.orders.length===0&&b.materials.every(x=>x.reason==='insufficient-funding'))}],
+ ['combined funding never promises more than available',()=>{const r=run([],0,policy,offers,{buyer:165000,c:10000});assert(r.orders.length===1&&r.remainingHeadroomOre.c===0)}],
+ ['safety stock triggers proposal without blocking current production',()=>{const p={...policy,inputs:policy.inputs.map(x=>({...x,safetyStockUnits:5}))};const r=run([],0,p,offers,cash,[...opening,{businessId:'buyer',productId:'fabric',units:27},{businessId:'buyer',productId:'thread',units:27}]);assert(r.okToProduceFullTarget&&r.orders.length===2&&r.orders.every(x=>x.units===5))}],
+ ['replayed snapshots deterministic and unchanged',()=>{const before=JSON.stringify({opening,policy,offers,cash});const a=run();const b=planProductionSupply(JSON.parse(JSON.stringify(replayFreight(opening,[],0))),JSON.parse(JSON.stringify(policy)),JSON.parse(JSON.stringify(offers)),JSON.parse(JSON.stringify(cash)));assert(JSON.stringify(a)===JSON.stringify(b)&&before===JSON.stringify({opening,policy,offers,cash}))}],
+ ['invalid duplicate input and unsafe quantities rejected',()=>{assert.throws(()=>run([],0,{...policy,inputs:[policy.inputs[0],policy.inputs[0]]}));assert.throws(()=>run([],0,{...policy,targetBatches:Number.MAX_SAFE_INTEGER,inputs:[{...policy.inputs[0],unitsPerBatch:2}]}))}]
+ ];
+}
+for(const [name,fn] of cases(replayFreight,planProductionSupply,assert))test('9D-50D '+name,fn);
