@@ -2495,8 +2495,8 @@ body.hg-app #placeCard #pcPeopleList .pc-person-image-kind{
 }
 
 /* Contextual People: compact, expandable portrait rounds, without cards. */
-#placeCard .pc-people-context-host{display:flex;flex-direction:column;gap:12px;margin-block:14px;min-width:0}
-#placeCard .pc-people-context-group{min-width:0}
+#placeCard .pc-people-context-host{display:flex;flex-direction:column;gap:12px;margin-block:14px;min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+#placeCard .pc-people-context-group{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
 #placeCard .pc-people-context-group>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:64px}
 #placeCard .pc-people-context-group>summary::-webkit-details-marker{display:none}
 #placeCard .pc-people-context-group>summary::after{content:"+";margin-inline-start:auto;font-size:20px}
@@ -2507,7 +2507,7 @@ body.hg-app #placeCard #pcPeopleList .pc-person-image-kind{
 #placeCard .pc-people-context-cover img,#placeCard .pc-people-context-portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 #placeCard .pc-people-context-title{font-weight:650;min-width:0;overflow-wrap:anywhere}
 #placeCard .pc-people-context-title small{display:block;font-weight:400;opacity:.75}
-#placeCard .pc-people-context-members{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-inline:contain;padding:10px 2px}
+#placeCard .pc-people-context-members{display:flex;gap:10px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;padding:10px 2px}
 #placeCard .pc-people-context-person{display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 0 86px;min-width:0;border:0;background:none;color:inherit;font:inherit;font-size:12px;text-align:center;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
 #placeCard .pc-people-context-person small{font-size:10px;opacity:.75}
 #placeCard .pc-people-context-group summary:focus-visible,#placeCard .pc-people-context-person:focus-visible{outline:2px solid currentColor;outline-offset:2px}
