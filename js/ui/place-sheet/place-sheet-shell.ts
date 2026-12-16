@@ -76,6 +76,8 @@ function ensureSectionNav(shell: HTMLElement, place: PlaceSheetPlace): HTMLEleme
       const placeId = text(shell.dataset.placeId);
       if (!target || !placeId) return;
       event.preventDefault();
+      // The sources are already hydrated when this entry is visible. Avoid remounting the reading surface.
+      if (target === "sources" && runtime.HGPlaceUnifiedSurface?.scrollToSection?.(target)) return;
       const open = runtime.HGPlaceUnifiedSurface?.open;
       if (typeof open === "function") {
         void Promise.resolve(open(placeId, target));
