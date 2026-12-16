@@ -2567,7 +2567,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Ukjent maksimal levealder. En kanadisk fiskerifaglig rapport fra 2018 opplyser at total levealder ikke var fastslått.",
     "lifespanSource": "https://publications.gc.ca/collections/collection_2019/mpo-dfo/fs70-7/Fs70-7-2018-048-eng.pdf",
-    "lifespanSourceLabel": "Fisheries and Oceans Canada (2018)"
+    "lifespanSourceLabel": "Fisheries and Oceans Canada (2018)",
+    "reproduction": "Produserer få, store egg. Naturalis oppgir 19–30 egg på 20–25 mm, med grupper av festeutvekster i begge ender av eggskallet.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?epi=141&id=108692",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_havnioye": {
     "latin": "Petromyzon marinus",
@@ -2899,7 +2902,10 @@ const faunaFactProfiles={
     "sizeSource": "https://www.hi.no/hi/temasider/arter/skolest",
     "diet": "Krepsdyr, særlig reker.",
     "dietSource": "https://www.hi.no/hi/temasider/arter/skolest",
-    "dietSourceLabel": "Havforskningsinstituttet"
+    "dietSourceLabel": "Havforskningsinstituttet",
+    "reproduction": "En undersøkelse av bestanden i Norskerenna i Skagerrak fant hovedgyting sent om høsten, trolig med fortsettelse inn i tidlig vinter.",
+    "reproductionSource": "https://eurekamag.com/research/017/861/017861082.php",
+    "reproductionSourceLabel": "Marine Biology (1990), artikkelsammendrag"
   },
   "emne_fauna_isgalt": {
     "latin": "Macrourus berglax",
@@ -2919,7 +2925,11 @@ const faunaFactProfiles={
     "lifespan": "FishBase oppgir 25 år som maksimal rapportert alder. En studie fra 2021 har aldersestimater opptil 40 år; estimatene avhenger av aldersbestemmelsesmetoden.",
     "lifespanSource": "https://www.fishbase.org/summary/Macrourus-berglax.html",
     "lifespanSourceLabel": "FishBase",
-    "lifespanSource2": "https://onlinelibrary.wiley.com/doi/full/10.1111/jfb.14801"
+    "lifespanSource2": "https://onlinelibrary.wiley.com/doi/full/10.1111/jfb.14801",
+    "reproduction": "En undersøkelse fra kontinentalskråningen utenfor Nord-Norge rapporterte 2000–71000 egg per eggstokk, avhengig av hunnens vekt. Arten er porsjonsgyter.",
+    "reproductionSource": "https://www.researchgate.net/publication/233236644_Reproductive_biology_of_the_roughhead_grenadier_Macrourus_berglaxLacepede_Pisces_Gadiformes_from_the_continental_slope_of_northern_Norway",
+    "reproductionSourceLabel": "Eliassen og Falk-Petersen (1985)",
+    "reproductionSource2": "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/roughhead-grenadier-2018.html"
   },
   "emne_fauna_vassild": {
     "latin": "Argentina silus",
@@ -2964,7 +2974,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 3 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Maurolicus-muelleri",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyter vår og sommer nord for 40° N ifølge Naturalis. Omkring 200–500 egg per eggstokkpar er rapportert. Eggene stiger mot overflatelagene.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?id=109126",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_nordlig_lysprikkfisk": {
     "latin": "Benthosema glaciale",
@@ -2986,7 +2999,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Frontiers in Marine Science",
     "lifespan": "Maksimalt rapportert alder: 8 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Benthosema-glaciale.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "FishBase rapporterer 160–2000 egg per hunn, avhengig av kroppsstørrelse.",
+    "reproductionSource": "https://www.fishbase.se/summary/21",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_solvkveite": {
     "latin": "Trachipterus arcticus",
@@ -3044,7 +3060,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimal levealder oppgitt til 2–3 år i HELCOMs artsomtale, med henvisning til Stein (2010).",
     "lifespanSource": "https://helcom.fi/wp-content/uploads/2025/12/HELCOM-Red-List-Liparis-liparis_II.pdf",
-    "lifespanSourceLabel": "HELCOM"
+    "lifespanSourceLabel": "HELCOM",
+    "reproduction": "Eggene utvikles ved bunnen; larvene er pelagiske. Gyting er rapportert fra desember til mars i sørlige deler av utbredelsen og om våren i nord. Naturalis påpeker taksonomisk usikkerhet i eldre materiale.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?epi=141&id=109962",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_aalekvabbe": {
     "latin": "Zoarces viviparus",
@@ -3109,7 +3128,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 43 år (FishBase).",
     "lifespanSource": "https://fishbase.se/summary/Helicolenus-dactylopterus",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Embryoene utvikles først i hunnen og frigjøres i flere porsjoner omgitt av en gelémasse. Denne reproduksjonsformen kalles zygopari.",
+    "reproductionSource": "https://pubmed.ncbi.nlm.nih.gov/21155792/",
+    "reproductionSourceLabel": "Muñoz mfl. (2010), Journal of Fish Biology"
   },
   "emne_fauna_ansjos": {
     "latin": "Engraulis encrasicolus",
@@ -3181,7 +3203,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Naturalis",
     "lifespan": "Maksimalt rapportert alder: 40 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Sebastes_viviparus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Føder levende larver. Naturalis oppgir larvefrigjøring fra mai til august; tidspunkt for befruktning er ikke angitt.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?id=109920",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_mulle": {
     "latin": "Mullus surmuletus",
@@ -3224,7 +3249,11 @@ const faunaFactProfiles={
     },
     "lifespan": "Eldste undersøkte individer i Oslofjorden var 6+ år; kjønnsmodning ved 3–5 år. Resultater fra prøver i 1981, publisert i 2005 under navnet Lycenchelys sarsi.",
     "lifespanSource": "https://vliz.be/nl/imis?module=ref&refid=72888",
-    "lifespanSourceLabel": "Nash og Geffen (2005), Marine Biology Research"
+    "lifespanSourceLabel": "Nash og Geffen (2005), Marine Biology Research",
+    "reproduction": "Undersøkelser i Oslofjorden i 1981 tyder på gyting fra april og muligens frem til august. Resultatet gjelder den lokale bestanden.",
+    "reproductionSource": "https://vliz.be/nl/imis?module=ref&refid=72888",
+    "reproductionSourceLabel": "Nash og Geffen (2005)",
+    "reproductionSource2": "https://www.researchgate.net/publication/233388973_Aspects_of_the_general_biology_of_Sars%27_eelpoutLycenchelys_sarsiCollett_1871_Pisces_Zoarcidae_in_Oslofjorden_Norway"
   },
   "emne_fauna_skjellbrosme": {
     "latin": "Phycis blennoides",
@@ -3245,7 +3274,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 20 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Phycis-blennoides",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Naturalis oppgir gyting om våren og tidlig på sommeren, i Middelhavet fra januar til mai.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109169",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_hvitskate": {
     "latin": "Rajella lintea",
@@ -3333,7 +3365,11 @@ const faunaFactProfiles={
     "lifespan": "En studie fra Nordøst-Atlanteren rapporterte en hunn estimert til 30 år. Aldersestimater kan variere med metode og område.",
     "lifespanSource": "https://academic.oup.com/icesjms/article/69/10/1729/623663",
     "lifespanSourceLabel": "ICES Journal of Marine Science",
-    "lifespanSource2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365939/"
+    "lifespanSource2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365939/",
+    "reproduction": "Porsjonsgyter med egg som modnes i ulike omganger. Nye egg kan modnes gjennom gytesesongen, slik at årlig eggproduksjon ikke er bestemt på forhånd.",
+    "reproductionSource": "https://researchportal.ulisboa.pt/en/publications/fecundity-and-sex-steroid-profile-in-boarfish-capros-aper/",
+    "reproductionSourceLabel": "Fecundity and sex steroid profile in boarfish (2021)",
+    "reproductionSource2": "https://academic.oup.com/icesjms/article/69/4/498/635181?searchresult=1"
   },
   "emne_fauna_horngjel": {
     "latin": "Belone belone",
@@ -3422,7 +3458,11 @@ const faunaFactProfiles={
     "lifespan": "Opptil 6 år i en studie fra Gulf of Maine. Ved Svalbard er postlarver aldersbestemt til 1–5 år; dette er ikke en artsmaksimumsalder.",
     "lifespanSource": "https://journalstaging.nafo.int/Volumes/Articles/id/689/Aspects-of-the-Population-Dynamics-and-Biology-of-the-Daubed-Shanny-dfnLeptoclinus-maculatusdfn-from-the-Gulf-of-Maine",
     "lifespanSourceLabel": "Journal of Northwest Atlantic Fishery Science",
-    "lifespanSource2": "https://link.springer.com/article/10.1007/s12526-010-0079-3"
+    "lifespanSource2": "https://link.springer.com/article/10.1007/s12526-010-0079-3",
+    "reproduction": "Naturalis omtaler antatt gytevandring til grunt vann i oktober–desember. En studie av tidlige livsstadier ved Svalbard påpeker at nøyaktig gyte- og klekketid fortsatt var ukjent. Gyteperioden er derfor ikke sikkert fastslått.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109432",
+    "reproductionSourceLabel": "Naturalis",
+    "reproductionSource2": "https://link.springer.com/article/10.1007/s12526-010-0079-3"
   },
   "emne_fauna_arktisk_aalebrosme": {
     "latin": "Lycodes frigidus",
@@ -3441,7 +3481,10 @@ const faunaFactProfiles={
     },
     "lifespan": "En studie fra 2011 av fisk vest for Svalbard anslo maksimalalderen til 33 år ved analyse av vekstsoner i otolitter.",
     "lifespanSource": "https://www.researchgate.net/publication/248563487_Systematics_of_Polar_Fishes",
-    "lifespanSourceLabel": "Hildebrandt, Bergmann og Knust (2011), Polar Biology"
+    "lifespanSourceLabel": "Hildebrandt, Bergmann og Knust (2011), Polar Biology",
+    "reproduction": "En studie fra 2025 dokumenterte et individ som voktet egg i en hule på dyphavsbunnen. Egg funnet i mars og tidligere antakelser om høst- eller vintergyting tyder på flere måneders utviklingstid.",
+    "reproductionSource": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1666456/full",
+    "reproductionSourceLabel": "Frontiers in Marine Science (2025)"
   },
   "emne_fauna_ulvefisk": {
     "latin": "Lycodes esmarkii",
@@ -3462,7 +3505,11 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Opptil 12 år ifølge Atlas of the Barents Sea Fishes based on the winter survey.",
     "lifespanSource": "https://www.academia.edu/50139134/Atlas_of_the_Barents_Sea_Fishes_based_on_the_winter_survey",
-    "lifespanSourceLabel": "Barentshavets fiskeatlas (s. 152)"
+    "lifespanSourceLabel": "Barentshavets fiskeatlas (s. 152)",
+    "reproduction": "En studie fra 2024 fant over 700 artsbestemte larver i magen på en flekksteinbit. Forskerne tolker funnet som indirekte støtte for at egg legges i et reir der larvene oppholder seg kort etter klekking. Reiret ble ikke observert direkte.",
+    "reproductionSource": "https://pubmed.ncbi.nlm.nih.gov/38193598/",
+    "reproductionSourceLabel": "Kennedy mfl. (2024), Journal of Fish Biology",
+    "reproductionSource2": "https://www.hafogvatn.is/en/about/news-announcements/spotted-wolffish-reveals-nesting-behaviour-in-greater-eelpout"
   },
   "emne_fauna_halvnaken_aalebrosme": {
     "latin": "Lycodes seminudus",
@@ -3559,7 +3606,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Naturalis",
     "lifespan": "Barentshavets fiskeatlas (2013) oppgir opptil tre år ved kroppslengde 11–13 cm.",
     "lifespanSource": "https://www.hi.no/resources/publikasjoner/imrpinro/2013/imr-pinro_2-2013_winteratlas.pdf#page=132",
-    "lifespanSourceLabel": "IMR/PINRO (2013), s. 132"
+    "lifespanSourceLabel": "IMR/PINRO (2013), s. 132",
+    "reproduction": "Antatt gyting tidlig om høsten på hard bunn på 20–30 meters dyp. Modne egg er rapportert med diameter 3,2–4,5 mm.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109957",
+    "reproductionSourceLabel": "Naturalis"
   }
 
 };
