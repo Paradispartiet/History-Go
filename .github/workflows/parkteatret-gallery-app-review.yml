@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/parkteatret-gallery-app-review.yml'
       - 'scripts/verify-parkteatret-gallery-app.mjs'
+      - 'js/ui/place-card.js'
+      - 'tests/place-card-media-gallery-browser.test.mjs'
+      - 'data/places/musikk/oslo/places_musikk/parkteatret.json'
+      - 'data/runtime/place-open/parkteatret.json'
 permissions:
   contents: read
 jobs:
@@ -20,6 +24,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: node --check scripts/verify-parkteatret-gallery-app.mjs
+      - run: node --test tests/place-card-media-gallery-browser.test.mjs
       - run: node scripts/verify-parkteatret-gallery-app.mjs
       - uses: actions/upload-artifact@v4
         if: always()
