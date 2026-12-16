@@ -8,6 +8,9 @@ on:
       - "css/place-card-editorial-polish.css"
       - "index.html"
       - "tests/place-card-round-gallery.test.mjs"
+      - "tests/youngstorget-editorial-real-browser.mjs"
+      - "css/place-card-magazine.css"
+      - "data/places/politikk/oslo/places_politikk/youngstorget.json"
       - "tests/place-card-aerial-photo.test.mjs"
       - "bilder/places/aerial/**"
       - ".github/workflows/place-card-round-gallery.yml"
@@ -23,7 +26,7 @@ concurrency:
 jobs:
   round-gallery:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,3 +36,15 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Verify full images, Brands placement and popup forwarding
         run: node --test tests/place-card-round-gallery.test.mjs tests/place-card-aerial-photo.test.mjs
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Audit Youngstorget in the real app at four screen widths
+        run: node tests/youngstorget-editorial-real-browser.mjs
+      - name: Upload Youngstorget browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youngstorget-editorial-browser
+          path: .tmp/youngstorget-editorial-browser/
+          include-hidden-files: true
+          if-no-files-found: ignore
