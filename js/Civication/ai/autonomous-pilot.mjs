@@ -720,18 +720,19 @@ function initializeBusinesses(s,initial=false){
  if(JSON.stringify(s.businessCustomers??[])!==JSON.stringify(customers))throw Error('Changed business demand requires new pilot');
  const careerJobs=s.career.catalog.jobs;
  const linked=careerJobs.filter(j=>s.calendar.catalog[j.eventId]?.businessEmployment!==undefined);
- const careerEmployer=linked.length?s.calendar.catalog[linked[0].eventId].businessEmployment.businessId:null;
+ const employerIds=[...new Set(linked.map(j=>s.calendar.catalog[j.eventId].businessEmployment.businessId))].sort(cmp);
  if(linked.length&&(linked.length!==careerJobs.length||linked.some(j=>{
   const e=s.calendar.catalog[j.eventId],q=e.businessEmployment;
-  return q.businessId!==careerEmployer||j.wageOrePerHour!==q.wageOrePerHour;
- })||new Set(linked.map(j=>j.eventId)).size!==linked.length))throw Error('Business career pilot requires one employer and distinct funded roles');
- const marketContract=careerEmployer?{businessId:careerEmployer,jobs:structuredClone(careerJobs),marketChanges:structuredClone(s.career.catalog.marketChanges??[]),actorIds:Object.keys(s.career.actors).sort(cmp)}:null;
+  return !contracts.some(h=>h.businessId===q.businessId&&h.operations)||j.wageOrePerHour!==q.wageOrePerHour;
+ })||new Set(linked.map(j=>j.eventId)).size!==linked.length))throw Error('Business career pilot requires distinct funded roles');
+ // Preserve the saved single-employer contract shape for existing pilots.
+ const marketContract=employerIds.length?{...(employerIds.length===1?{businessId:employerIds[0]}:{businessIds:employerIds}),jobs:structuredClone(careerJobs),marketChanges:structuredClone(s.career.catalog.marketChanges??[]),actorIds:Object.keys(s.career.actors).sort(cmp)}:null;
  if(initial&&marketContract)s.businessCareer=marketContract;
  if(JSON.stringify(s.businessCareer??null)!==JSON.stringify(marketContract))throw Error('Changed business career contract');
  const employees=[];
  for(const [id,p] of Object.entries(s.profiles)){
   const work=p.economyPolicy?.work,e=s.calendar.catalog[work?.eventId],q=e?.businessEmployment;
-  if(own(s.career.actors,id)&&careerEmployer){
+  if(own(s.career.actors,id)&&employerIds.length){
    const job=careerJobs.find(j=>j.id===s.career.actors[id].jobId);
    if(job){
     const expected={eventId:job.eventId,wageOrePerHour:job.wageOrePerHour,weekdays:job.weekdays,startMinute:job.startMinute,endMinute:job.endMinute};
@@ -927,16 +928,27 @@ export function businessEconomyReview(s,businessId){
  });
  const payoutsOk=matched&&entries.length===acquisitions.length&&entries.reduce((n,e)=>n+e.amountOre,0)===cash.payoutOre;
  const employees=(s.businessEmployees??[]).filter(e=>e.businessId===businessId);
- if(s.businessCareer?.businessId===businessId){
-  for(const id of s.businessCareer.actorIds)if(s.career.hires.some(h=>h.actorId===id))employees.push({actorId:id,businessId});
- }
+ const careerJobIds=new Set(businessCareerJobs(s,businessId).map(j=>j.id));
+ for(const id of s.businessCareer?.actorIds??[])if(s.career.hires.some(h=>h.actorId===id&&careerJobIds.has(h.jobId)))employees.push({actorId:id,businessId});
  const payrollOk=!cash.payroll||(()=>{
   const jobs=new Map(h.employmentEvents.map(j=>[j.eventId,j])),legs=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&jobs.has(bookings.get(l.bookingId)?.eventId));
-  const ledgers=employees.map(e=>s.economy.accounts[e.actorId]);
-  return legs.every(l=>{
+  const ledgers=employees.map(e=>s.economy.accounts[e.actorId]),dueBy=minute=>Math.ceil(minute/10080)*10080;
+  let earned=0,paid=0;
+  const matched=legs.every(l=>{
    const j=jobs.get(bookings.get(l.bookingId).eventId),a=s.economy.accounts[l.actorId],amount=Math.floor(j.wageOrePerHour*j.durationMinutes/60);
-   return employees.some(e=>e.actorId===l.actorId)&&a?.entries.filter(e=>e.kind==='wage-earned'&&e.ref===l.bookingId&&e.amountOre===amount&&e.minute===l.end).length===1;
-  })&&ledgers.reduce((n,l)=>n+l.earnedOre,0)===cash.payroll.earnedWageOre&&ledgers.reduce((n,l)=>n+l.paidWagesOre,0)===cash.payroll.paidWageOre&&ledgers.reduce((n,l)=>n+l.unpaidOre,0)===cash.payroll.unpaidWageOre;
+   earned+=amount;if(dueBy(l.end)<=w.minute)paid+=amount;
+   return employees.some(e=>e.actorId===l.actorId)&&a?.entries.filter(e=>e.ref===l.bookingId).length===1&&a.entries.some(e=>e.kind==='wage-earned'&&e.ref===l.bookingId&&e.amountOre===amount&&e.minute===l.end);
+  });
+  // An actor can have wages from several employers in the same weekly
+  // payment. Reconcile the whole personal payment once per payday, then
+  // attribute only this employer's actual completed work.
+  const valid=ledgers.every(l=>{
+   const wages=l.entries.filter(e=>e.kind==='wage-earned'),payments=l.entries.filter(e=>e.kind==='payroll'),weeks=new Map();
+   if(wages.some(e=>!int(e.amountOre)||!int(e.minute)||e.minute>w.minute||typeof e.ref!=='string'||l.entries.filter(x=>x.ref===e.ref).length!==1))return false;
+   for(const e of wages){const d=dueBy(e.minute);if(d<=w.minute)weeks.set(d,(weeks.get(d)??0)+e.amountOre);}
+   return payments.length===weeks.size&&payments.every(e=>weeks.get(e.minute)===e.amountOre&&payments.filter(x=>x.minute===e.minute).length===1)&&wages.reduce((n,e)=>n+e.amountOre,0)===l.earnedOre&&payments.reduce((n,e)=>n+e.amountOre,0)===l.paidWagesOre&&l.earnedOre-l.paidWagesOre===l.unpaidOre;
+  });
+  return matched&&valid&&earned===cash.payroll.earnedWageOre&&paid===cash.payroll.paidWageOre&&earned-paid===cash.payroll.unpaidWageOre;
  })();
  return {synthetic:true,businessId,placeId:h.placeId,listingIds:[...h.listingIds],...cash,netTradingCashOre:cash.receiptsOre-cash.payoutOre,inventory:totals,inventoryOk,payoutsOk,...(cash.payroll?{payrollOk,employeeIds:employees.map(e=>e.actorId)}:{}),ok:inventoryOk&&payoutsOk&&payrollOk,scope:h.operations?(cash.payroll?'trading cash, fixed expenses and funded ordinary payroll; no inventory valuation':'trading cash and assessed fixed operating expenses; no inventory valuation or payroll'):'shared trading cash before operating expenses; no duplicate listing cash'};
 
@@ -1224,7 +1236,7 @@ function businessFunding(s,id,e,wage){
  const q=e.businessEmployment,h=(s.businessContracts??[]).find(h=>h.businessId===q?.businessId);
  const fixed=(s.businessEmployees??[]).some(a=>a.actorId===id&&a.businessId===h?.businessId&&a.work.eventId===e.id);
  const actor=s.career.actors[id],job=s.career.catalog.jobs.find(j=>j.id===actor?.jobId);
- const market=s.businessCareer?.businessId===h?.businessId&&s.businessCareer?.actorIds.includes(id)&&job?.eventId===e.id;
+ const market=!!h&&s.businessCareer?.actorIds.includes(id)&&businessCareerJobs(s,h.businessId).some(j=>j.id===job?.id&&j.eventId===e.id);
  if(h&&businessWindDownAt(s.calendar,h.businessId))return false;
  const recipe=q?.production?.freightInputs;
  if(recipe){
@@ -1258,8 +1270,8 @@ function fundedVacancies(s,job,free){
 }
 export function businessLaborReview(s,businessId){
  validate(s);initializeBusinesses(s);
- if(s.businessCareer?.businessId!==businessId)return null;
- const jobs=s.businessCareer.jobs.map(j=>{
+ const roles=businessCareerJobs(s,businessId);if(!roles.length)return null;
+ const jobs=roles.map(j=>{
   const employed=Object.keys(s.career.actors).filter(id=>s.career.actors[id].jobId===j.id).sort(cmp);
   const history=(s.career.fundingHistory??[]).filter(x=>x.jobId===j.id);
   return {jobId:j.id,requiredCertificates:[...j.requires],employed,latestFunding:history.at(-1)??null};
@@ -1972,14 +1984,15 @@ export function beginBusinessWindDown(s,{synthetic,businessId,decisionId,accepte
  return next;
 }
 function settleWindDownEmployment(s){
- if(!s.businessCareer||!businessWindDownAt(s.calendar,s.businessCareer.businessId))return;
- const c=s.career,w=s.calendar,now=w.minute,day=Math.floor(now/1440),jobs=new Set(s.businessCareer.jobs.map(j=>j.id));
+ if(!s.businessCareer)return;
+ const c=s.career,w=s.calendar,now=w.minute,day=Math.floor(now/1440);
+ const jobs=new Map(s.businessCareer.jobs.map(j=>[j.id,w.catalog[j.eventId].businessEmployment.businessId]));
  for(const id of Object.keys(c.actors).sort(cmp)){
-  const a=c.actors[id],jobId=a.jobId;
-  if(!jobs.has(jobId)||w.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status)))continue;
+  const a=c.actors[id],jobId=a.jobId,businessId=jobs.get(jobId);
+  if(!businessId||!businessWindDownAt(w,businessId)||w.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status)))continue;
   a.jobId=null;s.profiles[id].economyPolicy.work=null;
   (c.losses??=[]).push({actorId:id,jobId,day,reason:'business-wind-down'});
-  w.agents[id].memory.push({eventId:JSON.stringify(['9d50-wind-down',s.businessCareer.businessId,id,now]),minute:now,kind:'job-loss',jobId,outcome:'completed'});
+  w.agents[id].memory.push({eventId:JSON.stringify(['9d50-wind-down',businessId,id,now]),minute:now,kind:'job-loss',jobId,outcome:'completed'});
  }
 }
 export function businessWindDownReview(s,businessId){
@@ -1988,11 +2001,11 @@ export function businessWindDownReview(s,businessId){
  const w=s.calendar,cash=businessState(w,h,s.businessStartedMinute),decision=businessWindDownAt(w,businessId);
  const loans=savingsBankReview(s).loans.filter(q=>q.businessId===businessId);
  const principalOre=loans.reduce((n,q)=>n+q.outstandingPrincipalOre,0);
- const workforce=s.businessCareer?.businessId===businessId?Object.entries(s.career.actors).filter(([,a])=>s.businessCareer.jobs.some(j=>j.id===a.jobId)).map(([id])=>id).sort(cmp):[];
+ const roles=businessCareerJobs(s,businessId),workforce=Object.entries(s.career.actors).filter(([,a])=>roles.some(j=>j.id===a.jobId)).map(([id])=>id).sort(cmp);
  const fixedEmployees=(s.businessEmployees??[]).filter(e=>e.businessId===businessId).map(e=>e.actorId).sort(cmp);
  const claimOre=cash.operations.arrearsOre+(cash.payroll?.reservedWageOre??0)+cash.reservedPayoutOre+(cash.materials?.reservedOre??0)+(cash.freight?.reservedOre??0)+principalOre+loans.reduce((n,q)=>n+q.dueInterestOre,0);
  if(!int(claimOre))throw Error('Unsafe creditor claims');
- return {synthetic:true,businessId,minute:w.minute,status:cash.liquidation?'liquidated':decision?'winding-down':'operating',decision:decision?{...decision}:null,cashOre:cash.balanceOre,knownClaimsOre:claimOre,uncoveredClaimsOre:Math.max(0,claimOre-cash.balanceOre),remainingCareerEmployees:workforce,fixedEmployees,employmentLosses:(s.career.losses??[]).filter(e=>e.reason==='business-wind-down'&&s.businessCareer?.businessId===businessId).map(e=>({...e})),principalOre,liquidationComplete:!!cash.liquidation,...(cash.liquidation?{liquidation:cash.liquidation}:{}),scope:cash.liquidation?'Consensual estate settlement after available goods are resolved; no statutory priority claim':'Controlled admission freeze; existing obligations and operating costs remain; not statutory bankruptcy or creditor priority settlement'};
+ return {synthetic:true,businessId,minute:w.minute,status:cash.liquidation?'liquidated':decision?'winding-down':'operating',decision:decision?{...decision}:null,cashOre:cash.balanceOre,knownClaimsOre:claimOre,uncoveredClaimsOre:Math.max(0,claimOre-cash.balanceOre),remainingCareerEmployees:workforce,fixedEmployees,employmentLosses:(s.career.losses??[]).filter(e=>e.reason==='business-wind-down'&&roles.some(j=>j.id===e.jobId)).map(e=>({...e})),principalOre,liquidationComplete:!!cash.liquidation,...(cash.liquidation?{liquidation:cash.liquidation}:{}),scope:cash.liquidation?'Consensual estate settlement after available goods are resolved; no statutory priority claim':'Controlled admission freeze; existing obligations and operating costs remain; not statutory bankruptcy or creditor priority settlement'};
 }
 
 // 9D-50W: cash-only estate closure. Requires all physical stock and work
@@ -2084,4 +2097,25 @@ export function estateStockReview(s,businessId){
  const h=(s.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);if(!h)return null;
  const sales=(s.calendar.businessEstateSales??[]).filter(e=>e.businessId===businessId),cash=businessState(s.calendar,h,s.businessStartedMinute);
  return {synthetic:true,businessId,availableProducts:(cash.production??[]).map(p=>({productId:p.eventId,units:p.available})),sales:sales.map(e=>({...e})),proceedsOre:cash.estateReceiptsOre??0,ok:true,scope:'Produced stock transferred to consenting buyers at the estate venue; no equipment, freight inventory or secondhand garment liquidation'};
+}
+
+// 9D-50Y: funded multi-employer labor market; keep historical contracts
+// and paydays independent of current job affiliation.
+function businessCareerJobs(s,businessId){
+ return (s.businessCareer?.jobs??[]).filter(j=>s.calendar.catalog[j.eventId]?.businessEmployment?.businessId===businessId);
+}
+export function businessRecoveryReview(s){
+ validate(s);initializeBusinesses(s);
+ const c=s.career,w=s.calendar,rows=[];
+ const employer=jobId=>w.catalog[c.catalog.jobs.find(j=>j.id===jobId)?.eventId]?.businessEmployment?.businessId??null;
+ for(const id of Object.keys(c.actors).sort(cmp)){
+  const loss=c.losses.filter(x=>x.actorId===id&&x.reason==='business-wind-down').at(-1);if(!loss)continue;
+  const oldBusinessId=employer(loss.jobId),a=c.actors[id],businessId=employer(a.jobId);
+  const hire=c.hires.filter(x=>x.actorId===id&&x.day>=loss.day&&x.jobId!==loss.jobId&&x.jobId===a.jobId).at(-1);
+  const wages=s.economy.accounts[id].entries.filter(e=>e.kind==='wage-earned'&&hire&&e.minute>=hire.day*1440&&w.bookings.some(b=>b.id===e.ref&&b.eventId===c.catalog.jobs.find(j=>j.id===hire.jobId)?.eventId));
+  const recoveryEarnedOre=wages.reduce((n,e)=>n+e.amountOre,0),recoveryPaidOre=wages.filter(e=>Math.ceil(e.minute/10080)*10080<=w.minute).reduce((n,e)=>n+e.amountOre,0);
+  if(!int(recoveryEarnedOre)||!int(recoveryPaidOre))throw Error('Unsafe recovery wages');
+  rows.push({actorId:id,oldBusinessId,businessId,jobId:a.jobId,lossDay:loss.day,hireDay:hire?.day??null,daysToReemployment:hire?hire.day-loss.day:null,certificates:a.certificates.map(x=>x.certificate),status:hire?'reemployed':'seeking-work',recoveryEarnedOre,recoveryPaidOre});
+ }
+ return {synthetic:true,minute:w.minute,affected:rows.length,reemployed:rows.filter(r=>r.status==='reemployed').length,seekingWork:rows.filter(r=>r.status==='seeking-work').length,rows,scope:'Authored multi-employer market; no automatic reopening, unverified vacancies or new company creation'};
 }
