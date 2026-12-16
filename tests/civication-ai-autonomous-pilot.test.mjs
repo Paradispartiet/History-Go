@@ -3848,3 +3848,40 @@ test('9D-50U workout rejects premature, repeated or unaccepted deferral',()=>{
  const t=restructureBankLoan(s,workoutTerms());assert.throws(()=>restructureBankLoan(t,workoutTerms()));assert.equal(JSON.stringify(s),before);
  const u=structuredClone(t);u.calendar.savingsBankEvents.find(x=>x.kind==='loan-restructure').deferWeeks=5;assert.throws(()=>savingsBankReview(u));
 });
+
+import {beginBusinessWindDown,businessWindDownReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const windDownTerms=(overrides={})=>({synthetic:true,businessId:'career-store',decisionId:'wind1',accepted:true,...overrides});
+test('9D-50V distressed career employer stops new work and releases employees without erasing past wages',()=>{
+ const s=advanceTo(businessCareerFixture(),11520),before=JSON.stringify(s),cash=businessEconomyReview(s,'career-store');
+ assert.ok(cash.operations.arrearsOre>0);
+ const t=beginBusinessWindDown(s,windDownTerms()),r=businessWindDownReview(t,'career-store');
+ assert.equal(r.status,'winding-down');assert.equal(r.remainingCareerEmployees.length,0);assert.equal(r.employmentLosses.length,4);
+ assert.equal(r.decision.reason,'persistent-arrears');assert.equal(r.liquidationComplete,false);
+ assert.equal(businessEconomyReview(t,'career-store').payroll.paidWageOre,48000);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok&&t.career.actors[id].certificates.length===1));
+ assert.equal(JSON.stringify(s),before);
+ const u=advanceTo(t,20160);assert.equal(businessLaborReview(u,'career-store').jobs[0].employed.length,0);
+ assert.equal(businessEconomyReview(u,'career-store').payroll.paidWageOre,48000);assert.equal(businessWindDownReview(u,'career-store').employmentLosses.length,4);
+});
+test('9D-50V controlled wind-down preserves arrears and existing cash instead of inventing liquidation proceeds',()=>{
+ const s=advanceTo(operatingFixture(4,c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=1000;}),2880);
+ const t=beginBusinessWindDown(s,windDownTerms({businessId:'reuse-store'})),r=businessWindDownReview(t,'reuse-store');
+ assert.equal(r.cashOre,0);assert.equal(r.knownClaimsOre,5000);assert.equal(r.uncoveredClaimsOre,5000);assert.equal(r.liquidationComplete,false);
+ const u=advanceTo(t,4320);assert.equal(businessWindDownReview(u,'reuse-store').knownClaimsOre,8000);
+ assert.deepEqual(businessWindDownReview(JSON.parse(JSON.stringify(u)),'reuse-store'),businessWindDownReview(u,'reuse-store'));
+});
+test('9D-50V healthy business or absent consent cannot initiate wind-down',()=>{
+ const s=advanceTo(dividendFixture(),10080),before=JSON.stringify(s);
+ assert.throws(()=>beginBusinessWindDown(s,windDownTerms({businessId:'reuse-store'})));
+ assert.throws(()=>beginBusinessWindDown(s,windDownTerms({businessId:'reuse-store',accepted:false})));
+ assert.equal(JSON.stringify(s),before);
+ const t=beginBusinessWindDown(advanceTo(businessCareerFixture(),11520),windDownTerms());
+ assert.throws(()=>beginBusinessWindDown(t,windDownTerms()));const a=structuredClone(t);a.calendar.businessWindDowns[0].minute=a.calendar.minute+1;assert.throws(()=>businessWindDownReview(a,'career-store'));
+});
+test('9D-50V fixed employment commitments remain authored but no new work or purchases begin during wind-down',()=>{
+ const s=productionFixture(4,c=>{for(const id of ['used-work','used-work-b']){const b=c.catalog[id].outfitPurchase.secondhand.business;b.openingCashOre=24000;b.operations.rentOre=50000;}});
+ const a=advanceTo(s,11520),before=businessEconomyReview(a,'reuse-store'),t=beginBusinessWindDown(a,windDownTerms({businessId:'reuse-store'}));
+ const r=businessWindDownReview(t,'reuse-store');assert.equal(r.fixedEmployees.length,2);assert.equal(r.liquidationComplete,false);
+ const u=advanceTo(t,20160),after=businessEconomyReview(u,'reuse-store');
+ assert.equal(after.payroll.earnedWageOre,before.payroll.earnedWageOre);assert.equal(after.receiptsOre,before.receiptsOre);assert.ok(after.ok);
+});
