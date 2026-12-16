@@ -259,3 +259,14 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_storsil.lifespan,"Opptil 5 år");
  assert.equal(p.emne_fauna_storsil.diet,"Dyreplankton og fiskelarver.");
  });
+
+ test("pulse nine preserves documented distribution and depth",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_ulkekutling.distribution,"Fra Den engelske kanal til Island og Vest-Norge; trolig vanlig nord til Lofoten. Lever på 30–375 m dyp; utbredelsen er ufullstendig kjent.");
+ assert.equal(p.emne_fauna_vanlig_floyfisk.distribution,"Fra Lofoten til Marokko og Azorene, også Middelhavet og Svartehavet; fra strandsonen til 400 m dyp, særlig 20–100 m.");
+ assert.equal(p.emne_fauna_flekket_floyfisk.distribution,"Fra Middelhavet til Trøndelag og Island; sand- og mudderbunn på 70–300 m.");
+ assert.equal(p.emne_fauna_gressgylte.distribution,"Europeisk kyst fra Portugal til Norge, sparsomt nord til rundt 64° N; også påvist ved Grønland.");
+ assert.equal(p.emne_fauna_orekyt.distribution,"Europa og Nord-Asia; naturlig blant annet på Østlandet og i deler av Trøndelag og Nord-Norge. Menneskeskapt spredning har ført arten til alle norske fylker.");
+ });
