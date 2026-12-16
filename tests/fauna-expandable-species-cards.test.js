@@ -651,3 +651,36 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_gjors.latin,"Sander lucioperca");
  assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_gjors.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/12165"});
  });
+
+ test("redlist extension seven preserves official Norwegian assessments",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_hork.latin,"Gymnocephalus cernuus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_hork.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/10460"});
+ assert.equal(p.emne_fauna_steinsmett.latin,"Cottus poecilopus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_steinsmett.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/12334"});
+ assert.equal(p.emne_fauna_nipigget_stingsild.latin,"Pungitius pungitius");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_nipigget_stingsild.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/12920"});
+ assert.equal(p.emne_fauna_bekkeroye.latin,"Salvelinus fontinalis");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_bekkeroye.redlist)),{"code":"NA","label":"Ikke egnet","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/1559"});
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_bekkeroye.alien)),{"code":"HI","label":"Høy risiko","year":2023,"area":"Fastlands-Norge med havområder","source":"https://lister.artsdatabanken.no/fremmedartslista/2023/2100"});
+ assert.equal(p.emne_fauna_sandkryper.latin,"Gobio gobio");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_sandkryper.redlist)),{"code":"NA","label":"Ikke egnet","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/29476"});
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_sandkryper.alien)),{"code":"SE","label":"Svært høy risiko","year":2023,"area":"Fastlands-Norge med havområder","source":"https://lister.artsdatabanken.no/fremmedartslista/2023/1606"});
+ assert.equal(p.emne_fauna_vederbuk.latin,"Leuciscus idus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_vederbuk.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/9316"});
+ assert.equal(p.emne_fauna_hvitfinnet_steinulke.latin,"Cottus gobio");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_hvitfinnet_steinulke.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/24524"});
+ assert.equal(p.emne_fauna_karpe.latin,"Cyprinus carpio");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_karpe.redlist)),{"code":"NA","label":"Ikke egnet","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/13020"});
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_karpe.alien)),{"code":"SE","label":"Svært høy risiko","year":2023,"area":"Fastlands-Norge med havområder","source":"https://lister.artsdatabanken.no/fremmedartslista/2023/1423"});
+ assert.equal(p.emne_fauna_piggskate.latin,"Raja clavata");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_piggskate.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/1196"});
+ assert.equal(p.emne_fauna_kloskate.latin,"Amblyraja radiata");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_kloskate.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/19957"});
+ assert.equal(p.emne_fauna_rundskate.latin,"Rajella fyllae");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_rundskate.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/1883"});
+ assert.equal(p.emne_fauna_svartskate.latin,"Dipturus nidarosiensis");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_svartskate.redlist)),{"code":"VU","label":"Sårbar","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/8661"});
+ });
