@@ -475,7 +475,7 @@ export function settlePersonalLoan(s,terms){
  const active=[...review.loans,...bankLoanRows(bankReplay(next),w.minute)].filter(x=>x.borrowerId===q.borrowerId&&x.outstandingPrincipalOre>0);
  const existing=active.reduce((n,x)=>sum(n,Math.max(...x.installments.filter(t=>t.paidMinute===null).map(t=>t.amountOre))),0);
  const lenderDebt=[...review.loans,...bankLoanRows(bankReplay(next),w.minute)].filter(x=>x.borrowerId===q.lenderId&&x.status==='overdue');
- if(borrower.arrearsOre>0||active.some(x=>x.status==='overdue')||lenderDebt.length||sum(existing,Math.max(...schedule.map(t=>t.amountOre)))>weeklyCapacity||q.principalOre>creditFree(next,q.lenderId))throw Error('Credit affordability or funding failed');
+ if(borrower.arrearsOre>0||active.some(x=>x.status==='overdue'||x.restructure)||lenderDebt.length||sum(existing,Math.max(...schedule.map(t=>t.amountOre)))>weeklyCapacity||q.principalOre>creditFree(next,q.lenderId))throw Error('Credit affordability or funding failed');
  w.agents[q.lenderId].balanceOre-=q.principalOre;w.agents[q.borrowerId].balanceOre=sum(w.agents[q.borrowerId].balanceOre,q.principalOre);
  for(const id of [q.borrowerId,q.lenderId])account(next,id).entries.push(creditEntries(w,id).find(e=>e.ref===JSON.stringify(['9d50-loan',q.loanId])));
  validatePersonalCredit(next);return next;
@@ -530,6 +530,13 @@ function bankReplay(s){
   }else if(e.kind==='loan-open'||e.kind==='business-loan-open'){
    if(bankRiskAt(v,e.minute).some(q=>q.riskClass==='nonperforming')||e.minute>=v.nextClose||typeof e.loanId!=='string'||!e.loanId.trim()||v.loans.has(e.loanId)||(e.kind==='loan-open'?(e.borrowerId===v.b.founderId||!account(s,e.borrowerId)||w.agents[e.borrowerId]?.kind!=='npc'||e.businessId!==undefined):(!s.businessContracts?.some(h=>h.businessId===e.businessId&&h.operations)||e.borrowerId!==undefined))||!money(e.weeks)||e.weeks<1||e.weeks>52||!money(e.principalOre)||e.principalOre<e.weeks||!money(e.weeklyRateBps)||e.weeklyRateBps>100||e.principalOre>v.cashOre-v.depositOre)throw Error('Invalid or unfunded bank loan');
    v.loans.set(e.loanId,{q:e,schedule:creditSchedule(e),payments:[]});v.cashOre-=e.principalOre;if(e.kind==='loan-open')actors.add(e.borrowerId);
+  }else if(e.kind==='loan-restructure'){
+   const l=v.loans.get(e.loanId),first=l?.schedule[l.payments.length];
+   if(e.minute>=v.nextClose||!first||l.restructure||e.borrowerAccepted!==true||e.bankAccepted!==true||!money(e.deferWeeks)||e.deferWeeks<1||e.deferWeeks>4||e.minute-first.dueMinute<7*DAY)throw Error('Invalid or premature loan restructuring');
+   const oldDue=first.dueMinute,delay=sum(e.minute,e.deferWeeks*10080)-oldDue;
+   // Keep paid installments and all contractual amounts unchanged.
+   l.schedule=l.schedule.map((t,i)=>i<l.payments.length?t:{...t,dueMinute:sum(t.dueMinute,delay)});
+   l.restructure={minute:e.minute,deferWeeks:e.deferWeeks,originalFirstDueMinute:oldDue,allowanceFloorBps:e.minute-oldDue>=30*DAY?10000:2500};
   }else if(e.kind==='loan-payment'||e.kind==='business-loan-payment'){
    const l=v.loans.get(e.loanId),term=l?.schedule[l.payments.length];
    if(e.minute>=v.nextClose||!term||e.kind!==(l.q.kind==='business-loan-open'?'business-loan-payment':'loan-payment')||e.borrowerId!==l.q.borrowerId||e.businessId!==l.q.businessId||e.installment!==term.installment||e.minute<term.dueMinute||['principalOre','interestOre','amountOre'].some(k=>e[k]!==term[k]))throw Error('Invalid bank loan repayment');
@@ -597,7 +604,7 @@ function bankLoanRows(replay,now){
  for(const v of replay.states.values())for(const l of v.loans.values()){
   const installments=l.schedule.map((t,i)=>({...t,paidMinute:l.payments[i]?.minute??null}));
   const remaining=installments.filter(t=>t.paidMinute===null),due=remaining.filter(t=>t.dueMinute<=now);
-  out.push({...l.q,installments,outstandingPrincipalOre:remaining.reduce((n,t)=>sum(n,t.principalOre),0),dueOre:due.reduce((n,t)=>sum(n,t.amountOre),0),dueInterestOre:due.reduce((n,t)=>sum(n,t.interestOre),0),interestPaidOre:l.payments.reduce((n,t)=>sum(n,t.interestOre),0),status:!remaining.length?'repaid':due.length?'overdue':'current'});
+  out.push({...l.q,...(l.restructure?{restructure:{...l.restructure}}:{}),installments,outstandingPrincipalOre:remaining.reduce((n,t)=>sum(n,t.principalOre),0),dueOre:due.reduce((n,t)=>sum(n,t.amountOre),0),dueInterestOre:due.reduce((n,t)=>sum(n,t.interestOre),0),interestPaidOre:l.payments.reduce((n,t)=>sum(n,t.interestOre),0),status:!remaining.length?'repaid':due.length?'overdue':'current'});
  }
  return out;
 }
@@ -611,7 +618,7 @@ export function settleBankLoan(s,terms){
  const capacity=Number(BigInt(recent)*BigInt(terms.maxDebtServiceBps)/40000n);
  const active=[...banking.loans,...personal.loans].filter(x=>x.borrowerId===q.borrowerId&&x.outstandingPrincipalOre>0);
  const existing=active.reduce((n,x)=>sum(n,Math.max(...x.installments.filter(t=>t.paidMinute===null).map(t=>t.amountOre))),0);
- if(borrower.arrearsOre>0||active.some(x=>x.status==='overdue')||sum(existing,Math.max(...creditSchedule(q).map(t=>t.amountOre)))>capacity)throw Error('Bank credit affordability failed');
+ if(borrower.arrearsOre>0||active.some(x=>x.status==='overdue'||x.restructure)||sum(existing,Math.max(...creditSchedule(q).map(t=>t.amountOre)))>capacity)throw Error('Bank credit affordability failed');
  w.agents[q.borrowerId].balanceOre=sum(w.agents[q.borrowerId].balanceOre,q.principalOre);
  borrower.entries.push(bankEntries(w,q.borrowerId).find(e=>e.ref===JSON.stringify(['9d50-bank-loan',q.bankId,q.loanId,0])));
  validateSavingsBanks(next);return next;
@@ -644,8 +651,9 @@ function bankRiskAt(v,now){
   const remaining=l.schedule.slice(l.payments.length),principalOre=remaining.reduce((n,t)=>sum(n,t.principalOre),0);
   const first=remaining[0]?.dueMinute??null;
   const overdueDays=first===null?0:Math.max(0,Math.floor((now-first)/DAY));
-  const riskClass=!principalOre?'repaid':overdueDays>=30?'nonperforming':overdueDays>=7?'impaired':first<=now?'past-due':'performing';
-  const allowanceBps=riskClass==='nonperforming'?10000:riskClass==='impaired'?2500:0;
+  const floor=l.restructure?.allowanceFloorBps??0;
+  const riskClass=!principalOre?'repaid':overdueDays>=30||floor===10000?'nonperforming':overdueDays>=7?'impaired':floor>0?'restructured':first<=now?'past-due':'performing';
+  const allowanceBps=riskClass==='nonperforming'?10000:['impaired','restructured'].includes(riskClass)?2500:0;
   const allowanceOre=Number(BigInt(principalOre)*BigInt(allowanceBps)/10000n);
   rows.push({bankId:v.b.bankId,loanId:l.q.loanId,...(l.q.businessId!==undefined?{businessId:l.q.businessId}:{borrowerId:l.q.borrowerId}),principalOre,overdueDays,riskClass,allowanceBps,allowanceOre,carryingValueOre:principalOre-allowanceOre});
  }
@@ -656,4 +664,18 @@ function bankRiskSummary(v,now){
  const nonperformingPrincipalOre=creditRisk.filter(q=>q.riskClass==='nonperforming').reduce((n,q)=>sum(n,q.principalOre),0);
  const riskAdjustedEquityOre=sum(v.cashOre-v.depositOre,grossPrincipalOre-lossAllowanceOre);
  return {creditRisk,lossAllowanceOre,riskAdjustedEquityOre,nonperformingPrincipalOre,nonperformingLoanRatioBps:grossPrincipalOre?Number(BigInt(nonperformingPrincipalOre)*10000n/BigInt(grossPrincipalOre)):0,creditRestricted:nonperformingPrincipalOre>0,netInterestOre:v.loanInterestOre-v.interestOre};
+}
+
+// 9D-50U extension: one consensual payment deferral for an overdue bank
+// loan. No new money, debt forgiveness, additional interest or erasure of
+// impairment. A new decision is required after the rescheduled term.
+export function restructureBankLoan(s,terms){
+ if(s?.synthetic!==true||s.authority!=='minute-calendar'||terms?.synthetic!==true||terms.borrowerAccepted!==true||terms.bankAccepted!==true)throw Error('Invalid restructuring consent');
+ const next=structuredClone(s),w=next.calendar,before=savingsBankReview(next);
+ const q=before.loans.find(x=>x.bankId===terms.bankId&&x.loanId===terms.loanId);
+ if(!q||q.status!=='overdue'||q.restructure)throw Error('Missing eligible overdue loan');
+ (w.savingsBankEvents??=[]).push({synthetic:true,kind:'loan-restructure',bankId:q.bankId,loanId:q.loanId,minute:w.minute,deferWeeks:terms.deferWeeks,borrowerAccepted:true,bankAccepted:true});
+ const after=savingsBankReview(next),r=after.loans.find(x=>x.bankId===q.bankId&&x.loanId===q.loanId);
+ if(after.cashOre!==before.cashOre||after.depositLiabilityOre!==before.depositLiabilityOre||after.equityOre!==before.equityOre||r.outstandingPrincipalOre!==q.outstandingPrincipalOre||r.interestPaidOre!==q.interestPaidOre)throw Error('Unbalanced restructuring');
+ return next;
 }
