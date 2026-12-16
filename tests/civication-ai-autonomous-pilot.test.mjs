@@ -4224,3 +4224,41 @@ test('9D-51C production response requires explicit bounded policies and rejects 
  const t=enableProductionResponse(s,responseTerms());assert.throws(()=>enableProductionResponse(t,responseTerms()));
  assert.equal(JSON.stringify(s),before);const a=structuredClone(t);a.calendar.productionResponsePolicies[0].periodDays=0;assert.throws(()=>productionResponseReview(a,'reuse-store'));
 });
+
+import {publishRetailPrice} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {retailPriceAt,validateRetailPrices} from '../js/Civication/ai/calendar-engine.mjs';
+const retailTerms={synthetic:true,accepted:true,businessId:'reuse-store',productId:'repaired-kit',minPriceOre:10000,maxPriceOre:25000,unitCostOre:12000,stepBps:500};
+test('9D-51D2 observed excess stock publishes lower price without rewriting catalog or input',()=>{
+ const s=productionFixture(4,(_c,p)=>{for(const q of Object.values(p))if(q.businessDemand){q.businessDemand.maxTripOre=18500;q.businessDemand.weeklyBudgetOre=18500;}});
+ const a=enableProductionResponse(s,responseTerms({bootstrapUnits:2,maximumStockUnits:2,maximumProductionUnits:2})),b=advanceTo(a,10440),before=JSON.stringify(b);
+ const t=publishRetailPrice(b,retailTerms);
+ assert.equal(t.calendar.catalog['repaired-kit'].priceOre,18000);
+ assert.equal(retailPriceAt(t.calendar,'repaired-kit',t.calendar.minute),18000);
+ assert.equal(t.calendar.retailPriceHistory[0].priceOre,17100);
+ assert.equal(JSON.stringify(b),before);
+ assert.throws(()=>publishRetailPrice(t,retailTerms));
+ const u=advanceTo(JSON.parse(JSON.stringify(t)),10800);
+ assert.equal(retailPriceAt(u.calendar,'repaired-kit',u.calendar.minute),17100);
+ const sales=u.calendar.legs.filter(l=>l.type==='event'&&l.status==='completed'&&l.bookingId.startsWith('["9d48-product",'));
+ assert.equal(sales.length,2);assert.ok(sales.every(l=>l.priceOre===17100));
+ assert.equal(businessEconomyReview(u,'reuse-store').receiptsOre,34200);
+ assert.ok(Object.keys(u.profiles).every(id=>reconcileEconomy(u,id).ok));
+});
+test('9D-51D2 historic prices survive subsequent publication and reload',()=>{
+ const s=enableProductionResponse(productionFixture(),responseTerms()),a=advanceTo(s,10440),t=publishRetailPrice(a,retailTerms),u=advanceTo(t,10441);
+ assert.equal(t.calendar.retailPriceHistory[0].priceOre,18900);
+ assert.equal(retailPriceAt(u.calendar,'repaired-kit',9120),18000);
+ assert.equal(retailPriceAt(u.calendar,'repaired-kit',10441),18900);
+ assert.equal(businessEconomyReview(u,'reuse-store').production[0].receiptsOre,18000);
+ const v=JSON.parse(JSON.stringify(u));validateRetailPrices(v.calendar);
+ assert.equal(businessEconomyReview(v,'reuse-store').production[0].receiptsOre,18000);
+ v.calendar.retailPriceHistory[0].previousPriceOre++;
+ assert.throws(()=>validateRetailPrices(v.calendar));
+});
+test('9D-51D2 requires consent, observed production history and feasible costs',()=>{
+ const s=enableProductionResponse(productionFixture(),responseTerms());
+ assert.throws(()=>publishRetailPrice(s,retailTerms));
+ const t=advanceTo(s,10440);
+ assert.throws(()=>publishRetailPrice(t,{...retailTerms,accepted:false}));
+ assert.throws(()=>publishRetailPrice(t,{...retailTerms,unitCostOre:25000}));
+});

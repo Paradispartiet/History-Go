@@ -1,3 +1,4 @@
+import {retailPriceAt} from './calendar-engine.mjs';
 import {reconcileEconomy} from './household-economy.mjs';
 
 // 9D-50D: deterministic procurement proposals from a freight projection.
@@ -70,7 +71,7 @@ export function productionCapacityReview(w,projection,policy,offers,headroomOre,
  let observedUnits=0,observations=0;
  for(const l of w.legs){
   if(l.type!=='event'||l.status!=='completed'||!l.bookingId.startsWith('["9d48-product",')||bookings.get(l.bookingId)?.eventId!==policy.outputEventId)continue;
-  req(id(l.id)&&!seen.has(l.id)&&nat(l.end)&&l.end<=now&&l.priceOre===product.priceOre,'Invalid completed sales evidence');
+  req(id(l.id)&&!seen.has(l.id)&&nat(l.end)&&l.end<=now&&l.priceOre===retailPriceAt(w,policy.outputEventId,JSON.parse(l.bookingId)[1]),'Invalid completed sales evidence');
   seen.add(l.id);
   if(l.end>now-window){observedUnits=safe(observedUnits+product.businessProduct.units);observations++;}
  }

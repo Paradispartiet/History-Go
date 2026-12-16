@@ -8,7 +8,7 @@ const assert=require('node:assert/strict');
  const source=fs.readFileSync(path.join(__dirname,'../js/Civication/systems/civicationAICheckpoints.js'));
  const server=http.createServer((req,res)=>{
   if(req.url==='/store.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(source);}
-  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs','/group-dynamics.mjs','/household-economy.mjs','/career-education.mjs','/calendar-archive.mjs','/culture-invitations.mjs','/restaurant-intelligence.mjs','/freight-ledger.mjs','/freight-batch.mjs','/business-freight.mjs','/operating-cash.mjs','/production-supply-planner.mjs'].includes(req.url)){
+  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs','/group-dynamics.mjs','/household-economy.mjs','/career-education.mjs','/calendar-archive.mjs','/culture-invitations.mjs','/restaurant-intelligence.mjs','/freight-ledger.mjs','/freight-batch.mjs','/business-freight.mjs','/operating-cash.mjs','/production-supply-planner.mjs','/market-price-review.mjs'].includes(req.url)){
    res.writeHead(200,{'Content-Type':'text/javascript'});res.end(fs.readFileSync(path.join(__dirname,'../js/Civication/ai',req.url.slice(1))));
   }
   else {res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><script src="/store.js"></script>');}

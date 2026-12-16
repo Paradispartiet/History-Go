@@ -80,6 +80,7 @@ export function reserve(w,request){
  if(!key(bookingId)||!key(eventId)||!int(start)||start<w.minute||!Array.isArray(members)||!members.length||new Set(members).size!==members.length||!Array.isArray(accepted))return fail(w,'invalid-request');
  if(w.archive?.bookingIds.includes(bookingId)||w.bookings.some(b=>b.id===bookingId))return fail(w,'duplicate-booking');
  const e=own(w.catalog,eventId)?w.catalog[eventId]:null;if(!e)return fail(w,'unknown-event');
+ if(e.kind==='business-purchase'&&w.retailPriceHistory?.length)validateRetailPrices(w);
  const individual=e.kind==='culture-meal'&&e.syntheticAdmission===true&&e.syntheticExactPrice===true&&Array.isArray(e.syntheticMenu);
  if(individual&&(!dishChoices||Object.keys(dishChoices).length!==members.length||!members.every(id=>own(dishChoices,id)))||!individual&&dishChoices!==undefined)return fail(w,'invalid-dish-choice');
  const end=start+e.durationMinutes;
@@ -97,7 +98,7 @@ export function reserve(w,request){
    legs.push(make('travel-out',depart,start,route.from,route.to,route.costOre));}
   const d=individual?e.syntheticMenu.find(d=>d.id===dishChoices[actorId]&&d.syntheticExactPrice===true&&int(d.priceOre)&&d.priceOre<=5000000&&typeof d.name==='string'&&d.name.trim()):null;
   if(individual&&!d)return fail(w,'invalid-dish-choice');
-  const eventLeg=make('event',start,end,e.placeId,e.placeId,d?d.priceOre:e.priceOre);
+  const eventLeg=make('event',start,end,e.placeId,e.placeId,d?d.priceOre:e.kind==='business-purchase'?retailPriceAt(w,eventId,w.minute):e.priceOre);
   if(d)eventLeg.dish={id:d.id,name:d.name,priceOre:d.priceOre};
   legs.push(eventLeg);
   if(t.returnRoute){const r=findRoute(w,a,t.returnRoute,e.placeId,a.homeId);if(!r||!int(end+r.minutes))return fail(w,'invalid-return');legs.push(make('travel-home',end,end+r.minutes,r.from,r.to,r.costOre));}
@@ -137,3 +138,23 @@ export function dayPlan(w,actorId,day=Math.floor(w.minute/1440)){
 // Host supplies candidate opportunities and explicit simulated acceptance.
 // Returns first feasible choice in supplied priority order, without mutating rejected attempts.
 export function chooseAppointment(w,candidates){for(const r of candidates){const result=reserve(w,r);if(result.ok)return {...result,chosen:r.bookingId};}return fail(w,'no-feasible-appointment');}
+
+// 9D-51D2: append-only retail price history; base catalog price is unchanged.
+// A quote becomes effective one minute after publication, never retroactively.
+export function validateRetailPrices(w){
+ const rows=w.retailPriceHistory??[];
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore retail price history');
+ const latest=new Map();
+ for(const q of rows){
+  const e=own(w.catalog,q?.productId)?w.catalog[q.productId]:null,prev=latest.get(q?.productId);
+  if(q?.synthetic!==true||e?.kind!=='business-purchase'||e.businessProduct?.businessId!==q.businessId||!int(q.publishedMinute)||q.publishedMinute>w.minute||!int(q.effectiveMinute)||q.effectiveMinute!==q.publishedMinute+1||!int(q.periodStart)||q.periodStart>q.publishedMinute||!int(q.priceOre)||q.priceOre<1||q.previousPriceOre!==(prev?.priceOre??e.priceOre)||prev&&(prev.effectiveMinute>q.publishedMinute||prev.periodStart>=q.periodStart))throw Error('Invalid retail price history');
+  latest.set(q.productId,q);
+ }
+}
+export function retailPriceAt(w,eventId,minute){
+ const e=own(w.catalog,eventId)?w.catalog[eventId]:null;
+ if(!e||!int(minute)||minute>w.minute)throw Error('Invalid retail price lookup');
+ let price=e.priceOre;
+ for(const q of w.retailPriceHistory??[])if(q.productId===eventId&&q.effectiveMinute<=minute)price=q.priceOre;
+ return price;
+}

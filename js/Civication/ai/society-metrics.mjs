@@ -1,3 +1,4 @@
+import {retailPriceAt} from './calendar-engine.mjs';
 // Read-only, deterministic longitudinal metrics for the synthetic pilot.
 import {reconcileEconomy,personalCreditReview,savingsBankReview} from './household-economy.mjs';
 import {jobCapacity} from './career-education.mjs';
@@ -197,7 +198,7 @@ export function societyMacroReview(s){
   const isProduct=l.bookingId.startsWith('["9d48-product",'),isUsed=l.bookingId.startsWith('["9d40-outfit",')&&e.outfitPurchase?.secondhand?.business;
   if(!isProduct&&!isUsed)continue;
   const businessId=isProduct?e.businessProduct?.businessId:e.outfitPurchase.secondhand.business.id,units=isProduct?e.businessProduct?.units:e.outfitPurchase.count;
-  req(contracts.some(h=>h.businessId===businessId&&(isProduct?h.products?.some(p=>p.eventId===e.id):h.listingIds.includes(e.id)))&&nat(units)&&units>0&&nat(l.priceOre)&&l.priceOre===e.priceOre&&nat(l.end)&&l.end<=now,'Invalid completed retail transaction');
+  req(contracts.some(h=>h.businessId===businessId&&(isProduct?h.products?.some(p=>p.eventId===e.id):h.listingIds.includes(e.id)))&&nat(units)&&units>0&&nat(l.priceOre)&&l.priceOre===(isProduct?retailPriceAt(w,e.id,JSON.parse(l.bookingId)[1]):e.priceOre)&&nat(l.end)&&l.end<=now,'Invalid completed retail transaction');
   sales.push({ref:l.id,actorId:l.actorId,businessId,productId:e.id,kind:isProduct?'produced':'secondhand',units,amountOre:l.priceOre,minute:l.end});
  }
  req(new Set(sales.map(x=>x.ref)).size===sales.length,'Duplicate retail evidence');

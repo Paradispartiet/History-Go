@@ -6,7 +6,8 @@ import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWo
 import {replayFreight} from './business-freight.mjs';
 import {replayOperatingCash} from './operating-cash.mjs';
 import {enterpriseFormationReview} from './production-supply-planner.mjs';
-import {advanceCalendar,reserve} from './calendar-engine.mjs';
+import {advanceCalendar,reserve,retailPriceAt,validateRetailPrices} from './calendar-engine.mjs';
+import {reviewMarketPrice} from './market-price-review.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy,savingsBankReview,validateBankBusinessJournal,estatePurchaseHeadroom} from './household-economy.mjs';
@@ -762,6 +763,7 @@ function initializeBusinesses(s,initial=false){
  validateBusinessEstateSales(s,contracts);
  validateBusinessLiquidations(s,contracts);
  validateProductionResponsePolicies(s,contracts);
+ validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
  const q=e?.outfitSale,policy=p?.wardrobePolicy?.sale,target=w.catalog[q?.listingId];
@@ -832,9 +834,9 @@ function productState(w,h,product){
   if(jobs.has(eventId)&&l.status==='completed'&&l.bookingId.startsWith('["work8g",'))events.push({minute:l.end,order:0,kind:'produce',units:jobs.get(eventId)});
   if(eventId===product.eventId&&l.bookingId.startsWith('["9d48-product",')){
    const ref=JSON.parse(l.bookingId);
-   if(ref[2]!==l.actorId||!int(ref[1])||ref[1]>w.minute||l.priceOre!==product.priceOre||l.end-l.start!==product.durationMinutes)throw Error('Invalid product booking');
+   if(ref[2]!==l.actorId||!int(ref[1])||ref[1]>w.minute||ref[3]!==product.eventId||l.priceOre!==retailPriceAt(w,product.eventId,ref[1])||l.end-l.start!==product.durationMinutes)throw Error('Invalid product booking');
    events.push({minute:ref[1],order:2,kind:'reserve',units:product.units});
-   if(l.status==='completed')events.push({minute:l.end,order:1,kind:'sell',units:product.units});
+   if(l.status==='completed')events.push({minute:l.end,order:1,kind:'sell',units:product.units,amount:l.priceOre});
   }
  }
  for(const e of w.businessEstateSales??[])if(e.businessId===h.businessId&&e.productId===product.eventId)events.push({minute:e.minute,order:3,kind:'estate-sale',units:e.units,amount:e.amountOre});
@@ -846,7 +848,7 @@ function productState(w,h,product){
    if(e.kind==='reserve')reserved+=e.units;else wholesaleReserved+=e.units;
   }else if(e.kind==='wholesale-sell'){wholesaleReserved-=e.units;wholesaleSold+=e.units;wholesaleReceiptsOre+=e.amount;}
   else if(e.kind==='estate-sale'){if(!int(e.units)||!e.units||produced-sold-reserved-wholesaleSold-wholesaleReserved-estateSold<e.units)throw Error('Estate stock exceeded');estateSold+=e.units;estateReceiptsOre+=e.amount;}
-  else{reserved-=e.units;sold+=e.units;receiptsOre+=product.priceOre;}
+  else{reserved-=e.units;sold+=e.units;receiptsOre+=e.amount;}
   if(![produced,sold,reserved,receiptsOre,wholesaleSold,wholesaleReserved,wholesaleReceiptsOre,estateSold,estateReceiptsOre].every(int))throw Error('Unsafe production totals');
  }
  return {eventId:product.eventId,produced,sold,reserved,available:produced-sold-reserved-wholesaleSold-wholesaleReserved-estateSold,receiptsOre,...(estateSold?{estateSold,estateReceiptsOre}:{}),...(wholesale?{wholesaleSold,wholesaleReserved,wholesaleReceiptsOre}:{})};
@@ -1318,7 +1320,7 @@ function planBusinessDemand(s,limit){
    const h=(s.businessContracts??[]).find(h=>h.products?.some(e=>e.eventId===eventId)),product=h?.products.find(e=>e.eventId===eventId),e=w.catalog[eventId];
    if(!product||businessWindDownAt(w,h.businessId)||e.placeId===a.homeId||productState(w,h,product).available<product.units)continue;
    const out=route(w,a,a.homeId,e.placeId),back=route(w,a,e.placeId,a.homeId);if(!out||!back)continue;
-   const start=Math.max(now+out.minutes,e.startMinute??0),end=start+e.durationMinutes,finish=end+back.minutes,total=e.priceOre+out.costOre+back.costOre;
+   const start=Math.max(now+out.minutes,e.startMinute??0),end=start+e.durationMinutes,finish=end+back.minutes,total=retailPriceAt(w,eventId,now)+out.costOre+back.costOre;
    if(finish>Math.min(now+limit,base+1440)||e.endMinute!=null&&end>e.endMinute||job&&job.weekdays.includes(day%7)&&start-out.minutes<base+job.endMinute&&finish>base+job.startMinute||!int(total)||total>q.maxTripOre||total>q.weeklyBudgetOre-used||!canSpendDiscretionary(s,id,total))continue;
    options.push({e,start,out,back,total});
   }
@@ -2256,3 +2258,21 @@ export function productionResponseReview(s,businessId){
  const policies=(next.calendar.productionResponsePolicies??[]).filter(p=>p.businessId===businessId);
  return {synthetic:true,businessId,minute:next.calendar.minute,products:policies.map(p=>productionResponseRow(next,h,p,Math.min(...h.employmentEvents.filter(j=>j.production?.eventId===p.productId).map(j=>j.production.units)))),scope:'Prior complete commercial sales and stock-based admission of new work; no cancellation, wage changes or automatic hiring decisions'};
 }
+
+ // Explicitly accepted publication from an existing production policy.
+ // Wholesale contracts keep their authored base price.
+ export function publishRetailPrice(s,terms){
+  validate(s);
+  if(terms?.synthetic!==true||terms.accepted!==true||s.calendar.archive)throw Error('Accepted synthetic retail price required');
+  const next=structuredClone(s);initializeBusinesses(next);
+  const w=next.calendar,h=(next.businessContracts??[]).find(x=>x.businessId===terms.businessId),p=(w.productionResponsePolicies??[]).find(x=>x.businessId===terms.businessId&&x.productId===terms.productId);
+  if(!h||!p||businessWindDownAt(w,h.businessId))throw Error('Missing active production policy');
+  const product=h.products.find(x=>x.eventId===p.productId),e=productionResponseRow(next,h,p,0);
+  const previousPriceOre=retailPriceAt(w,p.productId,w.minute);
+  const q=reviewMarketPrice({...e,synthetic:true},{...terms,currentPriceOre:previousPriceOre,unitsPerPack:product.units});
+  if(!e.observed||q.proposedPriceOre===null)throw Error('No observed feasible retail price');
+  const prior=(w.retailPriceHistory??[]).filter(x=>x.productId===p.productId).at(-1);
+  if(prior&&(prior.periodStart>=e.periodStart||prior.effectiveMinute>w.minute))throw Error('Retail price already published for period');
+  (w.retailPriceHistory??=[]).push({synthetic:true,businessId:h.businessId,productId:p.productId,publishedMinute:w.minute,effectiveMinute:w.minute+1,periodStart:e.periodStart,previousPriceOre,priceOre:q.proposedPriceOre});
+  validateRetailPrices(w);return next;
+ }
