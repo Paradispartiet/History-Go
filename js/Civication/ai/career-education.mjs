@@ -57,7 +57,7 @@ export function jobCapacity(c,job,day){
  const changes=(c.catalog.marketChanges??[]).filter(x=>x.jobId===job.id&&x.day<=day).sort((a,b)=>a.day-b.day);
  return changes.at(-1)?.positions??job.positions;
 }
-export function runLaborMarket(s){
+export function runLaborMarket(s,hiringCapacity=(_s,_job,free)=>free){
  const now=s.calendar.minute,day=Math.floor(now/DAY),c=s.career;
  if(now%DAY!==0||c.lastMarketDay===day)return;
  c.lastMarketDay=day;
@@ -82,6 +82,10 @@ export function runLaborMarket(s){
  for(const job of jobs){
   let free=jobCapacity(c,job,day)-Object.values(c.actors).filter(a=>a.jobId===job.id).length;
   if(free<=0)continue;
+  const funded=hiringCapacity(s,job,free);
+  check(int(funded)&&funded<=free,'Invalid funded vacancy count');
+  free=funded;
+  if(free===0)continue;
   const applicants=Object.keys(c.actors).filter(id=>{
    const a=c.actors[id],p=s.profiles[id],old=c.catalog.jobs.find(j=>j.id===a.jobId);
    return !moved.has(id)&&available(s,id)&&effectiveInterests(p).includes(job.topicId)&&has(a,job.requires)&&(!old||job.wageOrePerHour>old.wageOrePerHour);
