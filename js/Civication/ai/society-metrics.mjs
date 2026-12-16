@@ -68,20 +68,25 @@ export function societyWealthReview(s,{maxMarkAgeMinutes=30*1440}={}){
    if(units)owners.push({id,row,units,costOre});
   }
   req(owners.reduce((n,x)=>safe(n+x.units),0)===totalUnits,'Unbalanced portfolio units');
-  const mark=marks.get(businessId),fresh=!!mark&&now-mark.minute<=maxMarkAgeMinutes;
-  const totalMarkOre=fresh?safe(Number(BigInt(totalUnits)*BigInt(mark.priceOre)/BigInt(mark.units))):null;
+  const closed=(w.businessLiquidations??[]).some(e=>e.businessId===businessId);
+  if(closed)req(businessOwnershipReview(s,businessId)?.ok,'Unverified closed ownership');
+  const mark=marks.get(businessId),fresh=!closed&&!!mark&&now-mark.minute<=maxMarkAgeMinutes,priced=closed||fresh;
+  const totalMarkOre=closed?0:fresh?safe(Number(BigInt(totalUnits)*BigInt(mark.priceOre)/BigInt(mark.units))):null;
   // Largest-remainder allocation preserves the aggregate mark exactly.
   const allocations=owners.map(x=>{
-   const n=fresh?BigInt(totalMarkOre)*BigInt(x.units):0n,d=BigInt(totalUnits);
-   return {...x,marketValueOre:fresh?Number(n/d):null,remainder:n%d};
+   const n=priced?BigInt(totalMarkOre)*BigInt(x.units):0n,d=BigInt(totalUnits);
+   return {...x,marketValueOre:priced?Number(n/d):null,remainder:n%d};
   });
-  if(fresh){
+  if(priced){
    let left=totalMarkOre-allocations.reduce((n,x)=>n+x.marketValueOre,0);
    allocations.sort((a,b)=>a.remainder>b.remainder?-1:a.remainder<b.remainder?1:cmp(a.id,b.id));
    for(const x of allocations)if(left>0){x.marketValueOre++;left--;}
   }
-  for(const x of allocations)x.row.holdings.push({businessId,units:x.units,costOre:x.costOre,marketValueOre:x.marketValueOre,unrealizedGainOre:fresh?safe(x.marketValueOre-x.costOre):null,markStatus:fresh?'last-trade':mark?'stale':'unpriced'});
-  companies.push({businessId,totalUnits,marketValueOre:totalMarkOre,markMinute:mark?.minute??null,markStatus:fresh?'last-trade':mark?'stale':'unpriced'});
+  for(const x of allocations){
+   if(closed)x.row.realizedGainOre=safe(x.row.realizedGainOre-x.costOre);
+   x.row.holdings.push({businessId,units:x.units,costOre:x.costOre,marketValueOre:x.marketValueOre,unrealizedGainOre:closed?0:fresh?safe(x.marketValueOre-x.costOre):null,...(closed?{realizedLiquidationLossOre:x.costOre}:{}),markStatus:closed?'liquidated':fresh?'last-trade':mark?'stale':'unpriced'});
+  }
+  companies.push({businessId,totalUnits,marketValueOre:totalMarkOre,markMinute:closed?(w.businessLiquidations??[]).find(e=>e.businessId===businessId).minute:mark?.minute??null,markStatus:closed?'liquidated':fresh?'last-trade':mark?'stale':'unpriced'});
  }
  const credit=personalCreditReview(s),banking=savingsBankReview(s);
  const people=[...rows.values()].map(r=>{
@@ -144,6 +149,7 @@ export function runInvestmentMarket(s,policies,offers){
   const reject=reason=>results.push({offerId:o.offerId,status:'unfilled',reason});
   if(!o.sellerAccepted||o.validThroughMinute<now){reject('unaccepted-or-expired');continue;}
   if(occupied.has(o.businessId)||(state.calendar.businessCapital??[]).some(e=>e.businessId===o.businessId&&e.minute===now)||(state.calendar.businessDividends??[]).some(e=>e.businessId===o.businessId&&e.minute===now)||(state.calendar.businessShareTrades??[]).some(e=>e.businessId===o.businessId&&e.minute===now)){reject('ownership-minute-occupied');continue;}
+  if((state.calendar.businessWindDowns??[]).some(e=>e.businessId===o.businessId)){reject('business-winding-down');continue;}
   const ownership=businessOwnershipReview(state,o.businessId);
   const sellerUnits=ownership?.owners.find(x=>x.actorId===o.sellerId)?.units??0;
   if(!ownership?.ok||sellerUnits-o.units<o.minRetainedUnits){reject('insufficient-seller-units');continue;}
