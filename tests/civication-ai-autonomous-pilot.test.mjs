@@ -3469,3 +3469,54 @@ test('9D-50M tampered dividend evidence or allocation fails closed',()=>{
  }
  assert.throws(()=>businessDividendReview(u,'reuse-store'));
 });
+
+import {settleBusinessShareTrade,businessOwnershipReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const shareTrade=(overrides={})=>({synthetic:true,businessId:'reuse-store',tradeId:'share1',sellerId:'npc:0',buyerId:'npc:1',units:15000,priceOre:10000,buyerAccepted:true,sellerAccepted:true,...overrides});
+test('9D-50N secondary purchase transfers units and cash without changing company account',()=>{
+ const s=advancePilot(dividendFixture(),10080),before=JSON.stringify(s),cash=businessEconomyReview(s,'reuse-store');
+ const t=settleBusinessShareTrade(s,shareTrade()),r=businessOwnershipReview(t,'reuse-store');
+ assert.equal(r.totalUnits,45000);assert.equal(r.owners[0].units,15000);assert.equal(r.owners[1].units,30000);
+ assert.equal(r.lastTradeImpliedValueOre,30000);
+ assert.equal(t.calendar.agents['npc:0'].balanceOre,s.calendar.agents['npc:0'].balanceOre+10000);
+ assert.equal(t.calendar.agents['npc:1'].balanceOre,s.calendar.agents['npc:1'].balanceOre-10000);
+ assert.deepEqual(businessEconomyReview(t,'reuse-store'),cash);
+ assert.equal(reconcileEconomy(t,'npc:0').sharesSoldOre,10000);assert.equal(reconcileEconomy(t,'npc:1').sharesPurchasedOre,10000);
+ assert.ok(r.ok&&Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.equal(JSON.stringify(s),before);
+});
+test('9D-50N future dividend follows transferred units while historical dividend remains unchanged',()=>{
+ const s=settleBusinessDividend(advancePilot(dividendFixture(),10080),dividend(3000));
+ const t=settleBusinessShareTrade(advancePilot(s,10081),shareTrade()),u=settleBusinessDividend(advancePilot(t,10082),dividend(3000,'div2'));
+ const records=businessDividendReview(u,'reuse-store').records;
+ assert.equal(records[0].amountOre,2000);assert.equal(records[1].amountOre,1000);
+ assert.equal(records[2].amountOre,1000);assert.equal(records[3].amountOre,2000);
+ assert.equal(reconcileEconomy(u,'npc:0').dividendsReceivedOre,3000);assert.equal(reconcileEconomy(u,'npc:1').dividendsReceivedOre,3000);
+ assert.ok(businessOwnershipReview(u,'reuse-store').ok);
+});
+test('9D-50N third investor can enter and full seller exit updates dividend consent',()=>{
+ const s=advancePilot(dividendFixture(),10080),t=settleBusinessShareTrade(s,shareTrade({buyerId:'npc:2',units:30000,priceOre:10000}));
+ const r=businessOwnershipReview(t,'reuse-store');assert.equal(r.owners.length,2);assert.equal(r.owners[0].actorId,'npc:1');assert.equal(r.owners[1].actorId,'npc:2');
+ const u=advancePilot(t,10081);
+ assert.throws(()=>settleBusinessDividend(u,dividend(3000)));
+ const v=settleBusinessDividend(u,{...dividend(3000),acceptedActorIds:['npc:1','npc:2']});
+ assert.equal(businessDividendReview(v,'reuse-store').records[1].amountOre,2000);
+});
+test('9D-50N rejects excess units, unaffordable prices, missing consent and same-minute trades',()=>{
+ const s=advancePilot(dividendFixture(),10080),before=JSON.stringify(s);
+ for(const change of [{units:30001},{priceOre:1000000},{buyerAccepted:false},{sellerAccepted:false},{buyerId:'npc:0'}])assert.throws(()=>settleBusinessShareTrade(s,shareTrade(change)));
+ assert.equal(JSON.stringify(s),before);
+ const t=settleBusinessShareTrade(s,shareTrade());assert.throws(()=>settleBusinessShareTrade(t,shareTrade({tradeId:'share2'})));
+ assert.throws(()=>settleBusinessDividend(t,dividend(100)));
+ const u=advancePilot(t,10081);assert.throws(()=>settleBusinessShareTrade(u,shareTrade()));
+});
+test('9D-50N capital increase and secondary shares remain distinct across reload',()=>{
+ const s=settleBusinessShareTrade(advancePilot(dividendFixture(),10080),shareTrade());
+ const t=settleBusinessCapital(advancePilot(s,10081),round([5000,5000],'r2')),r=businessOwnershipReview(t,'reuse-store');
+ assert.equal(r.totalUnits,55000);assert.equal(r.owners[0].units,20000);assert.equal(r.owners[1].units,35000);
+ assert.equal(businessCapitalReview(t,'reuse-store').totalOre,55000);
+ assert.deepEqual(businessOwnershipReview(JSON.parse(JSON.stringify(t)),'reuse-store'),r);
+});
+test('9D-50N altered trade evidence and missing paired payment rejected',()=>{
+ const s=settleBusinessShareTrade(advancePilot(dividendFixture(),10080),shareTrade()),a=structuredClone(s),b=structuredClone(s);
+ a.calendar.businessShareTrades[0].units++;assert.throws(()=>businessOwnershipReview(a,'reuse-store'));
+ b.economy.accounts['npc:1'].entries=b.economy.accounts['npc:1'].entries.filter(e=>e.kind!=='business-share-purchase');assert.throws(()=>businessOwnershipReview(b,'reuse-store'));
+});
