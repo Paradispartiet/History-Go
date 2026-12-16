@@ -113,3 +113,47 @@ test('9D-50I review is deterministic, including negative operating result',()=>{
  const {policy,periods}=cycleFixture();periods[2].fixedExpenseOre=30000;const before=JSON.stringify({policy,periods}),a=businessCycleReview(periods,policy);
  assert.equal(a.periods[2].operatingResultOre,-3000);assert.deepEqual(businessCycleReview(JSON.parse(JSON.stringify(periods)),policy),a);assert.equal(JSON.stringify({policy,periods}),before);
 });
+
+import {businessLifecycleReview} from '../js/Civication/ai/production-supply-planner.mjs';
+import {replayOperatingCash} from '../js/Civication/ai/operating-cash.mjs';
+function lifecycleFixture(){
+ const {policy:cyclePolicy,periods:base}=cycleFixture();
+ const periods=base.map((p,i)=>{const n=[9,12,15][i];return {...p,openingUnits:0,closingUnits:0,producedUnits:n,soldUnits:n,workedBlocks:n,salesOre:n*18000,costOfGoodsSoldOre:n*15000,closingArrearsOre:0}});
+ const policy={synthetic:true,businessId:'buyer',lossPeriods:2,arrearsPeriods:2,minimumExpansionPeriods:3,protectedOperatingOre:50000,currentWorkCapacity:15};
+ const investments=[{synthetic:true,id:'equipment',costOre:50000,additionalWorkBlocks:9,extraFixedOrePerPeriod:1000,expectedContributionOrePerBlock:3000,maxPaybackPeriods:4}];
+ const cashFor=(openingCashOre=200000,events=[])=>({synthetic:true,businessId:'buyer',ok:true,minute:periods.at(-1).end,...replayOperatingCash({openingCashOre,operations:{cashReserveOre:20000}},events)});
+ return {cyclePolicy,periods,policy,investments,cashFor};
+}
+const lifecycle=f=>businessLifecycleReview(f.periods,f.cyclePolicy,f.cashFor(),f.policy,f.investments);
+test('9D-50J rising profitable business proposes affordable capacity investment',()=>{
+ const f=lifecycleFixture(),r=lifecycle(f);
+ assert.equal(r.action,'review-funded-investment');assert.equal(r.profits,3);assert.equal(r.availableInvestmentOre,130000);assert.equal(r.options[0].projectedIncrementOre,26000);assert.equal(r.options[0].paybackPeriods,2);assert.equal(r.investmentProposal.capacityAfter,24);
+});
+test('9D-50J authoritative cash commitments protect wages and freight from investment',()=>{
+ const f=lifecycleFixture(),cash=f.cashFor(200000,[{minute:1,order:1,kind:'wage-reserve',amount:90000},{minute:2,order:1,kind:'freight-reserve',amount:20000,ref:'existing'}]);
+ const r=businessLifecycleReview(f.periods,f.cyclePolicy,cash,f.policy,f.investments);
+ assert.equal(r.commitmentsOre,110000);assert.equal(r.availableInvestmentOre,20000);assert.equal(r.investmentProposal,null);
+});
+test('9D-50J persistent losses prompt restructuring without dismissal or closure',()=>{
+ const f=lifecycleFixture();f.periods[1].fixedExpenseOre=100000;f.periods[2].fixedExpenseOre=100000;
+ const r=lifecycle(f);assert.equal(r.losses,2);assert.equal(r.action,'review-restructuring');assert.deepEqual(r.employmentChanges,[]);assert.equal(r.closureAuthorized,false);assert.equal(r.newBusinessAuthorized,false);
+});
+test('9D-50J overdue obligations override expansion plans',()=>{
+ const f=lifecycleFixture();f.periods[2].closingArrearsOre=10000;
+ const cash=f.cashFor(10000,[{minute:1,order:0,kind:'bill',amount:20000}]);
+ const r=businessLifecycleReview(f.periods,f.cyclePolicy,cash,f.policy,f.investments);
+ assert.equal(r.arrears,1);assert.equal(r.action,'protect-existing-obligations');assert.equal(r.investmentProposal,null);
+ f.periods[1].closingArrearsOre=10000;assert.equal(businessLifecycleReview(f.periods,f.cyclePolicy,cash,f.policy,f.investments).action,'review-restructuring');
+});
+test('9D-50J expansion is rejected on capacity, demand or payback constraints',()=>{
+ for(const change of [f=>f.investments[0].additionalWorkBlocks=13,f=>f.policy.currentWorkCapacity=24,f=>f.investments[0].maxPaybackPeriods=1]){
+  const f=lifecycleFixture();change(f);assert.equal(lifecycle(f).investmentProposal,null);
+ }
+});
+test('9D-50J inconsistent or stale cash evidence and duplicate investment rejected',()=>{
+ const f=lifecycleFixture(),cash=f.cashFor();
+ for(const invalid of [{...cash,minute:0},{...cash,availableOre:cash.balanceOre+1},{...cash,arrearsOre:1}]){
+  assert.throws(()=>businessLifecycleReview(f.periods,f.cyclePolicy,invalid,f.policy,f.investments));
+ }
+ f.investments.push(f.investments[0]);assert.throws(()=>lifecycle(f));
+});
