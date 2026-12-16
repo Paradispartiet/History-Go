@@ -361,7 +361,7 @@ const faunaFactProfiles={
   "emne_fauna_sypike": {
     "latin": "Trisopterus minutus",
     "size": "Opptil 40 cm; sjelden over 25 cm i Norge",
-    "distribution": "Østlige Atlanterhav fra Den iberiske halvøy til Nord-Norge.",
+    "distribution": "Østlige Atlanterhav fra Den iberiske halvøy til Nord-Norge; oftest på middels dypt vann ned til 150 m. Middelhavets tilsvarende art er Trisopterus capelanus.",
     "biologySource": "https://snl.no/sypike",
     "distributionSource": "https://snl.no/sypike",
     "sourceLabel": "Store norske leksikon"
@@ -431,7 +431,7 @@ const faunaFactProfiles={
     "latin": "Labrus bergylta",
     "size": "Opptil 60 cm",
     "lifespan": "Nærmere 20 år",
-    "distribution": "Nord-Afrika og Middelhavet til Trøndelag; særlig vanlig sør og vest i Norge.",
+    "distribution": "Nord-Afrika og Middelhavet til Trøndelag; særlig vanlig sør og vest i Norge ved utsatte bergskrenter og skjær, ned til 50 m.",
     "diet": "Børstemark, bløtdyr og krepsdyr.",
     "biologySource": "https://snl.no/berggylt",
     "distributionSource": "https://snl.no/berggylt",
@@ -465,7 +465,7 @@ const faunaFactProfiles={
   "emne_fauna_bergkutling": {
     "latin": "Pomatoschistus pictus",
     "size": "Sjelden over 6 cm",
-    "distribution": "Fra Kanariøyene til Nordland, også Middelhavet og Kattegat.",
+    "distribution": "Fra Kanariøyene til Nordland, også Middelhavet og Kattegat. Oftest nær bunnen, men svømmer også i de frie vannmassene.",
     "biologySource": "https://artsdatabanken.no/Widgets/237673/Bergkutling",
     "distributionSource": "https://artsdatabanken.no/Widgets/237673/Bergkutling",
     "sourceLabel": "Artsdatabanken"
@@ -1068,7 +1068,7 @@ const faunaFactProfiles={
   "emne_fauna_bekkeroye": {
     "latin": "Salvelinus fontinalis",
     "size": "Vanligvis under 1 kg; unntaksvis 4 kg eller mer",
-    "distribution": "Naturlig øst i Nord-Amerika; innført i Norge fra 1883. Trives i kalde, klare bekker.",
+    "distribution": "Naturlig øst i Nord-Amerika; innført i Norge fra 1883. Trives i kalde, klare bekker. En kartlegging i 2018 rapporterte over 200 levedyktige norske bestander.",
     "biologySource": "https://snl.no/bekker%C3%B8ye",
     "distributionSource": "https://snl.no/bekker%C3%B8ye",
     "sourceLabel": "Store norske leksikon"
@@ -1076,7 +1076,7 @@ const faunaFactProfiles={
   "emne_fauna_sandkryper": {
     "latin": "Gobio gobio",
     "size": "Sjelden over 13–15 cm",
-    "distribution": "Naturlig i europeiske vassdrag nord til Sør-Sverige; innført i Norge, blant annet i Numedalslågen og på Lista.",
+    "distribution": "Naturlig i europeiske vassdrag nord til Sør-Sverige; ikke naturlig hjemmehørende i Norge. Registrert i Numedalslågen på 1980-tallet og Nesheimsvatnet på Lista tidlig på 2000-tallet.",
     "biologySource": "https://snl.no/sandkryper",
     "distributionSource": "https://snl.no/sandkryper",
     "sourceLabel": "Store norske leksikon"
@@ -1093,7 +1093,7 @@ const faunaFactProfiles={
   "emne_fauna_hvitfinnet_steinulke": {
     "latin": "Cottus gobio",
     "size": "Vanligvis ca. 10 cm; opptil 17 cm",
-    "distribution": "Naturlige norske forekomster i Store Le og nedre Haldenvassdraget; også registrert i andre vassdrag.",
+    "distribution": "Opprinnelig kjent i Norge fra Store Le og nedre Haldenvassdraget. Senere funnet i Lierne og Tunnsjøen; innført i Tanavassdraget. Lever ved steinbunn i elver, bekker og innsjøer.",
     "biologySource": "https://snl.no/hvitfinnet_steinulke",
     "distributionSource": "https://snl.no/hvitfinnet_steinulke",
     "sourceLabel": "Store norske leksikon"
@@ -1431,7 +1431,7 @@ const faunaFactProfiles={
   "emne_fauna_laksesild": {
     "latin": "Maurolicus muelleri",
     "size": "Vanligvis opptil 7 cm",
-    "distribution": "Fra ekvator og Middelhavet til Norskehavet; også lokale gytebestander i norske dype fjorder.",
+    "distribution": "Fra ekvator og Middelhavet til Norskehavet; også lokale gytebestander i dype norske fjorder. Oppholder seg dypt om dagen, ned til 1500 m, og trekker oppover om natten.",
     "biologySource": "https://snl.no/laksesild",
     "distributionSource": "https://snl.no/laksesild",
     "sourceLabel": "Store norske leksikon"

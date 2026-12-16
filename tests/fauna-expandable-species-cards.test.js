@@ -402,3 +402,17 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_trepigget_stingsild.redlist.code,"LC");
  assert.equal(p.emne_fauna_havmus.lifespan,undefined);
  });
+
+ test("pulse seventeen preserves sourced habitat and distribution qualifications",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_sypike.distribution,"Østlige Atlanterhav fra Den iberiske halvøy til Nord-Norge; oftest på middels dypt vann ned til 150 m. Middelhavets tilsvarende art er Trisopterus capelanus.");
+ assert.equal(p.emne_fauna_berggylt.distribution,"Nord-Afrika og Middelhavet til Trøndelag; særlig vanlig sør og vest i Norge ved utsatte bergskrenter og skjær, ned til 50 m.");
+ assert.equal(p.emne_fauna_bergkutling.distribution,"Fra Kanariøyene til Nordland, også Middelhavet og Kattegat. Oftest nær bunnen, men svømmer også i de frie vannmassene.");
+ assert.equal(p.emne_fauna_bekkeroye.distribution,"Naturlig øst i Nord-Amerika; innført i Norge fra 1883. Trives i kalde, klare bekker. En kartlegging i 2018 rapporterte over 200 levedyktige norske bestander.");
+ assert.equal(p.emne_fauna_sandkryper.distribution,"Naturlig i europeiske vassdrag nord til Sør-Sverige; ikke naturlig hjemmehørende i Norge. Registrert i Numedalslågen på 1980-tallet og Nesheimsvatnet på Lista tidlig på 2000-tallet.");
+ assert.equal(p.emne_fauna_hvitfinnet_steinulke.distribution,"Opprinnelig kjent i Norge fra Store Le og nedre Haldenvassdraget. Senere funnet i Lierne og Tunnsjøen; innført i Tanavassdraget. Lever ved steinbunn i elver, bekker og innsjøer.");
+ assert.equal(p.emne_fauna_laksesild.distribution,"Fra ekvator og Middelhavet til Norskehavet; også lokale gytebestander i dype norske fjorder. Oppholder seg dypt om dagen, ned til 1500 m, og trekker oppover om natten.");
+ assert.equal(p.emne_fauna_sypike.latin,"Trisopterus minutus");
+ });
