@@ -253,3 +253,37 @@ test('9D-55 recurring weekly demand over 90 days reconciles companies and people
 test('9D-55 108-character economy over 30 days preserves business and personal cash',()=>{
  const r=recurringMarketAudit(108,30);assert.equal(r.sales,5);assert.ok(r.orders>=5&&r.orders<=7);
 });
+
+
+function carrierPricingFixture({ceiling=20000,enabled=true}={}){
+ return productionFreightFixture((w,p,c)=>{
+  p.d1.economyPolicy.work.weekdays=[0,1];
+  c.replenishment[0].maxFreightOre=ceiling;
+  const first=c.offers[0];c.offers=[first,{...structuredClone(first),id:'day2',contract:{...first.contract,departMinute:1450}}];
+  w.catalog['listing-c0'].outfitPurchase.secondhand.business.operations.rentOre=1000;
+  if(enabled)c.carrierPricing=[{synthetic:true,carrierId:'c0',windowDays:7,minimumTrips:1,fixedShareBps:10000,targetContributionBps:1000,maxMarkupBps:3000,maxAdjustmentBps:500}];
+ });
+}
+test('9D-56 actual completed transport costs determine bounded future markup',()=>{
+ const s=carrierPricingFixture(),a=advancePilot(s,1440),r=pilotFreightReview(a).carrierPricing[0];
+ assert.equal(r.completedTrips,1);assert.equal(r.revenueOre,17050);assert.equal(r.directCostOre,15500);
+ assert.equal(r.fixedOre,1000);assert.equal(r.operatingResultOre,550);assert.equal(r.breakEvenMarkupBps,646);
+ assert.equal(r.markupBps,1500);
+ const t=advancePilot(a,1800),p=pilotFreightReview(t);
+ assert.equal(p.ordered,2);assert.equal(p.projection.shipments[0].freightOre,17050);assert.equal(p.projection.shipments[1].freightOre,17825);
+ assert.equal(businessEconomyReview(t,'c0').freight.receivedOre,34875);
+ assert.ok(reconcileEconomy(t,'d0').ok);
+});
+test('9D-56 buyer price ceiling still prevents expensive new freight',()=>{
+ const s=carrierPricingFixture({ceiling:17050}),t=advancePilot(advancePilot(s,1440),1800);
+ assert.equal(pilotFreightReview(t).ordered,1);
+});
+test('9D-56 pricing opt-in and no-history fallback preserve authored quote',()=>{
+ const s=carrierPricingFixture(),initial=pilotFreightReview(s).carrierPricing[0];
+ assert.equal(initial.completedTrips,0);assert.equal(initial.markupBps,1000);
+ const t=advancePilot(advancePilot(carrierPricingFixture({enabled:false}),1440),1800);
+ assert.equal(pilotFreightReview(t).projection.shipments[1].freightOre,17050);
+});
+test('9D-56 invalid carrier pricing bounds fail closed',()=>{
+ assert.throws(()=>productionFreightFixture((_w,_p,c)=>{c.carrierPricing=[{synthetic:true,carrierId:'c0',windowDays:0,minimumTrips:1,fixedShareBps:10000,targetContributionBps:1000,maxMarkupBps:3000,maxAdjustmentBps:500}]}));
+});
