@@ -507,3 +507,27 @@ for (const [args, message] of [
     assert.match(credits[0].modification, /cropped/i, 'disclose the adaptation in credits');
   });
 }
+
+
+ // Generic apply-scope contract: exact candidate selection, unchanged identities
+ // and non-portrait fields, preservation of existing person cards.
+ {
+   const { resolveSelections, verifyPeople } = await import('../scripts/people-image-apply-scope.mjs');
+   const candidate = {personId:'a',candidateId:'a__one',sourceFile:'data/people/sport/a.json',commonsPage:'https://commons.wikimedia.org/wiki/File:A.jpg'};
+   const other = {...candidate,candidateId:'a__two'};
+   const selection = {personId:'a',candidateId:'a__two',approvalMode:'normal'};
+   assert.equal(resolveSelections([selection],[candidate,other])[0].candidate.candidateId,'a__two');
+   assert.throws(()=>resolveSelections([selection,selection],[other]),/Duplicate selection/);
+   assert.throws(()=>resolveSelections([selection],[candidate]),/Unknown or duplicate candidate/);
+   assert.throws(()=>resolveSelections([selection],[{...other,sourceFile:'data/people/../unsafe.json'}]),/Unsafe canonical/);
+   assert.throws(()=>resolveSelections([{...selection,approvalMode:'best_available'}],[other]),/Missing best available reason/);
+   const before = [{id:'a',name:'A'},{id:'b',name:'B',image:'old.webp'}];
+   const after = [{...before[0],image:'bilder/kort/people/a.jpg',cardImage:'bilder/kort/people/a.jpg',imageMeta:{candidateId:other.candidateId,sourcePage:other.commonsPage}},before[1]];
+   const selected = new Map([['a',other]]);
+   verifyPeople(before,after,selected,'test place');
+   assert.throws(()=>verifyPeople(before,after.slice(0,1),selected,'test place'),/identities changed/);
+   assert.throws(()=>verifyPeople(before,[after[0],{...after[1],image:'changed.webp'}],selected,'test place'),/Unselected person changed/);
+   assert.throws(()=>verifyPeople(before,[{...after[0],name:'Wrong'},after[1]],selected,'test place'),/Non-portrait fields changed/);
+   assert.throws(()=>verifyPeople([{...before[0],image:'old.jpg'},before[1]],after,selected,'test place'),/Existing portrait/);
+   assert.throws(()=>verifyPeople(before,[{...after[0],imageMeta:{candidateId:'a__one',sourcePage:other.commonsPage}},after[1]],selected,'test place'),/Wrong candidate/);
+ }

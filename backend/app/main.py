@@ -7,6 +7,7 @@ from uuid import uuid4
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.routes.fagverk_editorial import router as fagverk_editorial_router
 from app.api.routes.health import router as health_router
 from app.api.routes.social_meet import router as social_meet_router
 from app.api.routes.social_meet_discovery import router as social_meet_discovery_router
@@ -65,6 +66,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response.headers["X-Request-ID"] = request_id
         return response
 
+    app.include_router(fagverk_editorial_router, prefix=runtime_settings.api_prefix)
     app.include_router(health_router, prefix=runtime_settings.api_prefix)
     app.include_router(social_meet_router, prefix=runtime_settings.api_prefix)
     app.include_router(social_meet_safety_router, prefix=runtime_settings.api_prefix)

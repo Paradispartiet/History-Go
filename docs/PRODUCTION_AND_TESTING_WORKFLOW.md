@@ -1,7 +1,7 @@
 # Felles produksjonsflyt — innhold først, samlet testing til slutt
 
-Versjon: 1.0  
-Vedtatt av prosjekteier: 2026-12-15  
+Versjon: 1.0
+Vedtatt av prosjekteier: 2026-12-15
 Status: canonical arbeidsrekkefølge for all produksjon i dette repositoriet; felles standard for prosjektporteføljen ved innføring i hvert repository.
 
 ## Hovedregel

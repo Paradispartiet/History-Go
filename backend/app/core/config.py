@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     docs_enabled: bool = True
     cors_allowed_origins: str = "https://paradispartiet.github.io"
 
+    fagverk_editorial_read_enabled: bool = False
+    fagverk_editorial_write_enabled: bool = False
     database_url: SecretStr | None = None
     readiness_require_database: bool = False
 

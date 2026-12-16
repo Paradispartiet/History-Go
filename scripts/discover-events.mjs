@@ -90,7 +90,7 @@ const venueHosts = {
   munch_museet:"www.munch.no", operahuset:"www.operaen.no",
   nationaltheatret:"www.nationaltheatret.no", det_norske_teatret:"www.detnorsketeatret.no",
   rockefeller:"www.rockefeller.no", john_dee:"www.rockefeller.no", sentrum_scene:"www.rockefeller.no",
-  litteraturhuset:"www.litteraturhuset.no"
+  litteraturhuset:"www.litteraturhuset.no", kunstnernes_hus:"kunstnerneshus.no", astrup_fearnley:"www.afmuseet.no", nasjonalmuseet:"www.nasjonalmuseet.no"
 };
 function validatedUrl(source,places){
   const url=new URL(source.url);
@@ -391,9 +391,9 @@ function dntLinks(html,source){
  return [...map.values()].filter(x=>!ambiguous.has(x.url)).slice(0,30);
 }
 function dntStart(text,now){
- const m=text.match(/^(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+(\d{1,2})\.\s+(jan|feb|mar|apr|mai|jun|jul|aug|sep|okt|nov|des)\.?\s+(\d{4})\s*\/\s*(\d{2}:\d{2})(?=\s|$)/i);
+ const m=text.match(/^(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+(\d{1,2})\.\s+(jan|feb|mars?|apr|mai|juni?|jul|aug|sep|okt|nov|des)\.?\s+(\d{4})\s*\/\s*(\d{2}:\d{2})(?=\s|$)/i);
  if(!m)return null;
- const month=dntMonths.indexOf(m[3].toLowerCase()),year=Number(m[4]),day=Number(m[2]),d=new Date(Date.UTC(year,month,day,12));
+ const month=dntMonths.indexOf(({mars:"mar",juni:"jun"})[m[3].toLowerCase()]||m[3].toLowerCase()),year=Number(m[4]),day=Number(m[2]),d=new Date(Date.UTC(year,month,day,12));
  if(d.getUTCMonth()!==month||d.getUTCDate()!==day||dntWeekdays[d.getUTCDay()]!==m[1].toLowerCase())return null;
  const date=d.toISOString().slice(0,10),today=osloDate.format(new Date(now)),delta=(Date.parse(date)-Date.parse(today))/86400000;
  if(delta<0||delta>550)return null;
@@ -406,7 +406,7 @@ function dntCalendar(html,source,existing,now){
  const body=html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
  const heading=body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/i),h1=heading?operaText(heading[1]):"";
  const title=source.title,normalized=dntNorm(title);
- if(!normalized||![normalized,normalized+" "+normalized].includes(dntNorm(h1))){
+ if(!normalized||![normalized,normalized+" "+normalized,dntNorm(title+" "+title)].includes(dntNorm(h1))){
   issues.push({reason:"detail_title_not_confirmed",title,detail_heading:h1.slice(0,200)});return {candidates,issues,rows:0};
  }
  let rows=0;
@@ -416,7 +416,7 @@ function dntCalendar(html,source,existing,now){
   rows++;
   const parsed=dntStart(line,now);
   if(!parsed){issues.push({reason:"invalid_or_past_date",title,line:line.slice(0,180)});continue;}
-  const status=parsed.rest.match(/^(Ledige billettar|Få billettar|Utselt|Utsolgt|Ikkje i sal|Avlyst|Kansellert)(?=\s|$)/i);
+  const status=parsed.rest.match(/^(Ledige billettar|Få billettar|Utselt|Utseld|Utsolgt|Ikkje i sal|Avlyst|Kansellert)(?=\s|$)/i);
   if(!status){issues.push({reason:"unconfirmed_performance_row",title,line:line.slice(0,180)});continue;}
   const cancelled=/^(avlyst|kansellert)$/i.test(status[1]),key=JSON.stringify([normalized,Date.parse(parsed.start),cancelled]);
   if(seen.has(key))continue;seen.add(key);
@@ -425,6 +425,241 @@ function dntCalendar(html,source,existing,now){
   candidates.push({action,existing_id:exact.length===1?exact[0].id:null,place_id:source.place_id,title,start:parsed.start,end:"",source_url:source.url,index_url:source.index_url,stage:source.stage,event_type:source.url.includes("/innsikt/")?"EducationEvent":"TheaterEvent",structured_status:cancelled?"EventCancelled":"",evidence_kind:"dnt_detail_html"});
  }
  return {candidates,issues,rows};
+}
+// Rendered evidence is held to the same date, title, venue and status checks.
+function dntRenderedCalendar(data,source,existing,now){
+ const escape=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ const rows=Array.isArray(data.rows)?data.rows.filter(r=>typeof r.text==="string"&&r.text.length<=240&&r.related===false):[];
+ const result=dntCalendar("<h1>"+escape(data.heading||"")+"</h1><ul>"+rows.map(r=>"<li>"+escape(r.text)+"</li>").join("")+"</ul>",source,existing,now);
+ for(const c of result.candidates)c.evidence_kind="dnt_rendered_detail";
+ return result;
+}
+// Only public date-list controls are eligible; links and form submission are excluded.
+function dntExpansionLabel(text){
+ return /^(?:sjå alle (?:tilgjengelege )?datoar|vis (?:alle|fleire) datoar|sjå fleire datoar|vis alle framsyningar)\s*[»›]?\s*$/i.test(String(text||"").replace(/\s+/g," ").trim());
+}
+function mergeDntObservations(before,after){
+ if(before.heading!==after.heading)return before;
+ const rows=new Map([...before.rows,...after.rows].map(x=>[x.text,x]));
+ return {...after,rows:[...rows.values()].slice(0,400),samples:[...new Set([...before.samples,...after.samples])].slice(0,24)};
+}
+// Only the observed numeric programme-list URL is permitted, not ticket URLs.
+function dntProgrammeUrl(href){
+ return typeof href==="string"&&/^\/framsyningar\?id=[1-9]\d{0,11}$/.test(href)?"https://www.detnorsketeatret.no"+href:null;
+}
+function dntProgrammeTarget(labels){
+ const urls=[...new Set(labels.filter(x=>x.tag==="A"&&!x.inside_form&&dntExpansionLabel(x.text)).map(x=>dntProgrammeUrl(x.href)).filter(Boolean))];
+ return urls.length===1?urls[0]:null;
+}
+function dntProgrammeCalendar(data,source,existing,now,baseline){
+ const empty={candidates:[],issues:[{reason:"programme_card_not_corroborated"}],rows:0};
+ if(!data||data.title_confirmed!==true||data.card_count!==1||!Array.isArray(data.rows)||!baseline.candidates.length)return empty;
+ const parsed=dntRenderedCalendar({heading:source.title,rows:data.rows},source,existing,now);
+ const before=new Set(baseline.candidates.map(c=>c.start));
+ // At least two shared dates when available; a completely unrelated programme cannot pass.
+ const overlap=new Set(parsed.candidates.filter(c=>before.has(c.start)).map(c=>c.start)).size;
+ if(overlap<Math.min(2,before.size))return {...empty,rows:parsed.rows};
+ for(const c of parsed.candidates){c.evidence_kind="dnt_programme_card";c.programme_url=data.programme_url;}
+ return parsed;
+}
+async function discoverDntRendered(details,existing,now){
+ const {chromium}=await import("playwright");
+ const browser=await chromium.launch({headless:true});
+ const results=[],diagnostics={details:0,accepted:0,rows:0,failed:0,unvisited:0,coverage:"bounded_rendered_detail_and_programme_cards",stop:null,programme_attempts:0,programme_confirmed:0,programme_rows:0,programme_accepted:0};
+ const began=Date.now();
+ try{
+  const ctx=await browser.newContext({acceptDownloads:false,locale:"nn-NO",timezoneId:"Europe/Oslo"});
+  const page=await ctx.newPage();
+  await ctx.route("**/*",async route=>{
+   const req=route.request();
+   if(req.isNavigationRequest()&&req.frame()===page.mainFrame()&&!req.url().startsWith("https://www.detnorsketeatret.no/"))return route.abort();
+   if(["image","media","font"].includes(req.resourceType()))return route.abort();
+   return route.continue();
+  });
+  for(const detail of details.slice(0,30)){
+   if(Date.now()-began>=8*60*1000){diagnostics.stop="time_budget";break;}
+   const source={...detail,index_url:dntUrl,place_id:"det_norske_teatret"};
+   diagnostics.details++;
+   try{
+    if(dntDetailUrl(source.url)!==source.url||!dntStages.includes(source.stage))throw Error("Unmapped detail");
+    await page.goto(source.url,{waitUntil:"domcontentloaded",timeout:15000});
+    if(dntDetailUrl(page.url())!==source.url)throw Error("Unexpected detail redirect");
+    // Wait only for public programme text; no booking, consent or ticket interaction.
+    await page.waitForFunction(()=>/(?:Ledige billettar|Få billettar|Utselt|Utseld|Ikkje i sal)/i.test(document.body.innerText),{},{timeout:6000}).catch(()=>{});
+    const readRendered=()=>page.evaluate(()=>{
+     const clean=s=>s.replace(/\s+/g," ").trim();
+     const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden";
+     const pattern=/^(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+\d{1,2}\./i;
+     const full=/(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+\d{1,2}\./gi;
+     const status=/(?:Ledige billettar|Få billettar|Utselt|Utseld|Utsolgt|Ikkje i sal|Avlyst|Kansellert)(?=\s|$)/i;
+     const current=location.pathname.replace(/\/$/,"");
+     const related=e=>[...e.querySelectorAll("a[href]")].some(a=>{
+       try{const u=new URL(a.href);return u.origin===location.origin&&/^\/(?:framsyningar|innsikt)\//.test(u.pathname)&&u.pathname.replace(/\/$/,"")!==current;}catch{return true;}
+     });
+     const root=document.querySelector("main")||document.body;
+     const rows=new Map(),samples=new Set();
+     for(const e of root.querySelectorAll("li,tr,[role=listitem],time,div,p,span")){
+      if(!visible(e))continue;
+      let t=clean(e.innerText||"");
+      if(!pattern.test(t)||t.length>240||(t.match(full)||[]).length!==1)continue;
+      if(samples.size<12)samples.add(t.slice(0,180));
+      // Ascend only within one date row to join a split date/time and status.
+      let node=e;
+      for(let i=0;i<4&&node&&node!==root;i++,node=node.parentElement){
+       if(!visible(node))break;
+       t=clean(node.innerText||"");
+       if(t.length>240||!pattern.test(t)||(t.match(full)||[]).length!==1)break;
+       if(!status.test(t))continue;
+       // Inspect immediate surrounding card too, so linked related productions aren't mislabelled.
+       const isRelated=related(node)||(node.parentElement!==root&&node.parentElement&&related(node.parentElement));
+       if(!isRelated&&!rows.has(t))rows.set(t,{text:t,related:false});
+       break;
+      }
+      if(rows.size>=400)break;
+     }
+     const heading=[...root.querySelectorAll("h1")].filter(visible).map(e=>clean(e.innerText)).join(" ");
+     return {heading,rows:[...rows.values()],samples:[...samples],frame_count:document.querySelectorAll("iframe").length,body_date_lines:document.body.innerText.split(/\n+/).filter(x=>pattern.test(clean(x))).length};
+    });
+    let data=await readRendered();
+    const beforeRows=data.rows.length;
+    const expansion={before_rows:beforeRows,after_rows:beforeRows,eligible:0,clicked:false,controls:[],reason:"no_safe_control"};
+    // Inspect exact visible buttons only. Require a local date-list container, no form
+    // and no links to a different production. Never follow a ticket or programme link.
+    const controls=await page.locator("main button, main [role=button], body button").evaluateAll(nodes=>{
+     const date=/(?:søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+\d{1,2}\./gi;
+     const norm=t=>String(t||"").replace(/\s+/g," ").trim();
+     const label=/^(?:sjå alle (?:tilgjengelege )?datoar|vis (?:alle|fleire) datoar|sjå fleire datoar|vis alle framsyningar)\s*[»›]?\s*$/i;
+     const root=document.querySelector("main")||document.body;
+     return nodes.flatMap((e,index)=>{
+      const text=norm(e.innerText||e.getAttribute("aria-label"));
+      if(!label.test(text)||!e.getClientRects().length||getComputedStyle(e).visibility==="hidden")return [];
+      const current=location.pathname.replace(/\/$/,"");
+      const target=e.getAttribute("aria-controls")?document.getElementById(e.getAttribute("aria-controls")):null;
+      let scope=e.parentElement,validScope=false;
+      for(let i=0;i<5&&scope&&scope!==root;i++,scope=scope.parentElement){
+       const n=(norm(scope.innerText).match(date)||[]).length;
+       if(n<2||n>60)continue;
+       const other=[...scope.querySelectorAll("a[href]")].some(a=>{
+        try{const u=new URL(a.href);return u.origin===location.origin&&/^\/(?:framsyningar|innsikt)\//.test(u.pathname)&&u.pathname.replace(/\/$/,"")!==current;}catch{return true;}
+       });
+       if(!other&&(!target||scope.contains(target))){validScope=true;break;}
+      }
+      const safe=e.tagName==="BUTTON"&&!e.closest("form")&&!e.hasAttribute("form")&&!e.hasAttribute("formaction")&&!e.disabled&&root.contains(e)&&e.getAttribute("aria-expanded")!=="true"&&validScope;
+      return [{index,text,tag:e.tagName,expanded:e.getAttribute("aria-expanded"),controls:e.getAttribute("aria-controls"),safe}];
+     }).slice(0,20);
+    });
+    // Read-only inspection of all exact date-expansion labels, including non-button
+    // elements and anchors. Do not activate or follow them; the diagnostic determines
+    // the next site-specific adapter change.
+    expansion.label_elements=await page.evaluate(()=>{
+     const norm=t=>String(t||"").replace(/\s+/g," ").trim();
+     const label=/^(?:sjå alle (?:tilgjengelege )?datoar|vis (?:alle|fleire) datoar|sjå fleire datoar|vis alle framsyningar)\s*[»›]?\s*$/i;
+     const root=document.querySelector("main")||document.body;
+     const found=[];
+     for(const e of root.querySelectorAll("a,button,[role=button],[aria-controls],[aria-label],summary,div,span")){
+      if(!e.getClientRects().length||getComputedStyle(e).visibility==="hidden")continue;
+      const text=norm(e.innerText||e.getAttribute("aria-label"));
+      if(text.length>100||!label.test(text))continue;
+      const actual=e.closest("a,button,[role=button],summary")||e;
+      const link=actual.getAttribute("href");let href=null;
+      if(link){try{const u=new URL(link,location.href);href=u.origin===location.origin?u.pathname+u.search+u.hash:"external";}catch{href="invalid";}}
+      const entry={text,tag:actual.tagName,role:actual.getAttribute("role"),href,expanded:actual.getAttribute("aria-expanded"),controls:actual.getAttribute("aria-controls"),inside_form:!!actual.closest("form"),class_name:String(actual.getAttribute("class")||"").slice(0,180),parent_tag:actual.parentElement?.tagName||null};
+      if(!found.some(x=>JSON.stringify(x)===JSON.stringify(entry)))found.push(entry);
+      if(found.length>=20)break;
+     }
+     return found;
+    });
+    expansion.controls=controls;
+    const eligible=controls.filter(c=>c.safe&&dntExpansionLabel(c.text));
+    expansion.eligible=eligible.length;
+    if(eligible.length===1&&Date.now()-began<8*60*1000){
+     const control=page.locator("main button, main [role=button], body button").nth(eligible[0].index);
+     try{
+      // Locator recheck prevents clicking a different control if the document changed.
+      if(dntExpansionLabel(await control.innerText({timeout:1500}))&&await control.evaluate(e=>e.tagName==="BUTTON"&&!e.closest("form")&&!e.hasAttribute("form")&&!e.hasAttribute("formaction"))){
+       await control.click({timeout:2500});
+       expansion.clicked=true;
+       await page.waitForTimeout(700);
+       if(dntDetailUrl(page.url())!==source.url)throw Error("Expansion navigation rejected");
+       const after=await readRendered();
+       data=mergeDntObservations(data,after);
+       expansion.after_rows=data.rows.length;
+       expansion.reason=data.rows.length>beforeRows?"additional_rows":"no_additional_rows";
+      }
+     }catch(error){expansion.reason="expansion_failed";expansion.error=String(error.message).slice(0,200);}
+    }else if(eligible.length>1)expansion.reason="ambiguous_controls";
+    if(dntDetailUrl(page.url())!==source.url)throw Error("Unexpected detail redirect after render");
+    const cal=dntRenderedCalendar(data,source,existing,now);
+    const target=dntProgrammeTarget(expansion.label_elements);
+    const programme={url:target,rows:0,accepted:0,reason:"no_unique_link"};
+    if(target&&cal.candidates.length&&Date.now()-began<8*60*1000){
+     diagnostics.programme_attempts++;
+     try{
+      await page.goto(target,{waitUntil:"domcontentloaded",timeout:15000});
+      if(page.url()!==target)throw Error("Unexpected programme redirect");
+      await page.waitForFunction(()=>/(?:Ledige billettar|Få billettar|Utselt|Utseld|Ikkje i sal)/i.test(document.body.innerText),{},{timeout:5000}).catch(()=>{});
+      // Bind rows to the unique card that contains the exact original detail link
+      // and exact title. Never parse dates from the whole programme document.
+      const pdata=await page.evaluate(({detail,title,target})=>{
+       const clean=s=>String(s||"").replace(/\s+/g," ").trim();
+       const norm=s=>clean(s).normalize("NFKC").replace(/[\u00ad\u200b]/g,"").replace(/^[«“"]|[»”"]$/g,"").toLowerCase();
+       const vis=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden";
+       const root=document.querySelector("main")||document.body;
+       const isDetail=a=>{try{const u=new URL(a.href);return u.origin===location.origin&&/^\/(?:framsyningar|innsikt)\/[a-z0-9-]+\/?$/.test(u.pathname);}catch{return false;}};
+       const path=u=>new URL(u).pathname.replace(/\/$/,"");
+       const exact=a=>isDetail(a)&&path(a.href)===path(detail);
+       const headings=[...root.querySelectorAll("a[href]")].filter(a=>vis(a)&&exact(a)&&norm(a.innerText)===norm(title));
+       const pattern=/^(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+\d{1,2}\./i;
+       const full=/(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+\d{1,2}\./gi;
+       const status=/(?:Ledige billettar|Få billettar|Utselt|Utseld|Utsolgt|Ikkje i sal|Avlyst|Kansellert)(?=\s|$)/i;
+       const cards=new Set();
+       for(const heading of headings){
+        let scope=heading.parentElement;
+        for(let i=0;i<9&&scope&&scope!==root;i++,scope=scope.parentElement){
+         const links=[...scope.querySelectorAll("a[href]")].filter(isDetail);
+         if(links.some(a=>!exact(a)))break;
+         if((clean(scope.innerText).match(full)||[]).length&&links.some(exact))cards.add(scope);
+        }
+       }
+       // Choose the largest still-exclusive ancestor for each title link; distinct
+       // unrelated or duplicate visual cards are treated as ambiguous.
+       const top=[...cards].filter(a=>![...cards].some(b=>b!==a&&b.contains(a)));
+       const rows=new Map();
+       if(top.length===1){
+        const card=top[0];
+        for(const e of card.querySelectorAll("li,tr,[role=listitem],time,div,p,span")){
+         if(!vis(e))continue;
+         let t=clean(e.innerText);
+         if(!pattern.test(t)||t.length>240||(t.match(full)||[]).length!==1)continue;
+         let node=e;
+         for(let i=0;i<4&&node&&node!==card;i++,node=node.parentElement){
+          t=clean(node.innerText);
+          if(t.length>240||!pattern.test(t)||(t.match(full)||[]).length!==1)break;
+          if(!status.test(t))continue;
+          if(![...node.querySelectorAll("a[href]")].some(a=>isDetail(a)&&!exact(a)))rows.set(t,{text:t,related:false});
+          break;
+         }
+         if(rows.size>=400)break;
+        }
+       }
+       return {title_confirmed:headings.length>0,card_count:top.length,rows:[...rows.values()],programme_url:target};
+      },{detail:source.url,title:source.title,target});
+      if(page.url()!==target)throw Error("Programme redirected after rendering");
+      const extra=dntProgrammeCalendar(pdata,source,existing,now,cal);
+      programme.rows=extra.rows;programme.accepted=extra.candidates.length;programme.card_count=pdata.card_count;programme.samples=pdata.rows.slice(0,12);
+      programme.reason=extra.candidates.length?"corroborated_card":"card_not_confirmed";
+      diagnostics.programme_rows+=extra.rows;diagnostics.programme_accepted+=extra.candidates.length;
+      if(extra.candidates.length){diagnostics.programme_confirmed++;results.push({source_url:source.url,place_id:source.place_id,stage:source.stage,candidates:extra.candidates,issues:extra.issues,outcome:"html_calendar_events_found",programme_url:target});}
+     }catch(error){programme.reason="programme_fetch_failed";programme.error=String(error.message).slice(0,200);}
+    }
+    diagnostics.rows+=cal.rows;diagnostics.accepted+=cal.candidates.length;
+    results.push({source_url:source.url,place_id:source.place_id,stage:source.stage,candidates:cal.candidates,issues:cal.issues,outcome:cal.candidates.length?"html_calendar_events_found":"no_html_calendar_events",rendered_diagnostics:{rows:cal.rows,accepted:cal.candidates.length,heading:data.heading.slice(0,200),samples:data.samples,frame_count:data.frame_count,body_date_lines:data.body_date_lines,expansion,programme}});
+   }catch(error){diagnostics.failed++;results.push({source_url:source.url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message).slice(0,500),candidates:[]});}
+  }
+ }finally{await browser.close();}
+ diagnostics.unvisited=details.length-diagnostics.details;
+ diagnostics.stop=diagnostics.stop||"observed_links_processed";
+ return {results,diagnostics};
 }
 function verifyDntAdapter(){
  const index={url:dntUrl,place_id:"det_norske_teatret"};
@@ -458,12 +693,268 @@ function verifyDntAdapter(){
  run(page(row()+row())).candidates.length===1,
  run(page(row()),s,[old,{...old,id:"other"}]).candidates[0]?.action==="ambiguous_match",
  dntStart("Tysdag 1. jun. 2027 / 19:30 Ledige billettar",now)?.start==="2027-06-01T19:30:00+02:00",
- run(page(row()),{...s,url:"https://evil.example/framsyningar/juleroser"}).candidates.length===0
+ dntStart("FREDAG 05. mars 2027 / 19:30 Ledige billettar",now)?.start==="2027-03-05T19:30:00+01:00",
+ dntStart("TYSDAG 08. juni 2027 / 19:00 Ledige billettar",now)?.start==="2027-06-08T19:00:00+02:00",
+ run(page(row("Søndag 20. des. 2026 / 15:00 Utseld"))).candidates[0]?.action==="matched",
+ run(page(row()),{...s,url:"https://evil.example/framsyningar/juleroser"}).candidates.length===0,
+ run(page(row(),"«Gutta» «Gutta»"),{...s,title:"«Gutta»"},[]).candidates.length===1,
+ dntRenderedCalendar({heading:"Juleroser Juleroser",rows:[{text:"Søndag 20. des. 2026 / 15:00 Ledige billettar",related:false}]},s,[old],now).candidates[0]?.existing_id==="legacy",
+ dntRenderedCalendar({heading:"Juleroser",rows:[{text:"Søndag 20. des. 2026 / 15:00 Ledige billettar",related:false}]},s,[old],now).candidates[0]?.evidence_kind==="dnt_rendered_detail",
+ dntRenderedCalendar({heading:"Juleroser",rows:[{text:"Søndag 20. des. 2026 / 15:00 Ledige billettar",related:true}]},s,[old],now).candidates.length===0,
+ dntRenderedCalendar({heading:"Juleroser",rows:[{text:"Søndag 20. des. 2026 / 15:00 Gratis",related:false}]},s,[old],now).candidates.length===0,
+ dntRenderedCalendar({heading:"Other",rows:[{text:"Søndag 20. des. 2026 / 15:00 Ledige billettar",related:false}]},s,[old],now).candidates.length===0,
+ dntRenderedCalendar({heading:"Juleroser",rows:[{text:"Måndag 20. des. 2026 / 15:00 Ledige billettar",related:false}]},s,[old],now).candidates.length===0,
+ dntRenderedCalendar({heading:"Juleroser",rows:[{text:"Søndag 20. des. 2026 / 15:00 Utselt",related:false}]},s,[old],now).candidates[0]?.action==="matched",
+ dntRenderedCalendar({heading:"Juleroser",rows:[{text:"Søndag 20. des. 2026 / 15:00 Avlyst",related:false}]},s,[old],now).candidates[0]?.action==="cancellation_review",
+ dntRenderedCalendar({heading:"Juleroser",rows:[{text:"Søndag 20. des. 2026 / 15:00",related:false}]},s,[old],now).candidates.length===0,
+ dntProgrammeUrl("/framsyningar?id=994460")==="https://www.detnorsketeatret.no/framsyningar?id=994460",
+ dntProgrammeUrl("/framsyningar?id=994460&other=1")===null,
+ dntProgrammeUrl("https://evil.example/framsyningar?id=994460")===null,
+ dntProgrammeUrl("/billetter?id=994460")===null,
+ dntProgrammeTarget([{tag:"A",text:"Sjå alle datoar »",href:"/framsyningar?id=994460",inside_form:false}])==="https://www.detnorsketeatret.no/framsyningar?id=994460",
+ dntProgrammeTarget([{tag:"A",text:"Sjå alle datoar",href:"/framsyningar?id=994460",inside_form:false},{tag:"A",text:"Sjå alle datoar",href:"/framsyningar?id=1016415",inside_form:false}])===null,
+ dntProgrammeCalendar({title_confirmed:true,card_count:1,rows:[{text:"Søndag 20. des. 2026 / 15:00 Ledige billettar",related:false},{text:"Søndag 20. des. 2026 / 17:30 Ledige billettar",related:false}],programme_url:"https://www.detnorsketeatret.no/framsyningar?id=711207"},s,[old],now,run()).candidates.length===2,
+ dntProgrammeCalendar({title_confirmed:true,card_count:1,rows:[{text:"Søndag 20. des. 2026 / 17:30 Ledige billettar",related:false}]},s,[old],now,run()).candidates.length===0,
+ dntProgrammeCalendar({title_confirmed:true,card_count:2,rows:[{text:"Søndag 20. des. 2026 / 15:00 Ledige billettar",related:false}]},s,[old],now,run()).candidates.length===0,
+ dntExpansionLabel("Sjå alle tilgjengelege datoar »"),
+ dntExpansionLabel("Vis fleire datoar"),
+ !dntExpansionLabel("Kjøp billett"),
+ !dntExpansionLabel("Sjå alle datoar og kjøp billett"),
+ mergeDntObservations({heading:"Juleroser",rows:[{text:"a"}],samples:["a"]},{heading:"Juleroser",rows:[{text:"a"},{text:"b"}],samples:["b"]}).rows.length===2,
+ mergeDntObservations({heading:"Juleroser",rows:[{text:"a"}],samples:["a"]},{heading:"Other",rows:[{text:"b"}],samples:["b"]}).rows[0].text==="a"
  ];
  if(checks.some(x=>!x))throw Error("DNT adapter fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
  return checks.length;
 }
-const checks=verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter()+verifyNationalAdapter()+verifyDntAdapter()+verifyConcertAdapter();
+const culturalSources={
+ kunstnernes_hus:{index:"https://kunstnerneshus.no/program/kino",detail:/^\/program\/kino\/[a-z0-9-]+\/?$/,type:"ScreeningEvent"},
+ astrup_fearnley:{index:"https://www.afmuseet.no/arrangementer/",detail:/^\/arrangementer\/[a-z0-9-]+\/$/,type:"Event"}
+};
+function cultureLink(href,source){
+ const cfg=culturalSources[source.place_id];
+ if(!cfg||source.url!==cfg.index)return null;
+ try{const u=new URL(href,cfg.index);return u.origin===new URL(cfg.index).origin&&!u.username&&!u.password&&!u.search&&!u.hash&&cfg.detail.test(u.pathname)?u.href:null;}catch{return null;}
+}
+function cultureDate(day,month,year,weekday,now){
+ const today=osloDate.format(new Date(now)),y=Number(today.slice(0,4)),hits=[];
+ for(const n of year?[year]:[y,y+1]){
+  const date=new Date(Date.UTC(n,month-1,day,12));
+  if(date.getUTCMonth()!==month-1||date.getUTCDate()!==day||weekday&&weekdays[date.getUTCDay()]!==weekday.toLowerCase())continue;
+  const iso=date.toISOString().slice(0,10),delta=(Date.parse(iso)-Date.parse(today))/86400000;
+  if(delta>=0&&delta<=(year?550:180))hits.push(iso);
+ }
+ return hits.length===1?hits[0]:null;
+}
+function cultureCalendar(html,source,existing,now){
+ const candidates=[],issues=[],seen=new Set(),cfg=culturalSources[source.place_id];let cards=0,rows=0;
+ if(!cfg||source.url!==cfg.index)return {candidates,issues,cards,rows};
+ const body=html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+ const months=["jan","feb","mar","apr","mai","jun","jul","aug","sep","okt","nov","des"];
+ const norm=s=>s.normalize("NFKC").replace(/[–—]/g,"-").replace(/\s+/g," ").trim().toLowerCase();
+ for(const a of body.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"'<>\s]+)["'][^>]*>([\s\S]*?)<\/a\s*>/gi)){
+  const url=cultureLink(a[1],source),heads=[...a[2].matchAll(/<h[1-4]\b[^>]*>([\s\S]*?)<\/h[1-4]\s*>/gi)];
+  if(!url||heads.length!==1)continue;
+  const title=operaText(heads[0][1]),txt=operaText(a[2].slice(heads[0].index+heads[0][0].length));
+  if(!title||title.length>200)continue;
+  cards++;
+  const isCinema=source.place_id==="kunstnernes_hus";
+  const pattern=isCinema?/(søndag|mandag|tirsdag|onsdag|torsdag|fredag|lørdag)\s+(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})\s*[-–—]\s*kl\.\s*(\d{2}:\d{2})\s*[-–—]\s*(\d{2}:\d{2})(?!\d)/gi:/\b(\d{1,2})\s+(jan|feb|mar|apr|mai|jun|jul|aug|sep|okt|nov|des)\.?,\s*(\d{2}:\d{2})\s*[-–—]\s*(\d{2}:\d{2})(?!\d)/gi;
+  for(const m of txt.matchAll(pattern)){
+   rows++;
+   const day=isCinema?cultureDate(+m[2],+m[3],m[4].length===2?2000+Number(m[4]):+m[4],m[1],now):cultureDate(+m[1],months.indexOf(m[2].toLowerCase())+1,null,null,now);
+   const start=day&&operaStart(day,m[isCinema?5:3]),end=day&&operaStart(day,m[isCinema?6:4]);
+   if(!start||!end||Date.parse(end)<=Date.parse(start)){issues.push({reason:"invalid_or_ambiguous_culture_date",title,line:m[0]});continue;}
+   const key=JSON.stringify([url,start,end]);if(seen.has(key))continue;seen.add(key);
+   const exact=existing.filter(e=>e.place_id===source.place_id&&norm(e.title)===norm(title)&&Date.parse(e.start)===Date.parse(start));
+   const action=exact.length>1?"ambiguous_match":exact.length===1?(Date.parse(exact[0].end)===Date.parse(end)?"matched":"end_change_review"):"html_calendar_review";
+   candidates.push({action,existing_id:exact.length===1?exact[0].id:null,place_id:source.place_id,title,start,end,source_url:source.url,detail_url:url,event_type:cfg.type,structured_status:"",evidence_kind:isCinema?"cinema_calendar_card":"museum_calendar_card",year_inferred:!isCinema});
+  }
+ }
+ return {candidates,issues,cards,rows};
+}
+// Follow only observed same-origin public detail URLs. No ticket or form interaction.
+const culturalDetails={
+ kunstnernes_hus:{index:"https://kunstnerneshus.no/program/kino",path:/^\/program\/kino\/[a-z0-9-]+\/?$/,type:"ScreeningEvent",limit:24},
+ litteraturhuset:{index:"https://www.litteraturhuset.no/nb/kalender",path:/^\/(?:nb\/)?arrangement\/[a-z0-9-]+\/?$/,type:"LiteraryEvent",limit:48}
+};
+function culturalDetailUrl(href,place){
+ const cfg=culturalDetails[place];
+ if(!cfg)return null;
+ try{
+  const u=new URL(href,cfg.index);
+  if(u.origin!==new URL(cfg.index).origin||u.username||u.password||u.search||u.hash||!cfg.path.test(u.pathname))return null;
+  // The public Norwegian index emits /arrangement/ links that redirect (307)
+  // to /nb/arrangement/. Normalize only that observed path on this exact host.
+  if(place==="litteraturhuset"&&u.pathname.startsWith("/arrangement/"))u.pathname="/nb"+u.pathname;
+  if(place==="kunstnernes_hus"&&/\/tidligere\/?$/.test(u.pathname))return null;
+  return u.href;
+ }catch{return null;}
+}
+function culturalDetailLinks(html,source){
+ const cfg=culturalDetails[source.place_id];
+ if(!cfg||source.url!==cfg.index)return [];
+ const body=html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+ const map=new Map();
+ for(const a of body.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"'<>\s]+)["'][^>]*>([\s\S]*?)<\/a\s*>/gi)){
+  const url=culturalDetailUrl(a[1],source.place_id);
+  if(!url)continue;
+  const text=operaText(a[2]);
+  if(text&&!map.has(url))map.set(url,{url,place_id:source.place_id,index_text:text.slice(0,1000)});
+  else if(text&&map.has(url)){const old=map.get(url);old.index_text=(old.index_text+" "+text).slice(0,1000);}
+ }
+ return [...map.values()].slice(0,cfg.limit);
+}
+function culturalDetailCalendar(html,source,existing,now){
+ const cfg=culturalDetails[source.place_id],candidates=[],issues=[],seen=new Set();
+ let rows=0;
+ if(!cfg||source.index_url!==cfg.index||culturalDetailUrl(source.url,source.place_id)!==source.url)return {candidates,issues,rows};
+ const body=html.replace(/<!--[\s\S]*?-->|<(script|style|nav|footer)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+ const headings=[...body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/gi)];
+ const norm=s=>s.normalize("NFKC").replace(/[–—]/g,"-").replace(/\s+/g," ").trim().toLowerCase();
+ const title=headings.length?operaText(headings[0][1]):"";
+ if(!title||title.length>200||!norm(source.index_text||"").includes(norm(title)))return {candidates,issues:[{reason:"detail_title_unconfirmed",title}],rows};
+ const h=headings[0],before=operaText(body.slice(0,h.index)).slice(-800);
+ const after=operaText(body.slice(h.index+h[0].length));
+ const cinema=source.place_id==="kunstnernes_hus";
+ // Cinema rows occur between title and the venue heading. Exclude all related listings.
+ // Literature rows occur immediately before the title, with explicit year.
+ const where=after.match(/\bHvor\s+Kino\s+Kunstnernes Hus\b/i);
+ const room=/\b(?:Vesaas|Wergeland|Kverneland|Hagerup|Nedjma|Amalie Skram)\b/gi;
+ const indexRooms=new Set((source.index_text.match(room)||[]).map(norm));
+ const detailRooms=new Set((after.slice(0,700).match(room)||[]).map(norm));
+ // The real street address is in the footer; use it for venue identity only,
+ // never as part of the date extraction window.
+ const address=/\bWergelandsveien\s+29\b/i.test(operaText(html));
+ const literatureVenue=address&&indexRooms.size===1&&detailRooms.has([...indexRooms][0]);
+ if(cinema&&!where||!cinema&&!literatureVenue)return {candidates,issues:[{reason:"detail_venue_unconfirmed",title}],rows};
+ const text=cinema?after.slice(0,where.index):before;
+ const months=["jan","feb","mar","apr","mai","jun","jul","aug","sep","okt","nov","des"];
+ const pattern=cinema?/(søndag|mandag|tirsdag|onsdag|torsdag|fredag|lørdag)\s+(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})\s*(?:[-–—]\s*)?kl\.\s*(\d{2}:\d{2})\s*[-–—]\s*(\d{2}:\d{2})(?!\d)/gi:/(\d{1,2})\.\s*(jan|feb|mar(?:s)?|apr|mai|jun(?:i)?|jul(?:i)?|aug|sep|okt|nov|des)\.?\s+(\d{4})\s+(\d{2}:\d{2})\s*(?:→|[-–—])\s*(\d{2}:\d{2})(?!\d)/gi;
+ for(const m of text.matchAll(pattern)){
+  rows++;
+  const day=cinema?cultureDate(+m[2],+m[3],m[4].length===2?2000+Number(m[4]):+m[4],m[1],now):cultureDate(+m[1],months.indexOf(m[2].toLowerCase().slice(0,3))+1,+m[3],null,now);
+  const start=day&&operaStart(day,m[cinema?5:4]),end=day&&operaStart(day,m[cinema?6:5]);
+  if(!start||!end||Date.parse(end)<=Date.parse(start)){issues.push({reason:"invalid_detail_date",title,line:m[0]});continue;}
+  if(seen.has(start+"|"+end))continue;seen.add(start+"|"+end);
+  const exact=existing.filter(e=>e.place_id===source.place_id&&norm(e.title)===norm(title)&&Date.parse(e.start)===Date.parse(start));
+  const action=exact.length>1?"ambiguous_match":exact.length===1?(exact[0].end&&Date.parse(exact[0].end)!==Date.parse(end)?"end_change_review":exact[0].end?"matched":"end_change_review"):"html_calendar_review";
+  candidates.push({action,existing_id:exact.length===1?exact[0].id:null,place_id:source.place_id,title,start,end,source_url:source.url,index_url:cfg.index,event_type:cfg.type,structured_status:"",evidence_kind:cinema?"cinema_detail_html":"literature_detail_html",year_inferred:false});
+ }
+ return {candidates,issues,rows};
+}
+function verifyCulturalDetailAdapter(){
+ const now="2026-12-15T08:00:00Z",cin={place_id:"kunstnernes_hus",url:"https://kunstnerneshus.no/program/kino/velkommen-til-familien",index_url:culturalDetails.kunstnernes_hus.index,index_text:"Kino Velkommen til familien av Even Hafnor"},lit={place_id:"litteraturhuset",url:"https://www.litteraturhuset.no/nb/arrangement/3-dager-som-endrer-livet",index_url:culturalDetails.litteraturhuset.index,index_text:"29. jan.–31. jan. 3 dager som endrer livet Vesaas"};
+ const ch="<h1>Velkommen til familien</h1><p>Lørdag 19.12.26</p><p>kl. 15:45-17:20</p><a href='https://checkout.ebillett.no/'>Kjøp billett</a><p>Søndag 20.12.26</p><p>kl. 17:00-18:40</p><p>Hvor</p><p>Kino</p><p>Kunstnernes Hus</p><h1>Se også</h1><p>Onsdag 16.12.26 – kl. 17:30-20:15</p>";
+ const lh="<p>29. jan. 2027 17:00→20:00</p><p>30. jan. 2027 10:00→18:00</p><h1>3 dager som endrer livet</h1><p>Vesaas</p><p>Wergelandsveien 29</p>";
+ const run=(html=ch,src=cin,old=[])=>culturalDetailCalendar(html,src,old,now);
+ const result=run(),a=result.candidates[0];
+ const checks=[result.candidates.length===2,a?.start==="2026-12-19T15:45:00+01:00",result.candidates[1]?.end==="2026-12-20T18:40:00+01:00",
+ run(ch.replace("Lørdag","Mandag")).candidates.length===1,run(ch.replace("Kunstnernes Hus","Annet sted")).candidates.length===0,
+ run(ch,{...cin,index_text:"Annen film"}).candidates.length===0,run(ch,{...cin,url:"https://evil.example/program/kino/film"}).candidates.length===0,
+ run(ch,cin,[{...a,id:"old"}]).candidates[0]?.action==="matched",run(ch,cin,[{...a,id:"old",end:""}]).candidates[0]?.action==="end_change_review",
+ run(lh,lit).candidates.length===2,run(lh,lit).candidates[0]?.start==="2027-01-29T17:00:00+01:00",
+ run(lh.replace("Wergelandsveien 29","Annen adresse"),lit).candidates.length===0,
+ culturalDetailLinks('<a href="/program/kino/velkommen-til-familien">Velkommen til familien</a><a href="https://checkout.ebillett.no/abc">Kjøp</a>',{url:cin.index_url,place_id:cin.place_id}).length===1,
+ culturalDetailUrl("/arrangement/abc",lit.place_id)==="https://www.litteraturhuset.no/nb/arrangement/abc",
+ culturalDetailUrl("/nb/arrangement/abc",lit.place_id)==="https://www.litteraturhuset.no/nb/arrangement/abc",
+ culturalDetailLinks('<a href="/arrangement/abc">A</a><a href="/nb/arrangement/abc">A</a>',{url:lit.index_url,place_id:lit.place_id}).length===1,
+ culturalDetailUrl("/program/kino/tidligere",cin.place_id)===null,
+ run(lh.replace("<p>Wergelandsveien 29</p>","<footer>Wergelandsveien 29</footer>"),lit).candidates.length===2,
+ run(lh.replace("<p>Vesaas</p>","<p>Hagerup</p>"),lit).candidates.length===0,
+ run(lh,{...lit,index_text:"3 dager som endrer livet Vesaas Hagerup"}).candidates.length===0,
+ culturalDetailUrl("/nb/arrangement/abc?ticket=1",lit.place_id)===null,culturalDetailUrl("https://www.litteraturhuset.no.evil.example/nb/arrangement/abc",lit.place_id)===null];
+ if(checks.some(x=>!x))throw Error("Culture detail fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));return checks.length;
+}
+function verifyCultureAdapter(){
+ const now="2026-12-15T08:00:00Z",cin={place_id:"kunstnernes_hus",url:culturalSources.kunstnernes_hus.index},museum={place_id:"astrup_fearnley",url:culturalSources.astrup_fearnley.index};
+ const card=(url,title,rows)=>'<a href="'+url+'"><h2>'+title+'</h2><p>'+rows+'</p></a>';
+ const c=card("/program/kino/hope","Hope","Onsdag 16.12.26 – kl. 17:30-20:15");
+ const a=card("/arrangementer/omvisning/","Omvisning","7 feb, 14:00 — 15:00");
+ const run=(html=c,src=cin,existing=[])=>cultureCalendar(html,src,existing,now);
+ const x=run().candidates[0], y=run(a,museum).candidates[0];
+ const checks=[
+ x?.start==="2026-12-16T17:30:00+01:00",x?.end==="2026-12-16T20:15:00+01:00",x?.action==="html_calendar_review",x?.year_inferred===false,
+ y?.start==="2027-02-07T14:00:00+01:00",y?.year_inferred===true,
+ run(c,cin,[{...x,id:"old"}]).candidates[0]?.action==="matched",
+ run(c,cin,[{...x,id:"old",end:"2026-12-16T20:30:00+01:00"}]).candidates[0]?.action==="end_change_review",
+ run(c.replace("Onsdag","Torsdag")).candidates.length===0,
+ run(c.replace("20:15","16:15")).candidates.length===0,
+ run(c.replace("/program/kino/hope","https://evil.example/program/kino/hope")).candidates.length===0,
+ run(c.replace("16.12.26","16.12.25")).candidates.length===0,
+ run(c+c).candidates.length===1,
+ run(a.replace("7 feb","7 okt"),museum).candidates.length===0,
+ run(card("/program/kino/familie","Film","Lørdag 19.12.26 – kl. 15:45-17:20 Søndag 20.12.26 – kl. 17:00-18:40")).candidates.length===2,
+ cultureLink("/arrangementer/tidligere/",cin)===null,
+ run(c,{...cin,url:"https://evil.example"}).candidates.length===0
+ ];
+ if(checks.some(x=>!x))throw Error("Culture fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
+ return checks.length;
+}
+// Museum schedules omit the year. Existing reviewed programme dates provide
+// the only year anchors. Missing rows are review signals, never cancellations.
+function museumProgrammeUrl(url){
+ return typeof url==="string"&&/^https:\/\/www\.nasjonalmuseet\.no\/utstillinger-og-arrangementer\/nasjonalmuseet\/arrangementer\/20\d{2}\/[a-z0-9-]+\/[a-z0-9.-]+\/$/.test(url);
+}
+function museumTitle(s){return s.normalize("NFKC").replace(/[\u0336\u200b\u00ad]/g,"").replace(/[–—]/g,"-").replace(/\s+/g," ").trim().toLowerCase().replace(/\s+-\s+omvisning$/,"");}
+function museumProgramme(html,source,existing,now){
+ const candidates=[],issues=[],seen=new Set(),observed=new Set();let rows=0;
+ const empty=()=>({candidates,issues,rows,matched:0,missing_ids:[]});
+ if(source.place_id!=="nasjonalmuseet"||!museumProgrammeUrl(source.url)||typeof source.programme_title!=="string")return empty();
+ const anchors=existing.filter(e=>e.place_id===source.place_id&&e.source_url===source.url&&e.category==="omvisning"&&museumTitle(e.title)===museumTitle(source.programme_title)&&/^\d{4}-\d\d-\d\dT/.test(e.start));
+ if(!anchors.length){issues.push({reason:"no_reviewed_programme_anchor"});return empty();}
+ const body=html.replace(/<!--[\s\S]*?-->|<(script|style|nav|footer)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+ const heading=[...body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/gi)];
+ if(heading.length!==1||museumTitle(operaText(heading[0][1]))!==museumTitle(source.programme_title)){issues.push({reason:"programme_title_unconfirmed"});return empty();}
+ const text=operaText(body.slice(heading[0].index+heading[0][0].length));
+ const venue=/^Nasjonalmuseet(?:\s*[-–—]\s*Lyshall(?:en|\s+1)?)?$/i;
+ const month=["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
+ const pattern=/(\d{1,2})\.\s*(januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)\s+(\d{2})[.:](\d{2})\s*[-–—]\s*(\d{2})[.:](\d{2})/gi;
+ // Locate the schedule list, followed by a museum venue. Do not consume
+ // dates in related exhibitions or general page prose.
+ const list=[...body.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li\s*>/gi)].filter(x=>x.index>heading[0].index);
+ const blocks=[];
+ for(let i=0;i<list.length;i++){
+  const t=operaText(list[i][1]),matches=[...t.matchAll(pattern)];
+  if(!matches.length||t.replace(pattern,"").trim())continue;
+  if(venue.test(operaText(list[i+1]?.[1]||""))&&/^Nasjonalmuseet\b/i.test(operaText(list[i+1]?.[1]||"")))blocks.push(t);
+ }
+ if(blocks.length!==1){issues.push({reason:"programme_schedule_block_unconfirmed",blocks:blocks.length,visible_date_rows:[...text.matchAll(pattern)].length});return empty();}
+ const dates=anchors.map(e=>e.start.slice(0,10)).sort(),first=dates[0],last=dates.at(-1),years=[...new Set(dates.map(x=>+x.slice(0,4)))],today=osloDate.format(new Date(now));
+ for(const m of blocks[0].matchAll(pattern)){
+  rows++;
+  const mm=month.indexOf(m[2].toLowerCase())+1,dd=+m[1],days=[];
+  for(const y of years){const dt=new Date(Date.UTC(y,mm-1,dd,12));if(dt.getUTCMonth()!==mm-1||dt.getUTCDate()!==dd)continue;const day=dt.toISOString().slice(0,10);if(day>=first&&day<=last)days.push(day);}
+  if(days.length!==1){issues.push({reason:"year_outside_reviewed_window",row:m[0]});continue;}
+  const day=days[0],start=operaStart(day,m[3]+":"+m[4]),end=operaStart(day,m[5]+":"+m[6]);
+  if(!start||!end||Date.parse(start)>=Date.parse(end)){issues.push({reason:"invalid_museum_time",row:m[0]});continue;}
+  const key=start+"|"+end;if(seen.has(key))continue;seen.add(key);
+  const same=anchors.filter(e=>Date.parse(e.start)===Date.parse(start));
+  if(same.length===1)observed.add(same[0].id);
+  if(day<today)continue;
+  const action=same.length>1?"ambiguous_match":same.length===1?(Date.parse(same[0].end)===Date.parse(end)?"matched":"end_change_review"):"html_calendar_review";
+  candidates.push({action,existing_id:same.length===1?same[0].id:null,place_id:source.place_id,title:source.programme_title,start,end,source_url:source.url,structured_status:"",event_type:"Event",evidence_kind:"museum_programme_anchor",year_inferred:true});
+ }
+ return {candidates,issues,rows,matched:candidates.filter(c=>c.action==="matched").length,missing_ids:anchors.filter(e=>e.start.slice(0,10)>=today&&!observed.has(e.id)).map(e=>e.id)};
+}
+function verifyMuseumProgramme(){
+ const url="https://www.nasjonalmuseet.no/utstillinger-og-arrangementer/nasjonalmuseet/arrangementer/2026/110/malerinne/",source={url,place_id:"nasjonalmuseet",programme_title:"Malerinne – omvisning"},now="2026-12-15T08:00:00Z";
+ const old=[{id:"a",place_id:source.place_id,title:source.programme_title,source_url:url,category:"omvisning",start:"2026-12-15T14:00:00+01:00",end:"2026-12-15T14:45:00+01:00"},{id:"b",place_id:source.place_id,title:source.programme_title,source_url:url,category:"omvisning",start:"2027-04-04T12:00:00+02:00",end:"2027-04-04T12:45:00+02:00"}];
+ const page=(rows="15. desember 14.00–14.45 15. desember 14.00–14.45 4. april 12.00–12.45",venue="Nasjonalmuseet – Lyshallen",title="Maleri̶n̶n̶e̶")=>"<h1>"+title+"</h1><ul><li>"+rows+"</li><li>"+venue+"</li></ul><h2>Les mer</h2><p>5. april 14.00–15.00</p>";
+ const run=(html=page(),src=source,entries=old)=>museumProgramme(html,src,entries,now),a=run();
+ const checks=[a.rows===3,a.matched===2,a.candidates.length===2,a.missing_ids.length===0,a.candidates[1]?.start==="2027-04-04T12:00:00+02:00",
+ run(page("15. desember 14.00–15.00")).candidates[0]?.action==="end_change_review",
+ run(page("15. desember 14.00–14.45")).missing_ids.includes("b"),
+ run(page("10. januar 14.00–14.45")).candidates[0]?.action==="html_calendar_review",
+ run(page("10. juni 14.00–14.45")).candidates.length===0,
+ run(page("10. januar 15.00–14.45")).candidates.length===0,
+ run(page(undefined,"Nasjonalmuseet – Arkitektur")).candidates.length===0,
+ run(page(undefined,undefined,"Annet program")).candidates.length===0,
+ run(page(),source,[]).candidates.length===0,
+ run(page(),{...source,url:url+"?x=1"}).candidates.length===0];
+ if(checks.some(x=>!x))throw Error("Museum programme fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
+ return checks.length;
+}
+const checks=verifyMuseumProgramme()+verifyCulturalDetailAdapter()+verifyCultureAdapter()+verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter()+verifyNationalAdapter()+verifyDntAdapter()+verifyConcertAdapter();
 console.log("Source discovery fixtures passed:",checks);
 if(process.argv.includes("--live")){
  const config=JSON.parse(readFileSync(new URL("../data/events/source-registry.json",import.meta.url),"utf8"));
@@ -489,6 +980,20 @@ if(process.argv.includes("--live")){
      result.calendar_diagnostics={days:calendar.days,rows:calendar.rows,accepted:calendar.candidates.length,external:calendar.external};
      if(!result.structured){result.candidates=calendar.candidates;result.issues.push(...calendar.issues);if(calendar.candidates.length)result.outcome="html_calendar_events_found";}
    }
+   if(culturalSources[source.place_id]?.index===source.url){
+     const calendar=cultureCalendar(html,source,existing,new Date().toISOString());
+     result.calendar_diagnostics={cards:calendar.cards,rows:calendar.rows,accepted:calendar.candidates.length};
+     // HTML records are editorial review only, even if a structured record also exists.
+     result.candidates.push(...calendar.candidates);result.issues.push(...calendar.issues);
+     if(calendar.candidates.length&&!result.structured)result.outcome="html_calendar_events_found";
+   }
+   if(source.place_id==="nasjonalmuseet"&&source.programme_title){
+     const calendar=museumProgramme(html,source,existing,new Date().toISOString());
+     result.candidates=calendar.candidates;result.issues.push(...calendar.issues);
+     result.calendar_diagnostics={rows:calendar.rows,accepted:calendar.candidates.length,matched:calendar.matched,missing_ids:calendar.missing_ids};
+     result.outcome=calendar.candidates.length?"html_calendar_events_found":"no_html_calendar_events";
+   }
+   if(culturalDetails[source.place_id]?.index===source.url)result.cultural_links=culturalDetailLinks(html,source);
    if(source.url===dntUrl&&source.place_id==="det_norske_teatret")result.dnt_links=dntLinks(html,source);
    results.push(result);
   }catch(error){results.push({source_url:source.url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
@@ -503,6 +1008,17 @@ if(process.argv.includes("--live")){
     if(!cache.has(target.href))cache.set(target.href,fetchHtml(target));
     results.push(extractCandidates(await cache.get(target.href),source,existing));
   }catch(error){results.push({source_url:url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
+ }
+ const cultureDiscovered=results.flatMap(r=>r.cultural_links||[]);
+ for(const detail of cultureDiscovered){
+   const cfg=culturalDetails[detail.place_id],source={...detail,index_url:cfg.index,aliases:[detail.place_id==="kunstnernes_hus"?"kunstnernes hus":"litteraturhuset"],discovery_only:true};
+   try{
+     const url=validatedUrl(source,places);
+     if(culturalDetailUrl(url.href,source.place_id)!==url.href)throw Error("Unexpected cultural detail URL");
+     if(!cache.has(url.href))cache.set(url.href,fetchHtml(url));
+     const cal=culturalDetailCalendar(await cache.get(url.href),source,existing,new Date().toISOString());
+     results.push({source_url:source.url,place_id:source.place_id,candidates:cal.candidates,issues:cal.issues,outcome:cal.candidates.length?"html_calendar_events_found":"no_html_calendar_events",calendar_diagnostics:{rows:cal.rows,accepted:cal.candidates.length}});
+   }catch(error){results.push({source_url:source.url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
  }
  const dntDiscovered=results.flatMap(r=>r.dnt_links||[]).slice(0,24);
  // Use only the exact detail links found under mapped stages in the official index.
@@ -531,8 +1047,15 @@ if(process.argv.includes("--live")){
      concert=probe.diagnostics;results.push(...probe.results);
    }catch(error){concert={...concert,error:String(error.message).slice(0,500)};}
  }
+ let dntRendered={details:0,rows:0,accepted:0,failed:0,mode:"not_requested"};
+ if(process.argv.includes("--browser-dnt")){
+   try{
+     const probe=await discoverDntRendered(results.flatMap(r=>r.dnt_links||[]),existing,new Date().toISOString());
+     dntRendered=probe.diagnostics;results.push(...probe.results);
+   }catch(error){dntRendered={...dntRendered,error:String(error.message).slice(0,500)};}
+ }
  const queue=consolidate(results);
- const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,discovered_detail_urls:discovered,dnt_discovered:dntDiscovered,concert,results,queue};
+ const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,discovered_detail_urls:discovered,cultural_discovered:cultureDiscovered,dnt_discovered:dntDiscovered,dnt_rendered:dntRendered,concert,results,queue};
  writeFileSync("events-source-review.json",JSON.stringify(report,null,2)+"\n");
- console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,opera:results.find(x=>x.place_id==="operahuset")?.calendar_diagnostics||null,nationaltheatret:results.filter(x=>x.place_id==="nationaltheatret").map(x=>({url:x.source_url,...x.calendar_diagnostics})),dnt:{details:dntDiscovered.length,rows:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+(x.calendar_diagnostics?.rows||0),0),accepted:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+x.candidates.length,0)},concert,actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
+ console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,opera:results.find(x=>x.place_id==="operahuset")?.calendar_diagnostics||null,nationaltheatret:results.filter(x=>x.place_id==="nationaltheatret").map(x=>({url:x.source_url,...x.calendar_diagnostics})),dnt:{details:dntDiscovered.length,rows:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+(x.calendar_diagnostics?.rows||0),0),accepted:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+x.candidates.length,0)},dnt_rendered:dntRendered,concert,actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
 }

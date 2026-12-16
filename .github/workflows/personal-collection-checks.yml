@@ -7,6 +7,7 @@ on:
       - 'knowledge.html'
       - 'knowledge-profile.html'
       - 'css/personal-collection-v1.css'
+      - 'css/themed-collections.css'
       - 'js/ui/personal-collection-v1.js'
       - 'js/ui/personal-collection-map-bridge.js'
       - 'js/knowledgePage.js'
@@ -15,6 +16,19 @@ on:
       - 'js/aha.js'
       - 'docs/PERSONAL_COLLECTION_V1.md'
       - 'tests/personal-collection-v1.test.mjs'
+      - 'tests/profile-themed-collectors.test.mjs'
+      - 'docs/collections/stave-church-production-queue.json'
+      - 'docs/collections/stave-church-content-batch-01.json'
+      - 'docs/collections/stave-church-content-batch-02.json'
+      - 'docs/collections/stave-church-content-batch-03.json'
+      - 'docs/collections/stave-church-content-batch-04.json'
+      - 'docs/collections/stave-church-coordinate-candidates.json'
+      - 'docs/collections/stave-church-image-candidates.json'
+      - 'docs/collections/stave-church-image-review-01.json'
+      - 'docs/collections/stave-church-image-review-02.json'
+      - 'docs/collections/stave-church-image-review-03.json'
+      - 'docs/collections/stave-church-image-review-04.json'
+      - 'scripts/stage-stave-church-images.py'
       - 'tests/personal-collection-browser-smoke.test.js'
       - 'tests/social-meet-spotmeeting-browser-smoke.test.js'
       - '.github/workflows/personal-collection-checks.yml'
@@ -49,6 +63,9 @@ jobs:
       - name: Test Min samling contract
         run: node --test tests/personal-collection-v1.test.mjs
 
+      - name: Test thematic collector contracts
+        run: node --test tests/profile-themed-collectors.test.mjs
+
       - name: Install test dependencies
         run: npm ci
 
@@ -56,3 +73,24 @@ jobs:
         run: |
           node tests/personal-collection-browser-smoke.test.js
           node tests/social-meet-spotmeeting-browser-smoke.test.js
+
+      - name: Validate image staging inputs without network
+        run: python3 scripts/stage-stave-church-images.py --check
+
+      - name: Stage licensed church image review bundle
+        if: github.head_ref == 'feature/profile-themed-collectors-v1'
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          python3 -m venv "$RUNNER_TEMP/stave-image-venv"
+          "$RUNNER_TEMP/stave-image-venv/bin/python" -m pip install Pillow==12.2.0
+          "$RUNNER_TEMP/stave-image-venv/bin/python" scripts/stage-stave-church-images.py --out "$RUNNER_TEMP/stave-church-review"
+
+      - name: Upload review-only church image bundle
+        if: always() && github.head_ref == 'feature/profile-themed-collectors-v1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stave-church-image-review
+          path: ${{ runner.temp }}/stave-church-review/
+          if-no-files-found: warn
+          retention-days: 14

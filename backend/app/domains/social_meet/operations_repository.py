@@ -158,7 +158,7 @@ class PostgresSocialMeetOperationsRepository:
     def entity_exists(self, entity_type: RetentionEntityType, entity_id: UUID) -> bool:
         table = _ENTITY_TABLES[entity_type]
         with self._database.engine.connect() as connection:
-            value = connection.execute(
+            value: bool = connection.execute(
                 text(f"select exists (select 1 from {table} where id = :entity_id)"),
                 {"entity_id": entity_id},
             ).scalar_one()
@@ -301,7 +301,7 @@ class PostgresSocialMeetOperationsRepository:
 
     def active_hold_count(self, *, now: datetime) -> int:
         with self._database.engine.connect() as connection:
-            value = connection.execute(
+            value: int = connection.execute(
                 text(
                     """
                     select count(*)
