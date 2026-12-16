@@ -1366,13 +1366,27 @@ function freightInventory(w){
  const f=w.freight;if(!f)throw Error('Missing freight inventory');
  return projectFreightBatch(w,f.opening,f.orders,f.contracts,f.cancellations,freightWorkCommitments(w));
 }
+function freightReplenishmentReview(s,projection){
+ const w=s.calendar,r=freightReorderReview(projection,w.freight.replenishment??[],w.minute);
+ const rows=r.rows.map(row=>{
+  const h=(s.businessContracts??[]).find(h=>h.businessId===row.buyerId);
+  const jobs=(h?.employmentEvents??[]).filter(j=>j.production?.freightInputs?.some(x=>x.productId===row.productId));
+  const relevant=jobs.map(j=>{
+   const p=(w.productionResponsePolicies??[]).find(p=>p.businessId===h.businessId&&p.productId===j.production.eventId);
+   return {productId:j.production.eventId,regulated:!!p,allows:p?productionResponseRow(s,h,p,j.production.units).allowNextBlock:true};
+  });
+  const suspended=relevant.length>0&&relevant.every(x=>x.regulated&&!x.allows);
+  return {...row,productionSuspended:suspended,productionProducts:[...new Set(relevant.map(x=>x.productId))],effectiveOrderUnits:suspended?0:row.orderUnits,...(suspended?{status:'production-target-met-or-capped'}:{})};
+ });
+ return {...r,rows,demands:r.demands.filter(d=>rows.some(row=>row.buyerId===d.buyerId&&row.productId===d.productId&&!row.productionSuspended))};
+}
 function planPilotFreight(s){
  const w=s.calendar,f=w.freight;if(!f)return;
  const old=new Set(f.orders.map(o=>o.shipmentId)),now=w.minute;
  const demands=f.demands.filter(d=>!businessWindDownAt(w,d.buyerId)&&!businessWindDownAt(w,d.supplierId)&&!old.has(d.id)&&(d.earliestMinute??0)<=now&&d.deadlineMinute>=now);
  if(f.replenishment?.length){
   const projection=freightInventory(w);
-  demands.push(...freightReorderReview(projection,f.replenishment,now).demands);
+  demands.push(...freightReplenishmentReview(s,projection).demands);
  }
  for(let i=demands.length-1;i>=0;i--){const d=demands[i];if(businessWindDownAt(w,d.buyerId)||businessWindDownAt(w,d.supplierId)){demands.splice(i,1);continue;}if(d.alternativeSuppliers)demands[i]={...d,alternativeSuppliers:d.alternativeSuppliers.filter(a=>!businessWindDownAt(w,a.supplierId))};}
  const offers=f.offers.filter(o=>!businessWindDownAt(w,o.contract.carrierId)&&o.contract.departMinute>=now&&o.contract.departMinute<now+STEP);
@@ -1402,7 +1416,7 @@ export function pilotFreightReview(s){
  const w=s.calendar,f=w.freight,plan=freightEventPlan(w,f);
  const projection=freightInventory(w);
  const materialCommitments=freightWorkCommitments(w);
- return {synthetic:true,projection,materialCommitments,ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReorderReview(projection,f.replenishment,w.minute).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
+ return {synthetic:true,projection,materialCommitments,ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReplenishmentReview(s,projection).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
 }
 function choose(s){
  settleWindDownEmployment(s);
