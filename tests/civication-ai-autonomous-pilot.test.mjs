@@ -3419,3 +3419,53 @@ test('9D-50L population capitalization funds 108 actual workers from 27 owner ac
  assert.equal(fundedWork(end).length,108);assert.equal(r.payroll.paidWageOre,1296000);assert.equal(r.balanceOre,321000);
  assert.ok(e.ok&&r.ok&&Object.keys(end.profiles).every(id=>reconcileEconomy(end,id).ok));
 });
+
+import {settleBusinessDividend,businessDividendReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+function dividendFixture(){
+ const s=operatingFixture(4,(c,p)=>{
+  for(const id of Object.keys(p)){
+   c.agents[id].balanceOre=100000;
+   Object.assign(p[id].economyPolicy,{foodReserveOre:10000,rentOre:20000,fixedOre:10000,aidDailyCapOre:0});
+   delete p[id].economyPolicy.sharedHousing;
+  }
+ });
+ return settleBusinessCapital(s,round([30000,15000]));
+}
+const dividend=(amountOre=3001,roundId='div1')=>({synthetic:true,businessId:'reuse-store',roundId,amountOre,acceptedActorIds:['npc:0','npc:1']});
+test('9D-50M paid-in principal cannot be distributed as profit',()=>{
+ const s=dividendFixture(),t=advancePilot(s,s.calendar.minute+1);
+ assert.equal(businessDividendReview(t,'reuse-store').distributableOre,0);
+ assert.throws(()=>settleBusinessDividend(t,dividend(1)));
+});
+test('9D-50M completed trade funds proportional dividend and reconciles household accounts',()=>{
+ const s=advancePilot(dividendFixture(),900),before=JSON.stringify(s),cash=businessEconomyReview(s,'reuse-store');
+ assert.ok(cash.distributableOre>=3001);
+ const t=settleBusinessDividend(s,dividend()),r=businessDividendReview(t,'reuse-store'),after=businessEconomyReview(t,'reuse-store');
+ assert.equal(r.paidOre,3001);assert.equal(r.records[0].amountOre,2001);assert.equal(r.records[1].amountOre,1000);
+ assert.equal(after.balanceOre,cash.balanceOre-3001);assert.equal(after.receiptsOre,cash.receiptsOre);assert.equal(after.contributedCapitalOre,45000);
+ assert.equal(reconcileEconomy(t,'npc:0').dividendsReceivedOre,2001);assert.equal(reconcileEconomy(t,'npc:1').dividendsReceivedOre,1000);
+ assert.ok(r.ok&&after.ok&&Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.equal(JSON.stringify(s),before);
+});
+test('9D-50M excess distribution, missing consent and repeated round rejected atomically',()=>{
+ const s=advancePilot(dividendFixture(),900),before=JSON.stringify(s),limit=businessDividendReview(s,'reuse-store').distributableOre;
+ assert.throws(()=>settleBusinessDividend(s,dividend(limit+1)));
+ assert.throws(()=>settleBusinessDividend(s,{...dividend(1),acceptedActorIds:['npc:0']}));
+ assert.equal(JSON.stringify(s),before);
+ const t=settleBusinessDividend(s,dividend(1));assert.throws(()=>settleBusinessDividend(t,dividend(1)));
+});
+test('9D-50M paid distribution is conserved across reload and future settlement',()=>{
+ const s=advancePilot(dividendFixture(),900),t=settleBusinessDividend(s,dividend(3000)),u=advancePilot(JSON.parse(JSON.stringify(t)),1440);
+ assert.equal(businessDividendReview(u,'reuse-store').paidOre,3000);
+ assert.ok(Object.keys(u.profiles).every(id=>reconcileEconomy(u,id).ok));
+ assert.deepEqual(businessDividendReview(JSON.parse(JSON.stringify(u)),'reuse-store'),businessDividendReview(u,'reuse-store'));
+});
+test('9D-50M tampered dividend evidence or allocation fails closed',()=>{
+ const s=settleBusinessDividend(advancePilot(dividendFixture(),900),dividend()),t=structuredClone(s);
+ t.calendar.businessDividends[0].amountOre++;
+ assert.throws(()=>businessDividendReview(t,'reuse-store'));
+ const u=structuredClone(s);u.calendar.businessDividends[0].amountOre++;u.calendar.businessDividends[1].amountOre--;
+ for(const [id,delta] of [['npc:0',1],['npc:1',-1]]){
+  u.calendar.agents[id].balanceOre+=delta;u.economy.accounts[id].entries.find(e=>e.kind==='business-dividend-received').amountOre+=delta;
+ }
+ assert.throws(()=>businessDividendReview(u,'reuse-store'));
+});
