@@ -3038,3 +3038,54 @@ test('9D-44 merchant payout reconciliation detects missing, duplicated and alter
   assert.equal(r.inventoryOk,true);assert.equal(r.payoutsOk,false);assert.equal(r.ok,false);
  }
 });
+
+function operatingFixture(count=4,mutate=()=>{}){
+ return businessFixture(count,(c,p)=>{
+  for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.operations={synthetic:true,cycleDays:1,rentOre:2000,utilitiesOre:500,otherOre:500,cashReserveOre:0};
+  mutate(c,p);
+ });
+}
+test('9D-45 assessed fixed costs are charged once per business not per listing',()=>{
+ const s=operatingFixture(),a=advancePilot(s,900),t=advancePilot(a,1440),r=businessEconomyReview(t,'reuse-store');
+ assert.equal(businessEconomyReview(a,'reuse-store').operations.assessedOre,0);
+ assert.equal(r.operations.cycles,1);assert.equal(r.operations.rentAssessedOre,2000);assert.equal(r.operations.utilitiesAssessedOre,500);
+ assert.equal(r.operations.assessedOre,3000);assert.equal(r.operations.paidOre,3000);assert.equal(r.operations.arrearsOre,0);
+ assert.equal(r.balanceOre,21000);assert.equal(r.operations.netCashFlowOre,5000);assert.ok(r.ok);
+});
+test('9D-45 insufficient operating cash creates arrears without negative balance or new capital',()=>{
+ const s=operatingFixture(4,c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=1000;});
+ const t=advancePilot(s,1440),r=businessEconomyReview(t,'reuse-store');
+ assert.equal(saleBookings(t).length,0);assert.equal(r.balanceOre,0);assert.equal(r.operations.paidOre,1000);
+ assert.equal(r.operations.arrearsOre,2000);assert.equal(r.operations.liquidity,'arrears');assert.equal(r.availableOre,0);
+ const u=advancePilot(t,2880),v=businessEconomyReview(u,'reuse-store');
+ assert.equal(v.operations.assessedOre,6000);assert.equal(v.operations.paidOre,1000);assert.equal(v.operations.arrearsOre,5000);
+});
+test('9D-45 operating reserve limits acquisition commitments across listings',()=>{
+ const t=advancePilot(operatingFixture(4,c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.operations.cashReserveOre=9000;}),601);
+ const r=businessEconomyReview(t,'reuse-store');assert.equal(r.availableOre,7000);assert.equal(saleBookings(t).length,0);
+});
+test('9D-45 future bills are not assessed before the agreed cycle boundary',()=>{
+ const s=operatingFixture(4,c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.operations.cycleDays=2;});
+ const t=advancePilot(s,1440),u=advancePilot(t,2880);
+ assert.equal(businessEconomyReview(t,'reuse-store').operations.assessedOre,0);
+ assert.equal(businessEconomyReview(u,'reuse-store').operations.assessedOre,3000);
+});
+test('9D-45 inconsistent or modified operating contracts fail closed',()=>{
+ assert.throws(()=>operatingFixture(4,c=>{c.catalog['used-work-b'].outfitPurchase.secondhand.business.operations.rentOre++;}));
+ assert.throws(()=>operatingFixture(4,c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.operations.cycleDays=0;}));
+ const s=operatingFixture();s.calendar.catalog['used-work'].outfitPurchase.secondhand.business.operations.otherOre++;
+ assert.throws(()=>advancePilot(s,900));
+});
+test('9D-45 replay across trade and operating cycle is deterministic',()=>{
+ const s=operatingFixture(),a=advancePilot(s,1440);
+ for(const minute of [601,630,725,1439]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),1440);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(businessEconomyReview(a,'reuse-store'),businessEconomyReview(b,'reuse-store'));
+ }
+});
+test('9D-45 108 residents and shared business reconcile after fixed expenses',()=>{
+ const t=advancePilot(operatingFixture(108),1440),r=businessEconomyReview(t,'reuse-store');
+ assert.equal(r.receiptsOre,648000);assert.equal(r.payoutOre,432000);assert.equal(r.operations.paidOre,3000);
+ assert.equal(r.balanceOre,645000);assert.equal(r.operations.netCashFlowOre,213000);assert.ok(r.ok);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
