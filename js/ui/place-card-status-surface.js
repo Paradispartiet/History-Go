@@ -43,13 +43,13 @@
   // The existing owners then reuse these links instead of re-inserting stale
   // unversioned CSS after the larger PlaceCard typography has loaded.
   function loadPlaceSheetTypographyStyles() {
-    const version = "20261102-visible-layout6";
+    const version = "20261216-sources-popup1";
     const styles = [
       ["data-hg-place-unified-style", "css/place-unified-surface.css"],
       ["data-hg-place-sheet-style", "css/place-sheet.css"],
       ["data-hg-place-sheet-phase6-style", "css/place-sheet-phase6.css"],
       ["data-hg-place-sheet-reading-style", "css/place-sheet-reading.css"],
-      ["data-hg-place-sheet-sources-style", "css/place-sheet-sources.css"],
+      ["data-hg-place-sheet-sources-style", "css/place-sheet-sources.css?v=20261216-popup1"],
       ["data-hg-place-sheet-learning-style", "css/place-sheet-learning.css"],
       ["data-hg-place-sheet-special-style", "css/place-sheet-special.css"]
     ];
