@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: production/parkteatret-recovery-20261215
-          fetch-depth: 1
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -43,4 +43,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Stage Parkteatret licensed image candidates and provenance (not activated)"
-          git push origin HEAD:refs/heads/production/parkteatret-recovery-20261215
+          for attempt in 1 2 3; do
+            git fetch origin refs/heads/production/parkteatret-recovery-20261215
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort
+              echo "Concurrent candidate-file conflict; preserve review artifact and stop."
+              exit 1
+            fi
+            if git push origin HEAD:refs/heads/production/parkteatret-recovery-20261215; then
+              exit 0
+            fi
+          done
+          echo "Concurrent branch updates persisted; review artifact retained."
+          exit 1
