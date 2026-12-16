@@ -2493,3 +2493,21 @@ body.hg-app #placeCard #pcPeopleList .pc-person-image-kind{
   font-weight: 800;
   letter-spacing: .015em;
 }
+
+/* Contextual People: compact, expandable portrait rounds, without cards. */
+#placeCard .pc-people-context-host{display:flex;flex-direction:column;gap:12px;margin-block:14px;min-width:0}
+#placeCard .pc-people-context-group{min-width:0}
+#placeCard .pc-people-context-group>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:64px}
+#placeCard .pc-people-context-group>summary::-webkit-details-marker{display:none}
+#placeCard .pc-people-context-group>summary::after{content:"+";margin-inline-start:auto;font-size:20px}
+#placeCard .pc-people-context-group[open]>summary::after{content:"−"}
+#placeCard .pc-people-context-cover,#placeCard .pc-people-context-portrait{display:grid;place-items:center;position:relative;overflow:hidden;border-radius:50%;aspect-ratio:1;flex:none;background:rgba(128,128,128,.16)}
+#placeCard .pc-people-context-cover{width:64px}
+#placeCard .pc-people-context-portrait{width:56px}
+#placeCard .pc-people-context-cover img,#placeCard .pc-people-context-portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#placeCard .pc-people-context-title{font-weight:650;min-width:0;overflow-wrap:anywhere}
+#placeCard .pc-people-context-title small{display:block;font-weight:400;opacity:.75}
+#placeCard .pc-people-context-members{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-inline:contain;padding:10px 2px}
+#placeCard .pc-people-context-person{display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 0 86px;min-width:0;border:0;background:none;color:inherit;font:inherit;font-size:12px;text-align:center;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+#placeCard .pc-people-context-person small{font-size:10px;opacity:.75}
+#placeCard .pc-people-context-group summary:focus-visible,#placeCard .pc-people-context-person:focus-visible{outline:2px solid currentColor;outline-offset:2px}
