@@ -147,7 +147,10 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/300"
     },
     "size": "Opptil 11 cm i sjøen; ofte mindre.",
-    "sizeSource": "https://snl.no/stingsild"
+    "sizeSource": "https://snl.no/stingsild",
+    "diet": "Små krepsdyr, insektlarver, leddormer og fiskeegg.",
+    "dietSource": "https://www.atlanterhavsparken.no/arter/trepigget-stingsild",
+    "dietSourceLabel": "Atlanterhavsparken"
   },
   "emne_fauna_glassvar": {
     "latin": "Lepidorhombus whiffiagonis",
@@ -351,7 +354,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12305"
-    }
+    },
+    "diet": "Virvelløse bunndyr.",
+    "dietSource": "https://www.fishbase.se/summary/7633",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_blaastaal": {
     "latin": "Labrus mixtus",
@@ -538,7 +544,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/26842"
-    }
+    },
+    "diet": "Krepsdyr, småfisk og børstemark.",
+    "dietSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=826&id=481",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_oyepal": {
     "latin": "Trisopterus esmarkii",
@@ -570,7 +579,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/22381"
-    }
+    },
+    "diet": "Virvelløse dyr og småfisk.",
+    "dietSource": "https://www.fishbase.se/summary/Hippoglossoides-platessoides",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_rodspette": {
     "latin": "Pleuronectes platessa",
@@ -738,7 +750,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/19646"
-    }
+    },
+    "diet": "Små krepsdyr, særlig hoppekreps og tanglopper.",
+    "dietSource": "https://artsdatabanken.no/Widgets/237673/Bergkutling",
+    "dietSourceLabel": "Artsdatabanken"
   },
   "emne_fauna_breiflabb": {
     "latin": "Lophius piscatorius",
@@ -820,7 +835,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10645"
-    }
+    },
+    "diet": "Bunnlevende krepsdyr og børstemark.",
+    "dietSource": "https://www.fishbase.se/summary/Agonus_cataphractus.html",
+    "dietSourceLabel": "FishBase"
   }
 ,
 
@@ -968,7 +986,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9141"
-    }
+    },
+    "diet": "Små krepsdyr, børstemark, bløtdyr og fiskeegg.",
+    "dietSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=233&genusname=Pholis&speciesname=gunnellus",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_tretradet_tangbrosme": {
     "latin": "Gaidropsarus vulgaris",
@@ -1029,7 +1050,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/24181"
-    }
+    },
+    "diet": "Små virvelløse dyr, særlig mark og krepsdyr.",
+    "dietSource": "https://fishbase.se/summary/SpeciesSummary.php?id=23&lang=English",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_firetradet_tangbrosme": {
     "latin": "Enchelyopus cimbrius",
@@ -1663,7 +1687,10 @@ const faunaFactProfiles={
       "year": 2023,
       "area": "Fastlands-Norge med havområder",
       "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/2100"
-    }
+    },
+    "diet": "Variert animalsk føde, blant annet insekter, mark, krepsdyr, bløtdyr og fisk.",
+    "dietSource": "https://www.fishbase.org/summary/Salvelinus_fontinalis.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_sandkryper": {
     "latin": "Gobio gobio",
@@ -1685,7 +1712,10 @@ const faunaFactProfiles={
       "year": 2023,
       "area": "Fastlands-Norge med havområder",
       "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/1606"
-    }
+    },
+    "diet": "Insektlarver, bløtdyr og krepsdyr.",
+    "dietSource": "https://www.fishbase.org/Ecology/Gobio_gobio",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_vederbuk": {
     "latin": "Leuciscus idus",
@@ -1716,7 +1746,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/24524"
-    }
+    },
+    "diet": "Små virvelløse bunndyr, særlig insekter og krepsdyr; også fiskeegg og fiskelarver.",
+    "dietSource": "https://www.fishbase.se/Ecology/Cottus_gobio",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_karpe": {
     "latin": "Cyprinus carpio",
@@ -1739,7 +1772,10 @@ const faunaFactProfiles={
       "year": 2023,
       "area": "Fastlands-Norge med havområder",
       "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/1423"
-    }
+    },
+    "diet": "Bunnsøkende alteter; blant annet insekter, krepsdyr, leddormer, bløtdyr, fiskeegg og plantemateriale.",
+    "dietSource": "https://animaldiversity.org/accounts/Cyprinus_carpio/",
+    "dietSourceLabel": "Animal Diversity Web"
   },
   "emne_fauna_piggskate": {
     "latin": "Raja clavata",
@@ -1754,7 +1790,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1196"
-    }
+    },
+    "diet": "Bunndyr, særlig krepsdyr, samt fisk.",
+    "dietSource": "https://www.fishbase.se/summary/raja-clavata.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_kloskate": {
     "latin": "Amblyraja radiata",
