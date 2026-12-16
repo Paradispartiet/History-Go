@@ -17,6 +17,7 @@ type PlaceSheetSourcesRuntime = Window & typeof globalThis & {
 
 const runtime = window as PlaceSheetSourcesRuntime;
 let hydrationGeneration = 0;
+let sourceCardObserver: MutationObserver | null = null;
 
 function text(value: unknown): string {
   return String(value == null ? "" : value).trim();
@@ -171,8 +172,21 @@ function ensureSlot(): HTMLElement | null {
   if (!(root instanceof HTMLElement)) return null;
   let slot = root.querySelector<HTMLElement>('[data-hg-place-sheet-sources="1"]');
   if (!(slot instanceof HTMLElement)) {
-    slot = document.createElement("section");
+    slot = document.createElement("dialog");
     slot.className = "pc-sheet-sources";
+    slot.setAttribute("aria-label", "Kilder");
+    const dialog = slot as HTMLDialogElement;
+    dialog.addEventListener("click", event => {
+      if (event.target instanceof Element && event.target.closest("[data-hg-place-sources-close]")) dialog.close();
+    });
+    sourceCardObserver?.disconnect();
+    const card = root.closest("#placeCard");
+    if (card) {
+      sourceCardObserver = new MutationObserver(() => {
+        if (dialog.open && (card.getAttribute("aria-hidden") === "true" || !card.classList.contains("is-open") || text((card as HTMLElement).dataset.currentPlaceId) !== text(dialog.dataset.placeId))) dialog.close();
+      });
+      sourceCardObserver.observe(card, { attributes: true, attributeFilter: ["aria-hidden", "class", "data-current-place-id"] });
+    }
     slot.setAttribute("data-hg-place-sheet-sources", "1");
     slot.setAttribute("data-hg-place-sheet-section", "sources");
     slot.hidden = true;
@@ -198,6 +212,7 @@ function placeFor(placeId: string): PlaceLike | null {
 }
 
 function invalidate(slot: HTMLElement): void {
+  if (slot instanceof HTMLDialogElement && slot.open) slot.close();
   slot.replaceChildren();
   slot.hidden = true;
   delete slot.dataset.placeId;
@@ -214,7 +229,7 @@ async function hydrate(placeId: string): Promise<void> {
   if (generation !== hydrationGeneration || !slot.isConnected) return;
   const shellId = text(slot.closest<HTMLElement>('[data-hg-place-sheet-shell="1"]')?.dataset.placeId);
   if (shellId && shellId !== id) return;
-  slot.innerHTML = renderCanonicalSourcesHtml(place, context.visibleArticles);
+  slot.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk ×</button>` + renderCanonicalSourcesHtml(place, context.visibleArticles);
   slot.dataset.placeId = id;
   slot.hidden = false;
 }
