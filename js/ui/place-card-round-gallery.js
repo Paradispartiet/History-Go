@@ -7,8 +7,8 @@
   const card = document.getElementById("placeCard");
   if (!card) return;
 
-  // People and Badges remain in the original right-hand PlaceCard collection grid.
-  // Only other rounds are expanded into full-size editorial images.
+  // Preserve the canonical People and Badges actions. People also receives
+  // contextual group rounds; other collections retain their editorial galleries.
   const rounds = [
     { id: "pcNatureIcon", section: "about", label: "Natur" },
     // The canonical Objects and category collections remain source-owned,
@@ -308,6 +308,166 @@
     about.appendChild(host);
   }
 
+
+  // Contextual People rounds are views of the existing, place-linked popup.
+  // Do not duplicate the registry or replace its canonical click handlers.
+  function peopleRows() {
+    const seen = new Set();
+    return Array.from(original("pcPeopleList")?.querySelectorAll("button[data-person]") || []).flatMap(button => {
+      const id = String(button.dataset.person || "").trim();
+      const name = String(button.querySelector(".pc-person-name")?.textContent || "").trim();
+      if (!id || !name || seen.has(id)) return [];
+      seen.add(id);
+      const image = button.querySelector("img");
+      return [{
+        id, name,
+        year: String(button.querySelector(".pc-person-year")?.textContent || "").trim(),
+        image: image?.getAttribute("src") || "",
+        alt: image?.alt || name,
+        illustration: Boolean(button.querySelector(".pc-person-image-kind"))
+      }];
+    });
+  }
+
+  function recordedCentury(value) {
+    // The registry's displayed year may be a lifetime or another recorded
+    // date. Never present it as the year of the person's link to the place.
+    const match = String(value || "").match(/^(\d{4})(?:\s*[-–—]\s*(?:\d{4})?)?$/);
+    if (!match) return null;
+    const year = Number(match[1]);
+    return year >= 1000 && year <= 2099 ? Math.floor(year / 100) * 100 : null;
+  }
+
+  function buildPeopleGroups(rows, place) {
+    const byId = new Map(rows.map(row => [row.id, row]));
+    const used = new Set();
+    const groups = [];
+    for (const entry of Array.isArray(place?.people_groups) ? place.people_groups : []) {
+      const title = typeof entry?.title === "string" ? entry.title.trim() : "";
+      if (!title || !Array.isArray(entry.person_ids)) continue;
+      const members = [];
+      for (const id of entry.person_ids) {
+        if (!byId.has(id) || used.has(id)) continue;
+        used.add(id);
+        members.push(byId.get(id));
+      }
+      if (members.length) groups.push({
+        title, members, section: sections.includes(entry.section) ? entry.section : "history"
+      });
+    }
+    const buckets = new Map();
+    rows.filter(row => !used.has(row.id)).forEach(row => {
+      const key = recordedCentury(row.year);
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(row);
+    });
+    const ordered = Array.from(buckets.entries()).sort(([a], [b]) => (a ?? Infinity) - (b ?? Infinity));
+    ordered.forEach(([century, members], index) => {
+      const title = century === null
+        ? (groups.length || ordered.length > 1 ? "Andre personer knyttet til stedet" : "Personer knyttet til stedet")
+        : "Registrerte årstall: " + century + "–" + (century + 99);
+      // An uncurated grouping describes the registry, not the surrounding
+      // historical text. The first group is a compact introduction.
+      const section = !groups.length && index === 0 ? "about" : "history";
+      groups.push({ title, members, section });
+    });
+    return groups;
+  }
+
+  function peoplePortrait(row, className) {
+    const circle = document.createElement("span");
+    circle.className = className;
+    const fallback = document.createElement("span");
+    fallback.textContent = row.name.split(/\s+/).slice(0, 2).map(word => Array.from(word)[0] || "").join("");
+    fallback.setAttribute("aria-hidden", "true");
+    circle.appendChild(fallback);
+    if (row.image) {
+      const image = document.createElement("img");
+      image.alt = row.alt;
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.addEventListener("error", () => { image.remove(); fallback.hidden = false; }, { once: true });
+      fallback.hidden = true;
+      image.src = row.image;
+      circle.appendChild(image);
+    }
+    return circle;
+  }
+
+  function renderPeopleGroup(group) {
+    const details = document.createElement("details");
+    details.className = "pc-people-context-group";
+    const summary = document.createElement("summary");
+    const representative = group.members.find(row => row.image) || group.members[0];
+    summary.appendChild(peoplePortrait(representative, "pc-people-context-cover"));
+    const title = document.createElement("span");
+    title.className = "pc-people-context-title";
+    title.textContent = group.title;
+    const count = document.createElement("small");
+    count.textContent = group.members.length + (group.members.length === 1 ? " person" : " personer");
+    title.appendChild(count);
+    summary.appendChild(title);
+    const members = document.createElement("div");
+    members.className = "pc-people-context-members";
+    group.members.forEach(row => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "pc-people-context-person";
+      button.dataset.pcPeopleContextPerson = row.id;
+      button.appendChild(peoplePortrait(row, "pc-people-context-portrait"));
+      const label = document.createElement("span");
+      label.textContent = row.name;
+      button.appendChild(label);
+      if (row.illustration) {
+        const note = document.createElement("small");
+        note.textContent = "Illustrasjon";
+        button.appendChild(note);
+      }
+      button.onclick = event => {
+        event.stopPropagation();
+        const current = Array.from(original("pcPeopleList")?.querySelectorAll("button[data-person]") || [])
+          .find(source => source.dataset.person === row.id);
+        current?.click();
+      };
+      members.appendChild(button);
+    });
+    details.append(summary, members);
+    return details;
+  }
+
+  function syncPeopleGroups(shell, placeId) {
+    const rows = peopleRows();
+    const place = Array.isArray(window.PLACES) ? window.PLACES.find(p => String(p?.id || "") === placeId) : null;
+    const groups = rows.length > 1 ? buildPeopleGroups(rows, place) : [];
+    const bySection = new Map();
+    for (const group of groups) {
+      const section = sectionAnchor(shell, group.section) ? group.section : "about";
+      if (!bySection.has(section)) bySection.set(section, []);
+      bySection.get(section).push(group);
+    }
+    for (const section of sections) {
+      const existing = Array.from(shell.querySelectorAll("[data-pc-people-context-section]"))
+        .find(node => node.dataset.pcPeopleContextSection === section);
+      const anchor = sectionAnchor(shell, section);
+      const selected = bySection.get(section);
+      if (!anchor || !selected?.length) {
+        existing?.remove();
+        continue;
+      }
+      const gallery = anchor.nextElementSibling?.dataset.pcRoundGallerySection === section
+        ? anchor.nextElementSibling : anchor;
+      const host = existing || document.createElement("div");
+      host.className = "pc-people-context-host";
+      host.dataset.pcPeopleContextSection = section;
+      const signature = JSON.stringify([placeId, selected]);
+      if (host.dataset.peopleContextSignature !== signature) {
+        host.replaceChildren(...selected.map(renderPeopleGroup));
+        host.dataset.peopleContextSignature = signature;
+      }
+      if (gallery.nextElementSibling !== host) gallery.insertAdjacentElement("afterend", host);
+    }
+  }
+
   function sync() {
     const shell = card.querySelector('[data-hg-place-sheet-shell="1"]');
     const placeId = card.dataset.currentPlaceId || "";
@@ -322,6 +482,7 @@
     sections.forEach(section => syncSection(shell, section));
     syncAerialPhoto(shell, placeId);
     syncBrands(shell);
+    syncPeopleGroups(shell, placeId);
   }
 
   function schedule() {
@@ -338,7 +499,7 @@
     if (mutations.some(mutation => {
       const node = mutation.target;
       return !(node instanceof Element)
-        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand, [data-pc-aerial-photo]");
+        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand, [data-pc-aerial-photo], .pc-people-context-host");
     })) schedule();
   });
   observer.observe(card, {
