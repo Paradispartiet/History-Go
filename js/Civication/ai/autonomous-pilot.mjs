@@ -5,11 +5,12 @@ import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
 import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWorkCommitments} from './freight-batch.mjs';
 import {replayFreight} from './business-freight.mjs';
 import {replayOperatingCash} from './operating-cash.mjs';
+import {enterpriseFormationReview} from './production-supply-planner.mjs';
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy,savingsBankReview,validateBankBusinessJournal,estatePurchaseHeadroom} from './household-economy.mjs';
-import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
+import {initializeCareer,runLaborMarket,planStudy,observeCareer,validateCareerCatalog} from './career-education.mjs';
 import {initializeCulture,planCulture,observeCulture,planFutureCulture,settleFutureCulture} from './culture-invitations.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const int=n=>Number.isSafeInteger(n)&&n>=0;
@@ -726,7 +727,7 @@ function initializeBusinesses(s,initial=false){
   return !contracts.some(h=>h.businessId===q.businessId&&h.operations)||j.wageOrePerHour!==q.wageOrePerHour;
  })||new Set(linked.map(j=>j.eventId)).size!==linked.length))throw Error('Business career pilot requires distinct funded roles');
  // Preserve the saved single-employer contract shape for existing pilots.
- const marketContract=employerIds.length?{...(employerIds.length===1?{businessId:employerIds[0]}:{businessIds:employerIds}),jobs:structuredClone(careerJobs),marketChanges:structuredClone(s.career.catalog.marketChanges??[]),actorIds:Object.keys(s.career.actors).sort(cmp)}:null;
+ const marketContract=businessCareerContract(s,employerIds);
  if(initial&&marketContract)s.businessCareer=marketContract;
  if(JSON.stringify(s.businessCareer??null)!==JSON.stringify(marketContract))throw Error('Changed business career contract');
  const employees=[];
@@ -752,6 +753,7 @@ function initializeBusinesses(s,initial=false){
  if(contracts.some(h=>h.operations)){if(initial)s.calendar.businessStartedMinute=s.businessStartedMinute;if(s.calendar.businessStartedMinute!==s.businessStartedMinute)throw Error('Changed operating start');}
  if(contracts.some(h=>h.operations)&&(!int(s.businessStartedMinute)||s.businessStartedMinute>s.calendar.minute))throw Error('Invalid business operating history');
  if(JSON.stringify(s.businessContracts??[])!==JSON.stringify(contracts))throw Error('Changed business account requires a new pilot');
+ validateBusinessFormations(s,contracts);
  validateBusinessCapital(s,contracts);
  validateBusinessShareTrades(s,contracts);
  validateBusinessDividends(s,contracts);
@@ -787,7 +789,7 @@ function cashReview(openingCashOre,trade){
 }
 function businessState(w,h,origin){
  const operations=h.operations;
- if(operations)return operatingBusinessState(w,h,origin);
+ if(operations)return operatingBusinessState(w,h,businessOrigin(w,h.businessId,origin));
 
  const trade={receiptsOre:0,payoutOre:0,reservedPayoutOre:0,acquired:0};
  for(const id of h.listingIds){const t=merchantTrade(w,w.catalog[id]);for(const k of Object.keys(trade))trade[k]+=t[k];}
@@ -890,6 +892,8 @@ function operatingBusinessState(w,h,origin){
  for(let i=1;i<=cycles;i++)events.push({minute:(Math.floor(origin/1440)+i*q.cycleDays)*1440,order:2,kind:'bill',amount:cycleOre});
  if(w.freight)events.push(...(freightEventPlan(w,w.freight).events[h.businessId]??[]));
  for(const e of w.businessCapital??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:0,kind:'capital-credit',amount:e.amountOre,ref:e.ref});
+ const formation=(w.businessFormations??[]).find(e=>e.businessId===h.businessId);
+ if(formation)events.push({minute:formation.minute,order:1,kind:'formation-cost',amount:formation.openingCostOre});
  for(const e of w.savingsBankEvents??[]){
   if(e.businessId!==h.businessId)continue;
   const loanRef=JSON.stringify(['9d50-business-loan',e.bankId,e.loanId]);
@@ -900,9 +904,9 @@ function operatingBusinessState(w,h,origin){
  for(const e of w.businessDividends??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'dividend-debit',amount:e.amountOre,ref:e.ref});
  for(const e of w.businessEstateSales??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'estate-receipt',amount:e.amountOre,ref:e.ref});
  if(closure)events.push({minute:closure.minute,order:6,kind:'liquidation-close',billsWrittenOffOre:closure.billsWrittenOffOre});
- const {liquidation,estateReceiptsOre,receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
+ const {formationCostOre,liquidation,estateReceiptsOre,receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
  const production=h.products?.map(p=>productState(w,h,p));
- return {...(estateReceiptsOre!==undefined?{estateReceiptsOre}:{}),...(liquidation?{liquidation}:{}), ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ return {...(formationCostOre!==undefined?{formationCostOre}:{}),...(estateReceiptsOre!==undefined?{estateReceiptsOre}:{}),...(liquidation?{liquidation}:{}), ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -1914,7 +1918,7 @@ export function settleBusinessBankLoan(s,terms){
  const before=businessState(w,h,next.businessStartedMinute),now=w.minute;
  if(businessWindDownAt(w,h.businessId))throw Error('Business is winding down');
  const banking=savingsBankReview(next),active=banking.loans.filter(q=>q.businessId===h.businessId&&q.outstandingPrincipalOre>0);
- const periods=Math.floor(now/10080)-Math.floor(next.businessStartedMinute/10080);
+ const periods=Math.floor(now/10080)-Math.floor(businessOrigin(w,h.businessId,next.businessStartedMinute)/10080);
  if(periods<1||before.operations.arrearsOre>0||before.operations.netTradingLessAssessedOre<=0||active.some(q=>q.status==='overdue'||q.restructure))throw Error('Insufficient observed business repayment capacity');
  if((w.businessDividends??[]).some(e=>e.businessId===h.businessId&&e.minute===now))throw Error('Loan and dividend require separate decision minutes');
  const q={synthetic:true,kind:'business-loan-open',bankId:terms.bankId,loanId:terms.loanId,businessId:h.businessId,principalOre:terms.principalOre,weeks:terms.weeks,weeklyRateBps:terms.weeklyRateBps,minute:now};
@@ -2118,4 +2122,79 @@ export function businessRecoveryReview(s){
   rows.push({actorId:id,oldBusinessId,businessId,jobId:a.jobId,lossDay:loss.day,hireDay:hire?.day??null,daysToReemployment:hire?hire.day-loss.day:null,certificates:a.certificates.map(x=>x.certificate),status:hire?'reemployed':'seeking-work',recoveryEarnedOre,recoveryPaidOre});
  }
  return {synthetic:true,minute:w.minute,affected:rows.length,reemployed:rows.filter(r=>r.status==='reemployed').length,seekingWork:rows.filter(r=>r.status==='seeking-work').length,rows,scope:'Authored multi-employer market; no automatic reopening, unverified vacancies or new company creation'};
+}
+
+// 9D-50Z: explicit funded establishment on an unused authored venue.
+// The enterprise planner supplies consent, demand and affordability gates.
+// No automatic incorporation, equipment inventory or new geographic assets.
+function businessOrigin(w,id,origin){return (w.businessFormations??[]).find(e=>e.businessId===id)?.minute??origin;}
+function businessCareerContract(s,ids){
+ return ids.length?{...(ids.length===1?{businessId:ids[0]}:{businessIds:ids}),jobs:structuredClone(s.career.catalog.jobs),marketChanges:structuredClone(s.career.catalog.marketChanges??[]),actorIds:Object.keys(s.career.actors).sort(cmp)}:null;
+}
+function validateBusinessFormations(s,contracts){
+ const w=s.calendar,rows=w.businessFormations??[],ids=new Set(),places=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore formation history');
+ for(const e of rows){
+  const h=contracts.find(x=>x.businessId===e?.businessId);
+  if(e?.synthetic!==true||e.accepted!==true||!h?.operations||h.openingCashOre!==0||h.placeId!==e.placeId||ids.has(e.businessId)||places.has(e.placeId)||contracts.some(x=>x.businessId!==e.businessId&&x.placeId===e.placeId)||!int(e.minute)||e.minute<s.businessStartedMinute||e.minute>w.minute||!int(e.openingCostOre)||!e.openingCostOre||!int(e.capitalOre)||e.capitalOre<=e.openingCostOre||!Array.isArray(e.founders)||!e.founders.length||!Array.isArray(e.events)||e.events.length!==3||e.events.some(x=>JSON.stringify(w.catalog[x.id])!==JSON.stringify(x))||JSON.stringify(s.career.catalog.jobs.find(j=>j.id===e.job.id))!==JSON.stringify(e.job))throw Error('Invalid formation evidence');
+  ids.add(e.businessId);places.add(e.placeId);
+  const capital=(w.businessCapital??[]).filter(x=>x.businessId===e.businessId&&x.roundId==='formation');
+  if(capital.length!==e.founders.length||capital.some(x=>x.minute!==e.minute)||e.founders.some(f=>capital.filter(x=>x.actorId===f.actorId&&x.amountOre===f.contributionOre).length!==1)||capital.reduce((n,x)=>n+x.amountOre,0)!==e.capitalOre)throw Error('Unfunded formation evidence');
+  if((w.businessCapital??[]).some(x=>x.businessId===e.businessId&&x.minute<e.minute))throw Error('Capital before formation');
+  const cash=businessState(w,h,s.businessStartedMinute);
+  if(cash.formationCostOre!==e.openingCostOre)throw Error('Unreconciled formation expense');
+ }
+}
+export function establishEnterprise(s,{synthetic,accepted,plan,listing,workEvent,productEvent,job,customers=[]}={}){
+ validate(s);
+ if(synthetic!==true||accepted!==true||s.calendar.archive||s.calendar.freight||!Array.isArray(customers)||!Object.keys(s.career.actors).length)throw Error('Invalid accepted enterprise establishment');
+ const next=structuredClone(s);initializeBusinesses(next);
+ next.businessContracts??=[];
+ const w=next.calendar,now=w.minute,review=enterpriseFormationReview(next,[plan]).plans[0];
+ if(!review.eligible)throw Error('Enterprise formation constraints failed');
+ const id=plan.businessId,events=[listing,workEvent,productEvent];
+ if(events.some(e=>!e||typeof e.id!=='string'||!e.id.trim()||own(w.catalog,e.id)||e.placeId!==plan.placeId)||new Set(events.map(e=>e.id)).size!==3)throw Error('Invalid new enterprise events');
+ const q=listing.outfitPurchase?.secondhand,b=q?.business;
+ if(b?.id!==id||b.openingCashOre!==0||q.stock!==0||!merchantListing(listing)||!b.operations||workEvent.businessEmployment?.businessId!==id||workEvent.businessEmployment?.production?.eventId!==productEvent.id||workEvent.businessEmployment?.production?.input||workEvent.businessEmployment?.production?.freightInputs||productEvent.businessProduct?.businessId!==id||job?.eventId!==workEvent.id||!int(job.opensDay)||job.opensDay<=Math.floor(now/1440))throw Error('Invalid authored enterprise operation');
+ if(!int(job.positions)||!job.positions||!int(workEvent.businessEmployment.wageOrePerHour)||job.wageOrePerHour!==workEvent.businessEmployment.wageOrePerHour||!int(workEvent.durationMinutes)||!int(plan.firstPayrollOre)||job.positions*Math.floor(job.wageOrePerHour*workEvent.durationMinutes/60)>plan.firstPayrollOre||b.operations.rentOre+b.operations.utilitiesOre+b.operations.otherOre>plan.firstFixedOre||plan.workingCapitalOre<plan.firstPayrollOre+plan.firstFixedOre+b.operations.cashReserveOre)throw Error('Formation working capital insufficient for authored jobs');
+ if(job.positions*workEvent.businessEmployment.production.units!==plan.outputCapacityUnits||plan.firstMaterialOre!==0)throw Error('Unsupported formation production capacity or inputs');
+ // New jobs are explicitly authored and all linked roles stay in the
+ // same career market; no existing job or business contract is replaced.
+ for(const e of events)Object.defineProperty(w.catalog,e.id,{value:structuredClone(e),enumerable:true,writable:true,configurable:true});
+ next.career.catalog.jobs.push(structuredClone(job));validateCareerCatalog(w,next.career.catalog);
+ const prior=next.businessContracts,contracts=businessContracts(w);
+ if(contracts.length!==prior.length+1||prior.some(h=>JSON.stringify(contracts.find(x=>x.businessId===h.businessId))!==JSON.stringify(h)))throw Error('Existing business changed');
+ next.businessContracts=contracts;
+ const linked=next.career.catalog.jobs.filter(j=>w.catalog[j.eventId]?.businessEmployment);
+ if(linked.length!==next.career.catalog.jobs.length)throw Error('Mixed funded and unfunded career market');
+ next.businessCareer=businessCareerContract(next,[...new Set(linked.map(j=>w.catalog[j.eventId].businessEmployment.businessId))].sort(cmp));
+ if(next.businessStartedMinute===undefined){next.businessStartedMinute=now;w.businessStartedMinute=now;}
+ const seen=new Set();
+ for(const f of customers){
+  if(f?.accepted!==true||!own(next.economy.accounts,f.actorId)||seen.has(f.actorId)||next.profiles[f.actorId].businessDemand!==undefined||f.policy?.synthetic!==true||JSON.stringify(f.policy.eventIds)!==JSON.stringify([productEvent.id]))throw Error('Invalid accepted new customer policy');
+  seen.add(f.actorId);next.profiles[f.actorId].businessDemand=structuredClone(f.policy);
+ }
+ next.businessCustomers=Object.entries(next.profiles).filter(([,p])=>p.businessDemand!==undefined).map(([actorId,p])=>({actorId,policy:structuredClone(p.businessDemand)})).sort((a,b)=>cmp(a.actorId,b.actorId));
+ // Transfer paid-in capital exactly once, using the existing reconciled
+ // household entries and ownership units. Start with no fictional cash.
+ const founders=plan.founders.map(f=>({actorId:f.actorId,contributionOre:f.contributionOre})).sort((a,b)=>cmp(a.actorId,b.actorId));
+ for(const f of founders){
+  if(f.contributionOre>estatePurchaseHeadroom(next,f.actorId))throw Error('Founder surplus changed');
+  const ref=JSON.stringify(['9d50-capital',id,'formation',f.actorId]);
+  (w.businessCapital??=[]).push({synthetic:true,ref,businessId:id,roundId:'formation',actorId:f.actorId,amountOre:f.contributionOre,minute:now});
+  w.agents[f.actorId].balanceOre-=f.contributionOre;
+  next.economy.accounts[f.actorId].entries.push({kind:'business-capital-contribution',ref,businessId:id,amountOre:f.contributionOre,minute:now});
+ }
+ (w.businessFormations??=[]).push({synthetic:true,accepted:true,businessId:id,placeId:plan.placeId,minute:now,openingCostOre:review.openingCostOre,capitalOre:review.capitalOre,founders,events:structuredClone(events),job:structuredClone(job),observedDemandUnits:plan.observedDemandUnits,minimumDemandUnits:plan.minimumDemandUnits,customers:structuredClone(customers)});
+ initializeBusinesses(next);
+ const cash=businessState(w,contracts.find(h=>h.businessId===id),next.businessStartedMinute);
+ if(cash.balanceOre!==review.openingCashProposalOre||cash.receiptsOre!==0)throw Error('Unbalanced new enterprise');
+ return next;
+}
+export function enterpriseEstablishmentReview(s){
+ validate(s);initializeBusinesses(s);
+ return {synthetic:true,minute:s.calendar.minute,enterprises:(s.calendar.businessFormations??[]).map(e=>{
+  const cash=businessState(s.calendar,s.businessContracts.find(h=>h.businessId===e.businessId),s.businessStartedMinute);
+  return {businessId:e.businessId,placeId:e.placeId,establishedMinute:e.minute,capitalOre:e.capitalOre,openingCostOre:e.openingCostOre,cashOre:cash.balanceOre,receiptsOre:cash.receiptsOre,observedDemandUnits:e.observedDemandUnits,jobId:e.job.id,employed:Object.values(s.career.actors).filter(a=>a.jobId===e.job.id).length};
+ }),scope:'Accepted authored formation plans; demand input is supplied by the plan, not discovered automatically; equipment and setup are cash expenses, not tracked physical assets'};
 }
