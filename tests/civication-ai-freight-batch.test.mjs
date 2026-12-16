@@ -127,3 +127,53 @@ test('9D-50E 27 shipments conserve settlement proposals across 108 actor calenda
  // Large enough to affect integer wage rounding in every runtime.
  changed[0].terms.wageOrePerHour+=100;assert.throws(()=>freightBatchSettlementReview(w,f.opening,r.orders,r.contracts,changed));
 });
+
+import {freightDemandForecast} from '../js/Civication/ai/freight-batch.mjs';
+function recurringFreightFixture(){
+ const {f,policy}=reorderFixture();f.opening[0].units=81;
+ const history={orders:[],contracts:[],consumption:[],cancellations:[]};
+ let world=f.w;
+ for(let week=0;week<3;week++){
+  const minute=week*10080;
+  world=advanceCalendar(world,minute);
+  const projection=history.orders.length?projectFreightBatch(world,f.opening,history.orders,history.contracts,history.cancellations,history.consumption):{synthetic:true,authority:'proposal-only',throughMinute:minute,availableStock:f.opening,shipments:[]};
+  const demands=freightReorderReview(projection,[policy],minute).demands;
+  assert.equal(demands.length,1);assert.equal(demands[0].units,27);
+  const offers=f.offers.map(o=>({...o,contract:{...o.contract,departMinute:minute+10}}));
+  const r=allocateFreightMarket(world,f.opening,demands,offers,f.reviews,history.orders.length?history:null);
+  assert.equal(r.accepted.length,1);world=advanceCalendar(r.world,minute+75);
+  history.orders.push(...r.orders);history.contracts.push(...r.contracts);
+  history.consumption.push({id:'use'+week,kind:'consume',minute:minute+75,businessId:'buyer',inputs:[{productId:'raw',units:27}]});
+ }
+ return {f,policy,world,history};
+}
+test('9D-50F three weekly cycles consume original stock without resetting the supplier',()=>{
+ const {f,world,history}=recurringFreightFixture(),r=projectFreightBatch(world,f.opening,history.orders,history.contracts,history.cancellations,history.consumption);
+ assert.equal(r.shipments.length,3);assert.equal(r.shipments.filter(s=>s.status==='delivered').length,3);
+ assert.equal(r.availableStock.find(s=>s.businessId==='supplier').units,0);assert.equal(r.availableStock.find(s=>s.businessId==='buyer').units,0);
+ assert.equal(r.consumed[0].units,81);assert.equal(r.postings.filter(x=>x.kind==='settle-request').reduce((n,x)=>n+x.amountOre,0),0);
+ assert.equal(world.bookings.length,3);assert.deepEqual(projectFreightBatch(JSON.parse(JSON.stringify(world)),f.opening,history.orders,history.contracts,history.cancellations,history.consumption),r);
+});
+test('9D-50F refuses early consumption and historical duplicate demand',()=>{
+ const {f,world,history}=recurringFreightFixture();
+ const premature=structuredClone(history.consumption);premature[0].minute=20;
+ assert.throws(()=>projectFreightBatch(world,f.opening,history.orders,history.contracts,[],premature));
+ const d={...f.demands[0],id:history.orders[0].shipmentId,deadlineMinute:world.minute+100};
+ assert.throws(()=>allocateFreightMarket(world,f.opening,[d],f.offers,f.reviews,history));
+});
+test('9D-50F old bookings cannot be omitted from recurring history',()=>{
+ const {f,world,history}=recurringFreightFixture();
+ assert.throws(()=>allocateFreightMarket(world,f.opening,[],f.offers,f.reviews,{...history,orders:history.orders.slice(1),contracts:history.contracts.slice(1)}));
+});
+test('9D-50F forecast uses observed demand and safety stock after full window',()=>{
+ const p={synthetic:true,buyerId:'buyer',productId:'raw',windowDays:7,leadMinutes:2880,safetyUnits:5,baselineDailyUnits:2,reorderUnits:9,targetUnits:27};
+ const e=[{id:'use',kind:'consume',minute:10080,businessId:'buyer',inputs:[{productId:'raw',units:70}]}];
+ const r=freightDemandForecast(e,[p],10080)[0];assert.equal(r.dailyUnits,10);assert.equal(r.leadUnits,20);assert.equal(r.reorderUnits,25);assert.equal(r.targetUnits,27);
+ const b=freightDemandForecast([],[p],10080)[0];assert.equal(b.dailyUnits,2);assert.equal(b.basis,'authored-baseline');
+});
+test('9D-50F forecast excludes stale unrelated usage and rejects duplicated or future evidence',()=>{
+ const p={synthetic:true,buyerId:'buyer',productId:'raw',windowDays:7,leadMinutes:1440,safetyUnits:1,baselineDailyUnits:1,reorderUnits:2,targetUnits:5};
+ const e={id:'use',kind:'consume',minute:10080,businessId:'buyer',inputs:[{productId:'raw',units:70}]};
+ const r=freightDemandForecast([e,{...e,id:'other',minute:20160,businessId:'other'}],[p],20160)[0];assert.equal(r.observedUnits,0);assert.equal(r.dailyUnits,1);
+ assert.throws(()=>freightDemandForecast([e,e],[p],20160));assert.throws(()=>freightDemandForecast([{...e,minute:20161}],[p],20160));
+});
