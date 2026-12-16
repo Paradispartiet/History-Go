@@ -584,7 +584,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Opptil 18 år registrert i en undersøkelse av bestanden i Jorkjenn i Sør-Norge; ikke en absolutt artsgrense.",
     "lifespanSource": "https://www.ntnu.no/ojs/index.php/fauna_norvegica/article/view/6110",
-    "lifespanSourceLabel": "Fauna norvegica"
+    "lifespanSourceLabel": "Fauna norvegica",
+    "reproduction": "Gyter i stillestående vann med tett vegetasjon, som også gir skjul for larver og ungfisk.",
+    "reproductionSource": "https://www.fishbase.se/summary/269",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_sorv": {
     "latin": "Scardinius erythrophthalmus",
@@ -872,7 +875,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 10 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Carassius-carassius.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Hunnen kan gyte flere ganger i løpet av sesongen. Eggene festes til vannplanter på grunne, vegetasjonsrike områder; gyting i mai–juni er rapportert fra europeiske bestander.",
+    "reproductionSource": "https://www.fishbase.se/summary/Carassius-carassius.html",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_krokle": {
     "latin": "Osmerus eperlanus",
@@ -893,7 +899,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 10 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Osmerus_eperlanus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "FishBase oppgir 8000–50000 egg per hunn. Eggene er små og klebrige og fester seg til bunnsubstratet.",
+    "reproductionSource": "https://www.fishbase.org/summary/1334",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_lake": {
     "latin": "Lota lota",
@@ -1407,7 +1416,10 @@ const faunaFactProfiles={
     },
     "lifespan": "FishBase oppgir maksimalt rapportert alder på 11 år, men påpeker at flere arter er blitt sammenblandet under dette artsnavnet. Verdien må tolkes med dette forbeholdet.",
     "lifespanSource": "https://www.fishbase.se/summary/phoxinus-phoxinus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Sommergyting. Hannene utvikler en fargerik gytedrakt med metallisk grønnfarge og rødlige partier. Artsavgrensningen innen slekten Phoxinus har vært revidert.",
+    "reproductionSource": "https://lille.snl.no/%C3%B8rekyt",
+    "reproductionSourceLabel": "Lille norske leksikon"
   },
   "emne_fauna_brasme": {
     "latin": "Abramis brama",
@@ -1426,7 +1438,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 23 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=795&genusname=Abramis&speciesname=brama",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyter om våren når vannet har nådd omtrent 14 °C.",
+    "reproductionSource": "https://snl.no/brasme",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_gullbust": {
     "latin": "Leuciscus leuciscus",
@@ -1445,7 +1460,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 16 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?GenusName=Leuciscus&SpeciesName=leuciscus&print=&sps=",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyter i rennende vann om våren, ved en vanntemperatur på omkring 15 °C ifølge Store norske leksikon.",
+    "reproductionSource": "https://snl.no/gullbust",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_kanadaroye": {
     "latin": "Salvelinus namaycush",
@@ -1464,7 +1482,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 50 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/Salvelinus-namaycush.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyter vanligvis om høsten over steinete innsjøbunn. Eggene synker ned mellom steiner og utvikles gjennom vinteren; kanadiske kilder oppgir inkubasjonstid på fire–fem måneder.",
+    "reproductionSource": "https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/lake-trout-touladi-eng.html",
+    "reproductionSourceLabel": "Fisheries and Oceans Canada"
   },
   "emne_fauna_pukkellaks": {
     "latin": "Oncorhynchus gorbuscha",
@@ -1481,7 +1502,10 @@ const faunaFactProfiles={
       "year": 2023,
       "area": "Fastlands-Norge med havområder",
       "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/1909"
-    }
+    },
+    "reproduction": "Gyter i elver og bekker fra sensommer til høst. Eggene klekkes tidlig neste vår. Alle voksne individer dør etter gyting.",
+    "reproductionSource": "https://snl.no/pukkellaks",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_blaakveite": {
     "latin": "Reinhardtius hippoglossoides",
@@ -2000,7 +2024,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 10 år. FishBase bruker artsnavnet Gymnocephalus cernua.",
     "lifespanSource": "https://www.fishbase.se/summary/Gymnocephalus-cernuus",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gytingen foregår om våren og tidlig på sommeren.",
+    "reproductionSource": "https://snl.no/hork",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_steinsmett": {
     "latin": "Cottus poecilopus",
@@ -2019,7 +2046,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 8 år. FishBase bruker slektsnavnet Alpinocottus for arten og skiller ut enkelte tidligere sammenblandede asiatiske bestander.",
     "lifespanSource": "https://www.fishbase.se/summary/Cottus-poecilopus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Hannen vokter eggene frem til klekking og kan passe egg fra flere hunner. FishBase fører arten under navnet Alpinocottus poecilopus.",
+    "reproductionSource": "https://www.fishbase.se/summary/Cottus-poecilopus.html",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_nipigget_stingsild": {
     "latin": "Pungitius pungitius",
@@ -2060,7 +2090,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 11 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=056&genusname=Oncorhynchus&lang=English&speciesname=mykiss",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyter vanligvis om våren, i motsetning til vanlig ørret som normalt gyter om høsten. Eggene er mindre enn hos laks og ørret.",
+    "reproductionSource": "https://snl.no/regnbue%C3%B8rret",
+    "reproductionSourceLabel": "Store norske leksikon"
   }
 ,
 
@@ -2090,7 +2123,11 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 24 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/summary/salvelinus-fontinalis.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyter sensommer eller høst, avhengig av breddegrad og temperatur. I bekker brukes grus med tilførsel av oksygenrikt vann; arten kan gyte i flere år.",
+    "reproductionSource": "https://animaldiversity.org/accounts/Salvelinus_fontinalis/",
+    "reproductionSourceLabel": "Animal Diversity Web",
+    "reproductionSource2": "https://www.dnr.state.mn.us/minnaqua/speciesprofile/brooktrout.html"
   },
   "emne_fauna_sandkryper": {
     "latin": "Gobio gobio",
@@ -2118,7 +2155,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 8 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=620&genusname=Gobio&speciesname=gobio",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "I lite produktive vassdrag er én gyting per år rapportert, mens individer i mer produktive miljøer kan gyte flere ganger i samme sesong.",
+    "reproductionSource": "https://fishbase.se/Reproduction/FishReproSummary.php?GenusName=Gobio&ID=4478&SpeciesName=gobio&stockcode=4676",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_vederbuk": {
     "latin": "Leuciscus idus",
@@ -2137,7 +2177,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 29 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/Summary/Leuciscus-idus",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyter i april–mai i rennende vann over stein- eller sandbunn.",
+    "reproductionSource": "https://snl.no/vederbuk",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_hvitfinnet_steinulke": {
     "latin": "Cottus gobio",
@@ -2158,7 +2201,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 10 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=752&genusname=Cottus&speciesname=gobio",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Eggene legges under steiner. Hannen kan vokte flere eggkull samtidig i omkring tre uker.",
+    "reproductionSource": "https://fishbase.se/Reproduction/2439",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_karpe": {
     "latin": "Cyprinus carpio",
@@ -2184,7 +2230,11 @@ const faunaFactProfiles={
     },
     "diet": "Bunnsøkende alteter; blant annet insekter, krepsdyr, leddormer, bløtdyr, fiskeegg og plantemateriale.",
     "dietSource": "https://animaldiversity.org/accounts/Cyprinus_carpio/",
-    "dietSourceLabel": "Animal Diversity Web"
+    "dietSourceLabel": "Animal Diversity Web",
+    "reproduction": "Gyter om våren og sommeren når vanntemperaturen når omkring 17–18 °C eller mer. Temperaturkravet kan begrense etablering av selvrekrutterende bestander i Norge.",
+    "reproductionSource": "https://snl.no/karpe_-_fisk",
+    "reproductionSourceLabel": "Store norske leksikon",
+    "reproductionSource2": "https://lille.snl.no/karpe"
   },
   "emne_fauna_piggskate": {
     "latin": "Raja clavata",
@@ -2575,7 +2625,10 @@ const faunaFactProfiles={
     "lifespan": "Maksimalt rapportert alder: 7 år (FishBase). Anadrome former kan ha omtrent fem år som larve og to år i havet før gyting og død.",
     "lifespanSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=578&genusname=Lethenteron&speciesname=camtschaticum",
     "lifespanSourceLabel": "FishBase",
-    "lifespanSource2": "https://academic.oup.com/beheco/article/35/6/arae073/7763040"
+    "lifespanSource2": "https://academic.oup.com/beheco/article/35/6/arae073/7763040",
+    "reproduction": "Sjøvandrende former vender tilbake til elver om våren for å gyte og dør deretter. Det finnes også ikke-parasittiske livshistorieformer.",
+    "reproductionSource": "https://academic.oup.com/beheco/article/35/6/arae073/7763040",
+    "reproductionSourceLabel": "Behavioral Ecology (2024)"
   },
   "emne_fauna_nebbskate": {
     "latin": "Leucoraja fullonica",
