@@ -1,4 +1,4 @@
-import {retailPriceAt} from './calendar-engine.mjs';
+import {retailPriceAt,validateRetailPrices} from './calendar-engine.mjs';
 // Read-only, deterministic longitudinal metrics for the synthetic pilot.
 import {reconcileEconomy,personalCreditReview,savingsBankReview} from './household-economy.mjs';
 import {jobCapacity} from './career-education.mjs';
@@ -331,4 +331,42 @@ export function societyCycleReview(history,{minimumBasketCoverage=.75,changeThre
   series.push({fromMinute:b.minute,toMinute:c.minute,phase,retailTurnoverGrowth:m.retailTurnoverGrowth,realRetailGrowth,nominalWageGrowth,realWageGrowth,matchedProducedPriceIndex:m.matchedProducedPriceIndex,baseBasketCoverage:m.baseBasketCoverage,priceEvidenceSufficient:usablePrices,employmentChange,careerUnemploymentRate:c.labor.careerUnemploymentRate,householdLiquidFundsChangeOre:safe(cashChange+depositChange),householdArrearsChangeOre:safe(c.stocks.householdArrearsOre-b.stocks.householdArrearsOre),businessArrearsChangeOre:safe(c.stocks.businessArrearsOre-b.stocks.businessArrearsOre),bankLossAllowanceChangeOre:safe(c.stocks.bankLossAllowanceOre-b.stocks.bankLossAllowanceOre),previousOperatingResultOre:priorFirms.resultOre,operatingResultOre:currentFirms.resultOre,lossMakingBusinesses:currentFirms.lossMaking,businessesWithArrears:currentFirms.withArrears,products,firmResults:currentFirms.rows});
  }
  return {synthetic:true,authority:'read-only',intervalMinutes:step,observations:history.length,minimumBasketCoverage,changeThreshold,series,latest:series.at(-1),scope:'Descriptive matched-produced-goods turnover and wage indicators, not GDP, CPI or statutory recession. Liquid funds changes include financing and transfers, not measured savings. Observations do not modify behavior or prices.'};
+}
+
+
+// 9D-51D5: fixed, explicitly authored basket of produced retail packs.
+// Quoted prices and physical stock availability are different observations.
+// Never claim this limited basket is a national or full household CPI.
+export function retailPurchasingPowerReview(a,b,c,{synthetic,basket}={}){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0,req=(ok,msg)=>{if(!ok)throw Error(msg)},safe=n=>{req(nat(n),'Unsafe purchasing power aggregate');return n};
+ req(synthetic===true&&Array.isArray(basket)&&basket.length>0&&basket.length<=100&&new Set(basket.map(x=>x?.productId)).size===basket.length&&basket.every(x=>typeof x?.productId==='string'&&x.productId.length&&nat(x.packs)&&x.packs>0&&x.packs<=10000),'Invalid fixed retail basket');
+ const states=[a,b,c].map(s=>structuredClone(s)),macro=states.map(s=>societyMacroReview(s)),periods=societyMacroPeriods(...macro);
+ const [first,base,current]=states,ids=Object.keys(base.economy.accounts).sort();
+ req(states.every(s=>JSON.stringify(Object.keys(s.economy.accounts).sort())===JSON.stringify(ids)),'Changed household population');
+ for(const s of states)validateRetailPrices(s.calendar);
+ for(let i=1;i<states.length;i++){
+  const older=states[i-1].calendar,newer=states[i].calendar,history=older.retailPriceHistory??[];
+  req(JSON.stringify((newer.retailPriceHistory??[]).slice(0,history.length))===JSON.stringify(history)&&(newer.retailPriceHistory??[]).slice(history.length).every(q=>q.publishedMinute>=older.minute),'Rewritten price history');
+ }
+ const product=(s,id)=>s.calendar.catalog[id],firm=(s,id)=>s.businessContracts?.find(h=>h.businessId===id),active=(s,id)=>!(s.calendar.businessWindDowns??[]).some(q=>q.businessId===id)&&!(s.calendar.businessLiquidations??[]).some(q=>q.businessId===id);
+ const rows=basket.map(({productId,packs})=>{
+  const p=product(base,productId),q=product(current,productId),h=p?.businessProduct;
+  req(p?.kind==='business-purchase'&&h?.synthetic===true&&firm(base,h.businessId)?.products.some(x=>x.eventId===productId)&&active(base,h.businessId),'Missing base basket product');
+  const basePriceOre=retailPriceAt(base.calendar,productId,base.calendar.minute),baseCostOre=safe(basePriceOre*packs);
+  const matched=q?.kind==='business-purchase'&&q.businessProduct?.synthetic===true&&q.businessProduct.businessId===h.businessId&&q.businessProduct.units===h.units&&q.priceOre===p.priceOre&&q.placeId===p.placeId&&firm(current,h.businessId)?.products.some(x=>x.eventId===productId)&&active(current,h.businessId);
+  const priceOre=matched?retailPriceAt(current.calendar,productId,current.calendar.minute):null;
+  const stock=macro[2].outputs.find(x=>x.productId===productId&&x.businessId===h.businessId);
+  return {productId,businessId:h.businessId,packs,unitsPerPack:h.units,basePriceOre,priceOre,baseCostOre,costOre:priceOre===null?null:safe(priceOre*packs),available:matched===true&&!!stock&&stock.available>=safe(h.units*packs)};
+ });
+ const sum=(xs,f)=>xs.reduce((n,x)=>safe(n+f(x)),0),baseBasketOre=sum(rows,r=>r.baseCostOre),matched=rows.filter(r=>r.costOre!==null),coverage=sum(matched,r=>r.baseCostOre)/baseBasketOre;
+ const basketOre=matched.length===rows.length?sum(rows,r=>r.costOre):null,priceIndex=basketOre===null?null:100*basketOre/baseBasketOre,priceChange=priceIndex===null?null:priceIndex/100-1;
+ const households=ids.map(actorId=>{
+  const [x,y,z]=states.map(s=>reconcileEconomy(s,actorId));
+  req([x,y,z].every(r=>r.ok),'Unreconciled purchasing power account');
+  const previousPaidOre=safe(y.paidWagesOre-x.paidWagesOre),paidOre=safe(z.paidWagesOre-y.paidWagesOre),previousEarnedOre=safe(y.earnedOre-x.earnedOre),earnedOre=safe(z.earnedOre-y.earnedOre);
+  const nominalWageGrowth=previousEarnedOre?earnedOre/previousEarnedOre-1:null;
+  return {actorId,previousPaidOre,paidOre,previousEarnedOre,earnedOre,nominalWageGrowth,realWageGrowth:priceIndex!==null&&nominalWageGrowth!==null?(1+nominalWageGrowth)/(priceIndex/100)-1:null,baseCashOre:y.balanceOre,cashOre:z.balanceOre,baseCashBaskets:y.balanceOre/baseBasketOre,cashBaskets:basketOre===null?null:z.balanceOre/basketOre,previousEarnedBaskets:previousEarnedOre/baseBasketOre,earnedBaskets:basketOre===null?null:earnedOre/basketOre};
+ });
+ const previousEarnedOre=sum(households,r=>r.previousEarnedOre),earnedOre=sum(households,r=>r.earnedOre),nominalWageGrowth=previousEarnedOre?earnedOre/previousEarnedOre-1:null;
+ return {synthetic:true,authority:'read-only',fromMinute:base.calendar.minute,toMinute:current.calendar.minute,baseBasketOre,basketOre,priceIndex,priceChange,coverage,allItemsAvailable:rows.every(r=>r.available),rows,households,previousEarnedOre,earnedOre,nominalWageGrowth,realWageGrowth:priceIndex!==null&&nominalWageGrowth!==null?(1+nominalWageGrowth)/(priceIndex/100)-1:null,retailTurnoverGrowth:periods.retailTurnoverGrowth,scope:'Fixed produced-goods quoted-price basket, not full CPI. Earned wage totals include hours worked; not hourly wage rates. Cash baskets are theoretical gross cash purchasing power, not spendable budget or a purchase reservation.'};
 }

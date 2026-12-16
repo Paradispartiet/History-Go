@@ -4344,3 +4344,31 @@ test('9D-51D4 pending reservation alone does not earn loyalty',()=>{
  const t=advanceTo(s,9121),r=retailCompetitionReview(t,{synthetic:true,productIds:substituteIds,actorId:'npc:1'});
  assert.ok(productBookings(t).some(b=>b.members.includes('npc:1')));assert.ok(r.products.every(x=>!x.loyalty));
 });
+
+import {retailPurchasingPowerReview} from '../js/Civication/ai/society-metrics.mjs';
+const purchasingBasket={synthetic:true,basket:[{productId:'repaired-kit',packs:2}]};
+test('9D-51D5 fixed basket measures actual published price increase and individual wage purchasing power',()=>{
+ const s=enableProductionResponse(productionFixture(),responseTerms()),a=advanceTo(s,9000),b=advanceTo(a,10440),t=publishRetailPrice(b,retailTerms),c=advanceTo(t,11880);
+ const before=JSON.stringify(c),r=retailPurchasingPowerReview(a,b,c,purchasingBasket);
+ assert.equal(r.baseBasketOre,36000);assert.equal(r.basketOre,37800);assert.equal(r.priceIndex,105);
+ assert.ok(Math.abs(r.priceChange-.05)<1e-9);assert.equal(r.coverage,1);assert.equal(r.allItemsAvailable,false);
+ assert.equal(r.households.length,4);assert.equal(r.previousEarnedOre,12000);assert.equal(r.earnedOre,0);
+ assert.equal(r.realWageGrowth,-1);assert.ok(r.households.every(x=>x.cashBaskets===x.cashOre/37800));
+ assert.equal(JSON.stringify(c),before);assert.deepEqual(retailPurchasingPowerReview(a,b,JSON.parse(JSON.stringify(c)),purchasingBasket),r);
+});
+test('9D-51D5 fixed basket deflation changes purchasing power without treating stock as a purchase',()=>{
+ const s=productionFixture(4,(_c,p)=>{for(const q of Object.values(p))if(q.businessDemand){q.businessDemand.maxTripOre=18500;q.businessDemand.weeklyBudgetOre=18500;}});
+ const a=enableProductionResponse(s,responseTerms({bootstrapUnits:2,maximumStockUnits:2,maximumProductionUnits:2})),b=advanceTo(a,10440),c=advanceTo(publishRetailPrice(b,retailTerms),11880);
+ const r=retailPurchasingPowerReview(a,b,c,purchasingBasket);
+ assert.equal(r.baseBasketOre,36000);assert.equal(r.basketOre,34200);assert.equal(r.priceIndex,95);assert.ok(Math.abs(r.priceChange+.05)<1e-9);
+ assert.equal(r.allItemsAvailable,true);assert.equal(r.retailTurnoverGrowth,null);
+ assert.ok(r.households.filter(x=>x.previousEarnedOre===0).every(x=>x.nominalWageGrowth===null&&x.realWageGrowth===null));
+});
+test('9D-51D5 rejects invalid basket, unequal periods, changed historical prices',()=>{
+ const a=enableProductionResponse(productionFixture(),responseTerms()),b=advanceTo(a,10440),c=advanceTo(publishRetailPrice(b,retailTerms),11880);
+ assert.throws(()=>retailPurchasingPowerReview(a,b,c,{...purchasingBasket,basket:[{productId:'missing',packs:1}]}));
+ assert.throws(()=>retailPurchasingPowerReview(a,b,c,{...purchasingBasket,basket:[{productId:'repaired-kit',packs:0}]}));
+ assert.throws(()=>retailPurchasingPowerReview(a,b,advanceTo(c,11881),purchasingBasket));
+ const bad=structuredClone(c);bad.calendar.retailPriceHistory[0].publishedMinute=10439;bad.calendar.retailPriceHistory[0].effectiveMinute=10440;
+ assert.throws(()=>retailPurchasingPowerReview(a,b,bad,purchasingBasket));
+});
