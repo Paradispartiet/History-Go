@@ -907,7 +907,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Artsdatabanken",
     "lifespan": "Blir vanligvis litt over ett år gammel.",
     "lifespanSource": "https://artsdatabanken.no/Widgets/237673/Bergkutling",
-    "lifespanSourceLabel": "Artsdatabanken"
+    "lifespanSourceLabel": "Artsdatabanken",
+    "reproduction": "Hannen lager reir under muslingskall og bruker både bevegelse og lyd i kurtisen. Hunnen fester egg til reirtaket; hannen beskytter dem til klekking etter omkring to uker.",
+    "reproductionSource": "https://artsdatabanken.no/Widgets/237673/Bergkutling",
+    "reproductionSourceLabel": "Artsdatabanken"
   },
   "emne_fauna_breiflabb": {
     "latin": "Lophius piscatorius",
@@ -1044,7 +1047,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11627"
-    }
+    },
+    "reproduction": "Hunnen fester egg under tomme muslingskall. Hannen vokter eggene; flere hunner kan legge egg i samme reir. Gytingen gjentas i løpet av sesongen.",
+    "reproductionSource": "https://www.marlin.ac.uk/species/detail/1204",
+    "reproductionSourceLabel": "MarLIN"
   },
   "emne_fauna_smaavar": {
     "latin": "Phrynorhombus norvegicus",
@@ -1104,7 +1110,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Levealder oppgitt til 2–3 år av Macduff Aquarium; ikke en fastslått maksimalalder.",
     "lifespanSource": "https://www.macduff-aquarium.org.uk/explore/fish-finder/snake-pipefish",
-    "lifespanSourceLabel": "Macduff Aquarium"
+    "lifespanSourceLabel": "Macduff Aquarium",
+    "reproduction": "Hunnen overfører egg til hannens bukside, der de festes direkte til huden i små fordypninger. Arten mangler lukket rugepose.",
+    "reproductionSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4864203/",
+    "reproductionSourceLabel": "Ecology and Evolution (2016)"
   },
   "emne_fauna_storsil": {
     "latin": "Hyperoplus lanceolatus",
@@ -1161,7 +1170,11 @@ const faunaFactProfiles={
     },
     "lifespan": "To år eller mer ifølge en fagfellevurdert studie fra 2012; maksimalalder ikke angitt.",
     "lifespanSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3267741/",
-    "lifespanSourceLabel": "PLOS ONE (2012)"
+    "lifespanSourceLabel": "PLOS ONE (2012)",
+    "reproduction": "Hunnen overfører egg til hannens lukkede rugepose på halen. Hannen bærer embryoene frem til de frigis som selvstendige unger.",
+    "reproductionSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4864203/",
+    "reproductionSourceLabel": "Ecology and Evolution (2016)",
+    "reproductionSource2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6776002/"
   },
   "emne_fauna_tangsprell": {
     "latin": "Pholis gunnellus",
@@ -2308,7 +2321,10 @@ const faunaFactProfiles={
     "sizeSource": "https://snl.no/vanlig_ulke",
     "lifespan": "Maksimalt rapportert alder: 18 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/1329",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyting fra desember til mars ifølge Naturalis. Eggene legges i klaser mellom steiner og voktes av hannen; larvene lever pelagisk.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?epi=141&id=109947",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_dvergulke": {
     "latin": "Taurulus bubalis",
@@ -2329,7 +2345,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Wellcome Open Research",
     "lifespan": "Levealder oppgitt til fire år i Sussex IFCAs artsveileder fra 2021 (s. 49); ikke angitt som absolutt artsmaksimum.",
     "lifespanSource": "https://secure.toolkitfiles.co.uk/clients/34087/sitedata/files/Conservation-Research/SFS-ID-Guide.pdf#page=49",
-    "lifespanSourceLabel": "Sussex IFCA"
+    "lifespanSourceLabel": "Sussex IFCA",
+    "reproduction": "Gyting fra februar til april ifølge Naturalis. Egg legges i små klaser på beskyttede steder, for eksempel i steinsprekker eller blant alger.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109948",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_hornulke": {
     "latin": "Myoxocephalus quadricornis",
@@ -2348,7 +2367,11 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 14 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/Summary/Myoxocephalus-quadricornis",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyting på grunt vann. Hannen graver en fordypning i grusen, der eggene legges. Han vokter og ventilerer eggene frem til klekking.",
+    "reproductionSource": "https://fishbase.se/summary/SpeciesSummary.php?id=4122&lang=English",
+    "reproductionSourceLabel": "FishBase",
+    "reproductionSource2": "https://fishbase.se/Reproduction/FishReproSummary.php?GenusName=Myoxocephalus&ID=4122&SpeciesName=quadricornis&StockCode=4318&fc=277"
   },
   "emne_fauna_glattulke": {
     "latin": "Gymnocanthus tricuspis",
@@ -2370,7 +2393,10 @@ const faunaFactProfiles={
     "lifespan": "Alder opptil 9 år rapportert fra Tsjuktsjerhavet i litteraturen sammenstilt av Forster mfl. (2020). I Karahavet ble individer på 1+ til 7+ år undersøkt.",
     "lifespanSource": "https://www.sciencedirect.com/science/article/pii/S0967064519302668",
     "lifespanSourceLabel": "Forster mfl. (2020), Deep-Sea Research Part II",
-    "lifespanSource2": "https://rio.ksc.ru/zhurnaly/trudy-ksc/seriya-estestvennye-i-gumanitarnye-nauki/?ELEMENT_ID=21547"
+    "lifespanSource2": "https://rio.ksc.ru/zhurnaly/trudy-ksc/seriya-estestvennye-i-gumanitarnye-nauki/?ELEMENT_ID=21547",
+    "reproduction": "Gyter fra senhøsten til vinteren. Eggene utvikles ved bunnen; larvene lever i de frie vannmassene.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109942",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_rognkjeks": {
     "latin": "Cyclopterus lumpus",
@@ -2589,7 +2615,10 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/17714"
     },
     "size": "Opptil 18 cm.",
-    "sizeSource": "https://artsdatabanken.no/arter/takson/26593/beskrivelse"
+    "sizeSource": "https://artsdatabanken.no/arter/takson/26593/beskrivelse",
+    "reproduction": "Reirhanner gyter i forbindelse med hunnens egglegging. Andre hanner kan forsøke å befrukte eggene ved å snike seg til reiret under paringen.",
+    "reproductionSource": "https://artsdatabanken.no/arter/takson/26593/beskrivelse",
+    "reproductionSourceLabel": "Artsdatabanken"
   },
   "emne_fauna_mudderkutling": {
     "latin": "Pomatoschistus norvegicus",
@@ -2608,7 +2637,10 @@ const faunaFactProfiles={
     },
     "lifespan": "En skotsk studie (1981) dokumenterte individer som overlevde til sin tredje sommer. Maksimal levealder ikke angitt i sammendraget.",
     "lifespanSource": "https://onlinelibrary.wiley.com/doi/10.1111/j.1095-8649.1981.tb03836.x",
-    "lifespanSourceLabel": "Gibson og Ezzi (1981), Journal of Fish Biology"
+    "lifespanSourceLabel": "Gibson og Ezzi (1981), Journal of Fish Biology",
+    "reproduction": "En hunn kan produsere omkring 1000–4000 egg per kull; større hunner bærer flere egg.",
+    "reproductionSource": "https://artsdatabanken.no/arter/takson/26587/beskrivelse",
+    "reproductionSourceLabel": "Artsdatabanken"
   },
   "emne_fauna_tangkutling": {
     "latin": "Pomatoschistus flavescens",
@@ -2625,7 +2657,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/18498"
-    }
+    },
+    "reproduction": "Hos eggbærende hunner får buken oransje farge i gytesesongen.",
+    "reproductionSource": "https://artsdatabanken.no/arter/takson/161542/beskrivelse",
+    "reproductionSourceLabel": "Artsdatabanken"
   },
   "emne_fauna_leirkutling": {
     "latin": "Pomatoschistus microps",
@@ -2644,7 +2679,11 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 2,6 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Pomatoschistus-microps.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Klebrige egg festes til underlag som skjell, stein eller vannplanter. Hannen vokter eggene frem til klekking og sørger for vanngjennomstrømning.",
+    "reproductionSource": "https://www.fishbase.se/Summary/SpeciesSummary.php?NameID=23736",
+    "reproductionSourceLabel": "FishBase",
+    "reproductionSource2": "https://www.marlin.ac.uk/species/detail/1202"
   },
   "emne_fauna_glasskutling": {
     "latin": "Aphia minuta",
@@ -2662,7 +2701,10 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/18562"
     },
     "size": "Omtrent 5 cm.",
-    "sizeSource": "https://artsdatabanken.no/arter/takson/26584/beskrivelse"
+    "sizeSource": "https://artsdatabanken.no/arter/takson/26584/beskrivelse",
+    "reproduction": "Gyter i Norge fra juni til august. Hunnen produserer omkring 3000 egg, som festes til hardt underlag, eksempelvis muslingskall.",
+    "reproductionSource": "https://artsdatabanken.no/arter/takson/26584/beskrivelse",
+    "reproductionSourceLabel": "Artsdatabanken"
   },
   "emne_fauna_spisshalet_kutling": {
     "latin": "Lesueurigobius friesii",
@@ -2679,7 +2721,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/4724"
-    }
+    },
+    "reproduction": "Gyter fra mai til august og kan gyte flere ganger. Hunnen produserer 3000–11000 egg, som legges i en gang i mudderet og voktes av hannen. Kjønnsmodning ved omkring to år.",
+    "reproductionSource": "https://artsdatabanken.no/arter/takson/26599/beskrivelse",
+    "reproductionSourceLabel": "Artsdatabanken"
   },
   "emne_fauna_krystallkutling": {
     "latin": "Crystallogobius linearis",
@@ -2696,7 +2741,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11826"
-    }
+    },
+    "reproduction": "Gyter fra mai til august på grunnere vann. Hunnen kan legge rundt 700 egg i tomme børstemarkrør; hannen vokter dem frem til klekking. Begge kjønn dør etter sin eneste reproduksjon.",
+    "reproductionSource": "https://artsdatabanken.no/arter/takson/26582/beskrivelse",
+    "reproductionSourceLabel": "Artsdatabanken"
   },
   "emne_fauna_skolest": {
     "latin": "Coryphaenoides rupestris",
