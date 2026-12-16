@@ -1,0 +1,71 @@
+name: Parkteatret canonical Knowledge review
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-phase193-knowledge.yml'
+      - 'scripts/knowledge-canonical-data.mts'
+      - 'tests/parkteatret-music-evidence-handoff.test.mjs'
+permissions:
+  contents: read
+jobs:
+  canonical-knowledge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/parkteatret-music-evidence-handoff.test.mjs
+      - name: Generate canonical units and verify reproducibility
+        run: |
+          npm run knowledge:canonical:write
+          npm run knowledge:canonical:check
+      - name: Verify generated references and unchanged quiz manifest
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const root='data/knowledge/';
+          const manifest=read(root+'knowledge_manifest.json');
+          const paths=[manifest.runtime.canonicalRegistries.knowledge_units,...Object.values(manifest.runtime.subjectCanonicalRegistries).map(x=>x.knowledge_units)];
+          const all=paths.flatMap(p=>read(root+p).units);
+          const links=read('reports/place-production/parkteatret-phase193-knowledge-links.json');
+          const facts=read('data/places/production/parkteatret.json');
+          const place=read('data/places/musikk/oslo/places_musikk/parkteatret.json');
+          assert.equal(links.claims.length,32);
+          assert.equal(links.cards.length,29);
+          assert.equal(links.quiz_reserves.length,6);
+          const ids=new Set(links.claims.map(x=>x.knowledge_unit_id));
+          assert.equal(ids.size,32);
+          for(const link of links.claims){
+            const hits=all.filter(x=>x.knowledge_unit_id===link.knowledge_unit_id);
+            assert.equal(hits.length,1,link.knowledge_unit_id);
+            if(link.resolution==='generated_from_verified_factuality'){
+              const fact=facts.claims.find(x=>x.id===link.claim_id);
+              assert.equal(hits[0].canonical_claim,fact.claim.trim());
+              assert.equal(hits[0].status,'reviewed');
+              assert.ok(hits[0].sources.some(x=>x.url===fact.sourceUrl));
+              assert.deepEqual(hits[0].quiz_refs,[]);
+            }
+          }
+          for(const card of links.cards)assert.ok(card.knowledge_unit_ids.length && card.knowledge_unit_ids.every(id=>ids.has(id)));
+          for(const quiz of links.quiz_reserves)assert.ok(ids.has(quiz.knowledge_unit_id)&&quiz.status==='reserve_not_playable');
+          assert.equal(place.music_profile,undefined);
+          console.log(JSON.stringify({claims:32,cards:29,reserves:6,newUnits:links.claims.filter(x=>x.resolution==='generated_from_verified_factuality').length,reusedUnits:links.claims.filter(x=>x.resolution==='reuse_exact_claim').length},null,2));
+          NODE
+          git diff --exit-code -- data/quiz/manifest.json data/places/musikk/oslo/places_musikk/parkteatret.json
+      - name: Save generated review patch
+        run: |
+          mkdir -p /tmp/parkteatret-knowledge-review
+          git status --short > /tmp/parkteatret-knowledge-review/status.txt
+          git diff --binary > /tmp/parkteatret-knowledge-review/generated.patch
+          cp reports/place-production/parkteatret-phase193-knowledge-links.json /tmp/parkteatret-knowledge-review/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parkteatret-phase193-canonical-knowledge-review
+          path: /tmp/parkteatret-knowledge-review/
+          retention-days: 30
