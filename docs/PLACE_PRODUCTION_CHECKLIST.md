@@ -1,4 +1,4 @@
-# History GO — Place Production Checklist v2.6
+# History GO — Place Production Checklist v2.8
 
 Status: **canonical produksjonsarbeidsflyt**  
 Eier: `place_by_place_production_workflow`  
@@ -197,7 +197,10 @@ For nye og fullproduserte ordinære Places gjelder:
 - hver valgt samling har et validert, lastbart previewbilde av et medlem;
 - en samling med en kvalifisert kandidat, men manglende nødvendig evidens eller asset, er `BLOCKED`; en samling uten kvalifiserte kandidater etter reell audit er `BEGRUNNET N/A` og skal ikke vises som tom flate;
 - **ingen tomme PlaceCard-kort er tillatt ved closeout**;
-- PlaceCard-layouten tilpasser seg antall valgte samlinger; 1, 2, 3 og 4 samlinger skal alle kunne presenteres som balanserte, tilsiktede komposisjoner uten tomme reservefelter;
+- PlaceCard bruker en sammenhengende redaksjonell innholdsflate i full bredde. Samlingsrundingene plasseres **enkeltvis** i relevante avsnitt eller seksjoner, fordelt gjennom kortet; ingen separat høyrekolonne, vertikal skillelinje, samlet samlingsrad eller erstatningspanel. Dette overstyrer eldre grid-/sidekolonneregler for den ordinære Place Sheet-visningen.
+- Behold de eksisterende samlingsikonene, tellerne, popupfunksjonene og tastatur-/touch-tilgangen. Bruk faglig relevant plassering, med vekslende venstre/høyre flyt der det er plass, og trygg enkeltvis plassering på smale skjermer. Ingen duplikater eller tomme reservefelter.
+- Visuelle sluttporter skal kontrollere faktiske 1–4 samlinger, at hver synlig samling er individuelt integrert, at teksten bruker tilgjengelig bredde, og at popupene virker etter stedsbytte på mobil, nettbrett og desktop.
+- Et bilde er ikke godkjent bare fordi URL-feltet er utfylt. Kontroller korrekt kilde-URL, faktisk lastet bilde (HTTP/dekoding og naturalWidth/naturalHeight > 0 i nettleseren), kilde/lisens og samsvar i canonical data og genererte payloads. En tom bildeflate gjenåpner en tidligere godkjent produksjon; gjenbruk originalbildet når det kan repareres.
 - People/Flora/Fauna beholder sirkelform; øvrige samlinger er avrundede rektangler;
 - `frontImage` er den stående hovedflaten og er **alltid** en faktisk stående fil/variant (`height > width`) når feltet finnes, aldri bare en liggende fil beskåret eller maskert av CSS; dette gjelder også legacy-steder når bildefeltet berøres;
 - hvert nytt eller fullproduserte ordinært Place skal ha et dedikert QuizCard som PlaceCard-bakside og kunne flippe fra `frontImage` til quizkortet gjennom den canonicale PlaceCard-runtimeflyten;
@@ -205,6 +208,9 @@ For nye og fullproduserte ordinære Places gjelder:
 - `bilder/QuizCards/**` er kun QuizCard/flip-support og skal aldri brukes som `image` eller `frontImage`; quizkortet skal være en separat visuell flate, og det utgåtte `cardImage`-feltet skal aldri brukes som alias eller reserve;
 - manglende QuizCard, manglende runtime-binding eller en flip som ikke virker med faktisk input er BLOCKED for ordinær fullproduksjon;
 - hvert samlingspreview er et faktisk bilde av ett canonical medlem, aldri `frontImage` brukt som falskt samlingspreview;
+- Når dokumentarisk foto med avklarte bruksrettigheter ikke kan skaffes, er en naturtro, selvstendig, kildebasert redaksjonell illustrasjon et godkjent alternativ for gjenstander. Den må vise det identifiserte medlemmet, ikke en generisk erstatning. Dokumenter kildegrunnlag, opphav, visuell kontroll og relevante rettigheter til motivet; generering er ikke i seg selv en rettighetsklarering av et eksisterende kunstverk.
+- Kontroller form, materiale, proporsjoner, karakteristiske detaljer og eventuelt dokumentert kontekst mot pålitelige visuelle kilder. Avvis oppdiktede eller misvisende detaljer. Hvis eksakt utseende ikke kan dokumenteres, hold medlemmet BLOCKED eller bruk en uttrykkelig skjematisk fagillustrasjon bare der subsystemkontrakten tillater det.
+- Registrer `imageMeta.imageKind: "illustration"`, redaksjonell opphavskreditering, kildeadresse og tydelig disclosure. «Illustrasjon» skal være synlig på preview og medlemskort; ikke presenter syntetiske motiver som fotografisk dokumentasjon eller originale arkivbilder. Behold verifisert dokumentarfoto når det finnes.
 - ikon-/statusvisning er bare runtime-fallback ved lastingsfeil og kan aldri lukke produksjonsgaten;
 - gamle Places kan beholde kompatibilitetsvisningen til de faktisk fullproduseres/revideres; ny/full produksjon migrerer til den stedsavhengige samlingskontrakten;
 - ved enhver endring av Place-bilder skal source og genererte avledninger (`places_index`, `place-open` og andre relevante runtime-payloads) regenereres og kontrolleres slik at `cardImage` ikke overlever som stale generated data, og slik at `frontImage` aldri syntetiseres fra `image`.

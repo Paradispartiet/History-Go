@@ -33,10 +33,10 @@ const brandsByPlace = read("data/brands/brands_by_place.json");
 const actorsByPlace = read("data/brands/actors_by_place.json");
 const related = read("data/places/places_index.json").filter(row => place.related_place_ids.includes(row.id));
 
-test("Youngstorget has one canonical scope and the fixed PlaceCard contract", () => {
+test("Youngstorget has one canonical scope and the curated PlaceCard contract", () => {
   assert.equal(Object.hasOwn(place, "rounds"), false);
   assert.equal(Object.hasOwn(place, "layers"), false);
-  assert.deepEqual(place.place_card_profile.collection_ids, ["people", "objects", "brands", "related"]);
+  assert.deepEqual(place.place_card_profile.collection_ids, ["people", "objects"]);
   assert.deepEqual(place.related_people_ids, ["jorgen_young", "jacob_wilhelm_nordan", "per_palle_storm", "hagbart_sollos"]);
   assert.equal(place.objects.length, 4);
   assert.ok(place.objects.every(item => item.physicalObject && item.placeSpecific && item.source_urls.length));
@@ -97,7 +97,7 @@ body{margin:0}.pc-icons-quad{display:grid;width:360px;height:300px}.pc-round{box
 <script src="/js/ui/place-rounds-visual-collections.js"></script><script src="/js/ui/place-rounds-fill-layout.js"></script>
 <script>window.addEventListener("DOMContentLoaded",()=>window.HGPlaceRounds.apply(window.PLACES[0]).then(()=>window.__ready=true).catch(error=>window.__error=String(error&&error.stack||error)))</script></body></html>`;
 
-test("desktop and mobile render four full collections, separate Badge and prominent Quiz", { skip: !browserExecutable }, async () => {
+test("desktop and mobile render two curated collections, separate Badge and prominent Quiz", { skip: !browserExecutable }, async () => {
   const mime = { ".html":"text/html; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".css":"text/css; charset=utf-8" };
   const server = http.createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
@@ -116,23 +116,22 @@ test("desktop and mobile render four full collections, separate Badge and promin
       await page.setViewportSize(viewport);
       await page.goto(`http://127.0.0.1:${port}/__audit__/youngstorget.html`,{waitUntil:"networkidle"});
       await page.waitForFunction(()=>window.__ready===true);
-      assert.equal(await page.locator(".pc-icons-quad .pc-round:not([hidden])").count(), 3);
-      assert.equal(await page.locator(".pc-title-row #pcPeopleIcon:not([hidden])").count(), 1, "People remains a visible fourth canonical collection beside the Badge");
+      assert.equal(await page.locator(".pc-icons-quad .pc-round:not([hidden])").count(), 1);
+      assert.equal(await page.locator(".pc-title-row #pcPeopleIcon:not([hidden])").count(), 1, "People remains a separate canonical control in this legacy renderer fixture");
       assert.equal(await page.locator("#pcPeopleIcon").getAttribute("data-collection-id"), "people");
-      assert.equal(await page.locator(".pc-icons-quad").getAttribute("data-collection-profile-source"),"place_card_profile_v2");
+      assert.equal(await page.locator(".pc-icons-quad").getAttribute("data-collection-profile-source"),"place_card_profile_v2_curated");
       assert.equal(await page.locator("#pcBadgesIcon").evaluate(node=>node.parentElement.classList.contains("pc-title-row")),true);
       assert.equal(await page.locator("#pcQuiz").isVisible(),true);
       assert.equal(await page.locator("#pcQuiz").evaluate(node=>node.classList.contains("pc-action-primary")),true);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),true);
-      assert.deepEqual(await page.evaluate(()=>window.HGPlaceRounds.get(window.PLACES[0]).map(round=>round.id)),["people","objects","brands","related"]);
+      assert.deepEqual(await page.evaluate(()=>window.HGPlaceRounds.get(window.PLACES[0]).map(round=>round.id)),["people","objects"]);
     }
     await page.locator("#pcObjectsIcon").click();
     await page.waitForFunction(()=>window.__lastPopup?.kind==="objects");
     assert.equal(await page.locator("#capture [data-visual-round-item]").count(),4);
-    assert.doesNotMatch(await page.locator("#pcBrandsIcon").textContent(),/^0$/);
-    await page.locator("#pcCategoryCollectionIcon").click();
-    await page.waitForFunction(()=>window.__lastPopup?.kind==="related");
-    assert.equal(await page.locator("#capture [data-visual-round-item]").count(),5);
+    assert.equal(await page.locator("#pcBrandsIcon").isVisible(),false);
+    assert.equal(await page.locator("#pcCategoryCollectionIcon").isVisible(),false);
+    assert.equal(related.length,5,"Related navigation is retained independently");
     assert.equal(await page.evaluate(()=>window.__error||null),null);
   } finally {
     await browser?.close();
