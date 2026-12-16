@@ -4047,3 +4047,50 @@ test('9D-50Y two employers in one pay week reconcile a single combined household
  assert.equal(businessEconomyReview(bad,'career-store').payrollOk,false);
  assert.equal(businessEconomyReview(bad,'recovery-store').payrollOk,false);
 });
+
+import {establishEnterprise,enterpriseEstablishmentReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+function formationFixture(){
+ const s=businessCareerFixture(4,(c,p)=>{
+  c.places.office={opening:[[0,10080]],capacity:4};
+  c.routes.push({id:'new-office-out',from:'home',to:'office',mode:'walk',minutes:10,costOre:500},{id:'new-office-back',from:'office',to:'home',mode:'walk',minutes:10,costOre:500});
+  for(const id of Object.keys(p)){c.agents[id].balanceOre=150000;p[id].economyPolicy.foodReserveOre=10000;}
+ });
+ return beginBusinessWindDown(advanceTo(s,11520),windDownTerms());
+}
+function formationTerms(overrides={}){
+ const id='new-store',placeId='office';
+ return {synthetic:true,accepted:true,
+  plan:{synthetic:true,businessId:id,placeId,founders:[{synthetic:true,actorId:'npc:0',contributionOre:50000,accepted:true},{synthetic:true,actorId:'npc:1',contributionOre:50000,accepted:true}],requiredCertificates:['retail-cert'],equipmentOre:10000,setupOre:5000,workingCapitalOre:85000,firstPayrollOre:26000,firstMaterialOre:0,firstFixedOre:1000,observedDemandUnits:2,minimumDemandUnits:2,outputCapacityUnits:2},
+  listing:{id:'new-listing',kind:'outfit-purchase',placeId,durationMinutes:20,priceOre:12000,outfitPurchase:{synthetic:true,kind:'work',count:1,secondhand:{synthetic:true,stock:0,conditionPercent:60,referencePriceOre:24000,acceptsSales:true,business:{synthetic:true,id,openingCashOre:0,operations:{synthetic:true,cycleDays:1,rentOre:500,utilitiesOre:250,otherOre:250,cashReserveOre:0}}}}},
+  workEvent:{id:'new-work',kind:'work',placeId,durationMinutes:60,priceOre:0,businessEmployment:{synthetic:true,businessId:id,wageOrePerHour:13000,production:{synthetic:true,eventId:'new-product',units:1}}},
+  productEvent:{id:'new-product',kind:'business-purchase',placeId,durationMinutes:20,priceOre:18000,businessProduct:{synthetic:true,businessId:id,units:1}},
+  job:{id:'new-job',eventId:'new-work',topicId:'retail',requires:['retail-cert'],positions:2,wageOrePerHour:13000,weekdays:[6],startMinute:360,endMinute:480,opensDay:9},
+  customers:['npc:2','npc:3'].map(actorId=>({actorId,accepted:true,policy:{synthetic:true,eventIds:['new-product'],weeklyBudgetOre:19000,maxTripOre:19000,maxWeeklyPurchases:1}})),...overrides};
+}
+test('9D-50Z accepted formation creates new funded business without retroactive costs or fictitious opening cash',()=>{
+ const s=formationFixture(),before=JSON.stringify(s),t=establishEnterprise(s,formationTerms()),r=enterpriseEstablishmentReview(t).enterprises[0],cash=businessEconomyReview(t,'new-store');
+ assert.equal(r.capitalOre,100000);assert.equal(r.openingCostOre,15000);assert.equal(r.cashOre,85000);assert.equal(cash.operations.cycles,0);assert.equal(cash.receiptsOre,0);assert.equal(cash.openingCashOre,0);
+ assert.equal(businessOwnershipReview(t,'new-store').totalUnits,100000);assert.equal(businessEconomyReview(t,'career-store').payroll.paidWageOre,48000);
+ for(const id of ['npc:0','npc:1'])assert.equal(t.calendar.agents[id].balanceOre,s.calendar.agents[id].balanceOre-50000);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.equal(JSON.stringify(s),before);
+});
+test('9D-50Z new jobs, actual production and sales emerge through ordinary calendar',()=>{
+ const s=establishEnterprise(formationFixture(),formationTerms()),t=advanceTo(s,20160),r=enterpriseEstablishmentReview(t).enterprises[0],cash=businessEconomyReview(t,'new-store');
+ assert.equal(r.employed,2);assert.equal(cash.payroll.paidWageOre,26000);assert.equal(cash.production[0].produced,2);
+ assert.equal(cash.production[0].sold,2);assert.equal(cash.receiptsOre,36000);assert.equal(cash.operations.cycles,6);
+ assert.equal(cash.balanceOre,89000);assert.ok(cash.ok);
+ assert.equal(businessRecoveryReview(t).reemployed,2);assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-50Z rejects insufficient demand, occupied venue, inadequate funding and missing founder consent atomically',()=>{
+ const s=formationFixture(),before=JSON.stringify(s);
+ for(const change of [p=>p.observedDemandUnits=0,p=>p.placeId='clothingshop',p=>p.founders[0].accepted=false,p=>p.founders[0].contributionOre=10000000,p=>p.requiredCertificates=['unknown'],p=>p.firstPayrollOre=1]){
+  const terms=formationTerms();change(terms.plan);assert.throws(()=>establishEnterprise(s,terms));
+ }
+ assert.equal(JSON.stringify(s),before);
+ const t=establishEnterprise(s,formationTerms());assert.throws(()=>establishEnterprise(t,formationTerms()));
+});
+test('9D-50Z formation reload preserves new venue, ownership, production and employment',()=>{
+ const s=establishEnterprise(formationFixture(),formationTerms()),a=advanceTo(s,20160),b=advanceTo(JSON.parse(JSON.stringify(advanceTo(s,13000))),20160);
+ assert.deepEqual(enterpriseEstablishmentReview(a),enterpriseEstablishmentReview(b));assert.deepEqual(businessEconomyReview(a,'new-store'),businessEconomyReview(b,'new-store'));
+ const t=structuredClone(a);t.calendar.businessFormations[0].capitalOre++;assert.throws(()=>enterpriseEstablishmentReview(t));
+});
