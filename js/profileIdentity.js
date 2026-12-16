@@ -318,7 +318,8 @@
       if (owner !== personalOwner()) { dialog.close(); return; }
       view.hidden = true;
       form.hidden = false;
-      bio.focus();
+      dialog.querySelector("[data-personal-close]").focus({ preventScroll: true });
+      dialog.scrollTop = 0;
     });
     const featuredRoot = dialog.querySelector("[data-personal-featured]");
     function renderFeatured() {
@@ -414,6 +415,11 @@
       .hg-personal-profile-dialog textarea{box-sizing:border-box;width:100%;border:1px solid #777;border-radius:12px;background:rgba(255,255,255,.08);color:inherit;padding:10px;font:inherit;resize:vertical}
       .hg-personal-featured{border:0;padding:0;margin:16px 0}.hg-personal-featured legend{font-weight:700;margin-bottom:8px}.hg-personal-featured [data-personal-featured]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:220px;overflow:auto}.hg-personal-featured label{display:flex;align-items:center;gap:6px;overflow-wrap:anywhere;font-size:.85rem}.hg-personal-featured img,[data-personal-featured-strip] img{width:28px;height:28px;object-fit:contain}[data-personal-featured-strip]{display:flex;gap:5px;flex-wrap:wrap}[data-personal-featured-strip]:empty{display:none}
       .hg-personal-profile-dialog [hidden]{display:none!important}.hg-personal-profile-dialog [data-personal-view] p{overflow-wrap:anywhere;white-space:pre-wrap}.hg-personal-view-badges{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.hg-personal-view-badges:empty{display:none}.hg-personal-view-badges>span{display:grid;justify-items:center;gap:4px;font-size:.75rem;max-width:100px;text-align:center;overflow-wrap:anywhere}.hg-personal-view-badges img{width:44px;height:44px;object-fit:contain}.hg-personal-profile-dialog [data-personal-edit]{border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+      .hg-personal-profile-dialog [data-personal-close],.hg-personal-profile-dialog [data-personal-remove],.hg-personal-profile-dialog input[type=file]::file-selector-button{border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.10);color:inherit;font:inherit;font-weight:600;padding:8px 12px;cursor:pointer}
+      .hg-personal-profile-dialog [data-personal-close]{flex:none;min-width:40px;min-height:40px;font-size:1.25rem;line-height:1}
+      .hg-personal-profile-dialog input[type=file]::file-selector-button{margin-inline-end:8px}
+      .hg-personal-profile-dialog [data-personal-form] .hg-profile-actions{position:sticky;bottom:-20px;background:#141824;padding:12px 0 20px;margin-bottom:-20px;border-top:1px solid rgba(255,255,255,.12);z-index:1}
+      .hg-personal-profile-dialog button:focus-visible,.hg-personal-profile-dialog textarea:focus-visible{outline:2px solid var(--hg-user-color,#f6c800);outline-offset:2px}
       .hg-personal-local-note{font-size:.8rem;color:#c9cdd6}.hg-personal-profile-dialog [data-personal-status]:empty{display:none}
       .hg-profile-editor-backdrop{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(10px)}
       .hg-profile-editor{width:min(520px,100%);border:1px solid rgba(255,255,255,.16);border-radius:28px;background:rgba(15,18,28,.96);box-shadow:0 30px 90px rgba(0,0,0,.45);color:#fff;padding:22px;font-family:inherit}
