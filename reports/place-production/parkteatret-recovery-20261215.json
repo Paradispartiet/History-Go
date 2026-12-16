@@ -12212,5 +12212,30 @@
     "formalTestsRun": false,
     "activation": false,
     "next": "Render all 29 SVG graphics, check title legibility and contract, reconcile canonical work IDs and quiz handoff."
+  },
+  "phase181": {
+    "date": "2026-12-16",
+    "status": "collection_graphic_render_review_prepared",
+    "baseBlob": "2b102f783b3459f8870674339a95d15981c316aa",
+    "priorPhase180AlreadyPresent": true,
+    "musicGraphics": 29,
+    "objectGraphics": 3,
+    "expectedRenders": 32,
+    "identityScope": {
+      "musicManifestFilesRead": 14,
+      "existingWorkRows": 0,
+      "scope": "registered music place files only; not exhaustive cross-category or independent global registry deduplication"
+    },
+    "script": {
+      "path": "scripts/review-parkteatret-collection-graphics.py",
+      "commit": "d11309a3bbf685e97af2775cb5b6d92920c1fa86"
+    },
+    "workflow": ".github/workflows/parkteatret-collection-graphics-review.yml",
+    "renderResultsConfirmed": 0,
+    "canonicalWorkIdsAllocated": 0,
+    "activation": false,
+    "formalTestsRun": false,
+    "editorialDecision": "Original informational graphics not official cover artwork; final membership approval requires visual review and contract adjudication. Release credit and date conflicts preserved.",
+    "next": "Read actual rendering report and contact sheets, correct any clipping; finish production identity and quiz binding."
   }
 }
