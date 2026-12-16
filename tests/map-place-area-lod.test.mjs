@@ -170,6 +170,7 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
       return this;
     }
     once(_event, handler) { handler(); return this; }
+    off() { return this; }
     resize() {}
     isStyleLoaded() { return true; }
     getStyle() { return { layers: [] }; }

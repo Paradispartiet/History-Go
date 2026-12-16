@@ -45,6 +45,35 @@ Samlingen skal ikke bare vises på profilen. Den er en **kanonisk kilde til inte
 
 Planlagte, langsiktige ferdighetsmål (visdom/dømmekraft, sosial teft, kreativitet, praktisk mestring, formidling og handlekraft) spesifiseres i [CIVICATION_PLAYER_GROWTH_AND_HISTORY_GO_CONTRACT.md](CIVICATION_PLAYER_GROWTH_AND_HISTORY_GO_CONTRACT.md) og følges opp i [CIVICATION_INTEGRATED_LIFE_ROADMAP_2026_10_20.md](CIVICATION_INTEGRATED_LIFE_ROADMAP_2026_10_20.md). De er ikke implementert som ferdige skillpoints. Ingen ny samlingsstore, dobbel XP-opptjening eller UI-eid fullføring skal introduseres.
 
+## Personlig spillerprofil – integrert i Min samling (V21–V27)
+
+Det finnes én profilside, `profile.html`. Det skal ikke opprettes en konkurrerende «Meg»-fane, profilside eller samlingsdatabase. Toppbaren beholder global navigasjon; spilleridentiteten ligger i eksisterende oversiktsfelt. Kartets miniprofil beholder lenken til den samme profilsiden.
+
+| Eksisterende flate | Ansvar |
+| --- | --- |
+| Oversikt | Klikkbart profilbilde og navn, samlernivå, tilgang til eksisterende karrieredialog og samlingsstatistikk |
+| Brukerpopup | Eget bilde, biografi, interesser og opptil fire selvvalgte opptjente merker |
+| Samling | Favorittkart, planlegging, aktiv ekspedisjon og ekspedisjonsdagbok gjennom eksisterende samlerdialoger |
+| Kunnskap / Merker | Eksisterende fag- og merkebibliotek |
+| Mer / Profilvalg | Spill, Social Meet, profilinnstillinger og personvern |
+| Kartets miniprofil | Samme valgte profilbilde når headerbredden tillater det, uten ny navigasjon |
+
+### Identitet og personvern
+
+- AHA eier kontonavnet. `js/profileIdentity.js` eier History Go-presentasjonen.
+- Bilde, biografi, interesser og fremhevede merke-ID-er lagres i `personal_by_owner` under eksisterende `hg_user_profile_v1`, adskilt per lokal kontoidentifikator eller gjest. Dette er en lokal visningspreferanse, ikke en offentlig profil eller autentiseringsmekanisme.
+- `js/aha.js` filtrerer profilfelter med eksplisitt tillatelsesliste ved eksport, innlesing og etter backupmerge. Enhetsprivate profilfelter skal ikke sendes videre eller gjeninnføres fra backup. Eksisterende private backup-poster må verifiseres separat før det kan hevdes at tidligere kopier er fjernet.
+- Fremhevede merker er referanser til faktisk opptjente merker. Valg og fjerning skal aldri endre merkepoeng, quizhistorikk eller besøk.
+- Lokale bilder behandles til kvadratisk JPEG opptil 512 × 512 uten oppskalering. Originalfilen og dens opprinnelige metadata beholdes ikke. Skylagring av disse profilfeltene krever separat autorisert og verifisert kontoløsning.
+
+### Visuell sluttkontroll
+
+V26 har som mål at popupen først viser spillerkortet, med egen handling for redigering. Inntil PR #8093 er godkjent og merget, er dette ikke en bekreftet hovedgrenfunksjon.
+
+Før samlet profilsluttgodkjenning kontrolleres faktiske nettlesere ved 320, 375, 768, 1024 og 1440 CSS-piksler: header uten overlapp, profilidentitet og navigasjon, popupens fokus/lukking, mobilrulling, bildevalg med ekte fotografi, lagring etter reload, sletting, kontobytte, firemerkegrensen, samt direkte tilgang til karriere og ekspedisjoner. Registrer faktisk resultat og head/deploy-SHA; DOM-stubber og grønn CI alene dokumenterer ikke visuell eller live-godkjenning.
+
+Unødvendige slagord og forklaringer av selvforklarende funksjoner skal ikke innføres. Behold nødvendige personvern-, feil-, tilgjengelighets- og konsekvensopplysninger.
+
 ## Next Up — hard produktregel
 
 Den autoritative Next Up-handlingsflaten er fortsatt footer-popupen på hovedkartet:
@@ -123,7 +152,7 @@ Min samling og Knowledge bruker samme personlige designspråk:
 - gull brukes konsentrert på handling, fokus og progresjon, ikke som et sterkt flatebelegg;
 - turkis/mint og den gamle neon-gule behandlingen er ikke globale accenter på disse flatene.
 
-Profilkartets samlingsmarkør og alle legacy-detaljer som fortsatt kan vises inne på profilflaten overstyres til samme dempede gull-/graphite-språk. Fanelinjen ligger direkte og kant-i-kant under toppbaren, uten en konkurrerende flytende pille. Den kompakte gamle identitetsheaderen er fjernet; navn, samlingstall, kart og AHA ligger i collection-heroen, mens toppbaren bare håndterer global navigasjon og kontovalg.
+Profilkartets samlingsmarkør og alle legacy-detaljer som fortsatt kan vises inne på profilflaten overstyres til samme dempede gull-/graphite-språk. Fanelinjen ligger direkte og kant-i-kant under toppbaren, uten en konkurrerende flytende pille. Den kompakte gamle identitetsheaderen er fjernet; den klikkbare spilleridentiteten, samlingstall, kart og AHA ligger i collection-heroen, mens toppbaren håndterer global navigasjon og kontovalg.
 
 Spill, Social Meet og profil/personvern beholdes, men ligger sekundært under `Mer` i den brukerrettede navigasjonen.
 
