@@ -339,8 +339,13 @@ export function reconcileEconomy(s,id){
  const dividends=l.entries.filter(e=>e.kind==='business-dividend-received'),dividendRows=(s.calendar.businessDividends??[]).filter(e=>e.actorId===id);
  const dividendsValid=dividends.length===dividendRows.length&&dividends.every(e=>money(e.amountOre)&&e.amountOre>0&&l.entries.filter(x=>x.ref===e.ref).length===1&&dividendRows.filter(x=>x.ref===e.ref&&x.businessId===e.businessId&&x.amountOre===e.amountOre&&x.minute===e.minute).length===1);
  const dividendsReceivedOre=dividends.reduce((n,e)=>sum(n,e.amountOre),0);
- const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre+dividendsReceivedOre;
- return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),...(dividends.length?{dividendsReceivedOre}:{}),ok:paired&&salesValid&&capitalValid&&dividendsValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
+ const equity=l.entries.filter(e=>['business-share-purchase','business-share-sale'].includes(e.kind));
+ const equityRows=(s.calendar.businessShareTrades??[]).filter(e=>e.buyerId===id||e.sellerId===id);
+ const equityValid=equity.length===equityRows.length&&equity.every(e=>money(e.amountOre)&&e.amountOre>0&&l.entries.filter(x=>x.ref===e.ref).length===1&&equityRows.filter(x=>x.ref===e.ref&&x.businessId===e.businessId&&x.priceOre===e.amountOre&&x.minute===e.minute&&(e.kind==='business-share-purchase'?x.buyerId===id&&x.sellerId===e.partnerId:x.sellerId===id&&x.buyerId===e.partnerId)&&x.units===e.units).length===1);
+ const sharesPurchasedOre=equity.filter(e=>e.kind==='business-share-purchase').reduce((n,e)=>sum(n,e.amountOre),0);
+ const sharesSoldOre=equity.filter(e=>e.kind==='business-share-sale').reduce((n,e)=>sum(n,e.amountOre),0);
+ const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre+dividendsReceivedOre-sharesPurchasedOre+sharesSoldOre;
+ return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),...(dividends.length?{dividendsReceivedOre}:{}),...(equity.length?{sharesPurchasedOre,sharesSoldOre}:{}),ok:paired&&salesValid&&capitalValid&&dividendsValid&&equityValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
 }
 
 // A view of the single agreed bill and separate personal contributions.
