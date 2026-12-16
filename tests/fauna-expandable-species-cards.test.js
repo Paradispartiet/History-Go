@@ -287,3 +287,23 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_pukkellaks.alien.code,"SE");
  assert.equal(p.emne_fauna_kanadaroye.alien.code,"HI");
  });
+
+ test("pulse eleven preserves documented biological qualifications",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_kveite.lifespan,"Dokumentert opptil ca. 38 år; anslått maksimum ca. 50 år. Hunner lever lenger enn hanner.");
+ assert.equal(p.emne_fauna_lodde.distribution,"Bestander ved Newfoundland, Grønland, Island, Beringhavet og Barentshavet; i Norge også enkelte fjorder sør til Trøndelag.");
+ assert.equal(p.emne_fauna_lomre.distribution,"Fra Kvitsjøen og Island til Biscaya, men ikke Østersjøen; særlig hardbunn i taresonen.");
+ assert.equal(p.emne_fauna_lysing.diet,"Fisk som sei, sild og kolmule, samt reker og krill. Spiser også artsfrender, i varierende grad.");
+ assert.equal(p.emne_fauna_makrellstorje.size,"Omkring 4,5 m; rapportert vekt opptil 680 kg");
+ assert.equal(p.emne_fauna_makrellstorje.distribution,"Atlanterhavet; gyteområder blant annet i Middelhavet og Mexicogolfen. Langs norskekysten særlig juli–september, enkelte år til Finnmark.");
+ assert.equal(p.emne_fauna_piggha.diet,"Unge individer spiser mye dyreplankton, også geléplankton; voksne tar blant annet sild, torskefisk, blekksprut og krepsdyr.");
+ assert.equal(p.emne_fauna_polartorsk.distribution,"Rundt Polhavet, blant annet Barentshavet og Porsangerfjorden. Mest på 0–400 m i kaldt vann, ofte nær iskanten.");
+ assert.equal(p.emne_fauna_grasteinbit.distribution,"Barentshavet, norskekysten og Nordsjøen; mer kystnær og stasjonær enn de andre steinbitartene.");
+ assert.equal(p.emne_fauna_flekksteinbit.distribution,"Barentshavet og spredte forekomster sørover til Nordsjøen; lever dypere og vandrer mellom gyte-, beite- og overvintringsområder.");
+ assert.equal(p.emne_fauna_blaasteinbit.distribution,"Barentshavet og spredt i Norskehavet; mer pelagisk enn de andre steinbitartene, med lange vandringer mellom sesongområder.");
+ assert.equal(p.emne_fauna_polartorsk.redlist.code,"EN");
+ assert.equal(p.emne_fauna_polartorsk.diet,undefined);
+ assert.equal(p.emne_fauna_piggha.redlist.code,"VU");
+ });
