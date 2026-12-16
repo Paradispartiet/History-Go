@@ -122,3 +122,36 @@ test('portable editorial archive preserves both chains and prevents overwrites o
   assert.equal(restoreRegister(exportRegister(fresh),join(dir,'fresh-copy.sqlite')).counts.pending,1);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+
+import {inspectEditorialCandidate} from '../scripts/inspect-fagverk-editorial-candidate.mjs';
+function generalCandidate(){
+ const path=folder+'04-metoder-maling-modeller.json';
+ return {schema:'hg-fagverk-editorial-candidate-v1',status:'awaiting-independent-review',publicationAllowed:false,runtimeAllowed:false,canonicalWrites:0,base:{commit:'1'.repeat(40),chapter,section:'vit1-metoder-2',path,blob:blobHash(readFileSync(path))},title:'Synthetic general candidate',sources:[{id:'source-1',title:'Synthetic source',url:'https://example.invalid/source',locator:'1',observed:'2026-12-16',observation:'Synthetic observation'}],claims:[{id:'claim-1',text:'Synthetic claim',sourceIds:['source-1']}],article:[{id:'article-1',heading:'Synthetic heading 9fe17',text:'Synthetic text',claimIds:['claim-1']}],terms:[{id:'term-1',term:'Synthetic term 9fe17',definition:'Synthetic definition',claimIds:['claim-1']}],quiz:[{id:'quiz-1',question:'Synthetic question 9fe17?',options:['A','B','C','D'],answerIndex:1,explanation:'Synthetic answer',claimIds:['claim-1']}],scenarios:[{kind:'hypothetical-teaching-scenario',text:'Synthetic exercise',claimIds:['claim-1']}],limitations:['Synthetic only'],summary:{articleSections:1,terms:1,quiz:1,products:3,claims:1,sourcePages:1,quizOptions:4,scenarios:1}};
+}
+const candidateBytes=x=>Buffer.from(JSON.stringify(x));
+test('general candidate preflight supports a different section and non-RFC metadata, deterministic and never import-ready',()=>{
+ const x=generalCandidate(),bytes=candidateBytes(x),r=inspectEditorialCandidate(bytes);
+ assert.equal(r.status,'structural-preflight-passed');assert.equal(r.counts.products,3);assert.equal(r.sourceBytesReacquired,false);assert.equal(r.registerImportAllowed,false);assert.equal(r.publicationAllowed,false);assert.equal(r.canonicalWrites,0);assert.deepEqual(inspectEditorialCandidate(bytes),r);
+ const {receiptSha256,...body}=r;assert.equal(receiptSha256,hash(body));assert.equal(r.candidateSha256,createHash('sha256').update(bytes).digest('hex'));
+});
+test('general candidate fails closed on unsafe paths, permissions, references, accounting and answer errors',()=>{
+ for(const [mutate,pattern] of [
+  [x=>{x.runtimeAllowed=true},/Review-only/],
+  [x=>{x.registerImportAllowed=true},/envelope/],
+  [x=>{x.base.path='../outside.json'},/path/],
+  [x=>{x.base.section='absent-section'},/section/],
+  [x=>{x.sources[0].url='http://example.invalid'},/source metadata/],
+  [x=>{x.sources[0].url='https://user:pw@example.invalid'},/source metadata/],
+  [x=>{x.claims[0].sourceIds=['unknown']},/source reference/],
+  [x=>{x.article[0].claimIds=['unknown']},/claim reference/],
+  [x=>{x.terms[0].id=x.article[0].id},/Duplicate product identity/],
+  [x=>{x.quiz[0].options=['A',' a ','C','D']},/quiz options/],
+  [x=>{x.quiz[0].answerIndex=4},/quiz options/],
+  [x=>{x.summary.products=4},/accounting/],
+  [x=>{x.scenarios[0].kind='documented-case'},/scenario/]
+ ]){const x=generalCandidate();mutate(x);assert.throws(()=>inspectEditorialCandidate(candidateBytes(x)),pattern);}
+});
+test('general candidate distinguishes base drift and exact label matches from success',()=>{
+ const x=generalCandidate();x.base.blob='f'.repeat(40);assert.equal(inspectEditorialCandidate(candidateBytes(x)).status,'base-drift-reconciliation-required');
+ const y=generalCandidate();const module=JSON.parse(readFileSync(y.base.path,'utf8'));y.article[0].heading=module.sections.find(s=>s.id===y.base.section).title;const r=inspectEditorialCandidate(candidateBytes(y));assert.equal(r.status,'label-reconciliation-required');assert.deepEqual(r.exactLabelSubstringMatches,['article-1']);assert.equal(r.registerImportAllowed,false);
+});
