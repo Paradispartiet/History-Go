@@ -1,4 +1,4 @@
-import {freightBatchSettlementReview} from './freight-batch.mjs';
+import {freightBatchSettlementReview,freightWorkCommitments} from './freight-batch.mjs';
 import {replayOperatingCash} from './operating-cash.mjs';
 import {observeEconomy,reconcileEconomy} from './household-economy.mjs';
 // 9D-50F: explicit funded batch adapter; no independent wallet. Caller provides canonical business event histories.
@@ -7,7 +7,7 @@ export function freightEventPlan(w,batch){
  const req=(ok,msg)=>{if(!ok)throw Error(msg)};
  req(batch?.synthetic===true,'Invalid freight batch');
  if(!batch.orders.length){req(!w.bookings.some(b=>b.id.startsWith('["9d50-freight",')),'Unmatched freight booking');return {events:{},wages:[],businessIds:[],tradeBalanced:true};}
- const review=freightBatchSettlementReview(w,batch.opening,batch.orders,batch.contracts,batch.accepted,batch.cancellations??[]);
+ const review=freightBatchSettlementReview(w,batch.opening,batch.orders,batch.contracts,batch.accepted,batch.cancellations??[],freightWorkCommitments(w));
  const events=new Map(),wages=[],businessIds=new Set();
  const push=(id,e)=>{businessIds.add(id);if(!events.has(id))events.set(id,[]);events.get(id).push(e)};
  for(const s of review.projection.shipments){
