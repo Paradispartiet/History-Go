@@ -752,6 +752,7 @@ function initializeBusinesses(s,initial=false){
  if(contracts.some(h=>h.operations)&&(!int(s.businessStartedMinute)||s.businessStartedMinute>s.calendar.minute))throw Error('Invalid business operating history');
  if(JSON.stringify(s.businessContracts??[])!==JSON.stringify(contracts))throw Error('Changed business account requires a new pilot');
  validateBusinessCapital(s,contracts);
+ validateBusinessDividends(s,contracts);
 }
 function saleDefinition(w,e,p){
  const q=e?.outfitSale,policy=p?.wardrobePolicy?.sale,target=w.catalog[q?.listingId];
@@ -880,9 +881,10 @@ function operatingBusinessState(w,h,origin){
  for(let i=1;i<=cycles;i++)events.push({minute:(Math.floor(origin/1440)+i*q.cycleDays)*1440,order:2,kind:'bill',amount:cycleOre});
  if(w.freight)events.push(...(freightEventPlan(w,w.freight).events[h.businessId]??[]));
  for(const e of w.businessCapital??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:0,kind:'capital-credit',amount:e.amountOre,ref:e.ref});
- const {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre}=replayOperatingCash(h,events);
+ for(const e of w.businessDividends??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'dividend-debit',amount:e.amountOre,ref:e.ref});
+ const {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre}=replayOperatingCash(h,events);
  const production=h.products?.map(p=>productState(w,h,p));
- return { ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ return { ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -1711,4 +1713,76 @@ export function businessCapitalReview(s,businessId){
  if(!int(totalOre))throw Error('Unsafe owner capital');
  const cash=businessState(s.calendar,h,s.businessStartedMinute);
  return {synthetic:true,businessId,totalOre,contributions:records.map(e=>({...e})),owners:[...totals].sort(([a],[b])=>cmp(a,b)).map(([actorId,contributionOre])=>({actorId,contributionOre,shareNumerator:contributionOre,shareDenominator:totalOre})),ok:totalOre===(cash.contributedCapitalOre??0),scope:'Shares of newly paid-in capital only; not a valuation or legal ownership of pre-existing assets'};
+}
+
+// 9D-50M: exact integer dividend allocation to paid-in-capital participants.
+// This synthetic rule does not claim legal ownership of pre-existing assets.
+function dividendAllocation(w,businessId,minute,amountOre){
+ const owners=new Map();
+ for(const e of w.businessCapital??[])if(e.businessId===businessId&&e.minute<minute)owners.set(e.actorId,(owners.get(e.actorId)??0)+e.amountOre);
+ const total=[...owners.values()].reduce((n,x)=>n+x,0);
+ if(!int(total)||!total||!int(amountOre)||!amountOre)throw Error('Missing dividend capital or amount');
+ const rows=[...owners].map(([actorId,contributionOre])=>{
+  const numerator=BigInt(amountOre)*BigInt(contributionOre),denominator=BigInt(total);
+  return {actorId,amountOre:Number(numerator/denominator),remainder:numerator%denominator};
+ });
+ rows.sort((a,b)=>a.remainder>b.remainder?-1:a.remainder<b.remainder?1:cmp(a.actorId,b.actorId));
+ let left=amountOre-rows.reduce((n,x)=>n+x.amountOre,0);
+ for(const x of rows)if(left>0){x.amountOre++;left--;}
+ return rows.sort((a,b)=>cmp(a.actorId,b.actorId)).map(({actorId,amountOre})=>({actorId,amountOre}));
+}
+function validateBusinessDividends(s,contracts){
+ const w=s.calendar,rows=w.businessDividends??[],refs=new Set(),groups=new Map(),actors=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore dividend history');
+ for(const e of rows){
+  if(e?.synthetic!==true||typeof e.roundId!=='string'||!e.roundId.trim()||e.ref!==JSON.stringify(['9d50-dividend',e.businessId,e.roundId,e.actorId])||refs.has(e.ref)||!contracts.some(h=>h.businessId===e.businessId&&h.operations)||!own(s.economy.accounts,e.actorId)||w.agents[e.actorId]?.kind!=='npc'||!int(e.amountOre)||!e.amountOre||!int(e.minute)||e.minute<s.businessStartedMinute||e.minute>w.minute)throw Error('Invalid dividend evidence');
+  refs.add(e.ref);actors.add(e.actorId);
+  const key=JSON.stringify([e.businessId,e.roundId]),group=groups.get(key)??[];
+  group.push(e);groups.set(key,group);
+ }
+ for(const group of groups.values()){
+  const e=group[0],total=group.reduce((n,x)=>n+x.amountOre,0);
+  if(group.some(x=>x.minute!==e.minute))throw Error('Inconsistent dividend round');
+  const expected=dividendAllocation(w,e.businessId,e.minute,total).filter(x=>x.amountOre>0);
+  const actual=group.map(({actorId,amountOre})=>({actorId,amountOre})).sort((a,b)=>cmp(a.actorId,b.actorId));
+  if(JSON.stringify(expected)!==JSON.stringify(actual))throw Error('Invalid dividend allocation');
+ }
+ for(const [id,l] of Object.entries(s.economy.accounts))if(l.entries.some(e=>e.kind==='business-dividend-received'))actors.add(id);
+ for(const id of actors)if(!reconcileEconomy(s,id)?.ok)throw Error('Unreconciled owner dividend');
+ // Revalidate the chronological funding of all recorded distributions.
+ for(const h of contracts)if(rows.some(e=>e.businessId===h.businessId))businessState(w,h,s.businessStartedMinute);
+}
+export function settleBusinessDividend(s,{synthetic,businessId,roundId,amountOre,acceptedActorIds}={}){
+ validate(s);
+ if(synthetic!==true||typeof roundId!=='string'||!roundId.trim()||!int(amountOre)||!amountOre||!Array.isArray(acceptedActorIds)||s.calendar.archive)throw Error('Invalid dividend round');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(x=>x.businessId===businessId&&x.operations);
+ if(!h)throw Error('Missing authored operating business');
+ const rows=w.businessDividends??[],now=w.minute;
+ if(rows.some(e=>e.businessId===businessId&&e.roundId===roundId))throw Error('Dividend round already settled');
+ if((w.businessCapital??[]).some(e=>e.businessId===businessId&&e.minute===now))throw Error('Close capital round before distribution');
+ const owners=dividendAllocation(w,businessId,now,amountOre);
+ if(JSON.stringify([...acceptedActorIds].sort(cmp))!==JSON.stringify(owners.map(x=>x.actorId)))throw Error('Dividend requires all capital participants to consent');
+ const before=businessState(w,h,next.businessStartedMinute);
+ if(amountOre>(before.distributableOre??0))throw Error('Insufficient distributable surplus');
+ const records=owners.filter(x=>x.amountOre>0).map(x=>({synthetic:true,ref:JSON.stringify(['9d50-dividend',businessId,roundId,x.actorId]),businessId,roundId,actorId:x.actorId,amountOre:x.amountOre,minute:now}));
+ for(const e of records){
+  const a=w.agents[e.actorId],l=next.economy.accounts[e.actorId];
+  if(!l||!reconcileEconomy(next,e.actorId)?.ok||!int(a.balanceOre+e.amountOre))throw Error('Invalid dividend recipient');
+ }
+ w.businessDividends=[...rows,...records];
+ for(const e of records){
+  w.agents[e.actorId].balanceOre+=e.amountOre;
+  next.economy.accounts[e.actorId].entries.push({kind:'business-dividend-received',ref:e.ref,businessId,amountOre:e.amountOre,minute:now});
+ }
+ validateBusinessDividends(next,next.businessContracts);
+ const after=businessState(w,h,next.businessStartedMinute);
+ if(after.dividendsPaidOre-(before.dividendsPaidOre??0)!==amountOre||before.balanceOre-after.balanceOre!==amountOre)throw Error('Unbalanced dividend settlement');
+ return next;
+}
+export function businessDividendReview(s,businessId){
+ validate(s);initializeBusinesses(s);
+ const h=(s.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);if(!h)return null;
+ const cash=businessState(s.calendar,h,s.businessStartedMinute),records=(s.calendar.businessDividends??[]).filter(e=>e.businessId===businessId),paidOre=records.reduce((n,e)=>n+e.amountOre,0);
+ return {synthetic:true,businessId,distributableOre:cash.distributableOre??0,paidOre,records:records.map(e=>({...e})),ok:paidOre===(cash.dividendsPaidOre??0),scope:'Conservative distribution from realized trading surplus, after preserving principal and commitments'};
 }
