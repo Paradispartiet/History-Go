@@ -325,3 +325,26 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_sik.size,undefined);
  assert.equal(p.emne_fauna_regnbueorret.alien.code,"HI");
  });
+
+ test("pulse thirteen preserves sourced skate and sculpin facts",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_piggskate.size,"Hanner opptil 90 cm; hunner opptil 120 cm");
+ assert.equal(p.emne_fauna_kloskate.size,"Opptil 100 cm / 17 kg; hunnene blir størst");
+ assert.equal(p.emne_fauna_kloskate.distribution,"Nordlige Atlanterhav; vanlig langs norskekysten på sand- og mudderbunn på 20–400 m. Kan også finnes i brakkvann.");
+ assert.equal(p.emne_fauna_rundskate.size,"Opptil 60 cm");
+ assert.equal(p.emne_fauna_spisskate.size,"Opptil 1,5 m; hunnene blir størst");
+ assert.equal(p.emne_fauna_spisskate.distribution,"Fra Middelhavet og Nord-Afrika til Færøyene og Finnmark; på bløtbunn, vanligvis dypere enn 200 m.");
+ assert.equal(p.emne_fauna_svartskate.size,"Opptil 2 m; hunnene blir størst");
+ assert.equal(p.emne_fauna_svartskate.distribution,"Dypt vann i nordlige Atlanterhav; kjent fra blant annet Trondheimsfjorden. Utbredelsen er dårlig kartlagt; rapporter fra Middelhavet er usikre.");
+ assert.equal(p.emne_fauna_storskate.distribution,"Nordøstlige Atlanterhav; svært sjelden i norske farvann. Forekommer på bløtbunn omkring 100–200 m dyp.");
+ assert.equal(p.emne_fauna_vanlig_ulke.distribution,"Nordlige Atlanterhav fra Biscaya til Svalbard og Karahavet; langs norskekysten ofte 0–25 m, i nord ned til 250 m. Forekommer på ulike bunntyper.");
+ assert.equal(p.emne_fauna_dvergulke.distribution,"Fra Biscaya til Murmansk og lokalt i Middelhavet; langs hele norskekysten fra fjæra til 30 m dyp.");
+ assert.equal(p.emne_fauna_hornulke.diet,"Hovedsakelig krepsdyr og fisk.");
+ assert.equal(p.emne_fauna_gulringskate.latin,"Dipturus batis");
+ assert.equal(p.emne_fauna_storskate.latin,"Dipturus intermedius");
+ assert.equal(p.emne_fauna_gulringskate.redlist.code,"NA");
+ assert.equal(p.emne_fauna_gulringskate.size,undefined);
+ assert.equal(p.emne_fauna_storskate.redlist.code,"CR");
+ });
