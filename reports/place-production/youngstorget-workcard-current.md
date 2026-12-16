@@ -68,3 +68,15 @@ Status: **PÅGÅENDE – ikke publisert eller sluttgodkjent**. Brukers skjermbil
 - Tidligere sluttgodkjenning kan ikke brukes som bevis for nåværende visuell tilstand. Tidligere historikk og quizinnhold bevares.
 
 Neste gate: test av eksakt PR-head, korrekt lastet bildeflate og faktiske popupåpninger; kontroll av quizflip og gjenstående objektbilder; revisjon av legacy-samlingsprofil før endelig closeout.
+
+
+## Samlingsrevisjon – 2026-12-16
+
+- Canonical profil, runtime-payload og produksjonsregister bruker nå kun `people` og `objects`. Fem Related-ID-er beholdes uendret i navigasjon; Mono beholdes i den selvstendige Civication-koblingen, ikke som synlig Brands-samling.
+- People-preview og popup avgrenses til de fire allerede kildebelagte person-ID-ene. Den brede runtime-listen (22 kandidater) er ikke det samme som kuratert medlemskap.
+- Fontenens 500px-foto og Svarstads 500 × 678-frontbilde er visuelt åpnet direkte fra Wikimedia. Fotoet av fontenen viser den fysisk foran Folketeaterbygningen.
+- Bildekandidater for Pioneren: Oslobilder ARB/0035318 og ARB/0027209. Publiseringsrett og direkte filadresse må avklares. Commons advarer om opphavsrett til Per Palle Storms skulpturer.
+- Fredsmonumentet og fotoutstillingen er bekreftet i kommunens kilder; eget gjenbrukbart bilde er ikke godkjent. Ikke bruk et generisk torgfoto som medlemsillustrasjon.
+- Gjenstående: tre egne objektbilder, reell nettlesertest og grønn CI på nyeste PR-head. Ingen ny sluttgodkjenning.
+
+PR: https://github.com/Paradispartiet/History-Go/pull/8164
