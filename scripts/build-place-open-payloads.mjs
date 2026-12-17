@@ -2,6 +2,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { loadDigitalCityPlaces } from "./lib/digital-city-places.mjs";
 
 const ROOT = process.cwd();
 const CHECK = process.argv.includes("--check");
@@ -225,44 +226,8 @@ function loadFullPlace(indexPlace) {
   return full && typeof full === "object" ? { ...indexPlace, ...full, sourceFile } : indexPlace;
 }
 
-// City manifests keep their own place lists outside the global map index.
-// Only generate runtime payloads for explicitly opted-in, digital-only places.
-function loadDigitalCityPlaces() {
-  const cityRegistry = "data/cities/manifest.json";
-  if (!exists(cityRegistry)) return { places: [], peopleByCity: new Map() };
-  const places = [];
-  const peopleByCity = new Map();
-  for (const cityEntry of list(readJson(cityRegistry).cities)) {
-    const cityId = text(cityEntry?.cityId);
-    const reference = text(cityEntry?.manifest);
-    if (!/^[a-z0-9_-]+$/.test(cityId) || reference !== `${cityId}/manifest.json`) continue;
-    const manifest = readJson(`data/cities/${reference}`);
-    const enabled = new Set(list(manifest?.runtimeIntegration?.digitalPlaceIds).map(text));
-    if (!enabled.size) continue;
-    const seen = new Set();
-    for (const file of list(manifest?.places?.files)) {
-      if (typeof file !== "string" || !/^data\/places\/[a-z0-9_/-]+\.json$/i.test(file)) continue;
-      for (const item of rows(readJson(file), "places")) {
-        const id = text(item?.id);
-        if (!enabled.has(id)) continue;
-        if (seen.has(id) || item.cityId !== cityId ||
-            item.physicalVisitDisabled !== true || item.coordStatus !== "invalid") {
-          throw new Error(`Cannot expose digital city place ${id}: check identity and disabled physical access`);
-        }
-        seen.add(id);
-        places.push({ ...item, sourceFile: file.slice("data/".length) });
-      }
-    }
-    if (seen.size !== enabled.size) throw new Error(`Digital city place list incomplete: ${cityId}`);
-    const peopleFile = text(manifest?.people?.file);
-    if (/^data\/people\/[a-z0-9_/-]+\.json$/i.test(peopleFile) && exists(peopleFile)) {
-      peopleByCity.set(cityId, rows(readJson(peopleFile), "people"));
-    }
-  }
-  return { places, peopleByCity };
-}
 const indexedPlaces = readJson("data/places/places_index.json");
-const digitalCityPlaces = loadDigitalCityPlaces();
+const digitalCityPlaces = loadDigitalCityPlaces({ exists, readJson });
 for (const place of digitalCityPlaces.places) {
   if (indexedPlaces.some((entry) => entry.id === place.id)) {
     throw new Error(`Digital-only city place ${place.id} must not be exported into the map index`);
