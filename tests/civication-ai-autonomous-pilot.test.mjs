@@ -5518,3 +5518,42 @@ test('9D-51F18 observations are shared across simultaneous work requests and are
  assert.throws(()=>businessSupplierTrustReview(bad,'reuse-store'));
  assert.throws(()=>enableSupplierTrust(strategicSourceFixture(),{...supplierTrustTerms,minimumSamples:1}));
 });
+
+
+import {enableSupplierDiversification,businessSupplierNetworkReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const diversificationTerms={synthetic:true,accepted:true,buyerId:'reuse-store',workEventId:'store-work',lookbackDays:30,minimumSelections:1,maximumShareBps:6000,maximumPremiumOre:1500};
+function diversifiedFixture({source={},policy={}}={}){
+ return enableSupplierDiversification(strategicSourceFixture({daily:true,...source}),{...diversificationTerms,...policy});
+}
+test('9D-51F19 diversifies repeated purchases within authorized premium and preserves historic cost',()=>{
+ const a=advanceTo(diversifiedFixture(),10560),before=JSON.stringify(a),r=businessSupplierNetworkReview(a,'reuse-store').networks[0];
+ assert.equal(r.exposure.totalSelections,1);assert.equal(r.exposure.maximumShareBps,10000);assert.equal(r.targetExceeded,true);
+ assert.equal(r.eligibleSupplierCount,2);assert.equal(r.candidates[0].supplierId,'supplier');
+ assert.equal(r.candidates[0].diversification.projectedMaximumShareBps,5000);
+ const b=advanceTo(a,11520),q=businessSupplyReview(b),n=businessSupplierNetworkReview(b,'reuse-store').networks[0];
+ assert.deepEqual(q.completed.map(x=>x.costOre),[3500,5000]);assert.equal(q.paidOre,8500);assert.equal(q.receivedOre,8500);assert.ok(q.ok);
+ assert.equal(n.exposure.distinctSuppliers,2);assert.equal(n.exposure.maximumShareBps,5000);assert.equal(n.targetExceeded,false);
+ assert.equal(n.exposure.suppliers.reduce((sum,x)=>sum+x.committedOre,0),8500);
+ assert.equal(JSON.stringify(a),before);assert.deepEqual(businessSupplierNetworkReview(JSON.parse(JSON.stringify(b)),'reuse-store'),businessSupplierNetworkReview(b,'reuse-store'));
+ assert.ok(Object.keys(b.profiles).every(id=>reconcileEconomy(b,id).ok));
+});
+test('9D-51F19 concentration target never forces unavailable or unauthorized purchases',()=>{
+ for(const [source,policy,expected] of [[{}, {maximumPremiumOre:1499},'alternative-supplier'],[{alternativeFunded:false},{},'supplier']]){
+  const a=advanceTo(diversifiedFixture({source,policy}),11520),q=businessSupplyReview(a),r=businessSupplierNetworkReview(a,'reuse-store').networks[0];
+  assert.equal(q.completed.length,2);assert.ok(q.completed.every(x=>x.supplierId===expected));assert.equal(r.exposure.maximumShareBps,10000);assert.equal(r.targetExceeded,true);assert.ok(q.ok);
+ }
+ const a=advanceTo(diversifiedFixture({policy:{minimumSelections:100}}),11520);
+ assert.ok(businessSupplyReview(a).completed.every(x=>x.supplierId==='alternative-supplier'));
+});
+test('9D-51F19 rolling exposure expires and concurrent reservations are counted without double counting',()=>{
+ const a=advanceTo(diversifiedFixture({source:{twoBuyers:true},policy:{lookbackDays:1}}),9121),r=businessSupplierNetworkReview(a,'reuse-store').networks[0];
+ assert.equal(r.exposure.totalSelections,2);assert.equal(r.exposure.distinctSuppliers,2);assert.equal(r.exposure.maximumShareBps,5000);
+ assert.ok(r.exposure.suppliers.every(x=>x.pending===1&&x.completed===0));
+ const b=advanceTo(a,10080),q=businessSupplierNetworkReview(b,'reuse-store').networks[0];
+ assert.ok(q.exposure.suppliers.every(x=>x.pending===0&&x.completed===1));
+ const c=advanceTo(b,10561),t=businessSupplierNetworkReview(c,'reuse-store').networks[0];
+ assert.ok(t.exposure.suppliers.every(x=>x.completed===0));
+ assert.throws(()=>enableSupplierDiversification(strategicSourceFixture(),{...diversificationTerms,maximumShareBps:10000}));
+ assert.throws(()=>enableSupplierDiversification(strategicSourceFixture(),{...diversificationTerms,accepted:false}));
+ assert.throws(()=>enableSupplierDiversification(a,diversificationTerms));
+});
