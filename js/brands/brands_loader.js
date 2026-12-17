@@ -75,6 +75,10 @@
         fetchJson(ACTORS_BY_PLACE_PATH)
       ]);
 
+      // A place-open payload may hydrate while the master fetch is pending.
+      // Keep that canonical per-place data when installing the fetched catalog.
+      const hydratedByPlace = this.byPlace;
+
       const normalizedMaster = ensureArray(rawMaster)
         .map(normalizeBrand)
         .filter(item => item.id && item.name);
@@ -142,6 +146,19 @@
           .map(item => this.byId[asString(item?.id)])
           .filter(Boolean);
         addToPlace(placeId, actors);
+      });
+
+      Object.entries(hydratedByPlace || {}).forEach(([placeId, items]) => {
+        const existing = ensureArray(this.byPlace[placeId]);
+        const seen = new Set(existing.map(item => item.id));
+        for (const item of ensureArray(items)) {
+          if (!item?.id || seen.has(item.id)) continue;
+          existing.push(item);
+          seen.add(item.id);
+          this.byId[item.id] = item;
+          if (!this.all.some(brand => brand.id === item.id)) this.all.push(item);
+        }
+        this.byPlace[placeId] = existing;
       });
 
       window.BRANDS_MASTER = this.all;

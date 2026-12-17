@@ -1,6 +1,6 @@
 # History Go – kanonisk quizproduksjon
 
-**Versjon:** 3.4
+**Versjon:** 3.5
 
 **Status:** eneste bindende produksjonsprosedyre for nye og reviderte quizer
 
@@ -296,6 +296,8 @@ Alle nyproduserte eller fullt reviderte quizpakker skal følge `QUIZ_PACKAGE_SCH
 Metadata skal beskrive den faktiske produksjonen. Det er ikke tillatt å fylle inn filer eller fagvalg som ikke ble brukt.
 
 ## 12. Kontrollrekkefølge
+
+Kontrollene under kjøres samlet når hele avtalt quizinnhold og leveransene foreligger, etter `docs/PRODUCTION_AND_TESTING_WORKFLOW.md`. Kildegjennomgang, eksisterende quiz-audit, fagpakke, påstandsbank og profilvalg er produksjonsarbeid og utføres fortsatt før spørsmålene. Lagre versjonerte Drive-backuper underveis. Ved full stedsproduksjon samordnes den tekniske sluttkontrollen med resten av stedet; separate PR-grenser er ikke en ordre om test etter hver deloppgave. Etter en rettelsesbolk gjentas feilede og faktisk berørte kontroller, samt obligatoriske gates.
 
 Kjør minst:
 
