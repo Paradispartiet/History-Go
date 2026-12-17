@@ -918,7 +918,7 @@ if (canTag) {
   // A fagområdeforløp is a subject exercise, not a Place/Person target.
   // Keep its existing five questions, scoring and Knowledge capture in the
   // shared quiz flow; do not grant geographic achievements or mastery here.
-  QuizEngine.startSubjectPathway = async function (requestedSubject, requestedSetId) {
+  QuizEngine.startSubjectPathway = async function (requestedSubject, requestedSetId, requestedReviewId) {
     const subject = s(requestedSubject);
     try {
       const manifest = await fetchJson(QUIZ_MANIFEST_PATH);
@@ -939,7 +939,7 @@ if (canTag) {
             question.targetId === set.targetId && question.knowledge_link_status === "linked")) {
         throw new Error("Fagområdeforløpet oppfyller ikke femtrinnskontrakten.");
       }
-      let review = document.getElementById(set.review_element_id || (subject === "politikk" ? "politikkPolandPathwayReview" : "hgSubjectPathwayReview"));
+      let review = document.getElementById(requestedReviewId || set.review_element_id || (subject === "politikk" ? "politikkPolandPathwayReview" : "hgSubjectPathwayReview"));
       if (!review) {
         review = document.createElement("section");
         review.id = "hgSubjectPathwayReview";

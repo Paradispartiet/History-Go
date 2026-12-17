@@ -109,7 +109,7 @@
     return rows.map(row => {
       const specialization = row.subjectId !== row.institutionId ? 'Teknologi (spesialisering): ' : '';
       const status = row.currentEngineStatusGatePass ? 'Statusport bestått; oppstart ikke nettleserverifisert' : 'Oppstart blokkert av pakkestatus';
-      return '<p class="fagverk-portal-card-meta">' + esc(specialization + row.sets.length + ' fagforløp · ' + row.questionCount + ' flervalg · ' + status) + '</p>';
+      return '<p class="fagverk-portal-card-meta">' + esc(specialization + row.sets.length + ' fagforløp · ' + row.questionCount + ' flervalg · ' + status) + '</p>' + (row.currentEngineStatusGatePass ? '<a class="fagverk-portal-compat" href="fagverk.html?subject=' + encodeURIComponent(institution.id) + '&amp;education=1#educationPractice">Velg fagforløp →</a>' : '');
     }).join('');
   }
 
