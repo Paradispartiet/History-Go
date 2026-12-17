@@ -1,0 +1,787 @@
+{
+  "schema": "history_go_film_assessment_evidence_audit_v1",
+  "status": "editorial_audit_only",
+  "activation": "none",
+  "sourceRef": "ce3e08c99623f95b76bcdc6dd7761b8a87e2bf3b",
+  "sourceFiles": {
+    "draft": "data/education/film_academy_assessment_draft_v1.json",
+    "claims": [
+      "data/fagverk/film_tv/audiovisuell-form-og-sansing/claims.json",
+      "data/fagverk/film_tv/fortelling-synsvinkel-og-sjanger/claims.json",
+      "data/fagverk/film_tv/serialitet-format-og-adaptasjon/claims.json"
+    ],
+    "knowledge": "data/knowledge/knowledge_units.generated.json",
+    "manifest": "data/quiz/manifest.json",
+    "quizPaths": [
+      "data/quiz/litteratur/litteratur_subject_pathways_v1.json",
+      "data/quiz/musikk/musikk_subject_pathways_v1.json",
+      "data/quiz/politikk/politikk_subject_pathways_v1.json",
+      "data/quiz/subkultur/subkultur_subject_pathways_v1.json",
+      "data/quiz/teknologi/teknologi_subject_pathways_v1.json"
+    ],
+    "externalSchool": {
+      "repository": "Paradispartiet/HG_Film_Producer",
+      "ref": "396914bba8e9da05534118a7b82268aeb369385e",
+      "paths": [
+        "src/core/filmSchoolScreenplayCourse.ts",
+        "src/core/filmSchoolPerformanceCourse.ts",
+        "src/core/filmSchoolCameraCourse.ts",
+        "src/core/filmSchoolLightingDesignCourse.ts",
+        "src/core/filmSchoolEditingSoundCourse.ts"
+      ]
+    }
+  },
+  "counts": {
+    "questions": 25,
+    "verifiedClaimStatus": 25,
+    "allDirectSourcesPresent": 25,
+    "directReferences": 47,
+    "contextReferences": 46,
+    "directReferencesWithUrlAndLocator": 47,
+    "globalKnowledgeUnits": 11793,
+    "filmKnowledgeUnits": 0,
+    "topicsWithCandidate": 0,
+    "existingSubjectPathwayQuestions": 310,
+    "filmSchoolQuestions": 25,
+    "exactComparisons": 8375,
+    "exactMatches": 0,
+    "uniqueDraftPrompts": 25
+  },
+  "rows": [
+    {
+      "questionId": "fa_draft_form_bilde_1",
+      "topicId": "em_film_tv_animasjon_bevegelse_design_og_tidsdannelse",
+      "claimId": "ftv-af-pc-01",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvaf02-yale-cinematography"
+      ],
+      "contextSourceIds": [
+        "ftvaf06-academy-gravity",
+        "ftvaf07-bfi-anime"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvaf02-yale-cinematography",
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Image quality, rate, framing, aspect ratio, lenses, focus and camera movement"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_form_bilde_2",
+      "topicId": "em_film_tv_mise_en_scene_og_bildekomposisjon",
+      "claimId": "ftv-af-pc-13",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvaf01-yale-mise",
+        "ftvaf02-yale-cinematography"
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvaf01-yale-mise",
+          "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+          "locator": "Decor, lighting, space, matte shots, offscreen space, costume and acting"
+        },
+        {
+          "id": "ftvaf02-yale-cinematography",
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Image quality, rate, framing, aspect ratio, lenses, focus and camera movement"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_form_bilde_3",
+      "topicId": "em_film_tv_digitale_bilder_vfx_og_syntetisk_realisme",
+      "claimId": "ftv-af-pc-09",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvaf06-academy-gravity"
+      ],
+      "contextSourceIds": [
+        "ftvaf01-yale-mise",
+        "ftvaf08-loc-film-registry"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvaf06-academy-gravity",
+          "url": "https://www.oscars.org/events/deconstructing-gravity",
+          "locator": "Previsualization, animation, live action, invisible edits, camera, lighting and synthetic environments"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_form_bilde_4",
+      "topicId": "em_film_tv_utsnitt_linse_kamerabevegelse_og_blokkering",
+      "claimId": "ftv-af-pc-19",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvaf01-yale-mise",
+        "ftvaf02-yale-cinematography"
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane",
+        "ftvaf06-academy-gravity",
+        "ftvaf08-loc-film-registry"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvaf01-yale-mise",
+          "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+          "locator": "Decor, lighting, space, matte shots, offscreen space, costume and acting"
+        },
+        {
+          "id": "ftvaf02-yale-cinematography",
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Image quality, rate, framing, aspect ratio, lenses, focus and camera movement"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_form_bilde_5",
+      "topicId": "em_film_tv_bildeformat_skjermflate_og_audiovisuell_materialitet",
+      "claimId": "ftv-af-pc-07",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvaf02-yale-cinematography"
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvaf02-yale-cinematography",
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Image quality, rate, framing, aspect ratio, lenses, focus and camera movement"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_form_lyd_1",
+      "topicId": "em_film_tv_audiovisuell_rytme",
+      "claimId": "ftv-af-pc-05",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvaf03-yale-editing",
+        "ftvaf04-yale-sound"
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvaf03-yale-editing",
+          "url": "https://filmanalysis.yale.edu/editing/",
+          "locator": "Transitions, continuity, montage, duration and relations between shots"
+        },
+        {
+          "id": "ftvaf04-yale-sound",
+          "url": "https://filmanalysis.yale.edu/sound/",
+          "locator": "Sound editing, sound bridges, source, diegesis and offscreen sound"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_form_lyd_2",
+      "topicId": "em_film_tv_lydform_dialog_musikk_effekt_og_stillhet",
+      "claimId": "ftv-af-pc-11",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvaf04-yale-sound"
+      ],
+      "contextSourceIds": [
+        "ftvaf08-loc-film-registry"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvaf04-yale-sound",
+          "url": "https://filmanalysis.yale.edu/sound/",
+          "locator": "Sound editing, sound bridges, source, diegesis and offscreen sound"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_form_lyd_3",
+      "topicId": "em_film_tv_audiovisuell_atmosfare",
+      "claimId": "ftv-af-pc-03",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvaf01-yale-mise",
+        "ftvaf03-yale-editing",
+        "ftvaf04-yale-sound"
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane",
+        "ftvaf07-bfi-anime",
+        "ftvaf08-loc-film-registry"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvaf01-yale-mise",
+          "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+          "locator": "Decor, lighting, space, matte shots, offscreen space, costume and acting"
+        },
+        {
+          "id": "ftvaf03-yale-editing",
+          "url": "https://filmanalysis.yale.edu/editing/",
+          "locator": "Transitions, continuity, montage, duration and relations between shots"
+        },
+        {
+          "id": "ftvaf04-yale-sound",
+          "url": "https://filmanalysis.yale.edu/sound/",
+          "locator": "Sound editing, sound bridges, source, diegesis and offscreen sound"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_form_lyd_4",
+      "topicId": "em_film_tv_skuespillerprestasjon_kropp_stemme_og_blikk",
+      "claimId": "ftv-af-pc-15",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvaf01-yale-mise"
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane",
+        "ftvaf06-academy-gravity",
+        "ftvaf07-bfi-anime"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvaf01-yale-mise",
+          "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+          "locator": "Decor, lighting, space, matte shots, offscreen space, costume and acting"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_form_lyd_5",
+      "topicId": "em_film_tv_suspense_som_audiovisuell_teknikk",
+      "claimId": "ftv-af-pc-18",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvaf01-yale-mise",
+        "ftvaf02-yale-cinematography",
+        "ftvaf08-loc-film-registry"
+      ],
+      "contextSourceIds": [
+        "ftvaf04-yale-sound"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvaf01-yale-mise",
+          "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+          "locator": "Decor, lighting, space, matte shots, offscreen space, costume and acting"
+        },
+        {
+          "id": "ftvaf02-yale-cinematography",
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Image quality, rate, framing, aspect ratio, lenses, focus and camera movement"
+        },
+        {
+          "id": "ftvaf08-loc-film-registry",
+          "url": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/descriptions-and-essays/",
+          "locator": "Inspectable case records including The Matrix, The Thing, Tin Toy and Forbidden Planet"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_narrative_1",
+      "topicId": "em_film_tv_fiksjon_realisme_og_verdensbygging",
+      "claimId": "ftv-nvg-pc-02",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvnvg01-lhn-film-narration",
+        "ftvnvg02-lhn-possible-worlds",
+        "ftvnvg12-bfi-wizard-oz"
+      ],
+      "contextSourceIds": [
+        "ftvnvg07-bfi-neorealism"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvnvg01-lhn-film-narration",
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/64.html",
+          "locator": "Sections 3.1–3.3 on audiovisual narration, visual and verbal instances, camera, editing, sound and ocularization"
+        },
+        {
+          "id": "ftvnvg02-lhn-possible-worlds",
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/54.html",
+          "locator": "Sections on minimal departure, incomplete fictional worlds, disclosure and modal organization"
+        },
+        {
+          "id": "ftvnvg12-bfi-wizard-oz",
+          "url": "https://www.bfi.org.uk/lists/10-great-films-about-dreaming",
+          "locator": "The Wizard of Oz section on the Kansas/Oz contrast, dreamworld construction, Technicolor and tonal instability"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_narrative_2",
+      "topicId": "em_film_tv_fokalisering_synsvinkel_og_kunnskapsfordeling",
+      "claimId": "ftv-nvg-pc-05",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvnvg03-lhn-focalization",
+        "ftvnvg08-bfi-rashomon",
+        "ftvnvg09-bfi-memento"
+      ],
+      "contextSourceIds": [
+        "ftvnvg01-lhn-film-narration"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvnvg03-lhn-focalization",
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/18.html",
+          "locator": "Definition and explication of information selection, knowledge restriction, point of view and focalization"
+        },
+        {
+          "id": "ftvnvg08-bfi-rashomon",
+          "url": "https://www.bfi.org.uk/lists/10-great-films-based-short-stories",
+          "locator": "Rashomon section on split perspective, incompatible accounts, adaptation source and historical context"
+        },
+        {
+          "id": "ftvnvg09-bfi-memento",
+          "url": "https://www.bfi.org.uk/lists/10-great-puzzle-films",
+          "locator": "Introduction on Memento’s interlocking timeframes and restricted access through Leonard’s short-term memory"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_narrative_3",
+      "topicId": "em_film_tv_fortellingstid_rekkefolge_varighet_og_frekvens",
+      "claimId": "ftv-nvg-pc-07",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvnvg04-lhn-time",
+        "ftvnvg09-bfi-memento"
+      ],
+      "contextSourceIds": [
+        "ftvnvg11-bfi-i-may-destroy-you"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvnvg04-lhn-time",
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/106.html",
+          "locator": "Story time and discourse time; order, duration, frequency, analepsis, prolepsis, scene, summary and ellipsis"
+        },
+        {
+          "id": "ftvnvg09-bfi-memento",
+          "url": "https://www.bfi.org.uk/lists/10-great-puzzle-films",
+          "locator": "Introduction on Memento’s interlocking timeframes and restricted access through Leonard’s short-term memory"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_narrative_4",
+      "topicId": "em_film_tv_karakter_rollefigur_og_fortellingsfunksjon",
+      "claimId": "ftv-nvg-pc-10",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvnvg05-lhn-character",
+        "ftvnvg08-bfi-rashomon",
+        "ftvnvg10-bfi-long-goodbye",
+        "ftvnvg11-bfi-i-may-destroy-you"
+      ],
+      "contextSourceIds": [
+        "ftvnvg01-lhn-film-narration"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvnvg05-lhn-character",
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/41.html",
+          "locator": "Character as storyworld figure; characterization, action roles, thematic function and historically variable models"
+        },
+        {
+          "id": "ftvnvg08-bfi-rashomon",
+          "url": "https://www.bfi.org.uk/lists/10-great-films-based-short-stories",
+          "locator": "Rashomon section on split perspective, incompatible accounts, adaptation source and historical context"
+        },
+        {
+          "id": "ftvnvg10-bfi-long-goodbye",
+          "url": "https://www.bfi.org.uk/features/where-begin-neo-noir",
+          "locator": "The Long Goodbye section on Marlowe’s inherited detective code, temporal displacement and noir subversion"
+        },
+        {
+          "id": "ftvnvg11-bfi-i-may-destroy-you",
+          "url": "https://www.bfi.org.uk/sight-and-sound/features/i-may-destroy-you-michaela-coel-survivors-take",
+          "locator": "Discussion of the 12-episode series, narrative expectation, unresolved aftermath, character complexity and rape-revenge convention"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_narrative_5",
+      "topicId": "em_film_tv_sjanger_konvensjon_og_kontrakt",
+      "claimId": "ftv-nvg-pc-12",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvnvg06-bfi-genre",
+        "ftvnvg10-bfi-long-goodbye"
+      ],
+      "contextSourceIds": [
+        "ftvnvg07-bfi-neorealism",
+        "ftvnvg11-bfi-i-may-destroy-you"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvnvg06-bfi-genre",
+          "url": "https://www.bfi.org.uk/features/genres-where-draw-line",
+          "locator": "Genre as historical, industrial and archival classification; ambiguity between genre, style, mood, movement and format"
+        },
+        {
+          "id": "ftvnvg10-bfi-long-goodbye",
+          "url": "https://www.bfi.org.uk/features/where-begin-neo-noir",
+          "locator": "The Long Goodbye section on Marlowe’s inherited detective code, temporal displacement and noir subversion"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_serial_forms_1",
+      "topicId": "em_film_tv_serieformat_og_serialitet",
+      "claimId": "ftv-sfa-pc-19",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvsfa01-series-episodic-serial",
+        "ftvsfa02-series-maigret"
+      ],
+      "contextSourceIds": [
+        "ftvsfa03-series-doctor-who",
+        "ftvsfa07-bfi-prisoner",
+        "ftvsfa08-bfi-doctor-who",
+        "ftvsfa14-loc-film-registry"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvsfa01-series-episodic-serial",
+          "url": "https://series.unibo.it/article/view/10393",
+          "locator": "Abstract and analysis of semi-serial television balancing stand-alone episodes with long-term arcs across seasons"
+        },
+        {
+          "id": "ftvsfa02-series-maigret",
+          "url": "https://series.unibo.it/article/view/19995/19218",
+          "locator": "Discussion of episode narration as repetition of a recognizable formula inside a serial structure"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_serial_forms_2",
+      "topicId": "em_film_tv_cliffhanger_og_informasjonsstans",
+      "claimId": "ftv-sfa-pc-05",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvsfa01-series-episodic-serial",
+        "ftvsfa08-bfi-doctor-who"
+      ],
+      "contextSourceIds": [
+        "ftvsfa07-bfi-prisoner"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvsfa01-series-episodic-serial",
+          "url": "https://series.unibo.it/article/view/10393",
+          "locator": "Abstract and analysis of semi-serial television balancing stand-alone episodes with long-term arcs across seasons"
+        },
+        {
+          "id": "ftvsfa08-bfi-doctor-who",
+          "url": "https://www.bfi.org.uk/features/60-years-doctor-who-locations",
+          "locator": "The Invasion and Spearhead from Space sections, including episode cliffhanger construction and serial continuity"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_serial_forms_3",
+      "topicId": "em_film_tv_direkte_underholdning_konkurranse_og_formatlogikk",
+      "claimId": "ftv-sfa-pc-08",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvsfa09-tv-academy-jeopardy"
+      ],
+      "contextSourceIds": [
+        "ftvsfa10-tv-academy-price-is-right",
+        "ftvsfa02-series-maigret"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvsfa09-tv-academy-jeopardy",
+          "url": "https://www.televisionacademy.com/features/news/online-originals/jeopardy-60th-anniversary-game-show-trivia",
+          "locator": "Three contestants, rounds, Daily Doubles, Final Jeopardy and approximately thirty-minute repeated format since 1964"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_serial_forms_4",
+      "topicId": "em_film_tv_episodisk_dramaturgi_og_fremdrift",
+      "claimId": "ftv-sfa-pc-10",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvsfa01-series-episodic-serial",
+        "ftvsfa02-series-maigret"
+      ],
+      "contextSourceIds": [
+        "ftvsfa03-series-doctor-who",
+        "ftvsfa07-bfi-prisoner",
+        "ftvsfa08-bfi-doctor-who"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvsfa01-series-episodic-serial",
+          "url": "https://series.unibo.it/article/view/10393",
+          "locator": "Abstract and analysis of semi-serial television balancing stand-alone episodes with long-term arcs across seasons"
+        },
+        {
+          "id": "ftvsfa02-series-maigret",
+          "url": "https://series.unibo.it/article/view/19995/19218",
+          "locator": "Discussion of episode narration as repetition of a recognizable formula inside a serial structure"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_serial_forms_5",
+      "topicId": "em_film_tv_sesongstruktur_og_fortellingsbue",
+      "claimId": "ftv-sfa-pc-22",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvsfa01-series-episodic-serial"
+      ],
+      "contextSourceIds": [
+        "ftvsfa03-series-doctor-who",
+        "ftvsfa07-bfi-prisoner",
+        "ftvsfa08-bfi-doctor-who"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvsfa01-series-episodic-serial",
+          "url": "https://series.unibo.it/article/view/10393",
+          "locator": "Abstract and analysis of semi-serial television balancing stand-alone episodes with long-term arcs across seasons"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_1",
+      "topicId": "em_film_tv_sitcom_humor_og_format",
+      "claimId": "ftv-sfa-pc-25",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvsfa11-tv-academy-comedy",
+        "ftvsfa12-tv-academy-anthology"
+      ],
+      "contextSourceIds": [
+        "ftvsfa01-series-episodic-serial"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvsfa11-tv-academy-comedy",
+          "url": "https://interviews.televisionacademy.com/genres/comedy-series",
+          "locator": "Genre distinctions and indexed I Love Lucy interviews on episode writing, recurring cast, set, production and later hour format"
+        },
+        {
+          "id": "ftvsfa12-tv-academy-anthology",
+          "url": "https://www.televisionacademy.com/features/news/online-originals/so-many-stories-tell",
+          "locator": "The Guest Book and discussion of anthology and hybrid formats across comedy, crime and science fiction"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_2",
+      "topicId": "em_film_tv_adaptasjon_remake_og_intermedialitet",
+      "claimId": "ftv-sfa-pc-03",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvsfa14-loc-film-registry"
+      ],
+      "contextSourceIds": [
+        "ftvsfa13-bfi-body-snatchers",
+        "ftvsfa06-jenkins-transmedia"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvsfa14-loc-film-registry",
+          "url": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/descriptions-and-essays/",
+          "locator": "Entries for 12 Angry Men, Flash Gordon Serial, The Godfather, The Godfather Part II and The Matrix"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_3",
+      "topicId": "em_film_tv_franchise_univers_og_transmedial_fortelling",
+      "claimId": "ftv-sfa-pc-14",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvsfa06-jenkins-transmedia",
+        "ftvsfa15-bfi-matrix"
+      ],
+      "contextSourceIds": [
+        "ftvsfa04-series-fringe-transmedia",
+        "ftvsfa14-loc-film-registry"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvsfa06-jenkins-transmedia",
+          "url": "https://henryjenkins.org/blog/2007/03/transmedia_storytelling_101.html",
+          "locator": "Points 1–2 defining coordinated distribution across media and the Matrix example; each medium should contribute distinctly"
+        },
+        {
+          "id": "ftvsfa15-bfi-matrix",
+          "url": "https://www.bfi.org.uk/features/matrix-wachowskis-keanu-reeves",
+          "locator": "Trilogy conception, back-to-back sequels and the expansion of the Matrix world and machine city"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_4",
+      "topicId": "em_film_tv_krim_sjanger_og_spenningsstruktur",
+      "claimId": "ftv-sfa-pc-18",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvsfa05-series-crime-revision"
+      ],
+      "contextSourceIds": [
+        "ftvsfa14-loc-film-registry",
+        "ftvsfa01-series-episodic-serial"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvsfa05-series-crime-revision",
+          "url": "https://series.unibo.it/article/view/7144",
+          "locator": "Abstract on cop-show, noir, serial expansion, place and genre revision in The Wire and The Shield"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_5",
+      "topicId": "em_film_tv_sjangerhistorie_hybridisering_og_revisjon",
+      "claimId": "ftv-sfa-pc-27",
+      "claimStatus": "verified",
+      "directSourceIds": [
+        "ftvsfa13-bfi-body-snatchers",
+        "ftvsfa16-bfi-horror-history"
+      ],
+      "contextSourceIds": [
+        "ftvsfa05-series-crime-revision",
+        "ftvsfa12-tv-academy-anthology"
+      ],
+      "allDirectSourcesPresent": true,
+      "directSourceRecords": [
+        {
+          "id": "ftvsfa13-bfi-body-snatchers",
+          "url": "https://www.bfi.org.uk/features/pod-people-legacy-invasion-body-snatchers",
+          "locator": "Serialised novel source and comparison of four screen versions reworking place, ending, viewpoint and contemporary anxiety"
+        },
+        {
+          "id": "ftvsfa16-bfi-horror-history",
+          "url": "https://www.bfi.org.uk/lists/great-horror-film-from-every-year-from-1922-now",
+          "locator": "Historical framing of cycles, censorship, audience shifts, J-horror, zombie, slasher and later category revisions"
+        }
+      ],
+      "sameTopicKnowledgeCandidates": [],
+      "exactPromptMatches": [],
+      "bindingStatus": "pending_semantic_review"
+    }
+  ],
+  "limitations": [
+    "Direct source references match the final registered claims; contextual references are not asserted to be direct evidence.",
+    "No live external source inspection or independent semantic review.",
+    "Normalized exact prompt comparison only, against five manifest subject-pathway packages and five Film School course files. Other workshop, production, historical and place banks not audited.",
+    "Knowledge candidates from global unit registry only; same-topic matches do not establish semantic identity. No IDs assigned.",
+    "No runtime, certification or content activation."
+  ]
+}
