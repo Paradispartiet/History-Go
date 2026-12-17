@@ -4925,7 +4925,7 @@ test('9D-51F5d a binding shared capital ceiling blocks an otherwise supported re
 
 
 import {businessCapitalAllocationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
-function competingCapitalFixture({reverse=false,firstCostOre=1000,secondCostOre=800,limitOre=2000,originalCostOre=60000,strategy=null,calibration=null}={}){
+function competingCapitalFixture({reverse=false,firstCostOre=1000,secondCostOre=800,limitOre=2000,originalCostOre=60000,strategy=null,calibration=null,risk=null}={}){
  const a=productionFixture(4,(c,p)=>{
   c.minute=8640;
   for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=500000;
@@ -4945,6 +4945,7 @@ function competingCapitalFixture({reverse=false,firstCostOre=1000,secondCostOre=
  for(const p of reverse?terms.reverse():terms)u=enableAutonomousReinvestment(u,p);
  if(strategy)u=enableBusinessCapitalStrategy(u,{synthetic:true,accepted:true,businessId:'reuse-store',...strategy});
  if(calibration)u=enableBusinessCapitalCalibration(u,{synthetic:true,accepted:true,businessId:'reuse-store',...calibration});
+ if(risk)u=enableBusinessCapitalRisk(u,{synthetic:true,accepted:true,businessId:'reuse-store',...risk});
  return advanceTo(enableBusinessReinvestmentBudget(u,{...sharedCapitalTerms,limitOre}),10080);
 }
 test('9D-51F6 competing eligible assets prioritize greater gross value less cost regardless of authorization order',()=>{
@@ -5139,4 +5140,49 @@ test('9D-51F10 successful mature forecast retains baseline and policy rejects in
  assert.throws(()=>enableBusinessCapitalCalibration(d,{synthetic:true,accepted:true,businessId:'reuse-store',...calibrationTerms}));
  const bad=structuredClone(b);bad.calendar.equipmentReplacements[0].capitalForecast.calibration.factorBps=9999;
  assert.throws(()=>businessCapitalForecastReview(bad,'reuse-store'));
+});
+
+
+import {enableBusinessCapitalRisk,businessCapitalRiskReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const capitalRiskTerms={downsideBps:0,minimumCashAfterOre:1000,maximumDownsideLossOre:900};
+test('9D-51F11 stress loss limit selects affordable exposure despite equally strong gross ceilings',()=>{
+ for(const reverse of [false,true]){
+  const a=competingCapitalFixture({reverse,risk:capitalRiskTerms}),before=JSON.stringify(a),r=businessCapitalRiskReview(a,'reuse-store');
+  assert.equal(r.active,true);assert.equal(r.rows[0].assetId,'tool-b');
+  const q=r.rows[0].risk,t=r.rows[1].risk;
+  assert.deepEqual(q.downside,{grossOre:0,capitalSurplusOre:-900});
+  assert.deepEqual(q.base,{grossOre:18000,capitalSurplusOre:17100});
+  assert.equal(q.upside.grossOre,18000);assert.equal(q.approved,true);assert.equal(t.approved,false);
+  assert.equal(r.rows[1].reason,'risk-downside-limit');assert.equal(t.downsideLossOre,1100);
+  const b=advanceTo(a,10081),z=businessCapitalRiskReview(b,'reuse-store');
+  assert.equal(z.settled.length,1);assert.equal(z.settled[0].assetId,'tool-c');assert.deepEqual(z.settled[0].risk,q);
+  assert.deepEqual(businessCapitalRiskReview(JSON.parse(JSON.stringify(b)),'reuse-store'),z);
+  assert.ok(businessEconomyReview(b,'reuse-store').ok);assert.ok(Object.keys(b.profiles).every(id=>reconcileEconomy(b,id).ok));
+  assert.equal(JSON.stringify(a),before);
+ }
+});
+test('9D-51F11 liquidity floor blocks renewal without creating cash or reserving fictitious service expense',()=>{
+ const a=competingCapitalFixture({risk:{...capitalRiskTerms,downsideBps:5000,minimumCashAfterOre:1000000000,maximumDownsideLossOre:10000}}),r=businessCapitalRiskReview(a,'reuse-store');
+ for(const q of r.rows){
+  assert.equal(q.ready,false);assert.equal(q.reason,'risk-cash-buffer');assert.equal(q.risk.downside.grossOre,9000);
+  assert.equal(q.risk.cashAfterReserveOre,q.risk.freeCashOre-q.risk.purchaseOre-q.risk.serviceReserveOre);
+ }
+ const b=advanceTo(a,10081);
+ assert.equal(businessEquipmentReplacementReview(b,'reuse-store').rows.length,0);
+ assert.equal(businessEquipmentReturnReview(b,'reuse-store').maintenanceExpenseOre,0);
+ assert.equal(businessReinvestmentBudgetReview(b,'reuse-store').period.spentOre,0);
+ assert.ok(businessEconomyReview(b,'reuse-store').ok);
+});
+test('9D-51F11 risk consent, prospective timing and settlement consistency are enforced',()=>{
+ const a=competingCapitalFixture();
+ for(const terms of [{accepted:false},{downsideBps:10001},{minimumCashAfterOre:-1},{maximumDownsideLossOre:-1}])assert.throws(()=>enableBusinessCapitalRisk(a,{synthetic:true,accepted:true,businessId:'reuse-store',...capitalRiskTerms,...terms}));
+ const b=enableBusinessCapitalRisk(a,{synthetic:true,accepted:true,businessId:'reuse-store',...capitalRiskTerms});
+ assert.equal(businessCapitalRiskReview(b,'reuse-store').active,false);
+ assert.throws(()=>enableBusinessCapitalRisk(b,{synthetic:true,accepted:true,businessId:'reuse-store',...capitalRiskTerms}));
+ const c=advanceTo(competingCapitalFixture({risk:capitalRiskTerms}),10081),bad=structuredClone(c),missing=structuredClone(c);
+ bad.calendar.equipmentReplacements[0].capitalRisk.downsideLossOre=0;
+ delete missing.calendar.equipmentReplacements[0].capitalRisk;
+ assert.throws(()=>businessCapitalRiskReview(bad,'reuse-store'));assert.throws(()=>businessCapitalRiskReview(missing,'reuse-store'));
+ const d=advanceTo(c,12961);
+ assert.deepEqual(businessCapitalRiskReview(d,'reuse-store').settled,businessCapitalRiskReview(c,'reuse-store').settled);
 });
