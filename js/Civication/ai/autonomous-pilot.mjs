@@ -4906,3 +4906,63 @@ export function businessSupplierNetworkReview(s,buyerId){
   return {policy:{...p},active,exposure,targetExceeded:exposure.totalSelections>0&&exposure.maximumShareBps>p.maximumShareBps,eligibleSupplierCount:new Set(candidates.filter(x=>x.eligible).map(x=>x.supplierId)).size,candidates};
  }),scope:'Rolling work-reservation counts per supplier business, including pending and completed noncancelled selections. Not total company procurement spend or guaranteed contracts. After minimum history, prefer a currently eligible alternative reducing projected maximum concentration within authorized premium; otherwise preserve ordinary price/trust ranking. No forced outage, stock, or funds.'};
 }
+
+
+// 9D-51F20: static dependency stress, separate stock cover from replenishment.
+// Hypothetical supplier outages do not modify calendars, stocks or accounts.
+export function businessSupplyCrisisReview(s,{unavailableBusinessIds=[]}={}){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,contracts=next.businessContracts??[],businesses=new Map(contracts.filter(h=>h.operations).map(h=>[h.businessId,h]));
+ if(!Array.isArray(unavailableBusinessIds)||new Set(unavailableBusinessIds).size!==unavailableBusinessIds.length||!unavailableBusinessIds.every(id=>businesses.has(id)))throw Error('Unknown or duplicate supply crisis business');
+ if(w.archive)throw Error('Restore supply crisis history');
+ const products=new Map();
+ for(const h of businesses.values())for(const p of h.products??[]){
+  const stock=productState(w,h,p);
+  products.set(p.eventId,{id:p.eventId,businessId:h.businessId,availableUnits:stock.available,jobs:(h.employmentEvents??[]).filter(j=>j.production?.eventId===p.eventId)});
+ }
+ const closed=new Set([...businesses.keys()].filter(id=>businessWindDownAt(w,id)));
+ const scenarioOutages=new Set([...closed,...unavailableBusinessIds]);
+ const evaluate=outages=>{
+  const cache=new Map(),visiting=new Set();
+  function productReview(id){
+   if(cache.has(id))return cache.get(id);
+   const product=products.get(id);if(!product||visiting.has(id))throw Error('Invalid supply crisis dependency');
+   visiting.add(id);
+   const offline=outages.has(product.businessId),recipes=[];
+   for(const j of product.jobs){
+    const input=j.production.input,freight=j.production.freightInputs;
+    if(offline){recipes.push({workEventId:j.eventId,status:'blocked',reason:'business-unavailable',immediateStockBlocks:0,sources:[],unknownFreight:false,rootBusinessIds:[product.businessId]});continue;}
+    if(freight){recipes.push({workEventId:j.eventId,status:'unknown',reason:'freight-not-modeled',immediateStockBlocks:null,sources:[],unknownFreight:true,rootBusinessIds:[]});continue;}
+    if(!input){recipes.push({workEventId:j.eventId,status:'possible',reason:'no-modeled-input',immediateStockBlocks:null,sources:[],unknownFreight:false,rootBusinessIds:[]});continue;}
+    const policy=(w.strategicSourcingPolicies??[]).find(x=>x.workEventId===j.eventId&&x.effectiveMinute<=w.minute);
+    const ids=policy?.productIds??[input.eventId],sources=ids.map(sourceId=>{
+     const a=w.catalog[sourceId],source=products.get(sourceId),review=productReview(sourceId),priceOre=negotiatedWholesalePrice(w,product.businessId,sourceId,w.minute,a.priceOre),allowed=!policy||priceOre<=policy.maximumPackPriceOre;
+     const usable=allowed&&!outages.has(source.businessId),requiredUnits=input.packs*a.businessProduct.units;
+     return {productId:sourceId,supplierId:source.businessId,priceOre,allowed,operating:!outages.has(source.businessId),availableUnits:source.availableUnits,requiredUnits,stockBlocks:usable?Math.floor(source.availableUnits/requiredUnits):0,replenishment:usable?review.status:'blocked',rootBusinessIds:allowed?review.rootBusinessIds:[]};
+    }).sort((a,b)=>cmp(a.productId,b.productId));
+    const possible=sources.some(x=>x.replenishment==='possible'),unknown=sources.some(x=>x.replenishment==='unknown'),status=possible?'possible':unknown?'unknown':'blocked';
+    const immediateStockBlocks=sources.reduce((n,x)=>n+x.stockBlocks,0);
+    if(!int(immediateStockBlocks))throw Error('Unsafe supply crisis stock');
+    const roots=status==='blocked'?[...new Set(sources.flatMap(x=>x.rootBusinessIds))].sort(cmp):[];
+    recipes.push({workEventId:j.eventId,status,reason:possible?'replenishment-path':unknown?'unresolved-upstream':'no-replenishment-path',immediateStockBlocks,sources,unknownFreight:false,rootBusinessIds:roots});
+   }
+   const status=offline?'blocked':recipes.some(x=>x.status==='possible')?'possible':recipes.some(x=>x.status==='unknown')?'unknown':'blocked';
+   const rootBusinessIds=offline?[product.businessId]:status==='blocked'?[...new Set(recipes.flatMap(x=>x.rootBusinessIds))].sort(cmp):[];
+   const r={productId:id,businessId:product.businessId,status,availableUnits:offline?0:product.availableUnits,rootBusinessIds,recipes};
+   cache.set(id,r);visiting.delete(id);return r;
+  }
+  for(const id of products.keys())productReview(id);
+  return cache;
+ };
+ const baseline=evaluate(closed),stress=evaluate(scenarioOutages);
+ const rows=[...products.keys()].sort(cmp).map(id=>{
+  const a=baseline.get(id),b=stress.get(id);
+  const newlyBlocked=a.status==='possible'&&b.status==='blocked';
+  const directOutage=unavailableBusinessIds.includes(b.businessId)&&!closed.has(b.businessId);
+  const stockBuffered=b.status==='blocked'&&!scenarioOutages.has(b.businessId)&&(b.availableUnits>0||b.recipes.some(x=>(x.immediateStockBlocks??0)>0));
+  return {productId:id,businessId:b.businessId,baselineStatus:a.status,scenarioStatus:b.status,baselineStockUnits:a.availableUnits,scenarioStockUnits:b.availableUnits,newlyBlocked,directOutage,stockBuffered,rootBusinessIds:b.rootBusinessIds,recipes:b.recipes};
+ });
+ const downstream=rows.filter(x=>x.newlyBlocked&&!x.directOutage);
+ const actualBlocked=rows.filter(x=>x.baselineStatus==='blocked');
+ return {synthetic:true,authority:'read-only',minute:w.minute,unavailableBusinessIds:[...unavailableBusinessIds].sort(cmp),alreadyUnavailableBusinessIds:[...closed].sort(cmp),products:rows,newlyBlockedProducts:rows.filter(x=>x.newlyBlocked).map(x=>x.productId),downstreamAffectedBusinessIds:[...new Set(downstream.map(x=>x.businessId))].sort(cmp),stockBufferedProducts:rows.filter(x=>x.stockBuffered).map(x=>x.productId),actualBlockedProducts:actualBlocked.map(x=>x.productId),unknownProducts:rows.filter(x=>x.scenarioStatus==='unknown').map(x=>x.productId),scope:'Static stress on authored local input dependencies. A product can be replenished structurally if any permitted recipe has a possible upstream path; existing stock may buffer blocked replenishment. Stock blocks are independent recipe estimates, not additive across recipes or buyers. No forecast of timing, demand, staffing, cash, freight, prices or actual production loss. Existing commitments are not cancelled and hypothetical outages never alter state.'};
+}
