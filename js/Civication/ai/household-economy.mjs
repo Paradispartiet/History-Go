@@ -247,7 +247,7 @@ export function planWork(s,limit=120,groceryEligible,businessFunding=()=>false){
   const rate=e.businessEmployment?employmentWageAt(s.calendar,e.id,id,now,w.wageOrePerHour):w.wageOrePerHour;
   const wage=Math.floor(rate*e.durationMinutes/60);
   if(!money(wage)||!Number.isSafeInteger(rate*e.durationMinutes))throw Error('Unsafe wage');
-  if(e.businessEmployment!==undefined&&!businessFunding(s,id,e,wage))continue;
+  if((e.businessEmployment!==undefined||e.publicEmployment!==undefined)&&!businessFunding(s,id,e,wage))continue;
   const bookingId=JSON.stringify(['work8g',id,now]);
   const spec={...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})};
   const result=reserve(s.calendar,{bookingId,eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:spec}});
