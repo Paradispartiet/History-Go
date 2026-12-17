@@ -7,6 +7,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const json = path => JSON.parse(read(path));
 const registryPath = 'data/education/institution_registry_v1.json';
 const previewPath = 'data/education/education_portal_preview_v1.json';
+const assessmentPath = 'data/education/education_assessment_contract_v1.json';
 const registry = json(registryPath);
 const preview = json(previewPath);
 const portal = json('data/fagverk/fagverk_portal.json');
@@ -66,6 +67,7 @@ test('ordinary portal preserves existing routes and never fetches education regi
   assert.equal(document.title, 'Fagverket – History Go');
   assert.equal(requested.includes(registryPath), false);
   assert.equal(requested.includes(previewPath), false);
+  assert.equal(requested.includes(assessmentPath), false);
   assert.equal((grid.innerHTML.match(/data-subject=/g) || []).length, 19);
   for (const category of portal.categories) assert.ok(grid.innerHTML.includes('href="' + category.subjectPage + '"'));
 });
@@ -94,5 +96,30 @@ test('invalid or unavailable preview fails closed with ordinary portal fallback 
     const error = node('fagverkPortalError');
     assert.equal(error.hidden, false);
     assert.equal(error.children[0].href, 'fagverk-forside.html');
+  }
+});
+
+test('assessment preview exposes registered counts and blockers without granting credentials', async () => {
+  const { node, hero, requested } = await render('?education=1');
+  assert.ok(requested.includes(assessmentPath));
+  assert.match(hero.children[1].innerHTML, /62 registrerte sett · 310 flervalgsoppgaver/);
+  assert.match(hero.children[1].innerHTML, /14 sett passerer statusporten; 48 er blokkert/);
+  assert.match(hero.children[1].innerHTML, /Grunnkompetanse → Anvendt kompetanse → Avansert kompetanse/);
+  const grid = node('fagverkPortalGrid').innerHTML;
+  assert.match(grid, /Teknologi \(spesialisering\): 12 fagforløp · 60 flervalg · Oppstart blokkert av pakkestatus/);
+  assert.match(grid, /12 fagforløp · 60 flervalg · Statusport bestått; oppstart ikke nettleserverifisert/);
+  assert.equal((grid.match(/Andre tester kan finnes/g) || []).length, 14);
+  assert.doesNotMatch(grid, /Start eksamen|Utsted sertifikat/);
+});
+
+test('assessment contract cannot silently enable credentials or duplicate questions', async () => {
+  const a = json(assessmentPath);
+  const duplicate = JSON.parse(JSON.stringify(a));
+  duplicate.assessment.packages[0].sets[0].questionIds[1] = duplicate.assessment.packages[0].sets[0].questionIds[0];
+  for (const replacement of [null, { ...a, policy: { ...a.policy, certificationEnabled: true } }, duplicate]) {
+    const { node } = await render('?education=1', { [assessmentPath]: replacement });
+    assert.equal(node('fagverkPortalGrid').hidden, true);
+    assert.equal(node('fagverkPortalError').hidden, false);
+    assert.equal(node('fagverkPortalError').children[0].href, 'fagverk-forside.html');
   }
 });
