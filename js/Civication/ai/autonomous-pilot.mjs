@@ -1151,6 +1151,7 @@ function initializeBusinesses(s,initial=false){
  validateRecoveryNegotiations(s,contracts);
  validateSupplierNegotiations(s,contracts);
  validateStrategicSourcing(s,contracts);
+ validateSupplierTrust(s);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -1665,6 +1666,7 @@ function businessFunding(s,id,e,wage){
  const sourcing=(s.calendar.strategicSourcingPolicies??[]).find(p=>p.workEventId===e.id&&p.effectiveMinute<=s.calendar.minute);
  if(sourcing&&h&&(fixed||market)){
   const rows=strategicSourcingCandidates(s,sourcing,wage),chosen=rows.find(x=>x.eligible);
+  observeSupplierAvailability(s,sourcing,rows);
   return chosen?{strategicSource:{productId:chosen.productId,costOre:chosen.costOre}}:false;
  }
  const input=materialTerms(s.calendar,e);
@@ -4742,11 +4744,12 @@ export function enableStrategicSourcing(s,{synthetic,accepted,buyerId,workEventI
 }
 function strategicSourcingCandidates(s,p,wage){
  const w=s.calendar,e=w.catalog[p.workEventId],input=e.businessEmployment.production.input,h=s.businessContracts.find(x=>x.businessId===p.buyerId),cash=businessState(w,h,s.businessStartedMinute);
- return p.productIds.map(productId=>{
+ const rows=p.productIds.map(productId=>{
   const a=w.catalog[productId],supplierId=a.businessProduct.businessId,supplier=s.businessContracts.find(x=>x.businessId===supplierId),product=supplier.products.find(x=>x.eventId===productId),stock=productState(w,supplier,product),priceOre=negotiatedWholesalePrice(w,p.buyerId,productId,w.minute,a.priceOre),costOre=input.packs*priceOre,units=input.packs*a.businessProduct.units;
   const reason=businessWindDownAt(w,p.buyerId)||businessWindDownAt(w,supplierId)?'winding-down':priceOre>p.maximumPackPriceOre?'price-ceiling':stock.available<units?'insufficient-stock':cash.availableOre<wage+costOre?'insufficient-cash':'eligible';
   return {productId,supplierId,priceOre,costOre,units,availableUnits:stock.available,eligible:reason==='eligible',reason};
  }).sort((a,b)=>Number(b.eligible)-Number(a.eligible)||a.costOre-b.costOre||b.availableUnits-a.availableUnits||cmp(a.productId,b.productId));
+ return rankSupplierTrust(w,p,rows);
 }
 function recordStrategicSource(s,bookingId,e,funding){
  if(!funding?.strategicSource)return;
@@ -4756,4 +4759,74 @@ function recordStrategicSource(s,bookingId,e,funding){
 export function businessStrategicSourcingReview(s,buyerId){
  validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
  return {synthetic:true,authority:'read-only',buyerId,minute:w.minute,policies:(w.strategicSourcingPolicies??[]).filter(x=>x.buyerId===buyerId).map(p=>{const e=w.catalog[p.workEventId],active=w.minute>=p.effectiveMinute;return {...structuredClone(p),active,candidates:active?strategicSourcingCandidates(next,p,Math.floor(e.businessEmployment.wageOrePerHour*e.durationMinutes/60)):[]};}),selections:(w.strategicSourceSelections??[]).filter(x=>x.buyerId===buyerId).map(x=>({...x})),scope:'Explicit interchangeable same-venue packs; lowest eligible price, then available stock, stable product ID. Actual wage and cash checked per work admission, selection persisted only on successful reservation. No remote freight, quality inference, delivery probability or new stock.'};
+}
+
+
+// 9D-51F18: observed stock coverage at actual sourcing attempts, not
+// estimated delivery probability. One common observation per work event
+// and decision minute prevents repeated concurrent requests skewing history.
+function supplierTrustAt(w,workEventId,minute=w.minute){
+ return (w.supplierTrustPolicies??[]).find(x=>x.workEventId===workEventId&&x.effectiveMinute<=minute);
+}
+function validateSupplierTrust(s){
+ const w=s.calendar,policies=w.supplierTrustPolicies??[],rows=w.supplierAvailabilityObservations??[],seen=new Set(),refs=new Set();
+ if(!Array.isArray(policies)||!Array.isArray(rows)||(policies.length||rows.length)&&w.archive)throw Error('Restore supplier trust history');
+ for(const p of policies){
+  const source=(w.strategicSourcingPolicies??[]).find(x=>x.workEventId===p?.workEventId&&x.buyerId===p?.buyerId);
+  if(p?.synthetic!==true||p.accepted!==true||!source||seen.has(p.workEventId)||!int(p.publishedMinute)||p.publishedMinute<source.publishedMinute||p.publishedMinute>w.minute||p.effectiveMinute!==p.publishedMinute+1||!int(p.minimumSamples)||p.minimumSamples<2||p.minimumSamples>100||!int(p.lookbackDays)||p.lookbackDays<1||p.lookbackDays>90||!int(p.maximumPremiumOre)||p.maximumPremiumOre>1000000000)throw Error('Invalid supplier trust policy');
+  seen.add(p.workEventId);
+ }
+ let lastMinute=-1;
+ for(const r of rows){
+  const p=policies.find(x=>x.workEventId===r?.workEventId&&x.buyerId===r?.buyerId),source=(w.strategicSourcingPolicies??[]).find(x=>x.workEventId===r?.workEventId),key=JSON.stringify([r?.workEventId,r?.minute]),input=w.catalog[r?.workEventId]?.businessEmployment?.production?.input;
+  if(!p||!source||!input||r.synthetic!==true||!int(r.minute)||r.minute<p.effectiveMinute||r.minute>w.minute||r.minute<lastMinute||refs.has(key)||!Array.isArray(r.samples)||JSON.stringify(r.samples.map(x=>x.productId))!==JSON.stringify([...source.productIds].sort(cmp)))throw Error('Invalid supplier observation');
+  refs.add(key);lastMinute=r.minute;
+  for(const x of r.samples){
+   const a=w.catalog[x.productId],units=input.packs*a.businessProduct.units,price=negotiatedWholesalePrice(w,p.buyerId,a.id,r.minute,a.priceOre);
+   if(x.supplierId!==a.businessProduct.businessId||x.requiredUnits!==units||!int(x.availableUnits)||x.priceOre!==price||typeof x.operating!=='boolean'||x.operating!==!businessWindDownAt(w,x.supplierId,r.minute)||x.stockReady!==(x.operating&&x.availableUnits>=units))throw Error('Invalid supplier availability evidence');
+  }
+ }
+}
+export function enableSupplierTrust(s,{synthetic,accepted,buyerId,workEventId,minimumSamples=3,lookbackDays=30,maximumPremiumOre=0}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit supplier trust authority required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,buyerId))throw Error('Buyer winding down');
+ (w.supplierTrustPolicies??=[]).push({synthetic:true,accepted:true,buyerId,workEventId,minimumSamples,lookbackDays,maximumPremiumOre,publishedMinute:w.minute,effectiveMinute:w.minute+1});
+ validateSupplierTrust(next);return next;
+}
+function observeSupplierAvailability(s,source,rows){
+ const w=s.calendar,p=supplierTrustAt(w,source.workEventId);
+ if(!p||(w.supplierAvailabilityObservations??[]).some(x=>x.workEventId===p.workEventId&&x.minute===w.minute))return;
+ const samples=rows.map(x=>({productId:x.productId,supplierId:x.supplierId,requiredUnits:x.units,availableUnits:x.availableUnits,priceOre:x.priceOre,operating:!businessWindDownAt(w,x.supplierId),stockReady:!businessWindDownAt(w,x.supplierId)&&x.availableUnits>=x.units})).sort((a,b)=>cmp(a.productId,b.productId));
+ (w.supplierAvailabilityObservations??=[]).push({synthetic:true,buyerId:p.buyerId,workEventId:p.workEventId,minute:w.minute,samples});
+}
+function supplierTrustSamples(w,p,productId){
+ return (w.supplierAvailabilityObservations??[]).filter(x=>x.workEventId===p.workEventId&&x.minute<w.minute&&x.minute>=w.minute-p.lookbackDays*1440).flatMap(x=>x.samples.filter(y=>y.productId===productId));
+}
+function rankSupplierTrust(w,source,rows){
+ const p=supplierTrustAt(w,source.workEventId);
+ if(!p)return rows;
+ const cheapest=rows.find(x=>x.eligible)?.costOre;
+ const ranked=rows.map(x=>{
+  const samples=supplierTrustSamples(w,p,x.productId),ready=samples.filter(y=>y.stockReady).length;
+  return {...x,trust:{sampleCount:samples.length,stockReadyCount:ready,availabilityBps:samples.length?Math.floor(ready*10000/samples.length):null,withinPremium:x.eligible&&x.costOre-cheapest<=p.maximumPremiumOre}};
+ });
+ const comparable=ranked.filter(x=>x.trust.withinPremium),mature=comparable.length>1&&comparable.every(x=>x.trust.sampleCount>=p.minimumSamples);
+ if(!mature)return ranked;
+ return ranked.sort((a,b)=>Number(b.eligible)-Number(a.eligible)||Number(b.trust.withinPremium)-Number(a.trust.withinPremium)||(a.trust.withinPremium&&b.trust.withinPremium?b.trust.availabilityBps-a.trust.availabilityBps:0)||a.costOre-b.costOre||b.availableUnits-a.availableUnits||cmp(a.productId,b.productId));
+}
+export function businessSupplierTrustReview(s,buyerId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar,supply=businessSupplyReview(next);
+ if(!supply.ok)throw Error('Unreconciled supplier history');
+ const policies=(w.supplierTrustPolicies??[]).filter(x=>x.buyerId===buyerId);
+ const rows=policies.flatMap(p=>{
+  const source=w.strategicSourcingPolicies.find(x=>x.workEventId===p.workEventId);
+  return source.productIds.map(productId=>{
+   const a=w.catalog[productId],samples=supplierTrustSamples(w,p,productId),ready=samples.filter(x=>x.stockReady).length;
+   const completed=supply.completed.filter(x=>x.buyerId===buyerId&&x.productId===productId),pending=supply.pending.filter(x=>x.buyerId===buyerId&&x.productId===productId),prices=completed.map(x=>x.costOre/x.units);
+   const agreements=(w.supplierNegotiations??[]).filter(x=>x.buyerId===buyerId&&x.productId===productId);
+   return {workEventId:p.workEventId,productId,supplierId:a.businessProduct.businessId,sampleCount:samples.length,stockReadyCount:ready,availabilityBps:samples.length?Math.floor(ready*10000/samples.length):null,completedDeliveries:completed.length,pendingDeliveries:pending.length,completedUnits:completed.reduce((n,x)=>n+x.units,0),paidOre:completed.reduce((n,x)=>n+x.costOre,0),minimumPaidOrePerUnit:prices.length?Math.min(...prices):null,maximumPaidOrePerUnit:prices.length?Math.max(...prices):null,agreements:agreements.filter(x=>x.agreement).length,rejectedOffers:agreements.filter(x=>x.rejection).length,expiredOffers:agreements.filter(x=>supplierOfferStatus(x,w.minute)==='expired').length};
+  });
+ });
+ return {synthetic:true,authority:'read-only',buyerId,minute:w.minute,policies:structuredClone(policies),rows,observations:structuredClone((w.supplierAvailabilityObservations??[]).filter(x=>x.buyerId===buyerId)),scope:'Common stock observations on actual sourcing attempts, strictly prior minutes inside the lookback window. Completed and pending transfers and paid prices from existing journals. Mature observed availability may outrank price within explicit premium per work block; no delivery probabilities, defaults, quality ratings or invented penalties. Historical stock observations are consistency checked, not independently replayed.'};
 }
