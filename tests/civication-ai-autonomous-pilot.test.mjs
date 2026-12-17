@@ -5230,3 +5230,48 @@ test('9D-51F12 normal businesses retain a prospective cash target and reject alt
  for(const terms of [{accepted:false},{recoveryDays:0},{recoveryCashOre:500000}])assert.throws(()=>enableBusinessEmergency(c,{...emergencyTerms,...terms}));
  assert.equal(businessEmergencyReview(enableBusinessEmergency(c,emergencyTerms),'reuse-store').active,false);
 });
+
+
+import {enableBusinessRecovery,businessRecoveryReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const recoveryTerms={synthetic:true,accepted:true,businessId:'reuse-store'};
+function recoveryFixture(crisisCashOre=200000,recoveryCashOre=210000){
+ return enableBusinessRecovery(enableBusinessEmergency(dividendFixture(),{...emergencyTerms,crisisCashOre,recoveryCashOre}),recoveryTerms);
+}
+test('9D-51F13 automatic daily crisis plan proposes only funded owner capacity and retains distributions',()=>{
+ const a=advanceTo(recoveryFixture(),10080),before=JSON.stringify(a),r=businessRecoveryReview(a,'reuse-store'),p=r.plan;
+ assert.equal(p.status,'crisis');assert.equal(p.freeCashOre,110000);assert.equal(p.neededOre,100000);
+ assert.deepEqual(p.owners,[{actorId:'npc:0',capacityOre:41000,proposedOre:41000},{actorId:'npc:1',capacityOre:26000,proposedOre:26000}]);
+ assert.equal(p.proposedOwnerCapitalOre,67000);assert.equal(p.unfundedOre,33000);
+ assert.equal(p.loanReviewEligible,true);assert.equal(p.action,'request-owner-and-bank-review');
+ assert.equal(p.retainDistributions,true);assert.ok(businessDividendReview(a,'reuse-store').distributableOre>=1);
+ assert.throws(()=>settleBusinessDividend(a,dividend(1)),/Business recovery protects liquidity/);
+ assert.equal(JSON.stringify(a),before);
+ const b=advanceTo(a,10081),q=businessRecoveryReview(b,'reuse-store');
+ assert.deepEqual(q.history,[p]);assert.equal(businessCapitalReview(b,'reuse-store').totalOre,45000);
+ assert.equal(businessDividendReview(b,'reuse-store').paidOre,0);
+ assert.deepEqual(businessRecoveryReview(JSON.parse(JSON.stringify(b)),'reuse-store'),q);
+ assert.ok(Object.keys(b.profiles).every(id=>reconcileEconomy(b,id).ok));assert.ok(businessEconomyReview(b,'reuse-store').ok);
+});
+test('9D-51F13 accepted recovery contributions reduce the funding gap without automatic debits',()=>{
+ const a=advanceTo(recoveryFixture(130000,140000),10081),p=businessRecoveryReview(a,'reuse-store').plan;
+ assert.equal(p.neededOre,30000);assert.equal(p.proposedOwnerCapitalOre,30000);assert.equal(p.unfundedOre,0);
+ assert.equal(p.action,'request-owner-consent');assert.equal(p.loanReviewEligible,false);
+ const b=settleBusinessCapital(a,{synthetic:true,businessId:'reuse-store',roundId:'recovery-consent',contributions:p.owners.filter(x=>x.proposedOre>0).map(x=>({synthetic:true,accepted:true,actorId:x.actorId,amountOre:x.proposedOre}))});
+ const r=businessRecoveryReview(b,'reuse-store');
+ assert.equal(r.plan.neededOre,0);assert.equal(r.plan.action,'observe-recovery');assert.equal(r.plan.retainDistributions,true);
+ assert.equal(businessCapitalReview(b,'reuse-store').totalOre,75000);
+ assert.equal(a.calendar.agents['npc:0'].balanceOre-b.calendar.agents['npc:0'].balanceOre,30000);
+ assert.deepEqual(r.history,businessRecoveryReview(a,'reuse-store').history);
+ assert.ok(businessEconomyReview(b,'reuse-store').ok);assert.ok(Object.keys(b.profiles).every(id=>reconcileEconomy(b,id).ok));
+});
+test('9D-51F13 normal cash surplus remains distributable and recovery plan history is validated',()=>{
+ const a=advanceTo(recoveryFixture(10000,20000),10081),r=businessRecoveryReview(a,'reuse-store');
+ assert.equal(r.plan.active,false);assert.equal(r.plan.action,'monitor');
+ const b=settleBusinessDividend(a,dividend(1));assert.equal(businessDividendReview(b,'reuse-store').paidOre,1);
+ const bad=structuredClone(a),missing=structuredClone(a);
+ bad.calendar.businessRecoveryPlans[0].unfundedOre++;
+ missing.calendar.businessRecoveryPlans=[];
+ assert.throws(()=>businessRecoveryReview(bad,'reuse-store'));assert.throws(()=>businessRecoveryReview(missing,'reuse-store'));
+ assert.throws(()=>enableBusinessRecovery(dividendFixture(),recoveryTerms));
+ assert.throws(()=>enableBusinessRecovery(a,recoveryTerms));
+});
