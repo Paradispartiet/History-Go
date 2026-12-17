@@ -23,6 +23,12 @@ export function validateCareerCatalog(calendar,c){
   const e=calendar.catalog[j.eventId];check(own(calendar.catalog,j.eventId)&&e.kind==='work'&&e.priceOre===0&&e.durationMinutes>0&&e.durationMinutes<=120&&e.durationMinutes<=j.endMinute-j.startMinute,'Invalid job event');
   ids.add(j.id);
  }
+ const instructorJobs=new Set();
+ for(const q of c.courses){const p=q.instructor;if(p===undefined)continue;
+  const j=c.jobs.find(j=>j.id===p?.jobId),e=j&&calendar.catalog[j.eventId],study=calendar.catalog[q.eventId];
+  check(p?.synthetic===true&&p.accepted===true&&j&&e?.businessEmployment?.synthetic===true&&e.businessEmployment.production===undefined&&e.placeId===study.placeId&&e.durationMinutes===study.durationMinutes&&q.dailyStudySlots!==undefined&&int(p.maxLearnersPerBlock)&&p.maxLearnersPerBlock>0&&p.maxLearnersPerBlock<=100&&!instructorJobs.has(j.id)&&!j.requires.includes(q.certificate),'Invalid instructor course contract');
+  instructorJobs.add(j.id);
+ }
  const studyChanges=c.studyCapacityChanges??[],studyKeys=new Set();
  check(Array.isArray(studyChanges),'Invalid study capacity changes');
  for(const x of studyChanges){const k=JSON.stringify([x?.courseId,x?.day]);check(c.courses.some(q=>q.id===x?.courseId&&q.dailyStudySlots!==undefined)&&int(x.day)&&int(x.slots)&&x.slots<=1000&&!studyKeys.has(k),'Invalid study capacity change');studyKeys.add(k);}
@@ -133,6 +139,42 @@ export function studyCapacityReview(s,day=Math.floor(s.calendar.minute/1440)){
  });
  return {synthetic:true,authority:'read-only',day,courses,scope:'Daily course-session starts, not annual enrollment or physical venue occupancy. Actual bookings also obey calendar capacity.'};
 }
+function instructorEvidence(s,q,leg,learnerId,completed=false){
+ const p=q.instructor;if(!p)return null;
+ const w=s.calendar,j=s.career.catalog.jobs.find(j=>j.id===p.jobId),id=leg?.actorId,a=s.career.actors[id];
+ if(!leg||!a||id===learnerId||leg.type!=='event'||(completed?leg.status!=='completed':!['pending','active','completed'].includes(leg.status))||!leg.bookingId.startsWith('["work8g",'))return null;
+ const b=w.bookings.find(b=>b.id===leg.bookingId&&b.eventId===j.eventId&&b.members.length===1&&b.members[0]===id);
+ if(!b||leg.end-leg.start!==w.catalog[q.eventId].durationMinutes||!j.requires.every(cert=>a.certificates.some(x=>x.certificate===cert&&x.minute<=leg.start)))return null;
+ if(!s.career.hires.some(h=>h.actorId===id&&h.jobId===j.id&&h.day*DAY<=leg.start))return null;
+ const pay=s.economy.accounts[id]?.reservations.find(r=>r.bookingId===leg.bookingId&&r.eventId===j.eventId&&r.minutes===leg.end-leg.start);
+ return pay?{actorId:id,bookingId:leg.bookingId,start:leg.start,end:leg.end}:null;
+}
+function instructorSlot(s,q,id,now){
+ if(!q.instructor)return null;
+ for(const leg of s.calendar.legs){
+  if(leg.start!==now)continue;
+  const evidence=instructorEvidence(s,q,leg,id);if(!evidence)continue;
+  const count=Object.values(s.career.actors).flatMap(a=>a.reservations).filter(r=>r.instructorBookingId===leg.bookingId).length;
+  if(count<q.instructor.maxLearnersPerBlock)return evidence;
+ }
+ return null;
+}
+export function instructorStudyReview(s){
+ check(s?.synthetic===true&&s.career?.version===1&&!s.calendar.archive,'Invalid instructor review');
+ const rows=[];
+ for(const q of s.career.catalog.courses.filter(q=>q.instructor)){
+  const j=s.career.catalog.jobs.find(j=>j.id===q.instructor.jobId);
+  for(const leg of s.calendar.legs){
+   const evidence=instructorEvidence(s,q,leg,null);
+   if(!evidence)continue;
+   const learners=Object.entries(s.career.actors).flatMap(([id,a])=>a.reservations.filter(r=>r.instructorBookingId===leg.bookingId).map(r=>({id,r})));
+   check(learners.length<=q.instructor.maxLearnersPerBlock&&learners.every(({id,r})=>r.courseId===q.id&&r.instructorActorId===leg.actorId&&id!==leg.actorId&&s.calendar.legs.some(l=>l.bookingId===r.bookingId&&l.actorId===id&&l.start===leg.start&&l.end===leg.end&&l.type==='event')),'Invalid instructor seat evidence');
+   const payroll=s.economy.accounts[leg.actorId].reservations.find(r=>r.bookingId===leg.bookingId);
+   rows.push({courseId:q.id,jobId:j.id,...evidence,status:leg.status,learners:learners.map(x=>x.id),creditedLearners:learners.filter(x=>x.r.credited).length,wageOre:payroll.wageOre,paidWageOre:leg.status==='completed'&&Math.ceil(leg.end/10080)*10080<=s.calendar.minute?payroll.wageOre:0});
+  }
+ }
+ return {synthetic:true,authority:'read-only',minute:s.calendar.minute,rows,scope:'Ordinary funded teaching work linked to co-located study sessions; wages counted once per teacher work block, not once per student.'};
+}
 export function planStudy(s,limit=120,marketProposals=[],funded=()=>true){
  const now=s.calendar.minute,day=Math.floor(now/DAY),ids=Object.keys(s.career.actors).sort(cmp),bounded=s.career.catalog.courses.some(q=>q.dailyStudySlots!==undefined),offset=(s.decisions+(bounded?day:0))%Math.max(1,ids.length);
  const limits=new Map();
@@ -141,11 +183,11 @@ export function planStudy(s,limit=120,marketProposals=[],funded=()=>true){
   const a=s.career.actors[id],p=s.profiles[id],agent=s.calendar.agents[id];
   if(!available(s,id)||p.needs.hunger>=95||p.needs.fatigue>=95)continue;
   // Study occurs only at a verified co-located synthetic venue; no inferred routes.
-  const q=s.career.catalog.courses.find(q=>funded(s,q)&&(!limits.has(q.id)||(limits.get(q.id).remaining>0&&!limits.get(q.id).learners.has(id)))&&(marketProposals.some(r=>r.actorId===id&&r.courseId===q.id)||effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=now&&r.courseIds.includes(q.id)))||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
+  const q=s.career.catalog.courses.find(q=>(!q.instructor||instructorSlot(s,q,id,now))&&funded(s,q)&&(!limits.has(q.id)||(limits.get(q.id).remaining>0&&!limits.get(q.id).learners.has(id)))&&(marketProposals.some(r=>r.actorId===id&&r.courseId===q.id)||effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=now&&r.courseIds.includes(q.id)))||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
   if(!q)continue;
-  const e=s.calendar.catalog[q.eventId],bookingId=JSON.stringify(['study8g',id,now,q.id]);
+  const e=s.calendar.catalog[q.eventId],bookingId=JSON.stringify(['study8g',id,now,q.id]),teacher=instructorSlot(s,q,id,now);
   const r=reserve(s.calendar,{bookingId,eventId:e.id,start:now,members:[id],accepted:[id]});
-  if(r.ok){s.calendar=r.world;a.reservations.push({bookingId,courseId:q.id,minutes:e.durationMinutes,credited:false});if(limits.has(q.id)){const slot=limits.get(q.id);slot.remaining--;slot.learners.add(id);}}
+  if(r.ok){s.calendar=r.world;a.reservations.push({bookingId,courseId:q.id,minutes:e.durationMinutes,credited:false,...(teacher?{instructorBookingId:teacher.bookingId,instructorActorId:teacher.actorId}:{})});if(limits.has(q.id)){const slot=limits.get(q.id);slot.remaining--;slot.learners.add(id);}}
  }
 }
 export function observeCareer(s){
@@ -156,6 +198,7 @@ export function observeCareer(s){
    const b=s.calendar.bookings.find(b=>b.id===r.bookingId&&b.eventId===q.eventId&&b.members.length===1&&b.members[0]===id);
    const l=b&&s.calendar.legs.find(l=>l.bookingId===b.id&&l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end-l.start===r.minutes);
    if(!l)continue;
+   if(q.instructor){const teacher=s.calendar.legs.find(t=>t.bookingId===r.instructorBookingId&&t.actorId===r.instructorActorId&&t.type==='event'&&t.start===l.start&&t.end===l.end);if(!instructorEvidence(s,q,teacher,id,true))continue;}
    const minutes=courseProgress(a,q)+r.minutes;
    check(int(minutes),'Unsafe study minutes');Object.defineProperty(a.progress,q.id,{value:minutes,enumerable:true,writable:true,configurable:true});r.credited=true;
    if(minutes<q.requiredMinutes||has(a,[q.certificate]))continue;
