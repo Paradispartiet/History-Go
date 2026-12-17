@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {replayOperatingCash} from '../js/Civication/ai/operating-cash.mjs';
 import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
 import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
@@ -605,7 +606,7 @@ test('9D-67 no learner demand or insufficient payroll headroom limits teacher gr
  }
 });
 
-function tuitionFixture({consent=true,maximumSessionOre=6000,totalBudgetOre=12000,foodReserveOre=0,openingCashOre=8000,requiredMinutes=60}={}){
+function tuitionFixture({consent=true,maximumSessionOre=6000,totalBudgetOre=12000,foodReserveOre=0,openingCashOre=8000,requiredMinutes=60,publicFinance=null}={}){
  const questions=Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Course question '+i,options:['correct','wrong A','wrong B'],correct:0}));
  const catalog={courses:[{id:'warehouse-course',certificate:'warehouse-cert',topicId:'warehouse',requiredMinutes,dailyStudySlots:3,prerequisites:[],eventId:'warehouse-study',questions,passCount:3,sessionFunding:{synthetic:true,accepted:true,businessId:'school',sessionCostOre:4000,budgetOre:12000,protectedOre:0,tuitionOre:6000}}],jobs:[]};
  return replenishmentBase(1,(w,p)=>{
@@ -613,7 +614,7 @@ function tuitionFixture({consent=true,maximumSessionOre=6000,totalBudgetOre=1200
   w.catalog['warehouse-study']={id:'warehouse-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:6000};
   const listing=structuredClone(w.catalog['listing-c0']);listing.id='listing-school';listing.outfitPurchase.secondhand.business.id='school';listing.outfitPurchase.secondhand.business.openingCashOre=openingCashOre;w.catalog[listing.id]=listing;
   w.catalog.homeMeal={id:'homeMeal',kind:'meal',placeId:'a',durationMinutes:30,priceOre:0,relief:100};w.catalog.homeRest={id:'homeRest',kind:'rest',placeId:'a',durationMinutes:60,priceOre:0,relief:100};
- },catalog);
+ },catalog,publicFinance);
 }
 test('9D-68 student tuition is earned once on completed study and exactly matches household expenditure',()=>{
  const s=tuitionFixture(),a=advancePilot(s,1),pending=educationFundingReview(a).rows[0];
@@ -697,4 +698,28 @@ test('9D-71 separate spending ceilings block unapproved education or assistance 
  assert.equal(r.educationPaidOre,4000);assert.equal(r.assistanceOre,500);assert.equal(r.budget.educationAvailableOre,0);assert.equal(r.budget.assistanceAvailableOre,0);assert.equal(r.availableOre,95500);
  for(const weeklyTaxBrackets of [[{fromOre:1,rateBps:0}],[{fromOre:0,rateBps:2000},{fromOre:100,rateBps:1000}],[{fromOre:0,rateBps:0},{fromOre:0,rateBps:2000}]])assert.throws(()=>grantEducationFixture({publicFinance:{...base,weeklyTaxBrackets}}));
  assert.throws(()=>grantEducationFixture({publicFinance:{...base,spendingLimits:{...base.spendingLimits,protectedAssistanceOre:501}}}));
+});
+
+test('9D-72 positive business result funds a weekly profit tax exactly once',()=>{
+ const publicFinance={synthetic:true,accepted:true,openingCashOre:0,wageTaxBps:0,businessTax:{synthetic:true,accepted:true,rateBps:2000,businessIds:['school']}};
+ let s=tuitionFixture({publicFinance});for(let day=1;day<=6;day++)s=advancePilot(s,day*1440);
+ assert.equal(publicFinanceReview(s).businessTaxOre,0);
+ s=advancePilot(s,10080);const r=publicFinanceReview(s),b=businessEconomyReview(s,'school');
+ assert.equal(r.businessTaxOre,798);assert.equal(r.totalTaxOre,798);assert.equal(r.balanceOre,798);assert.equal(b.businessTaxPaidOre,798);assert.equal(b.balanceOre,11195);assert.equal(b.operations.netTradingLessAssessedOre,3195);assert.ok(b.ok&&reconcileEconomy(s,'d3').ok);
+ assert.deepEqual(publicFinanceReview(s),publicFinanceReview(JSON.parse(JSON.stringify(s))));
+});
+test('9D-72 invalid business tax policy is rejected',()=>{
+ const p={synthetic:true,accepted:true,openingCashOre:0,wageTaxBps:0,businessTax:{synthetic:true,accepted:true,rateBps:2000,businessIds:['school']}};
+ assert.throws(()=>tuitionFixture({publicFinance:{...p,businessTax:{...p.businessTax,businessIds:['unknown']}}}));
+ assert.throws(()=>tuitionFixture({publicFinance:{...p,businessTax:{...p.businessTax,rateBps:10001}}}));
+ const bad=tuitionFixture({publicFinance:p});bad.calendar.businessTaxPolicy.rateBps=1000;assert.throws(()=>publicFinanceReview(bad));
+});
+
+test('9D-72 business tax replay respects liquidity, losses and repeated checkpoints',()=>{
+ const h={openingCashOre:8000,operations:{cashReserveOre:11900}};
+ const events=[{minute:0,order:0,kind:'receipt',amount:4000},{minute:10080,order:2.5,kind:'business-tax-checkpoint',rateBps:2000}];
+ const a=replayOperatingCash(h,events);assert.equal(a.businessTaxPaidOre,100);assert.equal(a.businessTaxTargetOre,800);assert.equal(a.balanceOre,11900);
+ assert.equal(replayOperatingCash(h,[...events,{minute:20160,order:2.5,kind:'business-tax-checkpoint',rateBps:2000}]).businessTaxPaidOre,100);
+ assert.equal(replayOperatingCash(h,[{minute:1440,order:2,kind:'bill',amount:500},events[1]]).businessTaxPaidOre,0);
+ assert.throws(()=>replayOperatingCash(h,[...events,events[1]]));
 });
