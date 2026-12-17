@@ -53,6 +53,46 @@ function compare(old,now,paths) {
   }
   return report;
 }
+
+function inspectLayers(now,readJson) {
+  const result={canonicalChecked:0,runtimeChecked:0,canonicalMissing:[],runtimeMissing:[],differences:[],sameOriginalCandidates:[]};
+  const cached=new Map();
+  const get=file=>{
+    if(!cached.has(file))cached.set(file,readJson(file));
+    return cached.get(file);
+  };
+  for(const indexed of now){
+    const id=indexed.id;
+    const source=typeof indexed.sourceFile==='string' ? indexed.sourceFile.replace(/^data\//,'') : '';
+    const validSource=source.startsWith('places/')&&!source.split('/').includes('..');
+    const raw=validSource?get('data/'+source):null;
+    const rows=Array.isArray(raw)?raw:Array.isArray(raw?.places)?raw.places:raw?[raw]:[];
+    const canonical=rows.find(row=>row?.id===id);
+    if(canonical)result.canonicalChecked++;
+    else result.canonicalMissing.push({id,source:source||null});
+    const runtimeFile=typeof id==='string'&&!/[\/\\]/.test(id)&&id!=='.'&&id!=='..'?'data/runtime/place-open/'+id+'.json':null;
+    const runtime=runtimeFile?get(runtimeFile)?.place:null;
+    if(runtime?.id===id)result.runtimeChecked++;
+    else result.runtimeMissing.push({id,path:runtimeFile});
+    for(const field of fields) {
+      const i=value(indexed,field),c=value(canonical,field),r=value(runtime,field);
+      if(canonical&&c!==i)result.differences.push({id,field,layer:'canonical_to_index',canonical:c,index:i});
+      const expected=canonical&&Object.hasOwn(canonical,field)?c:i;
+      if(runtime?.id===id&&expected!==r)result.differences.push({id,field,layer:'expected_to_runtime',expected,runtime:r});
+    }
+    if(value(indexed,'image')&&value(indexed,'image')===value(indexed,'frontImage'))result.sameOriginalCandidates.push({id,url:indexed.image});
+  }
+  return result;
+}
+function historicalLoss(old,now){
+  const byId=new Map(now.map(p=>[p.id,p]));
+  return {
+    places:old.length,withImages:old.filter(has).length,
+    activeWithAllImagesLost:old.filter(p=>has(p)&&byId.has(p.id)&&!has(byId.get(p.id))).map(p=>({id:p.id,name:p.name,previous:Object.fromEntries(fields.map(k=>[k,value(p,k)]))})),
+    activeLostFields:old.flatMap(p=>byId.has(p.id)?fields.filter(k=>value(p,k)&&!value(byId.get(p.id),k)).map(k=>({id:p.id,name:p.name,field:k,previous:value(p,k)})):[]),
+  };
+}
+
 function selfTest(){
   const old=[{id:'a',image:'bilder/a.webp',cardImage:'bilder/old.webp'},{id:'b',image:'bilder/b.webp'},{id:'gone',image:'bilder/gone.webp'}];
   const now=[{id:'a',image:'bilder/new.webp'},{id:'b'},{id:'c',image:'https://upload.wikimedia.org/wikipedia/commons/7/70/2019-08-23_Oslo_09_-_Youngstorget.jpg'}];
@@ -62,6 +102,13 @@ function selfTest(){
   assert.equal(r.missingLocalPaths.length,0);assert.equal(r.invalidWikimediaPaths[0].expected,'2/28');
   assert.equal(inspectWikimedia('https://upload.wikimedia.org/wikipedia/commons/2/28/2019-08-23_Oslo_09_-_Youngstorget.jpg'),null);
   assert.equal(compare([], [{id:'d',image:'bilder/missing.webp'}],new Set()).missingLocalPaths.length,1);
+  const layer=inspectLayers([{id:'a',sourceFile:'places/a.json',image:'x',frontImage:'x'}],p=>p==='data/places/a.json'?{id:'a',image:'y'}:p==='data/runtime/place-open/a.json'?{place:{id:'a',image:'y',frontImage:'x'}}:null);
+  assert.equal(layer.canonicalChecked,1);
+  assert.equal(layer.runtimeChecked,1);
+  assert.equal(layer.differences.filter(x=>x.layer==='canonical_to_index').length,2);
+  assert.equal(layer.differences.filter(x=>x.layer==='expected_to_runtime').length,0);
+  assert.equal(layer.sameOriginalCandidates.length,1);
+  assert.equal(historicalLoss(old,now).activeWithAllImagesLost.length,1);
 }
 selfTest();
 if(process.argv.includes('--self-test')){console.log('Image recovery audit self-test passed');process.exit(0);}
@@ -72,7 +119,14 @@ const head=git('rev-parse','--verify',opt('--head','HEAD')+'^{commit}').trim();
 const old=JSON.parse(git('show',base+':'+index));
 const now=JSON.parse(git('show',head+':'+index));
 const paths=new Set(git('ls-tree','-r','--name-only','-z',head).split('\0'));
-const report={schema:1,base,head,scope:'Generated place index only. Static references and Git tree existence, not HTTP or browser rendering. Removed or changed references are review candidates, not automatic restorations.',...compare(old,now,paths)};
+const readHeadJson=file=>paths.has(file)?JSON.parse(git('show',head+':'+file)):null;
+const snapshots=[];
+for(const until of ['2026-06-30T23:59:59Z','2026-07-31T23:59:59Z','2026-08-31T23:59:59Z','2026-09-30T23:59:59Z']){
+  const sha=git('log','-1','--format=%H','--before='+until,head,'--',index).trim();
+  if(!sha){snapshots.push({until,status:'no historical index commit'});continue;}
+  snapshots.push({until,sha,...historicalLoss(JSON.parse(git('show',sha+':'+index)),now)});
+}
+const report={schema:2,base,head,scope:'Static place index, canonical and runtime field parity, Git tree existence and historical index snapshots. Differences may be intentional fallback or editorial changes, not proof of missing images or automatic restoration candidates. No HTTP or browser rendering in this report.',...compare(old,now,paths),layers:inspectLayers(now,readHeadJson),snapshots};
 const json=JSON.stringify(report,null,2)+'\n';
 const output=opt('--output',null);
 if(output)writeFileSync(output,json);
