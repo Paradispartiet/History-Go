@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {replayOperatingCash} from '../js/Civication/ai/operating-cash.mjs';
 import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview,businessCycleReview,stabilizationReview,publicRetrainingReview,publicEmploymentReview,publicServiceReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview,businessCycleReview,stabilizationReview,publicRetrainingReview,publicEmploymentReview,publicServiceReview,publicServiceStaffingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -845,7 +845,7 @@ test('9D-77 no public retraining without consent, funded vacancy or treasury cap
  }
 });
 
-function publicEmploymentFixture({openingCashOre=24000,budgetOre=24000,minimumTreasuryOre=0,servicePolicy={}}={}){
+function publicEmploymentFixture({openingCashOre=24000,budgetOre=24000,minimumTreasuryOre=0,servicePolicy={},positions=1}={}){
  const base=macroFixture(),w=structuredClone(base.calendar),profiles=structuredClone(base.profiles);
  delete w.catalog.finished;delete w.catalog.make.businessEmployment;
  w.catalog.make.publicEmployment={synthetic:true,accepted:true};
@@ -853,7 +853,7 @@ function publicEmploymentFixture({openingCashOre=24000,budgetOre=24000,minimumTr
  w.catalog.homeMeal={id:'homeMeal',kind:'meal',placeId:'a',durationMinutes:30,priceOre:0,relief:100};w.catalog.homeRest={id:'homeRest',kind:'rest',placeId:'a',durationMinutes:60,priceOre:0,relief:100};
  for(const p of Object.values(profiles)){p.economyPolicy.work=null;p.careerPolicy={enabled:true,aptitude:1};p.interests=['municipal'];}
  const course={id:'course',certificate:'cert',topicId:'municipal',requiredMinutes:60,prerequisites:[],eventId:'study',questions:Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Question '+i,options:['Correct','Wrong A','Wrong B'],correct:0})),passCount:3};
- const job={id:'municipal-job',topicId:'municipal',requires:['cert'],positions:1,wageOrePerHour:12000,weekdays:[1,2],startMinute:0,endMinute:60,opensDay:1,eventId:'make'};
+ const job={id:'municipal-job',topicId:'municipal',requires:['cert'],positions,wageOrePerHour:12000,weekdays:[1,2],startMinute:0,endMinute:60,opensDay:1,eventId:'make'};
  const publicFinance={synthetic:true,accepted:true,openingCashOre,wageTaxBps:2000,publicEmployment:{synthetic:true,accepted:true,jobIds:[job.id],budgetOre,minimumTreasuryOre,...servicePolicy}};
  return startPilot(w,profiles,{synthetic:true,careerCatalog:{courses:[course],jobs:[job]},publicFinance});
 }
@@ -896,4 +896,28 @@ test('9D-79 no service delivery without funded work; invalid service definitions
  assert.throws(()=>publicServiceFixture({servicePolicy:{services:[]}}));
  assert.throws(()=>publicServiceFixture({servicePolicy:{serviceRequests:[{synthetic:true,accepted:true,id:'unknown',actorId:'absent',serviceId:'collection',requestedMinute:0,units:1}]}}));
  const bad=publicServiceFixture();bad.publicFinance.publicEmployment.services[0].unitsPerBlock=9;assert.throws(()=>publicServiceReview(bad));
+});
+
+function demandServiceFixture({units=4,requestedMinute=0,openingCashOre=24000,budgetOre=24000,demandStaffing=true}={}){
+ return publicEmploymentFixture({positions:2,openingCashOre,budgetOre,servicePolicy:{
+ services:[{synthetic:true,accepted:true,jobId:'municipal-job',serviceId:'collection',sector:'sanitation',unitsPerBlock:3,demandStaffing}],
+ serviceRequests:units?[{synthetic:true,accepted:true,id:'r1',actorId:'d3',serviceId:'collection',requestedMinute,units}]:[]
+ }});
+}
+test('9D-80 service backlog opens only the necessary funded vacancies and stops unnecessary work',()=>{
+ let s=advancePilot(demandServiceFixture(),1440),r=publicServiceStaffingReview(s).rows[0];
+ assert.equal(r.backlogUnits,4);assert.equal(r.desiredPositions,2);assert.equal(r.fundedNewWorkers,2);
+ s=advancePilot(s,1441);r=publicServiceStaffingReview(s).rows[0];assert.equal(r.pendingBlocks,2);assert.equal(r.remainingUnits,0);assert.equal(r.employed,2);
+ s=advancePilot(s,2880);s=advancePilot(s,4320);
+ const q=publicServiceReview(s).rows[0];assert.equal(q.servedUnits,4);assert.equal(q.capacityUnits,6);assert.equal(q.unusedUnits,2);assert.equal(q.backlogUnits,0);assert.equal(publicEmploymentReview(s).committedOre,24000);
+ assert.equal(publicServiceStaffingReview(s).rows[0].employed,2);assert.equal(publicServiceStaffingReview(s).rows[0].fundedNewWorkers,0);
+ const before=JSON.stringify(s);assert.deepEqual(publicServiceStaffingReview(JSON.parse(before)),publicServiceStaffingReview(s));assert.equal(JSON.stringify(s),before);
+});
+test('9D-80 no queue means no new hires; later demand and constrained funding remain visible',()=>{
+ let s=demandServiceFixture({units:0});for(let day=1;day<=3;day++)s=advancePilot(s,day*1440);
+ assert.equal(s.career.hires.length,0);assert.equal(publicEmploymentReview(s).committedOre,0);
+ s=advancePilot(demandServiceFixture({requestedMinute:2880,openingCashOre:12000}),1440);s=advancePilot(s,2880);
+ let r=publicServiceStaffingReview(s).rows[0];assert.equal(r.fundedNewWorkers,1);assert.equal(r.desiredPositions,2);
+ s=advancePilot(s,4320);assert.equal(publicServiceReview(s).rows[0].servedUnits,3);assert.equal(publicServiceReview(s).rows[0].backlogUnits,1);assert.equal(publicServiceReview(s).rows[0].oldestWaitingMinutes,1440);assert.equal(s.career.hires.length,1);
+ assert.throws(()=>demandServiceFixture({demandStaffing:'yes'}));
 });
