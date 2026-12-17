@@ -4693,3 +4693,40 @@ test('9D-51F2 same asset cannot be double assigned, and combined bonuses or mate
  assert.throws(()=>enableBusinessProductivity(c,productivityTerms));
  const s=advanceTo(supplyChainFixture(),9001),t=acquireBusinessEquipment(s,{...technologyAsset,costOre:1});assert.throws(()=>assignBusinessEquipment(t,technologyAssignment));
 });
+
+import {enableEquipmentWear,serviceBusinessEquipment,businessMaintenanceReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const wearTerms={synthetic:true,accepted:true,businessId:'reuse-store',assetId:'tool-1',blocksBetweenServices:1,serviceCostOre:5000,serviceMinutes:120};
+const serviceTerms={synthetic:true,accepted:true,businessId:'reuse-store',assetId:'tool-1',ref:'service-1'};
+function wearFixture(){
+ const a=productionFixture(4,(c,p)=>{
+  for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=500000;
+  for(const q of Object.values(p))if(q.economyPolicy.work)q.economyPolicy.work.weekdays=[0,1,2,3,4,5,6];
+ });
+ return enableEquipmentWear(assignBusinessEquipment(acquireBusinessEquipment(a,{...technologyAsset,usefulLifeDays:20}),technologyAssignment),wearTerms);
+}
+test('9D-51F3 use-based wear suspends bonus until funded service restores capacity without rewriting output',()=>{
+ const a=advanceTo(wearFixture(),10600),r=businessMaintenanceReview(a,'reuse-store');
+ assert.equal(r.rows[0].condition.status,'maintenance-due');assert.equal(businessTechnologyReview(a,'reuse-store').extraProducedUnits,1);
+ const before=JSON.stringify(a),cash=businessEconomyReview(a,'reuse-store'),b=serviceBusinessEquipment(a,serviceTerms),q=businessMaintenanceReview(b,'reuse-store');
+ assert.equal(JSON.stringify(a),before);assert.equal(q.expenseOre,5000);assert.equal(q.rows[0].condition.status,'in-service-maintenance');
+ assert.equal(businessEconomyReview(b,'reuse-store').balanceOre,cash.balanceOre-5000);assert.equal(businessEconomyReview(b,'reuse-store').equipmentBookValueOre,cash.equipmentBookValueOre);
+ const c=advanceTo(b,10720);assert.equal(businessMaintenanceReview(c,'reuse-store').rows[0].condition.status,'ready');
+ const t=advanceTo(c,12040),u=advanceTo(a,12040),tech=businessTechnologyReview(t,'reuse-store');
+ assert.equal(tech.extraProducedUnits,2);assert.equal(businessTechnologyReview(u,'reuse-store').extraProducedUnits,1);
+ assert.equal(businessMaintenanceReview(t,'reuse-store').rows[0].condition.status,'maintenance-due');
+ assert.equal(societyMacroReview(t).flows.maintenanceExpenseOre,5000);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.deepEqual(businessMaintenanceReview(JSON.parse(JSON.stringify(t)),'reuse-store'),businessMaintenanceReview(t,'reuse-store'));
+});
+test('9D-51F3 premature duplicate unfunded or forged maintenance fails closed',()=>{
+ const s=wearFixture();assert.throws(()=>serviceBusinessEquipment(s,serviceTerms));
+ const a=advanceTo(s,10600),b=serviceBusinessEquipment(a,serviceTerms);
+ assert.throws(()=>serviceBusinessEquipment(a,{...serviceTerms,accepted:false}));assert.throws(()=>serviceBusinessEquipment(b,{...serviceTerms,ref:'other'}));
+ assert.throws(()=>enableEquipmentWear(a,wearTerms));
+ const bad=structuredClone(b);bad.calendar.equipmentMaintenance[0].costOre=1;assert.throws(()=>businessMaintenanceReview(bad,'reuse-store'));
+ const t=advanceTo(b,12040);assert.throws(()=>serviceBusinessEquipment(t,serviceTerms));
+});
+test('9D-51F3 new maintenance flow is retained in macro periods and service cannot extend asset life',()=>{
+ const a=advanceTo(wearFixture(),10600),b=serviceBusinessEquipment(a,serviceTerms),c=advanceTo(b,12040),d=advanceTo(c,13480),r=societyMacroPeriods(societyMacroReview(a),societyMacroReview(c),societyMacroReview(d));
+ assert.equal(r.first.flows.maintenanceExpenseOre,5000);assert.equal(r.second.flows.maintenanceExpenseOre,0);
+ assert.equal(businessEquipmentReview(b,'reuse-store').rows[0].usefulLifeDays,businessEquipmentReview(a,'reuse-store').rows[0].usefulLifeDays);
+});

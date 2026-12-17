@@ -772,6 +772,7 @@ function initializeBusinesses(s,initial=false){
  validateAutonomousTrainingPolicies(s,contracts);
  validateBusinessEquipment(s,contracts);
  validateEquipmentAssignments(s,contracts);
+ validateEquipmentMaintenance(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -927,9 +928,10 @@ function operatingBusinessState(w,h,origin){
    previous=total;
   }
  }
- const {equipmentInvestmentOre,depreciationOre,equipmentBookValueOre,trainingExpenseOre,formationCostOre,liquidation,estateReceiptsOre,receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
+ for(const e of w.equipmentMaintenance??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'equipment-maintenance',assetId:e.assetId,ref:e.ref,amount:e.costOre});
+ const {maintenanceExpenseOre,equipmentInvestmentOre,depreciationOre,equipmentBookValueOre,trainingExpenseOre,formationCostOre,liquidation,estateReceiptsOre,receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
  const production=h.products?.map(p=>productState(w,h,p));
- return {...(equipmentInvestmentOre!==undefined?{equipmentInvestmentOre,depreciationOre,equipmentBookValueOre}:{}),...(trainingExpenseOre!==undefined?{trainingExpenseOre}:{}),...(formationCostOre!==undefined?{formationCostOre}:{}),...(estateReceiptsOre!==undefined?{estateReceiptsOre}:{}),...(liquidation?{liquidation}:{}), ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0)-(equipmentInvestmentOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0)-(depreciationOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ return {...(maintenanceExpenseOre!==undefined?{maintenanceExpenseOre}:{}),...(equipmentInvestmentOre!==undefined?{equipmentInvestmentOre,depreciationOre,equipmentBookValueOre}:{}),...(trainingExpenseOre!==undefined?{trainingExpenseOre}:{}),...(formationCostOre!==undefined?{formationCostOre}:{}),...(estateReceiptsOre!==undefined?{estateReceiptsOre}:{}),...(liquidation?{liquidation}:{}), ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0)-(equipmentInvestmentOre??0)-(maintenanceExpenseOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0)-(depreciationOre??0)-(maintenanceExpenseOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -3038,7 +3040,9 @@ function equipmentBonusAt(w,eventId,actorId,minute){
  if(!p)return 0;
  const a=(w.businessEquipment??[]).find(a=>a.assetId===p.assetId);
  if(!a)throw Error('Missing productive equipment');
- return minute+STEP<=a.minute+a.usefulLifeDays*1440?p.extraUnits:0;
+ if(minute+STEP>a.minute+a.usefulLifeDays*1440)return 0;
+ const condition=equipmentConditionAt(w,p,minute);
+ return condition&&condition.status!=='ready'?0:p.extraUnits;
 }
 function validateEquipmentAssignments(s,contracts){
  const w=s.calendar,rows=w.equipmentAssignments??[],assets=new Set(),pairs=new Set();
@@ -3071,8 +3075,67 @@ export function businessTechnologyReview(s,businessId){
   const asset=equipment.rows.find(a=>a.assetId===p.assetId),e=w.catalog[p.eventId],completed=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&l.actorId===p.actorId&&l.bookingId.startsWith('["work8g",')&&bookings.get(l.bookingId)?.eventId===p.eventId&&equipmentBonusAt(w,p.eventId,p.actorId,materialWorkRef(l))>0);
   const extraUnits=completed.reduce((n,l)=>n+equipmentBonusAt(w,p.eventId,p.actorId,materialWorkRef(l)),0);
   if(!int(extraUnits))throw Error('Unsafe technology output');
-  rows.push({...p,productId:e.businessEmployment.production.eventId,completedAssistedBlocks:completed.length,extraProducedUnits:extraUnits,bookValueOre:asset.bookValueOre,nextBlockExtraUnits:equipmentBonusAt(w,p.eventId,p.actorId,w.minute)});
+  rows.push({...p,productId:e.businessEmployment.production.eventId,completedAssistedBlocks:completed.length,extraProducedUnits:extraUnits,bookValueOre:asset.bookValueOre,nextBlockExtraUnits:equipmentBonusAt(w,p.eventId,p.actorId,w.minute),...(equipmentConditionAt(w,p,w.minute)?{condition:equipmentConditionAt(w,p,w.minute)}:{})});
  }
  for(const product of cash.production??[])if(rows.filter(r=>r.productId===product.eventId).reduce((n,r)=>n+r.extraProducedUnits,0)>product.produced)throw Error('Technology exceeds recorded production');
  return {synthetic:true,authority:'read-only',businessId,minute:w.minute,investmentOre:equipment.investmentOre,bookValueOre:equipment.bookValueOre,extraProducedUnits:rows.reduce((n,r)=>n+r.extraProducedUnits,0),rows,scope:'Dedicated input-free production equipment; bounded bonus after assignment, expires at modeled useful life. No sale attribution or causal net return.'};
+}
+
+
+// 9D-51F3: finite use between services. All wear is reconstructed from
+// completed work bookings; prepaid external maintenance suspends only the
+// equipment bonus until a fixed service interval ends, not ordinary work.
+function equipmentConditionAt(w,p,minute){
+ const policy=(w.equipmentWearPolicies??[]).find(x=>x.assetId===p.assetId&&x.effectiveMinute<=minute);
+ if(!policy)return null;
+ const a=(w.businessEquipment??[]).find(x=>x.assetId===p.assetId),services=(w.equipmentMaintenance??[]).filter(x=>x.assetId===p.assetId&&x.minute<=minute);
+ const active=services.find(x=>minute<x.completedMinute),last=services.filter(x=>x.completedMinute<=minute).sort((a,b)=>b.completedMinute-a.completedMinute)[0];
+ const since=Math.max(policy.effectiveMinute,p.effectiveMinute,last?.completedMinute??0),bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ const uses=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&l.actorId===p.actorId&&l.end<=minute&&l.bookingId.startsWith('["work8g",')&&bookings.get(l.bookingId)?.eventId===p.eventId&&materialWorkRef(l)>=since&&materialWorkRef(l)+STEP<=a.minute+a.usefulLifeDays*1440).length;
+ const remainingBlocks=Math.max(0,policy.blocksBetweenServices-uses);
+ return {status:minute+STEP>a.minute+a.usefulLifeDays*1440?'expired':active?'in-service-maintenance':remainingBlocks?'ready':'maintenance-due',blocksSinceService:Math.min(uses,policy.blocksBetweenServices),remainingBlocks,serviceCompleteMinute:active?.completedMinute??null};
+}
+function validateEquipmentMaintenance(s,contracts){
+ const w=s.calendar,policies=w.equipmentWearPolicies??[],rows=w.equipmentMaintenance??[],seen=new Set(),refs=new Set();
+ if(!Array.isArray(policies)||!Array.isArray(rows)||(policies.length||rows.length)&&w.archive)throw Error('Restore equipment maintenance history');
+ for(const p of policies){
+  const a=(w.businessEquipment??[]).find(x=>x.assetId===p?.assetId),assignment=(w.equipmentAssignments??[]).find(x=>x.assetId===p?.assetId);
+  if(p?.synthetic!==true||p.accepted!==true||!a||!assignment||a.businessId!==p.businessId||seen.has(p.assetId)||!int(p.publishedMinute)||p.publishedMinute<assignment.publishedMinute||p.publishedMinute>w.minute||p.effectiveMinute!==p.publishedMinute+1||!int(p.blocksBetweenServices)||p.blocksBetweenServices<1||p.blocksBetweenServices>10000||!int(p.serviceCostOre)||!p.serviceCostOre||p.serviceCostOre>a.costOre||!int(p.serviceMinutes)||p.serviceMinutes<STEP||p.serviceMinutes>10080)throw Error('Invalid equipment wear policy');
+  seen.add(p.assetId);
+ }
+ // Validate each service against earlier history only. This also prevents
+ // multiple maintenance charges at the same time or before wear is due.
+ const past=[];
+ for(const r of [...rows].sort((a,b)=>a.minute-b.minute||cmp(a.ref,b.ref))){
+  const policy=policies.find(p=>p.assetId===r?.assetId),a=(w.businessEquipment??[]).find(x=>x.assetId===r?.assetId),p=(w.equipmentAssignments??[]).find(x=>x.assetId===r?.assetId),wind=businessWindDownAt(w,r?.businessId);
+  if(r?.synthetic!==true||r.accepted!==true||!policy||!a||!p||r.businessId!==a.businessId||typeof r.ref!=='string'||!r.ref.trim()||refs.has(r.ref)||!int(r.minute)||r.minute<policy.effectiveMinute||r.minute>w.minute||wind&&r.minute>=wind.minute||r.costOre!==policy.serviceCostOre||r.completedMinute!==r.minute+policy.serviceMinutes||r.completedMinute+STEP>a.minute+a.usefulLifeDays*1440||equipmentConditionAt({...w,equipmentMaintenance:past},p,r.minute)?.status!=='maintenance-due')throw Error('Invalid equipment maintenance settlement');
+  const bookings=new Map(w.bookings.map(b=>[b.id,b]));
+  if(w.legs.some(l=>l.type==='event'&&l.status!=='cancelled'&&l.actorId===p.actorId&&l.bookingId.startsWith('["work8g",')&&bookings.get(l.bookingId)?.eventId===p.eventId&&materialWorkRef(l)<=r.minute&&l.end>r.minute))throw Error('Equipment has committed work');
+  refs.add(r.ref);past.push(r);
+ }
+}
+export function enableEquipmentWear(s,{synthetic,accepted,businessId,assetId,blocksBetweenServices,serviceCostOre,serviceMinutes}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Accepted equipment wear policy required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,businessId))throw Error('Business winding down');
+ (w.equipmentWearPolicies??=[]).push({synthetic:true,accepted:true,businessId,assetId,blocksBetweenServices,serviceCostOre,serviceMinutes,publishedMinute:w.minute,effectiveMinute:w.minute+1});
+ validateEquipmentMaintenance(next,next.businessContracts??[]);return next;
+}
+export function serviceBusinessEquipment(s,{synthetic,accepted,businessId,assetId,ref}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Accepted equipment maintenance required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar,h=(next.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations),policy=(w.equipmentWearPolicies??[]).find(p=>p.assetId===assetId&&p.businessId===businessId);
+ if(!h||!policy||businessWindDownAt(w,businessId))throw Error('Missing active equipment maintenance policy');
+ const cash=businessState(w,h,next.businessStartedMinute),protectedOre=negotiationExistingBlockCost(next,h,null);
+ if(policy.serviceCostOre>cash.availableOre-protectedOre)throw Error('Maintenance exceeds protected payroll headroom');
+ (w.equipmentMaintenance??=[]).push({synthetic:true,accepted:true,businessId,assetId,ref,costOre:policy.serviceCostOre,minute:w.minute,completedMinute:w.minute+policy.serviceMinutes});
+ validateEquipmentMaintenance(next,next.businessContracts);businessState(w,h,next.businessStartedMinute);return next;
+}
+export function businessMaintenanceReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar,cash=businessEconomyReview(next,businessId);
+ if(!cash)return null;
+ const services=(w.equipmentMaintenance??[]).filter(x=>x.businessId===businessId).map(x=>({...x,status:x.completedMinute<=w.minute?'completed':'pending'}));
+ const rows=(w.equipmentAssignments??[]).filter(x=>x.businessId===businessId).map(p=>({assetId:p.assetId,condition:equipmentConditionAt(w,p,w.minute)})).filter(x=>x.condition);
+ const expenseOre=services.reduce((n,r)=>n+r.costOre,0);
+ if(!int(expenseOre)||expenseOre!==(cash.maintenanceExpenseOre??0))throw Error('Unreconciled maintenance expenses');
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,expenseOre,services,rows,scope:'Prepaid external service; deterministic downtime, no service provider or useful-life extension. Ordinary work continues at base capacity.'};
 }
