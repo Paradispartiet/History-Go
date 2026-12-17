@@ -100,7 +100,7 @@ test("interactive species dialog expands, answers and closes without writing col
  assert.ok(charr);charr.emit("click");
  assert.ok(find(elements.natureDetails,x=>x.textContent==="LC"));
  assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/10064"));
- assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
+ assert.ok(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"));
  assert.ok(find(elements.natureDetails,x=>x.href==="https://snl.no/r%C3%B8ye"));
  elements.natureClose.emit("click");
  const tench=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Suter, ikke samlet");
@@ -121,7 +121,8 @@ test("interactive species dialog expands, answers and closes without writing col
  const burbotMetrics=find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary");
  assert.ok(burbotMetrics,"Lake now has a documented size field");
  assert.ok(find(burbotMetrics,x=>x.textContent==="I Norge 6 kg eller mer"));
- assert.equal(find(burbotMetrics,x=>x.textContent==="Levealder"),undefined,"Unknown lifespan must remain omitted");
+ assert.ok(find(burbotMetrics,x=>x.textContent==="Maksimalt rapportert alder: 20 år (internasjonale data)."));
+ assert.ok(find(burbotMetrics,x=>x.href==="https://www.fishbase.se/summary/Lota_lota.html"));
  assert.ok(find(elements.natureDetails,x=>x.href==="https://snl.no/lake_-_fiskeart"));
  elements.natureClose.emit("click");
  const pink=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Pukkellaks, ikke samlet");
@@ -157,7 +158,7 @@ test("interactive species dialog expands, answers and closes without writing col
  assert.ok(blue);blue.emit("click");
  assert.ok(find(elements.natureDetails,x=>x.textContent==="NA"));
  assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/34844"));
- assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
+ assert.ok(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"));
 
  elements.natureClose.emit("click");
  const anchovyProfile=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Ansjos (artsprofil), ikke samlet");
@@ -184,13 +185,17 @@ test("interactive species dialog expands, answers and closes without writing col
  const rose=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Rosa ålebrosme, ikke samlet");
  assert.ok(rose);rose.emit("click");
  assert.ok(find(elements.natureDetails,x=>x.textContent==="35,5 cm standardlengde (uten halefinne)"));
+ const roseMetrics=find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary");
+ assert.equal(find(roseMetrics,x=>x.textContent==="Levealder"),undefined,"Unresolved lifespan must remain omitted");
+ assert.ok(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-reproduction"));
  elements.natureClose.emit("click");
  const arctic=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Arktisk ålebrosme, ikke samlet");
  assert.ok(arctic);arctic.emit("click");
  const arcticMetrics=find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary");
  assert.ok(arcticMetrics);
  assert.ok(find(arcticMetrics,x=>x.textContent==="Opptil 70 cm"));
- assert.equal(find(arcticMetrics,x=>x.textContent==="Levealder"),undefined);
+ assert.ok(find(arcticMetrics,x=>x.textContent?.includes("33 år")));
+ assert.ok(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-reproduction"));
 
 
 
@@ -206,8 +211,10 @@ test("freshwater review displays documented metrics without inventing missing va
  const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
  const expected=[["mort","size","Sjelden over 25–30 cm; enkelte over 50 cm og 1 kg"],["mort","diet","Insektlarver, dyreplankton og alger; også snegler og muslinger."],["lake","size","I Norge 6 kg eller mer"],["gullbust","size","Rapportert opptil 40 cm"],["gullbust","diet","Hovedsakelig vanninsekter og krepsdyr."],["vederbuk","size","Vanligvis 30–40 cm i Norge; opptil 1 m / 8 kg"],["karpe","lifespan","Kan bli over 50 år"]];
  for(const [id,field,value] of expected){const row=p["emne_fauna_"+id];assert.equal(row[field],value,id+" "+field);assert.match(row.biologySource,/^https:\/\/snl\.no\//);}
- assert.equal(p.emne_fauna_lake.lifespan,undefined);
- assert.equal(p.emne_fauna_roye.size,undefined);
+ assert.match(p.emne_fauna_lake.lifespan,/20 år/);
+ assert.match(p.emne_fauna_lake.lifespanSource,/^https:\/\/www\.fishbase\.se\//);
+ assert.match(p.emne_fauna_roye.size,/Stor variasjon/);
+ assert.equal(p.emne_fauna_roye.sizeSource,"https://snl.no/r%C3%B8ye");
 });
 
 test("marine fact review preserves life-stage and geographic qualifications",()=>{
@@ -251,7 +258,8 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.match(p.emne_fauna_hornkvabbe.distribution,/tareområder på 10–400 m/);
  assert.equal(p.emne_fauna_breiflabb.distributionSource,"https://snl.no/breiflabb");
  assert.equal(p.emne_fauna_hornkvabbe.distributionSource,"https://snl.no/hornkvabbe");
- assert.equal(p.emne_fauna_glattsil.diet,undefined);
+ assert.equal(p.emne_fauna_glattsil.diet,"Plankton.");
+ assert.match(p.emne_fauna_glattsil.dietSource,/Gymnammodytes-semisquamatus/);
  });
 
  test("marine pulse eight preserves documented range and biological fields",()=>{
@@ -313,7 +321,8 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_flekksteinbit.distribution,"Barentshavet og spredte forekomster sørover til Nordsjøen; lever dypere og vandrer mellom gyte-, beite- og overvintringsområder.");
  assert.equal(p.emne_fauna_blaasteinbit.distribution,"Barentshavet og spredt i Norskehavet; mer pelagisk enn de andre steinbitartene, med lange vandringer mellom sesongområder.");
  assert.equal(p.emne_fauna_polartorsk.redlist.code,"EN");
- assert.equal(p.emne_fauna_polartorsk.diet,undefined);
+ assert.match(p.emne_fauna_polartorsk.diet,/dyreplankton.*hoppekreps/);
+ assert.equal(p.emne_fauna_polartorsk.dietSource,"https://www.hi.no/hi/temasider/arter/polartorsk");
  assert.equal(p.emne_fauna_piggha.redlist.code,"VU");
  });
 
@@ -331,7 +340,8 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_nipigget_stingsild.distribution,"Trolig vanlig i store deler av Norge; ferskvann, brakkvann og sjø, særlig vegetasjonsrike småvann med få andre fiskearter. Mer knyttet til ferskvann enn trepigget stingsild.");
  assert.equal(p.emne_fauna_regnbueorret.diet,"Generalist med bredt fødevalg; kan konkurrere om næring med stedegne laksefisk.");
  assert.equal(p.emne_fauna_sik.latin,"Coregonus lavaretus");
- assert.equal(p.emne_fauna_sik.size,undefined);
+ assert.match(p.emne_fauna_sik.size,/73 cm.*variasjon/);
+ assert.match(p.emne_fauna_sik.sizeSource,/Coregonus.*lavaretus/);
  assert.equal(p.emne_fauna_regnbueorret.alien.code,"HI");
  });
 
@@ -354,7 +364,8 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_gulringskate.latin,"Dipturus batis");
  assert.equal(p.emne_fauna_storskate.latin,"Dipturus intermedius");
  assert.equal(p.emne_fauna_gulringskate.redlist.code,"NA");
- assert.equal(p.emne_fauna_gulringskate.size,undefined);
+ assert.match(p.emne_fauna_gulringskate.size,/143 cm.*oppdelingen/);
+ assert.match(p.emne_fauna_gulringskate.sizeSource,/fisheriesireland\.ie/);
  assert.equal(p.emne_fauna_storskate.redlist.code,"CR");
  });
 
@@ -374,7 +385,8 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_nebbskate.distribution,"Historisk fra Madeira og Marokko til nordlige farvann; nå svært sjelden i Norge, trolig ikke nord for Trondheimsfjorden. Vanligvis dypere enn 200 m.");
  assert.equal(p.emne_fauna_flekkskate.size,"Opptil 100 cm");
  assert.equal(p.emne_fauna_flekkskate.distribution,"Nordøst-Atlanteren, vanlig utbredelse nord til Shetland; sjelden i norske farvann. Kystnært, ned til ca. 500 m. Ikke egnet for norsk rødlistevurdering i 2021.");
- assert.equal(p.emne_fauna_glattulke.diet,undefined);
+ assert.match(p.emne_fauna_glattulke.diet,/tanglopper og børstemark/);
+ assert.match(p.emne_fauna_glattulke.dietSource,/Gymnocanthus_tricuspis/);
  assert.equal(p.emne_fauna_isskate.size,"Under 1 m");
  assert.equal(p.emne_fauna_arktisk_nioye.redlist.code,"VU");
  assert.equal(p.emne_fauna_flekkskate.redlist.code,"NA");
@@ -409,7 +421,8 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_brosme.diet,"Fisk og krepsdyr, blant annet sjøkreps, trollhummer og reker.");
  assert.equal(p.emne_fauna_havmus.distribution,"Nordøstlige og østlige Atlanterhav samt vestlige Middelhavet; vanligvis 200–500 m, ned til 1000 m dyp.");
  assert.equal(p.emne_fauna_trepigget_stingsild.redlist.code,"LC");
- assert.equal(p.emne_fauna_havmus.lifespan,undefined);
+ assert.equal(p.emne_fauna_havmus.lifespan,"Maksimumsalderen er minst 30 år.");
+ assert.equal(p.emne_fauna_havmus.lifespanSource,"https://snl.no/havmus");
  });
 
  test("pulse seventeen preserves sourced habitat and distribution qualifications",()=>{
@@ -735,4 +748,19 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_laksesild.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/1640"});
  assert.equal(p.emne_fauna_nordlig_lysprikkfisk.latin,"Benthosema glaciale");
  assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_nordlig_lysprikkfisk.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/4748"});
+ });
+
+ test("complete fish facts retain source links and explicit unresolved lifespan gaps",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(Object.keys(p).length,159);
+ const gaps=["brungylte","hornkvabbe","smaavar","uflekket_storsil","nebbskate","svart_ringbuk","hvitskate","rosa_aalebrosme"].map(x=>"emne_fauna_"+x).sort();
+ assert.deepEqual(Object.keys(p).filter(id=>!p[id].lifespan).sort(),gaps);
+ for(const [id,row] of Object.entries(p)){
+  for(const field of ["latin","size","diet","distribution","reproduction"])assert.ok(typeof row[field]==="string"&&row[field].trim(),id+" "+field);
+  assert.ok(row.redlist||row.alien,id+" status");
+  assert.match(row.biologySource,/^https:\/\//,id);
+  assert.match(row.reproductionSource,/^https:\/\//,id);
+ }
+ assert.match(p.emne_fauna_brungylte.reproduction,/ikke tilstrekkelig belegg/);
  });
