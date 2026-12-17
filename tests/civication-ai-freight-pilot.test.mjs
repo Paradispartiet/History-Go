@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {replayOperatingCash} from '../js/Civication/ai/operating-cash.mjs';
 import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -722,4 +722,19 @@ test('9D-72 business tax replay respects liquidity, losses and repeated checkpoi
  assert.equal(replayOperatingCash(h,[...events,{minute:20160,order:2.5,kind:'business-tax-checkpoint',rateBps:2000}]).businessTaxPaidOre,100);
  assert.equal(replayOperatingCash(h,[{minute:1440,order:2,kind:'bill',amount:500},events[1]]).businessTaxPaidOre,0);
  assert.throws(()=>replayOperatingCash(h,[...events,events[1]]));
+});
+
+test('9D-73 society accounts reconcile households, school and public finances without mutating state',()=>{
+ const s=advancePilot(grantEducationFixture({publicFinance:{synthetic:true,accepted:true,openingCashOre:5000,wageTaxBps:0},aid:true}),1440),before=JSON.stringify(s),r=societyAccountsReview(s);
+ assert.equal(JSON.stringify(s),before);assert.equal(r.employment.population,108);assert.equal(r.employment.householdAccounts,108);assert.equal(r.employment.freightEmployed,1);
+ assert.equal(r.employment.careerWithoutJob,3);assert.equal(r.government.educationPaidOre,4000);assert.equal(r.government.assistanceOre,1000);assert.equal(r.households.assistanceOre,1000);
+ assert.equal(r.households.wages.earnedOre,13000);assert.equal(r.businesses.wages.earnedOre,13000);assert.equal(r.production.freightDeliveredTrips,1);assert.equal(r.ok,true);
+ assert.deepEqual(societyAccountsReview(JSON.parse(before)),r);
+});
+test('9D-73 cash inequality is distinct from income and missing work is not unemployment',()=>{
+ const s=replenishmentBase(1,(w)=>{for(const a of Object.values(w.agents))a.balanceOre=0;w.agents.d3.balanceOre=10800;});
+ const r=societyAccountsReview(s);
+ assert.equal(r.households.cash.totalOre,10800);assert.equal(r.households.cash.medianOre,0);assert.equal(r.households.cash.meanOre,100);assert.equal(r.households.cash.giniBps,9907);
+ assert.equal(r.households.recordedDisposableIncome.totalOre,0);assert.equal(r.households.recordedDisposableIncome.giniBps,null);assert.equal(r.employment.careerWithoutJobBps,null);assert.equal(r.employment.otherWithoutRecordedWork,107);assert.equal(r.government,null);
+ const bad=structuredClone(s);bad.calendar.agents.d3.balanceOre++;assert.throws(()=>societyAccountsReview(bad));
 });
