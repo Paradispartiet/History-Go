@@ -183,19 +183,17 @@ test("Place Sheet bottom section bar scrolls horizontally without moving collect
   assert.doesNotMatch(onsiteCss, /\.pc-text > #pcEventsBox\{/);
 });
 
-test("V9 magazine widens the actual card and places existing collection owners alongside About on tablets", () => {
+test("PlaceCard keeps a single full-width article on tablets and desktop", () => {
   const magazine = fs.readFileSync("css/place-card-magazine.css", "utf8");
   const index = fs.readFileSync("index.html", "utf8");
-  assert.match(index, /css\/place-card-magazine\.css\?v=20261214-v9-layout1/);
+  assert.match(index, /css\/place-card-magazine\.css\?v=20261217-inline1/);
   assert.ok(index.indexOf("css/place-card-magazine.css") > index.indexOf("css/place-image-framing.css"));
   assert.match(magazine, /@media \(min-width:740px\)[\s\S]*?max-width:1200px;/);
-  assert.match(magazine, /grid-template-areas:\s*"hero hero"\s*"intro collections"\s*"media collections";/);
-  for (const [name, area] of [["hero","hero"],["intro","intro"],["hero-media","media"],["explore-grid","collections"]]) {
-    assert.match(magazine, new RegExp("\\.pc-sheet-shell > \\.pc-sheet-" + name + " \\{[^}]*grid-area:" + area + ";"));
-  }
+  assert.doesNotMatch(magazine, /grid-template-areas:|grid-area:collections|border-left:1px/);
+  assert.match(magazine, /\.pc-sheet-shell \{\s*display:block;/);
   assert.match(magazine, /\.pc-sheet-canonical-about\) #pcDesc/);
-  assert.match(magazine, /\.pc-sheet-shell:not\(:has\([^{}]+\)\) \{\s*grid-template-areas:"hero hero" "intro intro" "media media";/);
   assert.match(magazine, /@media \(max-width:739px\)/);
-  assert.doesNotMatch(magazine, /(?:pointer-events|position|object-fit|visibility)\s*:/);
-  assert.doesNotMatch(magazine, /display\s*:\s*none/);
+  assert.match(magazine, /data-pc-editorial-source/);
+  assert.match(magazine, /pc-editorial-round-slot/);
+  assert.match(index, /js\/ui\/place-card-image-viewer\.js/);
 });

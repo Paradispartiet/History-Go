@@ -1,0 +1,747 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "kunst",
+  "targetId": "criciuma_capela_sao_roque",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1129,
+    "selection_sha256": "389e808e6c20f6d89449731d12688baff786ff86595dce9a798d4d946054b59d",
+    "category_id": "kunst",
+    "target_id": "criciuma_capela_sao_roque"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/kunst/kunstpensum_canonical_v4_5.json",
+      "bytes": 25563,
+      "sha256": "3cf20b4e5db1d66e89288e2ec9f87a32e498a1c2a9c70c7e110317d771293c02",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/kunst/emner_kunst_canonical_v4_5.json",
+      "bytes": 220362,
+      "sha256": "042945bb66c1eb3523f7fe93cbfc30eb7488ac611cfbc4d3f9e33377ed3bc0dd",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/kunst/fagkart_kunst_canonical_v4_5.json",
+      "bytes": 287506,
+      "sha256": "08fdccf16746c6ac70f9f7997ce123dd844a1af3dc77aa23394795f05eb2f292",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/kunst/methods_kunst_canonical_v4_5.json",
+      "bytes": 56666,
+      "sha256": "c320cd42f58aeb08cb29ceb8cce458e557ad24bac1c607551d3db1096b3c8156",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/kunst/supersetQUIZMAL_kunst.json",
+      "bytes": 7134,
+      "sha256": "58590863ed5a39bc346142e6dd9ba9d42368ed0eef6701a199d5856cea13708c",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18213,
+      "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/kunst/criciuma_capela_sao_roque.json",
+      "bytes": 9941,
+      "sha256": "f3df8364d7968190e6b9d526b6d9eaec03a4f12bdb81855863e21e77cad8d115"
+    },
+    "target": {
+      "path": "data/places/by/america/brazil/criciuma/places_criciuma_05/criciuma_capela_sao_roque.json",
+      "bytes": 2972,
+      "sha256": "6ae5f92007fd9f6dada8c2067e3f46ef58a22dd008186b6d0208d81b89744c9a"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 154,
+      "selection_sha256": "468caae12de9379df86cbb887e76f2ec1b65cf4ec199c348ea8c1fb408a20f31"
+    },
+    "relations": [],
+    "stories": []
+  },
+  "planned_quiz_file": "data/quiz/kunst/criciuma_capela_sao_roque_sets.json",
+  "source_registry": {
+    "viva": {
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: historikk for Capela de São Roque"
+    },
+    "council": {
+      "url": "https://comccri.blogspot.com/2017/11/?m=0",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kulturrådet: eget verneregister med dato og historisk eierform"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/kunst/",
+      "data/quizcards/kunst/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Ni tidligere kildepåstander beholdes. Verneregisteret brukes til separate eieroppføringer og ikke som kilde til dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett skiller bygning og lokalmiljø, kulturminnevern og anvendt kildekritikk."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Ubekreftede år og adresser",
+    "Detaljert verneomfang uten originalvedtak"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 6,
+      "emner": 21,
+      "topic_hooks": 60,
+      "methods": 21
+    },
+    "candidate_emner": [
+      {
+        "id": "em_kunst_arbeidsformer_og_prosess",
+        "title": "Arbeidsformer, atelierlogikk og prosess",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+        "title": "Epoker og kunsthistorisk narrativ",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_institusjoner_kanon",
+        "title": "Kunstinstitusjoner og kanondannelse",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_materialitet_teknikk_handverk",
+        "title": "Materialitet, teknikk og håndverk i kunst",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_originalitet_og_referanse",
+        "title": "Originalitet og referanse",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_representasjon_og_abstraksjon",
+        "title": "Representasjon og abstraksjon",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "arbeidsvilkar_og_prekaritet",
+        "title": "Arbeidsvilkår og prekariat",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "arkiv_og_minne",
+        "title": "Arkiv og minne",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "atelierlogikk_og_arbeidsformer",
+        "title": "Atelierlogikk og arbeidsformer",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "autonomi_vs_avhengighet",
+        "title": "Autonomi vs avhengighet",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "avantgarde_og_brudd",
+        "title": "Avantgarde og brudd",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "distribusjonsinfrastruktur",
+        "title": "Distribusjonsinfrastruktur",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "dokumentasjon_og_prosess",
+        "title": "Dokumentasjon og prosess",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "epokefortellinger",
+        "title": "Epokefortellinger",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "estetisk_minimalisme",
+        "title": "Estetisk minimalisme",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "estetisk_overflod",
+        "title": "Estetisk overflod",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "formalisme_vs_kontekstualisme",
+        "title": "Formalisme vs kontekstualisme",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "historisk_rekontekstualisering",
+        "title": "Historisk rekontekstualisering",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "institusjonell_legitimering",
+        "title": "Institusjonell legitimering",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "institusjonskritikk",
+        "title": "Institusjonskritikk",
+        "category_id": "makt_legitimitet",
+        "score": 10
+      },
+      {
+        "id": "kanonisering",
+        "title": "Kanonisering",
+        "category_id": "makt_legitimitet",
+        "score": 10
+      },
+      {
+        "id": "kollektiv_vs_individuell_praksis",
+        "title": "Kollektiv vs individuell praksis",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "konseptualitet",
+        "title": "Konseptualitet",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "kunsthistorisk_skriving",
+        "title": "Kunsthistorisk skriving",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "kunstnerisk_risiko",
+        "title": "Kunstnerisk risiko",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "kunstutdanning_og_rekruttering",
+        "title": "Kunstutdanning og rekruttering",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "kuratorisk_makt",
+        "title": "Kuratorisk makt",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "materialvalg_som_metode",
+        "title": "Materialvalg som metode",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "mediumspesifisitet",
+        "title": "Mediumspesifisitet",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "nettverk_og_portvoktere",
+        "title": "Nettverk og portvoktere",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "nostalgi_og_retromodernitet",
+        "title": "Nostalgi og retromodernitet",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "offentlig_vs_privat_kunststruktur",
+        "title": "Offentlig vs privat kunststruktur",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "originalitet_vs_referanse",
+        "title": "Originalitet vs referanse",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "produksjonstempo_og_prosjektlogikk",
+        "title": "Produksjonstempo og prosjektlogikk",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "regional_vs_sentralisert_kunstfelt",
+        "title": "Regionalt vs sentralisert kunstfelt",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "remiks_og_reappropriasjon",
+        "title": "Remiks og reappropriasjon",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "representasjon_vs_abstraksjon",
+        "title": "Representasjon vs abstraksjon",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "sjangerkoder",
+        "title": "Sjangerkoder",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "stil_som_posisjonering",
+        "title": "Stil som posisjonering",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "sykluser_og_trender",
+        "title": "Sykluser og trender",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "symbolbruk_og_ikonografi",
+        "title": "Symbolbruk og ikonografi",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "temporale_estetiske_strategier",
+        "title": "Temporale estetiske strategier",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "tradisjon_og_kontinuitet",
+        "title": "Tradisjon og kontinuitet",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "tverrfaglighet_og_hybridformer",
+        "title": "Tverrfaglighet og hybridformer",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "felt_institusjon",
+      "produksjon_praksis",
+      "estetisk_sprak_form",
+      "tid_transformasjon"
+    ],
+    "emne_ids": [
+      "em_kunst_arbeidsformer_og_prosess",
+      "em_kunst_epoker_og_kunsthistorisk_narrativ",
+      "em_kunst_institusjoner_kanon",
+      "em_kunst_materialitet_teknikk_handverk",
+      "em_kunst_originalitet_og_referanse",
+      "em_kunst_representasjon_og_abstraksjon"
+    ],
+    "topic_hook_ids": [
+      "arbeidsvilkar_og_prekaritet",
+      "arkiv_og_minne",
+      "atelierlogikk_og_arbeidsformer",
+      "autonomi_vs_avhengighet"
+    ],
+    "method_ids": [
+      "met_kunst_praksis_og_prosessanalyse",
+      "met_kunst_materialitetsanalyse",
+      "met_kunst_atelier_og_arbeidsanalyse",
+      "met_kunst_kanon_og_arkivanalyse"
+    ],
+    "thinker_ids": [],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kapellet ligger i São Roque-bydelen.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunen daterer et tidligere kapell til 1914.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Det tidligere kapellet ble reist med hjelp fra lokale beboere.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunens kulturminneomtale daterer innvielsen av dagens kapell til 1949.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kapellet har innvendige malerier.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Pedro Cechet utførte interiørmaleriene i 1951.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_phases",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Kommunens historikk skiller innvielsen i 1949 fra interiørmaleriene i 1951.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_07",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Blant helgenframstillingene i kapellet er São Roque og São Francisco.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_representasjon_og_abstraksjon"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_08",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kapellbygget ble vernet i 2004.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_09",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Det kommunale kulturrådet daterer vernevedtaket til 26. mars 2004.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_decree",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "I kulturrådets liste føres vernet av São Roque under dekret 237/SA/2004.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_registered",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Registeret fra 2017 fører São Roque som privat på dette tidspunktet.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_state",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Oversikten beskriver São Roque som bevart på registreringstidspunktet, uten å datere tilstanden i dag.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_identity",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Dateringen 1914 gjelder den tidligere bygningen, og kommunen oppgir en egen innvielse for det nåværende kapellet.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_images",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kilden navngir motiver uten å oppgi opphav for hver gjenstand.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_representasjon_og_abstraksjon"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_vern",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Registeret gir en selvstendig oppføring for kapellets vern, ikke en inventarliste eller besøksordning.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_materials",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "At kunsten befinner seg inne, forteller ikke hvordan fargen ble lagt på underlaget.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_attribution",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Å knytte en kunstner til en enkelt gjenstand krever belegg for nettopp den gjenstanden.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_originalitet_og_referanse"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_condition",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Daterte bilder og undersøkelse av materiallag kan skille opprinnelige trekk fra senere arbeid.",
+      "source_ids": [
+        "viva",
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_form",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Formanalyse undersøker hvordan de synlige elementene er organisert, ikke bare hvilket motiv de forestiller.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_representasjon_og_abstraksjon"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_roque_quiz_verify",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En kort registeroppføring om bygningen erstatter ikke selve vedtaket med avgrensning og eventuelle vedlegg.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    }
+  ],
+  "story_units": [],
+  "set_plan": [
+    {
+      "set_id": "kunst_criciuma_capela_sao_roque_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_capela_sao_roque_01",
+        "claim_criciuma_capela_sao_roque_02",
+        "claim_criciuma_capela_sao_roque_03",
+        "claim_criciuma_capela_sao_roque_04",
+        "claim_criciuma_capela_sao_roque_05",
+        "claim_criciuma_capela_sao_roque_06",
+        "claim_criciuma_capela_sao_roque_quiz_phases"
+      ]
+    },
+    {
+      "set_id": "kunst_criciuma_capela_sao_roque_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_capela_sao_roque_07",
+        "claim_criciuma_capela_sao_roque_08",
+        "claim_criciuma_capela_sao_roque_09",
+        "claim_criciuma_capela_sao_roque_quiz_decree",
+        "claim_criciuma_capela_sao_roque_quiz_registered",
+        "claim_criciuma_capela_sao_roque_quiz_state",
+        "claim_criciuma_capela_sao_roque_quiz_identity"
+      ]
+    },
+    {
+      "set_id": "kunst_criciuma_capela_sao_roque_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_capela_sao_roque_quiz_images",
+        "claim_criciuma_capela_sao_roque_quiz_vern",
+        "claim_criciuma_capela_sao_roque_quiz_materials",
+        "claim_criciuma_capela_sao_roque_quiz_attribution",
+        "claim_criciuma_capela_sao_roque_quiz_condition",
+        "claim_criciuma_capela_sao_roque_quiz_form",
+        "claim_criciuma_capela_sao_roque_quiz_verify"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

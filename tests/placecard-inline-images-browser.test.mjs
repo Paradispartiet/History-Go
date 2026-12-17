@@ -1,0 +1,182 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { chromium } from "playwright";
+
+// Use the shipped Place Sheet, gallery and collection renderer. Stub only
+// application startup, network images and the final popup destination.
+const read = path => readFileSync(path, "utf8");
+const html = read("index.html");
+const card = html.slice(html.indexOf('<div id="placeCard"'), html.indexOf('<footer class="site-footer'));
+const park = JSON.parse(read("data/runtime/place-open/st_hanshaugen_park.json")).place;
+const picture = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="1600" height="900" fill="#46685c"/></svg>');
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
+try {
+  for (const width of [320,390,768,1024,1440]) {
+    const page = await browser.newPage({viewport:{width,height:960},hasTouch:true});
+    page.setDefaultTimeout(4000);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    try {
+      await page.setContent('<!doctype html><html lang="nb"><body class="hg-app">' + card + '</body></html>');
+      for (const name of ["theme","base","layout","components","placeCard","place-card-sticky-header",
+        "place-card-round-gallery","place-card-editorial-polish","place-image-framing","place-card-magazine",
+        "place-popup-v2","place-popup-tabs","place-unified-surface","place-sheet","place-sheet-phase6",
+        "place-sheet-reading","place-sheet-language","place-sheet-learning","place-sheet-special",
+        "place-rounds-fill-layout","place-sheet-sources"]) {
+        await page.addStyleTag({path:"css/"+name+".css"});
+      }
+      await page.addStyleTag({content:read("index.html").split('<style id="hg-placecard-live-layout-v6">')[1].split('</style>')[0]});
+      await page.addStyleTag({content:"body{margin:0} #placeCard.is-open{position:relative;transform:none;inset:auto;width:100%;height:95vh;opacity:1;visibility:visible;box-sizing:border-box;margin:auto} #placeCard .pc-body{overflow:auto}"});
+      await page.evaluate(({park,picture}) => {
+        window.PLACES = [park];
+        window.calls = [];
+        window.openPlaceCard = async () => {};
+        window.showPlaceCardRoundPopup = ({title,html}) => {
+          window.calls.push(title);
+          const popup=document.createElement("div");
+          popup.className="placecard-round-popup";
+          popup.innerHTML=html;
+          document.body.append(popup);
+        };
+        const root = document.querySelector("#placeCard");
+        root.classList.add("is-open");
+        root.setAttribute("aria-hidden","false");
+        root.dataset.currentPlaceId=park.id;
+        document.querySelector("#pcTitle").textContent=park.name;
+        document.querySelector("#pcDesc").textContent=park.desc;
+        document.querySelector("#pcEventsBox").hidden=true;
+        document.querySelector("#pcHeaderHero").classList.add("has-photo-source","has-image");
+        document.querySelector("#pcHeaderImage").src=picture;
+        document.querySelector("#pcFrontImage").src=picture;
+        document.querySelector("#pcFrontCardFlip").onclick=() => window.calls.push("flip");
+      },{park,picture});
+      for (const path of ["dist/web/place-unified-surface.js","js/ui/place-rounds-visual-collections.js",
+        "js/ui/place-card-round-gallery.js","js/ui/place-card-image-viewer.js"]) await page.addScriptTag({path});
+      await page.evaluate(async () => {
+        await window.HGPlaceUnifiedSurface.ensure(window.PLACES[0]);
+        await window.HGPlaceCardCollections.apply();
+      });
+      const settle = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
+      await settle();
+      const object = page.locator('[data-pc-editorial-round="pcObjectsIcon"]');
+      const structure = page.locator('[data-pc-editorial-round="pcCategoryCollectionIcon"]');
+      const placement = await page.evaluate(() => {
+        const shell = document.querySelector(".pc-sheet-shell");
+        return {
+          slots:[...document.querySelectorAll("[data-pc-editorial-round]")].map(s=>[s.textContent,s.nextElementSibling?.textContent.slice(0,64)]),
+          width:shell.clientWidth, article:shell.querySelector(".pc-sheet-hero-media").clientWidth,
+          overflow:shell.scrollWidth-shell.clientWidth,
+          wide:[...shell.querySelectorAll("*")].filter(node=>node.getBoundingClientRect().right>shell.getBoundingClientRect().right+1)
+            .slice(0,8).map(node=>[node.className,node.clientWidth]),
+          sidebar:getComputedStyle(shell.querySelector(".pc-side-stack")).display
+        };
+      });
+      console.log(width, placement);
+      assert.equal(placement.sidebar,"none");
+      assert.ok(placement.article >= placement.width - 65);
+      assert.match(await object.innerText(),/Gjenstander · 3/);
+      assert.match(await structure.innerText(),/Bygg og anlegg · 1/);
+      assert.match(await object.evaluate(s=>s.nextElementSibling.textContent),/Asbjørnsen-monumentet/);
+      assert.match(await structure.evaluate(s=>s.nextElementSibling.textContent),/tårn/);
+      if (process.env.PC_SHOTS) await page.screenshot({path:process.env.PC_SHOTS+"/"+width+".png"});
+      await object.locator("button").tap();
+      await structure.locator("button").press("Enter");
+      assert.deepEqual(await page.evaluate(()=>window.calls),["Gjenstander","Bygg og anlegg"]);
+      await page.evaluate(()=>document.querySelectorAll(".placecard-round-popup").forEach(node=>node.remove()));
+      const viewer = page.locator("#pcImageViewer");
+      for (const selector of ["#pcHeaderHero", ".pc-sheet-hero-media"]) {
+        const zoom=page.locator(selector+" > .pc-photo-expand");
+        await zoom.tap();
+        assert.ok(await viewer.isVisible());
+        assert.match(await viewer.locator("p").innerText(),/St. Hanshaugen/);
+        await viewer.getByText("100 %").tap();
+        assert.equal(await viewer.locator("img").evaluate(i=>i.clientWidth),1600);
+        await viewer.getByText("Vis hele").tap();
+        assert.equal(await viewer.locator("img").evaluate(i=>getComputedStyle(i).objectFit),"contain");
+        await page.keyboard.press("Escape");
+        await viewer.waitFor({state:"hidden"});
+      }
+      await page.evaluate(picture=>{
+        const icon=document.getElementById("pcObjectsIcon");
+        const img=new Image();
+        img.alt="Monumentet";
+        img.dataset.credit="Fotoarkivet";
+        img.src=picture;
+        icon.replaceChildren(img);
+        document.getElementById("pcFrontCardFlip").classList.add("is-flipped");
+      },picture);
+      await settle();
+      assert.equal(await page.locator(".pc-sheet-hero-media > .pc-photo-expand").count(),0);
+      await object.locator(".pc-photo-expand").tap();
+      assert.equal(await viewer.locator("p").innerText(),"Monumentet · Fotoarkivet");
+      const source = page.locator("#pcObjectsIcon > img");
+      await source.evaluate(img=>{img.dataset.caption="Asbjørnsen-monumentet";});
+      await settle();
+      assert.equal(await viewer.locator("p").innerText(),"Asbjørnsen-monumentet · Fotoarkivet");
+      await source.evaluate(img=>{
+        const replacement=img.cloneNode();
+        replacement.alt="Monumentet i parken";
+        replacement.dataset.credit="Byarkivet";
+        replacement.dataset.fullSrc=img.src.replace("1600","2200");
+        img.replaceWith(replacement);
+      });
+      await page.waitForFunction(()=>document.querySelector("#pcImageViewer[open] p")?.textContent==="Asbjørnsen-monumentet · Byarkivet");
+      assert.equal(await viewer.locator("img").getAttribute("src"),picture);
+      assert.deepEqual(await page.evaluate(()=>window.calls),["Gjenstander","Bygg og anlegg"]);
+      await viewer.getByText("Lukk").tap();
+      await viewer.waitFor({state:"hidden"});
+      await object.locator(".pc-photo-expand").tap();
+      assert.equal(await viewer.locator("img").evaluate(async img=>{await img.decode();return img.naturalWidth;}),2200);
+      await viewer.getByText("Lukk").tap();
+      await viewer.waitFor({state:"hidden"});
+      await source.evaluate(img=>{img.dataset.fullSrc="data:image/png;base64,AA==";});
+      await settle();
+      await object.locator(".pc-photo-expand").tap();
+      await page.waitForFunction(src=>{
+        const img=document.querySelector("#pcImageViewer[open] img");
+        return img?.currentSrc===src && img.naturalWidth===1600;
+      },picture);
+      assert.equal(await viewer.locator("p").innerText(),"Asbjørnsen-monumentet · Byarkivet");
+      await viewer.getByText("Lukk").tap();
+      await viewer.waitFor({state:"hidden"});
+      // Profile sizes 1–4 reuse the same live owners. The synthetic names
+      // and local artwork never enter the place registry outside this page.
+      for (const size of [1,2,3,4]) {
+        await page.evaluate(async ({size,picture})=>{
+          const place=window.PLACES[0];
+          place.place_card_profile={schema:"history_go_place_card_profile_v2",reason:"layout test",
+            collection_ids:["objects","structures","brands","people"].slice(0,size)};
+          place.objects[0].image=picture;
+          place.brands=[{id:"brand",name:"Test",image:picture}];
+          window.PEOPLE=size===4?[{id:"person",name:"Testperson",placeId:place.id,image:picture}]:[];
+          await window.HGPlaceCardCollections.apply();
+        },{size,picture});
+        await settle();
+        const layout=await page.evaluate(()=>{
+          const slots=[...document.querySelectorAll("[data-pc-editorial-round]")];
+          const shell=document.querySelector(".pc-sheet-shell");
+          return [slots.length,new Set(slots.map(el=>el.nextElementSibling)).size,
+            slots.every(el=>el.nextElementSibling?.matches("p") && el.getBoundingClientRect().width>0),
+            shell.scrollWidth-shell.clientWidth];
+        });
+        assert.deepEqual(layout,[size,size,true,0]);
+      }
+      await page.locator("#pcHeaderHero > .pc-photo-expand").tap();
+      await viewer.waitFor();
+      await page.evaluate(async()=>{
+        const next={...window.PLACES[0],id:"kort",popupDesc:"Kort tekst",desc:"Kort tekst",objects:[],subplaces:[],brands:[]};
+        window.PLACES=[next];
+        document.querySelector("#placeCard").dataset.currentPlaceId=next.id;
+        await window.HGPlaceUnifiedSurface.ensure(next);
+        await window.HGPlaceCardCollections.apply();
+      });
+      await settle();
+      await viewer.waitFor({state:"hidden"});
+      assert.equal(await object.count(),0);
+      assert.equal(await structure.count(),0);
+      assert.equal(await page.locator(".pc-side-stack:visible").count(),0);
+      assert.deepEqual(errors,[]);
+      assert.ok(placement.overflow <= 1,JSON.stringify(placement));
+    } finally {await page.close();}
+  }
+} finally {await browser.close();}
