@@ -1114,6 +1114,7 @@ function initializeBusinesses(s,initial=false){
  validateBusinessEmergency(s,contracts);
  validateBusinessRecovery(s,contracts);
  validateRecoveryNegotiations(s,contracts);
+ validateSupplierNegotiations(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -1157,11 +1158,11 @@ function businessState(w,h,origin){
 // 9D-49: a wholesale input is reserved by an actual funded work booking.
  // At completion the input is consumed and the supplier receives the exact
  // buyer debit. This first model has no separate delivery or raw-stock stage.
-function materialTerms(w,e){
+function materialTerms(w,e,minute=w.minute){
  const q=e?.businessEmployment,input=q?.production?.input;
  if(!input)return null;
  const supplier=w.catalog[input.eventId];
- return {buyerId:q.businessId,supplierId:supplier.businessProduct.businessId,productId:supplier.id,units:input.packs*supplier.businessProduct.units,costOre:input.packs*supplier.priceOre};
+ return {buyerId:q.businessId,supplierId:supplier.businessProduct.businessId,productId:supplier.id,units:input.packs*supplier.businessProduct.units,costOre:input.packs*negotiatedWholesalePrice(w,q.businessId,supplier.id,minute,supplier.priceOre)};
 }
 function materialWorkRef(l){
  const ref=JSON.parse(l.bookingId);
@@ -1176,7 +1177,7 @@ function productState(w,h,product){
  for(const l of w.legs){
   if(l.type!=='event'||l.status==='cancelled')continue;
   const eventId=bookings.get(l.bookingId)?.eventId;
-  const input=materialTerms(w,w.catalog[eventId]);
+  const e=w.catalog[eventId],input=materialTerms(w,e,e?.businessEmployment?.production?.input?materialWorkRef(l):w.minute);
   if(input?.productId===product.eventId){
    const minute=materialWorkRef(l);if(minute>w.minute)throw Error('Future material commitment');
    events.push({minute,order:2,kind:'wholesale-reserve',units:input.units});
@@ -1211,7 +1212,7 @@ function operatingBusinessState(w,h,origin){
  for(const l of w.legs){
   if(l.type!=='event'||l.status==='cancelled')continue;
   const b=bookings.get(l.bookingId),e=w.catalog[b?.eventId];
-  const input=materialTerms(w,e);
+  const input=materialTerms(w,e,e?.businessEmployment?.production?.input?materialWorkRef(l):w.minute);
   if(input&&(input.buyerId===h.businessId||input.supplierId===h.businessId)){
    const minute=materialWorkRef(l);
    if(input.buyerId===h.businessId){
@@ -1671,7 +1672,7 @@ export function businessSupplyReview(s){
  const contracts=s.businessContracts??[],w=s.calendar,bookings=new Map(w.bookings.map(b=>[b.id,b])),transfers=[];
  for(const l of w.legs){
   if(l.type!=='event'||l.status==='cancelled')continue;
-  const e=w.catalog[bookings.get(l.bookingId)?.eventId],input=materialTerms(w,e);
+  const e=w.catalog[bookings.get(l.bookingId)?.eventId],input=materialTerms(w,e,e?.businessEmployment?.production?.input?materialWorkRef(l):w.minute);
   if(input)transfers.push({...input,bookingId:l.bookingId,status:l.status,minute:l.end});
  }
  const completed=transfers.filter(t=>t.status==='completed'),pending=transfers.filter(t=>['active','pending'].includes(t.status)),states=contracts.filter(h=>h.operations).map(h=>businessState(w,h,s.businessStartedMinute));
@@ -2105,6 +2106,7 @@ function choose(s){
  observeBusinessEmergency(s);
  planBusinessRecovery(s);
  planRecoveryNegotiations(s);
+ planSupplierNegotiations(s);
  planAutonomousTraining(s);
  planAutonomousMaintenance(s);
  planAutonomousReinvestment(s);
@@ -4559,4 +4561,90 @@ export function businessRecoveryNegotiationReview(s,businessId){
  validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar,p=(w.recoveryNegotiationPolicies??[]).find(x=>x.businessId===businessId);
  if(!p)return null;
  return {synthetic:true,authority:'read-only',businessId,minute:w.minute,policy:{...p},active:w.minute>=p.effectiveMinute,offers:(w.recoveryNegotiations??[]).filter(x=>x.businessId===businessId).map(x=>({...structuredClone(x),status:recoveryNegotiationStatus(x,w.minute)})),scope:'One open equity negotiation per business; explicit owner response, lower funded counteroffer, expiry and daily business reconsideration. Existing capital journal settles only agreed amounts. No automatic owner consent, bank or supplier contract, promised return or new money.'};
+}
+
+
+// 9D-51F16: bilateral, time-limited wholesale prices. Existing production
+// commitments retain the price at booking; retail prices are independent.
+function negotiatedWholesalePrice(w,buyerId,productId,minute,defaultOre){
+ const o=(w.supplierNegotiations??[]).find(x=>x.buyerId===buyerId&&x.productId===productId&&x.agreement&&x.agreement.effectiveMinute<=minute&&minute<x.agreement.endMinute);
+ return o?.agreement.priceOre??defaultOre;
+}
+const supplierOfferId=(buyerId,productId,minute)=>JSON.stringify(['9d51f16-supply',buyerId,productId,minute]);
+function supplierOfferStatus(o,minute){
+ return o.agreement?(minute>=o.agreement.endMinute?'ended':'agreed'):o.rejection?'rejected':minute>=o.expiresMinute?'expired':o.counter?'countered':'offered';
+}
+function supplierDependency(w,buyerId,productId){
+ return Object.values(w.catalog).some(e=>e.businessEmployment?.businessId===buyerId&&e.businessEmployment?.production?.input?.eventId===productId);
+}
+function validateSupplierNegotiations(s,contracts){
+ const w=s.calendar,policies=w.supplierNegotiationPolicies??[],offers=w.supplierNegotiations??[],keys=new Set(),ids=new Set(),last=new Map();
+ if(!Array.isArray(policies)||!Array.isArray(offers)||(policies.length||offers.length)&&w.archive)throw Error('Restore supplier negotiation history');
+ for(const p of policies){
+  const e=w.catalog[p?.productId],supplierId=e?.businessProduct?.businessId,key=JSON.stringify([p?.buyerId,p?.productId]);
+  if(p?.synthetic!==true||p.accepted!==true||!supplierId||supplierId===p.buyerId||!supplierDependency(w,p.buyerId,p.productId)||!contracts.some(h=>h.businessId===p.buyerId&&h.operations)||!contracts.some(h=>h.businessId===supplierId&&h.operations)||keys.has(key)||!int(p.publishedMinute)||p.publishedMinute>w.minute||p.effectiveMinute!==Math.floor(p.publishedMinute/1440)*1440+1440||!int(p.offerPriceOre)||!p.offerPriceOre||!int(p.maximumPriceOre)||p.maximumPriceOre<p.offerPriceOre||p.maximumPriceOre>=e.priceOre||!int(p.validDays)||p.validDays<2||p.validDays>7||!int(p.termDays)||p.termDays<1||p.termDays>90)throw Error('Invalid supplier negotiation policy');
+  keys.add(key);
+ }
+ for(const o of offers){
+  const p=policies.find(x=>x.buyerId===o?.buyerId&&x.productId===o?.productId),e=w.catalog[o?.productId],key=JSON.stringify([o?.buyerId,o?.productId]),prior=last.get(key);
+  if(!p||!e||o.synthetic!==true||o.supplierId!==e.businessProduct.businessId||o.id!==supplierOfferId(o.buyerId,o.productId,o.minute)||ids.has(o.id)||!int(o.minute)||o.minute<p.effectiveMinute||o.minute>w.minute||o.minute%1440!==0||o.priceOre!==p.offerPriceOre||o.expiresMinute!==o.minute+p.validDays*1440||o.termDays!==p.termDays||prior&&(prior.minute>=o.minute||['offered','countered','agreed'].includes(supplierOfferStatus(prior,o.minute))||(prior.rejection?.minute??0)>o.minute))throw Error('Invalid supplier offer');
+  ids.add(o.id);last.set(key,o);
+  const c=o.counter,a=o.agreement,j=o.rejection,valid=m=>int(m)&&m>=o.minute&&m<o.expiresMinute&&m<=w.minute;
+  if(c&&(!valid(c.minute)||c.supplierAccepted!==true||!int(c.priceOre)||c.priceOre<=o.priceOre||c.priceOre>e.priceOre))throw Error('Invalid supplier counteroffer');
+  if(a&&j)throw Error('Conflicting supplier outcomes');
+  if(j&&(!valid(j.minute)||!['supplier-declined','buyer-declined'].includes(j.reason)||(j.reason==='supplier-declined'&&c)||(j.reason==='buyer-declined'&&(!c||j.minute<=c.minute||j.minute%1440!==0))))throw Error('Invalid supplier rejection');
+  if(a&&(!valid(a.minute)||a.supplierAccepted!==true||a.buyerAccepted!==true||a.priceOre!==(c?.priceOre??o.priceOre)||a.priceOre>p.maximumPriceOre||a.effectiveMinute!==a.minute+1||a.endMinute!==a.effectiveMinute+p.termDays*1440||c&&(a.minute<=c.minute||a.minute%1440!==0)))throw Error('Invalid wholesale agreement');
+ }
+}
+export function enableSupplierNegotiations(s,{synthetic,accepted,buyerId,productId,offerPriceOre,maximumPriceOre,validDays=2,termDays=7}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit supplier negotiation authority required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,buyerId))throw Error('Buyer winding down');
+ (w.supplierNegotiationPolicies??=[]).push({synthetic:true,accepted:true,buyerId,productId,offerPriceOre,maximumPriceOre,validDays,termDays,publishedMinute:w.minute,effectiveMinute:Math.floor(w.minute/1440)*1440+1440});
+ validateSupplierNegotiations(next,next.businessContracts??[]);return next;
+}
+function supplierAgreementPossible(s,o,priceOre){
+ const w=s.calendar,p=(w.supplierNegotiationPolicies??[]).find(x=>x.buyerId===o.buyerId&&x.productId===o.productId);
+ if(!p||priceOre>p.maximumPriceOre||businessWindDownAt(w,o.buyerId)||businessWindDownAt(w,o.supplierId))return false;
+ const h=s.businessContracts.find(x=>x.businessId===o.buyerId),cash=businessState(w,h,s.businessStartedMinute);
+ return h.employmentEvents.some(j=>{const e=w.catalog[j.eventId],input=e?.businessEmployment?.production?.input;return input?.eventId===o.productId&&cash.availableOre>=Math.floor(j.wageOrePerHour*e.durationMinutes/60)+input.packs*priceOre;});
+}
+function acceptSupplierAgreement(s,o,priceOre){
+ if(!supplierAgreementPossible(s,o,priceOre))throw Error('Wholesale agreement exceeds buyer authority or capacity');
+ o.agreement={minute:s.calendar.minute,priceOre,supplierAccepted:true,buyerAccepted:true,effectiveMinute:s.calendar.minute+1,endMinute:s.calendar.minute+1+o.termDays*1440};
+}
+export function respondSupplierNegotiation(s,{synthetic,offerId,supplierId,response,priceOre}={}){
+ validate(s);if(synthetic!==true||!['accept','decline','counter'].includes(response))throw Error('Invalid supplier response');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar,o=(w.supplierNegotiations??[]).find(x=>x.id===offerId);
+ if(!o||o.supplierId!==supplierId||supplierOfferStatus(o,w.minute)!=='offered')throw Error('Unavailable supplier offer');
+ if(response==='accept')acceptSupplierAgreement(next,o,o.priceOre);
+ else if(response==='decline')o.rejection={minute:w.minute,reason:'supplier-declined'};
+ else{
+  if(!int(priceOre)||priceOre<=o.priceOre||priceOre>w.catalog[o.productId].priceOre)throw Error('Invalid supplier counter price');
+  o.counter={minute:w.minute,priceOre,supplierAccepted:true};
+ }
+ validateSupplierNegotiations(next,next.businessContracts??[]);return next;
+}
+function planSupplierNegotiations(s){
+ const w=s.calendar,now=w.minute;if(now%1440!==0)return;
+ for(const p of w.supplierNegotiationPolicies??[]){
+  const supplierId=w.catalog[p.productId].businessProduct.businessId;
+  if(p.effectiveMinute>now||businessWindDownAt(w,p.buyerId)||businessWindDownAt(w,supplierId))continue;
+  const offers=(w.supplierNegotiations??[]).filter(x=>x.buyerId===p.buyerId&&x.productId===p.productId),open=offers.find(x=>['offered','countered','agreed'].includes(supplierOfferStatus(x,now)));
+  if(open){
+   if(open.counter&&!open.agreement&&open.counter.minute<now){
+    if(supplierAgreementPossible(s,open,open.counter.priceOre))acceptSupplierAgreement(s,open,open.counter.priceOre);
+    else open.rejection={minute:now,reason:'buyer-declined'};
+   }
+   continue;
+  }
+  if(offers.some(x=>x.minute===now))continue;
+  const o={synthetic:true,id:supplierOfferId(p.buyerId,p.productId,now),buyerId:p.buyerId,supplierId,productId:p.productId,minute:now,expiresMinute:now+p.validDays*1440,termDays:p.termDays,priceOre:p.offerPriceOre};
+  if(supplierAgreementPossible(s,o,o.priceOre))(w.supplierNegotiations??=[]).push(o);
+ }
+ validateSupplierNegotiations(s,s.businessContracts??[]);
+}
+export function businessSupplierNegotiationReview(s,buyerId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ return {synthetic:true,authority:'read-only',buyerId,minute:w.minute,policies:(w.supplierNegotiationPolicies??[]).filter(x=>x.buyerId===buyerId).map(x=>({...x})),offers:(w.supplierNegotiations??[]).filter(x=>x.buyerId===buyerId).map(x=>({...structuredClone(x),status:supplierOfferStatus(x,w.minute),currentPriceOre:negotiatedWholesalePrice(w,x.buyerId,x.productId,w.minute,w.catalog[x.productId].priceOre)})),scope:'Bilateral price per existing input pack, fixed validity, one open offer/agreement per buyer/product. Supplier consent and buyer ceiling required; no volume guarantee, advance payment, new freight route or retail repricing. Existing stock and cash admission apply to each work booking.'};
 }
