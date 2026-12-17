@@ -941,6 +941,7 @@ function initializeBusinesses(s,initial=false){
  validateCapitalCalibration(s,contracts);
  validateCapitalRisk(s,contracts);
  validateBusinessEmergency(s,contracts);
+ validateBusinessRecovery(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -1904,6 +1905,7 @@ export function competenceMarketReview(s){validate(s);const next=structuredClone
 function choose(s){
  settleWindDownEmployment(s);
  observeBusinessEmergency(s);
+ planBusinessRecovery(s);
  planAutonomousTraining(s);
  planAutonomousMaintenance(s);
  planAutonomousReinvestment(s);
@@ -2318,6 +2320,7 @@ export function settleBusinessDividend(s,{synthetic,businessId,roundId,amountOre
  if(businessWindDownAt(w,h.businessId))throw Error('Business is winding down');
  const before=businessState(w,h,next.businessStartedMinute);
  if(amountOre>(before.distributableOre??0))throw Error('Insufficient distributable surplus');
+ if(recoveryPolicyAt(w,businessId)&&emergencyDiscretionaryBlock(next,businessId,amountOre))throw Error('Business recovery protects liquidity from distributions');
  const records=owners.filter(x=>x.amountOre>0).map(x=>({synthetic:true,ref:JSON.stringify(['9d50-dividend',businessId,roundId,x.actorId]),businessId,roundId,actorId:x.actorId,amountOre:x.amountOre,minute:now}));
  for(const e of records){
   const a=w.agents[e.actorId],l=next.economy.accounts[e.actorId];
@@ -4139,4 +4142,85 @@ export function businessEmergencyReview(s,businessId){
  if(!p)return null;
  const r=emergencyStatus(next,businessId);
  return {synthetic:true,authority:'read-only',businessId,minute:w.minute,policy:{...p},active:!!r,status:r?.current?.status??'not-effective',investmentPaused:r?.blocked??false,liveCash:r?.cash??null,observations:(w.businessEmergencyObservations??[]).filter(x=>x.businessId===businessId).map(x=>({...x})),scope:'Daily cash after existing payroll and operating commitments; arrears or low cash trigger crisis. Consecutive healthy days restore normality; discretionary automatic training and replacement are blocked during crisis and recovery, or if they would breach the cash target. Existing work, essential service and manual actions retain their original rules. No separate reserve or invented money.'};
+}
+
+
+// 9D-51F13: daily recovery proposals, not automatic owner debits or loans.
+// An opt-in distribution guard retains realized surplus while recovering.
+function recoveryPolicyAt(w,businessId){
+ return (w.businessRecoveryPolicies??[]).find(p=>p.businessId===businessId&&p.effectiveMinute<=w.minute);
+}
+function recoveryOwnerCapacity(s,actorId){
+ const w=s.calendar,a=w.agents[actorId],l=s.economy.accounts[actorId],p=s.profiles[actorId]?.economyPolicy;
+ if(a?.kind!=='npc'||!l||!p||!reconcileEconomy(s,actorId)?.ok)return 0;
+ const pending=w.legs.filter(q=>q.actorId===actorId&&q.status==='pending').reduce((n,q)=>n+q.priceOre,0);
+ const gifts=l.entries.filter(e=>e.kind==='family-gift-received'&&e.minute>=Math.floor(w.minute/1440)*1440).reduce((n,e)=>n+e.amountOre,0);
+ const protectedOre=pending+gifts+p.foodReserveOre+p.rentOre+p.fixedOre+l.arrearsOre;
+ if(!int(protectedOre))throw Error('Unsafe recovery owner capacity');
+ return Math.max(0,a.balanceOre-protectedOre);
+}
+function recoveryPlan(s,p){
+ const w=s.calendar,h=s.businessContracts.find(x=>x.businessId===p.businessId),r=emergencyStatus(s,p.businessId),cash=businessEconomyReview(s,p.businessId);
+ if(!r||!cash.ok)throw Error('Missing recovery accounts');
+ const targetOre=r.policy.recoveryCashOre;
+ const neededOre=Math.max(0,targetOre-r.cash.freeCashOre)+r.cash.arrearsOre;
+ if(!int(neededOre))throw Error('Unsafe recovery target');
+ const active=r.blocked||neededOre>0;
+ let remaining=active?neededOre:0;
+ const owners=[...equityAt(w,p.businessId,w.minute)].sort(([a],[b])=>cmp(a,b)).map(([actorId])=>{
+  const capacityOre=recoveryOwnerCapacity(s,actorId),proposedOre=Math.min(remaining,capacityOre);
+  remaining-=proposedOre;return {actorId,capacityOre,proposedOre};
+ });
+ const loans=savingsBankReview(s).loans.filter(x=>x.businessId===p.businessId&&x.outstandingPrincipalOre>0);
+ const completedWeeks=Math.floor(w.minute/10080)-Math.floor(businessOrigin(w,p.businessId,s.businessStartedMinute)/10080);
+ const loanReviewEligible=active&&remaining>0&&completedWeeks>=1&&r.cash.arrearsOre===0&&cash.operations.netTradingLessAssessedOre>0&&!loans.some(x=>x.status==='overdue'||x.restructure);
+ return {businessId:p.businessId,minute:w.minute,status:r.current.status,active,freeCashOre:r.cash.freeCashOre,arrearsOre:r.cash.arrearsOre,targetOre,neededOre,owners,proposedOwnerCapitalOre:(active?neededOre:0)-remaining,unfundedOre:remaining,retainDistributions:active,loanReviewEligible,outstandingPrincipalOre:loans.reduce((n,x)=>n+x.outstandingPrincipalOre,0),action:!active?'monitor':neededOre===0?'observe-recovery':remaining===0?'request-owner-consent':loanReviewEligible?'request-owner-and-bank-review':'retain-cash-review-operations'};
+}
+function validateBusinessRecovery(s,contracts){
+ const w=s.calendar,policies=w.businessRecoveryPolicies??[],plans=w.businessRecoveryPlans??[],seen=new Set(),last=new Map();
+ if(!Array.isArray(policies)||!Array.isArray(plans)||(policies.length||plans.length)&&w.archive)throw Error('Restore business recovery history');
+ for(const p of policies){
+  const emergency=(w.businessEmergencyPolicies??[]).find(x=>x.businessId===p?.businessId);
+  if(p?.synthetic!==true||p.accepted!==true||!emergency||!contracts.some(h=>h.businessId===p.businessId&&h.operations)||seen.has(p.businessId)||!int(p.publishedMinute)||p.publishedMinute<emergency.publishedMinute||p.publishedMinute>w.minute||p.effectiveMinute!==Math.floor(p.publishedMinute/1440)*1440+1440)throw Error('Invalid business recovery policy');
+  seen.add(p.businessId);
+ }
+ for(const r of plans){
+  const p=policies.find(x=>x.businessId===r?.businessId),prev=last.get(r?.businessId),o=(w.businessEmergencyObservations??[]).find(x=>x.businessId===r?.businessId&&x.minute===r.minute),emergency=(w.businessEmergencyPolicies??[]).find(x=>x.businessId===r?.businessId);
+  if(!p||!o||!emergency||!int(r.minute)||r.minute>w.minute||r.minute!==(prev?prev.minute+1440:p.effectiveMinute)||r.status!==o.status||r.freeCashOre!==o.freeCashOre||r.arrearsOre!==o.arrearsOre||r.targetOre!==emergency.recoveryCashOre||r.neededOre!==Math.max(0,r.targetOre-r.freeCashOre)+r.arrearsOre||r.active!==(o.status!=='normal'||r.neededOre>0)||r.retainDistributions!==r.active||!Array.isArray(r.owners)||!int(r.outstandingPrincipalOre)||typeof r.loanReviewEligible!=='boolean')throw Error('Invalid recovery plan');
+  let remaining=r.active?r.neededOre:0;
+  const ids=[...equityAt(w,r.businessId,r.minute)].map(([id])=>id).sort(cmp);
+  if(JSON.stringify(ids)!==JSON.stringify(r.owners.map(x=>x.actorId)))throw Error('Invalid recovery ownership');
+  for(const x of r.owners){
+   if(!int(x.capacityOre)||x.proposedOre!==Math.min(remaining,x.capacityOre))throw Error('Invalid recovery proposal');
+   remaining-=x.proposedOre;
+  }
+  if(r.unfundedOre!==remaining||r.proposedOwnerCapitalOre!==(r.active?r.neededOre:0)-remaining||r.loanReviewEligible&&(!r.active||!remaining||r.arrearsOre>0)||r.action!==(!r.active?'monitor':r.neededOre===0?'observe-recovery':remaining===0?'request-owner-consent':r.loanReviewEligible?'request-owner-and-bank-review':'retain-cash-review-operations'))throw Error('Invalid recovery totals');
+  last.set(r.businessId,r);
+ }
+ for(const p of policies){
+  const required=Math.floor((w.minute-1)/1440)*1440;
+  if(required>=p.effectiveMinute&&(last.get(p.businessId)?.minute??-1)<required)throw Error('Missing daily recovery plan');
+ }
+}
+export function enableBusinessRecovery(s,{synthetic,accepted,businessId}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit recovery policy required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,businessId))throw Error('Business winding down');
+ (w.businessRecoveryPolicies??=[]).push({synthetic:true,accepted:true,businessId,publishedMinute:w.minute,effectiveMinute:Math.floor(w.minute/1440)*1440+1440});
+ validateBusinessRecovery(next,next.businessContracts??[]);return next;
+}
+function planBusinessRecovery(s){
+ const w=s.calendar;if(w.minute%1440!==0)return;
+ for(const p of w.businessRecoveryPolicies??[]){
+  if(p.effectiveMinute>w.minute||(w.businessRecoveryPlans??[]).some(x=>x.businessId===p.businessId&&x.minute===w.minute))continue;
+  const r=recoveryPlan(s,p);
+  (w.businessRecoveryPlans??=[]).push(r);
+ }
+ validateBusinessRecovery(s,s.businessContracts??[]);
+}
+export function businessRecoveryReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar,p=(w.businessRecoveryPolicies??[]).find(x=>x.businessId===businessId);
+ if(!p)return null;
+ const active=w.minute>=p.effectiveMinute;
+ return {synthetic:true,authority:'proposal-only',businessId,minute:w.minute,policy:{...p},active,plan:active?recoveryPlan(next,p):null,history:(w.businessRecoveryPlans??[]).filter(x=>x.businessId===businessId).map(x=>structuredClone(x)),scope:'Daily owner-capacity and funding-gap proposals. Current equity holders only; actual contribution and bank underwriting need separate consent. Distribution guard preserves cash; ordinary work, service, debt and bills retain existing rules. No automatic financing, refinancing contract, expense cancellation or guarantee of recovery. Historical cash estimates are consistency checked, not independently replayed.'};
 }
