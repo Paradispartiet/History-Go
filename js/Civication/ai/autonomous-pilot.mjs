@@ -4796,7 +4796,7 @@ function validateSupplierTrust(s){
   refs.add(key);lastMinute=r.minute;
   for(const x of r.samples){
    const a=w.catalog[x.productId],units=input.packs*a.businessProduct.units,price=negotiatedWholesalePrice(w,p.buyerId,a.id,r.minute,a.priceOre);
-   if(x.supplierId!==a.businessProduct.businessId||x.requiredUnits!==units||!int(x.availableUnits)||x.priceOre!==price||typeof x.operating!=='boolean'||x.operating!==!businessWindDownAt(w,x.supplierId,r.minute)||x.stockReady!==(x.operating&&x.availableUnits>=units))throw Error('Invalid supplier availability evidence');
+   if(x.supplierId!==a.businessProduct.businessId||x.requiredUnits!==units||!int(x.availableUnits)||x.priceOre!==price||typeof x.operating!=='boolean'||x.operating!==!(w.businessWindDowns??[]).some(y=>y.businessId===x.supplierId&&y.minute<=r.minute)||x.stockReady!==(x.operating&&x.availableUnits>=units))throw Error('Invalid supplier availability evidence');
   }
  }
 }
