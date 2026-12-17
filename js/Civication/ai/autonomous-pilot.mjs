@@ -4408,7 +4408,7 @@ function validateRecoveryNegotiations(s,contracts){
  }
  for(const o of offers){
   const p=policies.find(x=>x.businessId===o?.businessId),plan=(w.businessRecoveryPlans??[]).find(x=>x.businessId===o?.businessId&&x.minute===o.minute),owner=plan?.owners.find(x=>x.proposedOre>0),prior=last.get(o?.businessId);
-  if(!p||!plan?.active||!owner||o.synthetic!==true||o.id!==recoveryNegotiationId(o.businessId,o.minute)||ids.has(o.id)||!int(o.minute)||o.minute<p.effectiveMinute||o.minute>w.minute||o.minute%1440!==0||o.expiresMinute!==o.minute+p.validDays*1440||o.actorId!==owner.actorId||o.amountOre!==Math.min(owner.proposedOre,p.maximumOfferOre)||!o.amountOre||prior&&(prior.minute>=o.minute||['offered','countered'].includes(recoveryNegotiationStatus(prior,o.minute))))throw Error('Invalid recovery negotiation offer');
+  if(!p||!plan?.active||!owner||o.synthetic!==true||o.id!==recoveryNegotiationId(o.businessId,o.minute)||ids.has(o.id)||!int(o.minute)||o.minute<p.effectiveMinute||o.minute>w.minute||o.minute%1440!==0||o.expiresMinute!==o.minute+p.validDays*1440||o.actorId!==owner.actorId||o.amountOre!==Math.min(owner.proposedOre,p.maximumOfferOre)||!o.amountOre||prior&&(prior.minute>=o.minute||(prior.settlement?.minute??0)>o.minute||(prior.rejection?.minute??0)>o.minute||['offered','countered'].includes(recoveryNegotiationStatus(prior,o.minute))))throw Error('Invalid recovery negotiation offer');
   ids.add(o.id);last.set(o.businessId,o);
   const c=o.counter,t=o.settlement,j=o.rejection;
   const validMinute=m=>int(m)&&m>=o.minute&&m<o.expiresMinute&&m<=w.minute;
@@ -4462,7 +4462,9 @@ function planRecoveryNegotiations(s){
   const offers=(w.recoveryNegotiations??[]).filter(x=>x.businessId===p.businessId),open=offers.find(x=>['offered','countered'].includes(recoveryNegotiationStatus(x,now)));
   if(open){
    if(open.counter&&open.counter.minute<now){
-    if(recoveryAgreementPossible(s,open,open.counter.amountOre))s.calendar=settleRecoveryAgreement(s,open,open.counter.amountOre).calendar;
+    if(recoveryAgreementPossible(s,open,open.counter.amountOre)){
+     const next=settleRecoveryAgreement(s,open,open.counter.amountOre);s.calendar=next.calendar;s.economy=next.economy;
+    }
     else open.rejection={minute:now,reason:'business-declined'};
    }
    continue;
