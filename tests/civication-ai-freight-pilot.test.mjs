@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {replayOperatingCash} from '../js/Civication/ai/operating-cash.mjs';
 import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview,businessCycleReview,stabilizationReview,publicRetrainingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview,businessCycleReview,stabilizationReview,publicRetrainingReview,publicEmploymentReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -842,5 +842,35 @@ test('9D-77 no public retraining without consent, funded vacancy or treasury cap
  for(const options of [{consent:false},{targetPositions:0},{openingCashOre:3999}]){
   let s=publicRetrainingFixture(options);for(let day=1;day<=4;day++)s=advancePilot(s,day*1440);
   assert.equal(publicRetrainingReview(s).participants.length,0);assert.equal(publicFinanceReview(s).educationPaidOre,0);
+ }
+});
+
+function publicEmploymentFixture({openingCashOre=24000,budgetOre=24000,minimumTreasuryOre=0}={}){
+ const base=macroFixture(),w=structuredClone(base.calendar),profiles=structuredClone(base.profiles);
+ delete w.catalog.finished;delete w.catalog.make.businessEmployment;
+ w.catalog.make.publicEmployment={synthetic:true,accepted:true};
+ w.catalog.study={id:'study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+ w.catalog.homeMeal={id:'homeMeal',kind:'meal',placeId:'a',durationMinutes:30,priceOre:0,relief:100};w.catalog.homeRest={id:'homeRest',kind:'rest',placeId:'a',durationMinutes:60,priceOre:0,relief:100};
+ for(const p of Object.values(profiles)){p.economyPolicy.work=null;p.careerPolicy={enabled:true,aptitude:1};p.interests=['municipal'];}
+ const course={id:'course',certificate:'cert',topicId:'municipal',requiredMinutes:60,prerequisites:[],eventId:'study',questions:Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Question '+i,options:['Correct','Wrong A','Wrong B'],correct:0})),passCount:3};
+ const job={id:'municipal-job',topicId:'municipal',requires:['cert'],positions:1,wageOrePerHour:12000,weekdays:[1,2],startMinute:0,endMinute:60,opensDay:1,eventId:'make'};
+ const publicFinance={synthetic:true,accepted:true,openingCashOre,wageTaxBps:2000,publicEmployment:{synthetic:true,accepted:true,jobIds:[job.id],budgetOre,minimumTreasuryOre}};
+ return startPilot(w,profiles,{synthetic:true,careerCatalog:{courses:[course],jobs:[job]},publicFinance});
+}
+test('9D-78 public work commits gross wages before work and settles them once on payday',()=>{
+ let s=advancePilot(publicEmploymentFixture(),1440);assert.equal(publicEmploymentReview(s).committedOre,0);
+ s=advancePilot(s,1441);let p=publicEmploymentReview(s);
+ assert.equal(p.committedOre,12000);assert.equal(p.reservedOre,12000);assert.equal(p.earnedOre,0);assert.equal(publicFinanceReview(s).availableOre,12000);
+ s=advancePilot(s,2880);s=advancePilot(s,4320);p=publicEmploymentReview(s);
+ assert.equal(p.completedBlocks,2);assert.equal(p.earnedOre,24000);assert.equal(p.paidOre,0);assert.equal(publicFinanceReview(s).availableOre,0);
+ for(let day=4;day<=7;day++)s=advancePilot(s,day*1440);
+ p=publicEmploymentReview(s);const g=publicFinanceReview(s),r=reconcileEconomy(s,p.rows[0].actorId);
+ assert.equal(p.paidOre,24000);assert.equal(p.reservedOre,0);assert.equal(g.taxOre,4800);assert.equal(g.balanceOre,4800);assert.equal(r.netWagesOre,19200);assert.ok(r.ok);
+ assert.deepEqual(publicEmploymentReview(JSON.parse(JSON.stringify(s))),p);
+});
+test('9D-78 public work cannot exceed treasury reserve or payroll budget',()=>{
+ for(const options of [{openingCashOre:11999},{budgetOre:11999},{minimumTreasuryOre:12001}]){
+  let s=publicEmploymentFixture(options);s=advancePilot(s,1440);s=advancePilot(s,2880);
+  assert.equal(publicEmploymentReview(s).committedOre,0);assert.equal(s.career.hires.length,0);
  }
 });
