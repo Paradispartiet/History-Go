@@ -11,7 +11,7 @@ import {reviewMarketPrice} from './market-price-review.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy,savingsBankReview,validateBankBusinessJournal,estatePurchaseHeadroom} from './household-economy.mjs';
-import {initializeCareer,runLaborMarket,planStudy,observeCareer,validateCareerCatalog,gradeExam} from './career-education.mjs';
+import {initializeCareer,runLaborMarket,planStudy,observeCareer,validateCareerCatalog,gradeExam,jobCapacity} from './career-education.mjs';
 import {initializeCulture,planCulture,observeCulture,planFutureCulture,settleFutureCulture} from './culture-invitations.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const int=n=>Number.isSafeInteger(n)&&n>=0;
@@ -1452,6 +1452,7 @@ function validateDriverRecruitment(s,f){
  for(const p of policies){
   const profile=s.profiles[p?.actorId],career=s.career.actors[p?.actorId],h=s.businessContracts.find(h=>h.businessId===p?.carrierId);
   if(p?.synthetic!==true||p.employerAccepted!==true||p.workerAccepted!==true||!profile?.economyPolicy||!career||!h?.operations||!s.career.catalog.courses.some(c=>c.certificate===p.certificate)||!int(p.minimumCashOre)||p.mobilityIdleDays!==undefined&&(!int(p.mobilityIdleDays)||p.mobilityIdleDays<1||p.mobilityIdleDays>90)||seen.has(p.actorId)||!f.offers.some(o=>o.contract.driverId===p.actorId&&o.contract.carrierId===p.carrierId)||!f.offers.every(o=>o.contract.driverId!==p.actorId||o.contract.carrierId===p.carrierId)||!f.carrierCapacity?.some(c=>c.carrierId===p.carrierId))throw Error('Invalid driver recruitment contract');
+  if(p.retrainingJobIds!==undefined&&(!p.mobilityIdleDays||!Array.isArray(p.retrainingJobIds)||!p.retrainingJobIds.length||new Set(p.retrainingJobIds).size!==p.retrainingJobIds.length||!p.retrainingJobIds.every(id=>s.career.catalog.jobs.some(j=>j.id===id))))throw Error('Invalid accepted retraining options');
   seen.add(p.actorId);
   const records=hires.filter(x=>x.actorId===p.actorId),r=records[0],ended=releases.filter(x=>x.actorId===p.actorId),release=ended[0];
   if(ended.length>1||release&&(!r||p.mobilityIdleDays===undefined||release.carrierId!==r.carrierId||!int(release.minute)||release.minute<r.minute+p.mobilityIdleDays*1440||release.minute>s.calendar.minute||!['business-wind-down','no-near-term-dispatch'].includes(release.reason)||profile.freightEmployment!=null||s.calendar.freight.contracts.some(c=>c.driverId===p.actorId&&c.departMinute>=release.minute)))throw Error('Invalid driver release history');
@@ -1506,6 +1507,47 @@ function settleDriverMobility(s){
   delete profile.freightEmployment;
  }
  validateDriverRecruitment(s,f);
+}
+function validateDriverRetraining(s){
+ const f=s.calendar.freight;if(!f)return;
+ const records=f.driverRetraining??[],seen=new Set();
+ if(!Array.isArray(records))throw Error('Invalid driver retraining history');
+ for(const r of records){
+  const p=f.driverRecruitment?.find(p=>p.actorId===r.actorId),release=f.driverReleases?.find(x=>x.actorId===r.actorId),job=s.career.catalog.jobs.find(j=>j.id===r.jobId);
+  if(!p?.retrainingJobIds?.includes(r.jobId)||!release||!job||seen.has(r.actorId)||!int(r.minute)||r.minute<release.minute||r.minute>s.calendar.minute||!Array.isArray(r.courseIds)||!r.courseIds.length||new Set(r.courseIds).size!==r.courseIds.length||!r.courseIds.every(id=>s.career.catalog.courses.some(c=>c.id===id)))throw Error('Invalid retraining evidence');
+  seen.add(r.actorId);
+ }
+}
+function planDriverRetraining(s){
+ const w=s.calendar,f=w.freight;if(!f?.driverRecruitment?.length||w.minute%1440!==0)return;
+ validateDriverRetraining(s);
+ const day=Math.floor(w.minute/1440);
+ for(const p of f.driverRecruitment){
+  const release=f.driverReleases?.find(r=>r.actorId===p.actorId),a=s.career.actors[p.actorId],profile=s.profiles[p.actorId];
+  if(!release||!p.retrainingJobIds?.length||a.jobId!==null||profile.freightEmployment||(f.driverRetraining??[]).some(r=>r.actorId===p.actorId))continue;
+  const has=cert=>a.certificates.some(r=>r.certificate===cert&&r.minute<=w.minute);
+  const candidates=[];
+  for(const job of s.career.catalog.jobs.filter(j=>p.retrainingJobIds.includes(j.id))){
+   const free=jobCapacity(s.career,job,day)-Object.values(s.career.actors).filter(a=>a.jobId===job.id).length;
+   if(free<=0||advertisedBusinessWage(s,job)<(profile.careerPolicy.reservationWageOrePerHour??0)||fundedVacancies(s,job,free)<=0)continue;
+   const needed=new Set(),add=cert=>{
+    if(has(cert))return;
+    const c=s.career.catalog.courses.find(x=>x.certificate===cert);if(!c)throw Error('Unknown retraining certificate');
+    for(const pre of c.prerequisites)add(pre);
+    needed.add(c.id);
+   };
+   for(const cert of job.requires)add(cert);
+   if(!needed.size)continue;
+   const courses=s.career.catalog.courses.filter(c=>needed.has(c.id));
+   if(courses.some(c=>w.catalog[c.eventId].placeId!==w.agents[p.actorId].homeId))continue;
+   const minutes=courses.reduce((n,c)=>n+c.requiredMinutes,0);if(!int(minutes))throw Error('Unsafe retraining duration');
+   candidates.push({job,courses,minutes,wage:advertisedBusinessWage(s,job)});
+  }
+  candidates.sort((a,b)=>a.minutes-b.minutes||b.wage-a.wage||cmp(a.job.id,b.job.id));
+  const best=candidates[0];if(!best)continue;
+  (f.driverRetraining??=[]).push({actorId:p.actorId,jobId:best.job.id,courseIds:best.courses.map(c=>c.id),minute:w.minute});
+ }
+ validateDriverRetraining(s);
 }
 function initializeFreightPilot(s,config){
  const w=s.calendar;
@@ -1605,6 +1647,7 @@ function planPilotFreight(s){
 function observePilotFreight(s){
  const w=s.calendar;if(!w.freight)return;
  validateDriverRecruitment(s,w.freight);
+ validateDriverRetraining(s);
  freightInventory(w);
  const plan=freightEventPlan(w,w.freight);
  const h=(s.businessContracts??[]).filter(x=>x.operations);
@@ -1644,16 +1687,18 @@ export function pilotFreightReview(s){
  if(!s.calendar.freight)return null;
  const w=s.calendar,f=w.freight,plan=freightEventPlan(w,f);
  validateDriverRecruitment(s,f);
+ validateDriverRetraining(s);
  const projection=freightInventory(w);
  const materialCommitments=freightWorkCommitments(w);
  const carrierPricing=(f.carrierPricing??[]).map(p=>carrierPriceResponse(s,p,f.offers.find(o=>o.contract.carrierId===p.carrierId).markupBps));
- return {synthetic:true,projection,materialCommitments,competition:carrierCompetitionReview(s,projection,plan),...(f.driverRecruitment?.length?{driverRecruitment:f.driverRecruitment.map(p=>({actorId:p.actorId,carrierId:p.carrierId,certificate:p.certificate,certified:driverCertificate(s,p,w.minute),hire:f.driverHires.find(r=>r.actorId===p.actorId)??null,release:(f.driverReleases??[]).find(r=>r.actorId===p.actorId)??null}))}:{}),...(f.carrierInvestment?.length?{carrierInvestment:f.carrierInvestment.map(p=>carrierInvestmentDecision(s,p,carrierCapacityResponse(s,f.carrierCapacity.find(x=>x.carrierId===p.carrierId))))}:{}),...(f.carrierCapacity?.length?{carrierCapacity:f.carrierCapacity.map(p=>carrierCapacityResponse(s,p))}:{}),...(carrierPricing.length?{carrierPricing}:{}),ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReplenishmentReview(s,projection).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
+ return {synthetic:true,projection,materialCommitments,competition:carrierCompetitionReview(s,projection,plan),...(f.driverRecruitment?.length?{driverRecruitment:f.driverRecruitment.map(p=>({actorId:p.actorId,carrierId:p.carrierId,certificate:p.certificate,certified:driverCertificate(s,p,w.minute),hire:f.driverHires.find(r=>r.actorId===p.actorId)??null,release:(f.driverReleases??[]).find(r=>r.actorId===p.actorId)??null,retraining:(f.driverRetraining??[]).find(r=>r.actorId===p.actorId)??null,currentJobId:s.career.actors[p.actorId].jobId,aidOre:s.economy.accounts[p.actorId].aidOre,balanceOre:w.agents[p.actorId].balanceOre}))}:{}),...(f.carrierInvestment?.length?{carrierInvestment:f.carrierInvestment.map(p=>carrierInvestmentDecision(s,p,carrierCapacityResponse(s,f.carrierCapacity.find(x=>x.carrierId===p.carrierId))))}:{}),...(f.carrierCapacity?.length?{carrierCapacity:f.carrierCapacity.map(p=>carrierCapacityResponse(s,p))}:{}),...(carrierPricing.length?{carrierPricing}:{}),ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReplenishmentReview(s,projection).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
 }
 function choose(s){
  settleWindDownEmployment(s);
  planAutonomousTraining(s);
  settleDriverMobility(s);
  planDriverRecruitment(s);
+ planDriverRetraining(s);
  planPilotFreight(s);
  runLaborMarket(s,fundedVacancies,advertisedBusinessWage,acceptAdvertisedWage,mayApplyForBusinessWage);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
