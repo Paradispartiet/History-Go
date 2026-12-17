@@ -1,0 +1,325 @@
+{
+  "schema": "hg-fagverk-editorial-candidate-v1",
+  "status": "awaiting-independent-review",
+  "publicationAllowed": false,
+  "runtimeAllowed": false,
+  "canonicalWrites": 0,
+  "base": {
+    "commit": "e1cd7fe6c8eb32bc6d5decb385d1987d8a15e947",
+    "chapter": "vitenskap-fra-observasjon-til-etterprovbar-kunnskap",
+    "section": "vit1-metoder-2",
+    "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/04-metoder-maling-modeller.json",
+    "blob": "3450559312ac73f9190ba16470607e6421b473b1"
+  },
+  "title": "Måleusikkerhet – type A, type B og dekningsfaktor",
+  "sources": [
+    {
+      "id": "nist-tn1297-2",
+      "title": "NIST TN 1297: Classification of Components of Uncertainty",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-2-classification-components-uncertainty",
+      "locator": "2.2–2.6",
+      "observed": "2026-12-16",
+      "observation": "Type A og Type B skilles etter evalueringsmetode; komponenter uttrykkes som standardusikkerheter."
+    },
+    {
+      "id": "nist-tn1297-4",
+      "title": "NIST TN 1297: Type B Evaluation of Standard Uncertainty",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-4-type-b-evaluation-standard-uncertainty",
+      "locator": "4.1",
+      "observed": "2026-12-16",
+      "observation": "Faglig vurdering kan bygge på tidligere måledata, instrumentkunnskap, spesifikasjoner og kalibreringsrapporter."
+    },
+    {
+      "id": "nist-tn1297-6",
+      "title": "NIST TN 1297: Expanded Uncertainty",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-6-expanded-uncertainty",
+      "locator": "6.1–6.2",
+      "observed": "2026-12-16",
+      "observation": "Utvidet usikkerhet er kombinert standardusikkerhet multiplisert med en dekningsfaktor; fortolkningen av intervallet avhenger av grunnlaget."
+    },
+    {
+      "id": "nist-tn1297-d1",
+      "title": "NIST TN 1297: Appendix D1. Terminology",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology",
+      "locator": "D.1.3",
+      "observed": "2026-12-16",
+      "observation": "Type A og B er ikke synonymer for tilfeldige og systematiske usikkerhetsbidrag."
+    },
+    {
+      "id": "nist-tn1297-7",
+      "title": "NIST TN 1297: Reporting Uncertainty",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-7-reporting-uncertainty",
+      "locator": "7.1–7.4",
+      "observed": "2026-12-16",
+      "observation": "Rapporteringsgrunnlaget må dokumenteres; ved utvidet usikkerhet oppgis dekningsfaktor, og sannsynlighetsfortolkning krever begrunnelse."
+    }
+  ],
+  "claims": [
+    {
+      "id": "mu-1",
+      "text": "Type A evaluerer usikkerhet gjennom statistisk behandling av observasjonsserier; type B bruker andre informasjonsgrunnlag.",
+      "sourceIds": [
+        "nist-tn1297-2",
+        "nist-tn1297-4"
+      ]
+    },
+    {
+      "id": "mu-2",
+      "text": "Type B kan bruke kalibreringsrapporter og instrumentspesifikasjoner, men relevante antakelser må dokumenteres.",
+      "sourceIds": [
+        "nist-tn1297-4",
+        "nist-tn1297-7"
+      ]
+    },
+    {
+      "id": "mu-3",
+      "text": "Type A/B beskriver evalueringsmetode, ikke et skille mellom tilfeldige og systematiske effekter.",
+      "sourceIds": [
+        "nist-tn1297-d1",
+        "nist-tn1297-2"
+      ]
+    },
+    {
+      "id": "mu-4",
+      "text": "Utvidet usikkerhet U beregnes som dekningsfaktor k ganger kombinert standardusikkerhet u_c.",
+      "sourceIds": [
+        "nist-tn1297-6"
+      ]
+    },
+    {
+      "id": "mu-5",
+      "text": "Et usikkerhetsintervall må fortolkes i lys av beregningsgrunnlaget og valgt dekningsfaktor.",
+      "sourceIds": [
+        "nist-tn1297-6",
+        "nist-tn1297-7"
+      ]
+    }
+  ],
+  "article": [
+    {
+      "id": "mu-a1",
+      "heading": "To veier til et usikkerhetsbudsjett",
+      "text": "NISTs veiledning fra 1994 systematiserer hvordan usikkerhetsbidrag kan uttrykkes og evalueres innen CIPM-tilnærmingen. En type A-evaluering bruker statistisk analyse av en observasjonsserie. En type B-evaluering bygger på andre relevante opplysninger. Det er ikke to konkurrerende teorier om hva som forårsaker feil, men to måter å anslå usikkerhet på.",
+      "claimIds": [
+        "mu-1",
+        "mu-3"
+      ]
+    },
+    {
+      "id": "mu-a2",
+      "heading": "Kalibreringsbeviset er også data",
+      "text": "Måleinstrumentets dokumentasjon kan gi informasjon som en kort serie målinger ikke inneholder. Et kalibreringsbevis, produsentens spesifikasjon eller tidligere erfaring kan derfor inngå i type B. Det krever et faglig valg av hvordan opplysningene skal omsettes til en usikkerhetskomponent. Det er ikke nok å oppgi et tall uten å forklare opprinnelse og antakelser.",
+      "claimIds": [
+        "mu-2"
+      ]
+    },
+    {
+      "id": "mu-a3",
+      "heading": "Fra standardusikkerhet til rapportert intervall",
+      "text": "Når kombinert standardusikkerhet er beregnet, kan resultatet uttrykkes med utvidet usikkerhet U = k × u_c. Dekningsfaktoren må oppgis. Et større intervall kan gi en annen dekning, men man kan ikke tilordne en eksakt sannsynlighet uten å undersøke fordeling og beregningsgrunnlag. NISTs konvensjoner er metodisk veiledning, ikke en universell garanti for alle målesystemer.",
+      "claimIds": [
+        "mu-4",
+        "mu-5"
+      ]
+    },
+    {
+      "id": "mu-a4",
+      "heading": "Hvorfor flere målinger ikke løser alt",
+      "text": "I et undervisningsforsøk kan ti veiinger gi informasjon om spredningen i observasjonene, mens vektenes kalibreringsbevis gir informasjon om andre usikkerhetsbidrag. En tettere klynge av observasjoner er derfor ikke tilstrekkelig grunnlag for å utelate kalibreringsbidraget. Klassifiseringen A/B sier hvordan hvert bidrag evalueres, ikke om bidraget skyldes en tilfeldig eller systematisk effekt.",
+      "claimIds": [
+        "mu-1",
+        "mu-2",
+        "mu-3"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "mu-t1",
+      "term": "Type A-evaluering",
+      "definition": "Evaluering av måleusikkerhet ved statistisk analyse av observasjonsserier.",
+      "claimIds": [
+        "mu-1"
+      ]
+    },
+    {
+      "id": "mu-t2",
+      "term": "Type B-evaluering",
+      "definition": "Evaluering av måleusikkerhet med annet relevant informasjonsgrunnlag enn statistisk analyse av en observasjonsserie.",
+      "claimIds": [
+        "mu-1",
+        "mu-2"
+      ]
+    },
+    {
+      "id": "mu-t3",
+      "term": "Dekningsfaktor",
+      "definition": "Faktor k som multipliserer kombinert standardusikkerhet for å beregne utvidet usikkerhet.",
+      "claimIds": [
+        "mu-4"
+      ]
+    },
+    {
+      "id": "mu-t4",
+      "term": "Utvidet usikkerhet",
+      "definition": "Usikkerhetsmål U = k × u_c som brukes til å angi et intervall rundt måleresultatet, med dekning avhengig av grunnlaget.",
+      "claimIds": [
+        "mu-4",
+        "mu-5"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "mu-q1",
+      "question": "Hva avgjør om en usikkerhet evalueres som type A eller type B?",
+      "options": [
+        "Om målingen er gjort digitalt",
+        "Om evalueringsmetoden er statistisk analyse av en observasjonsserie eller en annen metode",
+        "Om resultatet er positivt",
+        "Om feilen alltid er systematisk"
+      ],
+      "answerIndex": 1,
+      "explanation": "A/B er en klassifisering av evalueringsmetoden.",
+      "claimIds": [
+        "mu-1",
+        "mu-3"
+      ]
+    },
+    {
+      "id": "mu-q2",
+      "question": "Hvilket dokument kan gi et type B-bidrag?",
+      "options": [
+        "Et vilkårlig tall uten begrunnelse",
+        "En usignert gjetning om sann verdi",
+        "En relevant kalibreringsrapport",
+        "En overskrift i laboratorieloggen"
+      ],
+      "answerIndex": 2,
+      "explanation": "Kalibreringsrapporter er blant informasjonsgrunnlagene for type B.",
+      "claimIds": [
+        "mu-2"
+      ]
+    },
+    {
+      "id": "mu-q3",
+      "question": "Kombinert standardusikkerhet er 0,3 mm og k = 2. Hva er U?",
+      "options": [
+        "0,6 mm",
+        "0,15 mm",
+        "2,3 mm",
+        "0,9 mm"
+      ],
+      "answerIndex": 0,
+      "explanation": "U = k × u_c = 2 × 0,3 mm.",
+      "claimIds": [
+        "mu-4"
+      ]
+    },
+    {
+      "id": "mu-q4",
+      "question": "Hvorfor er det utilstrekkelig å rapportere bare U uten k og beregningsgrunnlag?",
+      "options": [
+        "Fordi U alltid er en feil størrelse",
+        "Fordi k alltid er lik null",
+        "Fordi bare antall desimaler avgjør dekningen",
+        "Fordi intervallets fortolkning avhenger av beregningsgrunnlag og dekningsfaktor"
+      ],
+      "answerIndex": 3,
+      "explanation": "Dekningen kan ikke fastslås alene fra intervallets bredde.",
+      "claimIds": [
+        "mu-4",
+        "mu-5"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "kind": "hypothetical-teaching-scenario",
+      "text": "Ti veiinger av samme gjenstand og en kalibreringsrapport. Identifiser hvilken informasjon som brukes i de to evalueringsmetodene, og hvorfor det ene grunnlaget ikke erstatter det andre.",
+      "claimIds": [
+        "mu-1",
+        "mu-2",
+        "mu-3"
+      ]
+    },
+    {
+      "kind": "hypothetical-teaching-scenario",
+      "text": "Et lengderesultat er 20,0 mm med u_c = 0,3 mm og valgt k = 2. U = 0,6 mm; rapportert intervall 19,4–20,6 mm. Oppgi k og unngå å påstå eksakt dekningssannsynlighet uten ytterligere antakelser.",
+      "claimIds": [
+        "mu-4",
+        "mu-5"
+      ]
+    }
+  ],
+  "limitations": [
+    "Kildegrunnlaget er én institusjons veiledning fordelt på fem kildesider, ikke fem uavhengige studier.",
+    "Nettkildenes bytehash og ordrette kontekstankere er ikke samlet inn i denne runden.",
+    "Eksisterende V44-mottaker støtter bare vit1-digital-2 med RFC-kilder; separat kandidatformat, ikke et importarkiv.",
+    "Faglig uavhengig vurdering og full duplikatkontroll gjenstår."
+  ],
+  "summary": {
+    "articleSections": 4,
+    "terms": 4,
+    "quiz": 4,
+    "products": 12,
+    "claims": 5,
+    "sourcePages": 5,
+    "quizOptions": 16,
+    "scenarios": 2
+  },
+  "sourceReview": {
+    "date": "2026-12-16",
+    "mode": "assistant-source-recheck-not-independent-approval",
+    "findings": [
+      {
+        "claimId": "mu-1",
+        "status": "supported",
+        "locators": [
+          "2.2",
+          "2.5–2.6"
+        ]
+      },
+      {
+        "claimId": "mu-2",
+        "status": "supported-with-reporting-context",
+        "locators": [
+          "4.1",
+          "7.1"
+        ]
+      },
+      {
+        "claimId": "mu-3",
+        "status": "supported-corrected-locator",
+        "locators": [
+          "2.3",
+          "D.1.3"
+        ]
+      },
+      {
+        "claimId": "mu-4",
+        "status": "supported",
+        "locators": [
+          "6.1"
+        ]
+      },
+      {
+        "claimId": "mu-5",
+        "status": "supported",
+        "locators": [
+          "6.2",
+          "7.1–7.4"
+        ]
+      }
+    ],
+    "sourceBytesHashed": false,
+    "independentApproval": false,
+    "observedTarget": {
+      "commit": "22649637ccf086c2e4ab7b38e565bcd514540050",
+      "blob": "3450559312ac73f9190ba16470607e6421b473b1",
+      "unchanged": true,
+      "exactLabelMatches": [],
+      "scope": "target section only; semantic and full catalogue duplicate review still pending"
+    }
+  }
+}
