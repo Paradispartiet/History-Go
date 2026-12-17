@@ -868,6 +868,7 @@ function initializeBusinesses(s,initial=false){
  validateAutonomousReinvestment(s,contracts);
  validateReinvestmentBudgets(s,contracts);
  validateCapitalStrategy(s,contracts);
+ validateCapitalForecasts(s);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -3612,8 +3613,10 @@ function planAutonomousReinvestment(s){
   const wear=s.calendar.equipmentWearPolicies.find(x=>x.assetId===p.assetId);
   let next=replaceFullyDepreciatedEquipment(s,{synthetic:true,accepted:true,businessId:p.businessId,assetId:p.assetId,newAssetId:p.newAssetId,name:p.name,costOre:p.replacementCostOre,usefulLifeDays:p.replacementLifeDays,installationMinutes:p.installationMinutes});
   next=enableEquipmentWear(next,{synthetic:true,accepted:true,businessId:p.businessId,assetId:p.newAssetId,blocksBetweenServices:wear.blocksBetweenServices,serviceMinutes:wear.serviceMinutes,serviceCostOre:p.newServiceCostOre});
-  next.calendar.equipmentReplacements.find(x=>x.oldAssetId===p.assetId).autonomousReinvestment=true;
-  validateAutonomousReinvestment(next,next.businessContracts??[]);validateReinvestmentBudgets(next,next.businessContracts??[]);s.calendar=next.calendar;
+  const settlement=next.calendar.equipmentReplacements.find(x=>x.oldAssetId===p.assetId);
+  settlement.autonomousReinvestment=true;
+  settlement.capitalForecast=capitalForecastSnapshot(p,d,s.calendar.minute);
+  validateAutonomousReinvestment(next,next.businessContracts??[]);validateReinvestmentBudgets(next,next.businessContracts??[]);validateCapitalForecasts(next);s.calendar=next.calendar;
  }
 }
 export function autonomousReinvestmentReview(s,assetId){
@@ -3707,7 +3710,7 @@ export function businessEquipmentReturnReview(s,businessId){
  const safe=n=>{if(!Number.isSafeInteger(n)||n<0)throw Error('Unsafe capital return amount');return n;};
  const rows=capital.rows.map(a=>{
   const t=technology.rows.find(x=>x.assetId===a.assetId),services=maintenance.services.filter(x=>x.assetId===a.assetId);
-  return {...a,productId:t?.productId??null,extraProducedUnits:0,attributedSoldUnits:0,attributedGrossReceiptsOre:0,maintenanceExpenseOre:safe(services.reduce((n,x)=>n+x.costOre,0)),firstAllocatedSaleMinute:null,paybackMinute:null,allocationSupported:true,services};
+  return {...a,productId:t?.productId??null,extraProducedUnits:0,attributedSoldUnits:0,attributedGrossReceiptsOre:0,maintenanceExpenseOre:safe(services.reduce((n,x)=>n+x.costOre,0)),firstAllocatedSaleMinute:null,paybackMinute:null,allocationSupported:true,services,saleAllocations:[]};
  });
  const bookings=new Map(w.bookings.map(b=>[b.id,b])),products=[];
  for(const p of cash.production??[]){
@@ -3742,6 +3745,7 @@ export function businessEquipmentReturnReview(s,businessId){
     const units=Math.min(needed,lot.remaining);if(!units)continue;
     const amount=Number(BigInt(e.amountOre)*BigInt(units)/BigInt(e.units)),row=lot.row;
     row.attributedSoldUnits=safe(row.attributedSoldUnits+units);row.attributedGrossReceiptsOre=safe(row.attributedGrossReceiptsOre+amount);
+    row.saleAllocations.push({minute:e.minute,units,amountOre:amount});
     if(row.firstAllocatedSaleMinute===null)row.firstAllocatedSaleMinute=e.minute;
     const costToDate=row.costOre+row.services.filter(x=>x.minute<=e.minute).reduce((n,x)=>n+x.costOre,0);
     if(row.paybackMinute===null&&row.attributedGrossReceiptsOre>=costToDate)row.paybackMinute=e.minute;
@@ -3812,4 +3816,52 @@ export function businessCapitalStrategyReview(s,businessId){
  const p=(next.calendar.capitalStrategyPolicies??[]).find(x=>x.businessId===businessId);
  if(!p)return null;
  return {synthetic:true,authority:'read-only',businessId,minute:next.calendar.minute,policy:{...p},active:next.calendar.minute>=p.effectiveMinute,rows:capitalAllocationCandidates(next).filter(x=>x.businessId===businessId),scope:'Optional prospective policy: same-product mature fully sold bonus lots; cap scenario receipts by historical receipts per unit, reserve one service, compare against explicit minimum coverage. Incomplete history does not add a gate. No net profit forecast or repeated lifetime service estimate.'};
+}
+
+
+// 9D-51F9: freeze the actual decision scenario at settlement. Existing
+// pre-forecast records remain readable; never fabricate a past forecast.
+function capitalForecastSnapshot(p,d,minute){
+ const proposal=d.proposal,learning=d.learning;
+ const grossOre=learning?.cappedGrossOre??proposal.grossValueCeilingOre;
+ return {version:1,minute,horizonDays:p.horizonDays,endMinute:minute+p.horizonDays*1440,productId:d.productId,
+  scenarioExtraUnits:proposal.extraUnits,scenarioSaleUnits:proposal.saleSupportedUnits,scenarioGrossCeilingOre:proposal.grossValueCeilingOre,forecastGrossOre:grossOre,
+  purchaseOre:p.replacementCostOre,serviceReserveOre:p.newServiceCostOre,forecastCapitalSurplusOre:grossOre-p.replacementCostOre-p.newServiceCostOre,
+  evidenceStatus:learning?.evidenceStatus??'unadjusted-scenario',sampleCount:learning?.sampleCount??0};
+}
+function validateCapitalForecasts(s){
+ const w=s.calendar;
+ for(const row of w.equipmentReplacements??[]){
+  const f=row.capitalForecast;if(f===undefined)continue;
+  const p=(w.autonomousReinvestmentPolicies??[]).find(x=>x.businessId===row.businessId&&x.assetId===row.oldAssetId&&x.newAssetId===row.newAssetId);
+  const a=(w.equipmentAssignments??[]).find(x=>x.assetId===row.oldAssetId),productId=w.catalog[a?.eventId]?.businessEmployment?.production?.eventId;
+  const strategy=(w.capitalStrategyPolicies??[]).find(x=>x.businessId===row.businessId&&x.effectiveMinute<=row.minute);
+  if(row.autonomousReinvestment!==true||!p||!a||!productId||!f||f.version!==1||f.minute!==row.minute||f.horizonDays!==p.horizonDays||f.endMinute!==row.minute+p.horizonDays*1440||f.productId!==productId||
+   !int(f.scenarioExtraUnits)||!f.scenarioExtraUnits||!int(f.scenarioSaleUnits)||!f.scenarioSaleUnits||f.scenarioSaleUnits>f.scenarioExtraUnits||
+   !int(f.scenarioGrossCeilingOre)||!int(f.forecastGrossOre)||f.forecastGrossOre>f.scenarioGrossCeilingOre||f.scenarioGrossCeilingOre<=row.costOre||f.purchaseOre!==row.costOre||f.serviceReserveOre!==p.newServiceCostOre||
+   f.forecastCapitalSurplusOre!==f.forecastGrossOre-f.purchaseOre-f.serviceReserveOre||!int(f.sampleCount)||!['unadjusted-scenario','comparable-mature-sales','insufficient-mature-sales'].includes(f.evidenceStatus)||
+   (!strategy?(f.evidenceStatus!=='unadjusted-scenario'||f.sampleCount!==0):(f.evidenceStatus==='unadjusted-scenario'||(f.evidenceStatus==='comparable-mature-sales')!==(f.sampleCount>=strategy.minimumSamples)))||
+   (f.evidenceStatus!=='comparable-mature-sales'&&f.forecastGrossOre!==f.scenarioGrossCeilingOre)||
+   (f.evidenceStatus==='comparable-mature-sales'&&BigInt(f.forecastGrossOre)*10000n<BigInt(f.purchaseOre+f.serviceReserveOre)*BigInt(strategy.minimumCoverageBps)))throw Error('Invalid capital forecast snapshot');
+ }
+}
+export function businessCapitalForecastReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,returns=businessEquipmentReturnReview(next,businessId);
+ if(!returns)return null;
+ const rows=[];
+ for(const row of (w.equipmentReplacements??[]).filter(x=>x.businessId===businessId&&x.autonomousReinvestment===true)){
+  const f=row.capitalForecast;
+  if(!f){rows.push({assetId:row.newAssetId,minute:row.minute,status:'legacy-no-forecast',forecast:null,actual:null});continue;}
+  const a=returns.rows.find(x=>x.assetId===row.newAssetId),cutoffMinute=Math.min(w.minute,f.endMinute),mature=w.minute>=f.endMinute;
+  if(!a?.allocationSupported){rows.push({assetId:row.newAssetId,minute:row.minute,status:'allocation-unavailable',forecast:{...f},actual:null});continue;}
+  const sales=a.saleAllocations.filter(x=>x.minute<=cutoffMinute),actualGrossOre=sales.reduce((n,x)=>n+x.amountOre,0),soldUnits=sales.reduce((n,x)=>n+x.units,0);
+  const serviceOre=(w.equipmentMaintenance??[]).filter(x=>x.assetId===row.newAssetId&&x.minute<=cutoffMinute).reduce((n,x)=>n+x.costOre,0);
+  const capitalSurplusOre=actualGrossOre-f.purchaseOre-serviceOre;
+  if(![actualGrossOre,soldUnits,serviceOre].every(int)||!Number.isSafeInteger(capitalSurplusOre))throw Error('Unsafe forecast evaluation');
+  rows.push({assetId:row.newAssetId,minute:row.minute,status:mature?'evaluated':'in-progress',forecast:{...f},actual:{cutoffMinute,soldUnits,grossOre:actualGrossOre,serviceOre,capitalSurplusOre},comparison:mature?{grossVarianceOre:actualGrossOre-f.forecastGrossOre,soldUnitVariance:soldUnits-f.scenarioSaleUnits,capitalSurplusVarianceOre:capitalSurplusOre-f.forecastCapitalSurplusOre,serviceVarianceOre:serviceOre-f.serviceReserveOre,grossTargetMet:actualGrossOre>=f.forecastGrossOre}:null});
+ }
+ rows.sort((a,b)=>a.minute-b.minute||cmp(a.assetId,b.assetId));
+ const evaluated=rows.filter(x=>x.status==='evaluated');
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,rows,evaluatedCount:evaluated.length,inProgressCount:rows.filter(x=>x.status==='in-progress').length,grossTargetMetCount:evaluated.filter(x=>x.comparison.grossTargetMet).length,scope:'Stored decision-time scenario versus ordinary-first retail allocation through the original horizon. One service reserve, not full life-cycle cost. Before horizon no final variance; later sales do not change the horizon totals. Unsupported allocation and legacy purchases remain unscored. Not causal net profit or cryptographic proof of historical state.'};
 }
