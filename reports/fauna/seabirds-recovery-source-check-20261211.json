@@ -1,0 +1,117 @@
+{
+  "schema": "fauna-seabirds-recovery-source-check-v1",
+  "date": "2026-12-11",
+  "status": "source_preparation_only_not_approved",
+  "observedBase": "551008dd4c7096ee96091cdedead4b5bf6b0048c",
+  "inputs": [
+    {
+      "pr": 7855,
+      "head": "cbbeecd331e558ddeffa809ace35cd21fb46aed9",
+      "candidates": 5
+    },
+    {
+      "pr": 7860,
+      "head": "541e0a456a370e458c7b8f9e337de272f5fa0533",
+      "candidates": 5
+    },
+    {
+      "pr": 7866,
+      "head": "0f62b173b090ec0b1b5c2e6d66a92aa74219e575",
+      "candidates": 1
+    }
+  ],
+  "checks": {
+    "manifestCandidateCount": 11,
+    "distinctScientificNames": 11,
+    "distinctCandidatePaths": 11,
+    "overlappingChangedPaths": 0,
+    "plannedCount": 15,
+    "remainingCount": 4,
+    "registryIdentity": "unresolved; search returned no results, not proof of absence",
+    "visualReview": "not performed",
+    "binaryHashRecheck": "not performed; previous manifests retain evidence"
+  },
+  "newSourceReferences": [
+    {
+      "scientificName": "Larus marinus",
+      "source": "https://artsdatabanken.no/arter/takson/3640/beskrivelse"
+    },
+    {
+      "scientificName": "Sterna hirundo",
+      "source": "https://artsdatabanken.no/arter/takson/203561/beskrivelse"
+    },
+    {
+      "scientificName": "Morus bassanus",
+      "source": "https://artsdatabanken.no/arter/takson/3868/beskrivelse"
+    },
+    {
+      "scientificName": "Uria aalge",
+      "source": "https://artsdatabanken.no/arter/takson/3570/beskrivelse"
+    },
+    {
+      "scientificName": "Alca torda",
+      "source": "https://artsdatabanken.no/arter/takson/3554/beskrivelse"
+    },
+    {
+      "scientificName": "Fratercula arctica",
+      "source": "https://artsdatabanken.no/arter/takson/203564/beskrivelse"
+    }
+  ],
+  "remaining": [
+    {
+      "name": "Teist",
+      "scientificName": "Cepphus grylle",
+      "taxon": 3562,
+      "source": "https://artsdatabanken.no/arter/takson/3562/beskrivelse",
+      "descriptionSource": "https://npolar.no/arter/teist/",
+      "imageChecks": [
+        "Adult breeding plumage: black body with broad white upperwing patches",
+        "Slim pointed dark bill",
+        "Bright red legs and feet"
+      ]
+    },
+    {
+      "name": "Alkekonge",
+      "scientificName": "Alle alle",
+      "taxon": 3558,
+      "source": "https://artsdatabanken.no/arter/takson/3558/beskrivelse",
+      "descriptionSource": "https://npolar.no/arter/alkekonge/",
+      "imageChecks": [
+        "Compact little auk silhouette",
+        "Short blunt bill and short legs",
+        "Adult breeding black head and upperparts, white belly"
+      ]
+    },
+    {
+      "name": "Havhest",
+      "scientificName": "Fulmarus glacialis",
+      "taxon": 3912,
+      "source": "https://artsdatabanken.no/arter/takson/3912/beskrivelse",
+      "descriptionSource": "https://npolar.no/arter/havhest/",
+      "imageChecks": [
+        "Adult light morph with pale head and gray upperparts",
+        "Tubular nostrils above stout bill, not a gull bill",
+        "Correct petrel wing silhouette"
+      ]
+    },
+    {
+      "name": "Krykkje",
+      "scientificName": "Rissa tridactyla",
+      "taxon": 203546,
+      "source": "https://artsdatabanken.no/arter/takson/203546/beskrivelse",
+      "descriptionSource": "https://npolar.no/arter/krykkje/",
+      "imageChecks": [
+        "Adult gray mantle and white head",
+        "Black wing tips and black legs",
+        "Yellow bill, gull proportions"
+      ]
+    }
+  ],
+  "production": {
+    "newImages": 0,
+    "numberingChanges": 0,
+    "runtimeChanges": 0,
+    "publishApproved": false
+  },
+  "next": "Produce four separate full-body images; preserve originals; verify register identities before activation. Do not merge draft. No manual duplicate CI runs."
+}

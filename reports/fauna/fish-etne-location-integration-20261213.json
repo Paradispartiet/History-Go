@@ -1,0 +1,64 @@
+{
+  "schema": "fish-etne-location-integration-v1",
+  "status": "branch_integration_pending_ci",
+  "evidence": [
+    {
+      "place_id": "etneelva",
+      "fauna_ids": [
+        "emne_fauna_laks",
+        "emne_fauna_orret"
+      ],
+      "source_urls": [
+        "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2026-17",
+        "https://www.hi.no/hi/forskning/marine-data-forskningsdata/overvaking-elv/etneelva"
+      ],
+      "scope": "documented river and research trap occurrence, not exact position of individual fish"
+    },
+    {
+      "place_id": "stordalsvatnet_etne",
+      "fauna_ids": [
+        "emne_fauna_laks",
+        "emne_fauna_orret",
+        "emne_fauna_roye",
+        "emne_fauna_al",
+        "emne_fauna_trepigget_stingsild"
+      ],
+      "source_urls": [
+        "https://www.etne.kommune.no/naring-natur-og-miljo/natur-og-miljovern/innlandsfiske/",
+        "https://stordalsvatnet.no/fiske-13771s.html"
+      ],
+      "scope": "lake-level species list; sea trout and resident trout share an ID"
+    },
+    {
+      "place_id": "etneelva_forskningsplattform",
+      "fauna_ids": [
+        "emne_fauna_laks",
+        "emne_fauna_orret"
+      ],
+      "source_urls": [
+        "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2026-17",
+        "https://www.hi.no/hi/forskning/marine-data-forskningsdata/overvaking-elv/etneelva"
+      ],
+      "scope": "documented river and research trap occurrence, not exact position of individual fish"
+    }
+  ],
+  "new_candidate": {
+    "name": "Pukkellaks",
+    "latin": "Oncorhynchus gorbuscha",
+    "source_url": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2026-13",
+    "year": 2025,
+    "recorded_individuals": 26,
+    "place_candidates": [
+      "etneelva",
+      "etneelva_forskningsplattform"
+    ],
+    "status": "pending full registry and taxon check; documented event, not permanent population"
+  },
+  "counts": {
+    "places": 3,
+    "links": 9,
+    "existing_species": 5,
+    "new_species": 0,
+    "approved_images": 0
+  }
+}
