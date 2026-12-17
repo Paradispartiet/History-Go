@@ -4925,7 +4925,7 @@ test('9D-51F5d a binding shared capital ceiling blocks an otherwise supported re
 
 
 import {businessCapitalAllocationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
-function competingCapitalFixture({reverse=false,secondCostOre=800,limitOre=2000}={}){
+function competingCapitalFixture({reverse=false,secondCostOre=800,limitOre=2000,originalCostOre=60000}={}){
  const a=productionFixture(4,(c,p)=>{
   c.minute=8640;
   for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=500000;
@@ -4937,7 +4937,7 @@ function competingCapitalFixture({reverse=false,secondCostOre=800,limitOre=2000}
  });
  let b=a;
  for(const [assetId,actorId] of [['tool-1','npc:0'],['tool-b','npc:2']]){
-  b=enableEquipmentWear(assignBusinessEquipment(acquireBusinessEquipment(b,{...technologyAsset,assetId,usefulLifeDays:1}),{...technologyAssignment,assetId,actorId}),{...wearTerms,assetId});
+  b=enableEquipmentWear(assignBusinessEquipment(acquireBusinessEquipment(b,{...technologyAsset,assetId,costOre:originalCostOre,usefulLifeDays:1}),{...technologyAssignment,assetId,actorId}),{...wearTerms,assetId});
  }
  const c=advanceTo(b,9070);for(const p of Object.values(c.profiles))p.needs.hunger=0;
  let u=advanceTo(c,10079);
@@ -4971,4 +4971,42 @@ test('9D-51F6 shared capital ceilings constrain ranked candidates and ties use s
  }
  const d=competingCapitalFixture({limitOre:0});assert.equal(businessCapitalAllocationReview(d,'reuse-store').preferredAssetId,null);
  assert.equal(businessEquipmentReplacementReview(advanceTo(d,10081),'reuse-store').rows.length,0);
+});
+
+
+import {businessEquipmentReturnReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+test('9D-51F7 realized retail receipts allocate to equipment only after ordinary units, with historical payback',()=>{
+ const a=competingCapitalFixture({originalCostOre:10000}),before=JSON.stringify(a),r=businessEquipmentReturnReview(a,'reuse-store');
+ assert.equal(r.allocationComplete,true);assert.equal(r.investmentOre,20000);assert.equal(r.depreciationOre,20000);assert.equal(r.bookValueOre,0);
+ assert.equal(r.products[0].retailReceiptsOre,72000);assert.equal(r.attributedGrossReceiptsOre,36000);assert.equal(r.capitalCashSurplusOre,16000);assert.equal(r.netProfitOre,null);
+ for(const row of r.rows){
+  assert.equal(row.extraProducedUnits,1);assert.equal(row.attributedSoldUnits,1);assert.equal(row.attributedGrossReceiptsOre,18000);
+  assert.equal(row.capitalCashSurplusOre,8000);assert.equal(row.capitalAccountingContributionOre,8000);assert.equal(row.cashReturnRatio,0.8);
+  assert.equal(row.paybackMinute,9150);assert.equal(row.paybackDays,510/1440);assert.equal(row.currentlyCovered,true);assert.equal(row.netProfitOre,null);
+ }
+ assert.deepEqual(businessEquipmentReturnReview(JSON.parse(before),'reuse-store'),r);assert.equal(JSON.stringify(a),before);
+ assert.ok(businessEconomyReview(a,'reuse-store').ok);
+});
+test('9D-51F7 renewal and later depreciation preserve retired returns and do not recognize unsold output as revenue',()=>{
+ const a=competingCapitalFixture(),b=advanceTo(a,10081),c=advanceTo(b,12961),d=advanceTo(c,15841);
+ const [r,q,t,u]=[a,b,c,d].map(x=>businessEquipmentReturnReview(x,'reuse-store'));
+ assert.equal(r.attributedGrossReceiptsOre,36000);assert.equal(q.attributedGrossReceiptsOre,36000);assert.equal(q.investmentOre,120800);
+ assert.equal(q.rows.find(x=>x.assetId==='tool-b').status,'retired');
+ assert.equal(q.rows.find(x=>x.assetId==='tool-b').attributedGrossReceiptsOre,18000);
+ const n=q.rows.find(x=>x.assetId==='tool-c'),m=t.rows.find(x=>x.assetId==='tool-c'),z=u.rows.find(x=>x.assetId==='tool-c');
+ assert.equal(n.extraProducedUnits,0);assert.equal(n.capitalCashSurplusOre,-800);assert.equal(n.capitalAccountingContributionOre,0);
+ assert.equal(m.extraProducedUnits,1);assert.equal(m.attributedUnsoldUnits,1);assert.equal(m.attributedGrossReceiptsOre,0);
+ assert.equal(m.bookValueOre,720);assert.equal(m.capitalAccountingContributionOre,-80);assert.equal(m.capitalCashSurplusOre,-800);
+ assert.equal(z.bookValueOre,640);assert.equal(z.capitalAccountingContributionOre,-160);assert.equal(z.capitalCashSurplusOre,-800);
+ assert.equal(u.investmentOre,u.bookValueOre+u.depreciationOre);
+ assert.ok(Object.keys(d.profiles).every(id=>reconcileEconomy(d,id).ok));assert.ok(businessEconomyReview(d,'reuse-store').ok);
+});
+test('9D-51F7 actual service costs enter capital cash coverage exactly once',()=>{
+ const a=advanceTo(wearFixture(),10600),before=businessEquipmentReturnReview(a,'reuse-store'),b=serviceBusinessEquipment(a,serviceTerms),after=businessEquipmentReturnReview(b,'reuse-store');
+ const p=before.rows[0],q=after.rows[0];
+ assert.equal(after.maintenanceExpenseOre,5000);assert.equal(q.capitalAndServiceCashOre,p.capitalAndServiceCashOre+5000);
+ assert.equal(q.attributedGrossReceiptsOre,p.attributedGrossReceiptsOre);
+ assert.equal(q.capitalCashSurplusOre,p.capitalCashSurplusOre-5000);assert.equal(q.capitalAccountingContributionOre,p.capitalAccountingContributionOre-5000);
+ assert.equal(q.bookValueOre,p.bookValueOre);assert.equal(q.depreciationOre,p.depreciationOre);assert.equal(q.netProfitOre,null);
+ assert.deepEqual(businessEquipmentReturnReview(JSON.parse(JSON.stringify(b)),'reuse-store'),after);
 });
