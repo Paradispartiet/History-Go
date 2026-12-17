@@ -712,6 +712,10 @@ function businessContracts(w){
 }
 function fiscalPolicy(p){
  if(p?.synthetic!==true||p.accepted!==true||!int(p.openingCashOre)||!int(p.wageTaxBps)||p.wageTaxBps>10000)throw Error('Invalid public finance policy');
+ const b=p.weeklyTaxBrackets;
+ if(b!==undefined&&(!Array.isArray(b)||!b.length||b.length>20||p.wageTaxBps!==0||b[0]?.fromOre!==0||b.some((r,i)=>!int(r?.fromOre)||!int(r.rateBps)||r.rateBps>10000||i>0&&(r.fromOre<=b[i-1].fromOre||r.rateBps<b[i-1].rateBps))))throw Error('Invalid marginal wage tax brackets');
+ const limits=p.spendingLimits;
+ if(limits!==undefined&&(!limits||typeof limits!=='object'||Array.isArray(limits)||!int(limits.educationOre)||!int(limits.assistanceOre)||!int(limits.protectedAssistanceOre)||limits.protectedAssistanceOre>limits.assistanceOre))throw Error('Invalid public spending limits');
 }
 function publicTreasury(s){
  if(!s.publicFinance)return null;
@@ -729,8 +733,18 @@ function publicTreasury(s){
  }
  const balanceOre=openingCashOre+taxOre-assistanceOre-educationPaidOre,availableOre=balanceOre-educationReservedOre;
  if(![openingCashOre+taxOre,educationPaidOre,educationReservedOre,balanceOre,availableOre].every(int))throw Error('Unfunded public treasury');
- return {synthetic:true,openingCashOre,taxOre,assistanceOre,educationPaidOre,educationReservedOre,balanceOre,availableOre,scope:'Synthetic flat wage tax on gross payday, means-tested existing assistance and completed education grants; no other taxes, debt or automatic appropriations'};
+ const limits=s.publicFinance.spendingLimits;
+ let budget;
+ if(limits){
+  const educationRemainingOre=limits.educationOre-educationPaidOre-educationReservedOre,assistanceRemainingOre=limits.assistanceOre-assistanceOre;
+  if(!int(educationRemainingOre)||!int(assistanceRemainingOre))throw Error('Exceeded public spending limits');
+  const protectedAssistanceOre=Math.min(assistanceRemainingOre,Math.max(0,limits.protectedAssistanceOre-assistanceOre));
+  budget={educationRemainingOre,assistanceRemainingOre,protectedAssistanceOre,educationAvailableOre:Math.min(educationRemainingOre,Math.max(0,availableOre-protectedAssistanceOre)),assistanceAvailableOre:Math.min(assistanceRemainingOre,availableOre)};
+ }
+ return {synthetic:true,openingCashOre,taxOre,assistanceOre,educationPaidOre,educationReservedOre,balanceOre,availableOre,...(budget?{budget}:{}),scope:'Synthetic weekly wage tax (flat or marginal), means-tested assistance and completed education grants; no other taxes, debt or automatic appropriations'};
 }
+function publicEducationAvailable(s){const r=publicTreasury(s);return r?.budget?.educationAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
+function publicAssistanceAvailable(s){const r=publicTreasury(s);return r?.budget?.assistanceAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
 export function publicFinanceReview(s){validate(s);return publicTreasury(s);}
 function grantBalance(p,charges){
  if(!p.publicGrant)return null;
@@ -779,7 +793,7 @@ function educationSessionFunded(s,q){
  const h=s.businessContracts.find(h=>h.businessId===p.businessId);
  if(!h?.operations||businessWindDownAt(w,p.businessId))return false;
  const charges=educationSessionCharges(w,p.businessId).filter(r=>r.courseId===q.id),spent=charges.reduce((n,r)=>n+r.amount,0),grant=grantBalance(p,charges);
- if(grant&&(grant.remainingOre<p.publicGrant.perSessionOre||(s.publicFinance&&publicTreasury(s).availableOre<p.publicGrant.perSessionOre)))return false;
+ if(grant&&(grant.remainingOre<p.publicGrant.perSessionOre||(s.publicFinance&&publicEducationAvailable(s)<p.publicGrant.perSessionOre)))return false;
  const cash=businessState(w,h,s.businessStartedMinute),protectedOre=p.protectedOre+negotiationExistingBlockCost(s,h,null);
  return spent+p.sessionCostOre<=p.budgetOre&&cash.availableOre>=p.sessionCostOre+protectedOre;
 }
@@ -1965,7 +1979,7 @@ function settle(s,target){
  observeFamilySupport(s);
  observeGroups(s);
  observePilotFreight(s);
- observeEconomy(s,state=>publicTreasury(state)?.availableOre??Number.MAX_SAFE_INTEGER);
+ observeEconomy(s,publicAssistanceAvailable);
  if(s.publicFinance)publicTreasury(s);
  if(Math.floor(before/1440)<Math.floor(target/1440)&&s.calendar.savingsBanks?.length)payDueBusinessLoans(s);
  observeCareer(s);
