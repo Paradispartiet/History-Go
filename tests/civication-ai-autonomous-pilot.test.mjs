@@ -5423,7 +5423,7 @@ test('9D-51F16 active reservation retains original price across agreement activa
 
 import {enableStrategicSourcing,businessStrategicSourcingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 const strategicSourceTerms={synthetic:true,accepted:true,buyerId:'reuse-store',workEventId:'store-work',productIds:['raw-material','alternative-material'],maximumPackPriceOre:5000};
-function strategicSourceFixture({twoBuyers=false,alternativeFunded=true,alternativePriceOre=3500,reverse=false,maximumPackPriceOre=5000}={}){
+function strategicSourceFixture({twoBuyers=false,alternativeFunded=true,alternativePriceOre=3500,reverse=false,maximumPackPriceOre=5000,daily=false}={}){
  const a=supplyChainFixture(4,(c,p)=>{
   c.catalog['alternative-stock']={...structuredClone(c.catalog['raw-stock']),id:'alternative-stock'};
   c.catalog['alternative-stock'].outfitPurchase.secondhand.business.id='alternative-supplier';
@@ -5435,6 +5435,7 @@ function strategicSourceFixture({twoBuyers=false,alternativeFunded=true,alternat
   c.catalog['alternative-work'].businessEmployment.production.eventId='alternative-material';
   p['npc:1'].economyPolicy.work={...structuredClone(p['npc:0'].economyPolicy.work),eventId:'alternative-work'};
   if(twoBuyers){p['npc:3'].economyPolicy.work=structuredClone(p['npc:2'].economyPolicy.work);delete p['npc:3'].businessDemand;}
+  if(daily)for(const q of Object.values(p))if(q.economyPolicy.work)q.economyPolicy.work.weekdays=[0,1,2,3,4,5,6];
  });
  return enableStrategicSourcing(a,{...strategicSourceTerms,maximumPackPriceOre,productIds:reverse?[...strategicSourceTerms.productIds].reverse():strategicSourceTerms.productIds});
 }
@@ -5469,4 +5470,14 @@ test('9D-51F17 unavailable cheap supplier falls back only within approved ceilin
  assert.equal(businessSupplyReview(b).completed.length,0);
  assert.equal(businessStrategicSourcingReview(b,'reuse-store').selections.length,0);
  assert.throws(()=>enableStrategicSourcing(supplyChainFixture(),strategicSourceTerms));
+});
+
+test('9D-51F17 alternative wholesale agreement changes future supplier preference without repricing history',()=>{
+ const a=enableSupplierNegotiations(strategicSourceFixture({alternativePriceOre:6000,daily:true,maximumPackPriceOre:6000}),{...supplierNegotiationTerms,productId:'alternative-material'}),b=advanceTo(a,10081);
+ assert.equal(businessSupplyReview(b).paidOre,5000);
+ const o=businessSupplierNegotiationReview(b,'reuse-store').offers[0];
+ assert.equal(o.supplierId,'alternative-supplier');
+ const c=respondSupplierNegotiation(b,{synthetic:true,offerId:o.id,supplierId:o.supplierId,response:'accept'}),d=advanceTo(c,11520),r=businessSupplyReview(d);
+ assert.deepEqual(r.completed.map(x=>x.costOre),[5000,3500]);assert.equal(r.completed[1].supplierId,'alternative-supplier');assert.ok(r.ok);
+ assert.deepEqual(businessStrategicSourcingReview(d,'reuse-store').selections.map(x=>x.productId),['raw-material','alternative-material']);
 });
