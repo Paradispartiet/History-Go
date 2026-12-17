@@ -27,6 +27,7 @@ export function validateCareerCatalog(calendar,c){
  for(const q of c.courses){const p=q.instructor;if(p===undefined)continue;
   const j=c.jobs.find(j=>j.id===p?.jobId),e=j&&calendar.catalog[j.eventId],study=calendar.catalog[q.eventId];
   check(p?.synthetic===true&&p.accepted===true&&j&&e?.businessEmployment?.synthetic===true&&e.businessEmployment.production===undefined&&e.placeId===study.placeId&&e.durationMinutes===study.durationMinutes&&q.dailyStudySlots!==undefined&&int(p.maxLearnersPerBlock)&&p.maxLearnersPerBlock>0&&p.maxLearnersPerBlock<=100&&!instructorJobs.has(j.id)&&!j.requires.includes(q.certificate),'Invalid instructor course contract');
+  check(p.demandStaffing===undefined||typeof p.demandStaffing==='boolean'&&(!p.demandStaffing||j.endMinute-j.startMinute===e.durationMinutes),'Invalid demand staffing policy');
   instructorJobs.add(j.id);
  }
  const studyChanges=c.studyCapacityChanges??[],studyKeys=new Set();
@@ -138,6 +139,18 @@ export function studyCapacityReview(s,day=Math.floor(s.calendar.minute/1440)){
   return {courseId:q.id,capacity,bookedSessions:sessions.length,completedSessions:sessions.filter(l=>l.status==='completed').length,uniqueLearners:new Set(sessions.map(l=>l.actorId)).size,remainingSlots:capacity===null?null:capacity-sessions.length,learnerIds:[...new Set(sessions.map(l=>l.actorId))].sort(cmp)};
  });
  return {synthetic:true,authority:'read-only',day,courses,scope:'Daily course-session starts, not annual enrollment or physical venue occupancy. Actual bookings also obey calendar capacity.'};
+}
+export function instructorStaffingDemand(s,job){
+ const q=s.career.catalog.courses.find(q=>q.instructor?.jobId===job.id&&q.instructor.demandStaffing===true);
+ if(!q)return null;
+ const w=s.calendar,day=Math.floor(w.minute/DAY),capacity=dailyStudyCapacity(s.career,q,day),sessions=studySessions(s,q,day),booked=new Set(sessions.map(l=>l.actorId));
+ const waiting=Object.entries(s.career.actors).filter(([id,a])=>{
+  const p=s.profiles[id];
+  return !booked.has(id)&&a.jobId!==job.id&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&w.agents[id].homeId===w.catalog[q.eventId].placeId&&(effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(w.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=w.minute&&r.courseIds.includes(q.id)))||(w.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=w.minute&&r.workerAccepted===true));
+ }).length;
+ const positions=jobCapacity(s.career,job,day),employed=Object.values(s.career.actors).filter(a=>a.jobId===job.id).length;
+ const requestedSeats=Math.min(waiting,Math.max(0,capacity-sessions.length)),desiredTeachers=Math.min(positions,Math.ceil(requestedSeats/q.instructor.maxLearnersPerBlock));
+ return {courseId:q.id,jobId:job.id,waitingLearners:waiting,remainingStudySlots:capacity-sessions.length,requestedSeats,positions,employed,desiredTeachers,newTeacherLimit:Math.max(0,desiredTeachers-employed)};
 }
 function instructorEvidence(s,q,leg,learnerId,completed=false){
  const p=q.instructor;if(!p)return null;
