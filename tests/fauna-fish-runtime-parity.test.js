@@ -95,3 +95,21 @@ test("Phase 81 fish refinements retain species-specific evidence", () => {
  assert.match(p.emne_fauna_rosa_aalebrosme.distribution,/mudderbunn/);
  for (const id of ["hornkvabbe","nebbskate","rosa_aalebrosme","svart_ringbuk"]) assert.equal(p["emne_fauna_"+id].lifespan,undefined);
 });
+
+
+test("Phase 84 uses the original age study and exact redlist assessment", () => {
+ const vm = require("node:vm");
+ const js = fs.readFileSync("js/ui/nature-explorer.js","utf8");
+ const start = js.indexOf("const faunaFactProfiles=");
+ const end = js.indexOf("\nfunction factLink",start);
+ const p = vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_arktisk_aalebrosme.lifespanSource,"https://doi.org/10.1007/s00300-011-1011-4");
+ assert.match(p.emne_fauna_arktisk_aalebrosme.lifespan,/33 år/);
+ assert.equal(p.emne_fauna_skjellaalebrosme.lifespanSource,"https://doi.org/10.1007/s00300-011-1011-4");
+ assert.match(p.emne_fauna_skjellaalebrosme.lifespan,/21 år/);
+ assert.equal(p.emne_fauna_blek_aalebrosme.redlist.source,"https://lister.artsdatabanken.no/rodlisteforarter/2021/26324");
+ assert.equal(p.emne_fauna_blek_aalebrosme.redlist.area,"Norge");
+ assert.equal(p.emne_fauna_blek_aalebrosme.redlist.code,"LC");
+ assert.equal(p.emne_fauna_blek_aalebrosme.dietSource,"https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=109458");
+ assert.match(p.emne_fauna_blek_aalebrosme.diet,/slangestjerner.*tanglopper/);
+});

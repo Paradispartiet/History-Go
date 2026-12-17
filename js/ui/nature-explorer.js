@@ -3544,7 +3544,7 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11027"
     },
     "lifespan": "En studie fra 2011 av fisk vest for Svalbard anslo maksimalalderen til 33 år ved analyse av vekstsoner i otolitter.",
-    "lifespanSource": "https://www.researchgate.net/publication/248563487_Systematics_of_Polar_Fishes",
+    "lifespanSource": "https://doi.org/10.1007/s00300-011-1011-4",
     "lifespanSourceLabel": "Hildebrandt, Bergmann og Knust (2011), Polar Biology",
     "reproduction": "En studie fra 2025 dokumenterte et individ som voktet egg i en hule på dyphavsbunnen. Egg funnet i mars og tidligere antakelser om høst- eller vintergyting tyder på flere måneders utviklingstid.",
     "reproductionSource": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1666456/full",
@@ -3621,7 +3621,9 @@ const faunaFactProfiles={
     "latin": "Lycodes pallidus",
     "size": "Opptil 26 cm totallengde",
     "distribution": "Arktiske hav, på mudderbunn ned til 1500 m.",
-    "diet": "Muslinger, børstemark og andre sedimentlevende dyr.",
+    "diet": "Små muslinger, børstemark, slangestjerner, tanglopper og andre bunndyr.",
+    "dietSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=109458",
+    "dietSourceLabel": "Naturalis",
     "biologySource": "https://snl.no/blek_%C3%A5lebrosme",
     "distributionSource": "https://snl.no/blek_%C3%A5lebrosme",
     "sourceLabel": "Store norske leksikon",
@@ -3631,7 +3633,7 @@ const faunaFactProfiles={
       "label": "Livskraftig",
       "year": 2021,
       "area": "Norge",
-      "source": "https://artsdatabanken.no/arter/takson/26520"
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/26324"
     },
     "lifespan": "I en undersøkelse av fisk fra Barentshavet i september 2008 ble to individer aldersbestemt til henholdsvis ett og tre år. Maksimal levealder er ikke fastslått av denne undersøkelsen.",
     "lifespanSource": "https://www.ksc.ru/docs/vestnik/vestnik-4-2013.pdf#page=94",
@@ -3658,7 +3660,7 @@ const faunaFactProfiles={
     "dietSource": "https://epic.awi.de/id/eprint/13088/1/Trophic%20ecol%20black.pdf",
     "dietSourceLabel": "Alfred Wegener Institute (foreløpige forskningsresultater)",
     "lifespan": "En studie fra 2011 vest for Svalbard og ved Håkon Mosby-muddervulkanen anslo maksimalalderen til 21 år ved otolittanalyse. Vekst og alder varierte mellom lokalitetene.",
-    "lifespanSource": "https://www.researchgate.net/publication/248563487_Systematics_of_Polar_Fishes",
+    "lifespanSource": "https://doi.org/10.1007/s00300-011-1011-4",
     "lifespanSourceLabel": "Hildebrandt, Bergmann og Knust (2011), Polar Biology",
     "reproduction": "Høstgyting med 50–60 bunnlevende egg er rapportert; gytemodne hunner er også funnet i juni.",
     "reproductionSource": "https://www.academia.edu/50139143/Atlas_of_the_Barents_Sea_Fishes",
