@@ -3,6 +3,12 @@ on:
   pull_request:
     paths:
       - 'scripts/inspect-fagverk-knowledge-extension.mjs'
+      - 'scripts/inspect-fagverk-editorial-candidate.mjs'
+      - 'scripts/acquire-fagverk-measurement-sources.py'
+      - 'tests/fagverk-measurement-source-acquisition.py'
+      - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-source-plan.json'
+      - 'scripts/register-fagverk-editorial-candidate.mjs'
+      - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json'
       - 'scripts/register-fagverk-knowledge-extension.mjs'
       - 'scripts/review-fagverk-knowledge-extension.mjs'
       - 'tools/fagverk-knowledge-review.html'
@@ -42,6 +48,7 @@ jobs:
             scripts
             tests
             tools
+            reports/fagverk
             data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap
       - uses: actions/setup-node@v5
         with:
@@ -54,6 +61,63 @@ jobs:
       - run: node scripts/build-fagverk-online-panel.mjs --check
       - run: node --check tools/fagverk-editorial-web.js
       - run: node --test tests/fagverk-knowledge-extension-receiver.test.mjs
+      - name: Stage actual second candidate in a private disposable register
+        run: |
+          set -euo pipefail
+          D="$(mktemp -d)"
+          trap 'rm -rf "$D"' EXIT
+          P=reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json
+          node scripts/register-fagverk-editorial-candidate.mjs stage "$P" "$D/candidates.sqlite" > "$D/first.json"
+          node scripts/register-fagverk-editorial-candidate.mjs stage "$P" "$D/candidates.sqlite" > "$D/replay.json"
+          node scripts/register-fagverk-editorial-candidate.mjs inspect "$D/candidates.sqlite" > "$D/inventory.json"
+          node -e 'const [a,b,c]=process.argv.slice(1).map(require);if(a.counts.products!==12||a.counts.claims!==5||a.status!=="staged-for-editorial-review"||b.status!=="already-staged"||c.receiptCount!==1||a.head!==b.head||b.head!==c.head||c.productionRegisterImported!==false||c.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify({candidateProducts:a.counts.products,claims:a.counts.claims,receipts:c.receiptCount,productionRegisterImported:false,head:c.head}))' "$D/first.json" "$D/replay.json" "$D/inventory.json"
+      - name: Verify portable backup and exact recovery of actual candidate
+        run: |
+          set -euo pipefail
+          D="$(mktemp -d)"
+          trap 'rm -rf "$D"' EXIT
+          node --input-type=module - "$D" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {join} from 'node:path';
+          import {stageEditorialCandidate,exportCandidateArchive,restoreCandidateArchive,inspectCandidateRegister} from './scripts/register-fagverk-editorial-candidate.mjs';
+          const dir=process.argv[2],source=join(dir,'source.sqlite'),dest=join(dir,'restored.sqlite');
+          const input=readFileSync('reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json');
+          const first=stageEditorialCandidate(input,{database:source});
+          const archive=exportCandidateArchive(source);
+          const restored=restoreCandidateArchive(archive.bytes,{database:dest,expectedSha256:archive.sha256});
+          assert.equal(first.counts.products,12);
+          assert.equal(archive.receiptCount,1);
+          assert.equal(restored.head,archive.head);
+          assert.deepEqual(exportCandidateArchive(dest),archive);
+          assert.deepEqual(inspectCandidateRegister(dest),inspectCandidateRegister(source));
+          assert.equal(restored.productionRegisterImported,false);
+          assert.equal(restored.publicationAllowed,false);
+          console.log(JSON.stringify({products:first.counts.products,receiptCount:restored.receiptCount,sha256:archive.sha256,head:archive.head,byteIdentical:true,publicationAllowed:false}));
+          JS
+      - name: Test source evidence acquisition with controlled fixtures
+        run: python3 tests/fagverk-measurement-source-acquisition.py
+      - name: Acquire actual NIST source evidence
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$(mktemp -d "$RUNNER_TEMP/fagverk-source-evidence.XXXXXXXX")"
+          trap 'rm -rf "$D"' EXIT
+          python3 scripts/acquire-fagverk-measurement-sources.py "$D/evidence.json"
+          python3 - "$D/evidence.json" <<'PY'
+          import base64, hashlib, json, sys
+          from pathlib import Path
+          evidence = json.loads(Path(sys.argv[1]).read_bytes())
+          assert evidence['counts'] == {'sources': 5, 'claims': 5, 'claimSourceBindings': 9}
+          assert evidence['canonicalWrites'] == 0
+          for flag in ('publicationAllowed', 'runtimeAllowed', 'registerImportAllowed', 'independentApproval'):
+              assert evidence[flag] is False
+          for source in evidence['sources']:
+              raw = base64.b64decode(source['rawBase64'], validate=True)
+              assert len(raw) == source['bytes']
+              assert hashlib.sha256(raw).hexdigest() == source['sha256']
+              print(json.dumps({'id': source['id'], 'bytes': len(raw), 'sha256': source['sha256'], 'anchors': len(source['anchors'])}))
+          PY
   panel:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
