@@ -29,7 +29,7 @@ function cases(api,assert){
 for(const [name,fn] of cases({startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy},assert))test('9D-50G '+name,fn);
 
 
-function replenishmentBase(count=1,mutate=()=>{}){
+function replenishmentBase(count=1,mutate=()=>{},careerCatalog=null){
   const place={opening:[[0,10080]],capacity:108},agent={kind:'npc',placeId:'a',homeId:'a',balanceOre:10000,modes:['truck'],memory:[],interests:[]};
   const w={version:1,minute:0,places:{a:place,b:place},agents:Object.fromEntries(Array.from({length:108},(_,i)=>['d'+i,structuredClone(agent)])),catalog:{},routes:[{id:'ab',from:'a',to:'b',mode:'truck',minutes:30,costOre:0},{id:'ba',from:'b',to:'a',mode:'truck',minutes:30,costOre:0}],bookings:[],legs:[]};
   const profiles=Object.fromEntries(Object.keys(w.agents).map((id,i)=>[id,{needs:{hunger:0,fatigue:0},interests:[],economyPolicy:{foodReserveOre:0,aidDailyCapOre:0,rentOre:0,fixedOre:0},...(i<count?{freightEmployment:{synthetic:true,carrierId:'c'+i}}:{})}]));
@@ -38,7 +38,7 @@ function replenishmentBase(count=1,mutate=()=>{}){
   const offers=Array.from({length:count},(_,i)=>{const carrierId='c'+i,driverId='d'+i,unloadEventId='u'+i;w.catalog[unloadEventId]={id:unloadEventId,kind:'freight-unload',freight:{synthetic:true,carrierId},placeId:'b',priceOre:0,durationMinutes:5};return {synthetic:true,id:'offer'+String(i).padStart(3,'0'),markupBps:1000,contract:{synthetic:true,carrierId,driverId,routeId:'ab',returnRouteId:'ba',unloadEventId,departMinute:10},terms:{synthetic:true,carrierId,driverId,routeId:'ab',returnRouteId:'ba',capacityUnits:27,outDistanceMeters:5000,returnDistanceMeters:5000,fuelOrePerKm:250,wageOrePerHour:12000}}});
   const demands=Array.from({length:count},(_,i)=>({synthetic:true,id:'s'+String(i).padStart(3,'0'),supplierId:'supplier',buyerId:'buyer',productId:'freight:raw',originPlaceId:'a',destinationPlaceId:'b',units:27,goodsOre:135000,maxFreightOre:20000,deadlineMinute:45}));
   const config={synthetic:true,opening:[{businessId:'supplier',productId:'freight:raw',units:27*count}],demands,offers};
-  mutate(w,profiles,config);return startPilot(w,profiles,{synthetic:true,freightConfig:config});
+  mutate(w,profiles,config);return startPilot(w,profiles,{synthetic:true,freightConfig:config,careerCatalog});
  }
 function replenishmentFixture(overlap=false){
  return replenishmentBase(1,(_w,_p,c)=>{
@@ -401,4 +401,33 @@ test('9D-59 protected funds, payback and explicit consent block ungrounded equip
   assert.equal(businessEquipmentReview(s,'c0').investmentOre,0);
  }
  const s=advancePilot(investmentFixture(),1440);assert.throws(()=>acquireCarrierExpansion(s,{synthetic:true,accepted:false,carrierId:'c0'}));
+});
+
+function recruitmentFixture({minimumCashOre=0,workerAccepted=true}={}){
+ const catalog={courses:[{id:'driver-course',certificate:'driver-cert',topicId:'transport',requiredMinutes:60,prerequisites:[],eventId:'driver-study',questions:Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Transport question '+i,options:['correct','wrong A','wrong B'],correct:0})),passCount:3}],jobs:[]};
+ return replenishmentBase(1,(w,p,c)=>{
+  p.d3.careerPolicy={enabled:true,aptitude:1};p.d3.interests=['transport'];
+  w.catalog['driver-study']={id:'driver-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+  c.opening[0].units=108;
+  const first=c.offers[0],d=c.demands[0];
+  c.offers=[first,...[0,3].map(driver=>({...structuredClone(first),id:'day2-'+driver,contract:{...first.contract,driverId:'d'+driver,departMinute:1450},terms:{...first.terms,driverId:'d'+driver}}))];
+  c.demands=[d,...[0,1].map(i=>({...d,id:'day2-'+i,earliestMinute:1440,deadlineMinute:1485}))];
+  w.catalog['listing-c0'].outfitPurchase.secondhand.business.operations.rentOre=100;
+  c.carrierCapacity=[{synthetic:true,carrierId:'c0',windowDays:1,minTrips:1,baseTrips:1,maxTrips:2,expandBps:10000,reduceBps:2500,minimumCashOre:0}];
+  c.driverRecruitment=[{synthetic:true,employerAccepted:true,workerAccepted,actorId:'d3',carrierId:'c0',certificate:'driver-cert',minimumCashOre}];
+ },catalog);
+}
+test('9D-60 actual study and passed exam precede funded driver recruitment',()=>{
+ const a=advancePilot(recruitmentFixture(),1440);
+ assert.equal(pilotFreightReview(a).driverRecruitment[0].certified,true);assert.equal(pilotFreightReview(a).driverRecruitment[0].hire,null);
+ const t=advancePilot(a,1800),r=pilotFreightReview(t);
+ assert.equal(r.driverRecruitment[0].hire.minute,1440);assert.equal(r.ordered,3);
+ assert.equal(t.economy.accounts.d3.earnedOre,13000);assert.ok(reconcileEconomy(t,'d3').ok);
+ assert.deepEqual(r,pilotFreightReview(JSON.parse(JSON.stringify(t))));
+ const broken=structuredClone(t);broken.career.actors.d3.certificates=[];assert.throws(()=>pilotFreightReview(broken));
+});
+test('9D-60 capital and consent constrain candidate employment',()=>{
+ const t=advancePilot(advancePilot(recruitmentFixture({minimumCashOre:20000000}),1440),1800);
+ assert.equal(pilotFreightReview(t).ordered,2);assert.equal(pilotFreightReview(t).driverRecruitment[0].hire,null);assert.equal(t.economy.accounts.d3.earnedOre,0);
+ assert.throws(()=>recruitmentFixture({workerAccepted:false}));
 });
