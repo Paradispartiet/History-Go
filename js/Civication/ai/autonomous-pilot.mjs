@@ -818,6 +818,7 @@ function initializeBusinesses(s,initial=false){
  validateTrainingSponsorships(s,contracts);
  validateAutonomousTrainingPolicies(s,contracts);
  validateBusinessEquipment(s,contracts);
+ validateEquipmentReplacements(s,contracts);
  validateEquipmentAssignments(s,contracts);
  validateEquipmentMaintenance(s,contracts);
  validateAutonomousMaintenance(s,contracts);
@@ -3218,7 +3219,7 @@ export function businessEquipmentReview(s,businessId){
  const cash=businessEconomyReview(next,businessId);if(!cash)return null;
  const w=next.calendar,rows=(w.businessEquipment??[]).filter(a=>a.businessId===businessId).map(a=>{
   const elapsedDays=Math.min(a.usefulLifeDays,Math.floor((w.minute-a.minute)/1440)),depreciationOre=Number(BigInt(a.costOre)*BigInt(elapsedDays)/BigInt(a.usefulLifeDays)),bookValueOre=a.costOre-depreciationOre;
-  return {...a,elapsedDays,depreciationOre,bookValueOre,remainingLifeDays:a.usefulLifeDays-elapsedDays,status:bookValueOre?'in-service':'fully-depreciated'};
+  return {...a,elapsedDays,depreciationOre,bookValueOre,remainingLifeDays:a.usefulLifeDays-elapsedDays,status:(w.equipmentReplacements??[]).some(r=>r.oldAssetId===a.assetId)?'retired':bookValueOre?'in-service':'fully-depreciated'};
  });
  const investmentOre=cash.equipmentInvestmentOre??0,depreciationOre=cash.depreciationOre??0,bookValueOre=cash.equipmentBookValueOre??0;
  if(rows.reduce((n,a)=>n+a.costOre,0)!==investmentOre||rows.reduce((n,a)=>n+a.depreciationOre,0)!==depreciationOre||rows.reduce((n,a)=>n+a.bookValueOre,0)!==bookValueOre||investmentOre!==depreciationOre+bookValueOre)throw Error('Unreconciled equipment register');
@@ -3230,8 +3231,11 @@ export function businessEquipmentReview(s,businessId){
 // actor and role; no shared-machine scheduling, transfers or raw recipes.
 // The reservation minute fixes the output. Require remaining service life
 // for the whole decision horizon, including possible travel and return.
+function equipmentAssignmentAt(w,eventId,actorId,minute){
+ return (w.equipmentAssignments??[]).filter(x=>x.eventId===eventId&&x.actorId===actorId&&x.effectiveMinute<=minute).sort((a,b)=>b.effectiveMinute-a.effectiveMinute)[0];
+}
 function equipmentBonusAt(w,eventId,actorId,minute){
- const p=(w.equipmentAssignments??[]).find(x=>x.eventId===eventId&&x.actorId===actorId&&x.effectiveMinute<=minute);
+ const p=equipmentAssignmentAt(w,eventId,actorId,minute);
  if(!p)return 0;
  const a=(w.businessEquipment??[]).find(a=>a.assetId===p.assetId);
  if(!a)throw Error('Missing productive equipment');
@@ -3240,15 +3244,16 @@ function equipmentBonusAt(w,eventId,actorId,minute){
  return condition&&condition.status!=='ready'?0:p.extraUnits;
 }
 function validateEquipmentAssignments(s,contracts){
- const w=s.calendar,rows=w.equipmentAssignments??[],assets=new Set(),pairs=new Set();
+ const w=s.calendar,rows=w.equipmentAssignments??[],assets=new Set(),pairs=new Map();
  if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore equipment assignment history');
- for(const p of rows){
+ for(const p of [...rows].sort((a,b)=>a.effectiveMinute-b.effectiveMinute)){
   const a=(w.businessEquipment??[]).find(a=>a.assetId===p?.assetId),h=contracts.find(h=>h.businessId===p?.businessId),j=h?.employmentEvents?.find(j=>j.eventId===p.eventId),q=j?.production,key=JSON.stringify([p?.eventId,p?.actorId]);
   const exp=(w.productivityPolicies??[]).find(x=>x.eventId===p?.eventId),spec=(w.specializationPolicies??[]).find(x=>x.eventId===p?.eventId);
   const fixed=(s.businessEmployees??[]).some(x=>x.actorId===p?.actorId&&x.businessId===p?.businessId&&x.work.eventId===p?.eventId);
   const careerJob=s.career.catalog.jobs.find(x=>x.eventId===p?.eventId),hired=careerJob&&s.career.hires.some(x=>x.actorId===p?.actorId&&x.jobId===careerJob.id&&x.day*1440<=p.publishedMinute);
-  if(p?.synthetic!==true||p.accepted!==true||!a||a.businessId!==p.businessId||!q||q.input!==undefined||q.freightInputs!==undefined||!s.economy.accounts[p.actorId]||!(fixed||hired)||assets.has(p.assetId)||pairs.has(key)||!int(p.publishedMinute)||p.publishedMinute<a.minute||p.publishedMinute>w.minute||!int(p.effectiveMinute)||p.effectiveMinute!==p.publishedMinute+1||p.effectiveMinute+STEP>a.minute+a.usefulLifeDays*1440||!int(p.extraUnits)||p.extraUnits<1||p.extraUnits+(exp?.maximumExtraUnits??0)+(spec?.extraUnits??0)>q.units||q.units+p.extraUnits+(exp?.maximumExtraUnits??0)+(spec?.extraUnits??0)>100)throw Error('Invalid dedicated equipment assignment');
-  assets.add(p.assetId);pairs.add(key);
+  const prior=pairs.get(key),replacement=(w.equipmentReplacements??[]).find(r=>r.newAssetId===p.assetId);
+  if(p?.synthetic!==true||p.accepted!==true||!a||a.businessId!==p.businessId||!q||q.input!==undefined||q.freightInputs!==undefined||!s.economy.accounts[p.actorId]||!(fixed||hired)||assets.has(p.assetId)||(prior?replacement?.oldAssetId!==prior.assetId:!!replacement)||!int(p.publishedMinute)||p.publishedMinute<a.minute||p.publishedMinute>w.minute||!int(p.effectiveMinute)||p.effectiveMinute!==(replacement?.readyMinute??p.publishedMinute+1)||p.effectiveMinute+STEP>a.minute+a.usefulLifeDays*1440||!int(p.extraUnits)||p.extraUnits<1||p.extraUnits+(exp?.maximumExtraUnits??0)+(spec?.extraUnits??0)>q.units||q.units+p.extraUnits+(exp?.maximumExtraUnits??0)+(spec?.extraUnits??0)>100)throw Error('Invalid dedicated equipment assignment');
+  assets.add(p.assetId);pairs.set(key,p);
  }
 }
 export function assignBusinessEquipment(s,{synthetic,accepted,businessId,assetId,eventId,actorId,extraUnits}={}){
@@ -3267,10 +3272,10 @@ export function businessTechnologyReview(s,businessId){
  const equipment=businessEquipmentReview(next,businessId);if(!equipment)return null;
  const cash=businessEconomyReview(next,businessId),bookings=new Map(w.bookings.map(b=>[b.id,b])),rows=[];
  for(const p of (w.equipmentAssignments??[]).filter(p=>p.businessId===businessId)){
-  const asset=equipment.rows.find(a=>a.assetId===p.assetId),e=w.catalog[p.eventId],completed=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&l.actorId===p.actorId&&l.bookingId.startsWith('["work8g",')&&bookings.get(l.bookingId)?.eventId===p.eventId&&equipmentBonusAt(w,p.eventId,p.actorId,materialWorkRef(l))>0);
+  const asset=equipment.rows.find(a=>a.assetId===p.assetId),e=w.catalog[p.eventId],completed=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&l.actorId===p.actorId&&l.bookingId.startsWith('["work8g",')&&bookings.get(l.bookingId)?.eventId===p.eventId&&equipmentAssignmentAt(w,p.eventId,p.actorId,materialWorkRef(l))?.assetId===p.assetId&&equipmentBonusAt(w,p.eventId,p.actorId,materialWorkRef(l))>0);
   const extraUnits=completed.reduce((n,l)=>n+equipmentBonusAt(w,p.eventId,p.actorId,materialWorkRef(l)),0);
   if(!int(extraUnits))throw Error('Unsafe technology output');
-  rows.push({...p,productId:e.businessEmployment.production.eventId,completedAssistedBlocks:completed.length,extraProducedUnits:extraUnits,bookValueOre:asset.bookValueOre,nextBlockExtraUnits:equipmentBonusAt(w,p.eventId,p.actorId,w.minute),...(equipmentConditionAt(w,p,w.minute)?{condition:equipmentConditionAt(w,p,w.minute)}:{})});
+  rows.push({...p,productId:e.businessEmployment.production.eventId,completedAssistedBlocks:completed.length,extraProducedUnits:extraUnits,bookValueOre:asset.bookValueOre,nextBlockExtraUnits:equipmentAssignmentAt(w,p.eventId,p.actorId,w.minute)?.assetId===p.assetId?equipmentBonusAt(w,p.eventId,p.actorId,w.minute):0,...(equipmentConditionAt(w,p,w.minute)?{condition:equipmentConditionAt(w,p,w.minute)}:{})});
  }
  for(const product of cash.production??[])if(rows.filter(r=>r.productId===product.eventId).reduce((n,r)=>n+r.extraProducedUnits,0)>product.produced)throw Error('Technology exceeds recorded production');
  return {synthetic:true,authority:'read-only',businessId,minute:w.minute,investmentOre:equipment.investmentOre,bookValueOre:equipment.bookValueOre,extraProducedUnits:rows.reduce((n,r)=>n+r.extraProducedUnits,0),rows,scope:'Dedicated input-free production equipment; bounded bonus after assignment, expires at modeled useful life. No sale attribution or causal net return.'};
@@ -3451,4 +3456,39 @@ export function autonomousMaintenanceReview(s,assetId){
  validate(s);const next=structuredClone(s);initializeBusinesses(next);
  const p=(next.calendar.autonomousMaintenancePolicies??[]).find(x=>x.assetId===assetId);
  return p?{synthetic:true,authority:'read-only',...autonomousMaintenanceDecision(next,p),scope:'Daily maintenance only under explicit lifetime budget; replacement recommendations require a separate decision. No automatic replacement or guaranteed return.'}:null;
+}
+
+// 9D-51F5b: explicit replacement of fully depreciated equipment.
+// No disposal proceeds or premature write-off. Existing cash replay
+// retains both purchases and their straight-line depreciation.
+function validateEquipmentReplacements(s,contracts){
+ const w=s.calendar,rows=w.equipmentReplacements??[],oldIds=new Set(),newIds=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore equipment replacement history');
+ for(const r of [...rows].sort((a,b)=>a.minute-b.minute)){
+  const old=(w.businessEquipment??[]).find(a=>a.assetId===r?.oldAssetId),fresh=(w.businessEquipment??[]).find(a=>a.assetId===r?.newAssetId);
+  const prior=(w.equipmentAssignments??[]).find(p=>p.assetId===r?.oldAssetId),next=(w.equipmentAssignments??[]).find(p=>p.assetId===r?.newAssetId),wind=businessWindDownAt(w,r?.businessId);
+  if(r?.synthetic!==true||r.accepted!==true||!old||!fresh||!prior||!next||old===fresh||oldIds.has(old.assetId)||newIds.has(fresh.assetId)||!contracts.some(h=>h.businessId===r.businessId&&h.operations)||old.businessId!==r.businessId||fresh.businessId!==r.businessId||prior.businessId!==r.businessId||next.businessId!==r.businessId||prior.eventId!==next.eventId||prior.actorId!==next.actorId||prior.extraUnits!==next.extraUnits||!int(r.minute)||r.minute<old.minute+old.usefulLifeDays*1440||r.minute>w.minute||wind&&r.minute>=wind.minute||fresh.minute!==r.minute||next.publishedMinute!==r.minute||!int(r.installationMinutes)||r.installationMinutes<STEP||r.installationMinutes>10080||r.readyMinute!==r.minute+r.installationMinutes||next.effectiveMinute!==r.readyMinute||r.readyMinute+STEP>fresh.minute+fresh.usefulLifeDays*1440||r.costOre!==fresh.costOre||r.retiredBookValueOre!==0)throw Error('Invalid equipment replacement');
+  oldIds.add(old.assetId);newIds.add(fresh.assetId);
+ }
+}
+export function replaceFullyDepreciatedEquipment(s,{synthetic,accepted,businessId,assetId,newAssetId,name,costOre,usefulLifeDays,installationMinutes}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit equipment replacement acceptance required');
+ const base=structuredClone(s);initializeBusinesses(base);const w=base.calendar;
+ const old=(w.businessEquipment??[]).find(a=>a.assetId===assetId&&a.businessId===businessId),prior=(w.equipmentAssignments??[]).find(p=>p.assetId===assetId&&p.businessId===businessId);
+ if(!old||!prior||w.minute<old.minute+old.usefulLifeDays*1440||(w.equipmentReplacements??[]).some(r=>r.oldAssetId===assetId)||!int(installationMinutes)||installationMinutes<STEP||installationMinutes>10080||!int(usefulLifeDays)||installationMinutes+STEP>usefulLifeDays*1440)throw Error('Replacement requires fully depreciated assigned equipment and valid installation');
+ const bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ if(w.legs.some(l=>l.type==='event'&&['active','pending'].includes(l.status)&&l.actorId===prior.actorId&&bookings.get(l.bookingId)?.eventId===prior.eventId))throw Error('Equipment has committed work');
+ const fixed=(base.businessEmployees??[]).some(x=>x.actorId===prior.actorId&&x.businessId===businessId&&x.work.eventId===prior.eventId);
+ const job=base.career.catalog.jobs.find(j=>j.id===base.career.actors[prior.actorId]?.jobId);
+ if(!fixed&&job?.eventId!==prior.eventId)throw Error('Replacement requires currently assigned worker');
+ const result=acquireBusinessEquipment(base,{synthetic,accepted,businessId,assetId:newAssetId,name,costOre,usefulLifeDays}),c=result.calendar;
+ const readyMinute=c.minute+installationMinutes;
+ (c.equipmentReplacements??=[]).push({synthetic:true,accepted:true,businessId,oldAssetId:assetId,newAssetId,minute:c.minute,readyMinute,installationMinutes,costOre,retiredBookValueOre:0});
+ (c.equipmentAssignments??=[]).push({...prior,assetId:newAssetId,publishedMinute:c.minute,effectiveMinute:readyMinute});
+ initializeBusinesses(result);
+ return result;
+}
+export function businessEquipmentReplacementReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,rows:(w.equipmentReplacements??[]).filter(r=>r.businessId===businessId).map(r=>({...r,status:w.minute>=r.readyMinute?'installed':'installing'})),scope:'Explicit fully depreciated replacement only. Purchase starts accounting life; productive assignment begins after installation. No resale, early write-off or automatic renewal of maintenance authorization.'};
 }
