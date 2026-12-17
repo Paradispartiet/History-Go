@@ -1451,6 +1451,26 @@ function observePilotFreight(s){
  for(const x of h)businessState(w,x,s.businessStartedMinute);
  recordFreightWages(s,plan.wages);
 }
+function carrierCompetitionReview(s,projection,plan){
+ const f=s.calendar.freight;
+ const ids=[...new Set(f.offers.map(o=>o.contract.carrierId))].sort(cmp);
+ const rows=ids.map(carrierId=>({carrierId,acceptedTrips:0,cancelledTrips:0,openTrips:0,deliveredTrips:0,completedTrips:0,deliveredUnits:0,revenueOre:0,completedRevenueOre:0,completedDirectCostOre:0,earnedWageOre:0,paidWageOre:0}));
+ const byId=new Map(rows.map(r=>[r.carrierId,r])),completed=new Map(plan.wages.map(w=>[JSON.parse(w.bookingId)[1],w]));
+ for(const x of projection.shipments){
+  const row=byId.get(x.carrierId),q=f.accepted.find(a=>a.demandId===x.shipmentId)?.quote;
+  if(!row||!q||q.carrierId!==x.carrierId)throw Error('Missing carrier competition evidence');
+  row.acceptedTrips++;
+  if(x.status==='cancelled')row.cancelledTrips++;
+  else if(x.status==='delivered'){row.deliveredTrips++;row.deliveredUnits+=x.units;row.revenueOre+=x.freightOre;}
+  else row.openTrips++;
+  const wage=completed.get(x.shipmentId);
+  if(wage){row.completedTrips++;row.completedRevenueOre+=x.freightOre;row.completedDirectCostOre+=q.carrierReserveOre;row.earnedWageOre+=wage.amountOre;if(wage.payday<=s.calendar.minute)row.paidWageOre+=wage.amountOre;}
+ }
+ const totalDeliveredTrips=rows.reduce((n,r)=>n+r.deliveredTrips,0),totalRevenueOre=rows.reduce((n,r)=>n+r.revenueOre,0);
+ for(const r of rows)if(!Object.entries(r).filter(([k])=>k!=='carrierId').every(([,v])=>int(v))||r.acceptedTrips!==r.cancelledTrips+r.openTrips+r.deliveredTrips||!int(r.deliveredTrips*10000)||!int(r.revenueOre*10000))throw Error('Unsafe carrier competition totals');
+ if(!int(totalRevenueOre)||!int(totalDeliveredTrips))throw Error('Unsafe carrier market totals');
+ return {synthetic:true,minute:s.calendar.minute,totalDeliveredTrips,totalRevenueOre,carriers:rows.map(r=>({...r,tripShareBps:totalDeliveredTrips?Math.floor(r.deliveredTrips*10000/totalDeliveredTrips):null,revenueShareBps:totalRevenueOre?Math.floor(r.revenueOre*10000/totalRevenueOre):null,completedContributionOre:r.completedRevenueOre-r.completedDirectCostOre})),scope:'Cumulative delivered trips and realized freight revenue; completed direct contribution excludes fixed costs; shares are floored to whole basis points'};
+}
 export function pilotFreightReview(s){
  validate(s);
  if(!s.calendar.freight)return null;
@@ -1458,7 +1478,7 @@ export function pilotFreightReview(s){
  const projection=freightInventory(w);
  const materialCommitments=freightWorkCommitments(w);
  const carrierPricing=(f.carrierPricing??[]).map(p=>carrierPriceResponse(s,p,f.offers.find(o=>o.contract.carrierId===p.carrierId).markupBps));
- return {synthetic:true,projection,materialCommitments,...(carrierPricing.length?{carrierPricing}:{}),ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReplenishmentReview(s,projection).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
+ return {synthetic:true,projection,materialCommitments,competition:carrierCompetitionReview(s,projection,plan),...(carrierPricing.length?{carrierPricing}:{}),ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReplenishmentReview(s,projection).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
 }
 function choose(s){
  settleWindDownEmployment(s);
