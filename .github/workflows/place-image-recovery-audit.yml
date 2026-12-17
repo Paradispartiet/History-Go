@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/audit-place-image-recovery.mjs'
+      - 'scripts/probe-youngstorget-originals.py'
       - '.github/workflows/place-image-recovery-audit.yml'
   workflow_dispatch:
     inputs:
@@ -32,8 +33,14 @@ jobs:
         env:
           HISTORICAL_REF: ${{ inputs.baseline || 'fbda1eec05e8a9fc9567b6bb12c3c608edff1db4' }}
         run: node scripts/audit-place-image-recovery.mjs --base "$HISTORICAL_REF" --output place-image-recovery.json
+      - name: Probe known Youngstorget source bytes
+        run: |
+          python3 -c 'import PIL' || timeout 45s python3 -m pip install --disable-pip-version-check Pillow==11.3.0 || true
+          timeout 180s python3 scripts/probe-youngstorget-originals.py
       - uses: actions/upload-artifact@v4
         with:
           name: place-image-recovery
-          path: place-image-recovery.json
+          path: |
+            place-image-recovery.json
+            youngstorget-image-probe.json
           if-no-files-found: error
