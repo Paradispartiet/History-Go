@@ -2749,3 +2749,59 @@ export function businessTrainingReturnReview(s,businessId){
  const complete=rows.every(r=>!r.allocationUnavailable),sum=(f)=>rows.reduce((n,r)=>safe(n+f(r)),0);
  return {synthetic:true,authority:'read-only',businessId,minute:w.minute,tuitionOre:training.tuitionOre,certified:training.certified,extraUnits:sum(r=>r.extraUnits),attributedSoldUnits:complete?sum(r=>r.attributedSoldUnits):null,attributedGrossReceiptsOre:complete?sum(r=>r.attributedGrossReceiptsOre):null,netReturnOre:null,rows,products,scope:'Conservative baseline-first retail receipt allocation, not causal profit or actual lot tracking. No monetary estimate for products with completed wholesale or estate sales; no valuation of unsold output.'};
 }
+
+
+// 9D-51E8: demand-backed comparison of one additional work block after
+// training versus hiring. No bookings, contracts or funds are changed.
+// This is a capacity scenario, not a dated production or profit forecast.
+export function businessCompetencePlan(s,{synthetic,businessId,eventId,tuitionOre,maxAdditionalSpendOre}={}){
+ validate(s);
+ if(synthetic!==true||!int(tuitionOre)||!tuitionOre||tuitionOre>100000000||!int(maxAdditionalSpendOre)||s.calendar.archive)throw Error('Invalid competence planning terms');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(h=>h.businessId===businessId),job=businessCareerJobs(next,businessId).find(j=>j.eventId===eventId),e=w.catalog[eventId],recipe=e?.businessEmployment?.production;
+ const spec=(w.specializationPolicies??[]).find(x=>x.eventId===eventId&&x.effectiveMinute<=w.minute),policy=(w.productionResponsePolicies??[]).find(x=>x.businessId===businessId&&x.productId===recipe?.eventId);
+ if(!h?.operations||!job||!recipe||recipe.input!==undefined||recipe.freightInputs!==undefined||!spec||!policy||businessWindDownAt(w,businessId))throw Error('Active specialized input-free production role and demand policy required');
+ const product=h.products.find(p=>p.eventId===recipe.eventId),course=next.career.catalog.courses.find(c=>c.certificate===spec.certificate),day=Math.floor(w.minute/1440),d=productionResponseRow(next,h,policy,recipe.units),cash=businessEconomyReview(next,businessId);
+ if(!cash.ok)throw Error('Unreconciled competence planning accounts');
+ const safe=n=>{if(!int(n))throw Error('Unsafe competence plan amount');return n;},sum=(xs,f)=>xs.reduce((n,x)=>safe(n+f(x)),0);
+ const incumbentCostOre=negotiationExistingBlockCost(next,h,null),budgetOre=Math.min(maxAdditionalSpendOre,Math.max(0,cash.availableOre-incumbentCostOre));
+ const incumbents=Object.entries(next.career.actors).filter(([,a])=>a.jobId===job.id).map(([id])=>id).sort(cmp);
+ // Include all existing roles producing this same product, not just the
+ // role considered for training. Assume one additional block per worker.
+ const pending=id=>w.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status));
+ const existing=[];
+ for(const [id,a] of Object.entries(next.career.actors)){
+  const j=next.career.catalog.jobs.find(j=>j.id===a.jobId);
+  if(j&&w.catalog[j.eventId]?.businessEmployment?.production?.eventId===product.eventId&&!pending(id))existing.push({id,eventId:j.eventId});
+ }
+ for(const a of next.businessEmployees??[])if(a.businessId===businessId&&w.catalog[a.work.eventId]?.businessEmployment?.production?.eventId===product.eventId&&!pending(a.actorId))existing.push({id:a.actorId,eventId:a.work.eventId});
+ const existingBlockUnits=sum(existing,a=>productionUnitsAt(w,a.eventId,a.id,w.minute,w.catalog[a.eventId].businessEmployment.production.units));
+ const capacity=jobCapacityForNegotiation(next,job,day),openPositions=Math.max(0,capacity-incumbents.length),stockGapUnits=Math.max(0,d.targetStockUnits-d.projectedStockUnits),periodHeadroomUnits=Math.max(0,d.maximumProductionUnits-d.committedProductionUnits);
+ const additionalUnitsNeeded=Math.max(0,Math.min(stockGapUnits,periodHeadroomUnits)-existingBlockUnits);
+ const observed=d.observed&&d.priorSalesUnits>0,has=(a,cert)=>a.certificates.some(c=>c.certificate===cert&&c.minute<=w.minute);
+ const choices=[];
+ const add=(row)=>{
+  const reasons=[];
+  if(!observed)reasons.push('no-completed-demand');
+  if(row.extraUnits>additionalUnitsNeeded)reasons.push('capacity-already-covered-or-bounded');
+  if(row.costOre>budgetOre)reasons.push('budget');
+  if(row.costOre>Math.floor(retailPriceAt(w,product.eventId,w.minute)*row.extraUnits/product.units))reasons.push('first-block-gross-value-below-cost');
+  choices.push({...row,eligible:reasons.length===0,reasons});
+ };
+ for(const id of incumbents){
+  const a=next.career.actors[id];
+  if(pending(id)||has(a,spec.certificate)||!course.prerequisites.every(c=>has(a,c))||(w.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===course.id))continue;
+  add({kind:'training',actorId:id,courseId:course.id,extraUnits:spec.extraUnits,costOre:tuitionOre,requiresCertification:true});
+ }
+ if(openPositions>0){
+  const rate=advertisedBusinessWage(next,job),costOre=safe(Math.floor(rate*e.durationMinutes/60));
+  for(const [id,a] of Object.entries(next.career.actors)){
+   const p=next.profiles[id];
+   if(a.jobId!==null||pending(id)||!job.requires.every(c=>has(a,c))||!effectiveInterests(p).includes(job.topicId)||rate<(p.careerPolicy.reservationWageOrePerHour??0)||!mayApplyForBusinessWage(next,job,id))continue;
+   const extraUnits=productionUnitsAt(w,eventId,id,w.minute,recipe.units);
+   add({kind:'hire',actorId:id,jobId:job.id,extraUnits,costOre,requiresCertification:false});
+  }
+ }
+ choices.sort((a,b)=>Number(b.eligible)-Number(a.eligible)||a.costOre/a.extraUnits-b.costOre/b.extraUnits||cmp(a.kind,b.kind)||cmp(a.actorId,b.actorId));
+ return {synthetic:true,authority:'proposal-only',businessId,eventId,minute:w.minute,productId:product.eventId,observedPriorSalesUnits:d.priorSalesUnits,observedDemand:observed,projectedStockUnits:d.projectedStockUnits,targetStockUnits:d.targetStockUnits,existingBlockUnits,additionalUnitsNeeded,openPositions,budgetOre,choices,recommended:choices.find(x=>x.eligible)??null,scope:'One hypothetical future work block per worker; training requires later certification, hiring requires later funded admission. Gross quoted value is only a screening ceiling, not expected revenue. No funds or contracts changed.'};
+}

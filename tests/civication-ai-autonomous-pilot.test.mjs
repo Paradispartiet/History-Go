@@ -4571,3 +4571,31 @@ test('9D-51E7 training expense remains visible when introduced between macro obs
  const s=advanceTo(specialistFixture(),8641),a=societyMacroReview(s),t=sponsorBusinessTraining(s,trainingTerms),b=societyMacroReview(advanceTo(t,10081)),c=societyMacroReview(advanceTo(t,11521));
  const r=societyMacroPeriods(a,b,c);assert.equal(r.first.flows.trainingExpenseOre,15000);assert.equal(r.second.flows.trainingExpenseOre,0);
 });
+
+import {businessCompetencePlan} from '../js/Civication/ai/autonomous-pilot.mjs';
+const competenceTerms={synthetic:true,businessId:'career-store',eventId:'retail-work',tuitionOre:8000,maxAdditionalSpendOre:50000};
+function competenceFixture(demand=true){
+ const a=specialistFixture(4,(c,p,k)=>{
+  k.jobs[0].positions=3;k.marketChanges=[{jobId:'retail-job',day:8,positions:4}];
+  if(demand)for(const [id,q] of Object.entries(p)){c.agents[id].balanceOre=200000;q.businessDemand={synthetic:true,eventIds:['retail-product'],weeklyBudgetOre:40000,maxTripOre:19000,maxWeeklyPurchases:2};}
+ });
+ return enableProductionResponse(enableBusinessSpecialization(a,specializationTerms),responseTerms({businessId:'career-store',productId:'retail-product',bootstrapUnits:10,maximumStockUnits:20,maximumProductionUnits:20,coverPeriods:2}));
+}
+test('9D-51E8 documented demand compares training against a funded qualified vacancy without changing state',()=>{
+ const a=advanceTo(competenceFixture(),9070);for(const p of Object.values(a.profiles))p.needs.hunger=0;
+ const t=advanceTo(a,11520),before=JSON.stringify(t),r=businessCompetencePlan(t,competenceTerms);
+ assert.equal(r.observedPriorSalesUnits,5);assert.equal(r.targetStockUnits,10);assert.equal(r.existingBlockUnits,5);assert.equal(r.additionalUnitsNeeded,5);
+ assert.equal(r.openPositions,1);assert.equal(r.recommended.kind,'training');assert.equal(r.recommended.actorId,'npc:1');
+ assert.ok(r.choices.some(x=>x.kind==='hire'&&x.actorId==='npc:3'&&x.eligible));
+ assert.equal(businessCompetencePlan(t,{...competenceTerms,tuitionOre:15000}).recommended.kind,'hire');
+ assert.equal(JSON.stringify(t),before);assert.deepEqual(businessCompetencePlan(JSON.parse(before),competenceTerms),r);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-51E8 absent sales or inadequate additional funding cannot trigger expansion recommendation',()=>{
+ const a=advanceTo(competenceFixture(false),11520),r=businessCompetencePlan(a,competenceTerms);
+ assert.equal(r.observedDemand,false);assert.equal(r.recommended,null);
+ const b=advanceTo(competenceFixture(),9070);for(const p of Object.values(b.profiles))p.needs.hunger=0;
+ const t=advanceTo(b,11520),q=businessCompetencePlan(t,{...competenceTerms,maxAdditionalSpendOre:100});
+ assert.equal(q.recommended,null);assert.ok(q.choices.every(x=>x.reasons.includes('budget')));
+ assert.throws(()=>businessCompetencePlan(t,{...competenceTerms,tuitionOre:0}));
+});
