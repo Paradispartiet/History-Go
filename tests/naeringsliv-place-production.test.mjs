@@ -294,3 +294,34 @@ test('all-mode kan kjøres permanent før første produksjonsrapport er lagt inn
   assert.equal(result.status, 'passed');
   assert.equal(result.summary.failures, 0);
 });
+
+test('enforces category reporting on registered digital-only city places without activating other places', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hg-category-city-'));
+  try {
+    const write = (file, json) => {
+      const target = path.join(tmp, file);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, JSON.stringify(json));
+    };
+    const cityId = 'testcity';
+    const base = 'data/places/by/america/brazil/testcity';
+    const paths = ['legit', 'draft', 'physical', 'mismatch', 'foreign'].map(id => `${base}/${id}.json`);
+    const registry = 'data/cities/manifest.json';
+    const manifest = 'data/cities/testcity/manifest.json';
+    write('data/places/manifest.json', { files: [] });
+    write(registry, { cities: [{ cityId, manifest: 'testcity/manifest.json' }] });
+    const noncanonical = `${base}/../unrelated.json`;
+    write(manifest, { cityId, places: { files: [...paths, 'data/places/unrelated.json', noncanonical] }, runtimeIntegration: { digitalPlaceIds: ['legit', 'physical', 'mismatch', 'foreign', 'unrelated'] } });
+    const row = (id, extra = {}) => ({ id, cityId, category: 'naeringsliv', physicalVisitDisabled: true, coordStatus: 'invalid', ...extra });
+    write(paths[0], row('legit'));
+    write(paths[1], row('draft'));
+    write(paths[2], row('physical', { physicalVisitDisabled: false }));
+    write(paths[3], row('mismatch', { coordStatus: 'needs_source' }));
+    write(paths[4], row('foreign', { cityId: 'another' }));
+    write('data/places/unrelated.json', row('unrelated'));
+    write('data/places/by/america/brazil/unrelated.json', row('unrelated'));
+    assert.deepEqual([...requiredReportsForChanges(tmp, [...paths,'data/places/unrelated.json', noncanonical], 'HEAD').keys()], ['legit']);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
