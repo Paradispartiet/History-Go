@@ -712,6 +712,8 @@ function businessContracts(w){
 }
 function fiscalPolicy(p){
  if(p?.synthetic!==true||p.accepted!==true||!int(p.openingCashOre)||!int(p.wageTaxBps)||p.wageTaxBps>10000)throw Error('Invalid public finance policy');
+ const r=p.retraining;
+ if(r!==undefined&&(r?.synthetic!==true||r.accepted!==true||!Array.isArray(r.courseIds)||!r.courseIds.length||r.courseIds.length>40||new Set(r.courseIds).size!==r.courseIds.length||!r.courseIds.every(id=>typeof id==='string'&&id.length)||!int(r.minimumJoblessDays)||r.minimumJoblessDays>90))throw Error('Invalid public retraining policy');
  const z=p.stabilization;
  if(z!==undefined&&(z?.synthetic!==true||z.accepted!==true||!int(z.dailySupplementOre)||!z.dailySupplementOre||!int(z.totalBudgetOre)||z.totalBudgetOre<z.dailySupplementOre||!int(z.maxDays)||z.maxDays<1||z.maxDays>90||!int(z.minimumTreasuryOre)))throw Error('Invalid stabilization policy');
  const t=p.businessTax;
@@ -990,6 +992,8 @@ function initializeBusinesses(s,initial=false){
  const contracts=businessContracts(s.calendar);
  validateBusinessTax(s,contracts,initial);
  validateEducationFunding(s,contracts,initial);
+ const retraining=s.publicFinance?.retraining;
+ if(retraining&&!retraining.courseIds.every(id=>s.career.catalog.courses.some(q=>q.id===id&&q.sessionFunding?.publicGrant&&!q.sessionFunding.tuitionOre)))throw Error('Retraining requires publicly funded free courses');
  const customers=[];
  for(const [id,p] of Object.entries(s.profiles)){
   const q=p.businessDemand;if(q===undefined)continue;
@@ -1997,7 +2001,31 @@ export function pilotFreightReview(s){
  const carrierPricing=(f.carrierPricing??[]).map(p=>carrierPriceResponse(s,p,f.offers.find(o=>o.contract.carrierId===p.carrierId).markupBps));
  return {synthetic:true,projection,materialCommitments,competition:carrierCompetitionReview(s,projection,plan),...(f.driverRecruitment?.length?{driverRecruitment:f.driverRecruitment.map(p=>({actorId:p.actorId,carrierId:p.carrierId,certificate:p.certificate,certified:driverCertificate(s,p,w.minute),hire:f.driverHires.find(r=>r.actorId===p.actorId)??null,release:(f.driverReleases??[]).find(r=>r.actorId===p.actorId)??null,retraining:(f.driverRetraining??[]).find(r=>r.actorId===p.actorId)??null,currentJobId:s.career.actors[p.actorId].jobId,aidOre:s.economy.accounts[p.actorId].aidOre,balanceOre:w.agents[p.actorId].balanceOre}))}:{}),...(f.carrierInvestment?.length?{carrierInvestment:f.carrierInvestment.map(p=>carrierInvestmentDecision(s,p,carrierCapacityResponse(s,f.carrierCapacity.find(x=>x.carrierId===p.carrierId))))}:{}),...(f.carrierCapacity?.length?{carrierCapacity:f.carrierCapacity.map(p=>carrierCapacityResponse(s,p))}:{}),...(carrierPricing.length?{carrierPricing}:{}),ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReplenishmentReview(s,projection).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
 }
-function competenceMarket(s){
+function publicRetrainingEligible(s,id){
+ const r=s.publicFinance?.retraining,a=s.career.actors[id],p=s.profiles[id];
+ if(!r||!a||a.jobId!==null||p.freightEmployment||p.economyPolicy?.work||p.careerPolicy?.publicRetraining!==true)return false;
+ const last=s.career.losses?.filter(x=>x.actorId===id).at(-1);
+ return !!last&&s.calendar.minute>=last.day*1440+r.minimumJoblessDays*1440;
+}
+export function publicRetrainingReview(state){
+ validate(state);const s=structuredClone(state);initializeBusinesses(s);
+ const p=s.publicFinance?.retraining;if(!p)return null;
+ fiscalPolicy(s.publicFinance);
+ const market=competenceMarket(s,{retrainingOnly:true}),eligible=Object.keys(s.career.actors).filter(id=>publicRetrainingEligible(s,id));
+ const participants=[];
+ for(const [id,a] of Object.entries(s.career.actors)){
+  const rows=a.reservations.filter(r=>p.courseIds.includes(r.courseId));
+  if(!rows.length)continue;
+  const sessions=rows.map(r=>({courseId:r.courseId,bookingId:r.bookingId,credited:r.credited,minute:JSON.parse(r.bookingId)[2]}));
+  const first=Math.min(...sessions.map(x=>x.minute));
+  const certificates=a.certificates.filter(c=>p.courseIds.some(q=>s.career.catalog.courses.find(x=>x.id===q).certificate===c.certificate)&&c.minute>=first);
+  const hire=s.career.hires.find(h=>h.actorId===id&&certificates.some(c=>c.minute<=h.day*1440&&s.career.catalog.jobs.find(j=>j.id===h.jobId)?.requires.includes(c.certificate)))??null;
+  participants.push({actorId:id,sessions,certificates,hire,currentJobId:a.jobId});
+ }
+ const grantRows=educationFundingReview(s).rows.filter(r=>p.courseIds.includes(r.courseId)),paidOre=grantRows.reduce((n,r)=>n+r.grantBalance.paidOre,0);
+ return {synthetic:true,authority:'read-only',minute:s.calendar.minute,eligible,proposals:market.proposals,participants,paidOre,certifiedParticipants:participants.filter(r=>r.certificates.length).length,subsequentlyHired:participants.filter(r=>r.hire).length,scope:'Opt-in retraining after recorded career job loss, matched to funded vacancies and free public courses. Later relevant hire is an observed outcome, not proof of causal effect or guaranteed job.'};
+}
+function competenceMarket(s,{retrainingOnly=false}={}){
  const w=s.calendar,c=s.career,day=Math.floor(w.minute/1440),rows=[],proposals=[],claimed=new Set();
  const has=(a,cert)=>a.certificates.some(x=>x.certificate===cert&&x.minute<=w.minute);
  const eligible=(id,j,wage)=>{const a=c.actors[id],p=s.profiles[id];return a.jobId===null&&!p.freightEmployment&&effectiveInterests(p).includes(j.topicId)&&wage>=(p.careerPolicy.reservationWageOrePerHour??0)&&mayApplyForBusinessWage(s,j,id);};
@@ -2007,14 +2035,14 @@ function competenceMarket(s){
   const qualified=Object.keys(c.actors).filter(id=>eligible(id,j,wage)&&j.requires.every(cert=>has(c.actors[id],cert))).length;
   const gap=Math.max(0,funded-qualified),candidates=[];
   for(const [id,a] of Object.entries(c.actors)){
-   if(!eligible(id,j,wage)||claimed.has(id)||s.profiles[id].careerPolicy.marketStudy!==true||j.requires.every(cert=>has(a,cert)))continue;
+   if(!eligible(id,j,wage)||claimed.has(id)||(retrainingOnly?!publicRetrainingEligible(s,id):s.profiles[id].careerPolicy.marketStudy!==true)||j.requires.every(cert=>has(a,cert)))continue;
    const required=new Set(),add=cert=>{if(has(a,cert))return;const q=c.catalog.courses.find(x=>x.certificate===cert);if(!q)throw Error('Missing competence course');for(const pre of q.prerequisites)add(pre);required.add(q.id);};
    for(const cert of j.requires)add(cert);
    const courses=c.catalog.courses.filter(q=>required.has(q.id));
-   if(courses.some(q=>w.catalog[q.eventId].placeId!==w.agents[id].homeId))continue;
+   if(courses.some(q=>w.catalog[q.eventId].placeId!==w.agents[id].homeId||retrainingOnly&&!s.publicFinance.retraining.courseIds.includes(q.id)))continue;
    const next=courses.find(q=>q.prerequisites.every(cert=>has(a,cert)));
    const minutes=courses.reduce((n,q)=>n+Math.max(0,q.requiredMinutes-(a.progress[q.id]??0)),0);
-   if(next&&int(minutes))candidates.push({actorId:id,jobId:j.id,courseId:next.id,remainingStudyMinutes:minutes,wageOrePerHour:wage});
+   if(next&&int(minutes)&&(!retrainingOnly||educationSessionFunded(s,next)))candidates.push({actorId:id,jobId:j.id,courseId:next.id,remainingStudyMinutes:minutes,wageOrePerHour:wage});
   }
   candidates.sort((a,b)=>a.remainingStudyMinutes-b.remainingStudyMinutes||s.profiles[b.actorId].careerPolicy.aptitude-s.profiles[a.actorId].careerPolicy.aptitude||cmp(a.actorId,b.actorId));
   const selected=candidates.slice(0,gap);for(const p of selected){claimed.add(p.actorId);proposals.push(p);}
@@ -2038,7 +2066,9 @@ function choose(s){
  runLaborMarket(s,fundedVacancies,advertisedBusinessWage,acceptAdvertisedWage,mayApplyForBusinessWage);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
  planColleagueDinners(s);
- planStudy(s,STEP,Object.values(s.profiles).some(p=>p.careerPolicy?.marketStudy===true)?competenceMarket(s).proposals:[],educationSessionFunded,educationTuitionAffordable);
+ const retraining=s.publicFinance?.retraining,proposals=retraining?competenceMarket(s,{retrainingOnly:true}).proposals:[];
+ const ordinary=Object.values(s.profiles).some(p=>p.careerPolicy?.marketStudy===true)?competenceMarket(s).proposals:[];
+ planStudy(s,STEP,[...proposals,...ordinary],educationSessionFunded,(state,q,id)=>educationTuitionAffordable(state,q,id)&&(!retraining?.courseIds.includes(q.id)||proposals.some(r=>r.actorId===id&&r.courseId===q.id)));
  planFamilyCash(s,familyContactAllowed);
  planCulture(s,STEP);
  settleFutureCulture(s,STEP);
