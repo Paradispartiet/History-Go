@@ -64,7 +64,56 @@
     return new Map(ids.map(id => [id, { ...byId.get(id), scope: byInventory.get(id).scope }]));
   }
 
-  function applyEducationHeading() {
+  function assessmentIndex(contract, institutions) {
+    if (contract.schema !== 'history_go_education_assessment_contract_v1' ||
+        contract.status !== 'draft_contract' || contract.activation !== 'none' ||
+        contract.policy?.certificationEnabled !== false ||
+        contract.policy?.noAutomaticAward !== true ||
+        contract.policy?.newProgressStorage !== false) {
+      throw new Error('Ugyldig vurderingskontrakt');
+    }
+    const rows = contract.assessment?.packages;
+    const levels = contract.proposedLevels;
+    if (!Array.isArray(rows) || !Array.isArray(levels) ||
+        levels.map(level => level.id).join(',') !== 'foundation,applied,advanced' ||
+        levels.some(level => !text(level.label))) throw new Error('Ugyldig vurderingsoversikt');
+    const seen = new Set();
+    const setIds = new Set();
+    const questionIds = new Set();
+    for (const row of rows) {
+      if (!institutions.has(row.institutionId) || !text(row.subjectId) || seen.has(row.subjectId) ||
+          row.certificationEnabled !== false || typeof row.currentEngineStatusGatePass !== 'boolean' ||
+          !Array.isArray(row.sets) || !row.sets.length ||
+          !Number.isInteger(row.questionCount) || row.questionCount !== row.sets.length * 5) {
+        throw new Error('Ugyldig fagforløpsregistrering');
+      }
+      seen.add(row.subjectId);
+      for (const set of row.sets) {
+        if (!text(set.id) || setIds.has(set.id) || !Array.isArray(set.questionIds) ||
+            set.questionIds.length !== 5) throw new Error('Ugyldig vurderingssett');
+        setIds.add(set.id);
+        for (const id of set.questionIds) {
+          if (!text(id) || questionIds.has(id)) throw new Error('Duplikat i vurderingsregisteret');
+          questionIds.add(id);
+        }
+      }
+      const root = institutions.get(row.institutionId);
+      (root.assessments ||= []).push(row);
+    }
+    return { rows, levels };
+  }
+
+  function assessmentDetails(institution) {
+    const rows = institution.assessments || [];
+    if (!rows.length) return '<p class="fagverk-portal-card-meta">Felles fagforløp: ikke registrert i vurderingsoversikten. Andre tester kan finnes.</p>';
+    return rows.map(row => {
+      const specialization = row.subjectId !== row.institutionId ? 'Teknologi (spesialisering): ' : '';
+      const status = row.currentEngineStatusGatePass ? 'Statusport bestått; oppstart ikke nettleserverifisert' : 'Oppstart blokkert av pakkestatus';
+      return '<p class="fagverk-portal-card-meta">' + esc(specialization + row.sets.length + ' fagforløp · ' + row.questionCount + ' flervalg · ' + status) + '</p>';
+    }).join('');
+  }
+
+  function applyEducationHeading(assessment) {
     document.title = 'Utdanningsuniverset – History Go (forhåndsvisning)';
     const hero = document.querySelector('.fagverk-portal-hero');
     hero.querySelector('.fagverk-kicker').textContent = 'Forhåndsvisning · institusjoner';
@@ -83,6 +132,14 @@
     back.href = 'fagverk-forside.html';
     back.textContent = 'Til ordinær fagoversikt';
     hero.appendChild(back);
+    const summary = document.createElement('section');
+    summary.className = 'fagverk-portal-role-grid';
+    const sets = assessment.rows.reduce((n, row) => n + row.sets.length, 0);
+    const questions = assessment.rows.reduce((n, row) => n + row.questionCount, 0);
+    const eligible = assessment.rows.filter(row => row.currentEngineStatusGatePass).reduce((n, row) => n + row.sets.length, 0);
+    summary.innerHTML = '<article><h2>Fagforløp</h2><p>' + sets + ' registrerte sett · ' + questions + ' flervalgsoppgaver. ' + eligible + ' sett passerer statusporten; ' + (sets - eligible) + ' er blokkert av pakkestatus. Ingen full mestring er dokumentert her.</p></article>' +
+      '<article><h2>Foreslått kompetansestige</h2><p>' + assessment.levels.map(level => esc(level.label)).join(' → ') + '. Sertifisering er ikke aktivert.</p></article>';
+    hero.appendChild(summary);
   }
 
   function cardHtml(item, label, badge, institution = null) {
@@ -117,7 +174,7 @@
         <div class="fagverk-portal-badge">${image ? `<img src="${esc(image)}" alt="">` : `<span aria-hidden="true">${esc(icon)}</span>`}</div>
         <div><h3>${esc(heading)}</h3><div class="fagverk-portal-card-meta">${points} poeng · ${esc(tier)}${institution ? ' · Fagprogresjon' : ''}</div></div>
       </div>
-      ${institutionDetails}<p class="fagverk-portal-card-description">${esc(description)}</p>
+      ${institutionDetails}${institution ? assessmentDetails(institution) : ''}<p class="fagverk-portal-card-description">${esc(description)}</p>
       <div class="fagverk-portal-actions">${subjectAction}${underbadgeAction}${badgeCompatibility}</div>
     </article>`;
   }
@@ -162,12 +219,13 @@
       const previewRequested = new URLSearchParams(global.location.search).get('education') === '1';
       let institutions = null;
       if (previewRequested) {
-        const [registry, preview] = await Promise.all([
+        const [registry, preview, assessment] = await Promise.all([
           fetchJson('data/education/institution_registry_v1.json'),
-          fetchJson('data/education/education_portal_preview_v1.json')
+          fetchJson('data/education/education_portal_preview_v1.json'),
+          fetchJson('data/education/education_assessment_contract_v1.json')
         ]);
         institutions = educationIndex(registry, preview, ids);
-        applyEducationHeading();
+        applyEducationHeading(assessmentIndex(assessment, institutions));
       }
       const rows = await Promise.all(ids.map(async (id) => {
         const item = byId.get(text(id));
