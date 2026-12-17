@@ -53,3 +53,21 @@ test("All fish profiles match canonical runtime IDs and scientific names", () =>
   assert.match(p.distributionSource,/^https:\/\//);
  }
 });
+
+
+test("Brungylte distribution preserves geographical evidence and uncertainty", () => {
+ const vm = require("node:vm");
+ const js = fs.readFileSync("js/ui/nature-explorer.js","utf8");
+ const start = js.indexOf("const faunaFactProfiles=");
+ const end = js.indexOf("\nfunction factLink",start);
+ const p = vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;").emne_fauna_brungylte;
+ assert.equal(p.latin,"Acantholabrus palloni");
+ for (const term of ["Gabon","Midt-Norge","Skagerrak","tyder på","dårlig kartlagt"]) assert.ok(p.distribution.includes(term),term);
+ assert.equal(p.distributionSource,"https://pmc.ncbi.nlm.nih.gov/articles/PMC6225840/");
+ assert.match(p.distributionSourceLabel,/PeerJ/);
+ assert.match(p.distributionSource2,/naturalis\.nl/);
+ assert.match(p.reproduction,/ikke tilstrekkelig belegg/);
+ assert.equal(p.redlist.code,"LC");
+ assert.equal(p.redlist.year,2021);
+ assert.equal(p.lifespan,undefined);
+});

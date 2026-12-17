@@ -417,9 +417,11 @@ const faunaFactProfiles={
   "emne_fauna_brungylte": {
     "latin": "Acantholabrus palloni",
     "size": "Omtrent 25 cm",
-    "distribution": "Middelhavet og atlantiske farvann ved Nord-Afrika. Norsk utbredelse er dårlig kjent.",
+    "distribution": "Middelhavet og det østlige Atlanterhavet fra Gabon til Midt-Norge, også Madeira, Azorene og Kanariøyene. Gjentatte fangster i svensk Skagerrak tyder på etablert forekomst; utbredelsen i norske farvann er fortsatt dårlig kartlagt.",
     "biologySource": "https://snl.no/brungylt",
-    "distributionSource": "https://snl.no/brungylt",
+    "distributionSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6225840/",
+    "distributionSourceLabel": "Näslund og Lundgren (2018), PeerJ",
+    "distributionSource2": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109590",
     "sourceLabel": "Store norske leksikon",
     "redlist": {
       "code": "LC",
@@ -3722,7 +3724,7 @@ function speciesFacts(a){
  if(p.distribution){
   const s=node("section","ne-detail-section");
   s.appendChild(node("h3","","Utbredelse"));s.appendChild(node("p","",p.distribution));
-  factLink(s,"Utbredelse: "+(p.distributionSource?.includes("artsdatabanken.no")?"Artsdatabanken":p.distributionSource?.includes("fishbase.")?"FishBase":sourceLabel),p.distributionSource);detailTarget.appendChild(s);
+  factLink(s,"Utbredelse: "+(p.distributionSourceLabel||(p.distributionSource?.includes("artsdatabanken.no")?"Artsdatabanken":p.distributionSource?.includes("fishbase.")?"FishBase":sourceLabel)),p.distributionSource);if(p.distributionSource2&&p.distributionSource2!==p.distributionSource)factLink(s,"Supplerende utbredelseskilde",p.distributionSource2);detailTarget.appendChild(s);
  }
  if(p.localEvidence){
   const s=node("section","ne-detail-section ne-local-evidence");
