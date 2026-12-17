@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -364,4 +364,41 @@ test('9D-58 idle offered capacity reduces dispatch allowance without creating ne
  const s=capacityFixture({firstDayDemand:false,baseTrips:2}),a=advancePilot(s,1440),r=pilotFreightReview(a).carrierCapacity[0];
  assert.equal(r.utilizationBps,0);assert.equal(r.reason,'reduce');assert.equal(r.tripLimit,1);
  const b=advancePilot(a,1800);assert.equal(pilotFreightReview(b).ordered,1);assert.equal(Object.keys(b.profiles).length,108);
+});
+
+function investmentFixture({costOre=1000,protectedOre=0,rentOre=100}={}){
+ return replenishmentBase(1,(w,p,c)=>{
+  p.d3.freightEmployment={synthetic:true,carrierId:'c0'};
+  c.opening[0].units=108;
+  const first=c.offers[0],d=c.demands[0];
+  c.offers=[0,1].flatMap(day=>[0,3].map(driver=>({...structuredClone(first),id:'cap-'+day+'-'+driver,contract:{...first.contract,driverId:'d'+driver,departMinute:day*1440+10},terms:{...first.terms,driverId:'d'+driver}})));
+  c.demands=[0,1].flatMap(day=>[0,1].filter(()=>true).map(i=>({...d,id:'cap-demand-'+day+'-'+i,earliestMinute:day*1440,deadlineMinute:day*1440+45})));
+  w.catalog['listing-c0'].outfitPurchase.secondhand.business.operations.rentOre=rentOre;
+  c.carrierCapacity=[{synthetic:true,carrierId:'c0',windowDays:1,minTrips:1,baseTrips:1,maxTrips:3,expandBps:10000,reduceBps:2500,minimumCashOre:0}];
+  c.carrierInvestment=[{synthetic:true,carrierId:'c0',assetId:'carrier-extra',costOre,usefulLifeDays:10,protectedOre,maxPaybackDays:10}];
+ });
+}
+
+test('9D-59 expansion requires funded equipment before additional dispatch',()=>{
+ const s=investmentFixture(),a=advancePilot(s,1440),r=pilotFreightReview(a).carrierInvestment[0];
+ assert.equal(r.ready,true);assert.equal(r.effectiveTripLimit,1);assert.equal(r.estimatedPaybackDays,1);
+ const cash=businessEconomyReview(a,'c0').balanceOre;
+ const b=acquireCarrierExpansion(a,{synthetic:true,accepted:true,carrierId:'c0'});
+ assert.equal(businessEconomyReview(b,'c0').balanceOre,cash-1000);
+ assert.equal(businessEquipmentReview(b,'c0').investmentOre,1000);
+ assert.equal(pilotFreightReview(b).carrierInvestment[0].effectiveTripLimit,2);
+ assert.throws(()=>acquireCarrierExpansion(b,{synthetic:true,accepted:true,carrierId:'c0'}));
+ assert.equal(pilotFreightReview(advancePilot(a,1800)).ordered,2);
+ const c=advancePilot(b,1800);assert.equal(pilotFreightReview(c).ordered,3);assert.equal(c.economy.accounts.d0.earnedOre+c.economy.accounts.d3.earnedOre,39000);
+ assert.ok(reconcileEconomy(c,'d0').ok&&reconcileEconomy(c,'d3').ok);
+ const next=advancePilot(c,2880);assert.equal(businessEquipmentReview(next,'c0').depreciationOre,100);
+ assert.deepEqual(pilotFreightReview(next),pilotFreightReview(JSON.parse(JSON.stringify(next))));
+});
+test('9D-59 protected funds, payback and explicit consent block ungrounded equipment purchase',()=>{
+ for(const o of [{protectedOre:20000000},{costOre:10000},{rentOre:2000}]){
+  const s=advancePilot(investmentFixture(o),1440);assert.equal(pilotFreightReview(s).carrierInvestment[0].ready,false);
+  assert.throws(()=>acquireCarrierExpansion(s,{synthetic:true,accepted:true,carrierId:'c0'}));
+  assert.equal(businessEquipmentReview(s,'c0').investmentOre,0);
+ }
+ const s=advancePilot(investmentFixture(),1440);assert.throws(()=>acquireCarrierExpansion(s,{synthetic:true,accepted:false,carrierId:'c0'}));
 });
