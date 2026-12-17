@@ -854,6 +854,34 @@ export function macroHistoryReview(s){
  });
  return {synthetic:true,authority:'read-only',startedMinute:m.startedMinute,basket:structuredClone(m.basket),rows,scope:'Fixed authored retail pack basket, not CPI; real recorded aggregate income deflated at week-end price. Weekly gross receipts include intermediate trade; not GDP. No forecast or official unemployment measure.'};
 }
+export function businessCycleReview(s,{thresholdBps=500,minimumSignals=2,persistenceWeeks=2}={}){
+ validate(s);
+ if(!int(thresholdBps)||thresholdBps<1||thresholdBps>10000||!int(minimumSignals)||minimumSignals<2||minimumSignals>5||!int(persistenceWeeks)||persistenceWeeks<2||persistenceWeeks>12)throw Error('Invalid cycle thresholds');
+ const m=macroHistoryReview(s);if(!m)return null;
+ const real=m.basket.length>0,base=m.rows[0].basketCostOre;
+ const deflate=(v,r)=>v===null?null:real?Number(BigInt(v)*BigInt(base)/BigInt(r.basketCostOre)):v;
+ const indicators=r=>({employment:r.employed,income:real?r.weekly.realIncomeOre:r.weekly.nominalIncomeOre,householdSpending:deflate(r.weekly.householdSpentOre,r),businessReceipts:deflate(r.weekly.businessReceiptsOre,r),freightTrips:r.weekly.freightDeliveredTrips});
+ const change=(a,b)=>{
+  if(a===null||b===null)return {direction:'unavailable',changeBps:null};
+  if(!int(a)||!int(b))throw Error('Invalid cycle indicator');
+  if(a===0)return {direction:b===0?'flat':'up',changeBps:null};
+  const d=BigInt(b)-BigInt(a),ratio=d*10000n/BigInt(a),absolute=ratio<0n?-ratio:ratio;
+  return {direction:absolute<BigInt(thresholdBps)?'flat':ratio<0n?'down':'up',changeBps:Number.isSafeInteger(Number(ratio))?Number(ratio):null};
+ };
+ let downStreak=0,upStreak=0,inContraction=false;
+ const rows=m.rows.map((r,i)=>{
+  if(i<2)return {minute:r.minute,status:'insufficient-history',signals:[],up:0,down:0,downStreak:0,upStreak:0};
+  const a=indicators(m.rows[i-1]),b=indicators(r);
+  const signals=Object.keys(a).map(key=>({key,previous:a[key],current:b[key],...change(a[key],b[key])}));
+  const up=signals.filter(x=>x.direction==='up').length,down=signals.filter(x=>x.direction==='down').length;
+  let status='mixed-or-stable';
+  if(down>=minimumSignals&&down>up){downStreak++;upStreak=0;status=downStreak>=persistenceWeeks?'persistent-contraction':'contraction-signal';if(downStreak>=persistenceWeeks)inContraction=true;}
+  else if(up>=minimumSignals&&up>down){upStreak++;downStreak=0;status=inContraction?'recovery-signal':'expansion-signal';if(upStreak>=persistenceWeeks){status=inContraction?'recovery-confirmed':'persistent-expansion';inContraction=false;}}
+  else {downStreak=0;upStreak=0;}
+  return {minute:r.minute,status,signals,up,down,downStreak,upStreak};
+ });
+ return {synthetic:true,authority:'read-only',thresholdBps,minimumSignals,persistenceWeeks,monetaryBasis:real?'fixed-basket-real':'nominal',rows,latest:rows.at(-1),scope:'Heuristic signals from observed weekly flows and recorded employment, not GDP recession dating or causal identification. Mixed and stable periods do not establish recovery. No policy or balance changes.'};
+}
 function grantBalance(p,charges){
  if(!p.publicGrant)return null;
  const {appropriationOre,perSessionOre}=p.publicGrant;
