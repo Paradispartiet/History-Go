@@ -140,6 +140,11 @@
     summary.innerHTML = '<article><h2>Fagforløp</h2><p>' + sets + ' registrerte sett · ' + questions + ' flervalgsoppgaver. ' + eligible + ' sett passerer statusporten; ' + (sets - eligible) + ' er blokkert av pakkestatus. Ingen full mestring er dokumentert her.</p></article>' +
       '<article><h2>Foreslått kompetansestige</h2><p>' + assessment.levels.map(level => esc(level.label)).join(' → ') + '. Sertifisering er ikke aktivert.</p></article>';
     hero.appendChild(summary);
+    const student = document.createElement('a');
+    student.className = 'fagverk-portal-compat';
+    student.href = 'emner.html?education=1#educationStudentProfile';
+    student.textContent = 'Min studieprofil →';
+    hero.appendChild(student);
   }
 
   function cardHtml(item, label, badge, institution = null) {
