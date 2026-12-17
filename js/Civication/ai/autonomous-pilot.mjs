@@ -800,6 +800,60 @@ export function societyAccountsReview(state){
  const checks={wageTaxMatched,businessTaxMatched,grantMatched,assistanceMatched,wageCoverage,grossPayrollMatched:householdWages.earnedOre===householdWages.paidOre+householdWages.unpaidOre,freightTradeMatched:freight?.tradeBalanced??true};
  return {synthetic:true,authority:'read-only',minute:w.minute,employment:work,households:{cash:distribution('balanceOre'),recordedDisposableIncome:distribution('disposableRecordedIncomeOre'),wages:householdWages,assistanceOre:total(households,'aidOre'),spentOre:total(households,'spentOre'),arrearsOre:total(households,'arrearsOre')},businesses:{count:businesses.length,operatingCount:businesses.filter(r=>r.operatingResultOre!==null).length,cashOre:total(businesses,'balanceOre'),grossReceiptsOre:total(businesses,'receiptsOre')+total(businesses,'freightReceivedOre'),operatingResultOre:total(businesses,'operatingResultOre',true),wages:businessWages,rows:businesses},production:{products,freightDeliveredTrips:freight?.competition?.totalDeliveredTrips??null},government,checks,ok:Object.values(checks).every(Boolean),scope:'Cumulative synthetic accounts, not GDP, annual income, net wealth or official unemployment. Gross receipts include intermediate transactions. Recorded disposable income includes paid wages less wage tax, assistance and dividends only; inequality is across individual accounts, not equivalized households.'};
 }
+function macroBasketCost(w,basket,minute){
+ let n=0;
+ for(const r of basket){
+  const e=w.catalog[r.productId];
+  if(e?.kind!=='business-purchase'||!int(r.packs)||r.packs<1||r.packs>10000)throw Error('Invalid macro basket product');
+  const amount=retailPriceAt(w,r.productId,minute)*r.packs;
+  if(!int(amount)||!int(n+amount))throw Error('Unsafe basket cost');
+  n+=amount;
+ }
+ if(basket.length&&!n)throw Error('Zero macro basket cost');
+ return basket.length?n:null;
+}
+function macroSnapshot(s,basket){
+ const r=societyAccountsReview(s),h=r.households,b=r.businesses,g=r.government;
+ if(!r.ok)throw Error('Unreconciled macro snapshot');
+ return {minute:r.minute,population:r.employment.population,employed:r.employment.employed,careerWithoutJob:r.employment.careerWithoutJob,householdCashOre:h.cash.totalOre,recordedIncomeOre:h.recordedDisposableIncome.totalOre,grossWagesOre:h.wages.paidOre,wageTaxOre:h.wages.taxOre,householdSpentOre:h.spentOre,businessReceiptsOre:b.grossReceiptsOre,businessResultOre:b.operatingResultOre,freightDeliveredTrips:r.production.freightDeliveredTrips??0,governmentCashOre:g?.balanceOre??null,governmentTaxOre:g?(g.totalTaxOre??g.taxOre):null,governmentSpendingOre:g?g.assistanceOre+g.educationPaidOre:null,basketCostOre:macroBasketCost(s.calendar,basket,r.minute)};
+}
+function validateMacroHistory(s){
+ const m=s.macroHistory;if(!m)return;
+ const w=s.calendar;
+ if(m.synthetic!==true||m.accepted!==true||w.archive||!Array.isArray(m.basket)||m.basket.length>40||new Set(m.basket.map(r=>r.productId)).size!==m.basket.length||!Array.isArray(m.rows)||!m.rows.length||!int(m.startedMinute)||m.startedMinute%10080||m.startedMinute>w.minute)throw Error('Invalid macro history');
+ if(m.rows.length!==Math.floor((w.minute-m.startedMinute)/10080)+1)throw Error('Missing macro history checkpoint');
+ for(const [i,r] of m.rows.entries()){
+  if(r.minute!==m.startedMinute+i*10080||r.basketCostOre!==macroBasketCost(w,m.basket,r.minute)||!['population','employed','careerWithoutJob','householdCashOre','recordedIncomeOre','grossWagesOre','wageTaxOre','householdSpentOre','businessReceiptsOre','freightDeliveredTrips'].every(k=>int(r[k]))||!Number.isSafeInteger(r.businessResultOre)||!['governmentCashOre','governmentTaxOre','governmentSpendingOre'].every(k=>r[k]===null||int(r[k]))||r.employed>r.population||r.careerWithoutJob>r.population||r.wageTaxOre>r.grossWagesOre)throw Error('Invalid macro snapshot');
+  if(i&&['recordedIncomeOre','grossWagesOre','wageTaxOre','householdSpentOre','businessReceiptsOre','freightDeliveredTrips'].some(k=>r[k]<m.rows[i-1][k]))throw Error('Nonmonotonic macro flows');
+ }
+}
+function recordMacroHistory(s){
+ const m=s.macroHistory;if(!m||s.calendar.minute%10080!==0)return;
+ if(m.rows.at(-1).minute===s.calendar.minute)return;
+ m.rows.push(macroSnapshot(s,m.basket));validateMacroHistory(s);
+}
+export function enableMacroHistory(state,{synthetic,accepted,basket=[]}={}){
+ validate(state);
+ if(synthetic!==true||accepted!==true||state.calendar.minute%10080!==0||state.macroHistory||!Array.isArray(basket)||basket.length>40||new Set(basket.map(r=>r?.productId)).size!==basket.length)throw Error('Invalid macro history consent');
+ const s=structuredClone(state);initializeBusinesses(s);
+ const normalized=basket.map(r=>({productId:r.productId,packs:r.packs}));
+ macroBasketCost(s.calendar,normalized,s.calendar.minute);
+ s.macroHistory={synthetic:true,accepted:true,startedMinute:s.calendar.minute,basket:normalized,rows:[macroSnapshot(s,normalized)]};
+ validateMacroHistory(s);return s;
+}
+export function macroHistoryReview(s){
+ validate(s);validateMacroHistory(s);
+ const m=s.macroHistory;if(!m)return null;
+ const base=m.rows[0].basketCostOre,ratio=(n,d)=>d>0?Number(BigInt(n)*10000n/BigInt(d)):null;
+ const rows=m.rows.map((r,i)=>{
+  const p=m.rows[i-1],delta=k=>p&&r[k]!==null&&p[k]!==null?r[k]-p[k]:null;
+  const nominalIncomeOre=delta('recordedIncomeOre'),priceIndexBps=base===null?null:ratio(r.basketCostOre,base);
+  const realIncomeOre=nominalIncomeOre===null||base===null?null:Number(BigInt(nominalIncomeOre)*BigInt(base)/BigInt(r.basketCostOre));
+  if(realIncomeOre!==null&&!int(realIncomeOre))throw Error('Unsafe real income');
+  return {...r,priceIndexBps,priceChangeBps:p&&base!==null?ratio(r.basketCostOre,p.basketCostOre)-10000:null,weekly:{nominalIncomeOre,realIncomeOre,grossWagesOre:delta('grossWagesOre'),householdSpentOre:delta('householdSpentOre'),businessReceiptsOre:delta('businessReceiptsOre'),businessResultOre:delta('businessResultOre'),freightDeliveredTrips:delta('freightDeliveredTrips'),governmentTaxOre:delta('governmentTaxOre'),governmentSpendingOre:delta('governmentSpendingOre')}};
+ });
+ return {synthetic:true,authority:'read-only',startedMinute:m.startedMinute,basket:structuredClone(m.basket),rows,scope:'Fixed authored retail pack basket, not CPI; real recorded aggregate income deflated at week-end price. Weekly gross receipts include intermediate trade; not GDP. No forecast or official unemployment measure.'};
+}
 function grantBalance(p,charges){
  if(!p.publicGrant)return null;
  const {appropriationOre,perSessionOre}=p.publicGrant;
@@ -2058,6 +2112,7 @@ export function advancePilot(state,target){
  if(!s.social)initializeSocial(s);
  initializeGroups(s);initializeEconomy(s);initializeCareer(s);initializeCulture(s);initializeBusinesses(s);
  if(s.publicFinance)publicTreasury(s);
+ validateMacroHistory(s);
  while(s.calendar.minute<target){
   if(s.calendar.minute===s.nextDecision)choose(s);
   // Settle a planned after-work stop before later transport completes. This
@@ -2082,6 +2137,7 @@ export function advancePilot(state,target){
   }
   if(s.calendar.freight)for(const l of s.calendar.legs)if(l.bookingId.startsWith('["9d50-freight",')&&['active','pending'].includes(l.status)&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
   settle(s,boundary);
+  recordMacroHistory(s);
  }
  return s;
 }
