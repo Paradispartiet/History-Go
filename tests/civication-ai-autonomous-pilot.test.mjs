@@ -4833,3 +4833,35 @@ test('9D-51F5b replacement rejects duplicate, premature, unfunded and forged rec
  const missing=structuredClone(b);missing.calendar.equipmentReplacements=[];
  assert.throws(()=>businessEquipmentReplacementReview(missing,'reuse-store'));
 });
+
+
+import {enableAutonomousReinvestment,autonomousReinvestmentReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const reinvestmentTerms={...equipmentDecisionTerms,accepted:true,newAssetId:'tool-2',name:'Nytt produksjonsutstyr',investmentBudgetOre:60000,newServiceCostOre:5000};
+test('9D-51F5c explicit one-shot capital authorization is immutable and bounded',()=>{
+ const a=advanceTo(wearFixture(),10600),before=JSON.stringify(a),b=enableAutonomousReinvestment(a,reinvestmentTerms);
+ assert.equal(JSON.stringify(a),before);
+ assert.equal(autonomousReinvestmentReview(b,'tool-1').reason,'not-effective');
+ assert.equal(autonomousReinvestmentReview(b,'tool-1').remainingBudgetOre,60000);
+ assert.throws(()=>enableAutonomousReinvestment(b,reinvestmentTerms));
+ for(const terms of [{accepted:false},{investmentBudgetOre:59999},{newAssetId:'tool-1'},{newServiceCostOre:60001},{installationMinutes:10}])assert.throws(()=>enableAutonomousReinvestment(a,{...reinvestmentTerms,...terms}));
+ const t=advanceTo(b,11521);
+ assert.equal(autonomousReinvestmentReview(t,'tool-1').reason,'not-fully-depreciated');
+ assert.equal(businessEquipmentReplacementReview(t,'reuse-store').rows.length,0);
+ assert.deepEqual(autonomousReinvestmentReview(t,'tool-1'),autonomousReinvestmentReview(JSON.parse(JSON.stringify(t)),'tool-1'));
+});
+test('9D-51F5c expired equipment without documented demand does not trigger automatic spending',()=>{
+ const a=advanceTo(learningProductionFixture(),9001),b=enableEquipmentWear(assignBusinessEquipment(acquireBusinessEquipment(a,{...technologyAsset,usefulLifeDays:1}),technologyAssignment),{...wearTerms,serviceCostOre:1});
+ const c=enableAutonomousReinvestment(b,reinvestmentTerms),t=advanceTo(c,11521);
+ assert.equal(businessEquipmentReview(t,'reuse-store').rows.length,1);
+ assert.equal(autonomousReinvestmentReview(t,'tool-1').spentOre,0);
+ assert.equal(autonomousReinvestmentReview(t,'tool-1').reason,'no-economic-replacement');
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ assert.ok(businessEconomyReview(t,'reuse-store').ok);
+});
+test('9D-51F5c existing explicit replacement consumes the one-shot opportunity without an extra automatic purchase',()=>{
+ const a=advanceTo(learningProductionFixture(),9001),b=enableEquipmentWear(assignBusinessEquipment(acquireBusinessEquipment(a,{...technologyAsset,usefulLifeDays:1}),technologyAssignment),{...wearTerms,serviceCostOre:1});
+ const c=advanceTo(enableAutonomousReinvestment(b,reinvestmentTerms),10600),d=replaceFullyDepreciatedEquipment(c,replacementTerms),t=advanceTo(d,11521);
+ assert.equal(businessEquipmentReplacementReview(t,'reuse-store').rows.length,1);
+ assert.equal(autonomousReinvestmentReview(t,'tool-1').reason,'already-replaced');
+ assert.equal(autonomousReinvestmentReview(t,'tool-1').spentOre,0);
+});
