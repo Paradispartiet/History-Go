@@ -541,8 +541,7 @@
       const alt = image?.getAttribute("alt") || label;
       const emoji = source.querySelector(".pc-round-emoji")?.textContent || "";
       const disclosure = source.querySelector(".pc-object-preview-disclosure")?.textContent || "";
-      const credit = image?.dataset.credit || source.dataset.imageCredit || "";
-      const signature = JSON.stringify([placeId, caption, src, alt, emoji, disclosure, credit]);
+      const signature = JSON.stringify([placeId, caption, src, alt, emoji, disclosure]);
       let slot = existing.get(id);
       if (!slot) {
         slot = document.createElement("div");
@@ -567,8 +566,6 @@
           const photo = document.createElement("img");
           photo.alt = alt;
           photo.src = src;
-          photo.dataset.caption = image.dataset.caption || source.dataset.imageCaption || alt;
-          photo.dataset.credit = credit;
           photo.addEventListener("error", () => photo.remove(), { once: true });
           button.append(photo);
         } else {
@@ -581,6 +578,17 @@
         text.textContent = [caption, disclosure].filter(Boolean).join(" · ");
         button.append(text);
         slot.replaceChildren(button);
+      }
+      // Metadata can arrive separately from the thumbnail. Keep focus and
+      // the existing zoom action intact while updating the same photo.
+      const photo = slot.querySelector("img");
+      if (photo && image) {
+        const description = image.dataset.caption || source.dataset.imageCaption || alt;
+        const credit = image.dataset.credit || image.dataset.imageCredit || source.dataset.imageCredit || source.dataset.credit || "";
+        const fullSrc = image.dataset.fullSrc || image.dataset.fullImage || "";
+        if (photo.dataset.caption !== description) photo.dataset.caption = description;
+        if (photo.dataset.credit !== credit) photo.dataset.credit = credit;
+        if (photo.dataset.fullSrc !== fullSrc) photo.dataset.fullSrc = fullSrc;
       }
       const parent = target === about ? about : target.parentElement;
       const before = next.get(target) || (target === about
@@ -645,7 +653,7 @@
     childList: true,
     attributes: true,
     attributeFilter: ["class", "hidden", "src", "alt",
-      "data-caption", "data-image-caption", "data-credit", "data-image-credit",
+      "data-caption", "data-image-caption", "data-credit", "data-image-credit", "data-full-src", "data-full-image",
       "data-collection-item-count", "aria-hidden", "aria-label", "data-round-ready", "data-current-place-id", "data-place-id", "data-collection-id", "data-person"]
   });
   window.addEventListener("hg:place-unified-ready", schedule);

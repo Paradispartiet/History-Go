@@ -109,7 +109,34 @@ try {
       assert.equal(await page.locator(".pc-sheet-hero-media > .pc-photo-expand").count(),0);
       await object.locator(".pc-photo-expand").tap();
       assert.equal(await viewer.locator("p").innerText(),"Monumentet · Fotoarkivet");
+      const source = page.locator("#pcObjectsIcon > img");
+      await source.evaluate(img=>{img.dataset.caption="Asbjørnsen-monumentet";});
+      await settle();
+      assert.equal(await viewer.locator("p").innerText(),"Asbjørnsen-monumentet · Fotoarkivet");
+      await source.evaluate(img=>{
+        const replacement=img.cloneNode();
+        replacement.alt="Monumentet i parken";
+        replacement.dataset.credit="Byarkivet";
+        replacement.dataset.fullSrc=img.src.replace("1600","2200");
+        img.replaceWith(replacement);
+      });
+      await page.waitForFunction(()=>document.querySelector("#pcImageViewer[open] p")?.textContent==="Asbjørnsen-monumentet · Byarkivet");
+      assert.equal(await viewer.locator("img").getAttribute("src"),picture);
       assert.deepEqual(await page.evaluate(()=>window.calls),["Gjenstander","Bygg og anlegg"]);
+      await viewer.getByText("Lukk").tap();
+      await viewer.waitFor({state:"hidden"});
+      await object.locator(".pc-photo-expand").tap();
+      assert.equal(await viewer.locator("img").evaluate(async img=>{await img.decode();return img.naturalWidth;}),2200);
+      await viewer.getByText("Lukk").tap();
+      await viewer.waitFor({state:"hidden"});
+      await source.evaluate(img=>{img.dataset.fullSrc="data:image/png;base64,AA==";});
+      await settle();
+      await object.locator(".pc-photo-expand").tap();
+      await page.waitForFunction(src=>{
+        const img=document.querySelector("#pcImageViewer[open] img");
+        return img?.currentSrc===src && img.naturalWidth===1600;
+      },picture);
+      assert.equal(await viewer.locator("p").innerText(),"Asbjørnsen-monumentet · Byarkivet");
       await viewer.getByText("Lukk").tap();
       await viewer.waitFor({state:"hidden"});
       // Profile sizes 1–4 reuse the same live owners. The synthetic names
@@ -134,6 +161,8 @@ try {
         });
         assert.deepEqual(layout,[size,size,true,0]);
       }
+      await page.locator("#pcHeaderHero > .pc-photo-expand").tap();
+      await viewer.waitFor();
       await page.evaluate(async()=>{
         const next={...window.PLACES[0],id:"kort",popupDesc:"Kort tekst",desc:"Kort tekst",objects:[],subplaces:[],brands:[]};
         window.PLACES=[next];
@@ -142,6 +171,7 @@ try {
         await window.HGPlaceCardCollections.apply();
       });
       await settle();
+      await viewer.waitFor({state:"hidden"});
       assert.equal(await object.count(),0);
       assert.equal(await structure.count(),0);
       assert.equal(await page.locator(".pc-side-stack:visible").count(),0);

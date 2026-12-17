@@ -45,14 +45,17 @@
   viewer.addEventListener("keydown", event => event.stopPropagation());
   viewer.addEventListener("close", () => {
     if (viewer.open) return;
-    active?.button.focus({ preventScroll:true });
+    if (active && active.placeId === card.dataset.currentPlaceId) active.button.focus({ preventScroll:true });
     active = null;
     full.removeAttribute("src");
   });
   full.onerror = () => {
     if (!active) return;
     if (full.src !== active.preview) full.src = active.preview;
-    else caption.textContent = "Bildet kunne ikke lastes.";
+    else {
+      active.failed = true;
+      caption.textContent = "Bildet kunne ikke lastes.";
+    }
   };
 
   function describe(image) {
@@ -60,7 +63,7 @@
     const aerial = image.closest(".pc-aerial-photo");
     const owner = image.closest(".pc-editorial-round-slot, .pc-structure-member, .pc-object-member, .pc-person, .pc-round-gallery-item, .pc-heading-hero");
     const detail = owner?.querySelector(".pc-photo-caption, .pc-round-gallery-caption, .pc-person-name")?.textContent;
-    const credit = image.dataset.credit || owner?.querySelector(".pc-round-gallery-credit, .pc-object-credit, .pc-structure-credit")?.textContent;
+    const credit = image.dataset.credit || image.dataset.imageCredit || owner?.querySelector(".pc-round-gallery-credit, .pc-object-credit, .pc-structure-credit")?.textContent;
     const parts = [];
     if (aerial && figure) {
       parts.push(figure.textContent.split(" · ")[0].trim());
@@ -92,7 +95,8 @@
     const preview = image.currentSrc || image.src;
     const larger = image.dataset.fullSrc || image.dataset.fullImage ||
       image.closest(".pc-aerial-photo a")?.href || preview;
-    active = { image, button, preview, placeId:card.dataset.currentPlaceId };
+    const round = image.closest("[data-pc-editorial-round]")?.getAttribute("data-pc-editorial-round");
+    active = { image, button, preview, round, placeId:card.dataset.currentPlaceId };
     setScale(false);
     full.alt = image.alt;
     caption.textContent = describe(image);
@@ -163,8 +167,25 @@
       button.remove();
       controls.delete(image);
     }
-    if (viewer.open && active && (!wanted.has(active.image) || active.placeId !== card.dataset.currentPlaceId ||
-        active.preview !== (active.image.currentSrc || active.image.src))) viewer.close();
+    if (!viewer.open || !active) return;
+    if (!roots.length || active.placeId !== card.dataset.currentPlaceId) return viewer.close();
+    // A collection may rebuild its controls while a photo is open. Reattach
+    // only to the same photo in the same collection, without reloading it.
+    if (active.round && !wanted.has(active.image)) {
+      const replacement = [...wanted].find(img =>
+        img.closest("[data-pc-editorial-round]")?.getAttribute("data-pc-editorial-round") === active.round &&
+        (img.currentSrc || img.src) === active.preview);
+      if (!replacement) return;
+      active.image = replacement;
+    }
+    const image = active.image;
+    if (!wanted.has(image) || active.preview !== (image.currentSrc || image.src)) return viewer.close();
+    active.button = controls.get(image);
+    if (!active.failed) {
+      full.alt = image.alt;
+      const description = describe(image);
+      if (caption.textContent !== description) caption.textContent = description;
+    }
   }
 
   function schedule() {
@@ -181,7 +202,8 @@
          (node.matches(popup) || node.querySelector(popup)))))) schedule();
   });
   observer.observe(document.body, {subtree:true, childList:true, attributes:true,
-    attributeFilter:["open","src","srcset","hidden","aria-hidden","class","data-current-place-id"]});
+    attributeFilter:["open","src","srcset","alt","data-caption","data-credit","data-image-credit",
+      "hidden","aria-hidden","class","data-current-place-id"]});
   document.addEventListener("load", event => {
     if (event.target instanceof HTMLImageElement && (card.contains(event.target) || event.target.closest(popup))) schedule();
   }, true);
