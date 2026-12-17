@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadDigitalCityPlaces } from './lib/digital-city-places.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
@@ -10,7 +11,16 @@ const categories = readJson('data/categories/category_contract.json');
 const indexDocument = readJson('data/places/places_index.json');
 const schema = readJson('data/places/regler/place_fagverk_v2.schema.json');
 const fagManifest = readJson('data/fag/fag_manifest.json');
-const indexRows = Array.isArray(indexDocument) ? indexDocument : indexDocument.places || [];
+const mapRows = Array.isArray(indexDocument) ? indexDocument : indexDocument.places || [];
+const { places: digitalCityRows } = loadDigitalCityPlaces({
+  exists: (file) => fs.existsSync(path.join(root, file)),
+  readJson
+});
+const mapIds = new Set(mapRows.map((row) => row.id));
+for (const row of digitalCityRows) {
+  if (mapIds.has(row.id)) throw new Error(`Digital-only city place ${row.id} must not be exported into the map index`);
+}
+const indexRows = [...mapRows, ...digitalCityRows];
 const portalById = new Map((portal.categories || []).map((row) => [row.id, row]));
 const mapping = registry.placePage?.fallbackSubjectByCategory || {};
 const allowedIndexKeys = new Set(['sourceFile', 'field', 'schema', 'level', 'status']);
@@ -301,6 +311,7 @@ const report = {
   schema: 'history-go.fagverk-place-page-coverage.v2',
   generatedFrom: [
     'data/places/places_index.json',
+    'data/cities/**/manifest.json',
     'data/places/**#fagverk',
     'data/places/regler/place_fagverk_v2.schema.json',
     'data/fagverk/fagverk_registry.json',
