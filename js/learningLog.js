@@ -122,7 +122,90 @@
     return { migrated: extras.length, skipped: false };
   }
 
+  // Study practice is a separate event type in the existing learning log.
+  // Cached profile IDs alone do not authorize reading or writing.
+  const STUDY_TYPE = "subject_pathway_practice";
+  const OWNER_KEY = "historygo_cloud_owner_v1";
+  const PROFILE_KEY = "aha_profile_id";
+  const validId = value => typeof value === "string" && /^[a-z0-9_:-]{1,200}$/i.test(value);
+  const validAttempt = value => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+  function localStudyOwnerMatches(owner) {
+    try { return Boolean(owner && localStorage.getItem(OWNER_KEY) === owner && localStorage.getItem(PROFILE_KEY) === owner); }
+    catch { return false; }
+  }
+
+  async function verifyStudyOwner() {
+    try {
+      const auth = global.HistoryGoAHAAuth;
+      if (!auth?.ready || !(await global.HGLoginGate?.ready)) return null;
+      const state = await auth.ready;
+      if (!state?.signed_in || !(state.readback?.ok || state.readback?.reason === "no_remote_historygo_payload")) return null;
+      const client = await auth.getClient();
+      const { data, error } = await client.auth.getUser();
+      const owner = data?.user?.id;
+      return !error && !data?.user?.is_anonymous && owner === state.profile_id && localStudyOwnerMatches(owner) ? owner : null;
+    } catch { return null; }
+  }
+
+  function validStudyEvent(event, owner) {
+    return event?.schema === 1 && event.type === STUDY_TYPE && event.ownerId === owner &&
+      validAttempt(event.id) && validId(event.subjectId) && validId(event.setId) &&
+      validId(event.categoryId) && event.targetId === event.setId &&
+      Array.isArray(event.questionIds) && event.questionIds.length === 5 &&
+      new Set(event.questionIds).size === 5 && event.questionIds.every(validId) &&
+      event.total === 5 && Number.isInteger(event.correctCount) && event.correctCount >= 0 &&
+      event.correctCount <= 5 && event.masteryRecorded === false &&
+      Number.isSafeInteger(event.ts) && event.ts > 0;
+  }
+
+  function readStudyLog() {
+    const raw = localStorage.getItem(LEARNING_KEY);
+    const events = raw === null ? [] : JSON.parse(raw);
+    if (!Array.isArray(events)) throw Error("Invalid learning log");
+    return events;
+  }
+
+  async function getStudyPracticeHistory(expectedOwner) {
+    if (!expectedOwner || await verifyStudyOwner() !== expectedOwner || !localStudyOwnerMatches(expectedOwner)) return null;
+    try {
+      const unique = new Map();
+      const conflicts = new Set();
+      for (const event of readStudyLog()) {
+        if (!validStudyEvent(event, expectedOwner)) continue;
+        if (unique.has(event.id) && JSON.stringify(unique.get(event.id)) !== JSON.stringify(event)) conflicts.add(event.id);
+        else unique.set(event.id, event);
+      }
+      return [...unique.values()].filter(event => !conflicts.has(event.id))
+        .sort((a, b) => a.ts - b.ts || a.id.localeCompare(b.id));
+    } catch { return null; }
+  }
+
+  async function recordStudyPractice(expectedOwner, input) {
+    if (!expectedOwner || await verifyStudyOwner() !== expectedOwner || !localStudyOwnerMatches(expectedOwner)) return { ok: false, reason: "owner_not_verified" };
+    try {
+      const event = {
+        schema: 1, type: STUDY_TYPE, ownerId: expectedOwner, id: input.id,
+        categoryId: input.categoryId, subjectId: input.subjectId, setId: input.setId,
+        targetId: input.setId, questionIds: input.questionIds,
+        correctCount: input.correctCount, total: 5, masteryRecorded: false, ts: input.ts
+      };
+      if (!validStudyEvent(event, expectedOwner)) return { ok: false, reason: "invalid_attempt" };
+      const events = readStudyLog();
+      const matches = events.filter(item => item?.type === STUDY_TYPE && item.id === event.id);
+      if (matches.length) return matches.every(item => JSON.stringify(item) === JSON.stringify(event))
+        ? { ok: true, duplicate: true } : { ok: false, reason: "attempt_conflict" };
+      if (!localStudyOwnerMatches(expectedOwner) || !safeWrite(LEARNING_KEY, events.concat(event))) return { ok: false, reason: "write_failed" };
+      dispatchProfileUpdate();
+      // Reuse the existing AHA backup scheduler, never a new database/key.
+      try { global.HistoryGoAHAAuth?.startAutosave?.(); global.HistoryGoAHAAuth?.scheduleAutosave?.(); } catch {}
+      return { ok: true, duplicate: false };
+    } catch { return { ok: false, reason: "invalid_learning_log" }; }
+  }
+
   const api = {
+    verifyStudyOwner,
+    getStudyPracticeHistory,
+    recordStudyPractice,
     getEvents,
     getQuizHistory,
     migrateLegacy,
