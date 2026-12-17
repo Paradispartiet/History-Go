@@ -883,6 +883,7 @@ function initializeBusinesses(s,initial=false){
  validateReinvestmentBudgets(s,contracts);
  validateCapitalStrategy(s,contracts);
  validateCapitalForecasts(s);
+ validateCapitalCalibration(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -3684,7 +3685,7 @@ export function businessReinvestmentBudgetReview(s,businessId){
 // 9D-51F6: deterministic marginal allocation. Gross receipts less purchase
 // price are an upper bound, not net profit; no claim of portfolio optimality.
 function capitalAllocationCandidates(s){
- const w=s.calendar,rows=[],history=new Map();
+ const w=s.calendar,rows=[],history=new Map(),forecasts=new Map();
  for(const p of w.autonomousReinvestmentPolicies??[]){
   const d=reinvestmentDecision(s,p);
   const assignment=(w.equipmentAssignments??[]).find(x=>x.assetId===p.assetId);
@@ -3698,13 +3699,19 @@ function capitalAllocationCandidates(s){
    if(!history.has(p.businessId))history.set(p.businessId,businessEquipmentReturnReview(s,p.businessId));
    learning=capitalExperienceAssessment(history.get(p.businessId),p,d.proposal,productId,strategy);
   }
-  const ready=d.ready&&!blocked&&learning?.approved!==false;
-  rows.push({...d,productId:productId??null,ready,reason:blocked?(already?'product-demand-already-allocated':'missing-product'):learning?.approved===false?learning.reason:d.reason,learning,
+  const calibrationPolicy=(w.capitalCalibrationPolicies??[]).find(x=>x.businessId===p.businessId&&x.effectiveMinute<=w.minute);
+  let calibration=null;
+  if(calibrationPolicy&&d.ready&&!blocked&&learning?.approved!==false){
+   if(!forecasts.has(p.businessId))forecasts.set(p.businessId,businessCapitalForecastReview(s,p.businessId));
+   calibration=capitalCalibrationAssessment(forecasts.get(p.businessId),calibrationPolicy,{productId,horizonDays:p.horizonDays,baselineGrossOre:learning?.cappedGrossOre??d.proposal.grossValueCeilingOre,purchaseOre:p.replacementCostOre,serviceReserveOre:p.newServiceCostOre,minimumCoverageBps:strategy?.minimumCoverageBps??10000});
+  }
+  const ready=d.ready&&!blocked&&learning?.approved!==false&&calibration?.approved!==false;
+  rows.push({...d,productId:productId??null,ready,reason:blocked?(already?'product-demand-already-allocated':'missing-product'):learning?.approved===false?learning.reason:calibration?.approved===false?calibration.reason:d.reason,learning,calibration,
    grossLessUpfrontOre:d.ready?d.proposal.grossLessUpfrontOre:0,
    saleSupportedUnits:d.ready?d.proposal.saleSupportedUnits:0,
    costOre:p.replacementCostOre});
  }
- return rows.sort((a,b)=>cmp(a.businessId,b.businessId)||Number(b.ready)-Number(a.ready)||(b.learning?.adjustedSurplusOre??b.grossLessUpfrontOre)-(a.learning?.adjustedSurplusOre??a.grossLessUpfrontOre)||b.saleSupportedUnits-a.saleSupportedUnits||a.costOre-b.costOre||cmp(a.assetId,b.assetId));
+ return rows.sort((a,b)=>cmp(a.businessId,b.businessId)||Number(b.ready)-Number(a.ready)||(b.calibration?.adjustedSurplusOre??b.learning?.adjustedSurplusOre??b.grossLessUpfrontOre)-(a.calibration?.adjustedSurplusOre??a.learning?.adjustedSurplusOre??a.grossLessUpfrontOre)||b.saleSupportedUnits-a.saleSupportedUnits||a.costOre-b.costOre||cmp(a.assetId,b.assetId));
 }
 export function businessCapitalAllocationReview(s,businessId){
  validate(s);const next=structuredClone(s);initializeBusinesses(next);
@@ -3837,11 +3844,11 @@ export function businessCapitalStrategyReview(s,businessId){
 // pre-forecast records remain readable; never fabricate a past forecast.
 function capitalForecastSnapshot(p,d,minute){
  const proposal=d.proposal,learning=d.learning;
- const grossOre=learning?.cappedGrossOre??proposal.grossValueCeilingOre;
- return {version:1,minute,horizonDays:p.horizonDays,endMinute:minute+p.horizonDays*1440,productId:d.productId,
+ const baselineGrossOre=learning?.cappedGrossOre??proposal.grossValueCeilingOre,grossOre=d.calibration?.adjustedGrossOre??baselineGrossOre;
+ return {version:d.calibration?2:1,minute,horizonDays:p.horizonDays,endMinute:minute+p.horizonDays*1440,productId:d.productId,
   scenarioExtraUnits:proposal.extraUnits,scenarioSaleUnits:proposal.saleSupportedUnits,scenarioGrossCeilingOre:proposal.grossValueCeilingOre,forecastGrossOre:grossOre,
   purchaseOre:p.replacementCostOre,serviceReserveOre:p.newServiceCostOre,forecastCapitalSurplusOre:grossOre-p.replacementCostOre-p.newServiceCostOre,
-  evidenceStatus:learning?.evidenceStatus??'unadjusted-scenario',sampleCount:learning?.sampleCount??0};
+  evidenceStatus:learning?.evidenceStatus??'unadjusted-scenario',sampleCount:learning?.sampleCount??0,...(d.calibration?{calibration:structuredClone(d.calibration)}:{})};
 }
 function validateCapitalForecasts(s){
  const w=s.calendar;
@@ -3850,13 +3857,16 @@ function validateCapitalForecasts(s){
   const p=(w.autonomousReinvestmentPolicies??[]).find(x=>x.businessId===row.businessId&&x.assetId===row.oldAssetId&&x.newAssetId===row.newAssetId);
   const a=(w.equipmentAssignments??[]).find(x=>x.assetId===row.oldAssetId),productId=w.catalog[a?.eventId]?.businessEmployment?.production?.eventId;
   const strategy=(w.capitalStrategyPolicies??[]).find(x=>x.businessId===row.businessId&&x.effectiveMinute<=row.minute);
-  if(row.autonomousReinvestment!==true||!p||!a||!productId||!f||f.version!==1||f.minute!==row.minute||f.horizonDays!==p.horizonDays||f.endMinute!==row.minute+p.horizonDays*1440||f.productId!==productId||
+  const baseGross=f?.version===2?f.calibration?.baselineGrossOre:f?.forecastGrossOre;
+  if(row.autonomousReinvestment!==true||!p||!a||!productId||!f||![1,2].includes(f.version)||f.minute!==row.minute||f.horizonDays!==p.horizonDays||f.endMinute!==row.minute+p.horizonDays*1440||f.productId!==productId||
    !int(f.scenarioExtraUnits)||!f.scenarioExtraUnits||!int(f.scenarioSaleUnits)||!f.scenarioSaleUnits||f.scenarioSaleUnits>f.scenarioExtraUnits||
-   !int(f.scenarioGrossCeilingOre)||!int(f.forecastGrossOre)||f.forecastGrossOre>f.scenarioGrossCeilingOre||f.scenarioGrossCeilingOre<=row.costOre||f.purchaseOre!==row.costOre||f.serviceReserveOre!==p.newServiceCostOre||
+   !int(f.scenarioGrossCeilingOre)||!int(f.forecastGrossOre)||!int(baseGross)||f.forecastGrossOre>baseGross||baseGross>f.scenarioGrossCeilingOre||f.scenarioGrossCeilingOre<=row.costOre||f.purchaseOre!==row.costOre||f.serviceReserveOre!==p.newServiceCostOre||
    f.forecastCapitalSurplusOre!==f.forecastGrossOre-f.purchaseOre-f.serviceReserveOre||!int(f.sampleCount)||!['unadjusted-scenario','comparable-mature-sales','insufficient-mature-sales'].includes(f.evidenceStatus)||
    (!strategy?(f.evidenceStatus!=='unadjusted-scenario'||f.sampleCount!==0):(f.evidenceStatus==='unadjusted-scenario'||(f.evidenceStatus==='comparable-mature-sales')!==(f.sampleCount>=strategy.minimumSamples)))||
-   (f.evidenceStatus!=='comparable-mature-sales'&&f.forecastGrossOre!==f.scenarioGrossCeilingOre)||
-   (f.evidenceStatus==='comparable-mature-sales'&&BigInt(f.forecastGrossOre)*10000n<BigInt(f.purchaseOre+f.serviceReserveOre)*BigInt(strategy.minimumCoverageBps)))throw Error('Invalid capital forecast snapshot');
+   (f.evidenceStatus!=='comparable-mature-sales'&&baseGross!==f.scenarioGrossCeilingOre)||
+   (f.evidenceStatus==='comparable-mature-sales'&&BigInt(baseGross)*10000n<BigInt(f.purchaseOre+f.serviceReserveOre)*BigInt(strategy.minimumCoverageBps)))throw Error('Invalid capital forecast snapshot');
+  if(f.version===2)validateCalibrationSnapshot(w,row,f,strategy);
+  else if(f.calibration!==undefined)throw Error('Unexpected calibration snapshot');
  }
 }
 export function businessCapitalForecastReview(s,businessId){
@@ -3878,4 +3888,54 @@ export function businessCapitalForecastReview(s,businessId){
  rows.sort((a,b)=>a.minute-b.minute||cmp(a.assetId,b.assetId));
  const evaluated=rows.filter(x=>x.status==='evaluated');
  return {synthetic:true,authority:'read-only',businessId,minute:w.minute,rows,evaluatedCount:evaluated.length,inProgressCount:rows.filter(x=>x.status==='in-progress').length,grossTargetMetCount:evaluated.filter(x=>x.comparison.grossTargetMet).length,scope:'Stored decision-time scenario versus ordinary-first retail allocation through the original horizon. One service reserve, not full life-cycle cost. Before horizon no final variance; later sales do not change the horizon totals. Unsupported allocation and legacy purchases remain unscored. Not causal net profit or cryptographic proof of historical state.'};
+}
+
+
+// 9D-51F10: conservative forecast calibration. Use the original baseline
+// rather than recursively discounting already calibrated forecasts.
+function validateCapitalCalibration(s,contracts){
+ const w=s.calendar,rows=w.capitalCalibrationPolicies??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore capital calibration history');
+ for(const p of rows){
+  const wind=businessWindDownAt(w,p?.businessId);
+  if(p?.synthetic!==true||p.accepted!==true||!contracts.some(h=>h.businessId===p.businessId&&h.operations)||seen.has(p.businessId)||!int(p.publishedMinute)||p.publishedMinute>w.minute||wind&&p.publishedMinute>=wind.minute||p.effectiveMinute!==Math.floor(p.publishedMinute/1440)*1440+1440||!int(p.minimumSamples)||p.minimumSamples<1||p.minimumSamples>20||!int(p.maximumSamples)||p.maximumSamples<p.minimumSamples||p.maximumSamples>100)throw Error('Invalid capital calibration policy');
+  seen.add(p.businessId);
+ }
+}
+export function enableBusinessCapitalCalibration(s,{synthetic,accepted,businessId,minimumSamples,maximumSamples}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit capital calibration required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,businessId))throw Error('Business winding down');
+ (w.capitalCalibrationPolicies??=[]).push({synthetic:true,accepted:true,businessId,minimumSamples,maximumSamples,publishedMinute:w.minute,effectiveMinute:Math.floor(w.minute/1440)*1440+1440});
+ validateCapitalCalibration(next,next.businessContracts??[]);return next;
+}
+function capitalCalibrationAssessment(history,policy,{productId,horizonDays,baselineGrossOre,purchaseOre,serviceReserveOre,minimumCoverageBps}){
+ const samples=(history?.rows??[]).filter(x=>x.status==='evaluated'&&x.forecast.productId===productId&&x.forecast.horizonDays===horizonDays).sort((a,b)=>b.forecast.endMinute-a.forecast.endMinute||cmp(a.assetId,b.assetId)).slice(0,policy.maximumSamples).map(x=>({assetId:x.assetId,endMinute:x.forecast.endMinute,baselineGrossOre:x.forecast.calibration?.baselineGrossOre??x.forecast.forecastGrossOre,actualGrossOre:x.actual.grossOre}));
+ const baseline=samples.reduce((n,x)=>n+BigInt(x.baselineGrossOre),0n),actual=samples.reduce((n,x)=>n+BigInt(x.actualGrossOre),0n),mature=samples.length>=policy.minimumSamples&&baseline>0n;
+ const factorBps=mature?Number(actual>=baseline?10000n:actual*10000n/baseline):10000;
+ const adjustedGrossOre=Number(BigInt(baselineGrossOre)*BigInt(factorBps)/10000n),totalCostOre=purchaseOre+serviceReserveOre;
+ const approved=!mature||BigInt(adjustedGrossOre)*10000n>=BigInt(totalCostOre)*BigInt(minimumCoverageBps);
+ return {samples,minimumSamples:policy.minimumSamples,maximumSamples:policy.maximumSamples,evidenceStatus:mature?'calibrated':'insufficient-evaluated-history',factorBps,baselineGrossOre,adjustedGrossOre,totalCostOre,minimumCoverageBps,adjustedSurplusOre:adjustedGrossOre-totalCostOre,approved,reason:!mature?'insufficient-evaluated-history':approved?'calibrated-coverage-met':'calibrated-coverage-below-policy'};
+}
+function validateCalibrationSnapshot(w,row,f,strategy){
+ const c=f.calibration,p=(w.capitalCalibrationPolicies??[]).find(x=>x.businessId===row.businessId&&x.effectiveMinute<=row.minute);
+ if(!p||!c||!Array.isArray(c.samples)||c.samples.length>p.maximumSamples||c.minimumSamples!==p.minimumSamples||c.maximumSamples!==p.maximumSamples||c.minimumCoverageBps!==(strategy?.minimumCoverageBps??10000)||!int(c.baselineGrossOre)||c.totalCostOre!==f.purchaseOre+f.serviceReserveOre)throw Error('Invalid forecast calibration');
+ const seen=new Set();let baseline=0n,actual=0n;
+ for(const x of c.samples){
+  const prior=(w.equipmentReplacements??[]).find(y=>y.newAssetId===x?.assetId&&y.businessId===row.businessId&&y.autonomousReinvestment===true),q=prior?.capitalForecast;
+  if(!q||seen.has(x.assetId)||prior.minute>=row.minute||q.endMinute!==x.endMinute||x.endMinute>row.minute||q.productId!==f.productId||q.horizonDays!==f.horizonDays||x.baselineGrossOre!==(q.calibration?.baselineGrossOre??q.forecastGrossOre)||!int(x.actualGrossOre))throw Error('Invalid calibration sample');
+  seen.add(x.assetId);baseline+=BigInt(x.baselineGrossOre);actual+=BigInt(x.actualGrossOre);
+ }
+ const mature=c.samples.length>=p.minimumSamples&&baseline>0n,factor=mature?Number(actual>=baseline?10000n:actual*10000n/baseline):10000;
+ const gross=Number(BigInt(c.baselineGrossOre)*BigInt(factor)/10000n);
+ if(c.evidenceStatus!==(mature?'calibrated':'insufficient-evaluated-history')||c.factorBps!==factor||c.adjustedGrossOre!==gross||f.forecastGrossOre!==gross||c.adjustedSurplusOre!==gross-c.totalCostOre||c.approved!==true||c.reason!==(mature?'calibrated-coverage-met':'insufficient-evaluated-history')||mature&&BigInt(gross)*10000n<BigInt(c.totalCostOre)*BigInt(c.minimumCoverageBps))throw Error('Invalid forecast calibration arithmetic');
+}
+export function businessCapitalCalibrationReview(s,businessId,{productId,horizonDays,baselineGrossOre,purchaseOre,serviceReserveOre}={}){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ const p=(w.capitalCalibrationPolicies??[]).find(x=>x.businessId===businessId);
+ if(!p)return null;
+ const h=(next.businessContracts??[]).find(x=>x.businessId===businessId);
+ if(!h?.products?.some(x=>x.eventId===productId)||!int(horizonDays)||horizonDays<1||horizonDays>90||!int(baselineGrossOre)||!int(purchaseOre)||!purchaseOre||!int(serviceReserveOre)||!Number.isSafeInteger(purchaseOre+serviceReserveOre))throw Error('Invalid calibration scenario');
+ const strategy=(w.capitalStrategyPolicies??[]).find(x=>x.businessId===businessId&&x.effectiveMinute<=w.minute),active=w.minute>=p.effectiveMinute;
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,policy:{...p},active,assessment:active?capitalCalibrationAssessment(businessCapitalForecastReview(next,businessId),p,{productId,horizonDays,baselineGrossOre,purchaseOre,serviceReserveOre,minimumCoverageBps:strategy?.minimumCoverageBps??10000}):null,scope:'Most recent evaluated same-product and same-horizon forecasts only. Realized receipts divided by original pre-calibration baseline, capped at 100%; insufficient history leaves baseline unchanged. No upward speculation, no invented net profit. Stored sample amounts are consistency checked, not cryptographically verified.'};
 }
