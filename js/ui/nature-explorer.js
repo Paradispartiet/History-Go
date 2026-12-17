@@ -3467,11 +3467,12 @@ const faunaFactProfiles={
       "label": "Livskraftig",
       "year": 2021,
       "area": "Norge",
-      "source": "https://artsdatabanken.no/arter/takson/26532"
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/17621"
     },
-    "diet": "Små krepsdyr, bløtdyr, slangestjerner og mark.",
+    "diet": "Små krepsdyr, bløtdyr, slangestjerner og mark. En undersøkelse fra Vest-Skottland fant særlig børstemark, harpacticoide hoppekreps, muslingkreps og rundormer.",
     "dietSource": "https://www.fishbase.se/summary/Lumpenus_lampretaeformis",
     "dietSourceLabel": "FishBase",
+    "dietSource2": "https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/abs/some-notes-on-the-biology-of-the-snake-blenny-lumpenus-lampretaeformis-on-the-west-coast-of-scotland/3B3DC051CC8B63739CCA9C4B213AF79F",
     "lifespan": "Opptil 9 år i en studie fra Skottlands vestkyst.",
     "lifespanSource": "https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/abs/some-notes-on-the-biology-of-the-snake-blenny-lumpenus-lampretaeformis-on-the-west-coast-of-scotland/3B3DC051CC8B63739CCA9C4B213AF79F",
     "lifespanSourceLabel": "Gordon og Duncan, Journal of the Marine Biological Association",
@@ -3517,11 +3518,12 @@ const faunaFactProfiles={
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/28147"
     },
-    "diet": "Børstemark og krepsdyr.",
+    "diet": "Børstemark og krepsdyr. Ved Svalbard lever postlarvene særlig av hoppekreps i slekten Calanus og lagrer fett i en egen fettsekk. De går vanligvis over til bunnliv etter 2–3 år; studien fant overgang ved omtrent 8 cm og 3 års alder.",
     "dietSource": "https://nrm-fishbaselinux01.nrm.se/summary/3788",
     "dietSourceLabel": "FishBase",
-    "lifespan": "Opptil 6 år i en studie fra Gulf of Maine. Ved Svalbard er postlarver aldersbestemt til 1–5 år; dette er ikke en artsmaksimumsalder.",
-    "lifespanSource": "https://journalstaging.nafo.int/Volumes/Articles/id/689/Aspects-of-the-Population-Dynamics-and-Biology-of-the-Daubed-Shanny-dfnLeptoclinus-maculatusdfn-from-the-Gulf-of-Maine",
+    "dietSource2": "https://link.springer.com/article/10.1007/s12526-010-0079-3",
+    "lifespan": "Nelson mfl. (2024) fant opptil 6 år hos begge kjønn i Mainebukta. Artikkelen viser til en Svalbard-studie fra 2014 med opptil 10 år hos hunner og 12 år hos hanner. Dette er regionale aldersestimater, ikke en absolutt artsgrense.",
+    "lifespanSource": "https://journal.nafo.int/Volumes/Articles/ID/689/Aspects-of-the-Population-Dynamics-and-Biology-of-the-Daubed-Shanny-emLeptoclinus-maculatusem-from-the-Gulf-of-Maine",
     "lifespanSourceLabel": "Journal of Northwest Atlantic Fishery Science",
     "lifespanSource2": "https://link.springer.com/article/10.1007/s12526-010-0079-3",
     "reproduction": "Naturalis omtaler antatt gytevandring til grunt vann i oktober–desember. En studie av tidlige livsstadier ved Svalbard påpeker at nøyaktig gyte- og klekketid fortsatt var ukjent. Gyteperioden er derfor ikke sikkert fastslått.",
@@ -3741,7 +3743,7 @@ function speciesFacts(a){
  }
  if(p.diet){
   const s=node("section","ne-detail-section");s.appendChild(node("h3","","Føde"));s.appendChild(node("p","",p.diet));
-  factLink(s,"Kilde: "+(p.dietSourceLabel||sourceLabel),p.dietSource||p.biologySource);detailTarget.appendChild(s);
+  factLink(s,"Kilde: "+(p.dietSourceLabel||sourceLabel),p.dietSource||p.biologySource);if(p.dietSource2&&p.dietSource2!==p.dietSource)factLink(s,"Supplerende fødekilde",p.dietSource2);detailTarget.appendChild(s);
  }
  if(p.reproduction){
   const s=node("section","ne-detail-section ne-reproduction");s.appendChild(node("h3","","Reproduksjon"));s.appendChild(node("p","",p.reproduction));

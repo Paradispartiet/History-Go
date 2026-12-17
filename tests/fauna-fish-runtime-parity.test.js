@@ -129,3 +129,22 @@ test("Phase 86 retains source-qualified eelpout and hookear sculpin evidence", (
  assert.equal(p.emne_fauna_krokulke.size,"Opptil 15 cm");
  assert.equal(p.emne_fauna_krokulke.sizeSource,"https://www.fishbase.se/summary/Artediellus-atlanticus.html");
 });
+
+
+test("Phase 88 retains regional age and life-stage feeding evidence for pricklebacks", () => {
+ const vm = require("node:vm");
+ const js = fs.readFileSync("js/ui/nature-explorer.js","utf8");
+ const start = js.indexOf("const faunaFactProfiles=");
+ const end = js.indexOf("\nfunction factLink",start);
+ const p = vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ const l=p.emne_fauna_langhalet_langebarn, t=p.emne_fauna_tverrhalet_langebarn;
+ assert.equal(l.redlist.source,"https://lister.artsdatabanken.no/rodlisteforarter/2021/17621");
+ assert.equal(l.redlist.code,"LC");
+ assert.equal(l.dietSource2,"https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/abs/some-notes-on-the-biology-of-the-snake-blenny-lumpenus-lampretaeformis-on-the-west-coast-of-scotland/3B3DC051CC8B63739CCA9C4B213AF79F");
+ assert.match(l.diet,/Vest-Skottland.*rundormer/);
+ assert.equal(t.lifespanSource,"https://journal.nafo.int/Volumes/Articles/ID/689/Aspects-of-the-Population-Dynamics-and-Biology-of-the-Daubed-Shanny-emLeptoclinus-maculatusem-from-the-Gulf-of-Maine");
+ for(const term of ["6 år","Mainebukta","10 år hos hunner","12 år hos hanner","regionale aldersestimater"]) assert.ok(t.lifespan.includes(term),term);
+ assert.equal(t.dietSource2,"https://link.springer.com/article/10.1007/s12526-010-0079-3");
+ for(const term of ["Calanus","fettsekk","2–3 år","8 cm"]) assert.ok(t.diet.includes(term),term);
+ assert.match(js,/Supplerende fødekilde/);
+});
