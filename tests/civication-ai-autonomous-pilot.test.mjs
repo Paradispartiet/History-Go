@@ -5406,3 +5406,16 @@ test('9D-51F16 rejected or expired offers never change wholesale rates and agree
  const d=respondSupplierNegotiation(a,{...terms,response:'accept'}),bad=structuredClone(d);bad.calendar.supplierNegotiations[0].agreement.priceOre++;
  assert.throws(()=>businessSupplyReview(bad));
 });
+
+test('9D-51F16 active reservation retains original price across agreement activation',()=>{
+ const a=advanceTo(supplierNegotiationFixture(),10561),o=businessSupplierNegotiationReview(a,'reuse-store').offers[0],before=businessSupplyReview(a);
+ assert.equal(before.pending.length,1);assert.equal(before.reservedOre,5000);assert.equal(before.paidOre,5000);
+ const b=respondSupplierNegotiation(a,{synthetic:true,offerId:o.id,supplierId:'supplier',response:'accept'});
+ const c=advanceTo(b,10562),q=businessSupplyReview(c);
+ assert.equal(q.reservedOre,5000);assert.equal(q.paidOre,5000);
+ const d=advanceTo(c,11520),r=businessSupplyReview(d);
+ assert.deepEqual(r.completed.map(x=>x.costOre),[5000,5000]);assert.equal(r.paidOre,10000);assert.equal(r.receivedOre,10000);assert.ok(r.ok);
+ const e=advanceTo(d,12960),t=businessSupplyReview(e);
+ assert.deepEqual(t.completed.map(x=>x.costOre),[5000,5000,3500]);assert.ok(t.ok);
+ assert.ok(businessEconomyReview(e,'supplier').ok&&businessEconomyReview(e,'reuse-store').ok);
+});
