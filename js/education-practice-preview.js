@@ -67,18 +67,68 @@
     const progress = element('section', '', 'fagverk-learning-card');
     const progressTitle = element('h3', 'Min studieprogresjon');
     const progressSummary = element('p', 'Ingen øving registrert på denne siden ennå.');
-    const progressNotice = element('p', 'Resultatene gjelder bare denne åpne studiesiden. De lagres ikke som sertifikater eller varig kompetansehistorikk.');
+    const progressNotice = element('p', 'Denne oversikten gjelder den åpne studiesiden. Kontobundne resultater vises separat nedenfor; ingen av delene er sertifisering.');
     const history = element('ol');
     progress.append(progressTitle, progressSummary, progressNotice, history);
-    host.append(heading, back, notice, status, progress, list, review);
+    const saved = element('section', '', 'fagverk-learning-card');
+    const savedTitle = element('h3', 'Min lagrede studiehistorikk');
+    const savedSummary = element('p', 'Kontoeierskap må verifiseres før historikken kan vises.');
+    const savedNotice = element('p', 'Lokalt lagrede øvingsresultater inngår i eksisterende AHA-sikkerhetskopi. Dette er ikke en bekreftelse på skysynkronisering eller sertifisering.');
+    const savedHistory = element('ol');
+    saved.append(savedTitle, savedSummary, savedNotice, savedHistory);
+    host.append(heading, back, notice, status, progress, list, review, saved);
     article.prepend(host);
     let busy = false;
     let pending = null;
     let nextAttempt = 0;
+    let generation = 0;
+    const log = global.HGLearningLog;
     const attempts = new Map();
     const cards = new Map();
     let acceptedAttempts = 0;
+    async function refreshSaved() {
+      const current = generation;
+      if (!log?.verifyStudyOwner) return;
+      const owner = await log.verifyStudyOwner();
+      const entries = owner ? await log.getStudyPracticeHistory(owner) : null;
+      if (current !== generation) return;
+      savedHistory.replaceChildren();
+      if (!entries) {
+        savedSummary.textContent = 'Kontohistorikk utilgjengelig. Øving kan fortsatt gjennomføres uten varig lagring.';
+        return;
+      }
+      const relevant = entries.filter(event => {
+        const card = cards.get(event.subjectId + '::' + event.setId);
+        return event.categoryId === rootId && card &&
+          JSON.stringify(event.questionIds) === JSON.stringify(card.questionIds);
+      });
+      const best = new Map();
+      for (const event of relevant) {
+        const key = event.subjectId + '::' + event.setId;
+        best.set(key, Math.max(best.get(key) ?? 0, event.correctCount));
+      }
+      savedSummary.textContent = best.size + ' av ' + cards.size + ' fagforløp øvd · ' +
+        [...best.values()].filter(score => score >= 4).length + ' faktadeler bestått · ' + relevant.length + ' lagrede forsøk';
+      for (const event of [...relevant].reverse()) {
+        const card = cards.get(event.subjectId + '::' + event.setId);
+        savedHistory.appendChild(element('li', card.title + ': ' + event.correctCount + '/5'));
+      }
+    }
+    async function persistPractice(attempt, detail, card) {
+      if (!attempt.owner || !attempt.id || !log?.recordStudyPractice) return;
+      const current = generation;
+      const result = await log.recordStudyPractice(attempt.owner, {
+        id: attempt.id, categoryId: rootId, subjectId: detail.subjectId, setId: detail.setId,
+        questionIds: card.questionIds, correctCount: detail.correct, ts: Date.now()
+      });
+      if (current !== generation) return;
+      if (result.ok) await refreshSaved();
+      else savedSummary.textContent = 'Forsøket ble ikke lagret. Resultatet finnes bare i denne åpne studiesiden.';
+    }
     const reset = () => {
+      generation++;
+      savedHistory.replaceChildren();
+      savedSummary.textContent = 'Kontoeierskap må verifiseres før historikken kan vises.';
       pending = null;
       attempts.clear();
       acceptedAttempts = 0;
@@ -89,8 +139,8 @@
       for (const card of cards.values()) card.result.textContent = 'Ikke øvd på denne siden';
     };
     // Account change and restored pages invalidate in-memory evidence.
-    global.addEventListener('aha:auth-ready', reset);
-    global.addEventListener('historygo:aha-readback', reset);
+    global.addEventListener('aha:auth-ready', () => { reset(); void refreshSaved(); });
+    global.addEventListener('historygo:aha-readback', () => { reset(); void refreshSaved(); });
     global.addEventListener('pageshow', event => { if (event.persisted) reset(); });
     global.addEventListener('storage', event => {
       if (event.key === 'historygo_cloud_owner_v1' || event.key === 'aha_profile_id' ||
@@ -102,6 +152,7 @@
           detail.setId !== pending.setId || detail.practiceAttempt !== pending.attempt || detail.masteryRecorded !== false ||
           detail.total !== 5 || !Number.isInteger(detail.correct) ||
           detail.correct < 0 || detail.correct > 5) return;
+      const completedAttempt = pending;
       const key = pending.key;
       pending = null;
       const card = cards.get(key);
@@ -117,6 +168,7 @@
         '/5 · ' + (best >= 4 ? 'Faktadel bestått' : 'Øving gjenstår') + ' · Ingen sertifisering';
       const item = element('li', card.title + ': ' + detail.correct + '/5');
       history.prepend(item);
+      void persistPractice(completedAttempt, detail, card);
     });
     try {
       const [contract, registry, manifest] = await Promise.all([
@@ -152,7 +204,7 @@
           const detail = element('p', (row.subjectId === 'teknologi' ? 'Teknologi · ' : '') + '5 flervalg · fagøving');
           const key = row.subjectId + '::' + set.set_id;
           const result = element('p', 'Ikke øvd på denne siden');
-          cards.set(key, { result, title: set.title });
+          cards.set(key, { result, title: set.title, questionIds: set.questions.map(question => question.id) });
           const button = element('button', 'Start fagforløp');
           button.type = 'button';
           button.setAttribute('aria-label', 'Start fagforløp: ' + set.title);
@@ -160,10 +212,17 @@
             if (busy || button.disabled) return;
             busy = true;
             const attempt = ++nextAttempt;
-            pending = { key, subjectId: row.subjectId, setId: set.set_id, attempt };
+            pending = { key, subjectId: row.subjectId, setId: set.set_id, attempt, owner: null, id: null };
             button.disabled = true;
             status.textContent = 'Åpner ' + set.title + ' …';
             try {
+              if (log?.verifyStudyOwner) {
+                const current = generation;
+                const owner = await log.verifyStudyOwner();
+                if (current !== generation || pending?.attempt !== attempt) return;
+                pending.owner = owner;
+                pending.id = owner && global.crypto?.randomUUID ? global.crypto.randomUUID() : null;
+              }
               const started = await global.QuizEngine.startSubjectPathway(row.subjectId, set.set_id, review.id, attempt);
               if (!started) pending = null;
               status.textContent = started ? 'Fagforløpet er åpnet. Resultatet er øving, ikke sertifisering.' : 'Fagforløpet kunne ikke åpnes.';
@@ -181,6 +240,7 @@
         }
       }
       status.textContent = total + ' fagforløp · ' + total * 5 + ' flervalgsoppgaver';
+      void refreshSaved();
     } catch (error) {
       list.replaceChildren();
       cards.clear();
