@@ -5052,3 +5052,36 @@ test('9D-51F8 insufficient history is not treated as a failed investment and str
  assert.equal(businessCapitalStrategyReview(c,'reuse-store').active,false);
  assert.throws(()=>enableBusinessCapitalStrategy(c,{synthetic:true,accepted:true,businessId:'reuse-store',...historicalStrategy}));
 });
+
+
+import {businessCapitalForecastReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+test('9D-51F9 settlement freezes strategy-adjusted forecast without recognizing predicted receipts',()=>{
+ const a=competingCapitalFixture({strategy:historicalStrategy}),before=JSON.stringify(a),b=advanceTo(a,10081),r=businessCapitalForecastReview(b,'reuse-store'),q=r.rows[0];
+ assert.equal(r.inProgressCount,1);assert.equal(r.evaluatedCount,0);
+ assert.equal(q.assetId,'tool-c');assert.equal(q.status,'in-progress');assert.equal(q.comparison,null);
+ assert.deepEqual(q.forecast,{version:1,minute:10080,horizonDays:1,endMinute:11520,productId:'repaired-kit',scenarioExtraUnits:1,scenarioSaleUnits:1,scenarioGrossCeilingOre:18000,forecastGrossOre:18000,purchaseOre:800,serviceReserveOre:100,forecastCapitalSurplusOre:17100,evidenceStatus:'comparable-mature-sales',sampleCount:2});
+ assert.equal(q.actual.grossOre,0);assert.equal(q.actual.capitalSurplusOre,-800);
+ assert.deepEqual(businessCapitalForecastReview(JSON.parse(JSON.stringify(b)),'reuse-store'),r);
+ assert.equal(JSON.stringify(a),before);assert.ok(businessEconomyReview(b,'reuse-store').ok);
+});
+test('9D-51F9 horizon evaluation is stable across subsequent accounting periods and later maintenance',()=>{
+ const a=advanceTo(competingCapitalFixture(),10081),b=advanceTo(a,11520),c=advanceTo(b,12961);
+ const q=businessCapitalForecastReview(b,'reuse-store'),r=businessCapitalForecastReview(c,'reuse-store');
+ assert.equal(q.evaluatedCount,1);assert.equal(q.grossTargetMetCount,0);assert.equal(q.rows[0].status,'evaluated');
+ assert.deepEqual(q.rows[0].comparison,{grossVarianceOre:-18000,soldUnitVariance:-1,capitalSurplusVarianceOre:-17900,serviceVarianceOre:-100,grossTargetMet:false});
+ assert.deepEqual(q.rows,r.rows);
+ const d=serviceBusinessEquipment(c,{...serviceTerms,assetId:'tool-c',ref:'after-forecast-service'});
+ assert.equal(businessEquipmentReturnReview(d,'reuse-store').rows.find(x=>x.assetId==='tool-c').maintenanceExpenseOre,100);
+ assert.deepEqual(businessCapitalForecastReview(d,'reuse-store').rows,q.rows);
+ assert.ok(businessEconomyReview(d,'reuse-store').ok);assert.ok(Object.keys(d.profiles).every(id=>reconcileEconomy(d,id).ok));
+});
+test('9D-51F9 legacy forecast gaps remain unscored and inconsistent snapshots fail validation',()=>{
+ const a=advanceTo(competingCapitalFixture(),10081),legacy=structuredClone(a);
+ delete legacy.calendar.equipmentReplacements[0].capitalForecast;
+ const q=businessCapitalForecastReview(legacy,'reuse-store');
+ assert.equal(q.rows[0].status,'legacy-no-forecast');assert.equal(q.evaluatedCount,0);
+ for(const patch of [{endMinute:11521},{purchaseOre:801},{scenarioSaleUnits:2},{forecastGrossOre:18001},{forecastCapitalSurplusOre:0},{evidenceStatus:'comparable-mature-sales'}]){
+  const bad=structuredClone(a);Object.assign(bad.calendar.equipmentReplacements[0].capitalForecast,patch);
+  assert.throws(()=>businessCapitalForecastReview(bad,'reuse-store'));
+ }
+});
