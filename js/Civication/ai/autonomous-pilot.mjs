@@ -712,6 +712,8 @@ function businessContracts(w){
 }
 function fiscalPolicy(p){
  if(p?.synthetic!==true||p.accepted!==true||!int(p.openingCashOre)||!int(p.wageTaxBps)||p.wageTaxBps>10000)throw Error('Invalid public finance policy');
+ const z=p.stabilization;
+ if(z!==undefined&&(z?.synthetic!==true||z.accepted!==true||!int(z.dailySupplementOre)||!z.dailySupplementOre||!int(z.totalBudgetOre)||z.totalBudgetOre<z.dailySupplementOre||!int(z.maxDays)||z.maxDays<1||z.maxDays>90||!int(z.minimumTreasuryOre)))throw Error('Invalid stabilization policy');
  const t=p.businessTax;
  if(t!==undefined&&(t?.synthetic!==true||t.accepted!==true||!int(t.rateBps)||t.rateBps>10000||!Array.isArray(t.businessIds)||!t.businessIds.length||new Set(t.businessIds).size!==t.businessIds.length||!t.businessIds.every(id=>typeof id==='string'&&id.length)))throw Error('Invalid business tax policy');
  const b=p.weeklyTaxBrackets;
@@ -731,6 +733,7 @@ function publicTreasury(s){
  fiscalPolicy(s.publicFinance);
  if(s.calendar.archive)throw Error('Restore public finance history');
  const {taxOre,assistanceOre}=publicHouseholdFlows(s),openingCashOre=s.publicFinance.openingCashOre;
+ const stabilization=s.publicFinance.stabilization?stabilizationPaid(s):null;
  let educationPaidOre=0,educationReservedOre=0;
  const w=s.calendar,policies=w.educationFundingPolicies??[];
  for(const businessId of new Set(policies.filter(p=>p.publicGrant).map(p=>p.businessId))){
@@ -753,7 +756,7 @@ function publicTreasury(s){
   const protectedAssistanceOre=Math.min(assistanceRemainingOre,Math.max(0,limits.protectedAssistanceOre-assistanceOre));
   budget={educationRemainingOre,assistanceRemainingOre,protectedAssistanceOre,educationAvailableOre:Math.min(educationRemainingOre,Math.max(0,availableOre-protectedAssistanceOre)),assistanceAvailableOre:Math.min(assistanceRemainingOre,availableOre)};
  }
- return {synthetic:true,openingCashOre,taxOre,...(s.publicFinance.businessTax?{businessTaxOre,totalTaxOre,businessTaxRows}:{}),assistanceOre,educationPaidOre,educationReservedOre,balanceOre,availableOre,...(budget?{budget}:{}),scope:'Synthetic weekly wage tax (flat or marginal), means-tested assistance and completed education grants; optional weekly business profit-based payments; no other taxes, debt or automatic appropriations'};
+ return {synthetic:true,openingCashOre,taxOre,...(s.publicFinance.businessTax?{businessTaxOre,totalTaxOre,businessTaxRows}:{}),assistanceOre,...(stabilization?{stabilization}:{}),educationPaidOre,educationReservedOre,balanceOre,availableOre,...(budget?{budget}:{}),scope:'Synthetic weekly wage tax (flat or marginal), means-tested assistance and completed education grants; optional weekly business profit-based payments; no other taxes, debt or automatic appropriations'};
 }
 function publicEducationAvailable(s){const r=publicTreasury(s);return r?.budget?.educationAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
 function publicAssistanceAvailable(s){const r=publicTreasury(s);return r?.budget?.assistanceAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
@@ -881,6 +884,41 @@ export function businessCycleReview(s,{thresholdBps=500,minimumSignals=2,persist
   return {minute:r.minute,status,signals,up,down,downStreak,upStreak};
  });
  return {synthetic:true,authority:'read-only',thresholdBps,minimumSignals,persistenceWeeks,monetaryBasis:real?'fixed-basket-real':'nominal',rows,latest:rows.at(-1),scope:'Heuristic signals from observed weekly flows and recorded employment, not GDP recession dating or causal identification. Mixed and stable periods do not establish recovery. No policy or balance changes.'};
+}
+function stabilizationWindow(s,minute,strict=false){
+ const p=s.publicFinance?.stabilization,m=s.macroHistory;if(!p||!m)return null;
+ const last=m.rows.filter(r=>strict?r.minute<minute:r.minute<=minute).at(-1);if(!last)return null;
+ const view={...s,calendar:{...s.calendar,minute:last.minute},nextDecision:last.minute,macroHistory:{...m,rows:m.rows.filter(r=>r.minute<=last.minute)}};
+ const cycles=businessCycleReview(view).rows;
+ let startedMinute=null;
+ for(const r of cycles){if(r.status==='persistent-contraction'&&startedMinute===null)startedMinute=r.minute;else if(r.status==='recovery-confirmed')startedMinute=null;}
+ return startedMinute===null?null:{startedMinute,expiresMinute:startedMinute+p.maxDays*1440,active:minute<=startedMinute+p.maxDays*1440,latest:cycles.at(-1).status};
+}
+function stabilizationPaid(s){
+ const p=s.publicFinance?.stabilization;let paidOre=0,recipients=0,payments=0;
+ for(const [id,a] of Object.entries(s.economy.accounts)){
+  const rows=a.entries.filter(e=>e.kind==='assistance'&&e.ref==='9d76-stabilization');
+  if(rows.length)recipients++;
+  const days=new Set();
+  for(const e of rows){
+   if(!p||!int(e.minute)||e.minute%1440||e.minute>s.calendar.minute||!int(e.amountOre)||!e.amountOre||e.amountOre>p.dailySupplementOre||days.has(e.minute)||!s.career.losses?.some(x=>x.actorId===id&&x.day*1440<e.minute))throw Error('Invalid stabilization assistance record');
+   days.add(e.minute);paidOre+=e.amountOre;payments++;
+  }
+ }
+ if(!int(paidOre)||paidOre>(p?.totalBudgetOre??0))throw Error('Exceeded stabilization budget');
+ return {paidOre,recipients,payments};
+}
+function stabilizationAvailable(s,id){
+ const p=s.publicFinance?.stabilization,a=s.career.actors[id],profile=s.profiles[id];
+ if(!p||!a||a.jobId!==null||profile.economyPolicy?.work||profile.freightEmployment||!s.career.losses?.some(x=>x.actorId===id&&x.day*1440<s.calendar.minute))return 0;
+ const w=stabilizationWindow(s,s.calendar.minute,true);if(!w?.active)return 0;
+ return Math.max(0,Math.min(p.dailySupplementOre,p.totalBudgetOre-stabilizationPaid(s).paidOre,publicAssistanceAvailable(s),publicTreasury(s).availableOre-p.minimumTreasuryOre));
+}
+export function stabilizationReview(s){
+ validate(s);if(!s.publicFinance?.stabilization)return null;
+ fiscalPolicy(s.publicFinance);validateMacroHistory(s);
+ const p=s.publicFinance.stabilization,paid=stabilizationPaid(s),window=stabilizationWindow(s,s.calendar.minute);
+ return {synthetic:true,authority:'read-only',minute:s.calendar.minute,window,...paid,budgetOre:p.totalBudgetOre,remainingOre:p.totalBudgetOre-paid.paidOre,scope:'Supplement to ordinary means-tested aid after persistent contraction, only for career participants with recorded job loss and no current work. Payments start after observed checkpoint; no borrowing or new money.'};
 }
 function grantBalance(p,charges){
  if(!p.publicGrant)return null;
@@ -2126,7 +2164,7 @@ function settle(s,target){
  observeFamilySupport(s);
  observeGroups(s);
  observePilotFreight(s);
- observeEconomy(s,publicAssistanceAvailable);
+ observeEconomy(s,publicAssistanceAvailable,stabilizationAvailable);
  if(s.publicFinance)publicTreasury(s);
  if(Math.floor(before/1440)<Math.floor(target/1440)&&s.calendar.savingsBanks?.length)payDueBusinessLoans(s);
  observeCareer(s);
