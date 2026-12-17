@@ -5419,3 +5419,54 @@ test('9D-51F16 active reservation retains original price across agreement activa
  assert.deepEqual(t.completed.map(x=>x.costOre),[5000,5000,3500]);assert.ok(t.ok);
  assert.ok(businessEconomyReview(e,'supplier').ok&&businessEconomyReview(e,'reuse-store').ok);
 });
+
+
+import {enableStrategicSourcing,businessStrategicSourcingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const strategicSourceTerms={synthetic:true,accepted:true,buyerId:'reuse-store',workEventId:'store-work',productIds:['raw-material','alternative-material'],maximumPackPriceOre:5000};
+function strategicSourceFixture({twoBuyers=false,alternativeFunded=true,alternativePriceOre=3500,reverse=false,maximumPackPriceOre=5000}={}){
+ const a=supplyChainFixture(4,(c,p)=>{
+  c.catalog['alternative-stock']={...structuredClone(c.catalog['raw-stock']),id:'alternative-stock'};
+  c.catalog['alternative-stock'].outfitPurchase.secondhand.business.id='alternative-supplier';
+  if(!alternativeFunded)c.catalog['alternative-stock'].outfitPurchase.secondhand.business.openingCashOre=0;
+  c.catalog['alternative-material']={...structuredClone(c.catalog['raw-material']),id:'alternative-material',priceOre:alternativePriceOre};
+  c.catalog['alternative-material'].businessProduct.businessId='alternative-supplier';
+  c.catalog['alternative-work']={...structuredClone(c.catalog['supplier-work']),id:'alternative-work'};
+  c.catalog['alternative-work'].businessEmployment.businessId='alternative-supplier';
+  c.catalog['alternative-work'].businessEmployment.production.eventId='alternative-material';
+  p['npc:1'].economyPolicy.work={...structuredClone(p['npc:0'].economyPolicy.work),eventId:'alternative-work'};
+  if(twoBuyers){p['npc:3'].economyPolicy.work=structuredClone(p['npc:2'].economyPolicy.work);delete p['npc:3'].businessDemand;}
+ });
+ return enableStrategicSourcing(a,{...strategicSourceTerms,maximumPackPriceOre,productIds:reverse?[...strategicSourceTerms.productIds].reverse():strategicSourceTerms.productIds});
+}
+test('9D-51F17 chooses cheaper eligible supplier and settles existing stock and cash journals',()=>{
+ for(const reverse of [false,true]){
+  const a=strategicSourceFixture({reverse}),b=advanceTo(a,9120),before=JSON.stringify(b),r=businessStrategicSourcingReview(b,'reuse-store');
+  assert.equal(r.policies[0].candidates[0].productId,'alternative-material');assert.equal(r.policies[0].candidates[0].eligible,true);
+  assert.equal(JSON.stringify(b),before);
+  const c=advanceTo(b,9121),q=businessSupplyReview(c);
+  assert.equal(q.pending.length,1);assert.equal(q.reservedOre,3500);assert.equal(q.pending[0].supplierId,'alternative-supplier');
+  const d=advanceTo(c,10080),t=businessSupplyReview(d);
+  assert.equal(t.paidOre,3500);assert.equal(t.receivedOre,3500);assert.equal(t.consumedUnits,1);assert.ok(t.ok);
+  assert.equal(businessEconomyReview(d,'alternative-supplier').production[0].wholesaleSold,1);
+  assert.equal(businessEconomyReview(d,'supplier').production[0].available,1);
+  assert.deepEqual(businessSupplyReview(JSON.parse(JSON.stringify(d))),t);
+  assert.ok(Object.keys(d.profiles).every(id=>reconcileEconomy(d,id).ok));
+ }
+});
+test('9D-51F17 concurrent buyers fall back to second source without double reservation',()=>{
+ const a=advanceTo(strategicSourceFixture({twoBuyers:true}),9121),r=businessSupplyReview(a);
+ assert.equal(r.pending.length,2);assert.equal(r.reservedOre,8500);
+ assert.deepEqual(r.pending.map(x=>x.supplierId).sort(),['alternative-supplier','supplier']);
+ const b=advanceTo(a,10080),q=businessSupplyReview(b);
+ assert.equal(q.paidOre,8500);assert.equal(q.receivedOre,8500);assert.equal(q.consumedUnits,2);assert.ok(q.ok);
+ assert.equal(businessStrategicSourcingReview(b,'reuse-store').selections.length,2);
+ const bad=structuredClone(b);bad.calendar.strategicSourceSelections.pop();assert.throws(()=>businessSupplyReview(bad));
+});
+test('9D-51F17 unavailable cheap supplier falls back only within approved ceiling',()=>{
+ const a=advanceTo(strategicSourceFixture({alternativeFunded:false}),10080),r=businessSupplyReview(a);
+ assert.equal(r.paidOre,5000);assert.equal(r.completed[0].supplierId,'supplier');assert.ok(r.ok);
+ const b=advanceTo(strategicSourceFixture({alternativeFunded:false,maximumPackPriceOre:4500}),10080);
+ assert.equal(businessSupplyReview(b).completed.length,0);
+ assert.equal(businessStrategicSourcingReview(b,'reuse-store').selections.length,0);
+ assert.throws(()=>enableStrategicSourcing(supplyChainFixture(),strategicSourceTerms));
+});
