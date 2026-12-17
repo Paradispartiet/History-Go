@@ -1115,6 +1115,7 @@ function initializeBusinesses(s,initial=false){
  validateBusinessRecovery(s,contracts);
  validateRecoveryNegotiations(s,contracts);
  validateSupplierNegotiations(s,contracts);
+ validateStrategicSourcing(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -1158,10 +1159,11 @@ function businessState(w,h,origin){
 // 9D-49: a wholesale input is reserved by an actual funded work booking.
  // At completion the input is consumed and the supplier receives the exact
  // buyer debit. This first model has no separate delivery or raw-stock stage.
-function materialTerms(w,e,minute=w.minute){
+function materialTerms(w,e,minute=w.minute,bookingId=null){
  const q=e?.businessEmployment,input=q?.production?.input;
  if(!input)return null;
- const supplier=w.catalog[input.eventId];
+ const choice=bookingId&&(w.strategicSourceSelections??[]).find(x=>x.bookingId===bookingId);
+ const supplier=w.catalog[choice?.productId??input.eventId];
  return {buyerId:q.businessId,supplierId:supplier.businessProduct.businessId,productId:supplier.id,units:input.packs*supplier.businessProduct.units,costOre:input.packs*negotiatedWholesalePrice(w,q.businessId,supplier.id,minute,supplier.priceOre)};
 }
 function materialWorkRef(l){
@@ -1173,11 +1175,11 @@ function productState(w,h,product){
  if(w.archive)throw Error('Restore production history');
  const bookings=new Map(w.bookings.map(b=>[b.id,b])),jobs=new Map((h.employmentEvents??[]).filter(j=>j.production?.eventId===product.eventId).map(j=>[j.eventId,j.production.units])),events=[];
  let produced=0,sold=0,reserved=0,receiptsOre=0,wholesaleSold=0,wholesaleReserved=0,wholesaleReceiptsOre=0,estateSold=0,estateReceiptsOre=0;
- const wholesale=Object.values(w.catalog).some(e=>e.businessEmployment?.production?.input?.eventId===product.eventId);
+ const wholesale=Object.values(w.catalog).some(e=>e.businessEmployment?.production?.input?.eventId===product.eventId)||(w.strategicSourcingPolicies??[]).some(p=>p.productIds.includes(product.eventId));
  for(const l of w.legs){
   if(l.type!=='event'||l.status==='cancelled')continue;
   const eventId=bookings.get(l.bookingId)?.eventId;
-  const e=w.catalog[eventId],input=materialTerms(w,e,e?.businessEmployment?.production?.input?materialWorkRef(l):w.minute);
+  const e=w.catalog[eventId],input=materialTerms(w,e,e?.businessEmployment?.production?.input?materialWorkRef(l):w.minute,l.bookingId);
   if(input?.productId===product.eventId){
    const minute=materialWorkRef(l);if(minute>w.minute)throw Error('Future material commitment');
    events.push({minute,order:2,kind:'wholesale-reserve',units:input.units});
@@ -1212,7 +1214,7 @@ function operatingBusinessState(w,h,origin){
  for(const l of w.legs){
   if(l.type!=='event'||l.status==='cancelled')continue;
   const b=bookings.get(l.bookingId),e=w.catalog[b?.eventId];
-  const input=materialTerms(w,e,e?.businessEmployment?.production?.input?materialWorkRef(l):w.minute);
+  const input=materialTerms(w,e,e?.businessEmployment?.production?.input?materialWorkRef(l):w.minute,l.bookingId);
   if(input&&(input.buyerId===h.businessId||input.supplierId===h.businessId)){
    const minute=materialWorkRef(l);
    if(input.buyerId===h.businessId){
@@ -1625,6 +1627,11 @@ function businessFunding(s,id,e,wage){
   const inventory=freightInventory(s.calendar);
   if(!recipe.every(x=>(inventory.availableStock.find(r=>r.businessId===q.businessId&&r.productId===x.productId)?.units??0)>=x.units))return false;
  }
+ const sourcing=(s.calendar.strategicSourcingPolicies??[]).find(p=>p.workEventId===e.id&&p.effectiveMinute<=s.calendar.minute);
+ if(sourcing&&h&&(fixed||market)){
+  const rows=strategicSourcingCandidates(s,sourcing,wage),chosen=rows.find(x=>x.eligible);
+  return chosen?{strategicSource:{productId:chosen.productId,costOre:chosen.costOre}}:false;
+ }
  const input=materialTerms(s.calendar,e);
  if(input){const supplier=(s.businessContracts??[]).find(x=>x.businessId===input.supplierId),product=supplier?.products.find(p=>p.eventId===input.productId);if(!product||businessWindDownAt(s.calendar,supplier.businessId)||productState(s.calendar,supplier,product).available<input.units)return false;}
  return !!h&&(fixed||market)&&businessState(s.calendar,h,s.businessStartedMinute).availableOre>=wage+(input?.costOre??0);
@@ -1672,7 +1679,7 @@ export function businessSupplyReview(s){
  const contracts=s.businessContracts??[],w=s.calendar,bookings=new Map(w.bookings.map(b=>[b.id,b])),transfers=[];
  for(const l of w.legs){
   if(l.type!=='event'||l.status==='cancelled')continue;
-  const e=w.catalog[bookings.get(l.bookingId)?.eventId],input=materialTerms(w,e,e?.businessEmployment?.production?.input?materialWorkRef(l):w.minute);
+  const e=w.catalog[bookings.get(l.bookingId)?.eventId],input=materialTerms(w,e,e?.businessEmployment?.production?.input?materialWorkRef(l):w.minute,l.bookingId);
   if(input)transfers.push({...input,bookingId:l.bookingId,status:l.status,minute:l.end});
  }
  const completed=transfers.filter(t=>t.status==='completed'),pending=transfers.filter(t=>['active','pending'].includes(t.status)),states=contracts.filter(h=>h.operations).map(h=>businessState(w,h,s.businessStartedMinute));
@@ -2115,7 +2122,7 @@ function choose(s){
  planDriverRetraining(s);
  planPilotFreight(s);
  runLaborMarket(s,fundedVacancies,advertisedBusinessWage,acceptAdvertisedWage,mayApplyForBusinessWage);
- planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
+ planWork(s,STEP,afterWorkGroceryEligible,businessFunding,recordStrategicSource);
  planColleagueDinners(s);
  const retraining=s.publicFinance?.retraining,proposals=retraining?competenceMarket(s,{retrainingOnly:true}).proposals:[];
  const ordinary=Object.values(s.profiles).some(p=>p.careerPolicy?.marketStudy===true)?competenceMarket(s).proposals:[];
@@ -2760,7 +2767,7 @@ export function settleBusinessLiquidation(s,{synthetic,businessId,decisionId,cre
  if(!cash.ok||cash.equipmentBookValueOre>0||wind.remainingCareerEmployees.length||cash.inventory.available||cash.inventory.reserved||cash.production?.some(p=>p.available||p.reserved||p.wholesaleReserved)||cash.payroll?.reservedWageOre||cash.reservedPayoutOre||cash.materials?.reservedOre||w.legs.some(l=>{
   if(!['active','pending'].includes(l.status))return false;
   const e=w.catalog[bookings.get(l.bookingId)?.eventId];
-  return e?.businessEmployment?.businessId===businessId||e?.businessProduct?.businessId===businessId||h.listingIds.includes(e?.id)||h.listingIds.includes(e?.outfitSale?.listingId)||h.listingIds.includes(e?.outfitDonation?.listingId)||materialTerms(w,e)?.supplierId===businessId;
+  return e?.businessEmployment?.businessId===businessId||e?.businessProduct?.businessId===businessId||h.listingIds.includes(e?.id)||h.listingIds.includes(e?.outfitSale?.listingId)||h.listingIds.includes(e?.outfitDonation?.listingId)||materialTerms(w,e,e?.businessEmployment?.production?.input?materialWorkRef(l):w.minute,l.bookingId)?.supplierId===businessId;
  }))throw Error('Estate still has inventory or commitments');
  const banking=savingsBankReview(next),loans=banking.loans.filter(q=>q.businessId===businessId&&q.outstandingPrincipalOre>0).sort((a,b)=>cmp(a.bankId,b.bankId)||cmp(a.loanId,b.loanId));
  const total=loans.reduce((n,q)=>n+q.outstandingPrincipalOre,0);
@@ -2953,7 +2960,7 @@ function productionResponseRow(s,h,p,nextUnits){
   const eventId=bookings.get(l.bookingId)?.eventId;
   if(l.status==='completed'&&elapsedPeriods>0&&l.end>priorStart&&l.end<=periodStart){
    if(eventId===p.productId&&l.bookingId.startsWith('["9d48-product",'))priorRetailUnits+=product.units;
-   const input=materialTerms(w,w.catalog[eventId]);if(input?.productId===p.productId)priorWholesaleUnits+=input.units;
+   const e=w.catalog[eventId],input=materialTerms(w,e,e?.businessEmployment?.production?.input?materialWorkRef(l):w.minute,l.bookingId);if(input?.productId===p.productId)priorWholesaleUnits+=input.units;
   }
   if(jobs.has(eventId)&&l.bookingId.startsWith('["work8g",')){
    const decision=materialWorkRef(l),units=productionUnitsAt(w,eventId,l.actorId,decision,jobs.get(eventId));
@@ -4647,4 +4654,71 @@ function planSupplierNegotiations(s){
 export function businessSupplierNegotiationReview(s,buyerId){
  validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
  return {synthetic:true,authority:'read-only',buyerId,minute:w.minute,policies:(w.supplierNegotiationPolicies??[]).filter(x=>x.buyerId===buyerId).map(x=>({...x})),offers:(w.supplierNegotiations??[]).filter(x=>x.buyerId===buyerId).map(x=>({...structuredClone(x),status:supplierOfferStatus(x,w.minute),currentPriceOre:negotiatedWholesalePrice(w,x.buyerId,x.productId,w.minute,w.catalog[x.productId].priceOre)})),scope:'Bilateral price per existing input pack, fixed validity, one open offer/agreement per buyer/product. Supplier consent and buyer ceiling required; no volume guarantee, advance payment, new freight route or retail repricing. Existing stock and cash admission apply to each work booking.'};
+}
+
+
+// 9D-51F17: approved interchangeable packs at the same delivery venue.
+// A choice is recorded only after successful work reservation. No freight
+// fee or delivery probability is invented; remote sources are excluded.
+function validateStrategicSourcing(s,contracts){
+ const w=s.calendar,policies=w.strategicSourcingPolicies??[],rows=w.strategicSourceSelections??[],seen=new Set(),refs=new Set(),graph=new Map();
+ if(!Array.isArray(policies)||!Array.isArray(rows)||(policies.length||rows.length)&&w.archive)throw Error('Restore strategic sourcing history');
+ for(const e of Object.values(w.catalog)){
+  const q=e.businessEmployment?.production;if(!q?.input)continue;
+  const deps=graph.get(q.eventId)??new Set();deps.add(q.input.eventId);graph.set(q.eventId,deps);
+ }
+ for(const p of policies){
+  const e=w.catalog[p?.workEventId],q=e?.businessEmployment,input=q?.production?.input,base=w.catalog[input?.eventId];
+  if(p?.synthetic!==true||p.accepted!==true||!input||!base?.businessProduct||q.businessId!==p.buyerId||seen.has(p.workEventId)||!contracts.some(h=>h.businessId===p.buyerId&&h.operations)||!int(p.publishedMinute)||p.publishedMinute>w.minute||p.effectiveMinute!==p.publishedMinute+1||!Array.isArray(p.productIds)||p.productIds.length<2||p.productIds.length>10||new Set(p.productIds).size!==p.productIds.length||!p.productIds.includes(base.id)||!int(p.maximumPackPriceOre)||!p.maximumPackPriceOre||p.maximumPackPriceOre>1000000000)throw Error('Invalid strategic sourcing policy');
+  seen.add(p.workEventId);
+  const deps=graph.get(q.production.eventId)??new Set();
+  for(const id of p.productIds){
+   const a=w.catalog[id],supplier=a?.businessProduct?.businessId;
+   if(!a?.businessProduct||!supplier||supplier===p.buyerId||a.placeId!==base.placeId||a.businessProduct.units!==base.businessProduct.units||!contracts.some(h=>h.businessId===supplier&&h.operations&&h.products?.some(x=>x.eventId===id))||!int(input.packs*a.priceOre))throw Error('Incompatible strategic source');
+   deps.add(id);
+  }
+  graph.set(q.production.eventId,deps);
+ }
+ const visiting=new Set(),visited=new Set();
+ function visit(id){
+  if(visiting.has(id))throw Error('Cyclic strategic sourcing');
+  if(visited.has(id))return;
+  visiting.add(id);for(const x of graph.get(id)??[])visit(x);visiting.delete(id);visited.add(id);
+ }
+ for(const id of graph.keys())visit(id);
+ const bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ for(const r of rows){
+  const p=policies.find(x=>x.workEventId===r?.workEventId),b=bookings.get(r?.bookingId),l=w.legs.find(x=>x.bookingId===r?.bookingId&&x.type==='event'),e=w.catalog[r?.workEventId],a=w.catalog[r?.productId];
+  if(!p||!b||!l||r.synthetic!==true||refs.has(r.bookingId)||b.eventId!==p.workEventId||!p.productIds.includes(r.productId)||r.buyerId!==p.buyerId||r.supplierId!==a.businessProduct.businessId||r.minute!==materialWorkRef(l)||r.minute<p.effectiveMinute||r.minute>w.minute||r.costOre!==e.businessEmployment.production.input.packs*negotiatedWholesalePrice(w,p.buyerId,r.productId,r.minute,a.priceOre)||r.costOre>e.businessEmployment.production.input.packs*p.maximumPackPriceOre)throw Error('Invalid strategic sourcing selection');
+  refs.add(r.bookingId);
+ }
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status==='cancelled')continue;
+  const p=policies.find(x=>x.workEventId===bookings.get(l.bookingId)?.eventId);
+  if(p&&materialWorkRef(l)>=p.effectiveMinute&&!refs.has(l.bookingId))throw Error('Missing strategic sourcing selection');
+ }
+}
+export function enableStrategicSourcing(s,{synthetic,accepted,buyerId,workEventId,productIds,maximumPackPriceOre}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit sourcing authority required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,buyerId))throw Error('Buyer winding down');
+ (w.strategicSourcingPolicies??=[]).push({synthetic:true,accepted:true,buyerId,workEventId,productIds:structuredClone(productIds),maximumPackPriceOre,publishedMinute:w.minute,effectiveMinute:w.minute+1});
+ validateStrategicSourcing(next,next.businessContracts??[]);return next;
+}
+function strategicSourcingCandidates(s,p,wage){
+ const w=s.calendar,e=w.catalog[p.workEventId],input=e.businessEmployment.production.input,h=s.businessContracts.find(x=>x.businessId===p.buyerId),cash=businessState(w,h,s.businessStartedMinute);
+ return p.productIds.map(productId=>{
+  const a=w.catalog[productId],supplierId=a.businessProduct.businessId,supplier=s.businessContracts.find(x=>x.businessId===supplierId),product=supplier.products.find(x=>x.eventId===productId),stock=productState(w,supplier,product),priceOre=negotiatedWholesalePrice(w,p.buyerId,productId,w.minute,a.priceOre),costOre=input.packs*priceOre,units=input.packs*a.businessProduct.units;
+  const reason=businessWindDownAt(w,p.buyerId)||businessWindDownAt(w,supplierId)?'winding-down':priceOre>p.maximumPackPriceOre?'price-ceiling':stock.available<units?'insufficient-stock':cash.availableOre<wage+costOre?'insufficient-cash':'eligible';
+  return {productId,supplierId,priceOre,costOre,units,availableUnits:stock.available,eligible:reason==='eligible',reason};
+ }).sort((a,b)=>Number(b.eligible)-Number(a.eligible)||a.costOre-b.costOre||b.availableUnits-a.availableUnits||cmp(a.productId,b.productId));
+}
+function recordStrategicSource(s,bookingId,e,funding){
+ if(!funding?.strategicSource)return;
+ const p=(s.calendar.strategicSourcingPolicies??[]).find(x=>x.workEventId===e.id),a=s.calendar.catalog[funding.strategicSource.productId];
+ (s.calendar.strategicSourceSelections??=[]).push({synthetic:true,bookingId,workEventId:e.id,buyerId:p.buyerId,productId:a.id,supplierId:a.businessProduct.businessId,minute:s.calendar.minute,costOre:funding.strategicSource.costOre});
+}
+export function businessStrategicSourcingReview(s,buyerId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ return {synthetic:true,authority:'read-only',buyerId,minute:w.minute,policies:(w.strategicSourcingPolicies??[]).filter(x=>x.buyerId===buyerId).map(p=>{const e=w.catalog[p.workEventId],active=w.minute>=p.effectiveMinute;return {...structuredClone(p),active,candidates:active?strategicSourcingCandidates(next,p,Math.floor(e.businessEmployment.wageOrePerHour*e.durationMinutes/60)):[]};}),selections:(w.strategicSourceSelections??[]).filter(x=>x.buyerId===buyerId).map(x=>({...x})),scope:'Explicit interchangeable same-venue packs; lowest eligible price, then available stock, stable product ID. Actual wage and cash checked per work admission, selection persisted only on successful reservation. No remote freight, quality inference, delivery probability or new stock.'};
 }
