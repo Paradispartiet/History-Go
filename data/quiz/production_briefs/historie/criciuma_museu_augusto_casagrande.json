@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "historie",
+  "targetId": "criciuma_museu_augusto_casagrande",
+  "reviewed_at": "2026-12-13",
+  "sources": {
+    "a08": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/De-portas-abertas-para-relembrar-o-passado/634",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "FCC 2008: donasjon, åpning, veggmalerier og istandsetting 2006–07"
+    },
+    "a20": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Sobrado-que-abriga-museu-Augusto-Casagrande-completa-100-anos/14931",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "FCC 2020: oppføring, familie og kildene til samlingen"
+    },
+    "a26": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Prefeitura-de-Criciuma-autoriza-inicio-da-restauracao-do-Museu-Augusto-Casagrande/19799",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "FCC 7. juli 2026: restaureringsordre og hva arbeidet skal omfatte"
+    },
+    "gaz": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/2026-07-21-1784666599-21-07-2026.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "DOE 4024 s. 23–24: kontrakt 064/PMC/2026 undertegnet 2. juli"
+    },
+    "cdm": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/2026-04-15-1776284336-15-04-2026.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Rådets resolusjon 640 om eiendom 710133"
+    },
+    "museum": {
+      "url": "https://cadastro.museus.gov.br/museus/museu-historico-e-geografico-augusto-casagrande/",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "MuseusBr: adresse, koordinat og registrerte fasiliteter"
+    }
+  },
+  "selected_curriculum": {
+    "emne_ids": [
+      "em_his_arkiv_og_dokumentasjon",
+      "em_his_beslutningskjeder_kompetanse_ansvar",
+      "em_his_brudd_kontinuitet",
+      "em_his_dokument_autentisitet",
+      "em_his_hendelse_prosess_tidsforlop",
+      "em_his_historiske_lag_i_byrom",
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kilder_taushet_blindsoner",
+      "em_his_kronologi_datering_usikkerhet",
+      "em_his_ruiner_rester_ombruk",
+      "em_his_sosialhistorie_hverdagsliv",
+      "em_his_spor_materialitet",
+      "em_his_stat_institusjoner"
+    ],
+    "method_ids": []
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/historie/",
+      "data/quizcards/historie/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. V59s historie beholdes, og fysisk adkomst vurderes separat."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Det konkrete familiehuset har tre eide tema: bolig og samling, istandsetting og det kildene kan dokumentere. Det er ikke en quiz om alle Criciúmas museer."
+  },
+  "held_back_candidates": [
+    "Eksakt offentlig inngang og nåværende tilgjengelighet",
+    "Dagens åpningstid og gjenåpning uten ny kilde",
+    "Eksakt tinglysing av familieoverdragelsen",
+    "Arkivbilder uten ombrukslisens"
+  ],
+  "claims": [
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_use",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Casarão var først hjemmet til Augusto Casagrande, Cecília Darós og familien.",
+      "source_ids": [
+        "a20",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_house",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "FCC beskriver bygningen som et tidlig toetasjes sobrado i Criciúma.",
+      "source_ids": [
+        "a20"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_occupation",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kulturstiftelsen omtaler Augusto Casagrande som oleiro, en som arbeidet med leire og tegl.",
+      "source_ids": [
+        "a20"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_district",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Både FCC og den kommunale kontrakten plasserer huset i Comerciário.",
+      "source_ids": [
+        "a20",
+        "gaz"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_construction",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "FCC skiller ferdigstillingen av familieboligen fra den senere åpningen som museum.",
+      "source_ids": [
+        "a20",
+        "a08"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kronologi_datering_usikkerhet"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_person",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Cecília Darós og Augusto Casagrande bodde med familien i huset.",
+      "source_ids": [
+        "a20",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_condition",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "FCCs historikk knytter overdragelsen til at kommunen skulle drive museum i huset.",
+      "source_ids": [
+        "a08"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_stat_institusjoner"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_opening",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Museumsåpningen fant sted i året Criciúma markerte hundre år siden koloniseringen.",
+      "source_ids": [
+        "a08",
+        "a20"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_hendelse_prosess_tidsforlop"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_collection",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "FCC nevner både fotografier, bruksgjenstander, møbler og urfolksartefakter.",
+      "source_ids": [
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkiv_og_dokumentasjon"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_paint",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "FCCs historikk sier at de eldre interiørmaleriene ble bevart under den første istandsettingen.",
+      "source_ids": [
+        "a08"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_campaign",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "FCC beskriver 2006–07 som oppussing av museumsbygget som allerede hadde vært åpent i mange år.",
+      "source_ids": [
+        "a08"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_hendelse_prosess_tidsforlop"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_originofobjects",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "FCCs museumskoordinator viser til gaver fra familier i regionen, ikke bare familien som eide huset.",
+      "source_ids": [
+        "a20"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkiv_og_dokumentasjon"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_address",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Registeret oppgir Rua Cecília Darós Casagrande, samme gate som kontrakten bruker for bygget.",
+      "source_ids": [
+        "museum",
+        "gaz"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_scope",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunens ordre omfatter tiltak både i bygningen, inneklimaet og tilgjengeligheten.",
+      "source_ids": [
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_datedsteps",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kontrakt 064 ble underskrevet 2. juli. FCC daterer signeringen av arbeidsordren til 7. juli.",
+      "source_ids": [
+        "gaz",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_beslutningskjeder_kompetanse_ansvar"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_donation",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "FCCs historikk fra 2008 bruker 1978 om donasjonen. Omtalen fra 2020 bruker 1980. Dette gjør ikke selve åpningsåret usikkert.",
+      "source_ids": [
+        "a08",
+        "a20"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kronologi_datering_usikkerhet"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_access",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Registerets fasiliteter og en ny ordre om tilgjengelighet kan begge være korrekte uten å dokumentere dagens rute.",
+      "source_ids": [
+        "museum",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_layers",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Det gamle huset er ett historisk spor, mens museets gjenstander har ulike givere og historier.",
+      "source_ids": [
+        "a08",
+        "a20",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_ruiner_rester_ombruk"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_scopeofsource",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En kontrakt dokumenterer oppdrag, parter og rammer, ikke gjennomføring eller faktisk tilgjengelighet.",
+      "source_ids": [
+        "a26",
+        "gaz"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_dokument_autentisitet"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_museumobjects",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Samlingen har gaver fra flere familier. Det enkelte objektet trenger derfor dokumentert proveniens før det knyttes til husholdet.",
+      "source_ids": [
+        "a20",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kilder_taushet_blindsoner"
+    },
+    {
+      "claim_id": "claim_criciuma_museu_augusto_casagrande_quiz_preserving",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kildene dokumenterer både bevarte interiørspor og at enkelte bygningsdeler er skiftet eller planlagt utbedret.",
+      "source_ids": [
+        "a08",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet"
+    }
+  ]
+}
