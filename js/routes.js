@@ -913,6 +913,10 @@ hgWindow.HGRoutes = {
   },
 
   async showToPlace(place) {
+    if (place?.physicalVisitDisabled === true) {
+      _toast(tUI("ui.routes.digitalOnly", "Dette stedet har ikke besøksrute."));
+      return;
+    }
     await showWalkingRouteToPlace(place);
   },
 

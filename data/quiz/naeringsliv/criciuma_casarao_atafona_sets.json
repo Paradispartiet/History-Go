@@ -1,0 +1,1000 @@
+{
+  "targetId": "criciuma_casarao_atafona",
+  "categoryId": "naeringsliv",
+  "sources": {
+    "viva": "https://viva.criciuma.sc.gov.br/pontoturistico/28",
+    "fcc": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-um-marco-na-historia-do-distrito-do-Rio-Maina/18306",
+    "opening": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-e-inaugurado-com-show-nacional-homenagens-e-resgate-historico/13253",
+    "build": "https://apoio.criciuma.sc.gov.br/files/doe-2011-25-06-2018.pdf#page=30",
+    "may": "https://apoio.criciuma.sc.gov.br/files/doe-2237-30-05-2019.html",
+    "july": "https://apoio.criciuma.sc.gov.br/files/doe-2280-31-07-2019.html"
+  },
+  "production_context": {
+    "manifest_category": "naeringsliv",
+    "source_brief": "data/quiz/production_briefs/naeringsliv/criciuma_casarao_atafona.json",
+    "context_artifact": "data/quiz/production_context/naeringsliv/criciuma_casarao_atafona.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/naeringsliv/naeringslivpensum_canonical_v4_5.json",
+      "emner": "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
+      "fagkart": "data/fag/naeringsliv/fagkart_naeringsliv_canonical_v4_5.json",
+      "methods": "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/naeringsliv/supersetQUIZMAL_naeringsliv.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/naeringsliv/",
+        "data/quizcards/naeringsliv/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. Ti eksisterende kildepåstander beholdes. Utlysning og demonstrasjon skilles fra tildeling, drift og dagens adgang."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett dekker møllemekanisme og matforedling, undervisning og avgrenset offentlig dokumentasjon."
+    },
+    "held_back_candidates": [
+      "Dagens inngang og mølledrift",
+      "Endelig tildeling eller restaurantåpning",
+      "Opprinnelsen til de enkelte mølledelene"
+    ],
+    "pensum_module_ids": [
+      "arbeid_produksjon_verdiskaping",
+      "kapital_eierskap_finans",
+      "handel_forbruk_marked"
+    ],
+    "emne_ids": [
+      "em_naering_arbeid_verdiskaping",
+      "em_naering_eiendom_kapital_byutvikling",
+      "em_naering_forbruk_marked",
+      "em_naering_usynlig_arbeid"
+    ],
+    "topic_hook_ids": [
+      "arbeid_som_verdiskaping",
+      "automatisering_arbeid",
+      "finansdistrikt",
+      "forbrukeradferd"
+    ],
+    "method_ids": [
+      "met_naering_arbeidslivsanalyse",
+      "met_naering_verdiskapingsanalyse",
+      "met_naering_automatiseringsanalyse",
+      "met_naering_romlig_okonomisk_analyse"
+    ],
+    "thinker_ids": [],
+    "works": []
+  },
+  "sets": [
+    {
+      "set_id": "naeringsliv_criciuma_casarao_atafona_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Fra vannhjul til mel",
+      "questions": [
+        {
+          "id": "quiz_criciuma_casarao_atafona_01",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_1_q1",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilken bygning huser mølla i Parque dos Imigrantes?",
+          "options": [
+            "Casa Londres",
+            "Casa do Vô Justi",
+            "Casarão",
+            "Arquivo Pedro Milanez"
+          ],
+          "answer": "Casarão",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Casarão huser mølla i Parque dos Imigrantes.",
+          "difficulty": 1,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casarao_atafona_01",
+          "claim_basis": "Casarão huser mølla i Parque dos Imigrantes.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/28",
+              "title": "Viva Criciúma: møllebygning og regional tradisjon"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_9a1d28a4f97e",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_9a1d28a4f97e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_02",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_1_q2",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva leverer kraften som driver mølla i Casarão?",
+          "options": [
+            "Vann som setter et hjul i bevegelse",
+            "Vind som dreier utvendige vinger",
+            "En motor som går på diesel",
+            "Et trekkdyr som driver akslingen"
+          ],
+          "answer": "Vann som setter et hjul i bevegelse",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Mølla drives av vann via et vannhjul.",
+          "difficulty": 1,
+          "emne_id": "em_naering_arbeid_verdiskaping",
+          "claim_id": "claim_criciuma_casarao_atafona_02",
+          "claim_basis": "Mølla drives av vann via et vannhjul.",
+          "source": [
+            "fcc"
+          ],
+          "sources": [
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-um-marco-na-historia-do-distrito-do-Rio-Maina/18306",
+              "title": "Fundação Cultural: mekanismen og Matemática na Atafona"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_a76051bd2280",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_a76051bd2280"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_03",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_1_q3",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilken mekanisme overfører bevegelsen til kvernsteinen?",
+          "options": [
+            "Et system med trykkluft",
+            "En elektrisk generator",
+            "En manuell vektstang",
+            "Et system med tannhjul"
+          ],
+          "answer": "Et system med tannhjul",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Et tannhjulssystem overfører bevegelsen til kvernsteinen.",
+          "difficulty": 1,
+          "emne_id": "em_naering_arbeid_verdiskaping",
+          "claim_id": "claim_criciuma_casarao_atafona_03",
+          "claim_basis": "Et tannhjulssystem overfører bevegelsen til kvernsteinen.",
+          "source": [
+            "fcc"
+          ],
+          "sources": [
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-um-marco-na-historia-do-distrito-do-Rio-Maina/18306",
+              "title": "Fundação Cultural: mekanismen og Matemática na Atafona"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_b18cfb6defa1",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_b18cfb6defa1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_04",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_1_q4",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilke råvarer knytter turistportalen til den regionale mølletradisjonen?",
+          "options": [
+            "Ris og hvete",
+            "Mais og kassava",
+            "Havre og rug",
+            "Bygg og bønner"
+          ],
+          "answer": "Mais og kassava",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kommunen beskriver slike møller i Sør-Santa Catarina som redskaper for blant annet maismel og produkter av kassava.",
+          "difficulty": 1,
+          "emne_id": "em_naering_arbeid_verdiskaping",
+          "claim_id": "claim_criciuma_casarao_atafona_04",
+          "claim_basis": "Kommunen beskriver slike møller i Sør-Santa Catarina som redskaper for blant annet maismel og produkter av kassava.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/28",
+              "title": "Viva Criciúma: møllebygning og regional tradisjon"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_241bf361b302",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_241bf361b302"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_demo",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_1_q5",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva viste mølledemonstrasjonen ved parkåpningen?",
+          "options": [
+            "Hvordan mel ble bakt til brød",
+            "Hvordan mais ble malt til mel",
+            "Hvordan kassava ble vasket",
+            "Hvordan kornet ble lagret"
+          ],
+          "answer": "Hvordan mais ble malt til mel",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Ved åpningen viste kommunen hvordan atafonaen malte mais til mel.",
+          "difficulty": 1,
+          "emne_id": "em_naering_arbeid_verdiskaping",
+          "claim_id": "claim_criciuma_casarao_atafona_quiz_demo",
+          "claim_basis": "Ved åpningen viste kommunen hvordan atafonaen malte mais til mel.",
+          "source": [
+            "opening"
+          ],
+          "sources": [
+            {
+              "source_id": "opening",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-e-inaugurado-com-show-nacional-homenagens-e-resgate-historico/13253",
+              "title": "Fundação Cultural: mølledemonstrasjonen ved parkåpningen"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_5df9b63dd7c5",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_5df9b63dd7c5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_05",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_1_q6",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva ønsket kommunen å anskaffe ifølge kunngjøringen fra 2018?",
+          "options": [
+            "Materialer til å bygge mølla",
+            "Inventar til den øvre serveringssalen",
+            "Et eksisterende ferdig møllebygg",
+            "Råvarer til en matfestival"
+          ],
+          "answer": "Materialer til å bygge mølla",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Kommunens kunngjøring fra 2018 gjaldt kjøp av materialer til å bygge mølla i parken.",
+          "difficulty": 1,
+          "emne_id": "em_naering_arbeid_verdiskaping",
+          "claim_id": "claim_criciuma_casarao_atafona_05",
+          "claim_basis": "Kommunens kunngjøring fra 2018 gjaldt kjøp av materialer til å bygge mølla i parken.",
+          "source": [
+            "build"
+          ],
+          "sources": [
+            {
+              "source_id": "build",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-2011-25-06-2018.pdf#page=30",
+              "title": "Diário Oficial 2011: materialanskaffelse"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_d829caebbc40",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_d829caebbc40"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_observed",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_1_q7",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvorfor står det både mais og kassava i omtalen av mølletradisjonen, når åpningsreferatet nevner mais?",
+          "options": [
+            "Kildene gir to konkurrerende forklaringer på den samme demonstrasjonen",
+            "Omtalen av kassava gjelder bare maten som ble servert på åpningsdagen",
+            "Åpningsreferatet oppsummerer ordinær produksjon gjennom et helt år",
+            "Kildene beskriver henholdsvis en tradisjon og en bestemt demonstrasjon"
+          ],
+          "answer": "Kildene beskriver henholdsvis en tradisjon og en bestemt demonstrasjon",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Turistportalen omtaler flere råvarer i regionen mens åpningsreferatet beskriver én konkret demonstrasjon med mais.",
+          "difficulty": 1,
+          "emne_id": "em_naering_forbruk_marked",
+          "claim_id": "claim_criciuma_casarao_atafona_quiz_observed",
+          "claim_basis": "Turistportalen omtaler flere råvarer i regionen mens åpningsreferatet beskriver én konkret demonstrasjon med mais.",
+          "source": [
+            "viva",
+            "opening"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/28",
+              "title": "Viva Criciúma: møllebygning og regional tradisjon"
+            },
+            {
+              "source_id": "opening",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-e-inaugurado-com-show-nacional-homenagens-e-resgate-historico/13253",
+              "title": "Fundação Cultural: mølledemonstrasjonen ved parkåpningen"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_6ee23be5f120",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_6ee23be5f120"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_casarao_atafona_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Undervisning og bruk av møllehuset",
+      "questions": [
+        {
+          "id": "quiz_criciuma_casarao_atafona_07",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_2_q1",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva slags virksomhet omfattet den utlyste bruksretten i mai 2019?",
+          "options": [
+            "Offentlig bibliotek",
+            "Bygningsverksted",
+            "Restaurant eller kafé",
+            "Museumsmagasin"
+          ],
+          "answer": "Restaurant eller kafé",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Bruksretten som ble lyst ut i 2019 gjaldt restaurant- eller kafédrift.",
+          "difficulty": 2,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casarao_atafona_07",
+          "claim_basis": "Bruksretten som ble lyst ut i 2019 gjaldt restaurant- eller kafédrift.",
+          "source": [
+            "may"
+          ],
+          "sources": [
+            {
+              "source_id": "may",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-2237-30-05-2019.html",
+              "title": "Diário Oficial 2237: konkurranse 002/FME, uten budgivere"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_9569e354c7e2",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_9569e354c7e2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_06",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_2_q2",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilket areal oppgir maiutlysningen for den navngitte Atafona-enheten?",
+          "options": [
+            "377,60 m²",
+            "198,72 m²",
+            "575,00 m²",
+            "260,00 m²"
+          ],
+          "answer": "377,60 m²",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Kommunens dokument fra mai 2019 oppgir 377,60 kvadratmeter for det navngitte anlegget i en utlysning.",
+          "difficulty": 2,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casarao_atafona_06",
+          "claim_basis": "Kommunens dokument fra mai 2019 oppgir 377,60 kvadratmeter for det navngitte anlegget i en utlysning.",
+          "source": [
+            "may"
+          ],
+          "sources": [
+            {
+              "source_id": "may",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-2237-30-05-2019.html",
+              "title": "Diário Oficial 2237: konkurranse 002/FME, uten budgivere"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_a47ffb36e353",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_a47ffb36e353"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_upper",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_2_q3",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilken del av bygningen gjelder konkurransen som ble behandlet i juli?",
+          "options": [
+            "Møllerommet i nedre etasje",
+            "En frittstående terrasse",
+            "Hovedsalen i øvre etasje",
+            "Et eget lagerbygg"
+          ],
+          "answer": "Hovedsalen i øvre etasje",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Julireferatet knytter det utlyste arealet til bygningens øvre hovedsal.",
+          "difficulty": 2,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casarao_atafona_quiz_upper",
+          "claim_basis": "Julireferatet knytter det utlyste arealet til bygningens øvre hovedsal.",
+          "source": [
+            "july"
+          ],
+          "sources": [
+            {
+              "source_id": "july",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-2280-31-07-2019.html",
+              "title": "Diário Oficial 2280: 006/FME, ikke endelig tildeling"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_5c518a5f4f03",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_5c518a5f4f03"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_08",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_2_q4",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilket år daterer kommunen starten på matematikkprosjektet ved mølla til?",
+          "options": [
+            "2016",
+            "2019",
+            "2021",
+            "2024"
+          ],
+          "answer": "2019",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kommunen daterer undervisningsprosjektet til 2019.",
+          "difficulty": 2,
+          "emne_id": "em_naering_usynlig_arbeid",
+          "claim_id": "claim_criciuma_casarao_atafona_08",
+          "claim_basis": "Kommunen daterer undervisningsprosjektet til 2019.",
+          "source": [
+            "fcc"
+          ],
+          "sources": [
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-um-marco-na-historia-do-distrito-do-Rio-Maina/18306",
+              "title": "Fundação Cultural: mekanismen og Matemática na Atafona"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_f721024ec06b",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_f721024ec06b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_09",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_2_q5",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilket annet fagstoff blir koblet til matematikk i Matemática na Atafona?",
+          "options": [
+            "Portugisisk grammatikk",
+            "Brasiliansk nasjonalgeografi",
+            "Kjemien i matkonservering",
+            "Criciúmas lokalhistorie"
+          ],
+          "answer": "Criciúmas lokalhistorie",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Matemática na Atafona kobler matematikk med Criciúmas historie.",
+          "difficulty": 2,
+          "emne_id": "em_naering_usynlig_arbeid",
+          "claim_id": "claim_criciuma_casarao_atafona_09",
+          "claim_basis": "Matemática na Atafona kobler matematikk med Criciúmas historie.",
+          "source": [
+            "fcc"
+          ],
+          "sources": [
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-um-marco-na-historia-do-distrito-do-Rio-Maina/18306",
+              "title": "Fundação Cultural: mekanismen og Matemática na Atafona"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_324dba3eb6a3",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_324dba3eb6a3"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_10",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_2_q6",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvem hadde ansvar for å planlegge undervisningen ved mølla?",
+          "options": [
+            "Parkens driftsledelse",
+            "Kommunens anbudskommisjon",
+            "Lærerne ved hver skole",
+            "Lokale serveringsbedrifter"
+          ],
+          "answer": "Lærerne ved hver skole",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Lærerne ved hver skole planla matematikkundervisningen ved Atafona-mølla.",
+          "difficulty": 2,
+          "emne_id": "em_naering_usynlig_arbeid",
+          "claim_id": "claim_criciuma_casarao_atafona_10",
+          "claim_basis": "Lærerne på hver skole planla timene.",
+          "source": [
+            "fcc"
+          ],
+          "sources": [
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-um-marco-na-historia-do-distrito-do-Rio-Maina/18306",
+              "title": "Fundação Cultural: mekanismen og Matemática na Atafona"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_141731c0ec63",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_141731c0ec63"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_no_bid",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_2_q7",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva skiller utfallet av møtet i mai fra den dokumenterte vurderingen i juli?",
+          "options": [
+            "En tilbyder fikk avtale i mai, men trakk seg i juli",
+            "Ingen møtte i mai, mens en tilbyder ble underkjent i juli",
+            "Ingen møtte i noen av de to rundene",
+            "Samme tilbyder ble godkjent i begge rundene"
+          ],
+          "answer": "Ingen møtte i mai, mens en tilbyder ble underkjent i juli",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "I mai møtte ingen budgivere, mens kommisjonen i juli underkjente den eneste deltakeren i den aktuelle vurderingen.",
+          "difficulty": 2,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casarao_atafona_quiz_no_bid",
+          "claim_basis": "I mai møtte ingen budgivere, mens kommisjonen i juli underkjente den eneste deltakeren i den aktuelle vurderingen.",
+          "source": [
+            "may",
+            "july"
+          ],
+          "sources": [
+            {
+              "source_id": "may",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-2237-30-05-2019.html",
+              "title": "Diário Oficial 2237: konkurranse 002/FME, uten budgivere"
+            },
+            {
+              "source_id": "july",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-2280-31-07-2019.html",
+              "title": "Diário Oficial 2280: 006/FME, ikke endelig tildeling"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_20c697d10001",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_20c697d10001"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_casarao_atafona_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hva kildene kan fortelle",
+      "questions": [
+        {
+          "id": "quiz_criciuma_casarao_atafona_different_scope",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_3_q1",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvorfor gir ikke de to ulike arealtallene belegg for at møllebygningen ble mindre?",
+          "options": [
+            "Referatene avgrenser arealene for ulike konkurranser",
+            "Begge tallene er avrundet fra den samme bygningsmålingen",
+            "Julireferatet oppgir areal for hele parken",
+            "Maiutlysningen oppgir bare en planlagt utvendig utvidelse"
+          ],
+          "answer": "Referatene avgrenser arealene for ulike konkurranser",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Tallene gjelder ulike konkurranseobjekter i dokumentene og er ikke sammenlignbare målinger av byggevolumet.",
+          "difficulty": 3,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casarao_atafona_quiz_different_scope",
+          "claim_basis": "Tallene gjelder ulike konkurranseobjekter i dokumentene og er ikke sammenlignbare målinger av byggevolumet.",
+          "source": [
+            "may",
+            "july"
+          ],
+          "sources": [
+            {
+              "source_id": "may",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-2237-30-05-2019.html",
+              "title": "Diário Oficial 2237: konkurranse 002/FME, uten budgivere"
+            },
+            {
+              "source_id": "july",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-2280-31-07-2019.html",
+              "title": "Diário Oficial 2280: 006/FME, ikke endelig tildeling"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_631afdcc702c",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_631afdcc702c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_teaching",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_3_q2",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvordan gjorde lærerne mølla til mer enn bakgrunn for en historietime?",
+          "options": [
+            "Elevene leste bare en oversikt over lokale årstall",
+            "Undervisningen ble flyttet til en utstilling uten mølle",
+            "Elevene regnet bare ut størrelsen på hele parken",
+            "Elevene brukte møllas mekanisme i matematikkoppgaver"
+          ],
+          "answer": "Elevene brukte møllas mekanisme i matematikkoppgaver",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "I undervisningsprosjektet ble vannhjulet og tannhjulene brukt som grunnlag for matematiske problemer.",
+          "difficulty": 3,
+          "emne_id": "em_naering_usynlig_arbeid",
+          "claim_id": "claim_criciuma_casarao_atafona_quiz_teaching",
+          "claim_basis": "I undervisningsprosjektet ble vannhjulet og tannhjulene brukt som grunnlag for matematiske problemer.",
+          "source": [
+            "fcc"
+          ],
+          "sources": [
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-um-marco-na-historia-do-distrito-do-Rio-Maina/18306",
+              "title": "Fundação Cultural: mekanismen og Matemática na Atafona"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_4cbeeaf69ad9",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_4cbeeaf69ad9"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_tender_limit",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_3_q3",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva kan julireferatet si om servering i hovedsalen?",
+          "options": [
+            "Serveringen åpnet før konkurransen var avsluttet",
+            "Bygningen var uten serveringsplaner etter 2019",
+            "Servering var planlagt, men møtet bekrefter ikke åpning",
+            "Konkurransen ble vunnet på møtet i juli"
+          ],
+          "answer": "Servering var planlagt, men møtet bekrefter ikke åpning",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Referatet dokumenterer planlagt servering og behandling av kvalifikasjoner, ikke endelig tildeling eller åpning.",
+          "difficulty": 3,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casarao_atafona_quiz_tender_limit",
+          "claim_basis": "Referatet dokumenterer planlagt servering og behandling av kvalifikasjoner, ikke endelig tildeling eller åpning.",
+          "source": [
+            "july"
+          ],
+          "sources": [
+            {
+              "source_id": "july",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-2280-31-07-2019.html",
+              "title": "Diário Oficial 2280: 006/FME, ikke endelig tildeling"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_b3db3754f43c",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_b3db3754f43c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_movement",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_3_q4",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva bør du undersøke for å forklare kraftoverføringen i denne mølla?",
+          "options": [
+            "Hvor mange poser maismelet kan pakkes i",
+            "Hvordan vannhjulets rotasjon når steinen via tannhjulene",
+            "Hvordan serveringsarealet er avgrenset",
+            "Når de besøkte skoleklassene kom fram"
+          ],
+          "answer": "Hvordan vannhjulets rotasjon når steinen via tannhjulene",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Kraftoverføring handler her om den mekaniske forbindelsen fra vannhjulet gjennom tannhjulene til kvernsteinen.",
+          "difficulty": 3,
+          "emne_id": "em_naering_arbeid_verdiskaping",
+          "claim_id": "claim_criciuma_casarao_atafona_quiz_movement",
+          "claim_basis": "Kraftoverføring handler her om den mekaniske forbindelsen fra vannhjulet gjennom tannhjulene til kvernsteinen.",
+          "source": [
+            "fcc"
+          ],
+          "sources": [
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-um-marco-na-historia-do-distrito-do-Rio-Maina/18306",
+              "title": "Fundação Cultural: mekanismen og Matemática na Atafona"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_68a797a4f3a9",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_68a797a4f3a9"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_processing",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_3_q5",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilket trinn i en matvarekjede illustrerer demonstrasjonen ved Atafona?",
+          "options": [
+            "Foredling av mais fra korn til mel",
+            "Dyrking av mais på jordet",
+            "Salg av mais til forbrukeren",
+            "Lagring av mais til neste sesong"
+          ],
+          "answer": "Foredling av mais fra korn til mel",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Å male mais til mel er et foredlingstrinn som endrer råvaren før videre matlaging.",
+          "difficulty": 3,
+          "emne_id": "em_naering_arbeid_verdiskaping",
+          "claim_id": "claim_criciuma_casarao_atafona_quiz_processing",
+          "claim_basis": "Å male mais til mel er et foredlingstrinn som endrer råvaren før videre matlaging.",
+          "source": [
+            "viva",
+            "opening"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/28",
+              "title": "Viva Criciúma: møllebygning og regional tradisjon"
+            },
+            {
+              "source_id": "opening",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-e-inaugurado-com-show-nacional-homenagens-e-resgate-historico/13253",
+              "title": "Fundação Cultural: mølledemonstrasjonen ved parkåpningen"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_aceaf6c7f683",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_aceaf6c7f683"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_award",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_3_q6",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilken kilde ville best avklare om konkurransen i juli faktisk endte med en tildeling?",
+          "options": [
+            "En avisomtale av mølledemonstrasjonen i januar",
+            "En plantegning med målene på hovedsalen",
+            "En turistbeskrivelse av redskapet i møllerommet",
+            "Et endelig vedtak om tildeling eller en signert kontrakt"
+          ],
+          "answer": "Et endelig vedtak om tildeling eller en signert kontrakt",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "En tildelingsbeslutning eller kontrakt kan dokumentere utfallet som det foreløpige julireferatet ikke dokumenterer.",
+          "difficulty": 3,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casarao_atafona_quiz_award",
+          "claim_basis": "En tildelingsbeslutning eller kontrakt kan dokumentere utfallet som det foreløpige julireferatet ikke dokumenterer.",
+          "source": [
+            "july"
+          ],
+          "sources": [
+            {
+              "source_id": "july",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-2280-31-07-2019.html",
+              "title": "Diário Oficial 2280: 006/FME, ikke endelig tildeling"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_d0d490435dcf",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_d0d490435dcf"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casarao_atafona_operation",
+          "quiz_id": "naeringsliv_criciuma_casarao_atafona_set_3_q7",
+          "targetId": "criciuma_casarao_atafona",
+          "placeId": "criciuma_casarao_atafona",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva må til for å vite om publikum kan se mølla i drift i dag?",
+          "options": [
+            "Et eldre bilde av vannhjulet satt i bevegelse",
+            "En oppdatert programopplysning fra den som driver stedet",
+            "Et referat fra den første demonstrasjonen",
+            "En historisk omtale av maling av mais"
+          ],
+          "answer": "En oppdatert programopplysning fra den som driver stedet",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Dagens anledning til å se drift krever en aktuell kilde med program og besøksvilkår fra den ansvarlige.",
+          "difficulty": 3,
+          "emne_id": "em_naering_forbruk_marked",
+          "claim_id": "claim_criciuma_casarao_atafona_quiz_operation",
+          "claim_basis": "Dagens anledning til å se drift krever en aktuell kilde med program og besøksvilkår fra den ansvarlige.",
+          "source": [
+            "opening"
+          ],
+          "sources": [
+            {
+              "source_id": "opening",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-e-inaugurado-com-show-nacional-homenagens-e-resgate-historico/13253",
+              "title": "Fundação Cultural: mølledemonstrasjonen ved parkåpningen"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casarao_atafona_00231163ad3d",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casarao_atafona_00231163ad3d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}
