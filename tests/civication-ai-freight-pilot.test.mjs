@@ -403,18 +403,19 @@ test('9D-59 protected funds, payback and explicit consent block ungrounded equip
  const s=advancePilot(investmentFixture(),1440);assert.throws(()=>acquireCarrierExpansion(s,{synthetic:true,accepted:false,carrierId:'c0'}));
 });
 
-function recruitmentFixture({minimumCashOre=0,workerAccepted=true}={}){
- const catalog={courses:[{id:'driver-course',certificate:'driver-cert',topicId:'transport',requiredMinutes:60,prerequisites:[],eventId:'driver-study',questions:Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Transport question '+i,options:['correct','wrong A','wrong B'],correct:0})),passCount:3}],jobs:[]};
+function recruitmentFixture({minimumCashOre=0,workerAccepted=true,mobilityIdleDays,alternativeJob=false}={}){
+ const catalog={courses:[{id:'driver-course',certificate:'driver-cert',topicId:'transport',requiredMinutes:60,prerequisites:[],eventId:'driver-study',questions:Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Transport question '+i,options:['correct','wrong A','wrong B'],correct:0})),passCount:3}],jobs:alternativeJob?[{id:'warehouse-job',topicId:'transport',requires:['driver-cert'],positions:1,wageOrePerHour:14000,weekdays:[0,1,2,3,4,5,6],startMinute:0,endMinute:120,opensDay:4,eventId:'warehouse-work'}]:[]};
  return replenishmentBase(1,(w,p,c)=>{
   p.d3.careerPolicy={enabled:true,aptitude:1};p.d3.interests=['transport'];
   w.catalog['driver-study']={id:'driver-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+  if(alternativeJob)w.catalog['warehouse-work']={id:'warehouse-work',kind:'work',placeId:'a',durationMinutes:60,priceOre:0};
   c.opening[0].units=108;
   const first=c.offers[0],d=c.demands[0];
   c.offers=[first,...[0,3].map(driver=>({...structuredClone(first),id:'day2-'+driver,contract:{...first.contract,driverId:'d'+driver,departMinute:1450},terms:{...first.terms,driverId:'d'+driver}}))];
   c.demands=[d,...[0,1].map(i=>({...d,id:'day2-'+i,earliestMinute:1440,deadlineMinute:1485}))];
   w.catalog['listing-c0'].outfitPurchase.secondhand.business.operations.rentOre=100;
   c.carrierCapacity=[{synthetic:true,carrierId:'c0',windowDays:1,minTrips:1,baseTrips:1,maxTrips:2,expandBps:10000,reduceBps:2500,minimumCashOre:0}];
-  c.driverRecruitment=[{synthetic:true,employerAccepted:true,workerAccepted,actorId:'d3',carrierId:'c0',certificate:'driver-cert',minimumCashOre}];
+  c.driverRecruitment=[{synthetic:true,employerAccepted:true,workerAccepted,actorId:'d3',carrierId:'c0',certificate:'driver-cert',minimumCashOre,...(mobilityIdleDays!==undefined?{mobilityIdleDays}:{})}];
  },catalog);
 }
 test('9D-60 actual study and passed exam precede funded driver recruitment',()=>{
@@ -430,4 +431,22 @@ test('9D-60 capital and consent constrain candidate employment',()=>{
  const t=advancePilot(advancePilot(recruitmentFixture({minimumCashOre:20000000}),1440),1800);
  assert.equal(pilotFreightReview(t).ordered,2);assert.equal(pilotFreightReview(t).driverRecruitment[0].hire,null);assert.equal(t.economy.accounts.d3.earnedOre,0);
  assert.throws(()=>recruitmentFixture({workerAccepted:false}));
+});
+
+test('9D-61 inactive recruited driver leaves transport and enters ordinary labor market without losing accrued wages',()=>{
+ let s=recruitmentFixture({mobilityIdleDays:1,alternativeJob:true});
+ for(let day=1;day<=7;day++)s=advancePilot(s,day*1440);
+ const r=pilotFreightReview(s).driverRecruitment[0],a=s.economy.accounts.d3;
+ assert.equal(r.hire.minute,1440);assert.equal(r.release.minute,4320);
+ assert.equal(s.career.actors.d3.jobId,'warehouse-job');assert.equal(s.profiles.d3.freightEmployment,undefined);
+ assert.equal(pilotFreightReview(s).ordered,3);
+ assert.ok(a.earnedOre>13000&&a.paidWagesOre>=13000&&reconcileEconomy(s,'d3').ok);
+ assert.equal(pilotFreightReview(s).competition.carriers[0].paidWageOre,39000);
+ assert.deepEqual(pilotFreightReview(s),pilotFreightReview(JSON.parse(JSON.stringify(s))));
+});
+test('9D-61 release is opt-in; altered historical employment is rejected',()=>{
+ let s=recruitmentFixture();for(let day=1;day<=4;day++)s=advancePilot(s,day*1440);
+ assert.equal(pilotFreightReview(s).driverRecruitment[0].release,null);
+ const bad=structuredClone(s);delete bad.profiles.d3.freightEmployment;
+ assert.throws(()=>pilotFreightReview(bad));
 });
