@@ -709,8 +709,55 @@ function businessContracts(w){
  for(const h of groups.values())h.materialInputs?.sort((a,b)=>cmp(a.workEventId,b.workEventId));
  return [...groups.values()].sort((a,b)=>cmp(a.businessId,b.businessId)).map(h=>({...h,listingIds:h.listingIds.sort(cmp),...(h.employmentEvents?{employmentEvents:h.employmentEvents.sort((a,b)=>cmp(a.eventId,b.eventId))}:{}),...(h.products?{products:h.products.sort((a,b)=>cmp(a.eventId,b.eventId))}:{})}));
 }
+function educationSessionCharges(w,businessId){
+ const policies=(w.educationFundingPolicies??[]).filter(p=>p.businessId===businessId),rows=[];
+ if(!policies.length)return rows;
+ const byCourse=new Map(policies.map(p=>[p.courseId,p])),bookings=new Map(w.bookings.map(b=>[b.id,b])),seen=new Set(),totals=new Map();
+ for(const l of w.legs){
+  if(l.type!=='event'||!l.bookingId.startsWith('["study8g",'))continue;
+  const key=JSON.parse(l.bookingId),p=byCourse.get(key[3]);if(!p)continue;
+  const b=bookings.get(l.bookingId);
+  if(key[1]!==l.actorId||key[2]!==l.start||!int(l.start)||l.start>w.minute||b?.eventId!==p.eventId||b.members.length!==1||b.members[0]!==l.actorId||l.end-l.start!==w.catalog[p.eventId].durationMinutes||seen.has(l.bookingId))throw Error('Invalid funded study evidence');
+  seen.add(l.bookingId);
+  const spent=(totals.get(p.courseId)??0)+p.sessionCostOre;
+  if(!int(spent)||spent>p.budgetOre)throw Error('Exceeded education budget');
+  totals.set(p.courseId,spent);
+  rows.push({courseId:p.courseId,actorId:l.actorId,ref:l.bookingId,minute:l.start,amount:p.sessionCostOre,status:l.status});
+ }
+ return rows;
+}
+function validateEducationFunding(s,contracts,initial){
+ const w=s.calendar,policies=[];
+ for(const q of s.career.catalog.courses){
+  const p=q.sessionFunding;if(p===undefined)continue;
+  const h=contracts.find(h=>h.businessId===p?.businessId);
+  if(p?.synthetic!==true||p.accepted!==true||!h?.operations||h.placeId!==w.catalog[q.eventId].placeId||q.dailyStudySlots===undefined||!int(p.sessionCostOre)||!p.sessionCostOre||!int(p.budgetOre)||p.budgetOre<p.sessionCostOre||!int(p.protectedOre))throw Error('Invalid institutional education funding');
+  policies.push({courseId:q.id,eventId:q.eventId,businessId:p.businessId,sessionCostOre:p.sessionCostOre,budgetOre:p.budgetOre,protectedOre:p.protectedOre});
+ }
+ if(initial&&policies.length)w.educationFundingPolicies=structuredClone(policies);
+ if(JSON.stringify(w.educationFundingPolicies??[])!==JSON.stringify(policies))throw Error('Changed institutional education funding');
+ for(const businessId of new Set(policies.map(p=>p.businessId)))educationSessionCharges(w,businessId);
+}
+function educationSessionFunded(s,q){
+ const w=s.calendar,p=w.educationFundingPolicies?.find(p=>p.courseId===q.id);
+ if(!p)return true;
+ const h=s.businessContracts.find(h=>h.businessId===p.businessId);
+ if(!h?.operations||businessWindDownAt(w,p.businessId))return false;
+ const spent=educationSessionCharges(w,p.businessId).filter(r=>r.courseId===q.id).reduce((n,r)=>n+r.amount,0);
+ const cash=businessState(w,h,s.businessStartedMinute),protectedOre=p.protectedOre+negotiationExistingBlockCost(s,h,null);
+ return spent+p.sessionCostOre<=p.budgetOre&&cash.availableOre>=p.sessionCostOre+protectedOre;
+}
+export function educationFundingReview(s){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,rows=(w.educationFundingPolicies??[]).map(p=>{
+  const charges=educationSessionCharges(w,p.businessId).filter(r=>r.courseId===p.courseId),spentOre=charges.reduce((n,r)=>n+r.amount,0);
+  return {...p,spentOre,remainingBudgetOre:p.budgetOre-spentOre,paidSessions:charges.length,completedSessions:charges.filter(r=>r.status==='completed').length,canFundNext:educationSessionFunded(next,next.career.catalog.courses.find(q=>q.id===p.courseId))};
+ });
+ return {synthetic:true,authority:'read-only',minute:w.minute,rows,scope:'Prepaid external instruction cost per accepted study booking, including cancelled bookings; no instructor payroll or student tuition yet'};
+}
 function initializeBusinesses(s,initial=false){
  const contracts=businessContracts(s.calendar);
+ validateEducationFunding(s,contracts,initial);
  const customers=[];
  for(const [id,p] of Object.entries(s.profiles)){
   const q=p.businessDemand;if(q===undefined)continue;
@@ -918,6 +965,7 @@ function operatingBusinessState(w,h,origin){
  for(const e of w.businessDividends??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'dividend-debit',amount:e.amountOre,ref:e.ref});
  for(const e of w.businessEstateSales??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'estate-receipt',amount:e.amountOre,ref:e.ref});
  if(closure)events.push({minute:closure.minute,order:6,kind:'liquidation-close',billsWrittenOffOre:closure.billsWrittenOffOre});
+ for(const e of educationSessionCharges(w,h.businessId))events.push({minute:e.minute,order:4,kind:'education-session-debit',amount:e.amount,ref:e.ref});
  for(const e of w.businessTrainingSponsorships??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'training-debit',amount:e.tuitionOre,ref:e.ref});
  for(const a of w.businessEquipment??[])if(a.businessId===h.businessId){
   events.push({minute:a.minute,order:4,kind:'equipment-debit',ref:a.assetId,amount:a.costOre});
@@ -930,9 +978,9 @@ function operatingBusinessState(w,h,origin){
   }
  }
  for(const e of w.equipmentMaintenance??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'equipment-maintenance',assetId:e.assetId,ref:e.ref,amount:e.costOre});
- const {maintenanceExpenseOre,equipmentInvestmentOre,depreciationOre,equipmentBookValueOre,trainingExpenseOre,formationCostOre,liquidation,estateReceiptsOre,receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
+ const {educationExpenseOre,maintenanceExpenseOre,equipmentInvestmentOre,depreciationOre,equipmentBookValueOre,trainingExpenseOre,formationCostOre,liquidation,estateReceiptsOre,receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
  const production=h.products?.map(p=>productState(w,h,p));
- return {...(maintenanceExpenseOre!==undefined?{maintenanceExpenseOre}:{}),...(equipmentInvestmentOre!==undefined?{equipmentInvestmentOre,depreciationOre,equipmentBookValueOre}:{}),...(trainingExpenseOre!==undefined?{trainingExpenseOre}:{}),...(formationCostOre!==undefined?{formationCostOre}:{}),...(estateReceiptsOre!==undefined?{estateReceiptsOre}:{}),...(liquidation?{liquidation}:{}), ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0)-(equipmentInvestmentOre??0)-(maintenanceExpenseOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0)-(depreciationOre??0)-(maintenanceExpenseOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ return {...(educationExpenseOre!==undefined?{educationExpenseOre}:{}),...(maintenanceExpenseOre!==undefined?{maintenanceExpenseOre}:{}),...(equipmentInvestmentOre!==undefined?{equipmentInvestmentOre,depreciationOre,equipmentBookValueOre}:{}),...(trainingExpenseOre!==undefined?{trainingExpenseOre}:{}),...(formationCostOre!==undefined?{formationCostOre}:{}),...(estateReceiptsOre!==undefined?{estateReceiptsOre}:{}),...(liquidation?{liquidation}:{}), ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0)-(educationExpenseOre??0)-(equipmentInvestmentOre??0)-(maintenanceExpenseOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0)-(educationExpenseOre??0)-(depreciationOre??0)-(maintenanceExpenseOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -1731,7 +1779,7 @@ function choose(s){
  runLaborMarket(s,fundedVacancies,advertisedBusinessWage,acceptAdvertisedWage,mayApplyForBusinessWage);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
  planColleagueDinners(s);
- planStudy(s,STEP,Object.values(s.profiles).some(p=>p.careerPolicy?.marketStudy===true)?competenceMarket(s).proposals:[]);
+ planStudy(s,STEP,Object.values(s.profiles).some(p=>p.careerPolicy?.marketStudy===true)?competenceMarket(s).proposals:[],educationSessionFunded);
  planFamilyCash(s,familyContactAllowed);
  planCulture(s,STEP);
  settleFutureCulture(s,STEP);
