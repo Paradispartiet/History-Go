@@ -3661,3 +3661,85 @@ export function businessCapitalAllocationReview(s,businessId){
  const rows=capitalAllocationCandidates(next).filter(x=>x.businessId===businessId);
  return {synthetic:true,authority:'read-only',businessId,minute:next.calendar.minute,budget:reinvestmentBudgetAt(next.calendar,businessId,next.calendar.minute),rows,preferredAssetId:rows.find(x=>x.ready)?.assetId??null,scope:'Rank individually eligible renewals by historical gross value less purchase price, supported units, lower cost and stable asset ID. Re-evaluate after each purchase; at most one automatic replacement per product per simulation day. No net profit forecast or globally optimal portfolio.'};
 }
+
+
+// 9D-51F7: retrospective capital return using ordinary-first retail
+// allocation. No changes to sales, payroll, cash or depreciation journals.
+export function businessEquipmentReturnReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(x=>x.businessId===businessId);
+ if(!h)return null;
+ const capital=businessEquipmentReview(next,businessId),technology=businessTechnologyReview(next,businessId),maintenance=businessMaintenanceReview(next,businessId),cash=businessEconomyReview(next,businessId);
+ if(!cash.ok)throw Error('Unreconciled capital return accounts');
+ const safe=n=>{if(!Number.isSafeInteger(n)||n<0)throw Error('Unsafe capital return amount');return n;};
+ const rows=capital.rows.map(a=>{
+  const t=technology.rows.find(x=>x.assetId===a.assetId),services=maintenance.services.filter(x=>x.assetId===a.assetId);
+  return {...a,productId:t?.productId??null,extraProducedUnits:0,attributedSoldUnits:0,attributedGrossReceiptsOre:0,maintenanceExpenseOre:safe(services.reduce((n,x)=>n+x.costOre,0)),firstAllocatedSaleMinute:null,paybackMinute:null,allocationSupported:true,services};
+ });
+ const bookings=new Map(w.bookings.map(b=>[b.id,b])),products=[];
+ for(const p of cash.production??[]){
+  const jobs=new Map(h.employmentEvents.filter(j=>j.production?.eventId===p.eventId).map(j=>[j.eventId,j]));
+  const product=h.products.find(x=>x.eventId===p.eventId),events=[];
+  // Do not invent attribution for wholesale, freight or estate outflows,
+  // or compete for units already attributed by the specialization model.
+  const supported=!(p.wholesaleSold||p.estateSold||p.freightSold||p.freightReserved||(w.specializationPolicies??[]).some(x=>jobs.has(x.eventId)));
+  for(const l of w.legs){
+   if(l.type!=='event'||l.status!=='completed')continue;
+   const eventId=bookings.get(l.bookingId)?.eventId,j=jobs.get(eventId);
+   if(j&&l.bookingId.startsWith('["work8g",')){
+    const minute=materialWorkRef(l),units=productionUnitsAt(w,eventId,l.actorId,minute,j.production.units),assignment=equipmentAssignmentAt(w,eventId,l.actorId,minute),extra=equipmentBonusAt(w,eventId,l.actorId,minute);
+    const row=extra?rows.find(a=>a.assetId===assignment?.assetId):null;
+    if(extra>units||extra&&!row)throw Error('Invalid equipment return units');
+    events.push({minute:l.end,order:0,ref:l.id,units,extra,row});
+   }else if(eventId===p.eventId&&l.bookingId.startsWith('["9d48-product",'))events.push({minute:l.end,order:1,ref:l.id,units:product.units,amountOre:l.priceOre});
+  }
+  events.sort((a,b)=>a.minute-b.minute||a.order-b.order||cmp(a.ref,b.ref));
+  let ordinary=0,produced=0,sold=0,allocated=0,receipts=0;const lots=[];
+  for(const e of events){
+   if(e.order===0){
+    produced=safe(produced+e.units);ordinary=safe(ordinary+e.units-e.extra);
+    if(e.extra){e.row.extraProducedUnits=safe(e.row.extraProducedUnits+e.extra);lots.push({row:e.row,remaining:e.extra});}
+    continue;
+   }
+   sold=safe(sold+e.units);
+   if(!supported)continue;
+   let needed=e.units,used=Math.min(ordinary,needed);ordinary-=used;needed-=used;
+   for(const lot of lots){
+    if(!needed)break;
+    const units=Math.min(needed,lot.remaining);if(!units)continue;
+    const amount=Number(BigInt(e.amountOre)*BigInt(units)/BigInt(e.units)),row=lot.row;
+    row.attributedSoldUnits=safe(row.attributedSoldUnits+units);row.attributedGrossReceiptsOre=safe(row.attributedGrossReceiptsOre+amount);
+    if(row.firstAllocatedSaleMinute===null)row.firstAllocatedSaleMinute=e.minute;
+    const costToDate=row.costOre+row.services.filter(x=>x.minute<=e.minute).reduce((n,x)=>n+x.costOre,0);
+    if(row.paybackMinute===null&&row.attributedGrossReceiptsOre>=costToDate)row.paybackMinute=e.minute;
+    allocated=safe(allocated+units);receipts=safe(receipts+amount);lot.remaining-=units;needed-=units;
+   }
+   if(needed)throw Error('Equipment return exceeds produced inventory');
+  }
+  if(produced!==p.produced||sold!==p.sold||receipts>p.receiptsOre)throw Error('Unreconciled equipment return inventory');
+  if(!supported)for(const row of rows.filter(a=>a.productId===p.eventId))row.allocationSupported=false;
+  products.push({productId:p.eventId,produced,retailSold:sold,retailReceiptsOre:p.receiptsOre,allocationSupported:supported,attributedSoldUnits:supported?allocated:null,attributedGrossReceiptsOre:supported?receipts:null});
+ }
+ for(const row of rows){
+  const expected=technology.rows.find(x=>x.assetId===row.assetId)?.extraProducedUnits??0;
+  if(row.extraProducedUnits!==expected)throw Error('Unreconciled equipment bonus');
+  row.capitalAndServiceCashOre=safe(row.costOre+row.maintenanceExpenseOre);
+  if(!row.allocationSupported){
+   for(const key of ['attributedSoldUnits','attributedGrossReceiptsOre','attributedUnsoldUnits','firstAllocatedSaleMinute','paybackMinute','paybackDays','capitalCashSurplusOre','capitalAccountingContributionOre','cashReturnRatio','currentlyCovered'])row[key]=null;
+  }else{
+   row.attributedUnsoldUnits=safe(row.extraProducedUnits-row.attributedSoldUnits);
+   row.capitalCashSurplusOre=row.attributedGrossReceiptsOre-row.capitalAndServiceCashOre;
+   row.capitalAccountingContributionOre=row.attributedGrossReceiptsOre-row.depreciationOre-row.maintenanceExpenseOre;
+   row.cashReturnRatio=row.capitalCashSurplusOre/row.capitalAndServiceCashOre;
+   row.paybackDays=row.paybackMinute===null?null:(row.paybackMinute-row.minute)/1440;
+   row.currentlyCovered=row.capitalCashSurplusOre>=0;
+  }
+  row.netProfitOre=null; // No causal sales counterfactual or full cost allocation.
+  delete row.services;
+ }
+ const maintenanceExpenseOre=safe(rows.reduce((n,a)=>n+a.maintenanceExpenseOre,0));
+ if(maintenanceExpenseOre!==maintenance.expenseOre)throw Error('Unreconciled equipment return maintenance');
+ const allocationComplete=rows.every(a=>a.allocationSupported);
+ const attributedGrossReceiptsOre=allocationComplete?safe(rows.reduce((n,a)=>n+a.attributedGrossReceiptsOre,0)):null;
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,investmentOre:capital.investmentOre,depreciationOre:capital.depreciationOre,bookValueOre:capital.bookValueOre,maintenanceExpenseOre,allocationComplete,attributedGrossReceiptsOre,capitalCashSurplusOre:allocationComplete?attributedGrossReceiptsOre-capital.investmentOre-maintenanceExpenseOre:null,netProfitOre:null,rows,products,scope:'Ordinary units first, equipment bonus lots in completion order, actual retail receipts only. Cash coverage includes purchase and paid service; accounting contribution includes depreciation instead of purchase. First coverage can later reverse. Neither measure is causal net profit; no wholesale, estate, freight or overlapping specialization attribution.'};
+}
