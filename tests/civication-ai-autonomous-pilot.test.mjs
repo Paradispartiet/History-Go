@@ -5423,7 +5423,7 @@ test('9D-51F16 active reservation retains original price across agreement activa
 
 import {enableStrategicSourcing,businessStrategicSourcingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 const strategicSourceTerms={synthetic:true,accepted:true,buyerId:'reuse-store',workEventId:'store-work',productIds:['raw-material','alternative-material'],maximumPackPriceOre:5000};
-function strategicSourceFixture({twoBuyers=false,alternativeFunded=true,alternativePriceOre=3500,reverse=false,maximumPackPriceOre=5000,daily=false}={}){
+function strategicSourceFixture({twoBuyers=false,alternativeFunded=true,alternativePriceOre=3500,reverse=false,maximumPackPriceOre=5000,daily=false,alternativeWeekdays=null}={}){
  const a=supplyChainFixture(4,(c,p)=>{
   c.catalog['alternative-stock']={...structuredClone(c.catalog['raw-stock']),id:'alternative-stock'};
   c.catalog['alternative-stock'].outfitPurchase.secondhand.business.id='alternative-supplier';
@@ -5436,6 +5436,7 @@ function strategicSourceFixture({twoBuyers=false,alternativeFunded=true,alternat
   p['npc:1'].economyPolicy.work={...structuredClone(p['npc:0'].economyPolicy.work),eventId:'alternative-work'};
   if(twoBuyers){p['npc:3'].economyPolicy.work=structuredClone(p['npc:2'].economyPolicy.work);delete p['npc:3'].businessDemand;}
   if(daily)for(const q of Object.values(p))if(q.economyPolicy.work)q.economyPolicy.work.weekdays=[0,1,2,3,4,5,6];
+  if(alternativeWeekdays)p['npc:1'].economyPolicy.work.weekdays=alternativeWeekdays;
  });
  return enableStrategicSourcing(a,{...strategicSourceTerms,maximumPackPriceOre,productIds:reverse?[...strategicSourceTerms.productIds].reverse():strategicSourceTerms.productIds});
 }
@@ -5480,4 +5481,40 @@ test('9D-51F17 alternative wholesale agreement changes future supplier preferenc
  const c=respondSupplierNegotiation(b,{synthetic:true,offerId:o.id,supplierId:o.supplierId,response:'accept'}),d=advanceTo(c,11520),r=businessSupplyReview(d);
  assert.deepEqual(r.completed.map(x=>x.costOre),[5000,3500]);assert.equal(r.completed[1].supplierId,'alternative-supplier');assert.ok(r.ok);
  assert.deepEqual(businessStrategicSourcingReview(d,'reuse-store').selections.map(x=>x.productId),['raw-material','alternative-material']);
+});
+
+
+import {enableSupplierTrust,businessSupplierTrustReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const supplierTrustTerms={synthetic:true,accepted:true,buyerId:'reuse-store',workEventId:'store-work',minimumSamples:2,lookbackDays:30,maximumPremiumOre:1500};
+function supplierTrustFixture({maximumPremiumOre=1500,minimumSamples=2,lookbackDays=30,twoBuyers=false,reverse=false}={}){
+ return enableSupplierTrust(strategicSourceFixture({daily:true,alternativeWeekdays:[6,2],twoBuyers,reverse}),{...supplierTrustTerms,maximumPremiumOre,minimumSamples,lookbackDays});
+}
+test('9D-51F18 mature observed availability prioritizes dependable supplier within authorized premium',()=>{
+ const a=advanceTo(supplierTrustFixture(),13440),r=businessSupplierTrustReview(a,'reuse-store');
+ const base=r.rows.find(x=>x.productId==='raw-material'),alt=r.rows.find(x=>x.productId==='alternative-material');
+ assert.ok(base.sampleCount>=2);assert.equal(base.sampleCount,alt.sampleCount);assert.ok(base.availabilityBps>alt.availabilityBps);
+ const b=advanceTo(a,13500),q=businessSupplyReview(b);
+ assert.equal(q.completed.at(-1).supplierId,'supplier');assert.ok(q.ok);
+ const candidates=businessStrategicSourcingReview(a,'reuse-store').policies[0].candidates;
+ assert.equal(candidates[0].productId,'raw-material');assert.equal(candidates[1].eligible,true);
+ assert.ok(Object.keys(b.profiles).every(id=>reconcileEconomy(b,id).ok));
+});
+test('9D-51F18 price ceiling on reliability premium and insufficient evidence preserve cheapest eligible choice',()=>{
+ for(const terms of [{maximumPremiumOre:1499},{minimumSamples:100}]){
+  const a=advanceTo(supplierTrustFixture(terms),13440),r=businessStrategicSourcingReview(a,'reuse-store');
+  assert.equal(r.policies[0].candidates[0].productId,'alternative-material');
+  const b=advanceTo(a,13500),q=businessSupplyReview(b);assert.equal(q.completed.at(-1).supplierId,'alternative-supplier');assert.ok(q.ok);
+ }
+});
+test('9D-51F18 observations are shared across simultaneous work requests and are read-only in review',()=>{
+ const a=advanceTo(supplierTrustFixture({twoBuyers:true,reverse:true}),9121),r=businessSupplierTrustReview(a,'reuse-store'),before=JSON.stringify(a);
+ assert.equal(r.observations.length,1);assert.equal(r.observations[0].samples.length,2);assert.equal(businessSupplyReview(a).pending.length,2);
+ const b=advanceTo(a,10080),q=businessSupplierTrustReview(b,'reuse-store');
+ assert.ok(q.rows.every(x=>x.sampleCount===1&&x.availabilityBps===10000&&x.completedDeliveries===1));
+ assert.equal(q.rows.reduce((n,x)=>n+x.paidOre,0),8500);
+ assert.deepEqual(businessSupplierTrustReview(JSON.parse(JSON.stringify(b)),'reuse-store'),q);
+ assert.equal(JSON.stringify(a),before);
+ const bad=structuredClone(b);bad.calendar.supplierAvailabilityObservations[0].samples[0].stockReady=false;
+ assert.throws(()=>businessSupplierTrustReview(bad,'reuse-store'));
+ assert.throws(()=>enableSupplierTrust(strategicSourceFixture(),{...supplierTrustTerms,minimumSamples:1}));
 });
