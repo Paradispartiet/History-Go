@@ -64,9 +64,59 @@
     review.id = 'educationPracticeReview';
     review.hidden = true;
     review.setAttribute('aria-live', 'polite');
-    host.append(heading, back, notice, status, list, review);
+    const progress = element('section', '', 'fagverk-learning-card');
+    const progressTitle = element('h3', 'Min studieprogresjon');
+    const progressSummary = element('p', 'Ingen øving registrert på denne siden ennå.');
+    const progressNotice = element('p', 'Resultatene gjelder bare denne åpne studiesiden. De lagres ikke som sertifikater eller varig kompetansehistorikk.');
+    const history = element('ol');
+    progress.append(progressTitle, progressSummary, progressNotice, history);
+    host.append(heading, back, notice, status, progress, list, review);
     article.prepend(host);
     let busy = false;
+    let pending = null;
+    const attempts = new Map();
+    const cards = new Map();
+    let acceptedAttempts = 0;
+    const reset = () => {
+      pending = null;
+      attempts.clear();
+      acceptedAttempts = 0;
+      history.replaceChildren();
+      review.replaceChildren();
+      review.hidden = true;
+      progressSummary.textContent = 'Ingen øving registrert på denne siden ennå.';
+      for (const card of cards.values()) card.result.textContent = 'Ikke øvd på denne siden';
+    };
+    // Account change and restored pages invalidate in-memory evidence.
+    global.addEventListener('aha:auth-ready', reset);
+    global.addEventListener('historygo:aha-readback', reset);
+    global.addEventListener('pageshow', event => { if (event.persisted) reset(); });
+    global.addEventListener('storage', event => {
+      if (event.key === 'historygo_cloud_owner_v1' || event.key === 'aha_profile_id' ||
+          (typeof event.key === 'string' && /^sb-.*-auth-token$/.test(event.key))) reset();
+    });
+    global.addEventListener('hg:subjectPathwayPracticed', event => {
+      const detail = event.detail;
+      if (!pending || !detail || detail.subjectId !== pending.subjectId ||
+          detail.setId !== pending.setId || detail.masteryRecorded !== false ||
+          detail.total !== 5 || !Number.isInteger(detail.correct) ||
+          detail.correct < 0 || detail.correct > 5) return;
+      const key = pending.key;
+      pending = null;
+      const card = cards.get(key);
+      if (!card) return;
+      const previous = attempts.get(key);
+      const best = Math.max(previous?.best ?? 0, detail.correct);
+      attempts.set(key, { best, last: detail.correct });
+      acceptedAttempts++;
+      const passed = [...attempts.values()].filter(x => x.best >= 4).length;
+      progressSummary.textContent = attempts.size + ' av ' + cards.size +
+        ' fagforløp øvd · ' + passed + ' faktadeler bestått · ' + acceptedAttempts + ' forsøk';
+      card.result.textContent = 'Siste: ' + detail.correct + '/5 · Beste: ' + best +
+        '/5 · ' + (best >= 4 ? 'Faktadel bestått' : 'Øving gjenstår') + ' · Ingen sertifisering';
+      const item = element('li', card.title + ': ' + detail.correct + '/5');
+      history.prepend(item);
+    });
     try {
       const [contract, registry, manifest] = await Promise.all([
         read('data/education/education_assessment_contract_v1.json'),
@@ -99,25 +149,31 @@
           const card = element('article', '', 'fagverk-learning-card');
           const title = element('h3', set.title);
           const detail = element('p', (row.subjectId === 'teknologi' ? 'Teknologi · ' : '') + '5 flervalg · fagøving');
+          const key = row.subjectId + '::' + set.set_id;
+          const result = element('p', 'Ikke øvd på denne siden');
+          cards.set(key, { result, title: set.title });
           const button = element('button', 'Start fagforløp');
           button.type = 'button';
           button.setAttribute('aria-label', 'Start fagforløp: ' + set.title);
           button.addEventListener('click', async () => {
             if (busy || button.disabled) return;
             busy = true;
+            pending = { key, subjectId: row.subjectId, setId: set.set_id };
             button.disabled = true;
             status.textContent = 'Åpner ' + set.title + ' …';
             try {
               const started = await global.QuizEngine.startSubjectPathway(row.subjectId, set.set_id, review.id);
+              if (!started) pending = null;
               status.textContent = started ? 'Fagforløpet er åpnet. Resultatet er øving, ikke sertifisering.' : 'Fagforløpet kunne ikke åpnes.';
             } catch {
+              pending = null;
               status.textContent = 'Fagforløpet kunne ikke åpnes.';
             } finally {
               busy = false;
               button.disabled = false;
             }
           });
-          card.append(title, detail, button);
+          card.append(title, detail, result, button);
           list.appendChild(card);
           total++;
         }
@@ -125,6 +181,8 @@
       status.textContent = total + ' fagforløp · ' + total * 5 + ' flervalgsoppgaver';
     } catch (error) {
       list.replaceChildren();
+      cards.clear();
+      reset();
       status.textContent = 'Vurderingsoversikten kunne ikke lastes: ' + error.message;
     }
   }
