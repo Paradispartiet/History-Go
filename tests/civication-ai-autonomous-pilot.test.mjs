@@ -5560,7 +5560,7 @@ test('9D-51F19 rolling exposure expires and concurrent reservations are counted 
 
 
 import {businessSupplyCrisisReview} from '../js/Civication/ai/autonomous-pilot.mjs';
-function supplyCrisisFixture(){
+function supplyCrisisFixture({alternateRecipe=false}={}){
  return supplyChainFixture(4,(c,p)=>{
   c.catalog['assembly-stock']={...structuredClone(c.catalog['raw-stock']),id:'assembly-stock'};
   c.catalog['assembly-stock'].outfitPurchase.secondhand.business.id='assembly';
@@ -5570,6 +5570,10 @@ function supplyCrisisFixture(){
   c.catalog['assembly-work'].businessEmployment.businessId='assembly';
   c.catalog['assembly-work'].businessEmployment.production.eventId='finished-kit';
   c.catalog['assembly-work'].businessEmployment.production.input={synthetic:true,eventId:'repaired-kit',packs:1};
+  if(alternateRecipe){
+   c.catalog['alternate-repair-work']={...structuredClone(c.catalog['store-work']),id:'alternate-repair-work'};
+   delete c.catalog['alternate-repair-work'].businessEmployment.production.input;
+  }
  });
 }
 test('9D-51F20 traces upstream outage through two dependent production tiers without mutating journals',()=>{
@@ -5604,4 +5608,14 @@ test('9D-51F20 distinguishes existing downstream stock buffers from disrupted re
  assert.deepEqual(r.stockBufferedProducts,['finished-kit','repaired-kit']);
  const b=businessSupplyCrisisReview(a);assert.equal(b.newlyBlockedProducts.length,0);assert.equal(b.actualBlockedProducts.length,0);
  for(const ids of [['unknown'],['supplier','supplier']])assert.throws(()=>businessSupplyCrisisReview(a,{unavailableBusinessIds:ids}));
+});
+
+test('9D-51F20 a separate authored production recipe prevents a false business-wide cascade',()=>{
+ const a=advanceTo(supplyCrisisFixture({alternateRecipe:true}),9120),r=businessSupplyCrisisReview(a,{unavailableBusinessIds:['supplier']});
+ assert.deepEqual(r.newlyBlockedProducts,['raw-material']);assert.deepEqual(r.downstreamAffectedBusinessIds,[]);
+ const q=r.products.find(x=>x.productId==='repaired-kit');
+ assert.equal(q.scenarioStatus,'possible');assert.equal(q.recipes.length,2);
+ assert.equal(q.recipes.find(x=>x.workEventId==='store-work').status,'blocked');
+ assert.equal(q.recipes.find(x=>x.workEventId==='alternate-repair-work').status,'possible');
+ assert.equal(r.products.find(x=>x.productId==='finished-kit').scenarioStatus,'possible');
 });
