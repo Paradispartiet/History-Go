@@ -50,7 +50,7 @@ test('Brands-N/A krever kandidatsøk og kan ikke utledes av null registertreff',
 });
 
 test('Quizkontrakten krever eksisterende-quiz-audit, shuffle og evidensstyrt eksakt settantall', () => {
-  assert.match(quiz, /\*\*Versjon:\*\* 3\.4/);
+  assert.match(quiz, /\*\*Versjon:\*\* 3\.5/);
   assert.match(quiz, /Eksisterende quiz skal auditeres før profilvalg/);
   assert.match(quiz, /Svarrekkefølge og posisjonsbias — obligatorisk shuffle/);
   assert.match(quiz, /shuffle dem for hvert vist spørsmål i hvert quizforsøk/);

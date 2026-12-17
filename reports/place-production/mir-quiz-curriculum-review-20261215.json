@@ -1,0 +1,1102 @@
+{
+  "inputs": {
+    "pensum": {
+      "path": "data/fag/subkultur/subkulturpensum_canonical_v4_5.json",
+      "bytes": 17511,
+      "sha256": "f2c6e23415089be869843158c1ad3a07d717b26b4f6762145be4092df49c1f1c"
+    },
+    "emner": {
+      "path": "data/fag/subkultur/emner_subkultur_canonical_v4_5.json",
+      "bytes": 314683,
+      "sha256": "878484dbf75d4be60c5a89bbd07c90328778f0cae5d5217286791897bcc3e0b5"
+    },
+    "fagkart": {
+      "path": "data/fag/subkultur/fagkart_subkultur_canonical_v4_5.json",
+      "bytes": 118647,
+      "sha256": "47b4d49b04e6d5f61a106703724a696c7059fc02c0492894da086ef464e29050"
+    },
+    "methods": {
+      "path": "data/fag/subkultur/methods_subkultur_canonical_v4_5.json",
+      "bytes": 112793,
+      "sha256": "22673da0de3a0913ce3ce5c2afd16ba9c213a81947cbb9c2d8e3c2eeee3d9594"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/subkultur/supersetQUIZMAL_subkultur.json",
+      "bytes": 7431,
+      "sha256": "f6f4f1012800cbc44d68105d22c03e6433e6b55b3405e892d97c5a7b07d5904c"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18213,
+      "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350"
+    }
+  },
+  "curriculum_domains": [
+    {
+      "id": "subkulturteori_feltgrenser",
+      "definition": "Avgrenser subkultur som dokumenterte sosiale verdener, og skiller feltet fra løs ungdoms-, stil-, sjanger- og aktivitetsklassifikasjon.",
+      "selected": true
+    },
+    {
+      "id": "fellesskap_scener_egenorganisering",
+      "definition": "Forklarer hvordan deltakere bygger, vedlikeholder og bestrider fellesskap, scener, regler og egenorganiserte infrastrukturer.",
+      "selected": true
+    },
+    {
+      "id": "stil_symboler_koder_kropp",
+      "definition": "Analyserer hvordan uttrykk får sosial betydning gjennom bruk, fortolkning, kropp, smak og grensearbeid.",
+      "selected": false
+    },
+    {
+      "id": "steder_territorier_okkupering",
+      "definition": "Undersøker hvordan miljøer skaper, forsvarer og mister rom gjennom bruk, symboler, eiendom, regulering og konflikt.",
+      "selected": false
+    },
+    {
+      "id": "motstand_avvik_kontroll",
+      "definition": "Analyserer hvordan avvik skapes, motstand organiseres og kontroll utøves gjennom lover, institusjoner, medier og interne normer.",
+      "selected": false
+    },
+    {
+      "id": "medier_objekter_praksiser",
+      "definition": "Undersøker hvordan miljøer produserer, sirkulerer og bevarer uttrykk, medier, objekter og ferdigheter.",
+      "selected": false
+    },
+    {
+      "id": "sosiale_randsoner_omsorg_skadereduksjon",
+      "definition": "Analyserer gatefellesskap, utsatthet, hjelp, rettigheter og skadereduksjon uten å gjøre sårbare mennesker til kulisser eller subkulturelle stereotyper.",
+      "selected": false
+    },
+    {
+      "id": "kommersialisering_institusjonalisering_minne",
+      "definition": "Undersøker hvordan miljøer endres når markeder, offentlige institusjoner, arkiver og kulturarv overtar, stabiliserer eller omfortolker dem.",
+      "selected": false
+    }
+  ],
+  "topics": [
+    {
+      "id": "em_sub_grunnbegreper",
+      "definition": "Skiller subkultur, scene, motkultur, livsstil, fandom og sosial randsone etter hvilke relasjoner, normer og praksiser som faktisk kan dokumenteres.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_musikkscener",
+      "definition": "Undersøker når musikk inngår i et varig miljø med møteplasser, roller, normer og egen infrastruktur, framfor bare å være en sjanger eller konsert.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_stil_kropp_symboler",
+      "definition": "Gir en overordnet ramme for hvordan kroppslige og visuelle uttrykk kan markere tilhørighet uten å gjøre enhver mote til subkultur.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_undergrunn_miljo",
+      "definition": "Analyserer miljøer som organiserer produksjon, sirkulasjon eller møteplasser utenfor dominerende institusjoner og markeder.",
+      "selected": true
+    },
+    {
+      "id": "em_sub_ungdomskultur_identitet",
+      "definition": "Undersøker ungdomskulturelle praksiser når de skaper dokumenterte fellesskap og identitetsarbeid, uten å anta at alt ungdomsliv er subkultur.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_vennegjenger_lojalitet",
+      "definition": "Analyserer hvordan nære relasjoner, gjensidige forpliktelser og lojalitet kan bære et miljø uten at enhver vennegruppe blir en subkultur.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_fandom_nisjer",
+      "definition": "Skiller deltakende nisjefellesskap med egne normer og produksjonsformer fra vanlig publikum, forbruk og bred populærkultur.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_motkultur",
+      "definition": "Avgrenser kollektive miljøer som utfordrer dominerende verdier eller institusjoner gjennom organiserte alternativer, ikke bare uttrykt misnøye.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_undergrunn_mainstream",
+      "definition": "Undersøker hvordan grensen mellom undergrunn og mainstream produseres, forhandles og flyttes av aktører, medier og markeder.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_innenfra_utenfrablikk",
+      "definition": "Undersøker hvordan miljøets selvforståelse, deltakende observasjon og eksterne beskrivelser belyser ulike sider av samme praksis.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_arrangorer_dugnad",
+      "definition": "Undersøker det ofte usynlige arbeidet som gjør arrangementer, lokaler og miljøer mulige gjennom koordinering, frivillighet og gjensidige forpliktelser.",
+      "selected": true
+    },
+    {
+      "id": "em_sub_deltakelse_laring",
+      "definition": "Analyserer hvordan ferdigheter, normer og roller læres gjennom observasjon, øving, veiledning og gradvis deltakelse.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_grensearbeid_autentisitet",
+      "definition": "Undersøker hvordan deltakere skiller ekte, troverdig og innenfor fra falskt, kommersielt eller utenfor.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_portvoktere_innvielse",
+      "definition": "Kartlegger formelle og uformelle aktører som styrer adgang, informasjon, scener, roller eller anerkjennelse.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_ritualer_praksis",
+      "definition": "Analyserer gjentatte handlinger som skaper felles rytme, overgang, tilhørighet eller minne.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_scene_fellesskap",
+      "definition": "Undersøker hvordan aktører, steder, hendelser og medier kobles til et gjenkjennelig sosialt og kulturelt felt.",
+      "selected": true
+    },
+    {
+      "id": "em_sub_scene_konflikt",
+      "definition": "Analyserer interne uenigheter om retning, ressurser, trygghet, stil og representasjon som en del av scenens organisering.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_sosial_organisering",
+      "definition": "Kartlegger roller, beslutningsformer, arbeidsdeling og ressursflyt i formelle og uformelle miljøer.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_tilhorighet_miljo",
+      "definition": "Undersøker hvordan deltakere utvikler opplevelse av medlemskap, gjenkjennelse og ansvar overfor et miljø.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_trygghet_eksklusjon",
+      "definition": "Analyserer hvordan trygghetstiltak, normer og adgangsregler samtidig kan beskytte noen og stenge andre ute.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_estetikk_affekt",
+      "definition": "Undersøker hvordan sanseinntrykk, stemning og kroppslig intensitet former tiltrekning, avstand og kollektiv erfaring.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_klaer_kropp_identitet",
+      "definition": "Analyserer hvordan påkledning og kroppslig fremføring uttrykker tilhørighet, forskjell og situasjonell identitet.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_kropp_modifikasjon",
+      "definition": "Undersøker tatovering, piercing, hår og andre kroppspraksiser som sosialt situerte valg, håndverk og tegn.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_objekter_merker",
+      "definition": "Analyserer hvordan patches, pins, logoer og hverdagsobjekter bærer minner, medlemskap og posisjon.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_remix_stil",
+      "definition": "Undersøker hvordan eksisterende uttrykk siteres, omformes og kombineres for å skape nye posisjoner.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_smak_distinksjon",
+      "definition": "Analyserer hvordan vurderinger av kvalitet og smak fordeler status og avstand innenfor og mellom miljøer.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_sprak_slang_koder",
+      "definition": "Undersøker hvordan ordvalg, sjargong og indirekte uttrykk skaper presisjon, humor, vern og grenser.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_stil_sprak",
+      "definition": "Analyserer stil som et sammensatt tegnsystem der plagg, lyd, bevegelse og situasjon virker sammen.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_symboler_koder",
+      "definition": "Undersøker hvordan tegn kondenserer historier, lojalitet og konflikt gjennom konvensjoner som kan være lokale og skiftende.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_visuelle_grenser",
+      "definition": "Analyserer hvordan estetiske valg gjør innenfor og utenfor synlig i rom, medier, kropp og situert samhandling.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_gentrifisering_tap",
+      "definition": "Analyserer hvordan investering, prisendring, regulering og omdømme kan fortrenge miljøer eller endre deres handlingsrom.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_graffiti_gatekunst",
+      "definition": "Skiller writerpraksis, tagging, bestillingsverk og gatekunst etter produksjon, publikum, risiko og kontroll over flaten.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_klubbkultur_natt",
+      "definition": "Analyserer nattlige scener gjennom dørpolitikk, musikk, rus, trygghet, økonomi og midlertidig bruk av rom.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_okkuperte_rom",
+      "definition": "Undersøker hvordan uautorisert eller omstridt bruk av bygninger skaper bolig, kultur, politikk og forhandling om eiendom.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_ovingsrom_kjeller",
+      "definition": "Analyserer rimelige og skjermede arbeidsrom som infrastruktur for øving, produksjon, sosialisering og scenevekst.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_skate_byrom",
+      "definition": "Undersøker skating som stedskapende praksis når gjentatt bruk, ferdigheter, normer og konflikter danner et miljø.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_sted_scene",
+      "definition": "Analyserer hvordan et konkret sted blir knutepunkt, symbol og praktisk ressurs for en scene.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_byutvikling_regulering",
+      "definition": "Undersøker hvordan planlegging, sikkerhetskrav, støyregler og arealbruk former subkulturelle rom.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_territoriale_koder",
+      "definition": "Analyserer tegn, rutiner og relasjoner som signaliserer hvem som bruker, kjenner eller hevder et område.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_uformelle_moteplasser",
+      "definition": "Undersøker parker, gater, trapper og andre ordinære rom som får særskilt sosial funksjon gjennom gjentatt bruk.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_autonomi_motstand",
+      "definition": "Undersøker hvordan miljøer søker selvbestemmelse over rom, produksjon og normer, og hvilke avhengigheter som begrenser autonomien.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_avvik_normalitet",
+      "definition": "Analyserer hvordan handlinger og grupper defineres som avvikende i bestemte institusjonelle og historiske sammenhenger.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_kriminalisering",
+      "definition": "Undersøker prosessen der praksiser flyttes inn under straff, sanksjoner eller intensiv kontroll.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_moralpanikk",
+      "definition": "Analyserer uforholdsmessig og symboltung bekymring når grupper fremstilles som trussel mot samfunnsorden.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_politi_kontroll",
+      "definition": "Undersøker synlig og skjult politiinnsats, ordensregulering og møte mellom kontrollmyndighet og miljø.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_regulering_eiendom",
+      "definition": "Analyserer hvordan eierskap, kontrakter, tillatelser og tekniske krav fordeler kontroll over subkulturelle rom.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_rett_til_byen",
+      "definition": "Undersøker krav om å delta i, bruke og forme byen utover formell adgang til offentlig rom.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_sosial_kontroll",
+      "definition": "Analyserer interne normer, sanksjoner og omsorgsformer som regulerer deltakernes atferd og adgang.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_synlighet_kontroll",
+      "definition": "Undersøker hvordan økt synlighet kan gi anerkjennelse og ressurser, men også overvåkning, regulering og tap av vern.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_kulturpolitikk_subkultur",
+      "definition": "Analyserer hvordan støtte, lokaler, programmering og kulturarvpolitikk anerkjenner og omformer undergrunnsmiljøer.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_cosplay_fandom",
+      "definition": "Analyserer kostymebygging, fremføring og fellesskap som deltakende praksis med egne ferdigheter og normer.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_digitale_miljoer",
+      "definition": "Undersøker nettbaserte miljøer med varige relasjoner, normer, roller og praksiser framfor tilfeldige følgergrupper.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_diy_praksis",
+      "definition": "Analyserer egenproduksjon, reparasjon og selvpublisering som materiell og organisatorisk strategi.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_fanziner_plakater",
+      "definition": "Undersøker selvpubliserte trykksaker som medier for informasjon, estetikk, nettverk og intern debatt.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_gaming_lan",
+      "definition": "Analyserer spill- og LAN-miljøer gjennom fysisk samvær, teknisk infrastruktur, konkurranse og kollektiv læring.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_musikkobjekter",
+      "definition": "Undersøker kassetter, vinyl, mixtapes og utstyr som bærere av lyd, nettverk, minne og status.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_nettforum_memer",
+      "definition": "Analyserer hvordan forumtråder og memer bygger felles referanser, konflikt og grensearbeid gjennom rask sirkulasjon.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_plakater_stickers",
+      "definition": "Undersøker små trykk og merker som stedbundne medier for kunngjøring, identitet og territoriell synlighet.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_samlerobjekter",
+      "definition": "Analyserer innsamling, bytte og kuratering som praksiser for kunnskap, status, proveniens og minne.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_uavhengige_medier",
+      "definition": "Undersøker redaksjoner og kanaler som bygger egne publiseringsformer, målgrupper og normer utenfor dominerende medier.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_klasse_urban_stil",
+      "definition": "Undersøker hvordan økonomi, bosted, rasialisering og tilgang former hvem som kan delta og hvordan urban stil leses.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_marginalisering_synlighet",
+      "definition": "Analyserer hvordan grupper blir skjøvet ut av institusjoner samtidig som de blir svært synlige som problem i offentligheten.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_skeive_miljoer",
+      "definition": "Undersøker hvordan skeive miljøer bygger møteplasser, koder og vern i møte med diskriminering og ulik intern tilgang.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_apne_rusmiljoer_gatefellesskap",
+      "definition": "Analyserer stedbundne relasjoner, overlevelsespraksiser og offentlig kontroll i åpne rusmiljøer uten å redusere mennesker til rusbruk.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_skadereduksjon_lavterskeltiltak",
+      "definition": "Undersøker tiltak som reduserer skade og barrierer uten å kreve rusfrihet eller full problemoppløsning før hjelp.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_hjemloshet_ustabile_boforhold",
+      "definition": "Analyserer hvordan manglende eller utrygg bolig påvirker bruk av offentlige rom, nettverk, helse og tilgang til tjenester.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_gjensidig_hjelp_omsorg",
+      "definition": "Undersøker uformell deling av informasjon, mat, vern, penger og praktisk hjelp i utsatte miljøer.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_stigma_representasjon",
+      "definition": "Analyserer hvordan språk, bilder og fortellinger binder negative egenskaper til grupper og steder, og hvordan berørte aktører svarer.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_personvern_forskningsetikk",
+      "definition": "Undersøker hvordan samtykke, forventet offentlighet, dataminimering og skade vurderes ved dokumentasjon av sårbare eller kriminaliserte miljøer.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_tjenestemoter_rettigheter",
+      "definition": "Analyserer møtet mellom utsatte miljøer og helse-, sosial-, bolig- og ordensinstitusjoner gjennom adgang, skjønn og rettigheter.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_autentisitet_tap",
+      "definition": "Analyserer fortellinger om at et miljø har mistet noe ekte, og tester hva som faktisk er endret i praksis, adgang og makt.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_dokumentasjon_arkiv",
+      "definition": "Undersøker hvem som samler, ordner og bevarer spor etter miljøer, og hvilke liv som faller utenfor arkivet.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_historiemakt",
+      "definition": "Analyserer makten til å definere opprinnelse, vendepunkter, helter og tap i fortellinger om et miljø.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_historisering_revival",
+      "definition": "Undersøker hvordan tidligere uttrykk og scener gjenoppføres, kurateres og gis ny betydning i senere perioder.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_institusjonalisering",
+      "definition": "Analyserer hvordan uformelle praksiser får faste roller, regler, finansiering og organisatorisk varighet.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_kommersialisering",
+      "definition": "Undersøker hvordan varer, billetter, sponsorater og markedslogikk endrer produksjon, adgang og verdi.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_kulturarv_undergrunn",
+      "definition": "Analyserer hvordan museer, vern og offentlig historie gjør undergrunnspraksiser bevaringsverdige og styrbare.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_merkevare_stil",
+      "definition": "Undersøker hvordan subkulturelle tegn blir salgbare identiteter for varer, steder og virksomheter.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_nostalgi_revival",
+      "definition": "Analyserer følelsesmessig orientering mot en idealisert fortid og hvordan den mobiliseres i nye samlinger og produkter.",
+      "selected": false
+    },
+    {
+      "id": "em_sub_tapte_steder",
+      "definition": "Undersøker stengte, revne eller utilgjengelige steder gjennom dokumentert bruk, relasjoner, tap og videreføring.",
+      "selected": false
+    }
+  ],
+  "methods": [
+    {
+      "id": "met_sub_begrepsavgrensning",
+      "operation": "Sammenligner rivaliserende feltbegreper mot eksplisitte kjennetegn og negative avgrensninger i et dokumentert case.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_sceneanalyse",
+      "operation": "Kartlegger forbindelser mellom aktører, steder, hendelser og medier som over tid danner en gjenkjennelig scene.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_fellesskapsanalyse",
+      "operation": "Undersøker gjensidig anerkjennelse, forpliktelser, grenser og tilhørighet i en avgrenset sosial verden.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_organiseringsanalyse",
+      "operation": "Kartlegger beslutninger, roller, arbeidsdeling, ressurser og faktisk styring i formelle og uformelle organisasjoner.",
+      "selected": true
+    },
+    {
+      "id": "met_sub_deltakelsesanalyse",
+      "operation": "Følger hvordan personer får adgang, lærer, bidrar og beveger seg mellom perifere og sentrale roller.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_grensearbeidsanalyse",
+      "operation": "Analyserer situasjoner der aktører definerer, håndhever eller bestrider hvem og hva som hører til.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_ritualanalyse",
+      "operation": "Bryter gjentatte handlinger ned i sekvens, deltakere, symboler, overgang og sosial virkning.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_konfliktanalyse",
+      "operation": "Skiller parter, interesser, ressurser, hendelsesforløp og mulige utfall i interne eller eksterne konflikter.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_trygghets_og_eksklusjonsanalyse",
+      "operation": "Vurderer hvem et trygghetstiltak beskytter, hvilke terskler det skaper og hvordan risiko omfordeles.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_nettverksanalyse",
+      "operation": "Kartlegger relasjoner og knutepunkter uten å forveksle kontakt, innflytelse og medlemskap.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_stilanalyse",
+      "operation": "Analyserer kombinasjoner av klær, lyd, bevegelse og uttrykk som situerte sosiale repertoarer.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_semiotisk_analyse",
+      "operation": "Undersøker hvordan tegn får mening gjennom kode, kontrast, kontekst og fortolkende fellesskap.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_symbolanalyse",
+      "operation": "Følger ett symbols produksjon, bruk, variasjon og mottakelse for å skille dokumentert sosial betydning fra løs assosiasjon.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_sprakanalyse",
+      "operation": "Analyserer sjargong, slang, fortelling og kodebruk i konkrete kommunikasjonssituasjoner.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_kropps_og_stilanalyse",
+      "operation": "Undersøker kroppslig fremføring, modifikasjon og påkledning som sosial praksis uten å slutte identitet fra utseende.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_distinksjonsanalyse",
+      "operation": "Kartlegger hvordan smak, kunnskap og tilgang omformes til status og sosial avstand.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_affektanalyse",
+      "operation": "Beskriver hvordan sanselige og romlige forhold former kroppslig intensitet, stemning og deltakelse.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_materialitetsanalyse",
+      "operation": "Følger objekters produksjon, bruk, slitasje, sirkulasjon og verdi i et sosialt miljø.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_remixanalyse",
+      "operation": "Sammenligner kildeuttrykk og ny bruk for å identifisere sitat, endring, makt og ny betydning.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_stedsanalyse",
+      "operation": "Kobler fysisk utforming, bruk over tid, aktører, minner og regulering i ett avgrenset sted.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_romlig_praksisanalyse",
+      "operation": "Følger bevegelse, rytme og gjentatt bruk for å vise hvordan rom produseres gjennom handling.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_romlig_maktanalyse",
+      "operation": "Sammenligner sosial bruk med juridisk, økonomisk og institusjonell kontroll over adgang og varighet.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_graffitianalyse",
+      "operation": "Analyserer lag, navn, flater, sirkulasjon og kontroll i writer- og gatekunstpraksiser.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_klubbanalyse",
+      "operation": "Undersøker nattlige scener gjennom program, dør, økonomi, sikkerhet, rus og tidslig bruk av rom.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_gentrifiseringsanalyse",
+      "operation": "Tester om investering, pris, eierskap og planendring kan kobles til konkret fortrengning eller bruksendring.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_motstandsanalyse",
+      "operation": "Identifiserer mål, repertoar, organisering, motpart og dokumenterte virkninger i kollektiv motstand.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_avviksanalyse",
+      "operation": "Undersøker hvem som definerer normalitet, hvordan etiketter anvendes og hvilke følger de får.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_moralpanikkanalyse",
+      "operation": "Tester eskalering fra hendelse til generalisert trussel gjennom aktører, medierepetisjon og policyrespons.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_kontrollanalyse",
+      "operation": "Kartlegger overvåkning, adgang, sanksjon og selvregulering samt hvem tiltakene faktisk rammer.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_kriminaliseringsanalyse",
+      "operation": "Følger lov, håndheving og sanksjon over tid for å forklare hvordan praksiser gjøres straffbare i praksis.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_reguleringsanalyse",
+      "operation": "Kobler konkrete regler og vedtak til implementering, ressurser og observerbare konsekvenser.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_rett_til_byen_analyse",
+      "operation": "Vurderer hvem som får bruke, delta i og forme byen gjennom institusjoner, eierskap og kollektiv praksis.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_diskursanalyse",
+      "operation": "Analyserer kategorier, problemframstillinger, tausheter og autoritet i tekst og tale.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_mediearkeologisk_analyse",
+      "operation": "Undersøker format, teknologi, distribusjon, proveniens og brukshistorie i eldre og nyere medier.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_diy_analyse",
+      "operation": "Kartlegger hva som produseres selv, hvilke ressurser og ferdigheter som kreves, og hvilke avhengigheter som består.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_digital_fellesskapsanalyse",
+      "operation": "Undersøker varighet, moderering, roller, normer og relasjoner i plattformbaserte miljøer.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_omsorgslandskapsanalyse",
+      "operation": "Kartlegger hvordan mennesker beveger seg mellom uformell hjelp, steder og tjenester uten å individualisere sårbare ruter.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_skadereduksjonsanalyse",
+      "operation": "Vurderer målskade, terskel, målgruppe, implementering og dokumenterte utfall i lavterskeltiltak.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_etisk_kildeanalyse",
+      "operation": "Vurderer samtykke, forventet offentlighet, sammenstillingsrisiko, dataminimering og mulig skade før bruk.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_kommersialiseringsanalyse",
+      "operation": "Følger pris, eierskap, sponsorat, skala og kontroll for å forklare markedsdrevet endring.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_kulturarvsanalyse",
+      "operation": "Undersøker utvelgelse, autorisering, bevaring og omfortolkning når praksis gjøres til kulturarv.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_institusjonsanalyse",
+      "operation": "Kartlegger mandat, regler, ressurser, skjønn, implementering og faktisk utfall i møte med miljøer.",
+      "selected": false
+    },
+    {
+      "id": "met_sub_stedsminneanalyse",
+      "operation": "Sammenligner minner, arkiv, fysisk spor og senere bruk for å analysere hvordan steder huskes.",
+      "selected": false
+    }
+  ],
+  "hooks": [
+    {
+      "id": "grunnbegreper",
+      "definition": "Skiller subkultur, scene, motkultur, livsstil, fandom og sosial randsone etter hvilke relasjoner, normer og praksiser som faktisk kan dokumenteres.",
+      "selected": false
+    },
+    {
+      "id": "musikkscener",
+      "definition": "Undersøker når musikk inngår i et varig miljø med møteplasser, roller, normer og egen infrastruktur, framfor bare å være en sjanger eller konsert.",
+      "selected": false
+    },
+    {
+      "id": "stil_kropp_symboler",
+      "definition": "Gir en overordnet ramme for hvordan kroppslige og visuelle uttrykk kan markere tilhørighet uten å gjøre enhver mote til subkultur.",
+      "selected": false
+    },
+    {
+      "id": "undergrunn_miljo",
+      "definition": "Analyserer miljøer som organiserer produksjon, sirkulasjon eller møteplasser utenfor dominerende institusjoner og markeder.",
+      "selected": false
+    },
+    {
+      "id": "ungdomskultur_identitet",
+      "definition": "Undersøker ungdomskulturelle praksiser når de skaper dokumenterte fellesskap og identitetsarbeid, uten å anta at alt ungdomsliv er subkultur.",
+      "selected": false
+    },
+    {
+      "id": "vennegjenger_lojalitet",
+      "definition": "Analyserer hvordan nære relasjoner, gjensidige forpliktelser og lojalitet kan bære et miljø uten at enhver vennegruppe blir en subkultur.",
+      "selected": false
+    },
+    {
+      "id": "fandom_nisjer",
+      "definition": "Skiller deltakende nisjefellesskap med egne normer og produksjonsformer fra vanlig publikum, forbruk og bred populærkultur.",
+      "selected": false
+    },
+    {
+      "id": "motkultur",
+      "definition": "Avgrenser kollektive miljøer som utfordrer dominerende verdier eller institusjoner gjennom organiserte alternativer, ikke bare uttrykt misnøye.",
+      "selected": false
+    },
+    {
+      "id": "undergrunn_mainstream",
+      "definition": "Undersøker hvordan grensen mellom undergrunn og mainstream produseres, forhandles og flyttes av aktører, medier og markeder.",
+      "selected": false
+    },
+    {
+      "id": "innenfra_utenfrablikk",
+      "definition": "Undersøker hvordan miljøets selvforståelse, deltakende observasjon og eksterne beskrivelser belyser ulike sider av samme praksis.",
+      "selected": false
+    },
+    {
+      "id": "arrangorer_dugnad",
+      "definition": "Undersøker det ofte usynlige arbeidet som gjør arrangementer, lokaler og miljøer mulige gjennom koordinering, frivillighet og gjensidige forpliktelser.",
+      "selected": false
+    },
+    {
+      "id": "deltakelse_laring",
+      "definition": "Analyserer hvordan ferdigheter, normer og roller læres gjennom observasjon, øving, veiledning og gradvis deltakelse.",
+      "selected": false
+    },
+    {
+      "id": "grensearbeid_autentisitet",
+      "definition": "Undersøker hvordan deltakere skiller ekte, troverdig og innenfor fra falskt, kommersielt eller utenfor.",
+      "selected": false
+    },
+    {
+      "id": "portvoktere_innvielse",
+      "definition": "Kartlegger formelle og uformelle aktører som styrer adgang, informasjon, scener, roller eller anerkjennelse.",
+      "selected": false
+    },
+    {
+      "id": "ritualer_praksis",
+      "definition": "Analyserer gjentatte handlinger som skaper felles rytme, overgang, tilhørighet eller minne.",
+      "selected": false
+    },
+    {
+      "id": "scene_fellesskap",
+      "definition": "Undersøker hvordan aktører, steder, hendelser og medier kobles til et gjenkjennelig sosialt og kulturelt felt.",
+      "selected": true
+    },
+    {
+      "id": "scene_konflikt",
+      "definition": "Analyserer interne uenigheter om retning, ressurser, trygghet, stil og representasjon som en del av scenens organisering.",
+      "selected": false
+    },
+    {
+      "id": "sosial_organisering",
+      "definition": "Kartlegger roller, beslutningsformer, arbeidsdeling og ressursflyt i formelle og uformelle miljøer.",
+      "selected": false
+    },
+    {
+      "id": "tilhorighet_miljo",
+      "definition": "Undersøker hvordan deltakere utvikler opplevelse av medlemskap, gjenkjennelse og ansvar overfor et miljø.",
+      "selected": false
+    },
+    {
+      "id": "trygghet_eksklusjon",
+      "definition": "Analyserer hvordan trygghetstiltak, normer og adgangsregler samtidig kan beskytte noen og stenge andre ute.",
+      "selected": false
+    },
+    {
+      "id": "estetikk_affekt",
+      "definition": "Undersøker hvordan sanseinntrykk, stemning og kroppslig intensitet former tiltrekning, avstand og kollektiv erfaring.",
+      "selected": false
+    },
+    {
+      "id": "klaer_kropp_identitet",
+      "definition": "Analyserer hvordan påkledning og kroppslig fremføring uttrykker tilhørighet, forskjell og situasjonell identitet.",
+      "selected": false
+    },
+    {
+      "id": "kropp_modifikasjon",
+      "definition": "Undersøker tatovering, piercing, hår og andre kroppspraksiser som sosialt situerte valg, håndverk og tegn.",
+      "selected": false
+    },
+    {
+      "id": "objekter_merker",
+      "definition": "Analyserer hvordan patches, pins, logoer og hverdagsobjekter bærer minner, medlemskap og posisjon.",
+      "selected": false
+    },
+    {
+      "id": "remix_stil",
+      "definition": "Undersøker hvordan eksisterende uttrykk siteres, omformes og kombineres for å skape nye posisjoner.",
+      "selected": false
+    },
+    {
+      "id": "smak_distinksjon",
+      "definition": "Analyserer hvordan vurderinger av kvalitet og smak fordeler status og avstand innenfor og mellom miljøer.",
+      "selected": false
+    },
+    {
+      "id": "sprak_slang_koder",
+      "definition": "Undersøker hvordan ordvalg, sjargong og indirekte uttrykk skaper presisjon, humor, vern og grenser.",
+      "selected": false
+    },
+    {
+      "id": "stil_sprak",
+      "definition": "Analyserer stil som et sammensatt tegnsystem der plagg, lyd, bevegelse og situasjon virker sammen.",
+      "selected": false
+    },
+    {
+      "id": "symboler_koder",
+      "definition": "Undersøker hvordan tegn kondenserer historier, lojalitet og konflikt gjennom konvensjoner som kan være lokale og skiftende.",
+      "selected": false
+    },
+    {
+      "id": "visuelle_grenser",
+      "definition": "Analyserer hvordan estetiske valg gjør innenfor og utenfor synlig i rom, medier, kropp og situert samhandling.",
+      "selected": false
+    },
+    {
+      "id": "gentrifisering_tap",
+      "definition": "Analyserer hvordan investering, prisendring, regulering og omdømme kan fortrenge miljøer eller endre deres handlingsrom.",
+      "selected": false
+    },
+    {
+      "id": "graffiti_gatekunst",
+      "definition": "Skiller writerpraksis, tagging, bestillingsverk og gatekunst etter produksjon, publikum, risiko og kontroll over flaten.",
+      "selected": false
+    },
+    {
+      "id": "klubbkultur_natt",
+      "definition": "Analyserer nattlige scener gjennom dørpolitikk, musikk, rus, trygghet, økonomi og midlertidig bruk av rom.",
+      "selected": false
+    },
+    {
+      "id": "okkuperte_rom",
+      "definition": "Undersøker hvordan uautorisert eller omstridt bruk av bygninger skaper bolig, kultur, politikk og forhandling om eiendom.",
+      "selected": false
+    },
+    {
+      "id": "ovingsrom_kjeller",
+      "definition": "Analyserer rimelige og skjermede arbeidsrom som infrastruktur for øving, produksjon, sosialisering og scenevekst.",
+      "selected": false
+    },
+    {
+      "id": "skate_byrom",
+      "definition": "Undersøker skating som stedskapende praksis når gjentatt bruk, ferdigheter, normer og konflikter danner et miljø.",
+      "selected": false
+    },
+    {
+      "id": "sted_scene",
+      "definition": "Analyserer hvordan et konkret sted blir knutepunkt, symbol og praktisk ressurs for en scene.",
+      "selected": false
+    },
+    {
+      "id": "byutvikling_regulering",
+      "definition": "Undersøker hvordan planlegging, sikkerhetskrav, støyregler og arealbruk former subkulturelle rom.",
+      "selected": false
+    },
+    {
+      "id": "territoriale_koder",
+      "definition": "Analyserer tegn, rutiner og relasjoner som signaliserer hvem som bruker, kjenner eller hevder et område.",
+      "selected": false
+    },
+    {
+      "id": "uformelle_moteplasser",
+      "definition": "Undersøker parker, gater, trapper og andre ordinære rom som får særskilt sosial funksjon gjennom gjentatt bruk.",
+      "selected": false
+    },
+    {
+      "id": "autonomi_motstand",
+      "definition": "Undersøker hvordan miljøer søker selvbestemmelse over rom, produksjon og normer, og hvilke avhengigheter som begrenser autonomien.",
+      "selected": false
+    },
+    {
+      "id": "avvik_normalitet",
+      "definition": "Analyserer hvordan handlinger og grupper defineres som avvikende i bestemte institusjonelle og historiske sammenhenger.",
+      "selected": false
+    },
+    {
+      "id": "kriminalisering",
+      "definition": "Undersøker prosessen der praksiser flyttes inn under straff, sanksjoner eller intensiv kontroll.",
+      "selected": false
+    },
+    {
+      "id": "moralpanikk",
+      "definition": "Analyserer uforholdsmessig og symboltung bekymring når grupper fremstilles som trussel mot samfunnsorden.",
+      "selected": false
+    },
+    {
+      "id": "politi_kontroll",
+      "definition": "Undersøker synlig og skjult politiinnsats, ordensregulering og møte mellom kontrollmyndighet og miljø.",
+      "selected": false
+    },
+    {
+      "id": "regulering_eiendom",
+      "definition": "Analyserer hvordan eierskap, kontrakter, tillatelser og tekniske krav fordeler kontroll over subkulturelle rom.",
+      "selected": false
+    },
+    {
+      "id": "rett_til_byen",
+      "definition": "Undersøker krav om å delta i, bruke og forme byen utover formell adgang til offentlig rom.",
+      "selected": false
+    },
+    {
+      "id": "sosial_kontroll",
+      "definition": "Analyserer interne normer, sanksjoner og omsorgsformer som regulerer deltakernes atferd og adgang.",
+      "selected": false
+    },
+    {
+      "id": "synlighet_kontroll",
+      "definition": "Undersøker hvordan økt synlighet kan gi anerkjennelse og ressurser, men også overvåkning, regulering og tap av vern.",
+      "selected": false
+    },
+    {
+      "id": "kulturpolitikk_subkultur",
+      "definition": "Analyserer hvordan støtte, lokaler, programmering og kulturarvpolitikk anerkjenner og omformer undergrunnsmiljøer.",
+      "selected": false
+    },
+    {
+      "id": "cosplay_fandom",
+      "definition": "Analyserer kostymebygging, fremføring og fellesskap som deltakende praksis med egne ferdigheter og normer.",
+      "selected": false
+    },
+    {
+      "id": "digitale_miljoer",
+      "definition": "Undersøker nettbaserte miljøer med varige relasjoner, normer, roller og praksiser framfor tilfeldige følgergrupper.",
+      "selected": false
+    },
+    {
+      "id": "diy_praksis",
+      "definition": "Analyserer egenproduksjon, reparasjon og selvpublisering som materiell og organisatorisk strategi.",
+      "selected": false
+    },
+    {
+      "id": "fanziner_plakater",
+      "definition": "Undersøker selvpubliserte trykksaker som medier for informasjon, estetikk, nettverk og intern debatt.",
+      "selected": false
+    },
+    {
+      "id": "gaming_lan",
+      "definition": "Analyserer spill- og LAN-miljøer gjennom fysisk samvær, teknisk infrastruktur, konkurranse og kollektiv læring.",
+      "selected": false
+    },
+    {
+      "id": "musikkobjekter",
+      "definition": "Undersøker kassetter, vinyl, mixtapes og utstyr som bærere av lyd, nettverk, minne og status.",
+      "selected": false
+    },
+    {
+      "id": "nettforum_memer",
+      "definition": "Analyserer hvordan forumtråder og memer bygger felles referanser, konflikt og grensearbeid gjennom rask sirkulasjon.",
+      "selected": false
+    },
+    {
+      "id": "plakater_stickers",
+      "definition": "Undersøker små trykk og merker som stedbundne medier for kunngjøring, identitet og territoriell synlighet.",
+      "selected": false
+    },
+    {
+      "id": "samlerobjekter",
+      "definition": "Analyserer innsamling, bytte og kuratering som praksiser for kunnskap, status, proveniens og minne.",
+      "selected": false
+    },
+    {
+      "id": "uavhengige_medier",
+      "definition": "Undersøker redaksjoner og kanaler som bygger egne publiseringsformer, målgrupper og normer utenfor dominerende medier.",
+      "selected": false
+    },
+    {
+      "id": "klasse_urban_stil",
+      "definition": "Undersøker hvordan økonomi, bosted, rasialisering og tilgang former hvem som kan delta og hvordan urban stil leses.",
+      "selected": false
+    },
+    {
+      "id": "marginalisering_synlighet",
+      "definition": "Analyserer hvordan grupper blir skjøvet ut av institusjoner samtidig som de blir svært synlige som problem i offentligheten.",
+      "selected": false
+    },
+    {
+      "id": "skeive_miljoer",
+      "definition": "Undersøker hvordan skeive miljøer bygger møteplasser, koder og vern i møte med diskriminering og ulik intern tilgang.",
+      "selected": false
+    },
+    {
+      "id": "apne_rusmiljoer_gatefellesskap",
+      "definition": "Analyserer stedbundne relasjoner, overlevelsespraksiser og offentlig kontroll i åpne rusmiljøer uten å redusere mennesker til rusbruk.",
+      "selected": false
+    },
+    {
+      "id": "skadereduksjon_lavterskeltiltak",
+      "definition": "Undersøker tiltak som reduserer skade og barrierer uten å kreve rusfrihet eller full problemoppløsning før hjelp.",
+      "selected": false
+    },
+    {
+      "id": "hjemloshet_ustabile_boforhold",
+      "definition": "Analyserer hvordan manglende eller utrygg bolig påvirker bruk av offentlige rom, nettverk, helse og tilgang til tjenester.",
+      "selected": false
+    },
+    {
+      "id": "gjensidig_hjelp_omsorg",
+      "definition": "Undersøker uformell deling av informasjon, mat, vern, penger og praktisk hjelp i utsatte miljøer.",
+      "selected": false
+    },
+    {
+      "id": "stigma_representasjon",
+      "definition": "Analyserer hvordan språk, bilder og fortellinger binder negative egenskaper til grupper og steder, og hvordan berørte aktører svarer.",
+      "selected": false
+    },
+    {
+      "id": "personvern_forskningsetikk",
+      "definition": "Undersøker hvordan samtykke, forventet offentlighet, dataminimering og skade vurderes ved dokumentasjon av sårbare eller kriminaliserte miljøer.",
+      "selected": false
+    },
+    {
+      "id": "tjenestemoter_rettigheter",
+      "definition": "Analyserer møtet mellom utsatte miljøer og helse-, sosial-, bolig- og ordensinstitusjoner gjennom adgang, skjønn og rettigheter.",
+      "selected": false
+    },
+    {
+      "id": "autentisitet_tap",
+      "definition": "Analyserer fortellinger om at et miljø har mistet noe ekte, og tester hva som faktisk er endret i praksis, adgang og makt.",
+      "selected": false
+    },
+    {
+      "id": "dokumentasjon_arkiv",
+      "definition": "Undersøker hvem som samler, ordner og bevarer spor etter miljøer, og hvilke liv som faller utenfor arkivet.",
+      "selected": false
+    },
+    {
+      "id": "historiemakt",
+      "definition": "Analyserer makten til å definere opprinnelse, vendepunkter, helter og tap i fortellinger om et miljø.",
+      "selected": false
+    },
+    {
+      "id": "historisering_revival",
+      "definition": "Undersøker hvordan tidligere uttrykk og scener gjenoppføres, kurateres og gis ny betydning i senere perioder.",
+      "selected": false
+    },
+    {
+      "id": "institusjonalisering",
+      "definition": "Analyserer hvordan uformelle praksiser får faste roller, regler, finansiering og organisatorisk varighet.",
+      "selected": false
+    },
+    {
+      "id": "kommersialisering",
+      "definition": "Undersøker hvordan varer, billetter, sponsorater og markedslogikk endrer produksjon, adgang og verdi.",
+      "selected": false
+    },
+    {
+      "id": "kulturarv_undergrunn",
+      "definition": "Analyserer hvordan museer, vern og offentlig historie gjør undergrunnspraksiser bevaringsverdige og styrbare.",
+      "selected": false
+    },
+    {
+      "id": "merkevare_stil",
+      "definition": "Undersøker hvordan subkulturelle tegn blir salgbare identiteter for varer, steder og virksomheter.",
+      "selected": false
+    },
+    {
+      "id": "nostalgi_revival",
+      "definition": "Analyserer følelsesmessig orientering mot en idealisert fortid og hvordan den mobiliseres i nye samlinger og produkter.",
+      "selected": false
+    },
+    {
+      "id": "tapte_steder",
+      "definition": "Undersøker stengte, revne eller utilgjengelige steder gjennom dokumentert bruk, relasjoner, tap og videreføring.",
+      "selected": false
+    }
+  ]
+}

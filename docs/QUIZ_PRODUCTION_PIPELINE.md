@@ -2,6 +2,10 @@
 
 **Status:** Operativ arbeidsdeling. Innholdsreglene eies fortsatt utelukkende av `data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md`.
 
+## Produksjon, backup og sluttkontroll
+
+Følg [`PRODUCTION_AND_TESTING_WORKFLOW.md`](PRODUCTION_AND_TESTING_WORKFLOW.md). Quizens kildeaudit, fagmanifest, påstandsbank og settplan gjøres i canonical rekkefølge under produksjonen. Skriv hele den avtalte quizpakken og dens leveranser før tekniske audits/tester kjøres samlet. Lagre versjonerte Drive-backuper underveis. Separate quiz-/steds-PR-er beholdes ved behov, men skal ikke skape en testsyklus etter hver deloppgave. For et fullt sted samordnes quiz/Knowledge/QuizCard med resten av stedet før den samlede sluttkontrollen.
+
 ## Formål og eierskap
 
 Stedsproduksjon og quizproduksjon kan foregå uavhengig og i separate PR-er, men deler samme canonical `place_id`/`targetId` og source-grunnlag. Denne filen er en arbeidsruter, **ikke** en konkurrerende quizkontrakt.

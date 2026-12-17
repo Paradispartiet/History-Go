@@ -1,0 +1,697 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "subkultur",
+  "targetId": "mir_grunerlokka_lufthavn",
+  "profile": "normal_4x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1341,
+    "selection_sha256": "06cfff0957a8496449fab010bd590b8f1e00bf8f3103c56aa089780bed3e0df9",
+    "category_id": "subkultur",
+    "target_id": "mir_grunerlokka_lufthavn"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/subkultur/subkulturpensum_canonical_v4_5.json",
+      "bytes": 17511,
+      "sha256": "f2c6e23415089be869843158c1ad3a07d717b26b4f6762145be4092df49c1f1c",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/subkultur/emner_subkultur_canonical_v4_5.json",
+      "bytes": 314683,
+      "sha256": "878484dbf75d4be60c5a89bbd07c90328778f0cae5d5217286791897bcc3e0b5",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/subkultur/fagkart_subkultur_canonical_v4_5.json",
+      "bytes": 118647,
+      "sha256": "47b4d49b04e6d5f61a106703724a696c7059fc02c0492894da086ef464e29050",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/subkultur/methods_subkultur_canonical_v4_5.json",
+      "bytes": 112793,
+      "sha256": "22673da0de3a0913ce3ce5c2afd16ba9c213a81947cbb9c2d8e3c2eeee3d9594",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/subkultur/supersetQUIZMAL_subkultur.json",
+      "bytes": 7431,
+      "sha256": "f6f4f1012800cbc44d68105d22c03e6433e6b55b3405e892d97c5a7b07d5904c",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/subkultur/mir_grunerlokka_lufthavn.json",
+      "bytes": 15964,
+      "sha256": "44fd898b407eaf72f9297edb1a15234194fc18de074613ef9e77edac04a9799a"
+    },
+    "target": {
+      "path": "data/places/subkultur/oslo/places_subkultur/mir_grunerlokka_lufthavn.json",
+      "bytes": 19844,
+      "sha256": "9264444e9cebcc3f0f5dcc0ad8ad72aa801a89808a1b5eba9bc0bad368244b33"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 1391,
+      "selection_sha256": "24c6c32e5855297032eeac271701df1be564362a627e372ab091be4f99cc5aa9"
+    },
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_mir_grunerlokka_lufthavn.json",
+        "matches": 1,
+        "selection_bytes": 3586,
+        "selection_sha256": "9c2ec20a3a7754ebdbff60e02e1ae9257425cff1d76b7a59612906e0c6ab9135"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/subkultur/mir_grunerlokka_lufthavn_sets.json",
+  "source_registry": {
+    "s1": {
+      "url": "https://www.lufthavna.no/om-mir",
+      "source_type": "primary",
+      "review_status": "reviewed",
+      "review_note": "Gjennomgått for påstandene fra stedets verifiserte kildegrunnlag. Dagens driftsvilkår skilles fra historiske flytte- og bygningsopplysninger."
+    },
+    "s2": {
+      "url": "https://www.lufthavna.no/gr%C3%BCnerl%C3%B8kka-lufthavn",
+      "source_type": "primary",
+      "review_status": "reviewed",
+      "review_note": "Gjennomgått for påstandene fra stedets verifiserte kildegrunnlag. Dagens driftsvilkår skilles fra historiske flytte- og bygningsopplysninger."
+    },
+    "s3": {
+      "url": "https://www.lufthavna.no/arbeidslokaler",
+      "source_type": "primary",
+      "review_status": "reviewed",
+      "review_note": "Gjennomgått for påstandene fra stedets verifiserte kildegrunnlag. Dagens driftsvilkår skilles fra historiske flytte- og bygningsopplysninger."
+    },
+    "s4": {
+      "url": "https://www.vartoslo.no/anja-skjulstad-bydel-grnerlokka-cafe-mir/grunerlokka-lufthavn-har-vaert-i-eksil-siden-2019-snart-er-anja-caf-mir-og-ovingsrommene-tilbake-i-toftesgate-igjen/311459",
+      "source_type": "institutional_or_local_reporting",
+      "review_status": "reviewed",
+      "review_note": "Gjennomgått for påstandene fra stedets verifiserte kildegrunnlag. Dagens driftsvilkår skilles fra historiske flytte- og bygningsopplysninger."
+    },
+    "s5": {
+      "url": "https://www.lufthavna.no/booking-faq-tech-specs",
+      "source_type": "primary",
+      "review_status": "reviewed",
+      "review_note": "Gjennomgått for påstandene fra stedets verifiserte kildegrunnlag. Dagens driftsvilkår skilles fra historiske flytte- og bygningsopplysninger."
+    },
+    "s6": {
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/musikkens-hus",
+      "source_type": "institutional_or_local_reporting",
+      "review_status": "reviewed",
+      "review_note": "Gjennomgått for påstandene fra stedets verifiserte kildegrunnlag. Dagens driftsvilkår skilles fra historiske flytte- og bygningsopplysninger."
+    },
+    "straw": {
+      "url": "https://willstraw.com/wp-content/uploads/2025/10/scenes-and-sensibilities-publicv22-23_straw.pdf",
+      "source_type": "author_primary_research",
+      "review_status": "reviewed",
+      "review_note": "Scenes and Sensibilities: sidene 1–5 skiller scene fra enkeltlokale og knytter natteliv til økonomiske og regulerende rammer. Brukes som analytisk redskap; artikkelen beskriver ikke MIR."
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz",
+      "data/quizcards",
+      "data/knowledge",
+      "data/fag/fag_manifest.json"
+    ],
+    "active_before": {
+      "set_count": 0,
+      "question_count": 0
+    },
+    "decisions": [
+      "Ingen quiz eller Knowledge for canonical mål-ID funnet i arbeidsgrunnlaget.",
+      "20 quiz-readiness-spørsmål er kildegrunnlag, ikke en aktiv quiz som skal erstattes.",
+      "Historisk MIR 2 beholdes som midlertidig adressebruk; intet nytt besøkssted opprettes."
+    ],
+    "knowledge_migration": "Ingen eksisterende enheter eies av mål-ID i dette arbeidsgrunnlaget; semantisk global gjenbrukskontroll kreves før nye Knowledge-ID-er opprettes."
+  },
+  "profile_decision": {
+    "profile": "normal",
+    "set_count": 4,
+    "questions_per_set": 7,
+    "confirmed": true,
+    "justification": "Dokumenterte arbeidsrom, sceneøkonomi, organisasjon, flytting og bygning gir en solid hovedhistorie og et selvstendig faglig broledd. Fire sett gir 14 direkte åpningsspørsmål og plass til rollefordeling og kildekritisk syntese. Fem eller flere sett ville overvekte tekniske utstyrsvarianter eller gjenta samme flyttehistorie."
+  },
+  "held_back_candidates": [
+    "MIRs første åpningsår er ikke fastslått.",
+    "1994 gjelder Lufthavnas stiftelse, ikke dokumentert åpning av MIR.",
+    "Dugnad, faktisk artistlønn og en felles identitet kan ikke utledes fra driftsvilkårene.",
+    "Tekniske modellvarianter gir ikke selvstendige ekstra quizsett.",
+    "Anja Skjulstads lederrolle i 2021 er historisk; nåværende rolle og biografi er ikke undersøkt."
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 8,
+      "emner": 80,
+      "topic_hooks": 80,
+      "methods": 43
+    },
+    "candidate_emner": [
+      {
+        "id": "em_sub_arrangorer_dugnad",
+        "title": "Arrangører og dugnad",
+        "score": 100
+      },
+      {
+        "id": "em_sub_scene_fellesskap",
+        "title": "Scene og fellesskap",
+        "score": 100
+      },
+      {
+        "id": "em_sub_undergrunn_miljo",
+        "title": "Undergrunnsmiljø",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "arrangorer_dugnad",
+        "title": "Arrangører og dugnad",
+        "category_id": "fellesskap_scener_egenorganisering",
+        "score": 10
+      },
+      {
+        "id": "scene_fellesskap",
+        "title": "Scene og fellesskap",
+        "category_id": "fellesskap_scener_egenorganisering",
+        "score": 10
+      },
+      {
+        "id": "undergrunn_miljo",
+        "title": "Undergrunnsmiljø",
+        "category_id": "subkulturteori_feltgrenser",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "fellesskap_scener_egenorganisering",
+      "subkulturteori_feltgrenser"
+    ],
+    "emne_ids": [
+      "em_sub_scene_fellesskap",
+      "em_sub_arrangorer_dugnad",
+      "em_sub_undergrunn_miljo"
+    ],
+    "topic_hook_ids": [
+      "scene_fellesskap"
+    ],
+    "method_ids": [
+      "met_sub_organiseringsanalyse"
+    ],
+    "thinker_ids": [
+      "will_straw"
+    ],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_mir_scene",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "MIR er Lufthavnas ikke-kommersielle scene for band, DJ-er og kulturarrangementer.",
+      "source_ids": [
+        "s1"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_address",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "MIRs adresse er Toftes gate 69, Oslo.",
+      "source_ids": [
+        "s1"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_organisation",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Lufthavna driver MIR, Galleri 69 og kunstnernes arbeids- og øvingsrom.",
+      "source_ids": [
+        "s2"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_exile",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "MIR og Lufthavna flyttet til Markveien 61 i april 2019 under totalrehabilitering.",
+      "source_ids": [
+        "s2"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_reopening",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "MIR holdt åpningsfest 5. november 2021 etter tilbakeflyttingen.",
+      "source_ids": [
+        "s2"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_rooms",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Lufthavna tilbyr 45 arbeidsrom, blant dem fem lydisolerte bandrom, lydstudioer og atelierer.",
+      "source_ids": [
+        "s3"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_shared_rooms",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Som regel deler tre band hvert øvingsrom.",
+      "source_ids": [
+        "s3"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_school",
+      "order": 8,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Kommunens Maskinistskole og Den Elementær-tekniske dagskole flyttet inn i 1902; handelsskolen fulgte på 1960-tallet.",
+      "source_ids": [
+        "s6"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_old_name",
+      "order": 9,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Toftes gate 69 har tidligere vært kjent som Musikkens hus.",
+      "source_ids": [
+        "s6"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_landlord",
+      "order": 10,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Stiftelsen leier og drifter eiendommen som eies av Oslo kommune ved Kulturetaten.",
+      "source_ids": [
+        "s3"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_allocation",
+      "order": 11,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Stiftelsens styre vurderer søknader og tildeler arbeidslokaler.",
+      "source_ids": [
+        "s3"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_income",
+      "order": 12,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Billettinntekter tilfaller artistene etter tekniker- og billettørutgifter.",
+      "source_ids": [
+        "s5"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_neighbours",
+      "order": 13,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Konsertene skal avsluttes innen klokken 23 av hensyn til naboene.",
+      "source_ids": [
+        "s5"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_built_rooms",
+      "order": 14,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Øvingsrommene ble bygget i 2021 for øving med trommesett.",
+      "source_ids": [
+        "s3"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_capacity",
+      "order": 15,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "MIR oppgir kapasitet 160 uten møbler og sitteplasser til omtrent 60.",
+      "source_ids": [
+        "s5"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_object_keyboard",
+      "order": 16,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Nord Stage 3 88: Keyboard oppført med ben, notestativ, veske og sustainpedal; bruk må avtales på forhånd.",
+      "source_ids": [
+        "s5"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap"
+    },
+    {
+      "claim_id": "claim_mir_analysis_roles",
+      "order": 17,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Artistene får billettinntektene etter utgifter, mens arrangørene lager arrangementssider; dette dokumenterer en arbeidsdeling.",
+      "source_ids": [
+        "s5"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "basis_claim_ids": [
+        "claim_mir_income",
+        "claim_mir_promotion"
+      ]
+    },
+    {
+      "claim_id": "claim_mir_analysis_rooms_use",
+      "order": 18,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Lydisolerte bandrom og musikkarbeidsrom på lavt volum har forskjellige dokumenterte bruksvilkår.",
+      "source_ids": [
+        "s3"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "basis_claim_ids": [
+        "claim_mir_built_rooms",
+        "claim_mir_quiet_rooms"
+      ]
+    },
+    {
+      "claim_id": "claim_mir_analysis_owner_operator",
+      "order": 19,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kommunalt eierskap og stiftelsens drift er ulike roller i samme eiendom.",
+      "source_ids": [
+        "s3"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "basis_claim_ids": [
+        "claim_mir_landlord"
+      ]
+    },
+    {
+      "claim_id": "claim_mir_analysis_move_identity",
+      "order": 20,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Flyttehistorien dokumenterer at virksomheten fortsatte på en annen adresse under rehabiliteringen.",
+      "source_ids": [
+        "s2"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "basis_claim_ids": [
+        "claim_mir_exile",
+        "claim_mir_return"
+      ]
+    },
+    {
+      "claim_id": "claim_mir_analysis_no_income_total",
+      "order": 21,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Regelen for fordeling av billettinntekter fastslår ikke en bestemt artists faktiske overskudd.",
+      "source_ids": [
+        "s5"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "basis_claim_ids": [
+        "claim_mir_income"
+      ]
+    },
+    {
+      "claim_id": "claim_mir_analysis_building_history",
+      "statement": "Byggets undervisningshistorie og MIRs scenehistorie gjelder forskjellige virksomheter på samme adresse.",
+      "family": "context",
+      "source_ids": [
+        "s6",
+        "s1"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "order": 22,
+      "planned_phase": "final"
+    },
+    {
+      "claim_id": "claim_mir_analysis_foundation_date",
+      "statement": "Året 1994 daterer stiftelsen av Lufthavna, ikke et dokumentert første åpningsår for MIR.",
+      "family": "concept_theory",
+      "source_ids": [
+        "s2"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "order": 23,
+      "planned_phase": "final"
+    },
+    {
+      "claim_id": "claim_mir_analysis_equipment_inference",
+      "statement": "MIRs tekniske utstyrsliste dokumenterer tilbudt utstyr, ikke hvem som har brukt hvert instrument på en konsert.",
+      "family": "concept_theory",
+      "source_ids": [
+        "s5"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "order": 24,
+      "planned_phase": "final"
+    },
+    {
+      "claim_id": "claim_mir_analysis_terms_inference",
+      "statement": "Artistinntekter etter tekniker- og billettørutgifter dokumenterer ikke at disse arbeidsoppgavene er dugnad.",
+      "family": "concept_theory",
+      "source_ids": [
+        "s5"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "order": 25,
+      "planned_phase": "final"
+    },
+    {
+      "claim_id": "claim_mir_analysis_room_access",
+      "statement": "Publikumsadgang til en konsert og søknadsbasert tildeling av arbeidsrom er forskjellige adgangsordninger.",
+      "family": "concept_theory",
+      "source_ids": [
+        "s3",
+        "s1"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "order": 26,
+      "planned_phase": "final"
+    },
+    {
+      "claim_id": "claim_mir_analysis_no_shared_voice",
+      "order": 27,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Samlokalisering av scene, galleri og arbeidsrom beviser ikke at alle brukere deler én identitet.",
+      "source_ids": [
+        "s2",
+        "s3"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "basis_claim_ids": [
+        "claim_mir_organisation",
+        "claim_mir_rooms"
+      ]
+    },
+    {
+      "claim_id": "claim_mir_analysis_scene_relations",
+      "order": 28,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Straw undersøker scener gjennom forbindelser mellom kulturelle praksiser, steder og deres økonomiske og regulerende rammer; dette åpner for å undersøke MIRs arbeidsdeling uten å likestille bygning og fellesskap.",
+      "source_ids": [
+        "s2",
+        "s5",
+        "straw"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sub_scene_fellesskap",
+      "basis_claim_ids": [
+        "claim_mir_organisation",
+        "claim_mir_income",
+        "claim_mir_neighbours"
+      ]
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_mir_tilbake_til_et_nytt_hus",
+      "source_file": "data/stories/stories_mir_grunerlokka_lufthavn.json",
+      "summary": "Lufthavna flyttet tilbake etter rehabiliteringen, og MIR fikk et annet scenerom. Men veien fra tilpassede lokaler til forutsigbar drift var ikke avsluttet: i 2025 ba organisasjonen om økonomisk hjelp."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "subkultur_mir_grunerlokka_lufthavn_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_mir_scene",
+        "claim_mir_address",
+        "claim_mir_organisation",
+        "claim_mir_exile",
+        "claim_mir_reopening",
+        "claim_mir_rooms",
+        "claim_mir_shared_rooms"
+      ]
+    },
+    {
+      "set_id": "subkultur_mir_grunerlokka_lufthavn_set_2",
+      "order": 2,
+      "phase": "middle",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_mir_school",
+        "claim_mir_old_name",
+        "claim_mir_landlord",
+        "claim_mir_allocation",
+        "claim_mir_income",
+        "claim_mir_neighbours",
+        "claim_mir_built_rooms"
+      ]
+    },
+    {
+      "set_id": "subkultur_mir_grunerlokka_lufthavn_set_3",
+      "order": 3,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_mir_capacity",
+        "claim_mir_object_keyboard",
+        "claim_mir_analysis_roles",
+        "claim_mir_analysis_rooms_use",
+        "claim_mir_analysis_owner_operator",
+        "claim_mir_analysis_move_identity",
+        "claim_mir_analysis_no_income_total"
+      ]
+    },
+    {
+      "set_id": "subkultur_mir_grunerlokka_lufthavn_set_4",
+      "order": 4,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_mir_analysis_building_history",
+        "claim_mir_analysis_foundation_date",
+        "claim_mir_analysis_equipment_inference",
+        "claim_mir_analysis_terms_inference",
+        "claim_mir_analysis_room_access",
+        "claim_mir_analysis_no_shared_voice",
+        "claim_mir_analysis_scene_relations"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 28,
+    "counts": {
+      "fact": 16,
+      "context": 6,
+      "concept_theory": 6
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.214,
+      "concept_theory": 0.214
+    }
+  }
+}

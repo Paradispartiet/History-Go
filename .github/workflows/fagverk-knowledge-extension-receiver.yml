@@ -5,6 +5,9 @@ on:
       - 'scripts/inspect-fagverk-knowledge-extension.mjs'
       - 'scripts/inspect-fagverk-editorial-candidate.mjs'
       - 'scripts/register-fagverk-editorial-candidate.mjs'
+      - 'scripts/acquire-fagverk-measurement-sources.py'
+      - 'tests/fagverk-measurement-source-acquisition.py'
+      - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-source-plan.json'
       - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json'
       - 'scripts/register-fagverk-knowledge-extension.mjs'
       - 'scripts/review-fagverk-knowledge-extension.mjs'
@@ -92,6 +95,37 @@ jobs:
           assert.equal(restored.publicationAllowed,false);
           console.log(JSON.stringify({products:first.counts.products,receiptCount:restored.receiptCount,sha256:archive.sha256,head:archive.head,byteIdentical:true,publicationAllowed:false}));
           JS
+      - name: Verify source acquisition plan and negative cases
+        run: python3 tests/fagverk-measurement-source-acquisition.py
+      - name: Acquire actual five NIST sources and verify nine claim bindings
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/kg-nist-source-evidence"
+          mkdir -m 700 "$D"
+          python3 scripts/acquire-fagverk-measurement-sources.py "$D/evidence.json" > "$D/acquisition-report.json"
+          python3 - "$D" <<'PY'
+          import base64, hashlib, json, pathlib, sys
+          d = pathlib.Path(sys.argv[1])
+          raw = (d / 'evidence.json').read_bytes()
+          report = json.loads((d / 'acquisition-report.json').read_text())
+          evidence = json.loads(raw)
+          assert report['sha256'] == hashlib.sha256(raw).hexdigest()
+          assert evidence['counts'] == {'sources': 5, 'claims': 5, 'claimSourceBindings': 9}
+          assert evidence['candidateSha256'] == hashlib.sha256(pathlib.Path('reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json').read_bytes()).hexdigest()
+          for source in evidence['sources']:
+              data = base64.b64decode(source['rawBase64'], validate=True)
+              assert len(data) == source['bytes']
+              assert hashlib.sha256(data).hexdigest() == source['sha256']
+          assert evidence['sourceBytesReacquired'] is True
+          assert all(evidence[key] is False for key in ['locatorSemanticallyVerified', 'independentApproval', 'registerImportAllowed', 'publicationAllowed', 'runtimeAllowed'])
+          print(json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fagverk-nist-source-evidence-review-only
+          path: ${{ runner.temp }}/kg-nist-source-evidence/
+          retention-days: 14
   panel:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

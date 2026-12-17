@@ -1,0 +1,230 @@
+{
+  "place_id": "mir_grunerlokka_lufthavn",
+  "run_started_after": "Whole chosen content authored, editorial review recorded and candidate backup stored on Drive.",
+  "created_at": "2026-12-15T13:02:31.257169+00:00",
+  "checks": [
+    {
+      "id": "preflight",
+      "command": [
+        "node",
+        "scripts/place-production-rule-preflight.mjs",
+        "validate",
+        "--workcard",
+        "reports/place-production/mir-workcard-current.json"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "Place READ-FIRST preflight PASS: reports/place-production/mir-workcard-current.json\n"
+    },
+    {
+      "id": "lesespor",
+      "command": [
+        "node",
+        "dist/tools/validate_lesespor.mjs"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "ctive files: data/lesespor/oslo/lesespor_oslo_by.json, data/lesespor/oslo/lesespor_oslo_politikk.json\nLesespor validation passed for 29 active file(s) across 4 scope(s), 1538 known place id(s) and 414 unique item id(s).\nCompleted with 24 warning(s).\n"
+    },
+    {
+      "id": "subkultur-place",
+      "command": [
+        "node",
+        "scripts/audit-subkultur-place-production.mjs",
+        "--all"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "Subkultur place production: 44 checked, 0 failures\n"
+    },
+    {
+      "id": "subkultur-runtime",
+      "command": [
+        "node",
+        "tools/materialize-subkultur-runtime-v1.mjs",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "Subkultur-runtime OK: 8 kapitler, 80 emner, 42 validerte cases og 40 spørsmål; 0 avvik.\n"
+    },
+    {
+      "id": "subkultur-final-report",
+      "command": [
+        "node",
+        "scripts/audit-subkultur-runtime-final-v1.mjs",
+        "--write-report"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "Subkultur sluttport OK: 8 fagområder, 80 emner, 8 kapitler, 42 cases og 40 spørsmål; status COMPLETE.\n"
+    },
+    {
+      "id": "places-index",
+      "command": [
+        "node",
+        "dist/tools/check_places_index_sync.mjs"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "places_index.json is in sync with source place files after disabled-place filtering and place overrides.\n"
+    },
+    {
+      "id": "stories",
+      "command": [
+        "node",
+        "dist/tools/check_stories_integrity.mjs"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "Stories integrity summary\n- Story-filer: 263\n- Stories: 401\n- Place-koblede stories: 401\n- Person-koblede stories: 113\n- Next scenes: 212\n- Episode-v1-filer: 151\n- Episode-v1-stories: 290\n- Place-sourcefiler lest: 1552\nStories integrity OK\n"
+    },
+    {
+      "id": "quiz-progression",
+      "command": [
+        "node",
+        "scripts/audit-quiz-progression.mjs"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "     \"fact\": 0.571,\n          \"context\": 0.214,\n          \"concept_theory\": 0.214\n        }\n      },\n      \"normalOpening\": {\n        \"status\": \"checked\",\n        \"checkedSets\": 2,\n        \"checkedQuestions\": 14\n      }\n    }\n  ],\n  \"failures\": []\n}\n"
+    },
+    {
+      "id": "quiz-theory",
+      "command": [
+        "node",
+        "scripts/audit-quiz-theory-binding.mjs"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": ",\n      \"theoryQuestions\": 1,\n      \"methodQuestions\": 1\n    },\n    {\n      \"file\": \"data/quiz/subkultur/mir_grunerlokka_lufthavn_sets.json\",\n      \"questions\": 28,\n      \"theoryQuestions\": 1,\n      \"methodQuestions\": 1\n    }\n  ],\n  \"failures\": []\n}\n"
+    },
+    {
+      "id": "quiz-governance",
+      "command": [
+        "node",
+        "scripts/audit-quiz-template-governance.mjs"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "nonicalSchema\": \"data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json\",\n  \"canonicalPackageSchema\": \"data/quiz/regler/QUIZ_PACKAGE_SCHEMA_V1.json\",\n  \"categoriesChecked\": 19,\n  \"profilesChecked\": 19,\n  \"specializationProfilesChecked\": 1,\n  \"failures\": []\n}\n"
+    },
+    {
+      "id": "answer-positions",
+      "command": [
+        "node",
+        "scripts/audit-quiz-answer-position-bias.mjs",
+        "--file",
+        "data/quiz/subkultur/mir_grunerlokka_lufthavn_sets.json"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "Quiz answer-position audit PASS (1 quiz file(s) with questions).\n"
+    },
+    {
+      "id": "quiz-manifest",
+      "command": [
+        "node",
+        "scripts/audit-quiz-manifest-v2.mjs"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "Wrote reports/quiz_manifest_v2_audit_report.json\n{\n  \"status\": \"passed\",\n  \"failureCounts\": 0,\n  \"legacyQuizItemsCount\": 874,\n  \"setManifestEntriesCount\": 1132,\n  \"setQuestionsChecked\": 10411\n}\n"
+    },
+    {
+      "id": "fagverk-release",
+      "command": [
+        "node",
+        "scripts/build-fagverk-release-manifest.mjs",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "Verified Fagverk release 12a12adbf10f24ea5a498907f6c6af681c8e9fe8bafdb913b5406e738966c302: 20 packages, 191 chapters.\n"
+    },
+    {
+      "id": "place-open",
+      "command": [
+        "node",
+        "scripts/build-place-open-payloads.mjs",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "verified 1538 place-open payloads\n"
+    },
+    {
+      "id": "diff-integrity",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": ""
+    },
+    {
+      "id": "regressions",
+      "command": [
+        "node",
+        "--test",
+        "tests/mir-quizcard-knowledge-integration.test.mjs",
+        "tests/r2-place-photo-credits.test.mjs",
+        "tests/place-quizcards-category-manifests.test.mjs",
+        "tests/quiz-physical-visit-separation.test.js",
+        "tests/quiz-wiring-audit.test.mjs",
+        "tests/quiz-content-quality-audit.test.mjs"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": " text and preserve existing source rows (0.43808ms)\n✔ MIR exposes the actual 3.0 photograph and marked 4.0-derived illustration credits (0.488787ms)\nℹ tests 22\nℹ suites 0\nℹ pass 22\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1224.01158\n"
+    },
+    {
+      "id": "quiz-context",
+      "command": [
+        "node",
+        "scripts/audit-quiz-production-context.mjs"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "bar_scene\",\n      \"questions\": 21\n    },\n    {\n      \"categoryId\": \"subkultur\",\n      \"file\": \"data/quiz/subkultur/mir_grunerlokka_lufthavn_sets.json\",\n      \"targetId\": \"mir_grunerlokka_lufthavn\",\n      \"questions\": 28\n    }\n  ],\n  \"failures\": []\n}\n"
+    },
+    {
+      "id": "knowledge",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "scripts/knowledge-canonical-data.mts",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "Knowledge canonical data: 11044 questions, 12741 units, 434 unresolved emne links.\nKnowledge contract audit: 0 error question(s), 4762 warning question(s).\nLegacy Knowledge audit: 0 active reference(s).\n"
+    },
+    {
+      "id": "subkultur-knowledge",
+      "command": [
+        "node",
+        "scripts/audit-subkultur-quiz-knowledge-v1.mjs"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "tail": "Subkultur Quiz/Knowledge OK: 8 pathways, 40 spørsmål, 44 Knowledge units, 83 legacybeslutninger.\n"
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "browser_status": "PENDING_REMOTE_EXACT_HEAD",
+  "completion": "NOT_COMPLETE",
+  "additional_checks": {
+    "description_packet": "PASS: 31 claims, zero issues after removing duplicate timeline metadata from supporting attribution",
+    "quiz_content_quality": "PASS: zero MIR parse, balance, template or option-length findings",
+    "ci_routing": "PASS: 222 active PR workflows",
+    "epochs": "PASS: 39/39 tests after materializing existing Fiskehallen assets omitted by sparse checkout; no product change required"
+  },
+  "pending": [
+    "Browser review of final assembled candidate on GitHub",
+    "Current-main coordination and required publication gates"
+  ]
+}
