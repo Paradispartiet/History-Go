@@ -4302,7 +4302,7 @@ function planBusinessRecovery(s){
  }
  validateBusinessRecovery(s,s.businessContracts??[]);
 }
-export function businessRecoveryReview(s,businessId){
+export function businessFinancialRecoveryReview(s,businessId){
  validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar,p=(w.businessRecoveryPolicies??[]).find(x=>x.businessId===businessId);
  if(!p)return null;
  const active=w.minute>=p.effectiveMinute;
