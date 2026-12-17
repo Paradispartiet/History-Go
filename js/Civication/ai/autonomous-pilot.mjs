@@ -3258,3 +3258,57 @@ export function businessMaintenanceReview(s,businessId){
  if(!int(expenseOre)||expenseOre!==(cash.maintenanceExpenseOre??0))throw Error('Unreconciled maintenance expenses');
  return {synthetic:true,authority:'read-only',businessId,minute:w.minute,expenseOre,services,rows,scope:'Prepaid external service; deterministic downtime, no service provider or useful-life extension. Ordinary work continues at base capacity.'};
 }
+
+
+// 9D-51F4: compare one service or one replacement against ordinary work.
+// Replay the preceding observed block pattern as a bounded scenario;
+// do not infer future customers, salvage proceeds or actual bookings.
+export function businessEquipmentDecisionReview(s,{synthetic,businessId,assetId,horizonDays,replacementCostOre,replacementLifeDays,installationMinutes,maxSpendOre}={}){
+ validate(s);
+ if(synthetic!==true||s.calendar.archive||!int(horizonDays)||horizonDays<1||horizonDays>90||!int(replacementCostOre)||!replacementCostOre||replacementCostOre>1000000000||!int(replacementLifeDays)||replacementLifeDays<1||replacementLifeDays>3650||!int(installationMinutes)||installationMinutes<STEP||installationMinutes>10080||!int(maxSpendOre))throw Error('Invalid equipment decision terms');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(x=>x.businessId===businessId),a=(w.businessEquipment??[]).find(x=>x.assetId===assetId&&x.businessId===businessId),p=(w.equipmentAssignments??[]).find(x=>x.assetId===assetId&&x.businessId===businessId),wear=(w.equipmentWearPolicies??[]).find(x=>x.assetId===assetId&&x.effectiveMinute<=w.minute);
+ if(!h?.operations||!a||!p||!wear||businessWindDownAt(w,businessId))throw Error('Active equipment and wear policy required');
+ const cash=businessEconomyReview(next,businessId);if(!cash.ok)throw Error('Unreconciled equipment decision accounts');
+ const now=w.minute,span=horizonDays*1440,start=now-span,end=now+span,origin=businessOrigin(w,businessId,next.businessStartedMinute),condition=equipmentConditionAt(w,p,now);
+ const job=h.employmentEvents.find(x=>x.eventId===p.eventId),product=h.products.find(x=>x.eventId===job.production.eventId),stock=cash.production.find(x=>x.eventId===product.eventId),jobs=new Map(h.employmentEvents.filter(x=>x.production?.eventId===product.eventId).map(x=>[x.eventId,x]));
+ const bookings=new Map(w.bookings.map(b=>[b.id,b])),safe=n=>{if(!int(n))throw Error('Unsafe equipment scenario amount');return n;};
+ let sold=0,ordinary=0,pending=0;const slots=[];
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status==='cancelled')continue;
+  const eventId=bookings.get(l.bookingId)?.eventId,j=jobs.get(eventId);
+  if(l.status==='completed'&&l.end>start&&l.end<=now){
+   if(eventId===product.eventId&&l.bookingId.startsWith('["9d48-product",'))sold=safe(sold+product.units);
+   if(j&&l.bookingId.startsWith('["work8g",')){
+    const minute=materialWorkRef(l),target=eventId===p.eventId&&l.actorId===p.actorId,units=productionUnitsAt(w,eventId,l.actorId,minute,j.production.units);
+    ordinary=safe(ordinary+units-(target?equipmentBonusAt(w,eventId,l.actorId,minute):0));
+    if(target&&minute+span>=now&&minute+span+STEP<=end)slots.push(minute+span);
+   }
+  }
+  if(j&&['pending','active'].includes(l.status)&&l.bookingId.startsWith('["work8g",'))pending=safe(pending+productionUnitsAt(w,eventId,l.actorId,materialWorkRef(l),j.production.units));
+ }
+ const observed=start>=origin&&sold>0,headroom=Math.max(0,sold-stock.available-stock.reserved-pending-ordinary);
+ const budgetOre=Math.min(maxSpendOre,Math.max(0,cash.availableOre-negotiationExistingBlockCost(next,h,null)));
+ const booked=w.legs.some(l=>l.type==='event'&&['active','pending'].includes(l.status)&&l.actorId===p.actorId&&bookings.get(l.bookingId)?.eventId===p.eventId);
+ const currentJob=next.career.catalog.jobs.find(j=>j.id===next.career.actors[p.actorId]?.jobId),employed=currentJob?.eventId===p.eventId||(next.businessEmployees??[]).some(x=>x.actorId===p.actorId&&x.businessId===businessId&&x.work.eventId===p.eventId);
+ const oldExpiry=a.minute+a.usefulLifeDays*1440;
+ const options=[{kind:'ordinary-work',costOre:0,extraUnits:0,saleSupportedUnits:0,grossValueCeilingOre:0,grossLessUpfrontOre:0,eligible:true,reasons:[]}];
+ const add=(kind,costOre,readyMinute,expiry,uses,reasons)=>{
+  const blocks=Math.min(uses,slots.filter(m=>m>=readyMinute&&m+STEP<=expiry).length),extraUnits=safe(blocks*p.extraUnits),saleSupportedUnits=Math.min(headroom,extraUnits);
+  const grossValueCeilingOre=safe(Number(BigInt(retailPriceAt(w,product.eventId,now))*BigInt(saleSupportedUnits)/BigInt(product.units)));
+  if(!observed)reasons.push('no-complete-observed-sales-window');
+  if(!employed)reasons.push('worker-no-longer-assigned');
+  if(booked)reasons.push('committed-work');
+  if(!saleSupportedUnits)reasons.push('no-uncovered-observed-demand');
+  if(costOre>budgetOre)reasons.push('budget');
+  if(grossValueCeilingOre<=costOre)reasons.push('gross-ceiling-not-above-cost');
+  options.push({kind,costOre,readyMinute,extraUnits,saleSupportedUnits,grossValueCeilingOre,grossLessUpfrontOre:grossValueCeilingOre-costOre,eligible:!reasons.length,reasons});
+ };
+ if(condition.status==='ready'||condition.status==='in-service-maintenance'){
+  add('continue-existing',0,condition.serviceCompleteMinute??now,oldExpiry,condition.status==='ready'?condition.remainingBlocks:wear.blocksBetweenServices,[]);
+ }
+ add('maintenance',wear.serviceCostOre,now+wear.serviceMinutes,oldExpiry,wear.blocksBetweenServices,condition.status==='maintenance-due'?[]:['maintenance-not-due']);
+ add('replacement',replacementCostOre,now+installationMinutes,now+installationMinutes+replacementLifeDays*1440,wear.blocksBetweenServices,['maintenance-due','expired'].includes(condition.status)?[]:['existing-equipment-not-due']);
+ const recommended=options.filter(x=>x.eligible).sort((a,b)=>b.grossLessUpfrontOre-a.grossLessUpfrontOre||a.costOre-b.costOre||cmp(a.kind,b.kind))[0];
+ return {synthetic:true,authority:'proposal-only',businessId,assetId,minute:now,horizonDays,condition:condition.status,observedRetailSalesUnits:sold,observedWindowComplete:start>=origin,ordinaryScenarioUnits:ordinary,availableStockUnits:stock.available,reservedStockUnits:stock.reserved,pendingProductionUnits:pending,uncoveredDemandUnits:headroom,projectedWorkBlocks:slots.length,budgetOre,options,recommended,scope:'Repeat the preceding block pattern once; compare one service or replacement with the same assigned worker and bonus. Retail demand and price are historical/current evidence, not forecasts; no actual replacement, resale, future maintenance or net profit is assumed.'};
+}

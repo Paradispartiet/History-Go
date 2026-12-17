@@ -4697,10 +4697,11 @@ test('9D-51F2 same asset cannot be double assigned, and combined bonuses or mate
 import {enableEquipmentWear,serviceBusinessEquipment,businessMaintenanceReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 const wearTerms={synthetic:true,accepted:true,businessId:'reuse-store',assetId:'tool-1',blocksBetweenServices:1,serviceCostOre:5000,serviceMinutes:120};
 const serviceTerms={synthetic:true,accepted:true,businessId:'reuse-store',assetId:'tool-1',ref:'service-1'};
-function wearFixture(){
+function wearFixture(mutate=()=>{}){
  const a=productionFixture(4,(c,p)=>{
   for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=500000;
   for(const q of Object.values(p))if(q.economyPolicy.work)q.economyPolicy.work.weekdays=[0,1,2,3,4,5,6];
+  mutate(c,p);
  });
  return enableEquipmentWear(assignBusinessEquipment(acquireBusinessEquipment(a,{...technologyAsset,usefulLifeDays:20}),technologyAssignment),wearTerms);
 }
@@ -4729,4 +4730,29 @@ test('9D-51F3 new maintenance flow is retained in macro periods and service cann
  const a=advanceTo(wearFixture(),10600),b=serviceBusinessEquipment(a,serviceTerms),c=advanceTo(b,12040),d=advanceTo(c,13480),r=societyMacroPeriods(societyMacroReview(a),societyMacroReview(c),societyMacroReview(d));
  assert.equal(r.first.flows.maintenanceExpenseOre,5000);assert.equal(r.second.flows.maintenanceExpenseOre,0);
  assert.equal(businessEquipmentReview(b,'reuse-store').rows[0].usefulLifeDays,businessEquipmentReview(a,'reuse-store').rows[0].usefulLifeDays);
+});
+
+import {businessEquipmentDecisionReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const equipmentDecisionTerms={synthetic:true,businessId:'reuse-store',assetId:'tool-1',horizonDays:1,replacementCostOre:60000,replacementLifeDays:20,installationMinutes:120,maxSpendOre:100000};
+test('9D-51F4 equipment choices do not spend when inventory and demand do not support expansion',()=>{
+ const a=advanceTo(wearFixture(),10600),before=JSON.stringify(a),r=businessEquipmentDecisionReview(a,equipmentDecisionTerms);
+ assert.equal(r.condition,'maintenance-due');assert.equal(r.recommended.kind,'ordinary-work');
+ assert.ok(r.options.filter(x=>x.kind!=='ordinary-work').every(x=>!x.eligible));
+ assert.equal(JSON.stringify(a),before);assert.deepEqual(businessEquipmentDecisionReview(JSON.parse(before),equipmentDecisionTerms),r);
+ assert.throws(()=>businessEquipmentDecisionReview(a,{...equipmentDecisionTerms,horizonDays:0}));
+});
+test('9D-51F4 observed bonus sales support affordable maintenance rather than expensive replacement',()=>{
+ const s=specialistFixture(4,(c,p,k)=>{
+  k.jobs[0].weekdays=[0,1,2,3,4,5,6];
+  for(const [id,q] of Object.entries(p)){c.agents[id].balanceOre=200000;q.businessDemand={synthetic:true,eventIds:['retail-product'],weeklyBudgetOre:40000,maxTripOre:19000,maxWeeklyPurchases:2};}
+ });
+ const a=advanceTo(s,8641),b=enableEquipmentWear(assignBusinessEquipment(acquireBusinessEquipment(a,{...technologyAsset,businessId:'career-store',usefulLifeDays:20}),{...technologyAssignment,businessId:'career-store',eventId:'retail-work',actorId:'npc:1'}),{...wearTerms,businessId:'career-store'});
+ const c=advanceTo(b,9070);for(const p of Object.values(c.profiles))p.needs.hunger=0;
+ const t=advanceTo(c,10080),terms={...equipmentDecisionTerms,businessId:'career-store'},r=businessEquipmentDecisionReview(t,terms);
+ assert.equal(r.condition,'maintenance-due');assert.equal(r.observedWindowComplete,true);
+ assert.equal(r.uncoveredDemandUnits,1);assert.equal(r.recommended.kind,'maintenance');
+ assert.equal(r.recommended.grossValueCeilingOre,18000);assert.equal(r.recommended.costOre,5000);
+ assert.equal(businessEquipmentDecisionReview(t,{...terms,maxSpendOre:100}).recommended.kind,'ordinary-work');
+ assert.equal(businessEquipmentDecisionReview(t,{...terms,replacementCostOre:1000}).recommended.kind,'replacement');
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
