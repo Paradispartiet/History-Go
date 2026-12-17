@@ -758,6 +758,48 @@ function publicTreasury(s){
 function publicEducationAvailable(s){const r=publicTreasury(s);return r?.budget?.educationAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
 function publicAssistanceAvailable(s){const r=publicTreasury(s);return r?.budget?.assistanceAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
 export function publicFinanceReview(s){validate(s);return publicTreasury(s);}
+export function societyAccountsReview(state){
+ validate(state);const s=structuredClone(state);initializeBusinesses(s);
+ const w=s.calendar;if(w.archive)throw Error('Restore society account history');
+ const total=(rows,key,signed=false)=>{let n=0;for(const r of rows){const v=r[key]??0;if(!Number.isSafeInteger(v)||!signed&&v<0||!Number.isSafeInteger(n+v))throw Error('Unsafe society account total');n+=v;}return n;};
+ const households=[],work={population:Object.keys(w.agents).length,householdAccounts:0,employed:0,careerParticipants:0,careerEmployed:0,careerWithoutJob:0,otherWithoutRecordedWork:0,freightEmployed:0};
+ for(const [id,p] of Object.entries(s.profiles)){
+  const a=s.career.actors[id],employed=!!(a?.jobId||p.economyPolicy?.work||p.freightEmployment);
+  if(employed)work.employed++;
+  if(p.freightEmployment)work.freightEmployed++;
+  if(a){work.careerParticipants++;if(employed)work.careerEmployed++;else work.careerWithoutJob++;}
+  else if(!employed)work.otherWithoutRecordedWork++;
+  const r=reconcileEconomy(s,id);if(!r)continue;
+  if(!r.ok)throw Error('Unreconciled household '+id);
+  const wageTaxOre=r.wageTaxPaidOre??0,disposableRecordedIncomeOre=r.paidWagesOre-wageTaxOre+r.aidOre+(r.dividendsReceivedOre??0);
+  if(!int(disposableRecordedIncomeOre))throw Error('Unsafe household recorded income');
+  households.push({id,balanceOre:r.balanceOre,earnedOre:r.earnedOre,paidWagesOre:r.paidWagesOre,wageTaxOre,unpaidOre:r.unpaidOre,aidOre:r.aidOre,dividendsOre:r.dividendsReceivedOre??0,disposableRecordedIncomeOre,spentOre:r.spentOre,arrearsOre:r.arrearsOre});
+ }
+ work.householdAccounts=households.length;
+ work.careerWithoutJobBps=work.careerParticipants?Math.floor(work.careerWithoutJob*10000/work.careerParticipants):null;
+ const distribution=key=>{
+  const values=households.map(r=>r[key]).sort((a,b)=>a-b),n=values.length,sum=total(households,key);
+  if(!n)return {count:0,totalOre:0,medianOre:null,meanOre:null,giniBps:null};
+  const medianOre=n%2?values[(n-1)/2]:Number((BigInt(values[n/2-1])+BigInt(values[n/2]))/2n);
+  const weighted=values.reduce((x,v,i)=>x+BigInt(2*i-n+1)*BigInt(v),0n);
+  return {count:n,totalOre:sum,medianOre,meanOre:Math.floor(sum/n),giniBps:sum?Number(weighted*10000n/(BigInt(n)*BigInt(sum))):null};
+ };
+ const contracts=s.businessContracts??[],businesses=[],products=[];
+ for(const h of contracts){
+  const r=businessState(w,h,s.businessStartedMinute);
+  businesses.push({businessId:h.businessId,balanceOre:r.balanceOre,availableOre:r.availableOre,receiptsOre:r.receiptsOre,freightReceivedOre:r.freight?.receivedOre??0,freightPaidOre:r.freight?.paidOre??0,earnedWageOre:r.payroll?.earnedWageOre??0,paidWageOre:r.payroll?.paidWageOre??0,businessTaxOre:r.businessTaxPaidOre??0,educationGrantOre:r.educationGrantOre??0,operatingResultOre:r.operations?.netTradingLessAssessedOre??null,arrearsOre:r.operations?.arrearsOre??0});
+  for(const p of r.production??[])products.push({businessId:h.businessId,...p});
+ }
+ const government=publicTreasury(s);
+ const freight=w.freight?pilotFreightReview(s):null;
+ const freightEarnedOre=freight?total(freight.wages,'amountOre'):0,freightPaidOre=freight?.paidWageOre??0;
+ const householdWages={earnedOre:total(households,'earnedOre'),paidOre:total(households,'paidWagesOre'),unpaidOre:total(households,'unpaidOre'),taxOre:total(households,'wageTaxOre')};
+ const businessWages={earnedOre:total(businesses,'earnedWageOre')+freightEarnedOre,paidOre:total(businesses,'paidWageOre')+freightPaidOre};
+ const wageTaxMatched=!government||government.taxOre===householdWages.taxOre,businessTaxMatched=!government||total(businesses,'businessTaxOre')===(government.businessTaxOre??0),grantMatched=!government||total(businesses,'educationGrantOre')===government.educationPaidOre,assistanceMatched=!government||total(households,'aidOre')===government.assistanceOre;
+ const wageCoverage=householdWages.earnedOre>=businessWages.earnedOre&&householdWages.paidOre>=businessWages.paidOre;
+ const checks={wageTaxMatched,businessTaxMatched,grantMatched,assistanceMatched,wageCoverage,grossPayrollMatched:householdWages.earnedOre===householdWages.paidOre+householdWages.unpaidOre,freightTradeMatched:freight?.tradeBalanced??true};
+ return {synthetic:true,authority:'read-only',minute:w.minute,employment:work,households:{cash:distribution('balanceOre'),recordedDisposableIncome:distribution('disposableRecordedIncomeOre'),wages:householdWages,assistanceOre:total(households,'aidOre'),spentOre:total(households,'spentOre'),arrearsOre:total(households,'arrearsOre')},businesses:{count:businesses.length,operatingCount:businesses.filter(r=>r.operatingResultOre!==null).length,cashOre:total(businesses,'balanceOre'),grossReceiptsOre:total(businesses,'receiptsOre')+total(businesses,'freightReceivedOre'),operatingResultOre:total(businesses,'operatingResultOre',true),wages:businessWages,rows:businesses},production:{products,freightDeliveredTrips:freight?.competition?.totalDeliveredTrips??null},government,checks,ok:Object.values(checks).every(Boolean),scope:'Cumulative synthetic accounts, not GDP, annual income, net wealth or official unemployment. Gross receipts include intermediate transactions. Recorded disposable income includes paid wages less wage tax, assistance and dividends only; inequality is across individual accounts, not equivalized households.'};
+}
 function grantBalance(p,charges){
  if(!p.publicGrant)return null;
  const {appropriationOre,perSessionOre}=p.publicGrant;
