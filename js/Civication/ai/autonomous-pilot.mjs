@@ -898,6 +898,7 @@ function initializeBusinesses(s,initial=false){
  validateCapitalForecasts(s);
  validateCapitalCalibration(s,contracts);
  validateCapitalRisk(s,contracts);
+ validateBusinessEmergency(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -1860,6 +1861,7 @@ function competenceMarket(s){
 export function competenceMarketReview(s){validate(s);const next=structuredClone(s);initializeBusinesses(next);return competenceMarket(next);}
 function choose(s){
  settleWindDownEmployment(s);
+ observeBusinessEmergency(s);
  planAutonomousTraining(s);
  planAutonomousMaintenance(s);
  planAutonomousReinvestment(s);
@@ -3251,6 +3253,7 @@ function autonomousTrainingDecision(s,p){
  let reason=null,proposal=null;
  if(w.minute<p.effectiveMinute)reason='not-effective';
  else if(businessWindDownAt(w,p.businessId))reason='winding-down';
+ else if(emergencyDiscretionaryBlock(s,p.businessId,p.tuitionOre))reason=emergencyDiscretionaryBlock(s,p.businessId,p.tuitionOre);
  else if(remainingBudgetOre<p.tuitionOre)reason='lifetime-budget';
  else if(previous.length&&w.minute-previous.at(-1).minute<p.cooldownDays*1440)reason='cooldown';
  else if(previous.length){
@@ -3618,6 +3621,7 @@ function reinvestmentDecision(s,p){
  else if(businessWindDownAt(w,p.businessId))reason='winding-down';
  else if(w.minute<a.minute+a.usefulLifeDays*1440)reason='not-fully-depreciated';
  else if((w.businessEquipment??[]).some(x=>x.assetId===p.newAssetId))reason='target-id-unavailable';
+ else if(emergencyDiscretionaryBlock(s,p.businessId,p.replacementCostOre+p.newServiceCostOre))reason=emergencyDiscretionaryBlock(s,p.businessId,p.replacementCostOre+p.newServiceCostOre);
  else {
   const budget=reinvestmentBudgetAt(w,p.businessId,w.minute);
   if(budget&&budget.remainingOre<p.replacementCostOre)reason='business-investment-budget';
@@ -4010,4 +4014,87 @@ export function businessCapitalRiskReview(s,businessId){
  const p=(w.capitalRiskPolicies??[]).find(x=>x.businessId===businessId);
  if(!p)return null;
  return {synthetic:true,authority:'read-only',businessId,minute:w.minute,policy:{...p},active:w.minute>=p.effectiveMinute,rows:capitalAllocationCandidates(next).filter(x=>x.businessId===businessId),settled:(w.equipmentReplacements??[]).filter(x=>x.businessId===businessId&&x.capitalRisk).map(x=>({assetId:x.newAssetId,minute:x.minute,risk:structuredClone(x.capitalRisk)})),scope:'Downside stress, base calibrated scenario and original gross ceiling; no probability or full net profit. Purchase and one service allowance must fit current free cash after protected payroll and operating commitments plus explicit cash floor. Allowance and floor are decision-time checks, not cash reservations; recorded risk snapshots are internally consistent, not independent historical proofs.'};
+}
+
+
+// 9D-51F12: prospective daily liquidity supervision. Existing obligations
+// keep their normal priority; only discretionary automatic training and
+// replacement are paused. A cash target is not a separate cash account.
+function emergencyObservation(p,previous,{minute,freeCashOre,arrearsOre}){
+ const distressed=arrearsOre>0||freeCashOre<p.crisisCashOre;
+ const healthy=arrearsOre===0&&freeCashOre>=p.recoveryCashOre;
+ let status=previous?.status??'normal',healthyDays=0;
+ if(distressed)status='crisis';
+ else if(status!=='normal'){
+  healthyDays=healthy?(previous?.healthyDays??0)+1:0;
+  if(healthyDays>=p.recoveryDays){status='normal';healthyDays=0;}
+  else status=healthy?'recovering':'crisis';
+ }
+ return {businessId:p.businessId,minute,freeCashOre,arrearsOre,status,healthyDays};
+}
+function emergencyCash(s,businessId){
+ const h=(s.businessContracts??[]).find(x=>x.businessId===businessId),cash=businessEconomyReview(s,businessId);
+ if(!h?.operations||!cash?.ok)throw Error('Unreconciled emergency accounts');
+ return {minute:s.calendar.minute,freeCashOre:Math.max(0,cash.availableOre-negotiationExistingBlockCost(s,h,null)),arrearsOre:cash.operations.arrearsOre};
+}
+function validateBusinessEmergency(s,contracts){
+ const w=s.calendar,policies=w.businessEmergencyPolicies??[],observations=w.businessEmergencyObservations??[],seen=new Set(),last=new Map();
+ if(!Array.isArray(policies)||!Array.isArray(observations)||(policies.length||observations.length)&&w.archive)throw Error('Restore business emergency history');
+ for(const p of policies){
+  const wind=businessWindDownAt(w,p?.businessId);
+  if(p?.synthetic!==true||p.accepted!==true||!contracts.some(h=>h.businessId===p.businessId&&h.operations)||seen.has(p.businessId)||!int(p.publishedMinute)||p.publishedMinute>w.minute||wind&&p.publishedMinute>=wind.minute||p.effectiveMinute!==Math.floor(p.publishedMinute/1440)*1440+1440||!int(p.crisisCashOre)||!int(p.recoveryCashOre)||p.recoveryCashOre<=p.crisisCashOre||p.recoveryCashOre>1000000000||!int(p.recoveryDays)||p.recoveryDays<1||p.recoveryDays>30)throw Error('Invalid business emergency policy');
+  seen.add(p.businessId);
+ }
+ for(const r of observations){
+  const p=policies.find(x=>x.businessId===r?.businessId),prev=last.get(r?.businessId);
+  if(!p||!int(r.minute)||r.minute>w.minute||r.minute!==(prev?prev.minute+1440:p.effectiveMinute)||!int(r.freeCashOre)||!int(r.arrearsOre)||JSON.stringify(r)!==JSON.stringify(emergencyObservation(p,prev,r)))throw Error('Invalid emergency observation');
+  last.set(r.businessId,r);
+ }
+ // A boundary reached but not yet decided need not have a sample.
+ for(const p of policies){
+  const required=Math.floor((w.minute-1)/1440)*1440;
+  if(required>=p.effectiveMinute&&(last.get(p.businessId)?.minute??-1)<required)throw Error('Missing emergency observation');
+ }
+}
+export function enableBusinessEmergency(s,{synthetic,accepted,businessId,crisisCashOre,recoveryCashOre,recoveryDays}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit business emergency policy required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,businessId))throw Error('Business winding down');
+ (w.businessEmergencyPolicies??=[]).push({synthetic:true,accepted:true,businessId,crisisCashOre,recoveryCashOre,recoveryDays,publishedMinute:w.minute,effectiveMinute:Math.floor(w.minute/1440)*1440+1440});
+ validateBusinessEmergency(next,next.businessContracts??[]);return next;
+}
+function emergencyStatus(s,businessId){
+ const w=s.calendar,p=(w.businessEmergencyPolicies??[]).find(x=>x.businessId===businessId&&x.effectiveMinute<=w.minute);
+ if(!p)return null;
+ const previous=(w.businessEmergencyObservations??[]).filter(x=>x.businessId===businessId).at(-1);
+ const cash=emergencyCash(s,businessId);
+ // At a not-yet-processed midnight show the same prospective decision.
+ const current=w.minute%1440===0&&previous?.minute!==w.minute?emergencyObservation(p,previous,cash):previous;
+ const liveDistress=cash.arrearsOre>0||cash.freeCashOre<p.crisisCashOre;
+ return {policy:p,current,cash,blocked:liveDistress||current?.status!=='normal'};
+}
+function observeBusinessEmergency(s){
+ const w=s.calendar;if(w.minute%1440!==0)return;
+ for(const p of w.businessEmergencyPolicies??[]){
+  if(p.effectiveMinute>w.minute)continue;
+  const previous=(w.businessEmergencyObservations??[]).filter(x=>x.businessId===p.businessId).at(-1);
+  if(previous?.minute===w.minute)continue;
+  const cash=emergencyCash(s,p.businessId);
+  (w.businessEmergencyObservations??=[]).push(emergencyObservation(p,previous,cash));
+ }
+ validateBusinessEmergency(s,s.businessContracts??[]);
+}
+function emergencyDiscretionaryBlock(s,businessId,costOre){
+ const r=emergencyStatus(s,businessId);
+ if(!r)return null;
+ if(r.blocked)return 'emergency-investment-pause';
+ if(r.cash.freeCashOre-costOre<r.policy.recoveryCashOre)return 'emergency-cash-target';
+ return null;
+}
+export function businessEmergencyReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ const p=(w.businessEmergencyPolicies??[]).find(x=>x.businessId===businessId);
+ if(!p)return null;
+ const r=emergencyStatus(next,businessId);
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,policy:{...p},active:!!r,status:r?.current?.status??'not-effective',investmentPaused:r?.blocked??false,liveCash:r?.cash??null,observations:(w.businessEmergencyObservations??[]).filter(x=>x.businessId===businessId).map(x=>({...x})),scope:'Daily cash after existing payroll and operating commitments; arrears or low cash trigger crisis. Consecutive healthy days restore normality; discretionary automatic training and replacement are blocked during crisis and recovery, or if they would breach the cash target. Existing work, essential service and manual actions retain their original rules. No separate reserve or invented money.'};
 }
