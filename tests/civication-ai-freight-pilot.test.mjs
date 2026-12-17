@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -554,11 +554,11 @@ test('9D-65 cash headroom and protected operating funds constrain education even
  assert.throws(()=>fundedEducationFixture({budgetOre:399}));
 });
 
-function instructorFixture({openingCashOre=100000,teacherInterested=true,maxLearners=2}={}){
+function instructorFixture({openingCashOre=100000,teacherInterested=true,maxLearners=2,growth=false,teacherCount=1,studentCount=3}={}){
  const questions=Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Question '+i,options:['correct','wrong A','wrong B'],correct:0}));
- const catalog={courses:[{id:'teacher-course',certificate:'teacher-cert',topicId:'teaching',requiredMinutes:60,prerequisites:[],eventId:'teacher-study',questions,passCount:3},{id:'warehouse-course',certificate:'warehouse-cert',topicId:'warehouse',requiredMinutes:60,dailyStudySlots:3,prerequisites:[],eventId:'warehouse-study',questions,passCount:3,instructor:{synthetic:true,accepted:true,jobId:'teacher-job',maxLearnersPerBlock:maxLearners}}],jobs:[{id:'teacher-job',topicId:'teaching',requires:['teacher-cert'],positions:1,wageOrePerHour:14000,weekdays:[1],startMinute:0,endMinute:60,opensDay:1,eventId:'teacher-work'}]};
+ const catalog={courses:[{id:'teacher-course',certificate:'teacher-cert',topicId:'teaching',requiredMinutes:60,prerequisites:[],eventId:'teacher-study',questions,passCount:3},{id:'warehouse-course',certificate:'warehouse-cert',topicId:'warehouse',requiredMinutes:60,dailyStudySlots:3,prerequisites:[],eventId:'warehouse-study',questions,passCount:3,instructor:{synthetic:true,accepted:true,jobId:'teacher-job',maxLearnersPerBlock:maxLearners,...(growth?{demandStaffing:true}:{})}}],jobs:[{id:'teacher-job',topicId:'teaching',requires:['teacher-cert'],positions:teacherCount,wageOrePerHour:14000,weekdays:[1],startMinute:0,endMinute:60,opensDay:1,eventId:'teacher-work'}]};
  return replenishmentBase(1,(w,p)=>{
-  for(const id of ['d3','d4','d5','d6']){p[id].careerPolicy={enabled:true,aptitude:1};p[id].interests=id==='d6'?(teacherInterested?['teaching']:[]):['warehouse'];}
+  for(const id of [...['d3','d4','d5'],...Array.from({length:teacherCount},(_,i)=>'d'+(6+i))]){p[id].careerPolicy={enabled:true,aptitude:1};p[id].interests=Number(id.slice(1))>=6?(teacherInterested?['teaching']:[]):Number(id.slice(1))<3+studentCount?['warehouse']:[];}
   w.catalog['teacher-study']={id:'teacher-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
   w.catalog['warehouse-study']={id:'warehouse-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
   w.catalog['teacher-work']={id:'teacher-work',kind:'work',placeId:'a',durationMinutes:60,priceOre:0,businessEmployment:{synthetic:true,businessId:'school',wageOrePerHour:14000}};
@@ -584,4 +584,23 @@ test('9D-66 absent credentials or employer wage funding prevents instructor-back
   assert.equal(instructorStudyReview(s).rows.length,0);assert.equal(studyCapacityReview(s,1).courses[1].bookedSessions,0);assert.equal(s.economy.accounts.d6.earnedOre,0);
  }
  assert.throws(()=>instructorFixture({maxLearners:0}));
+});
+
+test('9D-67 student demand opens only the necessary funded instructor vacancies',()=>{
+ let s=advancePilot(instructorFixture({growth:true,teacherCount:3}),1440);
+ const before=JSON.stringify(s),r=educationStaffingReview(s).rows[0];
+ assert.equal(JSON.stringify(s),before);assert.equal(r.waitingLearners,3);assert.equal(r.desiredTeachers,2);assert.equal(r.fundedNewTeachers,2);
+ s=advancePilot(s,2880);const blocks=instructorStudyReview(s).rows;
+ assert.equal(blocks.length,2);assert.equal(blocks.reduce((n,r)=>n+r.creditedLearners,0),3);
+ assert.equal(s.career.hires.filter(h=>h.jobId==='teacher-job').length,2);assert.equal(businessEconomyReview(s,'school').payroll.earnedWageOre,28000);
+ assert.equal(educationStaffingReview(s).rows[0].fundedNewTeachers,0);assert.ok(businessEconomyReview(s,'school').ok);
+ assert.deepEqual(educationStaffingReview(s),educationStaffingReview(JSON.parse(JSON.stringify(s))));
+});
+test('9D-67 no learner demand or insufficient payroll headroom limits teacher growth',()=>{
+ for(const [options,expected] of [[{studentCount:0},0],[{openingCashOre:20000},1]]){
+  let s=advancePilot(instructorFixture({growth:true,teacherCount:3,...options}),1440);
+  assert.equal(educationStaffingReview(s).rows[0].fundedNewTeachers,expected);
+  s=advancePilot(s,2880);assert.equal(s.career.hires.filter(h=>h.jobId==='teacher-job').length,expected);
+  assert.equal(instructorStudyReview(s).rows.length,expected);
+ }
 });
