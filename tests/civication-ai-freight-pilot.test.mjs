@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {studyCapacityReview} from '../js/Civication/ai/career-education.mjs';
 import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
@@ -494,4 +495,36 @@ test('9D-63 closed vacancies and nonconsenting learners never create market stud
   const s=competenceFixture(options);assert.equal(competenceMarketReview(s).proposals.length,0);
   const a=advancePilot(s,1440);assert.ok(['d3','d4','d5'].every(id=>a.career.actors[id].certificates.length===0));
  }
+});
+
+function educationCapacityFixture({slots=1,changes=[],requiredMinutes=60}={}){
+ const questions=Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Course question '+i,options:['correct','wrong A','wrong B'],correct:0}));
+ const catalog={courses:[{id:'warehouse-course',certificate:'warehouse-cert',topicId:'warehouse',requiredMinutes,dailyStudySlots:slots,prerequisites:[],eventId:'warehouse-study',questions,passCount:3}],jobs:[],studyCapacityChanges:changes};
+ return replenishmentBase(1,(w,p)=>{
+  for(const id of ['d3','d4','d5']){p[id].careerPolicy={enabled:true,aptitude:1};p[id].interests=['warehouse'];}
+  w.catalog['warehouse-study']={id:'warehouse-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+  w.catalog.homeMeal={id:'homeMeal',kind:'meal',placeId:'a',durationMinutes:30,priceOre:0,relief:100};w.catalog.homeRest={id:'homeRest',kind:'rest',placeId:'a',durationMinutes:60,priceOre:0,relief:100};
+ },catalog);
+}
+test('9D-64 course capacity constrains actual daily admissions and expands on scheduled day',()=>{
+ const s=educationCapacityFixture({changes:[{courseId:'warehouse-course',day:1,slots:2}]});
+ const a=advancePilot(s,1440),first=studyCapacityReview(a,0).courses[0];
+ assert.equal(first.capacity,1);assert.equal(first.bookedSessions,1);assert.equal(first.completedSessions,1);assert.equal(first.remainingSlots,0);
+ assert.equal(Object.values(a.career.actors).filter(x=>x.certificates.length).length,1);
+ const b=advancePilot(a,2880),second=studyCapacityReview(b,1).courses[0];
+ assert.equal(second.capacity,2);assert.equal(second.bookedSessions,2);assert.equal(second.completedSessions,2);assert.equal(second.uniqueLearners,2);
+ assert.equal(Object.values(b.career.actors).filter(x=>x.certificates.length).length,3);
+ assert.deepEqual(studyCapacityReview(b,1),studyCapacityReview(JSON.parse(JSON.stringify(b)),1));
+});
+test('9D-64 closed course opens later without inventing study sessions',()=>{
+ const s=educationCapacityFixture({slots:0,changes:[{courseId:'warehouse-course',day:1,slots:1}]});
+ const a=advancePilot(s,1440);assert.equal(studyCapacityReview(a,0).courses[0].bookedSessions,0);
+ const b=advancePilot(a,2880);assert.equal(studyCapacityReview(b,1).courses[0].completedSessions,1);
+ assert.throws(()=>educationCapacityFixture({slots:-1}));
+ assert.throws(()=>educationCapacityFixture({changes:[{courseId:'warehouse-course',day:1,slots:1},{courseId:'warehouse-course',day:1,slots:2}]}));
+});
+test('9D-64 one daily session per learner prevents monopolizing a bounded course',()=>{
+ const s=educationCapacityFixture({slots:3,requiredMinutes:120}),a=advancePilot(s,1440);
+ const r=studyCapacityReview(a,0).courses[0];assert.equal(r.bookedSessions,3);assert.equal(r.uniqueLearners,3);assert.ok(Object.values(a.career.actors).every(x=>x.certificates.length===0));
+ const b=advancePilot(a,2880);assert.equal(studyCapacityReview(b,1).courses[0].completedSessions,3);assert.ok(Object.values(b.career.actors).every(x=>x.certificates.length===1));
 });
