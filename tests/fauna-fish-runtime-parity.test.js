@@ -71,3 +71,21 @@ test("Brungylte distribution preserves geographical evidence and uncertainty", (
  assert.equal(p.redlist.year,2021);
  assert.equal(p.lifespan,undefined);
 });
+
+
+test("Phase 81 fish refinements retain species-specific evidence", () => {
+ const vm = require("node:vm");
+ const js = fs.readFileSync("js/ui/nature-explorer.js","utf8");
+ const start = js.indexOf("const faunaFactProfiles=");
+ const end = js.indexOf("\nfunction factLink",start);
+ const p = vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.match(p.emne_fauna_hornkvabbe.diet,/Algeføde/);
+ assert.match(p.emne_fauna_hornkvabbe.dietSource,/id=109438$/);
+ assert.match(p.emne_fauna_nebbskate.distribution,/Murmanskkysten/);
+ assert.match(p.emne_fauna_nebbskate.distribution,/30–550/);
+ assert.equal(p.emne_fauna_nebbskate.distributionSource,p.emne_fauna_nebbskate.redlist.source);
+ assert.equal(p.emne_fauna_nebbskate.distributionSource2,"https://snl.no/nebbskate");
+ assert.match(p.emne_fauna_rosa_aalebrosme.size,/Maksimalt rapportert/);
+ assert.match(p.emne_fauna_rosa_aalebrosme.distribution,/mudderbunn/);
+ for (const id of ["hornkvabbe","nebbskate","rosa_aalebrosme","svart_ringbuk"]) assert.equal(p["emne_fauna_"+id].lifespan,undefined);
+});
