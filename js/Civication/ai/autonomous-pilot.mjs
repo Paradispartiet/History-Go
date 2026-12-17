@@ -4308,3 +4308,45 @@ export function businessFinancialRecoveryReview(s,businessId){
  const active=w.minute>=p.effectiveMinute;
  return {synthetic:true,authority:'proposal-only',businessId,minute:w.minute,policy:{...p},active,plan:active?recoveryPlan(next,p):null,history:(w.businessRecoveryPlans??[]).filter(x=>x.businessId===businessId).map(x=>structuredClone(x)),scope:'Daily owner-capacity and funding-gap proposals. Current equity holders only; actual contribution and bank underwriting need separate consent. Distribution guard preserves cash; ordinary work, service, debt and bills retain existing rules. No automatic financing, refinancing contract, expense cancellation or guarantee of recovery. Historical cash estimates are consistency checked, not independently replayed.'};
 }
+
+
+// 9D-51F14: compare zero-receipts liquidity stress with a hypothetical
+// negotiated reduction in other fixed costs. No contract is modified.
+export function businessRestructuringReview(s,businessId,{horizonDays=14,otherCostReductionBps=0}={}){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ if(!int(horizonDays)||horizonDays<1||horizonDays>90||!int(otherCostReductionBps)||otherCostReductionBps>10000)throw Error('Invalid restructuring scenario');
+ const w=next.calendar,h=(next.businessContracts??[]).find(x=>x.businessId===businessId&&x.operations);
+ if(!h)return null;
+ const cash=businessEconomyReview(next,businessId),wind=businessWindDownReview(next,businessId),banking=savingsBankReview(next),recovery=businessFinancialRecoveryReview(next,businessId);
+ if(!cash.ok)throw Error('Unreconciled restructuring accounts');
+ const now=w.minute,endMinute=now+horizonDays*1440,origin=businessOrigin(w,businessId,next.businessStartedMinute),q=h.operations;
+ const freeCashOre=Math.max(0,cash.availableOre-negotiationExistingBlockCost(next,h,null));
+ const safe=n=>{if(!int(n))throw Error('Unsafe restructuring amounts');return n;};
+ const obligations=[];
+ for(let i=cash.operations.cycles+1,minute=(Math.floor(origin/1440)+i*q.cycleDays)*1440;minute<=endMinute&&!cash.liquidation;i++,minute+=q.cycleDays){
+  if(minute<=now)throw Error('Invalid future operating cycle');
+  const otherSavingOre=Number(BigInt(q.otherOre)*BigInt(otherCostReductionBps)/10000n);
+  obligations.push({minute,kind:'fixed-cost',amountOre:safe(q.rentOre+q.utilitiesOre+q.otherOre),otherSavingOre});
+ }
+ const loans=banking.loans.filter(x=>x.businessId===businessId&&x.outstandingPrincipalOre>0);
+ for(const loan of loans)for(const t of loan.installments)if(t.paidMinute===null&&t.dueMinute<=endMinute)obligations.push({minute:Math.max(now,t.dueMinute),kind:'debt-service',amountOre:t.amountOre,otherSavingOre:0});
+ obligations.sort((a,b)=>a.minute-b.minute||cmp(a.kind,b.kind));
+ const totalDueOre=safe(obligations.reduce((n,x)=>n+x.amountOre,0)),potentialSavingsOre=safe(obligations.reduce((n,x)=>n+x.otherSavingOre,0));
+ const stress=(savings,capital)=>{
+  let remainingOre=freeCashOre+capital,firstShortfallMinute=null;
+  if(!Number.isSafeInteger(remainingOre))throw Error('Unsafe restructuring liquidity');
+  for(const x of obligations){
+   remainingOre-=x.amountOre-(savings?x.otherSavingOre:0);
+   if(!Number.isSafeInteger(remainingOre))throw Error('Unsafe restructuring liquidity');
+   if(remainingOre<0&&firstShortfallMinute===null)firstShortfallMinute=x.minute;
+  }
+  return {assumedOwnerCapitalOre:capital,assumedSavingsOre:savings?potentialSavingsOre:0,endFreeCashOre:remainingOre,additionalFundingOre:Math.max(0,-remainingOre),firstShortfallMinute};
+ };
+ const proposedOwnerCapitalOre=recovery?.plan?.proposedOwnerCapitalOre??0;
+ const base=stress(false,0),negotiated=stress(true,0),ownerSupported=stress(true,proposedOwnerCapitalOre);
+ const nonperforming=banking.banks.some(b=>b.creditRisk.some(x=>x.businessId===businessId&&x.riskClass==='nonperforming'));
+ const windDownEligible=wind.status==='operating'&&(nonperforming||cash.operations.cycles>=2&&cash.operations.arrearsOre>0&&cash.operations.netTradingLessAssessedOre<0);
+ const stock=productionResponseReview(next,businessId)?.products??[];
+ const productionReview=stock.map(x=>({productId:x.productId,observed:x.observed,priorSalesUnits:x.priorSalesUnits,projectedStockUnits:x.projectedStockUnits,targetStockUnits:x.targetStockUnits,allowNextBlock:x.allowNextBlock,reason:x.reason}));
+ return {synthetic:true,authority:'proposal-only',businessId,minute:now,endMinute,horizonDays,otherCostReductionBps,freeCashOre,existingArrearsOre:cash.operations.arrearsOre,totalDueOre,potentialSavingsOre,obligations,base,negotiated,ownerSupported,productionReview,debt:{outstandingPrincipalOre:wind.principalOre,dueWithinHorizonOre:safe(obligations.filter(x=>x.kind==='debt-service').reduce((n,x)=>n+x.amountOre,0)),nonperforming,reviewRequired:nonperforming||loans.some(x=>x.status==='overdue'||x.restructure)||base.additionalFundingOre>0&&loans.length>0},windDown:{status:wind.status,eligibleForConsentedDecision:windDownEligible,knownClaimsOre:wind.knownClaimsOre,uncoveredClaimsOre:wind.uncoveredClaimsOre},recommendation:wind.status!=='operating'?'continue-existing-closure':windDownEligible&&ownerSupported.additionalFundingOre>0?'review-controlled-wind-down':cash.operations.arrearsOre>0?'resolve-existing-arrears':base.additionalFundingOre===0?'monitor-liquidity':negotiated.additionalFundingOre===0?'seek-cost-agreement':ownerSupported.additionalFundingOre===0?'seek-owner-consent-and-cost-agreement':'review-funding-and-operations',scope:'Zero new receipts and no additional discretionary spending. Current free cash already excludes existing commitments and operating reserve; future fixed bills and unpaid scheduled debt are deducted. Not a full going-concern cash forecast: no new work, taxes, purchases, interest changes or arrears settlement modeled. Other-cost savings and owner funding are hypothetical and require consent. No automatic closure, refinancing, cancellation or job loss.'};
+}
