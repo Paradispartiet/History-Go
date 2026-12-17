@@ -287,3 +287,45 @@ test('9D-56 pricing opt-in and no-history fallback preserve authored quote',()=>
 test('9D-56 invalid carrier pricing bounds fail closed',()=>{
  assert.throws(()=>productionFreightFixture((_w,_p,c)=>{c.carrierPricing=[{synthetic:true,carrierId:'c0',windowDays:0,minimumTrips:1,fixedShareBps:10000,targetContributionBps:1000,maxMarkupBps:3000,maxAdjustmentBps:500}]}));
 });
+
+
+function competingCarrierFixture({secondCapacity=27,secondCash=10000000,secondMarkup=1200}={}){
+ return productionFreightFixture((w,p,c)=>{
+  p.d1.economyPolicy.work.weekdays=[0,1];
+  const first=c.offers[0];c.offers=[first,{...structuredClone(first),id:'c0-day2',contract:{...first.contract,departMinute:1450}}];
+  w.catalog['listing-c0'].outfitPurchase.secondhand.business.operations.rentOre=1000;
+  const listing=structuredClone(w.catalog['listing-c0']);listing.id='listing-rival';listing.outfitPurchase.secondhand.business.id='rival';listing.outfitPurchase.secondhand.business.openingCashOre=secondCash;w.catalog[listing.id]=listing;
+  p.d3.freightEmployment={synthetic:true,carrierId:'rival'};
+  const unload=structuredClone(w.catalog[first.contract.unloadEventId]);unload.id='rival-unload';unload.freight.carrierId='rival';w.catalog[unload.id]=unload;
+  for(const day of [0,1])c.offers.push({...structuredClone(first),id:'rival-day'+day,markupBps:secondMarkup,contract:{...first.contract,carrierId:'rival',driverId:'d3',unloadEventId:unload.id,departMinute:day*1440+10},terms:{...first.terms,carrierId:'rival',driverId:'d3',capacityUnits:secondCapacity}});
+  c.carrierPricing=[{synthetic:true,carrierId:'c0',windowDays:7,minimumTrips:1,fixedShareBps:10000,targetContributionBps:1000,maxMarkupBps:3000,maxAdjustmentBps:500}];
+ });
+}
+test('9D-57 rising price transfers next contract to cheaper feasible competitor',()=>{
+ const s=competingCarrierFixture(),a=advancePilot(s,1440),initial=pilotFreightReview(a);
+ assert.equal(initial.competition.totalDeliveredTrips,1);
+ assert.equal(initial.competition.carriers.find(x=>x.carrierId==='c0').tripShareBps,10000);
+ assert.equal(initial.carrierPricing[0].markupBps,1500);
+ const t=advancePilot(a,1800),r=pilotFreightReview(t),rows=r.competition.carriers;
+ assert.equal(r.ordered,2);assert.equal(r.projection.shipments[0].carrierId,'c0');assert.equal(r.projection.shipments[0].freightOre,17050);
+ assert.equal(r.projection.shipments[1].carrierId,'rival');assert.equal(r.projection.shipments[1].freightOre,17360);
+ assert.equal(r.competition.totalRevenueOre,34410);
+ assert.ok(rows.every(x=>x.deliveredTrips===1&&x.completedTrips===1&&x.tripShareBps===5000&&x.earnedWageOre===13000));
+ assert.equal(rows.find(x=>x.carrierId==='rival').revenueShareBps,5045);
+ assert.equal(businessEconomyReview(t,'rival').freight.receivedOre,17360);
+ assert.ok(Object.keys(t.economy.accounts).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-57 cheapest rival without capacity or capital cannot win',()=>{
+ for(const options of [{secondCapacity:8,secondMarkup:0},{secondCash:15000,secondMarkup:0}]){
+  const t=advancePilot(advancePilot(competingCarrierFixture(options),1440),1800),r=pilotFreightReview(t);
+  assert.equal(r.ordered,2);assert.ok(r.projection.shipments.every(x=>x.carrierId==='c0'));
+  const loser=r.competition.carriers.find(x=>x.carrierId==='rival');assert.equal(loser.tripShareBps,0);assert.equal(loser.revenueOre,0);assert.equal(t.economy.accounts.d3.earnedOre,0);
+ }
+});
+test('9D-57 empty market and pending contracts do not fabricate delivered market shares',()=>{
+ const s=competingCarrierFixture(),r=pilotFreightReview(s);
+ assert.equal(r.competition.totalDeliveredTrips,0);assert.ok(r.competition.carriers.every(x=>x.tripShareBps===null&&x.revenueShareBps===null));
+ const t=advancePilot(s,1),p=pilotFreightReview(t).competition;
+ assert.equal(p.carriers.find(x=>x.carrierId==='c0').openTrips,1);assert.equal(p.totalRevenueOre,0);
+ assert.deepEqual(p,pilotFreightReview(JSON.parse(JSON.stringify(t))).competition);
+});
