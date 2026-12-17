@@ -1,0 +1,79 @@
+#!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const fields = ['image','cardImage','frontImage'];
+const index = 'data/places/places_index.json';
+const historical = 'fbda1eec05e8a9fc9567b6bb12c3c608edff1db4';
+const git = (...args) => execFileSync('git',args,{encoding:'utf8',maxBuffer:128*1024*1024});
+const value = (p,k) => typeof p?.[k]==='string' && p[k].trim() ? p[k].trim() : null;
+const has = p => fields.some(k=>value(p,k));
+function inspectWikimedia(url) {
+  const m = url.match(/^https?:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/(?:commons|no|en)\/(?:thumb\/)?([0-9a-f])\/([0-9a-f]{2})\/([^/?#]+)/i);
+  if (!m) return null;
+  let name;
+  try { name=decodeURIComponent(m[3]).replace(/ /g,'_'); }
+  catch { return {malformedEncoding:true}; }
+  const hash=createHash('md5').update(name,'utf8').digest('hex');
+  const expected=hash[0]+'/'+hash.slice(0,2);
+  const actual=m[1]+'/'+m[2];
+  return actual===expected ? null : {actual,expected,candidate:url.replace('/'+actual+'/','/'+expected+'/')};
+}
+function compare(old,now,paths) {
+  const current=new Map(now.map(p=>[p.id,p]));
+  const previous=new Map(old.map(p=>[p.id,p]));
+  assert.equal(current.size,now.length,'Duplicate current place ID');
+  assert.equal(previous.size,old.length,'Duplicate historical place ID');
+  const report={historicalPlaces:old.length,currentPlaces:now.length,historicalWithImages:old.filter(has).length,currentWithImages:now.filter(has).length,removedPlacesWithImages:[],lostFields:[],changedFields:[],missingLocalPaths:[],invalidWikimediaPaths:[],unclassifiedPaths:[],externalReferenceCount:0,localReferenceCount:0};
+  for(const p of old){
+    const q=current.get(p.id);
+    if(!q){if(has(p))report.removedPlacesWithImages.push({id:p.id,name:p.name,previous:Object.fromEntries(fields.map(k=>[k,value(p,k)]))});continue;}
+    for(const k of fields){
+      const a=value(p,k),b=value(q,k);
+      if(a&&!b)report.lostFields.push({id:p.id,name:p.name,field:k,previous:a,allImagesLost:!has(q)});
+      else if(a&&b&&a!==b)report.changedFields.push({id:p.id,name:p.name,field:k,previous:a,current:b});
+    }
+  }
+  for(const p of now)for(const k of fields){
+    const url=value(p,k);if(!url)continue;
+    const row={id:p.id,name:p.name,field:k,url};
+    if(/^https?:\/\//i.test(url)){
+      report.externalReferenceCount++;
+      const issue=inspectWikimedia(url);
+      if(issue)report.invalidWikimediaPaths.push({...row,...issue});
+    }else if(/^(?:\.\/|\/)?(?:bilder|assets|data|images)\//.test(url)){
+      report.localReferenceCount++;
+      let path;
+      try{path=decodeURIComponent(url.split(/[?#]/)[0].replace(/^\.?\//,''));}
+      catch{report.unclassifiedPaths.push({...row,reason:'malformed URI'});continue;}
+      if(!paths.has(path))report.missingLocalPaths.push({...row,path});
+    }else{report.unclassifiedPaths.push(row);}
+  }
+  return report;
+}
+function selfTest(){
+  const old=[{id:'a',image:'bilder/a.webp',cardImage:'bilder/old.webp'},{id:'b',image:'bilder/b.webp'},{id:'gone',image:'bilder/gone.webp'}];
+  const now=[{id:'a',image:'bilder/new.webp'},{id:'b'},{id:'c',image:'https://upload.wikimedia.org/wikipedia/commons/7/70/2019-08-23_Oslo_09_-_Youngstorget.jpg'}];
+  const r=compare(old,now,new Set(['bilder/new.webp']));
+  assert.equal(r.lostFields.length,2);assert.equal(r.lostFields.filter(x=>x.allImagesLost).length,1);
+  assert.equal(r.changedFields.length,1);assert.equal(r.removedPlacesWithImages.length,1);
+  assert.equal(r.missingLocalPaths.length,0);assert.equal(r.invalidWikimediaPaths[0].expected,'2/28');
+  assert.equal(inspectWikimedia('https://upload.wikimedia.org/wikipedia/commons/2/28/2019-08-23_Oslo_09_-_Youngstorget.jpg'),null);
+  assert.equal(compare([], [{id:'d',image:'bilder/missing.webp'}],new Set()).missingLocalPaths.length,1);
+}
+selfTest();
+if(process.argv.includes('--self-test')){console.log('Image recovery audit self-test passed');process.exit(0);}
+const args=process.argv.slice(2);
+const opt=(key,fallback)=>{const i=args.indexOf(key);return i<0?fallback:args[i+1];};
+const base=git('rev-parse','--verify',opt('--base',historical)+'^{commit}').trim();
+const head=git('rev-parse','--verify',opt('--head','HEAD')+'^{commit}').trim();
+const old=JSON.parse(git('show',base+':'+index));
+const now=JSON.parse(git('show',head+':'+index));
+const paths=new Set(git('ls-tree','-r','--name-only','-z',head).split('\0'));
+const report={schema:1,base,head,scope:'Generated place index only. Static references and Git tree existence, not HTTP or browser rendering. Removed or changed references are review candidates, not automatic restorations.',...compare(old,now,paths)};
+const json=JSON.stringify(report,null,2)+'\n';
+const output=opt('--output',null);
+if(output)writeFileSync(output,json);
+console.log(json);
