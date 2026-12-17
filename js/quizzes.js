@@ -1031,6 +1031,21 @@ if (canTag) {
     }
   };
 
+  // Chapter assessments are factual practice only, not geographic or credential evidence.
+  QuizEngine.startChapterPractice = function (title, chapterId, questions, onResult) {
+    if (!Array.isArray(questions) || questions.length !== 8 ||
+        !questions.every(q => Array.isArray(q.options) && q.options.length === 4 &&
+          new Set(q.options).size === 4 && q.answer === q.options[q.answerIndex]) ||
+        typeof onResult !== "function" || typeof window.HGQuizAnswerShuffle?.shuffleQuestion !== "function") return false;
+    openQuiz();
+    runQuizFlow({
+      title, targetId: chapterId, questions, progressPrefix: "Kapitteløving",
+      autoClose: true, captureCanonicalOnly: true,
+      onEnd: (correct, total) => onResult(correct, total)
+    });
+    return true;
+  };
+
   QuizEngine.start = async function (targetId) {
     try {
       const tid = s(targetId);

@@ -105,7 +105,7 @@
 
   function assessmentDetails(institution) {
     const rows = institution.assessments || [];
-    if (!rows.length) return '<p class="fagverk-portal-card-meta">Felles fagforløp: ikke registrert i vurderingsoversikten. Andre tester kan finnes.</p>';
+    if (!rows.length) return '<p class="fagverk-portal-card-meta">Felles fagforløp: ikke registrert i vurderingsoversikten. Andre tester kan finnes.</p>' + (['helse','utdanning'].includes(institution.id) ? '<a class="fagverk-portal-compat" href="fagverk.html?subject=' + encodeURIComponent(institution.id) + '&amp;chapterPractice=1#educationChapterPractice">Kapitteltester →</a>' : '');
     return rows.map(row => {
       const specialization = row.subjectId !== row.institutionId ? 'Teknologi (spesialisering): ' : '';
       const status = row.currentEngineStatusGatePass ? 'Statusport bestått; oppstart ikke nettleserverifisert' : 'Oppstart blokkert av pakkestatus';
