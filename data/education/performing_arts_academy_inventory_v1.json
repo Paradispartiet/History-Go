@@ -1,0 +1,514 @@
+{
+  "schema": "history_go_performing_arts_academy_inventory_v1",
+  "institutionId": "scenekunst",
+  "status": "draft_inventory",
+  "activation": "none",
+  "source": {
+    "repository": "Paradispartiet/History-Go",
+    "ref": "54fb9e6c77d6dc5219f0cb60d3e051aac4540946",
+    "paths": {
+      "registry": "data/fagverk/fagverk_registry.json",
+      "topics": "data/fag/scenekunst/emner_scenekunst_canonical_v1.json",
+      "methods": "data/fag/scenekunst/methods_scenekunst_canonical_v1.json",
+      "pensum": "data/fag/scenekunst/scenekunstpensum_canonical_v1.json",
+      "theory": "data/fag/scenekunst/theory_objects_scenekunst_canonical_v1.json",
+      "manifest": "data/fag/fag_manifest.json",
+      "quizManifest": "data/quiz/manifest.json"
+    }
+  },
+  "curriculum": {
+    "chapters": [
+      {
+        "id": "institusjon-historie-produksjonsfelt",
+        "title": "Institusjon, historie og produksjonsfelt",
+        "subtitle": "Repertoar, arbeid, turné og arkiv som dokumenterbare systemer rundt den levende forestillingen",
+        "file": "data/fagverk/scenekunst/institusjon-historie-produksjonsfelt.json",
+        "primary_domain_id": "institusjon_repertoar",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_scenekunst_teaterinstitusjon_repertoar",
+          "em_scenekunst_scenekunsthistorie_tradisjoner_brudd",
+          "em_scenekunst_produksjon_arbeid_finansiering",
+          "em_scenekunst_turne_festival_infrastruktur",
+          "em_scenekunst_arkiv_dokumentasjon_rekonstruksjon"
+        ],
+        "claimsFile": "data/fagverk/scenekunst/institusjon-historie-produksjonsfelt/claims.json",
+        "briefFile": "data/fagverk/scenekunst/institusjon-historie-produksjonsfelt/brief.json"
+      },
+      {
+        "id": "dramaturgi-utover-regi-scenisk-form",
+        "title": "Dramaturgi, utøver, regi og scenisk form",
+        "subtitle": "Fra scenetekst og prøveprosess til kropp, rom, lys, lyd og teknisk dramaturgi",
+        "file": "data/fagverk/scenekunst/dramaturgi-utover-regi-scenisk-form.json",
+        "primary_domain_id": "verk_utover_form",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_scenekunst_dramaturgi_iscenesettelse",
+          "em_scenekunst_skuespill_rollefortolkning",
+          "em_scenekunst_regi_scenografi",
+          "em_scenekunst_scenetekst_adaptasjon_devising",
+          "em_scenekunst_regi_proveprosess_samarbeid",
+          "em_scenekunst_scenografi_lys_lyd_kostyme"
+        ],
+        "claimsFile": "data/fagverk/scenekunst/dramaturgi-utover-regi-scenisk-form/claims.json",
+        "briefFile": "data/fagverk/scenekunst/dramaturgi-utover-regi-scenisk-form/brief.json"
+      },
+      {
+        "id": "dans-musikkteater-komikk-hybridformer",
+        "title": "Dans, musikkteater, komikk og hybride former",
+        "subtitle": "Kropp, musikk, live-humor og intermedialitet analysert uten å viske ut nabofaggrensene",
+        "file": "data/fagverk/scenekunst/dans-musikkteater-komikk-hybridformer.json",
+        "primary_domain_id": "dans_hybrid_humor",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_scenekunst_dans_koreografi",
+          "em_scenekunst_musikal_musikkteater",
+          "em_scenekunst_revy_standup_impro",
+          "em_scenekunst_hybrid_intermedial_scenekunst"
+        ],
+        "claimsFile": "data/fagverk/scenekunst/dans-musikkteater-komikk-hybridformer/claims.json",
+        "briefFile": "data/fagverk/scenekunst/dans-musikkteater-komikk-hybridformer/brief.json"
+      },
+      {
+        "id": "publikum-resepsjon-deltakelse-etikk",
+        "title": "Publikum, resepsjon, deltakelse og etikk",
+        "subtitle": "Fra fjerde vegg og liveness til publikumsdata, samtykke, representasjon og universell utforming",
+        "file": "data/fagverk/scenekunst/publikum-resepsjon-deltakelse-etikk.json",
+        "primary_domain_id": "publikum_offentlighet",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_scenekunst_publikum_fjerde_vegg",
+          "em_scenekunst_performance_teori_liveness",
+          "em_scenekunst_resepsjon_kritikk_publikumsdata",
+          "em_scenekunst_deltakende_immersiv_scenekunst",
+          "em_scenekunst_etikk_tilgjengelighet_representasjon"
+        ],
+        "claimsFile": "data/fagverk/scenekunst/publikum-resepsjon-deltakelse-etikk/claims.json",
+        "briefFile": "data/fagverk/scenekunst/publikum-resepsjon-deltakelse-etikk/brief.json"
+      }
+    ],
+    "methodIds": [
+      "met_scenekunst_forestillingsanalyse",
+      "met_scenekunst_dramaturgianalyse",
+      "met_scenekunst_rolleanalyse",
+      "met_scenekunst_scenografianalyse",
+      "met_scenekunst_bevegelsesanalyse",
+      "met_scenekunst_produksjonsanalyse",
+      "met_scenekunst_resepsjonsanalyse",
+      "met_scenekunst_institusjonsanalyse",
+      "met_scenekunst_arkivanalyse",
+      "met_scenekunst_historisk_kildekritikk",
+      "met_scenekunst_proveprosessanalyse",
+      "met_scenekunst_scenetekst_devisinganalyse",
+      "met_scenekunst_sceneteknisk_dramaturgianalyse",
+      "met_scenekunst_deltakelses_etisk_analyse"
+    ],
+    "theoryIds": [
+      "theory_scenekunst_institusjon_repertoar_policy",
+      "theory_scenekunst_historiografi_flyktig_hendelse",
+      "theory_scenekunst_text_performance",
+      "theory_scenekunst_performance_analysis",
+      "theory_scenekunst_rehearsal_collaboration",
+      "theory_scenekunst_scenography",
+      "theory_scenekunst_dance_movement",
+      "theory_scenekunst_music_theatre_layers",
+      "theory_scenekunst_comedy_performance",
+      "theory_scenekunst_liveness_mediatization",
+      "theory_scenekunst_audience_reception_methods",
+      "theory_scenekunst_participation_agency",
+      "theory_scenekunst_access_representation"
+    ],
+    "modules": [
+      {
+        "id": "kur_scenekunst_01_institusjon_historie_infrastruktur",
+        "title": "Institusjon, historie, produksjon og arkiv",
+        "topicIds": [
+          "em_scenekunst_teaterinstitusjon_repertoar",
+          "em_scenekunst_scenekunsthistorie_tradisjoner_brudd",
+          "em_scenekunst_produksjon_arbeid_finansiering",
+          "em_scenekunst_turne_festival_infrastruktur",
+          "em_scenekunst_arkiv_dokumentasjon_rekonstruksjon"
+        ]
+      },
+      {
+        "id": "kur_scenekunst_02_dramaturgi_utover_scenetekst",
+        "title": "Dramaturgi, utøver og scenetekst",
+        "topicIds": [
+          "em_scenekunst_dramaturgi_iscenesettelse",
+          "em_scenekunst_skuespill_rollefortolkning",
+          "em_scenekunst_scenetekst_adaptasjon_devising"
+        ]
+      },
+      {
+        "id": "kur_scenekunst_03_regi_proveprosess_design",
+        "title": "Regi, prøveprosess og scenisk design",
+        "topicIds": [
+          "em_scenekunst_regi_scenografi",
+          "em_scenekunst_regi_proveprosess_samarbeid",
+          "em_scenekunst_scenografi_lys_lyd_kostyme"
+        ]
+      },
+      {
+        "id": "kur_scenekunst_04_dans_hybrid_humor",
+        "title": "Dans, musikkteater, hybridformer og live-humor",
+        "topicIds": [
+          "em_scenekunst_dans_koreografi",
+          "em_scenekunst_musikal_musikkteater",
+          "em_scenekunst_revy_standup_impro",
+          "em_scenekunst_hybrid_intermedial_scenekunst"
+        ]
+      },
+      {
+        "id": "kur_scenekunst_05_publikum_performance_etikk",
+        "title": "Publikum, performance, resepsjon, deltakelse og etikk",
+        "topicIds": [
+          "em_scenekunst_publikum_fjerde_vegg",
+          "em_scenekunst_performance_teori_liveness",
+          "em_scenekunst_resepsjon_kritikk_publikumsdata",
+          "em_scenekunst_deltakende_immersiv_scenekunst",
+          "em_scenekunst_etikk_tilgjengelighet_representasjon"
+        ]
+      }
+    ],
+    "reportedEditorialAudit": {
+      "chapters": 4,
+      "independentTopicSections": 20,
+      "claimTracedParagraphs": 60,
+      "verifiedClaims": 60
+    }
+  },
+  "assessment": {
+    "auditedPackages": [
+      {
+        "file": "data/quiz/scenekunst/dramatikkens_hus_sets.json",
+        "target": "dramatikkens_hus",
+        "sets": [
+          {
+            "id": "scenekunst_dramatikkens_hus_set_1",
+            "questionIds": [
+              "dramatikkens_hus_quiz_01",
+              "dramatikkens_hus_quiz_02",
+              "dramatikkens_hus_quiz_03",
+              "dramatikkens_hus_quiz_04",
+              "dramatikkens_hus_quiz_05",
+              "dramatikkens_hus_quiz_06",
+              "dramatikkens_hus_quiz_07"
+            ]
+          },
+          {
+            "id": "scenekunst_dramatikkens_hus_set_2",
+            "questionIds": [
+              "dramatikkens_hus_quiz_08",
+              "dramatikkens_hus_quiz_09",
+              "dramatikkens_hus_quiz_10",
+              "dramatikkens_hus_quiz_11",
+              "dramatikkens_hus_quiz_12",
+              "dramatikkens_hus_quiz_13",
+              "dramatikkens_hus_quiz_14"
+            ]
+          },
+          {
+            "id": "scenekunst_dramatikkens_hus_set_3",
+            "questionIds": [
+              "dramatikkens_hus_quiz_15",
+              "dramatikkens_hus_quiz_16",
+              "dramatikkens_hus_quiz_17",
+              "dramatikkens_hus_quiz_18",
+              "dramatikkens_hus_quiz_19",
+              "dramatikkens_hus_quiz_20",
+              "dramatikkens_hus_quiz_21"
+            ]
+          },
+          {
+            "id": "scenekunst_dramatikkens_hus_set_4",
+            "questionIds": [
+              "dramatikkens_hus_quiz_22",
+              "dramatikkens_hus_quiz_23",
+              "dramatikkens_hus_quiz_24",
+              "dramatikkens_hus_quiz_25",
+              "dramatikkens_hus_quiz_26",
+              "dramatikkens_hus_quiz_27",
+              "dramatikkens_hus_quiz_28"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "data/quiz/scenekunst/operahuset_sets.json",
+        "target": "operahuset",
+        "sets": [
+          {
+            "id": "scenekunst_operahuset_set_1",
+            "questionIds": [
+              "operahuset_quiz_01",
+              "operahuset_quiz_02",
+              "operahuset_quiz_03",
+              "operahuset_quiz_04",
+              "operahuset_quiz_05",
+              "operahuset_quiz_06",
+              "operahuset_quiz_07"
+            ]
+          },
+          {
+            "id": "scenekunst_operahuset_set_2",
+            "questionIds": [
+              "operahuset_quiz_08",
+              "operahuset_quiz_09",
+              "operahuset_quiz_10",
+              "operahuset_quiz_11",
+              "operahuset_quiz_12",
+              "operahuset_quiz_13",
+              "operahuset_quiz_14"
+            ]
+          },
+          {
+            "id": "scenekunst_operahuset_set_3",
+            "questionIds": [
+              "operahuset_quiz_15",
+              "operahuset_quiz_16",
+              "operahuset_quiz_17",
+              "operahuset_quiz_18",
+              "operahuset_quiz_19",
+              "operahuset_quiz_20",
+              "operahuset_quiz_21"
+            ]
+          },
+          {
+            "id": "scenekunst_operahuset_set_4",
+            "questionIds": [
+              "operahuset_quiz_22",
+              "operahuset_quiz_23",
+              "operahuset_quiz_24",
+              "operahuset_quiz_25",
+              "operahuset_quiz_26",
+              "operahuset_quiz_27",
+              "operahuset_quiz_28"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "data/quiz/scenekunst/teater_manu_sets.json",
+        "target": "teater_manu",
+        "sets": [
+          {
+            "id": "scenekunst_teater_manu_set_1",
+            "questionIds": [
+              "teater_manu_quiz_01",
+              "teater_manu_quiz_02",
+              "teater_manu_quiz_03",
+              "teater_manu_quiz_04",
+              "teater_manu_quiz_05",
+              "teater_manu_quiz_06",
+              "teater_manu_quiz_07"
+            ]
+          },
+          {
+            "id": "scenekunst_teater_manu_set_2",
+            "questionIds": [
+              "teater_manu_quiz_08",
+              "teater_manu_quiz_09",
+              "teater_manu_quiz_10",
+              "teater_manu_quiz_11",
+              "teater_manu_quiz_12",
+              "teater_manu_quiz_13",
+              "teater_manu_quiz_14"
+            ]
+          },
+          {
+            "id": "scenekunst_teater_manu_set_3",
+            "questionIds": [
+              "teater_manu_quiz_15",
+              "teater_manu_quiz_16",
+              "teater_manu_quiz_17",
+              "teater_manu_quiz_18",
+              "teater_manu_quiz_19",
+              "teater_manu_quiz_20",
+              "teater_manu_quiz_21"
+            ]
+          },
+          {
+            "id": "scenekunst_teater_manu_set_4",
+            "questionIds": [
+              "teater_manu_quiz_22",
+              "teater_manu_quiz_23",
+              "teater_manu_quiz_24",
+              "teater_manu_quiz_25",
+              "teater_manu_quiz_26",
+              "teater_manu_quiz_27",
+              "teater_manu_quiz_28"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "data/quiz/scenekunst/black_box_teater_sets.json",
+        "target": "black_box_teater",
+        "sets": [
+          {
+            "id": "scenekunst_black_box_teater_set_1",
+            "questionIds": [
+              "black_box_teater_quiz_01",
+              "black_box_teater_quiz_02",
+              "black_box_teater_quiz_03",
+              "black_box_teater_quiz_04",
+              "black_box_teater_quiz_05",
+              "black_box_teater_quiz_06",
+              "black_box_teater_quiz_07"
+            ]
+          },
+          {
+            "id": "scenekunst_black_box_teater_set_2",
+            "questionIds": [
+              "black_box_teater_quiz_08",
+              "black_box_teater_quiz_09",
+              "black_box_teater_quiz_10",
+              "black_box_teater_quiz_11",
+              "black_box_teater_quiz_12",
+              "black_box_teater_quiz_13",
+              "black_box_teater_quiz_14"
+            ]
+          },
+          {
+            "id": "scenekunst_black_box_teater_set_3",
+            "questionIds": [
+              "black_box_teater_quiz_15",
+              "black_box_teater_quiz_16",
+              "black_box_teater_quiz_17",
+              "black_box_teater_quiz_18",
+              "black_box_teater_quiz_19",
+              "black_box_teater_quiz_20",
+              "black_box_teater_quiz_21"
+            ]
+          },
+          {
+            "id": "scenekunst_black_box_teater_set_4",
+            "questionIds": [
+              "black_box_teater_quiz_22",
+              "black_box_teater_quiz_23",
+              "black_box_teater_quiz_24",
+              "black_box_teater_quiz_25",
+              "black_box_teater_quiz_26",
+              "black_box_teater_quiz_27",
+              "black_box_teater_quiz_28"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "data/quiz/scenekunst/vega_scene_sets.json",
+        "target": "vega_scene",
+        "sets": [
+          {
+            "id": "scenekunst_vega_scene_set_1",
+            "questionIds": [
+              "vega_scene_reviewed_01",
+              "vega_scene_reviewed_02",
+              "vega_scene_reviewed_03",
+              "vega_scene_reviewed_04",
+              "vega_scene_reviewed_05",
+              "vega_scene_reviewed_06",
+              "vega_scene_reviewed_07"
+            ]
+          },
+          {
+            "id": "scenekunst_vega_scene_set_2",
+            "questionIds": [
+              "vega_scene_reviewed_08",
+              "vega_scene_reviewed_09",
+              "vega_scene_reviewed_10",
+              "vega_scene_reviewed_11",
+              "vega_scene_reviewed_12",
+              "vega_scene_reviewed_13",
+              "vega_scene_reviewed_14"
+            ]
+          },
+          {
+            "id": "scenekunst_vega_scene_set_3",
+            "questionIds": [
+              "vega_scene_reviewed_15",
+              "vega_scene_reviewed_16",
+              "vega_scene_reviewed_17",
+              "vega_scene_reviewed_18",
+              "vega_scene_reviewed_19",
+              "vega_scene_reviewed_20",
+              "vega_scene_reviewed_21"
+            ]
+          }
+        ]
+      }
+    ],
+    "questionCount": 133,
+    "coveredTopicIds": [
+      "em_scenekunst_teaterinstitusjon_repertoar",
+      "em_scenekunst_regi_proveprosess_samarbeid",
+      "em_scenekunst_scenografi_lys_lyd_kostyme",
+      "em_scenekunst_produksjon_arbeid_finansiering",
+      "em_scenekunst_arkiv_dokumentasjon_rekonstruksjon",
+      "em_scenekunst_scenetekst_adaptasjon_devising",
+      "em_scenekunst_performance_teori_liveness",
+      "em_scenekunst_scenekunsthistorie_tradisjoner_brudd",
+      "em_scenekunst_etikk_tilgjengelighet_representasjon",
+      "em_scenekunst_dans_koreografi",
+      "em_scenekunst_resepsjon_kritikk_publikumsdata",
+      "em_scenekunst_dramaturgi_iscenesettelse",
+      "em_scenekunst_skuespill_rollefortolkning",
+      "em_scenekunst_turne_festival_infrastruktur",
+      "em_scenekunst_publikum_fjerde_vegg"
+    ],
+    "uncoveredTopicIds": [
+      "em_scenekunst_regi_scenografi",
+      "em_scenekunst_musikal_musikkteater",
+      "em_scenekunst_revy_standup_impro",
+      "em_scenekunst_hybrid_intermedial_scenekunst",
+      "em_scenekunst_deltakende_immersiv_scenekunst"
+    ],
+    "answerPositions": {
+      "0": 66,
+      "1": 32,
+      "2": 32,
+      "3": 3
+    },
+    "optionCounts": {
+      "3": 112,
+      "4": 21
+    },
+    "activeSubjectPathway": false,
+    "scope": "production target files read; registration/runtime of place quizzes not established"
+  },
+  "integration": {
+    "curriculumOwner": "existing Fagverk",
+    "practice": [
+      "performance analysis",
+      "dramaturgical reconstruction",
+      "rehearsal and staging analysis",
+      "choreography and movement analysis",
+      "scenography and lighting analysis",
+      "audience reception and accessibility"
+    ],
+    "certification": "internal only; reviewed multiple-choice and practical portfolio, not professional qualification",
+    "boundaries": "Live performance remains separate from film, music and literature; cross-reference rather than duplicate. Archive does not reproduce live experience, and observation alone cannot establish artistic intention."
+  },
+  "checks": {
+    "chapterCount": true,
+    "topicOwnership": true,
+    "methods": true,
+    "topicMethodReferences": true,
+    "theoryObjects": true,
+    "pensumModules": true,
+    "pensumOwnership": true,
+    "quizPackages": true,
+    "questionIds": true,
+    "answerParity": true,
+    "topicReferences": true,
+    "targetParity": true,
+    "claimMetadata": true,
+    "knowledgeMetadata": true,
+    "noActiveSubjectPathway": true
+  },
+  "limitations": [
+    "No full source/claim or Knowledge resolution; metadata only.",
+    "Production target files verified, not runtime availability.",
+    "No new quizzes, activation, CI or merge."
+  ]
+}
