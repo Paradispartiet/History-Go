@@ -201,7 +201,9 @@ For nye og fullproduserte ordinære Places gjelder:
 - hver valgt samling har et validert, lastbart previewbilde av et medlem;
 - en samling med en kvalifisert kandidat, men manglende nødvendig evidens eller asset, er `BLOCKED`; en samling uten kvalifiserte kandidater etter reell audit er `BEGRUNNET N/A` og skal ikke vises som tom flate;
 - **ingen tomme PlaceCard-kort er tillatt ved closeout**;
-- PlaceCard-layouten tilpasser seg antall valgte samlinger; 1, 2, 3 og 4 samlinger skal alle kunne presenteres som balanserte, tilsiktede komposisjoner uten tomme reservefelter;
+- Plasser hver samlingsrunding og bildeboks ved avsnittet eller seksjonen den belyser. Bruk hele lesebredden. Ingen egen samlingskolonne, skillelinje, samlet rad eller tomme reservefelt, heller ikke på nettbrett og desktop. Behold stedets kategorimerke på toppbildet.
+- Hvert bilde i PlaceCard skal kunne forstørres med en egen knapp. Vis hele bildet ubeskåret, med liten bildetekst og eventuell kreditering under. Bruk eksisterende opplysninger. Behold merking av illustrasjoner. Zoom skal ikke utløse samlingspopup, quizvending eller lenken under bildet.
+- Prøv 1–4 samlinger, korte og lange tekster og bytte av sted på mobil, nettbrett og desktop. Kontroller bildevisning, lukking, leseposisjon, tastatur, berøring og at hvert antall bare vises én gang.
 - People/Flora/Fauna beholder sirkelform; øvrige samlinger er avrundede rektangler;
 - `frontImage` er den stående hovedflaten og er **alltid** en faktisk stående fil/variant (`height > width`) når feltet finnes, aldri bare en liggende fil beskåret eller maskert av CSS; dette gjelder også legacy-steder når bildefeltet berøres;
 - hvert nytt eller fullproduserte ordinært Place skal ha et dedikert QuizCard som PlaceCard-bakside og kunne flippe fra `frontImage` til quizkortet gjennom den canonicale PlaceCard-runtimeflyten;

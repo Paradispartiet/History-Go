@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expandFaunaPacks } from "./lib/nature-pack-rows.mjs";
+import { loadDigitalCityPlaces } from "./lib/digital-city-places.mjs";
 
 const ROOT = process.cwd();
 const CHECK = process.argv.includes("--check");
@@ -229,7 +230,14 @@ function loadFullPlace(indexPlace) {
   return full && typeof full === "object" ? { ...indexPlace, ...full, sourceFile } : indexPlace;
 }
 
-const places = readJson("data/places/places_index.json");
+const indexedPlaces = readJson("data/places/places_index.json");
+const digitalCityPlaces = loadDigitalCityPlaces({ exists, readJson });
+for (const place of digitalCityPlaces.places) {
+  if (indexedPlaces.some((entry) => entry.id === place.id)) {
+    throw new Error(`Digital-only city place ${place.id} must not be exported into the map index`);
+  }
+}
+const places = [...indexedPlaces, ...digitalCityPlaces.places];
 const people = loadPeople();
 const peopleById = new Map(people.map((person) => [text(person?.id), person]));
 const relations = uniqById([
@@ -264,7 +272,10 @@ for (const indexPlace of places) {
   const fullPlace = loadFullPlace(indexPlace);
   const placeRelations = relations.filter((relation) => relationPlaceId(relation) === placeId);
   const relationPeople = new Set(placeRelations.flatMap(relationPersonIds));
-  const placePeople = people.filter((person) => linkedPlaceIds(person).includes(placeId) || relationPeople.has(text(person?.id)));
+  const cityPeople = digitalCityPlaces.peopleByCity.get(fullPlace.cityId) || [];
+  const placePeople = uniqById([...people, ...cityPeople].filter((person) =>
+    linkedPlaceIds(person).includes(placeId) || relationPeople.has(text(person?.id))
+  ));
   const languageFile = text(languageManifest?.place_files?.[placeId]);
   const language = languageFile && exists(languageFile) ? readJson(languageFile) : null;
   const placeBrands = uniqById([

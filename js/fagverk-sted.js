@@ -371,7 +371,15 @@
 
     try {
       if (!placeId) throw new Error('Mangler place-parameter.');
-      const [registry, place] = await Promise.all([fetchJson(REGISTRY_URL), loadPlace(placeId)]);
+      const registry = await fetchJson(REGISTRY_URL);
+      // Digital city content is not in the global map index. The curated registry
+      // already records its canonical source, which DataHub checks for this id.
+      const sourceFile = text(registry?.placeLinks?.[placeId]?.sourceFile);
+      const canonicalSource = /^places\/[a-z0-9_/-]+\.json$/i.test(sourceFile);
+      const registeredPlace = canonicalSource
+        ? await global.DataHub.loadFullPlace(placeId, { bust: true, sourceFile }).catch(() => null)
+        : null;
+      const place = registeredPlace || await loadPlace(placeId);
       if (!place) throw new Error(`Fant ikke canonical sted: ${placeId}`);
       document.body.dataset.placeId = placeId;
 
