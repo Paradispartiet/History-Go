@@ -1381,6 +1381,39 @@ function carrierPriceResponse(s,p,baseMarkupBps){
  const markupBps=enough?Math.min(p.maxMarkupBps,baseMarkupBps+p.maxAdjustmentBps,Math.max(0,baseMarkupBps-p.maxAdjustmentBps,desired)):baseMarkupBps;
  return {synthetic:true,carrierId:p.carrierId,minute:w.minute,windowStart:start,windowEnd:end,completedTrips:completed.length,revenueOre,directCostOre,fixedOre,operatingResultOre:revenueOre-directCostOre-fixedOre,breakEvenMarkupBps,baseMarkupBps,markupBps,reason:enough?'completed-trip-cost-response':'insufficient-completed-trips'};
 }
+function validateCarrierCapacity(p){
+ if(p?.synthetic!==true||typeof p.carrierId!=='string'||!p.carrierId||!int(p.windowDays)||p.windowDays<1||p.windowDays>90||!int(p.minTrips)||!int(p.baseTrips)||!int(p.maxTrips)||p.minTrips<1||p.minTrips>p.baseTrips||p.baseTrips>p.maxTrips||p.maxTrips>100||!int(p.expandBps)||!int(p.reduceBps)||p.reduceBps>=p.expandBps||p.expandBps>10000||!int(p.minimumCashOre))throw Error('Invalid carrier capacity policy');
+}
+function carrierCapacityResponse(s,p){
+ validateCarrierCapacity(p);
+ const w=s.calendar,f=w.freight,h=(s.businessContracts??[]).find(x=>x.businessId===p.carrierId);
+ if(!h?.operations)throw Error('Missing carrier capacity account');
+ const end=Math.floor(w.minute/1440)*1440,start=Math.max(businessOrigin(w,h.businessId,s.businessStartedMinute),end-p.windowDays*1440);
+ const plan=freightEventPlan(w,f),done=plan.wages.filter(x=>x.businessId===p.carrierId&&x.minute>start&&x.minute<=end);
+ const priorOffers=f.offers.filter(o=>o.contract.carrierId===p.carrierId&&o.contract.departMinute>=start&&o.contract.departMinute<end);
+ const days=new Map();
+ for(const o of priorOffers){
+  const day=Math.floor(o.contract.departMinute/1440),slots=days.get(day)??new Set();
+  slots.add(JSON.stringify([o.contract.driverId,o.contract.departMinute]));days.set(day,slots);
+ }
+ const offeredBaselineTrips=[...days.values()].reduce((n,x)=>n+Math.min(x.size,p.baseTrips),0);
+ let revenueOre=0,directCostOre=0,completedTrips=0;
+ for(const wage of done){
+  const id=JSON.parse(wage.bookingId)[1],c=f.contracts.find(x=>x.shipmentId===id),q=f.accepted.find(x=>x.demandId===id)?.quote;
+  if(!c||!q)throw Error('Missing capacity history');
+  if(c.departMinute<start||c.departMinute>=end)continue;
+  completedTrips++;revenueOre+=q.freightOre;directCostOre+=q.carrierReserveOre;
+ }
+ const cycles=Math.max(0,Math.floor((Math.floor(end/1440)-Math.floor(businessOrigin(w,h.businessId,s.businessStartedMinute)/1440))/h.operations.cycleDays)-Math.floor((Math.floor(start/1440)-Math.floor(businessOrigin(w,h.businessId,s.businessStartedMinute)/1440))/h.operations.cycleDays));
+ const fixedOre=cycles*(h.operations.rentOre+h.operations.utilitiesOre+h.operations.otherOre),resultOre=revenueOre-directCostOre-fixedOre;
+ const cash=businessState(w,h,s.businessStartedMinute).availableOre;
+ if(![offeredBaselineTrips,completedTrips,completedTrips*10000,revenueOre,directCostOre,fixedOre,cash].every(int))throw Error('Unsafe capacity evidence');
+ const utilizationBps=offeredBaselineTrips?Math.min(10000,Math.floor(completedTrips*10000/offeredBaselineTrips)):null;
+ const reason=utilizationBps===null?'insufficient-offer-history':resultOre<0||utilizationBps<=p.reduceBps?'reduce':utilizationBps>=p.expandBps&&resultOre>0&&cash>=p.minimumCashOre?'expand':'maintain';
+ const tripLimit=reason==='expand'?Math.min(p.maxTrips,p.baseTrips+1):reason==='reduce'?Math.max(p.minTrips,p.baseTrips-1):p.baseTrips;
+ const day=Math.floor(w.minute/1440),reservedTrips=f.contracts.filter(c=>c.carrierId===p.carrierId&&Math.floor(c.departMinute/1440)===day).length;
+ return {carrierId:p.carrierId,windowStart:start,windowEnd:end,offeredBaselineTrips,completedTrips,utilizationBps,revenueOre,directCostOre,fixedOre,resultOre,availableOre:cash,tripLimit,reservedTrips,remainingTrips:Math.max(0,tripLimit-reservedTrips),reason};
+}
 function initializeFreightPilot(s,config){
  const w=s.calendar;
  if(config?.synthetic!==true||!Array.isArray(config.opening)||!Array.isArray(config.demands)||!Array.isArray(config.offers))throw Error('Invalid freight pilot configuration');
@@ -1409,7 +1442,10 @@ function initializeFreightPilot(s,config){
  const carrierPricing=config.carrierPricing??[];
  if(!Array.isArray(carrierPricing)||new Set(carrierPricing.map(p=>p.carrierId)).size!==carrierPricing.length)throw Error('Duplicate carrier pricing policy');
  for(const p of carrierPricing){validateCarrierPricing(p);if(!businesses.has(p.carrierId)||!config.offers.some(o=>o.contract.carrierId===p.carrierId))throw Error('Missing carrier pricing contract');}
- w.freight={synthetic:true,...(carrierPricing.length?{carrierPricing:structuredClone(carrierPricing)}:{}),opening:structuredClone(config.opening),demands:structuredClone(config.demands),offers:structuredClone(config.offers),...(replenishment.length?{replenishment:structuredClone(replenishment)}:{}),orders:[],contracts:[],accepted:[],cancellations:[]};
+ const carrierCapacity=config.carrierCapacity??[];
+ if(!Array.isArray(carrierCapacity)||new Set(carrierCapacity.map(p=>p.carrierId)).size!==carrierCapacity.length)throw Error('Duplicate carrier capacity policy');
+ for(const p of carrierCapacity){validateCarrierCapacity(p);if(!businesses.has(p.carrierId)||!config.offers.some(o=>o.contract.carrierId===p.carrierId))throw Error('Missing carrier capacity contract');}
+ w.freight={synthetic:true,...(carrierCapacity.length?{carrierCapacity:structuredClone(carrierCapacity)}:{}),...(carrierPricing.length?{carrierPricing:structuredClone(carrierPricing)}:{}),opening:structuredClone(config.opening),demands:structuredClone(config.demands),offers:structuredClone(config.offers),...(replenishment.length?{replenishment:structuredClone(replenishment)}:{}),orders:[],contracts:[],accepted:[],cancellations:[]};
 }
 function freightInventory(w){
  const f=w.freight;if(!f)throw Error('Missing freight inventory');
@@ -1445,7 +1481,15 @@ function planPilotFreight(s){
  if(!demands.length||!offers.length)return;
  const reviews=(s.businessContracts??[]).filter(h=>h.operations).map(h=>({synthetic:true,ok:true,businessId:h.businessId,availableOre:businessState(w,h,s.businessStartedMinute).availableOre}));
  const consumption=freightWorkCommitments(w);
- const r=allocateFreightMarket(w,f.opening,demands,offers,reviews,f.orders.length||consumption.length?{...f,consumption}:null);
+ const capacityLimits=[];
+ for(const p of f.carrierCapacity??[]){
+  const review=carrierCapacityResponse(s,p);
+  for(const day of new Set(offers.filter(o=>o.contract.carrierId===p.carrierId).map(o=>Math.floor(o.contract.departMinute/1440)))){
+   const existing=f.contracts.filter(c=>c.carrierId===p.carrierId&&Math.floor(c.departMinute/1440)===day).length;
+   capacityLimits.push({carrierId:p.carrierId,day,remaining:Math.max(0,review.tripLimit-existing)});
+  }
+ }
+ const r=allocateFreightMarket(w,f.opening,demands,offers,reviews,f.orders.length||consumption.length?{...f,consumption}:null,capacityLimits);
  if(!r.orders.length)return;
  r.world.freight={...structuredClone(f),orders:[...f.orders,...r.orders],contracts:[...f.contracts,...r.contracts],accepted:[...f.accepted,...r.accepted]};
  // Revalidate actual canonical commitments before adopting calendar.
@@ -1489,7 +1533,7 @@ export function pilotFreightReview(s){
  const projection=freightInventory(w);
  const materialCommitments=freightWorkCommitments(w);
  const carrierPricing=(f.carrierPricing??[]).map(p=>carrierPriceResponse(s,p,f.offers.find(o=>o.contract.carrierId===p.carrierId).markupBps));
- return {synthetic:true,projection,materialCommitments,competition:carrierCompetitionReview(s,projection,plan),...(carrierPricing.length?{carrierPricing}:{}),ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReplenishmentReview(s,projection).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
+ return {synthetic:true,projection,materialCommitments,competition:carrierCompetitionReview(s,projection,plan),...(f.carrierCapacity?.length?{carrierCapacity:f.carrierCapacity.map(p=>carrierCapacityResponse(s,p))}:{}),...(carrierPricing.length?{carrierPricing}:{}),ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReplenishmentReview(s,projection).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
 }
 function choose(s){
  settleWindDownEmployment(s);
