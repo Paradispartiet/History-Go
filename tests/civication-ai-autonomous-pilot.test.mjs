@@ -5307,3 +5307,48 @@ test('9D-51F14 persistent distress recommends only consented closure and preserv
  assert.equal(businessRecoveryReview(b).affected,4);assert.equal(businessRecoveryReview(b).seekingWork,4);
  for(const terms of [{horizonDays:0},{horizonDays:91},{otherCostReductionBps:10001}])assert.throws(()=>businessRestructuringReview(a,'career-store',terms));
 });
+
+
+import {enableRecoveryNegotiations,respondRecoveryNegotiation,businessRecoveryNegotiationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const recoveryNegotiationTerms={synthetic:true,accepted:true,businessId:'reuse-store',maximumOfferOre:20000,validDays:2};
+function recoveryNegotiationFixture(){
+ return advanceTo(enableRecoveryNegotiations(financialRecoveryFixture(),recoveryNegotiationTerms),10081);
+}
+test('9D-51F15 daily recovery offer is bounded and explicitly accepted into the existing equity journal',()=>{
+ const a=recoveryNegotiationFixture(),before=JSON.stringify(a),r=businessRecoveryNegotiationReview(a,'reuse-store'),o=r.offers[0];
+ assert.equal(r.active,true);assert.equal(r.offers.length,1);assert.equal(o.actorId,'npc:0');assert.equal(o.amountOre,20000);assert.equal(o.status,'offered');
+ assert.equal(businessCapitalReview(a,'reuse-store').totalOre,45000);
+ const b=respondRecoveryNegotiation(a,{synthetic:true,offerId:o.id,actorId:o.actorId,response:'accept'}),q=businessRecoveryNegotiationReview(b,'reuse-store');
+ assert.equal(q.offers[0].status,'settled');assert.equal(q.offers[0].settlement.amountOre,20000);
+ assert.equal(businessCapitalReview(b,'reuse-store').totalOre,65000);
+ assert.equal(a.calendar.agents[o.actorId].balanceOre-b.calendar.agents[o.actorId].balanceOre,20000);
+ assert.equal(businessFinancialRecoveryReview(b,'reuse-store').plan.neededOre,80000);
+ assert.throws(()=>respondRecoveryNegotiation(b,{synthetic:true,offerId:o.id,actorId:o.actorId,response:'accept'}));
+ assert.deepEqual(businessRecoveryNegotiationReview(JSON.parse(JSON.stringify(b)),'reuse-store'),q);
+ assert.equal(JSON.stringify(a),before);assert.ok(businessEconomyReview(b,'reuse-store').ok);assert.ok(Object.keys(b.profiles).every(id=>reconcileEconomy(b,id).ok));
+});
+test('9D-51F15 lower owner counteroffer is settled autonomously only at the next eligible decision',()=>{
+ const a=recoveryNegotiationFixture(),o=businessRecoveryNegotiationReview(a,'reuse-store').offers[0];
+ const b=respondRecoveryNegotiation(a,{synthetic:true,offerId:o.id,actorId:o.actorId,response:'counter',amountOre:10000});
+ assert.equal(businessRecoveryNegotiationReview(b,'reuse-store').offers[0].status,'countered');
+ assert.equal(businessCapitalReview(b,'reuse-store').totalOre,45000);
+ const c=advanceTo(b,11520);
+ assert.equal(businessRecoveryNegotiationReview(c,'reuse-store').offers[0].status,'countered');
+ const d=advanceTo(c,11521),q=businessRecoveryNegotiationReview(d,'reuse-store').offers[0];
+ assert.equal(q.status,'settled');assert.equal(q.settlement.amountOre,10000);assert.equal(q.settlement.minute,11520);
+ assert.equal(businessCapitalReview(d,'reuse-store').totalOre,55000);
+ assert.ok(businessEconomyReview(d,'reuse-store').ok);assert.ok(Object.keys(d.profiles).every(id=>reconcileEconomy(d,id).ok));
+});
+test('9D-51F15 rejection and expiry never debit owners; conflicting or unauthorised responses fail',()=>{
+ const a=recoveryNegotiationFixture(),o=businessRecoveryNegotiationReview(a,'reuse-store').offers[0],terms={synthetic:true,offerId:o.id,actorId:o.actorId};
+ for(const patch of [{actorId:'npc:1',response:'accept'},{response:'counter',amountOre:20000},{response:'counter',amountOre:0},{synthetic:false,response:'accept'}])assert.throws(()=>respondRecoveryNegotiation(a,{...terms,...patch}));
+ const b=respondRecoveryNegotiation(a,{...terms,response:'decline'});
+ assert.equal(businessRecoveryNegotiationReview(b,'reuse-store').offers[0].status,'rejected');assert.equal(businessCapitalReview(b,'reuse-store').totalOre,45000);
+ const c=advanceTo(a,12960);
+ assert.equal(businessRecoveryNegotiationReview(c,'reuse-store').offers[0].status,'expired');
+ assert.throws(()=>respondRecoveryNegotiation(c,{...terms,response:'accept'}));
+ const d=advanceTo(c,12961),q=businessRecoveryNegotiationReview(d,'reuse-store');
+ assert.equal(q.offers.length,2);assert.equal(q.offers[1].status,'offered');assert.equal(businessCapitalReview(d,'reuse-store').totalOre,45000);
+ const e=respondRecoveryNegotiation(a,{...terms,response:'accept'}),bad=structuredClone(e);bad.calendar.recoveryNegotiations[0].settlement.amountOre++;
+ assert.throws(()=>businessRecoveryNegotiationReview(bad,'reuse-store'));
+});
