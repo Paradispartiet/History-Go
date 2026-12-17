@@ -184,7 +184,7 @@ test("interactive species dialog expands, answers and closes without writing col
  elements.natureClose.emit("click");
  const rose=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Rosa ålebrosme, ikke samlet");
  assert.ok(rose);rose.emit("click");
- assert.ok(find(elements.natureDetails,x=>x.textContent==="35,5 cm standardlengde (uten halefinne)"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Maksimalt rapportert: 35,5 cm standardlengde (uten halefinne)"));
  const roseMetrics=find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary");
  assert.equal(find(roseMetrics,x=>x.textContent==="Levealder"),undefined,"Unresolved lifespan must remain omitted");
  assert.ok(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-reproduction"));
@@ -382,7 +382,9 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_bekkenioye.distribution,"Store deler av Europa; i Norge på Østlandet, Sørlandet og Sørvestlandet. Hele livssyklusen i bekker og øvre elvepartier.");
  assert.equal(p.emne_fauna_arktisk_nioye.distribution,"Nordlige områder; i Norge dokumentert fra Pasvikelva. Nyere, upubliserte larveobservasjoner fra andre elver i Finnmark er omtalt i SNL; også registrert i Barentshavet.");
  assert.equal(p.emne_fauna_nebbskate.size,"Opptil 1,2 m");
- assert.equal(p.emne_fauna_nebbskate.distribution,"Historisk fra Madeira og Marokko til nordlige farvann; nå svært sjelden i Norge, trolig ikke nord for Trondheimsfjorden. Vanligvis dypere enn 200 m.");
+ for(const term of ["Madeira","Marokko","Murmanskkysten","30–550 m","2021","svært sjelden","Trondheimsfjorden","200 m"]) assert.ok(p.emne_fauna_nebbskate.distribution.includes(term),term);
+ assert.equal(p.emne_fauna_nebbskate.distributionSource,p.emne_fauna_nebbskate.redlist.source);
+ assert.equal(p.emne_fauna_nebbskate.distributionSource2,"https://snl.no/nebbskate");
  assert.equal(p.emne_fauna_flekkskate.size,"Opptil 100 cm");
  assert.equal(p.emne_fauna_flekkskate.distribution,"Nordøst-Atlanteren, vanlig utbredelse nord til Shetland; sjelden i norske farvann. Kystnært, ned til ca. 500 m. Ikke egnet for norsk rødlistevurdering i 2021.");
  assert.match(p.emne_fauna_glattulke.diet,/tanglopper og børstemark/);
@@ -472,7 +474,7 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_arktisk_aalebrosme.size,"Opptil 70 cm");
  assert.equal(p.emne_fauna_ulvefisk.distribution,"Varangerfjorden og sørover mot Troms på 100–400 m dyp; også Norskehavet, Island, Sør-Grønland og Newfoundland.");
  assert.equal(p.emne_fauna_halvnaken_aalebrosme.distribution,"Arktiske farvann fra Alaska og Canada via Grønland og Island til Norskehavet, Barentshavet og Karahavet; hovedsakelig mudderbunn på 350–1400 m.");
- assert.equal(p.emne_fauna_rosa_aalebrosme.distribution,"Arktis og Nordøst-Atlanteren, fra Nunavut og Grønland til Spitsbergen; bunnlevende på 112–1463 m. Norsk rødlistevurdering fra 2021 bekrefter reproduksjon, men beskriver bestandsutviklingen som dårlig kjent.");
+ for(const term of ["Arktis","Nordøst-Atlanteren","Nunavut","Grønland","Spitsbergen","mudderbunn","112–1463 m","2021","bekrefter reproduksjon","dårlig kjent"]) assert.ok(p.emne_fauna_rosa_aalebrosme.distribution.includes(term),term);
  assert.equal(p.emne_fauna_rosa_aalebrosme.distributionSource,"https://www.fishbase.se/summary/Lycodes-luetkenii.html");
  assert.equal(p.emne_fauna_vortekjeks.distribution,"Barentshavet, Norskehavet og havområdene mellom Grønland og Canada; nær bunnen på 60–400 m dyp.");
  assert.equal(p.emne_fauna_vortekjeks.distributionSource,"https://snl.no/vortekjeks");
