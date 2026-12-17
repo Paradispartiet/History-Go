@@ -4323,7 +4323,7 @@ export function businessRestructuringReview(s,businessId,{horizonDays=14,otherCo
  const freeCashOre=Math.max(0,cash.availableOre-negotiationExistingBlockCost(next,h,null));
  const safe=n=>{if(!int(n))throw Error('Unsafe restructuring amounts');return n;};
  const obligations=[];
- for(let i=cash.operations.cycles+1,minute=(Math.floor(origin/1440)+i*q.cycleDays)*1440;minute<=endMinute&&!cash.liquidation;i++,minute+=q.cycleDays){
+ for(let i=cash.operations.cycles+1,minute=(Math.floor(origin/1440)+i*q.cycleDays)*1440;minute<=endMinute&&!cash.liquidation;i++,minute+=q.cycleDays*1440){
   if(minute<=now)throw Error('Invalid future operating cycle');
   const otherSavingOre=Number(BigInt(q.otherOre)*BigInt(otherCostReductionBps)/10000n);
   obligations.push({minute,kind:'fixed-cost',amountOre:safe(q.rentOre+q.utilitiesOre+q.otherOre),otherSavingOre});
