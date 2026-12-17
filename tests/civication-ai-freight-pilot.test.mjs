@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -30,7 +30,7 @@ function cases(api,assert){
 for(const [name,fn] of cases({startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy},assert))test('9D-50G '+name,fn);
 
 
-function replenishmentBase(count=1,mutate=()=>{},careerCatalog=null){
+function replenishmentBase(count=1,mutate=()=>{},careerCatalog=null,publicFinance=null){
   const place={opening:[[0,10080]],capacity:108},agent={kind:'npc',placeId:'a',homeId:'a',balanceOre:10000,modes:['truck'],memory:[],interests:[]};
   const w={version:1,minute:0,places:{a:place,b:place},agents:Object.fromEntries(Array.from({length:108},(_,i)=>['d'+i,structuredClone(agent)])),catalog:{},routes:[{id:'ab',from:'a',to:'b',mode:'truck',minutes:30,costOre:0},{id:'ba',from:'b',to:'a',mode:'truck',minutes:30,costOre:0}],bookings:[],legs:[]};
   const profiles=Object.fromEntries(Object.keys(w.agents).map((id,i)=>[id,{needs:{hunger:0,fatigue:0},interests:[],economyPolicy:{foodReserveOre:0,aidDailyCapOre:0,rentOre:0,fixedOre:0},...(i<count?{freightEmployment:{synthetic:true,carrierId:'c'+i}}:{})}]));
@@ -39,7 +39,7 @@ function replenishmentBase(count=1,mutate=()=>{},careerCatalog=null){
   const offers=Array.from({length:count},(_,i)=>{const carrierId='c'+i,driverId='d'+i,unloadEventId='u'+i;w.catalog[unloadEventId]={id:unloadEventId,kind:'freight-unload',freight:{synthetic:true,carrierId},placeId:'b',priceOre:0,durationMinutes:5};return {synthetic:true,id:'offer'+String(i).padStart(3,'0'),markupBps:1000,contract:{synthetic:true,carrierId,driverId,routeId:'ab',returnRouteId:'ba',unloadEventId,departMinute:10},terms:{synthetic:true,carrierId,driverId,routeId:'ab',returnRouteId:'ba',capacityUnits:27,outDistanceMeters:5000,returnDistanceMeters:5000,fuelOrePerKm:250,wageOrePerHour:12000}}});
   const demands=Array.from({length:count},(_,i)=>({synthetic:true,id:'s'+String(i).padStart(3,'0'),supplierId:'supplier',buyerId:'buyer',productId:'freight:raw',originPlaceId:'a',destinationPlaceId:'b',units:27,goodsOre:135000,maxFreightOre:20000,deadlineMinute:45}));
   const config={synthetic:true,opening:[{businessId:'supplier',productId:'freight:raw',units:27*count}],demands,offers};
-  mutate(w,profiles,config);return startPilot(w,profiles,{synthetic:true,freightConfig:config,careerCatalog});
+  mutate(w,profiles,config);return startPilot(w,profiles,{synthetic:true,freightConfig:config,careerCatalog,publicFinance});
  }
 function replenishmentFixture(overlap=false){
  return replenishmentBase(1,(_w,_p,c)=>{
@@ -632,15 +632,16 @@ test('9D-68 tuition consent, maximum fee, total budget and household reserve are
  assert.equal(educationFundingReview(b).rows[0].paidSessions,2);assert.ok(Object.values(b.career.actors).every(x=>x.certificates.length===0));
 });
 
-function grantEducationFixture({appropriationOre=8000,perSessionOre=4000,openingCashOre=8000}={}){
+function grantEducationFixture({appropriationOre=8000,perSessionOre=4000,openingCashOre=8000,publicFinance=null,aid=false}={}){
  const questions=Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Course question '+i,options:['correct','wrong A','wrong B'],correct:0}));
  const catalog={courses:[{id:'warehouse-course',certificate:'warehouse-cert',topicId:'warehouse',requiredMinutes:60,dailyStudySlots:3,prerequisites:[],eventId:'warehouse-study',questions,passCount:3,sessionFunding:{synthetic:true,accepted:true,businessId:'school',sessionCostOre:4000,budgetOre:12000,protectedOre:0,publicGrant:{synthetic:true,accepted:true,appropriationOre,perSessionOre}}}],jobs:[]};
  return replenishmentBase(1,(w,p)=>{
   for(const id of ['d3','d4','d5']){p[id].careerPolicy={enabled:true,aptitude:1};p[id].interests=['warehouse'];}
+  if(aid){w.agents.d9.balanceOre=0;p.d9.economyPolicy.foodReserveOre=3000;p.d9.economyPolicy.aidDailyCapOre=1000;}
   w.catalog['warehouse-study']={id:'warehouse-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
   const listing=structuredClone(w.catalog['listing-c0']);listing.id='listing-school';listing.outfitPurchase.secondhand.business.id='school';listing.outfitPurchase.secondhand.business.openingCashOre=openingCashOre;w.catalog[listing.id]=listing;
   w.catalog.homeMeal={id:'homeMeal',kind:'meal',placeId:'a',durationMinutes:30,priceOre:0,relief:100};w.catalog.homeRest={id:'homeRest',kind:'rest',placeId:'a',durationMinutes:60,priceOre:0,relief:100};
- },catalog);
+ },catalog,publicFinance);
 }
 test('9D-69 public appropriation reserves then settles exactly two free education sessions',()=>{
  const a=advancePilot(grantEducationFixture(),1),r=educationFundingReview(a).rows[0];
@@ -660,4 +661,23 @@ test('9D-69 grants cannot finance upfront expenditure without school liquidity o
  const b=advancePilot(grantEducationFixture({appropriationOre:5000}),1440);
  assert.equal(educationFundingReview(b).rows[0].grantBalance.remainingOre,1000);assert.equal(educationFundingReview(b).rows[0].paidSessions,1);
  assert.throws(()=>grantEducationFixture({appropriationOre:3999}));assert.throws(()=>grantEducationFixture({perSessionOre:4001}));
+});
+
+test('9D-70 shared treasury funds free education and assistance before collecting gross-payday wage tax',()=>{
+ let s=grantEducationFixture({publicFinance:{synthetic:true,accepted:true,openingCashOre:5000,wageTaxBps:2000},aid:true});
+ s=advancePilot(s,1);let r=publicFinanceReview(s);assert.equal(r.educationReservedOre,4000);assert.equal(r.availableOre,1000);assert.equal(r.educationPaidOre,0);
+ s=advancePilot(s,1440);r=publicFinanceReview(s);assert.equal(r.educationPaidOre,4000);assert.equal(r.assistanceOre,1000);assert.equal(r.availableOre,0);
+ for(let day=2;day<=6;day++)s=advancePilot(s,day*1440);
+ assert.equal(publicFinanceReview(s).taxOre,0);assert.equal(s.economy.accounts.d9.aidOre,1000);
+ s=advancePilot(s,10080);r=publicFinanceReview(s);
+ assert.equal(r.taxOre,2600);assert.equal(r.assistanceOre,2000);assert.equal(r.availableOre,1600);
+ assert.equal(s.economy.accounts.d0.paidWagesOre,13000);assert.equal(reconcileEconomy(s,'d0').wageTaxPaidOre,2600);assert.equal(reconcileEconomy(s,'d0').netWagesOre,10400);
+ assert.ok(reconcileEconomy(s,'d0').ok&&reconcileEconomy(s,'d9').ok&&businessEconomyReview(s,'school').ok);
+ assert.deepEqual(publicFinanceReview(s),publicFinanceReview(JSON.parse(JSON.stringify(s))));
+ const broken=structuredClone(s);broken.economy.accounts.d0.entries=broken.economy.accounts.d0.entries.filter(x=>x.kind!=='wage-tax');assert.throws(()=>publicFinanceReview(broken));
+});
+test('9D-70 zero treasury forbids new grant and welfare spending without borrowing',()=>{
+ const s=advancePilot(grantEducationFixture({publicFinance:{synthetic:true,accepted:true,openingCashOre:0,wageTaxBps:0},aid:true}),1440);
+ const r=publicFinanceReview(s);assert.equal(r.availableOre,0);assert.equal(r.educationPaidOre,0);assert.equal(r.assistanceOre,0);assert.equal(educationFundingReview(s).rows[0].paidSessions,0);
+ assert.throws(()=>grantEducationFixture({publicFinance:{synthetic:true,accepted:true,openingCashOre:0,wageTaxBps:10001}}));
 });
