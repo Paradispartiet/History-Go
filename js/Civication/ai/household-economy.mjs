@@ -231,7 +231,7 @@ function workWithLunch(s,id,w,e,limit,groceryEligible){
  return false;
 }
 
-export function planWork(s,limit=120,groceryEligible,businessFunding=()=>false){
+export function planWork(s,limit=120,groceryEligible,businessFunding=()=>false,onBusinessBooked=()=>{}){
  const now=s.calendar.minute,minute=now%DAY,weekday=Math.floor(now/DAY)%7;
  const ids=Object.keys(s.economy.accounts).sort(cmp),offset=s.decisions%Math.max(1,ids.length);
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
@@ -247,11 +247,12 @@ export function planWork(s,limit=120,groceryEligible,businessFunding=()=>false){
   const rate=e.businessEmployment?employmentWageAt(s.calendar,e.id,id,now,w.wageOrePerHour):w.wageOrePerHour;
   const wage=Math.floor(rate*e.durationMinutes/60);
   if(!money(wage)||!Number.isSafeInteger(rate*e.durationMinutes))throw Error('Unsafe wage');
-  if((e.businessEmployment!==undefined||e.publicEmployment!==undefined)&&!businessFunding(s,id,e,wage))continue;
+  const funding=(e.businessEmployment!==undefined||e.publicEmployment!==undefined)?businessFunding(s,id,e,wage):true;
+  if(!funding)continue;
   const bookingId=JSON.stringify(['work8g',id,now]);
   const spec={...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})};
   const result=reserve(s.calendar,{bookingId,eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:spec}});
-  if(result.ok){s.calendar=result.world;ledger.reservations.push({bookingId,eventId:e.id,wageOre:wage,minutes:e.durationMinutes,credited:false});}
+  if(result.ok){s.calendar=result.world;onBusinessBooked(s,bookingId,e,funding);ledger.reservations.push({bookingId,eventId:e.id,wageOre:wage,minutes:e.durationMinutes,credited:false});}
  }
 }
 function entry(a,kind,minute,amountOre,ref=null){a.entries.push({kind,minute,amountOre,ref});}
