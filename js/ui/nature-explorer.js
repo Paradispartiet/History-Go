@@ -3599,7 +3599,8 @@ const faunaFactProfiles={
   },
   "emne_fauna_rosa_aalebrosme": {
     "latin": "Lycodes luetkenii",
-    "size": "Maksimalt rapportert: 35,5 cm standardlengde (uten halefinne)",
+    "size": "Maksimalt rapportert i studien: 52,7 cm standardlengde (uten halefinne)",
+    "sizeSource": "https://sfi-cybium.fr/en/new-data-rare-eelpout-lycodes-luetkeni-zoarcidae-greenlandic-and-icelandic-waters",
     "distribution": "Arktis og Nordøst-Atlanteren, fra Nunavut og Grønland til Spitsbergen; bunnlevende, blant annet over mudderbunn, på 112–1463 m. Norsk rødlistevurdering fra 2021 bekrefter reproduksjon, men beskriver bestandsutviklingen som dårlig kjent.",
     "diet": "Virvelløse dyr og fisk.",
     "biologySource": "https://www.fishbase.se/summary/Lycodes-luetkenii.html",
@@ -3612,9 +3613,9 @@ const faunaFactProfiles={
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21224"
     },
-    "reproduction": "En studie av materiale fra grønlandske og islandske farvann rapporterte høy eggproduksjon; eggstørrelsen tydet på gyting sent om høsten. Gyteperioden er en tolkning, ikke direkte observert gyting.",
+    "reproduction": "Møller og Petersen (1997) beskrev en hunn fra Vest-Grønland med omkring 1 000 egg på omtrent 5 mm. Eggstørrelsen tydet på gyting sent om høsten; gyteperioden er en tolkning, ikke direkte observert gyting.",
     "reproductionSource": "https://www.academia.edu/55730007/New_data_on_the_rare_eelpout_Lycodes_luetkeni_Zoarcidae_from_Greenlandic_and_Icelandic_waters",
-    "reproductionSourceLabel": "New data on the rare eelpout Lycodes luetkeni (1996)"
+    "reproductionSourceLabel": "Møller og Petersen (1997), Cybium 21(3), s. 289–296"
   },
   "emne_fauna_blek_aalebrosme": {
     "latin": "Lycodes pallidus",

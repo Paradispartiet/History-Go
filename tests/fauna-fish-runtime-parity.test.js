@@ -86,6 +86,12 @@ test("Phase 81 fish refinements retain species-specific evidence", () => {
  assert.equal(p.emne_fauna_nebbskate.distributionSource,p.emne_fauna_nebbskate.redlist.source);
  assert.equal(p.emne_fauna_nebbskate.distributionSource2,"https://snl.no/nebbskate");
  assert.match(p.emne_fauna_rosa_aalebrosme.size,/Maksimalt rapportert/);
+ assert.match(p.emne_fauna_rosa_aalebrosme.size,/52,7 cm standardlengde/);
+ assert.match(p.emne_fauna_rosa_aalebrosme.sizeSource,/sfi-cybium\.fr/);
+ assert.match(p.emne_fauna_rosa_aalebrosme.reproduction,/1 000 egg/);
+ assert.match(p.emne_fauna_rosa_aalebrosme.reproductionSourceLabel,/1997/);
+ assert.match(p.emne_fauna_rosa_aalebrosme.reproduction,/ikke direkte observert gyting/);
+ assert.match(p.emne_fauna_svart_ringbuk.reproduction,/juni til september.*435 egg.*4 mm/);
  assert.match(p.emne_fauna_rosa_aalebrosme.distribution,/mudderbunn/);
  for (const id of ["hornkvabbe","nebbskate","rosa_aalebrosme","svart_ringbuk"]) assert.equal(p["emne_fauna_"+id].lifespan,undefined);
 });

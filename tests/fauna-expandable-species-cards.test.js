@@ -184,7 +184,7 @@ test("interactive species dialog expands, answers and closes without writing col
  elements.natureClose.emit("click");
  const rose=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Rosa ålebrosme, ikke samlet");
  assert.ok(rose);rose.emit("click");
- assert.ok(find(elements.natureDetails,x=>x.textContent==="Maksimalt rapportert: 35,5 cm standardlengde (uten halefinne)"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Maksimalt rapportert i studien: 52,7 cm standardlengde (uten halefinne)"));
  const roseMetrics=find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary");
  assert.equal(find(roseMetrics,x=>x.textContent==="Levealder"),undefined,"Unresolved lifespan must remain omitted");
  assert.ok(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-reproduction"));
