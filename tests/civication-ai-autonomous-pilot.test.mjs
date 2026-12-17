@@ -4922,3 +4922,53 @@ test('9D-51F5d a binding shared capital ceiling blocks an otherwise supported re
  assert.equal(businessReinvestmentBudgetReview(t,'reuse-store').period.spentOre,0);
  assert.ok(businessEconomyReview(t,'reuse-store').ok);
 });
+
+
+import {businessCapitalAllocationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+function competingCapitalFixture({reverse=false,secondCostOre=800,limitOre=2000}={}){
+ const a=productionFixture(4,(c,p)=>{
+  c.minute=8640;
+  for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=500000;
+  for(const [id,q] of Object.entries(p)){
+   c.agents[id].balanceOre=200000;
+   if(q.economyPolicy.work)q.economyPolicy.work.weekdays=[0,1,2,3,4,5,6];
+   q.businessDemand={synthetic:true,eventIds:['repaired-kit'],weeklyBudgetOre:80000,maxTripOre:19000,maxWeeklyPurchases:4};
+  }
+ });
+ let b=a;
+ for(const [assetId,actorId] of [['tool-1','npc:0'],['tool-b','npc:2']]){
+  b=enableEquipmentWear(assignBusinessEquipment(acquireBusinessEquipment(b,{...technologyAsset,assetId,usefulLifeDays:1}),{...technologyAssignment,assetId,actorId}),{...wearTerms,assetId});
+ }
+ const c=advanceTo(b,9070);for(const p of Object.values(c.profiles))p.needs.hunger=0;
+ let u=advanceTo(c,10079);
+ const terms=[fundedReplacementTerms,{...fundedReplacementTerms,assetId:'tool-b',newAssetId:'tool-c',replacementCostOre:secondCostOre}];
+ for(const p of reverse?terms.reverse():terms)u=enableAutonomousReinvestment(u,p);
+ return advanceTo(enableBusinessReinvestmentBudget(u,{...sharedCapitalTerms,limitOre}),10080);
+}
+test('9D-51F6 competing eligible assets prioritize greater gross value less cost regardless of authorization order',()=>{
+ for(const reverse of [false,true]){
+  const a=competingCapitalFixture({reverse}),before=JSON.stringify(a),r=businessCapitalAllocationReview(a,'reuse-store');
+  assert.equal(r.rows.filter(x=>x.ready).length,2);assert.equal(r.preferredAssetId,'tool-b');
+  assert.deepEqual(r.rows.map(x=>x.grossLessUpfrontOre),[17200,17000]);
+  assert.equal(JSON.stringify(a),before);
+  assert.deepEqual(businessCapitalAllocationReview(JSON.parse(before),'reuse-store'),r);
+  const b=advanceTo(a,10081),t=businessEquipmentReplacementReview(b,'reuse-store');
+  assert.equal(t.rows.length,1);assert.equal(t.rows[0].oldAssetId,'tool-b');assert.equal(t.rows[0].costOre,800);
+  const q=businessCapitalAllocationReview(b,'reuse-store');
+  assert.equal(q.budget.remainingOre,1200);assert.equal(q.preferredAssetId,null);
+  assert.equal(q.rows.find(x=>x.assetId==='tool-1').reason,'product-demand-already-allocated');
+  assert.ok(Object.keys(b.profiles).every(id=>reconcileEconomy(b,id).ok));assert.ok(businessEconomyReview(b,'reuse-store').ok);
+ }
+});
+test('9D-51F6 shared capital ceilings constrain ranked candidates and ties use stable asset identity',()=>{
+ const a=competingCapitalFixture({limitOre:800}),r=businessCapitalAllocationReview(a,'reuse-store');
+ assert.equal(r.preferredAssetId,'tool-b');assert.equal(r.rows.find(x=>x.assetId==='tool-1').reason,'business-investment-budget');
+ const b=advanceTo(a,10081);assert.equal(businessCapitalAllocationReview(b,'reuse-store').budget.remainingOre,0);
+ for(const reverse of [false,true]){
+  const c=competingCapitalFixture({reverse,secondCostOre:1000}),q=businessCapitalAllocationReview(c,'reuse-store');
+  assert.equal(q.preferredAssetId,'tool-1');
+  assert.equal(businessEquipmentReplacementReview(advanceTo(c,10081),'reuse-store').rows[0].oldAssetId,'tool-1');
+ }
+ const d=competingCapitalFixture({limitOre:0});assert.equal(businessCapitalAllocationReview(d,'reuse-store').preferredAssetId,null);
+ assert.equal(businessEquipmentReplacementReview(advanceTo(d,10081),'reuse-store').rows.length,0);
+});
