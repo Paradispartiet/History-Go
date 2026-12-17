@@ -1165,6 +1165,7 @@ function initializeBusinesses(s,initial=false){
  validateSupplierNegotiations(s,contracts);
  validateStrategicSourcing(s,contracts);
  validateSupplierTrust(s);
+ validateSupplierDiversification(s);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -4762,7 +4763,7 @@ function strategicSourcingCandidates(s,p,wage){
   const reason=businessWindDownAt(w,p.buyerId)||businessWindDownAt(w,supplierId)?'winding-down':priceOre>p.maximumPackPriceOre?'price-ceiling':stock.available<units?'insufficient-stock':cash.availableOre<wage+costOre?'insufficient-cash':'eligible';
   return {productId,supplierId,priceOre,costOre,units,availableUnits:stock.available,eligible:reason==='eligible',reason};
  }).sort((a,b)=>Number(b.eligible)-Number(a.eligible)||a.costOre-b.costOre||b.availableUnits-a.availableUnits||cmp(a.productId,b.productId));
- return rankSupplierTrust(w,p,rows);
+ return rankSupplierDiversification(w,p,rankSupplierTrust(w,p,rows));
 }
 function recordStrategicSource(s,bookingId,e,funding){
  if(!funding?.strategicSource)return;
@@ -4842,4 +4843,66 @@ export function businessSupplierTrustReview(s,buyerId){
   });
  });
  return {synthetic:true,authority:'read-only',buyerId,minute:w.minute,policies:structuredClone(policies),rows,observations:structuredClone((w.supplierAvailabilityObservations??[]).filter(x=>x.buyerId===buyerId)),scope:'Common stock observations on actual sourcing attempts, strictly prior minutes inside the lookback window. Completed and pending transfers and paid prices from existing journals. Mature observed availability may outrank price within explicit premium per work block; no delivery probabilities, defaults, quality ratings or invented penalties. Historical stock observations are consistency checked, not independently replayed.'};
+}
+
+
+// 9D-51F19: diversify actual work reservations across distinct businesses.
+// The concentration target is soft: no eligible production is blocked solely
+// to improve a percentage. No purchase, exclusivity or delivery guarantee.
+function supplierDiversificationAt(w,workEventId){
+ return (w.supplierDiversificationPolicies??[]).find(x=>x.workEventId===workEventId&&x.effectiveMinute<=w.minute);
+}
+function validateSupplierDiversification(s){
+ const w=s.calendar,policies=w.supplierDiversificationPolicies??[],seen=new Set();
+ if(!Array.isArray(policies)||policies.length&&w.archive)throw Error('Restore supplier diversification history');
+ for(const p of policies){
+  const source=(w.strategicSourcingPolicies??[]).find(x=>x.workEventId===p?.workEventId&&x.buyerId===p?.buyerId);
+  if(p?.synthetic!==true||p.accepted!==true||!source||seen.has(p.workEventId)||new Set(source.productIds.map(id=>w.catalog[id].businessProduct.businessId)).size<2||!int(p.publishedMinute)||p.publishedMinute<source.publishedMinute||p.publishedMinute>w.minute||p.effectiveMinute!==p.publishedMinute+1||!int(p.lookbackDays)||p.lookbackDays<1||p.lookbackDays>90||!int(p.minimumSelections)||p.minimumSelections<1||p.minimumSelections>100||!int(p.maximumShareBps)||p.maximumShareBps<1000||p.maximumShareBps>=10000||!int(p.maximumPremiumOre)||p.maximumPremiumOre>1000000000)throw Error('Invalid supplier diversification policy');
+  seen.add(p.workEventId);
+ }
+}
+export function enableSupplierDiversification(s,{synthetic,accepted,buyerId,workEventId,lookbackDays=30,minimumSelections=2,maximumShareBps=7000,maximumPremiumOre=0}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit diversification authority required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,buyerId))throw Error('Buyer winding down');
+ (w.supplierDiversificationPolicies??=[]).push({synthetic:true,accepted:true,buyerId,workEventId,lookbackDays,minimumSelections,maximumShareBps,maximumPremiumOre,publishedMinute:w.minute,effectiveMinute:w.minute+1});
+ validateSupplierDiversification(next);return next;
+}
+function supplierExposure(w,p){
+ const legs=new Map(w.legs.filter(l=>l.type==='event').map(l=>[l.bookingId,l])),counts=new Map(),startMinute=Math.max(0,w.minute-p.lookbackDays*1440);
+ const rows=(w.strategicSourceSelections??[]).filter(x=>x.buyerId===p.buyerId&&x.workEventId===p.workEventId&&x.minute>=startMinute&&x.minute<=w.minute&&['pending','active','completed'].includes(legs.get(x.bookingId)?.status));
+ for(const x of rows){
+  const r=counts.get(x.supplierId)??{supplierId:x.supplierId,selections:0,completed:0,pending:0,committedOre:0};
+  r.selections++;if(legs.get(x.bookingId).status==='completed')r.completed++;else r.pending++;
+  r.committedOre+=x.costOre;if(!int(r.committedOre))throw Error('Unsafe supplier exposure');
+  counts.set(x.supplierId,r);
+ }
+ const suppliers=[...counts.values()].sort((a,b)=>cmp(a.supplierId,b.supplierId)).map(x=>({...x,shareBps:Math.floor(x.selections*10000/rows.length)}));
+ return {startMinute,totalSelections:rows.length,distinctSuppliers:suppliers.length,maximumShareBps:Math.max(0,...suppliers.map(x=>x.shareBps)),suppliers};
+}
+function rankSupplierDiversification(w,source,rows){
+ const p=supplierDiversificationAt(w,source.workEventId);
+ if(!p)return rows;
+ const exposure=supplierExposure(w,p),eligible=rows.filter(x=>x.eligible),cheapest=eligible.length?Math.min(...eligible.map(x=>x.costOre)):null;
+ const denominator=exposure.totalSelections+1,counts=new Map(exposure.suppliers.map(x=>[x.supplierId,x.selections]));
+ const ranked=rows.map(x=>{
+  const own=(counts.get(x.supplierId)??0)+1;
+  const peak=Math.max(own,...exposure.suppliers.filter(y=>y.supplierId!==x.supplierId).map(y=>y.selections));
+  return {...x,diversification:{priorSelections:exposure.totalSelections,projectedSupplierShareBps:Math.floor(own*10000/denominator),projectedMaximumShareBps:Math.floor(peak*10000/denominator),withinPremium:x.eligible&&cheapest!==null&&x.costOre-cheapest<=p.maximumPremiumOre}};
+ });
+ const preferred=ranked.find(x=>x.eligible);
+ if(!preferred||exposure.totalSelections<p.minimumSelections||BigInt(preferred.diversification.projectedSupplierShareBps)<=BigInt(p.maximumShareBps))return ranked;
+ const alternatives=ranked.filter(x=>x.diversification.withinPremium&&x.diversification.projectedMaximumShareBps<preferred.diversification.projectedMaximumShareBps).sort((a,b)=>a.diversification.projectedMaximumShareBps-b.diversification.projectedMaximumShareBps);
+ if(!alternatives.length)return ranked;
+ const choice=alternatives[0];
+ return [choice,...ranked.filter(x=>x!==choice)];
+}
+export function businessSupplierNetworkReview(s,buyerId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ const policies=(w.supplierDiversificationPolicies??[]).filter(x=>x.buyerId===buyerId);
+ return {synthetic:true,authority:'read-only',buyerId,minute:w.minute,networks:policies.map(p=>{
+  const source=w.strategicSourcingPolicies.find(x=>x.workEventId===p.workEventId),active=w.minute>=p.effectiveMinute,e=w.catalog[p.workEventId],exposure=supplierExposure(w,p);
+  const candidates=active?strategicSourcingCandidates(next,source,Math.floor(e.businessEmployment.wageOrePerHour*e.durationMinutes/60)):[];
+  return {policy:{...p},active,exposure,targetExceeded:exposure.totalSelections>0&&exposure.maximumShareBps>p.maximumShareBps,eligibleSupplierCount:new Set(candidates.filter(x=>x.eligible).map(x=>x.supplierId)).size,candidates};
+ }),scope:'Rolling work-reservation counts per supplier business, including pending and completed noncancelled selections. Not total company procurement spend or guaranteed contracts. After minimum history, prefer a currently eligible alternative reducing projected maximum concentration within authorized premium; otherwise preserve ordinary price/trust ranking. No forced outage, stock, or funds.'};
 }
