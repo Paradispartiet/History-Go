@@ -90,7 +90,7 @@ export function runLaborMarket(s,hiringCapacity=(_s,_job,free)=>free,offerRate=(
   const offered=rate(job);
   const applicants=Object.keys(c.actors).filter(id=>{
    const a=c.actors[id],p=s.profiles[id],old=c.catalog.jobs.find(j=>j.id===a.jobId);
-   return !moved.has(id)&&mayApply(s,job,id)&&available(s,id)&&effectiveInterests(p).includes(job.topicId)&&has(a,job.requires)&&(!old||offered>employmentWageAt(s.calendar,old.eventId,id,now,old.wageOrePerHour))&&offered>=(p.careerPolicy.reservationWageOrePerHour??0);
+   return !moved.has(id)&&mayApply(s,job,id)&&available(s,id)&&(effectiveInterests(p).includes(job.topicId)||(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.jobId===job.id&&r.minute<=now))&&has(a,job.requires)&&(!old||offered>employmentWageAt(s.calendar,old.eventId,id,now,old.wageOrePerHour))&&offered>=(p.careerPolicy.reservationWageOrePerHour??0);
   }).sort((x,y)=>c.actors[y].certificates.length-c.actors[x].certificates.length||s.profiles[y].careerPolicy.aptitude-s.profiles[x].careerPolicy.aptitude||cmp(x,y));
   for(const id of applicants){
    const a=c.actors[id],p=s.profiles[id];
@@ -110,7 +110,7 @@ export function planStudy(s,limit=120){
   const a=s.career.actors[id],p=s.profiles[id],agent=s.calendar.agents[id];
   if(!available(s,id)||p.needs.hunger>=95||p.needs.fatigue>=95)continue;
   // Study occurs only at a verified co-located synthetic venue; no inferred routes.
-  const q=s.career.catalog.courses.find(q=>(effectiveInterests(p).includes(q.topicId)||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
+  const q=s.career.catalog.courses.find(q=>(effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=now&&r.courseIds.includes(q.id)))||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
   if(!q)continue;
   const e=s.calendar.catalog[q.eventId],bookingId=JSON.stringify(['study8g',id,now,q.id]);
   const r=reserve(s.calendar,{bookingId,eventId:e.id,start:now,members:[id],accepted:[id]});
