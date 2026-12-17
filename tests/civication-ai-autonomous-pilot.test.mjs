@@ -5275,3 +5275,35 @@ test('9D-51F13 normal cash surplus remains distributable and recovery plan histo
  assert.throws(()=>enableBusinessRecovery(dividendFixture(),recoveryTerms));
  assert.throws(()=>enableBusinessRecovery(a,recoveryTerms));
 });
+
+
+import {businessRestructuringReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+test('9D-51F14 fixed cost stress uses exact daily cycles and hypothetical owner funding without changing accounts',()=>{
+ const a=advanceTo(financialRecoveryFixture(),10081),before=JSON.stringify(a);
+ const r=businessRestructuringReview(a,'reuse-store',{horizonDays:60,otherCostReductionBps:5000});
+ assert.equal(r.freeCashOre,110000);assert.equal(r.obligations.length,60);assert.equal(r.totalDueOre,180000);
+ assert.equal(r.obligations[1].minute-r.obligations[0].minute,1440);
+ assert.equal(r.potentialSavingsOre,15000);assert.equal(r.base.endFreeCashOre,-70000);
+ assert.equal(r.negotiated.endFreeCashOre,-55000);assert.equal(r.ownerSupported.assumedOwnerCapitalOre,67000);
+ assert.equal(r.ownerSupported.endFreeCashOre,12000);assert.equal(r.ownerSupported.firstShortfallMinute,null);
+ assert.equal(r.recommendation,'seek-owner-consent-and-cost-agreement');
+ assert.equal(JSON.stringify(a),before);assert.deepEqual(businessRestructuringReview(JSON.parse(before),'reuse-store',{horizonDays:60,otherCostReductionBps:5000}),r);
+});
+test('9D-51F14 scheduled business debt is counted once and excludes repayments beyond the horizon',()=>{
+ const a=settleBusinessBankLoan(businessCreditFixture(),businessLoanTerms()),before=JSON.stringify(a);
+ const r=businessRestructuringReview(a,'reuse-store',{horizonDays:7}),q=businessRestructuringReview(a,'reuse-store',{horizonDays:14});
+ assert.equal(r.debt.outstandingPrincipalOre,2000);assert.equal(r.debt.dueWithinHorizonOre,1005);
+ assert.equal(q.debt.dueWithinHorizonOre,2007);
+ assert.equal(q.obligations.filter(x=>x.kind==='debt-service').length,2);
+ assert.equal(q.totalDueOre,14*3000+2007);assert.equal(JSON.stringify(a),before);
+ assert.ok(businessEconomyReview(a,'reuse-store').ok);
+});
+test('9D-51F14 persistent distress recommends only consented closure and preserves employment recovery API',()=>{
+ const a=advanceTo(recoveryFixture(),11520),before=JSON.stringify(a),r=businessRestructuringReview(a,'career-store',{horizonDays:14,otherCostReductionBps:5000});
+ assert.equal(r.windDown.eligibleForConsentedDecision,true);assert.equal(r.recommendation,'review-controlled-wind-down');
+ assert.equal(businessWindDownReview(a,'career-store').status,'operating');assert.equal(JSON.stringify(a),before);
+ const b=beginBusinessWindDown(a,windDownTerms()),q=businessRestructuringReview(b,'career-store');
+ assert.equal(q.recommendation,'continue-existing-closure');assert.equal(q.windDown.eligibleForConsentedDecision,false);
+ assert.equal(businessRecoveryReview(b).affected,4);assert.equal(businessRecoveryReview(b).seekingWork,4);
+ for(const terms of [{horizonDays:0},{horizonDays:91},{otherCostReductionBps:10001}])assert.throws(()=>businessRestructuringReview(a,'career-store',terms));
+});
