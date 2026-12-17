@@ -5619,3 +5619,37 @@ test('9D-51F20 a separate authored production recipe prevents a false business-w
  assert.equal(q.recipes.find(x=>x.workEventId==='alternate-repair-work').status,'possible');
  assert.equal(r.products.find(x=>x.productId==='finished-kit').scenarioStatus,'possible');
 });
+
+
+import {scheduleSupplyDisruption,businessSupplyDisruptionReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const supplyDisruptionTerms={synthetic:true,accepted:true,id:'supplier-interruption',businessId:'supplier',startMinute:9000,endMinute:10080};
+test('9D-51F21 timed supply interruption blocks new production and resumes automatically after expiry',()=>{
+ const a=scheduleSupplyDisruption(supplierNegotiationFixture(),{...supplyDisruptionTerms,startMinute:10100,endMinute:11520}),before=JSON.stringify(a);
+ const b=advanceTo(a,11519),r=businessSupplyDisruptionReview(b);
+ assert.deepEqual(r.activeBusinessIds,['supplier']);assert.equal(r.disruptions[0].status,'active');
+ assert.equal(businessSupplyReview(b).completed.length,1);assert.equal(r.disruptions[0].newCommitmentsCompleted,0);
+ assert.ok(r.dependencyReview.actualBlockedProducts.includes('repaired-kit'));
+ const c=advanceTo(b,12960),q=businessSupplyDisruptionReview(c),supply=businessSupplyReview(c);
+ assert.equal(q.disruptions[0].status,'ended');assert.deepEqual(q.activeBusinessIds,[]);
+ assert.equal(supply.completed.length,2);assert.equal(supply.paidOre,10000);assert.ok(supply.ok);
+ assert.equal(JSON.stringify(a),before);assert.ok(Object.keys(c.profiles).every(id=>reconcileEconomy(c,id).ok));
+ assert.deepEqual(businessSupplyDisruptionReview(JSON.parse(JSON.stringify(c))),q);
+});
+test('9D-51F21 existing material reservations settle during disruption without new supplier commitments',()=>{
+ const a=advanceTo(supplyChainFixture(),9121),before=businessSupplyReview(a);
+ assert.equal(before.reservedOre,5000);assert.equal(before.pending.length,1);
+ const b=scheduleSupplyDisruption(a,{...supplyDisruptionTerms,startMinute:9122,endMinute:10080}),c=advanceTo(b,9190),r=businessSupplyDisruptionReview(c);
+ assert.equal(r.disruptions[0].completedWholesaleTransfers,1);assert.equal(r.disruptions[0].completedWholesaleOre,5000);
+ assert.equal(businessSupplyReview(c).paidOre,5000);assert.equal(businessSupplyReview(c).receivedOre,5000);assert.ok(businessSupplyReview(c).ok);
+ assert.equal(r.disruptions[0].newCommitmentsCompleted,0);
+});
+test('9D-51F21 strategic alternative prevents actual downstream supply interruption and records availability',()=>{
+ const a=enableSupplierTrust(strategicSourceFixture({daily:true}),supplierTrustTerms),b=scheduleSupplyDisruption(a,{...supplyDisruptionTerms,businessId:'alternative-supplier'}),c=advanceTo(b,10079),r=businessSupplyReview(c);
+ assert.equal(r.completed.length,1);assert.equal(r.completed[0].supplierId,'supplier');assert.ok(r.ok);
+ const q=businessSupplierTrustReview(c,'reuse-store');
+ assert.ok(q.observations.every(o=>o.samples.find(x=>x.supplierId==='alternative-supplier').operating===false));
+ const d=advanceTo(c,11520);assert.ok(businessSupplyReview(d).ok);
+ assert.equal(businessSupplyDisruptionReview(d).disruptions[0].status,'ended');
+ assert.throws(()=>scheduleSupplyDisruption(b,{...supplyDisruptionTerms,id:'overlap',businessId:'alternative-supplier'}));
+ assert.throws(()=>scheduleSupplyDisruption(a,{...supplyDisruptionTerms,accepted:false}));
+});
