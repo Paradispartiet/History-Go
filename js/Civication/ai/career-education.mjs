@@ -133,7 +133,7 @@ export function studyCapacityReview(s,day=Math.floor(s.calendar.minute/1440)){
  });
  return {synthetic:true,authority:'read-only',day,courses,scope:'Daily course-session starts, not annual enrollment or physical venue occupancy. Actual bookings also obey calendar capacity.'};
 }
-export function planStudy(s,limit=120,marketProposals=[]){
+export function planStudy(s,limit=120,marketProposals=[],funded=()=>true){
  const now=s.calendar.minute,day=Math.floor(now/DAY),ids=Object.keys(s.career.actors).sort(cmp),bounded=s.career.catalog.courses.some(q=>q.dailyStudySlots!==undefined),offset=(s.decisions+(bounded?day:0))%Math.max(1,ids.length);
  const limits=new Map();
  for(const q of s.career.catalog.courses){const cap=dailyStudyCapacity(s.career,q,day);if(cap!==null){const used=studySessions(s,q,day);check(used.length<=cap,'Exceeded daily study capacity');limits.set(q.id,{remaining:cap-used.length,learners:new Set(used.map(l=>l.actorId))});}}
@@ -141,7 +141,7 @@ export function planStudy(s,limit=120,marketProposals=[]){
   const a=s.career.actors[id],p=s.profiles[id],agent=s.calendar.agents[id];
   if(!available(s,id)||p.needs.hunger>=95||p.needs.fatigue>=95)continue;
   // Study occurs only at a verified co-located synthetic venue; no inferred routes.
-  const q=s.career.catalog.courses.find(q=>(!limits.has(q.id)||(limits.get(q.id).remaining>0&&!limits.get(q.id).learners.has(id)))&&(marketProposals.some(r=>r.actorId===id&&r.courseId===q.id)||effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=now&&r.courseIds.includes(q.id)))||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
+  const q=s.career.catalog.courses.find(q=>funded(s,q)&&(!limits.has(q.id)||(limits.get(q.id).remaining>0&&!limits.get(q.id).learners.has(id)))&&(marketProposals.some(r=>r.actorId===id&&r.courseId===q.id)||effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=now&&r.courseIds.includes(q.id)))||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
   if(!q)continue;
   const e=s.calendar.catalog[q.eventId],bookingId=JSON.stringify(['study8g',id,now,q.id]);
   const r=reserve(s.calendar,{bookingId,eventId:e.id,start:now,members:[id],accepted:[id]});
