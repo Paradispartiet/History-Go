@@ -4617,7 +4617,7 @@ function supplierOfferStatus(o,minute){
  return o.agreement?(minute>=o.agreement.endMinute?'ended':'agreed'):o.rejection?'rejected':minute>=o.expiresMinute?'expired':o.counter?'countered':'offered';
 }
 function supplierDependency(w,buyerId,productId){
- return Object.values(w.catalog).some(e=>e.businessEmployment?.businessId===buyerId&&e.businessEmployment?.production?.input?.eventId===productId);
+ return Object.values(w.catalog).some(e=>e.businessEmployment?.businessId===buyerId&&e.businessEmployment?.production?.input?.eventId===productId)||(w.strategicSourcingPolicies??[]).some(p=>p.buyerId===buyerId&&p.productIds.includes(productId));
 }
 function validateSupplierNegotiations(s,contracts){
  const w=s.calendar,policies=w.supplierNegotiationPolicies??[],offers=w.supplierNegotiations??[],keys=new Set(),ids=new Set(),last=new Map();
@@ -4649,7 +4649,7 @@ function supplierAgreementPossible(s,o,priceOre){
  const w=s.calendar,p=(w.supplierNegotiationPolicies??[]).find(x=>x.buyerId===o.buyerId&&x.productId===o.productId);
  if(!p||priceOre>p.maximumPriceOre||businessWindDownAt(w,o.buyerId)||businessWindDownAt(w,o.supplierId))return false;
  const h=s.businessContracts.find(x=>x.businessId===o.buyerId),cash=businessState(w,h,s.businessStartedMinute);
- return h.employmentEvents.some(j=>{const e=w.catalog[j.eventId],input=e?.businessEmployment?.production?.input;return input?.eventId===o.productId&&cash.availableOre>=Math.floor(j.wageOrePerHour*e.durationMinutes/60)+input.packs*priceOre;});
+ return h.employmentEvents.some(j=>{const e=w.catalog[j.eventId],input=e?.businessEmployment?.production?.input;return !!input&&(input.eventId===o.productId||(w.strategicSourcingPolicies??[]).some(p=>p.workEventId===e.id&&p.buyerId===o.buyerId&&p.effectiveMinute<=w.minute&&p.productIds.includes(o.productId)))&&cash.availableOre>=Math.floor(j.wageOrePerHour*e.durationMinutes/60)+input.packs*priceOre;});
 }
 function acceptSupplierAgreement(s,o,priceOre){
  if(!supplierAgreementPossible(s,o,priceOre))throw Error('Wholesale agreement exceeds buyer authority or capacity');
