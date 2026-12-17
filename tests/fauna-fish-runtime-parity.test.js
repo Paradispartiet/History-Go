@@ -113,3 +113,19 @@ test("Phase 84 uses the original age study and exact redlist assessment", () => 
  assert.equal(p.emne_fauna_blek_aalebrosme.dietSource,"https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=109458");
  assert.match(p.emne_fauna_blek_aalebrosme.diet,/slangestjerner.*tanglopper/);
 });
+
+
+test("Phase 86 retains source-qualified eelpout and hookear sculpin evidence", () => {
+ const vm = require("node:vm");
+ const js = fs.readFileSync("js/ui/nature-explorer.js","utf8");
+ const start = js.indexOf("const faunaFactProfiles=");
+ const end = js.indexOf("\nfunction factLink",start);
+ const p = vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_halvnaken_aalebrosme.redlist.source,"https://lister.artsdatabanken.no/rodlisteforarter/2021/14950");
+ assert.equal(p.emne_fauna_halvnaken_aalebrosme.redlist.code,"LC");
+ assert.equal(p.emne_fauna_sorlig_aalebrosme.lifespanSource,"https://doi.org/10.1080/17451000510018926");
+ assert.equal(p.emne_fauna_sorlig_aalebrosme.reproductionSource,"https://doi.org/10.1080/17451000510018926");
+ for(const term of ["Oslofjorden i 1981","11 cm totallengde","3–5 år","20–40 egg","5,4 mm","undersøkte bestanden"]) assert.ok(p.emne_fauna_sorlig_aalebrosme.reproduction.includes(term),term);
+ assert.equal(p.emne_fauna_krokulke.size,"Opptil 15 cm");
+ assert.equal(p.emne_fauna_krokulke.sizeSource,"https://www.fishbase.se/summary/Artediellus-atlanticus.html");
+});

@@ -3303,10 +3303,10 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27760"
     },
     "lifespan": "Eldste undersøkte individer i Oslofjorden var 6+ år; kjønnsmodning ved 3–5 år. Resultater fra prøver i 1981, publisert i 2005 under navnet Lycenchelys sarsi.",
-    "lifespanSource": "https://vliz.be/nl/imis?module=ref&refid=72888",
+    "lifespanSource": "https://doi.org/10.1080/17451000510018926",
     "lifespanSourceLabel": "Nash og Geffen (2005), Marine Biology Research",
-    "reproduction": "Undersøkelser i Oslofjorden i 1981 tyder på gyting fra april og muligens frem til august. Resultatet gjelder den lokale bestanden.",
-    "reproductionSource": "https://vliz.be/nl/imis?module=ref&refid=72888",
+    "reproduction": "Undersøkelser i Oslofjorden i 1981 tyder på gyting fra april og muligens frem til august. Kjønnsmodning ved ca. 11 cm totallengde og 3–5 år; 20–40 egg per hunn, med plommerike oocytter opptil 5,4 mm. Resultatene gjelder den undersøkte bestanden.",
+    "reproductionSource": "https://doi.org/10.1080/17451000510018926",
     "reproductionSourceLabel": "Nash og Geffen (2005)",
     "reproductionSource2": "https://www.researchgate.net/publication/233388973_Aspects_of_the_general_biology_of_Sars%27_eelpoutLycenchelys_sarsiCollett_1871_Pisces_Zoarcidae_in_Oslofjorden_Norway"
   },
@@ -3385,6 +3385,7 @@ const faunaFactProfiles={
   "emne_fauna_krokulke": {
     "latin": "Artediellus atlanticus",
     "size": "Opptil 15 cm",
+    "sizeSource": "https://www.fishbase.se/summary/Artediellus-atlanticus.html",
     "distribution": "På begge sider av nordlige Atlanterhav, langs hele norskekysten på bløtbunn på 35–900 m dyp.",
     "biologySource": "https://snl.no/krokulke",
     "distributionSource": "https://snl.no/krokulke",
@@ -3588,7 +3589,7 @@ const faunaFactProfiles={
       "label": "Livskraftig",
       "year": 2021,
       "area": "Norge",
-      "source": "https://artsdatabanken.no/arter/takson/26524"
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/14950"
     },
     "lifespan": "I en undersøkelse fra 2020 ble individer i Beaufort-havet aldersbestemt til opptil 24 år. Regionalt aldersestimat.",
     "lifespanSource": "https://www.sciencedirect.com/science/article/pii/S0967064519302668",
