@@ -867,6 +867,7 @@ function initializeBusinesses(s,initial=false){
  validateAutonomousMaintenance(s,contracts);
  validateAutonomousReinvestment(s,contracts);
  validateReinvestmentBudgets(s,contracts);
+ validateCapitalStrategy(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -3666,7 +3667,7 @@ export function businessReinvestmentBudgetReview(s,businessId){
 // 9D-51F6: deterministic marginal allocation. Gross receipts less purchase
 // price are an upper bound, not net profit; no claim of portfolio optimality.
 function capitalAllocationCandidates(s){
- const w=s.calendar,rows=[];
+ const w=s.calendar,rows=[],history=new Map();
  for(const p of w.autonomousReinvestmentPolicies??[]){
   const d=reinvestmentDecision(s,p);
   const assignment=(w.equipmentAssignments??[]).find(x=>x.assetId===p.assetId);
@@ -3674,12 +3675,19 @@ function capitalAllocationCandidates(s){
   const start=Math.floor(w.minute/1440)*1440;
   const already=(w.equipmentReplacements??[]).some(x=>x.autonomousReinvestment===true&&x.businessId===p.businessId&&x.minute>=start&&x.minute<=w.minute&&(w.catalog[(w.equipmentAssignments??[]).find(a=>a.assetId===x.oldAssetId)?.eventId]?.businessEmployment?.production?.eventId===productId));
   const blocked=d.ready&&(!productId||already);
-  rows.push({...d,productId:productId??null,ready:d.ready&&!blocked,reason:blocked?(already?'product-demand-already-allocated':'missing-product'):d.reason,
+  const strategy=(w.capitalStrategyPolicies??[]).find(x=>x.businessId===p.businessId&&x.effectiveMinute<=w.minute);
+  let learning=null;
+  if(strategy&&d.ready&&!blocked){
+   if(!history.has(p.businessId))history.set(p.businessId,businessEquipmentReturnReview(s,p.businessId));
+   learning=capitalExperienceAssessment(history.get(p.businessId),p,d.proposal,productId,strategy);
+  }
+  const ready=d.ready&&!blocked&&learning?.approved!==false;
+  rows.push({...d,productId:productId??null,ready,reason:blocked?(already?'product-demand-already-allocated':'missing-product'):learning?.approved===false?learning.reason:d.reason,learning,
    grossLessUpfrontOre:d.ready?d.proposal.grossLessUpfrontOre:0,
    saleSupportedUnits:d.ready?d.proposal.saleSupportedUnits:0,
    costOre:p.replacementCostOre});
  }
- return rows.sort((a,b)=>cmp(a.businessId,b.businessId)||Number(b.ready)-Number(a.ready)||b.grossLessUpfrontOre-a.grossLessUpfrontOre||b.saleSupportedUnits-a.saleSupportedUnits||a.costOre-b.costOre||cmp(a.assetId,b.assetId));
+ return rows.sort((a,b)=>cmp(a.businessId,b.businessId)||Number(b.ready)-Number(a.ready)||(b.learning?.adjustedSurplusOre??b.grossLessUpfrontOre)-(a.learning?.adjustedSurplusOre??a.grossLessUpfrontOre)||b.saleSupportedUnits-a.saleSupportedUnits||a.costOre-b.costOre||cmp(a.assetId,b.assetId));
 }
 export function businessCapitalAllocationReview(s,businessId){
  validate(s);const next=structuredClone(s);initializeBusinesses(next);
@@ -3767,4 +3775,41 @@ export function businessEquipmentReturnReview(s,businessId){
  const allocationComplete=rows.every(a=>a.allocationSupported);
  const attributedGrossReceiptsOre=allocationComplete?safe(rows.reduce((n,a)=>n+a.attributedGrossReceiptsOre,0)):null;
  return {synthetic:true,authority:'read-only',businessId,minute:w.minute,investmentOre:capital.investmentOre,depreciationOre:capital.depreciationOre,bookValueOre:capital.bookValueOre,maintenanceExpenseOre,allocationComplete,attributedGrossReceiptsOre,capitalCashSurplusOre:allocationComplete?attributedGrossReceiptsOre-capital.investmentOre-maintenanceExpenseOre:null,netProfitOre:null,rows,products,scope:'Ordinary units first, equipment bonus lots in completion order, actual retail receipts only. Cash coverage includes purchase and paid service; accounting contribution includes depreciation instead of purchase. First coverage can later reverse. Neither measure is causal net profit; no wholesale, estate, freight or overlapping specialization attribution.'};
+}
+
+
+// 9D-51F8: explicit experience-based guard, only for comparable mature
+// fully sold bonus output. Unsold or unsupported inventory is not a loss label.
+// Observed receipts cap the scenario; they never create future cash.
+function validateCapitalStrategy(s,contracts){
+ const w=s.calendar,rows=w.capitalStrategyPolicies??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore capital strategy history');
+ for(const p of rows){
+  const wind=businessWindDownAt(w,p?.businessId);
+  if(p?.synthetic!==true||p.accepted!==true||!contracts.some(h=>h.businessId===p.businessId&&h.operations)||seen.has(p.businessId)||!int(p.publishedMinute)||p.publishedMinute>w.minute||wind&&p.publishedMinute>=wind.minute||p.effectiveMinute!==Math.floor(p.publishedMinute/1440)*1440+1440||!int(p.minimumSamples)||p.minimumSamples<1||p.minimumSamples>20||!int(p.minimumCoverageBps)||p.minimumCoverageBps<10000||p.minimumCoverageBps>50000)throw Error('Invalid capital strategy');
+  seen.add(p.businessId);
+ }
+}
+export function enableBusinessCapitalStrategy(s,{synthetic,accepted,businessId,minimumSamples,minimumCoverageBps}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit capital strategy required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,businessId))throw Error('Business winding down');
+ (w.capitalStrategyPolicies??=[]).push({synthetic:true,accepted:true,businessId,minimumSamples,minimumCoverageBps,publishedMinute:w.minute,effectiveMinute:Math.floor(w.minute/1440)*1440+1440});
+ validateCapitalStrategy(next,next.businessContracts??[]);return next;
+}
+function capitalExperienceAssessment(history,p,proposal,productId,strategy){
+ const comparable=(history?.rows??[]).filter(a=>a.productId===productId&&a.allocationSupported&&a.bookValueOre===0&&a.extraProducedUnits>0&&a.attributedUnsoldUnits===0);
+ const units=comparable.reduce((n,a)=>n+BigInt(a.attributedSoldUnits),0n),receipts=comparable.reduce((n,a)=>n+BigInt(a.attributedGrossReceiptsOre),0n),costs=comparable.reduce((n,a)=>n+BigInt(a.capitalAndServiceCashOre),0n);
+ const mature=comparable.length>=strategy.minimumSamples&&units>0n;
+ const totalCostOre=p.replacementCostOre+p.newServiceCostOre;
+ const historicalUnitReceiptsOre=units>0n?Number(receipts/units):null;
+ const cappedGrossOre=mature?Number([BigInt(proposal.grossValueCeilingOre),receipts*BigInt(proposal.saleSupportedUnits)/units].reduce((a,b)=>a<b?a:b)):proposal.grossValueCeilingOre;
+ const approved=!mature||BigInt(cappedGrossOre)*10000n>=BigInt(totalCostOre)*BigInt(strategy.minimumCoverageBps);
+ return {sampleAssetIds:comparable.map(a=>a.assetId).sort(cmp),sampleCount:comparable.length,minimumSamples:strategy.minimumSamples,minimumCoverageBps:strategy.minimumCoverageBps,evidenceStatus:mature?'comparable-mature-sales':'insufficient-mature-sales',historicalUnitReceiptsOre,historicalCashCoverageRatio:costs>0n?Number(receipts)/Number(costs):null,scenarioGrossOre:proposal.grossValueCeilingOre,cappedGrossOre,serviceReserveOre:p.newServiceCostOre,totalCostOre,adjustedSurplusOre:mature?cappedGrossOre-totalCostOre:proposal.grossLessUpfrontOre,approved,reason:!mature?'insufficient-history-no-extra-gate':approved?'historical-coverage-met':'historical-coverage-below-policy'};
+}
+export function businessCapitalStrategyReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const p=(next.calendar.capitalStrategyPolicies??[]).find(x=>x.businessId===businessId);
+ if(!p)return null;
+ return {synthetic:true,authority:'read-only',businessId,minute:next.calendar.minute,policy:{...p},active:next.calendar.minute>=p.effectiveMinute,rows:capitalAllocationCandidates(next).filter(x=>x.businessId===businessId),scope:'Optional prospective policy: same-product mature fully sold bonus lots; cap scenario receipts by historical receipts per unit, reserve one service, compare against explicit minimum coverage. Incomplete history does not add a gate. No net profit forecast or repeated lifetime service estimate.'};
 }
