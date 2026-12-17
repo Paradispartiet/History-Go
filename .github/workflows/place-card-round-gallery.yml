@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - "js/ui/place-card-round-gallery.js"
+      - "js/ui/place-card-image-viewer.js"
+      - "css/place-card-magazine.css"
+      - "tests/placecard-inline-images-browser.test.mjs"
+      - "tests/place-sheet-explore-under-frontimage.test.mjs"
       - "css/place-card-round-gallery.css"
       - "css/place-card-editorial-polish.css"
       - "index.html"
@@ -33,3 +37,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Verify full images, Brands placement and popup forwarding
         run: node --test tests/place-card-round-gallery.test.mjs tests/place-card-aerial-photo.test.mjs
+      - name: Verify Place Sheet layout and inline image controls
+        run: |
+          node --test tests/place-sheet-explore-under-frontimage.test.mjs
+          npx playwright install --with-deps chromium
+          node tests/placecard-inline-images-browser.test.mjs

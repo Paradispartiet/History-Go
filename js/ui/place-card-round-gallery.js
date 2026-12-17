@@ -34,19 +34,10 @@
 
   function preview(spec) {
     const source = original(spec.id);
-    if (!source || source.hidden || source.getAttribute("aria-hidden") === "true") return null;
+    if (!source || inlineSource(source) || source.hidden || source.getAttribute("aria-hidden") === "true") return null;
     const image = source.querySelector(":scope > img");
     if (!(image instanceof HTMLImageElement) || !image.getAttribute("src")
         || source.dataset.roundReady === "false") return null;
-    if (spec.id === "pcCategoryCollectionIcon") {
-      const placeId = String(card.dataset.currentPlaceId || "").trim();
-      const place = Array.isArray(window.PLACES)
-        ? window.PLACES.find(item => String(item?.id || "") === placeId)
-        : null;
-      const label = window.HGPlaceCardCollections?.getFourthLabel?.(place)
-        || spec.label;
-      return { source, image, spec: { ...spec, label } };
-    }
     return { source, image, spec };
   }
 
@@ -141,9 +132,9 @@
     host.querySelectorAll("[data-pc-round-gallery-item]").forEach(node => {
       if (!wanted.has(node.getAttribute("data-pc-round-gallery-item"))) node.remove();
     });
-    matches.forEach(item => {
+    matches.forEach((item, index) => {
       const button = renderButton(host, item, "pc-round-gallery-item");
-      if (button !== host.lastElementChild) host.appendChild(button);
+      if (button !== host.children[index]) host.insertBefore(button, host.children[index]);
       item.source.dataset.pcRoundGallerySource = "1";
     });
   }
@@ -153,7 +144,7 @@
     const source = original("pcBrandsIcon");
     if (!(about instanceof HTMLElement) || !source) return;
     let host = about.querySelector(':scope > [data-pc-round-gallery-brand="1"]');
-    if (source.hidden || source.getAttribute("aria-hidden") === "true") {
+    if (inlineSource(source) || source.hidden || source.getAttribute("aria-hidden") === "true") {
       if (host) host.remove();
       return;
     }
@@ -183,6 +174,7 @@
       const button = host.firstElementChild;
       if (button) button.className = "pc-round-gallery-brand-button";
     } else {
+      if (host.querySelector(".pc-round-gallery-brand-link")) return;
       host.replaceChildren();
       const button = document.createElement("button");
       button.type = "button";
@@ -479,13 +471,144 @@
     }
   }
 
+  // Live collection controls stay with their owner. The reading surface gets
+  // one keyboard-accessible action per collection, including icon-only ones.
+  const topics = {
+    people: /grunnlegger|kjøpmann|arkitekt|kunstner|forfatter|banksjef|skuespiller|komponist|tegnet av/i,
+    objects: /monument|skulptur|statue|fontene|gjenstand|minnesmerke|minneplakett|inventar|instrument|maleri/i,
+    structures: /oppsynsmannsbolig|tårn|fasade|\bbygning|\banlegg|arkitektur|konstruksjon|oppført|bygget|bygd/i,
+    brands: /foretak|bedrift|butikk|selskap|restaurant|bryggeri|merkevare|virksomhet/i,
+    historical_events: /hendelse|demonstrasjon|streik|opprør|krig|okkupasjon|frigjøring/i,
+    productions: /produksjon|forestilling|premiere|utgivelse|konsert|utstilling|repertoar/i,
+    competitions: /kampen|mesterskap|konkurranse|finale|turnering/i,
+    map: /kart|terreng|landskap|utsikt/i,
+    destinations: /stien|turmål|rute|vandring|stier/i,
+    flora: /plante|blomst|trær|vegetasjon|skog/i,
+    fauna: /fugl|dyre|insekt|fisk|pattedyr/i
+  };
+
+  function inlineSource(source) {
+    return source && source.id !== "pcBadgesIcon" && (source.dataset.collectionId ||
+      source.id === "pcObjectsIcon" || source.id === "pcCategoryCollectionIcon");
+  }
+
+  function syncInline(shell, placeId) {
+    const about = shell.querySelector(".pc-sheet-canonical-about");
+    const paragraphs = Array.from(about?.querySelectorAll(".hg-place-longread > p:not([hidden])") || []);
+    const sections = Array.from(shell.querySelectorAll(":scope > [data-hg-place-sheet-section]:not([hidden])"))
+      .filter(node => !["about", "sources"].includes(node.dataset.hgPlaceSheetSection));
+    const sources = Array.from(card.querySelectorAll(".pc-icons-quad > .pc-round, .pc-title-row > #pcPeopleIcon"))
+      .filter(node => about && inlineSource(node) && !node.hidden && node.getAttribute("aria-hidden") !== "true"
+        && (node.dataset.collectionItemCount !== "0" || node.dataset.collectionId === "map")
+        && node.querySelector("img[src], .pc-round-emoji"));
+    const existing = new Map(Array.from(card.querySelectorAll("[data-pc-editorial-round]"),
+      slot => [slot.dataset.pcEditorialRound, slot]));
+    const targets = new Map();
+    const used = new Set();
+    function assign(source, anchor) {
+      if (!anchor) return;
+      targets.set(source, anchor);
+      used.add(anchor);
+    }
+    // Reserve strong matches before spreading unmatched controls. Avoid
+    // assigning two collections to a single paragraph on a long article.
+    for (const source of sources) {
+      const topic = topics[source.dataset.collectionId];
+      if (!topic) continue;
+      assign(source, paragraphs.find(p => !used.has(p) && topic.test(p.textContent)));
+    }
+    for (const [index, source] of sources.entries()) {
+      if (targets.has(source)) continue;
+      const preferred = Math.floor((index + 1) * paragraphs.length / (sources.length + 1));
+      const available = paragraphs.filter(p => !used.has(p));
+      const nearest = available.sort((a, b) =>
+        Math.abs(paragraphs.indexOf(a) - preferred) - Math.abs(paragraphs.indexOf(b) - preferred))[0];
+      const section = sections.find(node => !used.has(node) && node.matches(".pc-sheet-history, .pc-sheet-stories"));
+      assign(source, nearest || section || sections.find(node => !used.has(node)) || about);
+    }
+
+    const placed = new Set();
+    // Insert in reverse order for stable adjacency on description-only cards.
+    const next = new Map();
+    for (const source of sources.reverse()) {
+      const id = source.id;
+      const target = targets.get(source);
+      const label = source.getAttribute("aria-label") || source.title || rounds.find(spec => spec.id === id)?.label || "Samling";
+      const count = Number(source.dataset.collectionItemCount || source.querySelector(".pc-round-count")?.textContent);
+      const caption = label + (count > 0 ? " · " + count : "");
+      const image = source.querySelector(":scope > img");
+      const src = image?.getAttribute("src") || "";
+      const alt = image?.alt || label;
+      const emoji = source.querySelector(".pc-round-emoji")?.textContent || "";
+      const disclosure = source.querySelector(".pc-object-preview-disclosure")?.textContent || "";
+      const credit = image?.dataset.credit || source.dataset.imageCredit || "";
+      const signature = JSON.stringify([placeId, caption, src, alt, emoji, disclosure, credit]);
+      let slot = existing.get(id);
+      if (!slot) {
+        slot = document.createElement("div");
+        slot.className = "pc-editorial-round-slot";
+        slot.dataset.pcEditorialRound = id;
+      }
+      existing.delete(id);
+      slot.dataset.shape = source.dataset.collectionShape || "rectangle";
+      if (slot.dataset.signature !== signature) {
+        slot.dataset.signature = signature;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "pc-editorial-round-button";
+        button.setAttribute("aria-label", "Åpne " + caption);
+        button.onclick = event => {
+          event.stopPropagation();
+          const current = original(id);
+          if (card.dataset.currentPlaceId === placeId && current && !current.hidden
+              && current.getAttribute("aria-hidden") !== "true") current.click();
+        };
+        if (src) {
+          const photo = document.createElement("img");
+          photo.alt = alt;
+          photo.src = src;
+          photo.dataset.caption = image.dataset.caption || source.dataset.imageCaption || alt;
+          photo.dataset.credit = credit;
+          photo.addEventListener("error", () => photo.remove(), { once: true });
+          button.append(photo);
+        } else {
+          const symbol = document.createElement("span");
+          symbol.setAttribute("aria-hidden", "true");
+          symbol.textContent = emoji;
+          button.append(symbol);
+        }
+        const text = document.createElement("span");
+        text.textContent = [caption, disclosure].filter(Boolean).join(" · ");
+        button.append(text);
+        slot.replaceChildren(button);
+      }
+      const parent = target === about ? about : target.parentElement;
+      const before = next.get(target) || (target === about
+        ? about.querySelector(":scope > [data-pc-aerial-photo], :scope > [data-pc-round-gallery-brand]") : target);
+      if (slot.parentElement !== parent || slot.nextElementSibling !== before) parent.insertBefore(slot, before);
+      next.set(target, slot);
+      placed.add(source);
+    }
+    existing.forEach(slot => slot.remove());
+    shell.querySelectorAll("[data-pc-editorial-round]").forEach((slot, index) => {
+      slot.dataset.side = index % 2 ? "left" : "right";
+    });
+    card.querySelectorAll("[data-pc-editorial-source]").forEach(node => {
+      if (!placed.has(node)) delete node.dataset.pcEditorialSource;
+    });
+    placed.forEach(node => { node.dataset.pcEditorialSource = "1"; });
+    card.dataset.pcEditorialRounds = "1";
+  }
+
   function sync() {
     const shell = card.querySelector('[data-hg-place-sheet-shell="1"]');
     const placeId = card.dataset.currentPlaceId || "";
     if (!card.classList.contains("is-place-sheet-direct")
         || !card.classList.contains("is-unified-place")
         || !(shell instanceof HTMLElement) || !placeId || shell.dataset.placeId !== placeId) {
-      card.querySelectorAll("[data-pc-people-context-section]").forEach(host => host.remove());
+      delete card.dataset.pcEditorialRounds;
+      card.querySelectorAll("[data-pc-editorial-source]").forEach(node => delete node.dataset.pcEditorialSource);
+      card.querySelectorAll("[data-pc-editorial-round], [data-pc-people-context-section]").forEach(host => host.remove());
       return;
     }
 
@@ -497,6 +620,7 @@
     syncAerialPhoto(shell, placeId);
     syncBrands(shell);
     syncPeopleGroups(shell, placeId);
+    syncInline(shell, placeId);
   }
 
   function schedule() {
@@ -513,7 +637,7 @@
     if (mutations.some(mutation => {
       const node = mutation.target;
       return !(node instanceof Element)
-        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand, [data-pc-aerial-photo], .pc-people-context-host");
+        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand, [data-pc-aerial-photo], .pc-people-context-host, [data-pc-editorial-round]");
     })) schedule();
   });
   observer.observe(card, {
@@ -522,7 +646,7 @@
     attributes: true,
     attributeFilter: ["class", "hidden", "src", "alt",
       "data-caption", "data-image-caption", "data-credit", "data-image-credit",
-      "data-round-ready", "data-current-place-id", "data-place-id", "data-collection-id", "data-person"]
+      "data-collection-item-count", "aria-hidden", "aria-label", "data-round-ready", "data-current-place-id", "data-place-id", "data-collection-id", "data-person"]
   });
   window.addEventListener("hg:place-unified-ready", schedule);
   window.addEventListener("hg:place-selected", schedule);
