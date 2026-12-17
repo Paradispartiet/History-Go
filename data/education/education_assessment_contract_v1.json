@@ -8,7 +8,8 @@
     "quizManifest": "data/quiz/manifest.json",
     "packageSchema": "data/quiz/regler/QUIZ_SUBJECT_PATHWAY_PACKAGE_SCHEMA_V1.json",
     "engine": "js/quizzes.js",
-    "institutionRegistry": "data/education/institution_registry_v1.json"
+    "institutionRegistry": "data/education/institution_registry_v1.json",
+    "previousEngineRef": "f20aae576478fb36fb607a3de1eea323d674d5bf"
   },
   "policy": {
     "curriculumOwner": "existing_fagverk",
@@ -37,7 +38,7 @@
         "file": "data/quiz/litteratur/litteratur_subject_pathways_v1.json",
         "manifestStatus": "active",
         "packageStatus": "canonical",
-        "currentEngineStatusGatePass": false,
+        "currentEngineStatusGatePass": true,
         "certificationEnabled": false,
         "questionCount": 140,
         "topicIds": [
@@ -636,7 +637,7 @@
         "file": "data/quiz/subkultur/subkultur_subject_pathways_v1.json",
         "manifestStatus": "active",
         "packageStatus": "canonical",
-        "currentEngineStatusGatePass": false,
+        "currentEngineStatusGatePass": true,
         "certificationEnabled": false,
         "questionCount": 40,
         "topicIds": [
@@ -786,7 +787,7 @@
         "file": "data/quiz/teknologi/teknologi_subject_pathways_v1.json",
         "manifestStatus": "active",
         "packageStatus": "canonical",
-        "currentEngineStatusGatePass": false,
+        "currentEngineStatusGatePass": true,
         "certificationEnabled": false,
         "questionCount": 60,
         "topicIds": [
@@ -1061,7 +1062,6 @@
     }
   ],
   "releaseGates": [
-    "reconcile manifest and package status without activating unregistered packages",
     "verify per-subject runtime launch and feedback",
     "verify answer permutation and correct-index preservation",
     "bind reviewed module-specific coverage and practical rubrics",
@@ -1087,8 +1087,19 @@
     "engineShuffle": true
   },
   "limitations": [
-    "Static status gate inspection, not a live browser launch.",
-    "Existing five CI jobs passed on prior head; focused test execution not established.",
-    "No actual certification, persistence, quiz activation, or engine change in this draft."
-  ]
+    "Status gate reconciliation is implemented in candidate code; full browser launch and source review remain unverified.",
+    "No certification, new persistence or activation of unregistered packages.",
+    "Canonical package status accepted only behind active manifest registration."
+  ],
+  "runtimeGateRevision": {
+    "acceptedPackageStatuses": [
+      "pilot_active",
+      "canonical"
+    ],
+    "activeManifestRequired": true,
+    "practiceShortcutDisabled": true,
+    "geographicHooksDisabled": true,
+    "sourceRendering": "package registry URL fallback or bibliographic locator; no invented URL",
+    "browserVerified": false
+  }
 }

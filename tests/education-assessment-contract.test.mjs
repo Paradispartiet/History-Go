@@ -57,10 +57,14 @@ test('all active subject packages are indexed with their real parent and stable 
   assert.equal(allSets.size, 62);
   assert.equal(allIds.size, 310);
 });
-test('known runtime gate discrepancy is explicit, not silently treated as completed assessment', () => {
+test('manifest-active canonical packages pass the status gate without granting mastery', () => {
   const engine = read(contract.source.engine);
-  assert.ok(engine.includes('packageData?.status !== "pilot_active"'));
+  assert.ok(engine.includes('!["pilot_active", "canonical"].includes(packageData?.status)'));
+  assert.ok(engine.includes('item?.status === "active"'));
   assert.ok(engine.includes('masteryRecorded: false'));
-  assert.deepEqual(assessment.packages.filter(x => !x.currentEngineStatusGatePass).map(x => x.subjectId).sort(), ['litteratur', 'subkultur', 'teknologi']);
-  assert.equal(assessment.packages.filter(x => !x.currentEngineStatusGatePass).reduce((n,x) => n + x.questionCount, 0), 240);
+  assert.ok(engine.includes('if (finished || captureCanonicalOnly) return;'));
+  assert.ok(engine.includes('!captureCanonicalOnly && window.HGUnlocks'));
+  assert.ok(engine.includes('!captureCanonicalOnly && window.HGNatureUnlocks'));
+  assert.equal(assessment.packages.filter(x => !x.currentEngineStatusGatePass).length, 0);
+  assert.equal(assessment.packages.reduce((n,x) => n + x.questionCount, 0), 310);
 });
