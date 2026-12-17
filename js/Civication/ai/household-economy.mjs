@@ -255,7 +255,28 @@ export function planWork(s,limit=120,groceryEligible,businessFunding=()=>false){
  }
 }
 function entry(a,kind,minute,amountOre,ref=null){a.entries.push({kind,minute,amountOre,ref});}
-export function observeEconomy(s){
+function wageTaxOre(s,grossOre){
+ const bps=s.publicFinance?.wageTaxBps??0;
+ if(!money(bps)||bps>10000||!money(grossOre*bps))throw Error('Unsafe wage tax');
+ return Math.floor(grossOre*bps/10000);
+}
+function payrollTaxEvidence(s,l){
+ const rows=l.entries.filter(e=>e.kind==='wage-tax'),payroll=l.entries.filter(e=>e.kind==='payroll');
+ const expected=payroll.map(e=>({minute:e.minute,amountOre:wageTaxOre(s,e.amountOre)})).filter(e=>e.amountOre);
+ if(rows.length!==expected.length||!expected.every(e=>rows.filter(r=>r.minute===e.minute&&r.amountOre===e.amountOre&&r.ref===null).length===1))throw Error('Unmatched wage tax');
+ return rows.reduce((n,e)=>sum(n,e.amountOre),0);
+}
+export function publicHouseholdFlows(s){
+ let taxOre=0,assistanceOre=0;
+ for(const l of Object.values(s.economy.accounts)){
+  taxOre=sum(taxOre,payrollTaxEvidence(s,l));
+  const aid=l.entries.filter(e=>e.kind==='assistance').reduce((n,e)=>sum(n,e.amountOre),0);
+  if(aid!==l.aidOre)throw Error('Unmatched public assistance');
+  assistanceOre=sum(assistanceOre,aid);
+ }
+ return {taxOre,assistanceOre};
+}
+export function observeEconomy(s,publicAvailable=()=>Number.MAX_SAFE_INTEGER){
  const now=s.calendar.minute;
  for(const [id,l] of Object.entries(s.economy.accounts)){
   const a=s.calendar.agents[id],p=s.profiles[id].economyPolicy;
@@ -271,10 +292,15 @@ export function observeEconomy(s){
   if(day<=s.economy.lastDay)continue;
   if(now%DAY!==0||day!==s.economy.lastDay+1)throw Error('Economy requires daily settlement boundaries');
   if(day%7===0&&l.unpaidOre){
-   const n=l.unpaidOre;a.balanceOre=sum(a.balanceOre,n);l.paidWagesOre=sum(l.paidWagesOre,n);l.unpaidOre=0;entry(l,'payroll',now,n);
+   const n=l.unpaidOre,tax=wageTaxOre(s,n);a.balanceOre=sum(a.balanceOre,n-tax);l.paidWagesOre=sum(l.paidWagesOre,n);l.unpaidOre=0;entry(l,'payroll',now,n);if(tax)entry(l,'wage-tax',now,tax);
   }
-  const committed=pending(s.calendar,id);
-  const support=Math.min(p.aidDailyCapOre,Math.max(0,p.foodReserveOre+committed-a.balanceOre));
+ }
+ const day=Math.floor(now/DAY);
+ if(day>s.economy.lastDay)for(const [id,l] of Object.entries(s.economy.accounts)){
+  const a=s.calendar.agents[id],p=s.profiles[id].economyPolicy,committed=pending(s.calendar,id);
+  const need=Math.min(p.aidDailyCapOre,Math.max(0,p.foodReserveOre+committed-a.balanceOre));
+  const support=need?Math.min(need,publicAvailable(s)):0;
+  if(!money(support))throw Error('Invalid public assistance headroom');
   if(support){a.balanceOre=sum(a.balanceOre,support);l.aidOre=sum(l.aidOre,support);entry(l,'assistance',now,support);}
   if(day%30===0){
    const due=sum(p.rentOre,p.fixedOre);l.billsAssessedOre=sum(l.billsAssessedOre,due);l.arrearsOre=sum(l.arrearsOre,due);entry(l,'bills-assessed',now,due,p.sharedHousing?JSON.stringify(['9d31-housing',p.sharedHousing.householdId,day]):null);
@@ -363,8 +389,9 @@ export function reconcileEconomy(s,id){
  const estate=l.entries.filter(e=>e.kind==='estate-stock-purchase'),estateRows=(s.calendar.businessEstateSales??[]).filter(e=>e.buyerId===id);
  const estateValid=estate.length===estateRows.length&&estate.every(e=>money(e.amountOre)&&e.amountOre>0&&l.entries.filter(x=>x.ref===e.ref).length===1&&estateRows.filter(x=>['ref','businessId','productId','units','amountOre','minute','placeId'].every(k=>x[k]===e[k])).length===1);
  const estateSpentOre=estate.reduce((n,e)=>sum(n,e.amountOre),0);
- const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre+dividendsReceivedOre-sharesPurchasedOre+sharesSoldOre+received-lent-repaid+collected-bankCapital-deposited+withdrawn+bankBorrowed-bankRepaid-estateSpentOre;
- return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),...(dividends.length?{dividendsReceivedOre}:{}),...(equity.length?{sharesPurchasedOre,sharesSoldOre}:{}),...(credit.length?{loanReceivedOre:received,loanLentOre:lent,loanRepaidOre:repaid,loanCollectedOre:collected}:{}),...(bank.length?{bankCapitalOre:bankCapital,bankDepositedOre:deposited,bankWithdrawnOre:withdrawn,...(bankBorrowed||bankRepaid?{bankBorrowedOre:bankBorrowed,bankRepaidOre:bankRepaid}:{})}:{}),...(estate.length?{estateSpentOre}:{}),ok:paired&&salesValid&&capitalValid&&dividendsValid&&equityValid&&creditValid&&bankValid&&estateValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
+ const wageTaxPaidOre=payrollTaxEvidence(s,l);
+ const expected=l.openingBalanceOre+l.paidWagesOre-wageTaxPaidOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre+dividendsReceivedOre-sharesPurchasedOre+sharesSoldOre+received-lent-repaid+collected-bankCapital-deposited+withdrawn+bankBorrowed-bankRepaid-estateSpentOre;
+ return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,...(s.publicFinance?{wageTaxPaidOre,netWagesOre:l.paidWagesOre-wageTaxPaidOre}:{}),earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),...(dividends.length?{dividendsReceivedOre}:{}),...(equity.length?{sharesPurchasedOre,sharesSoldOre}:{}),...(credit.length?{loanReceivedOre:received,loanLentOre:lent,loanRepaidOre:repaid,loanCollectedOre:collected}:{}),...(bank.length?{bankCapitalOre:bankCapital,bankDepositedOre:deposited,bankWithdrawnOre:withdrawn,...(bankBorrowed||bankRepaid?{bankBorrowedOre:bankBorrowed,bankRepaidOre:bankRepaid}:{})}:{}),...(estate.length?{estateSpentOre}:{}),ok:paired&&salesValid&&capitalValid&&dividendsValid&&equityValid&&creditValid&&bankValid&&estateValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
 }
 
 // A view of the single agreed bill and separate personal contributions.
