@@ -10,10 +10,10 @@ export function replayOperatingCash(h,events){
  const loanRefs=new Map(),loanPayments=new Set();
  let loanWrittenOffOre=0,billsWrittenOffOre=0,liquidated=false,estateReceiptsOre=0;
  const estateRefs=new Set();
- let formationCostOre=0,trainingExpenseOre=0,equipmentInvestmentOre=0,depreciationOre=0,maintenanceExpenseOre=0;
+ let educationExpenseOre=0,formationCostOre=0,trainingExpenseOre=0,equipmentInvestmentOre=0,depreciationOre=0,maintenanceExpenseOre=0;
  const maintenanceRefs=new Set();
  const equipmentValues=new Map();
- const trainingRefs=new Set();
+ const trainingRefs=new Set(),educationRefs=new Set();
  events=[...events].sort((a,b)=>a.minute-b.minute||a.order-b.order);
  let balanceOre=h.openingCashOre,assessedOre=0,paidOre=0,arrearsOre=0;
  for(const e of events){
@@ -53,6 +53,12 @@ export function replayOperatingCash(h,events){
   else if(e.kind==='formation-cost'){
    if(formationCostOre||!int(e.amount)||!e.amount||e.amount>balanceOre||!capitalRefs.size)throw Error('Unfunded formation expense');
    formationCostOre=e.amount;balanceOre-=e.amount;
+  }
+  else if(e.kind==='education-session-debit'){
+   const free=balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre;
+   if(!int(e.amount)||!e.amount||typeof e.ref!=='string'||educationRefs.has(e.ref)||e.amount>free)throw Error('Unfunded or duplicate education expense');
+   educationRefs.add(e.ref);balanceOre-=e.amount;educationExpenseOre+=e.amount;
+   if(!int(educationExpenseOre))throw Error('Unsafe education expenses');
   }
   else if(e.kind==='training-debit'){
    const free=balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre;
@@ -95,7 +101,7 @@ export function replayOperatingCash(h,events){
   else if(e.kind==='dividend-debit'){
    // Conservative cash distribution limit: cover accrued costs, committed
    // freight and wages, existing cash reserve and all paid-in principal.
-   const profit=receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre-loanInterestPaidOre-formationCostOre-trainingExpenseOre-depreciationOre-maintenanceExpenseOre;
+   const profit=receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre-loanInterestPaidOre-formationCostOre-trainingExpenseOre-educationExpenseOre-depreciationOre-maintenanceExpenseOre;
    const headroom=balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre;
    const principalFloor=balanceOre-h.openingCashOre-contributedCapitalOre;
    if(!int(e.amount)||e.amount===0||typeof e.ref!=='string'||dividendRefs.has(e.ref)||arrearsOre>0||loanPrincipalOre>0||e.amount>Math.min(profit,headroom,principalFloor))throw Error('Unfunded or duplicate dividend');
@@ -113,7 +119,7 @@ export function replayOperatingCash(h,events){
  }
  const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre);
 
- const distributableOre=liquidated||arrearsOre>0||loanPrincipalOre>0?0:Math.max(0,Math.min(availableOre,balanceOre-h.openingCashOre-contributedCapitalOre,receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre-loanInterestPaidOre-formationCostOre-trainingExpenseOre-depreciationOre-maintenanceExpenseOre));
+ const distributableOre=liquidated||arrearsOre>0||loanPrincipalOre>0?0:Math.max(0,Math.min(availableOre,balanceOre-h.openingCashOre-contributedCapitalOre,receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre-loanInterestPaidOre-formationCostOre-trainingExpenseOre-educationExpenseOre-depreciationOre-maintenanceExpenseOre));
  if(!int(distributableOre))throw Error('Unsafe dividend headroom');
- return {...(maintenanceRefs.size?{maintenanceExpenseOre}:{}),...(equipmentValues.size?{equipmentInvestmentOre,depreciationOre,equipmentBookValueOre:equipmentInvestmentOre-depreciationOre}:{}),...(trainingRefs.size?{trainingExpenseOre}:{}),...(formationCostOre?{formationCostOre}:{}),...(estateRefs.size?{estateReceiptsOre}:{}),...(liquidated?{liquidation:{loanWrittenOffOre,billsWrittenOffOre}}:{}),...(loanRefs.size?{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}:{}),...(capitalRefs.size?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
+ return {...(educationRefs.size?{educationExpenseOre}:{}),...(maintenanceRefs.size?{maintenanceExpenseOre}:{}),...(equipmentValues.size?{equipmentInvestmentOre,depreciationOre,equipmentBookValueOre:equipmentInvestmentOre-depreciationOre}:{}),...(trainingRefs.size?{trainingExpenseOre}:{}),...(formationCostOre?{formationCostOre}:{}),...(estateRefs.size?{estateReceiptsOre}:{}),...(liquidated?{liquidation:{loanWrittenOffOre,billsWrittenOffOre}}:{}),...(loanRefs.size?{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}:{}),...(capitalRefs.size?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
 }
