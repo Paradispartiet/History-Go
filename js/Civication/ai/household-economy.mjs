@@ -282,7 +282,7 @@ export function publicHouseholdFlows(s){
  }
  return {taxOre,assistanceOre};
 }
-export function observeEconomy(s,publicAvailable=()=>Number.MAX_SAFE_INTEGER){
+export function observeEconomy(s,publicAvailable=()=>Number.MAX_SAFE_INTEGER,stabilizationAvailable=()=>0){
  const now=s.calendar.minute;
  for(const [id,l] of Object.entries(s.economy.accounts)){
   const a=s.calendar.agents[id],p=s.profiles[id].economyPolicy;
@@ -308,6 +308,10 @@ export function observeEconomy(s,publicAvailable=()=>Number.MAX_SAFE_INTEGER){
   const support=need?Math.min(need,publicAvailable(s)):0;
   if(!money(support))throw Error('Invalid public assistance headroom');
   if(support){a.balanceOre=sum(a.balanceOre,support);l.aidOre=sum(l.aidOre,support);entry(l,'assistance',now,support);}
+  const unmet=Math.max(0,p.foodReserveOre+committed-a.balanceOre);
+  const supplement=unmet?Math.min(unmet,stabilizationAvailable(s,id)):0;
+  if(!money(supplement))throw Error('Invalid stabilization assistance');
+  if(supplement){a.balanceOre=sum(a.balanceOre,supplement);l.aidOre=sum(l.aidOre,supplement);entry(l,'assistance',now,supplement,'9d76-stabilization');}
   if(day%30===0){
    const due=sum(p.rentOre,p.fixedOre);l.billsAssessedOre=sum(l.billsAssessedOre,due);l.arrearsOre=sum(l.arrearsOre,due);entry(l,'bills-assessed',now,due,p.sharedHousing?JSON.stringify(['9d31-housing',p.sharedHousing.householdId,day]):null);
   }
