@@ -3574,8 +3574,15 @@ function reinvestmentDecision(s,p){
 }
 function planAutonomousReinvestment(s){
  if(s.calendar.minute%1440!==0)return;
- for(const p of s.calendar.autonomousReinvestmentPolicies??[]){
-  const d=reinvestmentDecision(s,p);if(!d.ready)continue;
+ // Re-rank after every settlement: a shared budget and cash balance can change.
+ // At most one renewal per product per day, so the same observed sales gap
+ // cannot authorize multiple replacements in the same allocation round.
+ const considered=new Set();
+ while(true){
+  const candidates=capitalAllocationCandidates(s).filter(d=>d.ready&&!considered.has(d.assetId));
+  if(!candidates.length)break;
+  const d=candidates[0],p=s.calendar.autonomousReinvestmentPolicies.find(x=>x.assetId===d.assetId);
+  considered.add(p.assetId);
   const wear=s.calendar.equipmentWearPolicies.find(x=>x.assetId===p.assetId);
   let next=replaceFullyDepreciatedEquipment(s,{synthetic:true,accepted:true,businessId:p.businessId,assetId:p.assetId,newAssetId:p.newAssetId,name:p.name,costOre:p.replacementCostOre,usefulLifeDays:p.replacementLifeDays,installationMinutes:p.installationMinutes});
   next=enableEquipmentWear(next,{synthetic:true,accepted:true,businessId:p.businessId,assetId:p.newAssetId,blocksBetweenServices:wear.blocksBetweenServices,serviceMinutes:wear.serviceMinutes,serviceCostOre:p.newServiceCostOre});
@@ -3628,4 +3635,29 @@ export function businessReinvestmentBudgetReview(s,businessId){
  const policy=(w.reinvestmentBudgets??[]).find(x=>x.businessId===businessId);
  if(!policy)return null;
  return {synthetic:true,authority:'read-only',minute:w.minute,policy:{...policy},period:reinvestmentBudgetAt(w,businessId,w.minute),scope:'Fixed periods beginning at the next midnight, no rollover. Counts autonomous replacements only; no new cash, no renewed asset authorization.'};
+}
+
+
+// 9D-51F6: deterministic marginal allocation. Gross receipts less purchase
+// price are an upper bound, not net profit; no claim of portfolio optimality.
+function capitalAllocationCandidates(s){
+ const w=s.calendar,rows=[];
+ for(const p of w.autonomousReinvestmentPolicies??[]){
+  const d=reinvestmentDecision(s,p);
+  const assignment=(w.equipmentAssignments??[]).find(x=>x.assetId===p.assetId);
+  const productId=w.catalog[assignment?.eventId]?.businessEmployment?.production?.eventId;
+  const start=Math.floor(w.minute/1440)*1440;
+  const already=(w.equipmentReplacements??[]).some(x=>x.autonomousReinvestment===true&&x.businessId===p.businessId&&x.minute>=start&&x.minute<=w.minute&&(w.catalog[(w.equipmentAssignments??[]).find(a=>a.assetId===x.oldAssetId)?.eventId]?.businessEmployment?.production?.eventId===productId));
+  const blocked=d.ready&&(!productId||already);
+  rows.push({...d,productId:productId??null,ready:d.ready&&!blocked,reason:blocked?(already?'product-demand-already-allocated':'missing-product'):d.reason,
+   grossLessUpfrontOre:d.ready?d.proposal.grossLessUpfrontOre:0,
+   saleSupportedUnits:d.ready?d.proposal.saleSupportedUnits:0,
+   costOre:p.replacementCostOre});
+ }
+ return rows.sort((a,b)=>cmp(a.businessId,b.businessId)||Number(b.ready)-Number(a.ready)||b.grossLessUpfrontOre-a.grossLessUpfrontOre||b.saleSupportedUnits-a.saleSupportedUnits||a.costOre-b.costOre||cmp(a.assetId,b.assetId));
+}
+export function businessCapitalAllocationReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const rows=capitalAllocationCandidates(next).filter(x=>x.businessId===businessId);
+ return {synthetic:true,authority:'read-only',businessId,minute:next.calendar.minute,budget:reinvestmentBudgetAt(next.calendar,businessId,next.calendar.minute),rows,preferredAssetId:rows.find(x=>x.ready)?.assetId??null,scope:'Rank individually eligible renewals by historical gross value less purchase price, supported units, lower cost and stable asset ID. Re-evaluate after each purchase; at most one automatic replacement per product per simulation day. No net profit forecast or globally optimal portfolio.'};
 }
