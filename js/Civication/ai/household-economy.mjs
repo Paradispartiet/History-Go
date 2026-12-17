@@ -256,9 +256,15 @@ export function planWork(s,limit=120,groceryEligible,businessFunding=()=>false){
 }
 function entry(a,kind,minute,amountOre,ref=null){a.entries.push({kind,minute,amountOre,ref});}
 function wageTaxOre(s,grossOre){
- const bps=s.publicFinance?.wageTaxBps??0;
- if(!money(bps)||bps>10000||!money(grossOre*bps))throw Error('Unsafe wage tax');
- return Math.floor(grossOre*bps/10000);
+ const p=s.publicFinance,bps=p?.wageTaxBps??0,brackets=p?.weeklyTaxBrackets;
+ if(!money(grossOre)||!money(bps)||bps>10000)throw Error('Unsafe wage tax');
+ if(brackets===undefined){if(!money(grossOre*bps))throw Error('Unsafe wage tax');return Math.floor(grossOre*bps/10000);}
+ let numerator=0;
+ for(let i=0;i<brackets.length;i++){
+  const b=brackets[i],upper=brackets[i+1]?.fromOre??grossOre,portion=Math.max(0,Math.min(grossOre,upper)-b.fromOre);
+  numerator=sum(numerator,portion*b.rateBps);
+ }
+ return Math.floor(numerator/10000);
 }
 function payrollTaxEvidence(s,l){
  const rows=l.entries.filter(e=>e.kind==='wage-tax'),payroll=l.entries.filter(e=>e.kind==='payroll');
