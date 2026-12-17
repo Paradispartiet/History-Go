@@ -13,6 +13,7 @@ export function validateCareerCatalog(calendar,c){
   const e=calendar.catalog[q.eventId];
   check(own(calendar.catalog,q.eventId)&&e.kind==='study'&&e.priceOre===0&&int(e.durationMinutes)&&e.durationMinutes>0&&e.durationMinutes<=120,'Invalid study event');
   check(Array.isArray(q.questions)&&q.questions.length>=4&&q.questions.every(x=>str(x.id)&&str(x.prompt)&&Array.isArray(x.options)&&x.options.length===3&&x.options.every(str)&&new Set(x.options).size===3&&int(x.correct)&&x.correct<3)&&new Set(q.questions.map(x=>x.id)).size===q.questions.length&&int(q.passCount)&&q.passCount>=Math.ceil(q.questions.length*.75)&&q.passCount<=q.questions.length,'Invalid multiple choice exam');
+  check(q.dailyStudySlots===undefined||int(q.dailyStudySlots)&&q.dailyStudySlots<=1000,'Invalid daily study capacity');
   ids.add(q.id);certs.add(q.certificate);
  }
  const known=new Set();
@@ -22,6 +23,9 @@ export function validateCareerCatalog(calendar,c){
   const e=calendar.catalog[j.eventId];check(own(calendar.catalog,j.eventId)&&e.kind==='work'&&e.priceOre===0&&e.durationMinutes>0&&e.durationMinutes<=120&&e.durationMinutes<=j.endMinute-j.startMinute,'Invalid job event');
   ids.add(j.id);
  }
+ const studyChanges=c.studyCapacityChanges??[],studyKeys=new Set();
+ check(Array.isArray(studyChanges),'Invalid study capacity changes');
+ for(const x of studyChanges){const k=JSON.stringify([x?.courseId,x?.day]);check(c.courses.some(q=>q.id===x?.courseId&&q.dailyStudySlots!==undefined)&&int(x.day)&&int(x.slots)&&x.slots<=1000&&!studyKeys.has(k),'Invalid study capacity change');studyKeys.add(k);}
  const changes=c.marketChanges??[];check(Array.isArray(changes),'Invalid market changes');
  const seen=new Set();for(const x of changes){const k=JSON.stringify([x.jobId,x.day]);const j=c.jobs.find(j=>j.id===x.jobId);check(j&&int(x.day)&&x.day>=j.opensDay&&int(x.positions)&&!seen.has(k),'Invalid market change');seen.add(k);}
 }
@@ -104,17 +108,44 @@ export function runLaborMarket(s,hiringCapacity=(_s,_job,free)=>free,offerRate=(
   }
  }
 }
+function dailyStudyCapacity(c,q,day){
+ const changes=(c.catalog.studyCapacityChanges??[]).filter(x=>x.courseId===q.id&&x.day<=day).sort((a,b)=>a.day-b.day);
+ return changes.at(-1)?.slots??q.dailyStudySlots??null;
+}
+function studySessions(s,q,day){
+ const from=day*1440,to=from+1440,rows=[];
+ for(const l of s.calendar.legs){
+  if(l.type!=='event'||l.status==='cancelled'||l.start<from||l.start>=to||!l.bookingId.startsWith('["study8g",'))continue;
+  const key=JSON.parse(l.bookingId);
+  if(key[3]!==q.id)continue;
+  if(key[1]!==l.actorId||key[2]!==l.start||!s.career.actors[l.actorId]?.reservations.some(r=>r.bookingId===l.bookingId&&r.courseId===q.id)||!s.calendar.bookings.some(b=>b.id===l.bookingId&&b.eventId===q.eventId&&b.members.length===1&&b.members[0]===l.actorId))throw Error('Invalid study seat evidence');
+  rows.push(l);
+ }
+ if(new Set(rows.map(l=>l.bookingId)).size!==rows.length)throw Error('Duplicate study seat');
+ return rows;
+}
+export function studyCapacityReview(s,day=Math.floor(s.calendar.minute/1440)){
+ check(s?.synthetic===true&&s.career?.version===1&&!s.calendar.archive&&int(day)&&day<=Math.floor(s.calendar.minute/1440),'Invalid education capacity review');
+ const courses=s.career.catalog.courses.map(q=>{
+  const capacity=dailyStudyCapacity(s.career,q,day),sessions=studySessions(s,q,day);
+  check(capacity===null||sessions.length<=capacity,'Exceeded daily study capacity');
+  return {courseId:q.id,capacity,bookedSessions:sessions.length,completedSessions:sessions.filter(l=>l.status==='completed').length,uniqueLearners:new Set(sessions.map(l=>l.actorId)).size,remainingSlots:capacity===null?null:capacity-sessions.length,learnerIds:[...new Set(sessions.map(l=>l.actorId))].sort(cmp)};
+ });
+ return {synthetic:true,authority:'read-only',day,courses,scope:'Daily course-session starts, not annual enrollment or physical venue occupancy. Actual bookings also obey calendar capacity.'};
+}
 export function planStudy(s,limit=120,marketProposals=[]){
- const now=s.calendar.minute,ids=Object.keys(s.career.actors).sort(cmp),offset=s.decisions%Math.max(1,ids.length);
+ const now=s.calendar.minute,day=Math.floor(now/DAY),ids=Object.keys(s.career.actors).sort(cmp),bounded=s.career.catalog.courses.some(q=>q.dailyStudySlots!==undefined),offset=(s.decisions+(bounded?day:0))%Math.max(1,ids.length);
+ const limits=new Map();
+ for(const q of s.career.catalog.courses){const cap=dailyStudyCapacity(s.career,q,day);if(cap!==null){const used=studySessions(s,q,day);check(used.length<=cap,'Exceeded daily study capacity');limits.set(q.id,{remaining:cap-used.length,learners:new Set(used.map(l=>l.actorId))});}}
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
   const a=s.career.actors[id],p=s.profiles[id],agent=s.calendar.agents[id];
   if(!available(s,id)||p.needs.hunger>=95||p.needs.fatigue>=95)continue;
   // Study occurs only at a verified co-located synthetic venue; no inferred routes.
-  const q=s.career.catalog.courses.find(q=>(marketProposals.some(r=>r.actorId===id&&r.courseId===q.id)||effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=now&&r.courseIds.includes(q.id)))||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
+  const q=s.career.catalog.courses.find(q=>(!limits.has(q.id)||(limits.get(q.id).remaining>0&&!limits.get(q.id).learners.has(id)))&&(marketProposals.some(r=>r.actorId===id&&r.courseId===q.id)||effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=now&&r.courseIds.includes(q.id)))||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
   if(!q)continue;
   const e=s.calendar.catalog[q.eventId],bookingId=JSON.stringify(['study8g',id,now,q.id]);
   const r=reserve(s.calendar,{bookingId,eventId:e.id,start:now,members:[id],accepted:[id]});
-  if(r.ok){s.calendar=r.world;a.reservations.push({bookingId,courseId:q.id,minutes:e.durationMinutes,credited:false});}
+  if(r.ok){s.calendar=r.world;a.reservations.push({bookingId,courseId:q.id,minutes:e.durationMinutes,credited:false});if(limits.has(q.id)){const slot=limits.get(q.id);slot.remaining--;slot.learners.add(id);}}
  }
 }
 export function observeCareer(s){
