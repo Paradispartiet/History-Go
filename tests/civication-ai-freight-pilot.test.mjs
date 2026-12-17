@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {replayOperatingCash} from '../js/Civication/ai/operating-cash.mjs';
 import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview,businessCycleReview,stabilizationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview,businessCycleReview,stabilizationReview,publicRetrainingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -811,4 +811,35 @@ test('9D-76 reserve and expiration limit stabilization even when ordinary need p
  for(let day=1;day<=23;day++)s=advancePilot(s,day*1440);
  const r=stabilizationReview(s);assert.equal(r.paidOre,500);assert.equal(r.window.active,false);assert.equal(publicFinanceReview(s).balanceOre,1000);
  assert.throws(()=>stabilizerFixture({maxDays:0}));
+});
+
+function publicRetrainingFixture({openingCashOre=4000,targetPositions=1,consent=true}={}){
+ const base=macroFixture(),w=structuredClone(base.calendar),profiles=structuredClone(base.profiles);
+ delete w.catalog.finished;delete w.catalog.make.businessEmployment.production;
+ w.catalog.study={id:'study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+ w.catalog.retrain={id:'retrain',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+ w.catalog.newWork={id:'newWork',kind:'work',placeId:'a',durationMinutes:60,priceOre:0,businessEmployment:{synthetic:true,businessId:'supplier',wageOrePerHour:12000}};
+ for(const [id,p] of Object.entries(profiles)){p.economyPolicy.work=null;p.careerPolicy={enabled:true,aptitude:1,publicRetraining:consent&&id==='d3'};p.interests=['production','warehouse'];}
+ const questions=Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Question '+i,options:['Correct','Wrong A','Wrong B'],correct:0}));
+ const courses=[{id:'course',certificate:'cert',topicId:'production',requiredMinutes:60,prerequisites:[],eventId:'study',questions,passCount:3},{id:'retrain-course',certificate:'warehouse-cert',topicId:'warehouse',requiredMinutes:60,prerequisites:['cert'],eventId:'retrain',questions,passCount:3,dailyStudySlots:2,sessionFunding:{synthetic:true,accepted:true,businessId:'supplier',sessionCostOre:4000,budgetOre:8000,protectedOre:0,publicGrant:{synthetic:true,accepted:true,appropriationOre:8000,perSessionOre:4000}}}];
+ const job={id:'job',topicId:'production',requires:['cert'],positions:2,wageOrePerHour:12000,weekdays:[1,2,3,4,5,6],startMinute:0,endMinute:60,opensDay:1,eventId:'make'};
+ const jobs=[job,{...job,id:'new-job',topicId:'warehouse',requires:['warehouse-cert'],positions:1,opensDay:2,eventId:'newWork'}];
+ const marketChanges=[{jobId:'job',day:2,positions:0},{jobId:'new-job',day:2,positions:targetPositions}];
+ const publicFinance={synthetic:true,accepted:true,openingCashOre,wageTaxBps:0,retraining:{synthetic:true,accepted:true,courseIds:['retrain-course'],minimumJoblessDays:0}};
+ return startPilot(w,profiles,{synthetic:true,careerCatalog:{courses,jobs,marketChanges},publicFinance});
+}
+test('9D-77 displaced consenting worker earns a public certificate and enters a funded vacancy',()=>{
+ let s=publicRetrainingFixture();s=advancePilot(s,1440);assert.equal(publicRetrainingReview(s).participants.length,0);
+ s=advancePilot(s,2880);assert.equal(s.career.hires.filter(x=>x.jobId==='job').length,2);assert.equal(publicRetrainingReview(s).paidOre,0);
+ for(let day=3;day<=4;day++)s=advancePilot(s,day*1440);
+ const before=JSON.stringify(s),r=publicRetrainingReview(s);
+ assert.equal(r.participants.length,1);assert.equal(r.participants[0].actorId,'d3');assert.equal(r.certifiedParticipants,1);assert.equal(r.subsequentlyHired,1);assert.equal(r.participants[0].currentJobId,'new-job');
+ assert.equal(r.paidOre,4000);assert.equal(publicFinanceReview(s).educationPaidOre,4000);assert.equal(publicFinanceReview(s).balanceOre,0);assert.equal(s.career.actors.d4.jobId,null);assert.equal(JSON.stringify(s),before);
+ assert.deepEqual(publicRetrainingReview(JSON.parse(before)),r);
+});
+test('9D-77 no public retraining without consent, funded vacancy or treasury capacity',()=>{
+ for(const options of [{consent:false},{targetPositions:0},{openingCashOre:3999}]){
+  let s=publicRetrainingFixture(options);for(let day=1;day<=4;day++)s=advancePilot(s,day*1440);
+  assert.equal(publicRetrainingReview(s).participants.length,0);assert.equal(publicFinanceReview(s).educationPaidOre,0);
+ }
 });
