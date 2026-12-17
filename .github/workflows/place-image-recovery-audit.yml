@@ -4,7 +4,6 @@ on:
     paths:
       - 'scripts/audit-place-image-recovery.mjs'
       - '.github/workflows/place-image-recovery-audit.yml'
-      - 'data/places/places_index.json'
   workflow_dispatch:
     inputs:
       baseline:
@@ -13,6 +12,9 @@ on:
         default: fbda1eec05e8a9fc9567b6bb12c3c608edff1db4
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   audit:
     runs-on: ubuntu-latest
