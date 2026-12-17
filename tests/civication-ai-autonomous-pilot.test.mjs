@@ -5352,3 +5352,13 @@ test('9D-51F15 rejection and expiry never debit owners; conflicting or unauthori
  const e=respondRecoveryNegotiation(a,{...terms,response:'accept'}),bad=structuredClone(e);bad.calendar.recoveryNegotiations[0].settlement.amountOre++;
  assert.throws(()=>businessRecoveryNegotiationReview(bad,'reuse-store'));
 });
+
+test('9D-51F15 changed funding need triggers autonomous business rejection rather than an unnecessary owner debit',()=>{
+ const a=advanceTo(enableRecoveryNegotiations(financialRecoveryFixture(130000,140000),recoveryNegotiationTerms),10081),o=businessRecoveryNegotiationReview(a,'reuse-store').offers[0];
+ const b=respondRecoveryNegotiation(a,{synthetic:true,offerId:o.id,actorId:o.actorId,response:'counter',amountOre:10000});
+ const c=settleBusinessCapital(b,{synthetic:true,businessId:'reuse-store',roundId:'separate-recovery-round',contributions:[{synthetic:true,accepted:true,actorId:o.actorId,amountOre:30000}]});
+ const d=advanceTo(c,11521),r=businessRecoveryNegotiationReview(d,'reuse-store').offers[0];
+ assert.equal(r.status,'rejected');assert.equal(r.rejection.reason,'business-declined');assert.equal(r.rejection.minute,11520);
+ assert.equal(businessCapitalReview(d,'reuse-store').totalOre,75000);
+ assert.ok(businessEconomyReview(d,'reuse-store').ok);assert.ok(Object.keys(d.profiles).every(id=>reconcileEconomy(d,id).ok));
+});
