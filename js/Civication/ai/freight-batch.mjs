@@ -60,7 +60,7 @@ export function projectFreightBatch(w,opening,orders,contracts,cancellations=[],
 // 9D-50D: deterministic opt-in spot-market batch. One authoritative
 // headroom snapshot; cumulative reservations for both sides, not new wallets.
 // Only authored driver/route offers. No multi-stop routing or ledger mutation.
-export function allocateFreightMarket(w,opening,demands,offers,businessReviews,history=null){
+export function allocateFreightMarket(w,opening,demands,offers,businessReviews,history=null,capacityLimits=[]){
  const nat=n=>Number.isSafeInteger(n)&&n>=0;
  const str=x=>typeof x==='string'&&x.trim().length>0;
  const req=(ok,msg)=>{if(!ok)throw Error(msg)};
@@ -72,6 +72,10 @@ export function allocateFreightMarket(w,opening,demands,offers,businessReviews,h
  for(const r of businessReviews){req(r?.synthetic===true&&r.ok===true&&str(r.businessId)&&nat(r.availableOre)&&!headroom.has(r.businessId),'Invalid authoritative business review');headroom.set(r.businessId,r.availableOre)}
  req(demands.every(d=>d?.synthetic===true&&str(d.id)&&str(d.supplierId)&&str(d.buyerId)&&d.buyerId!==d.supplierId&&str(d.productId)&&str(d.originPlaceId)&&str(d.destinationPlaceId)&&d.originPlaceId!==d.destinationPlaceId&&nat(d.units)&&d.units>0&&nat(d.goodsOre)&&d.goodsOre>0&&nat(d.maxFreightOre)&&d.maxFreightOre>0&&nat(d.deadlineMinute)&&d.deadlineMinute>=w.minute)&&new Set(demands.map(d=>d.id)).size===demands.length,'Invalid market demand');
  req(offers.every(o=>o?.synthetic===true&&str(o.id)&&o.contract?.synthetic===true&&o.terms?.synthetic===true&&o.terms.driverId===o.contract.driverId&&o.terms.carrierId===o.contract.carrierId&&nat(o.markupBps)&&o.markupBps<=10000)&&new Set(offers.map(o=>o.id)).size===offers.length,'Invalid market offer');
+ const limits=new Map();
+ req(Array.isArray(capacityLimits),'Invalid capacity limits');
+ for(const x of capacityLimits){const k=JSON.stringify([x.carrierId,x.day]);req(str(x.carrierId)&&nat(x.day)&&nat(x.remaining)&&!limits.has(k),'Invalid capacity limit');limits.set(k,x.remaining);}
+ const slot=o=>JSON.stringify([o.contract.carrierId,Math.floor(o.contract.departMinute/1440)]);
  let world=w;
  for(const d of [...demands].sort((a,b)=>a.deadlineMinute-b.deadlineMinute||cmp(a.id,b.id))){
   req(!oldIds.has(d.id),'Repeated historical demand identity');
@@ -80,7 +84,7 @@ export function allocateFreightMarket(w,opening,demands,offers,businessReviews,h
   req(Array.isArray(alternatives)&&alternatives.every(x=>x?.synthetic===true&&str(x.supplierId)&&x.supplierId!==d.buyerId&&str(x.originPlaceId)&&x.originPlaceId!==d.destinationPlaceId&&nat(x.goodsOre)&&x.goodsOre>0)&&new Set([d.supplierId,...alternatives.map(x=>x.supplierId)]).size===alternatives.length+1,'Invalid alternative supplier');
   const sources=[{supplierId:d.supplierId,originPlaceId:d.originPlaceId,goodsOre:d.goodsOre},...alternatives];
   for(const supplier of sources)for(const o of offers){
-   if(usedOffers.has(o.id)||o.contract.carrierId===supplier.supplierId||o.contract.carrierId===d.buyerId)continue;
+   if(usedOffers.has(o.id)||limits.get(slot(o))===0||o.contract.carrierId===supplier.supplierId||o.contract.carrierId===d.buyerId)continue;
    const route=world.routes.find(r=>r.id===o.contract.routeId);
    if(!route||route.from!==supplier.originPlaceId||route.to!==d.destinationPlaceId)continue;
    try{
@@ -106,7 +110,7 @@ export function allocateFreightMarket(w,opening,demands,offers,businessReviews,h
   const best=candidates[0];
   if(!best){unfilled.push({demandId:d.id,reason:'no-feasible-funded-offer'});continue}
   const {o,order,quote,arrival,reservation}=best;
-  world=reservation.world;usedOffers.add(o.id);orders.push(order);contracts.push({shipmentId:d.id,...structuredClone(o.contract)});
+  world=reservation.world;usedOffers.add(o.id);if(limits.has(slot(o)))limits.set(slot(o),limits.get(slot(o))-1);orders.push(order);contracts.push({shipmentId:d.id,...structuredClone(o.contract)});
   headroom.set(d.buyerId,headroom.get(d.buyerId)-quote.buyerReserveOre);
   headroom.set(order.carrierId,headroom.get(order.carrierId)-quote.carrierReserveOre);
   accepted.push({demandId:d.id,offerId:o.id,arrivalMinute:arrival,quote,terms:structuredClone(o.terms)});
