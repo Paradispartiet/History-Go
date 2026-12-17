@@ -884,6 +884,7 @@ function initializeBusinesses(s,initial=false){
  validateCapitalStrategy(s,contracts);
  validateCapitalForecasts(s);
  validateCapitalCalibration(s,contracts);
+ validateCapitalRisk(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -3631,7 +3632,8 @@ function planAutonomousReinvestment(s){
   const settlement=next.calendar.equipmentReplacements.find(x=>x.oldAssetId===p.assetId);
   settlement.autonomousReinvestment=true;
   settlement.capitalForecast=capitalForecastSnapshot(p,d,s.calendar.minute);
-  validateAutonomousReinvestment(next,next.businessContracts??[]);validateReinvestmentBudgets(next,next.businessContracts??[]);validateCapitalForecasts(next);s.calendar=next.calendar;
+  if(d.risk)settlement.capitalRisk=structuredClone(d.risk);
+  validateAutonomousReinvestment(next,next.businessContracts??[]);validateReinvestmentBudgets(next,next.businessContracts??[]);validateCapitalForecasts(next);validateCapitalRisk(next,next.businessContracts??[]);s.calendar=next.calendar;
  }
 }
 export function autonomousReinvestmentReview(s,assetId){
@@ -3705,13 +3707,21 @@ function capitalAllocationCandidates(s){
    if(!forecasts.has(p.businessId))forecasts.set(p.businessId,businessCapitalForecastReview(s,p.businessId));
    calibration=capitalCalibrationAssessment(forecasts.get(p.businessId),calibrationPolicy,{productId,horizonDays:p.horizonDays,baselineGrossOre:learning?.cappedGrossOre??d.proposal.grossValueCeilingOre,purchaseOre:p.replacementCostOre,serviceReserveOre:p.newServiceCostOre,minimumCoverageBps:strategy?.minimumCoverageBps??10000});
   }
-  const ready=d.ready&&!blocked&&learning?.approved!==false&&calibration?.approved!==false;
-  rows.push({...d,productId:productId??null,ready,reason:blocked?(already?'product-demand-already-allocated':'missing-product'):learning?.approved===false?learning.reason:calibration?.approved===false?calibration.reason:d.reason,learning,calibration,
+  const riskPolicy=(w.capitalRiskPolicies??[]).find(x=>x.businessId===p.businessId&&x.effectiveMinute<=w.minute);
+  let risk=null;
+  if(riskPolicy&&d.ready&&!blocked&&learning?.approved!==false&&calibration?.approved!==false){
+   const h=(s.businessContracts??[]).find(x=>x.businessId===p.businessId),cash=businessEconomyReview(s,p.businessId);
+   if(!cash.ok)throw Error('Unreconciled capital risk accounts');
+   const freeCashOre=Math.max(0,cash.availableOre-negotiationExistingBlockCost(s,h,null));
+   risk=capitalRiskAssessment(riskPolicy,{baseGrossOre:calibration?.adjustedGrossOre??learning?.cappedGrossOre??d.proposal.grossValueCeilingOre,ceilingGrossOre:d.proposal.grossValueCeilingOre,purchaseOre:p.replacementCostOre,serviceReserveOre:p.newServiceCostOre,freeCashOre});
+  }
+  const ready=d.ready&&!blocked&&learning?.approved!==false&&calibration?.approved!==false&&risk?.approved!==false;
+  rows.push({...d,productId:productId??null,ready,reason:blocked?(already?'product-demand-already-allocated':'missing-product'):learning?.approved===false?learning.reason:calibration?.approved===false?calibration.reason:risk?.approved===false?risk.reason:d.reason,learning,calibration,risk,
    grossLessUpfrontOre:d.ready?d.proposal.grossLessUpfrontOre:0,
    saleSupportedUnits:d.ready?d.proposal.saleSupportedUnits:0,
    costOre:p.replacementCostOre});
  }
- return rows.sort((a,b)=>cmp(a.businessId,b.businessId)||Number(b.ready)-Number(a.ready)||(b.calibration?.adjustedSurplusOre??b.learning?.adjustedSurplusOre??b.grossLessUpfrontOre)-(a.calibration?.adjustedSurplusOre??a.learning?.adjustedSurplusOre??a.grossLessUpfrontOre)||b.saleSupportedUnits-a.saleSupportedUnits||a.costOre-b.costOre||cmp(a.assetId,b.assetId));
+ return rows.sort((a,b)=>cmp(a.businessId,b.businessId)||Number(b.ready)-Number(a.ready)||(b.risk?.base.capitalSurplusOre??b.calibration?.adjustedSurplusOre??b.learning?.adjustedSurplusOre??b.grossLessUpfrontOre)-(a.risk?.base.capitalSurplusOre??a.calibration?.adjustedSurplusOre??a.learning?.adjustedSurplusOre??a.grossLessUpfrontOre)||b.saleSupportedUnits-a.saleSupportedUnits||a.costOre-b.costOre||cmp(a.assetId,b.assetId));
 }
 export function businessCapitalAllocationReview(s,businessId){
  validate(s);const next=structuredClone(s);initializeBusinesses(next);
@@ -3938,4 +3948,51 @@ export function businessCapitalCalibrationReview(s,businessId,{productId,horizon
  if(!h?.products?.some(x=>x.eventId===productId)||!int(horizonDays)||horizonDays<1||horizonDays>90||!int(baselineGrossOre)||!int(purchaseOre)||!purchaseOre||!int(serviceReserveOre)||!Number.isSafeInteger(purchaseOre+serviceReserveOre))throw Error('Invalid calibration scenario');
  const strategy=(w.capitalStrategyPolicies??[]).find(x=>x.businessId===businessId&&x.effectiveMinute<=w.minute),active=w.minute>=p.effectiveMinute;
  return {synthetic:true,authority:'read-only',businessId,minute:w.minute,policy:{...p},active,assessment:active?capitalCalibrationAssessment(businessCapitalForecastReview(next,businessId),p,{productId,horizonDays,baselineGrossOre,purchaseOre,serviceReserveOre,minimumCoverageBps:strategy?.minimumCoverageBps??10000}):null,scope:'Most recent evaluated same-product and same-horizon forecasts only. Realized receipts divided by original pre-calibration baseline, capped at 100%; insufficient history leaves baseline unchanged. No upward speculation, no invented net profit. Stored sample amounts are consistency checked, not cryptographically verified.'};
+}
+
+
+// 9D-51F11: deterministic stress scenarios, not statistical probabilities.
+// The service allowance and protected cash floor are planning constraints,
+// not new journal entries or a permanently ring-fenced cash account.
+function capitalRiskAssessment(policy,{baseGrossOre,ceilingGrossOre,purchaseOre,serviceReserveOre,freeCashOre}){
+ const totalCostOre=purchaseOre+serviceReserveOre;
+ if(![baseGrossOre,ceilingGrossOre,purchaseOre,serviceReserveOre,freeCashOre,totalCostOre].every(int)||baseGrossOre>ceilingGrossOre)throw Error('Invalid capital risk scenario');
+ const downsideGrossOre=Number(BigInt(baseGrossOre)*BigInt(policy.downsideBps)/10000n);
+ const scenario=grossOre=>({grossOre,capitalSurplusOre:grossOre-totalCostOre});
+ const downside=scenario(downsideGrossOre),base=scenario(baseGrossOre),upside=scenario(ceilingGrossOre);
+ const downsideLossOre=Math.max(0,-downside.capitalSurplusOre),cashAfterReserveOre=freeCashOre-totalCostOre;
+ const reasons=[];
+ if(base.capitalSurplusOre<0)reasons.push('risk-base-uncovered');
+ if(cashAfterReserveOre<policy.minimumCashAfterOre)reasons.push('risk-cash-buffer');
+ if(downsideLossOre>policy.maximumDownsideLossOre)reasons.push('risk-downside-limit');
+ return {downsideBps:policy.downsideBps,minimumCashAfterOre:policy.minimumCashAfterOre,maximumDownsideLossOre:policy.maximumDownsideLossOre,purchaseOre,serviceReserveOre,totalCostOre,freeCashOre,cashAfterReserveOre,downside,base,upside,downsideLossOre,approved:reasons.length===0,reason:reasons[0]??'risk-limits-met',reasons};
+}
+function validateCapitalRisk(s,contracts){
+ const w=s.calendar,rows=w.capitalRiskPolicies??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore capital risk history');
+ for(const p of rows){
+  const wind=businessWindDownAt(w,p?.businessId);
+  if(p?.synthetic!==true||p.accepted!==true||!contracts.some(h=>h.businessId===p.businessId&&h.operations)||seen.has(p.businessId)||!int(p.publishedMinute)||p.publishedMinute>w.minute||wind&&p.publishedMinute>=wind.minute||p.effectiveMinute!==Math.floor(p.publishedMinute/1440)*1440+1440||!int(p.downsideBps)||p.downsideBps>10000||!int(p.minimumCashAfterOre)||p.minimumCashAfterOre>1000000000||!int(p.maximumDownsideLossOre)||p.maximumDownsideLossOre>1000000000)throw Error('Invalid capital risk policy');
+  seen.add(p.businessId);
+ }
+ for(const row of w.equipmentReplacements??[]){
+  const p=rows.find(x=>x.businessId===row.businessId&&x.effectiveMinute<=row.minute),r=row.capitalRisk,f=row.capitalForecast;
+  if(r===undefined){if(p&&row.autonomousReinvestment===true)throw Error('Missing capital risk snapshot');continue;}
+  if(!p||!f||row.autonomousReinvestment!==true||!r||!int(r.freeCashOre))throw Error('Invalid capital risk snapshot');
+  const expected=capitalRiskAssessment(p,{baseGrossOre:f.forecastGrossOre,ceilingGrossOre:f.scenarioGrossCeilingOre,purchaseOre:f.purchaseOre,serviceReserveOre:f.serviceReserveOre,freeCashOre:r.freeCashOre});
+  if(!expected.approved||JSON.stringify(r)!==JSON.stringify(expected))throw Error('Invalid capital risk snapshot');
+ }
+}
+export function enableBusinessCapitalRisk(s,{synthetic,accepted,businessId,downsideBps,minimumCashAfterOre,maximumDownsideLossOre}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit capital risk policy required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,businessId))throw Error('Business winding down');
+ (w.capitalRiskPolicies??=[]).push({synthetic:true,accepted:true,businessId,downsideBps,minimumCashAfterOre,maximumDownsideLossOre,publishedMinute:w.minute,effectiveMinute:Math.floor(w.minute/1440)*1440+1440});
+ validateCapitalRisk(next,next.businessContracts??[]);return next;
+}
+export function businessCapitalRiskReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ const p=(w.capitalRiskPolicies??[]).find(x=>x.businessId===businessId);
+ if(!p)return null;
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,policy:{...p},active:w.minute>=p.effectiveMinute,rows:capitalAllocationCandidates(next).filter(x=>x.businessId===businessId),settled:(w.equipmentReplacements??[]).filter(x=>x.businessId===businessId&&x.capitalRisk).map(x=>({assetId:x.newAssetId,minute:x.minute,risk:structuredClone(x.capitalRisk)})),scope:'Downside stress, base calibrated scenario and original gross ceiling; no probability or full net profit. Purchase and one service allowance must fit current free cash after protected payroll and operating commitments plus explicit cash floor. Allowance and floor are decision-time checks, not cash reservations; recorded risk snapshots are internally consistent, not independent historical proofs.'};
 }
