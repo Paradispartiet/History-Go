@@ -403,19 +403,25 @@ test('9D-59 protected funds, payback and explicit consent block ungrounded equip
  const s=advancePilot(investmentFixture(),1440);assert.throws(()=>acquireCarrierExpansion(s,{synthetic:true,accepted:false,carrierId:'c0'}));
 });
 
-function recruitmentFixture({minimumCashOre=0,workerAccepted=true,mobilityIdleDays,alternativeJob=false}={}){
+function recruitmentFixture({minimumCashOre=0,workerAccepted=true,mobilityIdleDays,alternativeJob=false,retraining=false,trainingVacancies=1}={}){
  const catalog={courses:[{id:'driver-course',certificate:'driver-cert',topicId:'transport',requiredMinutes:60,prerequisites:[],eventId:'driver-study',questions:Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Transport question '+i,options:['correct','wrong A','wrong B'],correct:0})),passCount:3}],jobs:alternativeJob?[{id:'warehouse-job',topicId:'transport',requires:['driver-cert'],positions:1,wageOrePerHour:14000,weekdays:[0,1,2,3,4,5,6],startMinute:0,endMinute:120,opensDay:4,eventId:'warehouse-work'}]:[]};
+ if(retraining){
+  catalog.courses.push({id:'warehouse-course',certificate:'warehouse-cert',topicId:'warehouse',requiredMinutes:60,prerequisites:['driver-cert'],eventId:'warehouse-study',questions:structuredClone(catalog.courses[0].questions),passCount:3});
+  catalog.jobs=[{id:'warehouse-job',topicId:'warehouse',requires:['warehouse-cert'],positions:trainingVacancies||1,wageOrePerHour:14000,weekdays:[0,1,2,3,4,5,6],startMinute:0,endMinute:120,opensDay:3,eventId:'warehouse-work'}];
+  if(!trainingVacancies)catalog.marketChanges=[{jobId:'warehouse-job',day:3,positions:0}];
+ }
  return replenishmentBase(1,(w,p,c)=>{
   p.d3.careerPolicy={enabled:true,aptitude:1};p.d3.interests=['transport'];
   w.catalog['driver-study']={id:'driver-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
-  if(alternativeJob)w.catalog['warehouse-work']={id:'warehouse-work',kind:'work',placeId:'a',durationMinutes:60,priceOre:0};
+  if(retraining){w.catalog['warehouse-study']={id:'warehouse-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};w.catalog.homeMeal={id:'homeMeal',kind:'meal',placeId:'a',durationMinutes:30,priceOre:0,relief:100};w.catalog.homeRest={id:'homeRest',kind:'rest',placeId:'a',durationMinutes:60,priceOre:0,relief:100};p.d3.economyPolicy.foodReserveOre=20000;p.d3.economyPolicy.aidDailyCapOre=1000;}
+  if(alternativeJob||retraining)w.catalog['warehouse-work']={id:'warehouse-work',kind:'work',placeId:'a',durationMinutes:60,priceOre:0};
   c.opening[0].units=108;
   const first=c.offers[0],d=c.demands[0];
   c.offers=[first,...[0,3].map(driver=>({...structuredClone(first),id:'day2-'+driver,contract:{...first.contract,driverId:'d'+driver,departMinute:1450},terms:{...first.terms,driverId:'d'+driver}}))];
   c.demands=[d,...[0,1].map(i=>({...d,id:'day2-'+i,earliestMinute:1440,deadlineMinute:1485}))];
   w.catalog['listing-c0'].outfitPurchase.secondhand.business.operations.rentOre=100;
   c.carrierCapacity=[{synthetic:true,carrierId:'c0',windowDays:1,minTrips:1,baseTrips:1,maxTrips:2,expandBps:10000,reduceBps:2500,minimumCashOre:0}];
-  c.driverRecruitment=[{synthetic:true,employerAccepted:true,workerAccepted,actorId:'d3',carrierId:'c0',certificate:'driver-cert',minimumCashOre,...(mobilityIdleDays!==undefined?{mobilityIdleDays}:{})}];
+  c.driverRecruitment=[{synthetic:true,employerAccepted:true,workerAccepted,actorId:'d3',carrierId:'c0',certificate:'driver-cert',minimumCashOre,...(mobilityIdleDays!==undefined?{mobilityIdleDays}:{}),...(retraining?{retrainingJobIds:['warehouse-job']}:{})}];
  },catalog);
 }
 test('9D-60 actual study and passed exam precede funded driver recruitment',()=>{
@@ -449,4 +455,20 @@ test('9D-61 release is opt-in; altered historical employment is rejected',()=>{
  assert.equal(pilotFreightReview(s).driverRecruitment[0].release,null);
  const bad=structuredClone(s);delete bad.profiles.d3.freightEmployment;
  assert.throws(()=>pilotFreightReview(bad));
+});
+
+test('9D-62 released driver retrains for an accepted vacant role and preserves household aid and wages',()=>{
+ let s=recruitmentFixture({mobilityIdleDays:1,retraining:true});
+ for(let day=1;day<=7;day++)s=advancePilot(s,day*1440);
+ const r=pilotFreightReview(s).driverRecruitment[0],a=s.career.actors.d3;
+ assert.equal(r.release.minute,4320);assert.equal(r.retraining.jobId,'warehouse-job');assert.equal(r.retraining.minute,4320);
+ assert.ok(a.certificates.some(x=>x.certificate==='warehouse-cert'&&x.minute>=r.release.minute));
+ assert.equal(r.currentJobId,'warehouse-job');assert.ok(r.aidOre>0);assert.ok(s.economy.accounts.d3.paidWagesOre>=13000);assert.ok(reconcileEconomy(s,'d3').ok);
+ assert.deepEqual(pilotFreightReview(s),pilotFreightReview(JSON.parse(JSON.stringify(s))));
+});
+test('9D-62 absent vacancy does not induce speculative retraining',()=>{
+ let s=recruitmentFixture({mobilityIdleDays:1,retraining:true,trainingVacancies:0});
+ for(let day=1;day<=5;day++)s=advancePilot(s,day*1440);
+ const r=pilotFreightReview(s).driverRecruitment[0];assert.ok(r.release);assert.equal(r.retraining,null);assert.equal(r.currentJobId,null);
+ assert.ok(!s.career.actors.d3.certificates.some(x=>x.certificate==='warehouse-cert'));assert.ok(reconcileEconomy(s,'d3').ok);
 });
