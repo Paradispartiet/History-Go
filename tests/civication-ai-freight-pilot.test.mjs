@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {studyCapacityReview} from '../js/Civication/ai/career-education.mjs';
+import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
 import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
@@ -552,4 +552,36 @@ test('9D-65 cash headroom and protected operating funds constrain education even
   const a=advancePilot(fundedEducationFixture(options),1440),r=educationFundingReview(a).rows[0];assert.equal(r.paidSessions,expected);assert.equal(r.spentOre,400*expected);
  }
  assert.throws(()=>fundedEducationFixture({budgetOre:399}));
+});
+
+function instructorFixture({openingCashOre=100000,teacherInterested=true,maxLearners=2}={}){
+ const questions=Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Question '+i,options:['correct','wrong A','wrong B'],correct:0}));
+ const catalog={courses:[{id:'teacher-course',certificate:'teacher-cert',topicId:'teaching',requiredMinutes:60,prerequisites:[],eventId:'teacher-study',questions,passCount:3},{id:'warehouse-course',certificate:'warehouse-cert',topicId:'warehouse',requiredMinutes:60,dailyStudySlots:3,prerequisites:[],eventId:'warehouse-study',questions,passCount:3,instructor:{synthetic:true,accepted:true,jobId:'teacher-job',maxLearnersPerBlock:maxLearners}}],jobs:[{id:'teacher-job',topicId:'teaching',requires:['teacher-cert'],positions:1,wageOrePerHour:14000,weekdays:[1],startMinute:0,endMinute:60,opensDay:1,eventId:'teacher-work'}]};
+ return replenishmentBase(1,(w,p)=>{
+  for(const id of ['d3','d4','d5','d6']){p[id].careerPolicy={enabled:true,aptitude:1};p[id].interests=id==='d6'?(teacherInterested?['teaching']:[]):['warehouse'];}
+  w.catalog['teacher-study']={id:'teacher-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+  w.catalog['warehouse-study']={id:'warehouse-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+  w.catalog['teacher-work']={id:'teacher-work',kind:'work',placeId:'a',durationMinutes:60,priceOre:0,businessEmployment:{synthetic:true,businessId:'school',wageOrePerHour:14000}};
+  const listing=structuredClone(w.catalog['listing-c0']);listing.id='listing-school';listing.outfitPurchase.secondhand.business.id='school';listing.outfitPurchase.secondhand.business.openingCashOre=openingCashOre;w.catalog[listing.id]=listing;
+  w.catalog.homeMeal={id:'homeMeal',kind:'meal',placeId:'a',durationMinutes:30,priceOre:0,relief:100};w.catalog.homeRest={id:'homeRest',kind:'rest',placeId:'a',durationMinutes:60,priceOre:0,relief:100};
+ },catalog);
+}
+test('9D-66 certified employed instructor teaches two learners in one funded block and receives one wage',()=>{
+ let s=advancePilot(instructorFixture(),1440);
+ assert.equal(s.career.actors.d6.certificates.length,1);assert.equal(studyCapacityReview(s,0).courses[1].bookedSessions,0);
+ s=advancePilot(s,2880);
+ const r=instructorStudyReview(s);assert.equal(r.rows.length,1);assert.equal(r.rows[0].learners.length,2);assert.equal(r.rows[0].creditedLearners,2);assert.equal(r.rows[0].wageOre,14000);
+ assert.equal(s.economy.accounts.d6.earnedOre,14000);assert.equal(businessEconomyReview(s,'school').payroll.earnedWageOre,14000);
+ assert.equal(['d3','d4','d5'].filter(id=>s.career.actors[id].certificates.length).length,2);
+ for(let day=3;day<=7;day++)s=advancePilot(s,day*1440);
+ assert.equal(s.economy.accounts.d6.paidWagesOre,14000);assert.equal(businessEconomyReview(s,'school').payroll.paidWageOre,14000);assert.equal(instructorStudyReview(s).rows[0].paidWageOre,14000);
+ assert.ok(businessEconomyReview(s,'school').ok&&reconcileEconomy(s,'d6').ok);
+ assert.deepEqual(instructorStudyReview(s),instructorStudyReview(JSON.parse(JSON.stringify(s))));
+});
+test('9D-66 absent credentials or employer wage funding prevents instructor-backed study',()=>{
+ for(const opts of [{teacherInterested:false},{openingCashOre:10000}]){
+  let s=advancePilot(instructorFixture(opts),1440);s=advancePilot(s,2880);
+  assert.equal(instructorStudyReview(s).rows.length,0);assert.equal(studyCapacityReview(s,1).courses[1].bookedSessions,0);assert.equal(s.economy.accounts.d6.earnedOre,0);
+ }
+ assert.throws(()=>instructorFixture({maxLearners:0}));
 });
