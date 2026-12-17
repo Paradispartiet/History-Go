@@ -1,0 +1,1094 @@
+{
+  "schema": "history_go_education_assessment_contract_v1",
+  "status": "draft_contract",
+  "activation": "none",
+  "source": {
+    "repository": "Paradispartiet/History-Go",
+    "ref": "c72186b27bdbaba67c552ec5d1934f1c11303fda",
+    "quizManifest": "data/quiz/manifest.json",
+    "packageSchema": "data/quiz/regler/QUIZ_SUBJECT_PATHWAY_PACKAGE_SCHEMA_V1.json",
+    "engine": "js/quizzes.js",
+    "institutionRegistry": "data/education/institution_registry_v1.json"
+  },
+  "policy": {
+    "curriculumOwner": "existing_fagverk",
+    "engineOwner": "existing_QuizEngine",
+    "credentials": "internal_learning_only",
+    "certificationEnabled": false,
+    "newProgressStorage": false,
+    "meritPointsAreCredentialEvidence": false,
+    "placeUnlockRulesUnchanged": true,
+    "subjectPracticeIsNotPlaceVisit": true,
+    "practiceEvent": "hg:subjectPathwayPracticed",
+    "practiceEventGrantsMastery": false,
+    "requiredEvidence": [
+      "reviewed_multiple_choice",
+      "independently_assessed_reasoning",
+      "source_trace",
+      "stage_specific_practical_evidence"
+    ],
+    "noAutomaticAward": true
+  },
+  "assessment": {
+    "packages": [
+      {
+        "institutionId": "litteratur",
+        "subjectId": "litteratur",
+        "file": "data/quiz/litteratur/litteratur_subject_pathways_v1.json",
+        "manifestStatus": "active",
+        "packageStatus": "canonical",
+        "currentEngineStatusGatePass": false,
+        "certificationEnabled": false,
+        "questionCount": 140,
+        "topicIds": [
+          "em_lit_poetikk_hermeneutikk_fortolkningskonflikt",
+          "em_lit_bokhistorie_utgave_paratekst_overlevering",
+          "em_lit_naerlesning_stil_form",
+          "em_lit_poetikk_lyrisk_stemme_rytme_metrikk",
+          "em_lit_poetikk_metafor_metonymi_billedfelt",
+          "em_lit_poetikk_retorikk_adressat_implisitt_leser",
+          "em_lit_poetikk_bevissthetsfremstilling_polyfoni",
+          "em_lit_poetikk_plot_hendelse_narrativ_organisering",
+          "em_lit_fortelling_perspektiv_stemme",
+          "em_lit_sjanger_og_formtradisjon",
+          "em_lit_poetikk_dramatisk_tekst_dialog_fremforbarhet",
+          "em_lit_adapsjon_tolkning_iscenesettelse",
+          "em_lit_hybridformer_og_sjangerbrudd",
+          "em_lit_essay_biografi_sakprosa",
+          "em_lit_sprak_makt_diskurs",
+          "em_lit_intertekstualitet_og_referanse",
+          "em_lit_litteratur_etikk_og_erfaring",
+          "em_lit_poetikk_narrativ_tid_minnestruktur",
+          "em_lit_arkiv_manuskript_og_digital_tekst",
+          "em_lit_lesere_offentlighet_formidling",
+          "em_lit_forfatterskap_verk_og_liv",
+          "em_lit_bokhistorie_trykk_forlag",
+          "em_lit_adaptasjon_intermedialitet_transformasjon",
+          "em_lit_muntlighet_opplesning_lydlitteratur",
+          "em_lit_litteraturfelt_institusjoner",
+          "em_lit_kanon_kritikk_og_offentlighet",
+          "em_lit_nordisk_forlag_redaksjon_kritikk_priser",
+          "em_lit_identitet_kjonn_klasse_minoritet",
+          "em_lit_postkoloniale_litteraere_systemer",
+          "em_lit_digital_litteratur_plattform_elektronisk_tekst",
+          "em_lit_oversettelse_verdenslitteratur",
+          "em_lit_oversettelse_uoversettelighet_flerspraklighet",
+          "em_lit_nordisk_nasjonsbygging_sprakstrid_kanon",
+          "em_lit_nordisk_samisk_litteratur_muntlighet_institusjoner",
+          "em_lit_nordisk_kvensk_romani_romanes_minoritetslitteratur",
+          "em_lit_nordisk_barn_ungdom_litteratur",
+          "em_lit_historie_antikk_middelalder_tidligmoderne",
+          "em_lit_historie_avantgarde_postmodernisme_samtid",
+          "em_lit_nordisk_realisme_naturalisme_modernisme",
+          "em_lit_historie_periodisering_samtidige_tradisjoner"
+        ],
+        "sets": [
+          {
+            "id": "pathway_lit_faggrunnlag_metode_forskningspraksis",
+            "targetId": "subject_litteratur_faggrunnlag_metode_forskningspraksis",
+            "area": "faggrunnlag_metode_forskningspraksis",
+            "questionIds": [
+              "quiz_lit_faggrunnlag_metode_forskningspraksis_observe",
+              "quiz_lit_faggrunnlag_metode_forskningspraksis_explain",
+              "quiz_lit_faggrunnlag_metode_forskningspraksis_evaluate_evidence",
+              "quiz_lit_faggrunnlag_metode_forskningspraksis_diagnose_failure",
+              "quiz_lit_faggrunnlag_metode_forskningspraksis_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_poetikk_estetikk_litteraritet",
+            "targetId": "subject_litteratur_poetikk_estetikk_litteraritet",
+            "area": "poetikk_estetikk_litteraritet",
+            "questionIds": [
+              "quiz_lit_poetikk_estetikk_litteraritet_observe",
+              "quiz_lit_poetikk_estetikk_litteraritet_explain",
+              "quiz_lit_poetikk_estetikk_litteraritet_evaluate_evidence",
+              "quiz_lit_poetikk_estetikk_litteraritet_diagnose_failure",
+              "quiz_lit_poetikk_estetikk_litteraritet_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_sprak_stil_retorikk",
+            "targetId": "subject_litteratur_sprak_stil_retorikk",
+            "area": "sprak_stil_retorikk",
+            "questionIds": [
+              "quiz_lit_sprak_stil_retorikk_observe",
+              "quiz_lit_sprak_stil_retorikk_explain",
+              "quiz_lit_sprak_stil_retorikk_evaluate_evidence",
+              "quiz_lit_sprak_stil_retorikk_diagnose_failure",
+              "quiz_lit_sprak_stil_retorikk_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_narratologi_prosa",
+            "targetId": "subject_litteratur_narratologi_prosa",
+            "area": "narratologi_prosa",
+            "questionIds": [
+              "quiz_lit_narratologi_prosa_observe",
+              "quiz_lit_narratologi_prosa_explain",
+              "quiz_lit_narratologi_prosa_evaluate_evidence",
+              "quiz_lit_narratologi_prosa_diagnose_failure",
+              "quiz_lit_narratologi_prosa_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_lyrikk_poetiske_former",
+            "targetId": "subject_litteratur_lyrikk_poetiske_former",
+            "area": "lyrikk_poetiske_former",
+            "questionIds": [
+              "quiz_lit_lyrikk_poetiske_former_observe",
+              "quiz_lit_lyrikk_poetiske_former_explain",
+              "quiz_lit_lyrikk_poetiske_former_evaluate_evidence",
+              "quiz_lit_lyrikk_poetiske_former_diagnose_failure",
+              "quiz_lit_lyrikk_poetiske_former_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_drama_teatertekst_framforing",
+            "targetId": "subject_litteratur_drama_teatertekst_framforing",
+            "area": "drama_teatertekst_framforing",
+            "questionIds": [
+              "quiz_lit_drama_teatertekst_framforing_observe",
+              "quiz_lit_drama_teatertekst_framforing_explain",
+              "quiz_lit_drama_teatertekst_framforing_evaluate_evidence",
+              "quiz_lit_drama_teatertekst_framforing_diagnose_failure",
+              "quiz_lit_drama_teatertekst_framforing_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_sjanger_modus_form",
+            "targetId": "subject_litteratur_sjanger_modus_form",
+            "area": "sjanger_modus_form",
+            "questionIds": [
+              "quiz_lit_sjanger_modus_form_observe",
+              "quiz_lit_sjanger_modus_form_explain",
+              "quiz_lit_sjanger_modus_form_evaluate_evidence",
+              "quiz_lit_sjanger_modus_form_diagnose_failure",
+              "quiz_lit_sjanger_modus_form_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_formalisme_nykritikk_strukturalisme_semiotikk",
+            "targetId": "subject_litteratur_formalisme_nykritikk_strukturalisme_semiotikk",
+            "area": "formalisme_nykritikk_strukturalisme_semiotikk",
+            "questionIds": [
+              "quiz_lit_formalisme_nykritikk_strukturalisme_semiotikk_observe",
+              "quiz_lit_formalisme_nykritikk_strukturalisme_semiotikk_explain",
+              "quiz_lit_formalisme_nykritikk_strukturalisme_semiotikk_evaluate_evidence",
+              "quiz_lit_formalisme_nykritikk_strukturalisme_semiotikk_diagnose_failure",
+              "quiz_lit_formalisme_nykritikk_strukturalisme_semiotikk_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_poststrukturalisme_dekonstruksjon_diskurs",
+            "targetId": "subject_litteratur_poststrukturalisme_dekonstruksjon_diskurs",
+            "area": "poststrukturalisme_dekonstruksjon_diskurs",
+            "questionIds": [
+              "quiz_lit_poststrukturalisme_dekonstruksjon_diskurs_observe",
+              "quiz_lit_poststrukturalisme_dekonstruksjon_diskurs_explain",
+              "quiz_lit_poststrukturalisme_dekonstruksjon_diskurs_evaluate_evidence",
+              "quiz_lit_poststrukturalisme_dekonstruksjon_diskurs_diagnose_failure",
+              "quiz_lit_poststrukturalisme_dekonstruksjon_diskurs_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_hermeneutikk_fortolkning_teori",
+            "targetId": "subject_litteratur_hermeneutikk_fortolkning_teori",
+            "area": "hermeneutikk_fortolkning_teori",
+            "questionIds": [
+              "quiz_lit_hermeneutikk_fortolkning_teori_observe",
+              "quiz_lit_hermeneutikk_fortolkning_teori_explain",
+              "quiz_lit_hermeneutikk_fortolkning_teori_evaluate_evidence",
+              "quiz_lit_hermeneutikk_fortolkning_teori_diagnose_failure",
+              "quiz_lit_hermeneutikk_fortolkning_teori_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_psykoanalyse_fenomenologi_eksistens",
+            "targetId": "subject_litteratur_psykoanalyse_fenomenologi_eksistens",
+            "area": "psykoanalyse_fenomenologi_eksistens",
+            "questionIds": [
+              "quiz_lit_psykoanalyse_fenomenologi_eksistens_observe",
+              "quiz_lit_psykoanalyse_fenomenologi_eksistens_explain",
+              "quiz_lit_psykoanalyse_fenomenologi_eksistens_evaluate_evidence",
+              "quiz_lit_psykoanalyse_fenomenologi_eksistens_diagnose_failure",
+              "quiz_lit_psykoanalyse_fenomenologi_eksistens_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_minne_traume_vitnesbyrd_livsskriving",
+            "targetId": "subject_litteratur_minne_traume_vitnesbyrd_livsskriving",
+            "area": "minne_traume_vitnesbyrd_livsskriving",
+            "questionIds": [
+              "quiz_lit_minne_traume_vitnesbyrd_livsskriving_observe",
+              "quiz_lit_minne_traume_vitnesbyrd_livsskriving_explain",
+              "quiz_lit_minne_traume_vitnesbyrd_livsskriving_evaluate_evidence",
+              "quiz_lit_minne_traume_vitnesbyrd_livsskriving_diagnose_failure",
+              "quiz_lit_minne_traume_vitnesbyrd_livsskriving_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_leser_resepsjon_affekt",
+            "targetId": "subject_litteratur_leser_resepsjon_affekt",
+            "area": "leser_resepsjon_affekt",
+            "questionIds": [
+              "quiz_lit_leser_resepsjon_affekt_observe",
+              "quiz_lit_leser_resepsjon_affekt_explain",
+              "quiz_lit_leser_resepsjon_affekt_evaluate_evidence",
+              "quiz_lit_leser_resepsjon_affekt_diagnose_failure",
+              "quiz_lit_leser_resepsjon_affekt_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_forfatterskap_intertekstualitet",
+            "targetId": "subject_litteratur_forfatterskap_intertekstualitet",
+            "area": "forfatterskap_intertekstualitet",
+            "questionIds": [
+              "quiz_lit_forfatterskap_intertekstualitet_observe",
+              "quiz_lit_forfatterskap_intertekstualitet_explain",
+              "quiz_lit_forfatterskap_intertekstualitet_evaluate_evidence",
+              "quiz_lit_forfatterskap_intertekstualitet_diagnose_failure",
+              "quiz_lit_forfatterskap_intertekstualitet_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_tekstkritikk_bokhistorie_arkiv",
+            "targetId": "subject_litteratur_tekstkritikk_bokhistorie_arkiv",
+            "area": "tekstkritikk_bokhistorie_arkiv",
+            "questionIds": [
+              "quiz_lit_tekstkritikk_bokhistorie_arkiv_observe",
+              "quiz_lit_tekstkritikk_bokhistorie_arkiv_explain",
+              "quiz_lit_tekstkritikk_bokhistorie_arkiv_evaluate_evidence",
+              "quiz_lit_tekstkritikk_bokhistorie_arkiv_diagnose_failure",
+              "quiz_lit_tekstkritikk_bokhistorie_arkiv_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_medier_intermedialitet_adapsjon",
+            "targetId": "subject_litteratur_medier_intermedialitet_adapsjon",
+            "area": "medier_intermedialitet_adapsjon",
+            "questionIds": [
+              "quiz_lit_medier_intermedialitet_adapsjon_observe",
+              "quiz_lit_medier_intermedialitet_adapsjon_explain",
+              "quiz_lit_medier_intermedialitet_adapsjon_evaluate_evidence",
+              "quiz_lit_medier_intermedialitet_adapsjon_diagnose_failure",
+              "quiz_lit_medier_intermedialitet_adapsjon_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_litteratursosiologi_institusjoner_offentlighet",
+            "targetId": "subject_litteratur_litteratursosiologi_institusjoner_offentlighet",
+            "area": "litteratursosiologi_institusjoner_offentlighet",
+            "questionIds": [
+              "quiz_lit_litteratursosiologi_institusjoner_offentlighet_observe",
+              "quiz_lit_litteratursosiologi_institusjoner_offentlighet_explain",
+              "quiz_lit_litteratursosiologi_institusjoner_offentlighet_evaluate_evidence",
+              "quiz_lit_litteratursosiologi_institusjoner_offentlighet_diagnose_failure",
+              "quiz_lit_litteratursosiologi_institusjoner_offentlighet_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_kjonn_feminisme_queer",
+            "targetId": "subject_litteratur_kjonn_feminisme_queer",
+            "area": "kjonn_feminisme_queer",
+            "questionIds": [
+              "quiz_lit_kjonn_feminisme_queer_observe",
+              "quiz_lit_kjonn_feminisme_queer_explain",
+              "quiz_lit_kjonn_feminisme_queer_evaluate_evidence",
+              "quiz_lit_kjonn_feminisme_queer_diagnose_failure",
+              "quiz_lit_kjonn_feminisme_queer_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_klasse_marxisme_okonomi_arbeid",
+            "targetId": "subject_litteratur_klasse_marxisme_okonomi_arbeid",
+            "area": "klasse_marxisme_okonomi_arbeid",
+            "questionIds": [
+              "quiz_lit_klasse_marxisme_okonomi_arbeid_observe",
+              "quiz_lit_klasse_marxisme_okonomi_arbeid_explain",
+              "quiz_lit_klasse_marxisme_okonomi_arbeid_evaluate_evidence",
+              "quiz_lit_klasse_marxisme_okonomi_arbeid_diagnose_failure",
+              "quiz_lit_klasse_marxisme_okonomi_arbeid_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_postkolonial_dekolonial_rase_migrasjon",
+            "targetId": "subject_litteratur_postkolonial_dekolonial_rase_migrasjon",
+            "area": "postkolonial_dekolonial_rase_migrasjon",
+            "questionIds": [
+              "quiz_lit_postkolonial_dekolonial_rase_migrasjon_observe",
+              "quiz_lit_postkolonial_dekolonial_rase_migrasjon_explain",
+              "quiz_lit_postkolonial_dekolonial_rase_migrasjon_evaluate_evidence",
+              "quiz_lit_postkolonial_dekolonial_rase_migrasjon_diagnose_failure",
+              "quiz_lit_postkolonial_dekolonial_rase_migrasjon_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_okokritikk_dyr_miljo",
+            "targetId": "subject_litteratur_okokritikk_dyr_miljo",
+            "area": "okokritikk_dyr_miljo",
+            "questionIds": [
+              "quiz_lit_okokritikk_dyr_miljo_observe",
+              "quiz_lit_okokritikk_dyr_miljo_explain",
+              "quiz_lit_okokritikk_dyr_miljo_evaluate_evidence",
+              "quiz_lit_okokritikk_dyr_miljo_diagnose_failure",
+              "quiz_lit_okokritikk_dyr_miljo_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_kognitiv_empirisk_digital_litteraturvitenskap",
+            "targetId": "subject_litteratur_kognitiv_empirisk_digital_litteraturvitenskap",
+            "area": "kognitiv_empirisk_digital_litteraturvitenskap",
+            "questionIds": [
+              "quiz_lit_kognitiv_empirisk_digital_litteraturvitenskap_observe",
+              "quiz_lit_kognitiv_empirisk_digital_litteraturvitenskap_explain",
+              "quiz_lit_kognitiv_empirisk_digital_litteraturvitenskap_evaluate_evidence",
+              "quiz_lit_kognitiv_empirisk_digital_litteraturvitenskap_diagnose_failure",
+              "quiz_lit_kognitiv_empirisk_digital_litteraturvitenskap_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_komparativ_verdenslitteratur_oversettelse",
+            "targetId": "subject_litteratur_komparativ_verdenslitteratur_oversettelse",
+            "area": "komparativ_verdenslitteratur_oversettelse",
+            "questionIds": [
+              "quiz_lit_komparativ_verdenslitteratur_oversettelse_observe",
+              "quiz_lit_komparativ_verdenslitteratur_oversettelse_explain",
+              "quiz_lit_komparativ_verdenslitteratur_oversettelse_evaluate_evidence",
+              "quiz_lit_komparativ_verdenslitteratur_oversettelse_diagnose_failure",
+              "quiz_lit_komparativ_verdenslitteratur_oversettelse_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_norsk_nordisk_samisk_minoritetslitteratur",
+            "targetId": "subject_litteratur_norsk_nordisk_samisk_minoritetslitteratur",
+            "area": "norsk_nordisk_samisk_minoritetslitteratur",
+            "questionIds": [
+              "quiz_lit_norsk_nordisk_samisk_minoritetslitteratur_observe",
+              "quiz_lit_norsk_nordisk_samisk_minoritetslitteratur_explain",
+              "quiz_lit_norsk_nordisk_samisk_minoritetslitteratur_evaluate_evidence",
+              "quiz_lit_norsk_nordisk_samisk_minoritetslitteratur_diagnose_failure",
+              "quiz_lit_norsk_nordisk_samisk_minoritetslitteratur_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_muntlighet_folklore_urfolkskunnskap",
+            "targetId": "subject_litteratur_muntlighet_folklore_urfolkskunnskap",
+            "area": "muntlighet_folklore_urfolkskunnskap",
+            "questionIds": [
+              "quiz_lit_muntlighet_folklore_urfolkskunnskap_observe",
+              "quiz_lit_muntlighet_folklore_urfolkskunnskap_explain",
+              "quiz_lit_muntlighet_folklore_urfolkskunnskap_evaluate_evidence",
+              "quiz_lit_muntlighet_folklore_urfolkskunnskap_diagnose_failure",
+              "quiz_lit_muntlighet_folklore_urfolkskunnskap_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_barne_ungdoms_didaktisk_litteratur",
+            "targetId": "subject_litteratur_barne_ungdoms_didaktisk_litteratur",
+            "area": "barne_ungdoms_didaktisk_litteratur",
+            "questionIds": [
+              "quiz_lit_barne_ungdoms_didaktisk_litteratur_observe",
+              "quiz_lit_barne_ungdoms_didaktisk_litteratur_explain",
+              "quiz_lit_barne_ungdoms_didaktisk_litteratur_evaluate_evidence",
+              "quiz_lit_barne_ungdoms_didaktisk_litteratur_diagnose_failure",
+              "quiz_lit_barne_ungdoms_didaktisk_litteratur_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_eldre_litteratur_antik_middelalder_tidligmoderne",
+            "targetId": "subject_litteratur_eldre_litteratur_antik_middelalder_tidligmoderne",
+            "area": "eldre_litteratur_antik_middelalder_tidligmoderne",
+            "questionIds": [
+              "quiz_lit_eldre_litteratur_antik_middelalder_tidligmoderne_observe",
+              "quiz_lit_eldre_litteratur_antik_middelalder_tidligmoderne_explain",
+              "quiz_lit_eldre_litteratur_antik_middelalder_tidligmoderne_evaluate_evidence",
+              "quiz_lit_eldre_litteratur_antik_middelalder_tidligmoderne_diagnose_failure",
+              "quiz_lit_eldre_litteratur_antik_middelalder_tidligmoderne_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_lit_moderne_og_samtidig_litteraturhistorie",
+            "targetId": "subject_litteratur_moderne_og_samtidig_litteraturhistorie",
+            "area": "moderne_og_samtidig_litteraturhistorie",
+            "questionIds": [
+              "quiz_lit_moderne_og_samtidig_litteraturhistorie_observe",
+              "quiz_lit_moderne_og_samtidig_litteraturhistorie_explain",
+              "quiz_lit_moderne_og_samtidig_litteraturhistorie_evaluate_evidence",
+              "quiz_lit_moderne_og_samtidig_litteraturhistorie_diagnose_failure",
+              "quiz_lit_moderne_og_samtidig_litteraturhistorie_decide_and_justify"
+            ]
+          }
+        ]
+      },
+      {
+        "institutionId": "musikk",
+        "subjectId": "musikk",
+        "file": "data/quiz/musikk/musikk_subject_pathways_v1.json",
+        "manifestStatus": "active",
+        "packageStatus": "pilot_active",
+        "currentEngineStatusGatePass": true,
+        "certificationEnabled": false,
+        "questionCount": 60,
+        "topicIds": [
+          "em_musikk_vit_rytme_meter_groove_timing",
+          "em_musikk_vit_melodi_motiv_frasering",
+          "em_musikk_vit_harmoni_tonalitet_modalitet",
+          "em_musikk_vit_form_prosess_improvisasjon",
+          "em_musikk_vit_klang_tekstur_instrumentasjon",
+          "em_musikk_vit_analytisk_lytting_beskrivelse",
+          "em_musikk_vit_kildekritikk_musikkhistorie",
+          "em_musikk_vit_resepsjon_kritikk_opptakshistorie",
+          "em_musikk_vit_institusjoner_patronat_offentlighet",
+          "em_musikk_vit_periodisering_anakronisme",
+          "em_musikk_vit_verkbegrep_forfatterskap_kanon",
+          "em_musikk_vit_transnasjonal_sirkulasjon_kolonihistorie"
+        ],
+        "sets": [
+          {
+            "id": "pathway_musikk_rytme_meter_groove_timing",
+            "targetId": "subject_musikk_rytme_meter_groove_timing",
+            "area": "musikalsk_analyse_lyd_struktur",
+            "questionIds": [
+              "quiz_musikk_rytme_groove_pathway_q1",
+              "quiz_musikk_rytme_groove_pathway_q2",
+              "quiz_musikk_rytme_groove_pathway_q3",
+              "quiz_musikk_rytme_groove_pathway_q4",
+              "quiz_musikk_rytme_groove_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_musikk_melodi_motiv_frasering",
+            "targetId": "subject_musikk_melodi_motiv_frasering",
+            "area": "musikalsk_analyse_lyd_struktur",
+            "questionIds": [
+              "quiz_musikk_melodi_motiv_pathway_q1",
+              "quiz_musikk_melodi_motiv_pathway_q2",
+              "quiz_musikk_melodi_motiv_pathway_q3",
+              "quiz_musikk_melodi_motiv_pathway_q4",
+              "quiz_musikk_melodi_motiv_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_musikk_harmoni_tonalitet_modalitet",
+            "targetId": "subject_musikk_harmoni_tonalitet_modalitet",
+            "area": "musikalsk_analyse_lyd_struktur",
+            "questionIds": [
+              "quiz_musikk_harmoni_tonalitet_pathway_q1",
+              "quiz_musikk_harmoni_tonalitet_pathway_q2",
+              "quiz_musikk_harmoni_tonalitet_pathway_q3",
+              "quiz_musikk_harmoni_tonalitet_pathway_q4",
+              "quiz_musikk_harmoni_tonalitet_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_musikk_form_prosess_improvisasjon",
+            "targetId": "subject_musikk_form_prosess_improvisasjon",
+            "area": "musikalsk_analyse_lyd_struktur",
+            "questionIds": [
+              "quiz_musikk_form_prosess_pathway_q1",
+              "quiz_musikk_form_prosess_pathway_q2",
+              "quiz_musikk_form_prosess_pathway_q3",
+              "quiz_musikk_form_prosess_pathway_q4",
+              "quiz_musikk_form_prosess_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_musikk_klang_tekstur_instrumentasjon",
+            "targetId": "subject_musikk_klang_tekstur_instrumentasjon",
+            "area": "musikalsk_analyse_lyd_struktur",
+            "questionIds": [
+              "quiz_musikk_klang_tekstur_pathway_q1",
+              "quiz_musikk_klang_tekstur_pathway_q2",
+              "quiz_musikk_klang_tekstur_pathway_q3",
+              "quiz_musikk_klang_tekstur_pathway_q4",
+              "quiz_musikk_klang_tekstur_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_musikk_analytisk_lytting_beskrivelse",
+            "targetId": "subject_musikk_analytisk_lytting_beskrivelse",
+            "area": "musikalsk_analyse_lyd_struktur",
+            "questionIds": [
+              "quiz_musikk_analytisk_lytting_pathway_q1",
+              "quiz_musikk_analytisk_lytting_pathway_q2",
+              "quiz_musikk_analytisk_lytting_pathway_q3",
+              "quiz_musikk_analytisk_lytting_pathway_q4",
+              "quiz_musikk_analytisk_lytting_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_musikk_kildekritikk_musikkhistorie",
+            "targetId": "subject_musikk_kildekritikk_musikkhistorie",
+            "area": "historisk_musikkvitenskap_historiografi",
+            "questionIds": [
+              "quiz_musikk_kildekritikk_pathway_q1",
+              "quiz_musikk_kildekritikk_pathway_q2",
+              "quiz_musikk_kildekritikk_pathway_q3",
+              "quiz_musikk_kildekritikk_pathway_q4",
+              "quiz_musikk_kildekritikk_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_musikk_resepsjon_kritikk_opptakshistorie",
+            "targetId": "subject_musikk_resepsjon_kritikk_opptakshistorie",
+            "area": "historisk_musikkvitenskap_historiografi",
+            "questionIds": [
+              "quiz_musikk_resepsjon_pathway_q1",
+              "quiz_musikk_resepsjon_pathway_q2",
+              "quiz_musikk_resepsjon_pathway_q3",
+              "quiz_musikk_resepsjon_pathway_q4",
+              "quiz_musikk_resepsjon_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_musikk_institusjoner_patronat_offentlighet",
+            "targetId": "subject_musikk_institusjoner_patronat_offentlighet",
+            "area": "historisk_musikkvitenskap_historiografi",
+            "questionIds": [
+              "quiz_musikk_institusjoner_pathway_q1",
+              "quiz_musikk_institusjoner_pathway_q2",
+              "quiz_musikk_institusjoner_pathway_q3",
+              "quiz_musikk_institusjoner_pathway_q4",
+              "quiz_musikk_institusjoner_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_musikk_periodisering_anakronisme",
+            "targetId": "subject_musikk_periodisering_anakronisme",
+            "area": "historisk_musikkvitenskap_historiografi",
+            "questionIds": [
+              "quiz_musikk_periodisering_pathway_q1",
+              "quiz_musikk_periodisering_pathway_q2",
+              "quiz_musikk_periodisering_pathway_q3",
+              "quiz_musikk_periodisering_pathway_q4",
+              "quiz_musikk_periodisering_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_musikk_verkbegrep_forfatterskap_kanon",
+            "targetId": "subject_musikk_verkbegrep_forfatterskap_kanon",
+            "area": "historisk_musikkvitenskap_historiografi",
+            "questionIds": [
+              "quiz_musikk_verkbegrep_kanon_pathway_q1",
+              "quiz_musikk_verkbegrep_kanon_pathway_q2",
+              "quiz_musikk_verkbegrep_kanon_pathway_q3",
+              "quiz_musikk_verkbegrep_kanon_pathway_q4",
+              "quiz_musikk_verkbegrep_kanon_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_musikk_transnasjonal_sirkulasjon_kolonihistorie",
+            "targetId": "subject_musikk_transnasjonal_sirkulasjon_kolonihistorie",
+            "area": "historisk_musikkvitenskap_historiografi",
+            "questionIds": [
+              "quiz_musikk_transnasjonal_kolonihistorie_pathway_q1",
+              "quiz_musikk_transnasjonal_kolonihistorie_pathway_q2",
+              "quiz_musikk_transnasjonal_kolonihistorie_pathway_q3",
+              "quiz_musikk_transnasjonal_kolonihistorie_pathway_q4",
+              "quiz_musikk_transnasjonal_kolonihistorie_pathway_q5"
+            ]
+          }
+        ]
+      },
+      {
+        "institutionId": "politikk",
+        "subjectId": "politikk",
+        "file": "data/quiz/politikk/politikk_subject_pathways_v1.json",
+        "manifestStatus": "active",
+        "packageStatus": "pilot_active",
+        "currentEngineStatusGatePass": true,
+        "certificationEnabled": false,
+        "questionCount": 10,
+        "topicIds": [
+          "em_pol_institusjonsfordypning_demokratisk_tilbakegang"
+        ],
+        "sets": [
+          {
+            "id": "pathway_politikk_demokratisk_tilbakegang_polen_2023",
+            "targetId": "subject_politikk_demokratisk_tilbakegang_polen_2023",
+            "area": "komparativ_politikk_regimer_institusjoner",
+            "questionIds": [
+              "quiz_politikk_pl2023_pathway_q1",
+              "quiz_politikk_pl2023_pathway_q2",
+              "quiz_politikk_pl2023_pathway_q3",
+              "quiz_politikk_pl2023_pathway_q4",
+              "quiz_politikk_pl2023_pathway_q5"
+            ]
+          },
+          {
+            "id": "pathway_politikk_valgintegritet_ungarn_2022_polen_2023",
+            "targetId": "subject_politikk_valgintegritet_ungarn_2022_polen_2023",
+            "area": "komparativ_politikk_regimer_institusjoner",
+            "questionIds": [
+              "quiz_politikk_hupl_wave9_pathway_q1",
+              "quiz_politikk_hupl_wave9_pathway_q2",
+              "quiz_politikk_hupl_wave9_pathway_q3",
+              "quiz_politikk_hupl_wave9_pathway_q4",
+              "quiz_politikk_hupl_wave9_pathway_q5"
+            ]
+          }
+        ]
+      },
+      {
+        "institutionId": "subkultur",
+        "subjectId": "subkultur",
+        "file": "data/quiz/subkultur/subkultur_subject_pathways_v1.json",
+        "manifestStatus": "active",
+        "packageStatus": "canonical",
+        "currentEngineStatusGatePass": false,
+        "certificationEnabled": false,
+        "questionCount": 40,
+        "topicIds": [
+          "em_sub_grunnbegreper",
+          "em_sub_musikkscener",
+          "em_sub_stil_kropp_symboler",
+          "em_sub_undergrunn_miljo",
+          "em_sub_ungdomskultur_identitet",
+          "em_sub_arrangorer_dugnad",
+          "em_sub_deltakelse_laring",
+          "em_sub_grensearbeid_autentisitet",
+          "em_sub_portvoktere_innvielse",
+          "em_sub_ritualer_praksis",
+          "em_sub_estetikk_affekt",
+          "em_sub_klaer_kropp_identitet",
+          "em_sub_kropp_modifikasjon",
+          "em_sub_objekter_merker",
+          "em_sub_remix_stil",
+          "em_sub_gentrifisering_tap",
+          "em_sub_graffiti_gatekunst",
+          "em_sub_klubbkultur_natt",
+          "em_sub_okkuperte_rom",
+          "em_sub_ovingsrom_kjeller",
+          "em_sub_autonomi_motstand",
+          "em_sub_avvik_normalitet",
+          "em_sub_kriminalisering",
+          "em_sub_moralpanikk",
+          "em_sub_politi_kontroll",
+          "em_sub_cosplay_fandom",
+          "em_sub_digitale_miljoer",
+          "em_sub_diy_praksis",
+          "em_sub_fanziner_plakater",
+          "em_sub_gaming_lan",
+          "em_sub_klasse_urban_stil",
+          "em_sub_marginalisering_synlighet",
+          "em_sub_skeive_miljoer",
+          "em_sub_apne_rusmiljoer_gatefellesskap",
+          "em_sub_skadereduksjon_lavterskeltiltak",
+          "em_sub_autentisitet_tap",
+          "em_sub_dokumentasjon_arkiv",
+          "em_sub_historiemakt",
+          "em_sub_historisering_revival",
+          "em_sub_institusjonalisering"
+        ],
+        "sets": [
+          {
+            "id": "pathway_sub_subkulturteori_feltgrenser",
+            "targetId": "subject_subkultur_subkulturteori_feltgrenser",
+            "area": "subkulturteori_feltgrenser",
+            "questionIds": [
+              "quiz_sub_subkulturteori_feltgrenser_observe",
+              "quiz_sub_subkulturteori_feltgrenser_explain",
+              "quiz_sub_subkulturteori_feltgrenser_evaluate_evidence",
+              "quiz_sub_subkulturteori_feltgrenser_diagnose_failure",
+              "quiz_sub_subkulturteori_feltgrenser_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_sub_fellesskap_scener_egenorganisering",
+            "targetId": "subject_subkultur_fellesskap_scener_egenorganisering",
+            "area": "fellesskap_scener_egenorganisering",
+            "questionIds": [
+              "quiz_sub_fellesskap_scener_egenorganisering_observe",
+              "quiz_sub_fellesskap_scener_egenorganisering_explain",
+              "quiz_sub_fellesskap_scener_egenorganisering_evaluate_evidence",
+              "quiz_sub_fellesskap_scener_egenorganisering_diagnose_failure",
+              "quiz_sub_fellesskap_scener_egenorganisering_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_sub_stil_symboler_koder_kropp",
+            "targetId": "subject_subkultur_stil_symboler_koder_kropp",
+            "area": "stil_symboler_koder_kropp",
+            "questionIds": [
+              "quiz_sub_stil_symboler_koder_kropp_observe",
+              "quiz_sub_stil_symboler_koder_kropp_explain",
+              "quiz_sub_stil_symboler_koder_kropp_evaluate_evidence",
+              "quiz_sub_stil_symboler_koder_kropp_diagnose_failure",
+              "quiz_sub_stil_symboler_koder_kropp_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_sub_steder_territorier_okkupering",
+            "targetId": "subject_subkultur_steder_territorier_okkupering",
+            "area": "steder_territorier_okkupering",
+            "questionIds": [
+              "quiz_sub_steder_territorier_okkupering_observe",
+              "quiz_sub_steder_territorier_okkupering_explain",
+              "quiz_sub_steder_territorier_okkupering_evaluate_evidence",
+              "quiz_sub_steder_territorier_okkupering_diagnose_failure",
+              "quiz_sub_steder_territorier_okkupering_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_sub_motstand_avvik_kontroll",
+            "targetId": "subject_subkultur_motstand_avvik_kontroll",
+            "area": "motstand_avvik_kontroll",
+            "questionIds": [
+              "quiz_sub_motstand_avvik_kontroll_observe",
+              "quiz_sub_motstand_avvik_kontroll_explain",
+              "quiz_sub_motstand_avvik_kontroll_evaluate_evidence",
+              "quiz_sub_motstand_avvik_kontroll_diagnose_failure",
+              "quiz_sub_motstand_avvik_kontroll_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_sub_medier_objekter_praksiser",
+            "targetId": "subject_subkultur_medier_objekter_praksiser",
+            "area": "medier_objekter_praksiser",
+            "questionIds": [
+              "quiz_sub_medier_objekter_praksiser_observe",
+              "quiz_sub_medier_objekter_praksiser_explain",
+              "quiz_sub_medier_objekter_praksiser_evaluate_evidence",
+              "quiz_sub_medier_objekter_praksiser_diagnose_failure",
+              "quiz_sub_medier_objekter_praksiser_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_sub_sosiale_randsoner_omsorg_skadereduksjon",
+            "targetId": "subject_subkultur_sosiale_randsoner_omsorg_skadereduksjon",
+            "area": "sosiale_randsoner_omsorg_skadereduksjon",
+            "questionIds": [
+              "quiz_sub_sosiale_randsoner_omsorg_skadereduksjon_observe",
+              "quiz_sub_sosiale_randsoner_omsorg_skadereduksjon_explain",
+              "quiz_sub_sosiale_randsoner_omsorg_skadereduksjon_evaluate_evidence",
+              "quiz_sub_sosiale_randsoner_omsorg_skadereduksjon_diagnose_failure",
+              "quiz_sub_sosiale_randsoner_omsorg_skadereduksjon_decide_and_justify"
+            ]
+          },
+          {
+            "id": "pathway_sub_kommersialisering_institusjonalisering_minne",
+            "targetId": "subject_subkultur_kommersialisering_institusjonalisering_minne",
+            "area": "kommersialisering_institusjonalisering_minne",
+            "questionIds": [
+              "quiz_sub_kommersialisering_institusjonalisering_minne_observe",
+              "quiz_sub_kommersialisering_institusjonalisering_minne_explain",
+              "quiz_sub_kommersialisering_institusjonalisering_minne_evaluate_evidence",
+              "quiz_sub_kommersialisering_institusjonalisering_minne_diagnose_failure",
+              "quiz_sub_kommersialisering_institusjonalisering_minne_decide_and_justify"
+            ]
+          }
+        ]
+      },
+      {
+        "institutionId": "vitenskap",
+        "subjectId": "teknologi",
+        "file": "data/quiz/teknologi/teknologi_subject_pathways_v1.json",
+        "manifestStatus": "active",
+        "packageStatus": "canonical",
+        "currentEngineStatusGatePass": false,
+        "certificationEnabled": false,
+        "questionCount": 60,
+        "topicIds": [
+          "em_tek_teknologisk_kunnskap_og_artefakter",
+          "em_tek_ingeniorprosess_krav_og_design",
+          "em_tek_prototyper_forsok_og_validering",
+          "em_tek_design_under_begrensninger",
+          "em_tek_systemtenkning_og_grenser",
+          "em_tek_arkitektur_komponenter_grensesnitt",
+          "em_tek_palitelighet_redundans_vedlikehold",
+          "em_tek_sikkerhet_ulykker_og_barrierer",
+          "em_tek_mekanikk_kraft_bevegelse",
+          "em_tek_termodynamikk_varme_arbeid",
+          "em_tek_motorer_turbiner_og_pumper",
+          "em_tek_virkningsgrad_tap_og_eksergi",
+          "em_tek_materialstruktur_og_egenskaper",
+          "em_tek_utmattelse_brudd_korrosjon",
+          "em_tek_produksjonsprosesser_toleranser_kvalitet",
+          "em_tek_livslop_reparasjon_sirkularitet",
+          "em_tek_kretser_komponenter_og_maling",
+          "em_tek_signaler_sensorer_og_stoy",
+          "em_tek_regulering_tilbakemelding_stabilitet",
+          "em_tek_innebygde_systemer_sanntid",
+          "em_tek_aktuatorer_kinematikk_bevegelse",
+          "em_tek_robotpersepsjon_lokalisering",
+          "em_tek_automasjon_planlegging_og_kontroll",
+          "em_tek_menneske_robot_sikkerhet",
+          "em_tek_digital_logikk_og_representasjon",
+          "em_tek_prosessor_minne_arkitektur",
+          "em_tek_operativsystemer_prosesser_ressurser",
+          "em_tek_samtidighet_lagring_og_i_o",
+          "em_tek_programmeringsparadigmer_abstraksjon",
+          "em_tek_modularitet_arkitektur_api",
+          "em_tek_testing_verifikasjon_korrekthet",
+          "em_tek_drift_observerbarhet_vedlikehold",
+          "em_tek_algoritmer_datastrukturer_kompleksitet",
+          "em_tek_data_kvalitet_representasjon",
+          "em_tek_maskinlaering_trening_generalisering",
+          "em_tek_ai_evaluering_styring_ansvar",
+          "em_tek_nettverkslag_protokoller_ruting",
+          "em_tek_distribuerte_systemer_sky",
+          "em_tek_kryptografi_identitet_tilgang",
+          "em_tek_infrastruktur_robusthet_hendelser",
+          "em_tek_menneskelige_faktorer_og_arbeid",
+          "em_tek_interaksjonsdesign_og_brukbarhet",
+          "em_tek_tilgjengelighet_universell_utforming",
+          "em_tek_sosiotekniske_systemer_automatisering",
+          "em_tek_teknologihistorie_sti_og_innelasing",
+          "em_tek_standarder_infrastruktur_interoperabilitet",
+          "em_tek_teknologi_makt_etikk_ansvar",
+          "em_tek_risiko_baerekraft_omstilling"
+        ],
+        "sets": [
+          {
+            "id": "pathway_tek_teknologivitenskap_design",
+            "targetId": "subject_teknologi_teknologivitenskap_design",
+            "area": "teknologivitenskap_design",
+            "questionIds": [
+              "quiz_tek_teknologivitenskap_design_q1",
+              "quiz_tek_teknologivitenskap_design_q2",
+              "quiz_tek_teknologivitenskap_design_q3",
+              "quiz_tek_teknologivitenskap_design_q4",
+              "quiz_tek_teknologivitenskap_design_q5"
+            ]
+          },
+          {
+            "id": "pathway_tek_systemer_arkitektur_palitelighet",
+            "targetId": "subject_teknologi_systemer_arkitektur_palitelighet",
+            "area": "systemer_arkitektur_palitelighet",
+            "questionIds": [
+              "quiz_tek_systemer_arkitektur_palitelighet_q1",
+              "quiz_tek_systemer_arkitektur_palitelighet_q2",
+              "quiz_tek_systemer_arkitektur_palitelighet_q3",
+              "quiz_tek_systemer_arkitektur_palitelighet_q4",
+              "quiz_tek_systemer_arkitektur_palitelighet_q5"
+            ]
+          },
+          {
+            "id": "pathway_tek_mekanikk_energi_maskiner",
+            "targetId": "subject_teknologi_mekanikk_energi_maskiner",
+            "area": "mekanikk_energi_maskiner",
+            "questionIds": [
+              "quiz_tek_mekanikk_energi_maskiner_q1",
+              "quiz_tek_mekanikk_energi_maskiner_q2",
+              "quiz_tek_mekanikk_energi_maskiner_q3",
+              "quiz_tek_mekanikk_energi_maskiner_q4",
+              "quiz_tek_mekanikk_energi_maskiner_q5"
+            ]
+          },
+          {
+            "id": "pathway_tek_materialer_produksjon",
+            "targetId": "subject_teknologi_materialer_produksjon",
+            "area": "materialer_produksjon",
+            "questionIds": [
+              "quiz_tek_materialer_produksjon_q1",
+              "quiz_tek_materialer_produksjon_q2",
+              "quiz_tek_materialer_produksjon_q3",
+              "quiz_tek_materialer_produksjon_q4",
+              "quiz_tek_materialer_produksjon_q5"
+            ]
+          },
+          {
+            "id": "pathway_tek_elektronikk_signaler_regulering",
+            "targetId": "subject_teknologi_elektronikk_signaler_regulering",
+            "area": "elektronikk_signaler_regulering",
+            "questionIds": [
+              "quiz_tek_elektronikk_signaler_regulering_q1",
+              "quiz_tek_elektronikk_signaler_regulering_q2",
+              "quiz_tek_elektronikk_signaler_regulering_q3",
+              "quiz_tek_elektronikk_signaler_regulering_q4",
+              "quiz_tek_elektronikk_signaler_regulering_q5"
+            ]
+          },
+          {
+            "id": "pathway_tek_robotikk_automatisering",
+            "targetId": "subject_teknologi_robotikk_automatisering",
+            "area": "robotikk_automatisering",
+            "questionIds": [
+              "quiz_tek_robotikk_automatisering_q1",
+              "quiz_tek_robotikk_automatisering_q2",
+              "quiz_tek_robotikk_automatisering_q3",
+              "quiz_tek_robotikk_automatisering_q4",
+              "quiz_tek_robotikk_automatisering_q5"
+            ]
+          },
+          {
+            "id": "pathway_tek_datamaskiner_operativsystemer",
+            "targetId": "subject_teknologi_datamaskiner_operativsystemer",
+            "area": "datamaskiner_operativsystemer",
+            "questionIds": [
+              "quiz_tek_datamaskiner_operativsystemer_q1",
+              "quiz_tek_datamaskiner_operativsystemer_q2",
+              "quiz_tek_datamaskiner_operativsystemer_q3",
+              "quiz_tek_datamaskiner_operativsystemer_q4",
+              "quiz_tek_datamaskiner_operativsystemer_q5"
+            ]
+          },
+          {
+            "id": "pathway_tek_programvareteknikk",
+            "targetId": "subject_teknologi_programvareteknikk",
+            "area": "programvareteknikk",
+            "questionIds": [
+              "quiz_tek_programvareteknikk_q1",
+              "quiz_tek_programvareteknikk_q2",
+              "quiz_tek_programvareteknikk_q3",
+              "quiz_tek_programvareteknikk_q4",
+              "quiz_tek_programvareteknikk_q5"
+            ]
+          },
+          {
+            "id": "pathway_tek_algoritmer_data_ai",
+            "targetId": "subject_teknologi_algoritmer_data_ai",
+            "area": "algoritmer_data_ai",
+            "questionIds": [
+              "quiz_tek_algoritmer_data_ai_q1",
+              "quiz_tek_algoritmer_data_ai_q2",
+              "quiz_tek_algoritmer_data_ai_q3",
+              "quiz_tek_algoritmer_data_ai_q4",
+              "quiz_tek_algoritmer_data_ai_q5"
+            ]
+          },
+          {
+            "id": "pathway_tek_nettverk_cybersikkerhet_infrastruktur",
+            "targetId": "subject_teknologi_nettverk_cybersikkerhet_infrastruktur",
+            "area": "nettverk_cybersikkerhet_infrastruktur",
+            "questionIds": [
+              "quiz_tek_nettverk_cybersikkerhet_infrastruktur_q1",
+              "quiz_tek_nettverk_cybersikkerhet_infrastruktur_q2",
+              "quiz_tek_nettverk_cybersikkerhet_infrastruktur_q3",
+              "quiz_tek_nettverk_cybersikkerhet_infrastruktur_q4",
+              "quiz_tek_nettverk_cybersikkerhet_infrastruktur_q5"
+            ]
+          },
+          {
+            "id": "pathway_tek_menneske_teknologi_hci",
+            "targetId": "subject_teknologi_menneske_teknologi_hci",
+            "area": "menneske_teknologi_hci",
+            "questionIds": [
+              "quiz_tek_menneske_teknologi_hci_q1",
+              "quiz_tek_menneske_teknologi_hci_q2",
+              "quiz_tek_menneske_teknologi_hci_q3",
+              "quiz_tek_menneske_teknologi_hci_q4",
+              "quiz_tek_menneske_teknologi_hci_q5"
+            ]
+          },
+          {
+            "id": "pathway_tek_teknologihistorie_sts_risiko_baerekraft",
+            "targetId": "subject_teknologi_teknologihistorie_sts_risiko_baerekraft",
+            "area": "teknologihistorie_sts_risiko_baerekraft",
+            "questionIds": [
+              "quiz_tek_teknologihistorie_sts_risiko_baerekraft_q1",
+              "quiz_tek_teknologihistorie_sts_risiko_baerekraft_q2",
+              "quiz_tek_teknologihistorie_sts_risiko_baerekraft_q3",
+              "quiz_tek_teknologihistorie_sts_risiko_baerekraft_q4",
+              "quiz_tek_teknologihistorie_sts_risiko_baerekraft_q5"
+            ]
+          }
+        ]
+      }
+    ],
+    "requiredStages": [
+      "observe",
+      "explain",
+      "evaluate_evidence",
+      "diagnose_failure",
+      "decide_and_justify"
+    ],
+    "minimumCorrect": 4,
+    "questionsPerSet": 5,
+    "explanationRequiredForStages": [
+      "evaluate_evidence",
+      "diagnose_failure",
+      "decide_and_justify"
+    ],
+    "sourceTraceRequired": true,
+    "unmappedInstitutionIds": [
+      "by",
+      "historie",
+      "kunst",
+      "media",
+      "naeringsliv",
+      "natur",
+      "psykologi",
+      "helse",
+      "utdanning",
+      "religion",
+      "scenekunst",
+      "sport",
+      "filosofi",
+      "film_tv"
+    ]
+  },
+  "proposedLevels": [
+    {
+      "id": "foundation",
+      "label": "Grunnkompetanse",
+      "prerequisites": [],
+      "requiredEvidence": [
+        "reviewed_multiple_choice",
+        "source_trace"
+      ],
+      "scope": "explicitly defined and reviewed foundation module; not an entire institution"
+    },
+    {
+      "id": "applied",
+      "label": "Anvendt kompetanse",
+      "prerequisites": [
+        "foundation"
+      ],
+      "requiredEvidence": [
+        "reviewed_multiple_choice",
+        "independently_assessed_reasoning",
+        "source_trace",
+        "stage_specific_practical_evidence"
+      ],
+      "scope": "defined application module with reviewed case work"
+    },
+    {
+      "id": "advanced",
+      "label": "Avansert kompetanse",
+      "prerequisites": [
+        "applied"
+      ],
+      "requiredEvidence": [
+        "reviewed_multiple_choice",
+        "independently_assessed_reasoning",
+        "source_trace",
+        "stage_specific_practical_evidence",
+        "reviewed_capstone"
+      ],
+      "scope": "defined advanced curriculum with separate capstone assessment"
+    }
+  ],
+  "releaseGates": [
+    "reconcile manifest and package status without activating unregistered packages",
+    "verify per-subject runtime launch and feedback",
+    "verify answer permutation and correct-index preservation",
+    "bind reviewed module-specific coverage and practical rubrics",
+    "verify authenticated learner identity and existing progress storage contract before durable credential records",
+    "never interpret practice event or merit points as completed credentials",
+    "review source and Knowledge references before certification",
+    "run focused and mandatory CI and browser tests"
+  ],
+  "checks": {
+    "fivePackages": true,
+    "rootReferences": true,
+    "distinctSubjects": true,
+    "packageIdentity": true,
+    "distinctSets": true,
+    "distinctQuestions": true,
+    "stageContract": true,
+    "answerParity": true,
+    "knowledgeMetadata": true,
+    "questionIdentity": true,
+    "passRule": true,
+    "engineStatusGate": true,
+    "engineNoMastery": true,
+    "engineShuffle": true
+  },
+  "limitations": [
+    "Static status gate inspection, not a live browser launch.",
+    "Existing five CI jobs passed on prior head; focused test execution not established.",
+    "No actual certification, persistence, quiz activation, or engine change in this draft."
+  ]
+}
