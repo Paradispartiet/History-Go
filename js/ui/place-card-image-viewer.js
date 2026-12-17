@@ -21,11 +21,23 @@
   let active = null;
   let pending = false;
 
+  // Keep the caption directly beneath landscape photos even on tall screens.
+  function fitCaption() {
+    const ratio = full.naturalWidth / full.naturalHeight;
+    const space = !ratio || viewer.classList.contains("is-native") ? 0 :
+      Math.max(0, (stage.clientHeight - stage.clientWidth / ratio) / 2);
+    caption.style.transform = "translateY(-" + Math.floor(space) + "px)";
+  }
+  const stageResize = new ResizeObserver(fitCaption);
+  stageResize.observe(stage);
+  full.onload = fitCaption;
+
   function setScale(native) {
     viewer.classList.toggle("is-native", native);
     scale.textContent = native ? "Vis hele" : "100 %";
     scale.setAttribute("aria-pressed", String(native));
     stage.scrollTop = stage.scrollLeft = 0;
+    fitCaption();
   }
   scale.onclick = full.onclick = () => setScale(!viewer.classList.contains("is-native"));
   close.onclick = () => viewer.close();
@@ -45,11 +57,14 @@
 
   function describe(image) {
     const figure = image.closest("figure")?.querySelector("figcaption");
+    const aerial = image.closest(".pc-aerial-photo");
     const owner = image.closest(".pc-editorial-round-slot, .pc-structure-member, .pc-object-member, .pc-person, .pc-round-gallery-item, .pc-heading-hero");
     const detail = owner?.querySelector(".pc-photo-caption, .pc-round-gallery-caption, .pc-person-name")?.textContent;
     const credit = image.dataset.credit || owner?.querySelector(".pc-round-gallery-credit, .pc-object-credit, .pc-structure-credit")?.textContent;
     const parts = [];
-    if (figure) {
+    if (aerial && figure) {
+      parts.push(figure.textContent.split(" · ")[0].trim());
+    } else if (figure) {
       for (const node of figure.childNodes) {
         if (node.nodeName === "A") continue;
         const text = node.textContent.trim().replace(/^[· ]+|[· ]+$/g, "");
@@ -59,11 +74,14 @@
     if (!parts.length) {
       const place = window.HGPlaceUnifiedSurface?.currentPlace?.();
       const hero = image.id === "pcHeaderImage" && place?.id === card.dataset.currentPlaceId;
-      parts.push(image.dataset.caption || detail || (hero && place.imageMeta?.caption) ||
+      parts.push(image.dataset.caption || detail || (hero && (place.imageMeta?.caption || place.imageCaption)) ||
+        (image.id === "pcFrontImage" && (place?.frontImageMeta?.caption || place?.frontImageCaption)) ||
         image.alt || card.querySelector("#pcTitle")?.textContent || "Stedsbilde");
-      if (hero && place.imageCredit) parts.push(place.imageCredit, place.imageLicense);
+      if (hero) parts.push(place.imageCredit || place.imageMeta?.credit, place.imageLicense || place.imageMeta?.license);
+      if (image.id === "pcFrontImage") parts.push(place?.frontImageCredit || place?.frontImageMeta?.credit, place?.frontImageMeta?.license);
     }
-    if (owner?.querySelector(".pc-object-disclosure") || owner?.querySelector(".pc-editorial-round-button")?.textContent.includes("Illustrasjon")) {
+    if (image.closest("summary, .pc-people-context-person")?.textContent.includes("Illustrasjon") ||
+        owner?.querySelector(".pc-object-disclosure") || owner?.querySelector(".pc-editorial-round-button")?.textContent.includes("Illustrasjon")) {
       parts.push("Illustrasjon");
     }
     if (credit) parts.push(credit);
@@ -112,7 +130,8 @@
       const box = image.getBoundingClientRect();
       if (!box.width || !box.height || getComputedStyle(image).visibility !== "visible") continue;
       const action = image.closest('button,a,summary,[role="button"],.pc-frontcard,.pc-round');
-      const host = action?.id === "pcBadgesIcon" ? action.closest(".pc-heading-content") :
+      const host = action?.matches("summary") ? action.closest(".pc-people-context-host") :
+        action?.id === "pcBadgesIcon" ? action.closest(".pc-heading-content") :
         (action || image.closest("picture") || image).parentElement;
       if (!host || !root.contains(host)) continue;
       const previous = controls.get(image);
@@ -127,8 +146,8 @@
       const size = small ? 28 : 40;
       const gap = small ? 0 : 6;
       // Keep the upper-right badge and the title actions clear on the cover.
-      const left = image.id === "pcHeaderImage" ? box.left + 10 : box.right - size - gap;
-      const top = small ? box.bottom - size : box.top + gap;
+      const left = image.id === "pcHeaderImage" ? box.left + 12 : Math.max(box.left, box.right - size - gap);
+      const top = small ? Math.max(box.top, box.bottom - size) : box.top + gap;
       button.classList.toggle("is-small", small);
       button.style.left = Math.round(left - parent.left + host.scrollLeft - host.clientLeft) + "px";
       button.style.top = Math.round(top - parent.top + host.scrollTop - host.clientTop) + "px";
@@ -162,6 +181,9 @@
     attributeFilter:["open","src","srcset","hidden","aria-hidden","class","data-current-place-id"]});
   document.addEventListener("load", event => {
     if (event.target instanceof HTMLImageElement && (card.contains(event.target) || event.target.closest(popup))) schedule();
+  }, true);
+  document.addEventListener("error", event => {
+    if (controls.has(event.target)) schedule();
   }, true);
   window.addEventListener("resize", schedule);
   schedule();

@@ -120,9 +120,18 @@ try{
       const hero=shell?.querySelector(".pc-sheet-hero"), article=shell?.querySelector(".pc-sheet-hero-media");
       const collections=shell?.querySelector(".pc-sheet-explore-grid");
       const rect=node=>{if(!node)return null;const r=node.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
-      const active=collections?.querySelector('.pc-collection:not([hidden]),#pcEventsBox:not([hidden])');
+      const sidebar=collections?.querySelector(".pc-side-stack");
+      const sources=Array.from(shell.querySelectorAll('.pc-collection[data-collection-id]:not([hidden]):not([aria-hidden="true"]):not(#pcBadgesIcon)'))
+        .filter(node=>node.dataset.collectionItemCount!=="0" && node.querySelector("img[src], .pc-round-emoji"));
+      const controls=Array.from(shell.querySelectorAll("[data-pc-editorial-round]"));
+      const missing=sources.filter(source=>!controls.some(slot=>slot.dataset.pcEditorialRound===source.id &&
+        slot.getBoundingClientRect().width>0 && slot.querySelector(".pc-editorial-round-button"))).map(node=>node.id);
       return {card:rect(card),shell:rect(shell),hero:rect(hero),article:rect(article),collections:rect(collections),
-       hasCollections:!!active,display:shell&&getComputedStyle(shell).display,
+       sidebarWidth:sidebar?.getBoundingClientRect().width,missing,
+       inline:controls.map(slot=>slot.dataset.pcEditorialRound),
+       heroZoom:!!hero?.querySelector("#pcHeaderHero > .pc-photo-expand"),
+       portraitZoom:!!article?.querySelector(":scope > .pc-photo-expand"),
+       display:shell&&getComputedStyle(shell).display,
        columns:shell&&getComputedStyle(shell).gridTemplateColumns,
        maxWidth:card&&getComputedStyle(card).maxWidth,
        titleFont:getComputedStyle(document.getElementById("pcTitle")).fontFamily,
@@ -131,10 +140,14 @@ try{
      if(!magazine.card||!magazine.shell||!magazine.hero||!magazine.article)problems.push("Magazine canonical owners missing");
      else {
       if(magazine.horizontalOverflow)problems.push("Magazine shell has horizontal overflow");
+      if(magazine.sidebarWidth!==0 || Math.abs(magazine.article.width-magazine.hero.width)>2)
+       problems.push("Article must span the cover width without a collection sidebar");
+      if(magazine.missing.length || new Set(magazine.inline).size!==magazine.inline.length)
+       problems.push("Missing or duplicate inline collection");
+      if(!magazine.heroZoom || !magazine.portraitZoom)problems.push("Missing zoom action on cover or portrait");
       if(width>=740){
-       if(magazine.display!=="grid"||magazine.maxWidth!=="1200px")problems.push("V9 magazine grid or wide-card rule not applied");
+       if(magazine.display!=="block"||magazine.maxWidth!=="1200px")problems.push("Full-width article or wide-card rule not applied");
        if(width>=1024&&magazine.card.width<Math.min(width-48,1150))problems.push("Wide PlaceCard still too narrow: "+magazine.card.width);
-       if(magazine.hasCollections&&(!magazine.collections||magazine.collections.left<magazine.article.right-2))problems.push("Collections not alongside article");
        if(Math.abs(magazine.hero.width-magazine.shell.width)>100)problems.push("Hero does not span the magazine");
       }else if(magazine.display==="grid")problems.push("Phone must retain single-column layout");
       if(!/Georgia/i.test(magazine.titleFont))problems.push("Magazine title typography not applied");
@@ -192,6 +205,24 @@ try{
        }catch(e){problems.push("Screenshot "+label+": "+String(e).slice(0,120));}
       }
       try{
+       // Exercise both actions on real photos before flipping the same card.
+       for (const selector of ["#pcHeaderHero", ".pc-sheet-hero-media"]) {
+        const zoom=page.locator(selector+" > .pc-photo-expand");
+        await zoom.click({timeout:4500});
+        const viewer=page.locator("#pcImageViewer[open]");
+        await viewer.waitFor({timeout:2500});
+        const opened=await viewer.evaluate(async node=>{
+         const img=node.querySelector("img");
+         await img.decode();
+         return {src:img.currentSrc,fit:getComputedStyle(img).objectFit,caption:node.querySelector("p").textContent};
+        });
+        const expected=selector==="#pcHeaderHero"?place.image:place.frontImage;
+        if(!opened.src.endsWith(expected)||opened.fit!=="contain"||!opened.caption.trim())
+         problems.push("Zoom image or caption mismatch: "+selector);
+        await page.keyboard.press("Escape");
+        await viewer.waitFor({state:"hidden",timeout:2000});
+        if(await page.locator("#pcFrontCardFlip.is-flipped").count())problems.push("Zoom triggered flip");
+       }
        // DataHub fetches real QuizCard manifests asynchronously. Never click until
        // the first rendered reverse face is ready, or the card can be reset mid-flip.
        await page.waitForFunction(()=>{

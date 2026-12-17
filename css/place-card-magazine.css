@@ -166,6 +166,10 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   }
 }
 [data-pc-zoom-host] { position:relative; }
+body.hg-app #placeCard.is-place-sheet-direct #pcHeaderHero:has(> .pc-photo-expand) .pc-photo-caption {
+  left:60px;
+  max-width:min(300px,calc(100% - 150px));
+}
 body.hg-app button.pc-photo-expand {
   position:absolute;
   z-index:5;
@@ -246,4 +250,15 @@ body.hg-app button.pc-photo-expand:hover { background:#161616;color:#f6d15a }
   max-height:22vh;
   overflow:auto;
   overflow-wrap:anywhere;
+}
+/* Long place names, catalogue identifiers and source references can otherwise
+   widen min-content tracks in a narrow reading section. */
+body.hg-app #placeCard.is-unified-place.is-place-sheet-direct .pc-sheet-shell {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-direct .pc-sheet-shell > * {
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
 }

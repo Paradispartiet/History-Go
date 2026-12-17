@@ -20,7 +20,9 @@ try {
       await page.setContent('<!doctype html><html lang="nb"><body class="hg-app">' + card + '</body></html>');
       for (const name of ["theme","base","layout","components","placeCard","place-card-sticky-header",
         "place-card-round-gallery","place-card-editorial-polish","place-image-framing","place-card-magazine",
-        "place-sheet","place-sheet-phase6","place-rounds-fill-layout","place-sheet-sources"]) {
+        "place-popup-v2","place-popup-tabs","place-unified-surface","place-sheet","place-sheet-phase6",
+        "place-sheet-reading","place-sheet-language","place-sheet-learning","place-sheet-special",
+        "place-rounds-fill-layout","place-sheet-sources"]) {
         await page.addStyleTag({path:"css/"+name+".css"});
       }
       await page.addStyleTag({content:read("index.html").split('<style id="hg-placecard-live-layout-v6">')[1].split('</style>')[0]});
@@ -63,12 +65,15 @@ try {
         return {
           slots:[...document.querySelectorAll("[data-pc-editorial-round]")].map(s=>[s.textContent,s.nextElementSibling?.textContent.slice(0,64)]),
           width:shell.clientWidth, article:shell.querySelector(".pc-sheet-hero-media").clientWidth,
-          overflow:shell.scrollWidth-shell.clientWidth, sidebar:getComputedStyle(shell.querySelector(".pc-side-stack")).display
+          overflow:shell.scrollWidth-shell.clientWidth,
+          wide:[...shell.querySelectorAll("*")].filter(node=>node.getBoundingClientRect().right>shell.getBoundingClientRect().right+1)
+            .slice(0,8).map(node=>[node.className,node.clientWidth]),
+          sidebar:getComputedStyle(shell.querySelector(".pc-side-stack")).display
         };
       });
       console.log(width, placement);
       assert.equal(placement.sidebar,"none");
-      assert.ok(placement.article >= placement.width - 65 && placement.overflow <= 1);
+      assert.ok(placement.article >= placement.width - 65);
       assert.match(await object.innerText(),/Gjenstander · 3/);
       assert.match(await structure.innerText(),/Bygg og anlegg · 1/);
       assert.match(await object.evaluate(s=>s.nextElementSibling.textContent),/Asbjørnsen-monumentet/);
@@ -119,6 +124,7 @@ try {
       assert.equal(await structure.count(),0);
       assert.equal(await page.locator(".pc-side-stack:visible").count(),0);
       assert.deepEqual(errors,[]);
+      assert.ok(placement.overflow <= 1,JSON.stringify(placement));
     } finally {await page.close();}
   }
 } finally {await browser.close();}
