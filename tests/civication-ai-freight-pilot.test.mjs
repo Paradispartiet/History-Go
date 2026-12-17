@@ -631,3 +631,33 @@ test('9D-68 tuition consent, maximum fee, total budget and household reserve are
  const a=advancePilot(tuitionFixture({totalBudgetOre:6000,requiredMinutes:120}),1440),b=advancePilot(a,2880);
  assert.equal(educationFundingReview(b).rows[0].paidSessions,2);assert.ok(Object.values(b.career.actors).every(x=>x.certificates.length===0));
 });
+
+function grantEducationFixture({appropriationOre=8000,perSessionOre=4000,openingCashOre=8000}={}){
+ const questions=Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Course question '+i,options:['correct','wrong A','wrong B'],correct:0}));
+ const catalog={courses:[{id:'warehouse-course',certificate:'warehouse-cert',topicId:'warehouse',requiredMinutes:60,dailyStudySlots:3,prerequisites:[],eventId:'warehouse-study',questions,passCount:3,sessionFunding:{synthetic:true,accepted:true,businessId:'school',sessionCostOre:4000,budgetOre:12000,protectedOre:0,publicGrant:{synthetic:true,accepted:true,appropriationOre,perSessionOre}}}],jobs:[]};
+ return replenishmentBase(1,(w,p)=>{
+  for(const id of ['d3','d4','d5']){p[id].careerPolicy={enabled:true,aptitude:1};p[id].interests=['warehouse'];}
+  w.catalog['warehouse-study']={id:'warehouse-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+  const listing=structuredClone(w.catalog['listing-c0']);listing.id='listing-school';listing.outfitPurchase.secondhand.business.id='school';listing.outfitPurchase.secondhand.business.openingCashOre=openingCashOre;w.catalog[listing.id]=listing;
+  w.catalog.homeMeal={id:'homeMeal',kind:'meal',placeId:'a',durationMinutes:30,priceOre:0,relief:100};w.catalog.homeRest={id:'homeRest',kind:'rest',placeId:'a',durationMinutes:60,priceOre:0,relief:100};
+ },catalog);
+}
+test('9D-69 public appropriation reserves then settles exactly two free education sessions',()=>{
+ const a=advancePilot(grantEducationFixture(),1),r=educationFundingReview(a).rows[0];
+ assert.deepEqual(r.grantBalance,{appropriationOre:8000,paidOre:0,reservedOre:8000,remainingOre:0});
+ assert.equal(businessEconomyReview(a,'school').receiptsOre,0);
+ const b=advancePilot(a,1440),q=educationFundingReview(b).rows[0],school=businessEconomyReview(b,'school');
+ assert.deepEqual(q.grantBalance,{appropriationOre:8000,paidOre:8000,reservedOre:0,remainingOre:0});
+ assert.equal(school.educationGrantOre,8000);assert.equal(school.educationExpenseOre,8000);assert.equal(school.balanceOre,7999);
+ assert.equal(Object.values(b.career.actors).filter(x=>x.certificates.length).length,2);
+ assert.ok(['d3','d4','d5'].every(id=>b.calendar.agents[id].balanceOre===10000&&reconcileEconomy(b,id).ok));
+ const c=advancePilot(b,2880);assert.equal(educationFundingReview(c).rows[0].paidSessions,2);assert.ok(businessEconomyReview(c,'school').ok);
+ assert.deepEqual(educationFundingReview(c),educationFundingReview(JSON.parse(JSON.stringify(c))));
+});
+test('9D-69 grants cannot finance upfront expenditure without school liquidity or exceed appropriation',()=>{
+ const s=advancePilot(grantEducationFixture({openingCashOre:3999}),1440);
+ assert.equal(educationFundingReview(s).rows[0].grantBalance.paidOre,0);
+ const b=advancePilot(grantEducationFixture({appropriationOre:5000}),1440);
+ assert.equal(educationFundingReview(b).rows[0].grantBalance.remainingOre,1000);assert.equal(educationFundingReview(b).rows[0].paidSessions,1);
+ assert.throws(()=>grantEducationFixture({appropriationOre:3999}));assert.throws(()=>grantEducationFixture({perSessionOre:4001}));
+});
