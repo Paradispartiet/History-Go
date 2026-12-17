@@ -681,3 +681,20 @@ test('9D-70 zero treasury forbids new grant and welfare spending without borrowi
  const r=publicFinanceReview(s);assert.equal(r.availableOre,0);assert.equal(r.educationPaidOre,0);assert.equal(r.assistanceOre,0);assert.equal(educationFundingReview(s).rows[0].paidSessions,0);
  assert.throws(()=>grantEducationFixture({publicFinance:{synthetic:true,accepted:true,openingCashOre:0,wageTaxBps:10001}}));
 });
+
+test('9D-71 progressive weekly wage tax and protected welfare budget reconcile with education grants',()=>{
+ const policy={synthetic:true,accepted:true,openingCashOre:8000,wageTaxBps:0,weeklyTaxBrackets:[{fromOre:0,rateBps:0},{fromOre:5000,rateBps:1000},{fromOre:10000,rateBps:3000}],spendingLimits:{educationOre:8000,assistanceOre:3000,protectedAssistanceOre:3000}};
+ let s=grantEducationFixture({publicFinance:policy,aid:true});s=advancePilot(s,1);
+ let r=publicFinanceReview(s);assert.equal(r.educationReservedOre,4000);assert.equal(r.budget.protectedAssistanceOre,3000);assert.equal(r.budget.educationAvailableOre,1000);
+ for(let day=1;day<=7;day++)s=advancePilot(s,day*1440);
+ r=publicFinanceReview(s);assert.equal(r.taxOre,1400);assert.equal(r.assistanceOre,3000);assert.equal(r.educationPaidOre,4000);assert.equal(r.availableOre,2400);
+ assert.equal(r.budget.assistanceRemainingOre,0);assert.equal(reconcileEconomy(s,'d0').netWagesOre,11600);assert.ok(reconcileEconomy(s,'d0').ok&&reconcileEconomy(s,'d9').ok);
+ assert.deepEqual(publicFinanceReview(s),publicFinanceReview(JSON.parse(JSON.stringify(s))));
+});
+test('9D-71 separate spending ceilings block unapproved education or assistance even with cash',()=>{
+ const base={synthetic:true,accepted:true,openingCashOre:100000,wageTaxBps:0,spendingLimits:{educationOre:4000,assistanceOre:500,protectedAssistanceOre:0}};
+ let s=grantEducationFixture({publicFinance:base,aid:true});s=advancePilot(s,1440);const r=publicFinanceReview(s);
+ assert.equal(r.educationPaidOre,4000);assert.equal(r.assistanceOre,500);assert.equal(r.budget.educationAvailableOre,0);assert.equal(r.budget.assistanceAvailableOre,0);assert.equal(r.availableOre,95500);
+ for(const weeklyTaxBrackets of [[{fromOre:1,rateBps:0}],[{fromOre:0,rateBps:2000},{fromOre:100,rateBps:1000}],[{fromOre:0,rateBps:0},{fromOre:0,rateBps:2000}]])assert.throws(()=>grantEducationFixture({publicFinance:{...base,weeklyTaxBrackets}}));
+ assert.throws(()=>grantEducationFixture({publicFinance:{...base,spendingLimits:{...base.spendingLimits,protectedAssistanceOre:501}}}));
+});
