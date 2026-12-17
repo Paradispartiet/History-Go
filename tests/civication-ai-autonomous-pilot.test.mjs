@@ -4925,7 +4925,7 @@ test('9D-51F5d a binding shared capital ceiling blocks an otherwise supported re
 
 
 import {businessCapitalAllocationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
-function competingCapitalFixture({reverse=false,firstCostOre=1000,secondCostOre=800,limitOre=2000,originalCostOre=60000,strategy=null,calibration=null,risk=null}={}){
+function competingCapitalFixture({reverse=false,firstCostOre=1000,secondCostOre=800,limitOre=2000,originalCostOre=60000,strategy=null,calibration=null,risk=null,emergency=null}={}){
  const a=productionFixture(4,(c,p)=>{
   c.minute=8640;
   for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=500000;
@@ -4946,6 +4946,7 @@ function competingCapitalFixture({reverse=false,firstCostOre=1000,secondCostOre=
  if(strategy)u=enableBusinessCapitalStrategy(u,{synthetic:true,accepted:true,businessId:'reuse-store',...strategy});
  if(calibration)u=enableBusinessCapitalCalibration(u,{synthetic:true,accepted:true,businessId:'reuse-store',...calibration});
  if(risk)u=enableBusinessCapitalRisk(u,{synthetic:true,accepted:true,businessId:'reuse-store',...risk});
+ if(emergency)u=enableBusinessEmergency(u,{synthetic:true,accepted:true,businessId:'reuse-store',...emergency});
  return advanceTo(enableBusinessReinvestmentBudget(u,{...sharedCapitalTerms,limitOre}),10080);
 }
 test('9D-51F6 competing eligible assets prioritize greater gross value less cost regardless of authorization order',()=>{
@@ -5185,4 +5186,47 @@ test('9D-51F11 risk consent, prospective timing and settlement consistency are e
  assert.throws(()=>businessCapitalRiskReview(bad,'reuse-store'));assert.throws(()=>businessCapitalRiskReview(missing,'reuse-store'));
  const d=advanceTo(c,12961);
  assert.deepEqual(businessCapitalRiskReview(d,'reuse-store').settled,businessCapitalRiskReview(c,'reuse-store').settled);
+});
+
+
+import {enableBusinessEmergency,businessEmergencyReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const emergencyTerms={synthetic:true,accepted:true,businessId:'reuse-store',crisisCashOre:500000,recoveryCashOre:510000,recoveryDays:2};
+test('9D-51F12 liquidity crisis pauses eligible automatic renewal without stopping funded ordinary work',()=>{
+ const a=competingCapitalFixture({emergency:emergencyTerms}),before=JSON.stringify(a),r=businessEmergencyReview(a,'reuse-store');
+ assert.equal(r.status,'crisis');assert.equal(r.investmentPaused,true);
+ assert.equal(r.observations.length,0);
+ assert.ok(businessCapitalAllocationReview(a,'reuse-store').rows.every(x=>!x.ready&&x.reason==='emergency-investment-pause'));
+ const b=advanceTo(a,10081),q=businessEmergencyReview(b,'reuse-store');
+ assert.equal(q.observations.length,1);assert.equal(q.observations[0].minute,10080);
+ assert.equal(businessEquipmentReplacementReview(b,'reuse-store').rows.length,0);
+ assert.equal(businessReinvestmentBudgetReview(b,'reuse-store').period.spentOre,0);
+ const c=advanceTo(b,11521);
+ assert.ok(businessEconomyReview(c,'reuse-store').production[0].produced>businessEconomyReview(b,'reuse-store').production[0].produced);
+ assert.ok(businessEconomyReview(c,'reuse-store').ok);assert.ok(Object.keys(c.profiles).every(id=>reconcileEconomy(c,id).ok));
+ assert.equal(JSON.stringify(a),before);
+});
+test('9D-51F12 accepted capital recovery requires two healthy daily observations before normality',()=>{
+ const a=enableBusinessEmergency(competingCapitalFixture(),emergencyTerms),b=advanceTo(a,11521);
+ assert.equal(businessEmergencyReview(b,'reuse-store').status,'crisis');
+ const c=settleBusinessCapital(b,{synthetic:true,businessId:'reuse-store',roundId:'emergency',contributions:Object.keys(b.profiles).map(actorId=>({synthetic:true,accepted:true,actorId,amountOre:100000}))});
+ assert.equal(businessEconomyReview(c,'reuse-store').contributedCapitalOre,400000);
+ assert.equal(businessEmergencyReview(c,'reuse-store').investmentPaused,true);
+ const d=advanceTo(c,12961),r=businessEmergencyReview(d,'reuse-store');
+ assert.equal(r.status,'recovering');assert.equal(r.investmentPaused,true);assert.equal(r.observations.at(-1).healthyDays,1);
+ const e=advanceTo(d,14401),q=businessEmergencyReview(e,'reuse-store');
+ assert.equal(q.status,'normal');assert.equal(q.investmentPaused,false);
+ assert.deepEqual(q.observations.map(x=>x.status),['crisis','recovering','normal']);
+ assert.deepEqual(businessEmergencyReview(advanceTo(JSON.parse(JSON.stringify(d)),14401),'reuse-store'),q);
+ assert.ok(Object.keys(e.profiles).every(id=>reconcileEconomy(e,id).ok));assert.ok(businessEconomyReview(e,'reuse-store').ok);
+});
+test('9D-51F12 normal businesses retain a prospective cash target and reject altered or missing daily history',()=>{
+ const a=competingCapitalFixture({emergency:{crisisCashOre:400000,recoveryCashOre:401000,recoveryDays:2}}),r=businessEmergencyReview(a,'reuse-store');
+ assert.equal(r.status,'normal');assert.equal(r.liveCash.freeCashOre,401000);
+ assert.ok(businessCapitalAllocationReview(a,'reuse-store').rows.every(x=>!x.ready&&x.reason==='emergency-cash-target'));
+ const b=advanceTo(a,10081);assert.equal(businessEquipmentReplacementReview(b,'reuse-store').rows.length,0);
+ const missing=structuredClone(b),bad=structuredClone(b);missing.calendar.businessEmergencyObservations=[];bad.calendar.businessEmergencyObservations[0].status='crisis';
+ assert.throws(()=>businessEmergencyReview(missing,'reuse-store'));assert.throws(()=>businessEmergencyReview(bad,'reuse-store'));
+ const c=competingCapitalFixture();
+ for(const terms of [{accepted:false},{recoveryDays:0},{recoveryCashOre:500000}])assert.throws(()=>enableBusinessEmergency(c,{...emergencyTerms,...terms}));
+ assert.equal(businessEmergencyReview(enableBusinessEmergency(c,emergencyTerms),'reuse-store').active,false);
 });
