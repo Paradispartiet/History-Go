@@ -5557,3 +5557,51 @@ test('9D-51F19 rolling exposure expires and concurrent reservations are counted 
  assert.throws(()=>enableSupplierDiversification(strategicSourceFixture(),{...diversificationTerms,accepted:false}));
  assert.throws(()=>enableSupplierDiversification(a,diversificationTerms));
 });
+
+
+import {businessSupplyCrisisReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+function supplyCrisisFixture(){
+ return supplyChainFixture(4,(c,p)=>{
+  c.catalog['assembly-stock']={...structuredClone(c.catalog['raw-stock']),id:'assembly-stock'};
+  c.catalog['assembly-stock'].outfitPurchase.secondhand.business.id='assembly';
+  c.catalog['finished-kit']={...structuredClone(c.catalog['raw-material']),id:'finished-kit',priceOre:24000};
+  c.catalog['finished-kit'].businessProduct.businessId='assembly';
+  c.catalog['assembly-work']={...structuredClone(c.catalog['supplier-work']),id:'assembly-work'};
+  c.catalog['assembly-work'].businessEmployment.businessId='assembly';
+  c.catalog['assembly-work'].businessEmployment.production.eventId='finished-kit';
+  c.catalog['assembly-work'].businessEmployment.production.input={synthetic:true,eventId:'repaired-kit',packs:1};
+ });
+}
+test('9D-51F20 traces upstream outage through two dependent production tiers without mutating journals',()=>{
+ const a=advanceTo(supplyCrisisFixture(),9120),before=JSON.stringify(a),r=businessSupplyCrisisReview(a,{unavailableBusinessIds:['supplier']});
+ assert.deepEqual(r.newlyBlockedProducts,['finished-kit','raw-material','repaired-kit']);
+ assert.deepEqual(r.downstreamAffectedBusinessIds,['assembly','reuse-store']);
+ assert.deepEqual(r.products.find(x=>x.productId==='finished-kit').rootBusinessIds,['supplier']);
+ const direct=r.products.find(x=>x.productId==='raw-material');
+ assert.equal(direct.baselineStockUnits,1);assert.equal(direct.scenarioStockUnits,0);assert.equal(direct.directOutage,true);
+ assert.equal(r.products.find(x=>x.productId==='repaired-kit').recipes[0].immediateStockBlocks,0);
+ assert.equal(JSON.stringify(a),before);
+ assert.deepEqual(businessSupplyCrisisReview(JSON.parse(before),{unavailableBusinessIds:['supplier']}),r);
+ assert.ok(businessSupplyReview(a).ok);
+});
+test('9D-51F20 compatible alternate source prevents propagation unless all permitted paths are lost',()=>{
+ const a=advanceTo(strategicSourceFixture(),9120);
+ const r=businessSupplyCrisisReview(a,{unavailableBusinessIds:['alternative-supplier']});
+ assert.deepEqual(r.downstreamAffectedBusinessIds,[]);
+ const q=r.products.find(x=>x.productId==='repaired-kit');
+ assert.equal(q.scenarioStatus,'possible');assert.equal(q.recipes[0].immediateStockBlocks,1);
+ const b=businessSupplyCrisisReview(a,{unavailableBusinessIds:['supplier','alternative-supplier']});
+ assert.deepEqual(b.downstreamAffectedBusinessIds,['reuse-store']);assert.deepEqual(b.products.find(x=>x.productId==='repaired-kit').rootBusinessIds,['alternative-supplier','supplier']);
+ const c=advanceTo(strategicSourceFixture({alternativePriceOre:6000}),9120),d=businessSupplyCrisisReview(c,{unavailableBusinessIds:['supplier']});
+ assert.deepEqual(d.downstreamAffectedBusinessIds,['reuse-store']);
+ assert.equal(d.products.find(x=>x.productId==='repaired-kit').recipes[0].sources.find(x=>x.productId==='alternative-material').allowed,false);
+});
+test('9D-51F20 distinguishes existing downstream stock buffers from disrupted replenishment',()=>{
+ const a=advanceTo(supplyCrisisFixture(),9190),r=businessSupplyCrisisReview(a,{unavailableBusinessIds:['supplier']});
+ const q=r.products.find(x=>x.productId==='repaired-kit'),t=r.products.find(x=>x.productId==='finished-kit');
+ assert.equal(q.scenarioStatus,'blocked');assert.equal(q.scenarioStockUnits,1);assert.equal(q.stockBuffered,true);
+ assert.equal(t.scenarioStatus,'blocked');assert.equal(t.recipes[0].immediateStockBlocks,1);assert.equal(t.stockBuffered,true);
+ assert.deepEqual(r.stockBufferedProducts,['finished-kit','repaired-kit']);
+ const b=businessSupplyCrisisReview(a);assert.equal(b.newlyBlockedProducts.length,0);assert.equal(b.actualBlockedProducts.length,0);
+ for(const ids of [['unknown'],['supplier','supplier']])assert.throws(()=>businessSupplyCrisisReview(a,{unavailableBusinessIds:ids}));
+});
