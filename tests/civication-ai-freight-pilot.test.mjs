@@ -816,6 +816,7 @@ test('9D-76 reserve and expiration limit stabilization even when ordinary need p
 function publicRetrainingFixture({openingCashOre=4000,targetPositions=1,consent=true}={}){
  const base=macroFixture(),w=structuredClone(base.calendar),profiles=structuredClone(base.profiles);
  delete w.catalog.finished;delete w.catalog.make.businessEmployment.production;
+ w.catalog.homeMeal={id:'homeMeal',kind:'meal',placeId:'a',durationMinutes:30,priceOre:0,relief:100};w.catalog.homeRest={id:'homeRest',kind:'rest',placeId:'a',durationMinutes:60,priceOre:0,relief:100};
  w.catalog.study={id:'study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
  w.catalog.retrain={id:'retrain',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
  w.catalog.newWork={id:'newWork',kind:'work',placeId:'a',durationMinutes:60,priceOre:0,businessEmployment:{synthetic:true,businessId:'supplier',wageOrePerHour:12000}};
