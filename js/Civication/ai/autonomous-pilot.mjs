@@ -11,7 +11,7 @@ import {reviewMarketPrice} from './market-price-review.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy,savingsBankReview,validateBankBusinessJournal,estatePurchaseHeadroom} from './household-economy.mjs';
-import {initializeCareer,runLaborMarket,planStudy,observeCareer,validateCareerCatalog,gradeExam,jobCapacity} from './career-education.mjs';
+import {initializeCareer,runLaborMarket,planStudy,observeCareer,validateCareerCatalog,gradeExam,jobCapacity,instructorStaffingDemand} from './career-education.mjs';
 import {initializeCulture,planCulture,observeCulture,planFutureCulture,settleFutureCulture} from './culture-invitations.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const int=n=>Number.isSafeInteger(n)&&n>=0;
@@ -1345,9 +1345,15 @@ function fundedVacancies(s,job,free,record=true){
  }
  for(const a of s.businessEmployees??[])if(a.businessId===q.businessId)occupied+=block(a.work,a.actorId);
  const offered=advertisedBusinessWage(s,job),blockCost=Math.floor(offered*e.durationMinutes/60)+(materialTerms(s.calendar,e)?.costOre??0);
- const funded=Math.min(free,Math.max(0,Math.floor((cash.availableOre-occupied)/blockCost)));
+ const demand=instructorStaffingDemand(s,job);
+ const funded=Math.min(free,demand?.newTeacherLimit??free,Math.max(0,Math.floor((cash.availableOre-occupied)/blockCost)));
  if(record)(s.career.fundingHistory??=[]).push({day:Math.floor(s.calendar.minute/1440),jobId:job.id,businessId:q.businessId,openPositions:free,fundedPositions:funded,availableOre:cash.availableOre,existingBlockCostOre:occupied,blockCostOre:blockCost});
  return funded;
+}
+export function educationStaffingReview(s){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const rows=next.career.catalog.jobs.map(j=>({job:j,demand:instructorStaffingDemand(next,j)})).filter(x=>x.demand).map(({job,demand})=>({...demand,fundedNewTeachers:fundedVacancies(next,job,Math.max(0,demand.positions-demand.employed),false)}));
+ return {synthetic:true,authority:'read-only',minute:next.calendar.minute,rows,scope:'Demand-limited new hires for authored single-block teaching roles. No dismissal, new institution, tuition or guaranteed attendance.'};
 }
 export function businessLaborReview(s,businessId){
  validate(s);initializeBusinesses(s);
