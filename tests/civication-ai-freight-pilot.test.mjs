@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {studyCapacityReview} from '../js/Civication/ai/career-education.mjs';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -527,4 +527,29 @@ test('9D-64 one daily session per learner prevents monopolizing a bounded course
  const s=educationCapacityFixture({slots:3,requiredMinutes:120}),a=advancePilot(s,1440);
  const r=studyCapacityReview(a,0).courses[0];assert.equal(r.bookedSessions,3);assert.equal(r.uniqueLearners,3);assert.ok(Object.values(a.career.actors).every(x=>x.certificates.length===0));
  const b=advancePilot(a,2880);assert.equal(studyCapacityReview(b,1).courses[0].completedSessions,3);assert.ok(Object.values(b.career.actors).every(x=>x.certificates.length===1));
+});
+
+function fundedEducationFixture({openingCashOre=1000,budgetOre=800,protectedOre=0}={}){
+ const questions=Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Course question '+i,options:['correct','wrong A','wrong B'],correct:0}));
+ const catalog={courses:[{id:'warehouse-course',certificate:'warehouse-cert',topicId:'warehouse',requiredMinutes:60,dailyStudySlots:3,prerequisites:[],eventId:'warehouse-study',questions,passCount:3,sessionFunding:{synthetic:true,accepted:true,businessId:'school',sessionCostOre:400,budgetOre,protectedOre}}],jobs:[]};
+ return replenishmentBase(1,(w,p)=>{
+  for(const id of ['d3','d4','d5']){p[id].careerPolicy={enabled:true,aptitude:1};p[id].interests=['warehouse'];}
+  w.catalog['warehouse-study']={id:'warehouse-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+  const listing=structuredClone(w.catalog['listing-c0']);listing.id='listing-school';listing.outfitPurchase.secondhand.business.id='school';listing.outfitPurchase.secondhand.business.openingCashOre=openingCashOre;w.catalog[listing.id]=listing;
+ },catalog);
+}
+test('9D-65 school budget funds exactly two of three study places without student charges',()=>{
+ const s=fundedEducationFixture(),a=advancePilot(s,1440),r=educationFundingReview(a).rows[0],b=businessEconomyReview(a,'school');
+ assert.equal(r.paidSessions,2);assert.equal(r.completedSessions,2);assert.equal(r.spentOre,800);assert.equal(r.remainingBudgetOre,0);assert.equal(r.canFundNext,false);
+ assert.equal(b.educationExpenseOre,800);assert.equal(b.balanceOre,199);assert.equal(b.operations.netCashFlowOre,-801);assert.equal(b.ok,true);
+ assert.equal(Object.values(a.career.actors).filter(x=>x.certificates.length).length,2);
+ assert.ok(['d3','d4','d5'].every(id=>reconcileEconomy(a,id).ok&&a.calendar.agents[id].balanceOre===10000));
+ const next=advancePilot(a,2880);assert.equal(educationFundingReview(next).rows[0].paidSessions,2);
+ assert.deepEqual(educationFundingReview(next),educationFundingReview(JSON.parse(JSON.stringify(next))));
+});
+test('9D-65 cash headroom and protected operating funds constrain education even with budget',()=>{
+ for(const [options,expected] of [[{openingCashOre:500},1],[{protectedOre:700},0]]){
+  const a=advancePilot(fundedEducationFixture(options),1440),r=educationFundingReview(a).rows[0];assert.equal(r.paidSessions,expected);assert.equal(r.spentOre,400*expected);
+ }
+ assert.throws(()=>fundedEducationFixture({budgetOre:399}));
 });
