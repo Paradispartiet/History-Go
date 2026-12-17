@@ -5493,8 +5493,8 @@ test('9D-51F18 mature observed availability prioritizes dependable supplier with
  const a=advanceTo(supplierTrustFixture(),13440),r=businessSupplierTrustReview(a,'reuse-store');
  const base=r.rows.find(x=>x.productId==='raw-material'),alt=r.rows.find(x=>x.productId==='alternative-material');
  assert.ok(base.sampleCount>=2);assert.equal(base.sampleCount,alt.sampleCount);assert.ok(base.availabilityBps>alt.availabilityBps);
- const b=advanceTo(a,13500),q=businessSupplyReview(b);
- assert.equal(q.completed.at(-1).supplierId,'supplier');assert.ok(q.ok);
+ const b=advanceTo(a,13600),q=businessSupplyReview(b);
+ assert.equal(q.completed.length,4);assert.equal(q.completed.at(-1).supplierId,'supplier');assert.ok(q.ok);
  const candidates=businessStrategicSourcingReview(a,'reuse-store').policies[0].candidates;
  assert.equal(candidates[0].productId,'raw-material');assert.equal(candidates[1].eligible,true);
  assert.ok(Object.keys(b.profiles).every(id=>reconcileEconomy(b,id).ok));
@@ -5503,7 +5503,7 @@ test('9D-51F18 price ceiling on reliability premium and insufficient evidence pr
  for(const terms of [{maximumPremiumOre:1499},{minimumSamples:100}]){
   const a=advanceTo(supplierTrustFixture(terms),13440),r=businessStrategicSourcingReview(a,'reuse-store');
   assert.equal(r.policies[0].candidates[0].productId,'alternative-material');
-  const b=advanceTo(a,13500),q=businessSupplyReview(b);assert.equal(q.completed.at(-1).supplierId,'alternative-supplier');assert.ok(q.ok);
+  const b=advanceTo(a,13600),q=businessSupplyReview(b);assert.equal(q.completed.length,4);assert.equal(q.completed.at(-1).supplierId,'alternative-supplier');assert.ok(q.ok);
  }
 });
 test('9D-51F18 observations are shared across simultaneous work requests and are read-only in review',()=>{
