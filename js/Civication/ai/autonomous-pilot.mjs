@@ -1024,6 +1024,7 @@ function initializeBusinesses(s,initial=false){
  validateCapitalRisk(s,contracts);
  validateBusinessEmergency(s,contracts);
  validateBusinessRecovery(s,contracts);
+ validateRecoveryNegotiations(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -1988,6 +1989,7 @@ function choose(s){
  settleWindDownEmployment(s);
  observeBusinessEmergency(s);
  planBusinessRecovery(s);
+ planRecoveryNegotiations(s);
  planAutonomousTraining(s);
  planAutonomousMaintenance(s);
  planAutonomousReinvestment(s);
@@ -4349,4 +4351,93 @@ export function businessRestructuringReview(s,businessId,{horizonDays=14,otherCo
  const stock=productionResponseReview(next,businessId)?.products??[];
  const productionReview=stock.map(x=>({productId:x.productId,observed:x.observed,priorSalesUnits:x.priorSalesUnits,projectedStockUnits:x.projectedStockUnits,targetStockUnits:x.targetStockUnits,allowNextBlock:x.allowNextBlock,reason:x.reason}));
  return {synthetic:true,authority:'proposal-only',businessId,minute:now,endMinute,horizonDays,otherCostReductionBps,freeCashOre,existingArrearsOre:cash.operations.arrearsOre,totalDueOre,potentialSavingsOre,obligations,base,negotiated,ownerSupported,productionReview,debt:{outstandingPrincipalOre:wind.principalOre,dueWithinHorizonOre:safe(obligations.filter(x=>x.kind==='debt-service').reduce((n,x)=>n+x.amountOre,0)),nonperforming,reviewRequired:nonperforming||loans.some(x=>x.status==='overdue'||x.restructure)||base.additionalFundingOre>0&&loans.length>0},windDown:{status:wind.status,eligibleForConsentedDecision:windDownEligible,knownClaimsOre:wind.knownClaimsOre,uncoveredClaimsOre:wind.uncoveredClaimsOre},recommendation:wind.status!=='operating'?'continue-existing-closure':windDownEligible&&ownerSupported.additionalFundingOre>0?'review-controlled-wind-down':cash.operations.arrearsOre>0?'resolve-existing-arrears':base.additionalFundingOre===0?'monitor-liquidity':negotiated.additionalFundingOre===0?'seek-cost-agreement':ownerSupported.additionalFundingOre===0?'seek-owner-consent-and-cost-agreement':'review-funding-and-operations',scope:'Zero new receipts and no additional discretionary spending. Current free cash already excludes existing commitments and operating reserve; future fixed bills and unpaid scheduled debt are deducted. Not a full going-concern cash forecast: no new work, taxes, purchases, interest changes or arrears settlement modeled. Other-cost savings and owner funding are hypothetical and require consent. No automatic closure, refinancing, cancellation or job loss.'};
+}
+
+
+// 9D-51F15: autonomous, bounded requests for equity from existing owners.
+// An owner's explicit acceptance or counteroffer is required before any debit.
+const recoveryNegotiationId=(businessId,minute)=>JSON.stringify(['9d51f15-owner',businessId,minute]);
+function recoveryNegotiationStatus(o,minute){
+ return o.settlement?'settled':o.rejection?'rejected':minute>=o.expiresMinute?'expired':o.counter?'countered':'offered';
+}
+function validateRecoveryNegotiations(s,contracts){
+ const w=s.calendar,policies=w.recoveryNegotiationPolicies??[],offers=w.recoveryNegotiations??[],seen=new Set(),ids=new Set(),last=new Map();
+ if(!Array.isArray(policies)||!Array.isArray(offers)||(policies.length||offers.length)&&w.archive)throw Error('Restore recovery negotiation history');
+ for(const p of policies){
+  const recovery=(w.businessRecoveryPolicies??[]).find(x=>x.businessId===p?.businessId);
+  if(p?.synthetic!==true||p.accepted!==true||!recovery||!contracts.some(h=>h.businessId===p.businessId&&h.operations)||seen.has(p.businessId)||!int(p.publishedMinute)||p.publishedMinute<recovery.publishedMinute||p.publishedMinute>w.minute||p.effectiveMinute!==Math.floor(p.publishedMinute/1440)*1440+1440||!int(p.maximumOfferOre)||!p.maximumOfferOre||p.maximumOfferOre>1000000000||!int(p.validDays)||p.validDays<2||p.validDays>7)throw Error('Invalid recovery negotiation policy');
+  seen.add(p.businessId);
+ }
+ for(const o of offers){
+  const p=policies.find(x=>x.businessId===o?.businessId),plan=(w.businessRecoveryPlans??[]).find(x=>x.businessId===o?.businessId&&x.minute===o.minute),owner=plan?.owners.find(x=>x.proposedOre>0),prior=last.get(o?.businessId);
+  if(!p||!plan?.active||!owner||o.synthetic!==true||o.id!==recoveryNegotiationId(o.businessId,o.minute)||ids.has(o.id)||!int(o.minute)||o.minute<p.effectiveMinute||o.minute>w.minute||o.minute%1440!==0||o.expiresMinute!==o.minute+p.validDays*1440||o.actorId!==owner.actorId||o.amountOre!==Math.min(owner.proposedOre,p.maximumOfferOre)||!o.amountOre||prior&&(prior.minute>=o.minute||['offered','countered'].includes(recoveryNegotiationStatus(prior,o.minute))))throw Error('Invalid recovery negotiation offer');
+  ids.add(o.id);last.set(o.businessId,o);
+  const c=o.counter,t=o.settlement,j=o.rejection;
+  const validMinute=m=>int(m)&&m>=o.minute&&m<o.expiresMinute&&m<=w.minute;
+  if(c&&(!validMinute(c.minute)||c.actorId!==o.actorId||c.ownerAccepted!==true||!int(c.amountOre)||!c.amountOre||c.amountOre>=o.amountOre))throw Error('Invalid owner counteroffer');
+  if(t&&j)throw Error('Conflicting recovery negotiation outcomes');
+  if(j&&(!validMinute(j.minute)||!['owner-declined','business-declined'].includes(j.reason)||(j.reason==='owner-declined'&&(c||j.actorId!==o.actorId))||(j.reason==='business-declined'&&(!c||j.minute<=c.minute||j.minute%1440!==0))))throw Error('Invalid recovery negotiation rejection');
+  const records=(w.businessCapital??[]).filter(x=>x.businessId===o.businessId&&x.roundId===o.id);
+  if(t){
+   const amount=c?.amountOre??o.amountOre;
+   if(!validMinute(t.minute)||t.amountOre!==amount||t.actorId!==o.actorId||t.ownerAccepted!==true||t.businessAccepted!==true||(c&&(t.minute<=c.minute||t.minute%1440!==0))||records.length!==1||records[0].actorId!==o.actorId||records[0].amountOre!==amount||records[0].minute!==t.minute)throw Error('Unreconciled negotiated capital agreement');
+  }else if(records.length)throw Error('Capital settled without negotiated agreement');
+ }
+}
+export function enableRecoveryNegotiations(s,{synthetic,accepted,businessId,maximumOfferOre,validDays=2}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit recovery negotiation authority required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,businessId))throw Error('Business winding down');
+ (w.recoveryNegotiationPolicies??=[]).push({synthetic:true,accepted:true,businessId,maximumOfferOre,validDays,publishedMinute:w.minute,effectiveMinute:Math.floor(w.minute/1440)*1440+1440});
+ validateRecoveryNegotiations(next,next.businessContracts??[]);return next;
+}
+function recoveryAgreementPossible(s,o,amountOre){
+ const w=s.calendar,p=recoveryPolicyAt(w,o.businessId);
+ if(!p||businessWindDownAt(w,o.businessId)||!equityAt(w,o.businessId,w.minute).has(o.actorId)||recoveryOwnerCapacity(s,o.actorId)<amountOre)return false;
+ if((w.businessShareTrades??[]).some(x=>x.businessId===o.businessId&&x.minute===w.minute)||(w.businessDividends??[]).some(x=>x.businessId===o.businessId&&x.minute===w.minute))return false;
+ const r=recoveryPlan(s,p);
+ return r.active&&r.neededOre>=amountOre;
+}
+function settleRecoveryAgreement(s,o,amountOre){
+ if(!recoveryAgreementPossible(s,o,amountOre))throw Error('Recovery agreement no longer affordable or needed');
+ const next=settleBusinessCapital(s,{synthetic:true,businessId:o.businessId,roundId:o.id,contributions:[{synthetic:true,accepted:true,actorId:o.actorId,amountOre}]});
+ next.calendar.recoveryNegotiations.find(x=>x.id===o.id).settlement={minute:next.calendar.minute,actorId:o.actorId,amountOre,ownerAccepted:true,businessAccepted:true};
+ validateRecoveryNegotiations(next,next.businessContracts??[]);return next;
+}
+export function respondRecoveryNegotiation(s,{synthetic,offerId,actorId,response,amountOre}={}){
+ validate(s);if(synthetic!==true||!['accept','decline','counter'].includes(response))throw Error('Invalid owner negotiation response');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar,o=(w.recoveryNegotiations??[]).find(x=>x.id===offerId);
+ if(!o||o.actorId!==actorId||recoveryNegotiationStatus(o,w.minute)!=='offered')throw Error('Unavailable owner negotiation offer');
+ if(response==='accept')return settleRecoveryAgreement(next,o,o.amountOre);
+ if(response==='decline')o.rejection={minute:w.minute,actorId,reason:'owner-declined'};
+ else{
+  if(!int(amountOre)||!amountOre||amountOre>=o.amountOre||recoveryOwnerCapacity(next,actorId)<amountOre)throw Error('Invalid funded owner counteroffer');
+  o.counter={minute:w.minute,actorId,amountOre,ownerAccepted:true};
+ }
+ validateRecoveryNegotiations(next,next.businessContracts??[]);return next;
+}
+function planRecoveryNegotiations(s){
+ if(s.calendar.minute%1440!==0)return;
+ for(const p of s.calendar.recoveryNegotiationPolicies??[]){
+  const w=s.calendar,now=w.minute;
+  if(p.effectiveMinute>now||businessWindDownAt(w,p.businessId))continue;
+  const offers=(w.recoveryNegotiations??[]).filter(x=>x.businessId===p.businessId),open=offers.find(x=>['offered','countered'].includes(recoveryNegotiationStatus(x,now)));
+  if(open){
+   if(open.counter&&open.counter.minute<now){
+    if(recoveryAgreementPossible(s,open,open.counter.amountOre))s.calendar=settleRecoveryAgreement(s,open,open.counter.amountOre).calendar;
+    else open.rejection={minute:now,reason:'business-declined'};
+   }
+   continue;
+  }
+  if(offers.some(x=>x.minute===now))continue;
+  const plan=(w.businessRecoveryPlans??[]).find(x=>x.businessId===p.businessId&&x.minute===now),owner=plan?.owners.find(x=>x.proposedOre>0);
+  if(!plan?.active||!owner)continue;
+  (w.recoveryNegotiations??=[]).push({synthetic:true,id:recoveryNegotiationId(p.businessId,now),businessId:p.businessId,actorId:owner.actorId,minute:now,expiresMinute:now+p.validDays*1440,amountOre:Math.min(owner.proposedOre,p.maximumOfferOre)});
+ }
+ validateRecoveryNegotiations(s,s.businessContracts??[]);
+}
+export function businessRecoveryNegotiationReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar,p=(w.recoveryNegotiationPolicies??[]).find(x=>x.businessId===businessId);
+ if(!p)return null;
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,policy:{...p},active:w.minute>=p.effectiveMinute,offers:(w.recoveryNegotiations??[]).filter(x=>x.businessId===businessId).map(x=>({...structuredClone(x),status:recoveryNegotiationStatus(x,w.minute)})),scope:'One open equity negotiation per business; explicit owner response, lower funded counteroffer, expiry and daily business reconsideration. Existing capital journal settles only agreed amounts. No automatic owner consent, bank or supplier contract, promised return or new money.'};
 }
