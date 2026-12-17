@@ -206,9 +206,19 @@ try{
       }
       try{
        // Exercise both actions on real photos before flipping the same card.
+       // Scrolling the source into view can hide it behind the pinned hero.
+       const pane=page.locator("#placeCard .pc-body");
+       await pane.evaluate(el=>el.scrollTo({top:0,behavior:"instant"}));
        for (const selector of ["#pcHeaderHero", ".pc-sheet-hero-media"]) {
         const zoom=page.locator(selector+" > .pc-photo-expand");
-        await zoom.click({timeout:4500});
+        await zoom.click({timeout:4500}).catch(async error=>{
+         const hit=await zoom.evaluate(el=>{
+          const rect=el.getBoundingClientRect();
+          const target=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+          return target?.id || target?.getAttribute("class") || target?.nodeName;
+         });
+         throw Error("Zoom "+selector+" intercepted by "+hit+": "+error.message);
+        });
         const viewer=page.locator("#pcImageViewer[open]");
         await viewer.waitFor({timeout:2500});
         const opened=await viewer.evaluate(async node=>{

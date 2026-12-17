@@ -40,8 +40,8 @@
     fitCaption();
   }
   scale.onclick = full.onclick = () => setScale(!viewer.classList.contains("is-native"));
-  close.onclick = () => viewer.close();
-  stage.onclick = event => { if (event.target === stage) viewer.close(); };
+  close.addEventListener("click", () => viewer.close());
+  stage.addEventListener("click", event => { if (event.target === stage) viewer.close(); });
   viewer.addEventListener("keydown", event => event.stopPropagation());
   viewer.addEventListener("close", () => {
     if (viewer.open) return;
@@ -145,13 +145,16 @@
       const small = Math.min(box.width, box.height) < 105;
       const size = small ? 28 : 40;
       const gap = small ? 0 : 6;
-      // Keep the upper-right badge and the title actions clear on the cover.
-      const left = image.id === "pcHeaderImage" ? box.left + 12 : Math.max(box.left, box.right - size - gap);
-      const top = small ? Math.max(box.top, box.bottom - size) : box.top + gap;
+      // The home logo extends into the upper left corner on tablets.
+      // Reserve the badge's corner and put the cover action just before it.
+      const cover = image.id === "pcHeaderImage";
+      const left = Math.max(box.left, box.right - size - (cover ? 98 : gap));
+      const top = cover ? box.top + 14 : small ? Math.max(box.top, box.bottom - size) : box.top + gap;
       button.classList.toggle("is-small", small);
       button.style.left = Math.round(left - parent.left + host.scrollLeft - host.clientLeft) + "px";
       button.style.top = Math.round(top - parent.top + host.scrollTop - host.clientTop) + "px";
-      const label = "Forstørr bilde – " + (image.alt || card.querySelector("#pcTitle")?.textContent || "stedet");
+      const kind = cover ? "toppbilde" : image.id === "pcFrontImage" ? "frontbilde" : "bilde";
+      const label = "Forstørr " + kind + " – " + (image.alt || card.querySelector("#pcTitle")?.textContent || "stedet");
       if (button.getAttribute("aria-label") !== label) button.setAttribute("aria-label", label);
     }
     for (const [image, button] of controls) {

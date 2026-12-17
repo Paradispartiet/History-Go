@@ -498,7 +498,7 @@
     const sections = Array.from(shell.querySelectorAll(":scope > [data-hg-place-sheet-section]:not([hidden])"))
       .filter(node => !["about", "sources"].includes(node.dataset.hgPlaceSheetSection));
     const sources = Array.from(card.querySelectorAll(".pc-icons-quad > .pc-round, .pc-title-row > #pcPeopleIcon"))
-      .filter(node => about && inlineSource(node) && !node.hidden && node.getAttribute("aria-hidden") !== "true"
+      .filter(node => about && node instanceof HTMLElement && inlineSource(node) && !node.hidden && node.getAttribute("aria-hidden") !== "true"
         && (node.dataset.collectionItemCount !== "0" || node.dataset.collectionId === "map")
         && node.querySelector("img[src], .pc-round-emoji"));
     const existing = new Map(Array.from(card.querySelectorAll("[data-pc-editorial-round]"),
@@ -533,12 +533,12 @@
     for (const source of sources.reverse()) {
       const id = source.id;
       const target = targets.get(source);
-      const label = source.getAttribute("aria-label") || source.title || rounds.find(spec => spec.id === id)?.label || "Samling";
+      const label = source.getAttribute("aria-label") || source.getAttribute("title") || rounds.find(spec => spec.id === id)?.label || "Samling";
       const count = Number(source.dataset.collectionItemCount || source.querySelector(".pc-round-count")?.textContent);
       const caption = label + (count > 0 ? " · " + count : "");
       const image = source.querySelector(":scope > img");
       const src = image?.getAttribute("src") || "";
-      const alt = image?.alt || label;
+      const alt = image?.getAttribute("alt") || label;
       const emoji = source.querySelector(".pc-round-emoji")?.textContent || "";
       const disclosure = source.querySelector(".pc-object-preview-disclosure")?.textContent || "";
       const credit = image?.dataset.credit || source.dataset.imageCredit || "";

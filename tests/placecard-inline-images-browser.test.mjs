@@ -112,8 +112,30 @@ try {
       assert.deepEqual(await page.evaluate(()=>window.calls),["Gjenstander","Bygg og anlegg"]);
       await viewer.getByText("Lukk").tap();
       await viewer.waitFor({state:"hidden"});
+      // Profile sizes 1–4 reuse the same live owners. The synthetic names
+      // and local artwork never enter the place registry outside this page.
+      for (const size of [1,2,3,4]) {
+        await page.evaluate(async ({size,picture})=>{
+          const place=window.PLACES[0];
+          place.place_card_profile={schema:"history_go_place_card_profile_v2",reason:"layout test",
+            collection_ids:["objects","structures","brands","people"].slice(0,size)};
+          place.objects[0].image=picture;
+          place.brands=[{id:"brand",name:"Test",image:picture}];
+          window.PEOPLE=size===4?[{id:"person",name:"Testperson",placeId:place.id,image:picture}]:[];
+          await window.HGPlaceCardCollections.apply();
+        },{size,picture});
+        await settle();
+        const layout=await page.evaluate(()=>{
+          const slots=[...document.querySelectorAll("[data-pc-editorial-round]")];
+          const shell=document.querySelector(".pc-sheet-shell");
+          return [slots.length,new Set(slots.map(el=>el.nextElementSibling)).size,
+            slots.every(el=>el.nextElementSibling?.matches("p") && el.getBoundingClientRect().width>0),
+            shell.scrollWidth-shell.clientWidth];
+        });
+        assert.deepEqual(layout,[size,size,true,0]);
+      }
       await page.evaluate(async()=>{
-        const next={...window.PLACES[0],id:"kort",popupDesc:"Kort tekst",desc:"Kort tekst",objects:[],subplaces:[]};
+        const next={...window.PLACES[0],id:"kort",popupDesc:"Kort tekst",desc:"Kort tekst",objects:[],subplaces:[],brands:[]};
         window.PLACES=[next];
         document.querySelector("#placeCard").dataset.currentPlaceId=next.id;
         await window.HGPlaceUnifiedSurface.ensure(next);
