@@ -1,0 +1,951 @@
+{
+  "schema": "history_go_architecture_university_inventory_v1",
+  "institutionId": "by",
+  "status": "draft_inventory",
+  "activation": "none",
+  "source": {
+    "repository": "Paradispartiet/History-Go",
+    "ref": "263b6816fbe5807751cb0f5018e275ef4db3fd74",
+    "paths": {
+      "registry": "data/fagverk/fagverk_registry.json",
+      "topics": "data/fag/by/emner_by.json",
+      "methods": "data/fag/by/methods_by.json",
+      "curriculum": "data/fag/by/curriculum_architecture_by_v1.json",
+      "fagkart": "data/fag/by/fagkart_by.json",
+      "quizManifest": "data/quiz/manifest.json",
+      "fagManifest": "data/fag/fag_manifest.json"
+    }
+  },
+  "curriculum": {
+    "chapters": [
+      {
+        "id": "byliv-offentlige-rom",
+        "title": "Offentlige rom: opphold, bevegelse og møteplasser",
+        "subtitle": "Hvordan gater, torg og parker blir levde byrom – og hvordan bruk kan undersøkes uten å forveksle plan, form og faktisk hverdagsliv",
+        "file": "data/fagverk/by/byliv-offentlige-rom.json",
+        "primary_domain_id": "byliv",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_offentlige_rom_motesteder",
+          "em_by_torg_plasser_som_scene",
+          "em_by_parker_som_sosial_infrastruktur",
+          "em_by_lek_trening_uformell_aktivitet",
+          "em_by_stillhet_vs_aktivitet_i_grontrom",
+          "em_by_opphold_vs_gjennomgang",
+          "em_by_gangstrommer_snarveier"
+        ],
+        "claimsFile": "data/fagverk/by/byliv-offentlige-rom/claims.json",
+        "briefFile": "data/fagverk/by/byliv-offentlige-rom/brief.json"
+      },
+      {
+        "id": "byliv-sosial-offentlighet",
+        "title": "Sosial offentlighet: møter, venting og lavterskel byliv",
+        "subtitle": "Hvordan samtilstedeværelse, uformelt opphold og skiftende tempo kan undersøkes uten å forveksle folkemengde, inkludering og sosial kvalitet",
+        "file": "data/fagverk/by/byliv-sosial-offentlighet.json",
+        "primary_domain_id": "byliv",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_sosiale_knutepunkt",
+          "em_by_tilfeldige_moter",
+          "em_by_lavterskel_moteplasser_uten_kjopspress",
+          "em_by_publikum_deltakelse_tilskuere",
+          "em_by_smaprat_blikk_sosial_koreografi",
+          "em_by_venting_som_bypraksis",
+          "em_by_tempo_sakte_rask_by"
+        ],
+        "claimsFile": "data/fagverk/by/byliv-sosial-offentlighet/claims.json",
+        "briefFile": "data/fagverk/by/byliv-sosial-offentlighet/brief.json"
+      },
+      {
+        "id": "byliv-hendelser-midlertidighet",
+        "title": "Hendelser og midlertidighet: når byrom skifter modus",
+        "subtitle": "Festivaler, sesongbruk, pilotgater, pop-up, gatekunst og skate som tidsavgrenset eller improvisert byliv – lest gjennom regler, fysisk endring og faktisk bruk",
+        "file": "data/fagverk/by/byliv-hendelser-midlertidighet.json",
+        "primary_domain_id": "byliv",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_festivaler_arrangementer",
+          "em_by_hendelsesbasert_byliv_hoytider",
+          "em_by_midlertidige_installasjoner",
+          "em_by_sesongbruk_uteomrader",
+          "em_by_uformell_bruk_av_byrom",
+          "em_by_skate_gatekunst_improvisasjon"
+        ],
+        "claimsFile": "data/fagverk/by/byliv-hendelser-midlertidighet/claims.json",
+        "briefFile": "data/fagverk/by/byliv-hendelser-midlertidighet/brief.json"
+      },
+      {
+        "id": "byliv-stemning-mikrokomfort",
+        "title": "Stemning og mikrokomfort: lyd, lys, materialitet og vær i byrommet",
+        "subtitle": "Hvordan sanseerfaring, støy, sol, skygge, temperatur og hvilemuligheter kan undersøkes uten å blande fysisk eksponering, subjektiv opplevelse og dokumentert effekt",
+        "file": "data/fagverk/by/byliv-stemning-mikrokomfort.json",
+        "primary_domain_id": "byliv",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_stemning_lyd_lys_tetthet",
+          "em_by_materialitet_og_sanseerfaring",
+          "em_by_mikroklima_og_var",
+          "em_by_kroppslig_komfort_i_byrom",
+          "em_by_sol_skygge_mikro_opphold"
+        ],
+        "claimsFile": "data/fagverk/by/byliv-stemning-mikrokomfort/claims.json",
+        "briefFile": "data/fagverk/by/byliv-stemning-mikrokomfort/brief.json"
+      },
+      {
+        "id": "byliv-rytmer-miks-konflikt",
+        "title": "Rytmer, sosial miks og hverdagsfriksjon: hvem deler byen når?",
+        "subtitle": "Hvordan dag/natt, ukedag/helg, samtilstedeværelse og konkurrerende bruk kan undersøkes uten å forveksle øyeblikksbilder, identitet og konflikt",
+        "file": "data/fagverk/by/byliv-rytmer-miks-konflikt.json",
+        "primary_domain_id": "byliv",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_tidsrytmer_i_bylivet",
+          "em_by_dag_vs_natt",
+          "em_by_ukedag_vs_helg",
+          "em_by_sosial_miks_i_offentlige_rom",
+          "em_by_sma_hverdagskonflikter"
+        ],
+        "claimsFile": "data/fagverk/by/byliv-rytmer-miks-konflikt/claims.json",
+        "briefFile": "data/fagverk/by/byliv-rytmer-miks-konflikt/brief.json"
+      },
+      {
+        "id": "arkitektur-type-skala-byform",
+        "title": "Type, skala og byform: fra hageby til høyhus",
+        "subtitle": "Hvordan bygningstyper, boligstruktur, historiske lag, høyde, volum og romlig orden kan analyseres uten å gjøre stil, størrelse eller skjønnhet til enkle fasitsvar",
+        "file": "data/fagverk/by/arkitektur-type-skala-byform.json",
+        "primary_domain_id": "arkitektur",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_bygningstyper_og_typologier",
+          "em_by_boligstruktur",
+          "em_by_historiske_lag_i_hverdagsrom",
+          "em_by_skala_hoyde_volum",
+          "em_by_romlig_orden",
+          "em_by_estetikk_vs_funksjon"
+        ],
+        "claimsFile": "data/fagverk/by/arkitektur-type-skala-byform/claims.json",
+        "briefFile": "data/fagverk/by/arkitektur-type-skala-byform/brief.json"
+      },
+      {
+        "id": "arkitektur-gatekant-makt-ombruk",
+        "title": "Gatekant, symbol og ombruk: hvordan arkitektur virker og styres",
+        "subtitle": "Fra åpne førsteetasjer og innganger til transformasjon, representasjon og planmakt",
+        "file": "data/fagverk/by/arkitektur-gatekant-makt-ombruk.json",
+        "primary_domain_id": "arkitektur",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_butikkfasader_vindusutstillinger",
+          "em_by_dodt_vs_aktivt_gateniva",
+          "em_by_gateliv_kantsoner",
+          "em_by_styring_forvaltning_planmakt",
+          "em_by_symbolsk_makt_og_representasjon",
+          "em_by_transformasjon_ombruk"
+        ],
+        "claimsFile": "data/fagverk/by/arkitektur-gatekant-makt-ombruk/claims.json",
+        "briefFile": "data/fagverk/by/arkitektur-gatekant-makt-ombruk/brief.json"
+      },
+      {
+        "id": "bolig-nabolag-tilgang-endring",
+        "title": "Bolig, tilgang og nabolagsendring: hvem kan bli boende?",
+        "subtitle": "Fra drabantby og eie/leie til gentrifisering, ulikhet og fellesrom",
+        "file": "data/fagverk/by/bolig-nabolag-tilgang-endring.json",
+        "primary_domain_id": "bolig_og_nabolag",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_modernistisk_boligplanlegging",
+          "em_by_eie_vs_leie_boligokonomi",
+          "em_by_gentrifisering_eiendom",
+          "em_by_bydelsforskjeller_segregering",
+          "em_by_sittekanter_trapper_uformelle_soner"
+        ],
+        "claimsFile": "data/fagverk/by/bolig-nabolag-tilgang-endring/claims.json",
+        "briefFile": "data/fagverk/by/bolig-nabolag-tilgang-endring/brief.json"
+      },
+      {
+        "id": "administrasjon-plan-kontroll-beredskap",
+        "title": "Regler, kontroll og beredskap: hvordan byen styres i praksis",
+        "subtitle": "Fra planvedtak og medvirkning til tilsyn, håndheving, risiko og robusthet",
+        "file": "data/fagverk/by/administrasjon-plan-kontroll-beredskap.json",
+        "primary_domain_id": "administrasjon_og_plan",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_overvakning_kontroll_toleranse",
+          "em_by_regler_brudd_toleranse",
+          "em_by_risiko_beredskap_robusthet"
+        ],
+        "claimsFile": "data/fagverk/by/administrasjon-plan-kontroll-beredskap/claims.json",
+        "briefFile": "data/fagverk/by/administrasjon-plan-kontroll-beredskap/brief.json"
+      },
+      {
+        "id": "urbanisme-idealer-forbindelser-fortetting",
+        "title": "Byidealer, forbindelser og fortetting: fra planmodell til faktisk by",
+        "subtitle": "Hvordan ideer om blanding, mobilitet og tetthet blir planer, fysiske spor og omstridte hverdagsmiljøer",
+        "file": "data/fagverk/by/urbanisme-idealer-forbindelser-fortetting.json",
+        "primary_domain_id": "urbanisme",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_byidealer_og_plantradisjoner",
+          "em_by_funksjonsdeling_vs_blandet_by",
+          "em_by_infrastruktur_mobilitet",
+          "em_by_barrierer_forbindelser",
+          "em_by_tetthet_og_fortetting",
+          "em_by_teori_vs_praksis_i_byutvikling"
+        ],
+        "claimsFile": "data/fagverk/by/urbanisme-idealer-forbindelser-fortetting/claims.json",
+        "briefFile": "data/fagverk/by/urbanisme-idealer-forbindelser-fortetting/brief.json"
+      },
+      {
+        "id": "arbeid-naering-handel-logistikk",
+        "title": "Arbeidsby, handel og logistikk: økonomien i byrommet",
+        "subtitle": "Fra kontorrytmer og handelsgater til uteservering, varelevering, havn og offentlig sjøfront",
+        "file": "data/fagverk/by/arbeid-naering-handel-logistikk.json",
+        "primary_domain_id": "arbeid_og_naering",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_uteservering_kommersielt_byliv",
+          "em_by_midlertidig_handel_pop_up",
+          "em_by_prisniva_kjededominans_tomme_lokaler",
+          "em_by_kommersielle_gater",
+          "em_by_kontoromrader_arbeidsby",
+          "em_by_industri_havn_logistikk",
+          "em_by_vannpromenader_fjordliv",
+          "em_by_flaskehalser_kryss_friksjon"
+        ],
+        "claimsFile": "data/fagverk/by/arbeid-naering-handel-logistikk/claims.json",
+        "briefFile": "data/fagverk/by/arbeid-naering-handel-logistikk/brief.json"
+      },
+      {
+        "id": "historiske-lag-ruiner-minner",
+        "title": "Ruiner, tomrom og minnespor: hvordan byen husker",
+        "subtitle": "Fra arkeologiske rester og historiske kart til gatenavn, plaketter og aktive valg om hva som synliggjøres",
+        "file": "data/fagverk/by/historiske-lag-ruiner-minner.json",
+        "primary_domain_id": "historiske_lag",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_ruiner_tomrom_restar",
+          "em_by_navneskilt_plaketter_minner"
+        ],
+        "claimsFile": "data/fagverk/by/historiske-lag-ruiner-minner/claims.json",
+        "briefFile": "data/fagverk/by/historiske-lag-ruiner-minner/brief.json"
+      },
+      {
+        "id": "makt-konflikt-protest-grenser-trygghet",
+        "title": "Protest, grenser og trygghet: hvem får bruke byen?",
+        "subtitle": "Fra Eidsvolls plass og kommunale torg til semi-offentlige byrom, kontrollpraksis og målbar opplevd trygghet",
+        "file": "data/fagverk/by/makt-konflikt-protest-grenser-trygghet.json",
+        "primary_domain_id": "makt_og_konflikt",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_demonstrasjoner_markeringer",
+          "em_by_territorialitet_og_grensemarkering",
+          "em_by_synlige_usynlige_grupper",
+          "em_by_inkludering_ekskludering",
+          "em_by_trygghet_utrygghet_i_hverdagen"
+        ],
+        "claimsFile": "data/fagverk/by/makt-konflikt-protest-grenser-trygghet/claims.json",
+        "briefFile": "data/fagverk/by/makt-konflikt-protest-grenser-trygghet/brief.json"
+      },
+      {
+        "id": "klima-helse-varme-vann-tilgjengelighet",
+        "title": "Varme, vann og tilgjengelighet: hvem tåler byen?",
+        "subtitle": "Fra overvann, varmeøyer og skjulte ressursstrømmer til støy, luft og den faktiske reisekjeden",
+        "file": "data/fagverk/by/klima-helse-varme-vann-tilgjengelighet.json",
+        "primary_domain_id": "klima_og_helse",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_by_klima_blagronn_klimatilpasning",
+          "em_by_urban_metabolisme_vann_energi_avfall_mat",
+          "em_by_urban_helse_miljo",
+          "em_by_tilgjengelighet_universell_utforming"
+        ],
+        "claimsFile": "data/fagverk/by/klima-helse-varme-vann-tilgjengelighet/claims.json",
+        "briefFile": "data/fagverk/by/klima-helse-varme-vann-tilgjengelighet/brief.json"
+      },
+      {
+        "id": "data-styring-kart-plan-medvirkning-algoritmer",
+        "title": "Kart, vedtak og algoritmer: hvem styrer den målte byen?",
+        "primary_domain_id": "data_og_styring",
+        "file": "data/fagverk/by/data-styring-kart-plan-medvirkning-algoritmer.json",
+        "emne_ids": [
+          "em_by_gis_romlig_analyse_data",
+          "em_by_planjuss_styringsverktoy",
+          "em_by_medvirkning_samskaping_community",
+          "em_by_smart_city_plattform_overvakning"
+        ],
+        "method_ids": [
+          "met_gis_romlig_analyse",
+          "met_dataanalyse",
+          "met_policy_lesning",
+          "met_aktoranalyse",
+          "met_intervju_brukerperspektiv",
+          "met_gaanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/by/data-styring-kart-plan-medvirkning-algoritmer/01-grunnlag.json",
+          "data/fagverk/by/data-styring-kart-plan-medvirkning-algoritmer/02-fordypning.json",
+          "data/fagverk/by/data-styring-kart-plan-medvirkning-algoritmer/03-anvendelse.json"
+        ],
+        "claimsFile": "data/fagverk/by/data-styring-kart-plan-medvirkning-algoritmer/claims.json",
+        "briefFile": "data/fagverk/by/data-styring-kart-plan-medvirkning-algoritmer/brief.json"
+      },
+      {
+        "id": "regional-global-pendling-migrasjon-sammenligning",
+        "title": "Oslo i strømmen: pendling, migrasjon og sammenlignbare byer",
+        "primary_domain_id": "regional_og_global",
+        "file": "data/fagverk/by/regional-global-pendling-migrasjon-sammenligning.json",
+        "emne_ids": [
+          "em_by_regional_skala_pendling_omland",
+          "em_by_global_urbanisering_migrasjon_komparativ"
+        ],
+        "method_ids": [
+          "met_gis_romlig_analyse",
+          "met_dataanalyse",
+          "met_policy_lesning",
+          "met_aktoranalyse",
+          "met_komparativ_caseanalyse",
+          "met_gaanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/by/regional-global-pendling-migrasjon-sammenligning/01-grunnlag.json",
+          "data/fagverk/by/regional-global-pendling-migrasjon-sammenligning/02-fordypning.json",
+          "data/fagverk/by/regional-global-pendling-migrasjon-sammenligning/03-anvendelse.json"
+        ],
+        "claimsFile": "data/fagverk/by/regional-global-pendling-migrasjon-sammenligning/claims.json",
+        "briefFile": "data/fagverk/by/regional-global-pendling-migrasjon-sammenligning/brief.json"
+      },
+      {
+        "id": "boligpolitikk-pris-leie-eie-tilgang",
+        "title": "Hvem har råd til byen? Pris, leie, eie og boligtrygghet",
+        "primary_domain_id": "boligpolitikk_og_velferd",
+        "file": "data/fagverk/by/boligpolitikk-pris-leie-eie-tilgang.json",
+        "emne_ids": [
+          "em_by_boligpolitikk_affordability"
+        ],
+        "method_ids": [
+          "met_for_etter",
+          "met_policy_lesning",
+          "met_dataanalyse",
+          "met_aktoranalyse",
+          "met_intervju_brukerperspektiv",
+          "met_gis_romlig_analyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/by/boligpolitikk-pris-leie-eie-tilgang/01-grunnlag.json",
+          "data/fagverk/by/boligpolitikk-pris-leie-eie-tilgang/02-fordypning.json",
+          "data/fagverk/by/boligpolitikk-pris-leie-eie-tilgang/03-anvendelse.json"
+        ],
+        "claimsFile": "data/fagverk/by/boligpolitikk-pris-leie-eie-tilgang/claims.json",
+        "briefFile": "data/fagverk/by/boligpolitikk-pris-leie-eie-tilgang/brief.json"
+      }
+    ],
+    "areas": [
+      {
+        "id": "byliv",
+        "title": "Byliv"
+      },
+      {
+        "id": "arkitektur",
+        "title": "Arkitektur"
+      },
+      {
+        "id": "bolig_og_nabolag",
+        "title": "Bolig og nabolag"
+      },
+      {
+        "id": "administrasjon_og_plan",
+        "title": "Administrasjon og plan"
+      },
+      {
+        "id": "urbanisme",
+        "title": "Urbanisme"
+      },
+      {
+        "id": "arbeid_og_naering",
+        "title": "Arbeid og næring"
+      },
+      {
+        "id": "historiske_lag",
+        "title": "Historiske lag"
+      },
+      {
+        "id": "makt_og_konflikt",
+        "title": "Makt og konflikt"
+      },
+      {
+        "id": "klima_og_helse",
+        "title": "Klima, helse og tilgjengelighet"
+      },
+      {
+        "id": "data_og_styring",
+        "title": "Data, styring og urbane systemer"
+      },
+      {
+        "id": "regional_og_global",
+        "title": "Regional og global urbanisering"
+      },
+      {
+        "id": "boligpolitikk_og_velferd",
+        "title": "Boligpolitikk og boligtilgang"
+      }
+    ],
+    "methodIds": [
+      "met_feltobservasjon",
+      "met_gaanalyse",
+      "met_gis_romlig_analyse",
+      "met_morfologisk_analyse",
+      "met_for_etter",
+      "met_intervju_brukerperspektiv",
+      "met_policy_lesning",
+      "met_aktoranalyse",
+      "met_dataanalyse",
+      "met_arkiv_minne_spor",
+      "met_tilgjengelighetsaudit",
+      "met_klimarisikokartlegging",
+      "met_vedlikehold_spor",
+      "met_komparativ_caseanalyse"
+    ],
+    "modules": [
+      {
+        "module_id": "mod_by_01",
+        "title": "Byhistorie, plantradisjoner og transformasjon",
+        "recommended_sequence": 1,
+        "core_emne_ids": [
+          "em_by_historiske_lag_i_hverdagsrom",
+          "em_by_byidealer_og_plantradisjoner",
+          "em_by_transformasjon_ombruk",
+          "em_by_navneskilt_plaketter_minner",
+          "em_by_ruiner_tomrom_restar"
+        ],
+        "learning_outcomes": [
+          "lese tidslag",
+          "forklare planidealer",
+          "vurdere bevaring, rivning og ombruk"
+        ],
+        "method_requirement": "at least one explicit empirical method per learning unit",
+        "case_requirement": "at least two documented Oslo cases before generalization"
+      },
+      {
+        "module_id": "mod_by_02",
+        "title": "Arkitektur, typologi og urban form",
+        "recommended_sequence": 1,
+        "core_emne_ids": [
+          "em_by_bygningstyper_og_typologier",
+          "em_by_boligstruktur",
+          "em_by_skala_hoyde_volum",
+          "em_by_materialitet_og_sanseerfaring",
+          "em_by_estetikk_vs_funksjon",
+          "em_by_dodt_vs_aktivt_gateniva"
+        ],
+        "learning_outcomes": [
+          "gjenkjenne typologier",
+          "forklare forholdet mellom form og bruk",
+          "analysere materialitet, skala og gatekontakt"
+        ],
+        "method_requirement": "at least one explicit empirical method per learning unit",
+        "case_requirement": "at least two documented Oslo cases before generalization"
+      },
+      {
+        "module_id": "mod_by_03",
+        "title": "Byliv, offentlighet og hverdagspraksis",
+        "recommended_sequence": 1,
+        "core_emne_ids": [
+          "em_by_offentlige_rom_motesteder",
+          "em_by_opphold_vs_gjennomgang",
+          "em_by_tidsrytmer_i_bylivet",
+          "em_by_sosial_miks_i_offentlige_rom",
+          "em_by_sma_hverdagskonflikter",
+          "em_by_torg_plasser_som_scene"
+        ],
+        "learning_outcomes": [
+          "observere faktisk bruk",
+          "forklare rytmer og sosial samhandling",
+          "vurdere offentlighet og eksklusjon"
+        ],
+        "method_requirement": "at least one explicit empirical method per learning unit",
+        "case_requirement": "at least two documented Oslo cases before generalization"
+      },
+      {
+        "module_id": "mod_by_04",
+        "title": "Bolig, nabolag, ulikhet og politisk økonomi",
+        "recommended_sequence": 2,
+        "core_emne_ids": [
+          "em_by_boligstruktur",
+          "em_by_eie_vs_leie_boligokonomi",
+          "em_by_boligpolitikk_affordability",
+          "em_by_bydelsforskjeller_segregering",
+          "em_by_gentrifisering_eiendom",
+          "em_by_tetthet_og_fortetting"
+        ],
+        "learning_outcomes": [
+          "forklare boligsystemer",
+          "analysere pris, tilgang og fortrengning",
+          "vurdere fordelingsvirkninger"
+        ],
+        "method_requirement": "at least one explicit empirical method per learning unit",
+        "case_requirement": "at least two documented Oslo cases before generalization"
+      },
+      {
+        "module_id": "mod_by_05",
+        "title": "Mobilitet, infrastruktur og byregion",
+        "recommended_sequence": 2,
+        "core_emne_ids": [
+          "em_by_infrastruktur_mobilitet",
+          "em_by_barrierer_forbindelser",
+          "em_by_gangstrommer_snarveier",
+          "em_by_flaskehalser_kryss_friksjon",
+          "em_by_regional_skala_pendling_omland",
+          "em_by_industri_havn_logistikk"
+        ],
+        "learning_outcomes": [
+          "lese nettverk og barrierer",
+          "sammenligne mobilitetsformer",
+          "analysere regional sammenheng og byrdefordeling"
+        ],
+        "method_requirement": "at least one explicit empirical method per learning unit",
+        "case_requirement": "at least two documented Oslo cases before generalization"
+      },
+      {
+        "module_id": "mod_by_06",
+        "title": "Planlegging, styring, juss og medvirkning",
+        "recommended_sequence": 2,
+        "core_emne_ids": [
+          "em_by_styring_forvaltning_planmakt",
+          "em_by_planjuss_styringsverktoy",
+          "em_by_medvirkning_samskaping_community",
+          "em_by_teori_vs_praksis_i_byutvikling",
+          "em_by_regler_brudd_toleranse",
+          "em_by_demonstrasjoner_markeringer"
+        ],
+        "learning_outcomes": [
+          "følge mål–virkemiddel–utfall",
+          "kartlegge aktører og makt",
+          "vurdere medvirkning, konflikt og implementering"
+        ],
+        "method_requirement": "at least one explicit empirical method per learning unit",
+        "case_requirement": "at least two documented Oslo cases before generalization"
+      },
+      {
+        "module_id": "mod_by_07",
+        "title": "Klima, helse, tilgjengelighet og urbane kretsløp",
+        "recommended_sequence": 3,
+        "core_emne_ids": [
+          "em_by_klima_blagronn_klimatilpasning",
+          "em_by_urban_helse_miljo",
+          "em_by_tilgjengelighet_universell_utforming",
+          "em_by_urban_metabolisme_vann_energi_avfall_mat",
+          "em_by_risiko_beredskap_robusthet",
+          "em_by_mikroklima_og_var"
+        ],
+        "learning_outcomes": [
+          "identifisere eksponering og ressurser",
+          "analysere systemer og sårbarhet",
+          "vurdere rettferdig klimatilpasning og inkludering"
+        ],
+        "method_requirement": "at least one explicit empirical method per learning unit",
+        "case_requirement": "at least two documented Oslo cases before generalization"
+      },
+      {
+        "module_id": "mod_by_08",
+        "title": "Data, teknologi, global urbanisering og komparativ byforskning",
+        "recommended_sequence": 3,
+        "core_emne_ids": [
+          "em_by_gis_romlig_analyse_data",
+          "em_by_smart_city_plattform_overvakning",
+          "em_by_global_urbanisering_migrasjon_komparativ",
+          "em_by_regional_skala_pendling_omland",
+          "em_by_overvakning_kontroll_toleranse"
+        ],
+        "learning_outcomes": [
+          "bruke og kritisere romlige data",
+          "analysere digital styring",
+          "sammenligne byer uten å gjøre én modell universell"
+        ],
+        "method_requirement": "at least one explicit empirical method per learning unit",
+        "case_requirement": "at least two documented Oslo cases before generalization"
+      }
+    ],
+    "reportedAudit": {
+      "chapterModules": 51,
+      "sections": 153,
+      "claimTracedParagraphs": 459,
+      "verifiedClaims": 306,
+      "sourceRegistrations": 219,
+      "uniquePlaceCases": 20
+    }
+  },
+  "assessment": {
+    "manifestPaths": [
+      "data/quiz/by/akrobaten_gangbro_oslo_v1_sets.json",
+      "data/quiz/by/ekebergrestauranten_sets.json",
+      "data/quiz/by/fagerborg_kirke_oslo_v1_sets.json",
+      "data/quiz/by/frogner_oslo_v1_sets.json",
+      "data/quiz/by/frogner_kirke_oslo_v1_sets.json",
+      "data/quiz/by/frognerparken_oslo_v1_sets.json",
+      "data/quiz/by/grorud_oslo_v1_sets.json",
+      "data/quiz/by/grorudparken_oslo_v1_sets.json",
+      "data/quiz/by/holmenkollen_kapell_oslo_v1_sets.json",
+      "data/quiz/by/holmlia_oslo_v1_sets.json",
+      "data/quiz/by/kampen_okologiske_barnebondegard_oslo_v1_sets.json",
+      "data/quiz/by/kampen_park_oslo_v1_sets.json",
+      "data/quiz/by/kirsebarlunden_oslo_v1_sets.json",
+      "data/quiz/by/lindoya_oslo_v1_sets.json",
+      "data/quiz/by/losaeter_oslo_v1_sets.json",
+      "data/quiz/by/nakholmen_oslo_v1_sets.json",
+      "data/quiz/by/okern_oslo_v1_sets.json",
+      "data/quiz/by/ormoya_oslo_v1_sets.json",
+      "data/quiz/by/rudolf_nilsens_plass_oslo_v1_sets.json",
+      "data/quiz/by/sagene_oslo_v1_sets.json",
+      "data/quiz/by/skoyen_oslo_v1_sets.json",
+      "data/quiz/by/snippen_lekepark_oslo_v1_sets.json",
+      "data/quiz/by/sukkerbiten_badstulandsby_oslo_v1_sets.json",
+      "data/quiz/by/torshov_oslo_v1_sets.json",
+      "data/quiz/by/torshovdalen_oslo_v1_sets.json",
+      "data/quiz/by/torshovparken_oslo_v1_sets.json",
+      "data/quiz/by/ulvoya_oslo_v1_sets.json",
+      "data/quiz/by/uranienborg_kirke_oslo_v1_sets.json",
+      "data/quiz/by/tertitten_urskog_holandsbanen_regional_v1_sets.json",
+      "data/quiz/by/kjeller_flyplass_regional_v1_sets.json",
+      "data/quiz/by/hvitsten_sjobodene_regional_v1_sets.json",
+      "data/quiz/by/son_ladested_regional_v1_sets.json",
+      "data/quiz/by/holen_ladested_regional_v1_sets.json",
+      "data/quiz/by/orje_sluser_haldenkanalen_regional_v1_sets.json",
+      "data/quiz/by/kornsjo_grensestasjon_regional_v1_sets.json",
+      "data/quiz/by/brekke_sluser_haldenkanalen_regional_v1_sets.json",
+      "data/quiz/by/stromsfoss_sluser_regional_v1_sets.json",
+      "data/quiz/by/homlungen_fyr_regional_v1_sets.json",
+      "data/quiz/by/drammen_tollbod_havn_regional_v1_sets.json",
+      "data/quiz/by/gamle_nesbyen_regional_v1_sets.json",
+      "data/quiz/by/kroderbanen_kroderen_stasjon_regional_v1_sets.json",
+      "data/quiz/by/riddergarden_honefoss_regional_v1_sets.json",
+      "data/quiz/by/vikersund_stasjon_randsfjordbanen_regional_v1_sets.json",
+      "data/quiz/by/eina_stasjon_totenbanen_regional_v1_sets.json",
+      "data/quiz/by/fagernes_stasjon_valdresbanen_regional_v1_sets.json",
+      "data/quiz/by/hamar_stasjon_jernbanebyen_regional_v1_sets.json",
+      "data/quiz/by/lillehammer_stasjon_regional_v1_sets.json",
+      "data/quiz/by/skibladner_gjovik_regional_v1_sets.json",
+      "data/quiz/by/dombas_stasjon_jernbaneknutepunkt_regional_v1_sets.json",
+      "data/quiz/by/otta_stasjon_gudbrandsdalen_regional_v1_sets.json",
+      "data/quiz/by/kongsvinger_stasjon_grensebanen_regional_v1_sets.json",
+      "data/quiz/by/elverum_stasjon_jernbanemiljo_regional_v1_sets.json",
+      "data/quiz/by/tynset_stasjon_rorosbanen_regional_v1_sets.json",
+      "data/quiz/by/moelv_stasjon_mjoslinjen_regional_v1_sets.json",
+      "data/quiz/by/stange_stasjon_dovrebanen_regional_v1_sets.json",
+      "data/quiz/by/gran_stasjon_gjovikbanen_regional_v1_sets.json",
+      "data/quiz/by/lena_stasjon_totenbanen_regional_v1_sets.json",
+      "data/quiz/by/reinsvoll_stasjon_totenbanen_regional_v1_sets.json",
+      "data/quiz/by/dokka_stasjon_valdresbanen_regional_v1_sets.json",
+      "data/quiz/by/skarnes_stasjon_kongsvingerbanen_regional_v1_sets.json",
+      "data/quiz/by/skreia_stasjon_totenbanen_regional_v1_sets.json",
+      "data/quiz/by/flisa_stasjon_solorbanen_regional_v1_sets.json",
+      "data/quiz/by/os_stasjon_rorosbanen_regional_v1_sets.json",
+      "data/quiz/by/faerder_fyr_regional_v1_sets.json",
+      "data/quiz/by/sandefjord_kurbad_regional_v1_sets.json",
+      "data/quiz/by/tollerodden_larvik_regional_v1_sets.json",
+      "data/quiz/by/horten_stasjon_vestfoldbanen_regional_v1_sets.json",
+      "data/quiz/by/tonsberg_stasjon_vestfoldbanen_regional_v1_sets.json",
+      "data/quiz/by/schiollgarden_prinsens_gate_26_sets.json",
+      "data/quiz/by/torggata_sets_merged.json",
+      "data/quiz/by/ullevål_hageby_sets.json",
+      "data/quiz/by/romsaås_sets.json"
+    ],
+    "productionTargets": [
+      "deichman_bjorvika",
+      "torggata",
+      "birkelunden",
+      "christiania_torv",
+      "bankplassen",
+      "grev_wedels_plass",
+      "storgata",
+      "olaf_ryes_plass",
+      "sofienbergparken",
+      "markveien",
+      "gamle_trikkestallen",
+      "universitetsplassen",
+      "tullin",
+      "ankerbrua",
+      "hammersborg_torg",
+      "toyen_torg",
+      "ullevål_hageby",
+      "romsaås",
+      "rodelokka",
+      "helsfyr",
+      "vaalerenga",
+      "vinderen",
+      "ullern",
+      "spikersuppa",
+      "radhusplassen",
+      "slottsparken",
+      "stortorget",
+      "vaterlandsparken",
+      "hausmannsbrua",
+      "nydalen",
+      "ekebergrestauranten",
+      "vikaterrassen",
+      "ostbanestasjonen",
+      "wessels_plass",
+      "egertorget",
+      "vika_kino",
+      "schiollgarden_prinsens_gate_26",
+      "tigeren"
+    ],
+    "auditedPackages": [
+      {
+        "file": "data/quiz/by/akrobaten_gangbro_oslo_v1_sets.json",
+        "target": "akrobaten_gangbro",
+        "sets": [
+          {
+            "id": "by_akrobaten_gangbro_oslo_v1_set_1",
+            "questionIds": [
+              "akrobaten_gangbro_oslo_v1_quiz_01",
+              "akrobaten_gangbro_oslo_v1_quiz_02",
+              "akrobaten_gangbro_oslo_v1_quiz_03",
+              "akrobaten_gangbro_oslo_v1_quiz_04",
+              "akrobaten_gangbro_oslo_v1_quiz_05",
+              "akrobaten_gangbro_oslo_v1_quiz_06",
+              "akrobaten_gangbro_oslo_v1_quiz_07",
+              "akrobaten_gangbro_oslo_v1_quiz_08",
+              "akrobaten_gangbro_oslo_v1_quiz_09",
+              "akrobaten_gangbro_oslo_v1_quiz_10"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "data/quiz/by/frogner_oslo_v1_sets.json",
+        "target": "frogner",
+        "sets": [
+          {
+            "id": "by_frogner_oslo_v1_set_1",
+            "questionIds": [
+              "frogner_oslo_v1_quiz_01",
+              "frogner_oslo_v1_quiz_02",
+              "frogner_oslo_v1_quiz_03",
+              "frogner_oslo_v1_quiz_04",
+              "frogner_oslo_v1_quiz_05",
+              "frogner_oslo_v1_quiz_06",
+              "frogner_oslo_v1_quiz_07",
+              "frogner_oslo_v1_quiz_08",
+              "frogner_oslo_v1_quiz_09",
+              "frogner_oslo_v1_quiz_10"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "data/quiz/by/ekebergrestauranten_sets.json",
+        "target": "ekebergrestauranten",
+        "sets": [
+          {
+            "id": "by_ekebergrestauranten_set_1",
+            "questionIds": [
+              "ekebergrestauranten_quiz_01",
+              "ekebergrestauranten_quiz_02",
+              "ekebergrestauranten_quiz_03",
+              "ekebergrestauranten_quiz_04",
+              "ekebergrestauranten_quiz_05",
+              "ekebergrestauranten_quiz_06",
+              "ekebergrestauranten_quiz_07"
+            ]
+          },
+          {
+            "id": "by_ekebergrestauranten_set_2",
+            "questionIds": [
+              "ekebergrestauranten_quiz_08",
+              "ekebergrestauranten_quiz_09",
+              "ekebergrestauranten_quiz_10",
+              "ekebergrestauranten_quiz_11",
+              "ekebergrestauranten_quiz_12",
+              "ekebergrestauranten_quiz_13",
+              "ekebergrestauranten_quiz_14"
+            ]
+          },
+          {
+            "id": "by_ekebergrestauranten_set_3",
+            "questionIds": [
+              "ekebergrestauranten_quiz_15",
+              "ekebergrestauranten_quiz_16",
+              "ekebergrestauranten_quiz_17",
+              "ekebergrestauranten_quiz_18",
+              "ekebergrestauranten_quiz_19",
+              "ekebergrestauranten_quiz_20",
+              "ekebergrestauranten_quiz_21"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "data/quiz/by/schiollgarden_prinsens_gate_26_sets.json",
+        "target": "schiollgarden_prinsens_gate_26",
+        "sets": [
+          {
+            "id": "by_schiollgarden_prinsens_gate_26_set_1",
+            "questionIds": [
+              "schiollgarden_quiz_1",
+              "schiollgarden_quiz_2",
+              "schiollgarden_quiz_3",
+              "schiollgarden_quiz_4",
+              "schiollgarden_quiz_5",
+              "schiollgarden_quiz_6",
+              "schiollgarden_quiz_7"
+            ]
+          },
+          {
+            "id": "by_schiollgarden_prinsens_gate_26_set_2",
+            "questionIds": [
+              "schiollgarden_quiz_8",
+              "schiollgarden_quiz_9",
+              "schiollgarden_quiz_10",
+              "schiollgarden_quiz_11",
+              "schiollgarden_quiz_12",
+              "schiollgarden_quiz_13",
+              "schiollgarden_quiz_14"
+            ]
+          },
+          {
+            "id": "by_schiollgarden_prinsens_gate_26_set_3",
+            "questionIds": [
+              "schiollgarden_quiz_15",
+              "schiollgarden_quiz_16",
+              "schiollgarden_quiz_17",
+              "schiollgarden_quiz_18",
+              "schiollgarden_quiz_19",
+              "schiollgarden_quiz_20",
+              "schiollgarden_quiz_21"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "data/quiz/by/ullevål_hageby_sets.json",
+        "target": "ullevål_hageby",
+        "sets": [
+          {
+            "id": "by_ullevål_hageby_set_1",
+            "questionIds": [
+              "ullevål_hageby_quiz_01",
+              "ullevål_hageby_quiz_02",
+              "ullevål_hageby_quiz_03",
+              "ullevål_hageby_quiz_04",
+              "ullevål_hageby_quiz_05",
+              "ullevål_hageby_quiz_06",
+              "ullevål_hageby_quiz_07"
+            ]
+          },
+          {
+            "id": "by_ullevål_hageby_set_2",
+            "questionIds": [
+              "ullevål_hageby_quiz_08",
+              "ullevål_hageby_quiz_09",
+              "ullevål_hageby_quiz_10",
+              "ullevål_hageby_quiz_11",
+              "ullevål_hageby_quiz_12",
+              "ullevål_hageby_quiz_13",
+              "ullevål_hageby_quiz_14"
+            ]
+          },
+          {
+            "id": "by_ullevål_hageby_set_3",
+            "questionIds": [
+              "ullevål_hageby_quiz_15",
+              "ullevål_hageby_quiz_16",
+              "ullevål_hageby_quiz_17",
+              "ullevål_hageby_quiz_18",
+              "ullevål_hageby_quiz_19",
+              "ullevål_hageby_quiz_20",
+              "ullevål_hageby_quiz_21"
+            ]
+          },
+          {
+            "id": "by_ullevål_hageby_set_4",
+            "questionIds": [
+              "ullevål_hageby_quiz_22",
+              "ullevål_hageby_quiz_23",
+              "ullevål_hageby_quiz_24",
+              "ullevål_hageby_quiz_25",
+              "ullevål_hageby_quiz_26",
+              "ullevål_hageby_quiz_27",
+              "ullevål_hageby_quiz_28"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "data/quiz/by/hamar_stasjon_jernbanebyen_regional_v1_sets.json",
+        "target": "hamar_stasjon_jernbanebyen",
+        "sets": [
+          {
+            "id": "by_hamar_stasjon_jernbanebyen_regional_v1_set_1",
+            "questionIds": [
+              "hamar_stasjon_jernbanebyen_regional_v1_quiz_01",
+              "hamar_stasjon_jernbanebyen_regional_v1_quiz_02",
+              "hamar_stasjon_jernbanebyen_regional_v1_quiz_03",
+              "hamar_stasjon_jernbanebyen_regional_v1_quiz_04",
+              "hamar_stasjon_jernbanebyen_regional_v1_quiz_05",
+              "hamar_stasjon_jernbanebyen_regional_v1_quiz_06",
+              "hamar_stasjon_jernbanebyen_regional_v1_quiz_07",
+              "hamar_stasjon_jernbanebyen_regional_v1_quiz_08",
+              "hamar_stasjon_jernbanebyen_regional_v1_quiz_09",
+              "hamar_stasjon_jernbanebyen_regional_v1_quiz_10"
+            ]
+          }
+        ]
+      }
+    ],
+    "questionCount": 100,
+    "topicIds": [
+      "em_by_infrastruktur_mobilitet",
+      "em_by_barrierer_forbindelser",
+      "em_by_gangstrommer_snarveier",
+      "em_by_boligstruktur",
+      "em_by_bydelsforskjeller_segregering",
+      "em_by_transformasjon_ombruk",
+      "em_by_historiske_lag_i_hverdagsrom",
+      "em_by_materialitet_og_sanseerfaring",
+      "em_by_boligpolitikk_affordability",
+      "em_by_romlig_orden"
+    ],
+    "answerPositions": {
+      "0": 31,
+      "1": 34,
+      "2": 32,
+      "3": 3
+    },
+    "activeSubjectPathway": false
+  },
+  "integration": {
+    "curriculumOwner": "existing Fagverk",
+    "practice": [
+      "systematic field observation",
+      "architectural typology and scale",
+      "urban morphology",
+      "accessibility and mobility",
+      "planning document comparison",
+      "adaptive reuse and historical layers"
+    ],
+    "certification": "internal learning only, not an accredited architecture degree; reviewed multiple-choice tests and separate fieldwork evidence; preserve place visit rules",
+    "boundaries": "Cross-reference engineering, art and social science rather than duplicate. Design studio, technical design and building physics coverage not established by urban studies audit."
+  },
+  "checks": {
+    "chapters": true,
+    "topicOwnership": true,
+    "domains": true,
+    "chapterDomains": true,
+    "methods": true,
+    "curriculumModules": true,
+    "curriculumTopicRefs": true,
+    "curriculumArchitectureParity": true,
+    "quizPaths": true,
+    "quizQuestionIds": true,
+    "quizAnswerParity": true,
+    "quizTopics": true,
+    "quizTargetParity": true,
+    "quizClaimMetadata": true,
+    "quizKnowledgeMetadata": true,
+    "noActiveSubjectPathway": true
+  },
+  "limitations": [
+    "Six place quiz packages sampled, not the entire register.",
+    "Reported editorial audit counts not independently recomputed.",
+    "No new questions, activation, CI or runtime; semantic source review and professional architecture curriculum gap analysis remain."
+  ]
+}
