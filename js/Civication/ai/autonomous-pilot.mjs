@@ -1281,7 +1281,7 @@ function businessFunding(s,id,e,wage){
 // Admission is a conservative one-work-block affordability check, not
 // an employment guarantee. Existing contracts are never cancelled by a
 // temporary cash shortage; the actual work planner still checks every wage.
-function fundedVacancies(s,job,free){
+function fundedVacancies(s,job,free,record=true){
  const e=s.calendar.catalog[job.eventId],q=e.businessEmployment;
  if(!q)return free;
  const h=(s.businessContracts??[]).find(x=>x.businessId===q.businessId);
@@ -1296,7 +1296,7 @@ function fundedVacancies(s,job,free){
  for(const a of s.businessEmployees??[])if(a.businessId===q.businessId)occupied+=block(a.work,a.actorId);
  const offered=advertisedBusinessWage(s,job),blockCost=Math.floor(offered*e.durationMinutes/60)+(materialTerms(s.calendar,e)?.costOre??0);
  const funded=Math.min(free,Math.max(0,Math.floor((cash.availableOre-occupied)/blockCost)));
- (s.career.fundingHistory??=[]).push({day:Math.floor(s.calendar.minute/1440),jobId:job.id,businessId:q.businessId,openPositions:free,fundedPositions:funded,availableOre:cash.availableOre,existingBlockCostOre:occupied,blockCostOre:blockCost});
+ if(record)(s.career.fundingHistory??=[]).push({day:Math.floor(s.calendar.minute/1440),jobId:job.id,businessId:q.businessId,openPositions:free,fundedPositions:funded,availableOre:cash.availableOre,existingBlockCostOre:occupied,blockCostOre:blockCost});
  return funded;
 }
 export function businessLaborReview(s,businessId){
@@ -1693,6 +1693,32 @@ export function pilotFreightReview(s){
  const carrierPricing=(f.carrierPricing??[]).map(p=>carrierPriceResponse(s,p,f.offers.find(o=>o.contract.carrierId===p.carrierId).markupBps));
  return {synthetic:true,projection,materialCommitments,competition:carrierCompetitionReview(s,projection,plan),...(f.driverRecruitment?.length?{driverRecruitment:f.driverRecruitment.map(p=>({actorId:p.actorId,carrierId:p.carrierId,certificate:p.certificate,certified:driverCertificate(s,p,w.minute),hire:f.driverHires.find(r=>r.actorId===p.actorId)??null,release:(f.driverReleases??[]).find(r=>r.actorId===p.actorId)??null,retraining:(f.driverRetraining??[]).find(r=>r.actorId===p.actorId)??null,currentJobId:s.career.actors[p.actorId].jobId,aidOre:s.economy.accounts[p.actorId].aidOre,balanceOre:w.agents[p.actorId].balanceOre}))}:{}),...(f.carrierInvestment?.length?{carrierInvestment:f.carrierInvestment.map(p=>carrierInvestmentDecision(s,p,carrierCapacityResponse(s,f.carrierCapacity.find(x=>x.carrierId===p.carrierId))))}:{}),...(f.carrierCapacity?.length?{carrierCapacity:f.carrierCapacity.map(p=>carrierCapacityResponse(s,p))}:{}),...(carrierPricing.length?{carrierPricing}:{}),ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReplenishmentReview(s,projection).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
 }
+function competenceMarket(s){
+ const w=s.calendar,c=s.career,day=Math.floor(w.minute/1440),rows=[],proposals=[],claimed=new Set();
+ const has=(a,cert)=>a.certificates.some(x=>x.certificate===cert&&x.minute<=w.minute);
+ const eligible=(id,j,wage)=>{const a=c.actors[id],p=s.profiles[id];return a.jobId===null&&!p.freightEmployment&&effectiveInterests(p).includes(j.topicId)&&wage>=(p.careerPolicy.reservationWageOrePerHour??0)&&mayApplyForBusinessWage(s,j,id);};
+ for(const j of [...c.catalog.jobs].sort((a,b)=>advertisedBusinessWage(s,b)-advertisedBusinessWage(s,a)||cmp(a.id,b.id))){
+  const wage=advertisedBusinessWage(s,j),positions=jobCapacity(c,j,day),employed=Object.values(c.actors).filter(a=>a.jobId===j.id).length,free=Math.max(0,positions-employed);
+  const funded=free?fundedVacancies(s,j,free,false):0;
+  const qualified=Object.keys(c.actors).filter(id=>eligible(id,j,wage)&&j.requires.every(cert=>has(c.actors[id],cert))).length;
+  const gap=Math.max(0,funded-qualified),candidates=[];
+  for(const [id,a] of Object.entries(c.actors)){
+   if(!eligible(id,j,wage)||claimed.has(id)||s.profiles[id].careerPolicy.marketStudy!==true||j.requires.every(cert=>has(a,cert)))continue;
+   const required=new Set(),add=cert=>{if(has(a,cert))return;const q=c.catalog.courses.find(x=>x.certificate===cert);if(!q)throw Error('Missing competence course');for(const pre of q.prerequisites)add(pre);required.add(q.id);};
+   for(const cert of j.requires)add(cert);
+   const courses=c.catalog.courses.filter(q=>required.has(q.id));
+   if(courses.some(q=>w.catalog[q.eventId].placeId!==w.agents[id].homeId))continue;
+   const next=courses.find(q=>q.prerequisites.every(cert=>has(a,cert)));
+   const minutes=courses.reduce((n,q)=>n+Math.max(0,q.requiredMinutes-(a.progress[q.id]??0)),0);
+   if(next&&int(minutes))candidates.push({actorId:id,jobId:j.id,courseId:next.id,remainingStudyMinutes:minutes,wageOrePerHour:wage});
+  }
+  candidates.sort((a,b)=>a.remainingStudyMinutes-b.remainingStudyMinutes||s.profiles[b.actorId].careerPolicy.aptitude-s.profiles[a.actorId].careerPolicy.aptitude||cmp(a.actorId,b.actorId));
+  const selected=candidates.slice(0,gap);for(const p of selected){claimed.add(p.actorId);proposals.push(p);}
+  rows.push({jobId:j.id,positions,employed,freePositions:free,fundedPositions:funded,qualifiedSeekers:qualified,competenceGap:gap,interestedStudyCandidates:candidates.length,proposedStudyPlaces:selected.length,wageOrePerHour:wage});
+ }
+ return {synthetic:true,authority:'read-only',minute:w.minute,rows,proposals,scope:'Opt-in unemployed learners; snapshot of funded vacancies, not a reservation or guarantee of employment. Existing interests and ordinary study continue.'};
+}
+export function competenceMarketReview(s){validate(s);const next=structuredClone(s);initializeBusinesses(next);return competenceMarket(next);}
 function choose(s){
  settleWindDownEmployment(s);
  planAutonomousTraining(s);
@@ -1703,7 +1729,7 @@ function choose(s){
  runLaborMarket(s,fundedVacancies,advertisedBusinessWage,acceptAdvertisedWage,mayApplyForBusinessWage);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
  planColleagueDinners(s);
- planStudy(s,STEP);
+ planStudy(s,STEP,Object.values(s.profiles).some(p=>p.careerPolicy?.marketStudy===true)?competenceMarket(s).proposals:[]);
  planFamilyCash(s,familyContactAllowed);
  planCulture(s,STEP);
  settleFutureCulture(s,STEP);
