@@ -7,6 +7,8 @@ on:
       - 'scripts/acquire-fagverk-measurement-sources.py'
       - 'scripts/archive-fagverk-source-evidence.py'
       - 'tests/fagverk-source-archive.py'
+      - 'scripts/recheck-fagverk-source-evidence.py'
+      - 'tests/fagverk-source-recheck.py'
       - 'tests/fagverk-measurement-source-acquisition.py'
       - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-source-plan.json'
       - 'scripts/register-fagverk-editorial-candidate.mjs'
@@ -101,6 +103,7 @@ jobs:
         run: |
           python3 tests/fagverk-measurement-source-acquisition.py
           python3 tests/fagverk-source-archive.py
+          python3 tests/fagverk-source-recheck.py
       - name: Acquire actual NIST source evidence
         run: |
           set -euo pipefail
@@ -130,6 +133,7 @@ jobs:
           rm "$D/evidence.json"
           python3 scripts/archive-fagverk-source-evidence.py verify "$D/archive" "$SHA"
           python3 scripts/archive-fagverk-source-evidence.py compare "$D/archive" "$SHA" "$SHA"
+          python3 scripts/recheck-fagverk-source-evidence.py "$D/archive" "$SHA"
   panel:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
