@@ -104,13 +104,13 @@ export function runLaborMarket(s,hiringCapacity=(_s,_job,free)=>free,offerRate=(
   }
  }
 }
-export function planStudy(s,limit=120){
+export function planStudy(s,limit=120,marketProposals=[]){
  const now=s.calendar.minute,ids=Object.keys(s.career.actors).sort(cmp),offset=s.decisions%Math.max(1,ids.length);
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
   const a=s.career.actors[id],p=s.profiles[id],agent=s.calendar.agents[id];
   if(!available(s,id)||p.needs.hunger>=95||p.needs.fatigue>=95)continue;
   // Study occurs only at a verified co-located synthetic venue; no inferred routes.
-  const q=s.career.catalog.courses.find(q=>(effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=now&&r.courseIds.includes(q.id)))||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
+  const q=s.career.catalog.courses.find(q=>(marketProposals.some(r=>r.actorId===id&&r.courseId===q.id)||effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=now&&r.courseIds.includes(q.id)))||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
   if(!q)continue;
   const e=s.calendar.catalog[q.eventId],bookingId=JSON.stringify(['study8g',id,now,q.id]);
   const r=reserve(s.calendar,{bookingId,eventId:e.id,start:now,members:[id],accepted:[id]});
