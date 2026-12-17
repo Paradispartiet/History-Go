@@ -158,7 +158,11 @@ function validateFagverk(place, sourceFile, indexEntry) {
   if (!list(fagverk.subject_ids).length) errors.push(`${prefix} mangler fagbinding`);
   if (!list(fagverk.emne_ids).length) errors.push(`${prefix} mangler emnebinding`);
   if (words(fagverk.intro) < 12) errors.push(`${prefix} læringsinngangen er for kort`);
-  if (placeholderPattern.test(JSON.stringify(fagverk))) errors.push(`${prefix} inneholder plassholder- eller generisk språk`);
+  // URL-er er kildeadresser, ikke redaksjonell tekst. De sjekkes separat mot navngitte kilder.
+  const editorialPayload = JSON.stringify(fagverk, (_key, value) =>
+    typeof value === 'string' && /^https?:\/\/\S+$/iu.test(value) && isHttpUrl(value) ? '' : value
+  );
+  if (placeholderPattern.test(editorialPayload)) errors.push(`${prefix} inneholder plassholder- eller generisk språk`);
 
   const externalLinks = new Map(list(place.externalLinks || place.external_links)
     .filter((row) => row && typeof row === 'object' && isHttpUrl(row.url))
