@@ -5,6 +5,8 @@ on:
       - 'scripts/inspect-fagverk-knowledge-extension.mjs'
       - 'scripts/inspect-fagverk-editorial-candidate.mjs'
       - 'scripts/acquire-fagverk-measurement-sources.py'
+      - 'scripts/archive-fagverk-source-evidence.py'
+      - 'tests/fagverk-source-archive.py'
       - 'tests/fagverk-measurement-source-acquisition.py'
       - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-source-plan.json'
       - 'scripts/register-fagverk-editorial-candidate.mjs'
@@ -96,7 +98,9 @@ jobs:
           console.log(JSON.stringify({products:first.counts.products,receiptCount:restored.receiptCount,sha256:archive.sha256,head:archive.head,byteIdentical:true,publicationAllowed:false}));
           JS
       - name: Test source evidence acquisition with controlled fixtures
-        run: python3 tests/fagverk-measurement-source-acquisition.py
+        run: |
+          python3 tests/fagverk-measurement-source-acquisition.py
+          python3 tests/fagverk-source-archive.py
       - name: Acquire actual NIST source evidence
         run: |
           set -euo pipefail
@@ -118,6 +122,14 @@ jobs:
               assert hashlib.sha256(raw).hexdigest() == source['sha256']
               print(json.dumps({'id': source['id'], 'bytes': len(raw), 'sha256': source['sha256'], 'anchors': len(source['anchors'])}))
           PY
+          mkdir -m 700 "$D/archive"
+          SHA="$(sha256sum "$D/evidence.json" | cut -d' ' -f1)"
+          python3 scripts/archive-fagverk-source-evidence.py archive "$D/archive" "$D/evidence.json" "$SHA"
+          python3 scripts/archive-fagverk-source-evidence.py archive "$D/archive" "$D/evidence.json" "$SHA"
+          cmp "$D/evidence.json" "$D/archive/$SHA.json"
+          rm "$D/evidence.json"
+          python3 scripts/archive-fagverk-source-evidence.py verify "$D/archive" "$SHA"
+          python3 scripts/archive-fagverk-source-evidence.py compare "$D/archive" "$SHA" "$SHA"
   panel:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
