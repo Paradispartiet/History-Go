@@ -832,6 +832,7 @@ function initializeBusinesses(s,initial=false){
  validateEquipmentMaintenance(s,contracts);
  validateAutonomousMaintenance(s,contracts);
  validateAutonomousReinvestment(s,contracts);
+ validateReinvestmentBudgets(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -3409,7 +3410,7 @@ export function businessEquipmentDecisionReview(s,{synthetic,businessId,assetId,
   add('continue-existing',0,condition.serviceCompleteMinute??now,oldExpiry,condition.status==='ready'?condition.remainingBlocks:wear.blocksBetweenServices,[]);
  }
  add('maintenance',wear.serviceCostOre,now+wear.serviceMinutes,oldExpiry,wear.blocksBetweenServices,condition.status==='maintenance-due'?[]:['maintenance-not-due']);
- add('replacement',replacementCostOre,now+installationMinutes,now+installationMinutes+replacementLifeDays*1440,wear.blocksBetweenServices,['maintenance-due','expired'].includes(condition.status)?[]:['existing-equipment-not-due']);
+ add('replacement',replacementCostOre,now+installationMinutes,now+replacementLifeDays*1440,wear.blocksBetweenServices,['maintenance-due','expired'].includes(condition.status)?[]:['existing-equipment-not-due']);
  const recommended=options.filter(x=>x.eligible).sort((a,b)=>b.grossLessUpfrontOre-a.grossLessUpfrontOre||a.costOre-b.costOre||cmp(a.kind,b.kind))[0];
  return {synthetic:true,authority:'proposal-only',businessId,assetId,minute:now,horizonDays,condition:condition.status,observedRetailSalesUnits:sold,observedWindowComplete:start>=origin,ordinaryScenarioUnits:ordinary,availableStockUnits:stock.available,reservedStockUnits:stock.reserved,pendingProductionUnits:pending,uncoveredDemandUnits:headroom,projectedWorkBlocks:slots.length,budgetOre,options,recommended,scope:'Repeat the preceding block pattern once; compare one service or replacement with the same assigned worker and bonus. Retail demand and price are historical/current evidence, not forecasts; no actual replacement, resale, future maintenance or net profit is assumed.'};
 }
@@ -3547,9 +3548,13 @@ function reinvestmentDecision(s,p){
  else if(w.minute<a.minute+a.usefulLifeDays*1440)reason='not-fully-depreciated';
  else if((w.businessEquipment??[]).some(x=>x.assetId===p.newAssetId))reason='target-id-unavailable';
  else {
-  const review=businessEquipmentDecisionReview(s,{...p,maxSpendOre:p.investmentBudgetOre});
-  proposal=review.recommended;
-  if(proposal.kind!=='replacement')reason='no-economic-replacement';
+  const budget=reinvestmentBudgetAt(w,p.businessId,w.minute);
+  if(budget&&budget.remainingOre<p.replacementCostOre)reason='business-investment-budget';
+  else {
+   const review=businessEquipmentDecisionReview(s,{...p,maxSpendOre:Math.min(p.investmentBudgetOre,budget?.remainingOre??p.investmentBudgetOre)});
+   proposal=review.recommended;
+   if(proposal.kind!=='replacement')reason='no-economic-replacement';
+  }
  }
  const spentOre=prior?.autonomousReinvestment===true?prior.costOre:0;
  return {businessId:p.businessId,assetId:p.assetId,newAssetId:p.newAssetId,minute:w.minute,spentOre,remainingBudgetOre:p.investmentBudgetOre-spentOre,proposal,ready:reason===null,reason:reason??'eligible-replacement'};
@@ -3562,11 +3567,52 @@ function planAutonomousReinvestment(s){
   let next=replaceFullyDepreciatedEquipment(s,{synthetic:true,accepted:true,businessId:p.businessId,assetId:p.assetId,newAssetId:p.newAssetId,name:p.name,costOre:p.replacementCostOre,usefulLifeDays:p.replacementLifeDays,installationMinutes:p.installationMinutes});
   next=enableEquipmentWear(next,{synthetic:true,accepted:true,businessId:p.businessId,assetId:p.newAssetId,blocksBetweenServices:wear.blocksBetweenServices,serviceMinutes:wear.serviceMinutes,serviceCostOre:p.newServiceCostOre});
   next.calendar.equipmentReplacements.find(x=>x.oldAssetId===p.assetId).autonomousReinvestment=true;
-  validateAutonomousReinvestment(next,next.businessContracts??[]);s.calendar=next.calendar;
+  validateAutonomousReinvestment(next,next.businessContracts??[]);validateReinvestmentBudgets(next,next.businessContracts??[]);s.calendar=next.calendar;
  }
 }
 export function autonomousReinvestmentReview(s,assetId){
  validate(s);const next=structuredClone(s);initializeBusinesses(next);
  const p=(next.calendar.autonomousReinvestmentPolicies??[]).find(x=>x.assetId===assetId);
  return p?{synthetic:true,authority:'read-only',...reinvestmentDecision(next,p),scope:'One budgeted replacement at a daily decision boundary after full depreciation, conditional on observed demand and protected cash. New wear terms are explicit; no renewed authorization, premature disposal or guaranteed profit.'}:null;
+}
+
+
+// 9D-51F5d: optional shared periodic ceiling, layered over one-shot asset
+// authority. No new cash account; only settled autonomous replacements count.
+function reinvestmentBudgetAt(w,businessId,minute){
+ const p=(w.reinvestmentBudgets??[]).find(x=>x.businessId===businessId);
+ if(!p||minute<p.effectiveMinute)return null;
+ const span=p.periodDays*1440,index=Math.floor((minute-p.effectiveMinute)/span),startMinute=p.effectiveMinute+index*span,endMinute=startMinute+span;
+ const spentOre=(w.equipmentReplacements??[]).filter(x=>x.autonomousReinvestment===true&&x.businessId===businessId&&x.minute>=startMinute&&x.minute<endMinute&&x.minute<=minute).reduce((n,x)=>n+x.costOre,0);
+ return {businessId,index,startMinute,endMinute,limitOre:p.limitOre,spentOre,remainingOre:p.limitOre-spentOre};
+}
+function validateReinvestmentBudgets(s,contracts){
+ const w=s.calendar,rows=w.reinvestmentBudgets??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore reinvestment budget history');
+ for(const p of rows){
+  const wind=businessWindDownAt(w,p?.businessId);
+  if(p?.synthetic!==true||p.accepted!==true||!contracts.some(h=>h.businessId===p.businessId&&h.operations)||seen.has(p.businessId)||!int(p.publishedMinute)||p.publishedMinute>w.minute||wind&&p.publishedMinute>=wind.minute||p.effectiveMinute!==Math.floor(p.publishedMinute/1440)*1440+1440||!int(p.periodDays)||p.periodDays<1||p.periodDays>365||!int(p.limitOre)||p.limitOre>1000000000)throw Error('Invalid shared reinvestment budget');
+  seen.add(p.businessId);
+  const periods=new Map(),span=p.periodDays*1440;
+  for(const x of w.equipmentReplacements??[]){
+   if(x.autonomousReinvestment!==true||x.businessId!==p.businessId||x.minute<p.effectiveMinute)continue;
+   const index=Math.floor((x.minute-p.effectiveMinute)/span),spent=(periods.get(index)??0)+x.costOre;
+   if(!int(spent)||spent>p.limitOre)throw Error('Shared reinvestment budget exceeded');
+   periods.set(index,spent);
+  }
+ }
+}
+export function enableBusinessReinvestmentBudget(s,{synthetic,accepted,businessId,periodDays,limitOre}={}){
+ validate(s);
+ if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Explicit shared reinvestment budget required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,businessId))throw Error('Business winding down');
+ (w.reinvestmentBudgets??=[]).push({synthetic:true,accepted:true,businessId,periodDays,limitOre,publishedMinute:w.minute,effectiveMinute:Math.floor(w.minute/1440)*1440+1440});
+ validateReinvestmentBudgets(next,next.businessContracts??[]);return next;
+}
+export function businessReinvestmentBudgetReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ const policy=(w.reinvestmentBudgets??[]).find(x=>x.businessId===businessId);
+ if(!policy)return null;
+ return {synthetic:true,authority:'read-only',minute:w.minute,policy:{...policy},period:reinvestmentBudgetAt(w,businessId,w.minute),scope:'Fixed periods beginning at the next midnight, no rollover. Counts autonomous replacements only; no new cash, no renewed asset authorization.'};
 }
