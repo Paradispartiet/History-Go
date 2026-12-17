@@ -5085,3 +5085,16 @@ test('9D-51F9 legacy forecast gaps remain unscored and inconsistent snapshots fa
   assert.throws(()=>businessCapitalForecastReview(bad,'reuse-store'));
  }
 });
+
+test('9D-51F9 completed sales meet a recorded forecast without inventing expenses or revenue',()=>{
+ const a=advanceTo(competingCapitalFixture(),10510);
+ for(const p of Object.values(a.profiles))p.needs.hunger=0;
+ const b=advanceTo(a,11520),r=businessCapitalForecastReview(b,'reuse-store'),q=r.rows[0];
+ assert.equal(r.evaluatedCount,1);assert.equal(r.grossTargetMetCount,1);assert.equal(q.status,'evaluated');
+ assert.deepEqual(q.actual,{cutoffMinute:11520,soldUnits:1,grossOre:18000,serviceOre:0,capitalSurplusOre:17200});
+ assert.deepEqual(q.comparison,{grossVarianceOre:0,soldUnitVariance:0,capitalSurplusVarianceOre:100,serviceVarianceOre:-100,grossTargetMet:true});
+ assert.equal(businessEconomyReview(b,'reuse-store').production[0].sold,7);
+ assert.ok(businessEconomyReview(b,'reuse-store').ok);assert.ok(Object.keys(b.profiles).every(id=>reconcileEconomy(b,id).ok));
+ const c=advanceTo(b,12961);
+ assert.deepEqual(businessCapitalForecastReview(c,'reuse-store').rows,r.rows);
+});
