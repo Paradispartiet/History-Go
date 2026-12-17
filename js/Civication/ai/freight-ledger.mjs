@@ -53,7 +53,11 @@ export function recordFreightWages(s,wages){
  req(s?.synthetic===true&&s.economy?.version===1,'Invalid synthetic economy');
  for(const wage of wages){
   const a=Object.hasOwn(s.economy.accounts,wage.actorId)?s.economy.accounts[wage.actorId]:null;
-  req(a&&s.profiles[wage.actorId]?.freightEmployment?.synthetic===true&&s.profiles[wage.actorId].freightEmployment.carrierId===wage.businessId,'Missing driver employment contract');
+  const employment=s.profiles[wage.actorId]?.freightEmployment,f=s.calendar.freight;
+  const hire=f?.driverHires?.find(r=>r.actorId===wage.actorId&&r.carrierId===wage.businessId),release=f?.driverReleases?.find(r=>r.actorId===wage.actorId&&r.carrierId===wage.businessId);
+  const contract=hire&&f.contracts.find(c=>c.shipmentId===JSON.parse(wage.bookingId)[1]&&c.driverId===wage.actorId&&c.carrierId===wage.businessId);
+  const historical=hire&&release&&contract&&hire.minute<=contract.departMinute&&contract.departMinute<=wage.minute&&wage.minute<=release.minute;
+  req(a&&(employment?.synthetic===true&&employment.carrierId===wage.businessId||historical),'Missing driver employment contract');
   const existing=a.entries.filter(e=>e.ref===wage.bookingId);
   if(existing.length){req(existing.length===1&&existing[0].kind==='wage-earned'&&existing[0].amountOre===wage.amountOre&&existing[0].minute===wage.minute,'Changed or duplicate freight wage');continue}
   req(wage.payday> s.economy.lastDay*1440,'Missed payroll boundary');
