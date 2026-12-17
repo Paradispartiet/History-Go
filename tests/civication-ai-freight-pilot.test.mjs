@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {replayOperatingCash} from '../js/Civication/ai/operating-cash.mjs';
 import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview,businessCycleReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -768,4 +768,27 @@ test('9D-74 no invented inflation or real income without a basket; consent and b
  assert.throws(()=>enableMacroHistory(macroFixture(),{synthetic:true,accepted:false}));
  assert.throws(()=>enableMacroHistory(macroFixture(),{synthetic:true,accepted:true,basket:[{productId:'missing',packs:1}]}));
  assert.throws(()=>enableMacroHistory(advancePilot(macroFixture(),1),{synthetic:true,accepted:true}));
+});
+
+function cycleFixture(){
+ const base=macroFixture(),w=structuredClone(base.calendar),profiles=structuredClone(base.profiles);
+ delete w.businessTaxPolicy;
+ w.catalog.study={id:'study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+ w.catalog.make.businessEmployment=undefined;
+ for(const p of Object.values(profiles)){p.economyPolicy.work=null;p.careerPolicy={enabled:true,aptitude:1};p.interests=['production'];}
+ const course={id:'course',certificate:'cert',topicId:'production',requiredMinutes:60,prerequisites:[],eventId:'study',questions:Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Question '+i,options:['Correct','Wrong A','Wrong B'],correct:0})),passCount:3};
+ const job={id:'job',topicId:'production',requires:['cert'],positions:2,wageOrePerHour:12000,weekdays:[1,2,3,4,5,6],startMinute:0,endMinute:60,opensDay:1,eventId:'make'};
+ const careerCatalog={courses:[course],jobs:[job],marketChanges:[{jobId:'job',day:7,positions:1},{jobId:'job',day:14,positions:0},{jobId:'job',day:21,positions:1},{jobId:'job',day:28,positions:2}]};
+ return enableMacroHistory(startPilot(w,profiles,{synthetic:true,careerCatalog}),{synthetic:true,accepted:true});
+}
+test('9D-75 observed job losses and restored employment produce persistent contraction and recovery',()=>{
+ let s=cycleFixture();for(let day=1;day<=35;day++)s=advancePilot(s,day*1440);
+ const before=JSON.stringify(s),r=businessCycleReview(s);
+ assert.equal(JSON.stringify(s),before);assert.equal(r.monetaryBasis,'nominal');
+ assert.deepEqual(r.rows.map(x=>x.status),['insufficient-history','insufficient-history','contraction-signal','persistent-contraction','recovery-signal','recovery-confirmed']);
+ assert.equal(r.rows[3].down,2);assert.equal(r.rows[5].up,2);assert.deepEqual(businessCycleReview(JSON.parse(before)),r);
+});
+test('9D-75 insufficient observations and invalid thresholds cannot invent a crisis',()=>{
+ const s=cycleFixture();assert.equal(businessCycleReview(s).latest.status,'insufficient-history');assert.equal(businessCycleReview(macroFixture()),null);
+ assert.throws(()=>businessCycleReview(s,{minimumSignals:1}));assert.throws(()=>businessCycleReview(s,{persistenceWeeks:1}));
 });
