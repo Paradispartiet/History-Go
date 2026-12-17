@@ -11,7 +11,7 @@ export function validateCareerCatalog(calendar,c){
  for(const q of c.courses){
   check(str(q.id)&&!ids.has(q.id)&&str(q.certificate)&&!certs.has(q.certificate)&&str(q.topicId)&&int(q.requiredMinutes)&&q.requiredMinutes>0&&Array.isArray(q.prerequisites)&&q.prerequisites.every(str),'Invalid course');
   const e=calendar.catalog[q.eventId];
-  check(own(calendar.catalog,q.eventId)&&e.kind==='study'&&e.priceOre===0&&int(e.durationMinutes)&&e.durationMinutes>0&&e.durationMinutes<=120,'Invalid study event');
+  check(own(calendar.catalog,q.eventId)&&e.kind==='study'&&int(e.priceOre)&&e.priceOre===(q.sessionFunding?.tuitionOre??0)&&(!e.priceOre||q.sessionFunding?.synthetic===true&&q.sessionFunding.accepted===true&&!q.instructor&&c.courses.filter(x=>x.eventId===q.eventId).length===1)&&int(e.durationMinutes)&&e.durationMinutes>0&&e.durationMinutes<=120,'Invalid study event');
   check(Array.isArray(q.questions)&&q.questions.length>=4&&q.questions.every(x=>str(x.id)&&str(x.prompt)&&Array.isArray(x.options)&&x.options.length===3&&x.options.every(str)&&new Set(x.options).size===3&&int(x.correct)&&x.correct<3)&&new Set(q.questions.map(x=>x.id)).size===q.questions.length&&int(q.passCount)&&q.passCount>=Math.ceil(q.questions.length*.75)&&q.passCount<=q.questions.length,'Invalid multiple choice exam');
   check(q.dailyStudySlots===undefined||int(q.dailyStudySlots)&&q.dailyStudySlots<=1000,'Invalid daily study capacity');
   ids.add(q.id);certs.add(q.certificate);
@@ -188,7 +188,7 @@ export function instructorStudyReview(s){
  }
  return {synthetic:true,authority:'read-only',minute:s.calendar.minute,rows,scope:'Ordinary funded teaching work linked to co-located study sessions; wages counted once per teacher work block, not once per student.'};
 }
-export function planStudy(s,limit=120,marketProposals=[],funded=()=>true){
+export function planStudy(s,limit=120,marketProposals=[],funded=()=>true,affordable=(_s,q)=>!q.sessionFunding?.tuitionOre){
  const now=s.calendar.minute,day=Math.floor(now/DAY),ids=Object.keys(s.career.actors).sort(cmp),bounded=s.career.catalog.courses.some(q=>q.dailyStudySlots!==undefined),offset=(s.decisions+(bounded?day:0))%Math.max(1,ids.length);
  const limits=new Map();
  for(const q of s.career.catalog.courses){const cap=dailyStudyCapacity(s.career,q,day);if(cap!==null){const used=studySessions(s,q,day);check(used.length<=cap,'Exceeded daily study capacity');limits.set(q.id,{remaining:cap-used.length,learners:new Set(used.map(l=>l.actorId))});}}
@@ -196,7 +196,7 @@ export function planStudy(s,limit=120,marketProposals=[],funded=()=>true){
   const a=s.career.actors[id],p=s.profiles[id],agent=s.calendar.agents[id];
   if(!available(s,id)||p.needs.hunger>=95||p.needs.fatigue>=95)continue;
   // Study occurs only at a verified co-located synthetic venue; no inferred routes.
-  const q=s.career.catalog.courses.find(q=>(!q.instructor||instructorSlot(s,q,id,now))&&funded(s,q)&&(!limits.has(q.id)||(limits.get(q.id).remaining>0&&!limits.get(q.id).learners.has(id)))&&(marketProposals.some(r=>r.actorId===id&&r.courseId===q.id)||effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=now&&r.courseIds.includes(q.id)))||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
+  const q=s.career.catalog.courses.find(q=>(!q.instructor||instructorSlot(s,q,id,now))&&affordable(s,q,id)&&funded(s,q)&&(!limits.has(q.id)||(limits.get(q.id).remaining>0&&!limits.get(q.id).learners.has(id)))&&(marketProposals.some(r=>r.actorId===id&&r.courseId===q.id)||effectiveInterests(p).includes(q.topicId)||(a.jobId===null&&!p.freightEmployment&&(s.calendar.freight?.driverRetraining??[]).some(r=>r.actorId===id&&r.minute<=now&&r.courseIds.includes(q.id)))||(s.calendar.businessTrainingSponsorships??[]).some(r=>r.actorId===id&&r.courseId===q.id&&r.minute<=now&&r.workerAccepted===true))&&!has(a,[q.certificate])&&has(a,q.prerequisites)&&s.calendar.catalog[q.eventId].placeId===agent.placeId&&s.calendar.catalog[q.eventId].durationMinutes<=limit);
   if(!q)continue;
   const e=s.calendar.catalog[q.eventId],bookingId=JSON.stringify(['study8g',id,now,q.id]),teacher=instructorSlot(s,q,id,now);
   const r=reserve(s.calendar,{bookingId,eventId:e.id,start:now,members:[id],accepted:[id]});
