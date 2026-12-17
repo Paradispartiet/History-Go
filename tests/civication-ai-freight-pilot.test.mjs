@@ -604,3 +604,30 @@ test('9D-67 no learner demand or insufficient payroll headroom limits teacher gr
   assert.equal(instructorStudyReview(s).rows.length,expected);
  }
 });
+
+function tuitionFixture({consent=true,maximumSessionOre=6000,totalBudgetOre=12000,foodReserveOre=0,openingCashOre=8000,requiredMinutes=60}={}){
+ const questions=Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Course question '+i,options:['correct','wrong A','wrong B'],correct:0}));
+ const catalog={courses:[{id:'warehouse-course',certificate:'warehouse-cert',topicId:'warehouse',requiredMinutes,dailyStudySlots:3,prerequisites:[],eventId:'warehouse-study',questions,passCount:3,sessionFunding:{synthetic:true,accepted:true,businessId:'school',sessionCostOre:4000,budgetOre:12000,protectedOre:0,tuitionOre:6000}}],jobs:[]};
+ return replenishmentBase(1,(w,p)=>{
+  for(const id of ['d3','d4','d5']){p[id].careerPolicy={enabled:true,aptitude:1,tuitionConsent:{synthetic:true,accepted:consent&&id!=='d5',courseIds:['warehouse-course'],maximumSessionOre,totalBudgetOre}};p[id].interests=['warehouse'];p[id].economyPolicy.foodReserveOre=foodReserveOre;}
+  w.catalog['warehouse-study']={id:'warehouse-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:6000};
+  const listing=structuredClone(w.catalog['listing-c0']);listing.id='listing-school';listing.outfitPurchase.secondhand.business.id='school';listing.outfitPurchase.secondhand.business.openingCashOre=openingCashOre;w.catalog[listing.id]=listing;
+  w.catalog.homeMeal={id:'homeMeal',kind:'meal',placeId:'a',durationMinutes:30,priceOre:0,relief:100};w.catalog.homeRest={id:'homeRest',kind:'rest',placeId:'a',durationMinutes:60,priceOre:0,relief:100};
+ },catalog);
+}
+test('9D-68 student tuition is earned once on completed study and exactly matches household expenditure',()=>{
+ const s=tuitionFixture(),a=advancePilot(s,1),pending=educationFundingReview(a).rows[0];
+ assert.equal(pending.paidSessions,2);assert.equal(pending.tuitionPendingOre,12000);assert.equal(pending.tuitionReceivedOre,0);assert.equal(businessEconomyReview(a,'school').receiptsOre,0);
+ const b=advancePilot(a,1440),r=educationFundingReview(b).rows[0],school=businessEconomyReview(b,'school');
+ assert.equal(r.tuitionReceivedOre,12000);assert.equal(r.tuitionPendingOre,0);assert.equal(school.educationTuitionOre,12000);assert.equal(school.educationExpenseOre,8000);assert.equal(school.balanceOre,11999);assert.equal(school.operations.netCashFlowOre,3999);
+ assert.equal(b.calendar.agents.d3.balanceOre,4000);assert.equal(b.calendar.agents.d4.balanceOre,4000);assert.equal(b.calendar.agents.d5.balanceOre,10000);
+ assert.ok(['d3','d4','d5'].every(id=>reconcileEconomy(b,id).ok));assert.equal(school.ok,true);
+ assert.deepEqual(educationFundingReview(b),educationFundingReview(JSON.parse(JSON.stringify(b))));
+});
+test('9D-68 tuition consent, maximum fee, total budget and household reserve are enforced',()=>{
+ for(const options of [{consent:false},{maximumSessionOre:5999},{totalBudgetOre:5999},{foodReserveOre:4001},{openingCashOre:3999}]){
+  const s=advancePilot(tuitionFixture(options),1440);assert.equal(educationFundingReview(s).rows[0].paidSessions,0);assert.equal(businessEconomyReview(s,'school').receiptsOre,0);
+ }
+ const a=advancePilot(tuitionFixture({totalBudgetOre:6000,requiredMinutes:120}),1440),b=advancePilot(a,2880);
+ assert.equal(educationFundingReview(b).rows[0].paidSessions,2);assert.ok(Object.values(b.career.actors).every(x=>x.certificates.length===0));
+});
