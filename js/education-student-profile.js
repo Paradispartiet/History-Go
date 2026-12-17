@@ -113,7 +113,13 @@
             'Ingen felles fagforløp registrert ennå. Andre tester kan finnes.');
           const link=el('a',setIds.length?'Åpne fagforløp →':'Åpne faget →');
           link.href='fagverk.html?subject='+encodeURIComponent(root.id)+(setIds.length?'&education=1#educationPractice':'');
-          card.append(head,desc,link); grid.appendChild(card);
+          card.append(head,desc,link);
+          if (['helse','utdanning'].includes(root.id)) {
+            const chapterLink=el('a','Åpne kapitteltester →');
+            chapterLink.href='fagverk.html?subject='+encodeURIComponent(root.id)+'&chapterPractice=1#educationChapterPractice';
+            card.append(el('p','Egne kapitteltester: øving uten varig resultatlagring.'),chapterLink);
+          }
+          grid.appendChild(card);
         }
         for(const event of valid.slice().reverse().slice(0,20)) {
           const item=catalog.items.get(key(event.subjectId,event.setId));
