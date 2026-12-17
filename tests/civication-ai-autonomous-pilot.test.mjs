@@ -4756,3 +4756,44 @@ test('9D-51F4 observed bonus sales support affordable maintenance rather than ex
  assert.equal(businessEquipmentDecisionReview(t,{...terms,replacementCostOre:1000}).recommended.kind,'replacement');
  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
+
+import {enableAutonomousMaintenance,autonomousMaintenanceReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const automaticServiceTerms={...equipmentDecisionTerms,accepted:true,businessId:'career-store',lifetimeBudgetOre:5000,cooldownDays:1};
+function automaticServiceFixture(demand=true){
+ const s=specialistFixture(4,(c,p,k)=>{
+  k.jobs[0].weekdays=[0,1,2,3,4,5,6];
+  if(demand)for(const [id,q] of Object.entries(p)){c.agents[id].balanceOre=200000;q.businessDemand={synthetic:true,eventIds:['retail-product'],weeklyBudgetOre:40000,maxTripOre:19000,maxWeeklyPurchases:2};}
+ });
+ const a=advanceTo(s,8641),b=enableEquipmentWear(assignBusinessEquipment(acquireBusinessEquipment(a,{...technologyAsset,businessId:'career-store',usefulLifeDays:20}),{...technologyAssignment,businessId:'career-store',eventId:'retail-work',actorId:'npc:1'}),{...wearTerms,businessId:'career-store'});
+ const c=advanceTo(b,9070);for(const p of Object.values(c.profiles))p.needs.hunger=0;
+ return advanceTo(c,10079);
+}
+test('9D-51F5a autonomous daily maintenance honors demand, budget and existing asset accounting',()=>{
+ const a=automaticServiceFixture(),before=JSON.stringify(a),b=enableAutonomousMaintenance(a,automaticServiceTerms);
+ assert.equal(autonomousMaintenanceReview(b,'tool-1').reason,'not-effective');
+ const c=advanceTo(b,10081),r=businessMaintenanceReview(c,'career-store');
+ assert.equal(r.expenseOre,5000);assert.equal(r.services.length,1);assert.equal(r.services[0].minute,10080);
+ assert.equal(r.rows[0].condition.status,'in-service-maintenance');
+ const t=advanceTo(c,11521),u=advanceTo(JSON.parse(JSON.stringify(c)),11521);
+ assert.equal(businessMaintenanceReview(t,'career-store').expenseOre,5000);
+ assert.equal(autonomousMaintenanceReview(t,'tool-1').remainingBudgetOre,0);
+ assert.deepEqual(businessMaintenanceReview(t,'career-store'),businessMaintenanceReview(u,'career-store'));
+ assert.equal(JSON.stringify(a),before);assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.ok(businessEconomyReview(t,'career-store').ok);
+});
+test('9D-51F5a no demand or preferred replacement prevents automatic spending',()=>{
+ const a=automaticServiceFixture(false),b=advanceTo(enableAutonomousMaintenance(a,automaticServiceTerms),10081);
+ assert.equal(businessMaintenanceReview(b,'career-store').expenseOre,0);
+ const c=automaticServiceFixture(),d=advanceTo(enableAutonomousMaintenance(c,{...automaticServiceTerms,replacementCostOre:1000}),10081);
+ assert.equal(businessMaintenanceReview(d,'career-store').expenseOre,0);
+ assert.equal(autonomousMaintenanceReview(d,'tool-1').reason,'replacement-preferred');
+ assert.throws(()=>enableAutonomousMaintenance(c,{...automaticServiceTerms,accepted:false}));
+ assert.throws(()=>enableAutonomousMaintenance(c,{...automaticServiceTerms,lifetimeBudgetOre:4999}));
+});
+test('9D-51F5a unauthorized service records and reduced authorization caps are rejected',()=>{
+ const a=automaticServiceFixture(),b=advanceTo(enableAutonomousMaintenance(a,automaticServiceTerms),10081);
+ const forged=structuredClone(b);forged.calendar.autonomousMaintenancePolicies=[];
+ assert.throws(()=>autonomousMaintenanceReview(forged,'tool-1'));
+ const bad=structuredClone(b);bad.calendar.autonomousMaintenancePolicies[0].lifetimeBudgetOre=4999;
+ assert.throws(()=>businessMaintenanceReview(bad,'career-store'));
+ assert.throws(()=>enableAutonomousMaintenance(b,automaticServiceTerms));
+});

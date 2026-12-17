@@ -773,6 +773,7 @@ function initializeBusinesses(s,initial=false){
  validateBusinessEquipment(s,contracts);
  validateEquipmentAssignments(s,contracts);
  validateEquipmentMaintenance(s,contracts);
+ validateAutonomousMaintenance(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -1722,6 +1723,7 @@ export function competenceMarketReview(s){validate(s);const next=structuredClone
 function choose(s){
  settleWindDownEmployment(s);
  planAutonomousTraining(s);
+ planAutonomousMaintenance(s);
  settleDriverMobility(s);
  planDriverRecruitment(s);
  planDriverRetraining(s);
@@ -3337,4 +3339,68 @@ export function businessEquipmentDecisionReview(s,{synthetic,businessId,assetId,
  add('replacement',replacementCostOre,now+installationMinutes,now+installationMinutes+replacementLifeDays*1440,wear.blocksBetweenServices,['maintenance-due','expired'].includes(condition.status)?[]:['existing-equipment-not-due']);
  const recommended=options.filter(x=>x.eligible).sort((a,b)=>b.grossLessUpfrontOre-a.grossLessUpfrontOre||a.costOre-b.costOre||cmp(a.kind,b.kind))[0];
  return {synthetic:true,authority:'proposal-only',businessId,assetId,minute:now,horizonDays,condition:condition.status,observedRetailSalesUnits:sold,observedWindowComplete:start>=origin,ordinaryScenarioUnits:ordinary,availableStockUnits:stock.available,reservedStockUnits:stock.reserved,pendingProductionUnits:pending,uncoveredDemandUnits:headroom,projectedWorkBlocks:slots.length,budgetOre,options,recommended,scope:'Repeat the preceding block pattern once; compare one service or replacement with the same assigned worker and bonus. Retail demand and price are historical/current evidence, not forecasts; no actual replacement, resale, future maintenance or net profit is assumed.'};
+}
+
+
+// 9D-51F5a: authorized daily service, without automatically buying
+// replacement assets. All charges go through the existing service ledger.
+const autonomousServiceRef=(assetId,minute)=>JSON.stringify(['9d51f5-service',assetId,minute]);
+function validateAutonomousMaintenance(s,contracts){
+ const w=s.calendar,rows=w.autonomousMaintenancePolicies??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore autonomous maintenance history');
+ for(const p of rows){
+  const wear=(w.equipmentWearPolicies??[]).find(x=>x.assetId===p?.assetId&&x.businessId===p?.businessId);
+  if(p?.synthetic!==true||p.accepted!==true||!wear||!contracts.some(h=>h.businessId===p.businessId&&h.operations)||seen.has(p.assetId)||!int(p.publishedMinute)||p.publishedMinute<wear.publishedMinute||p.publishedMinute>w.minute||p.effectiveMinute!==p.publishedMinute+1||!int(p.horizonDays)||p.horizonDays<1||p.horizonDays>90||!int(p.replacementCostOre)||!p.replacementCostOre||p.replacementCostOre>1000000000||!int(p.replacementLifeDays)||p.replacementLifeDays<1||p.replacementLifeDays>3650||!int(p.installationMinutes)||p.installationMinutes<STEP||p.installationMinutes>10080||!int(p.lifetimeBudgetOre)||p.lifetimeBudgetOre<wear.serviceCostOre||p.lifetimeBudgetOre>1000000000||!int(p.cooldownDays)||p.cooldownDays<1||p.cooldownDays>90)throw Error('Invalid autonomous maintenance policy');
+  const entries=(w.equipmentMaintenance??[]).filter(x=>x.assetId===p.assetId&&x.ref.startsWith('["9d51f5-service",')).sort((a,b)=>a.minute-b.minute);
+  let spent=0,previous=null;
+  for(const r of entries){
+   if(r.ref!==autonomousServiceRef(r.assetId,r.minute)||r.businessId!==p.businessId||r.minute<p.effectiveMinute||r.minute%1440!==0||previous!==null&&r.minute-previous<p.cooldownDays*1440)throw Error('Invalid autonomous maintenance transaction');
+   spent+=r.costOre;previous=r.minute;
+  }
+  if(!int(spent)||spent>p.lifetimeBudgetOre)throw Error('Autonomous maintenance budget exceeded');
+  seen.add(p.assetId);
+ }
+ if((w.equipmentMaintenance??[]).some(r=>r.ref.startsWith('["9d51f5-service",')&&!seen.has(r.assetId)))throw Error('Missing autonomous maintenance authorization');
+}
+export function enableAutonomousMaintenance(s,terms){
+ validate(s);
+ if(terms?.synthetic!==true||terms.accepted!==true||s.calendar.archive)throw Error('Explicit autonomous maintenance authorization required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,terms.businessId))throw Error('Business winding down');
+ const {businessId,assetId,horizonDays,replacementCostOre,replacementLifeDays,installationMinutes,lifetimeBudgetOre,cooldownDays}=terms;
+ (w.autonomousMaintenancePolicies??=[]).push({synthetic:true,accepted:true,businessId,assetId,horizonDays,replacementCostOre,replacementLifeDays,installationMinutes,lifetimeBudgetOre,cooldownDays,publishedMinute:w.minute,effectiveMinute:w.minute+1});
+ validateAutonomousMaintenance(next,next.businessContracts??[]);return next;
+}
+function autonomousMaintenanceDecision(s,p){
+ const w=s.calendar,wear=w.equipmentWearPolicies.find(x=>x.assetId===p.assetId),assignment=w.equipmentAssignments.find(x=>x.assetId===p.assetId);
+ const previous=(w.equipmentMaintenance??[]).filter(x=>x.assetId===p.assetId&&x.ref.startsWith('["9d51f5-service",')).sort((a,b)=>a.minute-b.minute);
+ const spentOre=previous.reduce((n,x)=>n+x.costOre,0),remainingBudgetOre=p.lifetimeBudgetOre-spentOre,condition=equipmentConditionAt(w,assignment,w.minute);
+ let reason=null,proposal=null;
+ if(w.minute<p.effectiveMinute)reason='not-effective';
+ else if(businessWindDownAt(w,p.businessId))reason='winding-down';
+ else if(condition?.status!=='maintenance-due')reason=condition?.status??'not-due';
+ else if(remainingBudgetOre<wear.serviceCostOre)reason='lifetime-budget';
+ else if(previous.length&&w.minute-previous.at(-1).minute<p.cooldownDays*1440)reason='cooldown';
+ else if(w.minute+wear.serviceMinutes+STEP>(w.businessEquipment.find(x=>x.assetId===p.assetId).minute+w.businessEquipment.find(x=>x.assetId===p.assetId).usefulLifeDays*1440))reason='insufficient-service-life';
+ else {
+  // Compare replacement at the full protected cash headroom, even if
+  // the authorized service budget alone could not buy it.
+  const d=businessEquipmentDecisionReview(s,{...p,maxSpendOre:1000000000});
+  proposal=d.recommended;
+  if(proposal.kind!=='maintenance')reason=proposal.kind==='replacement'?'replacement-preferred':'no-economic-service';
+ }
+ return {businessId:p.businessId,assetId:p.assetId,minute:w.minute,spentOre,remainingBudgetOre,services:previous.length,condition:condition?.status??null,proposal,ready:reason===null,reason:reason??'eligible-maintenance'};
+}
+function planAutonomousMaintenance(s){
+ if(s.calendar.minute%1440!==0)return;
+ for(const p of s.calendar.autonomousMaintenancePolicies??[]){
+  const d=autonomousMaintenanceDecision(s,p);if(!d.ready)continue;
+  const next=serviceBusinessEquipment(s,{synthetic:true,accepted:true,businessId:p.businessId,assetId:p.assetId,ref:autonomousServiceRef(p.assetId,s.calendar.minute)});
+  validateAutonomousMaintenance(next,next.businessContracts??[]);s.calendar=next.calendar;
+ }
+}
+export function autonomousMaintenanceReview(s,assetId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const p=(next.calendar.autonomousMaintenancePolicies??[]).find(x=>x.assetId===assetId);
+ return p?{synthetic:true,authority:'read-only',...autonomousMaintenanceDecision(next,p),scope:'Daily maintenance only under explicit lifetime budget; replacement recommendations require a separate decision. No automatic replacement or guaranteed return.'}:null;
 }
