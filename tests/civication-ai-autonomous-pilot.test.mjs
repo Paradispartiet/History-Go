@@ -5362,3 +5362,47 @@ test('9D-51F15 changed funding need triggers autonomous business rejection rathe
  assert.equal(businessCapitalReview(d,'reuse-store').totalOre,75000);
  assert.ok(businessEconomyReview(d,'reuse-store').ok);assert.ok(Object.keys(d.profiles).every(id=>reconcileEconomy(d,id).ok));
 });
+
+
+import {enableSupplierNegotiations,respondSupplierNegotiation,businessSupplierNegotiationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const supplierNegotiationTerms={synthetic:true,accepted:true,buyerId:'reuse-store',productId:'raw-material',offerPriceOre:3500,maximumPriceOre:4500,validDays:2,termDays:1};
+function supplierNegotiationFixture(){
+ const a=supplyChainFixture(4,(c,p)=>{
+  for(const q of Object.values(p))if(q.economyPolicy.work)q.economyPolicy.work.weekdays=[0,1,2,3,4,5,6];
+ });
+ return advanceTo(enableSupplierNegotiations(a,supplierNegotiationTerms),10081);
+}
+test('9D-51F16 accepted wholesale price applies prospectively and preserves settled historical cost',()=>{
+ const a=supplierNegotiationFixture(),o=businessSupplierNegotiationReview(a,'reuse-store').offers[0],before=JSON.stringify(a);
+ assert.equal(o.status,'offered');assert.equal(o.priceOre,3500);assert.equal(businessSupplyReview(a).paidOre,5000);
+ const b=respondSupplierNegotiation(a,{synthetic:true,offerId:o.id,supplierId:'supplier',response:'accept'});
+ assert.equal(businessSupplyReview(b).paidOre,5000);
+ const c=advanceTo(b,11520),r=businessSupplyReview(c);
+ assert.equal(r.completed.length,2);assert.deepEqual(r.completed.map(x=>x.costOre),[5000,3500]);
+ assert.equal(r.paidOre,8500);assert.equal(r.receivedOre,8500);assert.ok(r.ok);
+ const d=advanceTo(c,12960),t=businessSupplyReview(d);
+ assert.deepEqual(t.completed.map(x=>x.costOre),[5000,3500,5000]);assert.ok(t.ok);
+ assert.deepEqual(businessSupplyReview(JSON.parse(JSON.stringify(d))),t);
+ assert.equal(JSON.stringify(a),before);assert.ok(Object.keys(d.profiles).every(id=>reconcileEconomy(d,id).ok));
+});
+test('9D-51F16 supplier counteroffers require consent and respect buyer ceiling at next decision',()=>{
+ const a=supplierNegotiationFixture(),o=businessSupplierNegotiationReview(a,'reuse-store').offers[0],terms={synthetic:true,offerId:o.id,supplierId:'supplier',response:'counter'};
+ const b=respondSupplierNegotiation(a,{...terms,priceOre:4000});
+ assert.equal(businessSupplierNegotiationReview(b,'reuse-store').offers[0].status,'countered');
+ const c=advanceTo(b,11521),q=businessSupplierNegotiationReview(c,'reuse-store').offers[0];
+ assert.equal(q.status,'agreed');assert.equal(q.agreement.priceOre,4000);
+ const d=advanceTo(c,12960);assert.deepEqual(businessSupplyReview(d).completed.map(x=>x.costOre),[5000,5000,4000]);
+ const e=advanceTo(respondSupplierNegotiation(a,{...terms,priceOre:4800}),11521),r=businessSupplierNegotiationReview(e,'reuse-store').offers[0];
+ assert.equal(r.status,'rejected');assert.equal(r.rejection.reason,'buyer-declined');assert.ok(businessSupplyReview(e).ok);
+});
+test('9D-51F16 rejected or expired offers never change wholesale rates and agreement evidence is validated',()=>{
+ const a=supplierNegotiationFixture(),o=businessSupplierNegotiationReview(a,'reuse-store').offers[0],terms={synthetic:true,offerId:o.id,supplierId:'supplier'};
+ assert.throws(()=>respondSupplierNegotiation(a,{...terms,supplierId:'reuse-store',response:'accept'}));
+ assert.throws(()=>respondSupplierNegotiation(a,{...terms,response:'counter',priceOre:3500}));
+ const b=respondSupplierNegotiation(a,{...terms,response:'decline'});assert.equal(businessSupplierNegotiationReview(b,'reuse-store').offers[0].status,'rejected');
+ const c=advanceTo(a,12960);assert.equal(businessSupplierNegotiationReview(c,'reuse-store').offers[0].status,'expired');
+ assert.throws(()=>respondSupplierNegotiation(c,{...terms,response:'accept'}));
+ assert.ok(businessSupplyReview(c).completed.every(x=>x.costOre===5000));
+ const d=respondSupplierNegotiation(a,{...terms,response:'accept'}),bad=structuredClone(d);bad.calendar.supplierNegotiations[0].agreement.priceOre++;
+ assert.throws(()=>businessSupplyReview(bad));
+});
