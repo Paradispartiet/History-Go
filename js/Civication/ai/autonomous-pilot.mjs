@@ -770,6 +770,7 @@ function initializeBusinesses(s,initial=false){
  validateSpecializationPolicies(s,contracts);
  validateTrainingSponsorships(s,contracts);
  validateAutonomousTrainingPolicies(s,contracts);
+ validateBusinessEquipment(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -915,9 +916,19 @@ function operatingBusinessState(w,h,origin){
  for(const e of w.businessEstateSales??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'estate-receipt',amount:e.amountOre,ref:e.ref});
  if(closure)events.push({minute:closure.minute,order:6,kind:'liquidation-close',billsWrittenOffOre:closure.billsWrittenOffOre});
  for(const e of w.businessTrainingSponsorships??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'training-debit',amount:e.tuitionOre,ref:e.ref});
- const {trainingExpenseOre,formationCostOre,liquidation,estateReceiptsOre,receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
+ for(const a of w.businessEquipment??[])if(a.businessId===h.businessId){
+  events.push({minute:a.minute,order:4,kind:'equipment-debit',ref:a.assetId,amount:a.costOre});
+  const days=Math.min(a.usefulLifeDays,Math.floor(((closure?.minute??w.minute)-a.minute)/1440));
+  let previous=0;
+  for(let day=1;day<=days;day++){
+   const total=Number(BigInt(a.costOre)*BigInt(day)/BigInt(a.usefulLifeDays)),amount=total-previous;
+   if(amount)events.push({minute:a.minute+day*1440,order:2,kind:'equipment-depreciation',ref:a.assetId,amount});
+   previous=total;
+  }
+ }
+ const {equipmentInvestmentOre,depreciationOre,equipmentBookValueOre,trainingExpenseOre,formationCostOre,liquidation,estateReceiptsOre,receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
  const production=h.products?.map(p=>productState(w,h,p));
- return {...(trainingExpenseOre!==undefined?{trainingExpenseOre}:{}),...(formationCostOre!==undefined?{formationCostOre}:{}),...(estateReceiptsOre!==undefined?{estateReceiptsOre}:{}),...(liquidation?{liquidation}:{}), ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ return {...(equipmentInvestmentOre!==undefined?{equipmentInvestmentOre,depreciationOre,equipmentBookValueOre}:{}),...(trainingExpenseOre!==undefined?{trainingExpenseOre}:{}),...(formationCostOre!==undefined?{formationCostOre}:{}),...(estateReceiptsOre!==undefined?{estateReceiptsOre}:{}),...(liquidation?{liquidation}:{}), ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0)-(equipmentInvestmentOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0)-(formationCostOre??0)-(trainingExpenseOre??0)-(depreciationOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -2120,7 +2131,7 @@ export function settleBusinessLiquidation(s,{synthetic,businessId,decisionId,cre
  if(!h||!businessWindDownAt(w,businessId)||(w.businessLiquidations??[]).some(e=>e.businessId===businessId)||w.freight)throw Error('Missing eligible cash-only estate');
  const cash=businessEconomyReview(next,businessId),wind=businessWindDownReview(next,businessId);
  const bookings=new Map(w.bookings.map(b=>[b.id,b]));
- if(!cash.ok||wind.remainingCareerEmployees.length||cash.inventory.available||cash.inventory.reserved||cash.production?.some(p=>p.available||p.reserved||p.wholesaleReserved)||cash.payroll?.reservedWageOre||cash.reservedPayoutOre||cash.materials?.reservedOre||w.legs.some(l=>{
+ if(!cash.ok||cash.equipmentBookValueOre>0||wind.remainingCareerEmployees.length||cash.inventory.available||cash.inventory.reserved||cash.production?.some(p=>p.available||p.reserved||p.wholesaleReserved)||cash.payroll?.reservedWageOre||cash.reservedPayoutOre||cash.materials?.reservedOre||w.legs.some(l=>{
   if(!['active','pending'].includes(l.status))return false;
   const e=w.catalog[bookings.get(l.bookingId)?.eventId];
   return e?.businessEmployment?.businessId===businessId||e?.businessProduct?.businessId===businessId||h.listingIds.includes(e?.id)||h.listingIds.includes(e?.outfitSale?.listingId)||h.listingIds.includes(e?.outfitDonation?.listingId)||materialTerms(w,e)?.supplierId===businessId;
@@ -2895,4 +2906,39 @@ export function autonomousBusinessTrainingReview(s,businessId){
  const p=(next.calendar.autonomousTrainingPolicies??[]).find(p=>p.businessId===businessId);
  if(!p)return null;
  return {synthetic:true,authority:'read-only',...autonomousTrainingDecision(next,p),scope:'Daily authorized training only. Earlier autonomous investments must cover tuition in observed allocated gross receipts; no automatic hiring or guarantee of net profit.'};
+}
+
+
+// 9D-51F1: external equipment acquisition, straight-line depreciation
+// in complete 24-hour intervals, zero residual book value. No supplier,
+// resale, maintenance or productivity effect yet.
+function validateBusinessEquipment(s,contracts){
+ const w=s.calendar,rows=w.businessEquipment??[],ids=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore equipment history');
+ for(const a of rows){
+  const h=contracts.find(h=>h.businessId===a?.businessId),wind=businessWindDownAt(w,a?.businessId);
+  if(a?.synthetic!==true||a.accepted!==true||!h?.operations||typeof a.assetId!=='string'||!a.assetId.trim()||ids.has(a.assetId)||typeof a.name!=='string'||!a.name.trim()||a.name.length>120||!int(a.minute)||a.minute<businessOrigin(w,h.businessId,s.businessStartedMinute)||a.minute>w.minute||wind&&a.minute>=wind.minute||!int(a.costOre)||!a.costOre||a.costOre>1000000000||!int(a.usefulLifeDays)||a.usefulLifeDays<1||a.usefulLifeDays>3650||!int(a.minute+a.usefulLifeDays*1440))throw Error('Invalid business equipment');
+  ids.add(a.assetId);
+ }
+}
+export function acquireBusinessEquipment(s,{synthetic,accepted,businessId,assetId,name,costOre,usefulLifeDays}={}){
+ validate(s);if(synthetic!==true||accepted!==true||s.calendar.archive)throw Error('Accepted synthetic equipment purchase required');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);
+ if(!h||businessWindDownAt(w,businessId))throw Error('Missing active business');
+ const cash=businessState(w,h,next.businessStartedMinute),protectedOre=negotiationExistingBlockCost(next,h,null);
+ if(!int(costOre)||!costOre||costOre>cash.availableOre-protectedOre)throw Error('Equipment exceeds protected payroll headroom');
+ (w.businessEquipment??=[]).push({synthetic:true,accepted:true,businessId,assetId,name,costOre,usefulLifeDays,minute:w.minute});
+ validateBusinessEquipment(next,next.businessContracts);businessState(w,h,next.businessStartedMinute);return next;
+}
+export function businessEquipmentReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const cash=businessEconomyReview(next,businessId);if(!cash)return null;
+ const w=next.calendar,rows=(w.businessEquipment??[]).filter(a=>a.businessId===businessId).map(a=>{
+  const elapsedDays=Math.min(a.usefulLifeDays,Math.floor((w.minute-a.minute)/1440)),depreciationOre=Number(BigInt(a.costOre)*BigInt(elapsedDays)/BigInt(a.usefulLifeDays)),bookValueOre=a.costOre-depreciationOre;
+  return {...a,elapsedDays,depreciationOre,bookValueOre,remainingLifeDays:a.usefulLifeDays-elapsedDays,status:bookValueOre?'in-service':'fully-depreciated'};
+ });
+ const investmentOre=cash.equipmentInvestmentOre??0,depreciationOre=cash.depreciationOre??0,bookValueOre=cash.equipmentBookValueOre??0;
+ if(rows.reduce((n,a)=>n+a.costOre,0)!==investmentOre||rows.reduce((n,a)=>n+a.depreciationOre,0)!==depreciationOre||rows.reduce((n,a)=>n+a.bookValueOre,0)!==bookValueOre||investmentOre!==depreciationOre+bookValueOre)throw Error('Unreconciled equipment register');
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,investmentOre,depreciationOre,bookValueOre,rows,scope:'External cash purchase; straight-line complete-day depreciation, zero residual book value. No market valuation, resale, maintenance or production bonus.'};
 }

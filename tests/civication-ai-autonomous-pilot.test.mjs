@@ -4636,3 +4636,31 @@ test('9D-51E9 lifetime cap and authorization evidence survive reload',()=>{
  assert.throws(()=>enableAutonomousBusinessTraining(c,autoTrainingTerms));
  const forged=structuredClone(c);forged.calendar.autonomousTrainingPolicies[0].approvedActorIds=['npc:0'];assert.throws(()=>autonomousBusinessTrainingReview(forged,'career-store'));
 });
+
+import {acquireBusinessEquipment,businessEquipmentReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const equipmentTerms={synthetic:true,accepted:true,businessId:'career-store',assetId:'tool-1',name:'Arbeidsverktøy',costOre:60001,usefulLifeDays:3};
+test('9D-51F1 equipment cash purchase and exact depreciation reconcile with macro accounts',()=>{
+ const a=advanceTo(specialistFixture(),8641),before=JSON.stringify(a),b=acquireBusinessEquipment(a,equipmentTerms),old=businessEconomyReview(a,'career-store'),cash=businessEconomyReview(b,'career-store');
+ assert.equal(JSON.stringify(a),before);assert.equal(cash.balanceOre,old.balanceOre-60001);
+ assert.equal(cash.operations.netTradingLessAssessedOre,old.operations.netTradingLessAssessedOre);
+ assert.equal(cash.operations.netCashFlowOre,old.operations.netCashFlowOre-60001);
+ const c=advanceTo(b,10081),r=businessEquipmentReview(c,'career-store');
+ assert.equal(r.depreciationOre,20000);assert.equal(r.bookValueOre,40001);
+ const d=advanceTo(c,12961),q=businessEquipmentReview(d,'career-store');
+ assert.equal(q.depreciationOre,60001);assert.equal(q.bookValueOre,0);assert.equal(q.rows[0].status,'fully-depreciated');
+ assert.equal(businessEconomyReview(d,'career-store').balanceOre,businessEconomyReview(advanceTo(a,12961),'career-store').balanceOre-60001);
+ assert.equal(societyMacroReview(d).flows.equipmentInvestmentOre,60001);assert.equal(societyMacroReview(d).flows.depreciationOre,60001);
+ assert.deepEqual(businessEquipmentReview(JSON.parse(JSON.stringify(d)),'career-store'),q);
+ assert.ok(Object.keys(d.profiles).every(id=>reconcileEconomy(d,id).ok));
+});
+test('9D-51F1 equipment requires consent, unique identity and protected funding',()=>{
+ const a=advanceTo(specialistFixture(),8641),b=acquireBusinessEquipment(a,equipmentTerms);
+ assert.throws(()=>acquireBusinessEquipment(b,equipmentTerms));assert.throws(()=>acquireBusinessEquipment(a,{...equipmentTerms,accepted:false}));
+ assert.throws(()=>acquireBusinessEquipment(a,{...equipmentTerms,costOre:1000000000}));
+ assert.throws(()=>acquireBusinessEquipment(a,{...equipmentTerms,usefulLifeDays:0}));
+ const bad=structuredClone(b);bad.calendar.businessEquipment[0].minute=bad.calendar.minute+1;assert.throws(()=>businessEquipmentReview(bad,'career-store'));
+});
+test('9D-51F1 macro periods retain new acquisition and depreciation flows',()=>{
+ const a=advanceTo(specialistFixture(),8641),b=acquireBusinessEquipment(a,equipmentTerms),r=societyMacroPeriods(societyMacroReview(a),societyMacroReview(advanceTo(b,10081)),societyMacroReview(advanceTo(b,11521)));
+ assert.equal(r.first.flows.equipmentInvestmentOre,60001);assert.equal(r.first.flows.depreciationOre,20000);assert.equal(r.second.flows.equipmentInvestmentOre,0);assert.equal(r.second.flows.depreciationOre,20000);
+});
