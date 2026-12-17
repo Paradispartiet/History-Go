@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/inspect-fagverk-knowledge-extension.mjs'
       - 'scripts/inspect-fagverk-editorial-candidate.mjs'
+      - 'scripts/acquire-fagverk-measurement-sources.py'
+      - 'tests/fagverk-measurement-source-acquisition.py'
+      - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-source-plan.json'
       - 'scripts/register-fagverk-editorial-candidate.mjs'
       - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json'
       - 'scripts/register-fagverk-knowledge-extension.mjs'
@@ -92,6 +95,29 @@ jobs:
           assert.equal(restored.publicationAllowed,false);
           console.log(JSON.stringify({products:first.counts.products,receiptCount:restored.receiptCount,sha256:archive.sha256,head:archive.head,byteIdentical:true,publicationAllowed:false}));
           JS
+      - name: Test source evidence acquisition with controlled fixtures
+        run: python3 tests/fagverk-measurement-source-acquisition.py
+      - name: Acquire actual NIST source evidence
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$(mktemp -d "$RUNNER_TEMP/fagverk-source-evidence.XXXXXXXX")"
+          trap 'rm -rf "$D"' EXIT
+          python3 scripts/acquire-fagverk-measurement-sources.py "$D/evidence.json"
+          python3 - "$D/evidence.json" <<'PY'
+          import base64, hashlib, json, sys
+          from pathlib import Path
+          evidence = json.loads(Path(sys.argv[1]).read_bytes())
+          assert evidence['counts'] == {'sources': 5, 'claims': 5, 'claimSourceBindings': 9}
+          assert evidence['canonicalWrites'] == 0
+          for flag in ('publicationAllowed', 'runtimeAllowed', 'registerImportAllowed', 'independentApproval'):
+              assert evidence[flag] is False
+          for source in evidence['sources']:
+              raw = base64.b64decode(source['rawBase64'], validate=True)
+              assert len(raw) == source['bytes']
+              assert hashlib.sha256(raw).hexdigest() == source['sha256']
+              print(json.dumps({'id': source['id'], 'bytes': len(raw), 'sha256': source['sha256'], 'anchors': len(source['anchors'])}))
+          PY
   panel:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
