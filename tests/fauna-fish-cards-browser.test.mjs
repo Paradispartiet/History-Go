@@ -46,6 +46,8 @@ try{
     assert.equal(await dialog.locator("h2").textContent(),"Laks");
     assert.equal(await dialog.locator(".ne-redlist-code").textContent(),"NT");
     assert.match(await dialog.locator(".ne-species-summary").textContent(),/150 cm/);
+    assert.match(await dialog.locator(".ne-reproduction").textContent(),/gyte om høsten/);
+    assert.equal(await dialog.locator(".ne-reproduction a").first().getAttribute("href"),"https://snl.no/laks");
     await page.locator("#natureExpand").click();
     assert.equal(await page.locator("#natureExpand").getAttribute("aria-pressed"),"true");
     const bounds=await dialog.boundingBox();
@@ -72,6 +74,8 @@ try{
     await page.locator("#natureSearch").fill("Belone belone");
     await page.getByRole("button",{name:"Horngjel, ikke samlet",exact:true}).click();
     assert.match(await dialog.locator(".ne-species-summary").textContent(),/90 cm/);
+    assert.match(await dialog.locator(".ne-reproduction").textContent(),/trådlignende utvekster/);
+    assert.match(await dialog.locator(".ne-reproduction a").first().getAttribute("href"),/Belone-belone/);
     assert.equal(await page.locator("#natureExpand").getAttribute("aria-pressed"),"false");
     await page.keyboard.press("Escape");
     await dialog.waitFor({state:"hidden"});
