@@ -1,0 +1,37 @@
+name: Place image recovery audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit-place-image-recovery.mjs'
+      - '.github/workflows/place-image-recovery-audit.yml'
+      - 'data/places/places_index.json'
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Historical commit or ref
+        required: false
+        default: fbda1eec05e8a9fc9567b6bb12c3c608edff1db4
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test audit classification
+        run: node scripts/audit-place-image-recovery.mjs --self-test
+      - name: Compare references and inspect Git asset paths
+        env:
+          HISTORICAL_REF: ${{ inputs.baseline || 'fbda1eec05e8a9fc9567b6bb12c3c608edff1db4' }}
+        run: node scripts/audit-place-image-recovery.mjs --base "$HISTORICAL_REF" --output place-image-recovery.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: place-image-recovery
+          path: place-image-recovery.json
+          if-no-files-found: error
