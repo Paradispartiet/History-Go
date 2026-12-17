@@ -4925,7 +4925,7 @@ test('9D-51F5d a binding shared capital ceiling blocks an otherwise supported re
 
 
 import {businessCapitalAllocationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
-function competingCapitalFixture({reverse=false,secondCostOre=800,limitOre=2000,originalCostOre=60000}={}){
+function competingCapitalFixture({reverse=false,firstCostOre=1000,secondCostOre=800,limitOre=2000,originalCostOre=60000,strategy=null}={}){
  const a=productionFixture(4,(c,p)=>{
   c.minute=8640;
   for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=500000;
@@ -4941,8 +4941,9 @@ function competingCapitalFixture({reverse=false,secondCostOre=800,limitOre=2000,
  }
  const c=advanceTo(b,9070);for(const p of Object.values(c.profiles))p.needs.hunger=0;
  let u=advanceTo(c,10079);
- const terms=[fundedReplacementTerms,{...fundedReplacementTerms,assetId:'tool-b',newAssetId:'tool-c',replacementCostOre:secondCostOre}];
+ const terms=[{...fundedReplacementTerms,replacementCostOre:firstCostOre,investmentBudgetOre:Math.max(1000,firstCostOre)},{...fundedReplacementTerms,assetId:'tool-b',newAssetId:'tool-c',replacementCostOre:secondCostOre,investmentBudgetOre:Math.max(1000,secondCostOre)}];
  for(const p of reverse?terms.reverse():terms)u=enableAutonomousReinvestment(u,p);
+ if(strategy)u=enableBusinessCapitalStrategy(u,{synthetic:true,accepted:true,businessId:'reuse-store',...strategy});
  return advanceTo(enableBusinessReinvestmentBudget(u,{...sharedCapitalTerms,limitOre}),10080);
 }
 test('9D-51F6 competing eligible assets prioritize greater gross value less cost regardless of authorization order',()=>{
@@ -5009,4 +5010,45 @@ test('9D-51F7 actual service costs enter capital cash coverage exactly once',()=
  assert.equal(q.capitalCashSurplusOre,p.capitalCashSurplusOre-5000);assert.equal(q.capitalAccountingContributionOre,p.capitalAccountingContributionOre-5000);
  assert.equal(q.bookValueOre,p.bookValueOre);assert.equal(q.depreciationOre,p.depreciationOre);assert.equal(q.netProfitOre,null);
  assert.deepEqual(businessEquipmentReturnReview(JSON.parse(JSON.stringify(b)),'reuse-store'),after);
+});
+
+
+import {enableBusinessCapitalStrategy,businessCapitalStrategyReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const historicalStrategy={minimumSamples:2,minimumCoverageBps:20000};
+test('9D-51F8 mature historical receipts and one-service reserve prevent low-coverage repeat investment',()=>{
+ const a=competingCapitalFixture({firstCostOre:10000,secondCostOre:10000,limitOre:20000,strategy:historicalStrategy}),before=JSON.stringify(a),r=businessCapitalStrategyReview(a,'reuse-store');
+ assert.equal(r.active,true);assert.equal(r.rows.length,2);
+ for(const row of r.rows){
+  assert.equal(row.ready,false);assert.equal(row.reason,'historical-coverage-below-policy');
+  assert.equal(row.learning.sampleCount,2);assert.equal(row.learning.historicalUnitReceiptsOre,18000);
+  assert.equal(row.learning.historicalCashCoverageRatio,0.3);assert.equal(row.learning.totalCostOre,10100);
+  assert.equal(row.learning.cappedGrossOre,18000);assert.equal(row.learning.adjustedSurplusOre,7900);
+ }
+ assert.equal(businessCapitalAllocationReview(a,'reuse-store').preferredAssetId,null);
+ const t=advanceTo(a,10081);assert.equal(businessEquipmentReplacementReview(t,'reuse-store').rows.length,0);
+ assert.equal(businessReinvestmentBudgetReview(t,'reuse-store').budget?.spentOre??businessReinvestmentBudgetReview(t,'reuse-store').period.spentOre,0);
+ assert.deepEqual(businessCapitalStrategyReview(JSON.parse(before),'reuse-store'),r);assert.equal(JSON.stringify(a),before);
+});
+test('9D-51F8 cheaper successor can pass despite historical losses and ranking is deterministic',()=>{
+ for(const reverse of [false,true]){
+  const a=competingCapitalFixture({reverse,firstCostOre:10000,secondCostOre:800,limitOre:20000,strategy:historicalStrategy}),r=businessCapitalStrategyReview(a,'reuse-store');
+  assert.equal(r.rows[0].assetId,'tool-b');assert.equal(r.rows[0].learning.approved,true);
+  assert.equal(r.rows[0].learning.adjustedSurplusOre,17100);assert.equal(r.rows[1].ready,false);
+  const t=advanceTo(a,10081),q=businessEquipmentReplacementReview(t,'reuse-store');
+  assert.equal(q.rows.length,1);assert.equal(q.rows[0].costOre,800);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.ok(businessEconomyReview(t,'reuse-store').ok);
+ }
+});
+test('9D-51F8 insufficient history is not treated as a failed investment and strategy requires consent',()=>{
+ const a=competingCapitalFixture({firstCostOre:10000,secondCostOre:10000,limitOre:20000,strategy:{...historicalStrategy,minimumSamples:3}}),r=businessCapitalStrategyReview(a,'reuse-store');
+ assert.equal(r.rows[0].learning.sampleCount,2);assert.equal(r.rows[0].learning.evidenceStatus,'insufficient-mature-sales');
+ assert.equal(r.rows[0].learning.approved,true);assert.equal(businessCapitalAllocationReview(a,'reuse-store').preferredAssetId,'tool-1');
+ assert.equal(businessEquipmentReplacementReview(advanceTo(a,10081),'reuse-store').rows.length,1);
+ const b=competingCapitalFixture();
+ for(const terms of [{accepted:false},{minimumSamples:0},{minimumCoverageBps:9999}]){
+  assert.throws(()=>enableBusinessCapitalStrategy(b,{synthetic:true,accepted:true,businessId:'reuse-store',...historicalStrategy,...terms}));
+ }
+ const c=enableBusinessCapitalStrategy(b,{synthetic:true,accepted:true,businessId:'reuse-store',...historicalStrategy});
+ assert.equal(businessCapitalStrategyReview(c,'reuse-store').active,false);
+ assert.throws(()=>enableBusinessCapitalStrategy(c,{synthetic:true,accepted:true,businessId:'reuse-store',...historicalStrategy}));
 });
