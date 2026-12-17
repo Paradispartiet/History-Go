@@ -74,6 +74,7 @@
     article.prepend(host);
     let busy = false;
     let pending = null;
+    let nextAttempt = 0;
     const attempts = new Map();
     const cards = new Map();
     let acceptedAttempts = 0;
@@ -98,7 +99,7 @@
     global.addEventListener('hg:subjectPathwayPracticed', event => {
       const detail = event.detail;
       if (!pending || !detail || detail.subjectId !== pending.subjectId ||
-          detail.setId !== pending.setId || detail.masteryRecorded !== false ||
+          detail.setId !== pending.setId || detail.practiceAttempt !== pending.attempt || detail.masteryRecorded !== false ||
           detail.total !== 5 || !Number.isInteger(detail.correct) ||
           detail.correct < 0 || detail.correct > 5) return;
       const key = pending.key;
@@ -158,11 +159,12 @@
           button.addEventListener('click', async () => {
             if (busy || button.disabled) return;
             busy = true;
-            pending = { key, subjectId: row.subjectId, setId: set.set_id };
+            const attempt = ++nextAttempt;
+            pending = { key, subjectId: row.subjectId, setId: set.set_id, attempt };
             button.disabled = true;
             status.textContent = 'Åpner ' + set.title + ' …';
             try {
-              const started = await global.QuizEngine.startSubjectPathway(row.subjectId, set.set_id, review.id);
+              const started = await global.QuizEngine.startSubjectPathway(row.subjectId, set.set_id, review.id, attempt);
               if (!started) pending = null;
               status.textContent = started ? 'Fagforløpet er åpnet. Resultatet er øving, ikke sertifisering.' : 'Fagforløpet kunne ikke åpnes.';
             } catch {

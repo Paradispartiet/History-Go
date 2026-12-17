@@ -918,7 +918,7 @@ if (canTag) {
   // A fagområdeforløp is a subject exercise, not a Place/Person target.
   // Keep its existing five questions, scoring and Knowledge capture in the
   // shared quiz flow; do not grant geographic achievements or mastery here.
-  QuizEngine.startSubjectPathway = async function (requestedSubject, requestedSetId, requestedReviewId) {
+  QuizEngine.startSubjectPathway = async function (requestedSubject, requestedSetId, requestedReviewId, practiceAttempt) {
     const subject = s(requestedSubject);
     try {
       const manifest = await fetchJson(QUIZ_MANIFEST_PATH);
@@ -1019,7 +1019,7 @@ if (canTag) {
             onPrimary: () => review?.scrollIntoView?.({ behavior: "auto", block: "start" })
           }), 180);
           window.dispatchEvent(new CustomEvent("hg:subjectPathwayPracticed", {
-            detail: { subjectId: subject, setId: set.set_id, correct, total, masteryRecorded: false }
+            detail: { subjectId: subject, setId: set.set_id, correct, total, masteryRecorded: false, ...(Number.isSafeInteger(practiceAttempt) ? { practiceAttempt } : {}) }
           }));
         }
       });
