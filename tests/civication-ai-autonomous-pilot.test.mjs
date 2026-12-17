@@ -4664,3 +4664,32 @@ test('9D-51F1 macro periods retain new acquisition and depreciation flows',()=>{
  const a=advanceTo(specialistFixture(),8641),b=acquireBusinessEquipment(a,equipmentTerms),r=societyMacroPeriods(societyMacroReview(a),societyMacroReview(advanceTo(b,10081)),societyMacroReview(advanceTo(b,11521)));
  assert.equal(r.first.flows.equipmentInvestmentOre,60001);assert.equal(r.first.flows.depreciationOre,20000);assert.equal(r.second.flows.equipmentInvestmentOre,0);assert.equal(r.second.flows.depreciationOre,20000);
 });
+
+import {assignBusinessEquipment,businessTechnologyReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const technologyAsset={...equipmentTerms,businessId:'reuse-store',costOre:60000,usefulLifeDays:3};
+const technologyAssignment={synthetic:true,accepted:true,businessId:'reuse-store',assetId:'tool-1',eventId:'store-work',actorId:'npc:0',extraUnits:1};
+test('9D-51F2 dedicated funded equipment raises future output without rewriting pending work or wages',()=>{
+ const a=advanceTo(learningProductionFixture(),9001),before=JSON.stringify(a),b=assignBusinessEquipment(acquireBusinessEquipment(a,technologyAsset),technologyAssignment),c=advanceTo(b,10080);
+ assert.equal(businessEconomyReview(c,'reuse-store').production[0].produced,2);
+ const t=advanceTo(JSON.parse(JSON.stringify(c)),10600),r=businessTechnologyReview(t,'reuse-store');
+ assert.equal(r.extraProducedUnits,1);assert.equal(r.rows[0].completedAssistedBlocks,1);assert.equal(r.rows[0].nextBlockExtraUnits,1);
+ assert.equal(businessEconomyReview(t,'reuse-store').production[0].produced,5);
+ assert.equal(businessProductivityReview(t,'reuse-store').totalProductionWagesOre,48000);
+ assert.equal(businessProductivityReview(t,'reuse-store').totalUnits,5);
+ assert.equal(JSON.stringify(a),before);assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.deepEqual(businessTechnologyReview(JSON.parse(JSON.stringify(t)),'reuse-store'),r);
+});
+test('9D-51F2 expired equipment cannot add production and stock caps block oversized assisted batches',()=>{
+ const a=advanceTo(learningProductionFixture(),9001),b=assignBusinessEquipment(acquireBusinessEquipment(a,{...technologyAsset,usefulLifeDays:1}),technologyAssignment),t=advanceTo(b,10600);
+ assert.equal(businessTechnologyReview(t,'reuse-store').extraProducedUnits,0);assert.equal(businessTechnologyReview(t,'reuse-store').rows[0].nextBlockExtraUnits,0);
+ assert.equal(businessEconomyReview(t,'reuse-store').production[0].produced,4);
+ const c=advanceTo(assignBusinessEquipment(acquireBusinessEquipment(a,technologyAsset),technologyAssignment),10080),d=enableProductionResponse(c,responseTerms({bootstrapUnits:4,maximumStockUnits:4,maximumProductionUnits:1,minimumStockUnits:4})),u=advanceTo(d,10600);
+ assert.equal(businessTechnologyReview(u,'reuse-store').extraProducedUnits,0);assert.equal(businessEconomyReview(u,'reuse-store').production[0].produced,3);
+});
+test('9D-51F2 same asset cannot be double assigned, and combined bonuses or material inputs fail closed',()=>{
+ const a=advanceTo(learningProductionFixture(),9001),b=acquireBusinessEquipment(a,technologyAsset),c=assignBusinessEquipment(b,technologyAssignment);
+ assert.throws(()=>assignBusinessEquipment(c,{...technologyAssignment,actorId:'npc:2'}));
+ assert.throws(()=>assignBusinessEquipment(b,{...technologyAssignment,actorId:'npc:1'}));
+ assert.throws(()=>assignBusinessEquipment(b,{...technologyAssignment,extraUnits:2}));
+ assert.throws(()=>enableBusinessProductivity(c,productivityTerms));
+ const s=advanceTo(supplyChainFixture(),9001),t=acquireBusinessEquipment(s,{...technologyAsset,costOre:1});assert.throws(()=>assignBusinessEquipment(t,technologyAssignment));
+});
