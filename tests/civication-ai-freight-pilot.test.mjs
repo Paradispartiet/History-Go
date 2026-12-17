@@ -774,7 +774,7 @@ function cycleFixture(){
  const base=macroFixture(),w=structuredClone(base.calendar),profiles=structuredClone(base.profiles);
  delete w.businessTaxPolicy;
  w.catalog.study={id:'study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
- w.catalog.make.businessEmployment=undefined;
+ delete w.catalog.make.businessEmployment;delete w.catalog.finished;
  for(const p of Object.values(profiles)){p.economyPolicy.work=null;p.careerPolicy={enabled:true,aptitude:1};p.interests=['production'];}
  const course={id:'course',certificate:'cert',topicId:'production',requiredMinutes:60,prerequisites:[],eventId:'study',questions:Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Question '+i,options:['Correct','Wrong A','Wrong B'],correct:0})),passCount:3};
  const job={id:'job',topicId:'production',requires:['cert'],positions:2,wageOrePerHour:12000,weekdays:[1,2,3,4,5,6],startMinute:0,endMinute:60,opensDay:1,eventId:'make'};
