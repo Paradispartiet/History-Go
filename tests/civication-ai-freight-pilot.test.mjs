@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {replayOperatingCash} from '../js/Civication/ai/operating-cash.mjs';
 import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview,businessCycleReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview,businessCycleReview,stabilizationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -770,16 +770,16 @@ test('9D-74 no invented inflation or real income without a basket; consent and b
  assert.throws(()=>enableMacroHistory(advancePilot(macroFixture(),1),{synthetic:true,accepted:true}));
 });
 
-function cycleFixture(){
+function cycleFixture({publicFinance=null,foodReserveOre=0}={}){
  const base=macroFixture(),w=structuredClone(base.calendar),profiles=structuredClone(base.profiles);
  delete w.businessTaxPolicy;
  w.catalog.study={id:'study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
  delete w.catalog.make.businessEmployment;delete w.catalog.finished;
- for(const p of Object.values(profiles)){p.economyPolicy.work=null;p.careerPolicy={enabled:true,aptitude:1};p.interests=['production'];}
+ for(const p of Object.values(profiles)){p.economyPolicy.work=null;p.economyPolicy.foodReserveOre=foodReserveOre;p.careerPolicy={enabled:true,aptitude:1};p.interests=['production'];}
  const course={id:'course',certificate:'cert',topicId:'production',requiredMinutes:60,prerequisites:[],eventId:'study',questions:Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Question '+i,options:['Correct','Wrong A','Wrong B'],correct:0})),passCount:3};
  const job={id:'job',topicId:'production',requires:['cert'],positions:2,wageOrePerHour:12000,weekdays:[1,2,3,4,5,6],startMinute:0,endMinute:60,opensDay:1,eventId:'make'};
  const careerCatalog={courses:[course],jobs:[job],marketChanges:[{jobId:'job',day:7,positions:1},{jobId:'job',day:14,positions:0},{jobId:'job',day:21,positions:1},{jobId:'job',day:28,positions:2}]};
- return enableMacroHistory(startPilot(w,profiles,{synthetic:true,careerCatalog}),{synthetic:true,accepted:true});
+ return enableMacroHistory(startPilot(w,profiles,{synthetic:true,careerCatalog,publicFinance}),{synthetic:true,accepted:true});
 }
 test('9D-75 observed job losses and restored employment produce persistent contraction and recovery',()=>{
  let s=cycleFixture();for(let day=1;day<=35;day++)s=advancePilot(s,day*1440);
@@ -791,4 +791,24 @@ test('9D-75 observed job losses and restored employment produce persistent contr
 test('9D-75 insufficient observations and invalid thresholds cannot invent a crisis',()=>{
  const s=cycleFixture();assert.equal(businessCycleReview(s).latest.status,'insufficient-history');assert.equal(businessCycleReview(macroFixture()),null);
  assert.throws(()=>businessCycleReview(s,{minimumSignals:1}));assert.throws(()=>businessCycleReview(s,{persistenceWeeks:1}));
+});
+
+function stabilizerFixture({openingCashOre=10000,totalBudgetOre=3000,minimumTreasuryOre=0,maxDays=14}={}){
+ return cycleFixture({foodReserveOre:200000,publicFinance:{synthetic:true,accepted:true,openingCashOre,wageTaxBps:0,stabilization:{synthetic:true,accepted:true,dailySupplementOre:1000,totalBudgetOre,minimumTreasuryOre,maxDays}}});
+}
+test('9D-76 persistent contraction activates targeted assistance only after the observed checkpoint',()=>{
+ let s=stabilizerFixture();for(let day=1;day<=21;day++)s=advancePilot(s,day*1440);
+ let r=stabilizationReview(s);assert.equal(r.window.startedMinute,30240);assert.equal(r.paidOre,0);
+ s=advancePilot(s,22*1440);r=stabilizationReview(s);assert.equal(r.paidOre,1000);assert.equal(r.recipients,1);
+ for(let day=23;day<=35;day++)s=advancePilot(s,day*1440);
+ r=stabilizationReview(s);const g=publicFinanceReview(s);
+ assert.equal(r.paidOre,3000);assert.equal(r.payments,3);assert.equal(r.remainingOre,0);assert.equal(r.window,null);
+ assert.equal(g.assistanceOre,3000);assert.equal(g.balanceOre,7000);assert.equal(g.stabilization.paidOre,3000);
+ assert.ok(Object.keys(s.profiles).every(id=>reconcileEconomy(s,id).ok));assert.deepEqual(stabilizationReview(JSON.parse(JSON.stringify(s))),r);
+});
+test('9D-76 reserve and expiration limit stabilization even when ordinary need persists',()=>{
+ let s=stabilizerFixture({openingCashOre:1500,minimumTreasuryOre:1000,maxDays:1});
+ for(let day=1;day<=23;day++)s=advancePilot(s,day*1440);
+ const r=stabilizationReview(s);assert.equal(r.paidOre,500);assert.equal(r.window.active,false);assert.equal(publicFinanceReview(s).balanceOre,1000);
+ assert.throws(()=>stabilizerFixture({maxDays:0}));
 });
