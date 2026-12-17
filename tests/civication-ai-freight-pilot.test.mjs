@@ -329,3 +329,39 @@ test('9D-57 empty market and pending contracts do not fabricate delivered market
  assert.equal(p.carriers.find(x=>x.carrierId==='c0').openTrips,1);assert.equal(p.totalRevenueOre,0);
  assert.deepEqual(p,pilotFreightReview(JSON.parse(JSON.stringify(t))).competition);
 });
+
+
+function capacityFixture({minimumCashOre=0,rentOre=100,firstDayDemand=true,baseTrips=1}={}){
+ return replenishmentBase(1,(w,p,c)=>{
+  p.d3.freightEmployment={synthetic:true,carrierId:'c0'};
+  c.opening[0].units=108;
+  const first=c.offers[0],d=c.demands[0];
+  c.offers=[0,1].flatMap(day=>[0,3].map(driver=>({...structuredClone(first),id:'cap-'+day+'-'+driver,contract:{...first.contract,driverId:'d'+driver,departMinute:day*1440+10},terms:{...first.terms,driverId:'d'+driver}})));
+  c.demands=[0,1].flatMap(day=>[0,1].filter(()=>day||firstDayDemand).map(i=>({...d,id:'cap-demand-'+day+'-'+i,earliestMinute:day*1440,deadlineMinute:day*1440+45})));
+  w.catalog['listing-c0'].outfitPurchase.secondhand.business.operations.rentOre=rentOre;
+  c.carrierCapacity=[{synthetic:true,carrierId:'c0',windowDays:1,minTrips:1,baseTrips,maxTrips:3,expandBps:10000,reduceBps:2500,minimumCashOre}];
+ });
+}
+test('9D-58 daily dispatch cap expands only after profitable full baseline utilization',()=>{
+ const s=capacityFixture(),a=advancePilot(s,1);
+ assert.equal(pilotFreightReview(a).ordered,1);
+ assert.equal(pilotFreightReview(a).carrierCapacity[0].remainingTrips,0);
+ const day=advancePilot(a,1440),r=pilotFreightReview(day).carrierCapacity[0];
+ assert.equal(r.completedTrips,1);assert.equal(r.utilizationBps,10000);assert.equal(r.resultOre,1450);assert.equal(r.tripLimit,2);
+ const t=advancePilot(day,1800),f=pilotFreightReview(t);
+ assert.equal(f.ordered,3);assert.equal(f.competition.totalDeliveredTrips,3);
+ assert.equal(t.economy.accounts.d0.earnedOre+t.economy.accounts.d3.earnedOre,39000);
+ assert.ok(reconcileEconomy(t,'d0').ok&&reconcileEconomy(t,'d3').ok);
+});
+test('9D-58 high utilization without liquidity or profit cannot expand',()=>{
+ for(const options of [{minimumCashOre:20000000},{rentOre:2000}]){
+  const day=advancePilot(capacityFixture(options),1440),r=pilotFreightReview(day).carrierCapacity[0];
+  assert.equal(r.tripLimit,1);
+  assert.equal(pilotFreightReview(advancePilot(day,1800)).ordered,2);
+ }
+});
+test('9D-58 idle offered capacity reduces dispatch allowance without creating new drivers',()=>{
+ const s=capacityFixture({firstDayDemand:false,baseTrips:2}),a=advancePilot(s,1440),r=pilotFreightReview(a).carrierCapacity[0];
+ assert.equal(r.utilizationBps,0);assert.equal(r.reason,'reduce');assert.equal(r.tripLimit,1);
+ const b=advancePilot(a,1800);assert.equal(pilotFreightReview(b).ordered,1);assert.equal(Object.keys(b.profiles).length,108);
+});
