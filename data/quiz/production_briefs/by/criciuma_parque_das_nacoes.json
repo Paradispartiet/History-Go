@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "by",
+  "targetId": "criciuma_parque_das_nacoes",
+  "reviewed_at": "2026-12-13",
+  "sources": {
+    "early": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "FCC om parkens 150 første dager (2012)"
+    },
+    "ann": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "FCCs 11-årsomtale (2022): forhistorie, navn og nye tjenester"
+    },
+    "portal": {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/23",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: identitet, park og gateadresse i Próspera"
+    },
+    "train": {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/40",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: parkbanen som avgrenset egen attraksjon"
+    }
+  },
+  "selected_curriculum": {
+    "emne_ids": [
+      "em_by_historiske_lag_i_hverdagsrom",
+      "em_by_parker_som_sosial_infrastruktur",
+      "em_by_gangstrommer_snarveier"
+    ],
+    "method_ids": [
+      "met_feltobservasjon",
+      "met_tilgjengelighetsaudit",
+      "met_arkiv_minne_spor",
+      "met_for_etter"
+    ]
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/by/",
+      "data/quizcards/by/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Eksisterende 11 kildepåstander og lesestoff gjenbrukes. Ingen aktiv stedsquiz funnet."
+    ],
+    "knowledge_migration": [
+      "Stabile ID-er for nye spørsmål; eksisterende steds- og tekst-claim-ID-er beholdt."
+    ]
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Avgrenset offentlig bypark med tre sett om navnet, ulike funksjoner og kildebelegg."
+  },
+  "held_back_candidates": [],
+  "claims": [
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Parken ligger i Próspera i Criciúma.",
+      "source_ids": [
+        "ann"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_parker_som_sosial_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Før parkbyggingen ble området brukt til midlertidige arrangementer.",
+      "source_ids": [
+        "ann"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "En liten plass ved kjøpesenteret bar den tidligere ordførerens navn.",
+      "source_ids": [
+        "ann"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_05",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunen oppgir at parken ble innviet 27. september 2011.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_06",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Anlegget fikk egne gang- og sykkelbaner og en flerbruksbane.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_gangstrommer_snarveier"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_07",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "FCC beskriver en innsjø og en stor scene for opptredener.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_parker_som_sosial_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_08",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Under de første forbedringene ble gangbanen asfaltert.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_gangstrommer_snarveier"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_09",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "I 2022 fortalte parkledelsen at de hadde åpnet et turistinformasjonssenter året før.",
+      "source_ids": [
+        "ann"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_parker_som_sosial_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_10",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Parkledelsen omtalte åpningen av et sosialt møtested for eldre tidlig i 2022.",
+      "source_ids": [
+        "ann"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_parker_som_sosial_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_quiz_portal_street",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunens reiselivsside oppgir Avenida Gabriel Zanette i Próspera som parkens gateadresse.",
+      "source_ids": [
+        "portal"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_parker_som_sosial_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_quiz_role",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "FCC omtaler Cincinato Naspolini som tidligere ordfører i Criciúma.",
+      "source_ids": [
+        "ann"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_quiz_sport",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "FCCs tidlige parkomtale nevner blant annet en fotballbane med gress.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_parker_som_sosial_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_04",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Parknavnet hedrer den tidligere ordføreren Cincinato Naspolini.",
+      "source_ids": [
+        "ann"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_11",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "FCC knytter parkens oppgave til minnet om ulike folkegrupper i kommunens historie.",
+      "source_ids": [
+        "ann",
+        "portal"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_quiz_two_ids",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kommunen omtaler den lille parkbanen som en egen attraksjon inne i Parque das Nações.",
+      "source_ids": [
+        "train"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_parker_som_sosial_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_quiz_use",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Tidlig parkomtale lister en scene for opptredener og en separat bane for ferdsel til fots.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_gangstrommer_snarveier"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_quiz_after",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Parken åpnet i 2011, mens parkledelsen oppgir at møtestedet for eldre åpnet tidlig i 2022.",
+      "source_ids": [
+        "ann",
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_parker_som_sosial_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_quiz_count",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Den tidlige omtalen nevner både arrangementer og daglige aktiviteter, men et slikt skille må måles på sammenlignbare dager.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_gangstrommer_snarveier",
+      "method_id": "met_feltobservasjon"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_quiz_street",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kommunens gateadresse er et stedsanker, ikke et verifisert punkt for en tilgjengelig offentlig inngang.",
+      "source_ids": [
+        "portal"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_gangstrommer_snarveier",
+      "method_id": "met_tilgjengelighetsaudit"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_quiz_archive",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Parkledelsens utsagn er datert til 2022 og viser åpningen, ikke nåværende drift eller åpningstider.",
+      "source_ids": [
+        "ann"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+      "method_id": "met_arkiv_minne_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_das_nacoes_quiz_photo",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Parkbanen og stasjonskopien er avgrensede innslag i parken og dokumenterer ikke resten av byrommet.",
+      "source_ids": [
+        "train",
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_parker_som_sosial_infrastruktur",
+      "method_id": "met_for_etter"
+    }
+  ]
+}
