@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {replayOperatingCash} from '../js/Civication/ai/operating-cash.mjs';
 import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -737,4 +737,35 @@ test('9D-73 cash inequality is distinct from income and missing work is not unem
  assert.equal(r.households.cash.totalOre,10800);assert.equal(r.households.cash.medianOre,0);assert.equal(r.households.cash.meanOre,100);assert.equal(r.households.cash.giniBps,9907);
  assert.equal(r.households.recordedDisposableIncome.totalOre,0);assert.equal(r.households.recordedDisposableIncome.giniBps,null);assert.equal(r.employment.careerWithoutJobBps,null);assert.equal(r.employment.otherWithoutRecordedWork,107);assert.equal(r.government,null);
  const bad=structuredClone(s);bad.calendar.agents.d3.balanceOre++;assert.throws(()=>societyAccountsReview(bad));
+});
+
+function macroFixture(){
+ const base=replenishmentBase(),w=structuredClone(base.calendar),profiles={d3:structuredClone(base.profiles.d3),d4:structuredClone(base.profiles.d4)};
+ w.agents={d3:w.agents.d3,d4:w.agents.d4};delete w.freight;
+ w.catalog.make={id:'make',kind:'work',placeId:'a',durationMinutes:60,priceOre:0,businessEmployment:{synthetic:true,businessId:'supplier',wageOrePerHour:12000,production:{synthetic:true,eventId:'finished',units:1}}};
+ w.catalog.finished={id:'finished',kind:'business-purchase',placeId:'a',durationMinutes:20,priceOre:90000,businessProduct:{synthetic:true,businessId:'supplier',units:1}};
+ profiles.d3.economyPolicy.work={eventId:'make',wageOrePerHour:12000,weekdays:[0],startMinute:0,endMinute:60};
+ return startPilot(w,profiles,{synthetic:true,publicFinance:{synthetic:true,accepted:true,openingCashOre:0,wageTaxBps:2000}});
+}
+test('9D-74 fixed basket and weekly macro snapshots reconcile after payday and reload',()=>{
+ const base=macroFixture(),before=JSON.stringify(base);
+ let s=enableMacroHistory(base,{synthetic:true,accepted:true,basket:[{productId:'finished',packs:2}]});
+ assert.equal(JSON.stringify(base),before);assert.equal(macroHistoryReview(s).rows[0].basketCostOre,180000);
+ s=advancePilot(s,1440);
+ // An authored and validated retail-price history takes effect only after publication.
+ s.calendar.retailPriceHistory=[{synthetic:true,businessId:'supplier',productId:'finished',publishedMinute:1440,effectiveMinute:1441,periodStart:0,previousPriceOre:90000,priceOre:99000}];
+ for(let day=2;day<=7;day++)s=advancePilot(s,day*1440);
+ const r=macroHistoryReview(s),a=r.rows[1];
+ assert.equal(r.rows.length,2);assert.equal(a.minute,10080);assert.equal(a.priceIndexBps,11000);assert.equal(a.priceChangeBps,1000);
+ assert.equal(a.weekly.grossWagesOre,12000);assert.equal(a.weekly.nominalIncomeOre,9600);assert.equal(a.weekly.realIncomeOre,8727);assert.equal(a.weekly.governmentTaxOre,2400);
+ assert.deepEqual(macroHistoryReview(JSON.parse(JSON.stringify(s))),r);
+ const bad=structuredClone(s);bad.macroHistory.rows.pop();assert.throws(()=>macroHistoryReview(bad));
+});
+test('9D-74 no invented inflation or real income without a basket; consent and boundary required',()=>{
+ const s=enableMacroHistory(macroFixture(),{synthetic:true,accepted:true});const r=macroHistoryReview(s);
+ assert.equal(r.rows[0].priceIndexBps,null);assert.equal(r.rows[0].weekly.realIncomeOre,null);
+ assert.throws(()=>enableMacroHistory(s,{synthetic:true,accepted:true}));
+ assert.throws(()=>enableMacroHistory(macroFixture(),{synthetic:true,accepted:false}));
+ assert.throws(()=>enableMacroHistory(macroFixture(),{synthetic:true,accepted:true,basket:[{productId:'missing',packs:1}]}));
+ assert.throws(()=>enableMacroHistory(advancePilot(macroFixture(),1),{synthetic:true,accepted:true}));
 });
