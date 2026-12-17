@@ -5622,7 +5622,7 @@ test('9D-51F20 a separate authored production recipe prevents a false business-w
 
 
 import {scheduleSupplyDisruption,businessSupplyDisruptionReview} from '../js/Civication/ai/autonomous-pilot.mjs';
-const supplyDisruptionTerms={synthetic:true,accepted:true,id:'supplier-interruption',businessId:'supplier',startMinute:9000,endMinute:10080};
+const supplyDisruptionTerms={synthetic:true,accepted:true,id:'supplier-interruption',businessId:'supplier',startMinute:9001,endMinute:10080};
 test('9D-51F21 timed supply interruption blocks new production and resumes automatically after expiry',()=>{
  const a=scheduleSupplyDisruption(supplierNegotiationFixture(),{...supplyDisruptionTerms,startMinute:10100,endMinute:11520}),before=JSON.stringify(a);
  const b=advanceTo(a,11519),r=businessSupplyDisruptionReview(b);
