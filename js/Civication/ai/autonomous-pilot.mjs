@@ -732,10 +732,19 @@ function validateBusinessTax(s,contracts,initial=false){
  if(initial&&policy)w.businessTaxPolicy=structuredClone(policy);
  if(JSON.stringify(w.businessTaxPolicy??null)!==JSON.stringify(policy))throw Error('Changed business tax policy');
 }
+function validatePublicServices(s,jobs){
+ const p=s.publicFinance?.publicEmployment;
+ if(p?.services===undefined&&p?.serviceRequests===undefined)return;
+ const services=p.services,requests=p.serviceRequests,w=s.calendar;
+ const str=x=>typeof x==='string'&&x.length>0;
+ if(!Array.isArray(services)||!services.length||services.length>40||new Set(services.map(x=>x?.serviceId)).size!==services.length||new Set(services.map(x=>x?.jobId)).size!==services.length||services.some(x=>x?.synthetic!==true||x.accepted!==true||!str(x.serviceId)||!jobs.some(j=>j.id===x.jobId)||!['health','sanitation','infrastructure','library','culture','administration'].includes(x.sector)||!int(x.unitsPerBlock)||x.unitsPerBlock<1||x.unitsPerBlock>1000))throw Error('Invalid public service capacity');
+ if(!Array.isArray(requests)||requests.length>10000||new Set(requests.map(x=>x?.id)).size!==requests.length||requests.some(x=>x?.synthetic!==true||x.accepted!==true||!str(x.id)||!services.some(r=>r.serviceId===x.serviceId)||!Object.hasOwn(w.agents,x.actorId)||!int(x.requestedMinute)||!int(x.units)||x.units<1||x.units>1000))throw Error('Invalid public service request');
+}
 function validatePublicEmployment(s,initial=false){
  const p=s.publicFinance?.publicEmployment,w=s.calendar,jobs=s.career.catalog.jobs,rows=jobs.filter(j=>p?.jobIds.includes(j.id));
  if(p&&(rows.length!==p.jobIds.length||jobs.some(j=>w.catalog[j.eventId].businessEmployment!==undefined)||new Set(rows.map(j=>j.eventId)).size!==rows.length||rows.some(j=>{const e=w.catalog[j.eventId];return e.publicEmployment?.synthetic!==true||e.publicEmployment.accepted!==true||j.endMinute-j.startMinute!==e.durationMinutes||jobs.filter(k=>k.eventId===j.eventId).length!==1;})))throw Error('Invalid funded public employment roles');
  if(Object.values(w.catalog).some(e=>e.publicEmployment!==undefined&&!rows.some(j=>j.eventId===e.id)))throw Error('Unassigned public work event');
+ validatePublicServices(s,rows);
  const contract=p?{policy:structuredClone(p),jobs:structuredClone(rows),marketChanges:structuredClone((s.career.catalog.marketChanges??[]).filter(x=>p.jobIds.includes(x.jobId)))}:null;
  if(initial&&contract)w.publicEmploymentContract=contract;
  if(JSON.stringify(w.publicEmploymentContract??null)!==JSON.stringify(contract))throw Error('Changed public employment contract');
@@ -775,6 +784,32 @@ function publicWorkHeadroom(s){
 export function publicEmploymentReview(s){
  validate(s);const t=publicTreasury(s);if(!t?.publicPayroll)return null;
  return {synthetic:true,authority:'read-only',minute:s.calendar.minute,...t.publicPayroll,availableForNewWorkOre:publicWorkHeadroom(s),scope:'Authored municipal career roles, ordinary work reservations and gross weekly payroll. Treasury commitments protect earned and scheduled wages. No job guarantee or separate employer wallet.'};
+}
+export function publicServiceReview(s){
+ validate(s);const p=s.publicFinance?.publicEmployment;
+ if(!p?.services)return null;
+ const payroll=publicPayroll(s),w=s.calendar,legs=new Map(w.legs.filter(l=>l.type==='event').map(l=>[l.bookingId,l]));
+ const safe=(a,b)=>{if(!int(a+b))throw Error('Unsafe public service totals');return a+b;};
+ const rows=p.services.map(service=>{
+  const requests=p.serviceRequests.filter(r=>r.serviceId===service.serviceId&&r.requestedMinute<=w.minute).sort((a,b)=>a.requestedMinute-b.requestedMinute||cmp(a.id,b.id)).map(r=>({requestId:r.id,actorId:r.actorId,requestedMinute:r.requestedMinute,requestedUnits:r.units,servedUnits:0,remainingUnits:r.units,completedMinute:null}));
+  const blocks=payroll.rows.filter(r=>r.jobId===service.jobId).map(r=>({...r,end:legs.get(r.bookingId).end})).sort((a,b)=>a.end-b.end||cmp(a.bookingId,b.bookingId));
+  const deliveries=[];let capacityUnits=0,unusedUnits=0;
+  for(const b of blocks.filter(r=>r.earned)){
+   let remaining=service.unitsPerBlock;capacityUnits=safe(capacityUnits,remaining);
+   for(const r of requests){
+    if(!remaining)break;if(r.requestedMinute>=b.end||!r.remainingUnits)continue;
+    const units=Math.min(remaining,r.remainingUnits);remaining-=units;r.remainingUnits-=units;r.servedUnits=safe(r.servedUnits,units);
+    if(!r.remainingUnits)r.completedMinute=b.end;
+    deliveries.push({requestId:r.requestId,bookingId:b.bookingId,minute:b.end,units});
+   }
+   unusedUnits=safe(unusedUnits,remaining);
+  }
+  const sum=(items,k)=>items.reduce((n,r)=>safe(n,r[k]),0);
+  const requestedUnits=sum(requests,'requestedUnits'),servedUnits=sum(requests,'servedUnits'),backlogUnits=sum(requests,'remainingUnits');
+  if(requestedUnits!==servedUnits+backlogUnits||capacityUnits!==servedUnits+unusedUnits)throw Error('Unbalanced public service capacity');
+  return {serviceId:service.serviceId,jobId:service.jobId,sector:service.sector,capacityUnits,servedUnits,unusedUnits,requestedUnits,backlogUnits,completedRequests:requests.filter(r=>r.completedMinute!==null).length,waitingRequests:requests.filter(r=>r.remainingUnits>0).length,completedBlocks:blocks.filter(r=>r.earned).length,earnedWageOre:sum(blocks.filter(r=>r.earned),'wageOre'),paidWageOre:sum(blocks.filter(r=>r.paid),'wageOre'),requests,deliveries};
+ });
+ return {synthetic:true,authority:'read-only',minute:w.minute,rows,scope:'Authored service requests and completed public work capacity, allocated FIFO at block end. Unused capacity expires. Units are service-specific and not clinical outcomes, actual appointments or comparable cross-sector output.'};
 }
 function publicTreasury(s){
  if(!s.publicFinance)return null;
