@@ -712,6 +712,8 @@ function businessContracts(w){
 }
 function fiscalPolicy(p){
  if(p?.synthetic!==true||p.accepted!==true||!int(p.openingCashOre)||!int(p.wageTaxBps)||p.wageTaxBps>10000)throw Error('Invalid public finance policy');
+ const u=p.publicEmployment;
+ if(u!==undefined&&(u?.synthetic!==true||u.accepted!==true||!Array.isArray(u.jobIds)||!u.jobIds.length||u.jobIds.length>40||new Set(u.jobIds).size!==u.jobIds.length||!u.jobIds.every(id=>typeof id==='string'&&id.length)||!int(u.budgetOre)||!int(u.minimumTreasuryOre)))throw Error('Invalid public employment policy');
  const r=p.retraining;
  if(r!==undefined&&(r?.synthetic!==true||r.accepted!==true||!Array.isArray(r.courseIds)||!r.courseIds.length||r.courseIds.length>40||new Set(r.courseIds).size!==r.courseIds.length||!r.courseIds.every(id=>typeof id==='string'&&id.length)||!int(r.minimumJoblessDays)||r.minimumJoblessDays>90))throw Error('Invalid public retraining policy');
  const z=p.stabilization;
@@ -730,12 +732,56 @@ function validateBusinessTax(s,contracts,initial=false){
  if(initial&&policy)w.businessTaxPolicy=structuredClone(policy);
  if(JSON.stringify(w.businessTaxPolicy??null)!==JSON.stringify(policy))throw Error('Changed business tax policy');
 }
+function validatePublicEmployment(s,initial=false){
+ const p=s.publicFinance?.publicEmployment,w=s.calendar,jobs=s.career.catalog.jobs,rows=jobs.filter(j=>p?.jobIds.includes(j.id));
+ if(p&&(rows.length!==p.jobIds.length||jobs.some(j=>w.catalog[j.eventId].businessEmployment!==undefined)||new Set(rows.map(j=>j.eventId)).size!==rows.length||rows.some(j=>{const e=w.catalog[j.eventId];return e.publicEmployment?.synthetic!==true||e.publicEmployment.accepted!==true||j.endMinute-j.startMinute!==e.durationMinutes||jobs.filter(k=>k.eventId===j.eventId).length!==1;})))throw Error('Invalid funded public employment roles');
+ if(Object.values(w.catalog).some(e=>e.publicEmployment!==undefined&&!rows.some(j=>j.eventId===e.id)))throw Error('Unassigned public work event');
+ const contract=p?{policy:structuredClone(p),jobs:structuredClone(rows),marketChanges:structuredClone((s.career.catalog.marketChanges??[]).filter(x=>p.jobIds.includes(x.jobId)))}:null;
+ if(initial&&contract)w.publicEmploymentContract=contract;
+ if(JSON.stringify(w.publicEmploymentContract??null)!==JSON.stringify(contract))throw Error('Changed public employment contract');
+ for(const [id,a] of Object.entries(s.profiles))if(rows.some(j=>j.eventId===a.economyPolicy?.work?.eventId)&&!rows.some(j=>j.id===s.career.actors[id]?.jobId&&j.eventId===a.economyPolicy.work.eventId))throw Error('Unassigned public worker');
+ return rows;
+}
+function publicPayroll(s){
+ const p=s.publicFinance?.publicEmployment;if(!p)return null;
+ const jobs=validatePublicEmployment(s),w=s.calendar,rows=[],refs=new Set();
+ const add=(a,b)=>{if(!int(a+b))throw Error('Unsafe public payroll');return a+b;};
+ for(const [id,a] of Object.entries(s.economy.accounts)){
+  const byPayday=new Map();
+  for(const r of a.reservations){
+   const j=jobs.find(j=>j.eventId===r.eventId);if(!j)continue;
+   const ref=JSON.parse(r.bookingId),b=w.bookings.find(b=>b.id===r.bookingId&&b.eventId===j.eventId&&b.members.length===1&&b.members[0]===id),l=b&&w.legs.find(l=>l.bookingId===b.id&&l.actorId===id&&l.type==='event');
+   const wage=Math.floor(j.wageOrePerHour*w.catalog[j.eventId].durationMinutes/60);
+   if(!l||refs.has(r.bookingId)||ref[0]!=='work8g'||ref[1]!==id||!int(ref[2])||ref[2]>l.start||r.minutes!==l.end-l.start||r.minutes!==w.catalog[j.eventId].durationMinutes||r.wageOre!==wage||!wage||!s.career.hires.some(h=>h.actorId===id&&h.jobId===j.id&&h.day*1440<=ref[2]))throw Error('Invalid public wage evidence');
+   refs.add(r.bookingId);
+   if(l.status==='cancelled'){if(r.credited)throw Error('Cancelled public work credited');continue;}
+   const earned=l.status==='completed',payday=Math.ceil(l.end/10080)*10080,paid=earned&&payday<=w.minute;
+   if(earned!==r.credited||earned&&a.entries.filter(e=>e.kind==='wage-earned'&&e.ref===r.bookingId&&e.amountOre===wage&&e.minute===l.end).length!==1)throw Error('Unmatched public work credit');
+   if(paid)byPayday.set(payday,add(byPayday.get(payday)??0,wage));
+   rows.push({actorId:id,jobId:j.id,bookingId:r.bookingId,wageOre:wage,earned,paid,payday});
+  }
+  for(const [minute,amount] of byPayday)if(a.entries.filter(e=>e.kind==='payroll'&&e.minute===minute).reduce((n,e)=>add(n,e.amountOre),0)<amount)throw Error('Unmatched public payday');
+ }
+ const sum=filter=>rows.filter(filter).reduce((n,r)=>add(n,r.wageOre),0);
+ const committedOre=sum(()=>true),paidOre=sum(r=>r.paid),earnedOre=sum(r=>r.earned);
+ if(committedOre>p.budgetOre)throw Error('Exceeded public payroll budget');
+ return {budgetOre:p.budgetOre,committedOre,earnedOre,paidOre,reservedOre:committedOre-paidOre,remainingOre:p.budgetOre-committedOre,completedBlocks:rows.filter(r=>r.earned).length,rows};
+}
+function publicWorkHeadroom(s){
+ const p=s.publicFinance?.publicEmployment;if(!p)return 0;
+ const t=publicTreasury(s),payroll=t.publicPayroll;
+ return Math.max(0,Math.min(payroll.remainingOre,t.availableOre-p.minimumTreasuryOre-(t.budget?.protectedAssistanceOre??0)));
+}
+export function publicEmploymentReview(s){
+ validate(s);const t=publicTreasury(s);if(!t?.publicPayroll)return null;
+ return {synthetic:true,authority:'read-only',minute:s.calendar.minute,...t.publicPayroll,availableForNewWorkOre:publicWorkHeadroom(s),scope:'Authored municipal career roles, ordinary work reservations and gross weekly payroll. Treasury commitments protect earned and scheduled wages. No job guarantee or separate employer wallet.'};
+}
 function publicTreasury(s){
  if(!s.publicFinance)return null;
  fiscalPolicy(s.publicFinance);
  if(s.calendar.archive)throw Error('Restore public finance history');
  const {taxOre,assistanceOre}=publicHouseholdFlows(s),openingCashOre=s.publicFinance.openingCashOre;
- const stabilization=s.publicFinance.stabilization?stabilizationPaid(s):null;
+ const stabilization=s.publicFinance.stabilization?stabilizationPaid(s):null,payroll=publicPayroll(s);
  let educationPaidOre=0,educationReservedOre=0;
  const w=s.calendar,policies=w.educationFundingPolicies??[];
  for(const businessId of new Set(policies.filter(p=>p.publicGrant).map(p=>p.businessId))){
@@ -748,7 +794,7 @@ function publicTreasury(s){
  const contracts=s.businessContracts??[];validateBusinessTax(s,contracts);
  const businessTaxRows=(s.publicFinance.businessTax?.businessIds??[]).map(businessId=>{const h=contracts.find(h=>h.businessId===businessId),cash=businessState(w,h,s.businessStartedMinute);return {businessId,paidOre:cash.businessTaxPaidOre??0,targetOre:cash.businessTaxTargetOre??0};});
  const businessTaxOre=businessTaxRows.reduce((n,r)=>n+r.paidOre,0),totalTaxOre=taxOre+businessTaxOre;
- const balanceOre=openingCashOre+totalTaxOre-assistanceOre-educationPaidOre,availableOre=balanceOre-educationReservedOre;
+ const balanceOre=openingCashOre+totalTaxOre-assistanceOre-educationPaidOre-(payroll?.paidOre??0),availableOre=balanceOre-educationReservedOre-(payroll?.reservedOre??0);
  if(![openingCashOre+totalTaxOre,businessTaxOre,totalTaxOre,educationPaidOre,educationReservedOre,balanceOre,availableOre].every(int))throw Error('Unfunded public treasury');
  const limits=s.publicFinance.spendingLimits;
  let budget;
@@ -758,7 +804,7 @@ function publicTreasury(s){
   const protectedAssistanceOre=Math.min(assistanceRemainingOre,Math.max(0,limits.protectedAssistanceOre-assistanceOre));
   budget={educationRemainingOre,assistanceRemainingOre,protectedAssistanceOre,educationAvailableOre:Math.min(educationRemainingOre,Math.max(0,availableOre-protectedAssistanceOre)),assistanceAvailableOre:Math.min(assistanceRemainingOre,availableOre)};
  }
- return {synthetic:true,openingCashOre,taxOre,...(s.publicFinance.businessTax?{businessTaxOre,totalTaxOre,businessTaxRows}:{}),assistanceOre,...(stabilization?{stabilization}:{}),educationPaidOre,educationReservedOre,balanceOre,availableOre,...(budget?{budget}:{}),scope:'Synthetic weekly wage tax (flat or marginal), means-tested assistance and completed education grants; optional weekly business profit-based payments; no other taxes, debt or automatic appropriations'};
+ return {synthetic:true,openingCashOre,taxOre,...(s.publicFinance.businessTax?{businessTaxOre,totalTaxOre,businessTaxRows}:{}),assistanceOre,...(payroll?{publicPayroll:payroll}:{}),...(stabilization?{stabilization}:{}),educationPaidOre,educationReservedOre,balanceOre,availableOre,...(budget?{budget}:{}),scope:'Synthetic weekly wage tax (flat or marginal), means-tested assistance and completed education grants; optional weekly business profit-based payments; no other taxes, debt or automatic appropriations'};
 }
 function publicEducationAvailable(s){const r=publicTreasury(s);return r?.budget?.educationAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
 function publicAssistanceAvailable(s){const r=publicTreasury(s);return r?.budget?.assistanceAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
@@ -820,7 +866,7 @@ function macroBasketCost(w,basket,minute){
 function macroSnapshot(s,basket){
  const r=societyAccountsReview(s),h=r.households,b=r.businesses,g=r.government;
  if(!r.ok)throw Error('Unreconciled macro snapshot');
- return {minute:r.minute,population:r.employment.population,employed:r.employment.employed,careerWithoutJob:r.employment.careerWithoutJob,householdCashOre:h.cash.totalOre,recordedIncomeOre:h.recordedDisposableIncome.totalOre,grossWagesOre:h.wages.paidOre,wageTaxOre:h.wages.taxOre,householdSpentOre:h.spentOre,businessReceiptsOre:b.grossReceiptsOre,businessResultOre:b.operatingResultOre,freightDeliveredTrips:r.production.freightDeliveredTrips??0,governmentCashOre:g?.balanceOre??null,governmentTaxOre:g?(g.totalTaxOre??g.taxOre):null,governmentSpendingOre:g?g.assistanceOre+g.educationPaidOre:null,basketCostOre:macroBasketCost(s.calendar,basket,r.minute)};
+ return {minute:r.minute,population:r.employment.population,employed:r.employment.employed,careerWithoutJob:r.employment.careerWithoutJob,householdCashOre:h.cash.totalOre,recordedIncomeOre:h.recordedDisposableIncome.totalOre,grossWagesOre:h.wages.paidOre,wageTaxOre:h.wages.taxOre,householdSpentOre:h.spentOre,businessReceiptsOre:b.grossReceiptsOre,businessResultOre:b.operatingResultOre,freightDeliveredTrips:r.production.freightDeliveredTrips??0,governmentCashOre:g?.balanceOre??null,governmentTaxOre:g?(g.totalTaxOre??g.taxOre):null,governmentSpendingOre:g?g.assistanceOre+g.educationPaidOre+(g.publicPayroll?.paidOre??0):null,basketCostOre:macroBasketCost(s.calendar,basket,r.minute)};
 }
 function validateMacroHistory(s){
  const m=s.macroHistory;if(!m)return;
@@ -992,6 +1038,7 @@ function initializeBusinesses(s,initial=false){
  const contracts=businessContracts(s.calendar);
  validateBusinessTax(s,contracts,initial);
  validateEducationFunding(s,contracts,initial);
+ validatePublicEmployment(s,initial);
  const retraining=s.publicFinance?.retraining;
  if(retraining&&!retraining.courseIds.every(id=>s.career.catalog.courses.some(q=>q.id===id&&q.sessionFunding?.publicGrant&&!q.sessionFunding.tuitionOre)))throw Error('Retraining requires publicly funded free courses');
  const customers=[];
@@ -1564,6 +1611,7 @@ function planOutfitRepairs(s,limit){
  }
 }
 function businessFunding(s,id,e,wage){
+ if(e.publicEmployment!==undefined){const j=s.career.catalog.jobs.find(j=>j.id===s.career.actors[id]?.jobId&&j.eventId===e.id);return !!j&&s.publicFinance?.publicEmployment?.jobIds.includes(j.id)&&wage<=publicWorkHeadroom(s);}
  const q=e.businessEmployment,h=(s.businessContracts??[]).find(h=>h.businessId===q?.businessId);
  const fixed=(s.businessEmployees??[]).some(a=>a.actorId===id&&a.businessId===h?.businessId&&a.work.eventId===e.id);
  const actor=s.career.actors[id],job=s.career.catalog.jobs.find(j=>j.id===actor?.jobId);
@@ -1585,6 +1633,7 @@ function businessFunding(s,id,e,wage){
 // temporary cash shortage; the actual work planner still checks every wage.
 function fundedVacancies(s,job,free,record=true){
  const e=s.calendar.catalog[job.eventId],q=e.businessEmployment;
+ if(e.publicEmployment!==undefined){const cost=Math.floor(job.wageOrePerHour*e.durationMinutes/60);return cost?Math.min(free,Math.floor(publicWorkHeadroom(s)/cost)):0;}
  if(!q)return free;
  const h=(s.businessContracts??[]).find(x=>x.businessId===q.businessId);
  const cash=businessState(s.calendar,h,s.businessStartedMinute);
