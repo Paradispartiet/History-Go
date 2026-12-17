@@ -2681,3 +2681,71 @@ export function businessTrainingReview(s,businessId){
  });
  return {synthetic:true,authority:'read-only',businessId,minute:w.minute,tuitionOre:cash.trainingExpenseOre??0,certified:rows.filter(x=>x.status==='certified').length,rows,scope:'Prepaid external tuition; no guaranteed exam pass, wage increase or monetary return'};
 }
+
+
+// 9D-51E7: observed competence investment evaluation. Attribute retail
+// receipts conservatively by consuming all non-sponsored units first at
+// each completed sale, then sponsored units in production order. This is
+// an explicit accounting scenario, not physical lot tracking or causal ROI.
+export function businessTrainingReturnReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(x=>x.businessId===businessId);
+ if(!h)return null;
+ const training=businessTrainingReview(next,businessId),cash=businessEconomyReview(next,businessId);
+ if(!cash.ok)throw Error('Unreconciled training return accounts');
+ const safe=n=>{if(!int(n))throw Error('Unsafe training return amount');return n;};
+ const bookings=new Map(w.bookings.map(b=>[b.id,b])),rows=training.rows.map(r=>({...r,extraUnits:0,attributedSoldUnits:0,attributedGrossReceiptsOre:0,attributedUnsoldUnits:0,firstAllocatedSaleMinute:null,paybackMinute:null}));
+ const products=[];
+ for(const p of cash.production??[]){
+  const jobMap=new Map((h.employmentEvents??[]).filter(j=>j.production?.eventId===p.eventId).map(j=>[j.eventId,j]));
+  const product=h.products.find(x=>x.eventId===p.eventId),events=[];
+  const supported=!(p.wholesaleSold||p.estateSold);
+  for(const l of w.legs){
+   if(l.type!=='event'||l.status!=='completed')continue;
+   const eventId=bookings.get(l.bookingId)?.eventId,j=jobMap.get(eventId);
+   if(j&&l.bookingId.startsWith('["work8g",')){
+    const minute=materialWorkRef(l),units=productionUnitsAt(w,eventId,l.actorId,minute,j.production.units);
+    const policy=(w.specializationPolicies??[]).find(q=>q.eventId===eventId&&q.effectiveMinute<=minute);
+    const sponsor=policy&&rows.find(r=>r.actorId===l.actorId&&r.certificate===policy.certificate&&r.certifiedMinute!==null&&r.certifiedMinute>r.minute&&r.certifiedMinute<=minute);
+    const extra=sponsor?policy.extraUnits:0;
+    if(extra>units)throw Error('Invalid attributed training units');
+    events.push({minute:l.end,order:0,ref:l.id,units,extra,sponsor});
+   }else if(eventId===p.eventId&&l.bookingId.startsWith('["9d48-product",')){
+    events.push({minute:l.end,order:1,ref:l.id,units:product.units,amountOre:l.priceOre});
+   }
+  }
+  events.sort((a,b)=>a.minute-b.minute||a.order-b.order||cmp(a.ref,b.ref));
+  let ordinary=0,totalProduced=0,totalSold=0,allocated=0,allocatedOre=0;const lots=[];
+  for(const e of events){
+   if(e.order===0){
+    totalProduced=safe(totalProduced+e.units);ordinary=safe(ordinary+e.units-e.extra);
+    if(e.extra){e.sponsor.extraUnits=safe(e.sponsor.extraUnits+e.extra);lots.push({row:e.sponsor,remaining:e.extra});}
+    continue;
+   }
+   totalSold=safe(totalSold+e.units);
+   if(!supported)continue;
+   let needed=e.units,used=Math.min(needed,ordinary);ordinary-=used;needed-=used;
+   for(const lot of lots){
+    if(!needed)break;
+    const units=Math.min(needed,lot.remaining);if(!units)continue;
+    // Floor fractional pack receipts, so allocation cannot exceed receipts.
+    const amount=Number(BigInt(e.amountOre)*BigInt(units)/BigInt(e.units)),r=lot.row;
+    r.attributedSoldUnits=safe(r.attributedSoldUnits+units);r.attributedGrossReceiptsOre=safe(r.attributedGrossReceiptsOre+amount);
+    if(r.firstAllocatedSaleMinute===null)r.firstAllocatedSaleMinute=e.minute;
+    if(r.paybackMinute===null&&r.attributedGrossReceiptsOre>=r.tuitionOre)r.paybackMinute=e.minute;
+    allocated=safe(allocated+units);allocatedOre=safe(allocatedOre+amount);lot.remaining-=units;needed-=units;
+   }
+   if(needed)throw Error('Training return exceeds produced inventory');
+  }
+  if(totalProduced!==p.produced||totalSold!==p.sold||allocatedOre>p.receiptsOre)throw Error('Unreconciled training return inventory');
+  if(!supported)for(const lot of lots)lot.row.allocationUnavailable=true;
+  products.push({productId:p.eventId,produced:totalProduced,retailSold:totalSold,retailReceiptsOre:p.receiptsOre,allocationSupported:supported,attributedSoldUnits:supported?allocated:null,attributedGrossReceiptsOre:supported?allocatedOre:null});
+ }
+ for(const r of rows){
+  if(r.allocationUnavailable){r.attributedSoldUnits=null;r.attributedGrossReceiptsOre=null;r.attributedUnsoldUnits=null;r.firstAllocatedSaleMinute=null;r.paybackMinute=null;r.grossTuitionCoverage=null;}
+  else {r.attributedUnsoldUnits=safe(r.extraUnits-r.attributedSoldUnits);r.grossTuitionCoverage=r.attributedGrossReceiptsOre/r.tuitionOre;}
+  r.netReturnOre=null; // No counterfactual demand, full unit costs or profit attribution.
+ }
+ const complete=rows.every(r=>!r.allocationUnavailable),sum=(f)=>rows.reduce((n,r)=>safe(n+f(r)),0);
+ return {synthetic:true,authority:'read-only',businessId,minute:w.minute,tuitionOre:training.tuitionOre,certified:training.certified,extraUnits:sum(r=>r.extraUnits),attributedSoldUnits:complete?sum(r=>r.attributedSoldUnits):null,attributedGrossReceiptsOre:complete?sum(r=>r.attributedGrossReceiptsOre):null,netReturnOre:null,rows,products,scope:'Conservative baseline-first retail receipt allocation, not causal profit or actual lot tracking. No monetary estimate for products with completed wholesale or estate sales; no valuation of unsold output.'};
+}

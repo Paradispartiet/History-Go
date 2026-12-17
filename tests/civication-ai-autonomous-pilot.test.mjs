@@ -4493,13 +4493,14 @@ test('9D-51E4 productivity rejects material recipes, duplicate consent and inval
 
 import {enableBusinessSpecialization} from '../js/Civication/ai/autonomous-pilot.mjs';
 const specializationTerms={synthetic:true,accepted:true,businessId:'career-store',eventId:'retail-work',certificate:'advanced-retail-cert',extraUnits:1};
-function specialistFixture(count=4){return businessCareerFixture(count,(c,p,k)=>{
+function specialistFixture(count=4,mutate=()=>{}){return businessCareerFixture(count,(c,p,k)=>{
  c.catalog['used-stock'].outfitPurchase.secondhand.business.openingCashOre=count*100000;
  c.catalog['retail-work'].businessEmployment.production={synthetic:true,eventId:'retail-product',units:1};
  c.catalog['retail-product']={id:'retail-product',kind:'business-purchase',placeId:'clothingshop',durationMinutes:20,priceOre:18000,businessProduct:{synthetic:true,businessId:'career-store',units:1}};
  c.catalog['advanced-retail-study']={...structuredClone(c.catalog['retail-study']),id:'advanced-retail-study'};
  k.courses.push({...structuredClone(k.courses[0]),id:'advanced-retail-course',eventId:'advanced-retail-study',certificate:'advanced-retail-cert',topicId:'advanced-retail',prerequisites:['retail-cert']});
  for(const [id,q] of Object.entries(p))if(Number(id.split(':')[1])%2===0)q.interests.push('advanced-retail');
+ mutate(c,p,k);
  });}
 test('9D-51E5 certified specialists produce more with identical paid work and reconciled stock',()=>{
  const a=specialistFixture(),b=enableBusinessSpecialization(a,specializationTerms),t=advanceTo(b,10080),r=businessProductivityReview(t,'career-store');
@@ -4546,4 +4547,27 @@ test('9D-51E6 sponsorship requires consent, prerequisites, employment and availa
  assert.throws(()=>sponsorBusinessTraining(a,{...trainingTerms,actorId:'missing'}));
  const b=sponsorBusinessTraining(a,trainingTerms);assert.throws(()=>sponsorBusinessTraining(b,{...trainingTerms,ref:'duplicate'}));
  const forged=structuredClone(b);forged.calendar.businessTrainingSponsorships[0].workerAccepted=false;assert.throws(()=>businessTrainingReview(forged,'career-store'));
+});
+
+import {businessTrainingReturnReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+test('9D-51E7 completed training produces documented extra units but unsold output is not revenue',()=>{
+ const a=advanceTo(enableBusinessSpecialization(specialistFixture(),specializationTerms),8641),b=sponsorBusinessTraining(a,trainingTerms),c=advanceTo(b,10080),before=JSON.stringify(c),r=businessTrainingReturnReview(c,'career-store');
+ assert.equal(r.tuitionOre,15000);assert.equal(r.certified,1);assert.equal(r.extraUnits,1);
+ assert.equal(r.attributedSoldUnits,0);assert.equal(r.attributedGrossReceiptsOre,0);assert.equal(r.rows[0].attributedUnsoldUnits,1);assert.equal(r.rows[0].paybackMinute,null);assert.equal(r.netReturnOre,null);
+ assert.equal(JSON.stringify(c),before);assert.deepEqual(businessTrainingReturnReview(JSON.parse(before),'career-store'),r);
+});
+test('9D-51E7 actual sales exhaust ordinary inventory before allocated training receipts cover tuition',()=>{
+ const s=specialistFixture(4,(c,p,k)=>{
+  for(const [id,q] of Object.entries(p)){c.agents[id].balanceOre=200000;q.businessDemand={synthetic:true,eventIds:['retail-product'],weeklyBudgetOre:40000,maxTripOre:19000,maxWeeklyPurchases:2};}
+ });
+ const a=advanceTo(enableBusinessSpecialization(s,specializationTerms),8641),b=sponsorBusinessTraining(a,trainingTerms),c=advanceTo(b,9070);
+ for(const p of Object.values(c.profiles))p.needs.hunger=0;
+ const t=advanceTo(c,10080),r=businessTrainingReturnReview(t,'career-store');
+ assert.equal(r.extraUnits,1);assert.equal(r.products[0].produced,7);assert.equal(r.products[0].retailSold,7);
+ assert.equal(r.attributedSoldUnits,1);assert.equal(r.attributedGrossReceiptsOre,18000);assert.equal(r.rows[0].grossTuitionCoverage,1.2);assert.ok(r.rows[0].paybackMinute!==null);assert.equal(r.netReturnOre,null);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-51E7 training expense remains visible when introduced between macro observations',()=>{
+ const s=advanceTo(specialistFixture(),8641),a=societyMacroReview(s),t=sponsorBusinessTraining(s,trainingTerms),b=societyMacroReview(advanceTo(t,10081)),c=societyMacroReview(advanceTo(t,11521));
+ const r=societyMacroPeriods(a,b,c);assert.equal(r.first.flows.trainingExpenseOre,15000);assert.equal(r.second.flows.trainingExpenseOre,0);
 });

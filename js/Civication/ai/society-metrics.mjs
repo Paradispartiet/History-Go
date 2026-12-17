@@ -241,7 +241,8 @@ export function societyMacroPeriods(a,b,c){
   req(old.size===start.sales.length&&end.sales.filter(x=>old.has(x.ref)).length===old.size&&end.sales.every(x=>!old.has(x.ref)||JSON.stringify(old.get(x.ref))===JSON.stringify(x)),'Changed prior retail history');
   const rows=end.sales.filter(x=>!old.has(x.ref));
   req(rows.every(x=>x.minute>start.minute&&x.minute<=end.minute),'Invalid period retail chronology');
-  const flows=Object.fromEntries(Object.keys(start.flows).map(k=>{const v=safe(end.flows[k]-start.flows[k]);req(v>=0,'Reversed cumulative flow');return [k,v];}));
+  const keys=[...new Set([...Object.keys(start.flows),...(Object.hasOwn(end.flows,'trainingExpenseOre')?['trainingExpenseOre']:[])])];
+  const flows=Object.fromEntries(keys.map(k=>{const v=safe(k==='trainingExpenseOre'?(end.flows[k]??0)-(start.flows[k]??0):end.flows[k]-start.flows[k]);req(v>=0,'Reversed cumulative flow');return [k,v];}));
   req(rows.reduce((n,x)=>safe(n+x.amountOre),0)===flows.householdRetailOre,'Unreconciled period retail');
   return {fromMinute:start.minute,toMinute:end.minute,flows,sales:rows,employmentChange:end.labor.observedEmployed-start.labor.observedEmployed};
  };
