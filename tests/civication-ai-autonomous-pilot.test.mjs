@@ -4797,3 +4797,39 @@ test('9D-51F5a unauthorized service records and reduced authorization caps are r
  assert.throws(()=>businessMaintenanceReview(bad,'career-store'));
  assert.throws(()=>enableAutonomousMaintenance(b,automaticServiceTerms));
 });
+
+import {replaceFullyDepreciatedEquipment,businessEquipmentReplacementReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const replacementTerms={synthetic:true,accepted:true,businessId:'reuse-store',assetId:'tool-1',newAssetId:'tool-2',name:'Nytt arbeidsverktøy',costOre:1000,usefulLifeDays:3,installationMinutes:120};
+function expiredReplacementFixture(){
+ const a=advanceTo(learningProductionFixture(),9001);
+ return advanceTo(assignBusinessEquipment(acquireBusinessEquipment(a,{...technologyAsset,usefulLifeDays:1}),technologyAssignment),10600);
+}
+test('9D-51F5b fully depreciated replacement preserves capital history and delays productive assignment',()=>{
+ const a=expiredReplacementFixture(),before=JSON.stringify(a),old=businessEquipmentReview(a,'reuse-store'),cash=businessEconomyReview(a,'reuse-store'),historical=businessTechnologyReview(a,'reuse-store').extraProducedUnits;
+ assert.equal(old.bookValueOre,0);
+ const b=replaceFullyDepreciatedEquipment(a,replacementTerms),q=businessEquipmentReview(b,'reuse-store'),r=businessEquipmentReplacementReview(b,'reuse-store');
+ assert.equal(JSON.stringify(a),before);assert.equal(q.rows.length,2);assert.equal(q.rows[0].status,'retired');
+ assert.equal(q.investmentOre,old.investmentOre+1000);assert.equal(q.bookValueOre,1000);assert.equal(q.depreciationOre,old.depreciationOre);
+ assert.equal(businessEconomyReview(b,'reuse-store').balanceOre,cash.balanceOre-1000);
+ assert.equal(r.rows[0].status,'installing');assert.equal(r.rows[0].retiredBookValueOre,0);
+ const tech=businessTechnologyReview(b,'reuse-store');assert.equal(tech.extraProducedUnits,historical);assert.ok(tech.rows.every(x=>x.nextBlockExtraUnits===0));
+ const t=advanceTo(b,10720),u=advanceTo(JSON.parse(JSON.stringify(b)),10720);
+ assert.equal(businessEquipmentReplacementReview(t,'reuse-store').rows[0].status,'installed');
+ assert.deepEqual(businessEquipmentReplacementReview(t,'reuse-store'),businessEquipmentReplacementReview(u,'reuse-store'));
+ assert.equal(businessTechnologyReview(t,'reuse-store').rows.find(x=>x.assetId==='tool-2').nextBlockExtraUnits,1);
+ assert.equal(businessTechnologyReview(t,'reuse-store').rows.find(x=>x.assetId==='tool-1').nextBlockExtraUnits,0);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-51F5b replacement rejects duplicate, premature, unfunded and forged records',()=>{
+ const a=expiredReplacementFixture(),b=replaceFullyDepreciatedEquipment(a,replacementTerms);
+ assert.throws(()=>replaceFullyDepreciatedEquipment(b,replacementTerms));
+ assert.throws(()=>replaceFullyDepreciatedEquipment(a,{...replacementTerms,accepted:false}));
+ assert.throws(()=>replaceFullyDepreciatedEquipment(a,{...replacementTerms,costOre:1000000000}));
+ assert.throws(()=>replaceFullyDepreciatedEquipment(a,{...replacementTerms,installationMinutes:10}));
+ const initial=advanceTo(learningProductionFixture(),9001),premature=assignBusinessEquipment(acquireBusinessEquipment(initial,technologyAsset),technologyAssignment);
+ assert.throws(()=>replaceFullyDepreciatedEquipment(premature,replacementTerms));
+ const forged=structuredClone(b);forged.calendar.equipmentReplacements[0].retiredBookValueOre=1;
+ assert.throws(()=>businessEquipmentReplacementReview(forged,'reuse-store'));
+ const missing=structuredClone(b);missing.calendar.equipmentReplacements=[];
+ assert.throws(()=>businessEquipmentReplacementReview(missing,'reuse-store'));
+});
