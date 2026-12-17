@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -471,4 +471,27 @@ test('9D-62 absent vacancy does not induce speculative retraining',()=>{
  for(let day=1;day<=5;day++)s=advancePilot(s,day*1440);
  const r=pilotFreightReview(s).driverRecruitment[0];assert.ok(r.release);assert.equal(r.retraining,null);assert.equal(r.currentJobId,null);
  assert.ok(!s.career.actors.d3.certificates.some(x=>x.certificate==='warehouse-cert'));assert.ok(reconcileEconomy(s,'d3').ok);
+});
+
+function competenceFixture({positions=1,enabled=true}={}){
+ const questions=Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Warehouse question '+i,options:['correct','wrong A','wrong B'],correct:0}));
+ const catalog={courses:[{id:'warehouse-course',certificate:'warehouse-cert',topicId:'warehouse-theory',requiredMinutes:60,prerequisites:[],eventId:'warehouse-study',questions,passCount:3}],jobs:[{id:'warehouse-job',topicId:'warehouse',requires:['warehouse-cert'],positions:1,wageOrePerHour:14000,weekdays:[0,1,2,3,4,5,6],startMinute:0,endMinute:120,opensDay:0,eventId:'warehouse-work'}],marketChanges:[{jobId:'warehouse-job',day:0,positions}]};
+ return replenishmentBase(1,(w,p,c)=>{
+  for(const id of ['d3','d4','d5']){p[id].careerPolicy={enabled:true,aptitude:id==='d3'?1:.9,marketStudy:enabled&&id!=='d5'};p[id].interests=['warehouse'];}
+  w.catalog['warehouse-study']={id:'warehouse-study',kind:'study',placeId:'a',durationMinutes:60,priceOre:0};
+  w.catalog['warehouse-work']={id:'warehouse-work',kind:'work',placeId:'a',durationMinutes:60,priceOre:0};
+ },catalog);
+}
+test('9D-63 one funded vacancy induces one accepted study path and no speculative duplicate',()=>{
+ const s=competenceFixture(),before=JSON.stringify(s),r=competenceMarketReview(s);
+ assert.equal(JSON.stringify(s),before);assert.equal(r.rows[0].competenceGap,1);assert.equal(r.proposals.length,1);assert.equal(r.proposals[0].actorId,'d3');
+ const a=advancePilot(s,1440);assert.equal(a.career.actors.d3.certificates.length,1);assert.equal(a.career.actors.d4.certificates.length,0);assert.equal(a.career.actors.d5.certificates.length,0);
+ const b=advancePilot(a,1800);assert.equal(b.career.actors.d3.jobId,'warehouse-job');assert.equal(competenceMarketReview(b).rows[0].competenceGap,0);
+ assert.ok(reconcileEconomy(b,'d3').ok);assert.deepEqual(competenceMarketReview(b),competenceMarketReview(JSON.parse(JSON.stringify(b))));
+});
+test('9D-63 closed vacancies and nonconsenting learners never create market study',()=>{
+ for(const options of [{positions:0},{enabled:false}]){
+  const s=competenceFixture(options);assert.equal(competenceMarketReview(s).proposals.length,0);
+  const a=advancePilot(s,1440);assert.ok(['d3','d4','d5'].every(id=>a.career.actors[id].certificates.length===0));
+ }
 });
