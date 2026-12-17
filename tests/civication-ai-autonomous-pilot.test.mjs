@@ -4925,7 +4925,7 @@ test('9D-51F5d a binding shared capital ceiling blocks an otherwise supported re
 
 
 import {businessCapitalAllocationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
-function competingCapitalFixture({reverse=false,firstCostOre=1000,secondCostOre=800,limitOre=2000,originalCostOre=60000,strategy=null}={}){
+function competingCapitalFixture({reverse=false,firstCostOre=1000,secondCostOre=800,limitOre=2000,originalCostOre=60000,strategy=null,calibration=null}={}){
  const a=productionFixture(4,(c,p)=>{
   c.minute=8640;
   for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=500000;
@@ -4944,6 +4944,7 @@ function competingCapitalFixture({reverse=false,firstCostOre=1000,secondCostOre=
  const terms=[{...fundedReplacementTerms,replacementCostOre:firstCostOre,investmentBudgetOre:Math.max(1000,firstCostOre)},{...fundedReplacementTerms,assetId:'tool-b',newAssetId:'tool-c',replacementCostOre:secondCostOre,investmentBudgetOre:Math.max(1000,secondCostOre)}];
  for(const p of reverse?terms.reverse():terms)u=enableAutonomousReinvestment(u,p);
  if(strategy)u=enableBusinessCapitalStrategy(u,{synthetic:true,accepted:true,businessId:'reuse-store',...strategy});
+ if(calibration)u=enableBusinessCapitalCalibration(u,{synthetic:true,accepted:true,businessId:'reuse-store',...calibration});
  return advanceTo(enableBusinessReinvestmentBudget(u,{...sharedCapitalTerms,limitOre}),10080);
 }
 test('9D-51F6 competing eligible assets prioritize greater gross value less cost regardless of authorization order',()=>{
@@ -5097,4 +5098,45 @@ test('9D-51F9 completed sales meet a recorded forecast without inventing expense
  assert.ok(businessEconomyReview(b,'reuse-store').ok);assert.ok(Object.keys(b.profiles).every(id=>reconcileEconomy(b,id).ok));
  const c=advanceTo(b,12961);
  assert.deepEqual(businessCapitalForecastReview(c,'reuse-store').rows,r.rows);
+});
+
+
+import {enableBusinessCapitalCalibration,businessCapitalCalibrationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const calibrationTerms={minimumSamples:1,maximumSamples:5};
+const calibrationScenario={productId:'repaired-kit',horizonDays:1,baselineGrossOre:18000,purchaseOre:800,serviceReserveOre:100};
+test('9D-51F10 insufficient or unfinished history leaves baseline unchanged and records calibration snapshot',()=>{
+ const a=competingCapitalFixture({calibration:calibrationTerms}),before=JSON.stringify(a),r=businessCapitalCalibrationReview(a,'reuse-store',calibrationScenario);
+ assert.equal(r.active,true);assert.equal(r.assessment.evidenceStatus,'insufficient-evaluated-history');assert.equal(r.assessment.factorBps,10000);
+ const b=advanceTo(a,10081),f=businessCapitalForecastReview(b,'reuse-store').rows[0].forecast;
+ assert.equal(f.version,2);assert.equal(f.calibration.baselineGrossOre,18000);assert.equal(f.calibration.samples.length,0);
+ assert.equal(f.forecastGrossOre,18000);
+ const q=businessCapitalCalibrationReview(b,'reuse-store',calibrationScenario);assert.equal(q.assessment.samples.length,0);
+ assert.deepEqual(businessCapitalCalibrationReview(JSON.parse(JSON.stringify(b)),'reuse-store',calibrationScenario),q);
+ assert.equal(JSON.stringify(a),before);
+});
+test('9D-51F10 failed mature forecast lowers future gross expectations and prevents uncovered investment',()=>{
+ const a=advanceTo(competingCapitalFixture({calibration:calibrationTerms}),11520),r=businessCapitalCalibrationReview(a,'reuse-store',calibrationScenario).assessment;
+ assert.equal(r.evidenceStatus,'calibrated');assert.equal(r.samples.length,1);assert.equal(r.samples[0].actualGrossOre,0);
+ assert.equal(r.factorBps,0);assert.equal(r.adjustedGrossOre,0);assert.equal(r.adjustedSurplusOre,-900);assert.equal(r.approved,false);
+ assert.equal(r.reason,'calibrated-coverage-below-policy');
+ const b=advanceTo(a,12961);
+ assert.deepEqual(businessCapitalCalibrationReview(b,'reuse-store',calibrationScenario).assessment,r);
+ assert.equal(businessCapitalCalibrationReview(a,'reuse-store',{...calibrationScenario,horizonDays:2}).assessment.factorBps,10000);
+ assert.ok(businessEconomyReview(b,'reuse-store').ok);
+});
+test('9D-51F10 successful mature forecast retains baseline and policy rejects invalid consent or sample bounds',()=>{
+ const a=advanceTo(competingCapitalFixture({calibration:calibrationTerms}),10510);
+ for(const p of Object.values(a.profiles))p.needs.hunger=0;
+ const b=advanceTo(a,11520),r=businessCapitalCalibrationReview(b,'reuse-store',calibrationScenario).assessment;
+ assert.equal(r.samples.length,1);assert.equal(r.samples[0].actualGrossOre,18000);assert.equal(r.factorBps,10000);assert.equal(r.approved,true);
+ assert.equal(r.adjustedSurplusOre,17100);assert.equal(businessCapitalForecastReview(b,'reuse-store').grossTargetMetCount,1);
+ const c=competingCapitalFixture();
+ for(const terms of [{accepted:false},{minimumSamples:0},{maximumSamples:0},{maximumSamples:101}]){
+  assert.throws(()=>enableBusinessCapitalCalibration(c,{synthetic:true,accepted:true,businessId:'reuse-store',...calibrationTerms,...terms}));
+ }
+ const d=enableBusinessCapitalCalibration(c,{synthetic:true,accepted:true,businessId:'reuse-store',...calibrationTerms});
+ assert.equal(businessCapitalCalibrationReview(d,'reuse-store',calibrationScenario).active,false);
+ assert.throws(()=>enableBusinessCapitalCalibration(d,{synthetic:true,accepted:true,businessId:'reuse-store',...calibrationTerms}));
+ const bad=structuredClone(b);bad.calendar.equipmentReplacements[0].capitalForecast.calibration.factorBps=9999;
+ assert.throws(()=>businessCapitalForecastReview(bad,'reuse-store'));
 });
