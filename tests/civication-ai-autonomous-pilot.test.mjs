@@ -4865,3 +4865,60 @@ test('9D-51F5c existing explicit replacement consumes the one-shot opportunity w
  assert.equal(autonomousReinvestmentReview(t,'tool-1').reason,'already-replaced');
  assert.equal(autonomousReinvestmentReview(t,'tool-1').spentOre,0);
 });
+
+
+import {enableBusinessReinvestmentBudget,businessReinvestmentBudgetReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const sharedCapitalTerms={synthetic:true,accepted:true,businessId:'reuse-store',periodDays:2,limitOre:1000};
+const fundedReplacementTerms={...reinvestmentTerms,replacementCostOre:1000,investmentBudgetOre:1000,newServiceCostOre:100};
+function reinvestmentMarketFixture(count=4){
+ const a=productionFixture(count,(c,p)=>{
+  c.minute=8640;
+  for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=500000;
+  for(const [id,q] of Object.entries(p)){
+   c.agents[id].balanceOre=200000;
+   if(q.economyPolicy.work)q.economyPolicy.work.weekdays=[0,1,2,3,4,5,6];
+   q.businessDemand={synthetic:true,eventIds:['repaired-kit'],weeklyBudgetOre:80000,maxTripOre:19000,maxWeeklyPurchases:4};
+  }
+ });
+ const b=enableEquipmentWear(assignBusinessEquipment(acquireBusinessEquipment(a,{...technologyAsset,usefulLifeDays:1}),technologyAssignment),wearTerms);
+ const c=advanceTo(b,9070);for(const p of Object.values(c.profiles))p.needs.hunger=0;
+ return advanceTo(c,10079);
+}
+test('9D-51F5d actual market demand triggers one autonomous renewal under shared period budget',()=>{
+ for(const count of [4,6]){
+  const a=reinvestmentMarketFixture(count),before=JSON.stringify(a),b=enableBusinessReinvestmentBudget(enableAutonomousReinvestment(a,fundedReplacementTerms),sharedCapitalTerms);
+  const boundary=advanceTo(b,10080),proposal=businessEquipmentDecisionReview(boundary,fundedReplacementTerms);
+  assert.equal(proposal.recommended.kind,'replacement');assert.equal(proposal.uncoveredDemandUnits,1);
+  const cash=businessEconomyReview(boundary,'reuse-store'),t=advanceTo(boundary,10081),u=advanceTo(JSON.parse(JSON.stringify(boundary)),10081);
+  const row=businessEquipmentReplacementReview(t,'reuse-store').rows[0];
+  assert.equal(row.autonomousReinvestment,true);assert.equal(row.status,'installing');assert.equal(row.readyMinute,10200);
+  assert.equal(businessEquipmentReview(t,'reuse-store').investmentOre,businessEquipmentReview(boundary,'reuse-store').investmentOre+1000);
+  assert.equal(businessEconomyReview(t,'reuse-store').balanceOre,cash.balanceOre-1000);
+  assert.equal(businessReinvestmentBudgetReview(t,'reuse-store').period.remainingOre,0);
+  assert.equal(autonomousReinvestmentReview(t,'tool-1').reason,'already-replaced');
+  assert.deepEqual(businessEquipmentReplacementReview(t,'reuse-store'),businessEquipmentReplacementReview(u,'reuse-store'));
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.equal(JSON.stringify(a),before);
+  const v=advanceTo(t,10200);
+  assert.equal(businessEquipmentReplacementReview(v,'reuse-store').rows[0].status,'installed');
+  assert.equal(businessTechnologyReview(v,'reuse-store').rows.find(x=>x.assetId==='tool-2').nextBlockExtraUnits,1);
+  const z=advanceTo(v,12961);
+  assert.equal(businessReinvestmentBudgetReview(z,'reuse-store').period.index,1);
+  assert.equal(businessReinvestmentBudgetReview(z,'reuse-store').period.spentOre,0);
+  assert.equal(businessReinvestmentBudgetReview(z,'reuse-store').period.remainingOre,1000);
+  assert.equal(businessEquipmentReplacementReview(z,'reuse-store').rows.length,1);
+  assert.ok(businessEconomyReview(z,'reuse-store').ok);
+  const forged=structuredClone(t);forged.calendar.reinvestmentBudgets[0].limitOre=999;
+  assert.throws(()=>businessReinvestmentBudgetReview(forged,'reuse-store'));
+ }
+});
+test('9D-51F5d a binding shared capital ceiling blocks an otherwise supported renewal',()=>{
+ const a=reinvestmentMarketFixture(),b=enableAutonomousReinvestment(a,fundedReplacementTerms);
+ const c=enableBusinessReinvestmentBudget(b,{...sharedCapitalTerms,limitOre:999});
+ assert.throws(()=>enableBusinessReinvestmentBudget(c,sharedCapitalTerms));
+ for(const terms of [{accepted:false},{periodDays:0},{limitOre:-1}])assert.throws(()=>enableBusinessReinvestmentBudget(b,{...sharedCapitalTerms,...terms}));
+ const t=advanceTo(c,10081);
+ assert.equal(businessEquipmentReplacementReview(t,'reuse-store').rows.length,0);
+ assert.equal(autonomousReinvestmentReview(t,'tool-1').reason,'business-investment-budget');
+ assert.equal(businessReinvestmentBudgetReview(t,'reuse-store').period.spentOre,0);
+ assert.ok(businessEconomyReview(t,'reuse-store').ok);
+});
