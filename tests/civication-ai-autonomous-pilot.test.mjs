@@ -4602,3 +4602,37 @@ test('9D-51E8 absent sales or inadequate additional funding cannot trigger expan
  assert.equal(q.recommended,null);assert.ok(q.choices.every(x=>x.reasons.includes('budget')));
  assert.throws(()=>businessCompetencePlan(t,{...competenceTerms,tuitionOre:0}));
 });
+
+import {enableAutonomousBusinessTraining,autonomousBusinessTrainingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const autoTrainingTerms={synthetic:true,employerAccepted:true,businessId:'career-store',eventId:'retail-work',approvedActorIds:['npc:1','npc:3'],tuitionOre:8000,lifetimeBudgetOre:16000,cooldownDays:1};
+function autoTrainingFixture(demand=true){
+ const a=advanceTo(competenceFixture(demand),9070);
+ for(const p of Object.values(a.profiles))p.needs.hunger=0;
+ return competenceDemandPolicy(advanceTo(a,11519));
+}
+test('9D-51E9 daily autonomous training uses consent and demand and preserves payroll on reload',()=>{
+ const a=autoTrainingFixture(),before=JSON.stringify(a),b=enableAutonomousBusinessTraining(a,autoTrainingTerms),c=advanceTo(b,11521),r=businessTrainingReview(c,'career-store');
+ assert.equal(JSON.stringify(a),before);assert.equal(r.rows.length,1);assert.equal(r.rows[0].actorId,'npc:1');assert.equal(r.tuitionOre,8000);
+ assert.equal(autonomousBusinessTrainingReview(c,'career-store').reason,'cooldown');
+ const t=advanceTo(c,14401),u=advanceTo(JSON.parse(JSON.stringify(c)),14401);
+ assert.deepEqual(businessTrainingReview(t,'career-store'),businessTrainingReview(u,'career-store'));
+ assert.equal(businessTrainingReview(t,'career-store').rows.length,1);assert.equal(autonomousBusinessTrainingReview(t,'career-store').reason,'previous-investment-uncovered');
+ assert.ok(businessEconomyReview(t,'career-store').ok);assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-51E9 missing observed demand, limited consent and higher tuition do not spend automatically',()=>{
+ const a=autoTrainingFixture(false),b=advanceTo(enableAutonomousBusinessTraining(a,autoTrainingTerms),11521);
+ assert.equal(businessTrainingReview(b,'career-store').tuitionOre,0);
+ const t=autoTrainingFixture();
+ for(const terms of [{...autoTrainingTerms,approvedActorIds:['npc:0']},{...autoTrainingTerms,tuitionOre:15000,lifetimeBudgetOre:15000}]){
+  const c=advanceTo(enableAutonomousBusinessTraining(t,terms),11521);assert.equal(businessTrainingReview(c,'career-store').tuitionOre,0);
+ }
+ assert.throws(()=>enableAutonomousBusinessTraining(t,{...autoTrainingTerms,employerAccepted:false}));
+ assert.throws(()=>enableAutonomousBusinessTraining(t,{...autoTrainingTerms,lifetimeBudgetOre:7999}));
+ assert.throws(()=>enableAutonomousBusinessTraining(t,{...autoTrainingTerms,approvedActorIds:['missing']}));
+});
+test('9D-51E9 lifetime cap and authorization evidence survive reload',()=>{
+ const a=autoTrainingFixture(),b=enableAutonomousBusinessTraining(a,{...autoTrainingTerms,lifetimeBudgetOre:8000}),c=advanceTo(b,11521);
+ assert.equal(businessTrainingReview(c,'career-store').tuitionOre,8000);assert.equal(autonomousBusinessTrainingReview(c,'career-store').reason,'lifetime-budget');
+ assert.throws(()=>enableAutonomousBusinessTraining(c,autoTrainingTerms));
+ const forged=structuredClone(c);forged.calendar.autonomousTrainingPolicies[0].approvedActorIds=['npc:0'];assert.throws(()=>autonomousBusinessTrainingReview(forged,'career-store'));
+});

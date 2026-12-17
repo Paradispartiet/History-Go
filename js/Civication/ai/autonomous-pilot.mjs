@@ -769,6 +769,7 @@ function initializeBusinesses(s,initial=false){
  validateProductivityPolicies(s,contracts);
  validateSpecializationPolicies(s,contracts);
  validateTrainingSponsorships(s,contracts);
+ validateAutonomousTrainingPolicies(s,contracts);
  validateRetailPrices(s.calendar);
 }
 function saleDefinition(w,e,p){
@@ -1461,6 +1462,7 @@ export function pilotFreightReview(s){
 }
 function choose(s){
  settleWindDownEmployment(s);
+ planAutonomousTraining(s);
  planPilotFreight(s);
  runLaborMarket(s,fundedVacancies,advertisedBusinessWage,acceptAdvertisedWage,mayApplyForBusinessWage);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
@@ -2804,4 +2806,73 @@ export function businessCompetencePlan(s,{synthetic,businessId,eventId,tuitionOr
  }
  choices.sort((a,b)=>Number(b.eligible)-Number(a.eligible)||a.costOre/a.extraUnits-b.costOre/b.extraUnits||cmp(a.kind,b.kind)||cmp(a.actorId,b.actorId));
  return {synthetic:true,authority:'proposal-only',businessId,eventId,minute:w.minute,productId:product.eventId,observedPriorSalesUnits:d.priorSalesUnits,observedDemand:observed,projectedStockUnits:d.projectedStockUnits,targetStockUnits:d.targetStockUnits,existingBlockUnits,additionalUnitsNeeded,openPositions,budgetOre,choices,recommended:choices.find(x=>x.eligible)??null,scope:'One hypothetical future work block per worker; training requires later certification, hiring requires later funded admission. Gross quoted value is only a screening ceiling, not expected revenue. No funds or contracts changed.'};
+}
+
+
+// 9D-51E9: explicitly authorized, bounded autonomous training investments.
+// One daily review, one policy per business, no automatic job creation.
+// An earlier automatic investment must cover its tuition in the
+// conservative observed gross-receipt allocation before another is made.
+const autoTrainingRef=(businessId,actorId,courseId,minute)=>JSON.stringify(['9d51e9-training',businessId,actorId,courseId,minute]);
+function validateAutonomousTrainingPolicies(s,contracts){
+ const w=s.calendar,rows=w.autonomousTrainingPolicies??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore autonomous training history');
+ for(const p of rows){
+  const h=contracts.find(h=>h.businessId===p?.businessId),j=h?.employmentEvents?.find(j=>j.eventId===p?.eventId),spec=(w.specializationPolicies??[]).find(x=>x.eventId===p?.eventId),course=s.career.catalog.courses.find(c=>c.certificate===spec?.certificate);
+  if(p?.synthetic!==true||p.employerAccepted!==true||!h?.operations||!j?.production||j.production.input!==undefined||j.production.freightInputs!==undefined||!course||!s.career.catalog.jobs.some(k=>k.eventId===p.eventId)||!(w.productionResponsePolicies??[]).some(x=>x.businessId===p.businessId&&x.productId===j.production.eventId)||seen.has(p.businessId)||!int(p.publishedMinute)||p.publishedMinute<businessOrigin(w,h.businessId,s.businessStartedMinute)||p.publishedMinute>w.minute||!int(p.effectiveMinute)||p.effectiveMinute!==p.publishedMinute+1||!int(p.tuitionOre)||!p.tuitionOre||p.tuitionOre>100000000||!int(p.lifetimeBudgetOre)||p.lifetimeBudgetOre<p.tuitionOre||p.lifetimeBudgetOre>1000000000||!int(p.cooldownDays)||p.cooldownDays<1||p.cooldownDays>90||!Array.isArray(p.approvedActorIds)||!p.approvedActorIds.length||new Set(p.approvedActorIds).size!==p.approvedActorIds.length||p.approvedActorIds.some(id=>!own(s.career.actors,id)))throw Error('Invalid autonomous training authorization');
+  const entries=(w.businessTrainingSponsorships??[]).filter(r=>r.businessId===p.businessId&&r.ref.startsWith('["9d51e9-training",')).sort((a,b)=>a.minute-b.minute);
+  let total=0,previous=null;
+  for(const r of entries){
+   if(r.ref!==autoTrainingRef(r.businessId,r.actorId,r.courseId,r.minute)||r.courseId!==course.id||!p.approvedActorIds.includes(r.actorId)||r.tuitionOre!==p.tuitionOre||r.minute<p.effectiveMinute||r.minute%1440!==0||previous!==null&&r.minute-previous<p.cooldownDays*1440)throw Error('Invalid autonomous training transaction');
+   total+=r.tuitionOre;previous=r.minute;
+  }
+  if(!int(total)||total>p.lifetimeBudgetOre)throw Error('Autonomous training budget exceeded');
+  seen.add(p.businessId);
+ }
+ if((w.businessTrainingSponsorships??[]).some(r=>r.ref.startsWith('["9d51e9-training",')&&!seen.has(r.businessId)))throw Error('Missing autonomous training authorization');
+}
+export function enableAutonomousBusinessTraining(s,terms){
+ validate(s);
+ if(terms?.synthetic!==true||terms.employerAccepted!==true||s.calendar.archive)throw Error('Explicit employer and worker authorization required');
+ const next=structuredClone(s);initializeBusinesses(next);const w=next.calendar;
+ if(businessWindDownAt(w,terms.businessId))throw Error('Business winding down');
+ (w.autonomousTrainingPolicies??=[]).push({synthetic:true,employerAccepted:true,businessId:terms.businessId,eventId:terms.eventId,approvedActorIds:structuredClone(terms.approvedActorIds),tuitionOre:terms.tuitionOre,lifetimeBudgetOre:terms.lifetimeBudgetOre,cooldownDays:terms.cooldownDays,publishedMinute:w.minute,effectiveMinute:w.minute+1});
+ validateAutonomousTrainingPolicies(next,next.businessContracts??[]);return next;
+}
+function autonomousTrainingDecision(s,p){
+ const w=s.calendar,previous=(w.businessTrainingSponsorships??[]).filter(r=>r.businessId===p.businessId&&r.ref.startsWith('["9d51e9-training",')).sort((a,b)=>a.minute-b.minute);
+ const spentOre=previous.reduce((n,r)=>n+r.tuitionOre,0),remainingBudgetOre=p.lifetimeBudgetOre-spentOre;
+ let reason=null,proposal=null;
+ if(w.minute<p.effectiveMinute)reason='not-effective';
+ else if(businessWindDownAt(w,p.businessId))reason='winding-down';
+ else if(remainingBudgetOre<p.tuitionOre)reason='lifetime-budget';
+ else if(previous.length&&w.minute-previous.at(-1).minute<p.cooldownDays*1440)reason='cooldown';
+ else if(previous.length){
+  const returns=businessTrainingReturnReview(s,p.businessId);
+  if(previous.some(r=>!returns.rows.some(x=>x.ref===r.ref&&x.status==='certified'&&x.attributedGrossReceiptsOre!==null&&x.attributedGrossReceiptsOre>=r.tuitionOre)))reason='previous-investment-uncovered';
+ }
+ if(!reason){
+  const review=businessCompetencePlan(s,{synthetic:true,businessId:p.businessId,eventId:p.eventId,tuitionOre:p.tuitionOre,maxAdditionalSpendOre:remainingBudgetOre});
+  proposal=review.choices.find(r=>r.eligible&&(r.kind==='hire'||p.approvedActorIds.includes(r.actorId)))??null;
+  if(!proposal)reason='no-authorized-economic-training';
+  else if(proposal.kind!=='training')reason='hiring-preferred';
+ }
+ return {businessId:p.businessId,minute:w.minute,spentOre,remainingBudgetOre,previousInvestments:previous.length,proposal,ready:reason===null,reason:reason??'eligible-training'};
+}
+function planAutonomousTraining(s){
+ if(s.calendar.minute%1440!==0)return;
+ for(const p of s.calendar.autonomousTrainingPolicies??[]){
+  const d=autonomousTrainingDecision(s,p);
+  if(!d.ready)continue;
+  const r=d.proposal,ref=autoTrainingRef(p.businessId,r.actorId,r.courseId,s.calendar.minute);
+  const next=sponsorBusinessTraining(s,{synthetic:true,employerAccepted:true,workerAccepted:true,businessId:p.businessId,actorId:r.actorId,courseId:r.courseId,ref,tuitionOre:p.tuitionOre});
+  validateAutonomousTrainingPolicies(next,next.businessContracts??[]);
+  s.calendar=next.calendar;
+ }
+}
+export function autonomousBusinessTrainingReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const p=(next.calendar.autonomousTrainingPolicies??[]).find(p=>p.businessId===businessId);
+ if(!p)return null;
+ return {synthetic:true,authority:'read-only',...autonomousTrainingDecision(next,p),scope:'Daily authorized training only. Earlier autonomous investments must cover tuition in observed allocated gross receipts; no automatic hiring or guarantee of net profit.'};
 }
