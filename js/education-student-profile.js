@@ -114,6 +114,11 @@
           const link=el('a',setIds.length?'Åpne fagforløp →':'Åpne faget →');
           link.href='fagverk.html?subject='+encodeURIComponent(root.id)+(setIds.length?'&education=1#educationPractice':'');
           card.append(head,desc,link);
+          if (root.id === 'psykologi') {
+            const resource=el('a','Se Psykoakademiets vurderingsprogram →');
+            resource.href='fagverk.html?subject=psykologi&psykoReference=1#educationPsykoReference';
+            card.append(el('p','Selvstendig fagprogram; ingen import av private resultater.'),resource);
+          }
           if (['helse','utdanning'].includes(root.id)) {
             const chapterLink=el('a','Åpne kapitteltester →');
             chapterLink.href='fagverk.html?subject='+encodeURIComponent(root.id)+'&chapterPractice=1#educationChapterPractice';

@@ -105,6 +105,7 @@
 
   function assessmentDetails(institution) {
     const rows = institution.assessments || [];
+    if (institution.id === 'psykologi') return '<p class="fagverk-portal-card-meta">Psykoakademiet: selvstendig faglig vurderingsprogram; ingen resultatoverføring.</p><a class="fagverk-portal-compat" href="fagverk.html?subject=psykologi&amp;psykoReference=1#educationPsykoReference">Se vurderingsprogram →</a>';
     if (!rows.length) return '<p class="fagverk-portal-card-meta">Felles fagforløp: ikke registrert i vurderingsoversikten. Andre tester kan finnes.</p>' + (['helse','utdanning'].includes(institution.id) ? '<a class="fagverk-portal-compat" href="fagverk.html?subject=' + encodeURIComponent(institution.id) + '&amp;chapterPractice=1#educationChapterPractice">Kapitteltester →</a>' : '');
     return rows.map(row => {
       const specialization = row.subjectId !== row.institutionId ? 'Teknologi (spesialisering): ' : '';
