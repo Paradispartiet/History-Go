@@ -1,0 +1,934 @@
+{
+  "targetId": "criciuma_arquivo_historico_pedro_milanez",
+  "categoryId": "historie",
+  "sources": {
+    "found": "https://fcc.criciuma.sc.gov.br/noticia/Arquivo-Historico-Municipal-Pedro-Milanez-preserva-e-cultiva-a-historia-de-Criciuma/17027",
+    "restore": "https://fcc.criciuma.sc.gov.br/noticia/Arquivo-Historico-Municipal-Pedro-Milanez-revitaliza-jornais-de-Criciuma/13795",
+    "press": "https://criciuma.sc.gov.br/noticia/criciuma-lanca-primeira-hemeroteca-publica-municipal-de-santa-catarina-e-preserva-a-historia-do-jornalismo-local/19837",
+    "measure": "https://criciuma.sc.gov.br/noticia/hemeroteca-digital-de-criciuma-supera-6-mil-acessos-no-primeiro-mes-de-funcionamento/19907",
+    "press_catalog": "https://viva.criciuma.sc.gov.br/hemeroteca/livros",
+    "photo_open": "https://criciuma.sc.gov.br/noticia/memoria-visual-de-criciuma-ganha-plataforma-digital-com-lancamento-do-arquivo-fotografico-faustino-zappellini/20162",
+    "photo_catalog": "https://viva.criciuma.sc.gov.br/historia/fototeca",
+    "register": "https://transparencia.criciuma.sc.gov.br/unidades?page=6&url=unidades",
+    "fair": "https://www.fcc.criciuma.sc.gov.br/noticia/Feira-do-Livro-de-Criciuma-chega-a-19-edicao-com-foco-na-historia-da-imprensa-local/19801"
+  },
+  "production_context": {
+    "manifest_category": "historie",
+    "source_brief": "data/quiz/production_briefs/historie/criciuma_arquivo_historico_pedro_milanez.json",
+    "context_artifact": "data/quiz/production_context/historie/criciuma_arquivo_historico_pedro_milanez.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "his_kilder_arkiv_spor"
+    ],
+    "emne_ids": [
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kilder_taushet_blindsoner",
+      "em_his_visuelle_kilder_fotografi"
+    ],
+    "topic_hook_ids": [
+      "his_digitale_kilder",
+      "his_dokument_autentisitet",
+      "his_kildekritikk",
+      "his_muntlige_kilder"
+    ],
+    "method_ids": [
+      "met_digital_kildekritikk",
+      "met_proveniensanalyse",
+      "met_seriell_kildeanalyse",
+      "met_kildekritikk"
+    ],
+    "thinker_ids": [],
+    "works": [],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/historie/",
+        "data/quizcards/historie/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. V78s Fagverk/kronologi og V20s elleve kildepåstander beholdes. Historiske opplysninger om adresse brukes ikke som nåværende innsjekk."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre lokale spor: papir og samling, aviser og fotografi på nett, og hvordan katalogfunn kan kontrolleres."
+    },
+    "held_back_candidates": [
+      "Nåværende besøkspunkt og åpningstid",
+      "Unike lesere uten dokumentert teller",
+      "Arkivbilder uten ombrukslisens"
+    ]
+  },
+  "sets": [
+    {
+      "set_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Papir, fotografier og originaler",
+      "questions": [
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_01",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_1_q1",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket år oppgir kulturstiftelsen at arkivet ble opprettet?",
+          "options": [
+            "1951",
+            "2019",
+            "1987",
+            "2026"
+          ],
+          "answer": "1987",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Criciúmas historiske arkiv ble opprettet i 1987.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_01",
+          "claim_basis": "Criciúmas historiske arkiv ble opprettet i 1987.",
+          "source": [
+            "found"
+          ],
+          "sources": [
+            {
+              "source_id": "found",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Arquivo-Historico-Municipal-Pedro-Milanez-preserva-e-cultiva-a-historia-de-Criciuma/17027",
+              "title": "FCC 2022: opprettelse, arkivarbeid og samling"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_5d11d975e913",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_5d11d975e913"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_02",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_1_q2",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva fjernet arkivpersonalet fra dokumentene for å skåne papiret?",
+          "options": [
+            "Metallstifter",
+            "Trykte sidetall",
+            "Daterte avisoverskrifter",
+            "Fotografenes navn"
+          ],
+          "answer": "Metallstifter",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "I 2022 beskrev kommunen fjerning av stifter som kunne skade arkivpapir.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_02",
+          "claim_basis": "I 2022 beskrev kommunen fjerning av stifter som kunne skade arkivpapir.",
+          "source": [
+            "found"
+          ],
+          "sources": [
+            {
+              "source_id": "found",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Arquivo-Historico-Municipal-Pedro-Milanez-preserva-e-cultiva-a-historia-de-Criciuma/17027",
+              "title": "FCC 2022: opprettelse, arkivarbeid og samling"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_437b7180f840",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_437b7180f840"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_03",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_1_q3",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken institusjon delte arkivet sted med i kulturstiftelsens reportasje fra 2022?",
+          "options": [
+            "Museu Augusto Casagrande",
+            "Den gamle togstasjonen",
+            "Folketeateret i Rio Maina",
+            "Biblioteket Donatila Borba"
+          ],
+          "answer": "Biblioteket Donatila Borba",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Arkivet var i 2022 beskrevet som samlokalisert med biblioteket Donatila Borba.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_03",
+          "claim_basis": "Arkivet var i 2022 beskrevet som samlokalisert med biblioteket Donatila Borba.",
+          "source": [
+            "found"
+          ],
+          "sources": [
+            {
+              "source_id": "found",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Arquivo-Historico-Municipal-Pedro-Milanez-preserva-e-cultiva-a-historia-de-Criciuma/17027",
+              "title": "FCC 2022: opprettelse, arkivarbeid og samling"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_c7afd3252565",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_c7afd3252565"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_04",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_1_q4",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva var det rundt 31 000 av i arkivets beholdning, ifølge 2022-reportasjen?",
+          "options": [
+            "Avisårganger",
+            "Fotografier",
+            "Filmruller",
+            "Kassettbånd"
+          ],
+          "answer": "Fotografier",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "I 2022 meldte kommunen at samlingen omfattet 31 000 fotografier.",
+          "difficulty": 1,
+          "emne_id": "em_his_visuelle_kilder_fotografi",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_04",
+          "claim_basis": "I 2022 meldte kommunen at samlingen omfattet 31 000 fotografier.",
+          "source": [
+            "found"
+          ],
+          "sources": [
+            {
+              "source_id": "found",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Arquivo-Historico-Municipal-Pedro-Milanez-preserva-e-cultiva-a-historia-de-Criciuma/17027",
+              "title": "FCC 2022: opprettelse, arkivarbeid og samling"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_48512525939c",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_48512525939c"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_05",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_1_q5",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilke medier nevner reportasjen som del av arkivets audiovisuelle materiale?",
+          "options": [
+            "Glassplater og lysbilder",
+            "Filmruller og VHS",
+            "Aviser og mikrofilm",
+            "Kart og flyfotografier"
+          ],
+          "answer": "Filmruller og VHS",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kommunens arkivbeskrivelse fra 2022 nevnte filmruller og VHS.",
+          "difficulty": 1,
+          "emne_id": "em_his_visuelle_kilder_fotografi",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_05",
+          "claim_basis": "Kommunens arkivbeskrivelse fra 2022 nevnte filmruller og VHS.",
+          "source": [
+            "found"
+          ],
+          "sources": [
+            {
+              "source_id": "found",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Arquivo-Historico-Municipal-Pedro-Milanez-preserva-e-cultiva-a-historia-de-Criciuma/17027",
+              "title": "FCC 2022: opprettelse, arkivarbeid og samling"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_5350e4db8bd1",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_5350e4db8bd1"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_06",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_1_q6",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva slags spørsmål illustrerer reportasjen med en person som lette etter oldefaren?",
+          "options": [
+            "Slektsforskning",
+            "Matrikulering av ny tomt",
+            "Omregulering av en gate",
+            "Kreditering av en avis"
+          ],
+          "answer": "Slektsforskning",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Arkivet fikk henvendelser fra personer som lette etter familiens opphav.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_06",
+          "claim_basis": "Arkivet fikk henvendelser fra personer som lette etter familiens opphav.",
+          "source": [
+            "found"
+          ],
+          "sources": [
+            {
+              "source_id": "found",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Arquivo-Historico-Municipal-Pedro-Milanez-preserva-e-cultiva-a-historia-de-Criciuma/17027",
+              "title": "FCC 2022: opprettelse, arkivarbeid og samling"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_b461faad80fa",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_b461faad80fa"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_07",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_1_q7",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken del av byens avishistorie prioriterer kommunens digitale avissamling?",
+          "options": [
+            "Avisene fra før byen fikk lokalt selvstyre",
+            "Sportsavisene fra resten av Brasil",
+            "Bare aviser fra digitaliseringsåret",
+            "Lokalavisene fra 1950-årene og framover"
+          ],
+          "answer": "Lokalavisene fra 1950-årene og framover",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Avisprosjektet prioriterte kommunens lokalaviser fra 1950-årene og framover.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_07",
+          "claim_basis": "Avisprosjektet prioriterte kommunens lokalaviser fra 1950-årene og framover.",
+          "source": [
+            "press"
+          ],
+          "sources": [
+            {
+              "source_id": "press",
+              "url": "https://criciuma.sc.gov.br/noticia/criciuma-lanca-primeira-hemeroteca-publica-municipal-de-santa-catarina-e-preserva-a-historia-do-jornalismo-local/19837",
+              "title": "Kommunens rapport: avisportalen åpnet 23. juli 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_f88a35081092",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_f88a35081092"
+          ]
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Avisene og bildene på nett",
+      "questions": [
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_08",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_2_q1",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket format fikk de digitaliserte avissidene i nettjenesten?",
+          "options": [
+            "VHS",
+            "CD-lyd",
+            "PDF",
+            "Lysbilder"
+          ],
+          "answer": "PDF",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Avisprosjektet gjorde avisene tilgjengelige på nett som PDF.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_08",
+          "claim_basis": "Avisprosjektet gjorde avisene tilgjengelige på nett som PDF.",
+          "source": [
+            "press"
+          ],
+          "sources": [
+            {
+              "source_id": "press",
+              "url": "https://criciuma.sc.gov.br/noticia/criciuma-lanca-primeira-hemeroteca-publica-municipal-de-santa-catarina-e-preserva-a-historia-do-jornalismo-local/19837",
+              "title": "Kommunens rapport: avisportalen åpnet 23. juli 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_fe8a393fb93a",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_fe8a393fb93a"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_09",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_2_q2",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken tjeneste ble lansert i juli 2026, før Fototeca?",
+          "options": [
+            "Hemeroteca med lokalaviser",
+            "En digital museumsguide",
+            "Kartet over gamle jernbaner",
+            "En katalog over teaterprogram"
+          ],
+          "answer": "Hemeroteca med lokalaviser",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Den digitale avissamlingen ble lansert i juli 2026.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_09",
+          "claim_basis": "Den digitale avissamlingen ble lansert i juli 2026.",
+          "source": [
+            "photo_open"
+          ],
+          "sources": [
+            {
+              "source_id": "photo_open",
+              "url": "https://criciuma.sc.gov.br/noticia/memoria-visual-de-criciuma-ganha-plataforma-digital-com-lancamento-do-arquivo-fotografico-faustino-zappellini/20162",
+              "title": "Kommunens rapport: Fototeca åpnet 9. desember 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_d6339e40fd17",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_d6339e40fd17"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_10",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_2_q3",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva ga Fototeca nettlesere tilgang til?",
+          "options": [
+            "Arkivets originale filmruller til utlån",
+            "Alle nasjonale aviser i Brasil",
+            "Historiske bildesamlinger fra byarkivet",
+            "En samling digitale direktesendinger"
+          ],
+          "answer": "Historiske bildesamlinger fra byarkivet",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Fototeca ga nettlesere tilgang til historiske bildesamlinger fra arkivet.",
+          "difficulty": 2,
+          "emne_id": "em_his_visuelle_kilder_fotografi",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_10",
+          "claim_basis": "Fototeca ga nettlesere tilgang til historiske bildesamlinger fra arkivet.",
+          "source": [
+            "photo_open"
+          ],
+          "sources": [
+            {
+              "source_id": "photo_open",
+              "url": "https://criciuma.sc.gov.br/noticia/memoria-visual-de-criciuma-ganha-plataforma-digital-com-lancamento-do-arquivo-fotografico-faustino-zappellini/20162",
+              "title": "Kommunens rapport: Fototeca åpnet 9. desember 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_9d1347e3f150",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_9d1347e3f150"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_11",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_2_q4",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva viser bildet fra 1910 som kommunen trakk fram ved åpningen av Fototeca?",
+          "options": [
+            "Terminal da Próspera",
+            "Praça Nereu Ramos",
+            "Parque Centenário",
+            "Avenida Centenário"
+          ],
+          "answer": "Praça Nereu Ramos",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Ved åpningen ble et foto av Praça Nereu Ramos fra 1910 omtalt som Fototecas eldste bilde.",
+          "difficulty": 2,
+          "emne_id": "em_his_visuelle_kilder_fotografi",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_11",
+          "claim_basis": "Ved åpningen ble et foto av Praça Nereu Ramos fra 1910 omtalt som Fototecas eldste bilde.",
+          "source": [
+            "photo_open"
+          ],
+          "sources": [
+            {
+              "source_id": "photo_open",
+              "url": "https://criciuma.sc.gov.br/noticia/memoria-visual-de-criciuma-ganha-plataforma-digital-com-lancamento-do-arquivo-fotografico-faustino-zappellini/20162",
+              "title": "Kommunens rapport: Fototeca åpnet 9. desember 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_c584ec42a632",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_c584ec42a632"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_maned",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_2_q5",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan er januar og april 1951 lagt ut for Folha do Povo i katalogen?",
+          "options": [
+            "Som ett felles enkeltoppslag",
+            "Som oppføringer i Fototeca",
+            "Som to fysiske utlånsbestillinger",
+            "Som to separate månedspakker"
+          ],
+          "answer": "Som to separate månedspakker",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Katalogen har separate PDF-pakker for januar og april.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_maned",
+          "claim_basis": "Katalogen har separate PDF-pakker for januar og april.",
+          "source": [
+            "press_catalog"
+          ],
+          "sources": [
+            {
+              "source_id": "press_catalog",
+              "url": "https://viva.criciuma.sc.gov.br/hemeroteca/livros",
+              "title": "Viva Criciúma: søk i den digitale aviskatalogen"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_e042e0c83e0f",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_e042e0c83e0f"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_arkiv",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_2_q6",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvorfor er reportasjen fra 2019 ikke en lanseringsmelding for avissamlingen?",
+          "options": [
+            "Den handler om å stenge aviskatalogen",
+            "Den beskriver nettstatistikk for skanning",
+            "Den handler om å sette i stand papiravisene",
+            "Den gjelder bare nyere digitale aviser"
+          ],
+          "answer": "Den handler om å sette i stand papiravisene",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Bevaringsarbeidet på papir er dokumentert før den digitale åpningen i 2026.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_arkiv",
+          "claim_basis": "Bevaringsarbeidet på papir er dokumentert før den digitale åpningen i 2026.",
+          "source": [
+            "restore",
+            "press"
+          ],
+          "sources": [
+            {
+              "source_id": "restore",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Arquivo-Historico-Municipal-Pedro-Milanez-revitaliza-jornais-de-Criciuma/13795",
+              "title": "FCC 25. juli 2019: bevaring av lokalaviser"
+            },
+            {
+              "source_id": "press",
+              "url": "https://criciuma.sc.gov.br/noticia/criciuma-lanca-primeira-hemeroteca-publica-municipal-de-santa-catarina-e-preserva-a-historia-do-jornalismo-local/19837",
+              "title": "Kommunens rapport: avisportalen åpnet 23. juli 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_535a333fe979",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_535a333fe979"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_motivet",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_2_q7",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan bør torgfotoet fra 1910 dateres i en henvisning til nettutstillingen?",
+          "options": [
+            "Bruk nettlanseringens år som opptaksår",
+            "Oppgi både motivets datering og nettlanseringens dato",
+            "Bruk arkivets opprettelsesår som opptaksår",
+            "Oppgi bare når fortauet på torget ble anlagt"
+          ],
+          "answer": "Oppgi både motivets datering og nettlanseringens dato",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Opptaksdato og tilgjengeliggjøring beskriver to forskjellige ting.",
+          "difficulty": 2,
+          "emne_id": "em_his_visuelle_kilder_fotografi",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_motivet",
+          "claim_basis": "Opptaksdato og tilgjengeliggjøring beskriver to forskjellige ting.",
+          "source": [
+            "photo_open",
+            "photo_catalog"
+          ],
+          "sources": [
+            {
+              "source_id": "photo_open",
+              "url": "https://criciuma.sc.gov.br/noticia/memoria-visual-de-criciuma-ganha-plataforma-digital-com-lancamento-do-arquivo-fotografico-faustino-zappellini/20162",
+              "title": "Kommunens rapport: Fototeca åpnet 9. desember 2026"
+            },
+            {
+              "source_id": "photo_catalog",
+              "url": "https://viva.criciuma.sc.gov.br/historia/fototeca",
+              "title": "Viva Criciúma: katalogtekster i Fototeca"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_0100b8e645d3",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_0100b8e645d3"
+          ]
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hvordan finne og kontrollere en kilde",
+      "questions": [
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_ocr",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_3_q1",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Et søk gir null treff på et etternavn i Folha do Povo. Hva kan du gjøre før du konkluderer?",
+          "options": [
+            "Prøv stavemåter og sjekk skannede sider der det er mulig",
+            "Registrer at navnet aldri var nevnt i den avisen",
+            "Anta at den aktuelle årgangen aldri ble utgitt",
+            "Bruk antallet treff som mål på hva arkivet eier"
+          ],
+          "answer": "Prøv stavemåter og sjekk skannede sider der det er mulig",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "OCR kan feiltolke skrift; et tomt søk avkrefter ikke omtale.",
+          "difficulty": 3,
+          "emne_id": "em_his_kilder_taushet_blindsoner",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_ocr",
+          "claim_basis": "OCR kan feiltolke skrift; et tomt søk avkrefter ikke omtale.",
+          "source": [
+            "measure",
+            "press_catalog"
+          ],
+          "sources": [
+            {
+              "source_id": "measure",
+              "url": "https://criciuma.sc.gov.br/noticia/hemeroteca-digital-de-criciuma-supera-6-mil-acessos-no-primeiro-mes-de-funcionamento/19907",
+              "title": "Kommunens status 24. august 2026: bruk og OCR"
+            },
+            {
+              "source_id": "press_catalog",
+              "url": "https://viva.criciuma.sc.gov.br/hemeroteca/livros",
+              "title": "Viva Criciúma: søk i den digitale aviskatalogen"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_25592d534087",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_25592d534087"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_tall",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_3_q2",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva må du vite for å oversette over 6 000 tilganger til antall lesere?",
+          "options": [
+            "Hvor mange palmer som sees på byens foto",
+            "Hvilket år den første avisen ble trykt",
+            "Hvor mange tegn det er på en avisside",
+            "Om målingen teller unike personer eller gjentatte besøk"
+          ],
+          "answer": "Om målingen teller unike personer eller gjentatte besøk",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Kommunen oppgir tilganger, som kan inkludere flere fra samme person.",
+          "difficulty": 3,
+          "emne_id": "em_his_kilder_taushet_blindsoner",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_tall",
+          "claim_basis": "Kommunen oppgir tilganger, som kan inkludere flere fra samme person.",
+          "source": [
+            "measure"
+          ],
+          "sources": [
+            {
+              "source_id": "measure",
+              "url": "https://criciuma.sc.gov.br/noticia/hemeroteca-digital-de-criciuma-supera-6-mil-acessos-no-primeiro-mes-de-funcionamento/19907",
+              "title": "Kommunens status 24. august 2026: bruk og OCR"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_4c894df55657",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_4c894df55657"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_hull",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_3_q3",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva er den beste måten å undersøke om en bestemt aprildato i 1951 finnes i arkivet?",
+          "options": [
+            "Bruk pakkens filstørrelse som bevis for full dekning",
+            "Anta at oppføringen beviser alle datoer i måneden",
+            "Sjekk datolinjene og sidene i aprilpakken",
+            "Søk i fotokatalogen etter avisens tittel"
+          ],
+          "answer": "Sjekk datolinjene og sidene i aprilpakken",
+          "answerIndex": 2,
+          "question_type": "theory",
+          "knowledge": "Månedspakken er en katalogenhet og sier ikke hvem som utga hva hver kalenderdag.",
+          "difficulty": 3,
+          "emne_id": "em_his_kilder_taushet_blindsoner",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_hull",
+          "claim_basis": "Månedspakken er en katalogenhet og sier ikke hvem som utga hva hver kalenderdag.",
+          "source": [
+            "press_catalog"
+          ],
+          "sources": [
+            {
+              "source_id": "press_catalog",
+              "url": "https://viva.criciuma.sc.gov.br/hemeroteca/livros",
+              "title": "Viva Criciúma: søk i den digitale aviskatalogen"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_b4772abaa377",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_b4772abaa377"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_foto1945",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_3_q4",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva gir katalogens tekst om Jardim da Praça Nereu Ramos i 1945 utover det du bare ser i bildet?",
+          "options": [
+            "Den fastslår nåværende gangadkomst til plassen",
+            "Den gir en identifikasjon av stedet og hendelsen",
+            "Den viser hvor mange som besøkte arkivet i 2026",
+            "Den gjør fotografiet fritt til bruk i alle apper"
+          ],
+          "answer": "Den gir en identifikasjon av stedet og hendelsen",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Katalogbeskrivelsen knytter bildet til sted og anledning, ikke til gjenbrukstillatelse.",
+          "difficulty": 3,
+          "emne_id": "em_his_visuelle_kilder_fotografi",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_foto1945",
+          "claim_basis": "Katalogbeskrivelsen knytter bildet til sted og anledning, ikke til gjenbrukstillatelse.",
+          "source": [
+            "photo_catalog"
+          ],
+          "sources": [
+            {
+              "source_id": "photo_catalog",
+              "url": "https://viva.criciuma.sc.gov.br/historia/fototeca",
+              "title": "Viva Criciúma: katalogtekster i Fototeca"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_f4b090f12b4b",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_f4b090f12b4b"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_rett",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_3_q5",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva må du undersøke før du gjengir et bilde funnet i Fototeca?",
+          "options": [
+            "Rettighetene og krediteringskravene for det bestemte bildet",
+            "Om kommunens avisportal også viser bilder",
+            "Om kulturstiftelsen har flere fotografer i samme arkiv",
+            "Om motivet ble omtalt på lanseringsdagen"
+          ],
+          "answer": "Rettighetene og krediteringskravene for det bestemte bildet",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Nettvisning alene er ikke en lisens for videre spredning.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_rett",
+          "claim_basis": "Nettvisning alene er ikke en lisens for videre spredning.",
+          "source": [
+            "photo_catalog",
+            "photo_open"
+          ],
+          "sources": [
+            {
+              "source_id": "photo_catalog",
+              "url": "https://viva.criciuma.sc.gov.br/historia/fototeca",
+              "title": "Viva Criciúma: katalogtekster i Fototeca"
+            },
+            {
+              "source_id": "photo_open",
+              "url": "https://criciuma.sc.gov.br/noticia/memoria-visual-de-criciuma-ganha-plataforma-digital-com-lancamento-do-arquivo-fotografico-faustino-zappellini/20162",
+              "title": "Kommunens rapport: Fototeca åpnet 9. desember 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_95fa48028777",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_95fa48028777"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_sted",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_3_q6",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva kan du konkludere om inngangen bare fra enhetsregisteret og avisportalens lanseringssted?",
+          "options": [
+            "Gjestene kan alltid hente originalene på lanseringsstedet",
+            "Byarkivet har definitivt to innganger på samme gate",
+            "Alle lokalavisene er flyttet til bibliotekets nettløsning",
+            "De gir ulike opplysninger som ikke bekrefter inngangen"
+          ],
+          "answer": "De gir ulike opplysninger som ikke bekrefter inngangen",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "En adresseoppføring og et arrangement attesterer ikke et bestemt, tilgjengelig besøkspunkt.",
+          "difficulty": 3,
+          "emne_id": "em_his_kilder_taushet_blindsoner",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_sted",
+          "claim_basis": "En adresseoppføring og et arrangement attesterer ikke et bestemt, tilgjengelig besøkspunkt.",
+          "source": [
+            "register",
+            "fair",
+            "press"
+          ],
+          "sources": [
+            {
+              "source_id": "register",
+              "url": "https://transparencia.criciuma.sc.gov.br/unidades?page=6&url=unidades",
+              "title": "Kommunens enhetsregister: arkivets registrerte adresse"
+            },
+            {
+              "source_id": "fair",
+              "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Feira-do-Livro-de-Criciuma-chega-a-19-edicao-com-foco-na-historia-da-imprensa-local/19801",
+              "title": "FCC 8. juli 2026: omtale av arkivet ved Jorge Zanatta"
+            },
+            {
+              "source_id": "press",
+              "url": "https://criciuma.sc.gov.br/noticia/criciuma-lanca-primeira-hemeroteca-publica-municipal-de-santa-catarina-e-preserva-a-historia-do-jornalismo-local/19837",
+              "title": "Kommunens rapport: avisportalen åpnet 23. juli 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_e696092fbfe4",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_e696092fbfe4"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_arquivo_historico_pedro_milanez_fasit",
+          "quiz_id": "historie_criciuma_arquivo_historico_pedro_milanez_set_3_q7",
+          "targetId": "criciuma_arquivo_historico_pedro_milanez",
+          "placeId": "criciuma_arquivo_historico_pedro_milanez",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan siterer du en historisk påstand funnet med aviskatalogens ordsøk?",
+          "options": [
+            "Henvis til portalens samlede månedlige trafikk",
+            "Henvis til den aktuelle avisutgaven og siden, ikke søketreffet alene",
+            "Bruk arkivets opprettelsesår som dato for avisutgaven",
+            "Bytt ut avisens tittel med navnet på den digitale tjenesten"
+          ],
+          "answer": "Henvis til den aktuelle avisutgaven og siden, ikke søketreffet alene",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "OCR kan hjelpe deg til riktig side, men avissiden er belegget for innholdet.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_fasit",
+          "claim_basis": "OCR kan hjelpe deg til riktig side, men avissiden er belegget for innholdet.",
+          "source": [
+            "measure",
+            "press_catalog"
+          ],
+          "sources": [
+            {
+              "source_id": "measure",
+              "url": "https://criciuma.sc.gov.br/noticia/hemeroteca-digital-de-criciuma-supera-6-mil-acessos-no-primeiro-mes-de-funcionamento/19907",
+              "title": "Kommunens status 24. august 2026: bruk og OCR"
+            },
+            {
+              "source_id": "press_catalog",
+              "url": "https://viva.criciuma.sc.gov.br/hemeroteca/livros",
+              "title": "Viva Criciúma: søk i den digitale aviskatalogen"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_arquivo_historico_pedro_milanez_b689fdc101e6",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_arquivo_historico_pedro_milanez_b689fdc101e6"
+          ]
+        }
+      ]
+    }
+  ]
+}

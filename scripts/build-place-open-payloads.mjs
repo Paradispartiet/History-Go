@@ -225,7 +225,50 @@ function loadFullPlace(indexPlace) {
   return full && typeof full === "object" ? { ...indexPlace, ...full, sourceFile } : indexPlace;
 }
 
-const places = readJson("data/places/places_index.json");
+// City manifests keep their own place lists outside the global map index.
+// Only generate runtime payloads for explicitly opted-in, digital-only places.
+function loadDigitalCityPlaces() {
+  const cityRegistry = "data/cities/manifest.json";
+  if (!exists(cityRegistry)) return { places: [], peopleByCity: new Map() };
+  const places = [];
+  const peopleByCity = new Map();
+  for (const cityEntry of list(readJson(cityRegistry).cities)) {
+    const cityId = text(cityEntry?.cityId);
+    const reference = text(cityEntry?.manifest);
+    if (!/^[a-z0-9_-]+$/.test(cityId) || reference !== `${cityId}/manifest.json`) continue;
+    const manifest = readJson(`data/cities/${reference}`);
+    const enabled = new Set(list(manifest?.runtimeIntegration?.digitalPlaceIds).map(text));
+    if (!enabled.size) continue;
+    const seen = new Set();
+    for (const file of list(manifest?.places?.files)) {
+      if (typeof file !== "string" || !/^data\/places\/[a-z0-9_/-]+\.json$/i.test(file)) continue;
+      for (const item of rows(readJson(file), "places")) {
+        const id = text(item?.id);
+        if (!enabled.has(id)) continue;
+        if (seen.has(id) || item.cityId !== cityId ||
+            item.physicalVisitDisabled !== true || item.coordStatus !== "invalid") {
+          throw new Error(`Cannot expose digital city place ${id}: check identity and disabled physical access`);
+        }
+        seen.add(id);
+        places.push({ ...item, sourceFile: file.slice("data/".length) });
+      }
+    }
+    if (seen.size !== enabled.size) throw new Error(`Digital city place list incomplete: ${cityId}`);
+    const peopleFile = text(manifest?.people?.file);
+    if (/^data\/people\/[a-z0-9_/-]+\.json$/i.test(peopleFile) && exists(peopleFile)) {
+      peopleByCity.set(cityId, rows(readJson(peopleFile), "people"));
+    }
+  }
+  return { places, peopleByCity };
+}
+const indexedPlaces = readJson("data/places/places_index.json");
+const digitalCityPlaces = loadDigitalCityPlaces();
+for (const place of digitalCityPlaces.places) {
+  if (indexedPlaces.some((entry) => entry.id === place.id)) {
+    throw new Error(`Digital-only city place ${place.id} must not be exported into the map index`);
+  }
+}
+const places = [...indexedPlaces, ...digitalCityPlaces.places];
 const people = loadPeople();
 const peopleById = new Map(people.map((person) => [text(person?.id), person]));
 const relations = uniqById([
@@ -260,7 +303,10 @@ for (const indexPlace of places) {
   const fullPlace = loadFullPlace(indexPlace);
   const placeRelations = relations.filter((relation) => relationPlaceId(relation) === placeId);
   const relationPeople = new Set(placeRelations.flatMap(relationPersonIds));
-  const placePeople = people.filter((person) => linkedPlaceIds(person).includes(placeId) || relationPeople.has(text(person?.id)));
+  const cityPeople = digitalCityPlaces.peopleByCity.get(fullPlace.cityId) || [];
+  const placePeople = uniqById([...people, ...cityPeople].filter((person) =>
+    linkedPlaceIds(person).includes(placeId) || relationPeople.has(text(person?.id))
+  ));
   const languageFile = text(languageManifest?.place_files?.[placeId]);
   const language = languageFile && exists(languageFile) ? readJson(languageFile) : null;
   const placeBrands = uniqById([

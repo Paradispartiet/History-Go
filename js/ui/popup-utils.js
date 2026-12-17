@@ -728,6 +728,7 @@ function getInlineTriviaFor(categoryId, targetId) {
 // - Live: krever getPos() + distMeters()
 // ============================================================
 function getPlaceUnlockAnchors(place) {
+  if (place?.physicalVisitDisabled === true) return [];
   const placeLat = Number(place?.lat);
   const placeLon = Number(place?.lon);
   const placeRadius = Number(place?.r || 150);
@@ -797,6 +798,7 @@ window.getPlaceDistanceTargets = getPlaceDistanceTargets;
 
 function canUnlockPlaceNow(place) {
   const r = Number(place?.r || 150);
+  if (place?.physicalVisitDisabled === true) return { ok: false, d: null, r, reason: "no_anchor" };
 
   // Testmodus: alltid lov
   if (window.TEST_MODE) {
