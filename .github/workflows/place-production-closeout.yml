@@ -144,7 +144,7 @@ jobs:
           "$CHROME_BIN" --version
 
       - name: Verify batch routing and failure handling
-        run: node --test tests/place-closeout-batches.test.mjs
+        run: node --test tests/place-closeout-batches.test.mjs tests/brands-loader-hydration-race.test.mjs
 
       - name: Verify deterministic outputs and desktop/mobile closeout for each Place
         env:
