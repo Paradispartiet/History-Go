@@ -1,0 +1,143 @@
+{
+  "place_id": "mir_grunerlokka_lufthavn",
+  "candidate_parent": "0a9fd4eac4d05b63d14ed7dc0a59f8eb8729ea31",
+  "check_results": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/distinct-place-photo-originals.test.mjs",
+        "tests/mir-quizcard-knowledge-integration.test.mjs",
+        "tests/r2-place-photo-credits.test.mjs",
+        "tests/place-quizcards-category-manifests.test.mjs",
+        "tests/quiz-physical-visit-separation.test.js",
+        "tests/quiz-wiring-audit.test.mjs",
+        "tests/quiz-content-quality-audit.test.mjs"
+      ],
+      "exit_code": 0,
+      "tail": "QuizCard (23.748849ms)\n✔ canonical PlaceCard-loaderen inkluderer scenekunst og keyboard-flip (1.825046ms)\n✔ Villa Romsli loads QuizCard through the art-category manifest (28.976074ms)\n✔ flags emne-first wording and a quiz outside the canonical balance (23.747018ms)\n✔ accepts a 60/20/20 content mix (11.689331ms)\n✔ flags a correct answer that is much longer than the distractors (5.553344ms)\n✔ keeps repaired Deichman and Ullevaal quizzes within the canonical balance (16.481181ms)\n✔ quiz API always permits digital access without writing visited_places (6.951196ms)\n✔ physical visit API retains the original persistence path (2.34436ms)\n✔ runtime sources are only files and sets, not targets metadata (24.872682ms)\n✔ flags invalid answers, target mismatch and duplicate set ids (0.655911ms)\n✔ Ullevål Hageby is wired with valid four-set canonical place quiz (13.684774ms)\n✔ blaa credits appear under Kilder in both renderers (4.148074ms)\n✔ john_dee credits appear under Kilder in both renderers (0.60881ms)\n✔ rockefeller credits appear under Kilder in both renderers (0.425222ms)\n✔ salt credits appear under Kilder in both renderers (0.418883ms)\n✔ Reject unlicensed, missing, non-local and unsafe source metadata (1.462298ms)\n✔ Escape attribution text and preserve existing source rows (0.425322ms)\n✔ MIR exposes the actual 3.0 photograph and marked 4.0-derived illustration credits (0.691925ms)\nℹ tests 31\nℹ suites 0\nℹ pass 31\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 10540.251549\n"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check-distinct-place-photos.mjs",
+        "--place",
+        "data/places/subkultur/oslo/places_subkultur/mir_grunerlokka_lufthavn.json",
+        "--require-both"
+      ],
+      "exit_code": 0,
+      "tail": "Photo-original distinctness: checked pairs=1, unchanged skipped=0, failures=0\n"
+    },
+    {
+      "command": [
+        "node",
+        "dist/tools/check_places_index_sync.mjs"
+      ],
+      "exit_code": 0,
+      "tail": "places_index.json is in sync with source place files after disabled-place filtering and place overrides.\n"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/build-place-open-payloads.mjs",
+        "--check"
+      ],
+      "exit_code": 0,
+      "tail": "verified 1538 place-open payloads\n"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/place-production-rule-preflight.mjs",
+        "validate",
+        "--workcard",
+        "reports/place-production/mir-workcard-current.json"
+      ],
+      "exit_code": 0,
+      "tail": "Place READ-FIRST preflight PASS: reports/place-production/mir-workcard-current.json\n"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/audit-subkultur-place-production.mjs",
+        "--all"
+      ],
+      "exit_code": 0,
+      "tail": "Subkultur place production: 44 checked, 0 failures\n"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/audit-quiz-production-context.mjs"
+      ],
+      "exit_code": 0,
+      "tail": "le\": \"data/quiz/scenekunst/teater_manu_sets.json\",\n      \"targetId\": \"teater_manu\",\n      \"questions\": 28\n    },\n    {\n      \"categoryId\": \"scenekunst\",\n      \"file\": \"data/quiz/scenekunst/black_box_teater_sets.json\",\n      \"targetId\": \"black_box_teater\",\n      \"questions\": 28\n    },\n    {\n      \"categoryId\": \"scenekunst\",\n      \"file\": \"data/quiz/scenekunst/vega_scene_sets.json\",\n      \"targetId\": \"vega_scene\",\n      \"questions\": 21\n    },\n    {\n      \"categoryId\": \"sport\",\n      \"file\": \"data/quiz/sport/ekebergsletta_sets.json\",\n      \"targetId\": \"ekebergsletta\",\n      \"questions\": 35\n    },\n    {\n      \"categoryId\": \"sport\",\n      \"file\": \"data/quiz/sport/voldslokka_pumptrack_sets.json\",\n      \"targetId\": \"voldslokka_pumptrack\",\n      \"questions\": 21\n    },\n    {\n      \"categoryId\": \"subkultur\",\n      \"file\": \"data/quiz/subkultur/brugata_storgata_rusmiljo_sets.json\",\n      \"targetId\": \"brugata_storgata_rusmiljo\",\n      \"questions\": 35\n    },\n    {\n      \"categoryId\": \"subkultur\",\n      \"file\": \"data/quiz/subkultur/hausmania_sets.json\",\n      \"targetId\": \"hausmania\",\n      \"questions\": 28\n    },\n    {\n      \"categoryId\": \"subkultur\",\n      \"file\": \"data/quiz/subkultur/vaterland_bar_scene_sets.json\",\n      \"targetId\": \"vaterland_bar_scene\",\n      \"questions\": 21\n    },\n    {\n      \"categoryId\": \"subkultur\",\n      \"file\": \"data/quiz/subkultur/mir_grunerlokka_lufthavn_sets.json\",\n      \"targetId\": \"mir_grunerlokka_lufthavn\",\n      \"questions\": 28\n    }\n  ],\n  \"failures\": []\n}\n"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/audit-quiz-progression.mjs"
+      ],
+      "exit_code": 0,
+      "tail": "quiz/subkultur/hausmania_sets.json\",\n      \"profile\": \"normal_4x7\",\n      \"balance\": {\n        \"total\": 28,\n        \"counts\": {\n          \"fact\": 17,\n          \"context\": 9,\n          \"concept_theory\": 2\n        },\n        \"ratios\": {\n          \"fact\": 0.607,\n          \"context\": 0.321,\n          \"concept_theory\": 0.071\n        }\n      },\n      \"normalOpening\": {\n        \"status\": \"checked\",\n        \"checkedSets\": 2,\n        \"checkedQuestions\": 14\n      }\n    },\n    {\n      \"file\": \"data/quiz/subkultur/vaterland_bar_scene_sets.json\",\n      \"profile\": \"narrow_3x7\",\n      \"balance\": {\n        \"total\": 21,\n        \"counts\": {\n          \"fact\": 10,\n          \"context\": 7,\n          \"concept_theory\": 4\n        },\n        \"ratios\": {\n          \"fact\": 0.476,\n          \"context\": 0.333,\n          \"concept_theory\": 0.19\n        }\n      },\n      \"normalOpening\": {\n        \"status\": \"checked\",\n        \"checkedSets\": 2,\n        \"checkedQuestions\": 14\n      }\n    },\n    {\n      \"file\": \"data/quiz/subkultur/mir_grunerlokka_lufthavn_sets.json\",\n      \"profile\": \"normal_4x7\",\n      \"balance\": {\n        \"total\": 28,\n        \"counts\": {\n          \"fact\": 16,\n          \"context\": 6,\n          \"concept_theory\": 6\n        },\n        \"ratios\": {\n          \"fact\": 0.571,\n          \"context\": 0.214,\n          \"concept_theory\": 0.214\n        }\n      },\n      \"normalOpening\": {\n        \"status\": \"checked\",\n        \"checkedSets\": 2,\n        \"checkedQuestions\": 14\n      }\n    }\n  ],\n  \"failures\": []\n}\n"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/audit-quiz-theory-binding.mjs"
+      ],
+      "exit_code": 0,
+      "tail": "     \"questions\": 28,\n      \"theoryQuestions\": 1,\n      \"methodQuestions\": 5\n    },\n    {\n      \"file\": \"data/quiz/scenekunst/teater_manu_sets.json\",\n      \"questions\": 28,\n      \"theoryQuestions\": 1,\n      \"methodQuestions\": 7\n    },\n    {\n      \"file\": \"data/quiz/scenekunst/black_box_teater_sets.json\",\n      \"questions\": 28,\n      \"theoryQuestions\": 4,\n      \"methodQuestions\": 5\n    },\n    {\n      \"file\": \"data/quiz/scenekunst/vega_scene_sets.json\",\n      \"questions\": 21,\n      \"theoryQuestions\": 1,\n      \"methodQuestions\": 2\n    },\n    {\n      \"file\": \"data/quiz/sport/ekebergsletta_sets.json\",\n      \"questions\": 35,\n      \"theoryQuestions\": 7,\n      \"methodQuestions\": 7\n    },\n    {\n      \"file\": \"data/quiz/sport/voldslokka_pumptrack_sets.json\",\n      \"questions\": 21,\n      \"theoryQuestions\": 4,\n      \"methodQuestions\": 4\n    },\n    {\n      \"file\": \"data/quiz/subkultur/brugata_storgata_rusmiljo_sets.json\",\n      \"questions\": 35,\n      \"theoryQuestions\": 1,\n      \"methodQuestions\": 7\n    },\n    {\n      \"file\": \"data/quiz/subkultur/hausmania_sets.json\",\n      \"questions\": 28,\n      \"theoryQuestions\": 1,\n      \"methodQuestions\": 2\n    },\n    {\n      \"file\": \"data/quiz/subkultur/vaterland_bar_scene_sets.json\",\n      \"questions\": 21,\n      \"theoryQuestions\": 1,\n      \"methodQuestions\": 1\n    },\n    {\n      \"file\": \"data/quiz/subkultur/mir_grunerlokka_lufthavn_sets.json\",\n      \"questions\": 28,\n      \"theoryQuestions\": 1,\n      \"methodQuestions\": 1\n    }\n  ],\n  \"failures\": []\n}\n"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/audit-fagverk-theory-integrity.mjs"
+      ],
+      "exit_code": 1,
+      "tail": "Fagverk theory integrity FEIL: Evidence path mangler for vitenskap: .github/workflows/fagverk-vitenskap-holistic-university-breadth-completion.yml\n"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/build-fagverk-release-manifest.mjs",
+        "--check"
+      ],
+      "exit_code": 0,
+      "tail": "Verified Fagverk release 12a12adbf10f24ea5a498907f6c6af681c8e9fe8bafdb913b5406e738966c302: 20 packages, 191 chapters.\n"
+    },
+    {
+      "command": [
+        "node",
+        "dist/tools/place-coordinate-quality-gate.mjs"
+      ],
+      "exit_code": 0,
+      "tail": "Quality gate ok: 1552 filer, 1552 steder, 644 varsel, 777 review-kandidatsignal(er) på 687 steder (se reports/place-coordinate-quality-gate.md).\n"
+    }
+  ],
+  "followup_repairs": {
+    "photo_distinctness": "PASS; original downloaded and hash verified",
+    "theory_integrity": "PASS; evidence now points to active consolidated workflow that runs the existing audit",
+    "fagverk_source_rendering": "PASS 7/7; four canonical sources plus one two-link photo credit preserved",
+    "minneparken_browser": "Norwegian locale explicitly selected because its assertions inspect Norwegian labels; browser rerun pending",
+    "micro_place_coordinates": "Existing land-side berth marker explicitly described as a semantic quay anchor; no coordinate or radius change. Intake gate PASS."
+  },
+  "editorial_review": {
+    "coverage": "Full MIR source text, all five Fagverk paragraphs, all 28 quiz questions and answers, ten QuizCard deliveries, both objects, Story, image sources reviewed. Existing source-bounded content retained.",
+    "illustrations": "All three images visually reviewed: facade remains interpretive, model illustrations disclose schematic details. No assertion of serial-number identity or undocumented artist use.",
+    "status": "CONTENT_REVIEWED_FINAL_HEAD_CI_PENDING"
+  },
+  "quality_review": {
+    "scores": {
+      "correctness_evidence": 4,
+      "coverage_completion": 4,
+      "editorial_quality": 4,
+      "technical_integrity": 3,
+      "safety_responsibility": 5,
+      "maintainability_traceability": 5
+    },
+    "total": 25,
+    "conclusion": "NOT_COMPLETE until final-head required checks and browser acceptance pass; no merge approval yet"
+  },
+  "final_head_ci": "PENDING_AFTER_TRANSFER"
+}
