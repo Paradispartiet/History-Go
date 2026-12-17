@@ -10,6 +10,7 @@ export function replayOperatingCash(h,events){
  const loanRefs=new Map(),loanPayments=new Set();
  let loanWrittenOffOre=0,billsWrittenOffOre=0,liquidated=false,estateReceiptsOre=0;
  const estateRefs=new Set();
+ let businessTaxPaidOre=0,businessTaxTargetOre=0;const taxWeeks=new Set();
  let educationGrantOre=0,educationTuitionOre=0,educationExpenseOre=0,formationCostOre=0,trainingExpenseOre=0,equipmentInvestmentOre=0,depreciationOre=0,maintenanceExpenseOre=0;
  const maintenanceRefs=new Set();
  const equipmentValues=new Map();
@@ -108,10 +109,21 @@ export function replayOperatingCash(h,events){
    if(balanceOre||loanPrincipalOre||reservedPayoutOre||reservedWageOre||materialReservedOre||freightReservedOre||equipmentInvestmentOre!==depreciationOre||!int(e.billsWrittenOffOre)||e.billsWrittenOffOre!==arrearsOre)throw Error('Unsettled liquidation account');
    billsWrittenOffOre=arrearsOre;arrearsOre=0;liquidated=true;
   }
+  else if(e.kind==='business-tax-checkpoint'){
+   if(!int(e.minute)||e.minute%10080!==0||!int(e.rateBps)||e.rateBps>10000||taxWeeks.has(e.minute))throw Error('Invalid business tax checkpoint');
+   taxWeeks.add(e.minute);
+   const profit=receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-loanInterestPaidOre-formationCostOre-trainingExpenseOre-educationExpenseOre-depreciationOre-maintenanceExpenseOre;
+   if(!Number.isSafeInteger(profit))throw Error('Unsafe taxable operating result');
+   businessTaxTargetOre=Number(BigInt(Math.max(0,profit))*BigInt(e.rateBps)/10000n);
+   const headroom=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre);
+   const amount=Math.min(headroom,Math.max(0,businessTaxTargetOre-businessTaxPaidOre));
+   balanceOre-=amount;businessTaxPaidOre+=amount;
+   if(!int(businessTaxPaidOre))throw Error('Unsafe business tax');
+  }
   else if(e.kind==='dividend-debit'){
    // Conservative cash distribution limit: cover accrued costs, committed
    // freight and wages, existing cash reserve and all paid-in principal.
-   const profit=receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre-loanInterestPaidOre-formationCostOre-trainingExpenseOre-educationExpenseOre-depreciationOre-maintenanceExpenseOre;
+   const profit=receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre-businessTaxPaidOre-loanInterestPaidOre-formationCostOre-trainingExpenseOre-educationExpenseOre-depreciationOre-maintenanceExpenseOre;
    const headroom=balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre;
    const principalFloor=balanceOre-h.openingCashOre-contributedCapitalOre;
    if(!int(e.amount)||e.amount===0||typeof e.ref!=='string'||dividendRefs.has(e.ref)||arrearsOre>0||loanPrincipalOre>0||e.amount>Math.min(profit,headroom,principalFloor))throw Error('Unfunded or duplicate dividend');
@@ -129,7 +141,7 @@ export function replayOperatingCash(h,events){
  }
  const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre);
 
- const distributableOre=liquidated||arrearsOre>0||loanPrincipalOre>0?0:Math.max(0,Math.min(availableOre,balanceOre-h.openingCashOre-contributedCapitalOre,receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre-loanInterestPaidOre-formationCostOre-trainingExpenseOre-educationExpenseOre-depreciationOre-maintenanceExpenseOre));
+ const distributableOre=liquidated||arrearsOre>0||loanPrincipalOre>0?0:Math.max(0,Math.min(availableOre,balanceOre-h.openingCashOre-contributedCapitalOre,receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre-businessTaxPaidOre-loanInterestPaidOre-formationCostOre-trainingExpenseOre-educationExpenseOre-depreciationOre-maintenanceExpenseOre));
  if(!int(distributableOre))throw Error('Unsafe dividend headroom');
- return {...(grantRefs.size?{educationGrantOre}:{}),...(tuitionRefs.size?{educationTuitionOre}:{}),...(educationRefs.size?{educationExpenseOre}:{}),...(maintenanceRefs.size?{maintenanceExpenseOre}:{}),...(equipmentValues.size?{equipmentInvestmentOre,depreciationOre,equipmentBookValueOre:equipmentInvestmentOre-depreciationOre}:{}),...(trainingRefs.size?{trainingExpenseOre}:{}),...(formationCostOre?{formationCostOre}:{}),...(estateRefs.size?{estateReceiptsOre}:{}),...(liquidated?{liquidation:{loanWrittenOffOre,billsWrittenOffOre}}:{}),...(loanRefs.size?{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}:{}),...(capitalRefs.size?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
+ return {...(taxWeeks.size?{businessTaxPaidOre,businessTaxTargetOre}:{}),...(grantRefs.size?{educationGrantOre}:{}),...(tuitionRefs.size?{educationTuitionOre}:{}),...(educationRefs.size?{educationExpenseOre}:{}),...(maintenanceRefs.size?{maintenanceExpenseOre}:{}),...(equipmentValues.size?{equipmentInvestmentOre,depreciationOre,equipmentBookValueOre:equipmentInvestmentOre-depreciationOre}:{}),...(trainingRefs.size?{trainingExpenseOre}:{}),...(formationCostOre?{formationCostOre}:{}),...(estateRefs.size?{estateReceiptsOre}:{}),...(liquidated?{liquidation:{loanWrittenOffOre,billsWrittenOffOre}}:{}),...(loanRefs.size?{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}:{}),...(capitalRefs.size?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
 }
