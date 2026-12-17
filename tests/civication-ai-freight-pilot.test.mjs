@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {replayOperatingCash} from '../js/Civication/ai/operating-cash.mjs';
 import {studyCapacityReview,instructorStudyReview} from '../js/Civication/ai/career-education.mjs';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview,businessCycleReview,stabilizationReview,publicRetrainingReview,publicEmploymentReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview,acquireCarrierExpansion,businessEquipmentReview,competenceMarketReview,educationFundingReview,educationStaffingReview,publicFinanceReview,societyAccountsReview,enableMacroHistory,macroHistoryReview,businessCycleReview,stabilizationReview,publicRetrainingReview,publicEmploymentReview,publicServiceReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -845,7 +845,7 @@ test('9D-77 no public retraining without consent, funded vacancy or treasury cap
  }
 });
 
-function publicEmploymentFixture({openingCashOre=24000,budgetOre=24000,minimumTreasuryOre=0}={}){
+function publicEmploymentFixture({openingCashOre=24000,budgetOre=24000,minimumTreasuryOre=0,servicePolicy={}}={}){
  const base=macroFixture(),w=structuredClone(base.calendar),profiles=structuredClone(base.profiles);
  delete w.catalog.finished;delete w.catalog.make.businessEmployment;
  w.catalog.make.publicEmployment={synthetic:true,accepted:true};
@@ -854,7 +854,7 @@ function publicEmploymentFixture({openingCashOre=24000,budgetOre=24000,minimumTr
  for(const p of Object.values(profiles)){p.economyPolicy.work=null;p.careerPolicy={enabled:true,aptitude:1};p.interests=['municipal'];}
  const course={id:'course',certificate:'cert',topicId:'municipal',requiredMinutes:60,prerequisites:[],eventId:'study',questions:Array.from({length:4},(_,i)=>({id:'q'+i,prompt:'Question '+i,options:['Correct','Wrong A','Wrong B'],correct:0})),passCount:3};
  const job={id:'municipal-job',topicId:'municipal',requires:['cert'],positions:1,wageOrePerHour:12000,weekdays:[1,2],startMinute:0,endMinute:60,opensDay:1,eventId:'make'};
- const publicFinance={synthetic:true,accepted:true,openingCashOre,wageTaxBps:2000,publicEmployment:{synthetic:true,accepted:true,jobIds:[job.id],budgetOre,minimumTreasuryOre}};
+ const publicFinance={synthetic:true,accepted:true,openingCashOre,wageTaxBps:2000,publicEmployment:{synthetic:true,accepted:true,jobIds:[job.id],budgetOre,minimumTreasuryOre,...servicePolicy}};
  return startPilot(w,profiles,{synthetic:true,careerCatalog:{courses:[course],jobs:[job]},publicFinance});
 }
 test('9D-78 public work commits gross wages before work and settles them once on payday',()=>{
@@ -873,4 +873,27 @@ test('9D-78 public work cannot exceed treasury reserve or payroll budget',()=>{
   let s=publicEmploymentFixture(options);s=advancePilot(s,1440);s=advancePilot(s,2880);
   assert.equal(publicEmploymentReview(s).committedOre,0);assert.equal(s.career.hires.length,0);
  }
+});
+
+function publicServiceFixture(options={}){
+ const services=[{synthetic:true,accepted:true,jobId:'municipal-job',serviceId:'collection',sector:'sanitation',unitsPerBlock:3}];
+ const serviceRequests=[['a','d3',0,2],['b','d4',1440,2],['c','d3',1500,1],['d','d4',2940,2]].map(([id,actorId,requestedMinute,units])=>({synthetic:true,accepted:true,id,actorId,requestedMinute,units,serviceId:'collection'}));
+ return publicEmploymentFixture({...options,servicePolicy:{services,serviceRequests,...options.servicePolicy}});
+}
+test('9D-79 completed public work allocates service units FIFO and does not bank unused capacity',()=>{
+ let s=advancePilot(publicServiceFixture(),1440);s=advancePilot(s,1441);
+ let r=publicServiceReview(s).rows[0];assert.equal(r.requestedUnits,4);assert.equal(r.capacityUnits,0);assert.equal(r.servedUnits,0);
+ s=advancePilot(s,1500);r=publicServiceReview(s).rows[0];
+ assert.equal(r.capacityUnits,3);assert.equal(r.servedUnits,3);assert.equal(r.backlogUnits,2);assert.equal(r.requests[0].completedMinute,1500);assert.equal(r.requests[1].remainingUnits,1);assert.equal(r.requests[2].servedUnits,0);
+ s=advancePilot(s,2880);s=advancePilot(s,4320);const before=JSON.stringify(s);r=publicServiceReview(s).rows[0];
+ assert.equal(r.capacityUnits,6);assert.equal(r.servedUnits,5);assert.equal(r.unusedUnits,1);assert.equal(r.backlogUnits,2);assert.equal(r.completedRequests,3);assert.equal(r.waitingRequests,1);assert.equal(r.earnedWageOre,24000);assert.equal(r.paidWageOre,0);
+ assert.equal(JSON.stringify(s),before);assert.deepEqual(publicServiceReview(JSON.parse(before)),publicServiceReview(s));
+});
+test('9D-79 no service delivery without funded work; invalid service definitions rejected',()=>{
+ let s=publicServiceFixture({openingCashOre:11999});s=advancePilot(s,1440);s=advancePilot(s,2880);
+ const r=publicServiceReview(s).rows[0];assert.equal(r.capacityUnits,0);assert.equal(r.servedUnits,0);assert.equal(r.backlogUnits,5);
+ assert.equal(publicServiceReview(publicEmploymentFixture()),null);
+ assert.throws(()=>publicServiceFixture({servicePolicy:{services:[]}}));
+ assert.throws(()=>publicServiceFixture({servicePolicy:{serviceRequests:[{synthetic:true,accepted:true,id:'unknown',actorId:'absent',serviceId:'collection',requestedMinute:0,units:1}]}}));
+ const bad=publicServiceFixture();bad.publicFinance.publicEmployment.services[0].unitsPerBlock=9;assert.throws(()=>publicServiceReview(bad));
 });
