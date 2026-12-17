@@ -10,7 +10,7 @@ import {advanceCalendar,reserve,retailPriceAt,validateRetailPrices,employmentWag
 import {reviewMarketPrice} from './market-price-review.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
-import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy,savingsBankReview,validateBankBusinessJournal,estatePurchaseHeadroom} from './household-economy.mjs';
+import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy,savingsBankReview,validateBankBusinessJournal,estatePurchaseHeadroom,publicHouseholdFlows} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer,validateCareerCatalog,gradeExam,jobCapacity,instructorStaffingDemand} from './career-education.mjs';
 import {initializeCulture,planCulture,observeCulture,planFutureCulture,settleFutureCulture} from './culture-invitations.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -422,7 +422,7 @@ function settleHostedDinner(s,id,p,e,l){
  a.memory.push({eventId:JSON.stringify([l.id,'daily-meal']),kind:'daily-meal',day:Math.floor(l.start/1440),slot:'dinner',setting:id===h.hostId?'home':'guest-home',placeId:e.placeId,minute:l.end,priceOre:0,outcome:'completed'});
 }
 
-export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null,freightConfig=null}={}){
+export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null,freightConfig=null,publicFinance=null}={}){
  if(!synthetic||calendar?.version!==1||!int(calendar.minute)||calendar.minute%STEP||calendar.legs.length||calendar.bookings.length||Object.keys(calendar.agents).length!==Object.keys(profiles).length)throw Error('Settled synthetic pilot required');
  const copy=structuredClone(profiles);
  for(const [id,a] of Object.entries(calendar.agents)){
@@ -438,6 +438,7 @@ export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null
   p.learning={};
  }
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
+ if(publicFinance!==null){fiscalPolicy(publicFinance);s.publicFinance=structuredClone(publicFinance);}
  validateFamily(s);
  syncFoodBudgets(s);
  initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);initializeCulture(s);initializeBusinesses(s,true);if(freightConfig!==null)initializeFreightPilot(s,freightConfig);else if(Object.values(s.calendar.catalog).some(e=>e.businessEmployment?.production?.freightInputs))throw Error('Delivered material recipe requires freight pilot');return s;
@@ -709,6 +710,28 @@ function businessContracts(w){
  for(const h of groups.values())h.materialInputs?.sort((a,b)=>cmp(a.workEventId,b.workEventId));
  return [...groups.values()].sort((a,b)=>cmp(a.businessId,b.businessId)).map(h=>({...h,listingIds:h.listingIds.sort(cmp),...(h.employmentEvents?{employmentEvents:h.employmentEvents.sort((a,b)=>cmp(a.eventId,b.eventId))}:{}),...(h.products?{products:h.products.sort((a,b)=>cmp(a.eventId,b.eventId))}:{})}));
 }
+function fiscalPolicy(p){
+ if(p?.synthetic!==true||p.accepted!==true||!int(p.openingCashOre)||!int(p.wageTaxBps)||p.wageTaxBps>10000)throw Error('Invalid public finance policy');
+}
+function publicTreasury(s){
+ if(!s.publicFinance)return null;
+ fiscalPolicy(s.publicFinance);
+ if(s.calendar.archive)throw Error('Restore public finance history');
+ const {taxOre,assistanceOre}=publicHouseholdFlows(s),openingCashOre=s.publicFinance.openingCashOre;
+ let educationPaidOre=0,educationReservedOre=0;
+ const w=s.calendar,policies=w.educationFundingPolicies??[];
+ for(const businessId of new Set(policies.filter(p=>p.publicGrant).map(p=>p.businessId))){
+  const charges=educationSessionCharges(w,businessId);
+  for(const p of policies.filter(p=>p.businessId===businessId&&p.publicGrant)){
+   const g=grantBalance(p,charges.filter(r=>r.courseId===p.courseId));
+   educationPaidOre+=g.paidOre;educationReservedOre+=g.reservedOre;
+  }
+ }
+ const balanceOre=openingCashOre+taxOre-assistanceOre-educationPaidOre,availableOre=balanceOre-educationReservedOre;
+ if(![openingCashOre+taxOre,educationPaidOre,educationReservedOre,balanceOre,availableOre].every(int))throw Error('Unfunded public treasury');
+ return {synthetic:true,openingCashOre,taxOre,assistanceOre,educationPaidOre,educationReservedOre,balanceOre,availableOre,scope:'Synthetic flat wage tax on gross payday, means-tested existing assistance and completed education grants; no other taxes, debt or automatic appropriations'};
+}
+export function publicFinanceReview(s){validate(s);return publicTreasury(s);}
 function grantBalance(p,charges){
  if(!p.publicGrant)return null;
  const {appropriationOre,perSessionOre}=p.publicGrant;
@@ -756,7 +779,7 @@ function educationSessionFunded(s,q){
  const h=s.businessContracts.find(h=>h.businessId===p.businessId);
  if(!h?.operations||businessWindDownAt(w,p.businessId))return false;
  const charges=educationSessionCharges(w,p.businessId).filter(r=>r.courseId===q.id),spent=charges.reduce((n,r)=>n+r.amount,0),grant=grantBalance(p,charges);
- if(grant&&grant.remainingOre<p.publicGrant.perSessionOre)return false;
+ if(grant&&(grant.remainingOre<p.publicGrant.perSessionOre||(s.publicFinance&&publicTreasury(s).availableOre<p.publicGrant.perSessionOre)))return false;
  const cash=businessState(w,h,s.businessStartedMinute),protectedOre=p.protectedOre+negotiationExistingBlockCost(s,h,null);
  return spent+p.sessionCostOre<=p.budgetOre&&cash.availableOre>=p.sessionCostOre+protectedOre;
 }
@@ -1940,7 +1963,8 @@ function settle(s,target){
  observeFamilySupport(s);
  observeGroups(s);
  observePilotFreight(s);
- observeEconomy(s);
+ observeEconomy(s,state=>publicTreasury(state)?.availableOre??Number.MAX_SAFE_INTEGER);
+ if(s.publicFinance)publicTreasury(s);
  if(Math.floor(before/1440)<Math.floor(target/1440)&&s.calendar.savingsBanks?.length)payDueBusinessLoans(s);
  observeCareer(s);
  observeCulture(s);
@@ -1954,6 +1978,7 @@ export function advancePilot(state,target){
  syncFoodBudgets(s);
  if(!s.social)initializeSocial(s);
  initializeGroups(s);initializeEconomy(s);initializeCareer(s);initializeCulture(s);initializeBusinesses(s);
+ if(s.publicFinance)publicTreasury(s);
  while(s.calendar.minute<target){
   if(s.calendar.minute===s.nextDecision)choose(s);
   // Settle a planned after-work stop before later transport completes. This
