@@ -1,6 +1,6 @@
 // Isolated synthetic society preview. No access to player state, storage or real venues.
 import {buildCalendar} from './calendar-engine.mjs';
-import {startPilot,advancePilot,publicStatus} from './autonomous-pilot.mjs';
+import {startPilot,advancePilot} from './autonomous-pilot.mjs';
 import {societySnapshot} from './society-metrics.mjs';
 const DAY=1440;
 export function createSocietyPreview(count=12){
@@ -28,14 +28,15 @@ export function societyPreviewView(state){
  const activitiesByActor=new Map(Object.keys(state.calendar.agents).map(id=>[id,[]]));
  const activeByActor=new Map();
  for(const leg of state.calendar.legs){
-  if(leg.status==='active'&&leg.type==='event')activeByActor.set(leg.actorId,leg);
+  if(leg.status==='active')activeByActor.set(leg.actorId,leg);
   if(leg.status!=='cancelled'&&leg.start<dayEnd&&leg.end>dayStart){
    activitiesByActor.get(leg.actorId)?.push({id:leg.id,type:leg.type,eventId:bookings.get(leg.bookingId)?.eventId??null,start:leg.start,end:leg.end,from:leg.from,to:leg.to,status:leg.status,priceOre:leg.priceOre});
   }
  }
  const people=Object.keys(state.calendar.agents).sort().map(id=>{
-  const a=state.calendar.agents[id],status=publicStatus(state,id),active=activeByActor.get(id);
-  return {id,placeId:status.placeId,status:status.status,balanceOre:a.balanceOre,activity:active?bookings.get(active.bookingId)?.eventId??null:null,hunger:Math.round(state.profiles[id].needs.hunger),fatigue:Math.round(state.profiles[id].needs.fatigue),dayActivities:activitiesByActor.get(id).sort((a,b)=>a.start-b.start||a.end-b.end||a.id.localeCompare(b.id))};
+  const a=state.calendar.agents[id],active=activeByActor.get(id);
+  const status=active?(active.type==='event'?'activity':'travelling'):'idle';
+  return {id,placeId:a.placeId,status,balanceOre:a.balanceOre,activity:active?.type==='event'?bookings.get(active.bookingId)?.eventId??null:null,journey:active&&active.type!=='event'?{from:active.from,to:active.to,start:active.start,end:active.end,progress:Math.max(0,Math.min(1,(m.minute-active.start)/(active.end-active.start)))}:null,hunger:Math.round(state.profiles[id].needs.hunger),fatigue:Math.round(state.profiles[id].needs.fatigue),dayActivities:activitiesByActor.get(id).sort((a,b)=>a.start-b.start||a.end-b.end||a.id.localeCompare(b.id))};
  });
  return {minute:m.minute,activityDay,population:m.population,earnedOre:m.earnedOre,paidWagesOre:m.paidWagesOre,cashOre:m.cashOre,spentOre:m.spentOre,completedEvents:m.completedEvents,accountCount:m.accountCount,ledgerErrors:m.ledgerErrors,people};
 }
