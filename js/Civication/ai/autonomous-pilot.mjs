@@ -5,7 +5,7 @@ import {municipalCapitalLedger} from './municipal-capital-ledger.mjs';
 import {municipalInvestmentPlan} from './municipal-investment.mjs';
 import {infrastructureFromServiceReview} from './municipal-infrastructure.mjs';
 import {replayMunicipalCapacity} from './municipal-capacity-replay.mjs';
-import {municipalBlockCapacity} from './municipal-service-capacity.mjs';
+import {municipalBlockCapacity,municipalProductionOptions} from './municipal-service-capacity.mjs';
 import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
 import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWorkCommitments} from './freight-batch.mjs';
 import {replayFreight,freightCostQuote} from './business-freight.mjs';
@@ -795,6 +795,34 @@ export function publicInfrastructureReview(s){
  validate(s);if(!s.publicFinance?.publicEmployment?.infrastructure)return null;
  return municipalAssetReview(s,publicServiceState(s));
 }
+// 9D-83C10A: compare the current queue at frozen productivity with a
+// separate repair-first scenario. No new budget or payroll is created.
+function municipalProductionState(s,serviceReview,review,availableOre){
+ const p=s.publicFinance?.publicEmployment,q=p?.infrastructure;
+ if(!q?.capacityPolicies)return [];
+ const wage=row=>{const job=s.career.catalog.jobs.find(j=>j.id===row.jobId);return Math.floor(job.wageOrePerHour*s.calendar.catalog[job.eventId].durationMinutes/60);};
+ return q.capacityPolicies.map(policy=>{
+  const asset=q.assets.find(x=>x.assetId===policy.assetId),a=review.assets.find(x=>x.assetId===policy.assetId);
+  const row=serviceReview.rows.find(x=>x.serviceId===a.serviceId),service=p.services.find(x=>x.serviceId===a.serviceId);
+  const rule=q.maintenanceRules.find(x=>x.assetId===a.assetId);
+  const pendingMaintenance=review.orders.some(o=>o.assetId===a.assetId&&o.status==='pending')||asset.maintenanceRequests.some(m=>(serviceReview.rows.find(x=>x.serviceId===m.serviceId)?.requests.find(x=>x.requestId===m.requestId)?.remainingUnits??0)>0||p.serviceRequests.some(x=>x.serviceId===m.serviceId&&x.id===m.requestId&&x.requestedMinute>s.calendar.minute));
+  let repair=null;
+  if(rule&&a.status==='maintenance-needed'&&!pendingMaintenance){
+   const repairService=p.services.find(x=>x.serviceId===rule.serviceId),repairRow=serviceReview.rows.find(x=>x.serviceId===rule.serviceId);
+   const units=Math.min(rule.maxUnits,Math.ceil((rule.targetConditionBps-a.conditionBps)/rule.restorePerUnitBps));
+   const restored=Math.min(10000,a.conditionBps+units*rule.restorePerUnitBps);
+   repair={units,unitsPerBlock:repairService.unitsPerBlock,blockWageOre:wage(repairRow),restoredBlockCapacityUnits:municipalBlockCapacity(service.unitsPerBlock,restored,policy).capacityUnits};
+  }
+  return {assetId:a.assetId,serviceId:a.serviceId,conditionBps:a.conditionBps,assetStatus:a.status,pendingMaintenance,...municipalProductionOptions({backlogUnits:row.backlogUnits,pendingBlocks:row.pendingBlocks,currentBlockCapacityUnits:row.currentBlockCapacityUnits,workBlockWageOre:wage(row),availableOre,repair})};
+ });
+}
+export function publicMunicipalProductionReview(s){
+ validate(s);
+ if(!s.publicFinance?.publicEmployment?.infrastructure?.capacityPolicies)return null;
+ const service=publicServiceState(s),review=municipalAssetReview(s,service),availableOre=publicWorkHeadroom(s),capital=municipalInvestmentState(s);
+ const rows=municipalProductionState(s,service,review,availableOre).map(r=>({...r,investment:{replacementEstimateOre:review.assets.find(a=>a.assetId===r.assetId).replacementEstimateOre,proposed:capital?.proposals.find(x=>x.assetId===r.assetId)??null,deferred:capital?.deferred.find(x=>x.assetId===r.assetId)??null,capacityCreditUnits:0}}));
+ return {synthetic:true,authority:'read-only',minute:s.calendar.minute,availableOre,rows,scope:'Static per-asset estimates against shared payroll headroom; not additive budget commitments. Future wear, shift timing, worker availability and competing repair queues are not forecast. Capital purchases create no capacity before commissioning.'};
+}
 function planMunicipalMaintenance(s){
  const p=s.publicFinance?.publicEmployment,q=p?.infrastructure;if(!q)return;
  const serviceReview=publicServiceState(s),review=municipalAssetReview(s,serviceReview);
@@ -810,7 +838,10 @@ function planMunicipalMaintenance(s){
   if(!int(cost))throw Error('Unsafe maintenance funding estimate');
   remaining=Math.max(0,remaining-cost);
  }
- const candidates=q.maintenanceRules.map(r=>({r,a:review.assets.find(a=>a.assetId===r.assetId)})).sort((x,y)=>x.a.conditionBps-y.a.conditionBps||cmp(x.a.assetId,y.a.assetId));
+ // Economic repair preference only breaks priority among eligible existing
+ // rules; legacy conditions, maintenance budgets and safeguards still apply.
+ const preferred=new Set(municipalProductionState(s,serviceReview,review,publicWorkHeadroom(s)).filter(r=>r.recommendation==='repair-first').map(r=>r.assetId));
+ const candidates=q.maintenanceRules.map(r=>({r,a:review.assets.find(a=>a.assetId===r.assetId)})).sort((x,y)=>Number(preferred.has(y.a.assetId))-Number(preferred.has(x.a.assetId))||x.a.conditionBps-y.a.conditionBps||cmp(x.a.assetId,y.a.assetId));
  for(const {r,a} of candidates){
   if(a.status!=='maintenance-needed'||orders.length>=10000||review.orders.some(o=>o.assetId===a.assetId&&o.status==='pending'))continue;
   const declared=q.assets.find(x=>x.assetId===a.assetId);
