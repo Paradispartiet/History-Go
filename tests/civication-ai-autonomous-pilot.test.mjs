@@ -5653,3 +5653,71 @@ test('9D-51F21 strategic alternative prevents actual downstream supply interrupt
  assert.throws(()=>scheduleSupplyDisruption(b,{...supplyDisruptionTerms,id:'overlap',businessId:'alternative-supplier'}));
  assert.throws(()=>scheduleSupplyDisruption(a,{...supplyDisruptionTerms,accepted:false}));
 });
+
+import {societySupplyDisruptionScenario} from '../js/Civication/ai/autonomous-pilot.mjs';
+const crisisBasket=[{productId:'repaired-kit',packs:1}];
+test('9D-51F22 paired replay measures lost production, retail, wholesale and earned income without changing caller',()=>{
+ const a=supplyChainFixture(4,c=>{c.minute=8880;}),before=JSON.stringify(a);
+ const r=societySupplyDisruptionScenario(a,{disruption:{...supplyDisruptionTerms,startMinute:9000},toMinute:10080,basket:crisisBasket});
+ assert.equal(r.population,4);assert.equal(r.disruption.status,'ended');assert.equal(r.ok,true);
+ assert.equal(r.control.flows.producedRetailReceiptsOre,18000);assert.equal(r.disrupted.flows.producedRetailReceiptsOre,0);
+ assert.equal(r.difference.flows.producedRetailReceiptsOre,-18000);
+ assert.equal(r.difference.flows.intermediateWholesaleOre,-5000);
+ assert.equal(r.difference.flows.earnedWagesOre,-15000);assert.equal(r.difference.flows.paidWagesOre,-15000);
+ assert.equal(r.difference.flows.recordedDisposableIncomeOre,-15000);
+ assert.equal(r.difference.flows.priceAdjustedRecordedIncomeOre,-15000);assert.equal(r.difference.basketCostOre,0);
+ assert.equal(r.difference.flows.wageTaxOre,null);assert.equal(r.difference.flows.netPublicBudgetOre,null);
+ assert.equal(r.difference.endStocks.governmentCashOre,null);
+ assert.deepEqual(r.products.map(p=>[p.productId,p.difference.produced]),[['repaired-kit',-1],['raw-material',-1]]);
+ assert.equal(JSON.stringify(a),before);
+ assert.deepEqual(societySupplyDisruptionScenario(JSON.parse(before),{disruption:{...supplyDisruptionTerms,startMinute:9000},toMinute:10080,basket:crisisBasket}),r);
+});
+test('9D-51F22 public treasury and recorded disposable income reconcile with actual payroll tax',()=>{
+ const original=supplyChainFixture(4,c=>{c.minute=8880;}),policy={synthetic:true,accepted:true,openingCashOre:100000,wageTaxBps:2000};
+ const a=startPilot(original.calendar,original.profiles,{synthetic:true,publicFinance:policy});
+ const r=societySupplyDisruptionScenario(a,{disruption:{...supplyDisruptionTerms,startMinute:9000},toMinute:10080,basket:crisisBasket});
+ assert.equal(r.control.flows.wageTaxOre,3000);assert.equal(r.disrupted.flows.wageTaxOre,0);
+ assert.equal(r.difference.flows.wageTaxOre,-3000);assert.equal(r.difference.flows.recordedDisposableIncomeOre,-12000);
+ assert.equal(r.difference.flows.netPublicBudgetOre,r.difference.endStocks.governmentCashOre);
+ assert.equal(r.control.flows.netPublicBudgetOre,r.control.endStocks.governmentCashOre-policy.openingCashOre);
+ assert.equal(r.disrupted.flows.netPublicBudgetOre,r.disrupted.endStocks.governmentCashOre-policy.openingCashOre);
+});
+test('9D-51F22 an eligible alternate supplier preserves buyer output while upstream effects differ',()=>{
+ const a=strategicSourceFixture(),r=societySupplyDisruptionScenario(a,{disruption:{...supplyDisruptionTerms,businessId:'alternative-supplier'},toMinute:10080});
+ assert.equal(r.difference.flows.producedRetailReceiptsOre,0);
+ assert.equal(r.difference.flows.intermediateWholesaleOre,1500);
+ assert.equal(r.products.find(x=>x.productId==='repaired-kit').difference.produced,0);
+ assert.equal(r.products.find(x=>x.productId==='alternative-material').difference.produced,0);
+ assert.equal(r.products.find(x=>x.productId==='alternative-material').difference.wholesaleSold,-1);
+ assert.equal(r.products.find(x=>x.productId==='alternative-material').difference.endAvailable,1);
+ assert.equal(r.control.basketCostOre,null);assert.equal(r.control.flows.priceAdjustedRecordedIncomeOre,null);
+});
+test('9D-51F22 existing commitments remain paid and no prior period flows are counted again',()=>{
+ const a=advanceTo(supplyChainFixture(),9121),r=societySupplyDisruptionScenario(a,{disruption:{...supplyDisruptionTerms,startMinute:9122},toMinute:10080});
+ assert.equal(r.control.flows.intermediateWholesaleOre,5000);assert.equal(r.disrupted.flows.intermediateWholesaleOre,5000);
+ assert.equal(r.difference.flows.earnedWagesOre,0);assert.equal(r.difference.flows.producedRetailReceiptsOre,0);
+ assert.equal(r.control.flows.earnedWagesOre,12000);assert.equal(r.control.flows.paidWagesOre,15000);
+ assert.equal(r.disruption.completedWholesaleTransfers,1);
+ for(const q of [{toMinute:9000},{toMinute:9001},{toMinute:30000},{basket:[{productId:'unknown',packs:1}]},{basket:[...crisisBasket,...crisisBasket]},{disruption:{...supplyDisruptionTerms,accepted:false}}]){
+  assert.throws(()=>societySupplyDisruptionScenario(a,{disruption:{...supplyDisruptionTerms,startMinute:9122},toMinute:10080,...q}));
+ }
+});
+test('9D-51F22 quoted basket can remain priced while outage prevents purchasing stocked goods',()=>{
+ const a=strategicSourceFixture(),q={disruption:{...supplyDisruptionTerms,businessId:'alternative-supplier'},toMinute:10079,basket:[{productId:'alternative-material',packs:1}]};
+ const r=societySupplyDisruptionScenario(a,q);
+ assert.equal(r.disruption.status,'active');
+ assert.equal(r.disrupted.basketCostOre,3500);
+ assert.deepEqual(r.disrupted.basketAvailability,[{productId:'alternative-material',requiredUnits:1,availableUnits:1,available:false}]);
+ assert.equal(r.difference.basketCostOre,0);
+});
+test('9D-51F22 108-person paired scenario scales actual production and payroll effects without counting wholesale as retail',()=>{
+ const a=supplyChainFixture(108,c=>{c.minute=8880;});
+ const r=societySupplyDisruptionScenario(a,{disruption:{...supplyDisruptionTerms,startMinute:9000},toMinute:10080,basket:crisisBasket});
+ assert.equal(r.population,108);assert.equal(r.control.flows.intermediateWholesaleOre,135000);
+ assert.equal(r.control.flows.producedRetailReceiptsOre,486000);assert.equal(r.disrupted.flows.producedRetailReceiptsOre,0);
+ assert.equal(r.difference.flows.earnedWagesOre,-405000);assert.equal(r.difference.flows.paidWagesOre,-405000);
+ assert.equal(r.products.find(p=>p.productId==='raw-material').difference.produced,-27);
+ assert.equal(r.products.find(p=>p.productId==='repaired-kit').difference.produced,-27);
+ assert.equal(r.difference.endStocks.employmentContracts,0);
+ assert.ok(r.ok);
+});
