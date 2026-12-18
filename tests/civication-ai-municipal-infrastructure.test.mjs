@@ -124,3 +124,61 @@ test('9D-83C acquisition respects capital budget and treasury reserve',()=>{
  assert.equal(publicFinanceReview(a).balanceOre,100000);
  assert.throws(()=>recordMunicipalAcquisition(start(municipalFixture()),x));
 });
+
+import {publicMunicipalInvestmentReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+function investmentFixture({opening=100000,budget=36000,capitalBudget=60000,condition=3000}={}){
+ const f=municipalFixture({opening,budget,condition});
+ f.finance.publicEmployment.infrastructure.assets[0].replacementEstimateOre=60000;
+ f.finance.capital={synthetic:true,accepted:true,budgetOre:capitalBudget,replacementRules:[{synthetic:true,accepted:true,assetId:'truck',priority:80,usefulLifeDays:100}]};
+ return f;
+}
+test('9D-83C5 critical condition triggers single municipal acquisition, preserving payroll and replay',()=>{
+ const a=start(investmentFixture()),before=JSON.stringify(a);
+ assert.equal(publicMunicipalInvestmentReview(a).plannedOre,60000);
+ const b=advance(a,120),r=publicFinanceReview(b);
+ assert.equal(r.capitalPaidOre,60000);
+ assert.equal(r.balanceOre,40000);
+ assert.equal(b.municipalCapitalTransactions.length,1);
+ assert.equal(b.municipalCapitalTransactions[0].slotId,'truck');
+ assert.equal(publicMunicipalInvestmentReview(b).deferred[0].reason,'purchased-awaiting-commissioning');
+ assert.equal(publicInfrastructureReview(b).replacementReview,1);
+ const c=advance(JSON.parse(JSON.stringify(b)),2880),d=advance(a,2880);
+ assert.deepEqual(publicFinanceReview(c),publicFinanceReview(d));
+ assert.deepEqual(c.municipalCapitalTransactions,d.municipalCapitalTransactions);
+ assert.equal(c.municipalCapitalTransactions.length,1);
+ assert.equal(publicFinanceReview(c).capital.bookValueOre,58800);
+ assert.equal(publicFinanceReview(c).publicPayroll.earnedOre,18000);
+ assert.equal(JSON.stringify(a),before);
+});
+test('9D-83C5 protects outstanding service wages, assistance and separate capital limit',()=>{
+ for(const f of [investmentFixture({opening:87000}),investmentFixture({capitalBudget:59999})]){
+  const a=start(f),b=advance(a,1440);
+  assert.equal(publicMunicipalInvestmentReview(a).deferred[0].reason,'insufficient-capital');
+  assert.equal(b.municipalCapitalTransactions.length,0);
+ }
+ const f=investmentFixture();
+ f.finance.spendingLimits={educationOre:0,assistanceOre:13000,protectedAssistanceOre:13000};
+ const a=start(f);assert.equal(publicMunicipalInvestmentReview(a).plannedOre,0);
+ assert.equal(advance(a,120).municipalCapitalTransactions.length,0);
+});
+test('9D-83C5 explicit maintenance takes precedence and ordinary condition does not authorize purchase',()=>{
+ const f=investmentFixture();
+ f.finance.publicEmployment.infrastructure.assets[0].maintenanceRequests=[{serviceId:'repair',requestId:'planned-repair',restorePerUnitBps:1000}];
+ f.finance.publicEmployment.serviceRequests.push({synthetic:true,accepted:true,id:'planned-repair',serviceId:'repair',actorId:'npc:0',requestedMinute:1440,units:2});
+ const a=start(f);
+ assert.equal(publicMunicipalInvestmentReview(a).deferred[0].reason,'pending-maintenance');
+ assert.equal(advance(a,120).municipalCapitalTransactions.length,0);
+ const b=advance(start(investmentFixture({condition:9000})),120);
+ assert.equal(b.municipalCapitalTransactions.length,0);
+});
+test('9D-83C5 immutable policy, invalid rule and forged acquisition fail closed',()=>{
+ const a=start(investmentFixture()),b=advance(a,120);
+ const bad=structuredClone(b);bad.publicFinance.capital.replacementRules[0].priority=0;
+ assert.throws(()=>advance(bad,240),/Changed municipal capital contract/);
+ const forged=structuredClone(b);forged.municipalCapitalTransactions[0].costOre=1;
+ assert.throws(()=>publicFinanceReview(forged),/Invalid automatic municipal acquisition/);
+ const f=investmentFixture();f.finance.capital.replacementRules[0].assetId='unknown';
+ assert.throws(()=>start(f),/Invalid municipal replacement rule/);
+ const x={synthetic:true,accepted:true,id:'manual',assetId:'manual',slotId:'truck',costOre:1,usefulLifeDays:1,minute:0};
+ assert.throws(()=>recordMunicipalAcquisition(a,x),/Automatic municipal slot reserved/);
+});

@@ -58,7 +58,8 @@ export function municipalInfrastructureReview(pilot,assets){
 }
 
 // 9D-82B: deterministic, budget-limited maintenance proposals.
-export function municipalMaintenancePlan(infrastructure,policies,{availableOre,protectedOre=0,existingOrders=[]}={}){
+/** @param {{availableOre:number, protectedOre?:number, existingOrders?:Array<{assetId:string,status:string}>}} [funds] */
+export function municipalMaintenancePlan(infrastructure,policies,{availableOre,protectedOre=0,existingOrders=[]}={availableOre:NaN}){
  const int=(n,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
  if(infrastructure?.synthetic!==true||infrastructure.authority!=='read-only'||!int(infrastructure.minute)||!Array.isArray(infrastructure.assets)||!Array.isArray(policies)||!int(availableOre)||!int(protectedOre)||!Array.isArray(existingOrders))throw Error('Invalid maintenance planning input');
  const assets=new Map(infrastructure.assets.map(a=>[a.assetId,a])),seen=new Set(),pending=new Set();

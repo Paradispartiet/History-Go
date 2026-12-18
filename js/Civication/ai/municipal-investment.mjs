@@ -1,5 +1,6 @@
 // 9D-83A: indicative capital allocation, never a treasury transaction.
-export function municipalInvestmentPlan(review, policies, {availableOre, protectedOre=0, capitalBudgetOre, pendingOre=0}={}){
+/** @param {{availableOre:number, protectedOre?:number, capitalBudgetOre:number, pendingOre?:number}} [funds] */
+export function municipalInvestmentPlan(review, policies, {availableOre, protectedOre=0, capitalBudgetOre, pendingOre=0}={availableOre:NaN,capitalBudgetOre:NaN}){
  const int=(x,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
  if(review?.synthetic!==true||review.authority!=='read-only'||!int(review.minute)||!Array.isArray(review.assets)||!Array.isArray(policies)||![availableOre,protectedOre,capitalBudgetOre,pendingOre].every(x=>int(x)))throw Error('Invalid capital planning input');
  const assets=new Map(review.assets.map(a=>[a.assetId,a])), seen=new Set();

@@ -2,6 +2,7 @@
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
 import {municipalCapitalLedger} from './municipal-capital-ledger.mjs';
+import {municipalInvestmentPlan} from './municipal-investment.mjs';
 import {infrastructureFromServiceReview} from './municipal-infrastructure.mjs';
 import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
 import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWorkCommitments} from './freight-batch.mjs';
@@ -440,7 +441,7 @@ export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null
   p.learning={};
  }
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
- if(publicFinance!==null){fiscalPolicy(publicFinance);s.publicFinance=structuredClone(publicFinance);if(publicFinance.capital!==undefined){s.municipalCapitalTransactions=[];publicCapitalState(s);}}
+ if(publicFinance!==null){fiscalPolicy(publicFinance);s.publicFinance=structuredClone(publicFinance);if(publicFinance.capital!==undefined){s.municipalCapitalTransactions=[];if(publicFinance.capital.replacementRules!==undefined)s.calendar.municipalCapitalContract=structuredClone(publicFinance.capital);publicCapitalState(s);}}
  validateFamily(s);
  syncFoodBudgets(s);
  initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);initializeCulture(s);initializeBusinesses(s,true);if(freightConfig!==null)initializeFreightPilot(s,freightConfig);else if(Object.values(s.calendar.catalog).some(e=>e.businessEmployment?.production?.freightInputs))throw Error('Delivered material recipe requires freight pilot');return s;
@@ -940,21 +941,77 @@ export function publicServiceStaffingReview(s){
  const rows=s.career.catalog.jobs.map(j=>({job:j,demand:publicServiceStaffing(s,j)})).filter(x=>x.demand).map(({job,demand})=>({...demand,fundedNewWorkers:fundedVacancies(s,job,Math.max(0,demand.positions-demand.employed),false)}));
  return {synthetic:true,authority:'read-only',minute:s.calendar.minute,rows,scope:'Observed queue limits new hires and new work reservations; no dismissal, no forecast, no guaranteed immediate service. Shared treasury limits each booking.'};
 }
+// 9D-83C5: authorized one-time purchases for existing physical asset slots.
+const municipalPurchaseId=slot=>JSON.stringify(['9d83-replacement-order',slot]);
+function municipalReplacementRules(s){
+ const p=s.publicFinance?.capital,rs=p?.replacementRules;
+ const contract=s.calendar.municipalCapitalContract;
+ if(JSON.stringify(contract??null)!==JSON.stringify(rs===undefined?null:p))throw Error('Changed municipal capital contract');
+ if(rs===undefined)return [];
+ const infrastructure=s.publicFinance?.publicEmployment?.infrastructure;
+ if(!infrastructure||!Array.isArray(rs)||!rs.length||rs.length>200||new Set(rs.map(r=>r?.assetId)).size!==rs.length)throw Error('Invalid municipal replacement rules');
+ for(const r of rs){
+  if(r?.synthetic!==true||r.accepted!==true||!infrastructure.assets.some(a=>a.assetId===r.assetId)||!int(r.priority)||r.priority>100||!int(r.usefulLifeDays)||r.usefulLifeDays<1||r.usefulLifeDays>36500)throw Error('Invalid municipal replacement rule');
+ }
+ return rs;
+}
 function publicCapitalState(s){
  const p=s.publicFinance?.capital;
- if(!p){if(s.municipalCapitalTransactions!==undefined)throw Error('Capital transactions without policy');return null;}
+ if(!p){if(s.municipalCapitalTransactions!==undefined||s.calendar.municipalCapitalContract!==undefined)throw Error('Capital transactions without policy');return null;}
  if(p.synthetic!==true||p.accepted!==true||!int(p.budgetOre)||!Array.isArray(s.municipalCapitalTransactions))throw Error('Invalid capital policy');
+ const rules=municipalReplacementRules(s);
+ for(const x of s.municipalCapitalTransactions){
+  const r=rules.find(r=>r.assetId===x?.slotId);
+  if(!r&&x?.automaticReplacement!==true)continue;
+  const a=s.publicFinance.publicEmployment?.infrastructure?.assets.find(a=>a.assetId===x.slotId);
+  if(!r||!a||x.automaticReplacement!==true||x.id!==municipalPurchaseId(r.assetId)||x.assetId!==x.id||x.costOre!==a.replacementEstimateOre||x.usefulLifeDays!==r.usefulLifeDays||!int(x.minute)||x.minute<a.commissionedMinute||x.minute%STEP||(x.replacesAssetId??null)!==null)throw Error('Invalid automatic municipal acquisition');
+ }
  return municipalCapitalLedger({openingCashOre:p.budgetOre,capitalBudgetOre:p.budgetOre,minute:s.calendar.minute,transactions:s.municipalCapitalTransactions});
 }
-export function recordMunicipalAcquisition(state,transaction){
- validate(state);
- const s=structuredClone(state),p=s.publicFinance?.capital;
+function appendMunicipalAcquisition(s,transaction){
+ const p=s.publicFinance?.capital;
  if(!p||transaction?.minute!==s.calendar.minute)throw Error('Capital policy and current minute required');
  const t=publicTreasury(s),floor=s.publicFinance.publicEmployment?.minimumTreasuryOre??0;
  if(!int(transaction.costOre)||transaction.costOre>t.availableOre-floor-(t.budget?.protectedAssistanceOre??0))throw Error('Insufficient municipal funds');
  s.municipalCapitalTransactions.push(structuredClone(transaction));
  publicTreasury(s);
- return s;
+}
+export function recordMunicipalAcquisition(state,transaction){
+ validate(state);
+ if(transaction?.automaticReplacement===true||municipalReplacementRules(state).some(r=>r.assetId===transaction?.slotId))throw Error('Automatic municipal slot reserved');
+ const s=structuredClone(state);appendMunicipalAcquisition(s,transaction);return s;
+}
+function municipalInvestmentState(s){
+ const rules=municipalReplacementRules(s);if(!rules.length)return null;
+ const p=s.publicFinance.publicEmployment,service=publicServiceState(s),review=municipalAssetReview(s,service),t=publicTreasury(s);
+ const reservedSlots=new Set(s.municipalCapitalTransactions.map(x=>x.slotId));
+ const deferred=[],eligible=[];
+ for(const r of rules){
+  const a=review.assets.find(a=>a.assetId===r.assetId),declared=p.infrastructure.assets.find(a=>a.assetId===r.assetId);
+  if(reservedSlots.has(r.assetId)){deferred.push({assetId:r.assetId,reason:'purchased-awaiting-commissioning'});continue;}
+  if(a.status!=='replacement-review')continue;
+  if(review.orders.some(o=>o.assetId===r.assetId&&o.status==='pending')||declared.maintenanceRequests.some(m=>p.serviceRequests.some(x=>x.serviceId===m.serviceId&&x.id===m.requestId)&&(service.rows.find(x=>x.serviceId===m.serviceId)?.requests.find(x=>x.requestId===m.requestId)?.remainingUnits??1)>0)){deferred.push({assetId:r.assetId,reason:'pending-maintenance'});continue;}
+  eligible.push(r);
+ }
+ // Protect outstanding ordinary service work, up to the remaining payroll appropriation.
+ let backlogOre=0;
+ for(const row of service.rows){
+  const capacity=p.services.find(x=>x.serviceId===row.serviceId),job=s.career.catalog.jobs.find(j=>j.id===row.jobId);
+  const work=Math.ceil(Math.max(0,row.backlogUnits-row.pendingBlocks*capacity.unitsPerBlock)/capacity.unitsPerBlock)*Math.floor(job.wageOrePerHour*s.calendar.catalog[job.eventId].durationMinutes/60);
+  if(!int(work)||!int(backlogOre+work))throw Error('Unsafe municipal backlog cost');
+  backlogOre+=work;
+ }
+ const protectedOre=p.minimumTreasuryOre+(t.budget?.protectedAssistanceOre??0)+Math.min(backlogOre,t.publicPayroll.remainingOre);
+ const plan=municipalInvestmentPlan(review,eligible,{availableOre:t.availableOre,protectedOre,capitalBudgetOre:t.capital.remainingCapitalBudgetOre});
+ return {...plan,protectedOre,deferred:[...deferred,...plan.deferred],scope:'Authorized synthetic capital purchase; physical commissioning and capacity changes are separate.'};
+}
+export function publicMunicipalInvestmentReview(s){validate(s);return municipalInvestmentState(s);}
+function planMunicipalCapital(s){
+ const plan=municipalInvestmentState(s);if(!plan)return;
+ for(const r of plan.proposals){
+  const id=municipalPurchaseId(r.assetId);
+  appendMunicipalAcquisition(s,{synthetic:true,accepted:true,automaticReplacement:true,id,assetId:id,slotId:r.assetId,minute:s.calendar.minute,costOre:r.costOre,usefulLifeDays:r.usefulLifeDays,replacesAssetId:null});
+ }
 }
 function publicTreasury(s){
  if(!s.publicFinance)return null;
@@ -2310,6 +2367,7 @@ function choose(s){
  planMunicipalMaintenance(s);
  runLaborMarket(s,fundedVacancies,advertisedBusinessWage,acceptAdvertisedWage,mayApplyForBusinessWage);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding,recordStrategicSource);
+ planMunicipalCapital(s);
  planColleagueDinners(s);
  const retraining=s.publicFinance?.retraining,proposals=retraining?competenceMarket(s,{retrainingOnly:true}).proposals:[];
  const ordinary=Object.values(s.profiles).some(p=>p.careerPolicy?.marketStudy===true)?competenceMarket(s).proposals:[];
@@ -5185,7 +5243,7 @@ export function societySupplyDisruptionScenario(state,{disruption,toMinute,baske
    producedRetailReceiptsOre:sum(products,p=>p.retailReceiptsOre),intermediateWholesaleOre:supply.paidOre,
    wholesaleTransfers:supply.completed.length,businessOperatingResultOre:b.operatingResultOre,
    wageTaxOre:g?.taxOre??null,businessTaxOre:g?(g.businessTaxOre??0):null,
-   publicSpendingOre:g?safe(g.assistanceOre+g.educationPaidOre+(g.publicPayroll?.paidOre??0)):null};
+   publicSpendingOre:g?safe(g.assistanceOre+g.educationPaidOre+(g.publicPayroll?.paidOre??0)+(g.capitalPaidOre??0)):null};
   const stocks={householdCashOre:h.cash.totalOre,householdArrearsOre:h.arrearsOre,businessCashOre:b.cashOre,
    businessArrearsOre:sum(b.rows,p=>p.arrearsOre),unpaidWagesOre:h.wages.unpaidOre,
    governmentCashOre:g?.balanceOre??null,employmentContracts:r.employment.employed};
