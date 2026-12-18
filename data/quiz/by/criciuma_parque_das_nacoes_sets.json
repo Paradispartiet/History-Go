@@ -1,0 +1,1021 @@
+{
+  "targetId": "criciuma_parque_das_nacoes",
+  "categoryId": "by",
+  "sources": {
+    "early": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+    "ann": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+    "portal": "https://viva.criciuma.sc.gov.br/pontoturistico/23",
+    "train": "https://viva.criciuma.sc.gov.br/pontoturistico/40"
+  },
+  "production_context": {
+    "manifest_category": "by",
+    "source_brief": "data/quiz/production_briefs/by/criciuma_parque_das_nacoes.json",
+    "context_artifact": "data/quiz/production_context/by/criciuma_parque_das_nacoes.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/by/pensum_by.json",
+      "emner": "data/fag/by/emner_by.json",
+      "fagkart": "data/fag/by/fagkart_by.json",
+      "methods": "data/fag/by/methods_by.json",
+      "supersetQuizMal": "data/fag/by/supersetQUIZMAL_by.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "kur_by_03_infrastruktur_og_bevegelse",
+      "kur_by_04_historiske_lag_og_transformasjon",
+      "kur_by_07_gronn_blaa_og_offentlig_natur"
+    ],
+    "emne_ids": [
+      "em_by_historiske_lag_i_hverdagsrom",
+      "em_by_parker_som_sosial_infrastruktur",
+      "em_by_gangstrommer_snarveier"
+    ],
+    "topic_hook_ids": [
+      "ark_bygningstyper",
+      "bolig_endring_tid",
+      "byliv_aapne_rom",
+      "byliv_opphold_vs_gjennomgang"
+    ],
+    "method_ids": [
+      "met_feltobservasjon",
+      "met_tilgjengelighetsaudit",
+      "met_arkiv_minne_spor",
+      "met_for_etter"
+    ],
+    "thinker_ids": [
+      "william_h_whyte"
+    ],
+    "works": [
+      "The Social Life of Small Urban Spaces"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/by/",
+        "data/quizcards/by/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Eksisterende 11 kildepåstander og lesestoff gjenbrukes. Ingen aktiv stedsquiz funnet."
+      ],
+      "knowledge_migration": [
+        "Stabile ID-er for nye spørsmål; eksisterende steds- og tekst-claim-ID-er beholdt."
+      ]
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Avgrenset offentlig bypark med tre sett om navnet, ulike funksjoner og kildebelegg."
+    },
+    "held_back_candidates": []
+  },
+  "sets": [
+    {
+      "set_id": "by_criciuma_parque_das_nacoes_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Fra arrangementsplass til park",
+      "questions": [
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_01",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_1_q1",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "I hvilken bydel ligger Parque das Nações?",
+          "options": [
+            "Pinheirinho",
+            "Santa Luzia",
+            "Próspera",
+            "Rio Maina"
+          ],
+          "answer": "Próspera",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Parken ligger i Próspera i Criciúma.",
+          "difficulty": 1,
+          "emne_id": "em_by_parker_som_sosial_infrastruktur",
+          "claim_id": "claim_criciuma_parque_das_nacoes_01",
+          "claim_basis": "Parken ligger i Próspera i Criciúma.",
+          "source": [
+            "ann"
+          ],
+          "sources": [
+            {
+              "source_id": "ann",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCCs 11-årsomtale (2022): forhistorie, navn og nye tjenester"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_cbe31c73c90a",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_cbe31c73c90a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_02",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_1_q2",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva ble området brukt til før parken ble bygget?",
+          "options": [
+            "Midlertidige arrangementer",
+            "Fast gruveutstilling",
+            "Togverksted for parkbanen",
+            "Kommunalt plantearkiv"
+          ],
+          "answer": "Midlertidige arrangementer",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Før parkbyggingen ble området brukt til midlertidige arrangementer.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_parque_das_nacoes_02",
+          "claim_basis": "Før parkbyggingen ble området brukt til midlertidige arrangementer.",
+          "source": [
+            "ann"
+          ],
+          "sources": [
+            {
+              "source_id": "ann",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCCs 11-årsomtale (2022): forhistorie, navn og nye tjenester"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_920cf72e13aa",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_920cf72e13aa"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_03",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_1_q3",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva var det ved kjøpesenteret som allerede bar Naspolinis navn?",
+          "options": [
+            "En jernbanestasjon",
+            "Et eldresenter",
+            "En skolegård",
+            "En liten plass"
+          ],
+          "answer": "En liten plass",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "En liten plass ved kjøpesenteret bar den tidligere ordførerens navn.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_parque_das_nacoes_03",
+          "claim_basis": "En liten plass ved kjøpesenteret bar den tidligere ordførerens navn.",
+          "source": [
+            "ann"
+          ],
+          "sources": [
+            {
+              "source_id": "ann",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCCs 11-årsomtale (2022): forhistorie, navn og nye tjenester"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_9f33b2f2276e",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_9f33b2f2276e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_05",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_1_q4",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva åpnet 27. september 2011?",
+          "options": [
+            "Turistinformasjonen i parken",
+            "Parque das Nações",
+            "Møtestedet for eldre",
+            "Originalstasjonen for jernbanen"
+          ],
+          "answer": "Parque das Nações",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kommunen oppgir at parken ble innviet 27. september 2011.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_parque_das_nacoes_05",
+          "claim_basis": "Kommunen oppgir at parken ble innviet 27. september 2011.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC om parkens 150 første dager (2012)"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_63910e2d0929",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_63910e2d0929"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_06",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_1_q5",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva fikk forskjellige baner i parken?",
+          "options": [
+            "Tog og biler",
+            "Busser og varebiler",
+            "Gående og syklende",
+            "Motorsykler og lastebiler"
+          ],
+          "answer": "Gående og syklende",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Anlegget fikk egne gang- og sykkelbaner og en flerbruksbane.",
+          "difficulty": 1,
+          "emne_id": "em_by_gangstrommer_snarveier",
+          "claim_id": "claim_criciuma_parque_das_nacoes_06",
+          "claim_basis": "Anlegget fikk egne gang- og sykkelbaner og en flerbruksbane.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC om parkens 150 første dager (2012)"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_379f64e1624b",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_379f64e1624b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_07",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_1_q6",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilke to innslag nevner den tidlige parkomtalen?",
+          "options": [
+            "En innsjø og en scene",
+            "Et hotell og en stasjonshall",
+            "En foss og et badeland",
+            "Et bibliotek og et rådhus"
+          ],
+          "answer": "En innsjø og en scene",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "FCC beskriver en innsjø og en stor scene for opptredener.",
+          "difficulty": 1,
+          "emne_id": "em_by_parker_som_sosial_infrastruktur",
+          "claim_id": "claim_criciuma_parque_das_nacoes_07",
+          "claim_basis": "FCC beskriver en innsjø og en stor scene for opptredener.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC om parkens 150 første dager (2012)"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_a24c22b1cffe",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_a24c22b1cffe"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_08",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_1_q7",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken tidlig forbedring fikk gangbanen?",
+          "options": [
+            "Den ble gjort til jernbane",
+            "Den ble asfaltert",
+            "Den fikk tak over hele strekningen",
+            "Den ble flyttet til kjøpesenteret"
+          ],
+          "answer": "Den ble asfaltert",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Under de første forbedringene ble gangbanen asfaltert.",
+          "difficulty": 1,
+          "emne_id": "em_by_gangstrommer_snarveier",
+          "claim_id": "claim_criciuma_parque_das_nacoes_08",
+          "claim_basis": "Under de første forbedringene ble gangbanen asfaltert.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC om parkens 150 første dager (2012)"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_87c66ed7a479",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_87c66ed7a479"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "by_criciuma_parque_das_nacoes_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Flere måter å bruke parken på",
+      "questions": [
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_09",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_2_q1",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken tjeneste sa parkledelsen i 2022 at de hadde åpnet året før?",
+          "options": [
+            "Et nytt trafikkontor",
+            "Et skolemuseum",
+            "En togterminal",
+            "Turistinformasjon"
+          ],
+          "answer": "Turistinformasjon",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "I 2022 fortalte parkledelsen at de hadde åpnet et turistinformasjonssenter året før.",
+          "difficulty": 2,
+          "emne_id": "em_by_parker_som_sosial_infrastruktur",
+          "claim_id": "claim_criciuma_parque_das_nacoes_09",
+          "claim_basis": "I 2022 fortalte parkledelsen at de hadde åpnet et turistinformasjonssenter året før.",
+          "source": [
+            "ann"
+          ],
+          "sources": [
+            {
+              "source_id": "ann",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCCs 11-årsomtale (2022): forhistorie, navn og nye tjenester"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_260ccd39879d",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_260ccd39879d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_10",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_2_q2",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvem var det nye møtestedet som ble omtalt tidlig i 2022, beregnet på?",
+          "options": [
+            "Pendlere med tog",
+            "Eldre",
+            "Besøkende skoleklasser",
+            "Idrettsutøvere i lag"
+          ],
+          "answer": "Eldre",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Parkledelsen omtalte åpningen av et sosialt møtested for eldre tidlig i 2022.",
+          "difficulty": 2,
+          "emne_id": "em_by_parker_som_sosial_infrastruktur",
+          "claim_id": "claim_criciuma_parque_das_nacoes_10",
+          "claim_basis": "Parkledelsen omtalte åpningen av et sosialt møtested for eldre tidlig i 2022.",
+          "source": [
+            "ann"
+          ],
+          "sources": [
+            {
+              "source_id": "ann",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCCs 11-årsomtale (2022): forhistorie, navn og nye tjenester"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_505b3bc696a0",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_505b3bc696a0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_portal_street",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_2_q3",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken gate oppgir reiselivsiden for selve parken?",
+          "options": [
+            "Avenida Gabriel Zanette",
+            "Rua São José",
+            "Rua Henrique Lage",
+            "Rua João Pessoa"
+          ],
+          "answer": "Avenida Gabriel Zanette",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Kommunens reiselivsside oppgir Avenida Gabriel Zanette i Próspera som parkens gateadresse.",
+          "difficulty": 2,
+          "emne_id": "em_by_parker_som_sosial_infrastruktur",
+          "claim_id": "claim_criciuma_parque_das_nacoes_quiz_portal_street",
+          "claim_basis": "Kommunens reiselivsside oppgir Avenida Gabriel Zanette i Próspera som parkens gateadresse.",
+          "source": [
+            "portal"
+          ],
+          "sources": [
+            {
+              "source_id": "portal",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/23",
+              "title": "Viva Criciúma: identitet, park og gateadresse i Próspera"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_5394a2e14378",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_5394a2e14378"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_role",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_2_q4",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken offentlig rolle hadde personen parken ble oppkalt etter?",
+          "options": [
+            "Stasjonsmester",
+            "Biskop",
+            "Ordfører",
+            "Leder for jernbanemuseet"
+          ],
+          "answer": "Ordfører",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "FCC omtaler Cincinato Naspolini som tidligere ordfører i Criciúma.",
+          "difficulty": 2,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_parque_das_nacoes_quiz_role",
+          "claim_basis": "FCC omtaler Cincinato Naspolini som tidligere ordfører i Criciúma.",
+          "source": [
+            "ann"
+          ],
+          "sources": [
+            {
+              "source_id": "ann",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCCs 11-årsomtale (2022): forhistorie, navn og nye tjenester"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_5eb3b12499a2",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_5eb3b12499a2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_sport",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_2_q5",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken bane nevnes sammen med basketball og flerbruk i den tidlige omtalen?",
+          "options": [
+            "Skøytebane med kunstis",
+            "Bowlingbane i kjøpesenteret",
+            "Innendørs tennisbane",
+            "Fotballbane med gress"
+          ],
+          "answer": "Fotballbane med gress",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "FCCs tidlige parkomtale nevner blant annet en fotballbane med gress.",
+          "difficulty": 2,
+          "emne_id": "em_by_parker_som_sosial_infrastruktur",
+          "claim_id": "claim_criciuma_parque_das_nacoes_quiz_sport",
+          "claim_basis": "FCCs tidlige parkomtale nevner blant annet en fotballbane med gress.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC om parkens 150 første dager (2012)"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_0d6756c47e18",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_0d6756c47e18"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_04",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_2_q6",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvorfor fikk den nye parken navnet Cincinato Naspolini, ifølge FCC?",
+          "options": [
+            "Den videreførte navnet fra naboplassen",
+            "Den ble tegnet av Naspolini",
+            "Den var hans private hage",
+            "Den tok navn etter en togmodell"
+          ],
+          "answer": "Den videreførte navnet fra naboplassen",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Parknavnet hedrer den tidligere ordføreren Cincinato Naspolini.",
+          "difficulty": 2,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_parque_das_nacoes_04",
+          "claim_basis": "Parknavnet hedrer den tidligere ordføreren Cincinato Naspolini.",
+          "source": [
+            "ann"
+          ],
+          "sources": [
+            {
+              "source_id": "ann",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCCs 11-årsomtale (2022): forhistorie, navn og nye tjenester"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_6378f570cbdf",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_6378f570cbdf"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_11",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_2_q7",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken betydning knytter FCC til de ulike folkegruppene i parkens formidling?",
+          "options": [
+            "Parken viser hvor gruppene bor nå",
+            "Parken beviser hvor mange som innvandret",
+            "Parken minner om grupper som preget Criciúma",
+            "Parken erstattet de eldste bydelenes navn"
+          ],
+          "answer": "Parken minner om grupper som preget Criciúma",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "FCC knytter parkens oppgave til minnet om ulike folkegrupper i kommunens historie.",
+          "difficulty": 2,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_parque_das_nacoes_11",
+          "claim_basis": "FCC knytter parkens oppgave til minnet om ulike folkegrupper i kommunens historie.",
+          "source": [
+            "ann",
+            "portal"
+          ],
+          "sources": [
+            {
+              "source_id": "ann",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCCs 11-årsomtale (2022): forhistorie, navn og nye tjenester"
+            },
+            {
+              "source_id": "portal",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/23",
+              "title": "Viva Criciúma: identitet, park og gateadresse i Próspera"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_3051a122c20f",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_3051a122c20f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "by_criciuma_parque_das_nacoes_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hva dokumenterer kilden?",
+      "questions": [
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_two_ids",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_3_q1",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva skiller parkbanen fra Parque das Nações som sted?",
+          "options": [
+            "Banen er den samme som hele bydelen",
+            "Banen er én attraksjon inne i parken",
+            "Banen er et annet navn for parken",
+            "Banen går mellom parken og Siderópolis"
+          ],
+          "answer": "Banen er én attraksjon inne i parken",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Kommunen omtaler den lille parkbanen som en egen attraksjon inne i Parque das Nações.",
+          "difficulty": 3,
+          "emne_id": "em_by_parker_som_sosial_infrastruktur",
+          "claim_id": "claim_criciuma_parque_das_nacoes_quiz_two_ids",
+          "claim_basis": "Kommunen omtaler den lille parkbanen som en egen attraksjon inne i Parque das Nações.",
+          "source": [
+            "train"
+          ],
+          "sources": [
+            {
+              "source_id": "train",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/40",
+              "title": "Viva Criciúma: parkbanen som avgrenset egen attraksjon"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_8ea4de2050de",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_8ea4de2050de"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_use",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_3_q2",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvordan bidrar scene og gangbane på ulike måter?",
+          "options": [
+            "Scenen erstatter gangbanen når det regner",
+            "Gangbanen fungerer som scene til daglig",
+            "Gangbanen er adskilt fra all annen parkbruk",
+            "Scenen gir plass for opptredener, banen for ferdsel"
+          ],
+          "answer": "Scenen gir plass for opptredener, banen for ferdsel",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Tidlig parkomtale lister en scene for opptredener og en separat bane for ferdsel til fots.",
+          "difficulty": 3,
+          "emne_id": "em_by_gangstrommer_snarveier",
+          "claim_id": "claim_criciuma_parque_das_nacoes_quiz_use",
+          "claim_basis": "Tidlig parkomtale lister en scene for opptredener og en separat bane for ferdsel til fots.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC om parkens 150 første dager (2012)"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_491c446eccfc",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_491c446eccfc"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_after",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_3_q3",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva skiller åpningen av møtestedet for eldre fra åpningen av parken?",
+          "options": [
+            "De åpnet samtidig på hver sin side av parken",
+            "Møtestedet fantes før alle arrangementene",
+            "Møtestedet ble lagt til mange år senere",
+            "Parken ble åpnet da møtestedet ble nedlagt"
+          ],
+          "answer": "Møtestedet ble lagt til mange år senere",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Parken åpnet i 2011, mens parkledelsen oppgir at møtestedet for eldre åpnet tidlig i 2022.",
+          "difficulty": 3,
+          "emne_id": "em_by_parker_som_sosial_infrastruktur",
+          "claim_id": "claim_criciuma_parque_das_nacoes_quiz_after",
+          "claim_basis": "Parken åpnet i 2011, mens parkledelsen oppgir at møtestedet for eldre åpnet tidlig i 2022.",
+          "source": [
+            "ann",
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "ann",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCCs 11-årsomtale (2022): forhistorie, navn og nye tjenester"
+            },
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC om parkens 150 første dager (2012)"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_4c32d3bdcfe5",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_4c32d3bdcfe5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_count",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_3_q4",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvordan kan du undersøke om parken brukes annerledes på arrangementsdager?",
+          "options": [
+            "Tell bevegelse og opphold i like lange tidsrom",
+            "Tell bare det største publikummet",
+            "Bruk programmet som fasit for frammøte",
+            "Tell skilt og bruk dem som besøkstall"
+          ],
+          "answer": "Tell bevegelse og opphold i like lange tidsrom",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Den tidlige omtalen nevner både arrangementer og daglige aktiviteter, men et slikt skille må måles på sammenlignbare dager.",
+          "difficulty": 3,
+          "emne_id": "em_by_gangstrommer_snarveier",
+          "claim_id": "claim_criciuma_parque_das_nacoes_quiz_count",
+          "claim_basis": "Den tidlige omtalen nevner både arrangementer og daglige aktiviteter, men et slikt skille må måles på sammenlignbare dager.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC om parkens 150 første dager (2012)"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_a64a03d02ce4",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_a64a03d02ce4"
+          ],
+          "method_id": "met_feltobservasjon",
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/by/methods_by.json",
+            "data/fag/by/emner_by.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_street",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_3_q5",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Reiselivssiden oppgir en gateadresse. Hva må du kontrollere før adressen blir et innsjekkspunkt?",
+          "options": [
+            "Hvor nærmeste butikk har postadresse",
+            "Hvor en lovlig offentlig inngang faktisk ligger",
+            "Hvilket gatehjørne som er mest fotografert",
+            "Hvilken kartnål som ligger nærmest sjøkanten"
+          ],
+          "answer": "Hvor en lovlig offentlig inngang faktisk ligger",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Kommunens gateadresse er et stedsanker, ikke et verifisert punkt for en tilgjengelig offentlig inngang.",
+          "difficulty": 3,
+          "emne_id": "em_by_gangstrommer_snarveier",
+          "claim_id": "claim_criciuma_parque_das_nacoes_quiz_street",
+          "claim_basis": "Kommunens gateadresse er et stedsanker, ikke et verifisert punkt for en tilgjengelig offentlig inngang.",
+          "source": [
+            "portal"
+          ],
+          "sources": [
+            {
+              "source_id": "portal",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/23",
+              "title": "Viva Criciúma: identitet, park og gateadresse i Próspera"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_1b1c3e5c8d84",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_1b1c3e5c8d84"
+          ],
+          "method_id": "met_tilgjengelighetsaudit",
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/by/methods_by.json",
+            "data/fag/by/emner_by.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_archive",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_3_q6",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Parkledelsen sa i 2022 at et møtested var åpnet. Hva kan du ikke slå fast på det grunnlaget alene?",
+          "options": [
+            "At ledelsen omtalte et eget møtested",
+            "At omtalen skiller møtestedet fra den gamle plassen",
+            "At opplysningen ble gitt lenge etter parkåpningen",
+            "Om møtestedet fortsatt er i drift i dag"
+          ],
+          "answer": "Om møtestedet fortsatt er i drift i dag",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Parkledelsens utsagn er datert til 2022 og viser åpningen, ikke nåværende drift eller åpningstider.",
+          "difficulty": 3,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_parque_das_nacoes_quiz_archive",
+          "claim_basis": "Parkledelsens utsagn er datert til 2022 og viser åpningen, ikke nåværende drift eller åpningstider.",
+          "source": [
+            "ann"
+          ],
+          "sources": [
+            {
+              "source_id": "ann",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCCs 11-årsomtale (2022): forhistorie, navn og nye tjenester"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_cdebe4f4c619",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_cdebe4f4c619"
+          ],
+          "method_id": "met_arkiv_minne_spor",
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/by/methods_by.json",
+            "data/fag/by/emner_by.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_parque_das_nacoes_photo",
+          "quiz_id": "by_criciuma_parque_das_nacoes_set_3_q7",
+          "targetId": "criciuma_parque_das_nacoes",
+          "placeId": "criciuma_parque_das_nacoes",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva mangler et nærbilde av stasjonskopien for at vi skal forstå hvordan folk møtes i resten av Parque das Nações?",
+          "options": [
+            "Bildet viser for mange ulike parkfunksjoner",
+            "Stasjonsstedet ligger utenfor hele parkens område",
+            "Bildet viser bare én del av parkanlegget",
+            "Et nærbilde viser alle parkens innganger samtidig"
+          ],
+          "answer": "Bildet viser bare én del av parkanlegget",
+          "answerIndex": 2,
+          "question_type": "theory",
+          "knowledge": "Parkbanen og stasjonskopien er avgrensede innslag i parken og dokumenterer ikke resten av byrommet.",
+          "difficulty": 3,
+          "emne_id": "em_by_parker_som_sosial_infrastruktur",
+          "claim_id": "claim_criciuma_parque_das_nacoes_quiz_photo",
+          "claim_basis": "Parkbanen og stasjonskopien er avgrensede innslag i parken og dokumenterer ikke resten av byrommet.",
+          "source": [
+            "train",
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "train",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/40",
+              "title": "Viva Criciúma: parkbanen som avgrenset egen attraksjon"
+            },
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC om parkens 150 første dager (2012)"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_parque_das_nacoes_106e13c7fa21",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_parque_das_nacoes_106e13c7fa21"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "topic_hook_id": "byliv_aapne_rom",
+          "thinker_id": "william_h_whyte",
+          "work": "The Social Life of Small Urban Spaces",
+          "theory_ref": {
+            "topic_hook_id": "byliv_aapne_rom",
+            "thinker_id": "william_h_whyte",
+            "work": "The Social Life of Small Urban Spaces",
+            "why_it_helps": "Whyte skiller et byroms utforming fra det folk faktisk gjør der. Et bilde av stasjonen kan vise kopien, men bruk må undersøkes på flere steder i parken."
+          },
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/emner_by.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import vm from "node:vm";
 
 const read = path => fs.readFileSync(path, "utf8");
 
@@ -30,7 +31,7 @@ test("profile.html is the canonical Min samling home", () => {
   assert.match(profile, /<\/header>\s*<nav class="profile-tabs"/);
   assert.match(profile, /js\/ui\/personal-collection-v1\.js/);
   assert.match(profile, /css\/personal-collection-v1\.css/);
-  assert.match(profile, /Det du har oppdaget\.<br>Samlet på ett sted\./);
+  assert.doesNotMatch(profile, /Det du har oppdaget\.|Samlet på ett sted\./);
   assert.match(collectionRuntime, /visited_places/);
   assert.match(collectionRuntime, /people_collected/);
   assert.match(collectionRuntime, /hg_knowledge_entries_v2/);
@@ -87,7 +88,10 @@ test("Knowledge keeps language atlas, source and place provenance", () => {
 
 test("the collection hero owns identity, collection metrics and the three primary actions", () => {
   assert.match(profile, /data-personal-collection-hero="1"/);
-  assert.match(profile, /Min samling · <strong id="profileName"/);
+  assert.match(profile, /id="hgPersonalProfileButton"[^>]*aria-haspopup="dialog"/);
+  assert.match(profile, /id="profileName"/);
+  assert.match(profile, /data-personal-avatar/);
+  assert.doesNotMatch(profile, /data-(?:tab|panel)="meg"/);
   assert.match(profile, /data-collection-count="knowledge"/);
   assert.match(profile, /data-collection-count="people"/);
   assert.match(profile, /data-collection-count="badges"/);
@@ -126,7 +130,12 @@ test("canonical relation paths can include places, people, knowledge, subjects a
   assert.match(collectionRuntime, /data-node-kind="\$\{kind\}"/);
   assert.match(collectionRuntime, /collectionRelation/);
   assert.match(collectionRuntime, /Hver sti bruker bare eksplisitte/);
-  assert.doesNotMatch(collectionRuntime, /distance|nearest|nearby/i);
+  // The explicit relationship feature may not infer connections from spatial proximity.
+  // Explore uses the existing nearbyExploreToggle navigation control independently.
+  const relationStart = collectionRuntime.indexOf("function explicitPlaceIds(");
+  const relationEnd = collectionRuntime.indexOf("function renderGeography(", relationStart);
+  assert.ok(relationStart >= 0 && relationEnd > relationStart);
+  assert.doesNotMatch(collectionRuntime.slice(relationStart, relationEnd), /distance|nearest|nearby/i);
 });
 
 test("knowledge units expose every explicit place, related people and relationship exploration", () => {
@@ -179,4 +188,30 @@ test("Spill uses one canonical tab key and keeps the independent game registry v
   assert.match(profile, /class="profile-games-grid"/);
   assert.doesNotMatch(profile, /data-(?:tab|panel)="civication"/);
   assert.match(collectionRuntime, /\["spill", "Spill"\]/);
+});
+
+
+test("device-private profile fields never enter AHA export or readback", () => {
+  const localPrivate = {"aha:account-a":{bio:"LOCAL_ONLY_A",photo:"data:image/jpeg;base64,PRIVATE",featured:["private"]},"aha:account-b":{bio:"LOCAL_ONLY_B"}};
+  const initial = {version:2,nickname:"Explorer",color:"#123456",personal_by_owner:localPrivate};
+  const values = new Map([["hg_user_profile_v1",JSON.stringify(initial)]]);
+  const storage = {getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key)};
+  const window = {dispatchEvent(){}};
+  const context = vm.createContext({window,localStorage:storage,document:{currentScript:{getAttribute:()=>"1"},getElementById:()=>null},CustomEvent:class {},Event:class {},console});
+  vm.runInContext(aha,context);
+  window.HistoryGoAHAAuth.syncHistoryGoPayload = null;
+  const payload = JSON.parse(window.exportHistoryGoData());
+  assert.deepEqual(payload.local_profile,{version:2,nickname:"Explorer",color:"#123456"});
+  assert(!JSON.stringify(payload).includes("LOCAL_ONLY"));
+  const remote = {local_profile:{version:2,place:"Oslo",personal_by_owner:{"aha:account-a":{bio:"REMOTE_PRIVATE"}},photo:"REMOTE_PHOTO"}};
+  assert.equal(window.HistoryGoAHAAuth.applyHistoryGoPayload(remote).ok,true);
+  const restored = JSON.parse(storage.getItem("hg_user_profile_v1"));
+  assert.deepEqual(restored.personal_by_owner,localPrivate);
+  assert.equal(restored.place,"Oslo");
+  assert.equal(restored.photo,undefined);
+  assert(!storage.getItem("aha_import_payload_v1").includes("REMOTE_PRIVATE"));
+  assert(!storage.getItem("aha_import_payload_v1").includes("REMOTE_PHOTO"));
+  const cleaned = vm.runInContext('hgAhaShareableLocalProfile(hgAhaMerge({personal_by_owner:{legacy:{bio:"old"}},color:"#111111"},{nickname:"new"}))',context);
+  assert.deepEqual(JSON.parse(JSON.stringify(cleaned)),{nickname:"new",color:"#111111"});
+  assert.match(aha,/enrichedPayload\.local_profile = hgAhaShareableLocalProfile\(enrichedPayload\.local_profile\)/);
 });

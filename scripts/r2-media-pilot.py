@@ -83,6 +83,38 @@ def place_inventory(root):
 def inventory(root, category="musikk"):
     if category == "musikk-steder":
         return place_inventory(root)
+    if category == "kunst-originalillustrasjoner":
+        rows = inventory(root, "kunst")
+        review = json.loads((root / "docs/R2_KUNST_SUBSET_REVIEW_20261215.json").read_text(encoding="utf-8"))
+        expected = {"design_og_form", "fotokunst", "kunsthistorie", "samtidskunst", "street_art"}
+        if (review["schema"] != "history-go-r2-kunst-subset-review-v1"
+                or review["mode"] != "inventory_only"
+                or review["approved_for_upload"] is not False
+                or review["approved_for_pages_exclusion"] is not False
+                or len(review["files"]) != 11
+                or any(x["approved_for_upload"] is not False for x in review["files"])):
+            raise ValueError("Invalid read-only Kunst review")
+        evidence = {x["path"]: x for x in review["files"]}
+        if len(evidence) != 11 or set(evidence) != {x["path"] for x in rows}:
+            raise ValueError("Kunst review does not cover all active paths")
+        mapping = json.loads((root / "data/badges/kunst.json").read_text(encoding="utf-8"))["subBadgeImages"]
+        selected = []
+        for row in rows:
+            prior = evidence[row["path"]]
+            if row["sha256"] != prior["sha256"] or row["bytes"] != prior["bytes"]:
+                raise ValueError("Kunst review bytes changed")
+            if prior["group"] == "documented_generated_origin":
+                if mapping.get(prior["id"]) != row["path"] or not prior["origin_evidence"]:
+                    raise ValueError("Kunst review active mapping or origin changed")
+                selected.append(row)
+            elif prior["group"] != "hold_for_provenance":
+                raise ValueError("Unknown Kunst review group")
+        if ({evidence[x["path"]]["id"] for x in selected} != expected
+                or len(selected) != 5 or review["selected_count"] != 5
+                or review["held_count"] != 6
+                or sum(x["bytes"] for x in selected) != review["selected_bytes"]):
+            raise ValueError("Unexpected Kunst subset scope")
+        return selected
     if category == "litteratur-undermerker":
         rows = inventory(root, "litteratur")
         artwork = json.loads((root / "data/badges/litteratur_eight_visual_candidates_20261124.json").read_text(encoding="utf-8"))
@@ -231,6 +263,40 @@ def inventory(root, category="musikk"):
                        "key": f"media/v1/{digest}/{p.name}", "content_type": content_type})
     return result
 
+def validate_kunst_upload_approval(rows, approval):
+    """Require the recorded authorization to match the exact inventoried bytes."""
+    expected_ids = {"design_og_form", "fotokunst", "kunsthistorie", "samtidskunst", "street_art"}
+    if (approval["schema"] != "history-go-r2-public-distribution-approval-v1"
+            or approval["category"] != "kunst-originalillustrasjoner"
+            or approval["approved_at"] != "2026-12-15"
+            or approval["user_statement"] != "Jeg godkjenner offentlig R2-distribusjon av de fem KI-genererte Kunst-illustrasjonene, med originalene bevart i GitHub."
+            or approval["approved_for_upload"] is not True
+            or approval["preserve_github_originals"] is not True
+            or approval["approved_for_pages_exclusion"] is not False
+            or approval["production_enabled"] is not False
+            or approval["physical_ipad_acceptance"] is not False):
+        raise ValueError("Missing exact Kunst distribution authorization")
+    approved = approval["images"]
+    if (len(approved) != 5 or {x["id"] for x in approved} != expected_ids
+            or len({x["path"] for x in approved}) != 5
+            or len(rows) != 5 or approval["total_bytes"] != 2673556
+            or sum(x["bytes"] for x in rows) != 2673556):
+        raise ValueError("Unexpected Kunst approved scope")
+    expected = sorted(({k: x[k] for k in ("path", "bytes", "sha256", "key", "content_type")}
+                       for x in approved), key=lambda x: x["path"])
+    if sorted(rows, key=lambda x: x["path"]) != expected:
+        raise ValueError("Kunst approval differs from current bytes")
+
+
+def authorized_upload(root, category, rows):
+    if category == "kunst-originalillustrasjoner":
+        approval = json.loads((root / "docs/R2_KUNST_PUBLIC_DISTRIBUTION_APPROVAL_20261215.json").read_text(encoding="utf-8"))
+        validate_kunst_upload_approval(rows, approval)
+    elif category not in {"musikk", "litteratur-undermerker"}:
+        raise ValueError("Selected pilot is inventory-only")
+    return upload(root, rows)
+
+
 def config():
     endpoint = os.environ["R2_ENDPOINT"].rstrip("/")
     bucket = os.environ["R2_BUCKET"]
@@ -281,15 +347,15 @@ def upload(root, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--category", choices=(*SCOPES, "musikk-steder", "litteratur-undermerker"), default="musikk")
+    parser.add_argument("--category", choices=(*SCOPES, "musikk-steder", "litteratur-undermerker", "kunst-originalillustrasjoner"), default="musikk")
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if args.upload and args.category not in {"musikk", "kunst", "litteratur-undermerker"}:
+    if args.upload and args.category not in {"musikk", "kunst-originalillustrasjoner", "litteratur-undermerker"}:
         parser.error("Selected pilot is inventory-only until provenance and runtime acceptance are approved")
     rows = inventory(ROOT, args.category)
     if args.upload:
-        upload(ROOT, rows)
+        authorized_upload(ROOT, args.category, rows)
     report = {"version": 1, "category": args.category, "mode": "verified-mirror" if args.upload else "inventory",
               "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
               "total_bytes": sum(x["bytes"] for x in rows), "images": rows}

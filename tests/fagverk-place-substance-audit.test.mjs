@@ -74,3 +74,34 @@ test('registryindeksen kan ikke ta tilbake stedlig innhold', () => {
   assert.match(errors, /registry-indeksen har ulovlig felt lenses/);
   assert.match(errors, /registryet eier fortsatt stedlig innhold i lenses/);
 });
+
+test('en eksakt HTTPS-kildelenke med «todos» er ikke en plassholder', () => {
+  const url = 'https://example.org/criciuma-uma-historia-de-todos.pdf#page=100';
+  const sourceFile = 'places/portuguese-link-test.json';
+  const place = {
+    id: 'portuguese-link-test',
+    externalLinks: [{ label: 'Kommunens skolebok', url }],
+    fagverk: {
+      schema: 'history_go_place_fagverk_v2',
+      level: 'micro',
+      status: 'in_production',
+      intro: 'Skoleboka viser hvordan kullindustri, transport og elektrisitet formet det lokale arbeidslivet i byen.',
+      article: [],
+      subject_ids: ['politikk'],
+      emne_ids: ['em_pol_institusjoner_styring'],
+      chapter_ids: [],
+      lenses: [],
+      guiding_questions: [],
+      concepts: [],
+      observable_traces: [],
+      source_urls: [url],
+      verified_at: '2026-08-31'
+    }
+  };
+  const indexEntry = { sourceFile, field: 'fagverk', schema: place.fagverk.schema, level: 'micro', status: 'in_production' };
+  assert.deepEqual(validateFagverk(place, sourceFile, indexEntry), []);
+  place.fagverk.intro += ' TODO: fyll inn.';
+  assert.match(validateFagverk(place, sourceFile, indexEntry).join('\n'), /plassholder- eller generisk språk/);
+  place.externalLinks = [];
+  assert.match(validateFagverk(place, sourceFile, indexEntry).join('\n'), /mangler navngitt operativ externalLinks-oppføring/);
+});

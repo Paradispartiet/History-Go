@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Fagverk · Kunnskapsredaksjon</title>
+<style>
+:root{color-scheme:light dark;--bg:#121719;--panel:#1c2528;--line:#38474a;--ink:#edf4f3;--muted:#a7b6b9;--accent:#8fd4bb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:22px;margin:0}h2{font-size:20px;line-height:1.25;margin:8px 0}h3{font-size:15px;margin:16px 0 6px}p{margin:6px 0 12px}.sub,small{color:var(--muted)}main{max-width:1280px;margin:auto;padding:16px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.stat{flex:1;min-width:120px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:9px}.stat b{display:block;font-size:23px}.layout{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px}aside,article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}label{display:block;color:var(--muted);font-size:13px;margin:8px 0 4px}input,select,textarea,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px;max-width:100%}select,input[type=text],textarea{width:100%}textarea{min-height:85px;resize:vertical}button{cursor:pointer;min-height:42px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button[aria-current=true]{border-color:var(--accent);background:#254039}button:disabled{opacity:.45;cursor:default}.list{display:grid;gap:6px;max-height:65vh;overflow:auto;margin-top:12px}.list button{text-align:left;overflow-wrap:anywhere}.kind{font-size:11px;text-transform:uppercase;color:var(--accent);display:block}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace;background:var(--bg);padding:10px;border-radius:6px}code{overflow-wrap:anywhere}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.primary{background:var(--accent);color:#10221c;border:none;font-weight:700;margin-top:12px}.notice{padding:8px 12px;border-left:3px solid var(--accent);background:var(--bg);margin-bottom:12px}.answer{color:var(--accent)}#status{min-height:1.5em}#editor[hidden]{display:none}@media(max-width:720px){main{padding:10px}header{padding:12px}.layout{grid-template-columns:1fr}.list{max-height:220px}.checks{grid-template-columns:1fr}.stat{min-width:100px}} 
+
+/* V51: constrain intrinsic WebKit grid and file input sizes; keep evidence readable. */
+[hidden]{display:none!important}
+header>*,main,.layout>*,.checks>*,.list>*{min-width:0;max-width:100%}
+header label,input[type=file]{max-width:100%;min-width:0}
+input[type=file]{width:100%}
+article,aside,header,.stat{overflow-wrap:anywhere}
+.list{grid-template-columns:minmax(0,1fr)}
+.checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+select,textarea,button{min-width:0}
+@media(max-width:720px){.layout,.checks{grid-template-columns:minmax(0,1fr)}header>label{width:100%}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-width:0}}
+</style></head><body>
+<header><div><h1>Fagverk · Kunnskapsredaksjon</h1><div class="sub">V49 · lokal vurderingsflate · ikke publisering</div></div><label for="upload">Åpne arbeidsliste (JSON)<br><input id="upload" type="file" accept=".json,application/json"></label></header>
+<main><div class="notice">Ingen automatisk lagring eller publisering. Eksporterte beslutninger må registreres i History Gos mottaksregister. Vurdereridentitet er ikke autentisert.</div><p id="status" role="status">Velg en eksport fra V48 for å begynne.</p><div id="stats" class="stats"></div>
+<div class="layout"><aside><label for="filter">Innholdstype</label><select id="filter"><option value="">Alle typer</option><option value="article">Fagavsnitt</option><option value="terms">Begreper</option><option value="quiz">Quiz</option></select><label for="state">Vurderingsstatus</label><select id="state"><option value="">Alle statuser</option><option value="pending">Avventer</option><option value="needs-revision">Revider</option><option value="defer">Utsett</option><option value="reject">Avvis</option><option value="recommend-for-further-review">Videre vurdering</option></select><label for="search">Søk i innhold</label><input id="search" type="text" placeholder="Søk ..."><div id="list" class="list" aria-label="Kunnskapselementer"></div></aside>
+<article><div id="empty">Ingen arbeidsliste åpnet.</div><div id="editor" hidden><span id="kind" class="kind"></span><h2 id="title"></h2><p id="meta" class="sub"></p><div id="content"></div><div id="evidence"></div><h3>Redaksjonell vurdering</h3><p id="previous" class="sub"></p><div class="checks" id="checks"></div><label for="reviewer">Vurderer-ID (egenrapportert)</label><input id="reviewer" type="text" maxlength="120"><label for="decision">Beslutning</label><select id="decision"><option value="needs-revision">Revider</option><option value="defer">Utsett</option><option value="reject">Avvis</option><option value="recommend-for-further-review">Anbefal videre vurdering</option></select><label for="reason">Begrunnelse</label><textarea id="reason" maxlength="2000"></textarea><button id="export" class="primary" disabled>Eksporter vurderingsfil</button> <button id="save" class="primary" hidden disabled>Lagre i registeret</button><p id="feedback" role="status" class="sub"></p></div></article></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n},sha=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),kinds={article:'Fagavsnitt',terms:'Begrep',quiz:'Quiz'},statuses={pending:'Avventer', 'needs-revision':'Revider',defer:'Utsett',reject:'Avvis','recommend-for-further-review':'Videre vurdering'},categories={factual:'Faktagrunnlag',currency:'Kildeaktualitet',originality:'Originalitet',pedagogy:'Pedagogikk'},checks=['not-reviewed','concern','reviewer-reports-checked'];
+let entries=[],active=null,busy=false,connected=false;
+const online=document.querySelector('meta[name=editorial-online]')?.content==='true';
+const session=document.querySelector('meta[name=review-session]')?.content;
+function validate(w){
+ if(w?.version!==48||w.mode!=='editorial-worklist-not-publication-approval'||w.publicationAllowed!==false||w.runtimeAllowed!==false||!Array.isArray(w.packages)||w.packages.length>100)throw Error('Ugyldig arbeidsliste');
+ const rows=[];
+ for(const pkg of w.packages){
+  if(!sha(pkg.extensionDigest)||!Array.isArray(pkg.products))throw Error('Ugyldig pakke');
+  for(const p of pkg.products){
+   if(!/^kg-v40:[a-f0-9]{64}$/.test(p.id)||!Object.hasOwn(kinds,p.kind)||!sha(p.expectedPrevious)||!Object.hasOwn(statuses,p.reviewStatus)||!Array.isArray(p.sourceEvidence)||!p.content||!['proposed-extension','held-for-reconciliation'].includes(p.disposition))throw Error('Ugyldig produkt');
+   const title=p.content.heading||p.content.term||p.content.question;
+   if(typeof title!=='string'||!title.trim())throw Error('Mangler tittel');
+   rows.push({pkg,p,title,key:pkg.extensionDigest+':'+p.id});
+  }
+ }
+ if(rows.length>2000||new Set(rows.map(x=>x.key)).size!==rows.length)throw Error('For mange eller dupliserte produkter');
+ return rows;
+}
+function filtered(){const q=$('search').value.trim().toLocaleLowerCase('nb-NO');return entries.filter(x=>(!$('filter').value||x.p.kind===$('filter').value)&&(!$('state').value||x.p.reviewStatus===$('state').value)&&(!q||JSON.stringify(x.p.content).toLocaleLowerCase('nb-NO').includes(q)))}
+function renderList(){const rows=filtered();$('list').replaceChildren();for(const x of rows){const b=el('button');b.type='button';b.dataset.product=x.key;b.setAttribute('aria-current',String(active?.key===x.key));b.append(el('span',kinds[x.p.kind]+' · '+statuses[x.p.reviewStatus],'kind'),el('span',x.title));b.addEventListener('click',()=>select(x));$('list').append(b)}if(!rows.length)$('list').append(el('small','Ingen treff'));if(!rows.some(x=>x.key===active?.key)){if(rows.length)select(rows[0],false);else{active=null;$('editor').hidden=true;$('empty').hidden=false;$('empty').textContent='Ingen produkter i dette utvalget.'}}}
+function select(x,refresh=true){active=x;const p=x.p,c=p.content;$('editor').hidden=false;$('empty').hidden=true;$('kind').textContent=kinds[p.kind];$('title').textContent=x.title;$('meta').textContent=statuses[p.reviewStatus]+' · '+(p.disposition==='held-for-reconciliation'?'Tilbakeholdt':'Foreslått utvidelse');const content=$('content');content.replaceChildren();if(p.kind==='article'||p.kind==='terms')content.append(el('p',c.text||c.definition));else{const ol=el('ol');(c.options||[]).forEach((v,i)=>ol.append(el('li',v,i===c.answerIndex?'answer':'')));content.append(ol,el('p',c.explanation));}
+ const ev=$('evidence');ev.replaceChildren(el('h3','Kildebelegg ('+p.sourceEvidence.length+')'));for(const e of p.sourceEvidence){const d=el('details');d.append(el('summary',String(e.sourceId||'')+' · '+String(e.section||'')),el('p',e.text||''),el('small','Avgrensning: '+(e.limitation||'')),el('p','Linjer '+String(e.evidence?.startLine??'?')+'–'+String(e.evidence?.endLine??'?')),el('pre',e.evidence?.context?.raw||''),el('small','SHA-256: '+String(e.sourceSha256||'')));ev.append(d)}
+ $('previous').textContent=p.latestReview?'Forrige beslutning: '+statuses[p.latestReview.decision]+' · '+p.latestReview.reason+(p.latestReview.reviewerIdentityVerified?' · verifisert vurderer':''):'Ingen registrert vurdering.';
+ $('checks').replaceChildren();for(const [id,label] of Object.entries(categories)){const box=el('div'),l=el('label',label);l.htmlFor='check-'+id;const sel=el('select');sel.id=l.htmlFor;for(const [i,option] of checks.entries()){const o=el('option',['Ikke vurdert','Merknad','Oppgitt kontrollert'][i]);o.value=option;sel.append(o)}sel.value=p.latestReview?.checks?.[id]||checks[0];sel.addEventListener('change',validateForm);box.append(l,sel);$('checks').append(box)}
+ $('decision').value='needs-revision';$('reason').value='';$('feedback').textContent='';validateForm();if(refresh)renderList();
+}
+function draft(){if(!active)return null;return {version:48,extensionDigest:active.pkg.extensionDigest,productId:active.p.id,expectedPrevious:active.p.expectedPrevious,reviewerId:$('reviewer').value.trim(),decision:$('decision').value,checks:Object.fromEntries(Object.keys(categories).map(k=>[k,$('check-'+k).value])),reason:$('reason').value.trim()}}
+function validateForm(){const d=draft(),ready=d&&(online||d.reviewerId)&&d.reason&&(d.decision!=='recommend-for-further-review'||(active.p.disposition==='proposed-extension'&&Object.values(d.checks).every(v=>v===checks[2])));$('export').disabled=online||!ready||busy;$('save').disabled=!ready||busy||!connected}
+$('export').addEventListener('click',()=>{validateForm();if($('export').disabled)return;const d=draft(),blob=new Blob([JSON.stringify(d,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='fagverk-review-'+d.productId.slice(7,19)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('feedback').textContent='Vurderingsfil eksportert. Ikke registrert i databasen ennå.'});
+for(const id of ['filter','state','search'])$(id).addEventListener(id==='search'?'input':'change',renderList);for(const id of ['reviewer','reason','decision'])$(id).addEventListener(id==='decision'?'change':'input',validateForm);
+$('upload').addEventListener('change',async()=>{try{const f=$('upload').files[0];if(!f||f.size>16*1024*1024)throw Error('Velg en JSON-fil under 16 MB');entries=validate(JSON.parse(await f.text()));active=null;$('stats').replaceChildren();for(const [label,n] of [['Produkter',entries.length],['Avventer',entries.filter(x=>x.p.reviewStatus==='pending').length],['Vurdert',entries.filter(x=>x.p.reviewStatus!=='pending').length],['Publiseringsklare',0]]){const d=el('div',undefined,'stat');d.append(el('b',String(n)),el('small',label));$('stats').append(d)}$('status').textContent=entries.length+' kunnskapselementer åpnet. Lokal visning; registeret validerer beslutningen.';renderList()}catch(e){entries=[];active=null;$('stats').replaceChildren();renderList();$('status').textContent='Kunne ikke åpne: '+e.message}});
+
+function loadWorklist(w,key=null){entries=validate(w);active=null;$('stats').replaceChildren();for(const [label,n] of [['Produkter',entries.length],['Avventer',entries.filter(x=>x.p.reviewStatus==='pending').length],['Vurdert',entries.filter(x=>x.p.reviewStatus!=='pending').length],['Publiseringsklare',0]]){const d=el('div',undefined,'stat');d.append(el('b',String(n)),el('small',label));$('stats').append(d)}renderList();const entry=filtered().find(x=>x.key===key);if(entry)select(entry);}
+async function api(path,decision){if(online)return window.HGFagverkEditorial.request(path,decision);const headers={'X-Review-Session':session};const options={headers,cache:'no-store'};if(decision){headers['Content-Type']='application/json';options.method='POST';options.body=JSON.stringify(decision)}const res=await fetch(path,options);const data=await res.json();if(!res.ok)throw Error(res.status===409?'Arbeidslisten er utdatert. Last inn på nytt før ny vurdering.':(data.error||'Registerfeil'));return data}
+$('save').addEventListener('click',async()=>{validateForm();if($('save').disabled)return;const d=draft(),key=active.key;busy=true;validateForm();try{const result=await api('/api/reviews',d);if(online&&!connected)return;loadWorklist(result.worklist,key);$('status').textContent='Registeret bekreftet: '+result.receipt.status+' · '+result.receipt.eventDigest.slice(0,12);$('feedback').textContent='Registrert. Ikke publisert.'}catch(e){$('status').textContent='Ikke bekreftet: '+e.message;if(e.message.includes('utdatert')||online){connected=false;validateForm()}}finally{busy=false;validateForm()}});
+if(!online&&session){$('upload').parentElement.hidden=true;$('save').hidden=false;document.querySelector('.notice').textContent='Direkte tilkoblet lokalt mottaksregister. Ingen publisering. Vurdereridentitet er fortsatt egenrapportert.';document.querySelector('header .sub').textContent='V50 · direkte registerkobling';api('/api/worklist').then(w=>{connected=true;loadWorklist(w);$('status').textContent='Tilkoblet register · '+entries.length+' kunnskapselementer'}).catch(e=>{$('status').textContent='Register utilgjengelig: '+e.message})}
+
+
+// Hosted mode is a separate generated page. The local file retains its offline CSP.
+if(online){
+ const bridge=window.HGFagverkEditorial;
+ $('upload').parentElement.hidden=true;
+ $('reviewer').hidden=true;
+ document.querySelector('label[for=reviewer]').hidden=true;
+ $('export').hidden=true;
+ $('save').hidden=false;
+ document.querySelector('.notice').textContent='Privat kunnskapsredaksjon. Vurdereridentitet fastsettes av serveren. Ingen publisering.';
+ document.querySelector('header .sub').textContent='V56 · nettbasert register';
+ const controls=el('div'),login=el('a','Logg inn / bytt konto'),reload=el('button','Oppdater arbeidsliste');
+ login.href='../login.html?next=tools/fagverk-knowledge-review-online.html';
+ login.style.color='var(--accent)';
+ reload.type='button';reload.style.marginLeft='12px';
+ controls.append(login,reload);document.querySelector('header').append(controls);
+ function clearPrivate(message){
+  connected=false;active=null;entries=[];$('stats').replaceChildren();
+  $('content').replaceChildren();$('evidence').replaceChildren();$('title').textContent='';
+  $('meta').textContent='';$('previous').textContent='';$('reason').value='';
+  $('feedback').textContent='';renderList();validateForm();$('status').textContent=message;
+ }
+ let generation=0;
+ async function refresh(){
+  const current=++generation;
+  clearPrivate('Henter arbeidsliste ...');reload.disabled=true;
+  try{
+   const data=await bridge.request('/api/worklist');
+   if(current!==generation)return;
+   loadWorklist(data);connected=true;validateForm();
+   $('status').textContent='Tilkoblet register · '+entries.length+' kunnskapselementer';
+  }catch(e){if(current===generation)clearPrivate(e.message)}
+  finally{if(current===generation)reload.disabled=false}
+ }
+ reload.addEventListener('click',refresh);
+ bridge.onIdentityLost(message=>{generation++;clearPrivate(message||'Innloggingen er endret. Oppdater arbeidslisten.');reload.disabled=false});
+ window.addEventListener('pagehide',()=>{generation++;clearPrivate('Oppdater arbeidslisten.')});
+ window.addEventListener('pageshow',event=>{if(event.persisted)refresh()});
+ refresh();
+}
+
+</script></body></html>

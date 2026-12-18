@@ -182,3 +182,18 @@ test("Place Sheet bottom section bar scrolls horizontally without moving collect
   assert.match(onsiteCss, /\.pc-sheet-explore-grid > #pcEventsBox \.pc-onsite-actions\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.doesNotMatch(onsiteCss, /\.pc-text > #pcEventsBox\{/);
 });
+
+test("PlaceCard keeps a single full-width article on tablets and desktop", () => {
+  const magazine = fs.readFileSync("css/place-card-magazine.css", "utf8");
+  const index = fs.readFileSync("index.html", "utf8");
+  assert.match(index, /css\/place-card-magazine\.css\?v=20261217-inline1/);
+  assert.ok(index.indexOf("css/place-card-magazine.css") > index.indexOf("css/place-image-framing.css"));
+  assert.match(magazine, /@media \(min-width:740px\)[\s\S]*?max-width:1200px;/);
+  assert.doesNotMatch(magazine, /grid-template-areas:|grid-area:collections|border-left:1px/);
+  assert.match(magazine, /\.pc-sheet-shell \{\s*display:block;/);
+  assert.match(magazine, /\.pc-sheet-canonical-about\) #pcDesc/);
+  assert.match(magazine, /@media \(max-width:739px\)/);
+  assert.match(magazine, /data-pc-editorial-source/);
+  assert.match(magazine, /pc-editorial-round-slot/);
+  assert.match(index, /js\/ui\/place-card-image-viewer\.js/);
+});

@@ -126,7 +126,8 @@ test("approved artwork must have explicit visual approval and match the reviewed
       assert.notEqual(candidate.visualReview?.approved, true);
       continue;
     }
-    assert.match(candidate.placeFile, /^data\/places\/[a-zA-Z0-9_/-]+\.json$/);
+    assert.match(candidate.placeFile, /^data\/places\/[\p{L}\p{N}_/-]+\.json$/u);
+    assert.ok(!candidate.placeFile.split("/").some(part => part === "." || part === ".."), "Place path must not traverse directories");
     const raw = JSON.parse(fs.readFileSync(candidate.placeFile, "utf8"));
     const place = Array.isArray(raw) ? raw.find(x => x.id === candidate.placeId) : raw;
     assert.equal(place?.id, candidate.placeId);

@@ -38,13 +38,13 @@ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const port=server.address().port;
 const report={schema:"history_go_oslo_v1_native_browser_visual_audit_v1",
  source:"Unmodified real index.html boot, real app.js and canonical place-open payloads",
- scope:"Two browser viewport sizes; photo geometry, flip and QuizCard rendering",
- date:"2026-10-18",viewports:[390,768],places:[],blockers:[],v1_approved:0};
+ scope:"Full phone/tablet media audit plus representative landscape iPad/desktop magazine geometry; photo, flip and QuizCard rendering",
+ date:"2026-10-18",viewports:[390,768,1024,1440],places:[],blockers:[],v1_approved:0};
 let browser;
 try{
  browser=await chromium.launch({headless:true});
  for(const width of report.viewports){
-  const page=await browser.newPage({viewport:{width,height:width===390?844:1024},deviceScaleFactor:1});
+  const page=await browser.newPage({viewport:{width,height:width===390?844:width===768?1024:width===1024?768:900},deviceScaleFactor:1});
   const errs=[];
   page.on("pageerror",error=>errs.push(String(error.message).slice(0,240)));
   let booted=false;
@@ -69,9 +69,11 @@ try{
    // Use its actual close control; do not hide it with test-only CSS.
    await page.evaluate(()=>document.querySelector("#hgOnboardingModal .hg-onb-close")?.click());
   }catch(e){report.blockers.push({width,reason:"Native index/app boot unavailable",error:String(e).slice(0,380),pageErrors:errs.slice(0,6)});}
-  for(const place of places){
+  // Preserve every original phone/tablet case; add one real-place wide-layout case at each wider viewport.
+  const viewportPlaces=width>768?[places.find(p=>p.id==="myralokka")||places[0]]:places;
+  for(const place of viewportPlaces){
    const problems=[],snapshots=[];
-   let open=false,media=null,flip=null;
+   let open=false,media=null,flip=null,magazine=null;
    if(!booted) problems.push("Native app was not ready");
    else{
     try{
@@ -113,6 +115,44 @@ try{
         title.left>=hero.left-1 && title.right<=hero.right+1,
        hero:get("#pcHeaderImage"),portrait:get("#pcFrontImage"),quiz:get("#pcQuizCardImage")};
      });
+     magazine=await page.evaluate(()=>{
+      const card=document.querySelector("#placeCard"), shell=card?.querySelector(".pc-sheet-shell");
+      const hero=shell?.querySelector(".pc-sheet-hero"), article=shell?.querySelector(".pc-sheet-hero-media");
+      const collections=shell?.querySelector(".pc-sheet-explore-grid");
+      const rect=node=>{if(!node)return null;const r=node.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
+      const sidebar=collections?.querySelector(".pc-side-stack");
+      const sources=Array.from(shell.querySelectorAll('.pc-collection[data-collection-id]:not([hidden]):not([aria-hidden="true"]):not(#pcBadgesIcon)'))
+        .filter(node=>node.dataset.collectionItemCount!=="0" && node.querySelector("img[src], .pc-round-emoji"));
+      const controls=Array.from(shell.querySelectorAll("[data-pc-editorial-round]"));
+      const missing=sources.filter(source=>!controls.some(slot=>slot.dataset.pcEditorialRound===source.id &&
+        slot.getBoundingClientRect().width>0 && slot.querySelector(".pc-editorial-round-button"))).map(node=>node.id);
+      return {card:rect(card),shell:rect(shell),hero:rect(hero),article:rect(article),collections:rect(collections),
+       sidebarWidth:sidebar?.getBoundingClientRect().width,missing,
+       inline:controls.map(slot=>slot.dataset.pcEditorialRound),
+       heroZoom:!!hero?.querySelector("#pcHeaderHero > .pc-photo-expand"),
+       portraitZoom:!!article?.querySelector(":scope > .pc-photo-expand"),
+       display:shell&&getComputedStyle(shell).display,
+       columns:shell&&getComputedStyle(shell).gridTemplateColumns,
+       maxWidth:card&&getComputedStyle(card).maxWidth,
+       titleFont:getComputedStyle(document.getElementById("pcTitle")).fontFamily,
+       horizontalOverflow:!!shell&&shell.scrollWidth>shell.clientWidth+2};
+     });
+     if(!magazine.card||!magazine.shell||!magazine.hero||!magazine.article)problems.push("Magazine canonical owners missing");
+     else {
+      if(magazine.horizontalOverflow)problems.push("Magazine shell has horizontal overflow");
+      if(magazine.sidebarWidth!==0 || Math.abs(magazine.article.width-magazine.hero.width)>2)
+       problems.push("Article must span the cover width without a collection sidebar");
+      if(magazine.missing.length || new Set(magazine.inline).size!==magazine.inline.length)
+       problems.push("Missing or duplicate inline collection");
+      if(!magazine.heroZoom || !magazine.portraitZoom)problems.push("Missing zoom action on cover or portrait");
+      if(width>=740){
+       if(magazine.display!=="block"||magazine.maxWidth!=="1200px")problems.push("Full-width article or wide-card rule not applied");
+       if(width>=1024&&magazine.card.width<Math.min(width-48,1150))problems.push("Wide PlaceCard still too narrow: "+magazine.card.width);
+       if(Math.abs(magazine.hero.width-magazine.shell.width)>100)problems.push("Hero does not span the magazine");
+      }else if(magazine.display==="grid")problems.push("Phone must retain single-column layout");
+      if(!/Georgia/i.test(magazine.titleFont))problems.push("Magazine title typography not applied");
+     }
+     console.log("MAGAZINE",width,place.id,JSON.stringify(magazine));
      if(!media.visible)problems.push("PlaceCard not visible");
      if(!media.heroOnScreen)problems.push("PlaceCard hero outside browser viewport");
      if(!media.titleVisible)problems.push("PlaceCard title clipped inside hero after place switch");
@@ -159,12 +199,40 @@ try{
         // Tablet's fixed app canvas can stall locator.screenshot during its
         // auto-scroll. Capture the viewport without scrolling the document.
         // The heroOnScreen assertion guards actual visual placement above.
-        if(width===768)await page.screenshot({path:imagePath,timeout:8000,animations:"disabled"});
+        if(width>=768)await page.screenshot({path:imagePath,timeout:8000,animations:"disabled"});
         else await page.locator(selector).screenshot({path:imagePath,timeout:6000});
         snapshots.push(label);
        }catch(e){problems.push("Screenshot "+label+": "+String(e).slice(0,120));}
       }
       try{
+       // Exercise both actions on real photos before flipping the same card.
+       // Scrolling the source into view can hide it behind the pinned hero.
+       const pane=page.locator("#placeCard .pc-body");
+       await pane.evaluate(el=>el.scrollTo({top:0,behavior:"instant"}));
+       for (const selector of ["#pcHeaderHero", ".pc-sheet-hero-media"]) {
+        const zoom=page.locator(selector+" > .pc-photo-expand");
+        await zoom.click({timeout:4500}).catch(async error=>{
+         const hit=await zoom.evaluate(el=>{
+          const rect=el.getBoundingClientRect();
+          const target=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+          return target?.id || target?.getAttribute("class") || target?.nodeName;
+         });
+         throw Error("Zoom "+selector+" intercepted by "+hit+": "+error.message);
+        });
+        const viewer=page.locator("#pcImageViewer[open]");
+        await viewer.waitFor({timeout:2500});
+        const opened=await viewer.evaluate(async node=>{
+         const img=node.querySelector("img");
+         await img.decode();
+         return {src:img.currentSrc,fit:getComputedStyle(img).objectFit,caption:node.querySelector("p").textContent};
+        });
+        const expected=selector==="#pcHeaderHero"?place.image:place.frontImage;
+        if(!opened.src.endsWith(expected)||opened.fit!=="contain"||!opened.caption.trim())
+         problems.push("Zoom image or caption mismatch: "+selector);
+        await page.keyboard.press("Escape");
+        await viewer.waitFor({state:"hidden",timeout:2000});
+        if(await page.locator("#pcFrontCardFlip.is-flipped").count())problems.push("Zoom triggered flip");
+       }
        // DataHub fetches real QuizCard manifests asynchronously. Never click until
        // the first rendered reverse face is ready, or the card can be reset mid-flip.
        await page.waitForFunction(()=>{
@@ -201,14 +269,14 @@ try{
        if(flip.content&&!flip.headingVisible)problems.push("QuizCard heading clipped in compact view");
        if(flip.image&&flip.fit!=="contain")problems.push("QuizCard image cropped");
        const reversePath=TMP+"/"+place.id+"-"+width+"-reverse.png";
-       if(width===768)await page.screenshot({path:reversePath,timeout:8000,animations:"disabled"});
+       if(width>=768)await page.screenshot({path:reversePath,timeout:8000,animations:"disabled"});
        else await page.locator("#pcFrontCardFlip").screenshot({path:reversePath,timeout:6000});
        snapshots.push("reverse");
       }catch(e){problems.push("Flip: "+String(e).slice(0,200));}
      }
     }catch(e){problems.push("DOM: "+String(e).slice(0,200));}
    }
-   report.places.push({id:place.id,width,open,media,flip,problems,snapshots});
+   report.places.push({id:place.id,width,open,media,flip,magazine,problems,snapshots});
    console.log("VISUAL",width,place.id,problems.length?"BLOCKED "+problems.join(" | "):"PASS");
   }
   if(errs.length)report.blockers.push({width,reason:"App JavaScript errors",count:errs.length,samples:errs.slice(0,12)});
