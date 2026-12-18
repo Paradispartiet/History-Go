@@ -1,6 +1,7 @@
 // Phase 8D: isolated browser-compatible pilot adapter to the ported 7B calendar.
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
+import {municipalCapitalLedger} from './municipal-capital-ledger.mjs';
 import {infrastructureFromServiceReview} from './municipal-infrastructure.mjs';
 import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
 import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWorkCommitments} from './freight-batch.mjs';
@@ -439,7 +440,7 @@ export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null
   p.learning={};
  }
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
- if(publicFinance!==null){fiscalPolicy(publicFinance);s.publicFinance=structuredClone(publicFinance);}
+ if(publicFinance!==null){fiscalPolicy(publicFinance);s.publicFinance=structuredClone(publicFinance);if(publicFinance.capital!==undefined){s.municipalCapitalTransactions=[];publicCapitalState(s);}}
  validateFamily(s);
  syncFoodBudgets(s);
  initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);initializeCulture(s);initializeBusinesses(s,true);if(freightConfig!==null)initializeFreightPilot(s,freightConfig);else if(Object.values(s.calendar.catalog).some(e=>e.businessEmployment?.production?.freightInputs))throw Error('Delivered material recipe requires freight pilot');return s;
@@ -939,6 +940,22 @@ export function publicServiceStaffingReview(s){
  const rows=s.career.catalog.jobs.map(j=>({job:j,demand:publicServiceStaffing(s,j)})).filter(x=>x.demand).map(({job,demand})=>({...demand,fundedNewWorkers:fundedVacancies(s,job,Math.max(0,demand.positions-demand.employed),false)}));
  return {synthetic:true,authority:'read-only',minute:s.calendar.minute,rows,scope:'Observed queue limits new hires and new work reservations; no dismissal, no forecast, no guaranteed immediate service. Shared treasury limits each booking.'};
 }
+function publicCapitalState(s){
+ const p=s.publicFinance?.capital;
+ if(!p){if(s.municipalCapitalTransactions!==undefined)throw Error('Capital transactions without policy');return null;}
+ if(p.synthetic!==true||p.accepted!==true||!int(p.budgetOre)||!Array.isArray(s.municipalCapitalTransactions))throw Error('Invalid capital policy');
+ return municipalCapitalLedger({openingCashOre:p.budgetOre,capitalBudgetOre:p.budgetOre,minute:s.calendar.minute,transactions:s.municipalCapitalTransactions});
+}
+export function recordMunicipalAcquisition(state,transaction){
+ validate(state);
+ const s=structuredClone(state),p=s.publicFinance?.capital;
+ if(!p||transaction?.minute!==s.calendar.minute)throw Error('Capital policy and current minute required');
+ const t=publicTreasury(s),floor=s.publicFinance.publicEmployment?.minimumTreasuryOre??0;
+ if(!int(transaction.costOre)||transaction.costOre>t.availableOre-floor-(t.budget?.protectedAssistanceOre??0))throw Error('Insufficient municipal funds');
+ s.municipalCapitalTransactions.push(structuredClone(transaction));
+ publicTreasury(s);
+ return s;
+}
 function publicTreasury(s){
  if(!s.publicFinance)return null;
  fiscalPolicy(s.publicFinance);
@@ -957,7 +974,8 @@ function publicTreasury(s){
  const contracts=s.businessContracts??[];validateBusinessTax(s,contracts);
  const businessTaxRows=(s.publicFinance.businessTax?.businessIds??[]).map(businessId=>{const h=contracts.find(h=>h.businessId===businessId),cash=businessState(w,h,s.businessStartedMinute);return {businessId,paidOre:cash.businessTaxPaidOre??0,targetOre:cash.businessTaxTargetOre??0};});
  const businessTaxOre=businessTaxRows.reduce((n,r)=>n+r.paidOre,0),totalTaxOre=taxOre+businessTaxOre;
- const balanceOre=openingCashOre+totalTaxOre-assistanceOre-educationPaidOre-(payroll?.paidOre??0),availableOre=balanceOre-educationReservedOre-(payroll?.reservedOre??0);
+ const capital=publicCapitalState(s),capitalPaidOre=capital?.spentOre??0;
+ const balanceOre=openingCashOre+totalTaxOre-assistanceOre-educationPaidOre-(payroll?.paidOre??0)-capitalPaidOre,availableOre=balanceOre-educationReservedOre-(payroll?.reservedOre??0);
  if(![openingCashOre+totalTaxOre,businessTaxOre,totalTaxOre,educationPaidOre,educationReservedOre,balanceOre,availableOre].every(int))throw Error('Unfunded public treasury');
  const limits=s.publicFinance.spendingLimits;
  let budget;
@@ -967,7 +985,7 @@ function publicTreasury(s){
   const protectedAssistanceOre=Math.min(assistanceRemainingOre,Math.max(0,limits.protectedAssistanceOre-assistanceOre));
   budget={educationRemainingOre,assistanceRemainingOre,protectedAssistanceOre,educationAvailableOre:Math.min(educationRemainingOre,Math.max(0,availableOre-protectedAssistanceOre)),assistanceAvailableOre:Math.min(assistanceRemainingOre,availableOre)};
  }
- return {synthetic:true,openingCashOre,taxOre,...(s.publicFinance.businessTax?{businessTaxOre,totalTaxOre,businessTaxRows}:{}),assistanceOre,...(payroll?{publicPayroll:payroll}:{}),...(stabilization?{stabilization}:{}),educationPaidOre,educationReservedOre,balanceOre,availableOre,...(budget?{budget}:{}),scope:'Synthetic weekly wage tax (flat or marginal), means-tested assistance and completed education grants; optional weekly business profit-based payments; no other taxes, debt or automatic appropriations'};
+ return {synthetic:true,openingCashOre,taxOre,...(s.publicFinance.businessTax?{businessTaxOre,totalTaxOre,businessTaxRows}:{}),assistanceOre,...(payroll?{publicPayroll:payroll}:{}),...(stabilization?{stabilization}:{}),educationPaidOre,educationReservedOre,balanceOre,availableOre,...(capital?{capital,capitalPaidOre}:{}),...(budget?{budget}:{}),scope:'Synthetic weekly wage tax (flat or marginal), means-tested assistance and completed education grants; optional weekly business profit-based payments; no other taxes, debt or automatic appropriations'};
 }
 function publicEducationAvailable(s){const r=publicTreasury(s);return r?.budget?.educationAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
 function publicAssistanceAvailable(s){const r=publicTreasury(s);return r?.budget?.assistanceAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
@@ -1029,7 +1047,7 @@ function macroBasketCost(w,basket,minute){
 function macroSnapshot(s,basket){
  const r=societyAccountsReview(s),h=r.households,b=r.businesses,g=r.government;
  if(!r.ok)throw Error('Unreconciled macro snapshot');
- return {minute:r.minute,population:r.employment.population,employed:r.employment.employed,careerWithoutJob:r.employment.careerWithoutJob,householdCashOre:h.cash.totalOre,recordedIncomeOre:h.recordedDisposableIncome.totalOre,grossWagesOre:h.wages.paidOre,wageTaxOre:h.wages.taxOre,householdSpentOre:h.spentOre,businessReceiptsOre:b.grossReceiptsOre,businessResultOre:b.operatingResultOre,freightDeliveredTrips:r.production.freightDeliveredTrips??0,governmentCashOre:g?.balanceOre??null,governmentTaxOre:g?(g.totalTaxOre??g.taxOre):null,governmentSpendingOre:g?g.assistanceOre+g.educationPaidOre+(g.publicPayroll?.paidOre??0):null,basketCostOre:macroBasketCost(s.calendar,basket,r.minute)};
+ return {minute:r.minute,population:r.employment.population,employed:r.employment.employed,careerWithoutJob:r.employment.careerWithoutJob,householdCashOre:h.cash.totalOre,recordedIncomeOre:h.recordedDisposableIncome.totalOre,grossWagesOre:h.wages.paidOre,wageTaxOre:h.wages.taxOre,householdSpentOre:h.spentOre,businessReceiptsOre:b.grossReceiptsOre,businessResultOre:b.operatingResultOre,freightDeliveredTrips:r.production.freightDeliveredTrips??0,governmentCashOre:g?.balanceOre??null,governmentTaxOre:g?(g.totalTaxOre??g.taxOre):null,governmentSpendingOre:g?g.assistanceOre+g.educationPaidOre+(g.publicPayroll?.paidOre??0)+(g.capitalPaidOre??0):null,basketCostOre:macroBasketCost(s.calendar,basket,r.minute)};
 }
 function validateMacroHistory(s){
  const m=s.macroHistory;if(!m)return;
