@@ -242,3 +242,38 @@ test('9D-83C9 zero capacity blocks ordinary hiring; legacy and immutable policy 
  const bad=capacityFixture();bad.finance.publicEmployment.infrastructure.capacityPolicies[0].assetId='unknown';
  assert.throws(()=>start(bad),/Unsupported municipal capacity asset/);
 });
+
+import {municipalProductionOptions} from '../js/Civication/ai/municipal-service-capacity.mjs';
+import {publicMunicipalProductionReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+test('9D-83C10A static queue comparison chooses the cheaper feasible operating alternative',()=>{
+ const base={backlogUnits:60,pendingBlocks:0,currentBlockCapacityUnits:5,workBlockWageOre:30000,availableOre:400000,repair:{units:2,unitsPerBlock:2,blockWageOre:30000,restoredBlockCapacityUnits:10}};
+ const a=municipalProductionOptions(base);
+ assert.deepEqual([a.workforce.workCostOre,a.maintenance.totalCostOre,a.recommendation,a.estimatedSavingsOre],[360000,210000,'repair-first',150000]);
+ assert.equal(municipalProductionOptions({...base,backlogUnits:5}).recommendation,'staff-current-capacity');
+ assert.equal(municipalProductionOptions({...base,currentBlockCapacityUnits:0}).recommendation,'repair-first');
+ assert.equal(municipalProductionOptions({...base,availableOre:200000}).recommendation,'unfunded-or-blocked');
+ assert.equal(municipalProductionOptions({...base,pendingBlocks:12}).recommendation,'no-outstanding-demand');
+ for(const bad of [{workBlockWageOre:0},{pendingBlocks:Number.MAX_SAFE_INTEGER},{repair:{...base.repair,units:-1}}])assert.throws(()=>municipalProductionOptions({...base,...bad}));
+});
+test('9D-83C10A autonomous review uses actual queue, payroll headroom, and existing maintenance authority',()=>{
+ const f=capacityFixture({condition:5000,budget:500000,opening:700000});
+ f.finance.publicEmployment.services[0].unitsPerBlock=10;
+ f.finance.publicEmployment.serviceRequests[0].units=60;
+ const a=start(f),before=JSON.stringify(a),review=publicMunicipalProductionReview(a),row=review.rows[0];
+ assert.equal(row.remainingUnits,60);
+ assert.equal(row.workforce.capacityUnits,5);
+ assert.equal(row.workforce.blocks,12);
+ assert.equal(row.maintenance.capacityUnits,9);
+ assert.equal(row.maintenance.blocks,7);
+ assert.equal(row.maintenance.repairUnits,4);
+ assert.equal(row.maintenance.repairBlocks,2);
+ assert.equal(row.recommendation,'repair-first');
+ assert.equal(row.estimatedSavingsOre,3*18000);
+ assert.equal(row.investment.capacityCreditUnits,0);
+ assert.equal(JSON.stringify(a),before);
+ const b=advance(a,120),updated=publicMunicipalProductionReview(b).rows[0];
+ assert.equal(publicInfrastructureReview(b).orders.length,1);
+ assert.equal(updated.pendingMaintenance,true);
+ assert.equal(updated.maintenance,null);
+ assert.equal(publicMunicipalProductionReview(start(municipalFixture())),null);
+});
