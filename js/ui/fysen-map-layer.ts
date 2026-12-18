@@ -191,7 +191,7 @@ function syncLayers() {
       if (!map.getLayer(LOGOS)) {
         map.addLayer({
           id: LOGOS, type: "symbol", source: SOURCE, filter: ["in", ["get", "logoKey"], ["literal", []]],
-          layout: { "icon-image": ["get", "logoKey"], "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.42, 16, 0.58], "icon-allow-overlap": true, "icon-ignore-placement": true }
+          layout: { "icon-image": ["get", "logoKey"], "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.42, 16, 0.58], "icon-allow-overlap": true, "icon-ignore-placement": false, "icon-padding": 2 }
         });
         filterSignature = null;
       }
@@ -200,8 +200,8 @@ function syncLayers() {
     }
     if (!map.getLayer(LABELS)) map.addLayer({
       id: LABELS, type: "symbol", source: SOURCE, minzoom: 15,
-      layout: { "text-field": ["get", "name"], "text-size": 12, "text-anchor": "top", "text-offset": [0, 1.15], "text-max-width": 12 },
-      paint: { "text-color": "#173825", "text-halo-color": "#fff", "text-halo-width": 1.5 }
+      layout: { "text-field": ["get", "name"], "text-transform": "none", "text-font": ["Open Sans Regular", "Arial Unicode MS Regular"], "text-size": ["interpolate", ["linear"], ["zoom"], 15, 11, 18, 12.5], "text-anchor": "top", "text-offset": [0, 1.25], "text-max-width": 12, "text-allow-overlap": false, "text-ignore-placement": false, "text-padding": 3 },
+      paint: { "text-color": "#173825", "text-halo-color": "#fff", "text-halo-width": 1 }
     });
   } catch (error) {
     // The next style.load/idle restores layers if a basemap is still loading.

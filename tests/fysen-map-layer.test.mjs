@@ -186,3 +186,18 @@ test("JPEG artwork uses the same pinned trusted path; unsafe paths remain ordina
     assert.equal(parsed.features[0].properties.logoKey, undefined);
   }
 });
+
+
+test("Fysen labels use compact mixed-case typography and logos reserve label space", async () => {
+  const f = fixture(async url => url.endsWith("restaurants.json")
+    ? { ok: true, json: async () => ({ ...good, restaurants: [{ ...good.restaurants[0], logoPath: "/restaurants/shared/logo.svg" }] }) }
+    : { ok: true, arrayBuffer: async () => new ArrayBuffer(8) });
+  assert.equal(await f.api.setEnabled(true), true);
+  const label = JSON.parse(JSON.stringify(f.layers.get("hg-fysen-labels").layout));
+  assert.deepEqual(label["text-font"], ["Open Sans Regular", "Arial Unicode MS Regular"]);
+  assert.deepEqual(label["text-size"], ["interpolate", ["linear"], ["zoom"], 15, 11, 18, 12.5]);
+  assert.equal(label["text-transform"], "none");
+  assert.equal(label["text-allow-overlap"], false);
+  assert.equal(label["text-ignore-placement"], false);
+  assert.equal(f.layers.get("hg-fysen-logos").layout["icon-ignore-placement"], false);
+});

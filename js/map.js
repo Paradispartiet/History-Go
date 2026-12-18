@@ -697,10 +697,9 @@
     }
     function mapLogoFallbackSide(feature, zoom) {
       const area = feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL;
-      const badge = isBadgeMarkerMode() || (!area && zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) ? mapBadgeDiameter(zoom) : 0;
+      const badge = isBadgeMarkerMode() || !area && zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM ? mapBadgeDiameter(zoom) : 0;
       if (area) return Math.max(badge, interpolatePlaceAreaMarkerSide(zoom, feature.properties.visited === 1) + 2);
       if (useNativeTouchDetailMarkers()) return Math.max(badge, nativeDetailDotDiameter(zoom) + 1);
-      // Upper envelope of getPlaceDotPaint's visited radius and actual stroke.
       const vectorRadius = Math.max(3.4, Math.min(6.8, 3.4 + (zoom - 9.8) * 0.42));
       return Math.max(badge, 2 * (vectorRadius + getPlaceMarkerStrokeWidth(false)));
     }
@@ -734,7 +733,6 @@
         bucket.push(item);
         largestHalf = Math.max(largestHalf, item.half);
       }
-      // Index marker centers once. Expanded footprints remain in the same bucket.
       function availableHalf(candidate, limit) {
         const reach = limit + largestHalf + gap;
         let available = limit;
@@ -750,8 +748,6 @@
         return available;
       }
       const eligible = [...points.entries()].filter(([, item]) => item.logo).sort(([a, left], [b, right]) => Number(right.area) - Number(left.area) || (a < b ? -1 : a > b ? 1 : 0));
-      // Reserve readable minimums first; expand only after every eligible place
-      // has had a chance. Selection never depends on image load or DOM order.
       for (const [, item] of eligible) {
         if (availableHalf(item, minimum / 2) < minimum / 2) continue;
         item.half = minimum / 2;
@@ -968,7 +964,8 @@
       if (!MAP) return;
       hideNativeDetailLabels();
       const zoom = Number(MAP.getZoom ? MAP.getZoom() : START.zoom);
-      if (zoom < PLACE_DETAIL_LABEL_MIN_ZOOM || MAP.isMoving && MAP.isMoving()) return;
+      const illustratedMinZoom = 13.5;
+      if (!Number.isFinite(zoom) || zoom < illustratedMinZoom || MAP.isMoving && MAP.isMoving()) return;
       const container = MAP.getContainer ? MAP.getContainer() : document.getElementById("map");
       if (!container || typeof container.getBoundingClientRect !== "function" || typeof container.querySelectorAll !== "function") return;
       const viewport = container.getBoundingClientRect();
@@ -982,12 +979,39 @@
         const rect = obstacle.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0 && rect.right > viewport.left && rect.left < viewport.right && rect.bottom > viewport.top && rect.top < viewport.bottom) occupied.push(rect);
       }
-      const entries = [...placeAreaMarkers.values(), ...placeDetailMarkers.values()];
-      const maxLabels = zoom < 16 ? 48 : 90;
+      const entries = [];
+      for (const [id, entry] of placeAreaMarkers) entries.push({ id: String(id), entry, area: true });
+      for (const [id, entry] of placeDetailMarkers) entries.push({ id: String(id), entry, area: false });
+      const ranked = entries.map((item) => {
+        const classes = item.entry.element.classList;
+        const illustrated = !!(classes && classes.contains && classes.contains("has-place-illustration"));
+        return { ...item, illustrated, priority: illustrated ? item.area ? 0 : 1 : item.area ? 2 : 3 };
+      }).sort((a, b) => a.priority - b.priority || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+      if (typeof MAP.queryRenderedFeatures === "function" && typeof MAP.project === "function" && typeof MAP.getLayer === "function" && MAP.getLayer(L_DOTS) && !useNativeTouchDetailMarkers()) {
+        try {
+          for (const feature of MAP.queryRenderedFeatures(undefined, { layers: [L_DOTS] })) {
+            if (!feature.properties || !feature.geometry || feature.geometry.type !== "Point") continue;
+            const id = String(feature.properties.id || "");
+            if (!id || feature.properties.coordinateTrust === "invalid") continue;
+            const point = MAP.project(feature.geometry.coordinates);
+            if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
+            const half = mapLogoFallbackSide(feature, zoom) / 2;
+            if (!Number.isFinite(half) || half <= 0) continue;
+            const x = viewport.left + point.x;
+            const y = viewport.top + point.y;
+            if (x + half > viewport.left && x - half < viewport.right && y + half > viewport.top && y - half < viewport.bottom) occupied.push({ left: x - half, right: x + half, top: y - half, bottom: y + half, placeId: id });
+          }
+        } catch {
+        }
+      }
+      const densityLimit = Math.max(12, Math.floor(viewport.width * viewport.height / 6500));
+      const maxLabels = Math.min(zoom < 16 ? 48 : 90, densityLimit);
       let shown = 0;
-      for (const entry of entries) {
+      for (const item of ranked) {
+        const entry = item.entry;
         const label = entry.label;
         if (!label || !label.textContent || shown >= maxLabels || entry.element.style.opacity === "0") continue;
+        if (zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !item.illustrated) continue;
         label.style.display = "block";
         let accepted = false;
         for (const side of ["below", "above", "right", "left"]) {
@@ -999,7 +1023,7 @@
           label.style.transform = vertical ? "translateX(-50%)" : "translateY(-50%)";
           const rect = label.getBoundingClientRect();
           const inside = rect.width > 0 && rect.height > 0 && rect.left >= viewport.left + 4 && rect.right <= viewport.right - 4 && rect.top >= viewport.top + 4 && rect.bottom <= viewport.bottom - 4;
-          const collides = occupied.some((other) => rect.left < other.right + 5 && rect.right > other.left - 5 && rect.top < other.bottom + 4 && rect.bottom > other.top - 4);
+          const collides = occupied.some((other) => other.placeId !== item.id && rect.left < other.right + 5 && rect.right > other.left - 5 && rect.top < other.bottom + 4 && rect.bottom > other.top - 4);
           if (!inside || collides) continue;
           occupied.push(rect);
           label.style.visibility = "visible";
