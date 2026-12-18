@@ -151,8 +151,9 @@ test("områdemarkører er mindre firkanter uten å redusere hitflaten", () => {
 
 test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
   const markers = [];
-  const layers = new Map();
+  const layers = new Map([["base", { id: "base", type: "background", paint: {} }]]);
   const sources = new Map();
+  const writes = { paint: 0, layout: 0, move: 0 };
   const canvas = { addEventListener() {}, removeEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0 }) };
 
   class FakeMarker {
@@ -173,7 +174,7 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
     off() { return this; }
     resize() {}
     isStyleLoaded() { return true; }
-    getStyle() { return { layers: [] }; }
+    getStyle() { return { layers: [...layers.values()] }; }
     getCanvas() { return canvas; }
     getZoom() { return 10; }
     getSource(id) { return sources.get(id); }
@@ -184,7 +185,11 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
     getLayer(id) { return layers.get(id); }
     addLayer(layer) { layers.set(layer.id, layer); }
     removeLayer(id) { layers.delete(id); }
-    moveLayer() {}
+    moveLayer(id) { const layer = layers.get(id); if (layer) { layers.delete(id); layers.set(id, layer); writes.move++; } }
+    getPaintProperty(id, prop) { return layers.get(id)?.paint?.[prop]; }
+    setPaintProperty(id, prop, value) { const layer = layers.get(id); (layer.paint ||= {})[prop] = value; writes.paint++; }
+    getLayoutProperty(id, prop) { return layers.get(id)?.layout?.[prop]; }
+    setLayoutProperty(id, prop, value) { const layer = layers.get(id); (layer.layout ||= {})[prop] = value; writes.layout++; }
   }
 
   const mapElement = { dataset: {}, setAttribute() {} };
@@ -245,15 +250,30 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
   assert.equal(placeSource.data.features[0].properties.badgeAvailable, 1);
   const before = placeSource.writes;
   const canonical = JSON.stringify(placeSource.data);
+  const styleBefore = JSON.stringify(writes);
   for (const mode of ["dots", "badges", "dots", "dots", "badges", "badges", "dots", "badges"]) {
     assert.equal(context.HGMap.setMarkerMode(mode), mode);
     assert.equal(sources.get("hg-places"), placeSource, "visual mode may not replace source");
     assert.equal(placeSource.writes, before, "visual mode may not restart tile generation");
     assert.equal(JSON.stringify(placeSource.data), canonical, "catalog availability must not depend on visual mode");
+    assert.equal(JSON.stringify(writes), styleBefore, "unchanged layer order, paint and visibility must not churn MapLibre style");
   }
   context.HGMap.refreshMarkers();
   context.HGMap.refreshMarkers();
   assert.equal(placeSource.writes, before, "identiske markørdata skal ikke restarte GeoJSON-kilden");
+  assert.equal(JSON.stringify(writes), styleBefore, "unchanged refreshes must not mutate style");
+  const map = context.HGMap.getMap();
+  map.setPaintProperty("base", "background-color", "#ffffff");
+  map.addLayer({ id: "foreign", type: "background" });
+  const beforeRepair = { ...writes };
+  context.HGMap.refreshMarkers();
+  assert.equal(map.getPaintProperty("base", "background-color"), "#f2e8d5", "palette heals a real change");
+  assert.equal(writes.paint, beforeRepair.paint + 2, "only altered/new backgrounds are painted");
+  assert.ok(writes.move > beforeRepair.move, "marker stack is repaired when another layer is on top");
+  assert.equal([...layers.keys()].at(-1), "hg-place-areas-hit");
+  const repaired = JSON.stringify(writes);
+  context.HGMap.refreshMarkers();
+  assert.equal(JSON.stringify(writes), repaired, "repaired style becomes stable again");
   context.HGMap.setVisited({ "runtime-area": true });
   assert.equal(placeSource.writes, before + 1, "reell endring skal oppdatere kilden");
   assert.equal(placeSource.data.features[0].properties.visited, 1);

@@ -447,6 +447,7 @@
     function setPaintPropertyIfSupported(layerId, property, value) {
       if (!MAP || !MAP.getLayer(layerId)) return;
       try {
+        if (typeof MAP.getPaintProperty === "function" && JSON.stringify(MAP.getPaintProperty(layerId, property)) === JSON.stringify(value)) return;
         MAP.setPaintProperty(layerId, property, value);
       } catch {
       }
@@ -1405,14 +1406,12 @@
           appliedPlaceSource = src;
           appliedPlaceSourceData = serialized;
         }
-        if (typeof MAP.setLayoutProperty === "function") MAP.setLayoutProperty(L_OVERVIEW_DOTS, "visibility", favoriteSymbolMode() ? "none" : "visible");
+        const overviewVisibility = favoriteSymbolMode() ? "none" : "visible";
+        if (typeof MAP.setLayoutProperty === "function" && (typeof MAP.getLayoutProperty !== "function" || (MAP.getLayoutProperty(L_OVERVIEW_DOTS, "visibility") || "visible") !== overviewVisibility)) MAP.setLayoutProperty(L_OVERVIEW_DOTS, "visibility", overviewVisibility);
         updateNativeDetailDotSizes();
         for (const layer of [L_DOTS, L_GLOW, L_LAB, L_AREA_LAB]) {
-          if (MAP.getLayer(layer) && typeof MAP.setLayoutProperty === "function") MAP.setLayoutProperty(
-            layer,
-            "visibility",
-            layer === L_LAB || layer === L_AREA_LAB || favoriteSymbolMode() || useNativeTouchDetailMarkers() ? "none" : "visible"
-          );
+          const visibility = layer === L_LAB || layer === L_AREA_LAB || favoriteSymbolMode() || useNativeTouchDetailMarkers() ? "none" : "visible";
+          if (MAP.getLayer(layer) && typeof MAP.setLayoutProperty === "function" && (typeof MAP.getLayoutProperty !== "function" || (MAP.getLayoutProperty(layer, "visibility") || "visible") !== visibility)) MAP.setLayoutProperty(layer, "visibility", visibility);
         }
         moveMarkersOnTop();
         return;
@@ -1725,9 +1724,11 @@
     }
     function moveMarkersOnTop() {
       if (!MAP) return;
-      [L_OVERVIEW_DOTS, L_AREA_GLOW, L_GLOW, L_AREA_DOTS, L_DOTS, L_LAB, L_AREA_LAB, L_HIT, L_AREA_HIT].forEach((id) => {
-        if (MAP.getLayer(id)) MAP.moveLayer(id);
-      });
+      const desired = [L_OVERVIEW_DOTS, L_AREA_GLOW, L_GLOW, L_AREA_DOTS, L_DOTS, L_LAB, L_AREA_LAB, L_HIT, L_AREA_HIT].filter((id) => MAP.getLayer(id));
+      const style = typeof MAP.getStyle === "function" ? MAP.getStyle() : null;
+      const layers = style && Array.isArray(style.layers) ? style.layers : [];
+      if (desired.length && layers.length >= desired.length && desired.every((id, i) => layers[layers.length - desired.length + i].id === id)) return;
+      for (const id of desired) MAP.moveLayer(id);
     }
     function ensureMarkers() {
       if (!MAP || !styleReady || !mapReady || isApplyingStyle) return;
