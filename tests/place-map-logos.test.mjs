@@ -58,11 +58,11 @@ test("presentation has a dedicated stylesheet and remains hidden before image lo
   assert.match(css,/\.pc-map-logo\[hidden\]/);
 });
 
-test("map mode uses the same approved source at close zoom only", async () => {
+test("ordinary map modes share the approved source from city zoom; favorites stay separate", async () => {
   const {api} = resolver({version:1,approved:[{placeId:"a",src:"bilder/kart/steder/a.webp"}]});
   await api.load();
-  for (const zoom of [11.5, 12, 13, 15.79, 15.8, 16]) assert.equal(api.getMapSource("a",zoom,false,false),api.get("a").src);
-  for (const [zoom,badges,favorites] of [[0,false,false],[11.49,false,false],[12,true,false],[12,false,true],[16,true,false],[16,false,true]]) assert.equal(api.getMapSource("a",zoom,badges,favorites),"");
+  for (const badges of [false, true]) for (const zoom of [11.5, 12, 13, 15.79, 15.8, 16, 22]) assert.equal(api.getMapSource("a",zoom,badges,false),api.get("a").src);
+  for (const [zoom,badges,favorites] of [[0,false,false],[0,true,false],[11.49,false,false],[11.49,true,false],[12,false,true],[12,true,true],[16,true,true],[16,false,true]]) assert.equal(api.getMapSource("a",zoom,badges,favorites),"");
   assert.equal(api.getMapSource("missing",16,false,false),"");
 });
 
@@ -89,17 +89,17 @@ test("desktop map hides a vector dot only while artwork is actually visible", ()
   const entry={element:{dataset:{placeId:"a"}},marker:{remove:()=>actions.push("marker removed")}};
   syncMapLogoFeatureState(entry,true);syncMapLogoFeatureState(entry,false);syncMapLogoFeatureState(entry,false);syncMapLogoFeatureState(entry,true);removeMapLogoDetailMarker(entry);
   assert.deepEqual(actions,["set","remove","set","remove","marker removed"]);
-  const make=new Function("isBadgeMarkerMode","favoriteSymbolMode","PLACE_MAP_LOGO_MIN_ZOOM",extract("mapLogoVisible")+"\nreturn mapLogoVisible");
-  const visible=make(()=>false,()=>false,11.5);
+  const make=new Function("favoriteViewOnly","PLACE_MAP_LOGO_MIN_ZOOM",extract("mapLogoVisible")+"\nreturn mapLogoVisible");
+  const visible=make(false,11.5);
   const image={complete:true,naturalWidth:100,dataset:{placeMapLogo:"1"}};
-  assert.equal(visible({badgeImage:image},16),true);
-  assert.equal(visible({badgeImage:image},11.49),false);
-  assert.equal(visible({badgeImage:image},11.5),true);
-  assert.equal(visible({badgeImage:image},13),true);
-  assert.equal(visible({badgeImage:{...image,naturalWidth:0}},16),false);
-  assert.equal(visible({badgeImage:{...image,complete:false}},16),false);
-  assert.equal(make(()=>true,()=>false,11.5)({badgeImage:image},16),false);
-  assert.equal(make(()=>false,()=>true,11.5)({badgeImage:image},16),false);
+  assert.equal(visible({logoImage:image},16),true);
+  assert.equal(visible({logoImage:image},11.49),false);
+  assert.equal(visible({logoImage:image},11.5),true);
+  assert.equal(visible({logoImage:image},13),true);
+  assert.equal(visible({logoImage:{...image,naturalWidth:0}},16),false);
+  assert.equal(visible({logoImage:{...image,complete:false}},16),false);
+  assert.equal(make(true,11.5)({logoImage:image},16),false);
+  assert.equal(visible({badgeImage:image},16),false);
 });
 
 function reviewedVariant(register, entry) {
@@ -190,5 +190,51 @@ test("city collisions select one stable illustration without obscuring fallback 
     assert.deepEqual(ids(choose([a],[point("a",0),point("plain",10)],13)),[]);
     assert.deepEqual(ids(choose([a,area],[point("a",0),point("area",26,"area")],13)),["area"]);
     assert.deepEqual(ids(choose([entry("a",false),b],[point("a",0),point("b",26)],13)),[]);
+  }
+});
+
+
+test("category badge and approved illustration load independently and preserve fallback", () => {
+  for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
+    const code = fs.readFileSync(path, "utf8");
+    const start = code.indexOf("function syncMapMarkerImage(");
+    const end = code.indexOf("function syncPlaceAreaDomMarkers(", start);
+    assert.ok(start >= 0 && end > start);
+    const fn = code.slice(start, end).replace("entry: any, kind: string, src: string, badgeClass: string, onChange: () => void", "entry, kind, src, badgeClass, onChange");
+    let changes = 0;
+    const images = [];
+    const document = {createElement: () => {
+      const img = {dataset:{}, handlers:{}, removed:false, addEventListener(name,fn){this.handlers[name]=fn;}, remove(){this.removed=true;}};
+      images.push(img);
+      return img;
+    }};
+    const sync = new Function("document", "loadMapBadgeImage", fn + "\nreturn syncMapMarkerImage")(document, (img,src)=>{img.src=src;});
+    const entry = {element:{appendChild(){}}, badgeSrc:"", badgeImage:null};
+    const changed = () => { changes++; };
+    sync(entry,"badge","category.webp","hg-place-detail-badge",changed);
+    const badge = entry.badgeImage;
+    sync(entry,"logo","approved.webp","hg-place-detail-badge",changed);
+    const logo = entry.logoImage;
+    assert.notEqual(badge,logo);
+    assert.equal(badge.src,"category.webp");
+    assert.equal(badge.className,"hg-place-detail-badge");
+    assert.equal(logo.className,"hg-place-map-illustration");
+    assert.equal(logo.dataset.placeMapLogo,"1");
+    assert.equal(badge.removed,false);
+    logo.handlers.error();
+    assert.equal(changes,1);
+    assert.equal(entry.badgeImage,badge);
+    sync(entry,"logo","approved.webp","hg-place-detail-badge",changed);
+    assert.equal(images.length,2,"do not reload a failed image on each redraw");
+    sync(entry,"logo","","hg-place-detail-badge",changed);
+    assert.equal(logo.removed,true);
+    assert.equal(entry.logoImage,null);
+    assert.equal(entry.badgeImage,badge);
+    logo.handlers.load();
+    assert.equal(changes,1,"ignore stale events after removal");
+    badge.handlers.load();
+    assert.equal(changes,2);
+    assert.match(code,/syncMapLogoFeatureState\(entry, \(showLogo \|\| showBadge\) && !useNativeTouchDetailMarkers\(\)\)/);
+    assert.doesNotMatch(code,/\["==", \["get", "badgeAvailable"\], 1\]/,"catalog availability must not hide the vector fallback");
   }
 });

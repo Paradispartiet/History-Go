@@ -31,7 +31,7 @@
     return pending;
   }
   function getMapSource(placeId, zoom, badges, favorites) {
-    return !badges && !favorites && Number(zoom) >= 11.5 ? (get(placeId)?.src || "") : "";
+    return !favorites && Number(zoom) >= 11.5 ? (get(placeId)?.src || "") : "";
   }
   window.HGPlaceMapLogos = Object.freeze({ get, load, getMapSource });
   void load().then(() => window.HGMap?.refreshMarkers?.());

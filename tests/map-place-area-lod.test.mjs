@@ -265,12 +265,13 @@ test("Badge-markører vises på alle zoom, og gamle prikker er reversible", () =
     assert.match(code, /hg_map_marker_mode/, name + ": mangler lagringsnøkkel");
     assert.match(code, /function setMarkerMode\(nextMode\)/, name + ": kan ikke rulle tilbake");
     assert.match(code, /function mapBadgeDiameter\(zoom\)/, name + ": mangler skalerbare badges");
-    assert.match(code, /badgeAvailable/, name + ": må skjule de gamle prikkene kun ved Badge");
+    assert.match(code, /badgeAvailable/, name + ": behold kategoriinformasjon i kilden");
+    assert.doesNotMatch(code, /\["==", \["get", "badgeAvailable"\], 1\]/, name + ": skjul aldri reserveprikk bare fordi katalogen har et badge");
     assert.match(code, /const badgesReady = isBadgeMarkerMode\(\) && placeBadgeImages.size > 0/, name + ": må beholde prikkefallback");
     assert.match(code, /\.has\((?:badgeCategoryId\(feature\.properties\.category\)|\(?feature\.properties\.badgeKey \|\| badgeCategoryId\(feature\.properties\.category\)\)?)\)/, name + ": badger må knyttes til riktig kategori eller geografisk avgrenset bymerke");
     assert.match(code, /getMarkerMode: \(\) => markerMode/, name + ": tilbakekobling må kunne bekreftes");
   }
-  assert.match(source, /const showBadge = isBadgeMarkerMode\(\) && !!entry.badgeImage\?\.complete/);
+  assert.match(source, /const showBadge = !showLogo && isBadgeMarkerMode\(\) && !!entry.badgeImage\?\.complete/);
   assert.match(source, /function getPlaceDotPaint\(isArea = false\)/, "prikkemotoren skal bevares");
   assert.match(source, /function interpolatePlaceAreaMarkerSide\(zoom, isVisited\)/, "områdefirkantene skal bevares");
   assert.match(css, /\.hg-place-area-marker\.has-category-badge/);
