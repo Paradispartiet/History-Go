@@ -34,7 +34,7 @@ export function forecastMunicipalProduction(input){
  const int=(n,min=0,max=1000000000000)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
  if(!int(days,1,365)||!int(initialBacklogUnits,0,1000000)||!int(openingConditionBps,0,10000)||!int(baseUnits,1,1000)||!int(dailyWearBps,0,10000)||!int(wearPerServiceUnitBps,0,10000)||!int(workBlocksPerDay,0,100)||!int(workBlockWageOre,1)||!int(operatingBudgetOre)||!int(capitalBudgetOre)||!int(dailyDemandUnits,0,1000000))throw Error('Invalid municipal forecast');
  municipalBlockCapacity(baseUnits,openingConditionBps,policy);
- if(maintenance!==null&&(!int(maintenance.thresholdBps,0,9999)||!int(maintenance.restoreBps,1,10000)||!int(maintenance.costOre,1)))throw Error('Invalid maintenance forecast');
+ if(maintenance!==null&&(!int(maintenance.thresholdBps,0,9999)||!int(maintenance.restoreBps,1,10000)||!int(maintenance.costOre,1)||!int(maintenance.minimumConditionBps??0,0,10000)))throw Error('Invalid maintenance forecast');
  if(replacement!==null&&(!int(replacement.thresholdBps,0,9999)||!int(replacement.costOre,1)||!int(replacement.commissioningDays,1,365)))throw Error('Invalid replacement forecast');
  const run=(allowMaintenance,allowReplacement)=>{
   let conditionBps=openingConditionBps,backlogUnits=initialBacklogUnits,servedUnits=0,workOre=0,repairOre=0,capitalOre=0,workBlocks=0,repairs=0,commissionDay=null,purchased=false,commissioned=false;
@@ -43,10 +43,10 @@ export function forecastMunicipalProduction(input){
    backlogUnits+=dailyDemandUnits;
    conditionBps=Math.max(0,conditionBps-dailyWearBps);
    if(commissionDay===day){conditionBps=10000;commissioned=true;}
-   if(allowReplacement&&!purchased&&replacement&&conditionBps<=replacement.thresholdBps&&replacement.costOre<=capitalBudgetOre&&day+replacement.commissioningDays<=days){
+   if(allowReplacement&&!purchased&&replacement&&conditionBps<=replacement.thresholdBps&&replacement.costOre<=capitalBudgetOre){
     purchased=true;capitalOre=replacement.costOre;commissionDay=day+replacement.commissioningDays;
    }
-   if(allowMaintenance&&maintenance&&backlogUnits>0&&conditionBps<=maintenance.thresholdBps&&operatingBudgetOre-workOre-repairOre>=maintenance.costOre){
+   if(allowMaintenance&&maintenance&&backlogUnits>0&&conditionBps<=maintenance.thresholdBps&&conditionBps>=(maintenance.minimumConditionBps??0)&&operatingBudgetOre-workOre-repairOre>=maintenance.costOre){
     conditionBps=Math.min(10000,conditionBps+maintenance.restoreBps);repairOre+=maintenance.costOre;repairs++;
    }
    let dailyServed=0;
