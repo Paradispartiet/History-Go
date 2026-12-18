@@ -5,7 +5,7 @@ type MapFeature = {
   properties: { slug?: string; name?: string; address?: string; logoKey?: string; logoUrl?: string; };
 };
 type MapCatalog = { type: "FeatureCollection"; features: MapFeature[] };
-type MapEvent = { point?: unknown };
+type MapEvent = { point?: { x: number; y: number } };
 type FysenMap = {
   getStyle: () => unknown;
   getLayer: (id: string) => unknown;
@@ -14,11 +14,13 @@ type FysenMap = {
   addImage: (id: string, image: ImageData, options: { pixelRatio: number }) => unknown;
   addSource: (id: string, source: Record<string, unknown>) => unknown;
   addLayer: (layer: Record<string, unknown>) => unknown;
+  setFilter: (id: string, filter: unknown[]) => unknown;
   removeLayer: (id: string) => unknown;
   removeSource: (id: string) => unknown;
   on: (event: string, handler: (event: MapEvent) => void) => unknown;
   off: (event: string, handler: (event: MapEvent) => void) => unknown;
   queryRenderedFeatures: (point: unknown, options: { layers: string[] }) => MapFeature[];
+  project: (coordinates: [number, number]) => { x: number; y: number };
 
 };
 type FysenPopup = {
@@ -35,7 +37,7 @@ type FysenWindow = Omit<Window, "HGMap" | "maplibregl"> & {
 };
 const win = window as unknown as FysenWindow;
 
-const DATA_URL = "https://raw.githubusercontent.com/Paradispartiet/fysen/fysen-public-restaurant-map/restaurants.json";
+const DATA_URL = "https://raw.githubusercontent.com/fysenApp/fysen/fysen-public-restaurant-map/restaurants.json";
 const APP_URL = "https://fysen.vercel.app/";
 const SOURCE = "hg-fysen-restaurants";
 const POINTS = "hg-fysen-points";
@@ -49,8 +51,11 @@ let request: AbortController | null = null;
 let catalog: MapCatalog | null = null;
 let boundMap: FysenMap | null = null;
 let popup: FysenPopup | null = null;
-const logoCache = new Map<string, Promise<ImageData | null>>();
+const logoCache = new Map<string, ImageData>();
 const pendingLogos = new Set<string>();
+const failedLogos = new Set<string>();
+let filterSource: unknown = null;
+let filterSignature: string | null = null;
 
 function validText(value: unknown, limit: number): value is string {
   return typeof value === "string" && value.trim().length > 0 && value.length <= limit;
@@ -74,11 +79,11 @@ function parseCatalog(raw: unknown): MapCatalog {
       throw new Error("Invalid Fysen restaurant");
     }
     seen.add(row.slug);
-    const logoPath = typeof row.logoPath === "string" && /^\/restaurants\/[a-z0-9-]+\/logo\.(svg|png|webp)$/u.test(row.logoPath) ? row.logoPath : null;
+    const logoPath = typeof row.logoPath === "string" && /^\/restaurants\/[a-z0-9-]+\/logo\.(svg|png|webp|jpe?g)$/u.test(row.logoPath) ? row.logoPath : null;
     return {
       type: "Feature",
       geometry: { type: "Point", coordinates: [row.longitude, row.latitude] },
-      properties: { slug: row.slug, name: row.name, address: row.address, ...logoPath ? { logoKey: "hg-fysen-logo:" + logoPath, logoUrl: "https://raw.githubusercontent.com/Paradispartiet/fysen/" + data.sourceCommit + "/apps/web/public" + logoPath } : {} }
+      properties: { slug: row.slug, name: row.name, address: row.address, ...logoPath ? { logoKey: "hg-fysen-logo:" + data.sourceCommit + ":" + logoPath, logoUrl: "https://raw.githubusercontent.com/fysenApp/fysen/" + data.sourceCommit + "/apps/web/public" + logoPath } : {} }
     };
   });
   return { type: "FeatureCollection", features };
@@ -92,12 +97,14 @@ function clearLayers(map: FysenMap | null) {
   if (!map) return;
   for (const id of layers) if (map.getLayer(id)) map.removeLayer(id);
   if (map.getSource(SOURCE)) map.removeSource(SOURCE);
+  filterSource = null;
+  filterSignature = null;
 }
 async function loadLogo(url: string): Promise<ImageData | null> {
   try {
     const response = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer", mode: "cors", redirect: "error" });
     if (!response.ok) return null;
-    const type = url.endsWith(".svg") ? "image/svg+xml" : url.endsWith(".png") ? "image/png" : "image/webp";
+    const type = url.endsWith(".svg") ? "image/svg+xml" : url.endsWith(".png") ? "image/png" : /\.jpe?g$/.test(url) ? "image/jpeg" : "image/webp";
     const objectUrl = URL.createObjectURL(new Blob([await response.arrayBuffer()], { type }));
     try {
       const img = new Image();
@@ -124,21 +131,48 @@ async function loadLogo(url: string): Promise<ImageData | null> {
     return null;
   }
 }
+function syncLogoFilters(map: FysenMap) {
+  if (!catalog || !map.getLayer(LOGOS) || !map.getLayer(POINTS)) return;
+  const source = map.getSource(SOURCE);
+  const keys = new Set<string>();
+  for (const feature of catalog.features) {
+    const key = feature.properties.logoKey;
+    if (key && map.hasImage(key)) keys.add(key);
+  }
+  const ready = [...keys].sort();
+  const signature = ready.join("\n");
+  if (filterSource === source && filterSignature === signature) return;
+  const matches = ["in", ["get", "logoKey"], ["literal", ready]];
+  map.setFilter(LOGOS, matches);
+  map.setFilter(POINTS, ["!", matches]);
+  filterSource = source;
+  filterSignature = signature;
+}
 function syncLogoImages(map: FysenMap) {
   if (!catalog) return;
+  const seen = new Set<string>();
   for (const feature of catalog.features) {
     const { logoKey, logoUrl } = feature.properties;
-    if (!logoKey || !logoUrl || map.hasImage(logoKey) || pendingLogos.has(logoKey)) continue;
-    if (!logoCache.has(logoUrl)) logoCache.set(logoUrl, loadLogo(logoUrl));
-    const promise = logoCache.get(logoUrl);
-    if (!promise) continue;
-    pendingLogos.add(logoKey);
-    void promise.then(image => {
-      if (image && enabled && boundMap === map && map.getSource(SOURCE) && !map.hasImage(logoKey)) {
-        map.addImage(logoKey, image, { pixelRatio: 2 });
+    if (!logoKey || !logoUrl || seen.has(logoKey)) continue;
+    seen.add(logoKey);
+    if (map.hasImage(logoKey)) continue;
+    const cached = logoCache.get(logoUrl);
+    if (cached) {
+      try {
+        map.addImage(logoKey, cached, { pixelRatio: 2 });
+      } catch (error) {
+        console.warn("[HGFysenMap] logo registration deferred", logoKey, error);
       }
-    }).catch(() => {}).finally(() => {
-      pendingLogos.delete(logoKey);
+      continue;
+    }
+    if (pendingLogos.has(logoUrl) || failedLogos.has(logoUrl)) continue;
+    const ticket = generation;
+    pendingLogos.add(logoUrl);
+    void loadLogo(logoUrl).then(image => {
+      pendingLogos.delete(logoUrl);
+      if (image) logoCache.set(logoUrl, image);
+      else if (ticket === generation) failedLogos.add(logoUrl);
+      if (enabled) syncLayers();
     });
   }
 }
@@ -151,14 +185,18 @@ function syncLayers() {
     }
     if (!map.getLayer(POINTS)) map.addLayer({
       id: POINTS, type: "circle", source: SOURCE,
-      paint: { "circle-color": "#3e985d", "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 5, 16, 10], "circle-stroke-color": "#fff", "circle-stroke-width": 2 }
+      paint: { "circle-color": "#3e985d", "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 3.5, 16, 5], "circle-stroke-color": "#fff", "circle-stroke-width": 1 }
     });
     if (catalog.features.some(feature => feature.properties.logoKey)) {
+      if (!map.getLayer(LOGOS)) {
+        map.addLayer({
+          id: LOGOS, type: "symbol", source: SOURCE, filter: ["in", ["get", "logoKey"], ["literal", []]],
+          layout: { "icon-image": ["get", "logoKey"], "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.42, 16, 0.58], "icon-allow-overlap": true, "icon-ignore-placement": true }
+        });
+        filterSignature = null;
+      }
       syncLogoImages(map);
-      if (!map.getLayer(LOGOS)) map.addLayer({
-        id: LOGOS, type: "symbol", source: SOURCE, filter: ["has", "logoKey"],
-        layout: { "icon-image": ["get", "logoKey"], "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 16, 1], "icon-allow-overlap": true, "icon-ignore-placement": true }
-      });
+      syncLogoFilters(map);
     }
     if (!map.getLayer(LABELS)) map.addLayer({
       id: LABELS, type: "symbol", source: SOURCE, minzoom: 15,
@@ -169,6 +207,10 @@ function syncLayers() {
     // The next style.load/idle restores layers if a basemap is still loading.
     console.warn("[HGFysenMap] map layers not ready", error);
   }
+}
+function restoreLayers() {
+  filterSignature = null;
+  syncLayers();
 }
 function openRestaurant(feature: MapFeature) {
   const properties = feature.properties;
@@ -192,24 +234,38 @@ function openRestaurant(feature: MapFeature) {
     .setLngLat(feature.geometry.coordinates).setDOMContent(card).addTo(boundMap);
 }
 function handleClick(event: MapEvent) {
-  if (!enabled || !boundMap) return;
-  const activeLayers = [LOGOS, POINTS].filter(id => boundMap.getLayer(id));
+  if (!enabled || !boundMap || !event.point) return;
+  const map = boundMap;
+  const activeLayers = [LOGOS, POINTS].filter(id => map.getLayer(id));
   if (!activeLayers.length) return;
-  const feature = boundMap.queryRenderedFeatures(event.point, { layers: activeLayers })[0];
-  if (!feature) return;
-  openRestaurant(feature);
+  const point = event.point;
+  if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) return;
+  const candidates = map.queryRenderedFeatures([[point.x - 22, point.y - 22], [point.x + 22, point.y + 22]], { layers: activeLayers });
+  let best: MapFeature | null = null;
+  let distance = Infinity;
+  for (const feature of candidates) {
+    if (!feature.properties.slug || typeof map.project !== "function") continue;
+    const center = map.project(feature.geometry.coordinates);
+    const d = Math.hypot(center.x - point.x, center.y - point.y);
+    if (!Number.isFinite(d) || d > 22) continue;
+    if (d < distance || (d === distance && best && String(feature.properties.slug) < String(best.properties.slug))) {
+      distance = d;
+      best = feature;
+    }
+  }
+  if (best) openRestaurant(best);
 }
 function bindMap(map: FysenMap) {
   if (boundMap === map) return;
   if (boundMap) {
     removePopup();
     clearLayers(boundMap);
-    boundMap.off("style.load", syncLayers);
+    boundMap.off("style.load", restoreLayers);
     boundMap.off("idle", syncLayers);
     boundMap.off("click", handleClick);
   }
   boundMap = map;
-  map.on("style.load", syncLayers);
+  map.on("style.load", restoreLayers);
   map.on("idle", syncLayers);
   map.on("click", handleClick);
 }
@@ -227,6 +283,7 @@ async function setEnabled(value: boolean): Promise<boolean> {
     return false;
   }
   if (enabled || loading) return enabled;
+  failedLogos.clear();
   const map = win.HGMap?.getMap?.();
   if (!map) { toast("Kartet er ikke tilgjengelig ennå."); return false; }
   const ticket = ++generation;
