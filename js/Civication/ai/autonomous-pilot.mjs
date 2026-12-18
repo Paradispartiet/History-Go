@@ -5,7 +5,7 @@ import {municipalCapitalLedger} from './municipal-capital-ledger.mjs';
 import {municipalInvestmentPlan} from './municipal-investment.mjs';
 import {infrastructureFromServiceReview} from './municipal-infrastructure.mjs';
 import {replayMunicipalCapacity} from './municipal-capacity-replay.mjs';
-import {municipalBlockCapacity,municipalProductionOptions} from './municipal-service-capacity.mjs';
+import {municipalBlockCapacity,municipalProductionOptions,forecastMunicipalProduction} from './municipal-service-capacity.mjs';
 import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
 import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWorkCommitments} from './freight-batch.mjs';
 import {replayFreight,freightCostQuote} from './business-freight.mjs';
@@ -822,6 +822,33 @@ export function publicMunicipalProductionReview(s){
  const service=publicServiceState(s),review=municipalAssetReview(s,service),availableOre=publicWorkHeadroom(s),capital=municipalInvestmentState(s);
  const rows=municipalProductionState(s,service,review,availableOre).map(r=>({...r,investment:{replacementEstimateOre:review.assets.find(a=>a.assetId===r.assetId).replacementEstimateOre,proposed:capital?.proposals.find(x=>x.assetId===r.assetId)??null,deferred:capital?.deferred.find(x=>x.assetId===r.assetId)??null,capacityCreditUnits:0}}));
  return {synthetic:true,authority:'read-only',minute:s.calendar.minute,availableOre,rows,scope:'Static per-asset estimates against shared payroll headroom; not additive budget commitments. Future wear, shift timing, worker availability and competing repair queues are not forecast. Capital purchases create no capacity before commissioning.'};
+}
+// 9D-83C11: one asset at a time, three independent scenarios, no state mutation.
+export function publicMunicipalLongTermReview(s,assumptions){
+ validate(s);
+ const p=s.publicFinance?.publicEmployment,q=p?.infrastructure;
+ if(!q?.capacityPolicies)return null;
+ if(assumptions?.synthetic!==true||assumptions.accepted!==true)throw Error('Explicit synthetic forecast assumptions required');
+ const {assetId,dailyDemandUnits,workBlocksPerDay,operatingBudgetOre,capitalBudgetOre=0,commissioningDays}=assumptions;
+ const asset=q.assets.find(a=>a.assetId===assetId),policy=q.capacityPolicies.find(a=>a.assetId===assetId);
+ if(!asset||!policy||!int(operatingBudgetOre)||operatingBudgetOre>publicWorkHeadroom(s)||!int(capitalBudgetOre))throw Error('Invalid municipal forecast allocation');
+ const serviceReview=publicServiceState(s),review=municipalAssetReview(s,serviceReview),a=review.assets.find(x=>x.assetId===assetId),row=serviceReview.rows.find(x=>x.serviceId===a.serviceId);
+ const service=p.services.find(x=>x.serviceId===a.serviceId);
+ const wage=svc=>{const job=s.career.catalog.jobs.find(j=>j.id===svc.jobId);return Math.floor(job.wageOrePerHour*s.calendar.catalog[job.eventId].durationMinutes/60);};
+ const rule=q.maintenanceRules.find(x=>x.assetId===assetId),repairService=rule&&p.services.find(x=>x.serviceId===rule.serviceId);
+ // A hypothetical repair uses the full authored max-sized order, with no
+ // assumption that existing scheduled repairs have already been delivered.
+ const pending=municipalProductionState(s,serviceReview,review,publicWorkHeadroom(s)).find(x=>x.assetId===assetId).pendingMaintenance;
+ const maintenance=rule&&!pending?{thresholdBps:a.status==='replacement-review'?asset.replacementThresholdBps:asset.maintenanceThresholdBps,restoreBps:Math.min(10000,rule.maxUnits*rule.restorePerUnitBps),costOre:Math.ceil(rule.maxUnits/repairService.unitsPerBlock)*wage(repairService)}:null;
+ // Critical assets are reserved for the existing replacement process, not
+ // automatically repaired by this projection.
+ if(maintenance)maintenance.minimumConditionBps=asset.replacementThresholdBps+1;
+ const treasury=publicTreasury(s),replacementRule=municipalReplacementRules(s).find(x=>x.assetId===assetId);
+ const maxCapital=Math.max(0,Math.min(treasury.capital?.remainingCapitalBudgetOre??0,treasury.availableOre-p.minimumTreasuryOre-(treasury.budget?.protectedAssistanceOre??0)-operatingBudgetOre));
+ if(capitalBudgetOre>maxCapital)throw Error('Forecast exceeds shared treasury or capital headroom');
+ const replacement=replacementRule&&!pending&&!s.municipalCapitalTransactions.some(x=>x.slotId===assetId)&&commissioningDays!==undefined?{thresholdBps:asset.replacementThresholdBps,costOre:asset.replacementEstimateOre,commissioningDays}:null;
+ const input={initialBacklogUnits:row.backlogUnits,openingConditionBps:a.conditionBps,baseUnits:service.unitsPerBlock,dailyWearBps:asset.dailyWearBps,wearPerServiceUnitBps:asset.wearPerServiceUnitBps,workBlocksPerDay,workBlockWageOre:wage(service),operatingBudgetOre,dailyDemandUnits,policy,maintenance,replacement,capitalBudgetOre};
+ return {synthetic:true,authority:'read-only',minute:s.calendar.minute,assetId,serviceId:service.serviceId,assumptions:{dailyDemandUnits,workBlocksPerDay,operatingBudgetOre,capitalBudgetOre,commissioningDays:commissioningDays??null},horizons:[7,30,365].map(days=>forecastMunicipalProduction({...input,days})),scope:'Independent hypothetical fixed-budget horizons; no tax revenue forecast, existing pending work credit, actual scheduling, shared repair resource allocation or physical commissioning. No ledger writes.'};
 }
 function planMunicipalMaintenance(s){
  const p=s.publicFinance?.publicEmployment,q=p?.infrastructure;if(!q)return;
