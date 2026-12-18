@@ -45,3 +45,25 @@ test('fourteen-day integrated society: work, education, social and household sys
  assert.ok(m.jobLosses>0&&m.promotions>0&&m.paidWagesOre>0&&m.groupActivities>0&&m.conversations>0);
  assert.ok(m.cashGini>=0&&m.cashGini<=1);
 });
+
+import {createSocietyPreview,advanceSocietyPreview,societyPreviewView} from '../js/Civication/ai/society-preview.mjs';
+import {mountSocietyPilot} from '../js/Civication/ui/CivicationSocietyPilot.mjs';
+test('9D-integration society preview uses actual isolated clock and reconciled accounts',()=>{
+ const s=createSocietyPreview(),before=JSON.stringify(s),v=societyPreviewView(s);
+ assert.equal(v.population,12);assert.equal(v.cashOre,3600000);assert.equal(v.ledgerErrors,0);
+ const t=advanceSocietyPreview(s,1440),q=societyPreviewView(t);
+ assert.equal(q.minute,1440);assert.equal(q.accountCount,12);assert.equal(q.ledgerErrors,0);assert.ok(q.completedEvents>0);assert.ok(q.earnedOre>0);assert.ok(q.spentOre>0);
+ assert.equal(JSON.stringify(s),before);
+ assert.deepEqual(societyPreviewView(JSON.parse(JSON.stringify(t))),q);
+ assert.throws(()=>advanceSocietyPreview(s,1441));assert.throws(()=>createSocietyPreview(109));
+});
+test('9D-integration society preview panel requires explicit mount and never writes player state',()=>{
+ const make=tag=>({tag,children:[],textContent:'',disabled:false,appendChild(e){this.children.push(e);},replaceChildren(){this.children=[];},setAttribute(){},addEventListener(k,f){this[k]=f;}});
+ const panel=make('main'),find=(e,id)=>e.id===id?e:e.children.map(x=>find(x,id)).find(Boolean);
+ const doc={createElement:make,getElementById(id){return id==='civiLifestorySection'?panel:find(panel,id);}};
+ assert.equal(mountSocietyPilot(doc),true);assert.equal(mountSocietyPilot(doc),false);
+ const section=find(panel,'civiSocietyPreview'),buttons=section.children.find(x=>x.tag==='div').children;
+ assert.equal(buttons[1].disabled,true);buttons[0].click();assert.equal(buttons[0].disabled,true);assert.equal(buttons[1].disabled,false);
+ buttons[1].click();assert.ok(section.children.some(x=>x.textContent.includes('oppdatert')));
+ assert.equal(mountSocietyPilot({getElementById:()=>null}),false);
+});

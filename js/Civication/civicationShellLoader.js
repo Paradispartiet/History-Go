@@ -496,6 +496,15 @@
 
     await startDayLayer();
     await startPopulationPilot();
+    // Separate opt-in sandbox, not the canonical population or player clock.
+    if(new URLSearchParams(globalScope.location?.search||"").get("societyPilot")==="1"){
+      try {
+        const preview=await import("./ui/CivicationSocietyPilot.mjs");
+        preview.mountSocietyPilot(globalScope.document);
+      } catch(error) {
+        console.warn("[CivicationShellLoader] society preview unavailable",error);
+      }
+    }
     return true;
   }
 
