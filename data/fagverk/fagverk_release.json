@@ -11,7 +11,7 @@
     "schema": "history_go_fagverk_registry_v1",
     "version": "3.17.15",
     "updated_at": "2026-10-28",
-    "content_sha256": "c53521f73836b1648473524d018cba63c377969a845bce9c994631bd5a0005a2"
+    "content_sha256": "a36009039cccd27bd7c820a7f53060ae0b51ffe9892c6e88cb6d1a08edfd1f3a"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "23a5ae3680833230002b949b04c3e5aa0b04d9dfaa0f591f2af0f0c3a5673d2f"
+    "content_sha256": "07e9ccba1c07f15355f8f3090367c49ffbd406bd4c9b9ba075981cf70d8d7ce1"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 558,
+    "package_file_count": 561,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1422,
+    "referenced_file_count": 1425,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -2920,9 +2920,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 158,
+      "package_file_count": 161,
       "required_package_file_count": 4,
-      "optional_package_file_count": 154,
+      "optional_package_file_count": 157,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3175,6 +3175,18 @@
           ],
           "exists": true,
           "content_sha256": "b4bce79fc2f577e36cc78d06ae48936c6dc7614b23a6c98b7ea4c66be0656a24"
+        },
+        {
+          "path": "data/quiz/historie/criciuma_monumento_as_etnias_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_monumento_as_etnias.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "c0dd1e4279767110d612c37a82ef892131d9f696b0ec6dda853b51f90b1f9792"
         },
         {
           "path": "data/quiz/historie/den_gamle_krigsskolen_sets.json",
@@ -3741,6 +3753,18 @@
           "content_sha256": "7f956c89cbad648da625cc95d5a402d26c282a6f6c546aee6d9f7facfe69f2e5"
         },
         {
+          "path": "data/quiz/production_briefs/historie/criciuma_monumento_as_etnias.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_monumento_as_etnias.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "72756dc0d3b673441f42a67316cf03e500291139701ea19d62e7dc4e985adcab"
+        },
+        {
           "path": "data/quiz/production_briefs/historie/den_gamle_krigsskolen.json",
           "required": false,
           "fields": [
@@ -4305,6 +4329,18 @@
           "content_sha256": "9a4ef781157dd58104594ee8723a710fa5e5b6eea42ab72f56181561c5d12cdc"
         },
         {
+          "path": "data/quiz/production_context/historie/criciuma_monumento_as_etnias.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_monumento_as_etnias.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "3f12572c507503b0949b30f8f5e05dfdca0c699769c918440ce869a4cd706860"
+        },
+        {
           "path": "data/quiz/production_context/historie/den_gamle_krigsskolen.json",
           "required": false,
           "fields": [
@@ -4821,20 +4857,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "c0b5a6efbf98aaa402221f1f21165282bc1fe84bf8bb18927abf54edadfe8029",
+      "package_content_sha256": "152b1319b08aa1b3eace6194a968c30619c8aeb11457b7f5aab8ec81cb1692b0",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "referenced_file_count": 250,
+      "referenced_file_count": 253,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "a1528b7148c40fd992fd58326f4d040d76e749e9b281f04439bcfdd62454668c",
-      "content_sha256": "c23c48bd2e81d7cab515267d66c1ea6863e13964f7f96f0e9ccd35eaf2a1486e",
+      "structure_sha256": "5b72ce5f48385b4384b7e466b9115884c093271c07927e8d6df877dd1946d7ec",
+      "content_sha256": "3fccaba068183feef9dcbc07d334d2d0fbb474ae48d36da689933d69450ac8b6",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -9417,5 +9453,5 @@
       ]
     }
   },
-  "release_sha256": "66b7e51f500ea68166fc79639812795b64f1c18e0d394cf33c6a9697b7422ae5"
+  "release_sha256": "c0daecdfc9359463d6bc36e032d46d4d30a5b415f834d5265ed257ae6323f737"
 }
