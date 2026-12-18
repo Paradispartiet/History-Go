@@ -145,10 +145,10 @@
     const PLACE_MAP_LOD_DETAIL = "detail";
     const PLACE_AREA_LOD_FILTER = ["in", ["get", "mapLod"], ["literal", [PLACE_MAP_LOD_OVERVIEW, PLACE_MAP_LOD_AREA]]];
     const PLACE_DETAIL_LOD_FILTER = ["==", ["get", "mapLod"], PLACE_MAP_LOD_DETAIL];
-    const PLACE_HIT_LAYERS = [L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_LAB, L_LAB, L_AREA_GLOW, L_GLOW];
-    const PLACE_HIT_PRIORITY = [L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_LAB, L_LAB, L_AREA_GLOW, L_GLOW];
+    const PLACE_HIT_LAYERS = [L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_LAB, L_LAB, L_AREA_GLOW, L_GLOW, L_OVERVIEW_DOTS];
+    const PLACE_HIT_PRIORITY = [L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_LAB, L_LAB, L_AREA_GLOW, L_GLOW, L_OVERVIEW_DOTS];
     const REQUIRED_PLACE_LAYERS = [L_OVERVIEW_DOTS, L_GLOW, L_DOTS, L_LAB, L_AREA_LAB, L_HIT, L_AREA_HIT];
-    const PLACE_TAP_TOLERANCE_PX = 12;
+    const PLACE_TAP_TOLERANCE_PX = 22;
     const PLACE_POINTER_MOVE_TOLERANCE_PX = 7;
     const PLACE_GESTURE_COOLDOWN_MS = 180;
     function num(v) {
@@ -989,7 +989,7 @@
       }).sort((a, b) => a.priority - b.priority || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
       if (typeof MAP.queryRenderedFeatures === "function" && typeof MAP.project === "function" && typeof MAP.getLayer === "function" && MAP.getLayer(L_DOTS) && !useNativeTouchDetailMarkers()) {
         try {
-          for (const feature of MAP.queryRenderedFeatures(undefined, { layers: [L_DOTS] })) {
+          for (const feature of MAP.queryRenderedFeatures(void 0, { layers: [L_DOTS] })) {
             if (!feature.properties || !feature.geometry || feature.geometry.type !== "Point") continue;
             const id = String(feature.properties.id || "");
             if (!id || feature.properties.coordinateTrust === "invalid") continue;
@@ -1147,10 +1147,9 @@
           label.style.display = "none";
           element.appendChild(label);
           element.addEventListener("click", (event) => {
-            var _a3, _b2;
-            (_a3 = event.preventDefault) == null ? void 0 : _a3.call(event);
-            (_b2 = event.stopPropagation) == null ? void 0 : _b2.call(event);
-            onPlaceClick(id);
+            if (typeof event.stopPropagation === "function") event.stopPropagation();
+            if (!MAP.__hgPlaceHandlers) bindPlaceLayerHandlers();
+            if (MAP.__hgPlaceHandlers) MAP.__hgPlaceHandlers.handlePlaceClick({ originalEvent: event, nativeId: id });
           });
           const marker = new maplibregl.Marker({ element, anchor: "center" }).setLngLat(feature.geometry.coordinates).addTo(MAP);
           entry = {
@@ -1396,6 +1395,7 @@
       ensurePlaceBadgeImages();
       syncPlaceAreaDomMarkers(features);
       syncPlaceDetailDomMarkers(features);
+      if (!MAP.__hgPlaceHandlers) bindPlaceLayerHandlers();
       if (!styleReady) return;
       const src = MAP.getSource(SRC);
       if (src && REQUIRED_PLACE_LAYERS.every((id) => MAP.getLayer(id))) {
@@ -1512,74 +1512,127 @@
       return { x: clientX - rect.left, y: clientY - rect.top };
     }
     function getPlaceFeatureFromEvent(e) {
-      var _a2, _b;
-      if (!MAP || typeof MAP.queryRenderedFeatures !== "function") return null;
+      if (!MAP || !e) return null;
+      const original = e.originalEvent;
+      const nativeId = String(e.nativeId || "");
+      if (nativeId && original && original.detail === 0 && placeDetailMarkers.has(nativeId)) return { properties: { id: nativeId } };
+      const point = e.point || getPointFromOriginalEvent(original);
+      if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return null;
+      const pointerType = original && original.pointerType;
+      const isTouch = e.touchInput === true || pointerType === "touch" || pointerType === "pen" ||
+        !!(original && (original.changedTouches && original.changedTouches.length || original.touches && original.touches.length || original.sourceCapabilities && original.sourceCapabilities.firesTouchEvents));
+      const radius = isTouch ? PLACE_TAP_TOLERANCE_PX : 0;
+      const seen = /* @__PURE__ */ new Set();
+      let best = null;
+      let bestDistance = Infinity;
+      function consider(feature, id, x, y, exact) {
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+        const distance = Math.hypot(x - point.x, y - point.y);
+        if (!exact && distance > radius) return;
+        if (distance < bestDistance || distance === bestDistance && (!best || id < String(best.properties.id))) {
+          best = feature;
+          bestDistance = distance;
+        }
+      }
+
+      const canvas = typeof MAP.getCanvas === "function" ? MAP.getCanvas() : null;
+      const viewport = canvas && typeof canvas.getBoundingClientRect === "function" ? canvas.getBoundingClientRect() : null;
+      if (viewport) {
+        for (const [id, entry] of [...placeAreaMarkers, ...placeDetailMarkers]) {
+          const element = entry.element;
+          if (!element || element.isConnected === false || element.style.opacity === "0" || typeof element.getBoundingClientRect !== "function") continue;
+          if (element.classList && typeof element.classList.contains === "function" && element.classList.contains("is-label-only")) continue;
+          const rect = element.getBoundingClientRect();
+          if (!(rect.width > 0 && rect.height > 0)) continue;
+          const left = rect.left - viewport.left;
+          const top = rect.top - viewport.top;
+          const right = rect.right - viewport.left;
+          const bottom = rect.bottom - viewport.top;
+          if (right < 0 || bottom < 0 || left > viewport.width || top > viewport.height) continue;
+          seen.add(String(id));
+          const exact = point.x >= left && point.x <= right && point.y >= top && point.y <= bottom;
+          consider({ properties: { id: String(id) } }, String(id), (left + right) / 2, (top + bottom) / 2, exact);
+        }
+      }
+
       const layers = PLACE_HIT_LAYERS.filter(hasLayer);
-      if (!layers.length) return null;
-      const eventFeatures = Array.isArray(e == null ? void 0 : e.features) ? e.features : [];
-      for (const layerId of PLACE_HIT_PRIORITY) {
-        const match = eventFeatures.find((feature) => {
-          var _a3, _b2;
-          return ((_a3 = feature == null ? void 0 : feature.layer) == null ? void 0 : _a3.id) === layerId && ((_b2 = feature == null ? void 0 : feature.properties) == null ? void 0 : _b2.id);
-        });
-        if (match) return match;
+      if (!layers.length || typeof MAP.queryRenderedFeatures !== "function" || typeof MAP.project !== "function") return best;
+      const queryArea = isTouch ? [[point.x - radius, point.y - radius], [point.x + radius, point.y + radius]] : point;
+      let features = [];
+      try {
+        const queried = MAP.queryRenderedFeatures(queryArea, { layers });
+        if (Array.isArray(queried)) features = queried;
+      } catch {
+        return best;
       }
-      const point = (e == null ? void 0 : e.point) || getPointFromOriginalEvent(e == null ? void 0 : e.originalEvent);
-      if (!point) return null;
-      const originalEvent = e == null ? void 0 : e.originalEvent;
-      const isTouch = !!(((_a2 = originalEvent == null ? void 0 : originalEvent.changedTouches) == null ? void 0 : _a2.length) || ((_b = originalEvent == null ? void 0 : originalEvent.touches) == null ? void 0 : _b.length) || (originalEvent == null ? void 0 : originalEvent.pointerType) === "touch");
-      const queryArea = isTouch ? [
-        [point.x - PLACE_TAP_TOLERANCE_PX, point.y - PLACE_TAP_TOLERANCE_PX],
-        [point.x + PLACE_TAP_TOLERANCE_PX, point.y + PLACE_TAP_TOLERANCE_PX]
-      ] : point;
-      const features = MAP.queryRenderedFeatures(queryArea, { layers });
-      if (!Array.isArray(features) || !features.length) return null;
-      for (const layerId of PLACE_HIT_PRIORITY) {
-        const match = features.find((feature) => {
-          var _a3, _b2;
-          return ((_a3 = feature == null ? void 0 : feature.layer) == null ? void 0 : _a3.id) === layerId && ((_b2 = feature == null ? void 0 : feature.properties) == null ? void 0 : _b2.id);
-        });
-        if (match) return match;
+      const eventFeatures = Array.isArray(e.features) ? e.features : [];
+      const zoom = Number(typeof MAP.getZoom === "function" ? MAP.getZoom() : START.zoom);
+      const native = useNativeTouchDetailMarkers();
+      const ordered = [...features, ...eventFeatures].sort((a, b) => PLACE_HIT_PRIORITY.indexOf(a && a.layer && a.layer.id) - PLACE_HIT_PRIORITY.indexOf(b && b.layer && b.layer.id));
+      for (const feature of ordered) {
+        if (!feature || !feature.properties || !feature.geometry || feature.geometry.type !== "Point") continue;
+        const id = String(feature.properties.id || "");
+        if (!id || seen.has(id) || feature.properties.coordinateTrust === "invalid") continue;
+        const layer = feature.layer && feature.layer.id;
+        if (!layers.includes(layer)) continue;
+        if (feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL) continue;
+        if (layer === L_OVERVIEW_DOTS) {
+          if (zoom >= PLACE_DETAIL_MIN_ZOOM || favoriteSymbolMode()) continue;
+        } else if (native || zoom < PLACE_DETAIL_MIN_ZOOM || favoriteSymbolMode()) {
+          continue;
+        }
+        const center = MAP.project(feature.geometry.coordinates);
+        if (!center) continue;
+        consider(feature, id, center.x, center.y, !isTouch);
       }
-      return features.find((feature) => {
-        var _a3;
-        return (_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.id;
-      }) || null;
+      return best;
     }
     function bindPlaceLayerHandlers() {
-      var _a2, _b, _c, _d;
-      if (!MAP || ![L_AREA_HIT, L_HIT].some(hasLayer)) return;
-      if (MAP.__hgPlaceHandlers) {
-        const prev = MAP.__hgPlaceHandlers;
-        for (const layerId of prev.hoverLayers || [L_HIT]) {
-          MAP.off("mouseenter", layerId, prev.setPointer);
-          MAP.off("mouseleave", layerId, prev.clearPointer);
-        }
-        MAP.off("click", prev.handlePlaceClick);
-        MAP.off("dragstart", prev.markMapGesture);
-        MAP.off("zoomstart", prev.markMapGesture);
-        MAP.off("rotatestart", prev.markMapGesture);
-        MAP.off("dragend", prev.finishMapGesture);
-        MAP.off("zoomend", prev.finishMapGesture);
-        MAP.off("rotateend", prev.finishMapGesture);
-        (_a2 = prev.canvas) == null ? void 0 : _a2.removeEventListener("pointerdown", prev.handlePointerDown);
-        (_b = prev.canvas) == null ? void 0 : _b.removeEventListener("pointermove", prev.handlePointerMove);
-        (_c = prev.canvas) == null ? void 0 : _c.removeEventListener("pointerup", prev.handlePointerUp);
-        (_d = prev.canvas) == null ? void 0 : _d.removeEventListener("pointercancel", prev.handlePointerCancel);
-      }
+      if (!MAP || typeof MAP.getCanvas !== "function") return;
       const canvas = MAP.getCanvas();
+      if (!canvas || typeof canvas.addEventListener !== "function") return;
+      const container = typeof MAP.getCanvasContainer === "function" ? MAP.getCanvasContainer() : null;
+      const pointerTarget = container && typeof container.addEventListener === "function" ? container : canvas;
+      const releaseTarget = typeof window.addEventListener === "function" && typeof window.removeEventListener === "function" ? window : pointerTarget;
+      const hoverLayers = [L_AREA_HIT, L_HIT].filter(hasLayer);
+      const previous = MAP.__hgPlaceHandlers;
+      if (previous && previous.pointerTarget === pointerTarget && previous.hoverLayers.join("|") === hoverLayers.join("|")) return;
+      if (previous) {
+        for (const layerId of previous.hoverLayers) {
+          MAP.off("mouseenter", layerId, previous.setPointer);
+          MAP.off("mouseleave", layerId, previous.clearPointer);
+        }
+        MAP.off("click", previous.handlePlaceClick);
+        MAP.off("dragstart", previous.markMapGesture);
+        MAP.off("zoomstart", previous.markMapGesture);
+        MAP.off("rotatestart", previous.markMapGesture);
+        MAP.off("dragend", previous.finishMapGesture);
+        MAP.off("zoomend", previous.finishMapGesture);
+        MAP.off("rotateend", previous.finishMapGesture);
+        if (previous.pointerTarget && typeof previous.pointerTarget.removeEventListener === "function") {
+          previous.pointerTarget.removeEventListener("pointerdown", previous.handlePointerDown, true);
+          previous.pointerTarget.removeEventListener("pointermove", previous.handlePointerMove, true);
+        }
+        if (previous.releaseTarget && typeof previous.releaseTarget.removeEventListener === "function") {
+          previous.releaseTarget.removeEventListener("pointerup", previous.handlePointerUp, true);
+          previous.releaseTarget.removeEventListener("pointercancel", previous.handlePointerCancel, true);
+        }
+      }
+
+      const activePointers = /* @__PURE__ */ new Set();
       let pointerStart = null;
       let pointerMoved = false;
+      let pointerType = "";
       let mapGestureActive = false;
       let suppressPlaceClickUntil = 0;
-      let lastOpenedPlace = { id: null, at: 0 };
+      let lastOpenedPlace = { id: "", at: 0 };
       const prefetchFeature = (event) => {
-        var _a3, _b2, _c2;
         const feature = getPlaceFeatureFromEvent(event);
-        const id = (_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.id;
+        const id = feature && feature.properties && feature.properties.id;
         if (!id) return;
-        const place = PLACES.find((candidate) => String((candidate == null ? void 0 : candidate.id) || "") === String(id));
-        void ((_c2 = (_b2 = window.HGPlaceOpen) == null ? void 0 : _b2.preload) == null ? void 0 : _c2.call(_b2, place || id));
+        const place = PLACES.find((candidate) => String(candidate && candidate.id || "") === String(id));
+        const owner = window.HGPlaceOpen;
+        if (owner && typeof owner.preload === "function") void owner.preload(place || id);
       };
       const setPointer = (event) => {
         canvas.style.cursor = "pointer";
@@ -1588,55 +1641,65 @@
       const clearPointer = () => {
         canvas.style.cursor = "";
       };
-      const markMapGesture = () => {
-        mapGestureActive = true;
+      const suppressGestureClick = () => {
         pointerMoved = true;
         suppressPlaceClickUntil = Date.now() + PLACE_GESTURE_COOLDOWN_MS;
+      };
+      const markMapGesture = () => {
+        mapGestureActive = true;
+        suppressGestureClick();
       };
       const finishMapGesture = () => {
         mapGestureActive = false;
-        suppressPlaceClickUntil = Date.now() + PLACE_GESTURE_COOLDOWN_MS;
+        suppressGestureClick();
       };
       const handlePointerDown = (event) => {
-        pointerStart = { x: event.clientX, y: event.clientY };
-        pointerMoved = false;
+        const id = event.pointerId;
+        if (!activePointers.size) {
+          pointerStart = { id, x: event.clientX, y: event.clientY };
+          pointerMoved = false;
+          pointerType = String(event.pointerType || "");
+        }
+        activePointers.add(id);
+        if (activePointers.size > 1 || event.isPrimary === false) {
+          suppressGestureClick();
+          return;
+        }
         prefetchFeature({ originalEvent: event });
       };
       const handlePointerMove = (event) => {
-        if (!pointerStart || pointerMoved) return;
+        if (!pointerStart || pointerMoved || event.pointerId !== pointerStart.id) return;
         const dx = event.clientX - pointerStart.x;
         const dy = event.clientY - pointerStart.y;
-        if (Math.hypot(dx, dy) > PLACE_POINTER_MOVE_TOLERANCE_PX) {
-          pointerMoved = true;
-          suppressPlaceClickUntil = Date.now() + PLACE_GESTURE_COOLDOWN_MS;
-        }
+        if (Math.hypot(dx, dy) > PLACE_POINTER_MOVE_TOLERANCE_PX) suppressGestureClick();
       };
-      const handlePointerUp = () => {
-        if (pointerMoved) suppressPlaceClickUntil = Date.now() + PLACE_GESTURE_COOLDOWN_MS;
-        pointerStart = null;
+      const handlePointerUp = (event) => {
+        if (!activePointers.delete(event.pointerId)) return;
+        if (pointerMoved || activePointers.size) suppressGestureClick();
+        if (!activePointers.size) pointerStart = null;
       };
-      const handlePointerCancel = () => {
+      const handlePointerCancel = (event) => {
+        if (!activePointers.delete(event.pointerId)) return;
         pointerStart = null;
-        pointerMoved = true;
-        suppressPlaceClickUntil = Date.now() + PLACE_GESTURE_COOLDOWN_MS;
+        suppressGestureClick();
       };
       const handlePlaceClick = (e) => {
-        var _a3, _b2, _c2, _d2, _e, _f;
         const now = Date.now();
-        if (mapGestureActive || pointerMoved || now < suppressPlaceClickUntil) return;
-        const feature = getPlaceFeatureFromEvent(e);
-        const id = (_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.id;
-        if (!id) return;
-        if (lastOpenedPlace.id === id && now - lastOpenedPlace.at < PLACE_GESTURE_COOLDOWN_MS) return;
+        if (mapGestureActive || pointerMoved || activePointers.size || now < suppressPlaceClickUntil) return;
+        const original = e && e.originalEvent;
+        const touchInput = pointerType === "touch" || pointerType === "pen" || !pointerType && useNativeTouchDetailMarkers();
+        const feature = getPlaceFeatureFromEvent({ ...e, touchInput });
+        const id = feature && feature.properties && feature.properties.id;
+        if (!id || lastOpenedPlace.id === id && now - lastOpenedPlace.at < PLACE_GESTURE_COOLDOWN_MS) return;
         lastOpenedPlace = { id, at: now };
-        (_b2 = e == null ? void 0 : e.preventDefault) == null ? void 0 : _b2.call(e);
-        (_d2 = (_c2 = e == null ? void 0 : e.originalEvent) == null ? void 0 : _c2.preventDefault) == null ? void 0 : _d2.call(_c2);
-        (_f = (_e = e == null ? void 0 : e.originalEvent) == null ? void 0 : _e.stopPropagation) == null ? void 0 : _f.call(_e);
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+        if (original && typeof original.preventDefault === "function") original.preventDefault();
+        if (original && typeof original.stopPropagation === "function") original.stopPropagation();
         onPlaceClick(id);
       };
-      const hoverLayers = [L_AREA_HIT, L_HIT].filter(hasLayer);
       MAP.__hgPlaceHandlers = {
-        canvas,
+        pointerTarget,
+        releaseTarget,
         hoverLayers,
         setPointer,
         clearPointer,
@@ -1648,10 +1711,10 @@
         handlePointerCancel,
         handlePlaceClick
       };
-      canvas.addEventListener("pointerdown", handlePointerDown, { passive: true });
-      canvas.addEventListener("pointermove", handlePointerMove, { passive: true });
-      canvas.addEventListener("pointerup", handlePointerUp, { passive: true });
-      canvas.addEventListener("pointercancel", handlePointerCancel, { passive: true });
+      pointerTarget.addEventListener("pointerdown", handlePointerDown, { passive: true, capture: true });
+      pointerTarget.addEventListener("pointermove", handlePointerMove, { passive: true, capture: true });
+      releaseTarget.addEventListener("pointerup", handlePointerUp, { passive: true, capture: true });
+      releaseTarget.addEventListener("pointercancel", handlePointerCancel, { passive: true, capture: true });
       for (const layerId of hoverLayers) {
         MAP.on("mouseenter", layerId, setPointer);
         MAP.on("mouseleave", layerId, clearPointer);

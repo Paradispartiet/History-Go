@@ -453,3 +453,76 @@ test("overview dots cover detail places below 9.8 independently of touch rendere
     assert.match(code, /setLayoutProperty\(L_OVERVIEW_DOTS, "visibility"/);
   }
 });
+
+
+test("KART-09 uses a shared invisible 44px touch target and nearest visible place", () => {
+  for (const [name, code] of [["source", source], ["legacy", legacy], ["dist", dist]]) {
+    const from=code.indexOf("function getPlaceFeatureFromEvent(");
+    const to=code.indexOf("function bindPlaceLayerHandlers(",from);
+    assert.ok(from>=0&&to>from);
+    const point=(id,x,y,layer="detail",lod="detail",trust="verified")=>({properties:{id,mapLod:lod,coordinateTrust:trust},geometry:{type:"Point",coordinates:[x,y]},layer:{id:layer}});
+    const marker=(x,y,size=8,opacity="1",labelOnly=false)=>({element:{style:{opacity},isConnected:true,classList:{contains:()=>labelOnly},getBoundingClientRect:()=>({left:x-size/2+10,right:x+size/2+10,top:y-size/2+20,bottom:y+size/2+20,width:size,height:size})}});
+    const run=({areas=[],details=[],features=[],zoom=13,native=true,touch=true,x=100,y=100,missingStyle=false,failQuery=false,originalEvent={pointerType:touch?"touch":"mouse"}}={})=>{
+      let queried;
+      const MAP={getCanvas:()=>({getBoundingClientRect:()=>({left:10,top:20,width:400,height:400})}),getZoom:()=>zoom,project:([x,y])=>({x,y}),queryRenderedFeatures:(area)=>{queried=area;if(failQuery)throw Error("style");return features}};
+      const pick=vm.runInNewContext(code.slice(from,to)+"\ngetPlaceFeatureFromEvent", {MAP,START:{zoom:13},placeAreaMarkers:new Map(areas),placeDetailMarkers:new Map(details),getPointFromOriginalEvent:()=>null,PLACE_TAP_TOLERANCE_PX:22,PLACE_HIT_LAYERS:["area","detail","overview"],PLACE_HIT_PRIORITY:["area","detail","overview"],hasLayer:()=>!missingStyle,useNativeTouchDetailMarkers:()=>native,favoriteSymbolMode:()=>false,L_OVERVIEW_DOTS:"overview",PLACE_DETAIL_MIN_ZOOM:9.8,PLACE_MAP_LOD_DETAIL:"detail"});
+      const result=pick({point:{x,y},originalEvent});
+      return {id:result&&result.properties.id,queried};
+    };
+    assert.equal(run({details:[["a",marker(122,100)]]}).id,"a",name+" boundary");
+    assert.equal(run({details:[["a",marker(123,100)]]}).id,null,name+" outside");
+    assert.equal(run({details:[["a",marker(120,120)]]}).id,null,name+" no square-corner false hit");
+    assert.equal(run({details:[["a",marker(122,100)]],touch:false}).id,null,name+" mouse stays exact");
+    assert.equal(run({details:[["a",marker(104,100)]],touch:false}).id,"a",name+" exact mouse");
+    assert.equal(run({areas:[["area",marker(115,100)]],details:[["detail",marker(104,100)]]}).id,"detail",name+" nearest overrides area");
+    assert.equal(run({details:[["z",marker(110,100)],["a",marker(90,100)]]}).id,"a",name+" stable tie");
+    assert.equal(run({details:[["a",marker(90,100)],["z",marker(110,100)]]}).id,"a");
+    assert.equal(run({details:[["hidden",marker(100,100,8,"0")],["a",marker(110,100)]]}).id,"a");
+    assert.equal(run({details:[["a",marker(120,100)]],missingStyle:true}).id,"a",name+" cold style DOM");
+    assert.equal(run({details:[["a",marker(120,100)]],failQuery:true}).id,"a",name+" style query throws");
+    assert.equal(run({features:[point("hidden",100,100)],native:true}).id,null,name+" invisible native vector");
+    assert.equal(run({features:[point("a",121,100)],native:false}).id,"a",name+" desktop touch");
+    assert.equal(run({features:[point("a",123,100)],native:false}).id,null);
+    assert.equal(run({features:[point("area",110,100,"area","area"),point("detail",103,100)],areas:[["area",marker(110,100)]],native:false}).id,"detail");
+    assert.equal(run({features:[point("a",110,100,"overview")],zoom:8}).id,"a",name+" overview tap");
+    assert.equal(run({features:[point("a",110,100,"overview")],zoom:13}).id,null);
+    assert.equal(run({features:[point("a",100,100,"detail","detail","invalid")],native:false}).id,null);
+    assert.equal(run({details:[["label",marker(100,100,8,"1",true)]],features:[point("a",110,100)],native:false}).id,"a");
+    assert.equal(run({details:[["art",marker(129,100,68)]]}).id,"art",name+" large art keeps visible footprint");
+    assert.equal(run({details:[["a",marker(120,100)]],originalEvent:{pointerType:"pen"}}).id,"a");
+    assert.equal(JSON.stringify(run({}).queried),JSON.stringify([[78,78],[122,122]]));
+  }
+});
+
+test("KART-09 native and canvas clicks share the same gesture and duplicate guard", () => {
+  for (const [name, code] of [["source", source], ["legacy", legacy], ["dist", dist]]) {
+    const from=code.indexOf("function bindPlaceLayerHandlers(");
+    const to=code.indexOf("function moveMarkersOnTop(",from);
+    const logic=code.slice(from,to).replace("(window as any)","window");
+    function fixture() {
+      let now=1000,opened=[];
+      const capture=new Map(),released=new Map(),mapEvents=new Map();
+      const container={addEventListener:(name,fn,opts)=>{assert.equal(opts.capture,true);capture.set(name,fn)},removeEventListener:(name)=>capture.delete(name)};
+      const win={addEventListener:(name,fn,opts)=>{assert.equal(opts.capture,true);released.set(name,fn)},removeEventListener:(name)=>released.delete(name)};
+      const canvas={style:{},addEventListener(){throw Error("must capture native markers too")}};
+      const MAP={getCanvas:()=>canvas,getCanvasContainer:()=>container,on:(event,...args)=>{if(args.length===1)mapEvents.set(event,args[0])},off:(event)=>mapEvents.delete(event)};
+      const bind=vm.runInNewContext(logic+"\nbindPlaceLayerHandlers",{MAP,window:win,PLACES:[],Date:{now:()=>now},L_AREA_HIT:"area",L_HIT:"detail",hasLayer:()=>true,PLACE_GESTURE_COOLDOWN_MS:180,PLACE_POINTER_MOVE_TOLERANCE_PX:7,getPlaceFeatureFromEvent:()=>({properties:{id:"a"}}),useNativeTouchDetailMarkers:()=>true,onPlaceClick:id=>opened.push(id)});
+      bind();bind();
+      assert.equal(capture.size,2);
+      assert.equal(released.size,2);
+      const event=(pointerId=1,x=100,y=100,isPrimary=true)=>({pointerId,clientX:x,clientY:y,pointerType:"touch",isPrimary,preventDefault(){},stopPropagation(){}});
+      return {opened,capture,mapEvents,advance:()=>now+=200,down:(...args)=>capture.get("pointerdown")(event(...args)),move:(...args)=>capture.get("pointermove")(event(...args)),up:(...args)=>released.get("pointerup")(event(...args)),cancel:(...args)=>released.get("pointercancel")(event(...args)),nativeClick:()=>MAP.__hgPlaceHandlers.handlePlaceClick({originalEvent:event(),nativeId:"a"}),mapClick:()=>mapEvents.get("click")({originalEvent:event()})};
+    }
+    let f=fixture();f.down();f.up();f.nativeClick();f.mapClick();assert.deepEqual(f.opened,["a"],name+" native/canvas duplicate");
+    f=fixture();f.down();f.move(1,111,100);f.up();f.nativeClick();assert.equal(f.opened.length,0,name+" drag native");
+    f=fixture();f.down();f.down(2,120,120,false);f.up(2);f.up();f.mapClick();assert.equal(f.opened.length,0,name+" pinch");
+    f=fixture();f.down();f.cancel();f.nativeClick();assert.equal(f.opened.length,0,name+" cancel");
+    f=fixture();f.down();f.mapEvents.get("zoomstart")();f.up();f.mapEvents.get("zoomend")();f.nativeClick();assert.equal(f.opened.length,0,name+" zoom");
+    f.advance();f.down();f.up();f.mapClick();assert.deepEqual(f.opened,["a"],name+" next deliberate tap");
+    f=fixture();f.down();f.nativeClick();assert.equal(f.opened.length,0,name+" active pointer");
+    f=fixture();f.down();f.move(1,106,100);f.up();f.nativeClick();assert.deepEqual(f.opened,["a"],name+" small natural movement");
+    f=fixture();f.down();f.up(99);f.nativeClick();assert.equal(f.opened.length,0,name+" unrelated release cannot clear active touch");
+    f=fixture();f.down();f.up(1,900,900);f.advance();f.down();f.up();f.mapClick();assert.deepEqual(f.opened,["a"],name+" release outside map permits subsequent tap");
+    assert.match(code,/handlePlaceClick\(\{ originalEvent: event, nativeId: id \}\)/);
+  }
+});
