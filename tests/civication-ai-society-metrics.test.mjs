@@ -91,3 +91,22 @@ test('society preview day boundary displays the day just simulated and preserves
  assert.equal(societyPreviewView(t).minute,1440);
  for(const p of q.people)assert.ok(p.dayActivities.every(l=>l.start<2880&&l.end>1440));
 });
+
+test('society preview worker protocol preserves state after rejected commands',async()=>{
+ const previous=Object.getOwnPropertyDescriptor(globalThis,'self');
+ const replies=[];let receive;
+ Object.defineProperty(globalThis,'self',{configurable:true,value:{addEventListener(type,fn){assert.equal(type,'message');receive=fn;},postMessage(message){replies.push(message);}}});
+ try{
+  await import('../js/Civication/ai/society-preview-worker.mjs');
+  const send=data=>{receive({data});return replies.at(-1);};
+  assert.equal(send({id:1,action:'advance',minutes:120}).ok,false);
+  const start=send({id:2,action:'start',count:108});
+  assert.equal(start.id,2);assert.equal(start.ok,true);assert.equal(start.view.population,108);
+  assert.equal(send({id:3,action:'start',count:12}).ok,false);
+  assert.equal(send({id:4,action:'advance',minutes:1441}).ok,false);
+  const advanced=send({id:5,action:'advance',minutes:120});
+  assert.equal(advanced.ok,true);assert.equal(advanced.id,5);
+  assert.deepEqual(advanced.view,societyPreviewView(advanceSocietyPreview(createSocietyPreview(108),120)));
+  assert.equal(advanced.view.ledgerErrors,0);
+ }finally{if(previous)Object.defineProperty(globalThis,'self',previous);else delete globalThis.self;}
+});
