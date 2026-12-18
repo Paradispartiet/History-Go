@@ -27,3 +27,39 @@ export function municipalProductionOptions({backlogUnits,pendingBlocks,currentBl
  const recommendation=!remainingUnits?'no-outstanding-demand':preferRepair?'repair-first':workforce.affordable?'staff-current-capacity':'unfunded-or-blocked';
  return {remainingUnits,workforce,maintenance,recommendation,estimatedSavingsOre:preferRepair&&workforce.workCostOre!==null?workforce.workCostOre-maintenance.totalCostOre:null};
 }
+
+// 9D-83C11: isolated day-step scenarios with explicit synthetic assumptions.
+export function forecastMunicipalProduction(input){
+ const {days,initialBacklogUnits,openingConditionBps,baseUnits,dailyWearBps,wearPerServiceUnitBps,workBlocksPerDay,workBlockWageOre,operatingBudgetOre,dailyDemandUnits,policy,maintenance=null,replacement=null,capitalBudgetOre=0}=input;
+ const int=(n,min=0,max=1000000000000)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+ if(!int(days,1,365)||!int(initialBacklogUnits,0,1000000)||!int(openingConditionBps,0,10000)||!int(baseUnits,1,1000)||!int(dailyWearBps,0,10000)||!int(wearPerServiceUnitBps,0,10000)||!int(workBlocksPerDay,0,100)||!int(workBlockWageOre,1)||!int(operatingBudgetOre)||!int(capitalBudgetOre)||!int(dailyDemandUnits,0,1000000))throw Error('Invalid municipal forecast');
+ municipalBlockCapacity(baseUnits,openingConditionBps,policy);
+ if(maintenance!==null&&(!int(maintenance.thresholdBps,0,9999)||!int(maintenance.restoreBps,1,10000)||!int(maintenance.costOre,1)))throw Error('Invalid maintenance forecast');
+ if(replacement!==null&&(!int(replacement.thresholdBps,0,9999)||!int(replacement.costOre,1)||!int(replacement.commissioningDays,1,365)))throw Error('Invalid replacement forecast');
+ const run=(allowMaintenance,allowReplacement)=>{
+  let conditionBps=openingConditionBps,backlogUnits=initialBacklogUnits,servedUnits=0,workOre=0,repairOre=0,capitalOre=0,workBlocks=0,repairs=0,commissionDay=null,purchased=false,commissioned=false;
+  const rows=[];
+  for(let day=1;day<=days;day++){
+   backlogUnits+=dailyDemandUnits;
+   conditionBps=Math.max(0,conditionBps-dailyWearBps);
+   if(commissionDay===day){conditionBps=10000;commissioned=true;}
+   if(allowReplacement&&!purchased&&replacement&&conditionBps<=replacement.thresholdBps&&replacement.costOre<=capitalBudgetOre&&day+replacement.commissioningDays<=days){
+    purchased=true;capitalOre=replacement.costOre;commissionDay=day+replacement.commissioningDays;
+   }
+   if(allowMaintenance&&maintenance&&backlogUnits>0&&conditionBps<=maintenance.thresholdBps&&operatingBudgetOre-workOre-repairOre>=maintenance.costOre){
+    conditionBps=Math.min(10000,conditionBps+maintenance.restoreBps);repairOre+=maintenance.costOre;repairs++;
+   }
+   let dailyServed=0;
+   for(let b=0;b<workBlocksPerDay&&backlogUnits>0;b++){
+    const capacity=municipalBlockCapacity(baseUnits,conditionBps,policy).capacityUnits;
+    if(!capacity||operatingBudgetOre-workOre-repairOre<workBlockWageOre)break;
+    const units=Math.min(backlogUnits,capacity);backlogUnits-=units;dailyServed+=units;servedUnits+=units;workOre+=workBlockWageOre;workBlocks++;
+    conditionBps=Math.max(0,conditionBps-units*wearPerServiceUnitBps);
+   }
+   rows.push({day,conditionBps,backlogUnits,servedUnits,dailyServed,operatingSpentOre:workOre+repairOre,capitalSpentOre:capitalOre});
+  }
+  if(initialBacklogUnits+days*dailyDemandUnits!==servedUnits+backlogUnits)throw Error('Unbalanced forecast');
+  return {servedUnits,backlogUnits,conditionBps,workBlocks,repairs,workOre,repairOre,capitalOre,totalCostOre:workOre+repairOre+capitalOre,operatingRemainingOre:operatingBudgetOre-workOre-repairOre,capitalRemainingOre:capitalBudgetOre-capitalOre,commissionDay,commissioned,rows};
+ };
+ return {synthetic:true,authority:'read-only',days,staffOnly:run(false,false),maintenance:maintenance?run(true,false):null,replacement:replacement?run(false,true):null};
+}
