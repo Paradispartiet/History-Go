@@ -56,6 +56,26 @@ export function mountSocietyPilot(doc){
    el('h4',v.minute===30*1440?'30 simulerte døgn fullført':'Dag '+(Math.floor(v.minute/1440)+1)+' kl. '+clock(v.minute),output);
    const stats=el('dl',null,output);
    for(const [label,value] of [['Innbyggere',v.population],['Opptjent lønn',money(v.earnedOre)],['Utbetalt lønn',money(v.paidWagesOre)],['Kontantbeholdning',money(v.cashOre)],['Registrert forbruk',money(v.spentOre)],['Fullførte aktiviteter',v.completedEvents],['Avstemte regnskap',v.accountCount-v.ledgerErrors+'/'+v.accountCount]]){el('dt',label,stats);el('dd',String(value),stats);}
+   el('h4','Samfunnet akkurat nå',output);
+   const occupancy=el('div',null,output);
+   const groups=new Map(Object.keys(places).map(id=>[id,[]]));
+   const travellers=[];
+   for(const person of v.people){
+    if(person.status==='travelling')travellers.push(person);
+    else{const key=person.placeId??'unknown';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(person);}
+   }
+   for(const [id,residents] of groups){
+    const group=el('details',null,occupancy);
+    el('summary',(places[id]??'Ukjent sted')+' · '+residents.length+' innbyggere',group);
+    for(const person of residents)el('p',person.id.replace('npc:preview-','Testperson ')+' · '+(activities[person.activity]??'Ingen aktiv økt'),group);
+   }
+   const journeys=el('details',null,occupancy);
+   el('summary','På reise · '+travellers.length+' innbyggere',journeys);
+   for(const person of travellers){
+    const j=person.journey;
+    const label=person.id.replace('npc:preview-','Testperson ');
+    el('p',j?label+' · '+(places[j.from]??j.from)+' → '+(places[j.to]??j.to)+' · '+Math.round(j.progress*100)+' % · ankomst '+clock(j.end):label+' · På reise',journeys);
+   }
    el('h4','Innbyggere',output);
    el('p','Åpne et karakterkort for aktivitetsoversikten for dag '+(v.activityDay+1)+'.',output);
    const list=el('div',null,output);
