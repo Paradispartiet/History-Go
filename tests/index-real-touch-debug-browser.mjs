@@ -30,6 +30,69 @@ async function cardVisible(page,id){
   return location.hash==='#/place/'+encodeURIComponent(id)&&c?.dataset.currentPlaceId===id&&r?.height>100&&getComputedStyle(c).display!=='none'&&getComputedStyle(c).visibility!=='hidden'&&getComputedStyle(c).pointerEvents!=='none'&&!document.body.classList.contains('map-only')&&!document.body.classList.contains('mode-map');
  },id,{timeout:30000});
 }
+// Exercise the actual MapLibre renderer, not the simulated map fixture.
+// Both marker modes must retain rendered detail-place features at distant zoom.
+async function exerciseOverviewLayer(page) {
+ const layer='hg-places-overview-dots';
+ const original=await page.evaluate(()=>{
+  const api=window.HGMap,map=api.getMap(),c=map.getCenter();
+  return {mode:api.getMarkerMode(),center:[c.lng,c.lat],zoom:map.getZoom(),pitch:map.getPitch(),bearing:map.getBearing()};
+ });
+ try{
+  for(const mode of ['badges','dots']){
+   for(const zoom of [5,8]){
+    await page.evaluate(({mode,zoom})=>{
+     const api=window.HGMap;
+     api.setMarkerMode(mode);
+     api.getMap().jumpTo({center:[10.7522,59.921],zoom,pitch:0,bearing:0});
+    },{mode,zoom});
+    // Marker-mode changes must not rewrite identical canonical GeoJSON.
+    // Zoom/tile work can still be asynchronous: require two consecutive
+    // nonempty rendered samples at the requested mode and zoom.
+    // Global source loading is diagnostic only: unrelated tile work can remain pending.
+    // page.evaluate awaits the entire async polling loop. An async predicate
+    // in waitForFunction can be treated as a truthy Promise before it resolves.
+    const rendered=await page.evaluate(async ({layer,zoom,mode})=>{
+     const api=window.HGMap,map=api.getMap();
+     const deadline=performance.now()+30000;
+     let previousPositive=false,last={};
+     while(performance.now()<deadline){
+      let count=0,loaded=false;
+      const activeMode=api.getMarkerMode(),actualZoom=map.getZoom();
+      const layerExists=!!map.getLayer(layer),moving=map.isMoving();
+      try{
+       loaded=!!map.getSource('hg-places')&&map.isSourceLoaded('hg-places');
+       if(activeMode===mode&&layerExists&&!moving&&Math.abs(actualZoom-zoom)<=0.01){
+        count=map.queryRenderedFeatures(undefined,{layers:[layer]}).filter(f=>Boolean(f.properties?.id)).length;
+       }
+      }catch(error){last.error=String(error);}
+      last={...last,activeMode,actualZoom,layerExists,moving,loaded,count};
+      if(count>0&&previousPositive)return count;
+      previousPositive=count>0;
+      await new Promise(resolve=>setTimeout(resolve,250));
+     }
+     throw new Error('Overview did not stabilize: '+JSON.stringify({mode,zoom,...last}));
+    },{layer,zoom,mode});
+    assert.ok(rendered>0,'Actual overview rendering in '+mode+' at zoom '+zoom);
+    console.log('REAL OVERVIEW '+JSON.stringify({mode,zoom,rendered}));
+   }
+  }
+  await page.evaluate(()=>window.HGMap.getMap().jumpTo({zoom:10}));
+  await page.waitForFunction(layer=>{
+   const map=window.HGMap.getMap();
+   if(!map.getLayer(layer)||map.getZoom()<9.8)return false;
+   try{return map.queryRenderedFeatures(undefined,{layers:[layer]}).length===0;}catch{return false;}
+  },layer,{timeout:15000});
+  console.log('REAL OVERVIEW HANDOVER PASSED');
+ }finally{
+  await page.evaluate(original=>{
+   const api=window.HGMap;
+   api.setMarkerMode(original.mode);
+   const {center,zoom,pitch,bearing}=original;
+   api.getMap().jumpTo({center,zoom,pitch,bearing});
+  },original);
+ }
+}
 async function mapHit(page,previousId){
  await page.evaluate(()=>window.HGMap.getMap().jumpTo({center:[10.759,59.922],zoom:16}));
  await page.waitForTimeout(1200);
@@ -73,7 +136,8 @@ async function exerciseFavoriteMapPicker(page, favoriteId) {
  await tap(page,'[data-favorite-style="star"]');
  await page.waitForFunction(()=>window.HGMap?.getFavoriteMarkerStyle?.()==='star');
  await tap(page,'[data-favorite-view="all"]');
- await page.waitForFunction(()=>window.HGMap?.getFavoriteViewOnly?.()===false);
+ try { await page.waitForFunction(()=>window.HGMap?.getFavoriteViewOnly?.()===false); }
+ catch(error) { console.error('FAVORITE ALL STATE '+JSON.stringify(await page.evaluate(()=>({only:window.HGMap?.getFavoriteViewOnly?.(),panelHidden:document.getElementById('hgHomeFavoriteMapPicker')?.hidden,trigger:!!document.getElementById('hgMapFavoriteTrigger'),pressed:document.querySelector('[data-favorite-view="all"]')?.getAttribute('aria-pressed')}))));throw error; }
  await tap(page,'[data-favorite-close]');
  await page.locator('#hgHomeFavoriteMapPicker').waitFor({state:'hidden'});
  await tap(page,'#headerMenuButton');
@@ -141,7 +205,17 @@ try{
     page.on('pageerror',e=>result.errors.push(e.message));
     const entry=base+'/index.html'+(tracing?'?hgTapTrace=1':'');
     await page.goto(entry+'#/map',{waitUntil:'domcontentloaded',timeout:60000});await ready(page);
-    await page.locator('#hgOnboardingModal').waitFor({state:'visible',timeout:15000});
+    try {
+     await page.locator('#hgOnboardingModal').waitFor({state:'visible',timeout:15000});
+    } catch (error) {
+     console.error('WELCOME STATE '+JSON.stringify(await page.evaluate(()=>{
+      const m=document.getElementById('hgOnboardingModal');
+      let flag,mission,storageError;
+      try { flag=localStorage.getItem('hg_onboarding_shown_v1');mission=localStorage.getItem('hg_civication_mode_v1'); } catch(e) { storageError=String(e); }
+      return {appReady:window.__HG_APP_READY__,routerReady:window.__HG_ROUTER_STARTED__,documentReady:document.readyState,hasOnboarding:!!window.HGOnboarding,modal:!!m,display:m?getComputedStyle(m).display:null,flag,missionActive:!!mission,storageError};
+     })));
+     throw error;
+    }
     await tap(page,'.hg-onb-close');
     await page.locator('#hgOnboardingModal').waitFor({state:'hidden'});
     if(tracing){
@@ -151,6 +225,7 @@ try{
      assert.equal(await page.evaluate(()=>typeof window.HGDeviceTapTrace),'undefined');
     }
     await page.waitForFunction(()=>!!window.HGMap?.getMap());
+    if(!tracing) await exerciseOverviewLayer(page);
     let previousId;
     for(let i=0;i<2;i++){
      const id=await mapHit(page,previousId);
