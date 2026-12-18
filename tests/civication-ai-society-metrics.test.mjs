@@ -110,3 +110,39 @@ test('society preview worker protocol preserves state after rejected commands',a
   assert.equal(advanced.view.ledgerErrors,0);
  }finally{if(previous)Object.defineProperty(globalThis,'self',previous);else delete globalThis.self;}
 });
+
+test('society preview asynchronous controls prevent duplicate requests and pause automatic advance',async()=>{
+ const previous=Object.getOwnPropertyDescriptor(globalThis,'Worker');
+ const requests=[];let worker;
+ class FakeWorker{
+  constructor(){worker=this;this.handlers={};}
+  addEventListener(type,fn){this.handlers[type]=fn;}
+  postMessage(data){requests.push(data);}
+  reply(data){this.handlers.message({data});}
+  terminate(){}
+ }
+ Object.defineProperty(globalThis,'Worker',{configurable:true,value:FakeWorker});
+ try{
+  const make=tag=>({tag,children:[],textContent:'',disabled:false,appendChild(e){this.children.push(e);},replaceChildren(){this.children=[];},setAttribute(){},addEventListener(k,f){this[k]=f;}});
+  const panel=make('main'),find=(e,id)=>e.id===id?e:e.children.map(x=>find(x,id)).find(Boolean);
+  const doc={createElement:make,getElementById(id){return id==='civiLifestorySection'?panel:find(panel,id);}};
+  assert.equal(mountSocietyPilot(doc),true);
+  const buttons=find(panel,'civiSocietyPreview').children.find(x=>x.tag==='div').children;
+  const [start,two,day,large,auto,pause]=buttons;
+  large.click();large.click();assert.equal(requests.length,1);assert.equal(start.disabled,true);
+  const s=createSocietyPreview(108);
+  worker.reply({id:999,ok:true,view:societyPreviewView(s)});assert.equal(auto.disabled,true);
+  worker.reply({id:requests[0].id,ok:true,view:societyPreviewView(s)});
+  assert.equal(auto.disabled,false);assert.equal(two.disabled,false);
+  auto.click();assert.equal(requests.length,2);assert.equal(requests[1].minutes,1440);
+  assert.equal(pause.disabled,false);assert.equal(day.disabled,true);
+  pause.click();assert.equal(pause.disabled,true);
+  const view={...societyPreviewView(s),minute:1440};
+  worker.reply({id:requests[1].id,ok:true,view});
+  await new Promise(resolve=>setTimeout(resolve,10));
+  assert.equal(requests.length,2);assert.equal(auto.disabled,false);
+  auto.click();assert.equal(requests.length,3);
+  worker.reply({id:requests[2].id,ok:false,error:'test rejection'});
+  assert.equal(auto.disabled,false);assert.equal(pause.disabled,true);
+ }finally{if(previous)Object.defineProperty(globalThis,'Worker',previous);else delete globalThis.Worker;}
+});
