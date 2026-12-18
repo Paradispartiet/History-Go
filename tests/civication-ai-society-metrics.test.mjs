@@ -67,3 +67,27 @@ test('9D-integration society preview panel requires explicit mount and never wri
  buttons[1].click();assert.ok(section.children.some(x=>x.textContent.includes('oppdatert')));
  assert.equal(mountSocietyPilot({getElementById:()=>null}),false);
 });
+
+test('society preview 108-person mode has unique independent accounts and projected calendar rows',()=>{
+ const s=createSocietyPreview(108),v=societyPreviewView(s);
+ assert.equal(v.population,108);assert.equal(v.accountCount,108);assert.equal(v.ledgerErrors,0);
+ assert.equal(new Set(v.people.map(p=>p.id)).size,108);
+ assert.equal(v.cashOre,32400000);
+ assert.ok(v.people.every(p=>p.dayActivities.length===0));
+ const t=advanceSocietyPreview(s,120),before=JSON.stringify(t),q=societyPreviewView(t);
+ assert.equal(q.minute,120);assert.equal(q.activityDay,0);assert.equal(q.ledgerErrors,0);
+ assert.equal(q.people.length,108);assert.equal(JSON.stringify(t),before);
+ for(const p of q.people){
+  const actual=t.calendar.legs.filter(l=>l.actorId===p.id&&l.status!=='cancelled'&&l.start<1440&&l.end>0);
+  assert.deepEqual(p.dayActivities.map(l=>l.id).sort(),actual.map(l=>l.id).sort());
+  assert.ok(p.dayActivities.every((l,i,arr)=>i===0||l.start>=arr[i-1].start));
+ }
+ assert.ok(q.people.some(p=>p.dayActivities.length>0));
+});
+test('society preview day boundary displays the day just simulated and preserves previous state',()=>{
+ const s=createSocietyPreview(2),t=advanceSocietyPreview(s,1440);
+ assert.equal(societyPreviewView(t).activityDay,0);
+ const q=societyPreviewView(advanceSocietyPreview(t,120));assert.equal(q.activityDay,1);
+ assert.equal(societyPreviewView(t).minute,1440);
+ for(const p of q.people)assert.ok(p.dayActivities.every(l=>l.start<2880&&l.end>1440));
+});
