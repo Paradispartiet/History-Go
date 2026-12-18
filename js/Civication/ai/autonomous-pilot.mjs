@@ -5,7 +5,7 @@ import {municipalCapitalLedger} from './municipal-capital-ledger.mjs';
 import {municipalInvestmentPlan} from './municipal-investment.mjs';
 import {infrastructureFromServiceReview} from './municipal-infrastructure.mjs';
 import {replayMunicipalCapacity} from './municipal-capacity-replay.mjs';
-import {municipalBlockCapacity,municipalProductionOptions,forecastMunicipalProduction} from './municipal-service-capacity.mjs';
+import {municipalBlockCapacity,municipalProductionOptions,forecastMunicipalProduction,forecastMunicipalBudget} from './municipal-service-capacity.mjs';
 import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
 import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWorkCommitments} from './freight-batch.mjs';
 import {replayFreight,freightCostQuote} from './business-freight.mjs';
@@ -1150,6 +1150,20 @@ function publicTreasury(s){
 function publicEducationAvailable(s){const r=publicTreasury(s);return r?.budget?.educationAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
 function publicAssistanceAvailable(s){const r=publicTreasury(s);return r?.budget?.assistanceAvailableOre??r?.availableOre??Number.MAX_SAFE_INTEGER;}
 export function publicFinanceReview(s){validate(s);return publicTreasury(s);}
+// 9D-83C12: compare conditional revenue and spending with current public cash
+// and remaining authorizations. No new tax rate, levy, payment or appropriation.
+export function publicMunicipalBudgetForecast(s,assumptions){
+ validate(s);
+ const p=s.publicFinance;if(!p)return null;
+ if(assumptions?.synthetic!==true||assumptions.accepted!==true)throw Error('Explicit synthetic budget assumptions required');
+ const t=publicTreasury(s),limits=assumptions.limits;
+ if(!limits||!['assistance','education','payroll','capital'].every(k=>int(limits[k])))throw Error('Explicit forecast spending ceilings required');
+ const ceilings={assistance:t.budget?.assistanceRemainingOre??Number.MAX_SAFE_INTEGER,education:t.budget?.educationRemainingOre??Number.MAX_SAFE_INTEGER,payroll:t.publicPayroll?.remainingOre??0,capital:t.capital?.remainingCapitalBudgetOre??0};
+ if(Object.keys(ceilings).some(k=>limits[k]>ceilings[k]))throw Error('Forecast exceeds current spending authorization');
+ if((!p.businessTax&&assumptions.weeklyBusinessTaxOre!==0)||(!p.wageTaxBps&&!p.wageTaxBrackets?.some(b=>b.rateBps>0)&&assumptions.weeklyWageTaxOre!==0))throw Error('Forecast revenue lacks tax policy');
+ const input={startMinute:s.calendar.minute,openingAvailableOre:t.availableOre,minimumReserveOre:p.publicEmployment?.minimumTreasuryOre??0,protectedAssistanceOre:t.budget?.protectedAssistanceOre??0,weeklyWageTaxOre:assumptions.weeklyWageTaxOre,weeklyBusinessTaxOre:assumptions.weeklyBusinessTaxOre,dailyAssistanceOre:assumptions.dailyAssistanceOre,weeklyEducationOre:assumptions.weeklyEducationOre,weeklyPayrollOre:assumptions.weeklyPayrollOre,weeklyMaintenanceOre:assumptions.weeklyMaintenanceOre,investments:assumptions.investments??[],limits:Object.fromEntries(Object.keys(ceilings).map(k=>[k,limits[k]]))};
+ return {synthetic:true,authority:'read-only',minute:s.calendar.minute,observed:{cashOre:t.balanceOre,availableOre:t.availableOre,wageTaxOre:t.taxOre,businessTaxOre:t.businessTaxOre??0,assistanceOre:t.assistanceOre,educationPaidOre:t.educationPaidOre,payrollPaidOre:t.publicPayroll?.paidOre??0,capitalPaidOre:t.capitalPaidOre??0},assumptions:structuredClone(input),horizons:[7,30,365].map(days=>forecastMunicipalBudget({...input,days})),scope:'Conditional incremental cash-flow scenarios with explicit weekly receipts, no invented tax assessments. Opening available cash excludes existing reservations. Forecast spending uses remaining authorizations; unfunded requests are reported, not debt or actual arrears. No actual ledger changes or guaranteed service production.'};
+}
 export function societyAccountsReview(state){
  validate(state);const s=structuredClone(state);initializeBusinesses(s);
  const w=s.calendar;if(w.archive)throw Error('Restore society account history');
