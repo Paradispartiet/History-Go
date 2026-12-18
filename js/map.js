@@ -1519,8 +1519,7 @@
       const point = e.point || getPointFromOriginalEvent(original);
       if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return null;
       const pointerType = original && original.pointerType;
-      const isTouch = e.touchInput === true || pointerType === "touch" || pointerType === "pen" ||
-        !!(original && (original.changedTouches && original.changedTouches.length || original.touches && original.touches.length || original.sourceCapabilities && original.sourceCapabilities.firesTouchEvents));
+      const isTouch = e.touchInput === true || pointerType === "touch" || pointerType === "pen" || !!(original && (original.changedTouches && original.changedTouches.length || original.touches && original.touches.length || original.sourceCapabilities && original.sourceCapabilities.firesTouchEvents));
       const radius = isTouch ? PLACE_TAP_TOLERANCE_PX : 0;
       const seen = /* @__PURE__ */ new Set();
       let best = null;
@@ -1534,7 +1533,6 @@
           bestDistance = distance;
         }
       }
-
       const canvas = typeof MAP.getCanvas === "function" ? MAP.getCanvas() : null;
       const viewport = canvas && typeof canvas.getBoundingClientRect === "function" ? canvas.getBoundingClientRect() : null;
       if (viewport) {
@@ -1554,7 +1552,6 @@
           consider({ properties: { id: String(id) } }, String(id), (left + right) / 2, (top + bottom) / 2, exact);
         }
       }
-
       const layers = PLACE_HIT_LAYERS.filter(hasLayer);
       if (!layers.length || typeof MAP.queryRenderedFeatures !== "function" || typeof MAP.project !== "function") return best;
       const queryArea = isTouch ? [[point.x - radius, point.y - radius], [point.x + radius, point.y + radius]] : point;
@@ -1618,7 +1615,6 @@
           previous.releaseTarget.removeEventListener("pointercancel", previous.handlePointerCancel, true);
         }
       }
-
       const activePointers = /* @__PURE__ */ new Set();
       let pointerStart = null;
       let pointerMoved = false;
