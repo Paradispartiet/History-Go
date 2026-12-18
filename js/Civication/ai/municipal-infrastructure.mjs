@@ -56,3 +56,29 @@ export function municipalInfrastructureReview(pilot,assets){
  if(!review)throw Error('Municipal service configuration required');
  return infrastructureFromServiceReview(review,assets);
 }
+
+// 9D-82B: deterministic, budget-limited maintenance proposals.
+export function municipalMaintenancePlan(infrastructure,policies,{availableOre,protectedOre=0,existingOrders=[]}={}){
+ const int=(n,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+ if(infrastructure?.synthetic!==true||infrastructure.authority!=='read-only'||!int(infrastructure.minute)||!Array.isArray(infrastructure.assets)||!Array.isArray(policies)||!int(availableOre)||!int(protectedOre)||!Array.isArray(existingOrders))throw Error('Invalid maintenance planning input');
+ const assets=new Map(infrastructure.assets.map(a=>[a.assetId,a])),seen=new Set(),pending=new Set();
+ if(assets.size!==infrastructure.assets.length)throw Error('Duplicate asset');
+ for(const o of existingOrders){if(!assets.has(o?.assetId)||!['pending','completed','cancelled'].includes(o.status))throw Error('Invalid existing order');if(o.status==='pending'){if(pending.has(o.assetId))throw Error('Duplicate pending order');pending.add(o.assetId);}}
+ for(const p of policies){if(p?.synthetic!==true||p.accepted!==true||!assets.has(p.assetId)||seen.has(p.assetId)||typeof p.serviceId!=='string'||!p.serviceId||!int(p.restorePerUnitBps,1,10000)||!int(p.costPerUnitOre,1)||!int(p.targetConditionBps,1,10000)||!int(p.maxUnits,1,1000))throw Error('Invalid maintenance policy');seen.add(p.assetId);}
+ let remainingOre=Math.max(0,availableOre-protectedOre);
+ const orders=[],deferred=[];
+ for(const p of policies.slice().sort((a,b)=>assets.get(a.assetId).conditionBps-assets.get(b.assetId).conditionBps||(a.assetId<b.assetId?-1:1))){
+  const a=assets.get(p.assetId);
+  if(!int(a.conditionBps,0,10000)||!['operational','maintenance-needed','replacement-review'].includes(a.status))throw Error('Invalid asset condition');
+  if(a.status==='operational')continue;
+  if(a.status==='replacement-review'||pending.has(a.assetId)){deferred.push({assetId:a.assetId,reason:a.status==='replacement-review'?'replacement-review':'existing-order'});continue;}
+  const needed=Math.min(p.maxUnits,Math.max(0,Math.ceil((p.targetConditionBps-a.conditionBps)/p.restorePerUnitBps)));
+  if(!needed)throw Error('Maintenance target must exceed current condition');
+  const units=Math.min(needed,Math.floor(remainingOre/p.costPerUnitOre));
+  if(!units){deferred.push({assetId:a.assetId,reason:'insufficient-budget'});continue;}
+  const estimatedOre=units*p.costPerUnitOre;remainingOre-=estimatedOre;
+  orders.push({id:JSON.stringify(['9d82-maintenance',a.assetId,infrastructure.minute]),assetId:a.assetId,serviceId:p.serviceId,units,estimatedOre,restorePerUnitBps:p.restorePerUnitBps,requestedMinute:infrastructure.minute,status:'proposed'});
+  if(units<needed)deferred.push({assetId:a.assetId,reason:'partial-budget',remainingUnits:needed-units});
+ }
+ return {synthetic:true,authority:'read-only',minute:infrastructure.minute,orders,deferred,estimatedCommitmentOre:Math.max(0,availableOre-protectedOre)-remainingOre,remainingOre,scope:'Planning estimates only; no treasury reservation or service queue mutation.'};
+}
