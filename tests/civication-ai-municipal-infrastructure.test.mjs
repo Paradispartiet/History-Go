@@ -101,3 +101,26 @@ test('9D-82C partial repair leaves an observable need but cannot create unfunded
  assert.equal(publicInfrastructureReview(b).orders.length,1);
  assert.equal(publicEmploymentReview(b).remainingOre,0);
 });
+
+import {recordMunicipalAcquisition} from '../js/Civication/ai/autonomous-pilot.mjs';
+test('9D-83C acquisition debits shared treasury once and survives replay',()=>{
+ const f=municipalFixture({enabled:false,opening:1000000,budget:36000});
+ f.finance.capital={synthetic:true,accepted:true,budgetOre:500000};
+ const a=start(f),x={synthetic:true,accepted:true,id:'purchase-1',assetId:'truck-1',slotId:'truck',minute:0,costOre:200000,usefulLifeDays:100};
+ const b=recordMunicipalAcquisition(a,x),r=publicFinanceReview(b);
+ assert.equal(r.balanceOre,800000);assert.equal(r.capitalPaidOre,200000);assert.equal(r.capital.bookValueOre,200000);
+ assert.equal(publicFinanceReview(a).balanceOre,1000000);
+ assert.throws(()=>recordMunicipalAcquisition(b,x));
+ const c=advance(JSON.parse(JSON.stringify(b)),1440),d=advance(b,1440);
+ assert.deepEqual(publicFinanceReview(c),publicFinanceReview(d));
+ assert.equal(publicFinanceReview(c).capital.bookValueOre,198000);
+ assert.equal(publicFinanceReview(c).capitalPaidOre,200000);
+});
+test('9D-83C acquisition respects capital budget and treasury reserve',()=>{
+ const f=municipalFixture({enabled:false,opening:100000,budget:36000});
+ f.finance.capital={synthetic:true,accepted:true,budgetOre:95000};
+ const a=start(f),x={synthetic:true,accepted:true,id:'purchase-1',assetId:'truck-1',slotId:'truck',minute:0,costOre:91000,usefulLifeDays:100};
+ assert.throws(()=>recordMunicipalAcquisition(a,x));
+ assert.equal(publicFinanceReview(a).balanceOre,100000);
+ assert.throws(()=>recordMunicipalAcquisition(start(municipalFixture()),x));
+});
