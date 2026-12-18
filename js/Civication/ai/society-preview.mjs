@@ -23,9 +23,19 @@ export function societyPreviewView(state){
  const m=societySnapshot(state);
  if(m.ledgerErrors!==0)throw Error('Preview account reconciliation failed');
  const bookings=new Map(state.calendar.bookings.map(b=>[b.id,b]));
+ const activityDay=Math.max(0,Math.floor((m.minute-1)/DAY));
+ const dayStart=activityDay*DAY,dayEnd=dayStart+DAY;
+ const activitiesByActor=new Map(Object.keys(state.calendar.agents).map(id=>[id,[]]));
+ const activeByActor=new Map();
+ for(const leg of state.calendar.legs){
+  if(leg.status==='active'&&leg.type==='event')activeByActor.set(leg.actorId,leg);
+  if(leg.status!=='cancelled'&&leg.start<dayEnd&&leg.end>dayStart){
+   activitiesByActor.get(leg.actorId)?.push({id:leg.id,type:leg.type,eventId:bookings.get(leg.bookingId)?.eventId??null,start:leg.start,end:leg.end,from:leg.from,to:leg.to,status:leg.status,priceOre:leg.priceOre});
+  }
+ }
  const people=Object.keys(state.calendar.agents).sort().map(id=>{
-  const a=state.calendar.agents[id],status=publicStatus(state,id),active=state.calendar.legs.find(l=>l.actorId===id&&l.status==='active'&&l.type==='event');
-  return {id,placeId:status.placeId,status:status.status,balanceOre:a.balanceOre,activity:active?bookings.get(active.bookingId)?.eventId??null:null,hunger:Math.round(state.profiles[id].needs.hunger),fatigue:Math.round(state.profiles[id].needs.fatigue)};
+  const a=state.calendar.agents[id],status=publicStatus(state,id),active=activeByActor.get(id);
+  return {id,placeId:status.placeId,status:status.status,balanceOre:a.balanceOre,activity:active?bookings.get(active.bookingId)?.eventId??null:null,hunger:Math.round(state.profiles[id].needs.hunger),fatigue:Math.round(state.profiles[id].needs.fatigue),dayActivities:activitiesByActor.get(id).sort((a,b)=>a.start-b.start||a.end-b.end||a.id.localeCompare(b.id))};
  });
- return {minute:m.minute,population:m.population,earnedOre:m.earnedOre,paidWagesOre:m.paidWagesOre,cashOre:m.cashOre,spentOre:m.spentOre,completedEvents:m.completedEvents,accountCount:m.accountCount,ledgerErrors:m.ledgerErrors,people};
+ return {minute:m.minute,activityDay,population:m.population,earnedOre:m.earnedOre,paidWagesOre:m.paidWagesOre,cashOre:m.cashOre,spentOre:m.spentOre,completedEvents:m.completedEvents,accountCount:m.accountCount,ledgerErrors:m.ledgerErrors,people};
 }
