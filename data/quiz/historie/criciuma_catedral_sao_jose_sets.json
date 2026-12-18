@@ -1,0 +1,1023 @@
+{
+  "targetId": "criciuma_catedral_sao_jose",
+  "categoryId": "historie",
+  "sources": {
+    "city": "https://viva.criciuma.sc.gov.br/pontoturistico/10",
+    "diocese": "https://www.diocesecriciuma.com.br/noticias/diocese-de-criciuma-celebra-25-anos-da-catedral-sao-jose",
+    "parish": "https://www.diocesecriciuma.com.br/paroquia/paroquia-sao-jose-criciuma-sc-centro",
+    "history": "https://www.diocesecriciuma.com.br/pagina/historia",
+    "monument": "https://criciuma.sc.gov.br/noticia/governo-de-criciuma-realiza-entrega-da-revitalizacao-do-monumento-ao-mineiro-na-praca-nereu-ramos/19309"
+  },
+  "production_context": {
+    "manifest_category": "historie",
+    "source_brief": "data/quiz/production_briefs/historie/criciuma_catedral_sao_jose.json",
+    "context_artifact": "data/quiz/production_context/historie/criciuma_catedral_sao_jose.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "his_tid_periodisering",
+      "his_kilder_arkiv_spor",
+      "his_religion_reformasjon_livssyn"
+    ],
+    "emne_ids": [
+      "em_his_kronologi_datering_usikkerhet",
+      "em_his_spor_materialitet",
+      "em_his_religion_reformasjon_religion_politikk_og_offentlighet"
+    ],
+    "topic_hook_ids": [
+      "his_kronologi_datering",
+      "his_religion_reformasjon_religion_politikk_og_offentlighet",
+      "his_spor_materialitet"
+    ],
+    "method_ids": [
+      "met_kronologisk_rekonstruksjon",
+      "met_kildekritikk",
+      "met_institusjonshistorisk_analyse",
+      "met_begrepshistorie"
+    ],
+    "thinker_ids": [
+      "marc_bloch"
+    ],
+    "works": [
+      "The Historian's Craft"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/historie/",
+        "data/quizcards/historie/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Eksisterende 10 kildepåstander og lesestoff gjenbrukes. Ingen aktiv stedsquiz funnet."
+      ],
+      "knowledge_migration": [
+        "Stabile ID-er for nye spørsmål; eksisterende steds- og tekst-claim-ID-er beholdt."
+      ]
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Bygg, institusjon og kilde gir tre selvstendige sett; et fjerde ville gjenta de samme etappene."
+    },
+    "held_back_candidates": []
+  },
+  "sets": [
+    {
+      "set_id": "historie_criciuma_catedral_sao_jose_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Fra den første kirken til Matriz",
+      "questions": [
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_01",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_1_q1",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken gate oppgir kommunen som adressen til Catedral São José?",
+          "options": [
+            "Rua Henrique Lage",
+            "Avenida Centenário",
+            "Rua São José",
+            "Rua João Pessoa"
+          ],
+          "answer": "Rua São José",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Kommunens stedsoppføring bruker adressen Rua São José 16 i sentrum.",
+          "difficulty": 1,
+          "emne_id": "em_his_kronologi_datering_usikkerhet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_01",
+          "claim_basis": "Kommunens stedsoppføring bruker adressen Rua São José 16 i sentrum.",
+          "source": [
+            "city"
+          ],
+          "sources": [
+            {
+              "source_id": "city",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/10",
+              "title": "Kommunens dokumentasjon av kirkens byggearbeider"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_f397c6af0d0d",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_f397c6af0d0d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_02",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_1_q2",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva ble innviet i 1899 ifølge bispedømmets historie?",
+          "options": [
+            "Den første kirken",
+            "Dagens kirkebygg",
+            "Selve bispedømmet",
+            "Det formelle soknet"
+          ],
+          "answer": "Den første kirken",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Bispedømmet skiller den første kirken, innviet i 1899, fra dagens bygg.",
+          "difficulty": 1,
+          "emne_id": "em_his_kronologi_datering_usikkerhet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_02",
+          "claim_basis": "Bispedømmet skiller den første kirken, innviet i 1899, fra dagens bygg.",
+          "source": [
+            "diocese"
+          ],
+          "sources": [
+            {
+              "source_id": "diocese",
+              "url": "https://www.diocesecriciuma.com.br/noticias/diocese-de-criciuma-celebra-25-anos-da-catedral-sao-jose",
+              "title": "Bispedømmets jubileumsrapport, 2023"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_e866bc675330",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_e866bc675330"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_03",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_1_q3",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvem ledet starten på det nåværende kirkebygget?",
+          "options": [
+            "Francisco Bertero",
+            "Natalício Marques",
+            "Ludovico Coccolo",
+            "João Canônico"
+          ],
+          "answer": "João Canônico",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Byggingen av dagens kirke ble innledet i 1907 under padre João Canônico.",
+          "difficulty": 1,
+          "emne_id": "em_his_kronologi_datering_usikkerhet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_03",
+          "claim_basis": "Byggingen av dagens kirke ble innledet i 1907 under padre João Canônico.",
+          "source": [
+            "city"
+          ],
+          "sources": [
+            {
+              "source_id": "city",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/10",
+              "title": "Kommunens dokumentasjon av kirkens byggearbeider"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_025115ca9795",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_025115ca9795"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_04",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_1_q4",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken milepæl nådde dagens bygg i september 1917?",
+          "options": [
+            "Kirketomta ble valgt",
+            "Kirken ble innviet",
+            "Sidekapellene ble åpnet",
+            "Fasaden ble flislagt"
+          ],
+          "answer": "Kirken ble innviet",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Matriz São José ble innviet 17. september 1917.",
+          "difficulty": 1,
+          "emne_id": "em_his_kronologi_datering_usikkerhet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_04",
+          "claim_basis": "Matriz São José ble innviet 17. september 1917.",
+          "source": [
+            "diocese"
+          ],
+          "sources": [
+            {
+              "source_id": "diocese",
+              "url": "https://www.diocesecriciuma.com.br/noticias/diocese-de-criciuma-celebra-25-anos-da-catedral-sao-jose",
+              "title": "Bispedømmets jubileumsrapport, 2023"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_8f87ed396f89",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_8f87ed396f89"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_06",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_1_q5",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva fikk kirken i tillegg til atriet ved fasaden?",
+          "options": [
+            "To nye hovedtårn",
+            "En krypt med alter",
+            "To sidekapeller",
+            "En overbygd kirkegård"
+          ],
+          "answer": "To sidekapeller",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Kirken fikk et atrium ved fasaden og to sidekapeller.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_06",
+          "claim_basis": "Kirken fikk et atrium ved fasaden og to sidekapeller.",
+          "source": [
+            "city"
+          ],
+          "sources": [
+            {
+              "source_id": "city",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/10",
+              "title": "Kommunens dokumentasjon av kirkens byggearbeider"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_7849e6390645",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_7849e6390645"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_07",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_1_q6",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket materiale brukte Natalício Marques i helgenfigurene?",
+          "options": [
+            "Sement",
+            "Marmor",
+            "Bronse",
+            "Tre"
+          ],
+          "answer": "Sement",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Natalício Marques laget helgenfigurer i sement.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_07",
+          "claim_basis": "Natalício Marques laget helgenfigurer i sement.",
+          "source": [
+            "city"
+          ],
+          "sources": [
+            {
+              "source_id": "city",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/10",
+              "title": "Kommunens dokumentasjon av kirkens byggearbeider"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_6f8d67be72e0",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_6f8d67be72e0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_parish",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_1_q7",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva ble formelt installert i 1950, ifølge kirkens sokneregister?",
+          "options": [
+            "Dagens kirkebygg",
+            "São José-soknet",
+            "Den første kirken",
+            "Criciúma-bispedømmet"
+          ],
+          "answer": "São José-soknet",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Sokneregisteret daterer installasjonen av São José-soknet til 21. desember 1950.",
+          "difficulty": 1,
+          "emne_id": "em_his_religion_reformasjon_religion_politikk_og_offentlighet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_quiz_parish",
+          "claim_basis": "Sokneregisteret daterer installasjonen av São José-soknet til 21. desember 1950.",
+          "source": [
+            "parish"
+          ],
+          "sources": [
+            {
+              "source_id": "parish",
+              "url": "https://www.diocesecriciuma.com.br/paroquia/paroquia-sao-jose-criciuma-sc-centro",
+              "title": "Bispedømmets sokneregister, installasjon i 1950"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_c7be5b3052bb",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_c7be5b3052bb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_catedral_sao_jose_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Bygningen forandres",
+      "questions": [
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_tile",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_2_q1",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket materiale endret kirkens ytre i 1976?",
+          "options": [
+            "Bølgeblikk",
+            "Grov kalkstein",
+            "Malte trepanel",
+            "Fliser"
+          ],
+          "answer": "Fliser",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Kommunens byggeoversikt sier at kirken ble kledd med fliser i 1976.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_quiz_tile",
+          "claim_basis": "Kommunens byggeoversikt sier at kirken ble kledd med fliser i 1976.",
+          "source": [
+            "city"
+          ],
+          "sources": [
+            {
+              "source_id": "city",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/10",
+              "title": "Kommunens dokumentasjon av kirkens byggearbeider"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_4bca3b5dbdc4",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_4bca3b5dbdc4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_08",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_2_q2",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva skjedde med kirken i 2006, etter fliskledningen fra 1976?",
+          "options": [
+            "Den ble flyttet",
+            "Den ble utvidet",
+            "Den ble revet",
+            "Den ble første gang innviet"
+          ],
+          "answer": "Den ble utvidet",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kirken fikk fliser i 1976 og ble utvidet i 2006.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_08",
+          "claim_basis": "Kirken fikk fliser i 1976 og ble utvidet i 2006.",
+          "source": [
+            "city"
+          ],
+          "sources": [
+            {
+              "source_id": "city",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/10",
+              "title": "Kommunens dokumentasjon av kirkens byggearbeider"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_e8eb790f78f1",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_e8eb790f78f1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_09",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_2_q3",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvem opprettet bispedømmet Criciúma?",
+          "options": [
+            "Johannes Paul II",
+            "Johannes XXIII",
+            "Paul VI",
+            "Benedikt XVI"
+          ],
+          "answer": "Johannes Paul II",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Pave Johannes Paul II opprettet bispedømmet Criciúma i 1998.",
+          "difficulty": 2,
+          "emne_id": "em_his_religion_reformasjon_religion_politikk_og_offentlighet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_09",
+          "claim_basis": "Pave Johannes Paul II opprettet bispedømmet Criciúma i 1998.",
+          "source": [
+            "diocese"
+          ],
+          "sources": [
+            {
+              "source_id": "diocese",
+              "url": "https://www.diocesecriciuma.com.br/noticias/diocese-de-criciuma-celebra-25-anos-da-catedral-sao-jose",
+              "title": "Bispedømmets jubileumsrapport, 2023"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_14a6d9ba0701",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_14a6d9ba0701"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_installation",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_2_q4",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Når ble bispedømmet formelt installert, etter opprettelsen i mai 1998?",
+          "options": [
+            "27. mai 1998",
+            "17. september 1917",
+            "15. august 1998",
+            "21. desember 1950"
+          ],
+          "answer": "15. august 1998",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Bispedømmets historikk skiller opprettelsen i mai 1998 fra den formelle installasjonen 15. august 1998.",
+          "difficulty": 2,
+          "emne_id": "em_his_religion_reformasjon_religion_politikk_og_offentlighet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_quiz_installation",
+          "claim_basis": "Bispedømmets historikk skiller opprettelsen i mai 1998 fra den formelle installasjonen 15. august 1998.",
+          "source": [
+            "history"
+          ],
+          "sources": [
+            {
+              "source_id": "history",
+              "url": "https://www.diocesecriciuma.com.br/pagina/historia",
+              "title": "Bispedømmets historikk, opprettelse og installasjon i 1998"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_8a69825062ad",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_8a69825062ad"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_10",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_2_q5",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva ble avduket ved inngangen under jubileet i 2023?",
+          "options": [
+            "En klokkestøpeform",
+            "En modell av de nye tårnene",
+            "Et gruvearbeidermonument",
+            "En minneplakett"
+          ],
+          "answer": "En minneplakett",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Bispedømmet rapporterte om en minneplakett ved inngangen under jubileet for katedralstatusen.",
+          "difficulty": 2,
+          "emne_id": "em_his_kronologi_datering_usikkerhet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_10",
+          "claim_basis": "Bispedømmet rapporterte om en minneplakett ved inngangen under jubileet for katedralstatusen.",
+          "source": [
+            "diocese"
+          ],
+          "sources": [
+            {
+              "source_id": "diocese",
+              "url": "https://www.diocesecriciuma.com.br/noticias/diocese-de-criciuma-celebra-25-anos-da-catedral-sao-jose",
+              "title": "Bispedømmets jubileumsrapport, 2023"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_981fbc70c860",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_981fbc70c860"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_05",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_2_q6",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva var grunnen til at kirken fikk tilbygg i 1946, ifølge kommunen?",
+          "options": [
+            "Den eukaristiske kongressen i Criciúma",
+            "Opprettelsen av det lokale bispedømmet",
+            "Innvielsen av den første kirken",
+            "Planen om å kle fasaden med fliser"
+          ],
+          "answer": "Den eukaristiske kongressen i Criciúma",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Tilbyggene i 1946 knyttes til den eukaristiske kongressen i Criciúma.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_05",
+          "claim_basis": "Tilbyggene i 1946 knyttes til den eukaristiske kongressen i Criciúma.",
+          "source": [
+            "city"
+          ],
+          "sources": [
+            {
+              "source_id": "city",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/10",
+              "title": "Kommunens dokumentasjon av kirkens byggearbeider"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_ef2ad06c7a8e",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_ef2ad06c7a8e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_jubilee",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_2_q7",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva skiller markeringen i 2023 fra kirkens innvielse i 1917?",
+          "options": [
+            "Jubileet gjaldt starten på flisarbeidet",
+            "Jubileet gjaldt innvielsen av første kirke",
+            "Jubileet gjaldt kirkens status som katedral",
+            "Jubileet gjaldt åpningen av gruvemonumentet"
+          ],
+          "answer": "Jubileet gjaldt kirkens status som katedral",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Bispedømmets rapport skiller jubileet for katedralstatusen i 2023 fra innvielsen av Matriz i 1917.",
+          "difficulty": 2,
+          "emne_id": "em_his_religion_reformasjon_religion_politikk_og_offentlighet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_quiz_jubilee",
+          "claim_basis": "Bispedømmets rapport skiller jubileet for katedralstatusen i 2023 fra innvielsen av Matriz i 1917.",
+          "source": [
+            "diocese"
+          ],
+          "sources": [
+            {
+              "source_id": "diocese",
+              "url": "https://www.diocesecriciuma.com.br/noticias/diocese-de-criciuma-celebra-25-anos-da-catedral-sao-jose",
+              "title": "Bispedømmets jubileumsrapport, 2023"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_1ac15b37136d",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_1ac15b37136d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_catedral_sao_jose_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hvilken historie viser kilden?",
+      "questions": [
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_space",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_3_q1",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan endret atriet ankomsten til kirken i 1946?",
+          "options": [
+            "Det flyttet inngangen til soknehuset",
+            "Det ga et eget rom ved fasaden",
+            "Det byttet ut gaten med en krypt",
+            "Det la hele plassen under tak"
+          ],
+          "answer": "Det ga et eget rom ved fasaden",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Kommunen plasserer det nye atriet ved kirkens fasade, der det danner et eget inngangsparti.",
+          "difficulty": 3,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_quiz_space",
+          "claim_basis": "Kommunen plasserer det nye atriet ved kirkens fasade, der det danner et eget inngangsparti.",
+          "source": [
+            "city"
+          ],
+          "sources": [
+            {
+              "source_id": "city",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/10",
+              "title": "Kommunens dokumentasjon av kirkens byggearbeider"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_5ba472c9e109",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_5ba472c9e109"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_move",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_3_q2",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva skiller et foto av statuen foran katedralen fra dagens plassering?",
+          "options": [
+            "Den ble flyttet inn i kirkens atrium",
+            "Den ble flyttet til Parque Centenário",
+            "Den ble stående på sitt opprinnelige sted",
+            "Den ble flyttet til Praça Etelvina Luz"
+          ],
+          "answer": "Den ble flyttet til Praça Etelvina Luz",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Kommunen oppgir Praça Etelvina Luz som gruvearbeidermonumentets nye sted etter flyttingen i 1971.",
+          "difficulty": 3,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_quiz_move",
+          "claim_basis": "Kommunen oppgir Praça Etelvina Luz som gruvearbeidermonumentets nye sted etter flyttingen i 1971.",
+          "source": [
+            "monument"
+          ],
+          "sources": [
+            {
+              "source_id": "monument",
+              "url": "https://criciuma.sc.gov.br/noticia/governo-de-criciuma-realiza-entrega-da-revitalizacao-do-monumento-ao-mineiro-na-praca-nereu-ramos/19309",
+              "title": "Kommunens monumenthistorikk, avduking 1946 og flytting 1971"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_054170043bb0",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_054170043bb0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_institutions",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_3_q3",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva skiller milepælene 1950 og 1998 for denne kirken?",
+          "options": [
+            "Begge gjelder innvielsen av det samme bygget",
+            "Det første gjelder flisene, det andre tårnene",
+            "Det første gjelder soknet, det andre bispedømmet",
+            "Begge gjelder flyttingen av monumentet"
+          ],
+          "answer": "Det første gjelder soknet, det andre bispedømmet",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Soknets installasjon i 1950 og bispedømmets opprettelse i 1998 var to forskjellige kirkelige hendelser.",
+          "difficulty": 3,
+          "emne_id": "em_his_religion_reformasjon_religion_politikk_og_offentlighet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_quiz_institutions",
+          "claim_basis": "Soknets installasjon i 1950 og bispedømmets opprettelse i 1998 var to forskjellige kirkelige hendelser.",
+          "source": [
+            "parish",
+            "history"
+          ],
+          "sources": [
+            {
+              "source_id": "parish",
+              "url": "https://www.diocesecriciuma.com.br/paroquia/paroquia-sao-jose-criciuma-sc-centro",
+              "title": "Bispedømmets sokneregister, installasjon i 1950"
+            },
+            {
+              "source_id": "history",
+              "url": "https://www.diocesecriciuma.com.br/pagina/historia",
+              "title": "Bispedømmets historikk, opprettelse og installasjon i 1998"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_9e6d092fd2c5",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_9e6d092fd2c5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_phases",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_3_q4",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan kan du undersøke om sementfigurene og flisene stammer fra samme byggearbeid?",
+          "options": [
+            "Sammenlign når kilden daterer hvert inngrep",
+            "Sammenlign hvor blanke overflatene er",
+            "Bruk jubileumsdatoen for begge",
+            "Bruk bare året kirken ble innviet"
+          ],
+          "answer": "Sammenlign når kilden daterer hvert inngrep",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Kommunens byggeoversikt knytter figurene til 1946 og flisene til et eget arbeid i 1976.",
+          "difficulty": 3,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_quiz_phases",
+          "claim_basis": "Kommunens byggeoversikt knytter figurene til 1946 og flisene til et eget arbeid i 1976.",
+          "source": [
+            "city"
+          ],
+          "sources": [
+            {
+              "source_id": "city",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/10",
+              "title": "Kommunens dokumentasjon av kirkens byggearbeider"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_f9dbb8b23371",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_f9dbb8b23371"
+          ],
+          "method_id": "met_kronologisk_rekonstruksjon",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_plaque",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_3_q5",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Et bilde viser plaketten fra 2023. Hva kan du bruke den til?",
+          "options": [
+            "Datere samtlige bygningsdeler",
+            "Dokumentere hva bispedømmet markerte",
+            "Finne åpningstidene i 1917",
+            "Fastslå hvem som finansierte første bygg"
+          ],
+          "answer": "Dokumentere hva bispedømmet markerte",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Plaketten viser hvilken kirkelig milepæl jubileet markerte, ikke når hver bygningsdel ble til.",
+          "difficulty": 3,
+          "emne_id": "em_his_kronologi_datering_usikkerhet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_quiz_plaque",
+          "claim_basis": "Plaketten viser hvilken kirkelig milepæl jubileet markerte, ikke når hver bygningsdel ble til.",
+          "source": [
+            "diocese"
+          ],
+          "sources": [
+            {
+              "source_id": "diocese",
+              "url": "https://www.diocesecriciuma.com.br/noticias/diocese-de-criciuma-celebra-25-anos-da-catedral-sao-jose",
+              "title": "Bispedømmets jubileumsrapport, 2023"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_945bd9665159",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_945bd9665159"
+          ],
+          "method_id": "met_kildekritikk",
+          "topic_hook_id": "his_kronologi_datering",
+          "thinker_id": "marc_bloch",
+          "work": "The Historian's Craft",
+          "theory_ref": {
+            "topic_hook_id": "his_kronologi_datering",
+            "thinker_id": "marc_bloch",
+            "work": "The Historian's Craft",
+            "why_it_helps": "Blochs kildekritikk skiller det en kilde kan dokumentere fra det den bare omtaler i ettertid. Plaketten dokumenterer markeringen i 2023, ikke byggearbeider eller den opprinnelige elevasjonen."
+          },
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json",
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_sameyear",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_3_q6",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Sidekapellene og gruvemonumentet er begge datert til 1946. Hva må du finne for å kalle dem ett prosjekt?",
+          "options": [
+            "Et foto som viser kirken i bakgrunnen",
+            "Et kart med begge inntegnet",
+            "En eldre beskrivelse av katedralen",
+            "Et dokument som knytter arbeidene sammen"
+          ],
+          "answer": "Et dokument som knytter arbeidene sammen",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Sammenfall i år og sted viser ikke at monumentet og kirkens byggearbeider hadde en felles oppdragsgiver eller plan.",
+          "difficulty": 3,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_quiz_sameyear",
+          "claim_basis": "Sammenfall i år og sted viser ikke at monumentet og kirkens byggearbeider hadde en felles oppdragsgiver eller plan.",
+          "source": [
+            "monument",
+            "city"
+          ],
+          "sources": [
+            {
+              "source_id": "monument",
+              "url": "https://criciuma.sc.gov.br/noticia/governo-de-criciuma-realiza-entrega-da-revitalizacao-do-monumento-ao-mineiro-na-praca-nereu-ramos/19309",
+              "title": "Kommunens monumenthistorikk, avduking 1946 og flytting 1971"
+            },
+            {
+              "source_id": "city",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/10",
+              "title": "Kommunens dokumentasjon av kirkens byggearbeider"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_3db6abb3c18a",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_3db6abb3c18a"
+          ],
+          "method_id": "met_institusjonshistorisk_analyse",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_catedral_sao_jose_name",
+          "quiz_id": "historie_criciuma_catedral_sao_jose_set_3_q7",
+          "targetId": "criciuma_catedral_sao_jose",
+          "placeId": "criciuma_catedral_sao_jose",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "En oversikt kaller bygget «katedralen» også i 1917. Hvordan sjekker du om det var statusen den gang?",
+          "options": [
+            "Anta at dagens navn gjaldt fra byggestart",
+            "Bruk det eldste årstallet i oversikten",
+            "Skill dagens navn fra formelle datoer i kirkens arkiv",
+            "Se om kirken ligner andre katedraler"
+          ],
+          "answer": "Skill dagens navn fra formelle datoer i kirkens arkiv",
+          "answerIndex": 2,
+          "question_type": "theory",
+          "knowledge": "Bispedømmets egen historikk kan datere den formelle rollen, selv om dagens bygningsnavn brukes om eldre hendelser.",
+          "difficulty": 3,
+          "emne_id": "em_his_religion_reformasjon_religion_politikk_og_offentlighet",
+          "claim_id": "claim_criciuma_catedral_sao_jose_quiz_name",
+          "claim_basis": "Bispedømmets egen historikk kan datere den formelle rollen, selv om dagens bygningsnavn brukes om eldre hendelser.",
+          "source": [
+            "history",
+            "diocese"
+          ],
+          "sources": [
+            {
+              "source_id": "history",
+              "url": "https://www.diocesecriciuma.com.br/pagina/historia",
+              "title": "Bispedømmets historikk, opprettelse og installasjon i 1998"
+            },
+            {
+              "source_id": "diocese",
+              "url": "https://www.diocesecriciuma.com.br/noticias/diocese-de-criciuma-celebra-25-anos-da-catedral-sao-jose",
+              "title": "Bispedømmets jubileumsrapport, 2023"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_catedral_sao_jose_36ef97ffd174",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_catedral_sao_jose_36ef97ffd174"
+          ],
+          "method_id": "met_begrepshistorie",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}
