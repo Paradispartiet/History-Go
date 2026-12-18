@@ -5042,3 +5042,94 @@ export function businessSupplyDisruptionReview(s){
  });
  return {synthetic:true,authority:'read-only',minute:w.minute,activeBusinessIds:[...new Set(rows.filter(x=>x.status==='active').map(x=>x.businessId))].sort(cmp),disruptions:rows,dependencyReview:businessSupplyCrisisReview(next),scope:'Prospective admission pause for new business work, local wholesale sourcing, authored product retail and new vacancies. Previously accepted bookings, payroll, fixed costs and existing financing remain unchanged. Observed completions are actual calendar evidence, not estimated lost output or wages. Other services, freight and non-product retail are not suspended by this policy.'};
 }
+
+// 9D-51F22: paired counterfactual replay from one sealed synthetic starting
+// state. Never advance the caller's clock or add the disruption to its journal.
+// Distinguish cumulative flows from point-in-time stocks, and quoted purchasing
+// power from actual stock available to buy. Differences are not observed losses.
+export function societySupplyDisruptionScenario(state,{disruption,toMinute,basket=[]}={}){
+ validate(state);
+ const fromMinute=state.calendar.minute;
+ if(state.calendar.archive||!int(toMinute)||toMinute<=fromMinute||toMinute-fromMinute>14*1440||
+    !int(disruption?.startMinute)||disruption.startMinute>=toMinute||
+    !Array.isArray(basket)||basket.length>40||new Set(basket.map(r=>r?.productId)).size!==basket.length)
+  throw Error('Invalid bounded supply crisis scenario');
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const safe=n=>{req(Number.isSafeInteger(n),'Unsafe crisis aggregate');return n};
+ const sum=(rows,f)=>rows.reduce((n,r)=>safe(n+f(r)),0);
+ const subtract=(a,b)=>{req((a===null)===(b===null),'Changed crisis accounting scope');return a===null?null:safe(a-b);};
+ const delta=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,subtract(a[k],b[k])]));
+ const start=structuredClone(state),shock=scheduleSupplyDisruption(start,disruption);
+ const basketRows=basket.map(r=>{
+  req(typeof r?.productId==='string'&&int(r.packs)&&r.packs>0&&r.packs<=10000,'Invalid crisis basket');
+  const e=start.calendar.catalog[r.productId],h=e?.businessProduct;
+  req(e?.kind==='business-purchase'&&h?.synthetic===true&&int(h.units)&&h.units>0&&start.businessContracts?.some(c=>c.businessId===h.businessId&&c.products?.some(p=>p.eventId===e.id)),'Unknown crisis basket product');
+  return {productId:r.productId,packs:r.packs,businessId:h.businessId,unitsPerPack:h.units};
+ });
+ const initialIds=Object.keys(start.calendar.agents).sort(cmp),initialAccounts=Object.keys(start.economy.accounts).sort(cmp);
+ function snapshot(s){
+  const r=societyAccountsReview(s),supply=businessSupplyReview(s);
+  req(r.ok&&supply.ok&&r.businesses.rows.every(b=>businessEconomyReview(s,b.businessId)?.ok)&&JSON.stringify(Object.keys(s.calendar.agents).sort(cmp))===JSON.stringify(initialIds)&&JSON.stringify(Object.keys(s.economy.accounts).sort(cmp))===JSON.stringify(initialAccounts),'Unreconciled or changed crisis population');
+  const h=r.households,b=r.businesses,g=r.government;
+  const products=r.production.products.map(p=>{
+   const {businessId,eventId,produced,sold,available,reserved,receiptsOre}=p;
+   const wholesaleSold=p.wholesaleSold??0,wholesaleReserved=p.wholesaleReserved??0,estateSold=p.estateSold??0;
+   req([produced,sold,available,reserved,receiptsOre,wholesaleSold,wholesaleReserved,estateSold].every(int)&&produced===safe(sold+available+reserved+wholesaleSold+wholesaleReserved+estateSold),'Unreconciled crisis product');
+   return {businessId,productId:eventId,produced,retailSold:sold,wholesaleSold,estateSold,retailReceiptsOre:receiptsOre,available,reserved:safe(reserved+wholesaleReserved)};
+  });
+  const keys=products.map(p=>JSON.stringify([p.businessId,p.productId]));
+  req(new Set(keys).size===keys.length,'Duplicate crisis product');
+  const flows={earnedWagesOre:h.wages.earnedOre,paidWagesOre:h.wages.paidOre,recordedDisposableIncomeOre:h.recordedDisposableIncome.totalOre,
+   householdSpendingOre:h.spentOre,householdAssistanceOre:h.assistanceOre,grossBusinessReceiptsOre:b.grossReceiptsOre,
+   producedRetailReceiptsOre:sum(products,p=>p.retailReceiptsOre),intermediateWholesaleOre:supply.paidOre,
+   wholesaleTransfers:supply.completed.length,businessOperatingResultOre:b.operatingResultOre,
+   wageTaxOre:g?.taxOre??null,businessTaxOre:g?(g.businessTaxOre??0):null,
+   publicSpendingOre:g?safe(g.assistanceOre+g.educationPaidOre+(g.publicPayroll?.paidOre??0)):null};
+  const stocks={householdCashOre:h.cash.totalOre,householdArrearsOre:h.arrearsOre,businessCashOre:b.cashOre,
+   businessArrearsOre:sum(b.rows,p=>p.arrearsOre),unpaidWagesOre:h.wages.unpaidOre,
+   governmentCashOre:g?.balanceOre??null,employmentContracts:r.employment.employed};
+  req(Object.values(flows).every(x=>x===null||Number.isSafeInteger(x))&&Object.values(stocks).every(x=>x===null||int(x)),'Invalid crisis balances');
+  const basketCostOre=macroBasketCost(s.calendar,basketRows,s.calendar.minute);
+  const basketAvailability=basketRows.length?basketRows.map(row=>{
+   const product=products.find(p=>p.businessId===row.businessId&&p.productId===row.productId);
+   const businessOpen=!businessWindDownAt(s.calendar,row.businessId)&&!supplyDisruptionAt(s.calendar,row.businessId);
+   return {productId:row.productId,requiredUnits:safe(row.unitsPerPack*row.packs),availableUnits:product?.available??0,
+    available:!!product&&businessOpen&&product.available>=safe(row.unitsPerPack*row.packs)};
+  }):null;
+  return {flows,stocks,products,basketCostOre,basketAvailability};
+ }
+ const initial=snapshot(start);
+ const run=s=>{
+  while(s.calendar.minute<toMinute)s=advancePilot(s,Math.min(toMinute,s.calendar.minute+1440));
+  return s;
+ };
+ const controlState=run(structuredClone(start)),disruptedState=run(shock);
+ const period=s=>{
+  const end=snapshot(s),flows=delta(end.flows,initial.flows);
+  req(Object.entries(flows).every(([k,v])=>v===null||k==='businessOperatingResultOre'||v>=0),'Reversed cumulative crisis flow');
+  const netPublicBudgetOre=flows.wageTaxOre===null?null:safe(flows.wageTaxOre+flows.businessTaxOre-flows.publicSpendingOre);
+  req(netPublicBudgetOre===subtract(end.stocks.governmentCashOre,initial.stocks.governmentCashOre),'Unreconciled crisis public budget');
+  const priceAdjustedRecordedIncomeOre=end.basketCostOre===null?null:safe(Number(BigInt(flows.recordedDisposableIncomeOre)*BigInt(initial.basketCostOre)/BigInt(end.basketCostOre)));
+  return {flows:{...flows,netPublicBudgetOre,priceAdjustedRecordedIncomeOre},endStocks:end.stocks,
+   basketCostOre:end.basketCostOre,basketAvailability:end.basketAvailability,endProducts:end.products};
+ };
+ const control=period(controlState),disrupted=period(disruptedState);
+ const key=p=>JSON.stringify([p.businessId,p.productId]),maps=[initial.products,control.endProducts,disrupted.endProducts].map(rows=>new Map(rows.map(p=>[key(p),p])));
+ req([...maps[0].keys()].every(k=>maps[1].has(k)&&maps[2].has(k)),'Missing prior crisis product');
+ const products=[...new Set([...maps[1].keys(),...maps[2].keys()])].sort(cmp).map(k=>{
+  const [base,a,b]=maps.map(m=>m.get(k)),[businessId,productId]=JSON.parse(k);
+  const row=(p)=>{
+   const v=Object.fromEntries(['produced','retailSold','wholesaleSold','estateSold','retailReceiptsOre'].map(f=>[f,safe((p?.[f]??0)-(base?.[f]??0))]));
+   req(Object.values(v).every(int),'Reversed crisis production');
+   return {...v,endAvailable:p?.available??0,endReserved:p?.reserved??0};
+  };
+  const normal=row(a),crisis=row(b);
+  return {businessId,productId,control:normal,disrupted:crisis,difference:delta(crisis,normal)};
+ });
+ const report=businessSupplyDisruptionReview(disruptedState).disruptions.find(r=>r.id===disruption.id);
+ req(report,'Missing scenario disruption');
+ return {synthetic:true,authority:'read-only',fromMinute,toMinute,population:initialIds.length,disruption:report,
+  control,disrupted,difference:{flows:delta(disrupted.flows,control.flows),endStocks:delta(disrupted.endStocks,control.endStocks),
+   basketCostOre:subtract(disrupted.basketCostOre,control.basketCostOre)},products,ok:true,
+  scope:'Paired synthetic replays from the same starting state; differences are disrupted minus control, not observed losses or GDP. Employment counts work contracts, not paid hours or official unemployment. Gross receipts include intermediate trade; produced retail receipts exclude it. Price-adjusted recorded income uses fixed end-period quoted pack prices, not CPI or available purchasing capacity. Basket availability is a stock snapshot, not a guaranteed purchase. Unconfigured public finance is null. No live state changes.'};
+}
