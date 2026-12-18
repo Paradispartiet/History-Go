@@ -17,24 +17,37 @@ const server=http.createServer((req,res)=>{
   res.writeHead(200,{"content-type":mime[path.extname(file).toLowerCase()]||"application/octet-stream"});
   fs.createReadStream(file).pipe(res);
 });
-const cases=["nationaltheatret","stortinget","akershus_festning","torggata"];
+const cases=["nationaltheatret","stortinget","akershus_festning","torggata","youngstorget"];
+const devices=[["phone",390,844],["tablet",820,1180]];
+const deviceArg=process.argv.find(arg=>arg.startsWith("--device="))?.slice(9);
+assert.ok(!deviceArg||devices.some(([id])=>id===deviceArg),"unknown device");
 const datasets=cases.map(id=>{
   const payload=JSON.parse(fs.readFileSync("data/runtime/place-open/"+id+".json","utf8"));
-  const groups=payload.place.people_groups;
+  const configured=payload.place.people_groups;
   assert.equal(payload.place.id,id);
-  assert.ok(groups.length>=3,id+" requires curated groups");
-  const selected=groups.find(g=>g.section==="history"&&g.person_ids.length>1);
+  assert.ok(configured.length>=3,id+" requires curated groups");
+  // Existing editorial holdbacks are authoritative. They are not missing
+  // records, and a contextual round must never bypass the canonical owner.
+  const heldIds=payload.people.filter(person=>Array.isArray(person.roundHoldbacks)&&person.roundHoldbacks.includes(id)).map(person=>person.id);
+  const held=new Set(heldIds);
+  const eligible=payload.people.filter(person=>!held.has(person.id)).map(person=>person.id);
+  const groups=configured.map(group=>({...group,person_ids:group.person_ids.filter(personId=>!held.has(personId))})).filter(group=>group.person_ids.length);
+  const suppressed=configured.filter(group=>group.person_ids.every(personId=>held.has(personId))).map(group=>group.title);
+  assert.ok(groups.length,id+" requires at least one eligible curated group");
+  const selected=groups.find(g=>g.section==="history"&&g.person_ids.length>1)||groups.find(g=>g.person_ids.length>1)||groups[0];
   const person=payload.people.find(p=>p.id===selected.person_ids[0]);
   assert.ok(person?.name,id+" target has a canonical profile");
-  return {id,groups,person,selected};
+  return {id,groups,person,selected,heldIds,eligible,suppressed};
 });
 await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const base="http://127.0.0.1:"+server.address().port;
 let browser;
+const failures=[];
+let passed=0;
 try {
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined,args:["--no-sandbox","--disable-dev-shm-usage"]});
-  for(const [device,width,height] of [["phone",390,844],["tablet",820,1180]]) {
-    for(const {id,groups,person,selected} of datasets) {
+  for(const [device,width,height] of devices.filter(([name])=>!deviceArg||name===deviceArg)) {
+    for(const {id,groups,person,selected,heldIds,eligible,suppressed} of datasets) {
       const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,locale:"nb-NO"});
       await context.addInitScript(()=>{localStorage.setItem("hg_onboarding_shown_v1","1");localStorage.setItem("HG_TEST_MODE","1");});
       const page=await context.newPage(),errors=[];
@@ -49,12 +62,14 @@ try {
           const shell=document.querySelector('#placeCard [data-hg-place-sheet-shell="1"]');
           if(!shell||shell.dataset.placeId!==expected.id)return false;
           const rows=[...shell.querySelectorAll(".pc-people-context-group")];
+          const visibleIds=new Set(rows.flatMap(row=>[...row.querySelectorAll("[data-pc-people-context-person]")].map(n=>n.dataset.pcPeopleContextPerson)));
+          if(!expected.eligible.every(id=>visibleIds.has(id)))return false;
           return expected.groups.every(group=>rows.some(row=>{
             const title=row.querySelector(".pc-people-context-title")?.firstChild?.textContent;
             const members=[...row.querySelectorAll("[data-pc-people-context-person]")].map(n=>n.dataset.pcPeopleContextPerson);
             return title===group.title&&JSON.stringify(members)===JSON.stringify(group.person_ids);
           }));
-        },{id,groups},{timeout:90000});
+        },{id,groups,eligible},{timeout:90000});
         const shell=page.locator('#placeCard [data-hg-place-sheet-shell="1"]');
         const actual=await shell.locator(".pc-people-context-group").evaluateAll(rows=>rows.map(row=>({
           title:row.querySelector(".pc-people-context-title")?.firstChild?.textContent,
@@ -63,6 +78,9 @@ try {
         })));
         const allIds=actual.flatMap(g=>g.ids);
         assert.equal(new Set(allIds).size,allIds.length,label+" no duplicate person across contextual groups");
+        assert.ok(heldIds.every(id=>!allIds.includes(id)),label+" editorially held profiles must stay out of contextual rounds");
+        assert.ok(suppressed.every(title=>!actual.some(group=>group.title===title)),label+" groups with no eligible profiles must not render");
+        assert.ok(eligible.every(id=>allIds.includes(id)),label+" every eligible payload profile appears");
         const anchors=await shell.evaluate(el=>["about","history","stories","before-after","language","learning"].filter(section=>section==="about"?el.querySelector(".pc-sheet-explore-grid"):el.querySelector('[data-hg-place-sheet-section="'+section+'"]')));
         for(const group of groups) {
           const row=actual.find(x=>x.title===group.title);
@@ -71,6 +89,7 @@ try {
           assert.equal(row.section,expectedSection,label+" "+group.title+" section placement");
         }
         const canonical=await page.locator("#pcPeopleList button[data-person]").evaluateAll(rows=>[...new Set(rows.map(n=>n.dataset.person))]);
+        assert.ok(heldIds.every(id=>!canonical.includes(id)),label+" canonical People owner preserves editorial holdbacks");
         assert.deepEqual([...new Set(allIds)].sort(),canonical.sort(),label+" all canonical people remain represented");
         const group=shell.locator(".pc-people-context-group").filter({has:page.locator("summary .pc-people-context-title").filter({hasText:selected.title})});
         assert.equal(await group.count(),1,label+" one selected historical round");
@@ -87,12 +106,23 @@ try {
         assert.equal(await page.locator("#placeCard").getAttribute("data-current-place-id"),id,label+" keeps current PlaceCard");
         await page.screenshot({path:artifactDir+"/"+label+"-person.png"});
         assert.deepEqual(errors,[],label+" no page errors");
-        console.log(label+": "+groups.length+" curated groups, "+allIds.length+" linked profiles, exact memberships, section placement, touch and canonical PersonCard PASS");
+        passed++;
+        console.log(label+": "+groups.length+" eligible curated groups, "+allIds.length+" linked profiles, "+heldIds.length+" editorial holdbacks preserved, exact memberships, section placement, touch and canonical PersonCard PASS");
       } catch(error) {
         await page.screenshot({path:artifactDir+"/"+label+"-failure.png"}).catch(()=>{});
-        console.error(label+" failed:",String(error));
-        throw error;
+        const snapshot=await page.evaluate(()=>({
+          currentPlace:document.querySelector("#placeCard")?.dataset.currentPlaceId,
+          shell:document.querySelector('#placeCard [data-hg-place-sheet-shell="1"]')?.dataset.placeId,
+          canonical:[...document.querySelectorAll("#pcPeopleList button[data-person]")].map(n=>n.dataset.person),
+          groups:[...document.querySelectorAll("#placeCard .pc-people-context-group")].map(row=>({title:row.querySelector(".pc-people-context-title")?.firstChild?.textContent,section:row.closest("[data-pc-people-context-section]")?.dataset.pcPeopleContextSection,ids:[...row.querySelectorAll("[data-pc-people-context-person]")].map(n=>n.dataset.pcPeopleContextPerson)}))
+        })).catch(()=>null);
+        const diagnostic={label,error:String(error),expected:{groups,heldIds,eligible,suppressed},snapshot,pageErrors:errors};
+        fs.writeFileSync(artifactDir+"/"+label+"-diagnostic.json",JSON.stringify(diagnostic,null,2)+"\n");
+        console.error(label+" failed:",JSON.stringify(diagnostic));
+        failures.push(new Error(label+": "+String(error)));
       } finally { await context.close(); }
     }
   }
 } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+console.log("Curated People real PlaceCards: "+passed+" passed, "+failures.length+" failed");
+if(failures.length)throw new AggregateError(failures,"Curated People acceptance failed");
