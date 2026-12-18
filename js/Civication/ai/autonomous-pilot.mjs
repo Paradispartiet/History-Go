@@ -1,6 +1,7 @@
 // Phase 8D: isolated browser-compatible pilot adapter to the ported 7B calendar.
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
+import {infrastructureFromServiceReview} from './municipal-infrastructure.mjs';
 import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
 import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWorkCommitments} from './freight-batch.mjs';
 import {replayFreight,freightCostQuote} from './business-freight.mjs';
@@ -732,6 +733,85 @@ function validateBusinessTax(s,contracts,initial=false){
  if(initial&&policy)w.businessTaxPolicy=structuredClone(policy);
  if(JSON.stringify(w.businessTaxPolicy??null)!==JSON.stringify(policy))throw Error('Changed business tax policy');
 }
+// 9D-82C: optional municipal asset requests, with no second payroll or wallet.
+const maintenanceRequestPrefix='["9d82-maintenance",';
+function validateMunicipalInfrastructure(s,initial=false){
+ const p=s.publicFinance?.publicEmployment,q=p?.infrastructure,w=s.calendar;
+ if(!q){if(s.municipalMaintenanceOrders!==undefined)throw Error('Maintenance orders without policy');return;}
+ if(q.synthetic!==true||q.accepted!==true||!Array.isArray(p.services)||!Array.isArray(q.assets)||!q.assets.length||!Array.isArray(q.maintenanceRules)||q.maintenanceRules.length>200||new Set(q.maintenanceRules.map(r=>r?.assetId)).size!==q.maintenanceRules.length)throw Error('Invalid municipal infrastructure policy');
+ const assets=new Map(q.assets.map(a=>[a.assetId,a]));
+ for(const r of q.maintenanceRules){
+  const a=assets.get(r?.assetId),service=p.services.find(x=>x.serviceId===r?.serviceId);
+  if(r?.synthetic!==true||r.accepted!==true||!a||!service||service.sector!=='infrastructure'||service.demandStaffing!==true||service.serviceId===a.serviceId||!own(w.agents,r.requesterId)||!int(r.restorePerUnitBps)||r.restorePerUnitBps<1||r.restorePerUnitBps>10000||!int(r.targetConditionBps)||r.targetConditionBps<=a.maintenanceThresholdBps||r.targetConditionBps>10000||!int(r.maxUnits)||r.maxUnits<1||r.maxUnits>1000)throw Error('Invalid municipal maintenance rule');
+ }
+ if(initial){
+  infrastructureFromServiceReview({synthetic:true,authority:'read-only',minute:w.minute,rows:p.services.map(x=>({...x,deliveries:[],servedUnits:0}))},q.assets);
+  if(q.assets.some(a=>a.maintenanceRequests.some(m=>m.requestId.startsWith(maintenanceRequestPrefix))))throw Error('Reserved municipal request ID');
+  s.municipalMaintenanceOrders=[];
+ }
+ const orders=s.municipalMaintenanceOrders;
+ if(!Array.isArray(orders)||orders.length>10000||new Set(orders.map(o=>o?.id)).size!==orders.length)throw Error('Invalid municipal maintenance orders');
+ const rules=new Map(q.maintenanceRules.map(r=>[r.assetId,r]));
+ for(const o of orders){
+  const r=rules.get(o?.assetId),a=assets.get(o?.assetId);
+  if(!r||o.synthetic!==true||o.accepted!==true||o.serviceId!==r.serviceId||o.actorId!==r.requesterId||o.restorePerUnitBps!==r.restorePerUnitBps||!int(o.requestedMinute)||o.requestedMinute<a.commissionedMinute||o.requestedMinute>w.minute||o.requestedMinute%STEP||o.id!==JSON.stringify(['9d82-maintenance',o.assetId,o.requestedMinute])||!int(o.units)||!o.units||o.units>r.maxUnits)throw Error('Invalid municipal maintenance order');
+ }
+}
+function municipalAssetReview(s,serviceReview){
+ const q=s.publicFinance?.publicEmployment?.infrastructure;if(!q)return null;
+ const orders=s.municipalMaintenanceOrders,rows=serviceReview.rows;
+ const assets=q.assets.map(a=>({...a,maintenanceRequests:[...a.maintenanceRequests,...orders.filter(o=>o.assetId===a.assetId).map(o=>({serviceId:o.serviceId,requestId:o.id,restorePerUnitBps:o.restorePerUnitBps}))]}));
+ const review=infrastructureFromServiceReview(serviceReview,assets);
+ const orderRows=orders.map(o=>{
+  const r=rows.find(x=>x.serviceId===o.serviceId)?.requests.find(x=>x.requestId===o.id);
+  if(!r||r.requestedUnits!==o.units)throw Error('Missing municipal service order');
+  return {...o,servedUnits:r.servedUnits,remainingUnits:r.remainingUnits,completedMinute:r.completedMinute,status:r.remainingUnits?'pending':'completed'};
+ });
+ // Repeated orders are permitted only after the previous service request closed.
+ const byAsset=new Map();
+ for(const o of orderRows.slice().sort((a,b)=>a.requestedMinute-b.requestedMinute||cmp(a.id,b.id))){
+  const prev=byAsset.get(o.assetId);
+  if(prev&&(prev.completedMinute===null||prev.completedMinute>o.requestedMinute))throw Error('Overlapping municipal maintenance orders');
+  byAsset.set(o.assetId,o);
+ }
+ return {...review,orders:orderRows};
+}
+export function publicInfrastructureReview(s){
+ validate(s);if(!s.publicFinance?.publicEmployment?.infrastructure)return null;
+ return municipalAssetReview(s,publicServiceState(s));
+}
+function planMunicipalMaintenance(s){
+ const p=s.publicFinance?.publicEmployment,q=p?.infrastructure;if(!q)return;
+ const serviceReview=publicServiceState(s),review=municipalAssetReview(s,serviceReview);
+ const rows=serviceReview.rows,now=s.calendar.minute,orders=s.municipalMaintenanceOrders;
+ const blockCost=row=>{const job=s.career.catalog.jobs.find(j=>j.id===row.jobId);return Math.floor(job.wageOrePerHour*s.calendar.catalog[job.eventId].durationMinutes/60);};
+ // Protect already booked payroll through the established treasury, and
+ // conservatively allow for unbooked demand before proposing new repair units.
+ let remaining=publicWorkHeadroom(s);
+ for(const row of rows){
+  const service=p.services.find(x=>x.serviceId===row.serviceId);
+  const outstanding=Math.max(0,row.backlogUnits-row.pendingBlocks*service.unitsPerBlock);
+  const cost=Math.ceil(outstanding/service.unitsPerBlock)*blockCost(row);
+  if(!int(cost))throw Error('Unsafe maintenance funding estimate');
+  remaining=Math.max(0,remaining-cost);
+ }
+ const candidates=q.maintenanceRules.map(r=>({r,a:review.assets.find(a=>a.assetId===r.assetId)})).sort((x,y)=>x.a.conditionBps-y.a.conditionBps||cmp(x.a.assetId,y.a.assetId));
+ for(const {r,a} of candidates){
+  if(a.status!=='maintenance-needed'||orders.length>=10000||review.orders.some(o=>o.assetId===a.assetId&&o.status==='pending'))continue;
+  const declared=q.assets.find(x=>x.assetId===a.assetId);
+  if(declared.maintenanceRequests.length+orders.filter(o=>o.assetId===a.assetId).length>=1000)continue;
+  if(declared.maintenanceRequests.some(m=>p.serviceRequests.some(x=>x.serviceId===m.serviceId&&x.id===m.requestId)&&(rows.find(x=>x.serviceId===m.serviceId)?.requests.find(x=>x.requestId===m.requestId)?.remainingUnits??1)>0))continue;
+  const row=rows.find(x=>x.serviceId===r.serviceId),service=p.services.find(x=>x.serviceId===r.serviceId),cost=blockCost(row);
+  if(!int(cost)||!cost)throw Error('Invalid maintenance wage cost');
+  const needed=Math.min(r.maxUnits,Math.ceil((r.targetConditionBps-a.conditionBps)/r.restorePerUnitBps));
+  const affordableBlocks=Math.min(Math.ceil(needed/service.unitsPerBlock),Math.floor(remaining/cost));
+  const units=Math.min(needed,affordableBlocks*service.unitsPerBlock);
+  if(units<=0)continue;
+  remaining-=Math.ceil(units/service.unitsPerBlock)*cost;
+  orders.push({synthetic:true,accepted:true,id:JSON.stringify(['9d82-maintenance',a.assetId,now]),assetId:a.assetId,serviceId:r.serviceId,actorId:r.requesterId,requestedMinute:now,units,restorePerUnitBps:r.restorePerUnitBps});
+ }
+}
+
 function validatePublicServices(s,jobs){
  const p=s.publicFinance?.publicEmployment;
  if(p?.services===undefined&&p?.serviceRequests===undefined&&p?.serviceNeedRules===undefined)return;
@@ -739,6 +819,7 @@ function validatePublicServices(s,jobs){
  const str=x=>typeof x==='string'&&x.length>0;
  if(!Array.isArray(services)||!services.length||services.length>40||new Set(services.map(x=>x?.serviceId)).size!==services.length||new Set(services.map(x=>x?.jobId)).size!==services.length||services.some(x=>x?.synthetic!==true||x.accepted!==true||!str(x.serviceId)||!jobs.some(j=>j.id===x.jobId)||!['health','sanitation','infrastructure','library','culture','administration'].includes(x.sector)||!int(x.unitsPerBlock)||x.unitsPerBlock<1||x.unitsPerBlock>1000||x.demandStaffing!==undefined&&typeof x.demandStaffing!=='boolean'))throw Error('Invalid public service capacity');
  if(!Array.isArray(requests)||requests.length>10000||new Set(requests.map(x=>x?.id)).size!==requests.length||requests.some(x=>x?.synthetic!==true||x.accepted!==true||!str(x.id)||!services.some(r=>r.serviceId===x.serviceId)||!Object.hasOwn(w.agents,x.actorId)||!int(x.requestedMinute)||!int(x.units)||x.units<1||x.units>1000))throw Error('Invalid public service request');
+ if(requests.some(r=>r.id.startsWith(maintenanceRequestPrefix)))throw Error('Reserved municipal request ID');
  const rules=p.serviceNeedRules;if(rules===undefined)return;
  const claimed=new Set();
  if(!Array.isArray(rules)||rules.length>200||new Set(rules.map(r=>r?.ruleId)).size!==rules.length||requests.some(r=>r.id.startsWith('["9d81-service",')))throw Error('Invalid dynamic service rules');
@@ -758,6 +839,7 @@ function validatePublicEmployment(s,initial=false){
  if(p&&(rows.length!==p.jobIds.length||jobs.some(j=>w.catalog[j.eventId].businessEmployment!==undefined)||new Set(rows.map(j=>j.eventId)).size!==rows.length||rows.some(j=>{const e=w.catalog[j.eventId];return e.publicEmployment?.synthetic!==true||e.publicEmployment.accepted!==true||j.endMinute-j.startMinute!==e.durationMinutes||jobs.filter(k=>k.eventId===j.eventId).length!==1;})))throw Error('Invalid funded public employment roles');
  if(Object.values(w.catalog).some(e=>e.publicEmployment!==undefined&&!rows.some(j=>j.eventId===e.id)))throw Error('Unassigned public work event');
  validatePublicServices(s,rows);
+ validateMunicipalInfrastructure(s,initial);
  const contract=p?{policy:structuredClone(p),jobs:structuredClone(rows),marketChanges:structuredClone((s.career.catalog.marketChanges??[]).filter(x=>p.jobIds.includes(x.jobId)))}:null;
  if(initial&&contract)w.publicEmploymentContract=contract;
  if(JSON.stringify(w.publicEmploymentContract??null)!==JSON.stringify(contract))throw Error('Changed public employment contract');
@@ -822,7 +904,7 @@ function publicServiceState(s){
  if(!p?.services)return null;
  const payroll=publicPayroll(s),w=s.calendar,legs=new Map(w.legs.filter(l=>l.type==='event').map(l=>[l.bookingId,l]));
  const safe=(a,b)=>{if(!int(a+b))throw Error('Unsafe public service totals');return a+b;};
- const generated=dynamicServiceRequests(s),allRequests=[...p.serviceRequests,...generated];
+ const generated=dynamicServiceRequests(s),allRequests=[...p.serviceRequests,...generated,...(s.municipalMaintenanceOrders??[])];
  const rows=p.services.map(service=>{
   const requests=allRequests.filter(r=>r.serviceId===service.serviceId&&r.requestedMinute<=w.minute).sort((a,b)=>a.requestedMinute-b.requestedMinute||cmp(a.id,b.id)).map(r=>({requestId:r.id,actorId:r.actorId,requestedMinute:r.requestedMinute,requestedUnits:r.units,servedUnits:0,remainingUnits:r.units,completedMinute:null,...(r.ruleId?{ruleId:r.ruleId,evidenceCount:r.evidenceCount}:{})}));
   const blocks=payroll.rows.filter(r=>r.jobId===service.jobId).map(r=>({...r,end:legs.get(r.bookingId).end})).sort((a,b)=>a.end-b.end||cmp(a.bookingId,b.bookingId));
@@ -2207,6 +2289,7 @@ function choose(s){
  planDriverRecruitment(s);
  planDriverRetraining(s);
  planPilotFreight(s);
+ planMunicipalMaintenance(s);
  runLaborMarket(s,fundedVacancies,advertisedBusinessWage,acceptAdvertisedWage,mayApplyForBusinessWage);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding,recordStrategicSource);
  planColleagueDinners(s);
