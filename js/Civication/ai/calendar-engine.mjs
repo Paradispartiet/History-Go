@@ -118,6 +118,10 @@ export function cancel(w,bookingId){
 export function advanceCalendar(w,target){
  if(!int(target)||target<w.minute||target-w.minute>week)throw RangeError('Invalid advance');
  const n=clone(w);const times=[...new Set(n.legs.filter(active).flatMap(l=>[l.start,l.end]).filter(t=>t>=w.minute&&t<=target))].sort((a,b)=>a-b);
+ // Index once per advance; leg objects remain shared with the cloned calendar.
+ const legsByBooking=new Map();
+ for(const l of n.legs){const rows=legsByBooking.get(l.bookingId);if(rows)rows.push(l);else legsByBooking.set(l.bookingId,[l]);}
+ const openBookings=n.bookings.filter(b=>b.status==='reserved'||b.status==='in-progress');
  for(const t of times){n.minute=t;
   for(const l of n.legs.filter(l=>l.status==='active'&&l.end===t).sort(order)){
    const a=n.agents[l.actorId];a.placeId=l.to;l.status='completed';a.memory.push({eventId:l.id,minute:t,kind:l.type,bookingId:l.bookingId,priceOre:l.priceOre,outcome:'completed'});
@@ -126,7 +130,7 @@ export function advanceCalendar(w,target){
    const a=n.agents[l.actorId];if(a.placeId!==l.from||a.balanceOre<l.priceOre||n.legs.some(q=>q.actorId===l.actorId&&q.status==='active'))throw Error('Invalid calendar state at execution');
    a.balanceOre-=l.priceOre;if(l.type!=='event')a.placeId=null;l.status='active';
   }
-  for(const b of n.bookings){if(b.status!=='reserved'&&b.status!=='in-progress')continue;const legs=n.legs.filter(l=>l.bookingId===b.id);if(legs.every(l=>l.status==='completed'))b.status='completed';else if(legs.some(l=>l.status!=='pending'))b.status='in-progress';}
+  for(const b of openBookings){if(b.status!=='reserved'&&b.status!=='in-progress')continue;const legs=legsByBooking.get(b.id)??[];if(legs.every(l=>l.status==='completed'))b.status='completed';else if(legs.some(l=>l.status!=='pending'))b.status='in-progress';}
  }
  n.minute=target;return n;
 }
