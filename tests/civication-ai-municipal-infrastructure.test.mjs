@@ -182,3 +182,63 @@ test('9D-83C5 immutable policy, invalid rule and forged acquisition fail closed'
  const x={synthetic:true,accepted:true,id:'manual',assetId:'manual',slotId:'truck',costOre:1,usefulLifeDays:1,minute:0};
  assert.throws(()=>recordMunicipalAcquisition(a,x),/Automatic municipal slot reserved/);
 });
+
+import {replayMunicipalCapacity} from '../js/Civication/ai/municipal-capacity-replay.mjs';
+import {publicServiceStaffingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+test('9D-83C9 FIFO allocation observes chronological wear and repair without rewriting work',()=>{
+ const asset={synthetic:true,accepted:true,commissionedMinute:0,openingConditionBps:7000,dailyWearBps:0,wearPerServiceUnitBps:200};
+ const policy={synthetic:true,accepted:true,outageThresholdBps:2000,fullCapacityThresholdBps:7000};
+ const events=[{id:'w1',kind:'work',minute:60,units:10},{id:'w2',kind:'work',minute:120,units:10},{id:'r',kind:'repair',minute:180,units:4,restorePerUnitBps:800},{id:'w3',kind:'work',minute:240,units:10}];
+ const before=JSON.stringify(events);
+ const a=replayMunicipalCapacity(asset,policy,events.slice(0,2),120,(_e,cap)=>cap);
+ const b=replayMunicipalCapacity(asset,policy,events,240,(_e,cap)=>cap);
+ assert.deepEqual(b.rows.filter(x=>x.capacityUnits!==undefined).map(x=>x.capacityUnits),[10,6,10]);
+ assert.deepEqual(b.rows.slice(0,2),a.rows);
+ assert.equal(b.rows[2].after-b.rows[2].before,3200);
+ assert.equal(b.rows.reduce((n,x)=>n+(x.deliveredUnits??0),0),26);
+ assert.equal(JSON.stringify(events),before);
+ assert.throws(()=>replayMunicipalCapacity(asset,policy,events,240,(_e,cap)=>cap+1),/Delivery exceeds capacity/);
+});
+function capacityFixture(options={}){
+ const f=municipalFixture({opening:500000,budget:108000,...options});
+ f.finance.publicEmployment.infrastructure.capacityPolicies=[{synthetic:true,accepted:true,assetId:'truck',outageThresholdBps:0,fullCapacityThresholdBps:10000}];
+ return f;
+}
+test('9D-83C9 autonomous service queue, staffing and asset condition use the same completed work',()=>{
+ const a=start(capacityFixture()),before=JSON.stringify(a);
+ const initial=publicServiceReview(a).rows.find(x=>x.serviceId==='waste');
+ assert.equal(initial.currentBlockCapacityUnits,1);
+ const staffing=publicServiceStaffingReview(a).rows.find(x=>x.serviceId==='waste');
+ assert.equal(staffing.neededBlocks,2);
+ assert.equal(staffing.currentBlockCapacityUnits,1);
+ const b=advance(a,1500),row=publicServiceReview(b).rows.find(x=>x.serviceId==='waste');
+ assert.ok(row.completedBlocks>0);
+ assert.equal(row.capacityHistory.find(x=>x.capacityUnits!==undefined).capacityUnits,1);
+ assert.equal(row.capacityUnits,row.servedUnits+row.unusedUnits);
+ assert.equal(row.requestedUnits,row.servedUnits+row.backlogUnits);
+ assert.equal(row.assetConditionBps,publicInfrastructureReview(b).assets[0].conditionBps);
+ const c=advance(JSON.parse(JSON.stringify(b)),2880),d=advance(a,2880);
+ assert.deepEqual(publicServiceReview(c),publicServiceReview(d));
+ assert.deepEqual(publicFinanceReview(c),publicFinanceReview(d));
+ assert.deepEqual(publicServiceReview(c).rows.find(x=>x.serviceId==='waste').capacityHistory.slice(0,row.capacityHistory.length),row.capacityHistory);
+ assert.ok(Object.keys(c.profiles).every(id=>reconcileEconomy(c,id).ok));
+ assert.equal(JSON.stringify(a),before);
+});
+test('9D-83C9 zero capacity blocks ordinary hiring; legacy and immutable policy remain guarded',()=>{
+ const f=capacityFixture({condition:3000});
+ f.finance.publicEmployment.infrastructure.capacityPolicies[0].outageThresholdBps=4000;
+ const a=start(f),row=publicServiceStaffingReview(a).rows.find(x=>x.serviceId==='waste');
+ assert.equal(row.currentBlockCapacityUnits,0);
+ assert.equal(row.blockedByCapacity,true);
+ assert.equal(row.newWorkerLimit,0);
+ assert.equal(row.remainingUnits,2);
+ const b=advance(a,1500);
+ assert.equal(publicServiceReview(b).rows.find(x=>x.serviceId==='waste').servedUnits,0);
+ assert.equal(publicServiceReview(b).rows.find(x=>x.serviceId==='waste').completedBlocks,0);
+ const legacy=start(municipalFixture());
+ assert.equal(publicServiceReview(legacy).rows.find(x=>x.serviceId==='waste').currentBlockCapacityUnits,undefined);
+ const changed=structuredClone(a);changed.publicFinance.publicEmployment.infrastructure.capacityPolicies[0].outageThresholdBps=2000;
+ assert.throws(()=>publicServiceReview(changed),/Changed public employment contract/);
+ const bad=capacityFixture();bad.finance.publicEmployment.infrastructure.capacityPolicies[0].assetId='unknown';
+ assert.throws(()=>start(bad),/Unsupported municipal capacity asset/);
+});
