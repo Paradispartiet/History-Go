@@ -26,14 +26,18 @@ const datasets=cases.map(id=>{
   const configured=payload.place.people_groups;
   assert.equal(payload.place.id,id);
   assert.ok(configured.length>=3,id+" requires curated groups");
-  // Existing editorial holdbacks are authoritative. They are not missing
-  // records, and a contextual round must never bypass the canonical owner.
-  const heldIds=payload.people.filter(person=>Array.isArray(person.roundHoldbacks)&&person.roundHoldbacks.includes(id)).map(person=>person.id);
+  // Independent expected memberships: all curated groups must remain visible.
+  // Reviewed releases are place-scoped; unrelated holds still apply.
+  const released = new Set(({
+    torggata: ["thoger_binneballe","ludvig_christian_jensen","adelsten_jensen","peter_marinius_jensen","karl_a_jensen","thorvald_jensen","nanna_broch","wulff_becker","martin_heinz_zilsel","alexander_claes","therese_hurwitz","jenny_hurwitz","fredrik_hurwitz","moritz_glott","don_martin","tommy_tee","christopher_nielsen","kjetil_rolness"],
+    youngstorget: ["marcus_thrane","martin_tranmael","haakon_lie","reiulf_steen","einar_gerhardsen","trygve_bratteli","betzy_kjelsberg","fernanda_nissen","sverre_iversen","don_martin","tommy_tee","christopher_nielsen","kjetil_rolness"]
+  })[id] || []);
+  const heldIds=payload.people.filter(person=>Array.isArray(person.roundHoldbacks)&&person.roundHoldbacks.includes(id)&&!released.has(person.id)).map(person=>person.id);
   const held=new Set(heldIds);
   const eligible=payload.people.filter(person=>!held.has(person.id)).map(person=>person.id);
   const groups=configured.map(group=>({...group,person_ids:group.person_ids.filter(personId=>!held.has(personId))})).filter(group=>group.person_ids.length);
   const suppressed=configured.filter(group=>group.person_ids.every(personId=>held.has(personId))).map(group=>group.title);
-  assert.ok(groups.length,id+" requires at least one eligible curated group");
+  assert.equal(groups.length,configured.length,id+" every configured historical group has visible members");
   const selected=groups.find(g=>g.section==="history"&&g.person_ids.length>1)||groups.find(g=>g.person_ids.length>1)||groups[0];
   const person=payload.people.find(p=>p.id===selected.person_ids[0]);
   assert.ok(person?.name,id+" target has a canonical profile");
