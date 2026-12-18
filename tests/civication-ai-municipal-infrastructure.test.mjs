@@ -277,3 +277,38 @@ test('9D-83C10A autonomous review uses actual queue, payroll headroom, and exist
  assert.equal(updated.maintenance,null);
  assert.equal(publicMunicipalProductionReview(start(municipalFixture())),null);
 });
+
+import {forecastMunicipalProduction} from '../js/Civication/ai/municipal-service-capacity.mjs';
+import {publicMunicipalLongTermReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+test('9D-83C11 forecast horizons reconcile demand and budget and preserve chronological prefixes',()=>{
+ const input={initialBacklogUnits:0,openingConditionBps:10000,baseUnits:10,dailyWearBps:100,wearPerServiceUnitBps:30,workBlocksPerDay:2,workBlockWageOre:30000,operatingBudgetOre:2500000,dailyDemandUnits:10,policy:{synthetic:true,accepted:true,outageThresholdBps:2000,fullCapacityThresholdBps:9000},maintenance:{thresholdBps:6000,restoreBps:4000,costOre:30000},replacement:{thresholdBps:4000,costOre:300000,commissioningDays:3},capitalBudgetOre:300000};
+ const before=JSON.stringify(input),h=[7,30,365].map(days=>forecastMunicipalProduction({...input,days}));
+ for(const r of h)for(const key of ['staffOnly','maintenance','replacement']){
+  const a=r[key];assert.equal(a.servedUnits+a.backlogUnits,r.days*10);assert.ok(a.operatingRemainingOre>=0&&a.capitalRemainingOre>=0);assert.equal(a.rows.length,r.days);
+  assert.deepEqual(a.rows,h[2][key].rows.slice(0,r.days));
+ }
+ assert.deepEqual([h[1].staffOnly.servedUnits,h[1].maintenance.servedUnits,h[1].replacement.servedUnits],[165,300,296]);
+ assert.equal(h[1].replacement.commissionDay,20);
+ assert.equal(forecastMunicipalProduction({...input,days:30,operatingBudgetOre:0}).maintenance.servedUnits,0);
+ assert.equal(forecastMunicipalProduction({...input,days:30,capitalBudgetOre:0}).replacement.commissioned,false);
+ assert.equal(forecastMunicipalProduction({...input,days:1,openingConditionBps:1000}).replacement.commissioned,false);
+ assert.equal(forecastMunicipalProduction({...input,days:1,openingConditionBps:1000}).replacement.capitalOre,300000);
+ assert.equal(forecastMunicipalProduction({...input,days:1,openingConditionBps:1000,maintenance:{...input.maintenance,minimumConditionBps:4001}}).maintenance.repairs,0);
+ assert.equal(JSON.stringify(input),before);
+ assert.throws(()=>forecastMunicipalProduction({...input,days:366}));
+});
+test('9D-83C11 live review uses explicit demand and shared budget without changing calendar or treasury',()=>{
+ const f=capacityFixture({condition:5000,budget:500000,opening:700000});
+ f.finance.publicEmployment.services[0].unitsPerBlock=10;
+ f.finance.publicEmployment.serviceRequests[0].units=60;
+ const s=start(f),before=JSON.stringify(s);
+ const args={synthetic:true,accepted:true,assetId:'truck',dailyDemandUnits:10,workBlocksPerDay:2,operatingBudgetOre:300000};
+ const r=publicMunicipalLongTermReview(s,args);
+ assert.deepEqual(r.horizons.map(h=>h.days),[7,30,365]);
+ assert.ok(r.horizons.every(h=>h.staffOnly.servedUnits+h.staffOnly.backlogUnits===60+h.days*10));
+ assert.ok(r.horizons.every(h=>h.maintenance!==null&&h.replacement===null));
+ assert.equal(JSON.stringify(s),before);
+ assert.throws(()=>publicMunicipalLongTermReview(s,{...args,operatingBudgetOre:9999999}),/Invalid municipal forecast allocation/);
+ assert.throws(()=>publicMunicipalLongTermReview(s,{...args,capitalBudgetOre:1}),/Forecast exceeds shared treasury/);
+ assert.equal(publicMunicipalLongTermReview(start(municipalFixture()),args),null);
+});
