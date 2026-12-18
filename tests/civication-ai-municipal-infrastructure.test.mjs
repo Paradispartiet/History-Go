@@ -312,3 +312,38 @@ test('9D-83C11 live review uses explicit demand and shared budget without changi
  assert.throws(()=>publicMunicipalLongTermReview(s,{...args,capitalBudgetOre:1}),/Forecast exceeds shared treasury/);
  assert.equal(publicMunicipalLongTermReview(start(municipalFixture()),args),null);
 });
+
+import {forecastMunicipalBudget} from '../js/Civication/ai/municipal-service-capacity.mjs';
+import {publicMunicipalBudgetForecast} from '../js/Civication/ai/autonomous-pilot.mjs';
+test('9D-83C12 budget forecast reconciles dated receipts, protected cash and shared payroll limits',()=>{
+ const x={startMinute:0,days:30,openingAvailableOre:100000,minimumReserveOre:10000,protectedAssistanceOre:10000,weeklyWageTaxOre:50000,weeklyBusinessTaxOre:10000,dailyAssistanceOre:1000,weeklyEducationOre:2000,weeklyPayrollOre:20000,weeklyMaintenanceOre:5000,investments:[{id:'truck',day:14,costOre:70000}],limits:{assistance:1000000,education:1000000,payroll:1000000,capital:1000000}};
+ const before=JSON.stringify(x),a=forecastMunicipalBudget(x),b=forecastMunicipalBudget({...x,days:365});
+ assert.deepEqual(a.income,{wageTax:200000,businessTax:40000});
+ assert.deepEqual(a.paid,{assistance:30000,education:8000,payroll:80000,maintenance:20000,capital:70000});
+ assert.equal(a.closingAvailableOre,132000);assert.equal(a.capitalQueue[0].funded,true);
+ assert.deepEqual(a.rows,b.rows.slice(0,30));assert.equal(b.reconciled,true);
+ assert.equal(b.unfunded.payroll+b.unfunded.maintenance,300000);
+ const c=forecastMunicipalBudget({...x,openingAvailableOre:10000,weeklyWageTaxOre:0,weeklyBusinessTaxOre:0});
+ assert.equal(c.closingAvailableOre,10000);assert.equal(c.paid.capital,0);
+ const d=forecastMunicipalBudget({...x,limits:{...x.limits,payroll:20000}});
+ assert.equal(d.paid.payroll,20000);assert.equal(d.paid.maintenance,0);
+ assert.equal(forecastMunicipalBudget({...x,startMinute:8640,days:1}).income.wageTax,50000);
+ assert.throws(()=>forecastMunicipalBudget({...x,investments:[x.investments[0],x.investments[0]]}));
+ assert.equal(JSON.stringify(x),before);
+});
+test('9D-83C12 treasury adapter respects existing reservations, tax policy and spending authorizations',()=>{
+ const f=capacityFixture({condition:5000,budget:500000,opening:700000});
+ f.finance.wageTaxBps=2000;
+ const s=start(f),before=JSON.stringify(s);
+ const args={synthetic:true,accepted:true,weeklyWageTaxOre:50000,weeklyBusinessTaxOre:0,dailyAssistanceOre:0,weeklyEducationOre:0,weeklyPayrollOre:20000,weeklyMaintenanceOre:5000,limits:{assistance:0,education:0,payroll:300000,capital:0}};
+ const r=publicMunicipalBudgetForecast(s,args);
+ assert.deepEqual(r.horizons.map(h=>h.days),[7,30,365]);
+ assert.equal(r.observed.availableOre,700000);
+ assert.equal(r.horizons[0].income.wageTax,50000);
+ assert.equal(r.horizons[0].closingAvailableOre,725000);
+ assert.equal(r.horizons[2].remaining.payroll,0);
+ assert.equal(JSON.stringify(s),before);
+ assert.throws(()=>publicMunicipalBudgetForecast(s,{...args,limits:{...args.limits,payroll:500001}}),/spending authorization/);
+ assert.throws(()=>publicMunicipalBudgetForecast(s,{...args,weeklyBusinessTaxOre:1}),/lacks tax policy/);
+ assert.throws(()=>publicMunicipalBudgetForecast(start(capacityFixture()),args),/lacks tax policy/);
+});
