@@ -768,14 +768,15 @@
     const zoom = Number(MAP.getZoom?.() || 10);
     const selectedLogos = selectMapLogoEntries([...placeAreaMarkers.values()], lastPlaceMarkerFeatures, zoom);
     for (const entry of placeAreaMarkers.values()) {
-      const showLogo = selectedLogos.has(entry);
+      const logoSide = selectedLogos.get(entry) || 0;
+      const showLogo = logoSide > 0;
       const showBadge = !showLogo && isBadgeMarkerMode() && !!entry.badgeImage?.complete && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
       entry.element.classList?.toggle?.("has-category-badge", showBadge);
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
       entry.element.classList?.toggle?.("has-favorite-icon", showFavorite);
       if (entry.element.classList && typeof entry.element.classList.toggle === "function") entry.element.classList.toggle("has-place-illustration", showLogo);
       const side = showBadge ? mapBadgeDiameter(zoom) : interpolatePlaceAreaMarkerSide(zoom, entry.visited);
-      const renderedSide = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? mapLogoSize(zoom) : side;
+      const renderedSide = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? logoSide : side;
       if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, renderedSide * .66).toFixed(1)}px`;
       entry.element.style.width = `${renderedSide.toFixed(2)}px`;
       entry.element.style.height = `${renderedSide.toFixed(2)}px`;
@@ -792,8 +793,18 @@
     if (zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return 18 + 22 * Math.max(0, zoom - PLACE_MAP_LOGO_MIN_ZOOM) / (PLACE_DETAIL_BADGE_MIN_ZOOM - PLACE_MAP_LOGO_MIN_ZOOM);
     return Math.min(68, 40 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 6);
   }
+  function mapLogoFallbackSide(feature, zoom) {
+    const area = feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL;
+    const badge = isBadgeMarkerMode() || (!area && zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) ? mapBadgeDiameter(zoom) : 0;
+    if (area) return Math.max(badge, interpolatePlaceAreaMarkerSide(zoom, feature.properties.visited === 1) + 2);
+    if (useNativeTouchDetailMarkers()) return Math.max(badge, nativeDetailDotDiameter(zoom) + 1);
+    // Upper envelope of getPlaceDotPaint's visited radius and actual stroke.
+    const vectorRadius = Math.max(3.4, Math.min(6.8, 3.4 + (zoom - 9.8) * 0.42));
+    return Math.max(badge, 2 * (vectorRadius + getPlaceMarkerStrokeWidth(false)));
+  }
+
   function selectMapLogoEntries(entries, features, zoom) {
-    const selected = new Set();
+    const selected = new Map();
     const candidates = entries.filter((entry) => mapLogoVisible(entry, zoom) && entry.element.style.opacity !== "0");
     if (!candidates.length || !MAP || typeof MAP.project !== "function") return selected;
     const points = new Map();
@@ -803,20 +814,56 @@
       const point = MAP.project(feature.geometry.coordinates);
       if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
       const area = feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL;
-      const fallback = area ? interpolatePlaceAreaMarkerSide(zoom, feature.properties.visited === 1) : Math.max(12, nativeDetailDotDiameter(zoom));
-      points.set(id, { point, half: fallback / 2, area, logo: !!mapLogoSrc(id, zoom) });
+      const fallback = mapLogoFallbackSide(feature, zoom);
+      points.set(id, { point, half: fallback / 2, area, logo: !!mapLogoSrc(id, zoom), size: 0 });
     }
-    const half = mapLogoSize(zoom) / 2;
-    const chosen = new Set();
+    const target = mapLogoSize(zoom);
+    const minimum = Math.min(target, Math.max(18, target * 0.55));
+    const gap = 3;
+    const cell = 64;
+    const grid = new Map();
+    let largestHalf = target / 2;
+    for (const item of points.values()) {
+      const key = Math.floor(item.point.x / cell) + ":" + Math.floor(item.point.y / cell);
+      let bucket = grid.get(key);
+      if (!bucket) {
+        bucket = [];
+        grid.set(key, bucket);
+      }
+      bucket.push(item);
+      largestHalf = Math.max(largestHalf, item.half);
+    }
+    // Index marker centers once. Expanded footprints remain in the same bucket.
+    function availableHalf(candidate, limit) {
+      const reach = limit + largestHalf + gap;
+      let available = limit;
+      for (let x = Math.floor((candidate.point.x - reach) / cell); x <= Math.floor((candidate.point.x + reach) / cell); x++) {
+        for (let y = Math.floor((candidate.point.y - reach) / cell); y <= Math.floor((candidate.point.y + reach) / cell); y++) {
+          for (const other of grid.get(x + ":" + y) || []) {
+            if (other === candidate) continue;
+            const distance = Math.max(Math.abs(candidate.point.x - other.point.x), Math.abs(candidate.point.y - other.point.y));
+            available = Math.min(available, distance - other.half - gap);
+          }
+        }
+      }
+      return available;
+    }
     const eligible = [...points.entries()].filter(([, item]) => item.logo).sort(([a, left], [b, right]) => Number(right.area) - Number(left.area) || (a < b ? -1 : a > b ? 1 : 0));
-    for (const [id, candidate] of eligible) {
-      const blocked = [...points].some(([otherId, other]) => otherId !== id && Math.abs(candidate.point.x - other.point.x) < half + other.half + 5 && Math.abs(candidate.point.y - other.point.y) < half + other.half + 5);
-      if (blocked) continue;
-      chosen.add(id);
-      candidate.half = half;
+    // Reserve readable minimums first; expand only after every eligible place
+    // has had a chance. Selection never depends on image load or DOM order.
+    for (const [, item] of eligible) {
+      if (availableHalf(item, minimum / 2) < minimum / 2) continue;
+      item.half = minimum / 2;
+      item.size = minimum;
+    }
+    for (const [, item] of eligible) {
+      if (!item.size) continue;
+      item.half = Math.max(item.half, availableHalf(item, target / 2));
+      item.size = item.half * 2;
     }
     for (const entry of candidates) {
-      if (chosen.has(entry.element.dataset.placeId)) selected.add(entry);
+      const item = points.get(entry.element.dataset.placeId);
+      if (item && item.size) selected.set(entry, item.size);
     }
     return selected;
   }
@@ -927,6 +974,8 @@
 
     if (!placeAreaMarkerZoomBound) {
       MAP.on("zoom", updatePlaceAreaDomMarkerSizes);
+      MAP.on("moveend", updatePlaceAreaDomMarkerSizes);
+      MAP.on("resize", updatePlaceAreaDomMarkerSizes);
       MAP.on("zoomend", () => syncPlaceAreaDomMarkers(lastPlaceMarkerFeatures));
       placeAreaMarkerZoomBound = true;
     }
@@ -1099,14 +1148,15 @@
     const width = Math.max(0.9, Math.min(1.4, diameter * 0.2));
     const selectedLogos = selectMapLogoEntries([...placeDetailMarkers.values()], lastPlaceMarkerFeatures, zoom);
     for (const entry of placeDetailMarkers.values()) {
-      const showLogo = selectedLogos.has(entry);
+      const logoSide = selectedLogos.get(entry) || 0;
+      const showLogo = logoSide > 0;
       if (entry.element.classList && typeof entry.element.classList.toggle === "function") entry.element.classList.toggle("has-place-illustration", showLogo);
       const showBadge = !showLogo && !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) &&
         entry.badgeImage?.complete && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
       syncMapLogoFeatureState(entry, (showLogo || showBadge) && !useNativeTouchDetailMarkers());
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
       const size = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2))
-        : showLogo ? mapLogoSize(zoom) : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
+        : showLogo ? logoSide : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
       entry.element.classList.toggle("has-favorite-icon", showFavorite);
       if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, size * .66).toFixed(1)}px`;
       entry.hasCategoryBadge = !!showBadge;

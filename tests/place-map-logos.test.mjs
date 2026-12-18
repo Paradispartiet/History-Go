@@ -172,27 +172,55 @@ test("city illustration size is continuous and preserves close zoom", () => {
 });
 
 
-test("city collisions select one stable illustration without obscuring fallback dots", () => {
+test("city collisions reserve minimum art first, expand safely and keep a deterministic plan", () => {
   for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
     const code = fs.readFileSync(path, "utf8");
-    const start = code.indexOf("function selectMapLogoEntries(");
+    const start = code.indexOf("function mapLogoFallbackSide(");
     const end = code.indexOf("function mapLogoSrc(", start);
     const fn = code.slice(start, end);
-    const choose = new Function("MAP", "mapLogoVisible", "PLACE_MAP_LOD_DETAIL", "interpolatePlaceAreaMarkerSide", "nativeDetailDotDiameter", "mapLogoSrc", "mapLogoSize", fn + "\nreturn selectMapLogoEntries")({project: ([x,y]) => ({x,y})}, e => e.loaded, "detail", () => 10, () => 6, id => id !== "plain", () => 26);
-    const point = (id, x, lod = "detail") => ({properties:{id,mapLod:lod,visited:0},geometry:{coordinates:[x,0]}});
+    const point = (id, x, y = 0, lod = "detail", trust = "verified") => ({properties:{id,mapLod:lod,visited:0,coordinateTrust:trust},geometry:{coordinates:[x,y]}});
     const entry = (id, loaded = true) => ({loaded,element:{dataset:{placeId:id},style:{}}});
+    const make = (touch = true, badges = true, target = 26) => new Function("MAP", "mapLogoVisible", "PLACE_MAP_LOD_DETAIL", "interpolatePlaceAreaMarkerSide", "nativeDetailDotDiameter", "mapLogoSrc", "mapLogoSize", "isBadgeMarkerMode", "mapBadgeDiameter", "PLACE_DETAIL_BADGE_MIN_ZOOM", "useNativeTouchDetailMarkers", "getPlaceMarkerStrokeWidth", fn + "\nreturn {choose:selectMapLogoEntries,fallback:mapLogoFallbackSide}")({project: ([x,y]) => ({x,y})}, e => e.loaded, "detail", () => 10, () => 6, id => !id.startsWith("plain"), () => target, () => badges, () => 7.5, 15.8, () => touch, () => 1.45);
+    const {choose,fallback}=make();
     const a=entry("a"), b=entry("b"), area=entry("area");
-    const ids = result => [...result].map(e=>e.element.dataset.placeId).sort();
-    assert.deepEqual(ids(choose([a,b],[point("a",0),point("b",26)],13)),["a"]);
-    assert.deepEqual(ids(choose([b,a],[point("b",26),point("a",0)],13)),["a"]);
-    assert.deepEqual(ids(choose([a,b],[point("a",0),point("b",40)],13)),["a","b"]);
-    assert.deepEqual(ids(choose([a,b],[point("a",0),point("b",0)],13)),[]);
-    assert.deepEqual(ids(choose([a],[point("a",0),point("plain",10)],13)),[]);
-    assert.deepEqual(ids(choose([a,area],[point("a",0),point("area",26,"area")],13)),["area"]);
-    assert.deepEqual(ids(choose([entry("a",false),b],[point("a",0),point("b",26)],13)),[]);
+    const sizes = plan => [...plan].map(([e,size])=>[e.element.dataset.placeId,size]).sort(([a],[b])=>a.localeCompare(b));
+    const pair = [point("a",0),point("b",23)];
+    assert.deepEqual(sizes(choose([a,b],pair,13)),[["a",22],["b",18]]); 
+    assert.deepEqual(sizes(choose([b,a],[...pair].reverse(),13)),sizes(choose([a,b],pair,13)));
+    assert.deepEqual(sizes(choose([a,b],[point("a",0),point("b",40)],13)),[["a",26],["b",26]]);
+    assert.deepEqual(sizes(choose([a,b],[point("a",0),point("b",0)],13)),[]);
+    assert.deepEqual(sizes(choose([a],[point("a",0),point("plain",10)],13)),[]);
+    assert.deepEqual(sizes(choose([a,area],[point("a",0),point("area",19,0,"area")],13)).map(([id])=>id),["area"]);
+    assert.deepEqual(sizes(choose([entry("a",false),b],pair,13)),sizes(choose([a,b],pair,13)).filter(([id])=>id==="b"));
+    assert.deepEqual(sizes(choose([a],[point("a",0),point("plain-invalid",0,0,"detail","invalid")],13)),[["a",26]]);
+    assert.deepEqual(sizes(choose([b],pair,13)),sizes(choose([a,b],pair,13)).filter(([id])=>id==="b"));
+    const line = Array.from({length:12},(_,i)=>point("p"+String(i).padStart(2,"0"),i*23));
+    const lineEntries=line.map(p=>entry(p.properties.id));
+    assert.equal(choose(lineEntries,line,13).size,12,"dense line reserves all twelve minimum illustrations");
+    // Test across grid-cell boundaries, modes, sizes and 2-D layouts.
+    for (const touch of [false,true]) for (const badges of [false,true]) for (const target of [18,26,40,68]) {
+      const {choose,fallback}=make(touch,badges,target);
+      const features=Array.from({length:80},(_,i)=>point((i%7===0?"plain":"p")+String(i).padStart(2,"0"),-97+(i%10)*23,-82+Math.floor(i/10)*24,i%11===0?"area":"detail"));
+      const entries=features.map(p=>entry(p.properties.id));
+      const plan=choose(entries,features,13);
+      const planned=new Map(sizes(plan));
+      assert.deepEqual(sizes(choose([...entries].reverse(),[...features].reverse(),13)),sizes(plan));
+      const min=Math.min(target,Math.max(18,target*0.55));
+      for (const [id,size] of planned) {
+        assert.ok(size>=min-1e-9 && size<=target+1e-9);
+        assert.ok(!id.startsWith("plain"));
+        const own=features.find(p=>p.properties.id===id);
+        for (const other of features) {
+          if (other===own) continue;
+          const d=Math.max(Math.abs(own.geometry.coordinates[0]-other.geometry.coordinates[0]),Math.abs(own.geometry.coordinates[1]-other.geometry.coordinates[1]));
+          assert.ok(d+1e-9>=size/2+(planned.get(other.properties.id)||fallback(other,13))/2+3, "art must preserve other footprints");
+        }
+      }
+      assert.match(code,/const logoSide = selectedLogos.get\(entry\) \|\| 0/);
+      assert.match(code,/showLogo \? logoSide :/);
+    }
   }
 });
-
 
 test("category badge and approved illustration load independently and preserve fallback", () => {
   for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
