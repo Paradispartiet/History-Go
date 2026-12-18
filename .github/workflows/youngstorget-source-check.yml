@@ -1,0 +1,50 @@
+name: PlaceCard source inspection
+on:
+  push:
+    branches: ['codex/youngstorget-source-check-20261218']
+    paths: ['.github/workflows/youngstorget-source-check.yml']
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check local references and retrieve credited Youngstorget sources
+        run: |
+          set -eu
+          mkdir samples
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          let rows=JSON.parse(fs.readFileSync('data/places/places_index.json'));
+          let missing=[],mismatch=[],remote=[],absent={image:0,frontImage:0};
+          for(let r of rows) {
+            let file='data/runtime/place-open/'+r.id+'.json';
+            if(!fs.existsSync(file)){mismatch.push([r.id,'payload']);continue}
+            let place=JSON.parse(fs.readFileSync(file)).place;
+            for(let key of ['image','frontImage']){
+              let src=place[key];
+              if(src!==r[key] && (src||r[key])) mismatch.push([r.id,key,r[key],src]);
+              if(!src){absent[key]++;continue}
+              if(/^https?:/.test(src)){remote.push([r.id,key,src]);continue}
+              let path=decodeURIComponent(src.split(/[?#]/)[0]).replace(/^\.?\//,'');
+              if(!fs.existsSync(path)||!fs.statSync(path).size)missing.push([r.id,key,src]);
+            }
+          }
+          fs.writeFileSync('samples/audit.json',JSON.stringify({count:rows.length,missing,mismatch,remote,absent}));
+          console.log(rows.length,missing.length,mismatch.length,remote.length,absent)
+          JS
+          get_image() {
+            curl --proto '=https' --max-time 45 --retry 1 --location --fail -A 'HistoryGo/1.0 (https://github.com/Paradispartiet/History-Go) photo credit verification' -o "samples/$1" "$2" && file "samples/$1"
+          }
+          get_image hero.jpg 'https://upload.wikimedia.org/wikipedia/commons/2/28/2019-08-23_Oslo_09_-_Youngstorget.jpg' || get_image hero.jpg 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/2019-08-23_Oslo_09_-_Youngstorget.jpg/1280px-2019-08-23_Oslo_09_-_Youngstorget.jpg' || true
+          get_image portrait.jpg 'https://upload.wikimedia.org/wikipedia/commons/2/27/Anders_Svarstad_-_Youngstorget_-_1927_-_Oslo_Museum_-_OB.11032.jpg' || get_image portrait.jpg 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Anders_Svarstad_-_Youngstorget_-_1927_-_Oslo_Museum_-_OB.11032.jpg/500px-Anders_Svarstad_-_Youngstorget_-_1927_-_Oslo_Museum_-_OB.11032.jpg' || true
+          sha256sum samples/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youngstorget-originals
+          path: samples
+          retention-days: 2
