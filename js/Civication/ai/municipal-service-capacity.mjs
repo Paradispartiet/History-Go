@@ -63,3 +63,34 @@ export function forecastMunicipalProduction(input){
  };
  return {synthetic:true,authority:'read-only',days,staffOnly:run(false,false),maintenance:maintenance?run(true,false):null,replacement:replacement?run(false,true):null};
 }
+
+// 9D-83C12: independent cash-flow forecast; no actual appropriation or ledger entry.
+export function forecastMunicipalBudget(input){
+ const {startMinute,days,openingAvailableOre,minimumReserveOre,protectedAssistanceOre=0,weeklyWageTaxOre,weeklyBusinessTaxOre,dailyAssistanceOre,weeklyEducationOre,weeklyPayrollOre,weeklyMaintenanceOre,investments=[],limits}=input;
+ const int=(n,min=0,max=1000000000000)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+ if(!int(startMinute,0,1000000000)||!int(days,1,365)||![openingAvailableOre,minimumReserveOre,protectedAssistanceOre,weeklyWageTaxOre,weeklyBusinessTaxOre,dailyAssistanceOre,weeklyEducationOre,weeklyPayrollOre,weeklyMaintenanceOre].every(n=>int(n))||!Array.isArray(investments)||investments.length>365||!limits||!['assistance','education','payroll','capital'].every(k=>int(limits[k])))throw Error('Invalid municipal budget forecast');
+ const ids=new Set();
+ for(const x of investments){if(typeof x?.id!=='string'||!x.id||ids.has(x.id)||!int(x.day,1,365)||!int(x.costOre,1))throw Error('Invalid forecast investment');ids.add(x.id);}
+ let cash=openingAvailableOre,protectedOre=protectedAssistanceOre;
+ const income={wageTax:0,businessTax:0},paid={assistance:0,education:0,payroll:0,maintenance:0,capital:0},unfunded={...paid},remaining={...limits},rows=[],capitalQueue=[];
+ const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+ const pay=(kind,requested,bucket)=>{
+  const floor=kind==='assistance'?minimumReserveOre:minimumReserveOre+protectedOre;
+  const available=Math.max(0,cash-floor),cap=Math.min(available,remaining[bucket]);
+  // All-or-nothing appropriations: no invented partial salary or grant payments.
+  const amount=requested<=cap?requested:0;
+  cash-=amount;remaining[bucket]-=amount;paid[kind]+=amount;unfunded[kind]+=requested-amount;
+  if(kind==='assistance')protectedOre=Math.max(0,protectedOre-amount);
+  return amount;
+ };
+ for(let day=1;day<=days;day++){
+  const minute=startMinute+day*1440,weekly=Math.floor(minute/10080)>Math.floor((minute-1440)/10080);
+  if(weekly){cash+=weeklyWageTaxOre+weeklyBusinessTaxOre;income.wageTax+=weeklyWageTaxOre;income.businessTax+=weeklyBusinessTaxOre;}
+  pay('assistance',dailyAssistanceOre,'assistance');
+  if(weekly){pay('education',weeklyEducationOre,'education');pay('payroll',weeklyPayrollOre,'payroll');pay('maintenance',weeklyMaintenanceOre,'payroll');}
+  for(const x of investments.filter(x=>x.day===day).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0))capitalQueue.push({id:x.id,day,costOre:x.costOre,funded:pay('capital',x.costOre,'capital')===x.costOre});
+  if(cash<0||cash!==openingAvailableOre+sum(income)-sum(paid)||Object.values(remaining).some(n=>n<0))throw Error('Unbalanced forecast treasury');
+  rows.push({day,minute,cashOre:cash,protectedAssistanceOre:protectedOre,headroomOre:Math.max(0,cash-minimumReserveOre-protectedOre),incomeOre:sum(income),paidOre:sum(paid),unfundedOre:sum(unfunded)});
+ }
+ return {synthetic:true,authority:'read-only',days,openingAvailableOre,closingAvailableOre:cash,income,paid,unfunded,remaining,capitalQueue,rows,reconciled:true};
+}
