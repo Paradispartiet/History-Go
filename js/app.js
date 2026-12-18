@@ -199,7 +199,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // appReady or interfere with map, header, footer or PlaceCard actions.
     await safeRun("loadHomeFavoriteMapPicker", async () => {
       try {
-        await loadScriptOnce("js/ui/home-favorite-map-picker.js?v=20261111-safe-map1");
+        await loadScriptOnce("js/ui/home-favorite-map-picker.js?v=20261111-safe-map1-kart10-touch");
         window.HGHomeFavoriteMapPicker?.init?.();
       } catch (error) {
         console.warn("[HGHomeFavoriteMapPicker] optional control unavailable", error);

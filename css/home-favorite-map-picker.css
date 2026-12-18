@@ -171,3 +171,9 @@ body.hg-app #map .hg-place-favorite-symbol {
     padding: 11px;
   }
 }
+
+/* KART-10: local touch actions; scrolling stays native. */
+.hg-map-favorite-trigger,
+.hg-home-favorite-map-picker button {
+  touch-action: manipulation;
+}

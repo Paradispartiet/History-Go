@@ -136,7 +136,8 @@ async function exerciseFavoriteMapPicker(page, favoriteId) {
  await tap(page,'[data-favorite-style="star"]');
  await page.waitForFunction(()=>window.HGMap?.getFavoriteMarkerStyle?.()==='star');
  await tap(page,'[data-favorite-view="all"]');
- await page.waitForFunction(()=>window.HGMap?.getFavoriteViewOnly?.()===false);
+ try { await page.waitForFunction(()=>window.HGMap?.getFavoriteViewOnly?.()===false); }
+ catch(error) { console.error('FAVORITE ALL STATE '+JSON.stringify(await page.evaluate(()=>({only:window.HGMap?.getFavoriteViewOnly?.(),panelHidden:document.getElementById('hgHomeFavoriteMapPicker')?.hidden,trigger:!!document.getElementById('hgMapFavoriteTrigger'),pressed:document.querySelector('[data-favorite-view="all"]')?.getAttribute('aria-pressed')}))));throw error; }
  await tap(page,'[data-favorite-close]');
  await page.locator('#hgHomeFavoriteMapPicker').waitFor({state:'hidden'});
  await tap(page,'#headerMenuButton');
@@ -204,7 +205,17 @@ try{
     page.on('pageerror',e=>result.errors.push(e.message));
     const entry=base+'/index.html'+(tracing?'?hgTapTrace=1':'');
     await page.goto(entry+'#/map',{waitUntil:'domcontentloaded',timeout:60000});await ready(page);
-    await page.locator('#hgOnboardingModal').waitFor({state:'visible',timeout:15000});
+    try {
+     await page.locator('#hgOnboardingModal').waitFor({state:'visible',timeout:15000});
+    } catch (error) {
+     console.error('WELCOME STATE '+JSON.stringify(await page.evaluate(()=>{
+      const m=document.getElementById('hgOnboardingModal');
+      let flag,mission,storageError;
+      try { flag=localStorage.getItem('hg_onboarding_shown_v1');mission=localStorage.getItem('hg_civication_mode_v1'); } catch(e) { storageError=String(e); }
+      return {appReady:window.__HG_APP_READY__,routerReady:window.__HG_ROUTER_STARTED__,documentReady:document.readyState,hasOnboarding:!!window.HGOnboarding,modal:!!m,display:m?getComputedStyle(m).display:null,flag,missionActive:!!mission,storageError};
+     })));
+     throw error;
+    }
     await tap(page,'.hg-onb-close');
     await page.locator('#hgOnboardingModal').waitFor({state:'hidden'});
     if(tracing){
