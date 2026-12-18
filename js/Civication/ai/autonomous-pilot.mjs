@@ -4,6 +4,8 @@
 import {municipalCapitalLedger} from './municipal-capital-ledger.mjs';
 import {municipalInvestmentPlan} from './municipal-investment.mjs';
 import {infrastructureFromServiceReview} from './municipal-infrastructure.mjs';
+import {replayMunicipalCapacity} from './municipal-capacity-replay.mjs';
+import {municipalBlockCapacity} from './municipal-service-capacity.mjs';
 import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
 import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWorkCommitments} from './freight-batch.mjs';
 import {replayFreight,freightCostQuote} from './business-freight.mjs';
@@ -742,6 +744,17 @@ function validateMunicipalInfrastructure(s,initial=false){
  if(!q){if(s.municipalMaintenanceOrders!==undefined)throw Error('Maintenance orders without policy');return;}
  if(q.synthetic!==true||q.accepted!==true||!Array.isArray(p.services)||!Array.isArray(q.assets)||!q.assets.length||!Array.isArray(q.maintenanceRules)||q.maintenanceRules.length>200||new Set(q.maintenanceRules.map(r=>r?.assetId)).size!==q.maintenanceRules.length)throw Error('Invalid municipal infrastructure policy');
  const assets=new Map(q.assets.map(a=>[a.assetId,a]));
+ // 9D-83C9: explicit opt-in for one physical asset per ordinary service.
+ // Repair services remain independent, so replay has no circular dependencies.
+ if(q.capacityPolicies!==undefined){
+  const policies=q.capacityPolicies;
+  if(!Array.isArray(policies)||!policies.length||policies.length>200||new Set(policies.map(x=>x?.assetId)).size!==policies.length)throw Error('Invalid municipal capacity policies');
+  for(const policy of policies){
+   const a=assets.get(policy?.assetId),service=p.services.find(x=>x.serviceId===a?.serviceId);
+   if(!a||!service||service.sector==='infrastructure'||q.assets.filter(x=>x.serviceId===a.serviceId).length!==1)throw Error('Unsupported municipal capacity asset');
+   municipalBlockCapacity(service.unitsPerBlock,a.openingConditionBps,policy);
+  }
+ }
  for(const r of q.maintenanceRules){
   const a=assets.get(r?.assetId),service=p.services.find(x=>x.serviceId===r?.serviceId);
   if(r?.synthetic!==true||r.accepted!==true||!a||!service||service.sector!=='infrastructure'||service.demandStaffing!==true||service.serviceId===a.serviceId||!own(w.agents,r.requesterId)||!int(r.restorePerUnitBps)||r.restorePerUnitBps<1||r.restorePerUnitBps>10000||!int(r.targetConditionBps)||r.targetConditionBps<=a.maintenanceThresholdBps||r.targetConditionBps>10000||!int(r.maxUnits)||r.maxUnits<1||r.maxUnits>1000)throw Error('Invalid municipal maintenance rule');
@@ -907,12 +920,14 @@ function publicServiceState(s){
  const payroll=publicPayroll(s),w=s.calendar,legs=new Map(w.legs.filter(l=>l.type==='event').map(l=>[l.bookingId,l]));
  const safe=(a,b)=>{if(!int(a+b))throw Error('Unsafe public service totals');return a+b;};
  const generated=dynamicServiceRequests(s),allRequests=[...p.serviceRequests,...generated,...(s.municipalMaintenanceOrders??[])];
- const rows=p.services.map(service=>{
+ const q=p.infrastructure,policies=new Map((q?.capacityPolicies??[]).map(policy=>[q.assets.find(a=>a.assetId===policy.assetId).serviceId,policy]));
+ const byService=new Map();
+ const buildRow=service=>{
   const requests=allRequests.filter(r=>r.serviceId===service.serviceId&&r.requestedMinute<=w.minute).sort((a,b)=>a.requestedMinute-b.requestedMinute||cmp(a.id,b.id)).map(r=>({requestId:r.id,actorId:r.actorId,requestedMinute:r.requestedMinute,requestedUnits:r.units,servedUnits:0,remainingUnits:r.units,completedMinute:null,...(r.ruleId?{ruleId:r.ruleId,evidenceCount:r.evidenceCount}:{})}));
   const blocks=payroll.rows.filter(r=>r.jobId===service.jobId).map(r=>({...r,end:legs.get(r.bookingId).end})).sort((a,b)=>a.end-b.end||cmp(a.bookingId,b.bookingId));
   const deliveries=[];let capacityUnits=0,unusedUnits=0;
-  for(const b of blocks.filter(r=>r.earned)){
-   let remaining=service.unitsPerBlock;capacityUnits=safe(capacityUnits,remaining);
+  const allocate=(b,capacity)=>{
+   let remaining=capacity;capacityUnits=safe(capacityUnits,remaining);
    for(const r of requests){
     if(!remaining)break;if(r.requestedMinute>=b.end||!r.remainingUnits)continue;
     const units=Math.min(remaining,r.remainingUnits);remaining-=units;r.remainingUnits-=units;r.servedUnits=safe(r.servedUnits,units);
@@ -920,12 +935,40 @@ function publicServiceState(s){
     deliveries.push({requestId:r.requestId,bookingId:b.bookingId,minute:b.end,units});
    }
    unusedUnits=safe(unusedUnits,remaining);
+   return capacity-remaining;
+  };
+  const policy=policies.get(service.serviceId),completed=blocks.filter(r=>r.earned);
+  let capacityDetails={};
+  if(!policy){for(const b of completed)allocate(b,service.unitsPerBlock);}
+  else{
+   const asset=q.assets.find(a=>a.assetId===policy.assetId);
+   // The policy affects only blocks at or after commissioning. Same-minute
+   // work precedes repairs, matching the infrastructure ledger's convention.
+   const events=[],byBooking=new Map();
+   for(const b of completed){
+    if(b.end<asset.commissionedMinute){allocate(b,service.unitsPerBlock);continue;}
+    byBooking.set(b.bookingId,b);
+    events.push({id:b.bookingId,minute:b.end,kind:'work',units:service.unitsPerBlock});
+   }
+   const maintenance=[...asset.maintenanceRequests,...(s.municipalMaintenanceOrders??[]).filter(o=>o.assetId===asset.assetId).map(o=>({serviceId:o.serviceId,requestId:o.id,restorePerUnitBps:o.restorePerUnitBps}))];
+   for(const m of maintenance){
+    const row=byService.get(m.serviceId);
+    if(!row)throw Error('Missing independent repair service');
+    for(const d of row.deliveries)if(d.requestId===m.requestId&&d.minute>=asset.commissionedMinute)events.push({id:JSON.stringify(['repair',m.serviceId,d.requestId,d.bookingId]),minute:d.minute,kind:'repair',units:d.units,restorePerUnitBps:m.restorePerUnitBps});
+   }
+   events.sort((a,b)=>a.minute-b.minute||cmp(a.kind==='work'?'0':'1',b.kind==='work'?'0':'1')||cmp(a.id,b.id));
+   const replay=replayMunicipalCapacity(asset,policy,events,w.minute,(e,capacity)=>allocate(byBooking.get(e.id),capacity));
+   const current=municipalBlockCapacity(service.unitsPerBlock,replay.conditionBps,policy);
+   capacityDetails={assetId:asset.assetId,assetConditionBps:replay.conditionBps,currentBlockCapacityUnits:current.capacityUnits,capacityOutage:current.outage,capacityHistory:replay.rows};
   }
   const sum=(items,k)=>items.reduce((n,r)=>safe(n,r[k]),0);
   const requestedUnits=sum(requests,'requestedUnits'),servedUnits=sum(requests,'servedUnits'),backlogUnits=sum(requests,'remainingUnits');
   if(requestedUnits!==servedUnits+backlogUnits||capacityUnits!==servedUnits+unusedUnits)throw Error('Unbalanced public service capacity');
-  return {serviceId:service.serviceId,jobId:service.jobId,sector:service.sector,capacityUnits,servedUnits,unusedUnits,requestedUnits,backlogUnits,completedRequests:requests.filter(r=>r.completedMinute!==null).length,waitingRequests:requests.filter(r=>r.remainingUnits>0).length,pendingBlocks:blocks.filter(r=>!r.earned).length,oldestWaitingMinutes:requests.filter(r=>r.remainingUnits>0).reduce((n,r)=>Math.max(n,w.minute-r.requestedMinute),0),completedBlocks:blocks.filter(r=>r.earned).length,earnedWageOre:sum(blocks.filter(r=>r.earned),'wageOre'),paidWageOre:sum(blocks.filter(r=>r.paid),'wageOre'),requests,deliveries};
- });
+  return {serviceId:service.serviceId,jobId:service.jobId,sector:service.sector,capacityUnits,servedUnits,unusedUnits,requestedUnits,backlogUnits,completedRequests:requests.filter(r=>r.completedMinute!==null).length,waitingRequests:requests.filter(r=>r.remainingUnits>0).length,pendingBlocks:blocks.filter(r=>!r.earned).length,oldestWaitingMinutes:requests.filter(r=>r.remainingUnits>0).reduce((n,r)=>Math.max(n,w.minute-r.requestedMinute),0),completedBlocks:blocks.filter(r=>r.earned).length,earnedWageOre:sum(blocks.filter(r=>r.earned),'wageOre'),paidWageOre:sum(blocks.filter(r=>r.paid),'wageOre'),requests,deliveries,...capacityDetails};
+ };
+ for(const service of p.services)if(!policies.has(service.serviceId))byService.set(service.serviceId,buildRow(service));
+ for(const service of p.services)if(policies.has(service.serviceId))byService.set(service.serviceId,buildRow(service));
+ const rows=p.services.map(service=>byService.get(service.serviceId));
  return {synthetic:true,authority:'read-only',minute:w.minute,rows,...(p.serviceNeedRules?{generatedRequests:generated}:{}),scope:'Authored and rule-derived service requests and completed public work capacity, allocated FIFO at block end. Unused capacity expires. Units are service-specific and not clinical outcomes, actual appointments or comparable cross-sector output.'};
 }
 export function publicServiceReview(s){validate(s);return publicServiceState(s);}
@@ -933,8 +976,10 @@ function publicServiceStaffing(s,j){
  const service=s.publicFinance?.publicEmployment?.services?.find(r=>r.jobId===j.id&&r.demandStaffing===true);
  if(!service)return null;
  const r=publicServiceState(s).rows.find(r=>r.serviceId===service.serviceId),day=Math.floor(s.calendar.minute/1440),positions=jobCapacity(s.career,j,day),employed=Object.values(s.career.actors).filter(a=>a.jobId===j.id).length;
- const remainingUnits=Math.max(0,r.backlogUnits-r.pendingBlocks*service.unitsPerBlock),neededBlocks=Math.ceil(remainingUnits/service.unitsPerBlock),desiredPositions=Math.min(positions,neededBlocks),vacancies=Math.max(0,desiredPositions-employed);
- return {serviceId:service.serviceId,jobId:j.id,backlogUnits:r.backlogUnits,pendingBlocks:r.pendingBlocks,remainingUnits,neededBlocks,positions,employed,desiredPositions,newWorkerLimit:vacancies};
+ const blockCapacity=r.currentBlockCapacityUnits??service.unitsPerBlock;
+ // Pending blocks use current capacity as an estimate, not guaranteed output.
+ const remainingUnits=Math.max(0,r.backlogUnits-r.pendingBlocks*blockCapacity),neededBlocks=blockCapacity?Math.ceil(remainingUnits/blockCapacity):0,desiredPositions=Math.min(positions,neededBlocks),vacancies=Math.max(0,desiredPositions-employed);
+ return {serviceId:service.serviceId,jobId:j.id,backlogUnits:r.backlogUnits,pendingBlocks:r.pendingBlocks,remainingUnits,neededBlocks,positions,employed,desiredPositions,newWorkerLimit:vacancies,...(r.currentBlockCapacityUnits!==undefined?{currentBlockCapacityUnits:blockCapacity,capacityOutage:r.capacityOutage,blockedByCapacity:blockCapacity===0&&remainingUnits>0}:{})};
 }
 export function publicServiceStaffingReview(s){
  validate(s);const services=publicServiceState(s);if(!services)return null;
@@ -1855,7 +1900,7 @@ function planOutfitRepairs(s,limit){
  }
 }
 function businessFunding(s,id,e,wage){
- if(e.publicEmployment!==undefined){const j=s.career.catalog.jobs.find(j=>j.id===s.career.actors[id]?.jobId&&j.eventId===e.id);return !!j&&s.publicFinance?.publicEmployment?.jobIds.includes(j.id)&&wage<=publicWorkHeadroom(s)&&(publicServiceStaffing(s,j)?.remainingUnits??1)>0;}
+ if(e.publicEmployment!==undefined){const j=s.career.catalog.jobs.find(j=>j.id===s.career.actors[id]?.jobId&&j.eventId===e.id),demand=j?publicServiceStaffing(s,j):null;return !!j&&s.publicFinance?.publicEmployment?.jobIds.includes(j.id)&&wage<=publicWorkHeadroom(s)&&(demand?.remainingUnits??1)>0&&(demand?.currentBlockCapacityUnits??1)>0;}
  const q=e.businessEmployment,h=(s.businessContracts??[]).find(h=>h.businessId===q?.businessId);
  const fixed=(s.businessEmployees??[]).some(a=>a.actorId===id&&a.businessId===h?.businessId&&a.work.eventId===e.id);
  const actor=s.career.actors[id],job=s.career.catalog.jobs.find(j=>j.id===actor?.jobId);
