@@ -734,11 +734,24 @@ function validateBusinessTax(s,contracts,initial=false){
 }
 function validatePublicServices(s,jobs){
  const p=s.publicFinance?.publicEmployment;
- if(p?.services===undefined&&p?.serviceRequests===undefined)return;
+ if(p?.services===undefined&&p?.serviceRequests===undefined&&p?.serviceNeedRules===undefined)return;
  const services=p.services,requests=p.serviceRequests,w=s.calendar;
  const str=x=>typeof x==='string'&&x.length>0;
  if(!Array.isArray(services)||!services.length||services.length>40||new Set(services.map(x=>x?.serviceId)).size!==services.length||new Set(services.map(x=>x?.jobId)).size!==services.length||services.some(x=>x?.synthetic!==true||x.accepted!==true||!str(x.serviceId)||!jobs.some(j=>j.id===x.jobId)||!['health','sanitation','infrastructure','library','culture','administration'].includes(x.sector)||!int(x.unitsPerBlock)||x.unitsPerBlock<1||x.unitsPerBlock>1000||x.demandStaffing!==undefined&&typeof x.demandStaffing!=='boolean'))throw Error('Invalid public service capacity');
  if(!Array.isArray(requests)||requests.length>10000||new Set(requests.map(x=>x?.id)).size!==requests.length||requests.some(x=>x?.synthetic!==true||x.accepted!==true||!str(x.id)||!services.some(r=>r.serviceId===x.serviceId)||!Object.hasOwn(w.agents,x.actorId)||!int(x.requestedMinute)||!int(x.units)||x.units<1||x.units>1000))throw Error('Invalid public service request');
+ const rules=p.serviceNeedRules;if(rules===undefined)return;
+ const claimed=new Set();
+ if(!Array.isArray(rules)||rules.length>200||new Set(rules.map(r=>r?.ruleId)).size!==rules.length||requests.some(r=>r.id.startsWith('["9d81-service",')))throw Error('Invalid dynamic service rules');
+ for(const r of rules){
+  const service=services.find(x=>x.serviceId===r?.serviceId);
+  if(r?.synthetic!==true||r.accepted!==true||!str(r.ruleId)||!service||!Array.isArray(r.actorIds)||!r.actorIds.length||r.actorIds.length>40||new Set(r.actorIds).size!==r.actorIds.length||!r.actorIds.includes(r.requesterId)||!Object.hasOwn(w.agents,r.requesterId)||!['meal','grocery','study'].includes(r.triggerKind)||!int(r.minimumEvents)||r.minimumEvents<1||r.minimumEvents>100||!int(r.units)||r.units<1||r.units>1000)throw Error('Invalid dynamic service rule');
+  if((service.sector==='sanitation'&&!['meal','grocery'].includes(r.triggerKind))||(service.sector==='library'&&r.triggerKind!=='study')||!['sanitation','library'].includes(service.sector))throw Error('Unsupported dynamic service trigger');
+  for(const id of r.actorIds){
+   const key=JSON.stringify([r.serviceId,id]);
+   if(!Object.hasOwn(w.agents,id)||w.agents[id].homeId!==w.agents[r.requesterId].homeId||claimed.has(key))throw Error('Overlapping or mismatched service household');
+   claimed.add(key);
+  }
+ }
 }
 function validatePublicEmployment(s,initial=false){
  const p=s.publicFinance?.publicEmployment,w=s.calendar,jobs=s.career.catalog.jobs,rows=jobs.filter(j=>p?.jobIds.includes(j.id));
@@ -785,13 +798,33 @@ export function publicEmploymentReview(s){
  validate(s);const t=publicTreasury(s);if(!t?.publicPayroll)return null;
  return {synthetic:true,authority:'read-only',minute:s.calendar.minute,...t.publicPayroll,availableForNewWorkOre:publicWorkHeadroom(s),scope:'Authored municipal career roles, ordinary work reservations and gross weekly payroll. Treasury commitments protect earned and scheduled wages. No job guarantee or separate employer wallet.'};
 }
+function dynamicServiceRequests(s){
+ const p=s.publicFinance?.publicEmployment,w=s.calendar,rules=p?.serviceNeedRules??[];
+ if(!rules.length)return [];
+ const bookings=new Map(w.bookings.map(b=>[b.id,b])),byActor=new Map(),counts=new Map();
+ for(const r of rules)for(const id of r.actorIds){if(!byActor.has(id))byActor.set(id,[]);byActor.get(id).push(r);}
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status!=='completed'||!byActor.has(l.actorId)||!int(l.end)||l.end>w.minute)continue;
+  const b=bookings.get(l.bookingId),e=w.catalog[b?.eventId];if(!e||!b.members.includes(l.actorId)||e.placeId!==w.agents[l.actorId].homeId)continue;
+  const day=Math.floor(l.end/1440),requestedMinute=(day+1)*1440;
+  if(!int(requestedMinute)||requestedMinute>w.minute)continue;
+  for(const r of byActor.get(l.actorId)){
+   if(e.kind!==r.triggerKind)continue;
+   const id=JSON.stringify(['9d81-service',r.ruleId,day]);
+   const c=counts.get(id)??{id,rule:r,requestedMinute,evidence:new Set()};
+   c.evidence.add(l.id??JSON.stringify([l.bookingId,l.actorId,l.start,l.end]));counts.set(id,c);
+  }
+ }
+ return [...counts.values()].filter(c=>c.evidence.size>=c.rule.minimumEvents).map(c=>({synthetic:true,accepted:true,id:c.id,actorId:c.rule.requesterId,serviceId:c.rule.serviceId,requestedMinute:c.requestedMinute,units:c.rule.units,ruleId:c.rule.ruleId,evidenceCount:c.evidence.size})).sort((a,b)=>a.requestedMinute-b.requestedMinute||cmp(a.id,b.id));
+}
 function publicServiceState(s){
  const p=s.publicFinance?.publicEmployment;
  if(!p?.services)return null;
  const payroll=publicPayroll(s),w=s.calendar,legs=new Map(w.legs.filter(l=>l.type==='event').map(l=>[l.bookingId,l]));
  const safe=(a,b)=>{if(!int(a+b))throw Error('Unsafe public service totals');return a+b;};
+ const generated=dynamicServiceRequests(s),allRequests=[...p.serviceRequests,...generated];
  const rows=p.services.map(service=>{
-  const requests=p.serviceRequests.filter(r=>r.serviceId===service.serviceId&&r.requestedMinute<=w.minute).sort((a,b)=>a.requestedMinute-b.requestedMinute||cmp(a.id,b.id)).map(r=>({requestId:r.id,actorId:r.actorId,requestedMinute:r.requestedMinute,requestedUnits:r.units,servedUnits:0,remainingUnits:r.units,completedMinute:null}));
+  const requests=allRequests.filter(r=>r.serviceId===service.serviceId&&r.requestedMinute<=w.minute).sort((a,b)=>a.requestedMinute-b.requestedMinute||cmp(a.id,b.id)).map(r=>({requestId:r.id,actorId:r.actorId,requestedMinute:r.requestedMinute,requestedUnits:r.units,servedUnits:0,remainingUnits:r.units,completedMinute:null,...(r.ruleId?{ruleId:r.ruleId,evidenceCount:r.evidenceCount}:{})}));
   const blocks=payroll.rows.filter(r=>r.jobId===service.jobId).map(r=>({...r,end:legs.get(r.bookingId).end})).sort((a,b)=>a.end-b.end||cmp(a.bookingId,b.bookingId));
   const deliveries=[];let capacityUnits=0,unusedUnits=0;
   for(const b of blocks.filter(r=>r.earned)){
@@ -809,7 +842,7 @@ function publicServiceState(s){
   if(requestedUnits!==servedUnits+backlogUnits||capacityUnits!==servedUnits+unusedUnits)throw Error('Unbalanced public service capacity');
   return {serviceId:service.serviceId,jobId:service.jobId,sector:service.sector,capacityUnits,servedUnits,unusedUnits,requestedUnits,backlogUnits,completedRequests:requests.filter(r=>r.completedMinute!==null).length,waitingRequests:requests.filter(r=>r.remainingUnits>0).length,pendingBlocks:blocks.filter(r=>!r.earned).length,oldestWaitingMinutes:requests.filter(r=>r.remainingUnits>0).reduce((n,r)=>Math.max(n,w.minute-r.requestedMinute),0),completedBlocks:blocks.filter(r=>r.earned).length,earnedWageOre:sum(blocks.filter(r=>r.earned),'wageOre'),paidWageOre:sum(blocks.filter(r=>r.paid),'wageOre'),requests,deliveries};
  });
- return {synthetic:true,authority:'read-only',minute:w.minute,rows,scope:'Authored service requests and completed public work capacity, allocated FIFO at block end. Unused capacity expires. Units are service-specific and not clinical outcomes, actual appointments or comparable cross-sector output.'};
+ return {synthetic:true,authority:'read-only',minute:w.minute,rows,...(p.serviceNeedRules?{generatedRequests:generated}:{}),scope:'Authored and rule-derived service requests and completed public work capacity, allocated FIFO at block end. Unused capacity expires. Units are service-specific and not clinical outcomes, actual appointments or comparable cross-sector output.'};
 }
 export function publicServiceReview(s){validate(s);return publicServiceState(s);}
 function publicServiceStaffing(s,j){
