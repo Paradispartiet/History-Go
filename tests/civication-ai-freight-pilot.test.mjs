@@ -921,3 +921,29 @@ test('9D-80 no queue means no new hires; later demand and constrained funding re
  s=advancePilot(s,4320);assert.equal(publicServiceReview(s).rows[0].servedUnits,3);assert.equal(publicServiceReview(s).rows[0].backlogUnits,1);assert.equal(publicServiceReview(s).rows[0].oldestWaitingMinutes,1440);assert.equal(s.career.hires.length,1);
  assert.throws(()=>demandServiceFixture({demandStaffing:'yes'}));
 });
+
+function dynamicNeedFixture({minimumEvents=2,openingCashOre=24000,extraRules=[]}={}){
+ const rule={synthetic:true,accepted:true,ruleId:'household-waste',serviceId:'collection',actorIds:['d3','d4'],requesterId:'d3',triggerKind:'meal',minimumEvents,units:3};
+ return publicEmploymentFixture({positions:2,openingCashOre,budgetOre:24000,servicePolicy:{
+ services:[{synthetic:true,accepted:true,jobId:'municipal-job',serviceId:'collection',sector:'sanitation',unitsPerBlock:3,demandStaffing:true}],
+ serviceRequests:[],serviceNeedRules:[rule,...extraRules]
+ }});
+}
+test('9D-81 completed household meals create one daily shared service request and activate funded municipal work',()=>{
+ let s=dynamicNeedFixture();assert.equal(publicServiceReview(s).generatedRequests.length,0);
+ s=advancePilot(s,1439);assert.equal(publicServiceReview(s).generatedRequests.length,0);
+ s=advancePilot(s,1440);let r=publicServiceReview(s);
+ assert.equal(r.generatedRequests.length,1);assert.equal(r.generatedRequests[0].actorId,'d3');assert.equal(r.generatedRequests[0].requestedMinute,1440);assert.ok(r.generatedRequests[0].evidenceCount>=2);
+ assert.equal(publicServiceStaffingReview(s).rows[0].fundedNewWorkers,1);
+ s=advancePilot(s,1500);r=publicServiceReview(s);assert.equal(r.rows[0].servedUnits,3);assert.equal(r.rows[0].backlogUnits,0);
+ s=advancePilot(s,2880);r=publicServiceReview(s);assert.equal(r.generatedRequests.length,2);assert.equal(new Set(r.generatedRequests.map(r=>r.id)).size,2);
+ assert.equal(r.rows[0].requestedUnits,6);assert.equal(r.rows[0].backlogUnits,3);
+ const before=JSON.stringify(s);assert.deepEqual(publicServiceReview(JSON.parse(before)),r);assert.equal(JSON.stringify(s),before);
+});
+test('9D-81 no generated need without sufficient activity; unmet needs survive lack of funding',()=>{
+ let s=advancePilot(dynamicNeedFixture({minimumEvents:100}),1440);assert.equal(publicServiceReview(s).generatedRequests.length,0);
+ s=advancePilot(dynamicNeedFixture({openingCashOre:0}),1440);s=advancePilot(s,2880);
+ const r=publicServiceReview(s);assert.equal(r.generatedRequests.length,2);assert.equal(r.rows[0].servedUnits,0);assert.equal(r.rows[0].backlogUnits,6);
+ assert.equal(publicEmploymentReview(s).committedOre,0);
+ assert.throws(()=>dynamicNeedFixture({extraRules:[{synthetic:true,accepted:true,ruleId:'duplicate',serviceId:'collection',actorIds:['d3'],requesterId:'d3',triggerKind:'meal',minimumEvents:1,units:1}]}));
+});
