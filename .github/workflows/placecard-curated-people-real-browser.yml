@@ -1,0 +1,48 @@
+name: Curated People real PlaceCard browser QA
+
+on:
+  pull_request:
+    paths:
+      - 'tests/placecard-curated-people-real-browser.mjs'
+      - '.github/workflows/placecard-curated-people-real-browser.yml'
+      - 'js/ui/place-card-round-gallery.js'
+      - 'data/runtime/place-open/nationaltheatret.json'
+      - 'data/runtime/place-open/stortinget.json'
+      - 'data/runtime/place-open/akershus_festning.json'
+      - 'data/runtime/place-open/torggata.json'
+      - 'data/runtime/place-open/youngstorget.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curated-people-real-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  real-placecards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [phone, tablet]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Check actual historical People groups and person popup
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          if [ -z "$CHROME_BIN" ]; then echo "::error::Chrome not found"; exit 1; fi
+          CHROME_BIN="$CHROME_BIN" node tests/placecard-curated-people-real-browser.mjs --device=${{ matrix.device }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: curated-people-real-placecards-${{ matrix.device }}
+          path: artifacts/placecard-curated-people/
+          if-no-files-found: ignore
