@@ -1355,6 +1355,7 @@
       if (!MAP) return;
       if (!Array.isArray(PLACES) || PLACES.length === 0) return;
       const places = typeof ((_a2 = window.HG_I18N) == null ? void 0 : _a2.localizePlaces) === "function" ? window.HG_I18N.localizePlaces(PLACES) : PLACES;
+      ensurePlaceBadgeImages();
       const features = [];
       for (const p of places) {
         if (favoriteViewOnly && !((_c = (_b = window.HGFavoritePlaces) == null ? void 0 : _b.has) == null ? void 0 : _c.call(_b, p.id))) continue;
@@ -1375,7 +1376,7 @@
           properties: {
             id: p.id,
             name: p.name || "",
-            badgeAvailable: isBadgeMarkerMode() && placeBadgeImages.has(badgeKeyForPlace(p)) ? 1 : 0,
+            badgeAvailable: placeBadgeImages.has(badgeKeyForPlace(p)) ? 1 : 0,
             category: p.category || "",
             badgeKey: badgeKeyForPlace(p),
             visited: isVisited ? 1 : 0,
@@ -1392,7 +1393,6 @@
       const fc = { type: "FeatureCollection", features };
       applyStandardMapPalette();
       lastPlaceMarkerFeatures = features;
-      ensurePlaceBadgeImages();
       syncPlaceAreaDomMarkers(features);
       syncPlaceDetailDomMarkers(features);
       if (!MAP.__hgPlaceHandlers) bindPlaceLayerHandlers();

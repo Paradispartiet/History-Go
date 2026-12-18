@@ -46,8 +46,9 @@ async function exerciseOverviewLayer(page) {
      api.setMarkerMode(mode);
      api.getMap().jumpTo({center:[10.7522,59.921],zoom,pitch:0,bearing:0});
     },{mode,zoom});
-    // setMarkerMode redraws the GeoJSON source asynchronously. Require two
-    // consecutive nonempty rendered samples at the requested mode and zoom.
+    // Marker-mode changes must not rewrite identical canonical GeoJSON.
+    // Zoom/tile work can still be asynchronous: require two consecutive
+    // nonempty rendered samples at the requested mode and zoom.
     // Global source loading is diagnostic only: unrelated tile work can remain pending.
     // page.evaluate awaits the entire async polling loop. An async predicate
     // in waitForFunction can be treated as a truthy Promise before it resolves.

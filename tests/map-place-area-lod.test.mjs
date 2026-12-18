@@ -191,7 +191,7 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
   const document = {
     getElementById: id => id === "map" ? mapElement : null,
     querySelector: () => null,
-    createElement: () => ({ className: "", dataset: {}, style: {}, setAttribute() {} })
+    createElement: () => ({ className: "", dataset: {}, style: {}, children: [], setAttribute() {}, addEventListener() {}, appendChild(child) { this.children.push(child); return child; }, remove() { this.removed = true; } })
   };
   const context = {
     console,
@@ -238,7 +238,19 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
 
   const placeSource = sources.get("hg-places");
   assert.ok(placeSource);
+  const beforeCatalog = placeSource.writes;
+  context.BADGES = [{ id: "historie", image: "badge.webp" }];
+  context.HGMap.refreshMarkers();
+  assert.equal(placeSource.writes, beforeCatalog + 1, "new catalog availability should update GeoJSON once");
+  assert.equal(placeSource.data.features[0].properties.badgeAvailable, 1);
   const before = placeSource.writes;
+  const canonical = JSON.stringify(placeSource.data);
+  for (const mode of ["dots", "badges", "dots", "dots", "badges", "badges", "dots", "badges"]) {
+    assert.equal(context.HGMap.setMarkerMode(mode), mode);
+    assert.equal(sources.get("hg-places"), placeSource, "visual mode may not replace source");
+    assert.equal(placeSource.writes, before, "visual mode may not restart tile generation");
+    assert.equal(JSON.stringify(placeSource.data), canonical, "catalog availability must not depend on visual mode");
+  }
   context.HGMap.refreshMarkers();
   context.HGMap.refreshMarkers();
   assert.equal(placeSource.writes, before, "identiske markørdata skal ikke restarte GeoJSON-kilden");

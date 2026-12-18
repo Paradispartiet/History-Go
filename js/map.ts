@@ -1500,6 +1500,7 @@
       ? window.HG_I18N.localizePlaces(PLACES)
       : PLACES;
 
+    ensurePlaceBadgeImages();
     const features = [];
     for (const p of places) {
       if (favoriteViewOnly && !(window as any).HGFavoritePlaces?.has?.(p.id)) continue;
@@ -1523,7 +1524,7 @@
         properties: {
           id: p.id,
           name: p.name || "",
-          badgeAvailable: isBadgeMarkerMode() && placeBadgeImages.has(badgeKeyForPlace(p)) ? 1 : 0,
+          badgeAvailable: placeBadgeImages.has(badgeKeyForPlace(p)) ? 1 : 0,
           category: p.category || "",
           badgeKey: badgeKeyForPlace(p),
           visited: isVisited ? 1 : 0,
@@ -1542,7 +1543,6 @@
     const fc = { type: "FeatureCollection", features };
     applyStandardMapPalette();
     lastPlaceMarkerFeatures = features;
-    ensurePlaceBadgeImages();
     syncPlaceAreaDomMarkers(features);
     // Native mobile detail dots do not depend on WebGL circle rendering.
     // They are created before the GeoJSON layers so they survive style errors.
