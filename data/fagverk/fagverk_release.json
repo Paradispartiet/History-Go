@@ -11,7 +11,7 @@
     "schema": "history_go_fagverk_registry_v1",
     "version": "3.17.15",
     "updated_at": "2026-10-28",
-    "content_sha256": "2fc57b92ecff8d34727f4e997272263227717ce1b711d9e2fec7acfc16ab8ab8"
+    "content_sha256": "c53521f73836b1648473524d018cba63c377969a845bce9c994631bd5a0005a2"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "38b44800ef858c380dd15933021805dda2116bbe69d018cbbc90c0dea499e607"
+    "content_sha256": "23a5ae3680833230002b949b04c3e5aa0b04d9dfaa0f591f2af0f0c3a5673d2f"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 555,
+    "package_file_count": 558,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1419,
+    "referenced_file_count": 1422,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -2920,9 +2920,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 155,
+      "package_file_count": 158,
       "required_package_file_count": 4,
-      "optional_package_file_count": 151,
+      "optional_package_file_count": 154,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3163,6 +3163,18 @@
           ],
           "exists": true,
           "content_sha256": "4a641edd205c9a7009ba94eee8827061400850c3b87e71ce4b216c0f9c2488ba"
+        },
+        {
+          "path": "data/quiz/historie/criciuma_memorial_agente_ferroviario_mario_ghisi_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_memorial_agente_ferroviario_mario_ghisi.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "b4bce79fc2f577e36cc78d06ae48936c6dc7614b23a6c98b7ea4c66be0656a24"
         },
         {
           "path": "data/quiz/historie/den_gamle_krigsskolen_sets.json",
@@ -3717,6 +3729,18 @@
           "content_sha256": "e7639f76814a81c2b2b2b3b2e00fe44ddb8ffbffccab42eea2e596b1a68f5cd1"
         },
         {
+          "path": "data/quiz/production_briefs/historie/criciuma_memorial_agente_ferroviario_mario_ghisi.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_memorial_agente_ferroviario_mario_ghisi.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "7f956c89cbad648da625cc95d5a402d26c282a6f6c546aee6d9f7facfe69f2e5"
+        },
+        {
           "path": "data/quiz/production_briefs/historie/den_gamle_krigsskolen.json",
           "required": false,
           "fields": [
@@ -4269,6 +4293,18 @@
           "content_sha256": "0018d020f4b74de01ff2bda56612ac902b1d8854adb4d1fbba6e46935dee4b8f"
         },
         {
+          "path": "data/quiz/production_context/historie/criciuma_memorial_agente_ferroviario_mario_ghisi.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_memorial_agente_ferroviario_mario_ghisi.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "9a4ef781157dd58104594ee8723a710fa5e5b6eea42ab72f56181561c5d12cdc"
+        },
+        {
           "path": "data/quiz/production_context/historie/den_gamle_krigsskolen.json",
           "required": false,
           "fields": [
@@ -4785,20 +4821,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "ad85edc4b815c80f2ed2c769d9dbdc18eb80a8d345218ae3fc6be4adf12778b0",
+      "package_content_sha256": "c0b5a6efbf98aaa402221f1f21165282bc1fe84bf8bb18927abf54edadfe8029",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "referenced_file_count": 247,
+      "referenced_file_count": 250,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "ac6d426d81b3b085570d7e8c0e6ace24e1fe738e0506144eea8bb40088cd9d5c",
-      "content_sha256": "d6200fe8056e65af663266d90d48934cee08ea4cbda8201a3542256f30b655ba",
+      "structure_sha256": "a1528b7148c40fd992fd58326f4d040d76e749e9b281f04439bcfdd62454668c",
+      "content_sha256": "c23c48bd2e81d7cab515267d66c1ea6863e13964f7f96f0e9ccd35eaf2a1486e",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -9381,5 +9417,5 @@
       ]
     }
   },
-  "release_sha256": "d0e6f003c24ed1e2eb117c49de6872bda8a0188758a591d0a021ccf07e1c49cf"
+  "release_sha256": "66b7e51f500ea68166fc79639812795b64f1c18e0d394cf33c6a9697b7422ae5"
 }
