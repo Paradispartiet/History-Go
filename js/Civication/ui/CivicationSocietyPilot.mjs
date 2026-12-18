@@ -8,7 +8,7 @@ const legStatus={pending:'Planlagt',active:'Pågår',completed:'Fullført'};
 export function mountSocietyPilot(doc){
  const panel=doc?.getElementById('civiLifestorySection');
  if(!panel||doc.getElementById('civiSocietyPreview'))return false;
- let state=null,worker=null,pending=false,requestId=0,lastMinute=null;
+ let state=null,worker=null,pending=false,requestId=0,lastMinute=null,automatic=false;
  if(typeof Worker==='function'){
   try{worker=new Worker(new URL('../ai/society-preview-worker.mjs',import.meta.url),{type:'module'});}catch(error){console.warn('[CivicationSocietyPilot worker]',error);}
  }
@@ -23,24 +23,33 @@ export function mountSocietyPilot(doc){
  const two=button('Simuler 2 timer',()=>dispatch('advance',120));
  const day=button('Simuler 1 døgn',()=>dispatch('advance',1440));
  const large=button('Start med 108 innbyggere',()=>dispatch('start',108));
- two.disabled=day.disabled=true;
+ const auto=button('Simuler frem til dag 30',()=>{if(!worker||pending||lastMinute===null)return;automatic=true;continueAutomatic();});
+ const pause=button('Pause etter pågående døgn',()=>{automatic=false;controlsForMinute();feedback.textContent=pending?'Stopper etter pågående døgn.':'Automatisk simulering satt på pause.';});
+ two.disabled=day.disabled=auto.disabled=pause.disabled=true;
+ function continueAutomatic(){
+  if(!automatic||pending)return;
+  if(lastMinute>=30*1440){automatic=false;controlsForMinute();return;}
+  dispatch('advance',Math.min(1440,30*1440-lastMinute));
+ }
  function controlsForMinute(){
   start.disabled=large.disabled=pending||lastMinute!==null;
   two.disabled=pending||lastMinute===null||lastMinute+120>30*1440;
   day.disabled=pending||lastMinute===null||lastMinute+1440>30*1440;
+  auto.disabled=!worker||pending||automatic||lastMinute===null||lastMinute>=30*1440;
+  pause.disabled=!automatic;
  }
- function fail(error){pending=false;controlsForMinute();feedback.textContent='Testpiloten kunne ikke oppdateres. Forrige visning er bevart.';console.warn('[CivicationSocietyPilot]',error);}
+ function fail(error){automatic=false;pending=false;controlsForMinute();feedback.textContent='Testpiloten kunne ikke oppdateres. Forrige visning er bevart.';console.warn('[CivicationSocietyPilot]',error);}
  function dispatch(action,value){
   if(pending)return;
   if(!worker){
    try{const candidate=action==='start'?createSocietyPreview(value):advanceSocietyPreview(state,value);const v=societyPreviewView(candidate);state=candidate;render(v);}catch(error){fail(error);}return;
   }
-  pending=true;controlsForMinute();feedback.textContent='Simulerer – du kan fortsatt bruke resten av siden.';
+  pending=true;controlsForMinute();feedback.textContent=automatic?'Automatisk simulering: '+Math.floor(lastMinute/1440)+' av 30 døgn fullført.':'Simulerer – du kan fortsatt bruke resten av siden.';
   try{worker.postMessage({id:++requestId,action,...(action==='start'?{count:value}:{minutes:value})});}catch(error){fail(error);}
  }
  if(worker){
-  worker.addEventListener('message',({data})=>{if(!pending||data?.id!==requestId)return;if(!data.ok){fail(data.error);return;}try{render(data.view);}catch(error){fail(error);}});
-  worker.addEventListener('error',error=>{worker.terminate();worker=null;pending=false;lastMinute=null;output.replaceChildren();controlsForMinute();feedback.textContent='Simuleringstråden stoppet. Start en ny testpilot.';console.warn('[CivicationSocietyPilot worker]',error);});
+  worker.addEventListener('message',({data})=>{if(!pending||data?.id!==requestId)return;if(!data.ok){fail(data.error);return;}try{render(data.view);if(automatic)setTimeout(continueAutomatic,0);}catch(error){fail(error);}});
+  worker.addEventListener('error',error=>{worker.terminate();worker=null;automatic=false;pending=false;lastMinute=null;output.replaceChildren();controlsForMinute();feedback.textContent='Simuleringstråden stoppet. Start en ny testpilot.';console.warn('[CivicationSocietyPilot worker]',error);});
  }
  function render(v){
    output.replaceChildren();
