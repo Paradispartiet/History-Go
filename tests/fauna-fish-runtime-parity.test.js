@@ -148,3 +148,18 @@ test("Phase 88 retains regional age and life-stage feeding evidence for prickleb
  for(const term of ["Calanus","fettsekk","2–3 år","8 cm"]) assert.ok(t.diet.includes(term),term);
  assert.match(js,/Supplerende fødekilde/);
 });
+
+
+test("Phase 95 preserves regional stickleback ages and separate North Sea saithe source", () => {
+ const vm = require("node:vm");
+ const js = fs.readFileSync("js/ui/nature-explorer.js","utf8");
+ const start = js.indexOf("const faunaFactProfiles=");
+ const end = js.indexOf("\nfunction factLink",start);
+ const p = vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ const n = p.emne_fauna_nipigget_stingsild;
+ assert.equal(n.lifespanSource,"https://doi.org/10.1371/journal.pone.0102660");
+ for(const term of ["16 fennoskandiske bestander","3 og 7 år","i gjennomsnitt eldre"]) assert.ok(n.lifespan.includes(term),term);
+ assert.equal(n.redlist.code,"LC");
+ assert.equal(p.emne_fauna_sei.lifespanSource2,"https://www.hi.no/hi/temasider/arter/sei-i-nordsjoen");
+ assert.match(p.emne_fauna_sei.lifespan,/20 år i Nordsjøen/);
+});

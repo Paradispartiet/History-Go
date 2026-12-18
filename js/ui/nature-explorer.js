@@ -2145,9 +2145,9 @@ const faunaFactProfiles={
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12920"
     },
-    "lifespan": "Maksimalt rapportert alder: 5 år (internasjonale data).",
-    "lifespanSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=124&genusname=Pungitius&speciesname=pungitius",
-    "lifespanSourceLabel": "FishBase",
+    "lifespan": "I en studie av 16 fennoskandiske bestander varierte høyeste registrerte alder mellom 3 og 7 år. Fisk i dammer var i gjennomsnitt eldre enn fisk i innsjøer og marine miljøer.",
+    "lifespanSource": "https://doi.org/10.1371/journal.pone.0102660",
+    "lifespanSourceLabel": "DeFaveri, Shikano og Merilä (2014), PLOS ONE",
     "reproduction": "Hannen bygger reir, og hunnen legger egg i reiret etter kurtise. Hunner kan legge egg i flere forskjellige reir gjennom sesongen.",
     "reproductionSource": "https://snl.no/nipigget_stingsild",
     "reproductionSourceLabel": "Store norske leksikon"
