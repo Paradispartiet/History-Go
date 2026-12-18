@@ -11,7 +11,7 @@
     "schema": "history_go_fagverk_registry_v1",
     "version": "3.17.15",
     "updated_at": "2026-10-28",
-    "content_sha256": "b311283e05708563e0d5d1e79cbf39cc60c8d261c8821834192f5867c3cc6904"
+    "content_sha256": "7608b2f8daea9e071448b4d80cfba285a43e00d19390f262a3407eef52f90fe1"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "f717a361d139973d9b267e17cbe00a7eaf3ad2ff76a2766478412e362a983884"
+    "content_sha256": "2ccf074eabf5708a36f1ccf7fa69b70bac89173cdcccb6ac22457165691991ce"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 549,
+    "package_file_count": 564,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1413,
+    "referenced_file_count": 1428,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -76,9 +76,9 @@
         "supersetQuizMal"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 123,
+      "package_file_count": 129,
       "required_package_file_count": 4,
-      "optional_package_file_count": 119,
+      "optional_package_file_count": 125,
       "package_files": [
         {
           "path": "data/fag/by/emner_by.json",
@@ -187,6 +187,30 @@
           ],
           "exists": true,
           "content_sha256": "aa0c70bf8b2b3a7b02bdd96ae27a8463fd816fc67020d938579349650cababda"
+        },
+        {
+          "path": "data/quiz/by/criciuma_parque_das_nacoes_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_parque_das_nacoes.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "94df3912659bf769e7f28474b3f4e4bc0c5dceb636fa1496fcf0b4a4ee19948c"
+        },
+        {
+          "path": "data/quiz/by/criciuma_praca_do_congresso_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_praca_do_congresso.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "9ab0da2a208f1fc677f0de68b424d11f889d734bbdbf10be3d2e9dcf1bd8418f"
         },
         {
           "path": "data/quiz/by/deichman_bjorvika_sets.json",
@@ -631,6 +655,30 @@
           ],
           "exists": true,
           "content_sha256": "4c097ffd4900a1567e2cc920fdbba70bb941ee90a9a3de2a869c8ee95f9ba5ab"
+        },
+        {
+          "path": "data/quiz/production_briefs/by/criciuma_parque_das_nacoes.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_parque_das_nacoes.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "d2eac874495c8b04367ec01613b893bfa2da535a519e7f55ba4dabae20cb66f4"
+        },
+        {
+          "path": "data/quiz/production_briefs/by/criciuma_praca_do_congresso.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_praca_do_congresso.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "2e088a300d30d63a4bf056cf62d591ab7ac246f6de5777d41d8260568bbf892f"
         },
         {
           "path": "data/quiz/production_briefs/by/deichman_bjorvika.json",
@@ -1089,6 +1137,30 @@
           "content_sha256": "20b7549d4bff610b612c0a607df8fc8d85818ff88a69e776feeb8b9eec061017"
         },
         {
+          "path": "data/quiz/production_context/by/criciuma_parque_das_nacoes.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_parque_das_nacoes.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "43b0e440d5000a2095103a777ba7491e62779d61a227f34e6647891f7264d6ac"
+        },
+        {
+          "path": "data/quiz/production_context/by/criciuma_praca_do_congresso.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_praca_do_congresso.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "1a52cffc0f3a29e8e28bde74d75b9abf8e9963659215ee237c47caa6243839dd"
+        },
+        {
           "path": "data/quiz/production_context/by/deichman_bjorvika.json",
           "required": false,
           "fields": [
@@ -1362,7 +1434,7 @@
             "quizProduction.targets.torggata.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "7b6c4ff8530c620c42eb0ac641fd8b7a58305f40ecfaa4df197b07d75aea5342"
+          "content_sha256": "cd463a186dca9e61f2b4ba2414418a89acde1a85923b6ddc929033608041e246"
         },
         {
           "path": "data/quiz/production_context/by/toyen_torg.json",
@@ -1557,20 +1629,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "d0f35552762938311e7e910e4cf29e1e5277c60e517415c89a48c3fd7f6a5250",
+      "package_content_sha256": "e7da499fe2d05a720ad28d36dfbcfd4b9e2664e0bd0c91125cbed6a195576df9",
       "chapter_count": 17,
       "module_file_count": 51,
       "brief_file_count": 17,
       "claims_file_count": 17,
       "chapter_referenced_file_count": 102,
       "chapter_content_sha256": "38e5be5259e0aa3d733f4ddeeb46df87769c935ad9dd76cd175f8bb645ee79fa",
-      "referenced_file_count": 225,
+      "referenced_file_count": 231,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "3fd6145207a5b30a2f439df71eb4f9b17f103bcb594ec251dab5cb5cc3a74bc4",
-      "content_sha256": "ddf65ffca2ef89180b7e6d7f2f6b9d140c124e992460917ee5e175e403d4cf4d",
+      "structure_sha256": "805317c9a4ab6fede4abba048f708ff85dd631f19121e55bca3baaafe97e1d80",
+      "content_sha256": "3e9773efb23a813509264f645bc381bb397d90621a31133480136a5c9e662dbd",
       "chapters": [
         {
           "chapter_id": "byliv-offentlige-rom",
@@ -2884,9 +2956,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 152,
+      "package_file_count": 161,
       "required_package_file_count": 4,
-      "optional_package_file_count": 148,
+      "optional_package_file_count": 157,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3115,6 +3187,42 @@
           ],
           "exists": true,
           "content_sha256": "032890db095ca6d68bb05afc49e996395a1760efa14faa92f2486187a01ae36c"
+        },
+        {
+          "path": "data/quiz/historie/criciuma_catedral_sao_jose_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_catedral_sao_jose.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "4a641edd205c9a7009ba94eee8827061400850c3b87e71ce4b216c0f9c2488ba"
+        },
+        {
+          "path": "data/quiz/historie/criciuma_memorial_agente_ferroviario_mario_ghisi_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_memorial_agente_ferroviario_mario_ghisi.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "b4bce79fc2f577e36cc78d06ae48936c6dc7614b23a6c98b7ea4c66be0656a24"
+        },
+        {
+          "path": "data/quiz/historie/criciuma_monumento_as_etnias_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_monumento_as_etnias.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "c0dd1e4279767110d612c37a82ef892131d9f696b0ec6dda853b51f90b1f9792"
         },
         {
           "path": "data/quiz/historie/den_gamle_krigsskolen_sets.json",
@@ -3657,6 +3765,42 @@
           "content_sha256": "3796103aa364ec4383b277b9f035e2678b568fb3a5015e2b98d46375c3474bb4"
         },
         {
+          "path": "data/quiz/production_briefs/historie/criciuma_catedral_sao_jose.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_catedral_sao_jose.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "e7639f76814a81c2b2b2b3b2e00fe44ddb8ffbffccab42eea2e596b1a68f5cd1"
+        },
+        {
+          "path": "data/quiz/production_briefs/historie/criciuma_memorial_agente_ferroviario_mario_ghisi.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_memorial_agente_ferroviario_mario_ghisi.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "7f956c89cbad648da625cc95d5a402d26c282a6f6c546aee6d9f7facfe69f2e5"
+        },
+        {
+          "path": "data/quiz/production_briefs/historie/criciuma_monumento_as_etnias.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_monumento_as_etnias.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "c01d895fb2e37dc3193b8f0d210adbba6dff5b29d0a52b55eaf5b61481d7c9cb"
+        },
+        {
           "path": "data/quiz/production_briefs/historie/den_gamle_krigsskolen.json",
           "required": false,
           "fields": [
@@ -4146,7 +4290,7 @@
             "quizProduction.targets.akershus_festning.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "3e442103e43bd2576cc41b18d078c4d66da8bce7fb9303600b49b11498aabc14"
+          "content_sha256": "311730aab1a4771a94f75781ce91926602af2765db54857c6c1d65e563285f3b"
         },
         {
           "path": "data/quiz/production_context/historie/akershus_slott.json",
@@ -4195,6 +4339,42 @@
           ],
           "exists": true,
           "content_sha256": "0630cf12fc1ead51870099731af6283cd3df990f2c5a7e31e810f1d2a702fc9a"
+        },
+        {
+          "path": "data/quiz/production_context/historie/criciuma_catedral_sao_jose.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_catedral_sao_jose.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "0018d020f4b74de01ff2bda56612ac902b1d8854adb4d1fbba6e46935dee4b8f"
+        },
+        {
+          "path": "data/quiz/production_context/historie/criciuma_memorial_agente_ferroviario_mario_ghisi.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_memorial_agente_ferroviario_mario_ghisi.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "9a4ef781157dd58104594ee8723a710fa5e5b6eea42ab72f56181561c5d12cdc"
+        },
+        {
+          "path": "data/quiz/production_context/historie/criciuma_monumento_as_etnias.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_monumento_as_etnias.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "1f432eae72b745ccef956ec4c71090e46eeea5c5756c51c92e59ed990b4ccf60"
         },
         {
           "path": "data/quiz/production_context/historie/den_gamle_krigsskolen.json",
@@ -4590,7 +4770,7 @@
             "quizProduction.targets.var_frelsers_gravlund.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "d9515bb062be57322d3ff1969106474fbdb07fc69bb70c0884ca4244ca79021a"
+          "content_sha256": "c98121ead2cec25c953bd49b1e3f751683ce62b0b23d46a0c12a32bab7df8fb5"
         },
         {
           "path": "data/quiz/production_context/historie/vestre_gravlund.json",
@@ -4713,20 +4893,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "eea79025c98d899b914e8a03321eff3c679fe014eaf9107ad1277a0b627f404b",
+      "package_content_sha256": "dee17a4839b238ef58335804f4d37948168505bc88df398af24ddbbfd3468456",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "referenced_file_count": 244,
+      "referenced_file_count": 253,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "2deedcbfb16d579f58195c93676b4c0131e4c1b4e67cffe2c9253d35ac5da22c",
-      "content_sha256": "ca67ad33d5017b58e77243a87bf1928fd6efad417b6a5c4991d8966c665a8340",
+      "structure_sha256": "5b72ce5f48385b4384b7e466b9115884c093271c07927e8d6df877dd1946d7ec",
+      "content_sha256": "f2ec56be1a9d9c8ae1228b7e41b69e59a715005ef10e9f7b029314aff01fe643",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -9309,5 +9489,5 @@
       ]
     }
   },
-  "release_sha256": "e7b9608bafe5593752562826c19cc2cff003c19b2f298c1713a25b51bd6720b4"
+  "release_sha256": "c7528da7d103f2d8fe038591b32005d44b00b0b01f7e7ea5f568a8ea6e9b9c81"
 }

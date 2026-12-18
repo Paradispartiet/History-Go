@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "criciuma_capela_sao_bras",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_05/criciuma_capela_sao_bras.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Trekapellet fra tidlig 1900-tall i 3ª Linha/Sangão samlet familier på gårdsplassen og ble registrert med eget kommunalt vern.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Stedet gjelder trekapellet som kommunen knytter til Mãe Luzia. Det er ikke São Brás-fellesskapet i Verdinho, kapellene i São Roque eller Morro Albino, eller menighetskirken i Ouro Negro.",
+    "temporalScope": {
+      "start": "Tidlig på 1900-tallet",
+      "end": "Dagens publiserte institusjonsregister (kontrollert 2026)",
+      "precision": "period",
+      "rationale": "Skille arbeid og sosial bruk fra senere formelt vern og forveksling med Verdinho."
+    },
+    "sourceIds": [
+      "source_viva",
+      "source_vern",
+      "source_diocese"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_sosialhistorie_hverdagsliv",
+      "siteSpecificRationale": "Gårdsplassen hang sammen med familienes samvær etter arbeidsuka, ikke bare liturgien inne.",
+      "caseIds": [
+        "case_sao_bras_gaard_arbeid_vern"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Verneregisteret binder 239/SA/2004 til trekapellet og kan leses separat fra byggearbeidene.",
+      "caseIds": [
+        "case_sao_bras_gaard_arbeid_vern"
+      ]
+    },
+    {
+      "emneId": "em_his_kildekritikk_arkiv_spor",
+      "siteSpecificRationale": "Kommunetekst og bispedømmeliste har ulike formål; hverken register eller navnelikhet dokumenterer dagens tilgang.",
+      "caseIds": [
+        "case_sao_bras_gaard_arbeid_vern"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_viva",
+      "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/10",
+      "sourceLocation": "Sobre Capela de São Brás og Como chegar",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-17",
+      "temporalCoverage": "current",
+      "provenance": "Kommunens publiserte kulturminneomtale og stedidentitet.",
+      "limitations": "En tilbakeskuende fortelling for eldre arbeid; dagens publiserte katalog er ikke en inspeksjon av åpen dør."
+    },
+    {
+      "id": "source_vern",
+      "url": "https://comccri.blogspot.com/2017/11/?m=0",
+      "sourceLocation": "Bens tombados, rad 10; sammenlign rad 8 og 9",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-17",
+      "temporalCoverage": "retrospective",
+      "provenance": "Kommunalt kulturråd, planutdrag publisert i november 2017.",
+      "limitations": "Bruker dekretnumre og datidens status; ikke originalvedtak eller dagens tilstandsrapport."
+    },
+    {
+      "id": "source_diocese",
+      "url": "https://www.diocesecriciuma.com.br/paroquia/paroquia-nossa-senhora-da-saude-forquilhinha-sc-ouro-negro",
+      "sourceLocation": "Histórico, listen over Mãe Luzia og Verdinho",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-17",
+      "temporalCoverage": "current",
+      "provenance": "Bispedømmet Criciúmas institusjonsregister for Paróquia Nossa Senhora da Saúde.",
+      "limitations": "Skiller fellesskapene; gudstjenestetidene på samme side tilhører hovedkirken, ikke dette kapellet."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_sao_bras_gaard_arbeid_vern",
+      "claim": "São Brás viser hvordan et lokale i tre også ble et nabolagsmøtested og senere et navngitt kommunalt kulturminne.",
+      "temporalSequence": {
+        "scope": {
+          "start": "Tidlig på 1900-tallet",
+          "end": "Dagens publiserte institusjonsregister (kontrollert 2026)",
+          "precision": "period",
+          "rationale": "Skille arbeid og sosial bruk fra senere formelt vern og forveksling med Verdinho."
+        },
+        "startPoint": "Tidlig på 1900-tallet arbeidet João og Antônio Benedet med trekapellet.",
+        "endPoint": "Kapellet er ført i kommunens kulturminnekatalog og Mãe Luzia-fellesskapet står i bispedømmets liste.",
+        "breaks": [
+          "Utbedringene er datert til 1960 og 1994.",
+          "Det formelle vernet kom i 2004, etter de omtalte arbeidene."
+        ],
+        "continuities": [
+          "Kapell og gårdsplass var to ulike funksjoner ved samme lokale samlingssted."
+        ],
+        "sourceIds": [
+          "source_viva",
+          "source_vern",
+          "source_diocese"
+        ]
+      },
+      "actors": [
+        {
+          "name": "João og Antônio Benedet",
+          "roleOrInterest": "Ansvarlig tømrer og hjelper, ifølge den kommunale historikken.",
+          "powerPosition": "João ledet tømrerarbeidet; kilden omtaler ikke mandat, betaling eller eierskap til tømmeret.",
+          "sourceIds": [
+            "source_viva"
+          ]
+        },
+        {
+          "name": "Familiene i 3ª Linha/Sangão",
+          "roleOrInterest": "Samlet seg på gårdsplassen etter arbeidsuka.",
+          "powerPosition": "Brukere av stedet; kilden navngir ikke familiene eller formelle arrangører.",
+          "sourceIds": [
+            "source_viva"
+          ]
+        },
+        {
+          "name": "Criciúma kommune",
+          "roleOrInterest": "Registrerer og verner bygget som et eget kommunalt kulturminne.",
+          "powerPosition": "Formelt vern, ikke i seg selv disponering av eierens adgangsregler.",
+          "sourceIds": [
+            "source_viva",
+            "source_vern"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Byggets utbedringshistorie viser praktiske inngrep, men ingen kontrollert kilde beskriver strid, treverkets utskifting eller forhandlinger mellom eiere og brukere.",
+        "sourceIds": [
+          "source_viva",
+          "source_vern"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_viva",
+          "source_vern",
+          "source_diocese"
+        ],
+        "comparison": "Kulturminneomtalen bærer historie og materialer, vernetabellen identifiserer vedtaket, og bispedømmet avklarer navnelike fellesskap i Mãe Luzia og Verdinho.",
+        "contradictionsOrSilences": "Ingen av kildene gir eksakt byggeår, arbeidsbeskrivelsene for restaureringene eller en bekreftet offentlig dør.",
+        "conclusionLimits": "Ikke utled opprinnelige bygningsdeler, nåværende eierforhold eller åpning fra sammenstillingene."
+      },
+      "comparativeScale": {
+        "localFinding": "São Brás står som eget kommunalt kapellvern 26. mars 2004.",
+        "widerContext": "Samme kommunale kulturminneregister vernet også de forskjellige kapellene i São Roque og Morro Albino samme dato. Det dokumenterer et bredere kommunalt vernespor, ikke lik bygge- eller sosialhistorie.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_vern",
+          "source_viva"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "To dokumenterte utbedringsår viser gjentatt arbeid. Ingen kilde fastslår at utbedringene utløste vernet.",
+        "alternativeExplanations": [
+          "Håndverk og sosiale funksjoner kan begge være grunner til at bygget er omtalt; motivene for selve vedtaket krever originaldokumentet."
+        ],
+        "uncertainty": "Verken omfang, motivet for hver reparasjon eller dagens adgang er dokumentert i kildene.",
+        "sourceIds": [
+          "source_viva",
+          "source_vern"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Den publiserte kulturminnekatalogen viser et eksisterende trekapell med to omtalte utbedringer. Ingen fersk fysisk tilstandsrapport eller dokumentert besøksdør er funnet.",
+    "originalSiteRelationship": "Katalogen identifiserer Mãe Luzia og historiske 3ª Linha/Sangão. Bispedømmet skiller det fra det andre navnelike fellesskapet i Verdinho. Det avviste punktet er ikke en besøksadresse.",
+    "sourceIds": [
+      "source_viva",
+      "source_vern",
+      "source_diocese"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "criciuma_capela_sao_bras",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/historie/criciuma_capela_sao_bras.json",
+    "productionContext": "data/quiz/production_context/historie/criciuma_capela_sao_bras.json",
+    "requiredInputs": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Fire bevarte tidslinje-ID-er: én omtrentlig byggeperiode uten maskinelt byggeår, og tre kildebelagte dateringer. To avgrensede historiske samlingskort. Ingen selvstendig Story opprettet."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity",
+        "presentTrace"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_sao_bras_gaard_arbeid_vern.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_sao_bras_gaard_arbeid_vern.actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_sao_bras_gaard_arbeid_vern.comparativeScale"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening",
+        "data/quiz/historie/criciuma_capela_sao_bras_sets.json",
+        "data/quiz/production_briefs/historie/criciuma_capela_sao_bras.json",
+        "data/quiz/production_context/historie/criciuma_capela_sao_bras.json"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories",
+        "presentTrace"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go",
+    "reviewedAt": "2026-12-17",
+    "notes": "14 normale åpningsspørsmål og 10 lesekort gjenbrukt, sammenholdt med museum/kommune og bispedømme. Perioden gjøres ikke til byggeåret 1900. Illustrasjoner dokumenterer ikke byggets faktiske utseende eller adgang."
+  }
+}

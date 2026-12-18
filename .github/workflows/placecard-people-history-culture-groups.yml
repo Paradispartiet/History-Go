@@ -3,14 +3,15 @@ name: PlaceCard history culture People data QA
 on:
   pull_request:
     paths:
+      - 'data/places/by/oslo/places/torggata.json'
       - 'data/places/historie/oslo/places_historie/akershus_festning.json'
       - 'data/places/historie/oslo/places_historie/var_frelsers_gravlund.json'
-      - 'data/places/politikk/oslo/slottet/slottet.json'
-      - 'data/places/litteratur/oslo/places_litteratur/nasjonalbiblioteket.json'
+      - 'data/quiz/production_context/by/torggata.json'
+      - 'data/quiz/production_context/historie/akershus_festning.json'
+      - 'data/quiz/production_context/historie/var_frelsers_gravlund.json'
       - 'data/runtime/place-open/akershus_festning.json'
+      - 'data/runtime/place-open/torggata.json'
       - 'data/runtime/place-open/var_frelsers_gravlund.json'
-      - 'data/runtime/place-open/slottet.json'
-      - 'data/runtime/place-open/nasjonalbiblioteket.json'
       - 'tests/placecard-people-history-culture-groups.test.mjs'
       - '.github/workflows/placecard-people-history-culture-groups.yml'
   workflow_dispatch:

@@ -38,7 +38,7 @@ try{
    await card.click();assert.equal(await card.evaluate(e=>e.classList.contains('is-flipped')),false);
    const source=page.locator('#pcPeopleIcon');
    await source.waitFor({state:'attached',timeout:30000});
-   const people=page.locator('[data-hg-place-sheet-shell="1"] [data-pc-editorial-round="pcPeopleIcon"] button');
+   const people=page.locator('[data-hg-place-sheet-shell="1"] [data-pc-editorial-round="pcPeopleIcon"] button.pc-editorial-round-button');
    await people.waitFor({state:'visible',timeout:30000});
    assert.equal(await source.count(),1,label+' canonical People owner');
    assert.equal(await source.getAttribute('data-pc-editorial-source'),'1',label+' canonical owner is forwarded to reading surface');

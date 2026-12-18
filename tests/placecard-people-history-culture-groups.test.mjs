@@ -5,8 +5,7 @@ import test from "node:test";
 const expected = [
   ["akershus_festning","historie","places/historie/oslo/places_historie/akershus_festning.json",9,39,47,true],
   ["var_frelsers_gravlund","historie","places/historie/oslo/places_historie/var_frelsers_gravlund.json",5,16,16,true],
-  ["slottet","politikk","places/politikk/oslo/slottet/slottet.json",4,11,12,true],
-  ["nasjonalbiblioteket","litteratur","places/litteratur/oslo/places_litteratur/nasjonalbiblioteket.json",3,10,10,false]
+  ["torggata","by","places/by/oslo/places/torggata.json",8,25,33,true]
 ];
 for (const [id,category,source,groupCount,assignedCount,linkedCount,hasQuiz] of expected) {
   test(id+": grouped People, payload parity and quiz provenance", () => {
