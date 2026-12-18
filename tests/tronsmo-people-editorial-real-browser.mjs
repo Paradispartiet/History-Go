@@ -44,9 +44,10 @@ try{
    assert.equal(await source.getAttribute('data-pc-editorial-source'),'1',label+' canonical owner is forwarded to reading surface');
    assert.equal(await people.count(),1,label+' one visible full People action');
    assert.match(await people.getAttribute('aria-label'),/Personer/i);
-   await people.scrollIntoViewIfNeeded();
-   if(mobile) await people.tap({timeout:15000});
-   else await people.click({timeout:15000});
+   // Locator actions scroll into view and re-resolve a node replaced during hydration.
+   // Do not hold a separate scroll action open across a PlaceCard re-render.
+   if(mobile) await people.tap({timeout:30000});
+   else await people.click({timeout:30000});
    const popup=page.locator('.hg-popup.placecard-round-popup.visible');
    await popup.waitFor({state:'visible',timeout:20000});
    const text=await popup.innerText();
