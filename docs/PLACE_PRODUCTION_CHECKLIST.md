@@ -1,10 +1,14 @@
-# History GO — Place Production Checklist v2.6
+# History GO — Place Production Checklist v2.7
 
 Status: **canonical produksjonsarbeidsflyt**  
 Eier: `place_by_place_production_workflow`  
-Sist kontrollert: **2026-09-16**
+Sist kontrollert: **2026-12-15**
 
 Denne sjekklisten eier arbeidsrekkefølge, Badge-gate, produksjonsprofil, review-checkpoints og mergekadens for ordinær sted-for-sted-produksjon.
+
+## Aktiv produksjonskadens fra 2026-12-15
+
+Følg [`PRODUCTION_AND_TESTING_WORKFLOW.md`](PRODUCTION_AND_TESTING_WORKFLOW.md). Legg inn alt avtalt innhold for stedet før samlet teknisk sluttkontroll. Bevar kildearbeid og redaksjonell vurdering underveis. Lagre versjonerte backuper på Google Drive etter vesentlige innholdsbolker; ikke kjør nye tekniske test-/nettleser-/CI-runder ved hvert checkpoint. Samle alle generatorer og avhengige filer før sluttkontrollen. Etter feilretting kjøres bare feilede og faktisk berørte kontroller på nytt, i tillegg til obligatoriske gates. Denne kadensen overstyrer eldre formuleringer om test, push eller merge mellom delproduksjoner; canonical innholdskrav og sluttevidens består.
 
 Detaljkravene fra tidligere full checklist består gjennom:
 
@@ -197,7 +201,9 @@ For nye og fullproduserte ordinære Places gjelder:
 - hver valgt samling har et validert, lastbart previewbilde av et medlem;
 - en samling med en kvalifisert kandidat, men manglende nødvendig evidens eller asset, er `BLOCKED`; en samling uten kvalifiserte kandidater etter reell audit er `BEGRUNNET N/A` og skal ikke vises som tom flate;
 - **ingen tomme PlaceCard-kort er tillatt ved closeout**;
-- PlaceCard-layouten tilpasser seg antall valgte samlinger; 1, 2, 3 og 4 samlinger skal alle kunne presenteres som balanserte, tilsiktede komposisjoner uten tomme reservefelter;
+- Plasser hver samlingsrunding og bildeboks ved avsnittet eller seksjonen den belyser. Bruk hele lesebredden. Ingen egen samlingskolonne, skillelinje, samlet rad eller tomme reservefelt, heller ikke på nettbrett og desktop. Behold stedets kategorimerke på toppbildet.
+- Hvert bilde i PlaceCard skal kunne forstørres med en egen knapp. Vis hele bildet ubeskåret, med liten bildetekst og eventuell kreditering under. Bruk eksisterende opplysninger. Behold merking av illustrasjoner. Zoom skal ikke utløse samlingspopup, quizvending eller lenken under bildet.
+- Prøv 1–4 samlinger, korte og lange tekster og bytte av sted på mobil, nettbrett og desktop. Kontroller bildevisning, lukking, leseposisjon, tastatur, berøring og at hvert antall bare vises én gang.
 - People/Flora/Fauna beholder sirkelform; øvrige samlinger er avrundede rektangler;
 - `frontImage` er den stående hovedflaten og er **alltid** en faktisk stående fil/variant (`height > width`) når feltet finnes, aldri bare en liggende fil beskåret eller maskert av CSS; dette gjelder også legacy-steder når bildefeltet berøres;
 - hvert nytt eller fullproduserte ordinært Place skal ha et dedikert QuizCard som PlaceCard-bakside og kunne flippe fra `frontImage` til quizkortet gjennom den canonicale PlaceCard-runtimeflyten;
@@ -208,6 +214,13 @@ For nye og fullproduserte ordinære Places gjelder:
 - ikon-/statusvisning er bare runtime-fallback ved lastingsfeil og kan aldri lukke produksjonsgaten;
 - gamle Places kan beholde kompatibilitetsvisningen til de faktisk fullproduseres/revideres; ny/full produksjon migrerer til den stedsavhengige samlingskontrakten;
 - ved enhver endring av Place-bilder skal source og genererte avledninger (`places_index`, `place-open` og andre relevante runtime-payloads) regenereres og kontrolleres slik at `cardImage` ikke overlever som stale generated data, og slik at `frontImage` aldri syntetiseres fra `image`.
+
+### Kilder — felles visningsregel (obligatorisk)
+
+- PlaceCard skal være en ryddig opplevelsesflate, ikke en dokumentasjonsside. Kilder skal bare presenteres med en diskret «Kilder»-tekstlenke som åpner en separat popup; ingen synlig kildeliste nederst i kortet.
+- Gjenbruk den canonicale kilde-rendereren og behold alle fagkilder, eksterne lenker, kildefotografier, krediteringer og lisensdata. Skjul inngangen dersom ingen brukerrettede kilder finnes.
+- Popupen skal kunne lukkes med en tydelig lukkeknapp og Escape uten å flytte leseposisjonen. Stedsbytte og lukking av PlaceCard skal aldri etterlate en gammel kildepopup.
+- Slutt-QA på mobil, iPad-format og desktop: kontroller at kilder ikke vises før åpning, at lenker og bildeproveniens er intakte, at popupen kan lukkes og at kildeinnhold følger riktig sted. Kontroller også et sted uten kilder og et sted med bare bildekreditering.
 
 Slutt-QA skal eksplisitt vurdere at kortet ser **pent, tilsiktet, balansert og komplett for akkurat denne typen sted og dens Badges** ut på mobil og desktop.
 
@@ -732,7 +745,7 @@ Grønn CI kan aldri overstyre et dokumentert stygt, kunstig eller ufullstendig P
 11. hvert ordinært fullprodusert Place har et eget operativt QuizCard som flip-bakside til `frontImage`; eksisterende QuizCards auditeres og gjenbrukes før ny produksjon, og `bilder/QuizCards/**` brukes aldri som ordinært Place-bilde.
 12. selve quizsettene produseres og forbedres i separat quizløp; stedschecklisten beholder quizstatus, identitets-/koblingskontroll og fullført brukeropplevelse som closeout-gate.
 
-Ved konflikt med eldre formulering om fast firefelts-fullness, universell Brands/People/Objects-/kategoriuttrykk-plikt, separat senere Fagverk-produksjon eller obligatorisk materialisering av et irrelevant subsystem gjelder denne v2.6-sjekklisten.
+Ved konflikt med eldre formulering om fast firefelts-fullness, universell Brands/People/Objects-/kategoriuttrykk-plikt, separat senere Fagverk-produksjon eller obligatorisk materialisering av et irrelevant subsystem gjelder denne v2.7-sjekklisten.
 
 ---
 

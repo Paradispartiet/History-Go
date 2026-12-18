@@ -35,7 +35,12 @@ try {
       const { place } = JSON.parse(fs.readFileSync(`data/runtime/place-open/${id}.json`, "utf8"));
       await page.evaluate(place => window.openPlaceCard(place), place);
       const slot = page.locator(`[data-hg-place-sheet-sources="1"][data-place-id="${id}"]`);
+      await slot.locator('[data-image-credit="image"]').waitFor({ state: "attached", timeout: 15000 });
+      assert.equal(await slot.isVisible(), false, "source credits must be hidden until the user opens Kilder");
+      const sourceEntry = page.locator('#placeCard button[data-hg-place-sheet-jump="sources"]');
+      await sourceEntry.click({ timeout: 15000 });
       await slot.locator('[data-image-credit="image"]').waitFor({ state: "visible", timeout: 15000 });
+      assert.equal(await slot.evaluate(el => el.open), true);
       for (const field of ["image", "frontImage"]) {
         const credit = slot.locator(`[data-image-credit="${field}"]`);
         const meta = place[`${field}Meta`];
@@ -51,6 +56,8 @@ try {
         assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width + 1, `${id}: horizontal overflow`);
       }
       await slot.locator('.hg-place-image-credits').screenshot({ path: `${out}/${id}-${width}.png` });
+      await slot.locator('[data-hg-place-sources-close]').click();
+      await slot.waitFor({ state: "hidden" });
       results.push({ id, width, passed: true });
       console.log("CREDITS PASS", id, width);
     }

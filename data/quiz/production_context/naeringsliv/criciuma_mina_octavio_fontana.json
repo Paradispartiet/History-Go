@@ -1,0 +1,770 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "naeringsliv",
+  "targetId": "criciuma_mina_octavio_fontana",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 2018,
+    "selection_sha256": "b272f117859b72762129ced092c4587fd380b79b01dbfbdd7f92b54d7cd5bed5",
+    "category_id": "naeringsliv",
+    "target_id": "criciuma_mina_octavio_fontana"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/naeringsliv/naeringslivpensum_canonical_v4_5.json",
+      "bytes": 33041,
+      "sha256": "d9ceba9645ed472e0448e274cac37ff09bb2de84c54abe44d99d59c7a260f2fd",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
+      "bytes": 383560,
+      "sha256": "6c7c48150ebdb77d07177d015bbfe104d0eb5d206c6a9104f4bc52a7e0ee0bbe",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/naeringsliv/fagkart_naeringsliv_canonical_v4_5.json",
+      "bytes": 305981,
+      "sha256": "40a00fa3910248b779763d7746760140509741410aa046d4f694c367e7c6e345",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+      "bytes": 89971,
+      "sha256": "a109a5e6eaab0f96fdb0b14aa8139a35714b67473efa860a3f1a8448a204cad3",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/naeringsliv/supersetQUIZMAL_naeringsliv.json",
+      "bytes": 17470,
+      "sha256": "f6c4a94ebfa99cff3042ae3398ab92d633150d8fc6f4bd16d7b71679540c9585",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18213,
+      "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/naeringsliv/criciuma_mina_octavio_fontana.json",
+      "bytes": 11761,
+      "sha256": "50058e29b44a0bf46026c862ff899bfa4ddd9dfdb6d904b549cc1eb3a5b94a4e"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": []
+  },
+  "planned_quiz_file": "data/quiz/naeringsliv/criciuma_mina_octavio_fontana_sets.json",
+  "source_registry": {
+    "a11": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Mineiros-e-escolhedoras-foram-homenageados/6552",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "FCC: kullsorterere hedres ved åpningen i 2011"
+    },
+    "a18": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Mina-de-Visitacao-Octavio-Fontana-completa-sete-anos/13132",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "FCC: historikk, besøksmåter og tilknytning til fagutdanning"
+    },
+    "a25": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Valorizacao-da-historia-Prefeitura-de-Criciuma-realiza-tombamento-de-tres-novos-bens/19273",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "FCC: forarbeid fra 2009 og vern av interiøret"
+    },
+    "a26": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Prefeitura-de-Criciuma-celebra-15-anos-de-historia-da-Mina-de-Visitacao-Octavio-Fontana/20048",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "FCC: 1960–1995, jubileet og forskjellen på besøkstrasé og gangnett"
+    },
+    "viva": {
+      "url": "https://www.viva.criciuma.sc.gov.br/pontoturistico/22",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: område, Fontana-eiendommen og lokomotivreplika"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/naeringsliv/",
+      "data/quizcards/naeringsliv/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. V59s historie beholdes, og fysisk adkomst vurderes separat."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Ett avgrenset besøksanlegg med dokumentert driftsgruve, gjenbruk og arbeidsliv. Ikke et bredt register over andre gruver, arbeidere eller kullregionen."
+  },
+  "held_back_candidates": [
+    "Eksakt offentlig inngang og nåværende tilgjengelighet",
+    "Besøkstall uten lik dekning",
+    "Uverifisert påstand om unikhet og rangering",
+    "Arkivbilder uten ombrukslisens"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 6,
+      "emner": 38,
+      "topic_hooks": 60,
+      "methods": 27
+    },
+    "candidate_emner": [
+      {
+        "id": "em_naering_arbeid_verdiskaping",
+        "title": "Arbeid og verdiskaping",
+        "score": 100
+      },
+      {
+        "id": "em_naering_arbeidsliv_organisering",
+        "title": "Arbeidsliv og organisering",
+        "score": 100
+      },
+      {
+        "id": "em_naering_eierskap_styring",
+        "title": "Eierskap og styring",
+        "score": 100
+      },
+      {
+        "id": "em_naering_geografi_infrastruktur",
+        "title": "Økonomiens geografi og infrastruktur",
+        "score": 100
+      },
+      {
+        "id": "em_naering_industri_og_mekanisering",
+        "title": "Industri og mekanisering",
+        "score": 100
+      },
+      {
+        "id": "em_naering_omstilling_kriser_skift",
+        "title": "Omstilling, kriser og skift",
+        "score": 100
+      },
+      {
+        "id": "em_naering_organisasjoner_ledelse",
+        "title": "Organisasjoner og ledelse",
+        "score": 100
+      },
+      {
+        "id": "em_naering_profesjoner_kompetanse",
+        "title": "Profesjoner og kompetanse",
+        "score": 100
+      },
+      {
+        "id": "em_naering_risiko_regulering",
+        "title": "Risiko og regulering",
+        "score": 100
+      },
+      {
+        "id": "em_naering_teknologi_infrastruktur",
+        "title": "Teknologi og infrastruktur",
+        "score": 100
+      },
+      {
+        "id": "em_naering_tjenesteyting_og_service",
+        "title": "Tjenesteyting og service",
+        "score": 100
+      },
+      {
+        "id": "em_naering_usynlig_arbeid",
+        "title": "Usynlig arbeid",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "ansvarlig_naeringsliv",
+        "title": "Ansvarlig næringsliv",
+        "category_id": "makt_regulering_baerekraft",
+        "score": 10
+      },
+      {
+        "id": "arbeid_som_verdiskaping",
+        "title": "Arbeid som verdiskaping",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "arbeiderkollektiv",
+        "title": "Arbeiderkollektiv og arbeidskultur",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "arbeidsdisiplin_tid",
+        "title": "Arbeidsdisiplin og tid",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "arbeidslivets_omstilling",
+        "title": "Arbeidslivets omstilling",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "automatisering_arbeid",
+        "title": "Automatisering og arbeid",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "datasentre_kabler",
+        "title": "Datasentre, kabler og usynlig infrastruktur",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "digitalisering",
+        "title": "Digitalisering",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "eierskap_og_styring",
+        "title": "Eierskap og styring",
+        "category_id": "kapital_eierskap_finans",
+        "score": 10
+      },
+      {
+        "id": "fagforeninger",
+        "title": "Fagforeninger og interesser",
+        "category_id": "makt_regulering_baerekraft",
+        "score": 10
+      },
+      {
+        "id": "forsikring_og_sikkerhet",
+        "title": "Forsikring og sikkerhet",
+        "category_id": "kapital_eierskap_finans",
+        "score": 10
+      },
+      {
+        "id": "handelens_arbeid",
+        "title": "Handelens arbeid",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "industriell_bystruktur",
+        "title": "Industriell bystruktur",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "infrastrukturmakt",
+        "title": "Infrastrukturmakt",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "innovasjonens_blindsoner",
+        "title": "Innovasjonens blindsoner",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "kapitalmakt",
+        "title": "Kapitalmakt",
+        "category_id": "kapital_eierskap_finans",
+        "score": 10
+      },
+      {
+        "id": "kontorby_og_tjenester",
+        "title": "Kontorby og tjenester",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "kontrollsystemer",
+        "title": "Kontrollsystemer",
+        "category_id": "makt_regulering_baerekraft",
+        "score": 10
+      },
+      {
+        "id": "lokalhandel_og_kjeder",
+        "title": "Lokalhandel og kjeder",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "maskin_menneske_produksjon",
+        "title": "Maskin, menneske og produksjon",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "miljokostnader",
+        "title": "Miljøkostnader og eksternaliteter",
+        "category_id": "makt_regulering_baerekraft",
+        "score": 10
+      },
+      {
+        "id": "okonomiens_blindsoner",
+        "title": "Økonomiens blindsoner",
+        "category_id": "makt_regulering_baerekraft",
+        "score": 10
+      },
+      {
+        "id": "omstilling_av_naeringsrom",
+        "title": "Omstilling av næringsrom",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "produksjonsprosess",
+        "title": "Produksjonsprosess",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "profesjon_kompetanse",
+        "title": "Profesjon og kompetanse",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "programvare_som_infrastruktur",
+        "title": "Programvare som infrastruktur",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "regulering_og_ansvar",
+        "title": "Regulering og ansvar",
+        "category_id": "makt_regulering_baerekraft",
+        "score": 10
+      },
+      {
+        "id": "servering_opplevelsesokonomi",
+        "title": "Servering og opplevelsesøkonomi",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "teknologisk_omstilling",
+        "title": "Teknologisk omstilling",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "tjenester_og_servicearbeid",
+        "title": "Tjenester og servicearbeid",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "transport_og_arbeid",
+        "title": "Transport og arbeid",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "usynlig_arbeid",
+        "title": "Usynlig arbeid",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "varehus_og_kjopesenter",
+        "title": "Varehus og kjøpesenter",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "arbeid_produksjon_verdiskaping",
+      "kapital_eierskap_finans",
+      "handel_forbruk_marked",
+      "teknologi_innovasjon_plattform"
+    ],
+    "emne_ids": [
+      "em_naering_arbeid_verdiskaping",
+      "em_naering_arbeidsliv_organisering",
+      "em_naering_eierskap_styring",
+      "em_naering_geografi_infrastruktur",
+      "em_naering_industri_og_mekanisering",
+      "em_naering_omstilling_kriser_skift",
+      "em_naering_organisasjoner_ledelse",
+      "em_naering_profesjoner_kompetanse",
+      "em_naering_risiko_regulering",
+      "em_naering_teknologi_infrastruktur",
+      "em_naering_tjenesteyting_og_service",
+      "em_naering_usynlig_arbeid"
+    ],
+    "topic_hook_ids": [
+      "ansvarlig_naeringsliv",
+      "arbeid_som_verdiskaping",
+      "arbeiderkollektiv",
+      "arbeidsdisiplin_tid"
+    ],
+    "method_ids": [
+      "met_naering_baerekraft_og_eksternalitetsanalyse",
+      "met_naering_eierskaps_og_styringsanalyse",
+      "met_naering_arbeidslivsanalyse",
+      "met_naering_verdiskapingsanalyse"
+    ],
+    "thinker_ids": [],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_origin",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Besøksanlegget bruker en del av de gamle gangene i São Simão.",
+      "source_ids": [
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_district",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunens turistside legger gruva til Naspolini, ved Rua Quintino Dal Pont.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_geografi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_opening",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "FCC daterer turiståpningen til 28. oktober 2011, etter perioden med kulluttak.",
+      "source_ids": [
+        "a18"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_omstilling_kriser_skift"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_family",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Viva knytter stedet til eiendom som tidligere tilhørte Fontana-familien.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_lastcoal",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "FCCs jubileumsomtale daterer avslutningen av produksjonsperioden til 1995.",
+      "source_ids": [
+        "a18",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_omstilling_kriser_skift"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_mini",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Besøkslokomotivet er en replika av en tysk modell fra 1922.",
+      "source_ids": [
+        "a26",
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_visitlength",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "FCC beskriver rundt 300 meter besøkstrasé av over 6000 meter historiske ganger.",
+      "source_ids": [
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_geografi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_honored",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Ved åpningen hedret byen seks kvinner som hadde arbeidet med å sortere kull.",
+      "source_ids": [
+        "a11"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_usynlig_arbeid"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_tour",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "FCC beskriver en besøksrunde som kan gjøres til fots eller med lokomotivreplikaen.",
+      "source_ids": [
+        "a18",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_tjenesteyting_og_service"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_heritage",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Det var interiøret ved det konkrete besøksanlegget som FCC oppga som vernet.",
+      "source_ids": [
+        "a25"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_risiko_regulering"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_investigation",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kommunens 2025-melding daterer undersøkelsene av stedets historiske og fysiske egnethet til 2009.",
+      "source_ids": [
+        "a25"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_omstilling_kriser_skift"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_barbara",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunen omtaler en grotte viet til Santa Bárbara, som er knyttet til gruvearbeidernes tradisjon.",
+      "source_ids": [
+        "a18",
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_operator",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "FCC beskriver UniSatc som institusjonen som administrerer besøksanlegget.",
+      "source_ids": [
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_organisasjoner_ledelse"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_memories",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "FCC oppgir at tidligere arbeidere fra den gamle gruva var til stede sammen med familier og kommunens representanter.",
+      "source_ids": [
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeidsliv_organisering"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_transformation",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kulluttaket sluttet, mens deler av den samme infrastrukturen senere fikk en tjenestefunksjon.",
+      "source_ids": [
+        "a25",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_omstilling_kriser_skift"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_invisible",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Hyllesten viser at arbeid med kull også omfattet sortering, ikke bare uttak i gangene.",
+      "source_ids": [
+        "a11"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_usynlig_arbeid"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_boundaries",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kilden skiller lengden på besøkstraseen fra omfanget av São Simãos historiske infrastruktur.",
+      "source_ids": [
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_geografi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_replica",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Det er formen på modellen som har 1922-referansen. Gjenstanden er en kopi i et nyere besøksanlegg.",
+      "source_ids": [
+        "a26",
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_protected",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Et vedtak om kulturminnevern og dokumentasjon av en konkret offentlig adkomst svarer på forskjellige spørsmål.",
+      "source_ids": [
+        "a25"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_risiko_regulering"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_businessmodel",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Turisttilbudet består av formidling og besøk. Åpningsomtalen og jubileumsomtalen skiller det fra den avsluttede gruvedriften.",
+      "source_ids": [
+        "a11",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_tjenesteyting_og_service"
+    },
+    {
+      "claim_id": "claim_criciuma_mina_octavio_fontana_quiz_competence",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kildene knytter besøksformidling til gruvekunnskap og et etablert samarbeid med en lokal fagutdanning.",
+      "source_ids": [
+        "a18",
+        "a26"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_profesjoner_kompetanse"
+    }
+  ],
+  "story_units": [],
+  "set_plan": [
+    {
+      "set_id": "naeringsliv_criciuma_mina_octavio_fontana_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_mina_octavio_fontana_quiz_origin",
+        "claim_criciuma_mina_octavio_fontana_quiz_district",
+        "claim_criciuma_mina_octavio_fontana_quiz_opening",
+        "claim_criciuma_mina_octavio_fontana_quiz_family",
+        "claim_criciuma_mina_octavio_fontana_quiz_lastcoal",
+        "claim_criciuma_mina_octavio_fontana_quiz_mini",
+        "claim_criciuma_mina_octavio_fontana_quiz_visitlength"
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_mina_octavio_fontana_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_mina_octavio_fontana_quiz_honored",
+        "claim_criciuma_mina_octavio_fontana_quiz_tour",
+        "claim_criciuma_mina_octavio_fontana_quiz_heritage",
+        "claim_criciuma_mina_octavio_fontana_quiz_investigation",
+        "claim_criciuma_mina_octavio_fontana_quiz_barbara",
+        "claim_criciuma_mina_octavio_fontana_quiz_operator",
+        "claim_criciuma_mina_octavio_fontana_quiz_memories"
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_mina_octavio_fontana_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_mina_octavio_fontana_quiz_transformation",
+        "claim_criciuma_mina_octavio_fontana_quiz_invisible",
+        "claim_criciuma_mina_octavio_fontana_quiz_boundaries",
+        "claim_criciuma_mina_octavio_fontana_quiz_replica",
+        "claim_criciuma_mina_octavio_fontana_quiz_protected",
+        "claim_criciuma_mina_octavio_fontana_quiz_businessmodel",
+        "claim_criciuma_mina_octavio_fontana_quiz_competence"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

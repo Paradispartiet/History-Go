@@ -1,0 +1,989 @@
+{
+  "targetId": "criciuma_capela_sao_sebastiao",
+  "categoryId": "historie",
+  "sources": {
+    "viva": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+    "council": "https://comccri.blogspot.com/2017/11/?m=0"
+  },
+  "production_context": {
+    "manifest_category": "historie",
+    "source_brief": "data/quiz/production_briefs/historie/criciuma_capela_sao_sebastiao.json",
+    "context_artifact": "data/quiz/production_context/historie/criciuma_capela_sao_sebastiao.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/historie/",
+        "data/quizcards/historie/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. Ti tidligere kildepåstander beholdes. Verneregisteret brukes til separate eieroppføringer og ikke som kilde til dagens adgang."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett skiller bygning og lokalmiljø, kulturminnevern og anvendt kildekritikk."
+    },
+    "held_back_candidates": [
+      "Dagens inngang og eierform",
+      "Ubekreftede år og adresser",
+      "Detaljert verneomfang uten originalvedtak"
+    ],
+    "pensum_module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_industri_arbeid_sosialhistorie",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kulturminner_bevaring",
+      "em_his_sosialhistorie_hverdagsliv"
+    ],
+    "topic_hook_ids": [
+      "his_arbeiderbolig_hushold_livsvilkar",
+      "his_arbeidstid_lonn_ferdighet",
+      "his_kildekritikk",
+      "his_kjonn_arbeidsdeling_lonn"
+    ],
+    "method_ids": [
+      "met_livsvilkarsanalyse",
+      "met_mikrohistorisk_analyse",
+      "met_seriell_kildeanalyse",
+      "met_arbeidsmiljohistorisk_analyse"
+    ],
+    "thinker_ids": [],
+    "works": []
+  },
+  "sets": [
+    {
+      "set_id": "historie_criciuma_capela_sao_sebastiao_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Kapellet og lokalsamfunnet",
+      "questions": [
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_01",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_1_q1",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket område knytter kommunens historikk til São Sebastião-kapellet?",
+          "options": [
+            "Comerciário",
+            "Próspera",
+            "Morro Albino",
+            "São Roque"
+          ],
+          "answer": "Morro Albino",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "São Sebastião-kapellet ligger i Morro Albino.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_01",
+          "claim_basis": "São Sebastião-kapellet ligger i Morro Albino.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_76eac2cb7524",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_76eac2cb7524"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_02",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_1_q2",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket oppføringsår gir kommunen for kapellet i Morro Albino?",
+          "options": [
+            "1919",
+            "1908",
+            "1934",
+            "1949"
+          ],
+          "answer": "1919",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Kapellet ble oppført i 1919.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_02",
+          "claim_basis": "Kapellet ble oppført i 1919.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_102184438bc6",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_102184438bc6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_03",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_1_q3",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan ble grunnen til kapellet skaffet ifølge omtalen?",
+          "options": [
+            "Den ble leid fra kommunen",
+            "Den ble kjøpt av museet",
+            "Den ble byttet mot skog",
+            "Den ble gitt i gave"
+          ],
+          "answer": "Den ble gitt i gave",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Lokalsamfunnet i Morro Albino skaffet tomt til kapellet gjennom en donasjon.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_03",
+          "claim_basis": "Lokalsamfunnet skaffet grunn ved donasjon.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_bc323cb4070c",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_bc323cb4070c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_04",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_1_q4",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva kom fra lokalsamfunnet i tillegg til byggegrunnen?",
+          "options": [
+            "Billettinntekter og museumsobjekter",
+            "Byggematerialer og arbeidskraft",
+            "Et kommunalt byggelån",
+            "Et ferdig kapell fraktet fra sentrum"
+          ],
+          "answer": "Byggematerialer og arbeidskraft",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Lokalsamfunnet bidro med materialer og arbeidskraft.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_04",
+          "claim_basis": "Lokalsamfunnet bidro med materialer og arbeidskraft.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_5a9197452309",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_5a9197452309"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_05",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_1_q5",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken skytshelgen feiret naboene ved kapellet i Morro Albino?",
+          "options": [
+            "São Brás",
+            "São Sebastião",
+            "São Roque",
+            "São Francisco"
+          ],
+          "answer": "São Sebastião",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Festen for skytshelgenen São Sebastião var et møtested.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_05",
+          "claim_basis": "Festen for skytshelgenen São Sebastião var et møtested.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_f50618b5afce",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_f50618b5afce"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_08",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_1_q6",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilke spill nevner kommunens historie om møtene ved kapellet?",
+          "options": [
+            "Bocha og jogos de mouras",
+            "Sjakk og domino",
+            "Volleyball og peteca",
+            "Kortspill og bordtennis"
+          ],
+          "answer": "Bocha og jogos de mouras",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "To spill kommunen nevner er bocha og jogos de mouras.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_08",
+          "claim_basis": "To spill kommunen nevner er bocha og jogos de mouras.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_d9a8ecb7e8d7",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_d9a8ecb7e8d7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_shared",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_1_q7",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva forteller donert grunn, materialer og arbeid om oppføringen?",
+          "options": [
+            "Kapellet ble levert som et ferdig museum",
+            "Byggingen ble finansiert bare gjennom spilturneringer",
+            "Bidragene gjaldt vedlikehold lenge etter innvielsen",
+            "Naboer bidro med både grunn, materialer og arbeid"
+          ],
+          "answer": "Naboer bidro med både grunn, materialer og arbeid",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Beskrivelsen dokumenterer flere former for lokale bidrag til oppføringen, ikke en fullstendig finansieringshistorie.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_quiz_shared",
+          "claim_basis": "Beskrivelsen dokumenterer flere former for lokale bidrag til oppføringen, ikke en fullstendig finansieringshistorie.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_4c9e85440ddd",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_4c9e85440ddd"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_capela_sao_sebastiao_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Spor etter bruk og vern",
+      "questions": [
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_06",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_2_q1",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken annen religiøs feiring omtales ved siden av skytshelgenfesten?",
+          "options": [
+            "Nossa Senhora das Graças",
+            "Santa Terezinha",
+            "Nossa Senhora Aparecida",
+            "Nossa Senhora da Salete"
+          ],
+          "answer": "Nossa Senhora Aparecida",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Feiringen av Nossa Senhora Aparecida var også del av møtelivet.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_06",
+          "claim_basis": "Feiringen av Nossa Senhora Aparecida var også del av møtelivet.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_24ed21b8eca2",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_24ed21b8eca2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_07",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_2_q2",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken ukedag gir navn til sammenkomstene som omtales som domingueiras?",
+          "options": [
+            "Søndag",
+            "Fredag",
+            "Lørdag",
+            "Onsdag"
+          ],
+          "answer": "Søndag",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Søndagssammenkomster var en del av møtelivet rundt kapellet i Morro Albino.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_07",
+          "claim_basis": "Søndagssammenkomster hørte med til møtelivet.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_1e236f6f2048",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_1e236f6f2048"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_09",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_2_q3",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvem møttes ved kapellet ifølge den kommunale historikken?",
+          "options": [
+            "Bare de som hadde donert byggegrunn",
+            "Bare skoleelever fra sentrum",
+            "Folk fra Morro Albino og andre lokalsamfunn",
+            "Bare de som bodde på nærmeste gård"
+          ],
+          "answer": "Folk fra Morro Albino og andre lokalsamfunn",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Møtene samlet både beboere fra Morro Albino og folk fra andre lokalsamfunn.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_09",
+          "claim_basis": "Møtene samlet både beboere fra Morro Albino og folk fra andre lokalsamfunn.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_626222f7607b",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_626222f7607b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_10",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_2_q4",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva slags kommunal beslutning viser henvisningen til 238/SA/2004 til?",
+          "options": [
+            "Salg av bygningen",
+            "Vern som kulturminne",
+            "Flytting av kommunemuseet",
+            "Godkjenning av et nytt boligfelt"
+          ],
+          "answer": "Vern som kulturminne",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kommunen viser til kulturminnevedtak 238/SA/2004.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_10",
+          "claim_basis": "Kommunen viser til kulturminnevedtak 238/SA/2004.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_ac3303ac52b5",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_ac3303ac52b5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_separate",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_2_q5",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan er kapellet og Museu Augusto Casagrande ført i verneregisteret?",
+          "options": [
+            "Som ett museum med ett dekret",
+            "Som to navn på samme bygning",
+            "Som to navn på samme museumsavdeling",
+            "Som to separate kulturminner"
+          ],
+          "answer": "Som to separate kulturminner",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Kulturrådets liste fører São Sebastião-kapellet og museet under ulike oppføringer og dekret.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_quiz_separate",
+          "claim_basis": "Kulturrådets liste fører São Sebastião-kapellet og museet under ulike oppføringer og dekret.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_5f0618bb78c0",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_5f0618bb78c0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_registered",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_2_q6",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan står eierformen for kapellet oppført i kulturrådets liste fra 2017?",
+          "options": [
+            "Kommunal",
+            "Delstatlig",
+            "Privat",
+            "Føderal"
+          ],
+          "answer": "Privat",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "I oversikten fra 2017 registrerer kulturrådet kapellet som privateid.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_quiz_registered",
+          "claim_basis": "I oversikten fra 2017 registrerer kulturrådet kapellet som privateid.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_5e253340e31a",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_5e253340e31a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_socialrole",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_2_q7",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva viser kombinasjonen av helgenfester og ballspill?",
+          "options": [
+            "Bare organiserte gudstjenester er dokumentert",
+            "Kapellet og omgivelsene ble også brukt som sosial møteplass",
+            "Alle spill ble brukt i selve gudstjenesten",
+            "Feiringene skjedde bare på museet"
+          ],
+          "answer": "Kapellet og omgivelsene ble også brukt som sosial møteplass",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Omtalen knytter både religiøse og sosiale hendelser til kapellet og dets møteplass.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_quiz_socialrole",
+          "claim_basis": "Omtalen knytter både religiøse og sosiale hendelser til kapellet og dets møteplass.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_b5ef89f960f4",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_b5ef89f960f4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_capela_sao_sebastiao_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hva kildene kan fortelle",
+      "questions": [
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_community",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_3_q1",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan viser kilden at møteplassen hadde betydning utover nærmiljøet?",
+          "options": [
+            "Den omtaler deltagelse fra andre lokalsamfunn",
+            "Den oppgir hvor mange som kom fra hver bydel",
+            "Den gir en liste over pilegrimer fra andre land",
+            "Den viser at alle besøkende betalte inngang"
+          ],
+          "answer": "Den omtaler deltagelse fra andre lokalsamfunn",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Kommunen beskriver deltakere fra flere lokalsamfunn, men gir ingen statistikk over hvor mange som kom.",
+          "difficulty": 3,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_quiz_community",
+          "claim_basis": "Kommunen beskriver deltakere fra flere lokalsamfunn, men gir ingen statistikk over hvor mange som kom.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_01d94a2adac8",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_01d94a2adac8"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_address",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_3_q2",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva gir best belegg for hvilket São Sebastião-kapell historikken beskriver?",
+          "options": [
+            "Museumsadressen i overskriften alene",
+            "Et kartpunkt for et kapell med et annet helgennavn",
+            "Navnet på museet alene",
+            "Brødteksten om Morro Albino og verneregisteret"
+          ],
+          "answer": "Brødteksten om Morro Albino og verneregisteret",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Brødteksten identifiserer kapellet i Morro Albino, og verneregisteret skiller dette kapellet fra museet.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_quiz_address",
+          "claim_basis": "Brødteksten identifiserer kapellet i Morro Albino, og verneregisteret skiller dette kapellet fra museet.",
+          "source": [
+            "viva",
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            },
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_a7026e4206cb",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_a7026e4206cb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_work",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_3_q3",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva kan vi ikke fastslå ut fra omtalen av bidragene til byggingen?",
+          "options": [
+            "At byggegrunn ble donert",
+            "At beboere bidro med arbeid",
+            "Hvem som ga hvert enkelt materialbidrag",
+            "At kommunen omtaler byggingen i Morro Albino"
+          ],
+          "answer": "Hvem som ga hvert enkelt materialbidrag",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Omtalen gir typer bidrag fra nærmiljøet, men navngir ikke giverne for hvert bidrag.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_quiz_work",
+          "claim_basis": "Omtalen gir typer bidrag fra nærmiljøet, men navngir ikke giverne for hvert bidrag.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_7b4a6385c570",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_7b4a6385c570"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_oral",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_3_q4",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva ville gi mest innsikt i hvordan søndagssamlingene foregikk?",
+          "options": [
+            "En oversikt over mål på takstolene",
+            "Daterte bilder og minner fra samlingene",
+            "En generell beskrivelse av tomtegrenser",
+            "Et kart som viser kjøretid i dag"
+          ],
+          "answer": "Daterte bilder og minner fra samlingene",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Møtenes praksis undersøkes best gjennom dokumentasjon av konkrete sammenkomster og deltakere.",
+          "difficulty": 3,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_quiz_oral",
+          "claim_basis": "Møtenes praksis undersøkes best gjennom dokumentasjon av konkrete sammenkomster og deltakere.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_03834c280fa5",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_03834c280fa5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_intangible",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_3_q5",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken forskjell er viktig når du dokumenterer kapellet og den gamle spilltradisjonen?",
+          "options": [
+            "Bygget er et fysisk objekt, mens spilltradisjonen er en sosial praksis",
+            "Begge er fysiske bygninger med hver sin inngang",
+            "Spilltradisjonen er en vernekategori som automatisk omfatter hele bydelen",
+            "Kapellbygget eksisterer bare som et muntlig minne"
+          ],
+          "answer": "Bygget er et fysisk objekt, mens spilltradisjonen er en sosial praksis",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Bygningen kan beskrives gjennom fysiske og formelle spor, mens tradisjonen krever kilder til hva folk gjorde sammen.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_quiz_intangible",
+          "claim_basis": "Bygningen kan beskrives gjennom fysiske og formelle spor, mens tradisjonen krever kilder til hva folk gjorde sammen.",
+          "source": [
+            "viva",
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            },
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_a52fd644ba8d",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_a52fd644ba8d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_gift",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_3_q6",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva må undersøkes for å skille den historiske gaven av grunn fra dagens eierforhold?",
+          "options": [
+            "Et bilde av en helgenfest fra ukjent år",
+            "En liste over spill som ble spilt ved kapellet",
+            "En generell omtale av kirkebygg i regionen",
+            "Tinglyste dokumenter og eventuelle senere overdragelser"
+          ],
+          "answer": "Tinglyste dokumenter og eventuelle senere overdragelser",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "En eldre omtalt grunndonasjon kan ikke alene dokumentere eierskap i dag.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_quiz_gift",
+          "claim_basis": "En eldre omtalt grunndonasjon kan ikke alene dokumentere eierskap i dag.",
+          "source": [
+            "viva",
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+              "title": "Viva Criciúma: historikk for Capela São Sebastião"
+            },
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_c01c3b96954b",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_c01c3b96954b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_sebastiao_mapping",
+          "quiz_id": "historie_criciuma_capela_sao_sebastiao_set_3_q7",
+          "targetId": "criciuma_capela_sao_sebastiao",
+          "placeId": "criciuma_capela_sao_sebastiao",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket grunnlag trengs før et offentlig inngangspunkt for kapellet tegnes inn?",
+          "options": [
+            "En vernedato som deles med et annet kapell",
+            "En aktuell, stedfestet bekreftelse på inngang og lovlig adgang",
+            "Et museumspunkt hentet fra samme nettsted",
+            "En gammel omtale av et arrangement i bydelen"
+          ],
+          "answer": "En aktuell, stedfestet bekreftelse på inngang og lovlig adgang",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Identitet og vern må holdes atskilt fra dagens verifiserte adkomst.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_capela_sao_sebastiao_quiz_mapping",
+          "claim_basis": "Identitet og vern må holdes atskilt fra dagens verifiserte adkomst.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_capela_sao_sebastiao_ff4b67c8e731",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_capela_sao_sebastiao_ff4b67c8e731"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

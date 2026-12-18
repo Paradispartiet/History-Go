@@ -1,0 +1,641 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "naeringsliv",
+  "targetId": "criciuma_casarao_atafona",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1998,
+    "selection_sha256": "1d7deb6e456a464e9d110b07b5234a35bcceba923a3b38d0c255804a24c5790b",
+    "category_id": "naeringsliv",
+    "target_id": "criciuma_casarao_atafona"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/naeringsliv/naeringslivpensum_canonical_v4_5.json",
+      "bytes": 33041,
+      "sha256": "d9ceba9645ed472e0448e274cac37ff09bb2de84c54abe44d99d59c7a260f2fd",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
+      "bytes": 383560,
+      "sha256": "6c7c48150ebdb77d07177d015bbfe104d0eb5d206c6a9104f4bc52a7e0ee0bbe",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/naeringsliv/fagkart_naeringsliv_canonical_v4_5.json",
+      "bytes": 305981,
+      "sha256": "40a00fa3910248b779763d7746760140509741410aa046d4f694c367e7c6e345",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+      "bytes": 89971,
+      "sha256": "a109a5e6eaab0f96fdb0b14aa8139a35714b67473efa860a3f1a8448a204cad3",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/naeringsliv/supersetQUIZMAL_naeringsliv.json",
+      "bytes": 17470,
+      "sha256": "f6c4a94ebfa99cff3042ae3398ab92d633150d8fc6f4bd16d7b71679540c9585",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18213,
+      "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/naeringsliv/criciuma_casarao_atafona.json",
+      "bytes": 11176,
+      "sha256": "2b768d2b58dfc3d251f53ecba0b48bb3ed5dfacbe62dde9795f82a0cea584a73"
+    },
+    "target": {
+      "path": "data/places/by/america/brazil/criciuma/places_criciuma_04/criciuma_casarao_atafona.json",
+      "bytes": 1989,
+      "sha256": "ea0d0c7752e24a6bee596c5b72470c1d9afaa56f017f51d06c115df9b27a8c99"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 158,
+      "selection_sha256": "081186cbaa1f9b8c0c1b7628eb6b43a092c3e92dbbb03442d0e036237bdb33ae"
+    },
+    "relations": [],
+    "stories": []
+  },
+  "planned_quiz_file": "data/quiz/naeringsliv/criciuma_casarao_atafona_sets.json",
+  "source_registry": {
+    "viva": {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/28",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: møllebygning og regional tradisjon"
+    },
+    "fcc": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-um-marco-na-historia-do-distrito-do-Rio-Maina/18306",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Fundação Cultural: mekanismen og Matemática na Atafona"
+    },
+    "opening": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-e-inaugurado-com-show-nacional-homenagens-e-resgate-historico/13253",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Fundação Cultural: mølledemonstrasjonen ved parkåpningen"
+    },
+    "build": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2011-25-06-2018.pdf#page=30",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Diário Oficial 2011: materialanskaffelse"
+    },
+    "may": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2237-30-05-2019.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Diário Oficial 2237: konkurranse 002/FME, uten budgivere"
+    },
+    "july": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2280-31-07-2019.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Diário Oficial 2280: 006/FME, ikke endelig tildeling"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/naeringsliv/",
+      "data/quizcards/naeringsliv/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Ti eksisterende kildepåstander beholdes. Utlysning og demonstrasjon skilles fra tildeling, drift og dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett dekker møllemekanisme og matforedling, undervisning og avgrenset offentlig dokumentasjon."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og mølledrift",
+    "Endelig tildeling eller restaurantåpning",
+    "Opprinnelsen til de enkelte mølledelene"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 6,
+      "emner": 38,
+      "topic_hooks": 60,
+      "methods": 27
+    },
+    "candidate_emner": [
+      {
+        "id": "em_naering_arbeid_verdiskaping",
+        "title": "Arbeid og verdiskaping",
+        "score": 100
+      },
+      {
+        "id": "em_naering_eiendom_kapital_byutvikling",
+        "title": "Eiendom, kapital og byutvikling",
+        "score": 100
+      },
+      {
+        "id": "em_naering_forbruk_marked",
+        "title": "Forbruk og marked",
+        "score": 100
+      },
+      {
+        "id": "em_naering_usynlig_arbeid",
+        "title": "Usynlig arbeid",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "arbeid_som_verdiskaping",
+        "title": "Arbeid som verdiskaping",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "automatisering_arbeid",
+        "title": "Automatisering og arbeid",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "finansdistrikt",
+        "title": "Finansdistrikt og symbolsk økonomi",
+        "category_id": "kapital_eierskap_finans",
+        "score": 10
+      },
+      {
+        "id": "forbrukeradferd",
+        "title": "Forbrukeradferd",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "handel_som_bystruktur",
+        "title": "Handel som bystruktur",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "handelens_arbeid",
+        "title": "Handelens arbeid",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "innovasjonens_blindsoner",
+        "title": "Innovasjonens blindsoner",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "investering_eiendom",
+        "title": "Investering og eiendom",
+        "category_id": "kapital_eierskap_finans",
+        "score": 10
+      },
+      {
+        "id": "marked_og_ulikhet",
+        "title": "Marked og ulikhet",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "merkevare_status",
+        "title": "Merkevare og status",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "okonomiens_blindsoner",
+        "title": "Økonomiens blindsoner",
+        "category_id": "makt_regulering_baerekraft",
+        "score": 10
+      },
+      {
+        "id": "omstilling_av_naeringsrom",
+        "title": "Omstilling av næringsrom",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "plattformokonomi",
+        "title": "Plattformøkonomi",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "profesjon_kompetanse",
+        "title": "Profesjon og kompetanse",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "tjenester_og_servicearbeid",
+        "title": "Tjenester og servicearbeid",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "transport_og_arbeid",
+        "title": "Transport og arbeid",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "ulikhet_og_ekskludering",
+        "title": "Ulikhet og ekskludering",
+        "category_id": "makt_regulering_baerekraft",
+        "score": 10
+      },
+      {
+        "id": "usynlig_arbeid",
+        "title": "Usynlig arbeid",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "arbeid_produksjon_verdiskaping",
+      "kapital_eierskap_finans",
+      "handel_forbruk_marked"
+    ],
+    "emne_ids": [
+      "em_naering_arbeid_verdiskaping",
+      "em_naering_eiendom_kapital_byutvikling",
+      "em_naering_forbruk_marked",
+      "em_naering_usynlig_arbeid"
+    ],
+    "topic_hook_ids": [
+      "arbeid_som_verdiskaping",
+      "automatisering_arbeid",
+      "finansdistrikt",
+      "forbrukeradferd"
+    ],
+    "method_ids": [
+      "met_naering_arbeidslivsanalyse",
+      "met_naering_verdiskapingsanalyse",
+      "met_naering_automatiseringsanalyse",
+      "met_naering_romlig_okonomisk_analyse"
+    ],
+    "thinker_ids": [],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Casarão huser mølla i Parque dos Imigrantes.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Mølla drives av vann via et vannhjul.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Et tannhjulssystem overfører bevegelsen til kvernsteinen.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunen beskriver slike møller i Sør-Santa Catarina som redskaper for blant annet maismel og produkter av kassava.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_demo",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Ved åpningen viste kommunen hvordan atafonaen malte mais til mel.",
+      "source_ids": [
+        "opening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_05",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunens kunngjøring fra 2018 gjaldt kjøp av materialer til å bygge mølla i parken.",
+      "source_ids": [
+        "build"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_observed",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Turistportalen omtaler flere råvarer i regionen mens åpningsreferatet beskriver én konkret demonstrasjon med mais.",
+      "source_ids": [
+        "viva",
+        "opening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_forbruk_marked"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_07",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Bruksretten som ble lyst ut i 2019 gjaldt restaurant- eller kafédrift.",
+      "source_ids": [
+        "may"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_06",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunens dokument fra mai 2019 oppgir 377,60 kvadratmeter for det navngitte anlegget i en utlysning.",
+      "source_ids": [
+        "may"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_upper",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Julireferatet knytter det utlyste arealet til bygningens øvre hovedsal.",
+      "source_ids": [
+        "july"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_08",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunen daterer undervisningsprosjektet til 2019.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_usynlig_arbeid"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_09",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Matemática na Atafona kobler matematikk med Criciúmas historie.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_usynlig_arbeid"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_10",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Lærerne på hver skole planla timene.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_usynlig_arbeid"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_no_bid",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "I mai møtte ingen budgivere, mens kommisjonen i juli underkjente den eneste deltakeren i den aktuelle vurderingen.",
+      "source_ids": [
+        "may",
+        "july"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_different_scope",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Tallene gjelder ulike konkurranseobjekter i dokumentene og er ikke sammenlignbare målinger av byggevolumet.",
+      "source_ids": [
+        "may",
+        "july"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_teaching",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "I undervisningsprosjektet ble vannhjulet og tannhjulene brukt som grunnlag for matematiske problemer.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_usynlig_arbeid"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_tender_limit",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Referatet dokumenterer planlagt servering og behandling av kvalifikasjoner, ikke endelig tildeling eller åpning.",
+      "source_ids": [
+        "july"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_movement",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kraftoverføring handler her om den mekaniske forbindelsen fra vannhjulet gjennom tannhjulene til kvernsteinen.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_processing",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Å male mais til mel er et foredlingstrinn som endrer råvaren før videre matlaging.",
+      "source_ids": [
+        "viva",
+        "opening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_award",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En tildelingsbeslutning eller kontrakt kan dokumentere utfallet som det foreløpige julireferatet ikke dokumenterer.",
+      "source_ids": [
+        "july"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_operation",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Dagens anledning til å se drift krever en aktuell kilde med program og besøksvilkår fra den ansvarlige.",
+      "source_ids": [
+        "opening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_forbruk_marked"
+    }
+  ],
+  "story_units": [],
+  "set_plan": [
+    {
+      "set_id": "naeringsliv_criciuma_casarao_atafona_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casarao_atafona_01",
+        "claim_criciuma_casarao_atafona_02",
+        "claim_criciuma_casarao_atafona_03",
+        "claim_criciuma_casarao_atafona_04",
+        "claim_criciuma_casarao_atafona_quiz_demo",
+        "claim_criciuma_casarao_atafona_05",
+        "claim_criciuma_casarao_atafona_quiz_observed"
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_casarao_atafona_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casarao_atafona_07",
+        "claim_criciuma_casarao_atafona_06",
+        "claim_criciuma_casarao_atafona_quiz_upper",
+        "claim_criciuma_casarao_atafona_08",
+        "claim_criciuma_casarao_atafona_09",
+        "claim_criciuma_casarao_atafona_10",
+        "claim_criciuma_casarao_atafona_quiz_no_bid"
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_casarao_atafona_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casarao_atafona_quiz_different_scope",
+        "claim_criciuma_casarao_atafona_quiz_teaching",
+        "claim_criciuma_casarao_atafona_quiz_tender_limit",
+        "claim_criciuma_casarao_atafona_quiz_movement",
+        "claim_criciuma_casarao_atafona_quiz_processing",
+        "claim_criciuma_casarao_atafona_quiz_award",
+        "claim_criciuma_casarao_atafona_quiz_operation"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

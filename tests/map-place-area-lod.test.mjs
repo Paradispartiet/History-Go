@@ -153,7 +153,7 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
   const markers = [];
   const layers = new Map();
   const sources = new Map();
-  const canvas = { addEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0 }) };
+  const canvas = { addEventListener() {}, removeEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0 }) };
 
   class FakeMarker {
     constructor(options) { this.element = options.element; this.anchor = options.anchor; }
@@ -278,32 +278,35 @@ test("Badge-markører vises på alle zoom, og gamle prikker er reversible", () =
 });
 
 
-test("Badge-størrelse synker kontinuerlig ved utzoom og er markant større ved maksimal zoom", () => {
+test("Ordinære badges bruker én kontinuerlig og begrenset 5–12 px kurve", () => {
   for (const [name, code] of [["TypeScript", source], ["legacy", legacy], ["web", dist]]) {
     const functionCode = code.match(/function mapBadgeDiameter\(zoom\) \{[\s\S]*?\n\s*\}/)?.[0];
+    const nativeCode = code.match(/function nativeDetailBadgeDiameter\(zoom\) \{[\s\S]*?\n\s*\}/)?.[0];
     assert.ok(functionCode, name + ": missing Badge sizing function");
+    assert.ok(nativeCode, name + ": missing native Badge sizing function");
     const size = vm.runInNewContext("(" + functionCode + ")");
-    const zooms = [4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 21, 22];
-    const values = zooms.map(size);
-    for (let i = 1; i < values.length; i++) {
-      assert.ok(zooms[i] <= 8 ? values[i] >= values[i - 1] : values[i] > values[i - 1], name + ": Badge size must grow with zoom " + zooms[i]);
+    const nativeSize = vm.runInNewContext("(" + nativeCode + ")", { mapBadgeDiameter: size });
+    let previous = 5;
+    for (let zoom = -8; zoom <= 30; zoom += 0.125) {
+      const diameter = size(zoom);
+      assert.ok(Number.isFinite(diameter) && diameter >= 5 && diameter <= 12, name + ": bounds at " + zoom);
+      assert.ok(diameter >= previous, name + ": monotone at " + zoom);
+      assert.equal(nativeSize(zoom), diameter, name + ": identical native curve at " + zoom);
+      previous = diameter;
     }
-    assert.ok(size(6) <= 1.5, name + ": zoomed out badges must be compact");
-    assert.ok(size(10) < 4, name + ": city zoom must stay below four pixels");
-    assert.ok(size(15) > 28, name + ": Badge must become legible in neighborhood zoom");
-    assert.ok(size(16) > 45, name + ": Badge must grow strongly while zooming in");
-    assert.ok(size(17) > size(16) + 17, name + ": Badge must keep growing during close zoom");
-    assert.ok(size(13) >= 5 && size(13) <= 6, name + ": city overview badges must be about half their former diameter");
-    assert.ok(size(14) >= 8 && size(14) <= 10, name + ": district overview badges must stay compact");
-    assert.ok(Math.abs(size(14.0001) - size(14)) < 0.01, name + ": zoom transition must be continuous");
-    assert.ok(Math.abs(size(15.0001) - size(15)) < 0.01, name + ": close zoom transition must be continuous");
-    assert.ok(size(18) >= 80 && size(18) <= 85, name + ": close zoom should enlarge smoothly");
-    assert.ok(size(22) >= 150 && size(22) <= 160, name + ": maximum zoom badge must be much larger than before");
-    assert.equal(size(0), 1, name + ": min-size guard");
-    assert.equal(size(24), 160, name + ": max-size guard");
+    for (const [zoom, expected] of [[0, 5], [5, 5], [8, 5], [10, 6], [12, 7], [15, 8.5], [18, 10], [22, 12], [24, 12], [100, 12], [NaN, 5]]) {
+      assert.equal(size(zoom), expected, name + ": expected diameter at " + zoom);
+      assert.equal(nativeSize(zoom), expected, name + ": expected native diameter at " + zoom);
+    }
+    for (const zoom of [8, 22]) {
+      assert.ok(Math.abs(size(zoom - 0.0001) - size(zoom + 0.0001)) < 0.001, name + ": continuous clamp");
+    }
+    assert.equal((code.match(/element\.style\.boxSizing = "border-box"/g) || []).length, 2,
+      name + ": area and detail badges include their borders within the specified size");
   }
   assert.match(source, /function setMarkerMode\(nextMode\)/, "dot rollback must remain available");
 });
+
 
 test("områdemarkører bruker faktisk Badge-kurven ved utzooming", () => {
   const css = read("css/map.css");
@@ -343,7 +346,7 @@ test("merkene oppdaterer størrelse under faktisk zoom på både område- og det
     assert.match(code, /MAP\.on\("zoom", updatePlaceAreaDomMarkerSizes\)/, name + ": område-Badges må følge zoom");
     assert.match(code, /MAP\.on\("zoom", updateNativeDetailDotSizes\)/, name + ": detalj-Badges må følge zoom");
     assert.match(code, /const side = showBadge \? mapBadgeDiameter\(zoom\)/, name + ": område-Badges må bruke felles størrelseskurve");
-    assert.match(code, /if \(isBadgeMarkerMode\(\)\) return mapBadgeDiameter\(zoom\)/, name + ": detalj-Badges må bruke samme kurve");
+    assert.match(code, /function nativeDetailBadgeDiameter\(zoom\) \{\s*return mapBadgeDiameter\(zoom\);\s*\}/, name + ": detalj-Badges må bruke samme kurve");
   }
 });
 

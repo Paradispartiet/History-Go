@@ -841,11 +841,8 @@
       return markerMode;
     }
     function mapBadgeDiameter(zoom) {
-      const distant = 2 * Math.pow(1.3, Math.min(zoom, 11) - 8);
-      if (zoom <= 11) return Math.max(1, distant * 0.5);
-      const close = distant * Math.pow(1.6, Math.min(zoom, 16) - 11);
-      const overviewScale = Math.min(1, 0.5 + 0.5 * Math.max(0, zoom - 14));
-      return Math.min(160, (close + 18 * Math.max(0, zoom - 16)) * overviewScale);
+      if (Number.isNaN(zoom)) return 5;
+      return Math.max(5, Math.min(12, 5 + (zoom - 8) * 0.5));
     }
     function badgeCategoryId(value) {
       var _a2;
@@ -894,8 +891,7 @@
       return Math.max(3.5, Math.min(8.5, 3.5 + (zoom - PLACE_DETAIL_MIN_ZOOM) * 0.78));
     }
     function nativeDetailBadgeDiameter(zoom) {
-      if (isBadgeMarkerMode()) return mapBadgeDiameter(zoom);
-      return Math.max(18, Math.min(42, 18 + (zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 8));
+      return mapBadgeDiameter(zoom);
     }
     function hideNativeDetailLabels() {
       for (const entry of [...placeAreaMarkers.values(), ...placeDetailMarkers.values()]) {

@@ -68,6 +68,7 @@ function ensureSectionNav(shell: HTMLElement, place: PlaceSheetPlace): HTMLEleme
     nav.setAttribute("data-hg-place-sheet-nav", "1");
     nav.setAttribute("aria-label", "Hopp til del av stedet");
     nav.innerHTML = NAV_ITEMS.map(([id, label]) => `<button type="button" data-hg-place-sheet-jump="${id}" hidden>${label}</button>`).join("");
+    nav.querySelector('[data-hg-place-sheet-jump="sources"]')?.setAttribute("aria-haspopup", "dialog");
     nav.addEventListener("click", event => {
       const button = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-hg-place-sheet-jump]") : null;
       if (!(button instanceof HTMLElement) || !nav?.contains(button)) return;
@@ -75,6 +76,11 @@ function ensureSectionNav(shell: HTMLElement, place: PlaceSheetPlace): HTMLEleme
       const placeId = text(shell.dataset.placeId);
       if (!target || !placeId) return;
       event.preventDefault();
+      // The sources are already hydrated when this entry is visible. Avoid remounting the reading surface.
+      if (target === "sources") {
+        event.stopPropagation();
+        if (runtime.HGPlaceUnifiedSurface?.scrollToSection?.(target)) return;
+      }
       const open = runtime.HGPlaceUnifiedSurface?.open;
       if (typeof open === "function") {
         void Promise.resolve(open(placeId, target));
@@ -91,7 +97,7 @@ function ensureSectionNav(shell: HTMLElement, place: PlaceSheetPlace): HTMLEleme
 }
 
 function hasSectionContent(shell: HTMLElement, placeId: string, sectionId: string): boolean {
-  const section = shell.querySelector<HTMLElement>(`[data-hg-place-sheet-section="${sectionId}"]`);
+  const section = (sectionId === "sources" ? card() : shell)?.querySelector<HTMLElement>(`[data-hg-place-sheet-section="${sectionId}"]`);
   if (!(section instanceof HTMLElement) || section.hidden) return false;
 
   // Compatibility sections load asynchronously and must belong to this Place,
@@ -101,7 +107,7 @@ function hasSectionContent(shell: HTMLElement, placeId: string, sectionId: strin
 
   if (sectionId === "sources") {
     // The Sources owner can render an empty-state message; that is not content.
-    return Boolean(section.querySelector(".hg-place-source-list li, .hg-place-source-link-list a"));
+    return Boolean(section.querySelector(".hg-place-source-list li, .hg-place-source-link-list a, .hg-place-image-credit"));
   }
 
   const owner = section.querySelector<HTMLElement>(
@@ -136,7 +142,7 @@ function observeSectionNav(shell: HTMLElement): void {
       });
       if (sectionsChanged) syncSectionNav(shell);
     });
-    sectionNavObserver.observe(shell, {
+    sectionNavObserver.observe(card() || shell, {
       subtree: true, childList: true, attributes: true,
       attributeFilter: ["hidden", "aria-hidden", "data-place-id", "data-collection-item-count", "data-collection-id"]
     });
@@ -169,6 +175,8 @@ function ensureShell(place: PlaceSheetPlace): HTMLElement | null {
     rootBody.prepend(shell);
   }
 
+  const previousSources = root.querySelector<HTMLDialogElement>('dialog[data-hg-place-sheet-section="sources"]');
+  if (previousSources?.open && text(shell.dataset.placeId) !== text(place.id)) previousSources.close();
   shell.dataset.placeId = text(place.id);
   ensureSectionNav(shell, place);
   root.dataset.hgPlaceSheetPhase = "6";
@@ -337,6 +345,9 @@ export function restoreLegacyPlaceCardStructure(): void {
   if (sideStack instanceof HTMLElement) legacyGrid.appendChild(sideStack);
   if (events instanceof HTMLElement) legacyGrid.appendChild(events);
 
+  const sources = root.querySelector<HTMLDialogElement>(':scope > dialog[data-hg-place-sheet-section="sources"]');
+  if (sources?.open) sources.close("legacy-restore");
+  sources?.remove();
   shell?.remove();
   root.querySelector(':scope > [data-hg-place-sheet-nav="1"]')?.remove();
   root.classList.remove("is-place-sheet-phase1", "is-place-sheet-direct");

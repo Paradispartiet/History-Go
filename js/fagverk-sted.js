@@ -300,16 +300,23 @@
     const rows = [["image", "Stedsbilde"], ["frontImage", "Stående bilde"]].map(([field, label]) => {
       const path = text(place?.[field]);
       const meta = place?.[field + "Meta"];
-      if (!/^bilder\/places\/[a-z0-9_/-]+\.webp$/i.test(path) || path.includes("..") ||
-          meta?.source !== "wikimedia_commons" || meta.license !== "CC BY-SA 4.0" ||
-          !text(meta.creator) || !text(meta.credit) || !text(meta.transformation)) return "";
+      const license = /^CC BY-SA (3\.0|4\.0)$/.exec(text(meta?.license));
+      const transformation = text(meta?.transformation || meta?.localCopyNote || meta?.note);
+      if (!/^bilder\/places\/[a-z0-9_/-]+\.(webp|png|jpe?g)$/i.test(path) || path.includes("..") ||
+          !license || !text(meta?.creator || meta?.author) || !text(meta?.credit) || !transformation) return "";
       let source;
       try {
-        const url = new URL(text(meta.sourcePage));
-        if (url.origin !== "https://commons.wikimedia.org" || !url.pathname.startsWith("/wiki/File:") || url.username || url.password) return "";
+        const url = new URL(text(meta.sourcePage || meta.source));
+        const commons = url.origin === "https://commons.wikimedia.org" && url.pathname.startsWith("/wiki/File:");
+        const localHistory = url.origin === "https://lokalhistoriewiki.no" && url.pathname.startsWith("/wiki/Fil:");
+        if ((!commons && !localHistory) || url.username || url.password) return "";
         source = url.href;
       } catch { return ""; }
-      return `<li class="hg-active-photo-credit"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(meta.credit)} · <a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">Originalfoto</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a><p>${escapeHtml(meta.transformation)}</p></li>`;
+      const illustration = meta.imageKind === "illustration" || meta.source === "history_go_editorial_illustration";
+      const disclosure = illustration ? " · Illustrasjon – ikke fotografi" : "";
+      const sourceLabel = illustration ? "Fotoreferanse" : "Originalfoto";
+      const licenseUrl = `https://creativecommons.org/licenses/by-sa/${license[1]}/`;
+      return `<li class="hg-active-photo-credit"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(meta.credit)}${disclosure} · <a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a> · <a href="${licenseUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(meta.license)}</a><p>${escapeHtml(transformation)}</p></li>`;
     }).filter(Boolean);
     return rows.join("");
   }
@@ -364,7 +371,15 @@
 
     try {
       if (!placeId) throw new Error('Mangler place-parameter.');
-      const [registry, place] = await Promise.all([fetchJson(REGISTRY_URL), loadPlace(placeId)]);
+      const registry = await fetchJson(REGISTRY_URL);
+      // Digital city content is not in the global map index. The curated registry
+      // already records its canonical source, which DataHub checks for this id.
+      const sourceFile = text(registry?.placeLinks?.[placeId]?.sourceFile);
+      const canonicalSource = /^places\/[a-z0-9_/-]+\.json$/i.test(sourceFile);
+      const registeredPlace = canonicalSource
+        ? await global.DataHub.loadFullPlace(placeId, { bust: true, sourceFile }).catch(() => null)
+        : null;
+      const place = registeredPlace || await loadPlace(placeId);
       if (!place) throw new Error(`Fant ikke canonical sted: ${placeId}`);
       document.body.dataset.placeId = placeId;
 
