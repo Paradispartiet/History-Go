@@ -8,7 +8,10 @@ const legStatus={pending:'Planlagt',active:'Pågår',completed:'Fullført'};
 export function mountSocietyPilot(doc){
  const panel=doc?.getElementById('civiLifestorySection');
  if(!panel||doc.getElementById('civiSocietyPreview'))return false;
- let state=null;
+ let state=null,worker=null,pending=false,requestId=0,lastMinute=null;
+ if(typeof Worker==='function'){
+  try{worker=new Worker(new URL('../ai/society-preview-worker.mjs',import.meta.url),{type:'module'});}catch(error){console.warn('[CivicationSocietyPilot worker]',error);}
+ }
  const el=(tag,text,parent)=>{const e=doc.createElement(tag);if(text!==null)e.textContent=text;parent.appendChild(e);return e;};
  const section=el('section',null,panel);section.id='civiSocietyPreview';section.setAttribute('aria-label','Samfunnssimulering – testpilot');
  el('h3','Samfunnssimulering – testpilot',section);
@@ -16,14 +19,30 @@ export function mountSocietyPilot(doc){
  const controls=el('div',null,section),feedback=el('p','Pilot ikke startet.',section);feedback.setAttribute('role','status');
  const output=el('div',null,section);
  const button=(label,action)=>{const b=el('button',label,controls);b.type='button';b.className='civi-btn secondary';b.addEventListener('click',action);return b;};
- const start=button('Start med 12 innbyggere',()=>run(()=>createSocietyPreview(12)));
- const two=button('Simuler 2 timer',()=>run(()=>advanceSocietyPreview(state,120)));
- const day=button('Simuler 1 døgn',()=>run(()=>advanceSocietyPreview(state,1440)));
- const large=button('Start med 108 innbyggere',()=>run(()=>createSocietyPreview(108)));
+ const start=button('Start med 12 innbyggere',()=>dispatch('start',12));
+ const two=button('Simuler 2 timer',()=>dispatch('advance',120));
+ const day=button('Simuler 1 døgn',()=>dispatch('advance',1440));
+ const large=button('Start med 108 innbyggere',()=>dispatch('start',108));
  two.disabled=day.disabled=true;
- function run(next){
-  try{
-   const candidate=next(),v=societyPreviewView(candidate);state=candidate;
+ function controlsForMinute(){
+  start.disabled=large.disabled=pending||lastMinute!==null;
+  two.disabled=pending||lastMinute===null||lastMinute+120>30*1440;
+  day.disabled=pending||lastMinute===null||lastMinute+1440>30*1440;
+ }
+ function fail(error){pending=false;controlsForMinute();feedback.textContent='Testpiloten kunne ikke oppdateres. Forrige visning er bevart.';console.warn('[CivicationSocietyPilot]',error);}
+ function dispatch(action,value){
+  if(pending)return;
+  if(!worker){
+   try{const candidate=action==='start'?createSocietyPreview(value):advanceSocietyPreview(state,value);const v=societyPreviewView(candidate);state=candidate;render(v);}catch(error){fail(error);}return;
+  }
+  pending=true;controlsForMinute();feedback.textContent='Simulerer – du kan fortsatt bruke resten av siden.';
+  try{worker.postMessage({id:++requestId,action,...(action==='start'?{count:value}:{minutes:value})});}catch(error){fail(error);}
+ }
+ if(worker){
+  worker.addEventListener('message',({data})=>{if(!pending||data?.id!==requestId)return;if(!data.ok){fail(data.error);return;}try{render(data.view);}catch(error){fail(error);}});
+  worker.addEventListener('error',error=>{worker.terminate();worker=null;pending=false;lastMinute=null;output.replaceChildren();controlsForMinute();feedback.textContent='Simuleringstråden stoppet. Start en ny testpilot.';console.warn('[CivicationSocietyPilot worker]',error);});
+ }
+ function render(v){
    output.replaceChildren();
    el('h4',v.minute===30*1440?'30 simulerte døgn fullført':'Dag '+(Math.floor(v.minute/1440)+1)+' kl. '+clock(v.minute),output);
    const stats=el('dl',null,output);
@@ -50,8 +69,7 @@ export function mountSocietyPilot(doc){
     }
    }
    feedback.textContent='Simulert tilstand oppdatert. Ingen endring i spillerens spill.';
-   start.disabled=large.disabled=true;two.disabled=v.minute+120>30*1440;day.disabled=v.minute+1440>30*1440;
-  }catch(error){feedback.textContent='Testpiloten kunne ikke oppdateres. Forrige tilstand er bevart.';console.warn('[CivicationSocietyPilot]',error);}
+   lastMinute=v.minute;pending=false;controlsForMinute();
  }
  return true;
 }
