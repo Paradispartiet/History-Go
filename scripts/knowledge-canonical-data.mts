@@ -4,6 +4,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { mergePreservedKnowledgeUnits } from './preserved-knowledge-units.mts';
+import { buildFilmPreview } from './film-knowledge-preview.mts';
 
 type JsonObject = Record<string, any>;
 type QuestionRow = {
@@ -734,7 +735,24 @@ async function runLegacyReaderAudit(): Promise<JsonObject> {
   return report;
 }
 
+async function runFilmKnowledgePreview(): Promise<void> {
+  if (WRITE || CHECK || AUDIT_ONLY || LEGACY_ONLY) throw new Error('Film Knowledge preview cannot be combined with registry modes.');
+  const review = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_identity_review_phase36_v1.json'));
+  const manifest = await readJson<JsonObject>(QUIZ_MANIFEST);
+  const fag = await readJson<JsonObject>(FAG_MANIFEST);
+  const catalog = await readJson<JsonObject[]>(path.join(ROOT, 'data/fag', fag.film_tv.emner));
+  const supplemental = await subjectCanonicalRegistries();
+  const paths = [UNIT_REGISTRY_PATH, ...Object.values(supplemental).map(config => path.join(KNOWLEDGE_ROOT, clean(config.knowledge_units)))];
+  const units = (await Promise.all(paths.map(file => readJson<JsonObject>(file)))).flatMap(registry => registry.units);
+  const preview = buildFilmPreview({review, units, emner: catalog, manifestFiles: manifestFiles(manifest)}, stableId, normalize);
+  console.log(JSON.stringify(preview, null, 2));
+}
+
 async function main(): Promise<void> {
+  if (process.argv.includes('--film-knowledge-preview')) {
+    await runFilmKnowledgePreview();
+    return;
+  }
   if (LEGACY_ONLY) {
     const legacy = await runLegacyReaderAudit();
     console.log(`Legacy Knowledge audit: ${legacy.active.length} active reference(s).`);

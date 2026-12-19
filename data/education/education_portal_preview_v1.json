@@ -1,0 +1,117 @@
+{
+  "schema": "history_go_education_portal_preview_v1",
+  "status": "preview_only",
+  "sourceRegistry": "data/education/institution_registry_v1.json",
+  "portalRegistry": "data/fagverk/fagverk_portal.json",
+  "mode": {
+    "parameter": "education",
+    "value": "1",
+    "route": "fagverk-forside.html?education=1",
+    "defaultRoute": "fagverk-forside.html",
+    "activation": "explicit_query_only"
+  },
+  "policy": {
+    "curriculumOwner": "existing_fagverk",
+    "credentials": "internal_learning_only",
+    "certificationEnabled": false,
+    "externalResourceLinksEnabled": false,
+    "newProgressStorage": false
+  },
+  "institutions": [
+    {
+      "institutionId": "by",
+      "inventoryFile": "data/education/architecture_university_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "historie",
+      "inventoryFile": "data/education/history_university_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "kunst",
+      "inventoryFile": "data/education/art_university_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "litteratur",
+      "inventoryFile": "data/education/language_literature_university_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "media",
+      "inventoryFile": "data/education/media_academy_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "musikk",
+      "inventoryFile": "data/education/music_university_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "naeringsliv",
+      "inventoryFile": "data/education/business_school_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "natur",
+      "inventoryFile": "data/education/nature_university_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "politikk",
+      "inventoryFile": "data/education/society_university_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "psykologi",
+      "inventoryFile": "data/education/psykoakademiet_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "helse",
+      "inventoryFile": "data/education/medical_university_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "utdanning",
+      "inventoryFile": "data/education/pedagogy_academy_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "religion",
+      "inventoryFile": "data/education/religion_academy_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "scenekunst",
+      "inventoryFile": "data/education/performing_arts_academy_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "sport",
+      "inventoryFile": "data/education/football_school_inventory_v1.json",
+      "scope": "football_school_only"
+    },
+    {
+      "institutionId": "subkultur",
+      "inventoryFile": "data/education/subculture_academy_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "vitenskap",
+      "inventoryFile": "data/education/science_university_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "filosofi",
+      "inventoryFile": "data/education/philosophy_academy_inventory_v1.json",
+      "scope": "institution_inventory"
+    },
+    {
+      "institutionId": "film_tv",
+      "inventoryFile": "data/education/film_academy_inventory_v1.json",
+      "scope": "institution_inventory"
+    }
+  ]
+}

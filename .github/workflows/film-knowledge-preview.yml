@@ -1,0 +1,63 @@
+name: Film Knowledge generator preview
+
+on:
+  pull_request:
+    paths:
+      - 'data/education/film_academy_knowledge_identity_review_phase36_v1.json'
+      - 'scripts/film-knowledge-preview.mts'
+      - 'scripts/knowledge-canonical-data.mts'
+      - 'tests/film-knowledge-preview.test.mjs'
+      - '.github/workflows/film-knowledge-preview.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film-knowledge-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build canonical scripts
+        run: npm run build:scripts
+      - name: Verify canonical preview against complete registries
+        run: |
+          node --test tests/film-knowledge-preview.test.mjs
+          node dist/scripts/knowledge-canonical-data.mjs --film-knowledge-preview > "$RUNNER_TEMP/film-preview-first.json"
+          node dist/scripts/knowledge-canonical-data.mjs --film-knowledge-preview > "$RUNNER_TEMP/film-preview-second.json"
+          cmp "$RUNNER_TEMP/film-preview-first.json" "$RUNNER_TEMP/film-preview-second.json"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const preview = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/film-preview-first.json', 'utf8'));
+          const expected = ["ku_film_tv_beskj_ring_kan_endre_hvi_b22dafef75","ku_film_tv_bildehastighet_og_bilde__b96bfcc4f1","ku_film_tv_diegetisk_lyd_tilh_rer_f_6cee37de50","ku_film_tv_et_repeterbart_tv_format_198636f5ba","ku_film_tv_fargekontraster_kan_bruk_9490e37ca2","ku_film_tv_fortellingens_tidsrekkef_36476ab8a3","ku_film_tv_gravity_kombinerer_fotog_92202bf0c6","ku_film_tv_kamerabevegelse_figurbev_806bb41e39","ku_film_tv_mise_en_scene_omfatter_o_3f8feafb58","ku_film_tv_samme_dramatiske_konflik_94a77c5042","ku_film_tv_sjangerkonvensjoner_kan__e821419b56","ku_film_tv_sjangerrevisjon_kan_unde_27fe816cc0","ku_film_tv_transmedial_fortelling_f_e90f02c9a2"];
+          const actual = preview.rows.filter(row => row.disposition === 'new_identity_preview')
+            .map(row => row.previewKnowledgeUnitId).sort();
+          assert.deepEqual(actual, expected);
+          assert.equal(preview.existingRegistryUnits > 920, true);
+          assert.equal(preview.reviewedLinks, 52);
+          assert.equal(preview.reuseReferences, 1);
+          assert.equal(preview.registryWrites, 0);
+          assert.equal(preview.quizManifestWrites, 0);
+          assert.equal(preview.activation, 'none');
+          console.log(JSON.stringify({ newIds: actual, existingRegistryUnits: preview.existingRegistryUnits,
+            reviewedLinks: preview.reviewedLinks, reuseReferences: preview.reuseReferences,
+            status: preview.status, registryWrites: preview.registryWrites, quizManifestWrites: preview.quizManifestWrites }, null, 2));
+          NODE
+      - name: Confirm preview did not change data
+        run: |
+          git diff --exit-code -- data/knowledge data/quiz data/fag data/education
+          test -z "$(git status --porcelain --untracked-files=all -- data/knowledge data/quiz data/fag data/education)"

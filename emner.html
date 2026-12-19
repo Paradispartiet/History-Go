@@ -39,6 +39,13 @@
     .emne-meta small { font-size: .75rem; opacity: .85; }
     .emne-complete { color: var(--ok, #2ecc71); }
     #coursesPanel { grid-column: 1 / -1; margin-top: 14px; }
+    #educationStudentProfile { margin: 0 0 20px; padding: 16px; }
+    #educationStudentProfile[hidden] { display: none; }
+    .education-student-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 10px; }
+    .education-student-grid article { min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 12px; overflow-wrap: anywhere; }
+    .education-student-grid h3 { margin: 0 0 6px; font-size: 1rem; }
+    .education-student-grid p { margin: 6px 0; }
+    .education-student-history { padding-inline-start: 1.5rem; overflow-wrap: anywhere; }
     @media (max-width: 800px) { .emner-layout { grid-template-columns: 1fr; } #coursesPanel { grid-column: auto; } }
   </style>
   <link rel="stylesheet" href="css/universal-header-nav.css?v=20261028-header-alignment1">
@@ -56,6 +63,7 @@
       <p>Din personlige, tverrfaglige progresjon viser hvordan det du har lært gjennom quiz henger sammen med faglige emner. Alle emner og alt lærestoff finner du i Fagverket.</p>
     </header>
 
+    <section id="educationStudentProfile" class="panel" aria-labelledby="educationStudentTitle" hidden></section>
     <section class="emner-layout">
       <aside class="emner-sidebar">
         <h2>Faglig progresjon</h2>
@@ -81,6 +89,8 @@
   <script src="dist/web/hgInsights.js"></script>
   <script src="dist/web/emnerLoader.js"></script>
   <script src="dist/web/courses.js"></script>
+  <script src="js/learningLog.js"></script>
+  <script src="js/education-student-profile.js"></script>
 
   <script>
     document.addEventListener("DOMContentLoaded", async () => {

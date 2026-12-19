@@ -702,7 +702,7 @@ function runQuizFlow({ title, targetId, questions, onEnd, titleSuffix = "", prog
           const quizId = s(q.quiz_id || q.quizId || tid);
 
           // ✅ HGUnlocks (kun ved riktig)
-          if (window.HGUnlocks && typeof window.HGUnlocks.recordFromQuiz === "function") {
+          if (!captureCanonicalOnly && window.HGUnlocks && typeof window.HGUnlocks.recordFromQuiz === "function") {
             try {
               window.HGUnlocks.recordFromQuiz({
                 quizId,
@@ -716,7 +716,7 @@ function runQuizFlow({ title, targetId, questions, onEnd, titleSuffix = "", prog
           }
 
           // 🌿 Nature unlocks (kun ved riktig)
-          if (window.HGNatureUnlocks && typeof window.HGNatureUnlocks.recordFromQuiz === "function") {
+          if (!captureCanonicalOnly && window.HGNatureUnlocks && typeof window.HGNatureUnlocks.recordFromQuiz === "function") {
             try {
               window.HGNatureUnlocks.recordFromQuiz({ quizId, placeId: tid });
             } catch (e) {
@@ -744,7 +744,7 @@ if (canTag) {
         ? window.HGInsights.logCorrectQuizAnswer.bind(window.HGInsights)
         : null;
 
-  if (logInsight) {
+  if (logInsight && !captureCanonicalOnly) {
     try {
       logInsight(null, {
         id: quizId,
@@ -792,7 +792,7 @@ if (canTag) {
         ? window.saveTriviaPoint
         : null;
 
-  if (saveTrivia && q.trivia) {
+  if (saveTrivia && q.trivia && !captureCanonicalOnly) {
     try {
       saveTrivia({
         id: tid,
@@ -871,9 +871,10 @@ if (canTag) {
   }
 
   // The user-requested testing shortcut is available in normal play as well.
-  qs.testComplete.disabled = false;
+  qs.testComplete.hidden = captureCanonicalOnly;
+  qs.testComplete.disabled = captureCanonicalOnly;
   qs.testComplete.onclick = () => {
-    if (finished) return;
+    if (finished || captureCanonicalOnly) return;
 
     // Preflight all answers before applying any reward or completion.
     const presentations = questions.map((q) =>
@@ -917,7 +918,7 @@ if (canTag) {
   // A fagområdeforløp is a subject exercise, not a Place/Person target.
   // Keep its existing five questions, scoring and Knowledge capture in the
   // shared quiz flow; do not grant geographic achievements or mastery here.
-  QuizEngine.startSubjectPathway = async function (requestedSubject, requestedSetId) {
+  QuizEngine.startSubjectPathway = async function (requestedSubject, requestedSetId, requestedReviewId, practiceAttempt) {
     const subject = s(requestedSubject);
     try {
       const manifest = await fetchJson(QUIZ_MANIFEST_PATH);
@@ -926,7 +927,7 @@ if (canTag) {
       if (!entry || !entry.file) throw new Error("Fagområdeforløpet er ikke registrert som aktivt.");
       const packageData = await fetchJson(entry.file);
       if (packageData?.subject_id !== subject || packageData?.package_kind !== "subject_pathway" ||
-          packageData?.status !== "pilot_active") throw new Error("Fagområdeforløpet er ikke aktivert i fagpakken.");
+          !["pilot_active", "canonical"].includes(packageData?.status)) throw new Error("Fagområdeforløpet er ikke aktivert i fagpakken.");
       const set = requestedSetId
         ? packageData?.sets?.find((item) => item?.set_id === s(requestedSetId))
         : packageData?.sets?.[0];
@@ -938,7 +939,14 @@ if (canTag) {
             question.targetId === set.targetId && question.knowledge_link_status === "linked")) {
         throw new Error("Fagområdeforløpet oppfyller ikke femtrinnskontrakten.");
       }
-      const review = document.getElementById(set.review_element_id || "politikkPolandPathwayReview");
+      let review = document.getElementById(requestedReviewId || set.review_element_id || (subject === "politikk" ? "politikkPolandPathwayReview" : "hgSubjectPathwayReview"));
+      if (!review) {
+        review = document.createElement("section");
+        review.id = "hgSubjectPathwayReview";
+        review.className = "fagverk-application";
+        review.setAttribute("aria-live", "polite");
+        (document.getElementById("fagverkMain") || document.body).appendChild(review);
+      }
       if (review) { review.hidden = true; review.replaceChildren(); }
       openQuiz();
       runQuizFlow({
@@ -974,12 +982,22 @@ if (canTag) {
               sources.textContent = "Kilder: ";
               (Array.isArray(question.source) ? question.source : []).forEach((source, sourceIndex) => {
                 if (sourceIndex) sources.append(" · ");
-                const link = document.createElement("a");
-                link.href = source.url;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                link.textContent = source.title || source.source_id || source.publisher_or_author || "Kilde";
-                sources.appendChild(link);
+                const registered = (Array.isArray(packageData.sources) ? packageData.sources : [])
+                  .find(item => (item.source_id || item.id) === source.source_id);
+                const url = source.url || registered?.url || "";
+                const label = source.title || registered?.title || source.source_id || source.publisher_or_author || "Kilde";
+                const locator = source.locator || registered?.locator || "";
+                if (/^https?:\/\//i.test(url)) {
+                  const link = document.createElement("a");
+                  link.href = url;
+                  link.target = "_blank";
+                  link.rel = "noopener noreferrer";
+                  link.textContent = label;
+                  sources.appendChild(link);
+                  if (locator) sources.append(" (" + locator + ")");
+                } else {
+                  sources.append(label + (locator ? " (" + locator + ")" : ""));
+                }
               });
               article.append(title, explanation, sources);
               review.appendChild(article);
@@ -1001,7 +1019,7 @@ if (canTag) {
             onPrimary: () => review?.scrollIntoView?.({ behavior: "auto", block: "start" })
           }), 180);
           window.dispatchEvent(new CustomEvent("hg:subjectPathwayPracticed", {
-            detail: { subjectId: subject, setId: set.set_id, correct, total, masteryRecorded: false }
+            detail: { subjectId: subject, setId: set.set_id, correct, total, masteryRecorded: false, ...(Number.isSafeInteger(practiceAttempt) ? { practiceAttempt } : {}) }
           }));
         }
       });
@@ -1011,6 +1029,21 @@ if (canTag) {
       API.showToast(error?.message || "Kunne ikke starte fagområdeforløpet.");
       return false;
     }
+  };
+
+  // Chapter assessments are factual practice only, not geographic or credential evidence.
+  QuizEngine.startChapterPractice = function (title, chapterId, questions, onResult) {
+    if (!Array.isArray(questions) || questions.length !== 8 ||
+        !questions.every(q => Array.isArray(q.options) && q.options.length === 4 &&
+          new Set(q.options).size === 4 && q.answer === q.options[q.answerIndex]) ||
+        typeof onResult !== "function" || typeof window.HGQuizAnswerShuffle?.shuffleQuestion !== "function") return false;
+    openQuiz();
+    runQuizFlow({
+      title, targetId: chapterId, questions, progressPrefix: "Kapitteløving",
+      autoClose: true, captureCanonicalOnly: true,
+      onEnd: (correct, total) => onResult(correct, total)
+    });
+    return true;
   };
 
   QuizEngine.start = async function (targetId) {
