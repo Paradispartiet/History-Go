@@ -11,7 +11,7 @@
     "schema": "history_go_fagverk_registry_v1",
     "version": "3.17.15",
     "updated_at": "2026-10-28",
-    "content_sha256": "2ed10ce3ef0bcbf68ebf3aad73760be378b49049227584d246c05a931b862fd6"
+    "content_sha256": "9211e70c96767dc24f2d4b28bad97b2edc6a1ff01c8ca67adf77671a67998ee0"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "269b751901a3871dc4b54fcf5d27199dde38ede72905e4ae043bc7c5f94b72df"
+    "content_sha256": "bc87537194e4b40f08d0bd841b9263a6e1e1d9a4f05c02ac6bcb3ee2fd340741"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 570,
+    "package_file_count": 573,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1434,
+    "referenced_file_count": 1437,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -2956,9 +2956,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 167,
+      "package_file_count": 170,
       "required_package_file_count": 4,
-      "optional_package_file_count": 163,
+      "optional_package_file_count": 166,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3211,6 +3211,18 @@
           ],
           "exists": true,
           "content_sha256": "4a641edd205c9a7009ba94eee8827061400850c3b87e71ce4b216c0f9c2488ba"
+        },
+        {
+          "path": "data/quiz/historie/criciuma_gruta_lourdes_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_gruta_lourdes.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "a8b4c9d46a986d27af86c62b8c21916ad6ecfcd33a61caf62fe605a3fafc8ea4"
         },
         {
           "path": "data/quiz/historie/criciuma_igreja_nossa_senhora_salete_sets.json",
@@ -3813,6 +3825,18 @@
           "content_sha256": "e7639f76814a81c2b2b2b3b2e00fe44ddb8ffbffccab42eea2e596b1a68f5cd1"
         },
         {
+          "path": "data/quiz/production_briefs/historie/criciuma_gruta_lourdes.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_gruta_lourdes.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "1ce9b1944c25097cc71f1c06ce1f7595d10bd0ec2ac4c09b2f02bfd88c0d5ea0"
+        },
+        {
           "path": "data/quiz/production_briefs/historie/criciuma_igreja_nossa_senhora_salete.json",
           "required": false,
           "fields": [
@@ -4413,6 +4437,18 @@
           "content_sha256": "0018d020f4b74de01ff2bda56612ac902b1d8854adb4d1fbba6e46935dee4b8f"
         },
         {
+          "path": "data/quiz/production_context/historie/criciuma_gruta_lourdes.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_gruta_lourdes.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "ea8b3fc63dd4b2a017492957e112a48ef10ea77002b4cb982a0b17f6ae0085f7"
+        },
+        {
           "path": "data/quiz/production_context/historie/criciuma_igreja_nossa_senhora_salete.json",
           "required": false,
           "fields": [
@@ -4965,20 +5001,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "0cc173a6899b5497a3e9c465f3728d0c11622d97d82f213ee972d11c8f1cec8d",
+      "package_content_sha256": "e565d992fab537a9c6f25957b2b4807f415d1795c6ad2725c90a5ae97ef6fdf0",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "referenced_file_count": 259,
+      "referenced_file_count": 262,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "4a15c0d1dfab5c31be73dff57664e5d66fe1fe9f6ac64a49c873dd9c472c7a80",
-      "content_sha256": "0c678003987910266b3a6a952dcaa08d5463063975709baa0f6b59268ccce45f",
+      "structure_sha256": "7292d715e8f0caa5f9b8edbe8e0e01721b1d827c63d41cb7d893c84f2b1f30cb",
+      "content_sha256": "0aa95968bb4981fd3a3435056667b7d1d13ffe9a82f683d9494f061f109f95f3",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -9561,5 +9597,5 @@
       ]
     }
   },
-  "release_sha256": "6505e12d400433c05556ed6b5874f3c4708067385d853b4a04211f7f28370e09"
+  "release_sha256": "1cb3ee68b45c71fc7732f56f0ebadce116b56f8dcab9189b9aa7ddc5a1ab37d7"
 }
