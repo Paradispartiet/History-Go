@@ -1,0 +1,744 @@
+{
+  "schema": "civication_population_venue_import_preflight_v1",
+  "status": "address_research_complete_coordinates_pending",
+  "source_blob_sha": "6588137855c0cddcc46219b8a05ee3434ef57c70",
+  "manifest_blob_sha": "66017df472d03f72beb4793e2b6bd17b141e23b8",
+  "checked_date": "2026-12-12",
+  "limitations": [
+    "Manifest filename matching is not a full geographic identity audit.",
+    "Geonorge address API lookup was not accessible in the research session. No coordinates or production place records created.",
+    "Facility type does not prove a bookable activity or recurring time. No events activated."
+  ],
+  "counts": {
+    "records": 11,
+    "new_candidates": 9,
+    "existing_reviews": 2,
+    "routines": 28,
+    "verified_coordinates": 0,
+    "activated": 0
+  },
+  "checks": {
+    "all11": true,
+    "new9": true,
+    "all28": true,
+    "uniqueRoutines": true,
+    "validRefs": true,
+    "allSourced": true,
+    "newCandidatesNoManifestPathMatch": true,
+    "noNewCanonicalIds": true,
+    "noInventedCoordinates": true,
+    "noActivation": true,
+    "routineIdentityPreserved": true
+  },
+  "records": [
+    {
+      "proposal_id": "bjolsenhallen",
+      "name": "Bjølsenhallen",
+      "kind": "new_place_candidate",
+      "canonical_place_id": null,
+      "address": "Moldegata 1, 0468 Oslo",
+      "country": "NO",
+      "sources": [
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/idrett/idrettsanlegg/bjolsenhallen/"
+      ],
+      "documented_capabilities": [
+        "klatring",
+        "bordtennis",
+        "basketball",
+        "styrketrening"
+      ],
+      "note": "Kommunal hall drevet av Sagene IF. Tilgang og halltid må bekreftes.",
+      "review": "coordinate_and_access_review",
+      "manifest_path_name_matches": [],
+      "lat": null,
+      "lon": null,
+      "coordinate_status": "not_verified",
+      "activation_status": "blocked"
+    },
+    {
+      "proposal_id": "loren_flerbrukshall",
+      "name": "Løren flerbrukshall",
+      "kind": "new_place_candidate",
+      "canonical_place_id": null,
+      "address": "Lørenveien 62A, 0585 Oslo",
+      "country": "NO",
+      "sources": [
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/idrett/idrettsanlegg/loren-flerbrukshall-og-aktivitetspark/"
+      ],
+      "documented_capabilities": [
+        "basketball",
+        "badminton",
+        "volleyball",
+        "mini-håndball",
+        "dans",
+        "styrketrening"
+      ],
+      "note": "Skille hallens aktiviteter fra utendørs aktivitetspark.",
+      "review": "coordinate_and_access_review",
+      "manifest_path_name_matches": [],
+      "lat": null,
+      "lon": null,
+      "coordinate_status": "not_verified",
+      "activation_status": "blocked"
+    },
+    {
+      "proposal_id": "athletica_nydalen",
+      "name": "Athletica Nydalen",
+      "kind": "new_place_candidate",
+      "canonical_place_id": null,
+      "address": "Sandakerveien 116, 0484 Oslo",
+      "country": "NO",
+      "sources": [
+        "https://sio.no/trening/treningssentre/athletica-nydalen",
+        "https://pardans.osi.no/next/page/lokaler"
+      ],
+      "documented_capabilities": [
+        "gruppetrening",
+        "selskapsdans",
+        "styrketrening"
+      ],
+      "note": "Lokalet ligger i BI-bygget; egen inngang og medlemsvilkår må håndteres.",
+      "review": "coordinate_and_access_review",
+      "manifest_path_name_matches": [],
+      "lat": null,
+      "lon": null,
+      "coordinate_status": "not_verified",
+      "activation_status": "blocked"
+    },
+    {
+      "proposal_id": "oslo_keramikkverksted",
+      "name": "Oslo Keramikkverksted",
+      "kind": "new_place_candidate",
+      "canonical_place_id": null,
+      "address": "Vulkan 22, 0178 Oslo",
+      "country": "NO",
+      "sources": [
+        "https://www.oslokeramikkverksted.no/verkstedplass",
+        "https://www.oslokeramikkverksted.no/services-4"
+      ],
+      "documented_capabilities": [
+        "keramikkurs",
+        "verkstedplass"
+      ],
+      "note": "Skill Vulkan fra kurs ved avdeling i Vika.",
+      "review": "coordinate_and_access_review",
+      "manifest_path_name_matches": [],
+      "lat": null,
+      "lon": null,
+      "coordinate_status": "not_verified",
+      "activation_status": "blocked"
+    },
+    {
+      "proposal_id": "frogner_frivilligsentral",
+      "name": "Frogner frivilligsentral",
+      "kind": "new_place_candidate",
+      "canonical_place_id": null,
+      "address": "Zahlkasserer Schafts plass 3, 0267 Oslo",
+      "country": "NO",
+      "sources": [
+        "https://hvaskjer.bydelfrogner.frivis.com/articles/frogner-frivilligsentral",
+        "https://frogner.frivilligsentral.no/"
+      ],
+      "documented_capabilities": [
+        "åpen sosial møteplass",
+        "kafé"
+      ],
+      "note": "Nettsiden oppgir også Drammensveien 60. Samtalegrupper i kalenderen er lagt til Majorstuen seniorarena, ikke automatisk til denne adressen.",
+      "review": "address_and_activity_venue_reconciliation",
+      "manifest_path_name_matches": [],
+      "lat": null,
+      "lon": null,
+      "coordinate_status": "not_verified",
+      "activation_status": "blocked"
+    },
+    {
+      "proposal_id": "deichman_oppsal",
+      "name": "Deichman Oppsal",
+      "kind": "new_place_candidate",
+      "canonical_place_id": null,
+      "address": "Vetlandsveien 99, 0685 Oslo",
+      "country": "NO",
+      "sources": [
+        "https://virksomhet.brreg.no/nb/oppslag/underenheter/876820412",
+        "https://oppsal.frivilligsentral.no/"
+      ],
+      "documented_capabilities": [
+        "bibliotek",
+        "strikkekafé"
+      ],
+      "note": "Kilder oppgir også 99–101. Konkret arrangement, vertskap og rom må bekreftes.",
+      "review": "coordinate_and_access_review",
+      "manifest_path_name_matches": [],
+      "lat": null,
+      "lon": null,
+      "coordinate_status": "not_verified",
+      "activation_status": "blocked"
+    },
+    {
+      "proposal_id": "oslo_konserthus",
+      "name": "Oslo Konserthus",
+      "kind": "new_place_candidate",
+      "canonical_place_id": null,
+      "address": "Munkedamsveien 14, 0250 Oslo",
+      "country": "NO",
+      "sources": [
+        "https://oslokonserthus.no/kontakt",
+        "https://oslokonserthus.no/praktisk-informasjon",
+        "https://ofo.no/no/konserter/2027-02-10/big-in-japan?id=391739"
+      ],
+      "documented_capabilities": [
+        "konserter",
+        "spillmusikkprogram"
+      ],
+      "note": "Publikumsinngang fra Johan Svendsens plass. Big in Japan er datert 10. februar 2027, ikke ukentlig fredag.",
+      "review": "event_weekday_mismatch",
+      "manifest_path_name_matches": [],
+      "lat": null,
+      "lon": null,
+      "coordinate_status": "not_verified",
+      "activation_status": "blocked"
+    },
+    {
+      "proposal_id": "kulinarisk_akademi_vulkan",
+      "name": "Kulinarisk Akademi, Vulkan",
+      "kind": "new_place_candidate",
+      "canonical_place_id": null,
+      "address": "Vulkan 5, 0178 Oslo",
+      "country": "NO",
+      "sources": [
+        "https://kulinariskakademi.no/kurs/mat-og-vin/",
+        "https://book.kulinariskakademi.no/no/extras/e7558b9d-a76a-4f9f-9f8f-77e594280c6c"
+      ],
+      "documented_capabilities": [
+        "matkurs"
+      ],
+      "note": "Kurs i Mathallen 2. etasje, ikke ordinær kafé.",
+      "review": "coordinate_and_access_review",
+      "manifest_path_name_matches": [],
+      "lat": null,
+      "lon": null,
+      "coordinate_status": "not_verified",
+      "activation_status": "blocked"
+    },
+    {
+      "proposal_id": "deichman_bjorvika",
+      "name": "Deichman Bjørvika",
+      "kind": "existing_place_capability_review",
+      "canonical_place_id": "deichman_bjorvika",
+      "address": "Anne-Cath. Vestlys plass 1, Oslo",
+      "country": "NO",
+      "sources": [
+        "https://www.sommerferieinorge.no/turambassadrenes-anbefalinger/2025/2/20/deichman-bjrvika"
+      ],
+      "documented_capabilities": [
+        "keyboard som mulig alternativ"
+      ],
+      "note": "Sekundær kilde; piano og reservasjon er ikke verifisert.",
+      "review": "instrument_capability_unconfirmed",
+      "manifest_path_name_matches": [
+        "places/by/oslo/places/deichman_bjorvika.json"
+      ],
+      "lat": null,
+      "lon": null,
+      "coordinate_status": "not_verified",
+      "activation_status": "blocked"
+    },
+    {
+      "proposal_id": "deichman_grunerlokka",
+      "name": "Deichman Grünerløkka",
+      "kind": "existing_place_category_review",
+      "canonical_place_id": "deichman_grunerlokka",
+      "address": "Schous plass 10, 0552 Oslo",
+      "country": "NO",
+      "sources": [
+        "https://oslonaa.no/arrangement/tegnekveld-2026-12-07",
+        "https://moments.community/event/f63b420a-0d28-4b37-a421-16733dc54774"
+      ],
+      "documented_capabilities": [
+        "tegnekveld"
+      ],
+      "note": "Annonsert mandag 19–21. Kaféaktivitet må omklassifiseres med aksept, og tid må avstemmes.",
+      "review": "category_and_schedule_review",
+      "manifest_path_name_matches": [
+        "places/litteratur/oslo/places_litteratur/deichman_grunerlokka.json"
+      ],
+      "lat": null,
+      "lon": null,
+      "coordinate_status": "not_verified",
+      "activation_status": "blocked"
+    },
+    {
+      "proposal_id": "idrettens_helsesenter",
+      "name": "Idrettens Helsesenter",
+      "kind": "new_place_candidate",
+      "canonical_place_id": null,
+      "address": "Ekebergveien 101, 1178 Oslo",
+      "country": "NO",
+      "sources": [
+        "https://www.idrettshelse.no/next/page/her-finner-du-oss",
+        "https://www.idrettshelse.no/p/104813/trening"
+      ],
+      "documented_capabilities": [
+        "styrketrening",
+        "prestasjonsoppfølging"
+      ],
+      "note": "Oppgitte åpningstider mandag–fredag 08–16. Ingen automatisk behandlingsavtale.",
+      "review": "schedule_and_service_eligibility",
+      "manifest_path_name_matches": [],
+      "lat": null,
+      "lon": null,
+      "coordinate_status": "not_verified",
+      "activation_status": "blocked"
+    }
+  ],
+  "rows": [
+    {
+      "candidate_id": "candidate_private_b02_004",
+      "routine_id": "candidate_private_b02_004:1",
+      "activity": "klatring",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "bjolsenhallen"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "saturday",
+      "start": "13:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_private_b02_007",
+      "routine_id": "candidate_private_b02_007:0",
+      "activity": "samtalegruppe",
+      "location_category_id": "cafe",
+      "proposal_ids": [
+        "frogner_frivilligsentral"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "monday",
+      "start": "12:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_private_b02_011",
+      "routine_id": "candidate_private_b02_011:0",
+      "activity": "dansetrening",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "athletica_nydalen"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "monday",
+      "start": "17:30",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_private_b02_014",
+      "routine_id": "candidate_private_b02_014:0",
+      "activity": "keramikkverksted",
+      "location_category_id": "culture",
+      "proposal_ids": [
+        "oslo_keramikkverksted"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "monday",
+      "start": "17:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_private_b02_016",
+      "routine_id": "candidate_private_b02_016:0",
+      "activity": "reparasjonsprat",
+      "location_category_id": "cafe",
+      "proposal_ids": [
+        "deichman_oppsal"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "tuesday",
+      "start": "13:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_private_b02_018",
+      "routine_id": "candidate_private_b02_018:1",
+      "activity": "basketballtrening",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "loren_flerbrukshall"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "tuesday",
+      "start": "18:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_private_b02_021",
+      "routine_id": "candidate_private_b02_021:1",
+      "activity": "lesekafé",
+      "location_category_id": "cafe",
+      "proposal_ids": [
+        "deichman_oppsal"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "sunday",
+      "start": "13:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_private_b02_024",
+      "routine_id": "candidate_private_b02_024:1",
+      "activity": "badmintontrening",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "loren_flerbrukshall"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "wednesday",
+      "start": "18:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_002",
+      "routine_id": "candidate_academic_b03_002:1",
+      "activity": "keramikkverksted",
+      "location_category_id": "culture",
+      "proposal_ids": [
+        "oslo_keramikkverksted"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "saturday",
+      "start": "13:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_006",
+      "routine_id": "candidate_academic_b03_006:0",
+      "activity": "badminton",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "loren_flerbrukshall"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "wednesday",
+      "start": "18:30",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_009",
+      "routine_id": "candidate_academic_b03_009:0",
+      "activity": "dans",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "athletica_nydalen"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "wednesday",
+      "start": "18:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_015",
+      "routine_id": "candidate_academic_b03_015:1",
+      "activity": "keramikk",
+      "location_category_id": "culture",
+      "proposal_ids": [
+        "oslo_keramikkverksted"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "saturday",
+      "start": "14:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_health_b04_003",
+      "routine_id": "candidate_health_b04_003:0",
+      "activity": "keramikkverksted",
+      "location_category_id": "culture",
+      "proposal_ids": [
+        "oslo_keramikkverksted"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "monday",
+      "start": "18:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_health_b04_006",
+      "routine_id": "candidate_health_b04_006:1",
+      "activity": "dansetrening",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "athletica_nydalen"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "saturday",
+      "start": "15:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_health_b04_011",
+      "routine_id": "candidate_health_b04_011:0",
+      "activity": "balltrening",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "loren_flerbrukshall"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "wednesday",
+      "start": "17:30",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_health_b04_011",
+      "routine_id": "candidate_health_b04_011:1",
+      "activity": "spillmusikkveld",
+      "location_category_id": "culture",
+      "proposal_ids": [
+        "oslo_konserthus"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "friday",
+      "start": "19:30",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_health_b04_014",
+      "routine_id": "candidate_health_b04_014:0",
+      "activity": "klatring",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "bjolsenhallen"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "monday",
+      "start": "18:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_health_b04_017",
+      "routine_id": "candidate_health_b04_017:1",
+      "activity": "bordtennis",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "bjolsenhallen"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "sunday",
+      "start": "12:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_public_b05_001",
+      "routine_id": "candidate_public_b05_001:0",
+      "activity": "keramikk",
+      "location_category_id": "culture",
+      "proposal_ids": [
+        "oslo_keramikkverksted"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "wednesday",
+      "start": "18:30",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_public_b05_006",
+      "routine_id": "candidate_public_b05_006:1",
+      "activity": "basketball",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "loren_flerbrukshall"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "saturday",
+      "start": "10:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_public_b05_008",
+      "routine_id": "candidate_public_b05_008:1",
+      "activity": "matlagingstreff",
+      "location_category_id": "cafe",
+      "proposal_ids": [
+        "kulinarisk_akademi_vulkan"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "saturday",
+      "start": "14:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_public_b05_011",
+      "routine_id": "candidate_public_b05_011:0",
+      "activity": "badminton",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "loren_flerbrukshall"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "thursday",
+      "start": "19:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_public_b05_015",
+      "routine_id": "candidate_public_b05_015:0",
+      "activity": "strikking",
+      "location_category_id": "cafe",
+      "proposal_ids": [
+        "deichman_oppsal"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "tuesday",
+      "start": "18:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_public_b05_016",
+      "routine_id": "candidate_public_b05_016:0",
+      "activity": "klatring",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "bjolsenhallen"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "wednesday",
+      "start": "18:30",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_public_b05_017",
+      "routine_id": "candidate_public_b05_017:0",
+      "activity": "piano",
+      "location_category_id": "culture",
+      "proposal_ids": [
+        "deichman_bjorvika"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "thursday",
+      "start": "19:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_011",
+      "routine_id": "candidate_culture_b06_011:0",
+      "activity": "lesesirkel",
+      "location_category_id": "cafe",
+      "proposal_ids": [
+        "deichman_oppsal"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "thursday",
+      "start": "18:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_017",
+      "routine_id": "candidate_culture_b06_017:1",
+      "activity": "tegning",
+      "location_category_id": "cafe",
+      "proposal_ids": [
+        "deichman_grunerlokka"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "saturday",
+      "start": "11:00",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_006",
+      "routine_id": "candidate_sport_b07_006:0",
+      "activity": "skadeforebyggende styrke",
+      "location_category_id": "gym",
+      "proposal_ids": [
+        "idrettens_helsesenter"
+      ],
+      "status": "pending_review_not_bound",
+      "confirmed_occurrences": [],
+      "weekday": "tuesday",
+      "start": "15:30",
+      "duration_minutes": 60,
+      "review_status": "not_bound",
+      "activation_status": "blocked"
+    }
+  ]
+}
