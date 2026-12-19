@@ -345,5 +345,74 @@ test('9D-83C12 treasury adapter respects existing reservations, tax policy and s
  assert.equal(JSON.stringify(s),before);
  assert.throws(()=>publicMunicipalBudgetForecast(s,{...args,limits:{...args.limits,payroll:500001}}),/spending authorization/);
  assert.throws(()=>publicMunicipalBudgetForecast(s,{...args,weeklyBusinessTaxOre:1}),/lacks tax policy/);
- assert.throws(()=>publicMunicipalBudgetForecast(start(capacityFixture()),args),/lacks tax policy/);
+ assert.throws(()=>publicMunicipalBudgetForecast(start(capacityFixture({budget:500000})),args),/lacks tax policy/);
+});
+
+import {compareMunicipalBudgetPolicies} from '../js/Civication/ai/municipal-service-capacity.mjs';
+import {publicMunicipalPolicyComparison} from '../js/Civication/ai/autonomous-pilot.mjs';
+function policyComparisonFixture(){
+ return {synthetic:true,accepted:true,startMinute:0,openingAvailableOre:700000,minimumReserveOre:10000,protectedAssistanceOre:100000,authorizationEnvelopeOre:1000000,
+  weeklyHouseholds:[{id:'low',grossWageOre:500000},{id:'high',grossWageOre:1000000}],
+  weeklyBusinesses:[{id:'profit',profitOre:100000,taxCashHeadroomOre:5000},{id:'loss',profitOre:-100000,taxCashHeadroomOre:20000}],
+  dailyAssistanceOre:10000,weeklyEducationOre:40000,weeklyPayrollOre:150000,weeklyMaintenanceOre:50000,investments:[{id:'truck',day:14,costOre:250000}],
+  policies:[{id:'baseline',wageTaxBps:2000,businessTaxBps:1000,taxableBusinessIds:['profit','loss'],limits:{assistance:100000,education:100000,payroll:500000,capital:300000}},{id:'services',wageTaxBps:0,weeklyTaxBrackets:[{fromOre:0,rateBps:1000},{fromOre:600000,rateBps:3000}],businessTaxBps:2500,taxableBusinessIds:['profit','loss'],limits:{assistance:100000,education:200000,payroll:600000,capital:100000}}]};
+}
+test('9D-83C13 common tax bases, cash-limited business receipts and equal spending envelope expose policy tradeoffs',()=>{
+ const x=policyComparisonFixture(),before=JSON.stringify(x),r=compareMunicipalBudgetPolicies(x),[base,alt]=r.policies;
+ assert.equal(r.baselineId,'baseline');
+ assert.deepEqual(base.weeklyTax.households.map(h=>h.taxOre),[100000,200000]);
+ assert.deepEqual(alt.weeklyTax.households.map(h=>h.taxOre),[50000,180000]);
+ assert.deepEqual(alt.weeklyTax.households.map(h=>h.netWageOre),[450000,820000]);
+ assert.equal(base.weeklyTax.businessAssessedOre,10000);
+ assert.equal(alt.weeklyTax.businessAssessedOre,25000);
+ assert.equal(alt.weeklyTax.businessUncollectedOre,20000);
+ assert.equal(alt.weeklyTax.businessCollectedOre,5000);
+ assert.equal(alt.weeklyTax.businesses[1].assessedOre,0);
+ const a=base.horizons[1],b=alt.horizons[1],d=alt.comparedWithBaseline[1];
+ assert.equal(a.closingAvailableOre,990000);
+ assert.equal(b.closingAvailableOre,780000);
+ assert.deepEqual(a.paid,{assistance:100000,education:80000,payroll:300000,maintenance:200000,capital:250000});
+ assert.deepEqual(b.paid,{assistance:100000,education:160000,payroll:450000,maintenance:150000,capital:0});
+ assert.equal(d.closingCashDeltaOre,-210000);
+ assert.equal(d.unfundedDeltaOre.payroll,-150000);
+ assert.equal(d.unfundedDeltaOre.maintenance,50000);
+ assert.equal(d.unfundedDeltaOre.capital,250000);
+ for(const p of r.policies)for(const h of p.horizons){assert.equal(h.reconciled,true);assert.deepEqual(h.rows,p.horizons[2].rows.slice(0,h.days));}
+ assert.ok(base.comparedWithBaseline.every(d=>d.closingCashDeltaOre===0));
+ assert.equal(JSON.stringify(x),before);
+});
+test('9D-83C13 reject duplicate, unknown or unsafe bases, invalid progressive rates, and unauthorized hypothetical allocations',()=>{
+ const x=policyComparisonFixture(),a=x.policies[1],replace=p=>({...x,policies:[x.policies[0],{...a,...p}]});
+ for(const y of [
+  {...x,accepted:false},{...x,weeklyHouseholds:[x.weeklyHouseholds[0],x.weeklyHouseholds[0]]},
+  {...x,weeklyBusinesses:[{id:'profit',profitOre:1,taxCashHeadroomOre:-1}]},
+  replace({taxableBusinessIds:['unknown']}),replace({id:'baseline'}),
+  replace({weeklyTaxBrackets:[{fromOre:0,rateBps:3000},{fromOre:600000,rateBps:1000}]}),
+  replace({wageTaxBps:1000}),replace({limits:{...a.limits,capital:100001}}),
+  replace({limits:{...a.limits,assistance:99999}}),replace({limits:{...a.limits,extra:1}})
+ ])assert.throws(()=>compareMunicipalBudgetPolicies(y));
+ const exact={...x,weeklyHouseholds:[{id:'odd',grossWageOre:3}],weeklyBusinesses:[],policies:x.policies.map(p=>({...p,taxableBusinessIds:[],businessTaxBps:0,wageTaxBps:0,weeklyTaxBrackets:[{fromOre:0,rateBps:5000},{fromOre:1,rateBps:7500}]}))};
+ assert.equal(compareMunicipalBudgetPolicies(exact).policies[0].weeklyTax.wageOre,2);
+});
+test('9D-83C13 pilot comparison fixes observed treasury and baseline policy without enacting alternatives',()=>{
+ const f=capacityFixture({condition:5000,budget:500000,opening:700000});f.finance.wageTaxBps=2000;
+ f.finance.spendingLimits={educationOre:100000,assistanceOre:100000,protectedAssistanceOre:30000};
+ const s=start(f),before=JSON.stringify(s);
+ const args={synthetic:true,accepted:true,authorizationEnvelopeOre:700000,weeklyHouseholds:[{id:'npc:0',grossWageOre:500000},{id:'npc:1',grossWageOre:1000000}],weeklyBusinesses:[],
+  baselineLimits:{assistance:100000,education:100000,payroll:500000,capital:0},
+  dailyAssistanceOre:2000,weeklyEducationOre:10000,weeklyPayrollOre:50000,weeklyMaintenanceOre:10000,
+  alternatives:[{id:'maintenance',wageTaxBps:2500,businessTaxBps:0,taxableBusinessIds:[],limits:{assistance:100000,education:50000,payroll:550000,capital:0}}]};
+ const r=publicMunicipalPolicyComparison(s,args);
+ assert.equal(r.baselineId,'current-policy');
+ assert.equal(r.observed.availableOre,700000);
+ assert.equal(r.observed.protectedAssistanceOre,30000);
+ assert.deepEqual(r.policies.map(p=>p.weeklyTax.wageOre),[300000,375000]);
+ assert.deepEqual(r.policies.map(p=>p.limits.payroll),[500000,550000]);
+ assert.equal(JSON.stringify(s),before);
+ assert.throws(()=>publicMunicipalPolicyComparison(s,{...args,baselineLimits:{...args.baselineLimits,payroll:500001}}),/Baseline exceeds/);
+ assert.throws(()=>publicMunicipalPolicyComparison(s,{...args,weeklyHouseholds:[{id:'unknown',grossWageOre:1000}]}),/Unknown scenario tax base/);
+ assert.throws(()=>publicMunicipalPolicyComparison(s,{...args,weeklyBusinesses:[{id:'unknown',profitOre:1000,taxCashHeadroomOre:100}]}),/Unknown scenario tax base/);
+ const progressive=capacityFixture({condition:5000,budget:500000,opening:700000});progressive.finance.weeklyTaxBrackets=[{fromOre:0,rateBps:1000},{fromOre:600000,rateBps:3000}];
+ progressive.finance.spendingLimits=f.finance.spendingLimits;
+ assert.equal(publicMunicipalPolicyComparison(start(progressive),args).policies[0].weeklyTax.wageOre,230000);
 });

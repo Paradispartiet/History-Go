@@ -94,3 +94,38 @@ export function forecastMunicipalBudget(input){
  }
  return {synthetic:true,authority:'read-only',days,openingAvailableOre,closingAvailableOre:cash,income,paid,unfunded,remaining,capitalQueue,rows,reconciled:true};
 }
+
+// 9D-83C13: compare explicitly hypothetical policies on the SAME tax bases
+// and service requests. No appropriation, tax assessment or political choice.
+export function compareMunicipalBudgetPolicies(input){
+ const {synthetic,accepted,startMinute,openingAvailableOre,minimumReserveOre,protectedAssistanceOre=0,weeklyHouseholds,weeklyBusinesses,policies,authorizationEnvelopeOre,dailyAssistanceOre,weeklyEducationOre,weeklyPayrollOre,weeklyMaintenanceOre,investments=[]}=input;
+ const int=(n,min=0,max=1000000000000)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+ const id=x=>typeof x==='string'&&x.trim().length>0&&x.length<=200;
+ const buckets=['assistance','education','payroll','capital'];
+ const sum=values=>values.reduce((a,b)=>{if(!Number.isSafeInteger(a+b))throw Error('Unsafe municipal policy total');return a+b;},0);
+ const uniqueRows=(rows,check)=>Array.isArray(rows)&&rows.length<=10000&&rows.every(r=>id(r?.id)&&check(r))&&new Set(rows.map(r=>r.id)).size===rows.length;
+ if(synthetic!==true||accepted!==true||!int(authorizationEnvelopeOre)||!uniqueRows(weeklyHouseholds,r=>int(r.grossWageOre))||!uniqueRows(weeklyBusinesses,r=>int(r.profitOre,-1000000000000)&&int(r.taxCashHeadroomOre))||!Array.isArray(policies)||policies.length<2||policies.length>12||!uniqueRows(policies,()=>true))throw Error('Invalid municipal policy comparison');
+ const knownBusinessIds=new Set(weeklyBusinesses.map(b=>b.id));
+ const rate=n=>int(n,0,10000);
+ const tax=(gross,brackets)=>Number(brackets.reduce((n,b,i)=>{
+  const portion=Math.max(0,Math.min(gross,brackets[i+1]?.fromOre??gross)-b.fromOre);
+  return n+BigInt(portion)*BigInt(b.rateBps);
+ },0n)/10000n);
+ const out=policies.map(p=>{
+  const b=p.weeklyTaxBrackets;
+  if(!rate(p.wageTaxBps)||!rate(p.businessTaxBps)||b!==undefined&&(!Array.isArray(b)||!b.length||b.length>20||p.wageTaxBps!==0||b[0]?.fromOre!==0||b.some((r,i)=>!int(r?.fromOre)||!rate(r.rateBps)||i>0&&(r.fromOre<=b[i-1].fromOre||r.rateBps<b[i-1].rateBps)))||!Array.isArray(p.taxableBusinessIds)||new Set(p.taxableBusinessIds).size!==p.taxableBusinessIds.length||p.taxableBusinessIds.some(x=>!knownBusinessIds.has(x))||p.businessTaxBps>0&&!p.taxableBusinessIds.length)throw Error('Invalid scenario tax policy');
+  if(!p.limits||!buckets.every(k=>int(p.limits[k]))||Object.keys(p.limits).length!==buckets.length||sum(buckets.map(k=>p.limits[k]))>authorizationEnvelopeOre||p.limits.assistance<protectedAssistanceOre)throw Error('Invalid scenario spending authorization');
+  const brackets=b??[{fromOre:0,rateBps:p.wageTaxBps}],taxed=new Set(p.taxableBusinessIds);
+  const households=weeklyHouseholds.map(h=>{const taxOre=tax(h.grossWageOre,brackets);return {id:h.id,grossWageOre:h.grossWageOre,taxOre,netWageOre:h.grossWageOre-taxOre};});
+  const businesses=weeklyBusinesses.map(h=>{const assessedOre=taxed.has(h.id)?tax(Math.max(0,h.profitOre),[{fromOre:0,rateBps:p.businessTaxBps}]):0;const paidOre=Math.min(assessedOre,h.taxCashHeadroomOre);return {id:h.id,profitOre:h.profitOre,taxCashHeadroomOre:h.taxCashHeadroomOre,assessedOre,paidOre,uncollectedOre:assessedOre-paidOre};});
+  const weeklyWageTaxOre=sum(households.map(h=>h.taxOre)),weeklyBusinessTaxOre=sum(businesses.map(h=>h.paidOre));
+  const forecast={startMinute,openingAvailableOre,minimumReserveOre,protectedAssistanceOre,weeklyWageTaxOre,weeklyBusinessTaxOre,dailyAssistanceOre,weeklyEducationOre,weeklyPayrollOre,weeklyMaintenanceOre,investments,limits:{...p.limits}};
+  return {id:p.id,wageTaxBps:p.wageTaxBps,weeklyTaxBrackets:brackets.map(r=>({...r})),businessTaxBps:p.businessTaxBps,taxableBusinessIds:[...p.taxableBusinessIds],limits:{...p.limits},weeklyTax:{wageOre:weeklyWageTaxOre,businessAssessedOre:sum(businesses.map(h=>h.assessedOre)),businessCollectedOre:weeklyBusinessTaxOre,businessUncollectedOre:sum(businesses.map(h=>h.uncollectedOre)),households,businesses},horizons:[7,30,365].map(days=>forecastMunicipalBudget({...forecast,days}))};
+ });
+ const baseline=out[0];
+ for(const p of out)p.comparedWithBaseline=p.horizons.map((h,i)=>{
+  const a=baseline.horizons[i],delta=(x,y)=>Object.fromEntries(Object.keys(x).map(k=>[k,x[k]-y[k]]));
+  return {days:h.days,closingCashDeltaOre:h.closingAvailableOre-a.closingAvailableOre,incomeDeltaOre:delta(h.income,a.income),paidDeltaOre:delta(h.paid,a.paid),unfundedDeltaOre:delta(h.unfunded,a.unfunded)};
+ });
+ return {synthetic:true,authority:'read-only',baselineId:baseline.id,authorizationEnvelopeOre,policies:out,scope:'Constant explicitly supplied weekly taxable wages and incremental business results; assumed cash-limited weekly business collections, not cumulative business tax replay or actual future tax assessments. All scenarios face identical spending requests and fixed reserves. Proposed authorizations are hypothetical; no ledger, employment, demand or production changes.'};
+}

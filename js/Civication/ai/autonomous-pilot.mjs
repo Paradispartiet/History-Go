@@ -5,7 +5,7 @@ import {municipalCapitalLedger} from './municipal-capital-ledger.mjs';
 import {municipalInvestmentPlan} from './municipal-investment.mjs';
 import {infrastructureFromServiceReview} from './municipal-infrastructure.mjs';
 import {replayMunicipalCapacity} from './municipal-capacity-replay.mjs';
-import {municipalBlockCapacity,municipalProductionOptions,forecastMunicipalProduction,forecastMunicipalBudget} from './municipal-service-capacity.mjs';
+import {municipalBlockCapacity,municipalProductionOptions,forecastMunicipalProduction,forecastMunicipalBudget,compareMunicipalBudgetPolicies} from './municipal-service-capacity.mjs';
 import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
 import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWorkCommitments} from './freight-batch.mjs';
 import {replayFreight,freightCostQuote} from './business-freight.mjs';
@@ -1163,6 +1163,20 @@ export function publicMunicipalBudgetForecast(s,assumptions){
  if((!p.businessTax&&assumptions.weeklyBusinessTaxOre!==0)||(!p.wageTaxBps&&!p.weeklyTaxBrackets?.some(b=>b.rateBps>0)&&assumptions.weeklyWageTaxOre!==0))throw Error('Forecast revenue lacks tax policy');
  const input={startMinute:s.calendar.minute,openingAvailableOre:t.availableOre,minimumReserveOre:p.publicEmployment?.minimumTreasuryOre??0,protectedAssistanceOre:t.budget?.protectedAssistanceOre??0,weeklyWageTaxOre:assumptions.weeklyWageTaxOre,weeklyBusinessTaxOre:assumptions.weeklyBusinessTaxOre,dailyAssistanceOre:assumptions.dailyAssistanceOre,weeklyEducationOre:assumptions.weeklyEducationOre,weeklyPayrollOre:assumptions.weeklyPayrollOre,weeklyMaintenanceOre:assumptions.weeklyMaintenanceOre,investments:assumptions.investments??[],limits:Object.fromEntries(Object.keys(ceilings).map(k=>[k,limits[k]]))};
  return {synthetic:true,authority:'read-only',minute:s.calendar.minute,observed:{cashOre:t.balanceOre,availableOre:t.availableOre,wageTaxOre:t.taxOre,businessTaxOre:t.businessTaxOre??0,assistanceOre:t.assistanceOre,educationPaidOre:t.educationPaidOre,payrollPaidOre:t.publicPayroll?.paidOre??0,capitalPaidOre:t.capitalPaidOre??0},assumptions:structuredClone(input),horizons:[7,30,365].map(days=>forecastMunicipalBudget({...input,days})),scope:'Conditional incremental cash-flow scenarios with explicit weekly receipts, no invented tax assessments. Opening available cash excludes existing reservations. Forecast spending uses remaining authorizations; unfunded requests are reported, not debt or actual arrears. No actual ledger changes or guaranteed service production.'};
+}
+// 9D-83C13: baseline uses the existing policy; alternatives are not enacted.
+export function publicMunicipalPolicyComparison(s,assumptions){
+ validate(s);
+ const p=s.publicFinance;if(!p)return null;
+ if(assumptions?.synthetic!==true||assumptions.accepted!==true||!Array.isArray(assumptions.alternatives)||!Array.isArray(assumptions.weeklyHouseholds)||!Array.isArray(assumptions.weeklyBusinesses))throw Error('Explicit synthetic policy comparison required');
+ const t=publicTreasury(s),limits=assumptions.baselineLimits;
+ const ceilings={assistance:t.budget?.assistanceRemainingOre??Number.MAX_SAFE_INTEGER,education:t.budget?.educationRemainingOre??Number.MAX_SAFE_INTEGER,payroll:t.publicPayroll?.remainingOre??0,capital:t.capital?.remainingCapitalBudgetOre??0};
+ if(!limits||Object.keys(ceilings).some(k=>!int(limits[k])||limits[k]>ceilings[k]))throw Error('Baseline exceeds current spending authorization');
+ const businesses=new Set((s.businessContracts??[]).filter(h=>h.operations).map(h=>h.businessId));
+ if(assumptions.weeklyHouseholds.some(h=>!own(s.profiles,h?.id))||assumptions.weeklyBusinesses.some(h=>!businesses.has(h?.id)))throw Error('Unknown scenario tax base');
+ const baseline={id:'current-policy',wageTaxBps:p.wageTaxBps,...(p.weeklyTaxBrackets?{weeklyTaxBrackets:p.weeklyTaxBrackets}:{}),businessTaxBps:p.businessTax?.rateBps??0,taxableBusinessIds:p.businessTax?.businessIds??[],limits};
+ const comparison=compareMunicipalBudgetPolicies({...assumptions,startMinute:s.calendar.minute,openingAvailableOre:t.availableOre,minimumReserveOre:p.publicEmployment?.minimumTreasuryOre??0,protectedAssistanceOre:t.budget?.protectedAssistanceOre??0,policies:[baseline,...assumptions.alternatives]});
+ return {...comparison,minute:s.calendar.minute,observed:{availableOre:t.availableOre,balanceOre:t.balanceOre,protectedAssistanceOre:t.budget?.protectedAssistanceOre??0}};
 }
 export function societyAccountsReview(state){
  validate(state);const s=structuredClone(state);initializeBusinesses(s);
