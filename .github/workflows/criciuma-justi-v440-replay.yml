@@ -1,0 +1,52 @@
+name: Rebuild exact Criciuma Justi V440 candidate
+on:
+  push:
+    branches: [content/criciuma-justi-v440-build]
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/content/criciuma-justi-v440-build' && github.event.before == '1b90c0373aafb232b5afc309a095f60c71aa3959'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check the exact input before running project scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git show -s --format=%P HEAD)" = 1b90c0373aafb232b5afc309a095f60c71aa3959
+          git rm .github/workflows/criciuma-justi-v440-replay.yml
+          test "$(git write-tree)" = 379e19b0687dc47bda98bea971462d857ab184ba
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - name: Regenerate only the two derived files and prove the entire tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/build-epoke-place-index.mjs
+          npm run knowledge:canonical:write
+          git add data/epoker/epoke-place-index.json data/knowledge/knowledge_units.generated.json
+          git diff --exit-code
+          test "$(git write-tree)" = 32b12f03dd5e839afa169f2809d8e59fcaeef3cf
+      - name: Fast-forward only the candidate branch
+        shell: bash
+        env:
+          CANDIDATE_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/content/criciuma-justi-v440-build
+          test "$(git write-tree)" = 32b12f03dd5e839afa169f2809d8e59fcaeef3cf
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Generate the exact Justi V440 release candidate'
+          test "$(git rev-parse 'HEAD^{tree}')" = 32b12f03dd5e839afa169f2809d8e59fcaeef3cf
+          auth="$(printf 'x-access-token:%s' "$CANDIDATE_PUSH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push origin "HEAD:$GITHUB_REF"
