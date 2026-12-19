@@ -141,3 +141,34 @@ test("Villa Romsli loads QuizCard through the art-category manifest", async () =
   assert.equal(window.document.querySelectorAll("#pcQuizCardContent .pc-rendered-quiz-card li").length,10);
   dom.window.close();
 });
+
+test("Vitenskap renders the ten canonical reading questions through its manifest", async (t) => {
+  const id = "universitetets_gamle_hovedbygning";
+  const name = "universitetets_gamle_hovedbygning_quizcard_v1.json";
+  const read = path => JSON.parse(fs.readFileSync(`data/quizcards/${path}`, "utf8"));
+  const expected = read(`vitenskap/${name}`).cards.find(card => card.targetId === id);
+  const dom = new JSDOM(`<!doctype html><body>
+    <div id="placeCard" data-current-place-id="${id}"></div>
+    <button id="pcFrontCardFlip" aria-label="Quizkort mangler"></button>
+    <div id="pcQuizCardContent" hidden></div>
+    <img id="pcQuizCardImage" alt="">
+  </body>`, { url: "https://history-go.test/", runScripts: "outside-only" });
+  t.after(() => dom.window.close());
+  const { window } = dom;
+  const visited = {};
+  window.visited = visited;
+  window.TEST_MODE = true;
+  window.openPlaceCard = async () => true;
+  window.DataHub = {
+    loadQuizCardsCollection: async path => path.startsWith("vitenskap/") ? read(path) : null
+  };
+  window.eval(bundle);
+  await window.openPlaceCard({ id, name: expected.title, category: "vitenskap" });
+  const content = window.document.getElementById("pcQuizCardContent");
+  assert.equal(content.hidden, false);
+  const questions = [...content.querySelectorAll(".pc-rendered-quiz-list li")];
+  assert.equal(questions.length, 10);
+  expected.questions.forEach((question, index) => assert.ok(questions[index].textContent.includes(question.question)));
+  assert.equal(window.document.getElementById("pcFrontCardFlip").getAttribute("aria-label"), "Vis quizkort");
+  assert.deepEqual(window.visited, visited);
+});
