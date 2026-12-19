@@ -11,7 +11,7 @@
     "schema": "history_go_fagverk_registry_v1",
     "version": "3.17.15",
     "updated_at": "2026-10-28",
-    "content_sha256": "48e557b51b920665d28aa2b39ba7894acd51a5692620c226206b2d4c65cdc5cc"
+    "content_sha256": "7c53dec14be72ba60e7749e0fb925353991da5b72b1cdf210b509a3ff4d4081d"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "f3b82e3a1049f52dce089f3ad70475d50bcdfa6acc9ab749d1de84f64c24a86b"
+    "content_sha256": "37b9416b3a97439311d514aa8c89f2b7082e58f2cf39825e2c927df200b361b9"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 567,
+    "package_file_count": 570,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1431,
+    "referenced_file_count": 1434,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -2956,9 +2956,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 164,
+      "package_file_count": 167,
       "required_package_file_count": 4,
-      "optional_package_file_count": 160,
+      "optional_package_file_count": 163,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3211,6 +3211,18 @@
           ],
           "exists": true,
           "content_sha256": "4a641edd205c9a7009ba94eee8827061400850c3b87e71ce4b216c0f9c2488ba"
+        },
+        {
+          "path": "data/quiz/historie/criciuma_igreja_nossa_senhora_salete_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_igreja_nossa_senhora_salete.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "e80327b14569252979eb4982b5a125cf4e1f4fc967843f3b793c85fea164448a"
         },
         {
           "path": "data/quiz/historie/criciuma_memorial_agente_ferroviario_mario_ghisi_sets.json",
@@ -3801,6 +3813,18 @@
           "content_sha256": "e7639f76814a81c2b2b2b3b2e00fe44ddb8ffbffccab42eea2e596b1a68f5cd1"
         },
         {
+          "path": "data/quiz/production_briefs/historie/criciuma_igreja_nossa_senhora_salete.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_igreja_nossa_senhora_salete.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "635fd2b8f755cc10f5ad07c8fba4171e7ebccd4920809f60a1a2b25d8da5cd9b"
+        },
+        {
           "path": "data/quiz/production_briefs/historie/criciuma_memorial_agente_ferroviario_mario_ghisi.json",
           "required": false,
           "fields": [
@@ -4389,6 +4413,18 @@
           "content_sha256": "0018d020f4b74de01ff2bda56612ac902b1d8854adb4d1fbba6e46935dee4b8f"
         },
         {
+          "path": "data/quiz/production_context/historie/criciuma_igreja_nossa_senhora_salete.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_igreja_nossa_senhora_salete.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "82b09a5fd009de9f21c3ebd463f3dfe063f70fcbd4ab60f69648fb72c82bae4a"
+        },
+        {
           "path": "data/quiz/production_context/historie/criciuma_memorial_agente_ferroviario_mario_ghisi.json",
           "required": false,
           "fields": [
@@ -4929,20 +4965,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "e8a1f74f78cfba339b2e6602930922d0b4007de6b25e8d55496f1c0503d06aee",
+      "package_content_sha256": "0cc173a6899b5497a3e9c465f3728d0c11622d97d82f213ee972d11c8f1cec8d",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "referenced_file_count": 256,
+      "referenced_file_count": 259,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "850614c18c26d9220e296e476e923c5a23405f96cdd3eb9e6f8798a33b1f3d21",
-      "content_sha256": "145e44a2e015dc6b3a841514972d6c1ba36e545ffda4989e9566b6c1ae1384d0",
+      "structure_sha256": "4a15c0d1dfab5c31be73dff57664e5d66fe1fe9f6ac64a49c873dd9c472c7a80",
+      "content_sha256": "0c678003987910266b3a6a952dcaa08d5463063975709baa0f6b59268ccce45f",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -9525,5 +9561,5 @@
       ]
     }
   },
-  "release_sha256": "c0f8799bd4c3c0af6c5f986eacbe6e05ce743f33e16b2b02ab712a824bf30ddc"
+  "release_sha256": "38ddf529d6d15e3f701d21de8bb23c3c5a7a6a85a7f8c6e9e6eb046e5bf45dbd"
 }
