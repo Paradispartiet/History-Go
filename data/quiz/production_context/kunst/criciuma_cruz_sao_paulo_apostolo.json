@@ -1,0 +1,757 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "kunst",
+  "targetId": "criciuma_cruz_sao_paulo_apostolo",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1157,
+    "selection_sha256": "f870b8db845e7cccd4267adece993f8f6bd5d9dc0dfa49b3265e608eba1d0906",
+    "category_id": "kunst",
+    "target_id": "criciuma_cruz_sao_paulo_apostolo"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/kunst/kunstpensum_canonical_v4_5.json",
+      "bytes": 25563,
+      "sha256": "3cf20b4e5db1d66e89288e2ec9f87a32e498a1c2a9c70c7e110317d771293c02",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/kunst/emner_kunst_canonical_v4_5.json",
+      "bytes": 220362,
+      "sha256": "042945bb66c1eb3523f7fe93cbfc30eb7488ac611cfbc4d3f9e33377ed3bc0dd",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/kunst/fagkart_kunst_canonical_v4_5.json",
+      "bytes": 287506,
+      "sha256": "08fdccf16746c6ac70f9f7997ce123dd844a1af3dc77aa23394795f05eb2f292",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/kunst/methods_kunst_canonical_v4_5.json",
+      "bytes": 56666,
+      "sha256": "c320cd42f58aeb08cb29ceb8cce458e557ad24bac1c607551d3db1096b3c8156",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/kunst/supersetQUIZMAL_kunst.json",
+      "bytes": 7134,
+      "sha256": "58590863ed5a39bc346142e6dd9ba9d42368ed0eef6701a199d5856cea13708c",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/kunst/criciuma_cruz_sao_paulo_apostolo.json",
+      "bytes": 13525,
+      "sha256": "be69fffe5b8bd641cb3db0c2c0606c114af0f50401f06e487fe0cb5fb65eedc0"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": []
+  },
+  "planned_quiz_file": "data/quiz/kunst/criciuma_cruz_sao_paulo_apostolo_sets.json",
+  "source_registry": {
+    "v": {
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/6",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: materialer, symboler, dimensjoner og vern"
+    },
+    "r": {
+      "url": "https://repositorio.unesc.net/server/api/core/bitstreams/a78efee3-cdce-4350-9685-6d8d01ead98e/content#page=118",
+      "source_type": "secondary",
+      "review_status": "reviewed",
+      "review_note": "Rita Ronconi, UNESC: intervju, skisse og pressebelegg om korset"
+    },
+    "p": {
+      "url": "https://www.diocesecriciuma.com.br/paroquia/paroquia-sao-paulo-apostolo-criciuma-sc-michel",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Bispedømmet om menigheten i Michel"
+    },
+    "c": {
+      "url": "https://comccri.blogspot.com/2017/11/?m=0",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kulturrådets rad 11: kulturminnet og vedtaket"
+    },
+    "l01": {
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/6",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 01"
+    },
+    "l02": {
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/6",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 02"
+    },
+    "l03": {
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/6",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 03"
+    },
+    "l04": {
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/6",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 04"
+    },
+    "l05": {
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/6",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 05"
+    },
+    "l06": {
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/6",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 06"
+    },
+    "l07": {
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/6",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 07"
+    },
+    "l08": {
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/6",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 08"
+    },
+    "l09": {
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/6",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 09"
+    },
+    "l10": {
+      "url": "https://comccri.blogspot.com/2017/11/?m=0",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 10"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/kunst/",
+      "data/quizcards/kunst/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Mål tilskrives hver kilde, og kunstnerens utforming skilles fra den praktiske arbeidsdelingen. Ingen fasit gjelder dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett skiller anleggets funksjon, kildebelagt bruk og tolkning."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Ubekreftede år og adresser",
+    "Detaljert verneomfang uten originalvedtak"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 6,
+      "emner": 21,
+      "topic_hooks": 60,
+      "methods": 21
+    },
+    "candidate_emner": [
+      {
+        "id": "em_kunst_arbeidsformer_og_prosess",
+        "title": "Arbeidsformer, atelierlogikk og prosess",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+        "title": "Epoker og kunsthistorisk narrativ",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_materialitet_teknikk_handverk",
+        "title": "Materialitet, teknikk og håndverk i kunst",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_representasjon_og_abstraksjon",
+        "title": "Representasjon og abstraksjon",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "arbeidsvilkar_og_prekaritet",
+        "title": "Arbeidsvilkår og prekariat",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "arkiv_og_minne",
+        "title": "Arkiv og minne",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "atelierlogikk_og_arbeidsformer",
+        "title": "Atelierlogikk og arbeidsformer",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "avantgarde_og_brudd",
+        "title": "Avantgarde og brudd",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "dokumentasjon_og_prosess",
+        "title": "Dokumentasjon og prosess",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "epokefortellinger",
+        "title": "Epokefortellinger",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "estetisk_minimalisme",
+        "title": "Estetisk minimalisme",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "estetisk_overflod",
+        "title": "Estetisk overflod",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "formalisme_vs_kontekstualisme",
+        "title": "Formalisme vs kontekstualisme",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "historisk_rekontekstualisering",
+        "title": "Historisk rekontekstualisering",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "kanonisering",
+        "title": "Kanonisering",
+        "category_id": "makt_legitimitet",
+        "score": 10
+      },
+      {
+        "id": "kollektiv_vs_individuell_praksis",
+        "title": "Kollektiv vs individuell praksis",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "kunsthistorisk_skriving",
+        "title": "Kunsthistorisk skriving",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "kunstnerisk_risiko",
+        "title": "Kunstnerisk risiko",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "kunstutdanning_og_rekruttering",
+        "title": "Kunstutdanning og rekruttering",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "materialvalg_som_metode",
+        "title": "Materialvalg som metode",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "mediumspesifisitet",
+        "title": "Mediumspesifisitet",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "nostalgi_og_retromodernitet",
+        "title": "Nostalgi og retromodernitet",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "originalitet_vs_referanse",
+        "title": "Originalitet vs referanse",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "produksjonstempo_og_prosjektlogikk",
+        "title": "Produksjonstempo og prosjektlogikk",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "remiks_og_reappropriasjon",
+        "title": "Remiks og reappropriasjon",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "representasjon_vs_abstraksjon",
+        "title": "Representasjon vs abstraksjon",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "sjangerkoder",
+        "title": "Sjangerkoder",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "stil_som_posisjonering",
+        "title": "Stil som posisjonering",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "sykluser_og_trender",
+        "title": "Sykluser og trender",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "symbolbruk_og_ikonografi",
+        "title": "Symbolbruk og ikonografi",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "temporale_estetiske_strategier",
+        "title": "Temporale estetiske strategier",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "tradisjon_og_kontinuitet",
+        "title": "Tradisjon og kontinuitet",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "tverrfaglighet_og_hybridformer",
+        "title": "Tverrfaglighet og hybridformer",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "produksjon_praksis",
+      "estetisk_sprak_form",
+      "tid_transformasjon"
+    ],
+    "emne_ids": [
+      "em_kunst_arbeidsformer_og_prosess",
+      "em_kunst_epoker_og_kunsthistorisk_narrativ",
+      "em_kunst_materialitet_teknikk_handverk",
+      "em_kunst_representasjon_og_abstraksjon"
+    ],
+    "topic_hook_ids": [
+      "symbolbruk_og_ikonografi"
+    ],
+    "method_ids": [
+      "met_kunst_materialitetsanalyse",
+      "met_kunst_atelier_og_arbeidsanalyse",
+      "met_kunst_praksis_og_prosessanalyse",
+      "met_kunst_ikonografisk_analyse"
+    ],
+    "thinker_ids": [
+      "erwin_panofsky"
+    ],
+    "works": [
+      "Studies in Iconology"
+    ]
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Korset befinner seg inne i São Paulo Apóstolo-kirken.",
+      "source_ids": [
+        "l01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kirken ligger i bydelen Michel.",
+      "source_ids": [
+        "l02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Verket er satt sammen av keramikk, tre, jern og glass.",
+      "source_ids": [
+        "l03"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunen oppgir at korset er åtte meter høyt og fire meter bredt.",
+      "source_ids": [
+        "l04",
+        "r"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Jussara Guimarães skapte korset.",
+      "source_ids": [
+        "l05",
+        "r"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Lysestake, lam, bok og palmegren er blant motivene.",
+      "source_ids": [
+        "l06"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_quiz_roles",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Studien skiller Guimarães’ utforming og keramikkarbeid fra Kesterings bidrag i tre og jern.",
+      "source_ids": [
+        "r",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_07",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "De tolv apostlene er blant motivene.",
+      "source_ids": [
+        "l07"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_08",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Alfa og omega er brukt som motiver.",
+      "source_ids": [
+        "l08"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_09",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Piler i jern og glass symboliserer Kristi lys ifølge kommunen.",
+      "source_ids": [
+        "l09"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_10",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Vernet fra 2004 gjelder korset som eget kulturminne.",
+      "source_ids": [
+        "l10"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_quiz_sizepress",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Avisomtalen er gjengitt med seks ganger 3,70 meter i Ronconis studie.",
+      "source_ids": [
+        "r"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_quiz_parish",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Bispedømmet oppgir datoen for menighetens opprettelse, ikke for kunstverkets tilblivelse.",
+      "source_ids": [
+        "p"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_quiz_time",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kestering avgrenser et omtrentlig tidsrom, ikke en nøyaktig kalenderdato.",
+      "source_ids": [
+        "r"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_quiz_iron",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Ronconi gjengir at Kestering utførte tre- og jernarbeidet.",
+      "source_ids": [
+        "r",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_quiz_sketch",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Studien setter en arkivert prosjektskisse i sammenheng med fotografier av verket.",
+      "source_ids": [
+        "r"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_quiz_register",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Registeret gir dato og dokumentnummer for vern av korset, ikke for framstillingen av det.",
+      "source_ids": [
+        "c",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_quiz_measure",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Ulike dimensjoner kan ikke forklare en fysisk endring når kildene ikke fastslår samme målegrunnlag.",
+      "source_ids": [
+        "r",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk",
+      "method_id": "met_kunst_materialitetsanalyse"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_quiz_authorship",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Et verk kan tilskrives én kunstner for designet samtidig som den dokumenterte medutføreren krediteres for sitt arbeid.",
+      "source_ids": [
+        "r",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess",
+      "method_id": "met_kunst_atelier_og_arbeidsanalyse"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_quiz_process",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En prosjektskisse viser planlegging og trenger sammenligning med fotografi for å bekrefte det som faktisk ble utført.",
+      "source_ids": [
+        "r"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess",
+      "method_id": "met_kunst_praksis_og_prosessanalyse"
+    },
+    {
+      "claim_id": "claim_criciuma_cruz_sao_paulo_apostolo_quiz_interpretation",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kulturminneomtalen kan støtte en navngitt tolkning uten at den beskriver alle besøkendes opplevelser.",
+      "source_ids": [
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_representasjon_og_abstraksjon",
+      "method_id": "met_kunst_ikonografisk_analyse",
+      "topic_hook_id": "symbolbruk_og_ikonografi",
+      "thinker_id": "erwin_panofsky",
+      "work": "Studies in Iconology"
+    }
+  ],
+  "story_units": [],
+  "set_plan": [
+    {
+      "set_id": "kunst_criciuma_cruz_sao_paulo_apostolo_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_cruz_sao_paulo_apostolo_01",
+        "claim_criciuma_cruz_sao_paulo_apostolo_02",
+        "claim_criciuma_cruz_sao_paulo_apostolo_03",
+        "claim_criciuma_cruz_sao_paulo_apostolo_04",
+        "claim_criciuma_cruz_sao_paulo_apostolo_05",
+        "claim_criciuma_cruz_sao_paulo_apostolo_06",
+        "claim_criciuma_cruz_sao_paulo_apostolo_quiz_roles"
+      ]
+    },
+    {
+      "set_id": "kunst_criciuma_cruz_sao_paulo_apostolo_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_cruz_sao_paulo_apostolo_07",
+        "claim_criciuma_cruz_sao_paulo_apostolo_08",
+        "claim_criciuma_cruz_sao_paulo_apostolo_09",
+        "claim_criciuma_cruz_sao_paulo_apostolo_10",
+        "claim_criciuma_cruz_sao_paulo_apostolo_quiz_sizepress",
+        "claim_criciuma_cruz_sao_paulo_apostolo_quiz_parish",
+        "claim_criciuma_cruz_sao_paulo_apostolo_quiz_time"
+      ]
+    },
+    {
+      "set_id": "kunst_criciuma_cruz_sao_paulo_apostolo_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_cruz_sao_paulo_apostolo_quiz_iron",
+        "claim_criciuma_cruz_sao_paulo_apostolo_quiz_sketch",
+        "claim_criciuma_cruz_sao_paulo_apostolo_quiz_register",
+        "claim_criciuma_cruz_sao_paulo_apostolo_quiz_measure",
+        "claim_criciuma_cruz_sao_paulo_apostolo_quiz_authorship",
+        "claim_criciuma_cruz_sao_paulo_apostolo_quiz_process",
+        "claim_criciuma_cruz_sao_paulo_apostolo_quiz_interpretation"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}
