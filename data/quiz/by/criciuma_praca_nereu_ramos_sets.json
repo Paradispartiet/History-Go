@@ -1,0 +1,1003 @@
+{
+  "targetId": "criciuma_praca_nereu_ramos",
+  "categoryId": "by",
+  "sources": {
+    "portal": "https://viva.criciuma.sc.gov.br/pontoturistico/6",
+    "book": "https://www.aluno.criciuma.sc.gov.br/documents/6079a803afe5c-livro-com-capa-criciuma-uma-historia-de-todos.pdf#page=87",
+    "inventory": "https://fcc.criciuma.sc.gov.br/inventario/1",
+    "decree": "https://apoio.criciuma.sc.gov.br/files/6824fc1e18f0f14052025.pdf#page=1",
+    "club": "https://portalconexaosul.com.br/esportes/criciuma-homenageia-fundadores-em-cerimonia-no-memorial-do-clube/",
+    "casa": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+    "monument": "https://criciuma.sc.gov.br/noticia/governo-de-criciuma-realiza-entrega-da-revitalizacao-do-monumento-ao-mineiro-na-praca-nereu-ramos/19309",
+    "anniversary": "https://www.fcc.criciuma.sc.gov.br/noticia/Centenario-de-Criciuma-Missa-de-acao-de-gracas-e-tradicional-corte-do-bolo-marcam-inicio-das-celebracoes/19242"
+  },
+  "production_context": {
+    "manifest_category": "by",
+    "source_brief": "data/quiz/production_briefs/by/criciuma_praca_nereu_ramos.json",
+    "context_artifact": "data/quiz/production_context/by/criciuma_praca_nereu_ramos.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/by/pensum_by.json",
+      "emner": "data/fag/by/emner_by.json",
+      "fagkart": "data/fag/by/fagkart_by.json",
+      "methods": "data/fag/by/methods_by.json",
+      "supersetQuizMal": "data/fag/by/supersetQUIZMAL_by.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "kur_by_04_historiske_lag_og_transformasjon",
+      "kur_by_06_makt_symboler_og_representasjon"
+    ],
+    "emne_ids": [
+      "em_by_torg_plasser_som_scene",
+      "em_by_symbolsk_makt_og_representasjon",
+      "em_by_historiske_lag_i_hverdagsrom"
+    ],
+    "topic_hook_ids": [
+      "arb_turisme",
+      "ark_bygningstyper",
+      "ark_makt",
+      "ark_symbolbygg"
+    ],
+    "method_ids": [
+      "met_arkiv_minne_spor",
+      "met_for_etter",
+      "met_tilgjengelighetsaudit",
+      "met_feltobservasjon"
+    ],
+    "thinker_ids": [],
+    "works": [],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/by/",
+        "data/quizcards/by/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Eksisterende 13 kildepåstander og lesestoff gjenbrukes. Ingen aktiv stedsquiz funnet."
+      ],
+      "knowledge_migration": [
+        "Stabile ID-er for nye spørsmål; eksisterende steds- og tekst-claim-ID-er beholdt."
+      ]
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Et avgrenset byrom: plass og gater først, så byens minnesmerker og bruk, til slutt kildekontroll."
+    },
+    "held_back_candidates": [
+      "Verifisert fysisk inngang eller varig gangadkomst",
+      "En presis kalenderrolle for 1931 utover turistportalens dato",
+      "Gjenbruk av arkivfoto uten stabil treff-ID og lisens",
+      "Ferdig monterte bedgjerder etter desemberprosjektet"
+    ]
+  },
+  "sets": [
+    {
+      "set_id": "by_criciuma_praca_nereu_ramos_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Fra veikryss til byplass",
+      "questions": [
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_02",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_1_q1",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Når daterer kommunens turistportal de første arbeidene på plassen?",
+          "options": [
+            "1930",
+            "1931",
+            "1917",
+            "1966"
+          ],
+          "answer": "1917",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Portalen daterer anlegget til 1917.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_02",
+          "claim_basis": "Portalen daterer anlegget til 1917.",
+          "source": [
+            "portal"
+          ],
+          "sources": [
+            {
+              "source_id": "portal",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/6",
+              "title": "Viva Criciúma: datoer, hage, fortau, drenering og belysning"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_b5c4c60e92be",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_b5c4c60e92be"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_03",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_1_q2",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilket nytt innslag ble planlagt på plassen i 1930?",
+          "options": [
+            "Et hageanlegg",
+            "En katedral",
+            "En trikkeholdeplass",
+            "Et rådhus"
+          ],
+          "answer": "Et hageanlegg",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Hageanlegget ble planlagt i 1930 ifølge kommunens portal.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_03",
+          "claim_basis": "Hageanlegget ble planlagt i 1930 ifølge kommunens portal.",
+          "source": [
+            "portal"
+          ],
+          "sources": [
+            {
+              "source_id": "portal",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/6",
+              "title": "Viva Criciúma: datoer, hage, fortau, drenering og belysning"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_da204955f568",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_da204955f568"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_04",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_1_q3",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva fikk plassen i 1966 ifølge turistportalen?",
+          "options": [
+            "En ny katedral",
+            "Et overdekket marked",
+            "Et parkeringshus",
+            "Nye fortau"
+          ],
+          "answer": "Nye fortau",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Fortauene ble anlagt i 1966 ifølge kommunens portal.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_04",
+          "claim_basis": "Fortauene ble anlagt i 1966 ifølge kommunens portal.",
+          "source": [
+            "portal"
+          ],
+          "sources": [
+            {
+              "source_id": "portal",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/6",
+              "title": "Viva Criciúma: datoer, hage, fortau, drenering og belysning"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_9a21e690359c",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_9a21e690359c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_06",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_1_q4",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvor ble kablene til den offentlige belysningen lagt?",
+          "options": [
+            "Langs takene",
+            "Under bakken",
+            "På lave stolper",
+            "Gjennom trærne"
+          ],
+          "answer": "Under bakken",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Offentlig belysning fikk kabler under bakken.",
+          "difficulty": 1,
+          "emne_id": "em_by_torg_plasser_som_scene",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_06",
+          "claim_basis": "Offentlig belysning fikk kabler under bakken.",
+          "source": [
+            "portal"
+          ],
+          "sources": [
+            {
+              "source_id": "portal",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/6",
+              "title": "Viva Criciúma: datoer, hage, fortau, drenering og belysning"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_0187df4220ef",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_0187df4220ef"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_07",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_1_q5",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvor sto gruvearbeidermonumentet da det ble avduket?",
+          "options": [
+            "På stadion",
+            "Ved Parque Centenário",
+            "Foran Catedral São José",
+            "Foran Casa Londres"
+          ],
+          "answer": "Foran Catedral São José",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Gruvearbeidermonumentet ble avduket foran Catedral São José i 1946.",
+          "difficulty": 1,
+          "emne_id": "em_by_symbolsk_makt_og_representasjon",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_07",
+          "claim_basis": "Gruvearbeidermonumentet ble avduket foran Catedral São José i 1946.",
+          "source": [
+            "monument"
+          ],
+          "sources": [
+            {
+              "source_id": "monument",
+              "url": "https://criciuma.sc.gov.br/noticia/governo-de-criciuma-realiza-entrega-da-revitalizacao-do-monumento-ao-mineiro-na-praca-nereu-ramos/19309",
+              "title": "Criciúma kommune: opprinnelig plassering, statue og flytting"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_e59c8b594f48",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_e59c8b594f48"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_09",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_1_q6",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvem forestiller gruvearbeiderstatuen?",
+          "options": [
+            "Manoel Costa",
+            "Nereu Ramos",
+            "Pedro Milanez",
+            "Marcos Rovaris"
+          ],
+          "answer": "Manoel Costa",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Statuen forestiller gruvearbeideren Manoel Costa.",
+          "difficulty": 1,
+          "emne_id": "em_by_symbolsk_makt_og_representasjon",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_09",
+          "claim_basis": "Statuen forestiller gruvearbeideren Manoel Costa.",
+          "source": [
+            "monument"
+          ],
+          "sources": [
+            {
+              "source_id": "monument",
+              "url": "https://criciuma.sc.gov.br/noticia/governo-de-criciuma-realiza-entrega-da-revitalizacao-do-monumento-ao-mineiro-na-praca-nereu-ramos/19309",
+              "title": "Criciúma kommune: opprinnelig plassering, statue og flytting"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_f5c2b0059594",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_f5c2b0059594"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_10",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_1_q7",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Til hvilken plass ble gruvearbeidermonumentet flyttet i 1971?",
+          "options": [
+            "Praça do Congresso",
+            "Praça Etelvina Luz",
+            "Praça Vilmar Zozimo Peixoto",
+            "Praça Nereu Ramos"
+          ],
+          "answer": "Praça Etelvina Luz",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Skulpturen ble flyttet til Praça Etelvina Luz i 1971.",
+          "difficulty": 1,
+          "emne_id": "em_by_symbolsk_makt_og_representasjon",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_10",
+          "claim_basis": "Skulpturen ble flyttet til Praça Etelvina Luz i 1971.",
+          "source": [
+            "monument"
+          ],
+          "sources": [
+            {
+              "source_id": "monument",
+              "url": "https://criciuma.sc.gov.br/noticia/governo-de-criciuma-realiza-entrega-da-revitalizacao-do-monumento-ao-mineiro-na-praca-nereu-ramos/19309",
+              "title": "Criciúma kommune: opprinnelig plassering, statue og flytting"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_f5fcf18eaabe",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_f5fcf18eaabe"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "by_criciuma_praca_nereu_ramos_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "To minnesmerker, én plass",
+      "questions": [
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_01",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_2_q1",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvordan daterer turistportalen selve grunnleggelsen, til forskjell fra anleggsarbeidet?",
+          "options": [
+            "15. desember 1917",
+            "15. desember 1930",
+            "15. desember 1966",
+            "15. desember 1931"
+          ],
+          "answer": "15. desember 1931",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Kommunens reiselivsportal identifiserer Praça Nereu Ramos i Criciúma og oppgir 15. desember 1931 som grunnleggelsesdato.",
+          "difficulty": 2,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_01",
+          "claim_basis": "Kommunens reiselivsportal identifiserer Praça Nereu Ramos i Criciúma og oppgir 15. desember 1931 som grunnleggelsesdato.",
+          "source": [
+            "portal"
+          ],
+          "sources": [
+            {
+              "source_id": "portal",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/6",
+              "title": "Viva Criciúma: datoer, hage, fortau, drenering og belysning"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_06eac09252d6",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_06eac09252d6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_12",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_2_q2",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilke postgjenstander ble laget til hundreårsjubileet?",
+          "options": [
+            "Brev og postkasse",
+            "Frimerke og spesialstempel",
+            "Postkort og postuniform",
+            "Postsekk og posthorn"
+          ],
+          "answer": "Frimerke og spesialstempel",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Feiringen omfattet et frimerke og et spesialstempel i samarbeid med Correios.",
+          "difficulty": 2,
+          "emne_id": "em_by_torg_plasser_som_scene",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_12",
+          "claim_basis": "Feiringen omfattet et frimerke og et spesialstempel i samarbeid med Correios.",
+          "source": [
+            "anniversary"
+          ],
+          "sources": [
+            {
+              "source_id": "anniversary",
+              "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Centenario-de-Criciuma-Missa-de-acao-de-gracas-e-tradicional-corte-do-bolo-marcam-inicio-das-celebracoes/19242",
+              "title": "Fundação Cultural de Criciúma: jubileets åpningsprogram"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_ecf138a87639",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_ecf138a87639"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_13",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_2_q3",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilke innbyggere fikk en egen heder i jubileumsseremonien?",
+          "options": [
+            "Folk som ble hundre år",
+            "Barn som begynte på skolen",
+            "Byens første postbud",
+            "Alle som ble født i 2025"
+          ],
+          "answer": "Folk som ble hundre år",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Seremonien hedret innbyggere som hadde nådd hundre år, også to posthumt.",
+          "difficulty": 2,
+          "emne_id": "em_by_torg_plasser_som_scene",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_13",
+          "claim_basis": "Seremonien hedret innbyggere som hadde nådd hundre år, også to posthumt.",
+          "source": [
+            "anniversary"
+          ],
+          "sources": [
+            {
+              "source_id": "anniversary",
+              "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Centenario-de-Criciuma-Missa-de-acao-de-gracas-e-tradicional-corte-do-bolo-marcam-inicio-das-celebracoes/19242",
+              "title": "Fundação Cultural de Criciúma: jubileets åpningsprogram"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_9bced8c46bff",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_9bced8c46bff"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_footballBed",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_2_q4",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken del av plassen navngir vedtaket om fotballminnesmerket?",
+          "options": [
+            "Fortauet foran katedralen",
+            "Inngangen til kjøpesenteret",
+            "Det sentrale bedet",
+            "Hjørnet ved Casa Londres"
+          ],
+          "answer": "Det sentrale bedet",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Kommunens vedtak reserverte et område i det sentrale bedet til klubbens minnesmerke.",
+          "difficulty": 2,
+          "emne_id": "em_by_symbolsk_makt_og_representasjon",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_quiz_footballBed",
+          "claim_basis": "Kommunens vedtak reserverte et område i det sentrale bedet til klubbens minnesmerke.",
+          "source": [
+            "decree"
+          ],
+          "sources": [
+            {
+              "source_id": "decree",
+              "url": "https://apoio.criciuma.sc.gov.br/files/6824fc1e18f0f14052025.pdf#page=1",
+              "title": "Kunngjort vedtak SG 996/25: areal og formål, ikke gjennomføring"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_40720c63e80f",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_40720c63e80f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_casa",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_2_q5",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva slags virksomhet dokumenterer kulturminneportalen for Casa Londres?",
+          "options": [
+            "Kommunal drift",
+            "Postombæring",
+            "Gruvedrift",
+            "Handelsvirksomhet"
+          ],
+          "answer": "Handelsvirksomhet",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Kulturminneportalen beskriver Casa Londres som en handelsbygning fra 1920-årene.",
+          "difficulty": 2,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_quiz_casa",
+          "claim_basis": "Kulturminneportalen beskriver Casa Londres som en handelsbygning fra 1920-årene.",
+          "source": [
+            "casa"
+          ],
+          "sources": [
+            {
+              "source_id": "casa",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Kommunalt kulturminneportal: Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_02fd41cbd28d",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_02fd41cbd28d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_05",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_2_q6",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvorfor ble det utført større dreneringsarbeider på plassen?",
+          "options": [
+            "For å begrense oversvømmelser",
+            "For å legge gågaten om",
+            "For å utvide hagebedene",
+            "For å flytte et monument"
+          ],
+          "answer": "For å begrense oversvømmelser",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Større dreneringsarbeider hadde som mål å begrense oversvømmelser.",
+          "difficulty": 2,
+          "emne_id": "em_by_torg_plasser_som_scene",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_05",
+          "claim_basis": "Større dreneringsarbeider hadde som mål å begrense oversvømmelser.",
+          "source": [
+            "portal"
+          ],
+          "sources": [
+            {
+              "source_id": "portal",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/6",
+              "title": "Viva Criciúma: datoer, hage, fortau, drenering og belysning"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_b6d0a25513a0",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_b6d0a25513a0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_08",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_2_q7",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvorfor ble et gruvearbeidermonument reist på plassen?",
+          "options": [
+            "For å markere åpningen av gågaten",
+            "For å feire en fotballseier",
+            "For å markere en milepæl for kullindustrien",
+            "For å minnes innføringen av gatebelysning"
+          ],
+          "answer": "For å markere en milepæl for kullindustrien",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Monumentet markerte en milepæl i den regionale kullindustriens historie.",
+          "difficulty": 2,
+          "emne_id": "em_by_symbolsk_makt_og_representasjon",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_08",
+          "claim_basis": "Monumentet markerte en milepæl i den regionale kullindustriens historie.",
+          "source": [
+            "monument"
+          ],
+          "sources": [
+            {
+              "source_id": "monument",
+              "url": "https://criciuma.sc.gov.br/noticia/governo-de-criciuma-realiza-entrega-da-revitalizacao-do-monumento-ao-mineiro-na-praca-nereu-ramos/19309",
+              "title": "Criciúma kommune: opprinnelig plassering, statue og flytting"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_a4226d6dbb7f",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_a4226d6dbb7f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "by_criciuma_praca_nereu_ramos_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Les kildene, sjekk plassen",
+      "questions": [
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_11",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_3_q1",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva var det Criciúma feiret hundre år med på plassen?",
+          "options": [
+            "Den første hageplanen",
+            "Politisk og administrativt selvstyre",
+            "Et vedtak om nytt stadion",
+            "Opprettelsen av det første postkontoret"
+          ],
+          "answer": "Politisk og administrativt selvstyre",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Hundreårsjubileet for Criciúmas politiske og administrative selvstyre ble innledet med feiring på plassen.",
+          "difficulty": 3,
+          "emne_id": "em_by_torg_plasser_som_scene",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_11",
+          "claim_basis": "Hundreårsjubileet for Criciúmas politiske og administrative selvstyre ble innledet med feiring på plassen.",
+          "source": [
+            "anniversary"
+          ],
+          "sources": [
+            {
+              "source_id": "anniversary",
+              "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Centenario-de-Criciuma-Missa-de-acao-de-gracas-e-tradicional-corte-do-bolo-marcam-inicio-das-celebracoes/19242",
+              "title": "Fundação Cultural de Criciúma: jubileets åpningsprogram"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_77420e1ca462",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_77420e1ca462"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_junction",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_3_q2",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva gjorde veikrysset attraktivt for handelsfolk, ifølge skoleboken?",
+          "options": [
+            "Det var avstengt for reisende",
+            "Det lå inne på en privat gård",
+            "Det var endestasjon for toget",
+            "Det lå på veien mellom to byer"
+          ],
+          "answer": "Det lå på veien mellom to byer",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Skoleboken knytter handelsstedet til den eldre veien mellom Urussanga og Araranguá.",
+          "difficulty": 3,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_quiz_junction",
+          "claim_basis": "Skoleboken knytter handelsstedet til den eldre veien mellom Urussanga og Araranguá.",
+          "source": [
+            "book"
+          ],
+          "sources": [
+            {
+              "source_id": "book",
+              "url": "https://www.aluno.criciuma.sc.gov.br/documents/6079a803afe5c-livro-com-capa-criciuma-uma-historia-de-todos.pdf#page=87",
+              "title": "Criciúmas kommunale skolebok, trykt side 86: tidlig navn og veikryss"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_25898c3e2b65",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_25898c3e2b65"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_founders",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_3_q3",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva var hensikten med klubbens seremoni 17. mai 2025?",
+          "options": [
+            "Å åpne et nytt treningsanlegg",
+            "Å flytte gruvearbeiderstatuen",
+            "Å hedre dem som grunnla fotballklubben",
+            "Å feire klubbens siste seriegull"
+          ],
+          "answer": "Å hedre dem som grunnla fotballklubben",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Klubben beskriver seremonien ved minnesmerket som en heder til grunnleggerne.",
+          "difficulty": 3,
+          "emne_id": "em_by_symbolsk_makt_og_representasjon",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_quiz_founders",
+          "claim_basis": "Klubben beskriver seremonien ved minnesmerket som en heder til grunnleggerne.",
+          "source": [
+            "club"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://portalconexaosul.com.br/esportes/criciuma-homenageia-fundadores-em-cerimonia-no-memorial-do-clube/",
+              "title": "Klubbens reportasje fra 17. mai 2025, gjengitt av Conexão Sul"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_280644cf95c1",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_280644cf95c1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_name",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_3_q4",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "En eldre tekst kaller stedet Etelvina Luz. Hvordan unngår du å feste den gamle teksten til feil torg?",
+          "options": [
+            "Sjekk hvilket sted navnet viste til da",
+            "Bruk dagens kartnavn uten å sjekke",
+            "Se bare på hvilken plass som er størst",
+            "Velg plassen med nærmeste stoppested"
+          ],
+          "answer": "Sjekk hvilket sted navnet viste til da",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Skoleboken bruker Etelvina Luz som tidligere navn på dagens Praça Nereu Ramos, ikke som adresse til dagens andre plass.",
+          "difficulty": 3,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_quiz_name",
+          "claim_basis": "Skoleboken bruker Etelvina Luz som tidligere navn på dagens Praça Nereu Ramos, ikke som adresse til dagens andre plass.",
+          "source": [
+            "book",
+            "inventory"
+          ],
+          "sources": [
+            {
+              "source_id": "book",
+              "url": "https://www.aluno.criciuma.sc.gov.br/documents/6079a803afe5c-livro-com-capa-criciuma-uma-historia-de-todos.pdf#page=87",
+              "title": "Criciúmas kommunale skolebok, trykt side 86: tidlig navn og veikryss"
+            },
+            {
+              "source_id": "inventory",
+              "url": "https://fcc.criciuma.sc.gov.br/inventario/1",
+              "title": "Fundação Cultural de Criciúma: inventar over gruvearbeidermonumentet"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_9e4dcb62d1a7",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_9e4dcb62d1a7"
+          ],
+          "method_id": "met_arkiv_minne_spor",
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_photo",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_3_q5",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Et gammelt bilde viser gruvearbeiderstatuen ved katedralen. Hva må du sjekke før du plasserer statuen på et nyere kart?",
+          "options": [
+            "Om bildet har farger eller er sort-hvitt",
+            "Om bildet er fra før flyttingen",
+            "Om skyggen faller mot kirken",
+            "Om fotografen sto foran et butikkvindu"
+          ],
+          "answer": "Om bildet er fra før flyttingen",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Inventaret daterer flyttingen til 1971; et fotografi kan derfor vise en eldre plassering enn kartet.",
+          "difficulty": 3,
+          "emne_id": "em_by_symbolsk_makt_og_representasjon",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_quiz_photo",
+          "claim_basis": "Inventaret daterer flyttingen til 1971; et fotografi kan derfor vise en eldre plassering enn kartet.",
+          "source": [
+            "inventory",
+            "monument"
+          ],
+          "sources": [
+            {
+              "source_id": "inventory",
+              "url": "https://fcc.criciuma.sc.gov.br/inventario/1",
+              "title": "Fundação Cultural de Criciúma: inventar over gruvearbeidermonumentet"
+            },
+            {
+              "source_id": "monument",
+              "url": "https://criciuma.sc.gov.br/noticia/governo-de-criciuma-realiza-entrega-da-revitalizacao-do-monumento-ao-mineiro-na-praca-nereu-ramos/19309",
+              "title": "Criciúma kommune: opprinnelig plassering, statue og flytting"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_4e0769bd10a3",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_4e0769bd10a3"
+          ],
+          "method_id": "met_for_etter",
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_permit",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_3_q6",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Kommunen tillot fotballminnesmerket. Hva viser klubbens rapport i tillegg?",
+          "options": [
+            "At området ble klubbens eiendom",
+            "At vedtaket garanterte et publikum",
+            "At en ny statue erstattet gruvestatuen",
+            "At seremonien på plassen fant sted"
+          ],
+          "answer": "At seremonien på plassen fant sted",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Vedtaket ga en arealtillatelse. Klubbens daterte rapport dokumenterer en gjennomført seremoni ved minnesmerket.",
+          "difficulty": 3,
+          "emne_id": "em_by_symbolsk_makt_og_representasjon",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_quiz_permit",
+          "claim_basis": "Vedtaket ga en arealtillatelse. Klubbens daterte rapport dokumenterer en gjennomført seremoni ved minnesmerket.",
+          "source": [
+            "decree",
+            "club"
+          ],
+          "sources": [
+            {
+              "source_id": "decree",
+              "url": "https://apoio.criciuma.sc.gov.br/files/6824fc1e18f0f14052025.pdf#page=1",
+              "title": "Kunngjort vedtak SG 996/25: areal og formål, ikke gjennomføring"
+            },
+            {
+              "source_id": "club",
+              "url": "https://portalconexaosul.com.br/esportes/criciuma-homenageia-fundadores-em-cerimonia-no-memorial-do-clube/",
+              "title": "Klubbens reportasje fra 17. mai 2025, gjengitt av Conexão Sul"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_7ae92106de2a",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_7ae92106de2a",
+            "ku_by_klubbens_daterte_rapport_121ee19250"
+          ],
+          "method_id": "met_tilgjengelighetsaudit",
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_praca_nereu_ramos_count",
+          "quiz_id": "by_criciuma_praca_nereu_ramos_set_3_q7",
+          "targetId": "criciuma_praca_nereu_ramos",
+          "placeId": "criciuma_praca_nereu_ramos",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvordan undersøker du om en stor seremoni gjenspeiler vanlig bruk av plassen?",
+          "options": [
+            "Bruk bare tallet fra den største feiringen",
+            "Tell bare folk på bildene i klubbens rapport",
+            "Sammenlign tellinger på hverdager og under arrangementer",
+            "Tell én gang og bruk tallet for hele året"
+          ],
+          "answer": "Sammenlign tellinger på hverdager og under arrangementer",
+          "answerIndex": 2,
+          "question_type": "theory",
+          "knowledge": "Klubbens rapport gjelder en enkelt seremoni. Den gir ikke et mål på hvordan plassen brukes på vanlige dager.",
+          "difficulty": 3,
+          "emne_id": "em_by_torg_plasser_som_scene",
+          "claim_id": "claim_criciuma_praca_nereu_ramos_quiz_count",
+          "claim_basis": "Klubbens rapport gjelder en enkelt seremoni. Den gir ikke et mål på hvordan plassen brukes på vanlige dager.",
+          "source": [
+            "club"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://portalconexaosul.com.br/esportes/criciuma-homenageia-fundadores-em-cerimonia-no-memorial-do-clube/",
+              "title": "Klubbens reportasje fra 17. mai 2025, gjengitt av Conexão Sul"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_praca_nereu_ramos_5fe9602bd87b",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_praca_nereu_ramos_5fe9602bd87b",
+            "ku_by_den_gir_ikke_et_mal_pa_h_cce5947c44"
+          ],
+          "method_id": "met_feltobservasjon",
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

@@ -292,6 +292,15 @@ function getRelationsForPerson(personId) {
 // RELATIONS → lookup helpers (ID→obj)
 // ============================================================
 
+// People 2.8: reviewed, place-scoped display exceptions for existing curated
+// groups. A missing portrait does not block a documented profile. Contextual
+// groups explicitly describe thematic links, not a claim of direct presence.
+// Preserve unrelated holds (including the three separate Torggata Bad proxies).
+const PEOPLE_GROUP_VISIBILITY_EXCEPTIONS = new Map([
+  ["torggata", new Set(["thoger_binneballe","ludvig_christian_jensen","adelsten_jensen","peter_marinius_jensen","karl_a_jensen","thorvald_jensen","nanna_broch","wulff_becker","martin_heinz_zilsel","alexander_claes","therese_hurwitz","jenny_hurwitz","fredrik_hurwitz","moritz_glott","don_martin","tommy_tee","christopher_nielsen","kjetil_rolness"])],
+  ["youngstorget", new Set(["marcus_thrane","martin_tranmael","haakon_lie","reiulf_steen","einar_gerhardsen","trygve_bratteli","betzy_kjelsberg","fernanda_nissen","sverre_iversen","don_martin","tommy_tee","christopher_nielsen","kjetil_rolness"])]
+]);
+
 function getPeopleForPlace(placeId) {
   const pid = _s(placeId);
   if (!pid) return [];
@@ -343,7 +352,7 @@ function getPeopleForPlace(placeId) {
     const id = _s(person?.id);
     if (!id || seen.has(id)) return;
     const roundHoldbacks = _arr(person?.roundHoldbacks).map(_s).filter(Boolean);
-    if (roundHoldbacks.includes(pid)) return;
+    if (roundHoldbacks.includes(pid) && !PEOPLE_GROUP_VISIBILITY_EXCEPTIONS.get(pid)?.has(id)) return;
     seen.add(id);
     out.push(person);
   };
@@ -728,6 +737,7 @@ function getInlineTriviaFor(categoryId, targetId) {
 // - Live: krever getPos() + distMeters()
 // ============================================================
 function getPlaceUnlockAnchors(place) {
+  if (place?.physicalVisitDisabled === true) return [];
   const placeLat = Number(place?.lat);
   const placeLon = Number(place?.lon);
   const placeRadius = Number(place?.r || 150);
@@ -797,6 +807,7 @@ window.getPlaceDistanceTargets = getPlaceDistanceTargets;
 
 function canUnlockPlaceNow(place) {
   const r = Number(place?.r || 150);
+  if (place?.physicalVisitDisabled === true) return { ok: false, d: null, r, reason: "no_anchor" };
 
   // Testmodus: alltid lov
   if (window.TEST_MODE) {

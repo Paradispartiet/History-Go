@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "by",
+  "targetId": "criciuma_parque_da_prefeitura",
+  "reviewed_at": "2026-12-14",
+  "sources": {
+    "park": {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/29",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma, Sobre Parque da Prefeitura."
+    },
+    "school": {
+      "url": "https://www.aluno.criciuma.sc.gov.br/documents/6079a803afe5c-livro-com-capa-criciuma-uma-historia-de-todos.pdf#page=97",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kommunens undervisningsbok Criciúma: uma história de todos, trykte sider 96–97."
+    },
+    "stu": {
+      "url": "https://criciuma.sc.gov.br/noticia/criciuma-rompe-eixo-das-capitais-e-consolida-protagonismo-no-cenario-do-skate-ao-receber-o-stu-pela-sexta-vez/19539",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Criciúma kommune, kunngjøring om sjette STU National i 2026."
+    }
+  },
+  "selected_curriculum": {
+    "emne_ids": [
+      "em_by_festivaler_arrangementer",
+      "em_by_gis_romlig_analyse_data",
+      "em_by_historiske_lag_i_hverdagsrom",
+      "em_by_lek_trening_uformell_aktivitet",
+      "em_by_navneskilt_plaketter_minner",
+      "em_by_parker_som_sosial_infrastruktur",
+      "em_by_skate_gatekunst_improvisasjon",
+      "em_by_styring_forvaltning_planmakt",
+      "em_by_tilgjengelighet_universell_utforming",
+      "em_by_transformasjon_ombruk"
+    ],
+    "method_ids": []
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/by/",
+      "data/quizcards/by/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. V19s elleve kildepåstander og V93s parktidslinje beholdes. Park, rådhus og monument har separate eiere."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett om tidligere arealbruk, oppgradering og hvordan kildene skiller idrettsanlegget fra arrangementet."
+  },
+  "held_back_candidates": [
+    "Eksakt offentlig ståpunkt og faktisk tilgjengelighet",
+    "Resultat av et varslet arrangement",
+    "Nøyaktig rullebaneforløp uten historisk kart"
+  ],
+  "claims": [
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Parque da Prefeitura ligger på den tidligere flyplassen Leoberto Leal.",
+      "source_ids": [
+        "park"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_transformasjon_ombruk"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Den kommunale skoleboken oppgir Aeroporto Municipal do Pinheirinho som flyplassens navn i 1957.",
+      "source_ids": [
+        "school"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_navneskilt_plaketter_minner"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Området der rullebanen lå, ble tatt i bruk til parken.",
+      "source_ids": [
+        "school"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_transformasjon_ombruk"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Parken ble innviet i 1980.",
+      "source_ids": [
+        "school"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Parken ble kjent som Parque Centenário etter hundreårsmarkeringen.",
+      "source_ids": [
+        "school"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_navneskilt_plaketter_minner"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Undervisningsboken oppgir Parque Prefeito Altair Guidi som parkens nåværende navn.",
+      "source_ids": [
+        "school"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_navneskilt_plaketter_minner"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Undervisningsboken daterer utbedringsarbeidet til 2019.",
+      "source_ids": [
+        "school"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunen innviet den utbedrede parken i 2020.",
+      "source_ids": [
+        "park"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Skateanlegget inngikk i den utbedrede parken.",
+      "source_ids": [
+        "park"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_skate_gatekunst_improvisasjon"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Den kommunale idrettsstiftelsen FME forvalter parken ifølge turistportalen.",
+      "source_ids": [
+        "park"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_styring_forvaltning_planmakt"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_11",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunens 2026-program varslet en sjette STU National på rad.",
+      "source_ids": [
+        "stu"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_festivaler_arrangementer"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_quiz_airportname",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Skoleboken beskriver et navneskifte for den tidligere flyplassen året etter åpningen.",
+      "source_ids": [
+        "school"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_navneskilt_plaketter_minner"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_quiz_schooluse",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Skoleboken skiller parkarealet fra ombruken av terminalbygningen for skolen Jarbas Passarinho.",
+      "source_ids": [
+        "school"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_transformasjon_ombruk"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_quiz_worksopen",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Utbedringsarbeid og innvielse av resultatet er to forskjellige milepæler.",
+      "source_ids": [
+        "school",
+        "park"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_quiz_ordinary",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En stevnekunngjøring viser hva som er planlagt ved en anledning, ikke hvordan anlegget brukes til hverdags.",
+      "source_ids": [
+        "park",
+        "stu"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_parker_som_sosial_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_quiz_timeline",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Parkens første innvielse ligger mellom flyplasshistorien og den senere fritidsoppgraderingen.",
+      "source_ids": [
+        "school",
+        "park"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_historiske_lag_i_hverdagsrom"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_quiz_map",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "At stedet ble ombrukt, gir ikke rullebanens nøyaktige beliggenhet eller form.",
+      "source_ids": [
+        "school"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_gis_romlig_analyse_data"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_quiz_results",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En offentlig kunngjøring om et program er ikke dokumentasjon på gjennomføring eller resultat.",
+      "source_ids": [
+        "stu"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_festivaler_arrangementer"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_quiz_purpose",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Turistportalen beskriver et bredere daglig fritidstilbud enn skateanlegget alene.",
+      "source_ids": [
+        "park"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_lek_trening_uformell_aktivitet"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_quiz_access",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En oppføring i turistportalen dokumenterer ikke en sammenhengende trinnfri vei til et bestemt anlegg.",
+      "source_ids": [
+        "park"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_tilgjengelighet_universell_utforming"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_da_prefeitura_quiz_authority",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Fast forvaltning av et område er en annen rolle enn planleggingen av et idrettsarrangement.",
+      "source_ids": [
+        "park",
+        "stu"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_styring_forvaltning_planmakt"
+    }
+  ]
+}

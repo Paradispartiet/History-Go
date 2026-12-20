@@ -946,6 +946,7 @@
   // js/ui/place-sheet/sections/sources.ts
   var runtime10 = window;
   var hydrationGeneration4 = 0;
+  var sourceCardObserver = null;
   function text10(value) {
     return String(value == null ? "" : value).trim();
   }
@@ -1014,10 +1015,11 @@
     return credits.length ? `<section class="hg-place-image-credits"><h4>Bildekreditering</h4>${credits.join("")}</section>` : "";
   }
   function renderCanonicalSourcesHtml(place, articles = []) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s;
     const imageCredits = renderPlaceImageCredits(place);
     const sourceProfile = (place == null ? void 0 : place.source_summary) && typeof place.source_summary === "object" ? place.source_summary : (place == null ? void 0 : place.sourceSummary) || {};
-    const labels = uniqueBy2(strings3((sourceProfile == null ? void 0 : sourceProfile.safe_sources) || (sourceProfile == null ? void 0 : sourceProfile.sources)), (value) => value);
+    const comparisonSources = strings3(((_a = place == null ? void 0 : place.for_na) == null ? void 0 : _a.sources) || ((_b = place == null ? void 0 : place.for_na) == null ? void 0 : _b.kilder) || ((_c = place == null ? void 0 : place.for_na) == null ? void 0 : _c.source));
+    const labels = uniqueBy2([...strings3((sourceProfile == null ? void 0 : sourceProfile.safe_sources) || (sourceProfile == null ? void 0 : sourceProfile.sources)), ...comparisonSources.filter((value) => !/^https:\/\//i.test(value))], (value) => value);
     const configuredLinks = [place, ...list3(articles)].flatMap((value) => list3(value == null ? void 0 : value.externalLinks)).map((link) => ({
       type: text10((link == null ? void 0 : link.type) || "source"),
       label: text10((link == null ? void 0 : link.label) || (link == null ? void 0 : link.title)),
@@ -1028,9 +1030,9 @@
       license: text10(link == null ? void 0 : link.license)
     }));
     const beforeAfterLinks = [
-      ...strings3(((_a = place == null ? void 0 : place.for_na) == null ? void 0 : _a.sources) || ((_b = place == null ? void 0 : place.for_na) == null ? void 0 : _b.kilder) || ((_c = place == null ? void 0 : place.for_na) == null ? void 0 : _c.source)),
-      text10(((_e = (_d = place == null ? void 0 : place.for_na) == null ? void 0 : _d.beforeImageMeta) == null ? void 0 : _e.sourcePage) || ((_g = (_f = place == null ? void 0 : place.for_na) == null ? void 0 : _f.before_image_meta) == null ? void 0 : _g.sourcePage)),
-      text10(((_i = (_h = place == null ? void 0 : place.for_na) == null ? void 0 : _h.nowImageMeta) == null ? void 0 : _i.sourcePage) || ((_k = (_j = place == null ? void 0 : place.for_na) == null ? void 0 : _j.now_image_meta) == null ? void 0 : _k.sourcePage))
+      ...comparisonSources.filter((value) => /^https:\/\//i.test(value)),
+      text10(((_e = (_d = place == null ? void 0 : place.for_na) == null ? void 0 : _d.beforeImageMeta) == null ? void 0 : _e.sourcePage) || ((_g = (_f = place == null ? void 0 : place.for_na) == null ? void 0 : _f.beforeImageMeta) == null ? void 0 : _g.sourceUrl) || ((_i = (_h = place == null ? void 0 : place.for_na) == null ? void 0 : _h.before_image_meta) == null ? void 0 : _i.sourcePage) || ((_k = (_j = place == null ? void 0 : place.for_na) == null ? void 0 : _j.before_image_meta) == null ? void 0 : _k.sourceUrl)),
+      text10(((_m = (_l = place == null ? void 0 : place.for_na) == null ? void 0 : _l.nowImageMeta) == null ? void 0 : _m.sourcePage) || ((_o = (_n = place == null ? void 0 : place.for_na) == null ? void 0 : _n.nowImageMeta) == null ? void 0 : _o.sourceUrl) || ((_q = (_p = place == null ? void 0 : place.for_na) == null ? void 0 : _p.now_image_meta) == null ? void 0 : _q.sourcePage) || ((_s = (_r = place == null ? void 0 : place.for_na) == null ? void 0 : _r.now_image_meta) == null ? void 0 : _s.sourceUrl))
     ].map((url) => ({ type: "image_source", label: "Bilde- og sammenligningskilde", url: safeHttpsUrl4(url) }));
     const links = uniqueBy2([...configuredLinks, ...beforeAfterLinks].filter((link) => link.url), (link) => link.url);
     const photos = links.filter((link) => link.type === "image_source" && link.previewImage && link.credit && sourcePhotoLicenses.has(link.license));
@@ -1064,27 +1066,44 @@
     if (document.querySelector('link[data-hg-place-sheet-sources-style="1"]')) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "css/place-sheet-sources.css";
+    link.href = "css/place-sheet-sources.css?v=20261216-popup2";
     link.setAttribute("data-hg-place-sheet-sources-style", "1");
     document.head.appendChild(link);
   }
   function ensureSlot() {
     const root2 = shell();
     if (!(root2 instanceof HTMLElement)) return null;
-    let slot2 = root2.querySelector('[data-hg-place-sheet-sources="1"]');
+    const host = root2.closest("#placeCard");
+    if (!host) return null;
+    let slot2 = host.querySelector(':scope > [data-hg-place-sheet-sources="1"]');
     if (!(slot2 instanceof HTMLElement)) {
-      slot2 = document.createElement("section");
+      slot2 = document.createElement("dialog");
       slot2.className = "pc-sheet-sources";
+      slot2.setAttribute("aria-label", "Kilder");
+      const dialog = slot2;
+      dialog.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest("[data-hg-place-sources-close]")) dialog.close("close-button");
+      });
+      sourceCardObserver == null ? void 0 : sourceCardObserver.disconnect();
+      let pendingClose;
+      sourceCardObserver = new MutationObserver(() => {
+        if (!dialog.open) return;
+        if (text10(host.dataset.currentPlaceId) !== text10(dialog.dataset.placeId) || host.dataset.userCollapsedPlaceId === dialog.dataset.placeId) {
+          dialog.close("place-changed-or-collapsed");
+          return;
+        }
+        if (pendingClose !== void 0) runtime10.clearTimeout(pendingClose);
+        if (host.getAttribute("aria-hidden") === "true" || !host.classList.contains("is-open")) {
+          pendingClose = runtime10.setTimeout(() => {
+            if (dialog.open && (host.getAttribute("aria-hidden") === "true" || !host.classList.contains("is-open"))) dialog.close("card-hidden");
+          }, 250);
+        }
+      });
+      sourceCardObserver.observe(host, { attributes: true, attributeFilter: ["aria-hidden", "class", "data-current-place-id", "data-user-collapsed-place-id"] });
       slot2.setAttribute("data-hg-place-sheet-sources", "1");
       slot2.setAttribute("data-hg-place-sheet-section", "sources");
       slot2.hidden = true;
-      const learning = root2.querySelector('[data-hg-place-sheet-section="learning"]');
-      const language = root2.querySelector('[data-hg-place-sheet-section="language"]');
-      const reading = root2.querySelector('[data-hg-place-sheet-section="reading"]');
-      const news = root2.querySelector('[data-hg-place-sheet-section="news"]');
-      const anchor = learning || language || reading || news;
-      if (anchor == null ? void 0 : anchor.nextSibling) root2.insertBefore(slot2, anchor.nextSibling);
-      else root2.appendChild(slot2);
+      host.appendChild(slot2);
     }
     return slot2;
   }
@@ -1100,6 +1119,7 @@
     return (Array.isArray(runtime10.PLACES) ? runtime10.PLACES : []).find((place) => text10(place == null ? void 0 : place.id) === id) || null;
   }
   function invalidate3(slot2) {
+    if (slot2 instanceof HTMLDialogElement && slot2.open) slot2.close("sources-invalidated");
     slot2.replaceChildren();
     slot2.hidden = true;
     delete slot2.dataset.placeId;
@@ -1114,9 +1134,9 @@
     invalidate3(slot2);
     const context = await resolvePlaceKnowledgeContext(place);
     if (generation !== hydrationGeneration4 || !slot2.isConnected) return;
-    const shellId = text10((_a = slot2.closest('[data-hg-place-sheet-shell="1"]')) == null ? void 0 : _a.dataset.placeId);
+    const shellId = text10((_a = shell()) == null ? void 0 : _a.dataset.placeId);
     if (shellId && shellId !== id) return;
-    slot2.innerHTML = renderCanonicalSourcesHtml(place, context.visibleArticles);
+    slot2.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk \xD7</button>` + renderCanonicalSourcesHtml(place, context.visibleArticles);
     slot2.dataset.placeId = id;
     slot2.hidden = false;
   }
@@ -1902,6 +1922,7 @@
     return text16(place == null ? void 0 : place.placeTier).toLowerCase() === "micro";
   }
   function ensureSectionNav(shell4, place) {
+    var _a;
     const host = card();
     let nav = (host == null ? void 0 : host.querySelector(':scope > [data-hg-place-sheet-nav="1"]')) || shell4.querySelector('[data-hg-place-sheet-nav="1"]');
     if (!(nav instanceof HTMLElement)) {
@@ -1910,19 +1931,24 @@
       nav.setAttribute("data-hg-place-sheet-nav", "1");
       nav.setAttribute("aria-label", "Hopp til del av stedet");
       nav.innerHTML = NAV_ITEMS.map(([id, label]) => `<button type="button" data-hg-place-sheet-jump="${id}" hidden>${label}</button>`).join("");
+      (_a = nav.querySelector('[data-hg-place-sheet-jump="sources"]')) == null ? void 0 : _a.setAttribute("aria-haspopup", "dialog");
       nav.addEventListener("click", (event) => {
-        var _a, _b, _c;
+        var _a2, _b, _c, _d, _e;
         const button = event.target instanceof Element ? event.target.closest("[data-hg-place-sheet-jump]") : null;
         if (!(button instanceof HTMLElement) || !(nav == null ? void 0 : nav.contains(button))) return;
         const target = text16(button.dataset.hgPlaceSheetJump);
         const placeId2 = text16(shell4.dataset.placeId);
         if (!target || !placeId2) return;
         event.preventDefault();
-        const open = (_a = runtime17.HGPlaceUnifiedSurface) == null ? void 0 : _a.open;
+        if (target === "sources") {
+          event.stopPropagation();
+          if ((_b = (_a2 = runtime17.HGPlaceUnifiedSurface) == null ? void 0 : _a2.scrollToSection) == null ? void 0 : _b.call(_a2, target)) return;
+        }
+        const open = (_c = runtime17.HGPlaceUnifiedSurface) == null ? void 0 : _c.open;
         if (typeof open === "function") {
           void Promise.resolve(open(placeId2, target));
         } else {
-          (_c = (_b = runtime17.HGPlaceUnifiedSurface) == null ? void 0 : _b.scrollToSection) == null ? void 0 : _c.call(_b, target);
+          (_e = (_d = runtime17.HGPlaceUnifiedSurface) == null ? void 0 : _d.scrollToSection) == null ? void 0 : _e.call(_d, target);
         }
       });
     }
@@ -1931,11 +1957,12 @@
     return nav;
   }
   function hasSectionContent(shell4, placeId2, sectionId) {
-    const section = shell4.querySelector(`[data-hg-place-sheet-section="${sectionId}"]`);
+    var _a;
+    const section = (_a = sectionId === "sources" ? card() : shell4) == null ? void 0 : _a.querySelector(`[data-hg-place-sheet-section="${sectionId}"]`);
     if (!(section instanceof HTMLElement) || section.hidden) return false;
     if (["news", "reading", "language", "learning", "sources"].includes(sectionId) && text16(section.dataset.placeId) !== placeId2) return false;
     if (sectionId === "sources") {
-      return Boolean(section.querySelector(".hg-place-source-list li, .hg-place-source-link-list a"));
+      return Boolean(section.querySelector(".hg-place-source-list li, .hg-place-source-link-list a, .hg-place-image-credit"));
     }
     const owner = section.querySelector(
       `[data-hg-place-sheet-owner="${sectionId}"]` + (sectionId === "history" ? ', [data-hg-place-sheet-owner="chronology"]' : "")
@@ -1964,7 +1991,7 @@
         });
         if (sectionsChanged) syncSectionNav(shell4);
       });
-      sectionNavObserver.observe(shell4, {
+      sectionNavObserver.observe(card() || shell4, {
         subtree: true,
         childList: true,
         attributes: true,
@@ -1996,6 +2023,8 @@
     `;
       rootBody.prepend(shell4);
     }
+    const previousSources = root2.querySelector('dialog[data-hg-place-sheet-section="sources"]');
+    if ((previousSources == null ? void 0 : previousSources.open) && text16(shell4.dataset.placeId) !== text16(place.id)) previousSources.close();
     shell4.dataset.placeId = text16(place.id);
     ensureSectionNav(shell4, place);
     root2.dataset.hgPlaceSheetPhase = "6";
@@ -2140,6 +2169,9 @@
     if (front instanceof HTMLElement) legacyGrid.appendChild(front);
     if (sideStack instanceof HTMLElement) legacyGrid.appendChild(sideStack);
     if (events instanceof HTMLElement) legacyGrid.appendChild(events);
+    const sources = root2.querySelector(':scope > dialog[data-hg-place-sheet-section="sources"]');
+    if (sources == null ? void 0 : sources.open) sources.close("legacy-restore");
+    sources == null ? void 0 : sources.remove();
     shell4 == null ? void 0 : shell4.remove();
     (_a = root2.querySelector(':scope > [data-hg-place-sheet-nav="1"]')) == null ? void 0 : _a.remove();
     root2.classList.remove("is-place-sheet-phase1", "is-place-sheet-direct");
@@ -2298,6 +2330,12 @@
       const id = canonicalSection2(target);
       const section = placeSheetSectionTarget(id);
       if (!(section instanceof HTMLElement)) return false;
+      if (id === "sources") {
+        const root2 = card2();
+        if (!(section instanceof HTMLDialogElement) || !root2 || !root2.classList.contains("is-open") || root2.getAttribute("aria-hidden") === "true" || text17(section.dataset.placeId) !== text17(root2.dataset.currentPlaceId || root2.dataset.hgUnifiedPlaceId) || !section.querySelector(".hg-place-source-list li, .hg-place-source-link-list a, .hg-place-image-credit")) return false;
+        if (!section.open) section.showModal();
+        return true;
+      }
       const scroller = (_a = card2()) == null ? void 0 : _a.querySelector(":scope > .pc-body");
       if (scroller && scroller.parentElement) {
         scroller.parentElement.classList.toggle("is-section-reading", id !== "about");
@@ -2330,6 +2368,8 @@
         return true;
       }
       const id = canonicalSection2(target);
+      const currentRoot = card2();
+      if (id === "sources" && text17((currentRoot == null ? void 0 : currentRoot.dataset.currentPlaceId) || (currentRoot == null ? void 0 : currentRoot.dataset.hgUnifiedPlaceId)) === placeId2(place) && scrollToSection(id)) return true;
       const promotion = promoteAutomaticPlaceSheetSection(placeId2(place), id);
       const root2 = card2();
       const samePlace = text17(((_a = root2 == null ? void 0 : root2.dataset) == null ? void 0 : _a.currentPlaceId) || ((_b = root2 == null ? void 0 : root2.dataset) == null ? void 0 : _b.hgUnifiedPlaceId)) === placeId2(place);

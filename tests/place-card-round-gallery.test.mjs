@@ -187,3 +187,119 @@ test("PlaceCard keeps People and Badges in the right-hand collection grid while 
 
   dom.window.close();
 });
+
+test("Contextual People: curated groups, neutral year fallback, canonical actions and place reuse", async () => {
+  const dom = new JSDOM(`<!doctype html><div id="placeCard" class="is-unified-place is-place-sheet-direct" data-current-place-id="a">
+    <div data-hg-place-sheet-shell="1" data-place-id="a">
+      <div class="pc-sheet-explore-grid"></div>
+      <section data-hg-place-sheet-section="history"></section>
+      <section data-hg-place-sheet-section="learning"></section>
+    </div>
+    <div id="pcPeopleIcon"><img src="/original.webp"></div>
+    <div id="pcPeopleList"></div>
+  </div>`, {url:"https://historygo.test/",runScripts:"outside-only",pretendToBeVisual:true});
+  const {window} = dom;
+  const {document} = window;
+  const card = document.getElementById("placeCard");
+  const shell = card.querySelector("[data-hg-place-sheet-shell]");
+  const list = document.getElementById("pcPeopleList");
+  const calls = [];
+  const makeRow = (id, name, year, image, illustration = false) => {
+    const row = document.createElement("button");
+    row.dataset.person = id;
+    const title = document.createElement("span");
+    title.className = "pc-person-name";
+    title.textContent = name;
+    const date = document.createElement("span");
+    date.className = "pc-person-year";
+    date.textContent = year;
+    row.append(title, date);
+    if (image) {
+      const img = document.createElement("img");
+      img.src = image;
+      img.alt = name;
+      row.append(img);
+    }
+    if (illustration) {
+      const label = document.createElement("span");
+      label.className = "pc-person-image-kind";
+      label.textContent = "Illustrasjon";
+      row.append(label);
+    }
+    row.onclick = () => calls.push(id);
+    return row;
+  };
+  const flush = async () => {
+    for (let i = 0; i < 4; i++) await new Promise(resolve => window.requestAnimationFrame(resolve));
+  };
+  const groupHost = section => shell.querySelector('[data-pc-people-context-section="' + section + '"]');
+  const members = host => Array.from(host.querySelectorAll("[data-pc-people-context-person]"), node => node.dataset.pcPeopleContextPerson);
+  const allMembers = () => members(shell);
+  try {
+    window.PLACES = [{id:"a"}, {id:"b"}];
+    window.HGPlaceOpen = {getPlace: id => id === "a" ? {id:"a",people_groups:[
+      {title:"Kunstnerisk miljø",section:"learning",person_ids:["p1","p2","p2","unknown"]},
+      {title:"Fortelling",section:"stories",person_ids:["p3","p1"]}
+    ]} : null};
+    list.append(makeRow("p1","Anna Kunstner","1880–1950","/anna.webp",true),
+      makeRow("p2","Bjørn Kunstner","1890","/bjorn.webp"),
+      makeRow("p3","Cecilie Historiker","1901",""),
+      makeRow("p4","Dag Forsker","1920","/dag.webp"),
+      makeRow("p5","Eva Udatert","",""),
+      makeRow("p1","Duplicate","1801","/duplicate.webp"));
+    window.eval(script);
+    await flush();
+    assert.deepEqual(members(groupHost("learning")), ["p1","p2"]);
+    assert.match(groupHost("learning").textContent, /Kunstnerisk miljø/);
+    assert.match(groupHost("learning").textContent, /Illustrasjon/);
+    assert.deepEqual(members(groupHost("about")), ["p3"]);
+    assert.deepEqual(members(groupHost("history")), ["p4","p5"]);
+    assert.match(groupHost("history").textContent, /Registrerte årstall: 1900–1999/);
+    assert.match(groupHost("history").textContent, /Andre personer/);
+    assert.equal(new Set(allMembers()).size, 5);
+    assert.equal(allMembers().length, 5);
+    assert.equal(document.querySelectorAll("#pcPeopleIcon").length, 1);
+    assert.equal(groupHost("learning").querySelector("summary img").getAttribute("src"), "/anna.webp");
+    assert.equal(groupHost("about").querySelector("summary img"), null);
+    const group = groupHost("learning").querySelector("details");
+    group.open = true;
+    const person = group.querySelector('[data-pc-people-context-person="p1"]');
+    person.click();
+    assert.deepEqual(calls, ["p1"]);
+    const img = person.querySelector("img");
+    img.dispatchEvent(new window.Event("error"));
+    assert.equal(person.querySelector("img"), null);
+    assert.equal(person.querySelector(".pc-people-context-portrait span").hidden, false);
+    // Late-hydrated editorial section moves only its curated group.
+    const stories = document.createElement("section");
+    stories.dataset.hgPlaceSheetSection = "stories";
+    shell.append(stories);
+    await flush();
+    assert.equal(groupHost("about"), null);
+    assert.deepEqual(members(groupHost("stories")), ["p3"]);
+    assert.equal(groupHost("learning").querySelector("details"), group);
+    assert.equal(group.open, true);
+    // During a place switch the old group must disappear before the new
+    // shell is ready, and detached buttons cannot activate old profiles.
+    card.dataset.currentPlaceId = "b";
+    await flush();
+    assert.equal(allMembers().length, 0);
+    person.click();
+    assert.deepEqual(calls, ["p1"]);
+    shell.dataset.placeId = "b";
+    list.replaceChildren(makeRow("b1","Ny Person","1800","/b1.webp"),
+      makeRow("b2","Nyere Person","2000","/b2.webp"));
+    await flush();
+    assert.deepEqual(members(groupHost("about")), ["b1"]);
+    assert.deepEqual(members(groupHost("history")), ["b2"]);
+    assert.equal(allMembers().length, 2);
+    list.replaceChildren(makeRow("b1","Ny Person","1800","/b1.webp"));
+    await flush();
+    assert.equal(allMembers().length, 0, "single person keeps the canonical round only");
+    list.replaceChildren();
+    await flush();
+    assert.equal(allMembers().length, 0, "empty place has no contextual group");
+  } finally {
+    window.close();
+  }
+});

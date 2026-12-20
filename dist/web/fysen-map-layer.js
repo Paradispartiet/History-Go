@@ -1,7 +1,7 @@
 (() => {
   // js/ui/fysen-map-layer.ts
   var win = window;
-  var DATA_URL = "https://raw.githubusercontent.com/Paradispartiet/fysen/fysen-public-restaurant-map/restaurants.json";
+  var DATA_URL = "https://raw.githubusercontent.com/fysenApp/fysen/fysen-public-restaurant-map/restaurants.json";
   var APP_URL = "https://fysen.vercel.app/";
   var SOURCE = "hg-fysen-restaurants";
   var POINTS = "hg-fysen-points";
@@ -17,6 +17,9 @@
   var popup = null;
   var logoCache = /* @__PURE__ */ new Map();
   var pendingLogos = /* @__PURE__ */ new Set();
+  var failedLogos = /* @__PURE__ */ new Set();
+  var filterSource = null;
+  var filterSignature = null;
   function validText(value, limit) {
     return typeof value === "string" && value.trim().length > 0 && value.length <= limit;
   }
@@ -32,11 +35,11 @@
         throw new Error("Invalid Fysen restaurant");
       }
       seen.add(row.slug);
-      const logoPath = typeof row.logoPath === "string" && /^\/restaurants\/[a-z0-9-]+\/logo\.(svg|png|webp)$/u.test(row.logoPath) ? row.logoPath : null;
+      const logoPath = typeof row.logoPath === "string" && /^\/restaurants\/[a-z0-9-]+\/logo\.(svg|png|webp|jpe?g)$/u.test(row.logoPath) ? row.logoPath : null;
       return {
         type: "Feature",
         geometry: { type: "Point", coordinates: [row.longitude, row.latitude] },
-        properties: { slug: row.slug, name: row.name, address: row.address, ...logoPath ? { logoKey: "hg-fysen-logo:" + logoPath, logoUrl: "https://raw.githubusercontent.com/Paradispartiet/fysen/" + data.sourceCommit + "/apps/web/public" + logoPath } : {} }
+        properties: { slug: row.slug, name: row.name, address: row.address, ...logoPath ? { logoKey: "hg-fysen-logo:" + data.sourceCommit + ":" + logoPath, logoUrl: "https://raw.githubusercontent.com/fysenApp/fysen/" + data.sourceCommit + "/apps/web/public" + logoPath } : {} }
       };
     });
     return { type: "FeatureCollection", features };
@@ -56,12 +59,14 @@
     if (!map) return;
     for (const id of layers) if (map.getLayer(id)) map.removeLayer(id);
     if (map.getSource(SOURCE)) map.removeSource(SOURCE);
+    filterSource = null;
+    filterSignature = null;
   }
   async function loadLogo(url) {
     try {
       const response = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer", mode: "cors", redirect: "error" });
       if (!response.ok) return null;
-      const type = url.endsWith(".svg") ? "image/svg+xml" : url.endsWith(".png") ? "image/png" : "image/webp";
+      const type = url.endsWith(".svg") ? "image/svg+xml" : url.endsWith(".png") ? "image/png" : /\.jpe?g$/.test(url) ? "image/jpeg" : "image/webp";
       const objectUrl = URL.createObjectURL(new Blob([await response.arrayBuffer()], { type }));
       try {
         const img = new Image();
@@ -88,22 +93,48 @@
       return null;
     }
   }
+  function syncLogoFilters(map) {
+    if (!catalog || !map.getLayer(LOGOS) || !map.getLayer(POINTS)) return;
+    const source = map.getSource(SOURCE);
+    const keys = /* @__PURE__ */ new Set();
+    for (const feature of catalog.features) {
+      const key = feature.properties.logoKey;
+      if (key && map.hasImage(key)) keys.add(key);
+    }
+    const ready = [...keys].sort();
+    const signature = ready.join("\n");
+    if (filterSource === source && filterSignature === signature) return;
+    const matches = ["in", ["get", "logoKey"], ["literal", ready]];
+    map.setFilter(LOGOS, matches);
+    map.setFilter(POINTS, ["!", matches]);
+    filterSource = source;
+    filterSignature = signature;
+  }
   function syncLogoImages(map) {
     if (!catalog) return;
+    const seen = /* @__PURE__ */ new Set();
     for (const feature of catalog.features) {
       const { logoKey, logoUrl } = feature.properties;
-      if (!logoKey || !logoUrl || map.hasImage(logoKey) || pendingLogos.has(logoKey)) continue;
-      if (!logoCache.has(logoUrl)) logoCache.set(logoUrl, loadLogo(logoUrl));
-      const promise = logoCache.get(logoUrl);
-      if (!promise) continue;
-      pendingLogos.add(logoKey);
-      void promise.then((image) => {
-        if (image && enabled && boundMap === map && map.getSource(SOURCE) && !map.hasImage(logoKey)) {
-          map.addImage(logoKey, image, { pixelRatio: 2 });
+      if (!logoKey || !logoUrl || seen.has(logoKey)) continue;
+      seen.add(logoKey);
+      if (map.hasImage(logoKey)) continue;
+      const cached = logoCache.get(logoUrl);
+      if (cached) {
+        try {
+          map.addImage(logoKey, cached, { pixelRatio: 2 });
+        } catch (error) {
+          console.warn("[HGFysenMap] logo registration deferred", logoKey, error);
         }
-      }).catch(() => {
-      }).finally(() => {
-        pendingLogos.delete(logoKey);
+        continue;
+      }
+      if (pendingLogos.has(logoUrl) || failedLogos.has(logoUrl)) continue;
+      const ticket = generation;
+      pendingLogos.add(logoUrl);
+      void loadLogo(logoUrl).then((image) => {
+        pendingLogos.delete(logoUrl);
+        if (image) logoCache.set(logoUrl, image);
+        else if (ticket === generation) failedLogos.add(logoUrl);
+        if (enabled) syncLayers();
       });
     }
   }
@@ -119,29 +150,37 @@
         id: POINTS,
         type: "circle",
         source: SOURCE,
-        paint: { "circle-color": "#3e985d", "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 5, 16, 10], "circle-stroke-color": "#fff", "circle-stroke-width": 2 }
+        paint: { "circle-color": "#3e985d", "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 3.5, 16, 5], "circle-stroke-color": "#fff", "circle-stroke-width": 1 }
       });
       if (catalog.features.some((feature) => feature.properties.logoKey)) {
+        if (!map.getLayer(LOGOS)) {
+          map.addLayer({
+            id: LOGOS,
+            type: "symbol",
+            source: SOURCE,
+            filter: ["in", ["get", "logoKey"], ["literal", []]],
+            layout: { "icon-image": ["get", "logoKey"], "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.42, 16, 0.58], "icon-allow-overlap": true, "icon-ignore-placement": false, "icon-padding": 2 }
+          });
+          filterSignature = null;
+        }
         syncLogoImages(map);
-        if (!map.getLayer(LOGOS)) map.addLayer({
-          id: LOGOS,
-          type: "symbol",
-          source: SOURCE,
-          filter: ["has", "logoKey"],
-          layout: { "icon-image": ["get", "logoKey"], "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 16, 1], "icon-allow-overlap": true, "icon-ignore-placement": true }
-        });
+        syncLogoFilters(map);
       }
       if (!map.getLayer(LABELS)) map.addLayer({
         id: LABELS,
         type: "symbol",
         source: SOURCE,
         minzoom: 15,
-        layout: { "text-field": ["get", "name"], "text-size": 12, "text-anchor": "top", "text-offset": [0, 1.15], "text-max-width": 12 },
-        paint: { "text-color": "#173825", "text-halo-color": "#fff", "text-halo-width": 1.5 }
+        layout: { "text-field": ["get", "name"], "text-transform": "none", "text-font": ["Open Sans Regular", "Arial Unicode MS Regular"], "text-size": ["interpolate", ["linear"], ["zoom"], 15, 11, 18, 12.5], "text-anchor": "top", "text-offset": [0, 1.25], "text-max-width": 12, "text-allow-overlap": false, "text-ignore-placement": false, "text-padding": 3 },
+        paint: { "text-color": "#173825", "text-halo-color": "#fff", "text-halo-width": 1 }
       });
     } catch (error) {
       console.warn("[HGFysenMap] map layers not ready", error);
     }
+  }
+  function restoreLayers() {
+    filterSignature = null;
+    syncLayers();
   }
   function openRestaurant(feature) {
     var _a;
@@ -165,24 +204,38 @@
     popup = new win.maplibregl.Popup({ closeButton: true, maxWidth: "270px" }).setLngLat(feature.geometry.coordinates).setDOMContent(card).addTo(boundMap);
   }
   function handleClick(event) {
-    if (!enabled || !boundMap) return;
-    const activeLayers = [LOGOS, POINTS].filter((id) => boundMap.getLayer(id));
+    if (!enabled || !boundMap || !event.point) return;
+    const map = boundMap;
+    const activeLayers = [LOGOS, POINTS].filter((id) => map.getLayer(id));
     if (!activeLayers.length) return;
-    const feature = boundMap.queryRenderedFeatures(event.point, { layers: activeLayers })[0];
-    if (!feature) return;
-    openRestaurant(feature);
+    const point = event.point;
+    if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) return;
+    const candidates = map.queryRenderedFeatures([[point.x - 22, point.y - 22], [point.x + 22, point.y + 22]], { layers: activeLayers });
+    let best = null;
+    let distance = Infinity;
+    for (const feature of candidates) {
+      if (!feature.properties.slug || typeof map.project !== "function") continue;
+      const center = map.project(feature.geometry.coordinates);
+      const d = Math.hypot(center.x - point.x, center.y - point.y);
+      if (!Number.isFinite(d) || d > 22) continue;
+      if (d < distance || d === distance && best && String(feature.properties.slug) < String(best.properties.slug)) {
+        distance = d;
+        best = feature;
+      }
+    }
+    if (best) openRestaurant(best);
   }
   function bindMap(map) {
     if (boundMap === map) return;
     if (boundMap) {
       removePopup();
       clearLayers(boundMap);
-      boundMap.off("style.load", syncLayers);
+      boundMap.off("style.load", restoreLayers);
       boundMap.off("idle", syncLayers);
       boundMap.off("click", handleClick);
     }
     boundMap = map;
-    map.on("style.load", syncLayers);
+    map.on("style.load", restoreLayers);
     map.on("idle", syncLayers);
     map.on("click", handleClick);
   }
@@ -201,6 +254,7 @@
       return false;
     }
     if (enabled || loading) return enabled;
+    failedLogos.clear();
     const map = (_b = (_a = win.HGMap) == null ? void 0 : _a.getMap) == null ? void 0 : _b.call(_a);
     if (!map) {
       toast("Kartet er ikke tilgjengelig enn\xE5.");

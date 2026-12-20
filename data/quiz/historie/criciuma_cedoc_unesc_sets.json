@@ -1,0 +1,1053 @@
+{
+  "targetId": "criciuma_cedoc_unesc",
+  "categoryId": "historie",
+  "sources": {
+    "u": "https://files.unesc.net/cedoc",
+    "c": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+    "d": "https://uffs.edu.br/uffs/conteudo/editora/2884-Profissao_historiadora_digital.pdf#page=131",
+    "x": "https://periodicoscientificos.ufmt.br/outrasfronteiras/index.php/outrasfronteiras/article/download/291/pdf#page=2",
+    "s": "https://unisatc.com.br/criciuma-em-carcere/",
+    "l01": "https://med.unesc.net/noticias/categoria/ensino/abertura-semana-de-estudos-historicos-emociona-e-diverte-academicos-professores-e-colaboradores",
+    "l02": "https://files.unesc.net/cedoc",
+    "l03": "https://files.unesc.net/cedoc",
+    "l04": "https://files.unesc.net/cedoc",
+    "l05": "https://files.unesc.net/cedoc",
+    "l06": "https://files.unesc.net/cedoc",
+    "l07": "https://files.unesc.net/cedoc",
+    "l08": "https://files.unesc.net/cedoc",
+    "l09": "https://files.unesc.net/cedoc",
+    "l10": "https://files.unesc.net/cedoc",
+    "portelli": "https://files.eportfolios.macaulay.cuny.edu/wp-content/uploads/sites/4886/2015/01/16060744/Portelli_2C_What_Makes_Oral_History_Different.pdf"
+  },
+  "production_context": {
+    "manifest_category": "historie",
+    "source_brief": "data/quiz/production_briefs/historie/criciuma_cedoc_unesc.json",
+    "context_artifact": "data/quiz/production_context/historie/criciuma_cedoc_unesc.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/historie/",
+        "data/quizcards/historie/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Campus, arkiv og tidligere undervisningslokaler holdes adskilt. Ingen fasit gjelder dagens adgang."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett skiller institusjonens historie, kulturformidling og anvendt kildekritikk."
+    },
+    "held_back_candidates": [
+      "Dagens inngang og eierform",
+      "Ubekreftede år og adresser",
+      "Detaljert verneomfang uten originalvedtak"
+    ],
+    "pensum_module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_industri_arbeid_sosialhistorie",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kulturminner_bevaring",
+      "em_his_sosialhistorie_hverdagsliv",
+      "em_his_kilder_taushet_blindsoner"
+    ],
+    "topic_hook_ids": [
+      "his_muntlige_kilder"
+    ],
+    "method_ids": [
+      "met_kildekritikk",
+      "met_proveniensanalyse",
+      "met_arkivlesning",
+      "met_muntlig_historie"
+    ],
+    "thinker_ids": [
+      "alessandro_portelli"
+    ],
+    "works": [
+      "The Death of Luigi Trastulli"
+    ]
+  },
+  "sets": [
+    {
+      "set_id": "historie_criciuma_cedoc_unesc_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Stedet og de historiske sporene",
+      "questions": [
+        {
+          "id": "quiz_criciuma_cedoc_unesc_01",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_1_q1",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket etableringsår oppgir UNESC i sin omtale av historiestudiet?",
+          "options": [
+            "1997",
+            "2001",
+            "2000",
+            "2011"
+          ],
+          "answer": "2000",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "UNESCs egen historiefortelling oppgir 2000 som etableringsår.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_cedoc_unesc_01",
+          "claim_basis": "UNESC oppgir at dokumentasjons- og minnesenteret ble opprettet i 2000.",
+          "source": [
+            "l01"
+          ],
+          "sources": [
+            {
+              "source_id": "l01",
+              "url": "https://med.unesc.net/noticias/categoria/ensino/abertura-semana-de-estudos-historicos-emociona-e-diverte-academicos-professores-e-colaboradores",
+              "title": "Tidligere godkjent kilde 01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_3cf2efde0324",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_3cf2efde0324"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_02",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_1_q2",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket studium er CEDOC knyttet til?",
+          "options": [
+            "Historie",
+            "Landmåling",
+            "Medisin",
+            "Logistikk"
+          ],
+          "answer": "Historie",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "CEDOC er knyttet til universitetets historiestudium.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_cedoc_unesc_02",
+          "claim_basis": "CEDOC er knyttet til universitetets historiestudium.",
+          "source": [
+            "l02"
+          ],
+          "sources": [
+            {
+              "source_id": "l02",
+              "url": "https://files.unesc.net/cedoc",
+              "title": "Tidligere godkjent kilde 02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_fb0eeaf501bc",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_fb0eeaf501bc"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_03",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_1_q3",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket skriftlig materiale inngår i CEDOCs samlinger?",
+          "options": [
+            "Bare nettsider",
+            "Bare e-bøker",
+            "Bare digitale skjemaer",
+            "Papirdokumenter"
+          ],
+          "answer": "Papirdokumenter",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Papirdokumenter inngår i samlingene.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_cedoc_unesc_03",
+          "claim_basis": "Papirdokumenter inngår i samlingene.",
+          "source": [
+            "l03"
+          ],
+          "sources": [
+            {
+              "source_id": "l03",
+              "url": "https://files.unesc.net/cedoc",
+              "title": "Tidligere godkjent kilde 03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_53db7ceff10d",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_53db7ceff10d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_04",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_1_q4",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken type stillbilder inngår i arkivet?",
+          "options": [
+            "Bare satellittkart",
+            "Fotografier",
+            "Bare arkitekttegninger",
+            "Bare malerier"
+          ],
+          "answer": "Fotografier",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Fotografier inngår i samlingene.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_cedoc_unesc_04",
+          "claim_basis": "Fotografier inngår i samlingene.",
+          "source": [
+            "l04"
+          ],
+          "sources": [
+            {
+              "source_id": "l04",
+              "url": "https://files.unesc.net/cedoc",
+              "title": "Tidligere godkjent kilde 04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_74ec46520ae5",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_74ec46520ae5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_05",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_1_q5",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket levende bildemateriale inngår i samlingene?",
+          "options": [
+            "Bare teatermanus",
+            "Videoer",
+            "Bare museumsmodeller",
+            "Bare lydintervjuer"
+          ],
+          "answer": "Videoer",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Videoer inngår i samlingene.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_cedoc_unesc_05",
+          "claim_basis": "Videoer inngår i samlingene.",
+          "source": [
+            "l05"
+          ],
+          "sources": [
+            {
+              "source_id": "l05",
+              "url": "https://files.unesc.net/cedoc",
+              "title": "Tidligere godkjent kilde 05"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_eccc00172ce7",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_eccc00172ce7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_06",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_1_q6",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan er senteret inndelt ifølge sin egen presentasjon?",
+          "options": [
+            "Tre laboratorier og et memorial",
+            "Ett laboratorium og tre museer",
+            "To laboratorier og en kinosal",
+            "Fire laboratorier uten memorial"
+          ],
+          "answer": "Tre laboratorier og et memorial",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Senteret er inndelt i tre laboratorier og et memorial.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_cedoc_unesc_06",
+          "claim_basis": "Senteret er inndelt i tre laboratorier og et memorial.",
+          "source": [
+            "l06"
+          ],
+          "sources": [
+            {
+              "source_id": "l06",
+              "url": "https://files.unesc.net/cedoc",
+              "title": "Tidligere godkjent kilde 06"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_80def237f55b",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_80def237f55b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_07",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_1_q7",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilke oppgaver har dokumentasjonslaboratoriet?",
+          "options": [
+            "Kun nye intervjuer",
+            "Kun skoleomvisninger",
+            "Kun scenefotografering",
+            "Ordning, bevaring og restaurering"
+          ],
+          "answer": "Ordning, bevaring og restaurering",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Dokumentasjonslaboratoriet tar hånd om blant annet ordning, bevaring og restaurering.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_cedoc_unesc_07",
+          "claim_basis": "Dokumentasjonslaboratoriet tar hånd om blant annet ordning, bevaring og restaurering.",
+          "source": [
+            "l07"
+          ],
+          "sources": [
+            {
+              "source_id": "l07",
+              "url": "https://files.unesc.net/cedoc",
+              "title": "Tidligere godkjent kilde 07"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_15520dd52a85",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_15520dd52a85"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_cedoc_unesc_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Kulturbruk og formidling",
+      "questions": [
+        {
+          "id": "quiz_criciuma_cedoc_unesc_08",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_2_q1",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket materiale arbeider laboratoriet for muntlig historie med?",
+          "options": [
+            "Regnskapsbøker og bare plansjer",
+            "Kun byggetegninger",
+            "Fortellinger, lyd og bilder",
+            "Kun gamle lover"
+          ],
+          "answer": "Fortellinger, lyd og bilder",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Et eget laboratorium arbeider med muntlig historie, lyd og bilder.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_cedoc_unesc_08",
+          "claim_basis": "Et eget laboratorium arbeider med muntlig historie, lyd og bilder.",
+          "source": [
+            "l08"
+          ],
+          "sources": [
+            {
+              "source_id": "l08",
+              "url": "https://files.unesc.net/cedoc",
+              "title": "Tidligere godkjent kilde 08"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_2c450669bca1",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_2c450669bca1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_09",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_2_q2",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken oppgave har kulturarvlaboratoriet?",
+          "options": [
+            "Lage læringsopplegg med skoler",
+            "Avgjøre arbeidsrettssaker",
+            "Bygge universitetets campus",
+            "Registrere nye gruver"
+          ],
+          "answer": "Lage læringsopplegg med skoler",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Kulturarvlaboratoriet lager prosjekt og undervisningsopplegg med blant annet skoler.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_cedoc_unesc_09",
+          "claim_basis": "Kulturarvlaboratoriet lager prosjekt og undervisningsopplegg med blant annet skoler.",
+          "source": [
+            "l09"
+          ],
+          "sources": [
+            {
+              "source_id": "l09",
+              "url": "https://files.unesc.net/cedoc",
+              "title": "Tidligere godkjent kilde 09"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_66779ffe2b5f",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_66779ffe2b5f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_10",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_2_q3",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan formidler Memorial Unesc universitetets historie?",
+          "options": [
+            "Bare gjennom faste omvisninger under bakken",
+            "Gjennom månedlige rettsmøter",
+            "Gjennom midlertidige fellesutstillinger",
+            "Ved å gi ut originale vitnemål"
+          ],
+          "answer": "Gjennom midlertidige fellesutstillinger",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Memorial Unesc bruker midlertidige utstillinger i samarbeid med andre til å formidle universitetets historie.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_cedoc_unesc_10",
+          "claim_basis": "Memorial Unesc bruker midlertidige utstillinger i samarbeid med andre til å formidle universitetets historie.",
+          "source": [
+            "l10"
+          ],
+          "sources": [
+            {
+              "source_id": "l10",
+              "url": "https://files.unesc.net/cedoc",
+              "title": "Tidligere godkjent kilde 10"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_e7aa9135bb60",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_e7aa9135bb60"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_11",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_2_q4",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Når ble de donerte rettspapirene mottatt ifølge forskningskapitlet?",
+          "options": [
+            "Desember 1997",
+            "Desember 2001",
+            "Desember 2011",
+            "Desember 2024"
+          ],
+          "answer": "Desember 2001",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Forskningskapitlet daterer mottaket av de donerte rettspapirene til desember 2001.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_cedoc_unesc_quiz_11",
+          "claim_basis": "Forskningskapitlet daterer mottaket av de donerte rettspapirene til desember 2001.",
+          "source": [
+            "d"
+          ],
+          "sources": [
+            {
+              "source_id": "d",
+              "url": "https://uffs.edu.br/uffs/conteudo/editora/2884-Profissao_historiadora_digital.pdf#page=131",
+              "title": "Faghistorisk kapittel om arkivets opphav og arbeidsmåter"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_37a3dab112e8",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_37a3dab112e8"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_12",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_2_q5",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket arkiv er registrert som en egen samling hos CEDOC?",
+          "options": [
+            "Teatrets billettkontor",
+            "Stadionets supporterklubb",
+            "Parkens billettregistrering",
+            "Arbeidsretten i Criciúma"
+          ],
+          "answer": "Arbeidsretten i Criciúma",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "CONARQ fører dokumenter fra arbeidsretten i Criciúma som en egen samling.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_cedoc_unesc_quiz_12",
+          "claim_basis": "CONARQ fører dokumenter fra arbeidsretten i Criciúma som en egen samling.",
+          "source": [
+            "c"
+          ],
+          "sources": [
+            {
+              "source_id": "c",
+              "url": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+              "title": "CONARQs oppføring for CEDOC"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_769fa2432801",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_769fa2432801"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_13",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_2_q6",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvorfor kan både 2000 og desember 2001 være riktige i senterets historie?",
+          "options": [
+            "Begge viser når samme gave ble signert",
+            "De angir to forskjellige CEDOC-er i byen",
+            "Det ene gjelder opprettelsen, det andre dokumentmottaket",
+            "De viser starten og slutten på samme utstilling"
+          ],
+          "answer": "Det ene gjelder opprettelsen, det andre dokumentmottaket",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Opprettelse av senteret og mottak av en samling er ulike hendelser.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_cedoc_unesc_quiz_13",
+          "claim_basis": "Opprettelse av senteret og mottak av en samling er ulike hendelser.",
+          "source": [
+            "l01",
+            "d"
+          ],
+          "sources": [
+            {
+              "source_id": "l01",
+              "url": "https://med.unesc.net/noticias/categoria/ensino/abertura-semana-de-estudos-historicos-emociona-e-diverte-academicos-professores-e-colaboradores",
+              "title": "Tidligere godkjent kilde 01"
+            },
+            {
+              "source_id": "d",
+              "url": "https://uffs.edu.br/uffs/conteudo/editora/2884-Profissao_historiadora_digital.pdf#page=131",
+              "title": "Faghistorisk kapittel om arkivets opphav og arbeidsmåter"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_29af04c9b413",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_29af04c9b413"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_14",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_2_q7",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvorfor sier en gave omkring 2011 ikke hvor gamle Bortoluzzi-dokumentene er?",
+          "options": [
+            "Det betyr at alle dokumenter ble nyprodusert i 2011",
+            "Gavetidspunktet daterer overføringen, ikke opprettelsen av hvert dokument",
+            "Året angir bare når universitetet flyttet campus",
+            "Donasjonen dokumenterer at alle papirer ble skrevet samtidig"
+          ],
+          "answer": "Gavetidspunktet daterer overføringen, ikke opprettelsen av hvert dokument",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Bortoluzzi-samlingens overføring daterer ikke opprettelsen av de enkelte dokumentene.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_cedoc_unesc_quiz_14",
+          "claim_basis": "Bortoluzzi-samlingens overføring daterer ikke opprettelsen av de enkelte dokumentene.",
+          "source": [
+            "x",
+            "c"
+          ],
+          "sources": [
+            {
+              "source_id": "x",
+              "url": "https://periodicoscientificos.ufmt.br/outrasfronteiras/index.php/outrasfronteiras/article/download/291/pdf#page=2",
+              "title": "Fagstudie av Bortoluzzi-arkivets proveniens"
+            },
+            {
+              "source_id": "c",
+              "url": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+              "title": "CONARQs oppføring for CEDOC"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_90c6c52bcd47",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_90c6c52bcd47"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_cedoc_unesc_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hva kildene kan fortelle",
+      "questions": [
+        {
+          "id": "quiz_criciuma_cedoc_unesc_15",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_3_q1",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket par kan gi to ulike spor om arbeidsforhold?",
+          "options": [
+            "En sak fra arbeidsretten og en bedriftsbok",
+            "To skanninger av samme bedriftsbok",
+            "To omslag fra samme mapperad",
+            "To versjoner av samme utstillingsplakat"
+          ],
+          "answer": "En sak fra arbeidsretten og en bedriftsbok",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Rettsdokumenter og bedriftsbøker ble produsert for ulike formål.",
+          "difficulty": 3,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_cedoc_unesc_quiz_15",
+          "claim_basis": "Rettsdokumenter og bedriftsbøker ble produsert for ulike formål.",
+          "source": [
+            "c"
+          ],
+          "sources": [
+            {
+              "source_id": "c",
+              "url": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+              "title": "CONARQs oppføring for CEDOC"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_67ee4584ea39",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_67ee4584ea39"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_16",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_3_q2",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvorfor må en forsker skille arkivets ordning fra dokumentets opprinnelse?",
+          "options": [
+            "En ny katalogoppføring endrer datoen på originalen",
+            "Dokumentet oppsto da det ble skannet",
+            "Bare den siste katalogen inneholder historiske spor",
+            "En ny katalogoppføring er ikke den opprinnelige registreringen"
+          ],
+          "answer": "En ny katalogoppføring er ikke den opprinnelige registreringen",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Katalogen beskriver materialet i ettertid og må skilles fra selve kilden.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_cedoc_unesc_quiz_16",
+          "claim_basis": "Katalogen beskriver materialet i ettertid og må skilles fra selve kilden.",
+          "source": [
+            "u",
+            "c"
+          ],
+          "sources": [
+            {
+              "source_id": "u",
+              "url": "https://files.unesc.net/cedoc",
+              "title": "CEDOCs beskrivelse av laboratorier og samlinger"
+            },
+            {
+              "source_id": "c",
+              "url": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+              "title": "CONARQs oppføring for CEDOC"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_3279bc815c22",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_3279bc815c22"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_17",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_3_q3",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva viser SATCs omtale av CEDOC som et minnested?",
+          "options": [
+            "At ethvert arkivdokument ligger fritt på nettet",
+            "At alle rettssaker hadde samme utfall",
+            "At arkivet brukes i fortellinger om byens politiske fortid",
+            "At alle gjenstandene stammer fra én familie"
+          ],
+          "answer": "At arkivet brukes i fortellinger om byens politiske fortid",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Reportasjen knytter arkivet til dokumentasjon av lokale politiske minner uten å love fri tilgang til alt.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_cedoc_unesc_quiz_17",
+          "claim_basis": "Reportasjen knytter arkivet til dokumentasjon av lokale politiske minner uten å love fri tilgang til alt.",
+          "source": [
+            "s",
+            "c"
+          ],
+          "sources": [
+            {
+              "source_id": "s",
+              "url": "https://unisatc.com.br/criciuma-em-carcere/",
+              "title": "SATCs dokumentarprosjekt om byens minnesteder"
+            },
+            {
+              "source_id": "c",
+              "url": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+              "title": "CONARQs oppføring for CEDOC"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_9626bd1f5f90",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_9626bd1f5f90"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_18",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_3_q4",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan undersøker du om en serie rettssaker gir et skjevt inntrykk av arbeidslivet?",
+          "options": [
+            "Tell bare mapper som har fullstendig tittel",
+            "Sammenhold sakene med fagforeningsmateriale og bedriftenes dokumenter",
+            "Bruk den nyeste saken som fasit for alle",
+            "Anta at fravær av mapper betyr fravær av konflikter"
+          ],
+          "answer": "Sammenhold sakene med fagforeningsmateriale og bedriftenes dokumenter",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Flere kildetyper kan avdekke forhold som rettssakene ikke fanget opp.",
+          "difficulty": 3,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_cedoc_unesc_quiz_18",
+          "claim_basis": "Flere kildetyper kan avdekke forhold som rettssakene ikke fanget opp.",
+          "source": [
+            "c"
+          ],
+          "sources": [
+            {
+              "source_id": "c",
+              "url": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+              "title": "CONARQs oppføring for CEDOC"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_b8baa65d484d",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_b8baa65d484d"
+          ],
+          "method_id": "met_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_19",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_3_q5",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva må dokumenteres for å vurdere proveniensen til en bedriftsbok?",
+          "options": [
+            "Hvem som skapte den og hvordan den kom til arkivet",
+            "Hvilken skanner som gir den skarpeste kopien",
+            "Hvor mange ord som vises i katalogtittelen",
+            "Hvilket motiv som passer på stedskortet"
+          ],
+          "answer": "Hvem som skapte den og hvordan den kom til arkivet",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Proveniens knytter dokumentet til opphav og overføring.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_cedoc_unesc_quiz_19",
+          "claim_basis": "Proveniens knytter dokumentet til opphav og overføring.",
+          "source": [
+            "x"
+          ],
+          "sources": [
+            {
+              "source_id": "x",
+              "url": "https://periodicoscientificos.ufmt.br/outrasfronteiras/index.php/outrasfronteiras/article/download/291/pdf#page=2",
+              "title": "Fagstudie av Bortoluzzi-arkivets proveniens"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_f07b21a73966",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_f07b21a73966"
+          ],
+          "method_id": "met_proveniensanalyse",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_20",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_3_q6",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva gjør du hvis en papirmappe ikke dukker opp i den digitale katalogen?",
+          "options": [
+            "Registrer mappen som tapt uten ny kontroll",
+            "Behandle søket som en telling av alle originale mapper",
+            "Bytt dato på søket til du får minst ett treff",
+            "Kontroller om serien er fullstendig registrert"
+          ],
+          "answer": "Kontroller om serien er fullstendig registrert",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Manglende digitale treff kan skyldes registrerings- eller digitaliseringsdekning.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_cedoc_unesc_quiz_20",
+          "claim_basis": "Manglende digitale treff kan skyldes registrerings- eller digitaliseringsdekning.",
+          "source": [
+            "d",
+            "c"
+          ],
+          "sources": [
+            {
+              "source_id": "d",
+              "url": "https://uffs.edu.br/uffs/conteudo/editora/2884-Profissao_historiadora_digital.pdf#page=131",
+              "title": "Faghistorisk kapittel om arkivets opphav og arbeidsmåter"
+            },
+            {
+              "source_id": "c",
+              "url": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+              "title": "CONARQs oppføring for CEDOC"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_3408fb3cf6d0",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_3408fb3cf6d0"
+          ],
+          "method_id": "met_arkivlesning",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_cedoc_unesc_21",
+          "quiz_id": "historie_criciuma_cedoc_unesc_set_3_q7",
+          "targetId": "criciuma_cedoc_unesc",
+          "placeId": "criciuma_cedoc_unesc",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan undersøker du et minne i et intervju uten å avskrive fortellerens erfaring?",
+          "options": [
+            "Erstatte fortellingen med et sammendrag fra arkivkatalogen",
+            "Skille erindringen fra datoene du kan kryssjekke",
+            "Godta alle årstall fordi intervjuet er bevart",
+            "Se bort fra intervjuet hvis én dato er usikker"
+          ],
+          "answer": "Skille erindringen fra datoene du kan kryssjekke",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Muntlig historie kan bevare en erfaring selv om en detaljdato må kryssjekkes.",
+          "difficulty": 3,
+          "emne_id": "em_his_kilder_taushet_blindsoner",
+          "claim_id": "claim_criciuma_cedoc_unesc_quiz_21",
+          "claim_basis": "Muntlig historie kan bevare en erfaring selv om en detaljdato må kryssjekkes.",
+          "source": [
+            "u",
+            "portelli"
+          ],
+          "sources": [
+            {
+              "source_id": "u",
+              "url": "https://files.unesc.net/cedoc",
+              "title": "CEDOCs beskrivelse av laboratorier og samlinger"
+            },
+            {
+              "source_id": "portelli",
+              "url": "https://files.eportfolios.macaulay.cuny.edu/wp-content/uploads/sites/4886/2015/01/16060744/Portelli_2C_What_Makes_Oral_History_Different.pdf",
+              "title": "Alessandro Portelli, What Makes Oral History Different"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_cedoc_unesc_b1c4fe5dc8df",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_cedoc_unesc_b1c4fe5dc8df"
+          ],
+          "method_id": "met_muntlig_historie",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json",
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json"
+          ],
+          "topic_hook_id": "his_muntlige_kilder",
+          "thinker_id": "alessandro_portelli",
+          "work": "The Death of Luigi Trastulli",
+          "theory_ref": {
+            "topic_hook_id": "his_muntlige_kilder",
+            "thinker_id": "alessandro_portelli",
+            "work": "The Death of Luigi Trastulli",
+            "why_it_helps": "Portelli viser at forskjellen mellom erindringen og den daterbare hendelsen kan være historisk meningsfull. Kildekritikken undersøker begge uten at den ene erstatter den andre."
+          },
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

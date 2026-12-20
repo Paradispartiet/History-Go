@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { loadDigitalCityPlaces } from './lib/digital-city-places.mjs';
 
 export const VALIDATOR_VERSION = '1.0.0';
 
@@ -182,29 +183,68 @@ export function hasApprovedMicroPlacePacket(root, place, placeFile) {
   }
 }
 
-export function requiredReportsForChanges(root, paths, base) {
-  const canonicalPaths = manifestPlacePaths(root);
-  const required = new Map();
+const cityManifestPath = /^data\/cities\/(?:[a-z0-9_-]+\/)?manifest\.json$/u;
+const digitalPlaceKey = (placeFile, placeId) => JSON.stringify([placeFile, placeId]);
+const digitalSourcePath = (place) => `data/${place.sourceFile}`;
 
-  for (const changedPath of paths) {
-    if (!canonicalPaths.has(changedPath) || !fs.existsSync(path.join(root, changedPath))) continue;
+function digitalPlaces(root, base = null) {
+  if (!base) return loadDigitalCityPlaces({
+    exists: (file) => fs.existsSync(path.join(root, file)),
+    readJson: (file) => readJson(root, file)
+  }).places;
 
-    const currentPlaces = asPlaces(readJson(root, changedPath));
-    const previousSource = sourceAtBase(root, base, changedPath);
-    const previousPlaces = previousSource ? asPlaces(JSON.parse(previousSource)) : [];
-    const previousById = new Map(previousPlaces.map((place) => [String(place.id), place]));
-
-    for (const place of currentPlaces) {
-      if (!isPoliticsPlace(place)) continue;
-      const placeId = String(place.id ?? '');
-      if (!placeId || !productionFieldsChanged(previousById.get(placeId), place)) continue;
-      if (hasApprovedMicroPlacePacket(root, place, changedPath)) continue;
-      required.set(placeId, {
-        place,
-        placeFile: changedPath,
-        reportPath: `${REPORT_DIR}/${placeId}.json`
-      });
+  const sources = new Map();
+  const read = (file) => {
+    if (!sources.has(file)) sources.set(file, sourceAtBase(root, base, file));
+    return sources.get(file);
+  };
+  return loadDigitalCityPlaces({
+    exists: (file) => read(file) !== null,
+    readJson: (file) => {
+      const raw = read(file);
+      if (raw === null) throw new Error(`Missing digital city source at base: ${file}`);
+      return JSON.parse(raw);
     }
+  }).places;
+}
+
+export function requiredReportsForChanges(root, paths, base, currentDigital = digitalPlaces(root)) {
+  const canonicalPaths = manifestPlacePaths(root);
+  const changed = new Set(paths);
+  const required = new Map();
+  const previousRows = new Map();
+  const previous = (file) => {
+    if (!previousRows.has(file)) {
+      const raw = sourceAtBase(root, base, file);
+      const places = raw ? asPlaces(JSON.parse(raw)) : [];
+      previousRows.set(file, new Map(places.map((place) => [String(place.id), place])));
+    }
+    return previousRows.get(file);
+  };
+
+  const consider = (place, placeFile, newlyAdmitted = false) => {
+    if (!isPoliticsPlace(place)) return;
+    const placeId = String(place.id ?? '');
+    if (!placeId || (!newlyAdmitted && !productionFieldsChanged(previous(placeFile).get(placeId), place))) return;
+    if (hasApprovedMicroPlacePacket(root, place, placeFile)) return;
+    required.set(placeId, { place, placeFile, reportPath: `${REPORT_DIR}/${placeId}.json` });
+  };
+
+  for (const file of changed) {
+    if (!canonicalPaths.has(file) || !fs.existsSync(path.join(root, file))) continue;
+    for (const place of asPlaces(readJson(root, file))) consider(place, file);
+  }
+
+  // A shared city source can contain draft siblings. The runtime loader admits
+  // exact place IDs, not entire source files, and enforces the physical lock.
+  const politics = currentDigital.filter(isPoliticsPlace);
+  const previousDigitalKeys = politics.length && paths.some((file) => cityManifestPath.test(file))
+    ? new Set(digitalPlaces(root, base).map((place) => digitalPlaceKey(digitalSourcePath(place), place.id)))
+    : null;
+  for (const place of politics) {
+    const file = digitalSourcePath(place);
+    const newlyAdmitted = previousDigitalKeys !== null && !previousDigitalKeys.has(digitalPlaceKey(file, place.id));
+    if (newlyAdmitted || changed.has(file)) consider(place, file, newlyAdmitted);
   }
 
   return required;
@@ -420,13 +460,15 @@ export function auditPolitikkPlaceProduction({ root = process.cwd(), mode = 'all
   const politikkManifest = readJson(root, POLITIKK_MANIFEST_PATH);
   const canonicalEmneIds = new Set(Object.keys(politikkManifest.chapterByEmne ?? {}));
   const canonicalPlacePaths = manifestPlacePaths(root);
+  const currentDigital = digitalPlaces(root);
+  const canonicalDigitalKeys = new Set(currentDigital.map((place) => digitalPlaceKey(digitalSourcePath(place), place.id)));
   let reportPaths = listReportPaths(root);
   let required = new Map();
 
   if (mode === 'changed') {
     if (!base) throw new Error('--changed krever --base <sha>');
     const paths = changedPaths(root, base, head);
-    required = requiredReportsForChanges(root, paths, base);
+    required = requiredReportsForChanges(root, paths, base, currentDigital);
     const changedReports = paths.filter((entry) => entry.startsWith(`${REPORT_DIR}/`) && entry.endsWith('.json'));
     reportPaths = [...new Set([...changedReports, ...[...required.values()].map((entry) => entry.reportPath)])].sort();
   }
@@ -451,7 +493,9 @@ export function auditPolitikkPlaceProduction({ root = process.cwd(), mode = 'all
     const expectedPath = `${REPORT_DIR}/${placeId}.json`;
     if (reportPath !== expectedPath) failures.push(`${reportPath}: filnavnet må være ${expectedPath}`);
     const placeFile = repoPath(report?.placeFile);
-    if (!canonicalPlacePaths.has(placeFile)) failures.push(`${reportPath}: placeFile er ikke manifest-loadet: ${placeFile}`);
+    if (!canonicalPlacePaths.has(placeFile) && !canonicalDigitalKeys.has(digitalPlaceKey(placeFile, placeId))) {
+      failures.push(`${reportPath}: placeFile er ikke manifest-loadet: ${placeFile}`);
+    }
     const place = findPlace(root, placeFile, placeId);
     const errors = validatePolitikkPlaceReport({ report, place, canonicalEmneIds, root, now });
     failures.push(...errors.map((error) => `${reportPath}: ${error}`));

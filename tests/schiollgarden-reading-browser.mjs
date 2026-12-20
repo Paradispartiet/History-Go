@@ -40,7 +40,7 @@ try{
     if(item.author)assert.ok(text.includes(item.author));
     const link=panel.locator(`a[href="${item.url}"]`);assert.equal(await link.getAttribute('target'),'_blank');
     assert.match(await link.getAttribute('rel'),/noopener/);assert.match(await link.getAttribute('rel'),/noreferrer/);
-    const [tab]=await Promise.all([context.waitForEvent('page'),link.click()]);await tab.waitForLoadState('domcontentloaded');assert.equal(tab.url(),item.url);await tab.close();
+    const [tab]=await Promise.all([context.waitForEvent('page'),link.click()]);await tab.waitForURL(item.url,{waitUntil:'domcontentloaded',timeout:20000});assert.equal(tab.url(),item.url);await tab.close();
    }
    await panel.scrollIntoViewIfNeeded();await page.screenshot({path:`${output}/reading-${width}.png`,fullPage:true,animations:'disabled'});
    await page.locator('#placeCard [data-hg-place-sheet-jump="news"]').click();

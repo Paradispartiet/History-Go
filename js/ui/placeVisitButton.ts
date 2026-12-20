@@ -55,6 +55,12 @@ export function createPlaceVisitButtonController(options: {
       button.setAttribute("aria-label", text);
     };
 
+    if (place.physicalVisitDisabled === true) {
+      button.onclick = null;
+      setButton(true, tUI("ui.visit.digitalOnly", "Kun digitalt besøk"));
+      return;
+    }
+
     const update = (): void => {
       if (!button.isConnected) {
         clear();
