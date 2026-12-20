@@ -1,0 +1,643 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "naeringsliv",
+  "targetId": "criciuma_locomovel_praca_da_chamine",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 2042,
+    "selection_sha256": "b5e8bcf4912a4b39cab9d54abb2ef19d720c8b82a95843a6b5a8f48569ddaf57",
+    "category_id": "naeringsliv",
+    "target_id": "criciuma_locomovel_praca_da_chamine"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/naeringsliv/naeringslivpensum_canonical_v4_5.json",
+      "bytes": 33041,
+      "sha256": "d9ceba9645ed472e0448e274cac37ff09bb2de84c54abe44d99d59c7a260f2fd",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
+      "bytes": 383560,
+      "sha256": "6c7c48150ebdb77d07177d015bbfe104d0eb5d206c6a9104f4bc52a7e0ee0bbe",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/naeringsliv/fagkart_naeringsliv_canonical_v4_5.json",
+      "bytes": 305981,
+      "sha256": "40a00fa3910248b779763d7746760140509741410aa046d4f694c367e7c6e345",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+      "bytes": 89971,
+      "sha256": "a109a5e6eaab0f96fdb0b14aa8139a35714b67473efa860a3f1a8448a204cad3",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/naeringsliv/supersetQUIZMAL_naeringsliv.json",
+      "bytes": 17470,
+      "sha256": "f6c4a94ebfa99cff3042ae3398ab92d633150d8fc6f4bd16d7b71679540c9585",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/naeringsliv/criciuma_locomovel_praca_da_chamine.json",
+      "bytes": 14716,
+      "sha256": "9b68fd88196a227f0aca67569b9f3b815e2b1a8957b7aa6e42966051cce60625"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_criciuma_locomovel_praca_da_chamine.json",
+        "matches": 1,
+        "selection_bytes": 3395,
+        "selection_sha256": "64d3af71f67e9f2d220d10c3408bc0c7d6450a88b214b16611fa3384b43e7113"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/naeringsliv/criciuma_locomovel_praca_da_chamine_sets.json",
+  "source_registry": {
+    "f": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Fundação Cultural de Criciúma, 16. februar 2026: maskinens funksjon og restaurering"
+    },
+    "p": {
+      "url": "https://criciuma.sc.gov.br/noticia/praca-da-chamine-monumentos-recebem-revitalizacao-em-mais-uma-etapa-do-programa-criciuma-quem-ama-cuida/18778",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Criciúma kommune, 28. april 2025: restaurering varsles"
+    },
+    "s": {
+      "url": "https://canionsdosul.org/wp-content/uploads/2025/04/Revista_Arkeos-58_2024.pdf#page=331",
+      "source_type": "secondary",
+      "review_status": "reviewed",
+      "review_note": "ARKEOS, bind 58: industrihistorisk studie om locomóvel og kraftforsyning"
+    },
+    "i": {
+      "url": "https://canionsdosul.org/wp-content/uploads/2025/04/Revista_Arkeos-58_2024.pdf#page=332",
+      "source_type": "secondary",
+      "review_status": "reviewed",
+      "review_note": "ARKEOS, bind 58: figur 11 viser maskinen på plassen i 2016"
+    },
+    "t": {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/13",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: Praça da Chaminé som eget kulturmiljø"
+    },
+    "l01": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 01"
+    },
+    "l02": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 02"
+    },
+    "l03": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 03"
+    },
+    "l04": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 04"
+    },
+    "l05": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 05"
+    },
+    "l06": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 06"
+    },
+    "l07": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 07"
+    },
+    "l08": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 08"
+    },
+    "l09": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 09"
+    },
+    "l10": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 10"
+    },
+    "l11": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 11"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/naeringsliv/",
+      "data/quizcards/naeringsliv/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Campus, arkiv og tidligere undervisningslokaler holdes adskilt. Ingen fasit gjelder dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett skiller anleggets funksjon, kildebelagt bruk og tolkning."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Ubekreftede år og adresser",
+    "Detaljert verneomfang uten originalvedtak"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 6,
+      "emner": 38,
+      "topic_hooks": 60,
+      "methods": 27
+    },
+    "candidate_emner": [
+      {
+        "id": "em_naering_industri_og_mekanisering",
+        "title": "Industri og mekanisering",
+        "score": 100
+      },
+      {
+        "id": "em_naering_profesjoner_kompetanse",
+        "title": "Profesjoner og kompetanse",
+        "score": 100
+      },
+      {
+        "id": "em_naering_teknologi_infrastruktur",
+        "title": "Teknologi og infrastruktur",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "datasentre_kabler",
+        "title": "Datasentre, kabler og usynlig infrastruktur",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "digitalisering",
+        "title": "Digitalisering",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "industriell_bystruktur",
+        "title": "Industriell bystruktur",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "infrastrukturmakt",
+        "title": "Infrastrukturmakt",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "maskin_menneske_produksjon",
+        "title": "Maskin, menneske og produksjon",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "miljokostnader",
+        "title": "Miljøkostnader og eksternaliteter",
+        "category_id": "makt_regulering_baerekraft",
+        "score": 10
+      },
+      {
+        "id": "produksjonsprosess",
+        "title": "Produksjonsprosess",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "profesjon_kompetanse",
+        "title": "Profesjon og kompetanse",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "programvare_som_infrastruktur",
+        "title": "Programvare som infrastruktur",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "arbeid_produksjon_verdiskaping",
+      "teknologi_innovasjon_plattform"
+    ],
+    "emne_ids": [
+      "em_naering_industri_og_mekanisering",
+      "em_naering_profesjoner_kompetanse",
+      "em_naering_teknologi_infrastruktur"
+    ],
+    "topic_hook_ids": [
+      "infrastrukturmakt"
+    ],
+    "method_ids": [
+      "met_naering_industrihistorisk_analyse",
+      "met_naering_byhistorisk_naeringsanalyse"
+    ],
+    "thinker_ids": [
+      "david_harvey"
+    ],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Det bevarte aggregatet står på Praça da Chaminé i Próspera.",
+      "source_ids": [
+        "l01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "En locomóvel av denne typen produserte elektrisitet ved hjelp av damp.",
+      "source_ids": [
+        "l02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kjele, ventiler og stålhjul gir utstyret trekk som ligner et lokomotiv.",
+      "source_ids": [
+        "l03"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "FCC oppgir Lanz i Mannheim som produsent.",
+      "source_ids": [
+        "l04"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Strømmen ble brukt til gruvebelysning, vannpumper og boreutstyr.",
+      "source_ids": [
+        "l05"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "FCC knytter også tidlig strøm fra den første maskinen til kinoen og noen butikker.",
+      "source_ids": [
+        "l06"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_quiz_looks",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Det bevarte utstyret beskrives som et dampdrevet aggregat, ikke som et trekkjøretøy.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_07",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "FCC skiller to tidlige aggregater og oppgir at det andre ble installert ved Carbonífera Próspera.",
+      "source_ids": [
+        "l07"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_08",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "I februar 2026 skrev FCC at museumsgjenstanden var tatt bort midlertidig i april 2025.",
+      "source_ids": [
+        "l08"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_profesjoner_kompetanse"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_09",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Restaureringen tok omkring seks måneder ifølge FCC.",
+      "source_ids": [
+        "l09"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_profesjoner_kompetanse"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_10",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Det dreide seg om restaurering av blant annet struktur, maling og komponenter.",
+      "source_ids": [
+        "l10"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_profesjoner_kompetanse"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_11",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "I februar 2026 rapporterte FCC at aggregatet var tilbake på plassen.",
+      "source_ids": [
+        "l11"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_profesjoner_kompetanse"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_quiz_year",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kildene om tidlig kraftforsyning og den bevarte maskinens identitet er ikke tilstrekkelige til å likestille dem.",
+      "source_ids": [
+        "f",
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_quiz_notfirst",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "En maskin av lignende type gir kontekst, men kan ikke erstatte sporbar identifikasjon av utstillingsobjektet.",
+      "source_ids": [
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_quiz_photo",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Det daterte fotografiet dokumenterer maskinens synlige plassering, ikke driftsstatus eller første plassering.",
+      "source_ids": [
+        "i"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_profesjoner_kompetanse"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_quiz_announcement",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Varslet og restaureringsmeldingen belegger forskjellige faser av prosjektet.",
+      "source_ids": [
+        "p",
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_profesjoner_kompetanse"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_quiz_objects",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kommunen omtaler både pipen og maskinen som ulike elementer i det samme byrommet.",
+      "source_ids": [
+        "p",
+        "t"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_quiz_record",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Proveniens styrkes når en identifikator på gjenstanden kan kobles til samtidige dokumenter.",
+      "source_ids": [
+        "f",
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_profesjoner_kompetanse"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_quiz_flow",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Historisk forsyning bør undersøkes med spor etter linjer, avtaler eller dokumenterte mottakere.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_quiz_restored",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En restaureringsrapport som ikke dokumenterer drift, kan ikke alene vise at maskinen nå produserer strøm.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_profesjoner_kompetanse"
+    },
+    {
+      "claim_id": "claim_criciuma_locomovel_praca_da_chamine_quiz_photo_rights",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En fotografkreditering identifiserer fotografen, men er ikke alene en tillatelse til gjenbruk.",
+      "source_ids": [
+        "f",
+        "i"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_profesjoner_kompetanse"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_criciuma_locomovel_praca_da_chamine_en_maskin_flere_datoer",
+      "source_file": "data/stories/stories_criciuma_locomovel_praca_da_chamine.json",
+      "summary": "Fotografier og restaureringsmelding avklarer hvor maskinen sto, men ikke hvilken tidlig generator den var."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "naeringsliv_criciuma_locomovel_praca_da_chamine_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_locomovel_praca_da_chamine_01",
+        "claim_criciuma_locomovel_praca_da_chamine_02",
+        "claim_criciuma_locomovel_praca_da_chamine_03",
+        "claim_criciuma_locomovel_praca_da_chamine_04",
+        "claim_criciuma_locomovel_praca_da_chamine_05",
+        "claim_criciuma_locomovel_praca_da_chamine_06",
+        "claim_criciuma_locomovel_praca_da_chamine_quiz_looks"
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_locomovel_praca_da_chamine_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_locomovel_praca_da_chamine_07",
+        "claim_criciuma_locomovel_praca_da_chamine_08",
+        "claim_criciuma_locomovel_praca_da_chamine_09",
+        "claim_criciuma_locomovel_praca_da_chamine_10",
+        "claim_criciuma_locomovel_praca_da_chamine_11",
+        "claim_criciuma_locomovel_praca_da_chamine_quiz_year",
+        "claim_criciuma_locomovel_praca_da_chamine_quiz_notfirst"
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_locomovel_praca_da_chamine_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_locomovel_praca_da_chamine_quiz_photo",
+        "claim_criciuma_locomovel_praca_da_chamine_quiz_announcement",
+        "claim_criciuma_locomovel_praca_da_chamine_quiz_objects",
+        "claim_criciuma_locomovel_praca_da_chamine_quiz_record",
+        "claim_criciuma_locomovel_praca_da_chamine_quiz_flow",
+        "claim_criciuma_locomovel_praca_da_chamine_quiz_restored",
+        "claim_criciuma_locomovel_praca_da_chamine_quiz_photo_rights"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 11,
+      "context": 6,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.524,
+      "context": 0.286,
+      "concept_theory": 0.19
+    }
+  }
+}
