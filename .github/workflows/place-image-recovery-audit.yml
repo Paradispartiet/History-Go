@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/audit-place-image-recovery.mjs'
       - 'scripts/probe-youngstorget-originals.py'
+      - 'scripts/audit-place-external-image-health.py'
       - '.github/workflows/place-image-recovery-audit.yml'
   workflow_dispatch:
     inputs:
@@ -43,4 +44,19 @@ jobs:
           path: |
             place-image-recovery.json
             youngstorget-image-probe.json
+          if-no-files-found: error
+  external-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Pillow decoder
+        run: |
+          python3 -c 'import PIL' || timeout 60s python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Verify distinct external image references
+        run: timeout 540s python3 scripts/audit-place-external-image-health.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: place-external-image-health
+          path: place-external-image-health.json
           if-no-files-found: error
