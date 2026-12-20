@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "criciuma_caixa_de_embarque",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_08/criciuma_caixa_de_embarque.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Laranjinhas nedlagte kullasteanlegg er en steinbygning knyttet til videre transport.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Stedet eier anlegget i Laranjinha, ikke De Villa, Boa Vista, Próspera, et annet anlegg i Rio Maina eller et galleri i Florianópolis.",
+    "temporalScope": {
+      "start": "Installasjonen i Laranjinha, ukjent tidspunkt",
+      "end": "2026: utstilling i Florianópolis",
+      "precision": "period",
+      "rationale": "Følger materialsporet og senere representasjoner; 1950 er katalogdato og 1945 selskapets etablering."
+    },
+    "sourceIds": [
+      "source_municipio",
+      "source_fototeca",
+      "source_prova98",
+      "source_arkeos"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_sosialhistorie_hverdagsliv",
+      "siteSpecificRationale": "Monteiros feltnotater viser én konkret dag langs banen uten å tilskrive deltakerne motiver.",
+      "caseIds": [
+        "case_caixa_minner_flyttes"
+      ]
+    },
+    {
+      "emneId": "em_his_kildekritikk_arkiv_spor",
+      "siteSpecificRationale": "Fototeket, Rio Desertos søknader og Arkeos lar oss skille flere lasteplasser med samme navn.",
+      "caseIds": [
+        "case_caixa_identitet_laranjinha",
+        "case_caixa_minner_flyttes"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Verneoversikten, bildebruken i 2009 og kunstutstillingen i 2026 representerer ulike former for minnearbeid.",
+      "caseIds": [
+        "case_caixa_minner_flyttes"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_municipio",
+      "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+      "sourceLocation": "Sobre Caixa de Embarque",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "current",
+      "provenance": "Kommunen navngir Laranjinha og gjengir Pedro Guisis erindring.",
+      "limitations": "Ingen byggedato, oppmålt geometri, inngang eller verifiserte åpningstider."
+    },
+    {
+      "id": "source_fototeca",
+      "url": "https://viva.criciuma.sc.gov.br/historia/fototeca?foto=956",
+      "sourceLocation": "Fototekoppføringen merket 1950",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "retrospective",
+      "provenance": "Historisk bilderegistrering fra Fundação Cultural de Criciúma.",
+      "limitations": "Katalogdato, ikke byggedato eller rettighet til å kopiere bildet."
+    },
+    {
+      "id": "source_prova98",
+      "url": "https://acervo.arquivopublico.sc.gov.br/uploads/r/arquivo-publico-do-estado-de-santa-catarina-apesc/4/0/a/40a8a4957d504cfab107e714dfd9ab617a34ae5908e22e9428876cc8f7a7cf50/c3dd8d44-c8ca-41ad-af52-7d82284a149e-18586-DOE_15867_20_02_1998_32F.pdf#page=28",
+      "sourceLocation": "DOE nr. 15.867 20.02.1998, s. 28",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Avisert transportsøknad fra Rio Deserto i delstatens kunngjøringsblad.",
+      "limitations": "Navngir De Villa og Boa Vista. Dokumenterer ikke innvilgelse eller rute i faktisk drift."
+    },
+    {
+      "id": "source_prova96",
+      "url": "https://acervo.arquivopublico.sc.gov.br/uploads/r/arquivo-publico-do-estado-de-santa-catarina-apesc/e/3/c/e3cb84d5326ef8cb01cbe82f5e34c8e7fbf7d65ad8795be5f3dd33f9e824ee57/d4ec7425-9137-47b1-b0ee-1688e348e393-19271-DOE_15494_16_08_1996_28F.pdf#page=25",
+      "sourceLocation": "DOE nr. 15.494 16.08.1996, s. 25",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Separat avisert driftssøknad for Boa Vista i delstatens kunngjøringsblad.",
+      "limitations": "Ikke godkjenningsbrev, og stedet er ikke identifisert som Laranjinha."
+    },
+    {
+      "id": "source_unesc",
+      "url": "https://repositorio.unesc.net/server/api/core/bitstreams/80961a4d-8e7a-4ac8-8f97-1103b54ff297/content#page=34",
+      "sourceLocation": "Cinara Gomes do Nascimento (2014), PDF s. 34",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "retrospective",
+      "provenance": "Historiefaglig studie som gjengir utstillingsmateriale og donasjon av foto.",
+      "limitations": "To forskjellige fotomotiver; år for riving må ikke overføres til Laranjinha."
+    },
+    {
+      "id": "source_register",
+      "url": "https://comccri.blogspot.com/2017/11/?m=0",
+      "sourceLocation": "Plano Municipal de Cultura, verneoversikt rad 15",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "retrospective",
+      "provenance": "Kommunalt kulturråd publiserte oversikten over vernede eiendommer i 2017.",
+      "limitations": "Oversikten oppgir vedtak og daværende eierform, ikke dagens rettigheter eller adgang."
+    },
+    {
+      "id": "source_observasjon",
+      "url": "https://www.academia.edu/82411338/Passageiros_da_paisagem_o_cotidiano_as_margens_da_ferrovia_Tereza_Cristina",
+      "sourceLocation": "Passageiros da paisagem, feltobservasjonen s. 53–55",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Tamires Monteiro beskriver egen observasjon i Laranjinha 23. mars 2015.",
+      "limitations": "Ferdsel og togpassering dokumenterer verken aktiv kullasting eller dagens adkomst."
+    },
+    {
+      "id": "source_galleri",
+      "url": "https://gerenciacultural.alesc.sc.gov.br/exposicoes/exposicao-ruinas-fragmentos-poeticos-andressa-gomes-flor/",
+      "sourceLocation": "Galleriprogram 29. september–8. oktober 2026",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "ALESCs egen omtale av en utstilling i Florianópolis.",
+      "limitations": "Programmet dokumenterer et arrangement om anlegget, ikke åpning av selve anlegget."
+    },
+    {
+      "id": "source_arkeos",
+      "url": "https://canionsdosul.org/wp-content/uploads/2025/04/Revista_Arkeos-58_2024.pdf#page=326",
+      "sourceLocation": "Arkeos 58, s. 326, figur 4 og tekst",
+      "sourceType": "archaeological_report",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "retrospective",
+      "provenance": "Pistorello, Cardoso og Coelho plasserer et annet arkivfoto fra CEDOC/UNESC ved Salete.",
+      "limitations": "En særskilt lasteplass i Próspera, ikke en adresse eller identisk bygning i Laranjinha."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_caixa_identitet_laranjinha",
+      "claim": "Betegnelsen Caixa de Embarque viser til en funksjon og kan ikke alene identifisere steinanlegget i Laranjinha.",
+      "temporalSequence": {
+        "scope": {
+          "start": "Arkivspor katalogført 1950",
+          "end": "Publisert studie fra 2024",
+          "precision": "period",
+          "rationale": "Avgrenser kildenes ulike dateringer og geografiske referanser, ikke ett byggeår."
+        },
+        "startPoint": "Fototeket katalogfører et Laranjinha-bilde under 1950.",
+        "endPoint": "En fagartikkel i 2024 plasserer et annet lastemotiv i Próspera.",
+        "breaks": [
+          "Rio Desertos kunngjøringer i 1996 og 1998 nevner Boa Vista; den senere nevner også De Villa."
+        ],
+        "continuities": [
+          "Den samme typen anlegg trengtes for håndtering og videre frakt av kull."
+        ],
+        "sourceIds": [
+          "source_fototeca",
+          "source_prova96",
+          "source_prova98",
+          "source_arkeos"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Pedro Guisi",
+          "roleOrInterest": "Nabo og tidligere gruvearbeider som kunne følge oppføringen.",
+          "powerPosition": "Kommunen gjengir et vitnespor, ikke Guisi som byggesaksmyndighet.",
+          "sourceIds": [
+            "source_municipio"
+          ]
+        },
+        {
+          "name": "Rio Deserto",
+          "roleOrInterest": "Søker for drift eller transport på navngitte anlegg.",
+          "powerPosition": "Selskapet varsler søknad, ikke myndighetens vedtak.",
+          "sourceIds": [
+            "source_prova96",
+            "source_prova98"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Kommunens navngitte kulturminne og de ulike kunngjøringene gjør kildeavgrensningen nødvendig. Ingen konflikt mellom aktørene er dokumentert.",
+        "sourceIds": [
+          "source_municipio",
+          "source_prova98",
+          "source_arkeos"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_fototeca",
+          "source_prova98",
+          "source_arkeos"
+        ],
+        "comparison": "Katalogposten navngir motivet, søknaden navngir planlagt rute, mens arkeologene plasserer et selvstendig Próspera-motiv.",
+        "contradictionsOrSilences": "Kildene dokumenterer ikke ett felles anlegg og oppgir ikke byggeåret i Laranjinha.",
+        "conclusionLimits": "Identifiser hvert anlegg med bydel og kilde før to opplysninger knyttes sammen."
+      },
+      "comparativeScale": {
+        "localFinding": "Steinanlegget er navngitt i Laranjinha.",
+        "widerContext": "De Villa og Boa Vista inngår i én regional søknad mellom Urussanga og Criciúma; Próspera har et annet fotografisk spor.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_municipio",
+          "source_prova98",
+          "source_arkeos"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kullfrakt forklarer flere lasteinnretninger, ikke hvorfor en bestemt søknad ble innvilget eller ikke.",
+        "alternativeExplanations": [
+          "Likheten i navnet skyldes lik funksjon i flere bydeler."
+        ],
+        "uncertainty": "Det er ikke avklart hvilket år steinvarianten ble oppført eller om søknadstransporten ble gjennomført.",
+        "sourceIds": [
+          "source_municipio",
+          "source_prova98",
+          "source_fototeca"
+        ]
+      }
+    },
+    {
+      "id": "case_caixa_minner_flyttes",
+      "claim": "Feltobservasjonen, verneoversikten og utstillingsprogrammet viser forskjellige former for bruk av minnet om anlegget, ikke gjenåpnet kullasting.",
+      "temporalSequence": {
+        "scope": {
+          "start": "2009: et bilde brukes i et jernbaneminne",
+          "end": "2026: lasteplassen inngår i en kunstutstilling",
+          "precision": "period",
+          "rationale": "Skiller materialsporet i Laranjinha fra minnebruk ved andre institusjoner og steder."
+        },
+        "startPoint": "Et Laranjinha-foto nevnes blant gavene til jernbaneminnestedet i 2009.",
+        "endPoint": "ALESCs 2026-program navngir lasteplassen som ett av kunstprosjektets tre motiver.",
+        "breaks": [
+          "Kommunalt vern er oppført fra 2011.",
+          "I 2026 er formidlingen plassert i Florianópolis, ikke på lasteplassen."
+        ],
+        "continuities": [
+          "Kullasteplassen blir fortsatt dokumentert i arkiv, feltarbeid og kunst."
+        ],
+        "sourceIds": [
+          "source_unesc",
+          "source_register",
+          "source_galleri",
+          "source_observasjon"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Tamires Monteiro",
+          "roleOrInterest": "Forsker som fulgte ferdselen og noterte et tog som passerte.",
+          "powerPosition": "Registrerer en konkret feltobservasjon, gir ikke adgangstillatelse.",
+          "sourceIds": [
+            "source_observasjon"
+          ]
+        },
+        {
+          "name": "Andressa Gomes Flor og ALESC",
+          "roleOrInterest": "Kunstner og galleri formidler tre kullminner.",
+          "powerPosition": "Visningen i delstatsforsamlingen gir ny formidling, men disponerer ikke adgang til steinanlegget.",
+          "sourceIds": [
+            "source_galleri"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Det formelle vernet og kunstprosjektet forholder seg til samme historie, men ingen av kildene fastsetter publikumsadgang på stedet.",
+        "sourceIds": [
+          "source_register",
+          "source_galleri"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_observasjon",
+          "source_register",
+          "source_galleri"
+        ],
+        "comparison": "Feltarbeidet dokumenterer passering, rådet daterer vernet, og galleriet daterer formidlingen.",
+        "contradictionsOrSilences": "Ingen av kildene viser at steinanlegget ble tatt i drift igjen.",
+        "conclusionLimits": "En passering eller en utstilling gir ikke grunnlag for å aktivere et besøksanker."
+      },
+      "comparativeScale": {
+        "localFinding": "En steinbygning i Laranjinha er gjenstand for stedlig feltarbeid.",
+        "widerContext": "Motivet blir forklart for et nytt publikum ved delstatsforsamlingen i Florianópolis.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_observasjon",
+          "source_galleri"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Det nedlagte anlegget brukes som historisk og kunstnerisk motiv. Togpassering er ikke årsaksbevis for drift ved anlegget.",
+        "alternativeExplanations": [
+          "Toget kan ha brukt den samme banen uten å stoppe eller laste her."
+        ],
+        "uncertainty": "Materialet verifiserer ikke ordinær publikumsadgang eller en trygg ganglinje i dag.",
+        "sourceIds": [
+          "source_municipio",
+          "source_observasjon",
+          "source_register",
+          "source_galleri"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "landscape_trace",
+    "statement": "Kommunen navngir den nedlagte steinkonstruksjonen i Laranjinha. Arkiv og feltarbeid dokumenterer historisk bruk, ikke dagens fysiske adkomst.",
+    "originalSiteRelationship": "Det opprinnelige industriområdet i Laranjinha, ikke det avviste kandidatpunktet i Próspera. Fotografi og minneutstilling finnes på andre flater.",
+    "sourceIds": [
+      "source_municipio",
+      "source_register",
+      "source_observasjon"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "criciuma_caixa_de_embarque",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/historie/criciuma_caixa_de_embarque.json",
+    "productionContext": "data/quiz/production_context/historie/criciuma_caixa_de_embarque.json",
+    "requiredInputs": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Seks tidslinjepunkter følger Laranjinha og dets dokumenterte minnebruk. Den ene fortellingen skiller nabosteder og dokumenttyper uten å importere deres hendelser i Laranjinhas tidslinje."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity",
+        "presentTrace"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_caixa_identitet_laranjinha.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_caixa_minner_flyttes.actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_caixa_identitet_laranjinha.comparativeScale"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening",
+        "data/quiz/production_briefs/historie/criciuma_caixa_de_embarque.json",
+        "data/quiz/production_context/historie/criciuma_caixa_de_embarque.json"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories",
+        "presentTrace"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go",
+    "reviewedAt": "2026-12-18",
+    "notes": "Privat rapport for innholdsprøve. Ingen fysisk inngang, løs gjenstand, ny kartposisjon, publikumsregistrering eller publisering er attestert."
+  }
+}

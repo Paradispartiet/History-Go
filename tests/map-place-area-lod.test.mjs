@@ -151,9 +151,10 @@ test("områdemarkører er mindre firkanter uten å redusere hitflaten", () => {
 
 test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
   const markers = [];
-  const layers = new Map();
+  const layers = new Map([["base", { id: "base", type: "background", paint: {} }]]);
   const sources = new Map();
-  const canvas = { addEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0 }) };
+  const writes = { paint: 0, layout: 0, move: 0 };
+  const canvas = { addEventListener() {}, removeEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0 }) };
 
   class FakeMarker {
     constructor(options) { this.element = options.element; this.anchor = options.anchor; }
@@ -170,27 +171,32 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
       return this;
     }
     once(_event, handler) { handler(); return this; }
+    off() { return this; }
     resize() {}
     isStyleLoaded() { return true; }
-    getStyle() { return { layers: [] }; }
+    getStyle() { return { layers: [...layers.values()] }; }
     getCanvas() { return canvas; }
     getZoom() { return 10; }
     getSource(id) { return sources.get(id); }
     addSource(id, source) {
-      sources.set(id, { ...source, setData(data) { this.data = data; } });
+      sources.set(id, { ...source, writes: 0, setData(data) { this.writes++; this.data = data; } });
     }
     removeSource(id) { sources.delete(id); }
     getLayer(id) { return layers.get(id); }
     addLayer(layer) { layers.set(layer.id, layer); }
     removeLayer(id) { layers.delete(id); }
-    moveLayer() {}
+    moveLayer(id) { const layer = layers.get(id); if (layer) { layers.delete(id); layers.set(id, layer); writes.move++; } }
+    getPaintProperty(id, prop) { return layers.get(id)?.paint?.[prop]; }
+    setPaintProperty(id, prop, value) { const layer = layers.get(id); (layer.paint ||= {})[prop] = value; writes.paint++; }
+    getLayoutProperty(id, prop) { return layers.get(id)?.layout?.[prop]; }
+    setLayoutProperty(id, prop, value) { const layer = layers.get(id); (layer.layout ||= {})[prop] = value; writes.layout++; }
   }
 
   const mapElement = { dataset: {}, setAttribute() {} };
   const document = {
     getElementById: id => id === "map" ? mapElement : null,
     querySelector: () => null,
-    createElement: () => ({ className: "", dataset: {}, style: {}, setAttribute() {} })
+    createElement: () => ({ className: "", dataset: {}, style: {}, children: [], setAttribute() {}, addEventListener() {}, appendChild(child) { this.children.push(child); return child; }, remove() { this.removed = true; } })
   };
   const context = {
     console,
@@ -234,6 +240,53 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
   assert.equal(marker.element.style.borderWidth, "2px");
   assert.equal(marker.element.style.zIndex, "12");
   assert.equal(layers.has("hg-place-areas-dots"), false, "det gamle symbollaget skal ikke finnes");
+
+  const placeSource = sources.get("hg-places");
+  assert.ok(placeSource);
+  const beforeCatalog = placeSource.writes;
+  context.BADGES = [{ id: "historie", image: "badge.webp" }];
+  context.HGMap.refreshMarkers();
+  assert.equal(placeSource.writes, beforeCatalog + 1, "new catalog availability should update GeoJSON once");
+  assert.equal(placeSource.data.features[0].properties.badgeAvailable, 1);
+  const before = placeSource.writes;
+  const canonical = JSON.stringify(placeSource.data);
+  const styleBefore = JSON.stringify(writes);
+  for (const mode of ["dots", "badges", "dots", "dots", "badges", "badges", "dots", "badges"]) {
+    assert.equal(context.HGMap.setMarkerMode(mode), mode);
+    assert.equal(sources.get("hg-places"), placeSource, "visual mode may not replace source");
+    assert.equal(placeSource.writes, before, "visual mode may not restart tile generation");
+    assert.equal(JSON.stringify(placeSource.data), canonical, "catalog availability must not depend on visual mode");
+    assert.equal(JSON.stringify(writes), styleBefore, "unchanged layer order, paint and visibility must not churn MapLibre style");
+  }
+  context.HGMap.refreshMarkers();
+  context.HGMap.refreshMarkers();
+  assert.equal(placeSource.writes, before, "identiske markørdata skal ikke restarte GeoJSON-kilden");
+  assert.equal(JSON.stringify(writes), styleBefore, "unchanged refreshes must not mutate style");
+  const map = context.HGMap.getMap();
+  map.setPaintProperty("base", "background-color", "#ffffff");
+  map.addLayer({ id: "foreign", type: "background" });
+  const beforeRepair = { ...writes };
+  context.HGMap.refreshMarkers();
+  assert.equal(map.getPaintProperty("base", "background-color"), "#f2e8d5", "palette heals a real change");
+  assert.equal(writes.paint, beforeRepair.paint + 2, "only altered/new backgrounds are painted");
+  assert.ok(writes.move > beforeRepair.move, "marker stack is repaired when another layer is on top");
+  assert.equal([...layers.keys()].at(-1), "hg-place-areas-hit");
+  const repaired = JSON.stringify(writes);
+  context.HGMap.refreshMarkers();
+  assert.equal(JSON.stringify(writes), repaired, "repaired style becomes stable again");
+  context.HGMap.setVisited({ "runtime-area": true });
+  assert.equal(placeSource.writes, before + 1, "reell endring skal oppdatere kilden");
+  assert.equal(placeSource.data.features[0].properties.visited, 1);
+  context.HGMap.refreshMarkers();
+  assert.equal(placeSource.writes, before + 1);
+  sources.delete("hg-places");
+  context.HGMap.refreshMarkers();
+  const rebuilt = sources.get("hg-places");
+  assert.notEqual(rebuilt, placeSource);
+  assert.equal(rebuilt.data.features[0].properties.visited, 1);
+  context.HGMap.setVisited({});
+  assert.equal(rebuilt.writes, 1, "ny kilde må fortsatt motta endringer");
+  assert.equal(rebuilt.data.features[0].properties.visited, 0);
 });
 
 
@@ -244,12 +297,13 @@ test("Badge-markører vises på alle zoom, og gamle prikker er reversible", () =
     assert.match(code, /hg_map_marker_mode/, name + ": mangler lagringsnøkkel");
     assert.match(code, /function setMarkerMode\(nextMode\)/, name + ": kan ikke rulle tilbake");
     assert.match(code, /function mapBadgeDiameter\(zoom\)/, name + ": mangler skalerbare badges");
-    assert.match(code, /badgeAvailable/, name + ": må skjule de gamle prikkene kun ved Badge");
+    assert.match(code, /badgeAvailable/, name + ": behold kategoriinformasjon i kilden");
+    assert.doesNotMatch(code, /\["==", \["get", "badgeAvailable"\], 1\]/, name + ": skjul aldri reserveprikk bare fordi katalogen har et badge");
     assert.match(code, /const badgesReady = isBadgeMarkerMode\(\) && placeBadgeImages.size > 0/, name + ": må beholde prikkefallback");
     assert.match(code, /\.has\((?:badgeCategoryId\(feature\.properties\.category\)|\(?feature\.properties\.badgeKey \|\| badgeCategoryId\(feature\.properties\.category\)\)?)\)/, name + ": badger må knyttes til riktig kategori eller geografisk avgrenset bymerke");
     assert.match(code, /getMarkerMode: \(\) => markerMode/, name + ": tilbakekobling må kunne bekreftes");
   }
-  assert.match(source, /const showBadge = isBadgeMarkerMode\(\) && !!entry.badgeImage\?\.complete/);
+  assert.match(source, /const showBadge = !showLogo && isBadgeMarkerMode\(\) && !!entry.badgeImage\?\.complete/);
   assert.match(source, /function getPlaceDotPaint\(isArea = false\)/, "prikkemotoren skal bevares");
   assert.match(source, /function interpolatePlaceAreaMarkerSide\(zoom, isVisited\)/, "områdefirkantene skal bevares");
   assert.match(css, /\.hg-place-area-marker\.has-category-badge/);
@@ -257,32 +311,35 @@ test("Badge-markører vises på alle zoom, og gamle prikker er reversible", () =
 });
 
 
-test("Badge-størrelse synker kontinuerlig ved utzoom og er markant større ved maksimal zoom", () => {
+test("Ordinære badges bruker én kontinuerlig og begrenset 5–12 px kurve", () => {
   for (const [name, code] of [["TypeScript", source], ["legacy", legacy], ["web", dist]]) {
     const functionCode = code.match(/function mapBadgeDiameter\(zoom\) \{[\s\S]*?\n\s*\}/)?.[0];
+    const nativeCode = code.match(/function nativeDetailBadgeDiameter\(zoom\) \{[\s\S]*?\n\s*\}/)?.[0];
     assert.ok(functionCode, name + ": missing Badge sizing function");
+    assert.ok(nativeCode, name + ": missing native Badge sizing function");
     const size = vm.runInNewContext("(" + functionCode + ")");
-    const zooms = [4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 21, 22];
-    const values = zooms.map(size);
-    for (let i = 1; i < values.length; i++) {
-      assert.ok(zooms[i] <= 8 ? values[i] >= values[i - 1] : values[i] > values[i - 1], name + ": Badge size must grow with zoom " + zooms[i]);
+    const nativeSize = vm.runInNewContext("(" + nativeCode + ")", { mapBadgeDiameter: size });
+    let previous = 5;
+    for (let zoom = -8; zoom <= 30; zoom += 0.125) {
+      const diameter = size(zoom);
+      assert.ok(Number.isFinite(diameter) && diameter >= 5 && diameter <= 12, name + ": bounds at " + zoom);
+      assert.ok(diameter >= previous, name + ": monotone at " + zoom);
+      assert.equal(nativeSize(zoom), diameter, name + ": identical native curve at " + zoom);
+      previous = diameter;
     }
-    assert.ok(size(6) <= 1.5, name + ": zoomed out badges must be compact");
-    assert.ok(size(10) < 4, name + ": city zoom must stay below four pixels");
-    assert.ok(size(15) > 28, name + ": Badge must become legible in neighborhood zoom");
-    assert.ok(size(16) > 45, name + ": Badge must grow strongly while zooming in");
-    assert.ok(size(17) > size(16) + 17, name + ": Badge must keep growing during close zoom");
-    assert.ok(size(13) >= 5 && size(13) <= 6, name + ": city overview badges must be about half their former diameter");
-    assert.ok(size(14) >= 8 && size(14) <= 10, name + ": district overview badges must stay compact");
-    assert.ok(Math.abs(size(14.0001) - size(14)) < 0.01, name + ": zoom transition must be continuous");
-    assert.ok(Math.abs(size(15.0001) - size(15)) < 0.01, name + ": close zoom transition must be continuous");
-    assert.ok(size(18) >= 80 && size(18) <= 85, name + ": close zoom should enlarge smoothly");
-    assert.ok(size(22) >= 150 && size(22) <= 160, name + ": maximum zoom badge must be much larger than before");
-    assert.equal(size(0), 1, name + ": min-size guard");
-    assert.equal(size(24), 160, name + ": max-size guard");
+    for (const [zoom, expected] of [[0, 5], [5, 5], [8, 5], [10, 6], [12, 7], [15, 8.5], [18, 10], [22, 12], [24, 12], [100, 12], [NaN, 5]]) {
+      assert.equal(size(zoom), expected, name + ": expected diameter at " + zoom);
+      assert.equal(nativeSize(zoom), expected, name + ": expected native diameter at " + zoom);
+    }
+    for (const zoom of [8, 22]) {
+      assert.ok(Math.abs(size(zoom - 0.0001) - size(zoom + 0.0001)) < 0.001, name + ": continuous clamp");
+    }
+    assert.equal((code.match(/element\.style\.boxSizing = "border-box"/g) || []).length, 2,
+      name + ": area and detail badges include their borders within the specified size");
   }
   assert.match(source, /function setMarkerMode\(nextMode\)/, "dot rollback must remain available");
 });
+
 
 test("områdemarkører bruker faktisk Badge-kurven ved utzooming", () => {
   const css = read("css/map.css");
@@ -322,7 +379,7 @@ test("merkene oppdaterer størrelse under faktisk zoom på både område- og det
     assert.match(code, /MAP\.on\("zoom", updatePlaceAreaDomMarkerSizes\)/, name + ": område-Badges må følge zoom");
     assert.match(code, /MAP\.on\("zoom", updateNativeDetailDotSizes\)/, name + ": detalj-Badges må følge zoom");
     assert.match(code, /const side = showBadge \? mapBadgeDiameter\(zoom\)/, name + ": område-Badges må bruke felles størrelseskurve");
-    assert.match(code, /if \(isBadgeMarkerMode\(\)\) return mapBadgeDiameter\(zoom\)/, name + ": detalj-Badges må bruke samme kurve");
+    assert.match(code, /function nativeDetailBadgeDiameter\(zoom\) \{\s*return mapBadgeDiameter\(zoom\);\s*\}/, name + ": detalj-Badges må bruke samme kurve");
   }
 });
 
@@ -411,4 +468,93 @@ test("forsidekartet filtrerer til favoritter og gjenoppretter alle steder", () =
   assert.deepEqual(ids(), [], "tom favorittliste må fjerne gamle markører");
   context.HGMap.setFavoriteViewOnly(false);
   assert.deepEqual(ids(), ["fav-a", "other-b"]);
+});
+
+
+test("overview dots cover detail places below 9.8 independently of touch renderer", () => {
+  for (const code of [source, legacy, dist]) {
+    assert.match(code, /const L_OVERVIEW_DOTS = "hg-places-overview-dots"/);
+    assert.match(code, /REQUIRED_PLACE_LAYERS = \[L_OVERVIEW_DOTS,/);
+    const layer = code.match(/id: L_OVERVIEW_DOTS,[\s\S]*?\n\s*\}\);/)?.[0] || "";
+    assert.match(layer, /maxzoom: PLACE_DETAIL_MIN_ZOOM/);
+    assert.match(layer, /filter: PLACE_DETAIL_LOD_FILTER/);
+    assert.match(layer, /"circle-radius": \["interpolate", \["linear"\], \["zoom"\], 0, 2\.2/);
+    assert.doesNotMatch(layer, /useNativeTouchDetailMarkers/);
+    assert.match(layer, /favoriteSymbolMode\(\) \? "none" : "visible"/);
+    assert.doesNotMatch(layer, /isBadgeMarkerMode/);
+    assert.match(code, /setLayoutProperty\(L_OVERVIEW_DOTS, "visibility"/);
+  }
+});
+
+
+test("KART-09 uses a shared invisible 44px touch target and nearest visible place", () => {
+  for (const [name, code] of [["source", source], ["legacy", legacy], ["dist", dist]]) {
+    const from=code.indexOf("function getPlaceFeatureFromEvent(");
+    const to=code.indexOf("function bindPlaceLayerHandlers(",from);
+    assert.ok(from>=0&&to>from);
+    const point=(id,x,y,layer="detail",lod="detail",trust="verified")=>({properties:{id,mapLod:lod,coordinateTrust:trust},geometry:{type:"Point",coordinates:[x,y]},layer:{id:layer}});
+    const marker=(x,y,size=8,opacity="1",labelOnly=false)=>({element:{style:{opacity},isConnected:true,classList:{contains:()=>labelOnly},getBoundingClientRect:()=>({left:x-size/2+10,right:x+size/2+10,top:y-size/2+20,bottom:y+size/2+20,width:size,height:size})}});
+    const run=({areas=[],details=[],features=[],zoom=13,native=true,touch=true,x=100,y=100,missingStyle=false,failQuery=false,originalEvent={pointerType:touch?"touch":"mouse"}}={})=>{
+      let queried;
+      const MAP={getCanvas:()=>({getBoundingClientRect:()=>({left:10,top:20,width:400,height:400})}),getZoom:()=>zoom,project:([x,y])=>({x,y}),queryRenderedFeatures:(area)=>{queried=area;if(failQuery)throw Error("style");return features}};
+      const pick=vm.runInNewContext(code.slice(from,to)+"\ngetPlaceFeatureFromEvent", {MAP,START:{zoom:13},placeAreaMarkers:new Map(areas),placeDetailMarkers:new Map(details),getPointFromOriginalEvent:()=>null,PLACE_TAP_TOLERANCE_PX:22,PLACE_HIT_LAYERS:["area","detail","overview"],PLACE_HIT_PRIORITY:["area","detail","overview"],hasLayer:()=>!missingStyle,useNativeTouchDetailMarkers:()=>native,favoriteSymbolMode:()=>false,L_OVERVIEW_DOTS:"overview",PLACE_DETAIL_MIN_ZOOM:9.8,PLACE_MAP_LOD_DETAIL:"detail"});
+      const result=pick({point:{x,y},originalEvent});
+      return {id:result&&result.properties.id,queried};
+    };
+    assert.equal(run({details:[["a",marker(122,100)]]}).id,"a",name+" boundary");
+    assert.equal(run({details:[["a",marker(123,100)]]}).id,null,name+" outside");
+    assert.equal(run({details:[["a",marker(120,120)]]}).id,null,name+" no square-corner false hit");
+    assert.equal(run({details:[["a",marker(122,100)]],touch:false}).id,null,name+" mouse stays exact");
+    assert.equal(run({details:[["a",marker(104,100)]],touch:false}).id,"a",name+" exact mouse");
+    assert.equal(run({areas:[["area",marker(115,100)]],details:[["detail",marker(104,100)]]}).id,"detail",name+" nearest overrides area");
+    assert.equal(run({details:[["z",marker(110,100)],["a",marker(90,100)]]}).id,"a",name+" stable tie");
+    assert.equal(run({details:[["a",marker(90,100)],["z",marker(110,100)]]}).id,"a");
+    assert.equal(run({details:[["hidden",marker(100,100,8,"0")],["a",marker(110,100)]]}).id,"a");
+    assert.equal(run({details:[["a",marker(120,100)]],missingStyle:true}).id,"a",name+" cold style DOM");
+    assert.equal(run({details:[["a",marker(120,100)]],failQuery:true}).id,"a",name+" style query throws");
+    assert.equal(run({features:[point("hidden",100,100)],native:true}).id,null,name+" invisible native vector");
+    assert.equal(run({features:[point("a",121,100)],native:false}).id,"a",name+" desktop touch");
+    assert.equal(run({features:[point("a",123,100)],native:false}).id,null);
+    assert.equal(run({features:[point("area",110,100,"area","area"),point("detail",103,100)],areas:[["area",marker(110,100)]],native:false}).id,"detail");
+    assert.equal(run({features:[point("a",110,100,"overview")],zoom:8}).id,"a",name+" overview tap");
+    assert.equal(run({features:[point("a",110,100,"overview")],zoom:13}).id,null);
+    assert.equal(run({features:[point("a",100,100,"detail","detail","invalid")],native:false}).id,null);
+    assert.equal(run({details:[["label",marker(100,100,8,"1",true)]],features:[point("a",110,100)],native:false}).id,"a");
+    assert.equal(run({details:[["art",marker(129,100,68)]]}).id,"art",name+" large art keeps visible footprint");
+    assert.equal(run({details:[["a",marker(120,100)]],originalEvent:{pointerType:"pen"}}).id,"a");
+    assert.equal(JSON.stringify(run({}).queried),JSON.stringify([[78,78],[122,122]]));
+  }
+});
+
+test("KART-09 native and canvas clicks share the same gesture and duplicate guard", () => {
+  for (const [name, code] of [["source", source], ["legacy", legacy], ["dist", dist]]) {
+    const from=code.indexOf("function bindPlaceLayerHandlers(");
+    const to=code.indexOf("function moveMarkersOnTop(",from);
+    const logic=code.slice(from,to).replace("(window as any)","window");
+    function fixture() {
+      let now=1000,opened=[];
+      const capture=new Map(),released=new Map(),mapEvents=new Map();
+      const container={addEventListener:(name,fn,opts)=>{assert.equal(opts.capture,true);capture.set(name,fn)},removeEventListener:(name)=>capture.delete(name)};
+      const win={addEventListener:(name,fn,opts)=>{assert.equal(opts.capture,true);released.set(name,fn)},removeEventListener:(name)=>released.delete(name)};
+      const canvas={style:{},addEventListener(){throw Error("must capture native markers too")}};
+      const MAP={getCanvas:()=>canvas,getCanvasContainer:()=>container,on:(event,...args)=>{if(args.length===1)mapEvents.set(event,args[0])},off:(event)=>mapEvents.delete(event)};
+      const bind=vm.runInNewContext(logic+"\nbindPlaceLayerHandlers",{MAP,window:win,PLACES:[],Date:{now:()=>now},L_AREA_HIT:"area",L_HIT:"detail",hasLayer:()=>true,PLACE_GESTURE_COOLDOWN_MS:180,PLACE_POINTER_MOVE_TOLERANCE_PX:7,getPlaceFeatureFromEvent:()=>({properties:{id:"a"}}),useNativeTouchDetailMarkers:()=>true,onPlaceClick:id=>opened.push(id)});
+      bind();bind();
+      assert.equal(capture.size,2);
+      assert.equal(released.size,2);
+      const event=(pointerId=1,x=100,y=100,isPrimary=true)=>({pointerId,clientX:x,clientY:y,pointerType:"touch",isPrimary,preventDefault(){},stopPropagation(){}});
+      return {opened,capture,mapEvents,advance:()=>now+=200,down:(...args)=>capture.get("pointerdown")(event(...args)),move:(...args)=>capture.get("pointermove")(event(...args)),up:(...args)=>released.get("pointerup")(event(...args)),cancel:(...args)=>released.get("pointercancel")(event(...args)),nativeClick:()=>MAP.__hgPlaceHandlers.handlePlaceClick({originalEvent:event(),nativeId:"a"}),mapClick:()=>mapEvents.get("click")({originalEvent:event()})};
+    }
+    let f=fixture();f.down();f.up();f.nativeClick();f.mapClick();assert.deepEqual(f.opened,["a"],name+" native/canvas duplicate");
+    f=fixture();f.down();f.move(1,111,100);f.up();f.nativeClick();assert.equal(f.opened.length,0,name+" drag native");
+    f=fixture();f.down();f.down(2,120,120,false);f.up(2);f.up();f.mapClick();assert.equal(f.opened.length,0,name+" pinch");
+    f=fixture();f.down();f.cancel();f.nativeClick();assert.equal(f.opened.length,0,name+" cancel");
+    f=fixture();f.down();f.mapEvents.get("zoomstart")();f.up();f.mapEvents.get("zoomend")();f.nativeClick();assert.equal(f.opened.length,0,name+" zoom");
+    f.advance();f.down();f.up();f.mapClick();assert.deepEqual(f.opened,["a"],name+" next deliberate tap");
+    f=fixture();f.down();f.nativeClick();assert.equal(f.opened.length,0,name+" active pointer");
+    f=fixture();f.down();f.move(1,106,100);f.up();f.nativeClick();assert.deepEqual(f.opened,["a"],name+" small natural movement");
+    f=fixture();f.down();f.up(99);f.nativeClick();assert.equal(f.opened.length,0,name+" unrelated release cannot clear active touch");
+    f=fixture();f.down();f.up(1,900,900);f.advance();f.down();f.up();f.mapClick();assert.deepEqual(f.opened,["a"],name+" release outside map permits subsequent tap");
+    assert.match(code,/handlePlaceClick\(\{ originalEvent: event, nativeId: id \}\)/);
+  }
 });

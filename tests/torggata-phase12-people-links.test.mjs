@@ -15,8 +15,13 @@ const expected=[
   "ludvig_christian_jensen","adelsten_jensen","peter_marinius_jensen","karl_a_jensen","thorvald_jensen","nanna_broch","wulff_becker","martin_heinz_zilsel",
   "alexander_claes","therese_hurwitz","jenny_hurwitz","fredrik_hurwitz","moritz_glott"
 ];
-const requiredVisible=["henrik_bull","harald_olsen","alma_fahlstrom","johan_fahlstrom"];
-const requiredHoldbacks=["thorvald_meyer","christian_morgenstierne","arne_eide","blitz_miljoet","christopher_nielsen","don_martin","gateavisa_miljoet","hariton_pushwagner","hausmania_miljoet","kjetil_rolness","oslo_graffiti_miljoet","oslo_skateboardmiljoet","radi_orakel","tommy_tee","warlocks_oslo","thoger_binneballe","ludvig_christian_jensen","adelsten_jensen","peter_marinius_jensen","karl_a_jensen","thorvald_jensen","nanna_broch","wulff_becker","martin_heinz_zilsel","alexander_claes","therese_hurwitz","jenny_hurwitz","fredrik_hurwitz","moritz_glott"];
+const directRelations=["henrik_bull","harald_olsen","alma_fahlstrom","johan_fahlstrom"];
+const noPortrait=["thoger_binneballe","ludvig_christian_jensen","adelsten_jensen","peter_marinius_jensen","karl_a_jensen","thorvald_jensen","nanna_broch","wulff_becker","martin_heinz_zilsel","alexander_claes","therese_hurwitz","jenny_hurwitz","fredrik_hurwitz","moritz_glott"];
+const contextual=["don_martin","tommy_tee","christopher_nielsen","kjetil_rolness"];
+const requiredVisible=[...directRelations,...noPortrait,...contextual];
+const recordedHoldbacks=["thorvald_meyer","christian_morgenstierne","arne_eide","blitz_miljoet","christopher_nielsen","don_martin","gateavisa_miljoet","hariton_pushwagner","hausmania_miljoet","kjetil_rolness","oslo_graffiti_miljoet","oslo_skateboardmiljoet","radi_orakel","tommy_tee","warlocks_oslo","thoger_binneballe","ludvig_christian_jensen","adelsten_jensen","peter_marinius_jensen","karl_a_jensen","thorvald_jensen","nanna_broch","wulff_becker","martin_heinz_zilsel","alexander_claes","therese_hurwitz","jenny_hurwitz","fredrik_hurwitz","moritz_glott"];
+
+const requiredHoldbacks=recordedHoldbacks.filter(id=>!requiredVisible.includes(id));
 
 function runtimePeopleForTorggata(){
   const source=fs.readFileSync(path.join(ROOT,"js/ui/popup-utils.js"),"utf8");
@@ -41,14 +46,15 @@ test("phase 12 keeps all 21 canonical Torggata people unique, linked and sourced
   }
 });
 
-test("every person visible in the finished Torggata People round is image-ready",()=>{
+test("Torggata shows documented profiles without portraits and explicitly curated contextual profiles",()=>{
   const visible=runtimePeopleForTorggata();
   const ids=new Set(visible.map(p=>String(p?.id||"").trim()));
   for(const id of requiredVisible) assert.ok(ids.has(id),`${id} must remain visible`);
-  for(const id of requiredHoldbacks) assert.equal(ids.has(id),false,`${id} must stay held back until image-ready`);
-  for(const p of visible){
-    assert.ok(String(p.image||"").trim(),`${p.id} visible without image`);
-    assert.ok(String(p.cardImage||"").trim(),`${p.id} visible without cardImage`);
+  for(const id of requiredHoldbacks) assert.equal(ids.has(id),false,`${id} must retain unrelated editorial holdback`);
+  for(const id of noPortrait) {
+    const p=visible.find(person=>person.id===id);
+    assert.ok(p,`${id} must not be hidden by missing portrait`);
+    assert.ok(p.name && p.popupDesc && p.source_urls?.length,`${id} has a usable sourced profile`);
   }
 });
 
@@ -80,7 +86,7 @@ test("Torggata People teasers and popup texts have no exact duplicate boilerplat
 
 test("Torggata People has canonical relations and excludes Torggata Bad proxies",()=>{
   const relIds=new Set(relations.filter(r=>String(r?.place||r?.placeId||r?.place_id)==="torggata").map(r=>String(r?.person||r?.personId||r?.person_id)));
-  for(const id of requiredVisible) assert.ok(relIds.has(id),`${id} must have a canonical Torggata relation`);
+  for(const id of directRelations) assert.ok(relIds.has(id),`${id} must have a canonical Torggata relation`);
   for(const id of ["thorvald_meyer","christian_morgenstierne","arne_eide"]) assert.equal(relIds.has(id),false,`${id} belongs to the separate Torggata Bad place`);
   assert.deepEqual(runtimePeopleForTorggata().map(p=>p.id).sort(),requiredVisible.slice().sort());
 });

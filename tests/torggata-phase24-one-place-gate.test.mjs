@@ -77,7 +77,9 @@ test("global checklist keeps the adaptive source-dependent collection compositio
   assert.match(workflow, /`place_card_profile\.collection_ids` inneholder bare samlinger som har `PASS` for dette stedet/);
   assert.match(workflow, /ordinære fullprofiler vurderer People, Objects, Brands og kategoriens uttrykk, men materialiserer bare de samlingene stedet faktisk bærer/);
   assert.match(workflow, /`related` er et relasjons-\/navigasjonssystem og kan aldri brukes som PlaceCard-samling eller reserve/);
-  assert.match(workflow, /PlaceCard-layouten tilpasser seg antall valgte samlinger; 1, 2, 3 og 4 samlinger skal alle kunne presenteres som balanserte, tilsiktede komposisjoner uten tomme reservefelter/);
+  assert.match(workflow, /balansert layout for 1, 2, 3 og 4 samlinger uten tomme reservefelter/);
+  assert.match(workflow, /Plasser hver samlingsrunding og bildeboks ved avsnittet eller seksjonen den belyser/);
+  assert.match(workflow, /Ingen egen samlingskolonne, skillelinje, samlet rad eller tomme reservefelt, heller ikke på nettbrett og desktop/);
   assert.match(workflow, /ingen tomme PlaceCard-kort er tillatt ved closeout/i);
   assert.match(checklist, /delsted som har egen canonical place-oppføring brukes ikke som primært Før\/etter-stedfortreder/i);
   assert.match(checklist, /Nyheter kan ikke godkjennes som tom\/N\/A/);

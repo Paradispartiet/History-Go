@@ -58,7 +58,13 @@ for (const [engine, launcher] of [["chromium",chromium],["webkit",webkit]]) {
           const hiddenWhileMoving=entries.every(e=>e.label.style.display==="none");
           moving=false;zoom=14;layout();
           const hiddenAtLowZoom=entries.every(e=>e.label.style.display==="none");
-          return {count,overlaps,outside,font,hiddenWhileMoving,hiddenAtLowZoom};
+          entries[0].element.classList.add("has-place-illustration");
+          layout();
+          const earlyIllustrationVisible=entries[0].label.style.visibility==="visible"&&entries[0].label.style.display!=="none";
+          const ordinaryHidden=entries.slice(1).every(e=>e.label.style.display==="none");
+          const artWeight=getComputedStyle(entries[0].label).fontWeight;
+          const normalSize=getComputedStyle(entries[1].label).fontSize;
+          return {count,overlaps,outside,font,hiddenWhileMoving,hiddenAtLowZoom,earlyIllustrationVisible,ordinaryHidden,artWeight,normalSize};
         },{logic});
         assert.ok(result.count>=2,"At least two names must remain visible");
         assert.equal(result.overlaps,false);
@@ -66,6 +72,10 @@ for (const [engine, launcher] of [["chromium",chromium],["webkit",webkit]]) {
         assert.match(result.font,/Avenir Next/);
         assert.equal(result.hiddenWhileMoving,true);
         assert.equal(result.hiddenAtLowZoom,true);
+        assert.equal(result.earlyIllustrationVisible,true);
+        assert.equal(result.ordinaryHidden,true);
+        assert.equal(result.artWeight,"600");
+        assert.equal(result.normalSize,"11px");
       } finally {await browser.close();}
     });
   }
