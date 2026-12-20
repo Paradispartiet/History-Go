@@ -99,7 +99,10 @@ try{
       assert.equal(afterCoreReapply.gridSource,"place_card_profile_v2",tag+": gallery source survives core reapply");
       assert.equal(afterCoreReapply.total,"4",tag+": all four collections survive core reapply");
       assert.equal(afterCoreReapply.gridCount,"3",tag+": three visible galleries survive core reapply");
-      const structuresTile=page.locator('button[data-pc-round-gallery-item="pcCategoryCollectionIcon"]');
+      // Direct PlaceSheet places collections inline in the description/history.
+      // The original grid is retained as a source, not as the visible click target.
+      const editorialTile=(id)=>card.locator(`[data-pc-editorial-round="${id}"] button.pc-editorial-round-button`);
+      const structuresTile=editorialTile("pcCategoryCollectionIcon");
       try {
         await structuresTile.waitFor({state:"visible",timeout:20000});
       }catch(error){
@@ -107,7 +110,7 @@ try{
           const card=document.getElementById("placeCard");
           const icon=document.getElementById("pcCategoryCollectionIcon");
           const grid=card?.querySelector(".pc-icons-quad");
-          const tile=card?.querySelector('button[data-pc-round-gallery-item="pcCategoryCollectionIcon"]');
+          const tile=card?.querySelector('[data-pc-editorial-round="pcCategoryCollectionIcon"] button.pc-editorial-round-button');
           const place=window.PLACES?.find(p=>p.id==="tjuvholmen");
           const report=el=>el?{hidden:el.hidden,ariaHidden:el.getAttribute("aria-hidden"),
             className:el.className,inlineStyle:el.getAttribute("style"),
@@ -124,14 +127,13 @@ try{
         await page.screenshot({path:path.join(out,tag+"-structures-failed-visible.png"),fullPage:false}).catch(()=>{});
         throw error;
       }
-      await page.locator('button[data-pc-round-gallery-item="pcBrandsIcon"]').waitFor({state:"visible",timeout:15000});
-      await page.locator('button[data-pc-round-gallery-item="pcObjectsIcon"]').waitFor({state:"visible",timeout:15000});
-      assert.equal(await page.locator('button[data-pc-round-gallery-item="pcObjectsIcon"]').count(),1,tag+": illustrated Objects gallery tile");
+      await editorialTile("pcBrandsIcon").waitFor({state:"visible",timeout:15000});
+      await editorialTile("pcObjectsIcon").waitFor({state:"visible",timeout:15000});
+      assert.equal(await editorialTile("pcObjectsIcon").count(),1,tag+": illustrated Objects gallery tile");
 
-      await page.waitForFunction(()=>{
-        const image=document.querySelector("#pcCategoryCollectionIcon img");
-        return image?.complete && image.naturalWidth>0;
-      },null,{timeout:30000});
+      const preview=structuresTile.locator("img");
+      await preview.waitFor({state:"visible",timeout:15000});
+      await preview.evaluate(async image=>{ await image.decode(); if(!image.naturalWidth) throw new Error("Structures preview did not render"); });
       await page.evaluate(()=>{
         const original=window.showPlaceCardRoundPopup;
         window.showPlaceCardRoundPopup=payload=>{
@@ -150,9 +152,11 @@ try{
         assert.ok(popup.html.includes(structure.imageMeta.licenseUrl),tag+": missing CC license link for "+structure.id);
         assert.ok(popup.html.includes(structure.imageMeta.sourcePage),tag+": missing Wikimedia file source for "+structure.id);
       }
-      assert.equal(await page.locator("#pcCategoryCollectionList .pc-structure-credit").count(),3,
+      const visiblePopup=page.locator(".pc-round-popup-structures:visible");
+      await visiblePopup.waitFor({state:"visible",timeout:10000});
+      assert.equal(await visiblePopup.locator(".pc-structure-credit").count(),3,
         tag+": visible licensed Structure photo credits");
-      assert.equal(await page.locator("#pcCategoryCollectionList [data-visual-round-item]").count(),3,
+      assert.equal(await visiblePopup.locator("[data-visual-round-item]").count(),3,
         tag+": three actual Structures in popup");
       const title=String(popup.title);
       assert.match(title,/Bygg|byrom|anlegg/i,tag+": category title");
