@@ -1,0 +1,46 @@
+name: Place image recovery audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit-place-image-recovery.mjs'
+      - 'scripts/probe-youngstorget-originals.py'
+      - '.github/workflows/place-image-recovery-audit.yml'
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Historical commit or ref
+        required: false
+        default: fbda1eec05e8a9fc9567b6bb12c3c608edff1db4
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test audit classification
+        run: node scripts/audit-place-image-recovery.mjs --self-test
+      - name: Compare references and inspect Git asset paths
+        env:
+          HISTORICAL_REF: ${{ inputs.baseline || 'fbda1eec05e8a9fc9567b6bb12c3c608edff1db4' }}
+        run: node scripts/audit-place-image-recovery.mjs --base "$HISTORICAL_REF" --output place-image-recovery.json
+      - name: Probe known Youngstorget source bytes
+        run: |
+          python3 -c 'import PIL' || timeout 60s python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          timeout 240s python3 scripts/probe-youngstorget-originals.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: place-image-recovery
+          path: |
+            place-image-recovery.json
+            youngstorget-image-probe.json
+          if-no-files-found: error
