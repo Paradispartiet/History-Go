@@ -5,6 +5,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { mergePreservedKnowledgeUnits } from './preserved-knowledge-units.mts';
 import { buildFilmPreview } from './film-knowledge-preview.mts';
+import { buildFilmRegistrationCandidate } from './film-knowledge-registration-candidate.mts';
 
 type JsonObject = Record<string, any>;
 type QuestionRow = {
@@ -745,11 +746,19 @@ async function runFilmKnowledgePreview(): Promise<void> {
   const paths = [UNIT_REGISTRY_PATH, ...Object.values(supplemental).map(config => path.join(KNOWLEDGE_ROOT, clean(config.knowledge_units)))];
   const units = (await Promise.all(paths.map(file => readJson<JsonObject>(file)))).flatMap(registry => registry.units);
   const preview = buildFilmPreview({review, units, emner: catalog, manifestFiles: manifestFiles(manifest)}, stableId, normalize);
-  console.log(JSON.stringify(preview, null, 2));
+  if (process.argv.includes('--film-knowledge-registration-preview')) {
+    const terminology = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_terminology_review_phase39_v1.json'));
+    const plan = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_registration_plan_phase38_v1.json'));
+    const conceptPaths = [CONCEPT_REGISTRY_PATH, ...Object.values(supplemental).map(config => path.join(KNOWLEDGE_ROOT, clean(config.concepts)))];
+    const termPaths = [TERM_REGISTRY_PATH, ...Object.values(supplemental).map(config => path.join(KNOWLEDGE_ROOT, clean(config.terms)))];
+    const concepts = (await Promise.all(conceptPaths.map(file => readJson<JsonObject>(file)))).flatMap(registry => registry.concepts);
+    const terms = (await Promise.all(termPaths.map(file => readJson<JsonObject>(file)))).flatMap(registry => registry.terms);
+    console.log(JSON.stringify(buildFilmRegistrationCandidate({preview, terminology, plan, concepts, terms}, stableId, normalize, digest), null, 2));
+  } else console.log(JSON.stringify(preview, null, 2));
 }
 
 async function main(): Promise<void> {
-  if (process.argv.includes('--film-knowledge-preview')) {
+  if (process.argv.includes('--film-knowledge-preview') || process.argv.includes('--film-knowledge-registration-preview')) {
     await runFilmKnowledgePreview();
     return;
   }

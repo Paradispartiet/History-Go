@@ -5,6 +5,10 @@ on:
     paths:
       - 'data/education/film_academy_knowledge_identity_review_phase36_v1.json'
       - 'scripts/film-knowledge-preview.mts'
+      - 'scripts/film-knowledge-registration-candidate.mts'
+      - 'tests/film-knowledge-registration-candidate.test.mjs'
+      - 'data/education/film_academy_knowledge_terminology_review_phase39_v1.json'
+      - 'data/education/film_academy_knowledge_registration_plan_phase38_v1.json'
       - 'scripts/knowledge-canonical-data.mts'
       - 'tests/film-knowledge-preview.test.mjs'
       - '.github/workflows/film-knowledge-preview.yml'
@@ -56,6 +60,29 @@ jobs:
           console.log(JSON.stringify({ newIds: actual, existingRegistryUnits: preview.existingRegistryUnits,
             reviewedLinks: preview.reviewedLinks, reuseReferences: preview.reuseReferences,
             status: preview.status, registryWrites: preview.registryWrites, quizManifestWrites: preview.quizManifestWrites }, null, 2));
+          NODE
+      - name: Verify Knowledge-only registration payload against complete registries
+        run: |
+          node --test tests/film-knowledge-registration-candidate.test.mjs
+          node dist/scripts/knowledge-canonical-data.mjs --film-knowledge-registration-preview > "$RUNNER_TEMP/film-registration-first.json"
+          node dist/scripts/knowledge-canonical-data.mjs --film-knowledge-registration-preview > "$RUNNER_TEMP/film-registration-second.json"
+          cmp "$RUNNER_TEMP/film-registration-first.json" "$RUNNER_TEMP/film-registration-second.json"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const p=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/film-registration-first.json','utf8'));
+          assert.equal(p.units.length,13);
+          assert.equal(p.terms.length,13);
+          assert.equal(p.concepts.length,13);
+          assert.equal(p.ownerReferences.length,2);
+          assert.equal(p.units.flatMap(u=>u.terms).length,15);
+          assert.equal(p.units.flatMap(u=>u.sources).length,15);
+          assert.equal(p.referenceOnly.ownerSubject,'litteratur');
+          assert.ok(p.units.every(u=>!u.quiz_refs&&!u.delivery_surfaces.includes('quiz')));
+          assert.equal(p.registryWrites,0);
+          assert.equal(p.quizManifestWrites,0);
+          assert.equal(p.canonicalWriteAllowed,false);
+          console.log('13 units, 13 new terms/concepts, 2 owner references, 1 reused unit, no writes');
           NODE
       - name: Confirm preview did not change data
         run: |
