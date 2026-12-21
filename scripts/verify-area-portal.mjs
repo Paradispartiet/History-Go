@@ -110,3 +110,11 @@ assert.equal(v11Events.filter(e=>e.place_id!=="litteraturhuset"&&/^\d{4}-\d{2}-\
 assert.equal(v11Events.filter(e=>e.title==="Dagny").length,3);
 assert.ok(v11Events.every(e=>Number.isFinite(Date.parse(e.start))&&e.source_url.startsWith("https://")));
 console.log("Her og nå V11: canonical Events, literature and concert calendars passed");
+
+// Vega Scene first intake: public drop-in film club is not a school-group block.
+const vega = canonical.filter(e=>e.place_id==="vega_scene"&&e.id.startsWith("evt_auto_vega_scene_voksenfri_"));
+assert.equal(vega.length,10);
+assert.equal(new Set(vega.map(e=>e.start)).size,10);
+assert.ok(vega.every(e=>e.start.endsWith("T15:00:00+01:00")&&e.end===""&&e.source_url==="https://www.vegascene.no/nyheter/voksenfri"&&e.description.includes("9–12 år")));
+assert.equal(filterCategory(vega,"film").length,10);
+assert.equal(selectEvents(vega,new Date("2026-12-16T08:00:00Z")).length,10);
