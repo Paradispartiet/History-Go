@@ -138,3 +138,13 @@ jobs:
           NODE
           git diff --exit-code -- data/quiz/manifest.json
           node dist/scripts/knowledge-canonical-data.mjs --check
+      - name: Package verified canonical register outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-knowledge-canonical-outputs
+          path: |
+            data/knowledge/knowledge_units.generated.json
+            data/knowledge/concepts.generated.json
+            data/knowledge/terms.generated.json
+            reports/knowledge-id-backfill.json
+          if-no-files-found: error
