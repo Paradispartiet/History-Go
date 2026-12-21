@@ -9,6 +9,8 @@ on:
       - 'tests/fagverk-source-archive.py'
       - 'scripts/recheck-fagverk-source-evidence.py'
       - 'tests/fagverk-source-recheck.py'
+      - 'scripts/review-fagverk-source-deviations.py'
+      - 'tests/fagverk-source-editorial.py'
       - 'tests/fagverk-measurement-source-acquisition.py'
       - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-source-plan.json'
       - 'scripts/register-fagverk-editorial-candidate.mjs'
@@ -104,6 +106,7 @@ jobs:
           python3 tests/fagverk-measurement-source-acquisition.py
           python3 tests/fagverk-source-archive.py
           python3 tests/fagverk-source-recheck.py
+          python3 tests/fagverk-source-editorial.py
       - name: Acquire actual NIST source evidence
         run: |
           set -euo pipefail
@@ -165,6 +168,18 @@ jobs:
           NEW="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["newEvidenceSha256"])' "$D/recheck-summary.json")"
           python3 scripts/archive-fagverk-source-evidence.py verify "$D/archive" "$NEW"
           python3 scripts/archive-fagverk-source-evidence.py verify "$D/archive" "$SHA"
+          JOURNAL="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["journalSha256"])' "$D/recheck-summary.json")"
+          python3 scripts/review-fagverk-source-deviations.py "$D/archive" "$JOURNAL" worklist > "$D/editorial.json"
+          python3 scripts/review-fagverk-source-deviations.py "$D/archive" "$JOURNAL" panel
+          python3 - "$D/editorial.json" "$D/recheck-summary.json" <<'PY'
+          import json, sys
+          work, summary = (json.load(open(p)) for p in sys.argv[1:])
+          assert work['counts'] == summary['counts']
+          assert len(work['products']) == summary['counts']['affectedProducts']
+          assert work['completeEvidenceVerified'] is True
+          assert work['publicationAllowed'] is False
+          print(json.dumps({'editorialProducts': len(work['products']), 'publicationAllowed': False}))
+          PY
   panel:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
