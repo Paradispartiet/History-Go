@@ -105,6 +105,79 @@ function historicalLoss(old,now){
   };
 }
 
+
+const imageAssetRoots=['bilder/places/','bilder/steder/','bilder/illustrasjoner/places/','bilder/kort/places/','bilder/QuizCards/','assets/places/'];
+const imageExtension=/\.(?:jpg|jpeg|png|webp|svg|avif|gif)$/i;
+const nameKey=s=>s.normalize('NFC').toLowerCase().replace(/[\s-]+/g,'_');
+const roleSuffixes=[
+  ['front_portrait','front'],['frontimage','front'],['front_image','front'],['portrait','front'],
+  ['front','front'],['cardimage','card'],['card_image','card'],['quizcard','card'],['card','card'],
+  ['hero','hero'],['landscape','hero'],['image','hero'],['photo','hero'],['img','hero'],['scene','illustration']
+];
+function localPath(value){
+  if(!value||/^https?:\/\//i.test(value))return null;
+  try{return decodeURIComponent(value.split(/[?#]/)[0].replace(/^\.?\//,''));}
+  catch{return null;}
+}
+function inspectUnlinkedAssetCandidates(now,paths){
+  const ids=new Map(),used=new Set(),unfilled=[];
+  for(const p of now){
+    const key=nameKey(p.id);
+    if(!ids.has(key))ids.set(key,[]);
+    ids.get(key).push(p);
+    for(const k of fields){
+      const path=localPath(value(p,k));
+      if(path)used.add(path);
+    }
+    if(!has(p))unfilled.push(p.id);
+  }
+  const candidates=[];
+  let considered=0,ambiguous=0;
+  for(const path of [...paths].sort()){
+    if(!imageAssetRoots.some(root=>path.startsWith(root))||!imageExtension.test(path))continue;
+    considered++;
+    if(used.has(path))continue;
+    const parts=path.split('/');
+    const stem=nameKey(parts.at(-1).replace(imageExtension,''));
+    const parent=nameKey(parts.at(-2));
+    const matches=new Map();
+    function add(key,role,match){
+      for(const p of ids.get(key)||[]){
+        if(!matches.has(p.id))matches.set(p.id,{p,role,match});
+      }
+    }
+    const pathRole=path.startsWith('bilder/kort/places/')||path.startsWith('bilder/QuizCards/')?'card':path.startsWith('bilder/illustrasjoner/places/')?'illustration':'unspecified';
+    add(stem,pathRole,'exact_filename_place_id');
+    for(const [suffix,role] of roleSuffixes){
+      if(stem.endsWith('_'+suffix))add(stem.slice(0,-suffix.length-1),role,'filename_place_id_plus_role');
+      if(stem===suffix)add(parent,role,'exact_parent_place_id_and_role_filename');
+    }
+    if(matches.size>1){ambiguous++;continue;}
+    if(matches.size===0)continue;
+    const {p,role,match}=[...matches.values()][0];
+    const missing=fields.filter(k=>!value(p,k));
+    if(missing.length===0)continue;
+    // A partially populated site only qualifies when a missing front/card has
+    // an explicit role match. No automatic assignment is made.
+    if(has(p)&&!((role==='front'&&missing.includes('frontImage'))||(role==='card'&&missing.includes('cardImage'))||(role==='hero'&&missing.includes('image'))))continue;
+    const reviewFlags=[];
+    if(parts.some(part=>/^(?:candidates?|drafts?|archive[d]?|previews?|rejected|inactive)$/i.test(part)))reviewFlags.push('candidate_or_archive_folder');
+    if(role==='illustration'||path.endsWith('.svg'))reviewFlags.push('illustration_or_svg_requires_review');
+    candidates.push({id:p.id,name:p.name,path,role,match,missingFields:missing,allFieldsEmpty:!has(p),reviewFlags});
+  }
+  candidates.sort((a,b)=>a.id.localeCompare(b.id)||a.path.localeCompare(b.path));
+  return {
+    scope:'Tracked image paths in explicit Place-image roots. Exact identifier/name-role matches only; no image decoding, visual identity, source, rights or activation approval. A path can be used by other non-Place data.',
+    trackedImagePathsConsidered:considered,
+    placesWithoutIndexImageFields:unfilled.length,
+    ambiguousPathMatchesExcluded:ambiguous,
+    candidatePaths:candidates.length,
+    candidatePlaces:new Set(candidates.map(c=>c.id)).size,
+    candidatePlacesWithAllFieldsEmpty:new Set(candidates.filter(c=>c.allFieldsEmpty).map(c=>c.id)).size,
+    candidates
+  };
+}
+
 function selfTest(){
   const old=[{id:'a',image:'bilder/a.webp',cardImage:'bilder/old.webp'},{id:'b',image:'bilder/b.webp'},{id:'gone',image:'bilder/gone.webp'}];
   const now=[{id:'a',image:'bilder/new.webp'},{id:'b'},{id:'c',image:'https://upload.wikimedia.org/wikipedia/commons/7/70/2019-08-23_Oslo_09_-_Youngstorget.jpg'}];
@@ -125,6 +198,16 @@ function selfTest(){
   assert.equal(layer.differences.filter(x=>x.layer==='expected_to_runtime').length,0);
   assert.equal(layer.sameOriginalCandidates.length,1);
   assert.equal(historicalLoss(old,now).activeWithAllImagesLost.length,1);
+  const unlinked=inspectUnlinkedAssetCandidates(
+    [{id:'test_site',name:'Site'},{id:'occupied',image:'bilder/places/occupied.webp'},{id:'shared',image:'bilder/places/test_site.webp'},{id:'town',image:'bilder/places/town.webp'},{id:'spare',image:'bilder/places/spare.webp'},{id:'collision'},{id:'collision_hero'}],
+    new Set(['bilder/places/test_site.webp','bilder/places/draft/test-site_hero.JPG','bilder/places/test_site/front_portrait.webp','bilder/kort/places/test_site.PNG','bilder/badges/test_site.webp','bilder/places/test_site_nearby.webp','bilder/places/occupied.webp','bilder/places/town_front_portrait.webp','bilder/places/spare_unrelated.webp','bilder/places/collision_hero.webp'])
+  );
+  assert.equal(unlinked.candidates.filter(x=>x.id==='test_site').length,3);
+  assert.equal(unlinked.candidates.filter(x=>x.id==='town'&&x.role==='front').length,1);
+  assert.equal(unlinked.candidates.find(x=>x.path.includes('/draft/')).reviewFlags[0],'candidate_or_archive_folder');
+  assert.equal(unlinked.ambiguousPathMatchesExcluded,1);
+  assert.equal(unlinked.candidatePaths,4);
+  assert.equal(unlinked.candidatePlacesWithAllFieldsEmpty,1);
 }
 selfTest();
 if(process.argv.includes('--self-test')){console.log('Image recovery audit self-test passed');process.exit(0);}
@@ -142,7 +225,7 @@ for(const until of ['2026-06-30T23:59:59Z','2026-07-31T23:59:59Z','2026-08-31T23
   if(!sha){snapshots.push({until,status:'no historical index commit'});continue;}
   snapshots.push({until,sha,...historicalLoss(JSON.parse(git('show',sha+':'+index)),now)});
 }
-const report={schema:3,base,head,scope:'Static place index, canonical and runtime field parity, Git tree existence and historical index snapshots. Differences may be intentional fallback or editorial changes, not proof of missing images or automatic restoration candidates. No HTTP or browser rendering in this report.',...compare(old,now,paths),layers:inspectLayers(now,readHeadJson),snapshots};
+const report={schema:4,base,head,scope:'Static place index, canonical and runtime field parity, Git tree existence and historical index snapshots. Differences may be intentional fallback or editorial changes, not proof of missing images or automatic restoration candidates. No HTTP or browser rendering in this report.',...compare(old,now,paths),layers:inspectLayers(now,readHeadJson),snapshots,unlinkedAssetCandidates:inspectUnlinkedAssetCandidates(now,paths)};
 const json=JSON.stringify(report,null,2)+'\n';
 const output=opt('--output',null);
 if(output)writeFileSync(output,json);
