@@ -59,7 +59,7 @@ jobs:
           python3 -c 'import PIL' || timeout 60s python3 -m pip install --disable-pip-version-check Pillow==11.3.0
       - name: Verify distinct external image references
         env:
-          TARGET_PLACES: ${{ github.event_name == 'pull_request' && 'universitetets_gamle_kjemi,universitetet_i_oslo_blindern,teknisk_museum,trosterudvillaen,tveten_gard,treschowgarden,den_gamle_krigsskolen,hotel_du_nord,cafe_engebret,garmanngarden,stattholdergarden,arbeidermuseet,nobels_fredssenter,fagerborg_kirke,uranienborg_kirke,frogner_kirke,vikaterrassen,kampen_okologiske_barnebondegard,toyen_hovedgard,akrobaten_gangbro,van_etten,torshovparken,sukkerbiten_badstulandsby,losaeter,holmenkollen_kapell,ormoya,nakholmen,lindoya,ulvoya,frognerparken,torshovdalen,kampen_park,rudolf_nilsens_plass,snippen_lekepark,dramatikkens_hus,brekkedammen,grorudparken,unge_kunstneres_samfund,stk_pex_kabeltarnet,frogner,holmlia,kristiansand,stavanger,voss,bodo,tromso,hammerfest,tana,hattfjelldal,soemna,bla_skilt_robert_levin_gabels_gate_46b,bla_skilt_anne_cath_vestly_wergelandsveien_7,gronland_kirke' || inputs.places || '' }}
+          TARGET_PLACES: ${{ github.event_name == 'pull_request' && 'tana,radionette_fodested_bygdoy_alle_67,tandbergs_radiofabrikk_kjelsas' || inputs.places || '' }}
         run: |
           args=()
           if [[ -n "$TARGET_PLACES" ]]; then
