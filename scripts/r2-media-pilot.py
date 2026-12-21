@@ -35,6 +35,16 @@ SCOPES = {
     "utdanning": ("bilder/merker/utdanning-brodert-v1.webp", 1),
 }
 
+BATCH15_SCOPE = "godkjente-15-20261217"
+BATCH15_APPROVAL = "docs/R2_BATCH15_PUBLIC_DISTRIBUTION_APPROVAL_20261217.json"
+BATCH15_IDS = {
+    "vitenskap": {"teknologi_og_ingeniorfag", "data_programvare_og_algoritmer", "nettverk_og_digital_infrastruktur"},
+    "kunst": {"kunstinstitusjoner", "offentlig_kunst"},
+    "by": {"klassisk_arkitektur", "modernisme", "funksjonalisme", "brutalisme"},
+    "film_tv": {"spillefilm", "kortfilm", "dokumentarfilm", "tv_serier", "nyheter_og_reportasje", "klassikere"},
+}
+BATCH15_STATEMENT = "Jeg bekrefter distribusjonsrettighetene og godkjenner offentlig R2-distribusjon av følgende 15 merkebilder, med originalene bevart i GitHub: Teknologi og ingeniørfag; Data, programvare og algoritmer; Nettverk og digital infrastruktur; Kunstinstitusjoner; Offentlig kunst; Klassisk arkitektur; Modernisme; Funksjonalisme; Brutalisme; Spillefilm; Kortfilm; Dokumentarfilm; TV-serier; Nyheter og reportasje; Klassikere."
+
 # Read-only inventory of active place image pairs, never an upload approval.
 PLACE_PILOT = {
     "blaa": ("bilder/places/candidates/oslo-v1-20261018/blaa_hero.webp",
@@ -81,6 +91,8 @@ def place_inventory(root):
     return rows
 
 def inventory(root, category="musikk"):
+    if category == BATCH15_SCOPE:
+        return batch15_inventory(root)
     if category == "musikk-steder":
         return place_inventory(root)
     if category == "kunst-originalillustrasjoner":
@@ -288,10 +300,58 @@ def validate_kunst_upload_approval(rows, approval):
         raise ValueError("Kunst approval differs from current bytes")
 
 
+def validate_batch15_approval(root, approval):
+    """Fail closed unless all 15 explicitly authorized IDs and exact bytes match."""
+    if (approval["schema"] != "history-go-r2-public-distribution-approval-v1"
+            or approval["category"] != BATCH15_SCOPE
+            or approval["approved_at"] != "2026-12-17"
+            or approval["source_commit"] != "f730ca0ecbe30fb030199cb72dc1c9f7d325e945"
+            or approval["user_statement"] != BATCH15_STATEMENT
+            or approval["approved_for_upload"] is not True
+            or approval["preserve_github_originals"] is not True
+            or approval["approved_for_pages_exclusion"] is not False
+            or approval["production_enabled"] is not False
+            or approval["physical_ipad_acceptance"] is not False):
+        raise ValueError("Missing exact batch-15 distribution authorization")
+    approved = approval["images"]
+    expected = {(category, badge_id) for category, ids in BATCH15_IDS.items() for badge_id in ids}
+    if (len(approved) != 15 or {(x["category"], x["id"]) for x in approved} != expected
+            or len({x["path"] for x in approved}) != 15
+            or approval["total_bytes"] != 7798688
+            or sum(x["bytes"] for x in approved) != 7798688):
+        raise ValueError("Unexpected batch-15 approved scope")
+    selected = []
+    for category, ids in BATCH15_IDS.items():
+        rows = {row["path"]: row for row in inventory(root, category)}
+        mapping = json.loads((root / f"data/badges/{category}.json").read_text(encoding="utf-8"))["subBadgeImages"]
+        for entry in approved:
+            if entry["category"] != category:
+                continue
+            if entry["id"] not in ids or mapping.get(entry["id"]) != entry["path"]:
+                raise ValueError("Batch-15 active badge mapping changed")
+            row = rows.get(entry["path"])
+            if row is None or row != {k: entry[k] for k in ("path", "bytes", "sha256", "key", "content_type")}:
+                raise ValueError("Batch-15 approved bytes changed")
+            raw = (root / row["path"]).read_bytes()
+            blob = hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+            if blob != entry["git_blob"] or hashlib.sha256(raw).hexdigest() != row["sha256"]:
+                raise ValueError("Batch-15 approved Git blob changed")
+            selected.append(row)
+    return sorted(selected, key=lambda row: row["path"])
+
+
+def batch15_inventory(root):
+    approval = json.loads((root / BATCH15_APPROVAL).read_text(encoding="utf-8"))
+    return validate_batch15_approval(root, approval)
+
+
 def authorized_upload(root, category, rows):
     if category == "kunst-originalillustrasjoner":
         approval = json.loads((root / "docs/R2_KUNST_PUBLIC_DISTRIBUTION_APPROVAL_20261215.json").read_text(encoding="utf-8"))
         validate_kunst_upload_approval(rows, approval)
+    elif category == BATCH15_SCOPE:
+        if rows != batch15_inventory(root):
+            raise ValueError("Upload rows differ from the exact batch-15 authorization")
     elif category not in {"musikk", "litteratur-undermerker"}:
         raise ValueError("Selected pilot is inventory-only")
     return upload(root, rows)
@@ -347,11 +407,11 @@ def upload(root, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--category", choices=(*SCOPES, "musikk-steder", "litteratur-undermerker", "kunst-originalillustrasjoner"), default="musikk")
+    parser.add_argument("--category", choices=(*SCOPES, "musikk-steder", "litteratur-undermerker", "kunst-originalillustrasjoner", BATCH15_SCOPE), default="musikk")
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if args.upload and args.category not in {"musikk", "kunst-originalillustrasjoner", "litteratur-undermerker"}:
+    if args.upload and args.category not in {"musikk", "kunst-originalillustrasjoner", "litteratur-undermerker", BATCH15_SCOPE}:
         parser.error("Selected pilot is inventory-only until provenance and runtime acceptance are approved")
     rows = inventory(ROOT, args.category)
     if args.upload:
