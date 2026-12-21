@@ -556,9 +556,22 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
   }
 
   const filmSource = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_source_v1.json'));
+  const subjectRegistries = await subjectCanonicalRegistries();
+  const externalConcepts = new Map<string, JsonObject>();
+  const externalTerms = new Map<string, JsonObject>();
+  for (const config of Object.values(subjectRegistries)) {
+    const conceptFile = await readJson<JsonObject>(path.join(KNOWLEDGE_ROOT, clean(config.concepts)));
+    const termFile = await readJson<JsonObject>(path.join(KNOWLEDGE_ROOT, clean(config.terms)));
+    for (const concept of conceptFile.concepts) {
+      if (!concepts.has(concept.concept_id)) externalConcepts.set(concept.concept_id, concept);
+    }
+    for (const term of termFile.terms) {
+      if (!terms.has(term.term_id)) externalTerms.set(term.term_id, term);
+    }
+  }
   const film = mergeFilmRegistration(
     {units: [...units.values()], concepts: [...concepts.values()], terms: [...terms.values()]},
-    {units: [], concepts: [], terms: []},
+    {units: [], concepts: [...externalConcepts.values()], terms: [...externalTerms.values()]},
     filmSource,
     normalize,
   ).registries;
@@ -571,7 +584,6 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
   const conceptList = [...concepts.values()].sort((a, b) => a.concept_id.localeCompare(b.concept_id, 'en'));
   const termList = [...terms.values()].sort((a, b) => a.term_id.localeCompare(b.term_id, 'en'));
   const storyList = [...stories.values()].sort((a, b) => a.story_id.localeCompare(b.story_id, 'en'));
-  const subjectRegistries = await subjectCanonicalRegistries();
   const fullSubjectRegistries = new Set(Object.entries(subjectRegistries)
     .filter(([, config]) => !Array.isArray(config.knowledge_unit_ids))
     .map(([subject]) => subject));
