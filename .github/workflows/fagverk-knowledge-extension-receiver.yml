@@ -3,6 +3,24 @@ on:
   pull_request:
     paths:
       - 'scripts/inspect-fagverk-knowledge-extension.mjs'
+      - 'scripts/inspect-fagverk-editorial-candidate.mjs'
+      - 'scripts/acquire-fagverk-measurement-sources.py'
+      - 'scripts/archive-fagverk-source-evidence.py'
+      - 'tests/fagverk-source-archive.py'
+      - 'scripts/recheck-fagverk-source-evidence.py'
+      - 'tests/fagverk-source-recheck.py'
+      - 'scripts/review-fagverk-source-deviations.py'
+      - 'tests/fagverk-source-editorial.py'
+      - 'scripts/register-fagverk-source-editorial.py'
+      - 'tests/fagverk-source-register.py'
+      - 'scripts/fagverk-source-panel.py'
+      - 'tools/fagverk-source-editorial-panel.html'
+      - 'tests/fagverk-source-panel.py'
+      - 'tests/fagverk-source-panel-browser.mjs'
+      - 'tests/fagverk-measurement-source-acquisition.py'
+      - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-source-plan.json'
+      - 'scripts/register-fagverk-editorial-candidate.mjs'
+      - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json'
       - 'scripts/register-fagverk-knowledge-extension.mjs'
       - 'scripts/review-fagverk-knowledge-extension.mjs'
       - 'tools/fagverk-knowledge-review.html'
@@ -42,6 +60,7 @@ jobs:
             scripts
             tests
             tools
+            reports/fagverk
             data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap
       - uses: actions/setup-node@v5
         with:
@@ -54,6 +73,134 @@ jobs:
       - run: node scripts/build-fagverk-online-panel.mjs --check
       - run: node --check tools/fagverk-editorial-web.js
       - run: node --test tests/fagverk-knowledge-extension-receiver.test.mjs
+      - name: Stage actual second candidate in a private disposable register
+        run: |
+          set -euo pipefail
+          D="$(mktemp -d)"
+          trap 'rm -rf "$D"' EXIT
+          P=reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json
+          node scripts/register-fagverk-editorial-candidate.mjs stage "$P" "$D/candidates.sqlite" > "$D/first.json"
+          node scripts/register-fagverk-editorial-candidate.mjs stage "$P" "$D/candidates.sqlite" > "$D/replay.json"
+          node scripts/register-fagverk-editorial-candidate.mjs inspect "$D/candidates.sqlite" > "$D/inventory.json"
+          node -e 'const [a,b,c]=process.argv.slice(1).map(require);if(a.counts.products!==12||a.counts.claims!==5||a.status!=="staged-for-editorial-review"||b.status!=="already-staged"||c.receiptCount!==1||a.head!==b.head||b.head!==c.head||c.productionRegisterImported!==false||c.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify({candidateProducts:a.counts.products,claims:a.counts.claims,receipts:c.receiptCount,productionRegisterImported:false,head:c.head}))' "$D/first.json" "$D/replay.json" "$D/inventory.json"
+      - name: Verify portable backup and exact recovery of actual candidate
+        run: |
+          set -euo pipefail
+          D="$(mktemp -d)"
+          trap 'rm -rf "$D"' EXIT
+          node --input-type=module - "$D" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {join} from 'node:path';
+          import {stageEditorialCandidate,exportCandidateArchive,restoreCandidateArchive,inspectCandidateRegister} from './scripts/register-fagverk-editorial-candidate.mjs';
+          const dir=process.argv[2],source=join(dir,'source.sqlite'),dest=join(dir,'restored.sqlite');
+          const input=readFileSync('reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json');
+          const first=stageEditorialCandidate(input,{database:source});
+          const archive=exportCandidateArchive(source);
+          const restored=restoreCandidateArchive(archive.bytes,{database:dest,expectedSha256:archive.sha256});
+          assert.equal(first.counts.products,12);
+          assert.equal(archive.receiptCount,1);
+          assert.equal(restored.head,archive.head);
+          assert.deepEqual(exportCandidateArchive(dest),archive);
+          assert.deepEqual(inspectCandidateRegister(dest),inspectCandidateRegister(source));
+          assert.equal(restored.productionRegisterImported,false);
+          assert.equal(restored.publicationAllowed,false);
+          console.log(JSON.stringify({products:first.counts.products,receiptCount:restored.receiptCount,sha256:archive.sha256,head:archive.head,byteIdentical:true,publicationAllowed:false}));
+          JS
+      - name: Test source evidence acquisition with controlled fixtures
+        run: |
+          python3 tests/fagverk-measurement-source-acquisition.py
+          python3 tests/fagverk-source-archive.py
+          python3 tests/fagverk-source-recheck.py
+          python3 tests/fagverk-source-editorial.py
+          python3 tests/fagverk-source-register.py
+          python3 tests/fagverk-source-panel.py
+      - name: Acquire actual NIST source evidence
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$(mktemp -d "$RUNNER_TEMP/fagverk-source-evidence.XXXXXXXX")"
+          trap 'rm -rf "$D"' EXIT
+          python3 scripts/acquire-fagverk-measurement-sources.py "$D/evidence.json"
+          python3 - "$D/evidence.json" <<'PY'
+          import base64, hashlib, json, sys
+          from pathlib import Path
+          evidence = json.loads(Path(sys.argv[1]).read_bytes())
+          assert evidence['counts'] == {'sources': 5, 'claims': 5, 'claimSourceBindings': 9}
+          assert evidence['canonicalWrites'] == 0
+          for flag in ('publicationAllowed', 'runtimeAllowed', 'registerImportAllowed', 'independentApproval'):
+              assert evidence[flag] is False
+          for source in evidence['sources']:
+              raw = base64.b64decode(source['rawBase64'], validate=True)
+              assert len(raw) == source['bytes']
+              assert hashlib.sha256(raw).hexdigest() == source['sha256']
+              print(json.dumps({'id': source['id'], 'bytes': len(raw), 'sha256': source['sha256'], 'anchors': len(source['anchors'])}))
+          PY
+          mkdir -m 700 "$D/archive"
+          SHA="$(sha256sum "$D/evidence.json" | cut -d' ' -f1)"
+          python3 scripts/archive-fagverk-source-evidence.py archive "$D/archive" "$D/evidence.json" "$SHA"
+          python3 scripts/archive-fagverk-source-evidence.py archive "$D/archive" "$D/evidence.json" "$SHA"
+          cmp "$D/evidence.json" "$D/archive/$SHA.json"
+          rm "$D/evidence.json"
+          python3 scripts/archive-fagverk-source-evidence.py verify "$D/archive" "$SHA"
+          python3 scripts/archive-fagverk-source-evidence.py compare "$D/archive" "$SHA" "$SHA"
+          RC=0
+          python3 scripts/recheck-fagverk-source-evidence.py "$D/archive" "$SHA" > "$D/recheck-summary.json" || RC=$?
+          python3 - "$D/archive" "$D/recheck-summary.json" "$SHA" "$RC" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          root, summary, baseline, rc = sys.argv[1:]
+          summary = json.loads(Path(summary).read_bytes())
+          digest = summary['journalSha256']
+          data = (Path(root) / ('recheck-' + digest + '.json')).read_bytes()
+          assert hashlib.sha256(data).hexdigest() == digest
+          report = json.loads(data)
+          assert report['baselineSha256'] == baseline
+          assert len(report['sources']) == 5
+          assert report['counts'] == summary['counts']
+          assert report['counts']['deviations'] == sum(s['status'] != 'unchanged' for s in report['sources'])
+          assert report['affectedProductIds'] == sorted({p['id'] for s in report['sources'] for p in s['products']})
+          assert report['counts']['affectedProducts'] == len(report['affectedProductIds'])
+          assert int(rc) == (2 if report['counts']['deviations'] else 0)
+          assert report['baselinePromoted'] is False and report['publicationAllowed'] is False
+          assert report['runtimeAllowed'] is False and report['canonicalWrites'] == 0
+          assert report['requiresEditorialReview'] == bool(report['affectedProductIds'])
+          for s in report['sources']:
+              assert s['status'] in ('unchanged', 'raw-changed', 'text-changed', 'anchor-deviation', 'unavailable')
+              print(json.dumps({'id': s['id'], 'status': s['status'], 'affectedProducts': len(s['products'])}))
+          # A failed fetch or missing anchor is a genuine live-source failure, not merely drift.
+          assert all(s['status'] not in ('unavailable', 'anchor-deviation') for s in report['sources'])
+          assert report['newEvidenceSha256'] == summary['newEvidenceSha256']
+          assert report['newEvidenceSha256']
+          PY
+          NEW="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["newEvidenceSha256"])' "$D/recheck-summary.json")"
+          python3 scripts/archive-fagverk-source-evidence.py verify "$D/archive" "$NEW"
+          python3 scripts/archive-fagverk-source-evidence.py verify "$D/archive" "$SHA"
+          JOURNAL="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["journalSha256"])' "$D/recheck-summary.json")"
+          python3 scripts/review-fagverk-source-deviations.py "$D/archive" "$JOURNAL" worklist > "$D/editorial.json"
+          python3 scripts/review-fagverk-source-deviations.py "$D/archive" "$JOURNAL" panel
+          python3 - "$D/editorial.json" "$D/recheck-summary.json" <<'PY'
+          import json, sys
+          work, summary = (json.load(open(p)) for p in sys.argv[1:])
+          assert work['counts'] == summary['counts']
+          assert len(work['products']) == summary['counts']['affectedProducts']
+          assert work['completeEvidenceVerified'] is True
+          assert work['publicationAllowed'] is False
+          print(json.dumps({'editorialProducts': len(work['products']), 'publicationAllowed': False}))
+          PY
+          python3 scripts/register-fagverk-source-editorial.py "$D/archive" init > "$D/register-init.json"
+          ZERO="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$D/register-init.json")"
+          python3 scripts/register-fagverk-source-editorial.py "$D/archive" register "$ZERO" "$JOURNAL" > "$D/register-add.json"
+          HEAD="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$D/register-add.json")"
+          python3 scripts/register-fagverk-source-editorial.py "$D/archive" inspect "$HEAD" > "$D/register-worklist.json"
+          python3 - "$D/register-worklist.json" "$D/editorial.json" <<'PY'
+          import json, sys
+          reg, work = (json.load(open(p)) for p in sys.argv[1:])
+          assert reg['counts'] == {'journals': 1, 'events': 1, 'products': len(work['products']), 'pending': len(work['products']), 'decisions': 0}
+          assert reg['journals'][0]['journalSha256'] == work['journalSha256']
+          assert reg['publicationAllowed'] is False
+          print(json.dumps({'registerCounts': reg['counts'], 'head': reg['head']}))
+          PY
   panel:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -77,6 +224,7 @@ jobs:
             scripts
             tests
             tools
+            reports/fagverk
             data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap
             backend
       - uses: actions/setup-node@v5
@@ -127,6 +275,26 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/kg-browser" --no-audit --no-fund playwright@1.56.1
           "$RUNNER_TEMP/kg-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Test offline source editorial panel in Chromium and iPad WebKit
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$(mktemp -d "$RUNNER_TEMP/kg-source-panel.XXXXXXXX")"
+          trap 'rm -rf "$D"' EXIT
+          python3 tests/fagverk-source-panel.py --fixture "$D" > "$D/fixture.json"
+          KG_BROWSER_MODULES="$RUNNER_TEMP/kg-browser" node tests/fagverk-source-panel-browser.mjs "$D/fixture.json" "$D/decision.json"
+          HEAD="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$D/fixture.json")"
+          python3 scripts/fagverk-source-panel.py "$D" "$HEAD" import "$D/decision.json" > "$D/receipt.json"
+          NEW="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$D/receipt.json")"
+          python3 scripts/register-fagverk-source-editorial.py "$D" inspect "$NEW" > "$D/after.json"
+          python3 - "$D/after.json" <<'PY'
+          import json, sys
+          x = json.load(open(sys.argv[1]))
+          assert x['counts']['decisions'] == 2
+          assert x['events'][-1]['payload']['action'] == 'defer'
+          assert x['publicationAllowed'] is False
+          print(json.dumps({'browserDecisionImported': True, 'counts': x['counts']}))
+          PY
       - name: Test actual worklist in desktop, iPad and phone viewports
         run: |
           set -euo pipefail
