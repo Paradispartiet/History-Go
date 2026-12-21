@@ -133,7 +133,38 @@ jobs:
           rm "$D/evidence.json"
           python3 scripts/archive-fagverk-source-evidence.py verify "$D/archive" "$SHA"
           python3 scripts/archive-fagverk-source-evidence.py compare "$D/archive" "$SHA" "$SHA"
-          python3 scripts/recheck-fagverk-source-evidence.py "$D/archive" "$SHA"
+          RC=0
+          python3 scripts/recheck-fagverk-source-evidence.py "$D/archive" "$SHA" > "$D/recheck-summary.json" || RC=$?
+          python3 - "$D/archive" "$D/recheck-summary.json" "$SHA" "$RC" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          root, summary, baseline, rc = sys.argv[1:]
+          summary = json.loads(Path(summary).read_bytes())
+          digest = summary['journalSha256']
+          data = (Path(root) / ('recheck-' + digest + '.json')).read_bytes()
+          assert hashlib.sha256(data).hexdigest() == digest
+          report = json.loads(data)
+          assert report['baselineSha256'] == baseline
+          assert len(report['sources']) == 5
+          assert report['counts'] == summary['counts']
+          assert report['counts']['deviations'] == sum(s['status'] != 'unchanged' for s in report['sources'])
+          assert report['affectedProductIds'] == sorted({p['id'] for s in report['sources'] for p in s['products']})
+          assert report['counts']['affectedProducts'] == len(report['affectedProductIds'])
+          assert int(rc) == (2 if report['counts']['deviations'] else 0)
+          assert report['baselinePromoted'] is False and report['publicationAllowed'] is False
+          assert report['runtimeAllowed'] is False and report['canonicalWrites'] == 0
+          assert report['requiresEditorialReview'] == bool(report['affectedProductIds'])
+          for s in report['sources']:
+              assert s['status'] in ('unchanged', 'raw-changed', 'text-changed', 'anchor-deviation', 'unavailable')
+              print(json.dumps({'id': s['id'], 'status': s['status'], 'affectedProducts': len(s['products'])}))
+          # A failed fetch or missing anchor is a genuine live-source failure, not merely drift.
+          assert all(s['status'] not in ('unavailable', 'anchor-deviation') for s in report['sources'])
+          assert report['newEvidenceSha256'] == summary['newEvidenceSha256']
+          assert report['newEvidenceSha256']
+          PY
+          NEW="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["newEvidenceSha256"])' "$D/recheck-summary.json")"
+          python3 scripts/archive-fagverk-source-evidence.py verify "$D/archive" "$NEW"
+          python3 scripts/archive-fagverk-source-evidence.py verify "$D/archive" "$SHA"
   panel:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
