@@ -1,0 +1,49 @@
+{
+  "schema": "akerselva_regeneration_closeout_v1",
+  "date": "2026-12-21",
+  "scope": "Seven-place radius regeneration; not full place production or activation",
+  "classification": "K2 isolated preview; no production or CI gate change",
+  "validated": {
+    "workflowRun": 49763001895,
+    "canonicalBase": "3aa6ecadbbf23be5af5264f3775baeed03fb87b1",
+    "candidateHead": "a6a5a2c4a1084f058ce6719e82d94e2a61fdecb3",
+    "status": "PASS",
+    "indexBefore": 1538,
+    "indexAfter": 1545,
+    "existingRuntimeFilesPreserved": 1577,
+    "changedOrMissingRuntimeFiles": 0,
+    "siteAssertionsPassed": 42,
+    "siteAssertionsTotal": 42
+  },
+  "currentMain": {
+    "sha": "f9e2a6a9ffffc2ad1e149048f0ae0deaf89acc7d",
+    "activePlaces": 1538,
+    "candidatesActive": 0,
+    "changesRequiringReplay": [
+      "data/places/places_index.json",
+      "scripts/build-place-open-payloads.mjs"
+    ],
+    "latestReplay": "NOT_RUN"
+  },
+  "productionPR": {
+    "number": 7847,
+    "head": "8400ef09d181cea7f215edef63f708210b7b6de3",
+    "draft": true,
+    "knownFailures": [
+      {
+        "run": 49532972632,
+        "reason": "a failed image fallback must not disable a rendered quiz"
+      },
+      {
+        "run": 49532972715,
+        "reason": "QuizCard, Fagverk or interactive fullquiz evidence incomplete"
+      }
+    ]
+  },
+  "remaining": [
+    "Public exterior access and safe anchor visual QA for all seven (school and operational fire station specifically outside grounds).",
+    "Repair and validate production PR failures against final head; reconcile candidate branch with main without discarding independent changes.",
+    "Final scope-specific canonical gates, quality review, merge and live verification."
+  ],
+  "publicationAllowed": false
+}
