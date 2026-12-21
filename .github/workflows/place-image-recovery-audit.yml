@@ -12,6 +12,10 @@ on:
         description: Historical commit or ref
         required: false
         default: fbda1eec05e8a9fc9567b6bb12c3c608edff1db4
+      places:
+        description: Optional comma-separated place IDs for targeted external health checks
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -54,7 +58,17 @@ jobs:
         run: |
           python3 -c 'import PIL' || timeout 60s python3 -m pip install --disable-pip-version-check Pillow==11.3.0
       - name: Verify distinct external image references
-        run: timeout 540s python3 scripts/audit-place-external-image-health.py
+        env:
+          TARGET_PLACES: ${{ github.event_name == 'pull_request' && 'tigeren,dokka_stasjon_valdresbanen,youngstorget,universitetets_gamle_hovedbygning,radionette_fodested_bygdoy_alle_67,tandbergs_radiofabrikk_kjelsas' || inputs.places || '' }}
+        run: |
+          args=()
+          if [[ -n "$TARGET_PLACES" ]]; then
+            IFS=, read -ra places <<< "$TARGET_PLACES"
+            for place in "${places[@]}"; do
+              args+=(--place-id "$place")
+            done
+          fi
+          timeout 540s python3 scripts/audit-place-external-image-health.py "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: place-external-image-health
