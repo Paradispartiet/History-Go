@@ -13,7 +13,7 @@ for(const [engine,viewport] of [[chromium,{width:1280,height:900}],[webkit,{widt
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(f.file).href);
  assert.equal(await page.locator('#list button').count(),5);
- assert.equal(await page.locator('#history').innerText(),'#2 · Revider · test · Earlier review <script>literal</script>');
+ assert.equal((await page.locator('#history').innerText()).trim(),'#2 · Revider · test · Earlier review <script>literal</script>');
  await page.locator('#kind').selectOption('quiz');
  assert.ok(await page.locator('#list button').count()>0);
  await page.locator('#kind').selectOption('');
