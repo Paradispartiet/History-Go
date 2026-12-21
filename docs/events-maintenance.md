@@ -135,3 +135,7 @@ V43 remains separate for its ongoing checks. Add a read-only proposal planner fo
 ## V44.1 duplicate-ID regression repair
 
 V44 Area portal run 49639169305 failed fixture at line 57: repeated references to the exact same candidate object bypassed the object-identity exclusion and produced two proposals. Require exactly one occurrence of the existing ID across the entire queue, including other actions. Add separate cloned-object and cancellation-conflict cases; 19 assertions in total. No tracked event data changed; original test retained. Re-run the existing PR rather than create another competing branch. CI and fresh live review pending.
+
+## V45 Astrup Fearnley detail evidence
+
+V44.1 passed 4/4 CI and was merged at 1f22d6a77037ec7e3284d475442f310fd3db0da7. Verified artifact 16926302327 (SHA-256 a703e0d6667b776f785844a46eba5e02b9f29ac66c5f0d785e0884feca090bed): 528 matches, 25 HTML calendar review items, five title reviews, two end-time reviews (no approved changes). Five new Astrup calendar candidates have inferred years. Their official detail URLs could not be reopened through the chat web tool on 2026-12-16. Probe at most 16 new card-linked same-origin pages with existing HTTPS policy; require exact heading, explicit year and one time range matching the calendar, reject conflicting or cancelled rows. Keep evidence separately in astrup_detail_review, do not change queue approvals or publish. Twelve synthetic assertions added. Actual detail HTML coverage, CI and post-V43 public proof pending. All event records unchanged.
