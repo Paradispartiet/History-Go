@@ -1,0 +1,1045 @@
+{
+  "targetId": "criciuma_casa_do_vo_justi",
+  "categoryId": "historie",
+  "sources": {
+    "viva": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+    "council": "https://comccri.blogspot.com/2017/11/?m=0",
+    "uni": "https://www.univille.edu.br/account/mpcs/VirtualDisk.html/downloadDirect/2689309/MIKAEL_MIZIESCKI.pdf#page=197",
+    "doe": "https://apoio.criciuma.sc.gov.br/files/doe-1861-03-11-2017.html"
+  },
+  "production_context": {
+    "manifest_category": "historie",
+    "source_brief": "data/quiz/production_briefs/historie/criciuma_casa_do_vo_justi.json",
+    "context_artifact": "data/quiz/production_context/historie/criciuma_casa_do_vo_justi.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/historie/",
+        "data/quizcards/historie/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. Ti eksisterende kildepåstander beholdes. Kulturrådets register suppleres av universitetskartlegging og en særskilt kommunal kommisjonsakt."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett skiller boligbruk, vedlikehold og registrert vern fra eierskap og adgang."
+    },
+    "held_back_candidates": [
+      "Dagens inngang og eierform",
+      "Presist verneomfang uten originalvedtak",
+      "Detaljert romliste og opprinnelig materialbruk"
+    ],
+    "pensum_module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_industri_arbeid_sosialhistorie",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kulturminner_bevaring",
+      "em_his_sosialhistorie_hverdagsliv"
+    ],
+    "topic_hook_ids": [
+      "his_kildekritikk"
+    ],
+    "method_ids": [
+      "met_arkivlesning",
+      "met_for_etter_historisk",
+      "met_kildekritikk"
+    ],
+    "thinker_ids": [
+      "marc_bloch"
+    ],
+    "works": [
+      "The Historian's Craft"
+    ]
+  },
+  "sets": [
+    {
+      "set_id": "historie_criciuma_casa_do_vo_justi_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Familien og boligen",
+      "questions": [
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_01",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_1_q1",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Langs hvilken gate plasserer kommunen Casa do Vô Justi?",
+          "options": [
+            "Avenida Centenário",
+            "Rua Domênico Sônego",
+            "Avenida Universitária",
+            "Rua Coronel Pedro Benedet"
+          ],
+          "answer": "Avenida Universitária",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Casa do Vô Justi ligger ved Avenida Universitária.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_01",
+          "claim_basis": "Casa do Vô Justi ligger ved Avenida Universitária.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_d6061f937d39",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_d6061f937d39"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_02",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_1_q2",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Når ble huset til Justi-familien bygd?",
+          "options": [
+            "1934",
+            "1920",
+            "1945",
+            "1953"
+          ],
+          "answer": "1934",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Huset ble oppført i 1934.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_02",
+          "claim_basis": "Huset ble oppført i 1934.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_d0d59456b77e",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_d0d59456b77e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_03",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_1_q3",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvem bygde Casa do Vô Justi ifølge byens kulturminneomtale?",
+          "options": [
+            "Luiz Justi og Marlene Milaneze Justi",
+            "Augusto Casagrande og Cecília Darós",
+            "Marcos Rovaris og Altair Guidi",
+            "Antonio Justi og Maria Benincá Justi"
+          ],
+          "answer": "Antonio Justi og Maria Benincá Justi",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Antonio Justi og Maria Benincá Justi bygde huset.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_03",
+          "claim_basis": "Antonio Justi og Maria Benincá Justi bygde huset.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_bf323cad8829",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_bf323cad8829"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_04",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_1_q4",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Fram til hvilket år beskriver kommunen en første periode med endringer i huset?",
+          "options": [
+            "1934",
+            "1953",
+            "1997",
+            "2003"
+          ],
+          "answer": "1953",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Huset ble endret fram til 1953.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_04",
+          "claim_basis": "Huset ble endret fram til 1953.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_b3c963661443",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_b3c963661443"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_05",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_1_q5",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva skulle de tidlige endringene av boligen gjøre?",
+          "options": [
+            "Gjøre den om til et rådhus",
+            "Tilpasse den bedre til beboerne",
+            "Etablere et offentlig arkiv",
+            "Skape et lokale for en skole"
+          ],
+          "answer": "Tilpasse den bedre til beboerne",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Endringene skulle gjøre huset bedre tilpasset dem som bodde der.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_05",
+          "claim_basis": "Endringene skulle gjøre huset bedre tilpasset dem som bodde der.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_39dc310b8f7e",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_39dc310b8f7e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_06",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_1_q6",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan var Luiz Antonio Justi i slekt med Antonio Justi?",
+          "options": [
+            "Han var sønnen hans",
+            "Han var onkelen hans",
+            "Han var broren hans",
+            "Han var fetteren hans"
+          ],
+          "answer": "Han var sønnen hans",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Luiz Antonio Justi var sønn av Antonio Justi.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_06",
+          "claim_basis": "Luiz Antonio Justi var sønn av Antonio Justi.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_2bdd0e1a086e",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_2bdd0e1a086e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_07",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_1_q7",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket par stod bak arbeidene på huset i 1997?",
+          "options": [
+            "Maria Benincá Justi og Antonio Justi",
+            "Cecília Darós og Augusto Casagrande",
+            "Solange Scotti og Marcos Rovaris",
+            "Marlene Milaneze Justi og Luiz Antonio Justi"
+          ],
+          "answer": "Marlene Milaneze Justi og Luiz Antonio Justi",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Marlene Milaneze Justi og Luiz Antonio Justi stod bak arbeid på huset i 1997.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_07",
+          "claim_basis": "Marlene Milaneze Justi og Luiz Antonio Justi stod bak arbeid på huset i 1997.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_79ce82cc966f",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_79ce82cc966f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_casa_do_vo_justi_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Stil, vedlikehold og vern",
+      "questions": [
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_08",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_2_q1",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket særpreg ville familien beholde under arbeidet i 1997?",
+          "options": [
+            "Husets modernistiske stil",
+            "Husets nygotiske stil",
+            "Husets kolonistil",
+            "Husets funksjonalistiske stil"
+          ],
+          "answer": "Husets kolonistil",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Under arbeidet i 1997 ønsket de å bevare husets kolonistil.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_08",
+          "claim_basis": "Under arbeidet i 1997 ønsket de å bevare husets kolonistil.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_ba93319506f6",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_ba93319506f6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_09",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_2_q2",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket mål oppgir kulturminneomtalen for vernet av huset?",
+          "options": [
+            "Å bevare det som spor etter fortida",
+            "Å flytte det til en museumspark",
+            "Å bruke det som rådhusets arkiv",
+            "Å åpne lokaler til kollektivtrafikken"
+          ],
+          "answer": "Å bevare det som spor etter fortida",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Begrunnelsen for vern var å bevare huset som historisk spor.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_09",
+          "claim_basis": "Begrunnelsen for vern var å bevare huset som historisk spor.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_e3c9628c6a5e",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_e3c9628c6a5e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_10",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_2_q3",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket dekret viser kulturminneomtalen til for Casa do Vô Justi?",
+          "options": [
+            "814/SA/2003",
+            "811/SA/2003",
+            "816/SA/2003",
+            "940/SA/2007"
+          ],
+          "answer": "816/SA/2003",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Kommunens kulturminneomtale oppgir kulturminnedekret 816/SA/2003.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_10",
+          "claim_basis": "Kommunens kulturminneomtale oppgir kulturminnedekret 816/SA/2003.",
+          "source": [
+            "viva",
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            },
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets oversikt for 2017, rad 5: dekret, dato og eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_6ec22cdbb2ac",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_6ec22cdbb2ac"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_council_date",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_2_q4",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken dato setter kulturrådets liste på vernevedtaket?",
+          "options": [
+            "4. august 2003",
+            "7. august 2003",
+            "7. september 2003",
+            "7. august 1997"
+          ],
+          "answer": "7. august 2003",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "I 2017-oversikten daterer kulturrådet dekretet til 7. august 2003.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_council_date",
+          "claim_basis": "I 2017-oversikten daterer kulturrådet dekretet til 7. august 2003.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets oversikt for 2017, rad 5: dekret, dato og eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_15c01867cf6c",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_15c01867cf6c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_council_owner",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_2_q5",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken eierform oppgir kulturrådets 2017-oversikt for huset?",
+          "options": [
+            "Kommunal",
+            "Statlig",
+            "Føderal",
+            "Privat"
+          ],
+          "answer": "Privat",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Kulturrådets oversikt fra 2017 fører bygningen som privat, uten å fastslå dagens eier.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_council_owner",
+          "claim_basis": "Kulturrådets oversikt fra 2017 fører bygningen som privat, uten å fastslå dagens eier.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets oversikt for 2017, rad 5: dekret, dato og eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_fd9d12f954bb",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_fd9d12f954bb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_two_works",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_2_q6",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva skiller endringene fram til 1953 fra målet for arbeidene i 1997?",
+          "options": [
+            "De tidlige endringene etablerte et museum; senere ønsket familien å flytte det",
+            "De tidlige endringene kom etter vernevedtaket; senere gjorde kommunen huset til skole",
+            "De tidlige endringene tilpasset huset til beboerne; senere ville familien bevare stilen",
+            "Begge rundene gjaldt bygging fra grunnen, først av boligen og deretter en skole"
+          ],
+          "answer": "De tidlige endringene tilpasset huset til beboerne; senere ville familien bevare stilen",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Kulturminneomtalen skiller boligtilpasning fram til 1953 fra den senere innsatsen for å beholde stiltrekk.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_two_works",
+          "claim_basis": "Kulturminneomtalen skiller boligtilpasning fram til 1953 fra den senere innsatsen for å beholde stiltrekk.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_cc1315be2571",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_cc1315be2571"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_decree_distinction",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_2_q7",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvorfor kan ikke dekretet om en vernekommisjon fra 2017 dateres som husets vern?",
+          "options": [
+            "Det beskriver en restaurering av huset, mens vernet gjelder en naboeiendom",
+            "Det oppnevner kommisjonen, mens huset er registrert under et annet dekret",
+            "Det overfører eierskapet, mens det eldre dekretet fastsetter eierens navn",
+            "Det beskriver åpningen av huset, mens det eldre dekretet registrerer besøkstall"
+          ],
+          "answer": "Det oppnevner kommisjonen, mens huset er registrert under et annet dekret",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Lovtidende i 2017 gjelder kommisjonens sammensetning, ikke selve vernet av Justi-huset.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_decree_distinction",
+          "claim_basis": "Lovtidende i 2017 gjelder kommisjonens sammensetning, ikke selve vernet av Justi-huset.",
+          "source": [
+            "viva",
+            "doe"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            },
+            {
+              "source_id": "doe",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-1861-03-11-2017.html",
+              "title": "Diário Oficial 1861: det særskilte kommisjonsdekretet 1480/17"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_0df32078fff4",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_0df32078fff4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_casa_do_vo_justi_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Kilde, eierform og adgang",
+      "questions": [
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_private_vs_access",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_3_q1",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Kan vern og den oppgitte private eierformen gjelde samtidig?",
+          "options": [
+            "Ja, registrert vern er ikke det samme som offentlig eierskap",
+            "Nei, vernet opphører når et hus registreres som privat",
+            "Nei, vern betyr at kommunen har overtatt huset",
+            "Ja, men bare hvis huset har åpningstider for publikum"
+          ],
+          "answer": "Ja, registrert vern er ikke det samme som offentlig eierskap",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Kulturrådets liste gir både et vernevedtak og privat eierform for samme hus.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_private_vs_access",
+          "claim_basis": "Kulturrådets liste gir både et vernevedtak og privat eierform for samme hus.",
+          "source": [
+            "council",
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets oversikt for 2017, rad 5: dekret, dato og eierform"
+            },
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_9937b8f2ed47",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_9937b8f2ed47"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_catalogs_match",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_3_q2",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva kan du kontrollere ved å sammenligne kulturrådets og Univilles oversikter?",
+          "options": [
+            "Om alle husets dører fortsatt er originale",
+            "Om huset tar imot besøk i år",
+            "Om de gir samme planløsning for bygget",
+            "Om de oppgir samme vernedekret"
+          ],
+          "answer": "Om de oppgir samme vernedekret",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Begge oversikter oppgir samme dekret, men de gjengir ikke det fullstendige vedtaket.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_catalogs_match",
+          "claim_basis": "Begge oversikter oppgir samme dekret, men de gjengir ikke det fullstendige vedtaket.",
+          "source": [
+            "uni",
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "uni",
+              "url": "https://www.univille.edu.br/account/mpcs/VirtualDisk.html/downloadDirect/2689309/MIKAEL_MIZIESCKI.pdf#page=197",
+              "title": "Mikael Miziesckis kartlegging av lokale vernevedtak"
+            },
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets oversikt for 2017, rad 5: dekret, dato og eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_fdfb949f2bda",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_fdfb949f2bda"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_records_sequence",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_3_q3",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva kom først av utbedringen i 1997 og den registrerte vernedatoen?",
+          "options": [
+            "Vernet kom før utbedringen",
+            "De skjedde i samme kalenderår",
+            "Utbedringen kom før registrert vern",
+            "Kildene oppgir ingen av årstallene"
+          ],
+          "answer": "Utbedringen kom før registrert vern",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Kulturminneomtalen daterer utbedringen til 1997 og kulturrådets liste daterer vernet til 2003.",
+          "difficulty": 3,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_records_sequence",
+          "claim_basis": "Kulturminneomtalen daterer utbedringen til 1997 og kulturrådets liste daterer vernet til 2003.",
+          "source": [
+            "viva",
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            },
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets oversikt for 2017, rad 5: dekret, dato og eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_bc8dc658d7cc",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_bc8dc658d7cc"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_original_scope",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_3_q4",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva er beste neste kilde hvis vi vil vite nøyaktig hva vernet omfatter?",
+          "options": [
+            "Turistportalens overskrift om huset",
+            "Selve vernevedtaket med eventuelle vedlegg",
+            "Kommisjonens medlemsliste fra 2017",
+            "En reiseomtales bilde av gatefasaden"
+          ],
+          "answer": "Selve vernevedtaket med eventuelle vedlegg",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "En liste kan dokumentere dekretets nummer, men vilkår og avgrensning må kontrolleres i vedtaket.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_original_scope",
+          "claim_basis": "En liste kan dokumentere dekretets nummer, men vilkår og avgrensning må kontrolleres i vedtaket.",
+          "source": [
+            "council",
+            "uni"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets oversikt for 2017, rad 5: dekret, dato og eierform"
+            },
+            {
+              "source_id": "uni",
+              "url": "https://www.univille.edu.br/account/mpcs/VirtualDisk.html/downloadDirect/2689309/MIKAEL_MIZIESCKI.pdf#page=197",
+              "title": "Mikael Miziesckis kartlegging av lokale vernevedtak"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_e49b5e87c971",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_e49b5e87c971"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_arkivlesning",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_material_trace",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_3_q5",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva kan best hjelpe en undersøker å skille opprinnelige bygningsdeler fra senere endringer?",
+          "options": [
+            "Daterte tegninger og bilder fra ulike faser",
+            "En oversikt over nåværende busslinjer",
+            "Ett nåtidsfoto uten historisk målestokk",
+            "En opplisting av kommunens andre kulturminner"
+          ],
+          "answer": "Daterte tegninger og bilder fra ulike faser",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Daterte kilder fra flere faser gjør det mulig å sammenligne konkrete bygningsdeler over tid.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_material_trace",
+          "claim_basis": "Daterte kilder fra flere faser gjør det mulig å sammenligne konkrete bygningsdeler over tid.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_9ff6b23b7600",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_9ff6b23b7600"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_for_etter_historisk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_statements_scope",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_3_q6",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva kan utsagnet om å bevare kolonistilen dokumentere alene?",
+          "options": [
+            "Hvilke materialer alle reparasjoner brukte",
+            "At alt fra byggeåret fortsatt er på plass",
+            "At ingen deler av huset er endret etter 1997",
+            "Hensikten med arbeidet, ikke hvert faktisk inngrep"
+          ],
+          "answer": "Hensikten med arbeidet, ikke hvert faktisk inngrep",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "En beskrevet hensikt forteller hva arbeidet siktet mot, ikke hva som kan måles eller ses etterpå.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_statements_scope",
+          "claim_basis": "En beskrevet hensikt forteller hva arbeidet siktet mot, ikke hva som kan måles eller ses etterpå.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_ab4a01defdcb",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_ab4a01defdcb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json",
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json"
+          ],
+          "topic_hook_id": "his_kildekritikk",
+          "thinker_id": "marc_bloch",
+          "work": "The Historian's Craft",
+          "theory_ref": {
+            "topic_hook_id": "his_kildekritikk",
+            "thinker_id": "marc_bloch",
+            "work": "The Historian's Craft",
+            "why_it_helps": "Blochs kildekritikk skiller en kildes formål fra hva den kan bevise. Familiens mål om å bevare kolonistilen er ikke en inspeksjon av hvilke bygningsdeler som faktisk ble bevart."
+          }
+        },
+        {
+          "id": "quiz_criciuma_casa_do_vo_justi_visit_evidence",
+          "quiz_id": "historie_criciuma_casa_do_vo_justi_set_3_q7",
+          "targetId": "criciuma_casa_do_vo_justi",
+          "placeId": "criciuma_casa_do_vo_justi",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva bør være bekreftet før kortet tilbyr en fysisk innsjekk ved huset?",
+          "options": [
+            "At eiendommen står i verneoversikten",
+            "En lovlig og tilgjengelig offentlig inngang",
+            "At navnet på familien står i omtalen",
+            "At byggeåret finnes i turistportalen"
+          ],
+          "answer": "En lovlig og tilgjengelig offentlig inngang",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Registrert vern og omtale dokumenterer ikke at en publikumsinngang finnes eller er åpen.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_visit_evidence",
+          "claim_basis": "Registrert vern og omtale dokumenterer ikke at en publikumsinngang finnes eller er åpen.",
+          "source": [
+            "viva",
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+              "title": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+            },
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets oversikt for 2017, rad 5: dekret, dato og eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_casa_do_vo_justi_f8679fa1d040",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_casa_do_vo_justi_f8679fa1d040"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

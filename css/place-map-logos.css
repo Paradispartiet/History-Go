@@ -15,6 +15,12 @@
 #placeCard .pc-map-logo[hidden] { display: none !important; }
 
 /* Approved place art has a separate presentation from the category badge. */
+body.hg-app #map .hg-place-map-illustration {
+  display: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
 body.hg-app #map :is(.hg-place-area-marker,.hg-place-detail-marker).has-place-illustration {
   background-color: transparent !important;
   border: 0 !important;

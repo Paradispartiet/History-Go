@@ -1,0 +1,546 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "historie",
+  "targetId": "criciuma_casa_do_vo_justi",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1825,
+    "selection_sha256": "f3cc1d493b9d5859fa52cc0affb786c29e9e0b96fac249a68068a372ef360cfd",
+    "category_id": "historie",
+    "target_id": "criciuma_casa_do_vo_justi"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "bytes": 93945,
+      "sha256": "37abfe99b9f3f1db23bb0cb307b2076407076a405c15868b0524ef5b9e31c72d",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "bytes": 2142053,
+      "sha256": "bcb20665e0a013c4f57e17719b610224874552b942b9bcd7421a7239463931ec",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "bytes": 1127330,
+      "sha256": "6db315c9b911fc04b99dd7609e493e744f919448668cf35fe3c72d3dabff59b1",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "bytes": 252328,
+      "sha256": "9462f9fc4a07c9c08593abaa75e4ee1bddd6af9e45a87304b52df66bcdb654be",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "bytes": 6935,
+      "sha256": "162f166d3c5be89d77b7529ba9186a552b791e9dbd04a590a01fdaad28944098",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/historie/criciuma_casa_do_vo_justi.json",
+      "bytes": 10980,
+      "sha256": "d858ed661e2a4f92d74946990cb53ce0be34d7dc393b34d8945cb96c226701e0"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": []
+  },
+  "planned_quiz_file": "data/quiz/historie/criciuma_casa_do_vo_justi_sets.json",
+  "source_registry": {
+    "viva": {
+      "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/1",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: den kommunale kulturminneomtalen av Casa do Vô Justi"
+    },
+    "council": {
+      "url": "https://comccri.blogspot.com/2017/11/?m=0",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kulturrådets oversikt for 2017, rad 5: dekret, dato og eierform"
+    },
+    "uni": {
+      "url": "https://www.univille.edu.br/account/mpcs/VirtualDisk.html/downloadDirect/2689309/MIKAEL_MIZIESCKI.pdf#page=197",
+      "source_type": "secondary",
+      "review_status": "reviewed",
+      "review_note": "Mikael Miziesckis kartlegging av lokale vernevedtak"
+    },
+    "doe": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-1861-03-11-2017.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Diário Oficial 1861: det særskilte kommisjonsdekretet 1480/17"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/historie/",
+      "data/quizcards/historie/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Ti eksisterende kildepåstander beholdes. Kulturrådets register suppleres av universitetskartlegging og en særskilt kommunal kommisjonsakt."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett skiller boligbruk, vedlikehold og registrert vern fra eierskap og adgang."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Presist verneomfang uten originalvedtak",
+    "Detaljert romliste og opprinnelig materialbruk"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 23,
+      "emner": 230,
+      "topic_hooks": 230,
+      "methods": 105
+    },
+    "candidate_emner": [
+      {
+        "id": "em_his_kildekritikk_arkiv_spor",
+        "title": "Kildekritikk, arkiv og spor",
+        "score": 100
+      },
+      {
+        "id": "em_his_kulturminner_bevaring",
+        "title": "Kulturminner, utvelgelse og bevaring",
+        "score": 100
+      },
+      {
+        "id": "em_his_sosialhistorie_hverdagsliv",
+        "title": "Sosialhistorie og hverdagsliv",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "his_arbeiderbolig_hushold_livsvilkar",
+        "title": "Arbeiderbolig, hushold og livsvilkår",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_arbeidstid_lonn_ferdighet",
+        "title": "Arbeidstid, lønn og ferdighet",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_kildekritikk",
+        "title": "Kildekritikk, opphav og formål",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      },
+      {
+        "id": "his_kjonn_arbeidsdeling_lonn",
+        "title": "Kjønn, arbeidsdeling og lønn",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_kulturminneutvelgelse_verdi",
+        "title": "Kulturminneutvelgelse og verdi",
+        "category_id": "his_minne_kulturarv_historiebruk",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_industri_arbeid_sosialhistorie",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kulturminner_bevaring",
+      "em_his_sosialhistorie_hverdagsliv"
+    ],
+    "topic_hook_ids": [
+      "his_kildekritikk"
+    ],
+    "method_ids": [
+      "met_arkivlesning",
+      "met_for_etter_historisk",
+      "met_kildekritikk"
+    ],
+    "thinker_ids": [
+      "marc_bloch"
+    ],
+    "works": [
+      "The Historian's Craft"
+    ]
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Casa do Vô Justi ligger ved Avenida Universitária.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Huset ble oppført i 1934.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Antonio Justi og Maria Benincá Justi bygde huset.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Huset ble endret fram til 1953.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Endringene skulle gjøre huset bedre tilpasset dem som bodde der.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Luiz Antonio Justi var sønn av Antonio Justi.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Marlene Milaneze Justi og Luiz Antonio Justi stod bak arbeid på huset i 1997.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Under arbeidet i 1997 ønsket de å bevare husets kolonistil.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Begrunnelsen for vern var å bevare huset som historisk spor.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunens kulturminneomtale oppgir kulturminnedekret 816/SA/2003.",
+      "source_ids": [
+        "viva",
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_council_date",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "I 2017-oversikten daterer kulturrådet dekretet til 7. august 2003.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_council_owner",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kulturrådets oversikt fra 2017 fører bygningen som privat, uten å fastslå dagens eier.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_two_works",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kulturminneomtalen skiller boligtilpasning fram til 1953 fra den senere innsatsen for å beholde stiltrekk.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_decree_distinction",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Lovtidende i 2017 gjelder kommisjonens sammensetning, ikke selve vernet av Justi-huset.",
+      "source_ids": [
+        "viva",
+        "doe"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_private_vs_access",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kulturrådets liste gir både et vernevedtak og privat eierform for samme hus.",
+      "source_ids": [
+        "council",
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_catalogs_match",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Begge oversikter oppgir samme dekret, men de gjengir ikke det fullstendige vedtaket.",
+      "source_ids": [
+        "uni",
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_records_sequence",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kulturminneomtalen daterer utbedringen til 1997 og kulturrådets liste daterer vernet til 2003.",
+      "source_ids": [
+        "viva",
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_original_scope",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En liste kan dokumentere dekretets nummer, men vilkår og avgrensning må kontrolleres i vedtaket.",
+      "source_ids": [
+        "council",
+        "uni"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "method_id": "met_arkivlesning"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_material_trace",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Daterte kilder fra flere faser gjør det mulig å sammenligne konkrete bygningsdeler over tid.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "method_id": "met_for_etter_historisk"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_statements_scope",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En beskrevet hensikt forteller hva arbeidet siktet mot, ikke hva som kan måles eller ses etterpå.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "method_id": "met_kildekritikk",
+      "topic_hook_id": "his_kildekritikk",
+      "thinker_id": "marc_bloch",
+      "work": "The Historian's Craft"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_do_vo_justi_quiz_visit_evidence",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Registrert vern og omtale dokumenterer ikke at en publikumsinngang finnes eller er åpen.",
+      "source_ids": [
+        "viva",
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "method_id": "met_kildekritikk"
+    }
+  ],
+  "story_units": [],
+  "set_plan": [
+    {
+      "set_id": "historie_criciuma_casa_do_vo_justi_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casa_do_vo_justi_01",
+        "claim_criciuma_casa_do_vo_justi_02",
+        "claim_criciuma_casa_do_vo_justi_03",
+        "claim_criciuma_casa_do_vo_justi_04",
+        "claim_criciuma_casa_do_vo_justi_05",
+        "claim_criciuma_casa_do_vo_justi_06",
+        "claim_criciuma_casa_do_vo_justi_07"
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_casa_do_vo_justi_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casa_do_vo_justi_08",
+        "claim_criciuma_casa_do_vo_justi_09",
+        "claim_criciuma_casa_do_vo_justi_10",
+        "claim_criciuma_casa_do_vo_justi_quiz_council_date",
+        "claim_criciuma_casa_do_vo_justi_quiz_council_owner",
+        "claim_criciuma_casa_do_vo_justi_quiz_two_works",
+        "claim_criciuma_casa_do_vo_justi_quiz_decree_distinction"
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_casa_do_vo_justi_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casa_do_vo_justi_quiz_private_vs_access",
+        "claim_criciuma_casa_do_vo_justi_quiz_catalogs_match",
+        "claim_criciuma_casa_do_vo_justi_quiz_records_sequence",
+        "claim_criciuma_casa_do_vo_justi_quiz_original_scope",
+        "claim_criciuma_casa_do_vo_justi_quiz_material_trace",
+        "claim_criciuma_casa_do_vo_justi_quiz_statements_scope",
+        "claim_criciuma_casa_do_vo_justi_quiz_visit_evidence"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}
