@@ -555,6 +555,17 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
     mergePreservedKnowledgeUnits({ units, concepts, terms, stories }, snapshot);
   }
 
+  const filmSource = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_source_v1.json'));
+  const film = mergeFilmRegistration(
+    {units: [...units.values()], concepts: [...concepts.values()], terms: [...terms.values()]},
+    {units: [], concepts: [], terms: []},
+    filmSource,
+    normalize,
+  ).registries;
+  for (const unit of film.units) units.set(unit.knowledge_unit_id, unit);
+  for (const concept of film.concepts) concepts.set(concept.concept_id, concept);
+  for (const term of film.terms) terms.set(term.term_id, term);
+
   for (const [relative, data] of fileData) await writeOrCheck(path.resolve(ROOT, relative), data, changedFiles);
   const unitList = [...units.values()].sort((a, b) => a.knowledge_unit_id.localeCompare(b.knowledge_unit_id, 'en'));
   const conceptList = [...concepts.values()].sort((a, b) => a.concept_id.localeCompare(b.concept_id, 'en'));
