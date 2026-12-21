@@ -11,6 +11,8 @@ on:
       - 'tests/fagverk-source-recheck.py'
       - 'scripts/review-fagverk-source-deviations.py'
       - 'tests/fagverk-source-editorial.py'
+      - 'scripts/register-fagverk-source-editorial.py'
+      - 'tests/fagverk-source-register.py'
       - 'tests/fagverk-measurement-source-acquisition.py'
       - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-source-plan.json'
       - 'scripts/register-fagverk-editorial-candidate.mjs'
@@ -107,6 +109,7 @@ jobs:
           python3 tests/fagverk-source-archive.py
           python3 tests/fagverk-source-recheck.py
           python3 tests/fagverk-source-editorial.py
+          python3 tests/fagverk-source-register.py
       - name: Acquire actual NIST source evidence
         run: |
           set -euo pipefail
@@ -179,6 +182,19 @@ jobs:
           assert work['completeEvidenceVerified'] is True
           assert work['publicationAllowed'] is False
           print(json.dumps({'editorialProducts': len(work['products']), 'publicationAllowed': False}))
+          PY
+          python3 scripts/register-fagverk-source-editorial.py "$D/archive" init > "$D/register-init.json"
+          ZERO="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$D/register-init.json")"
+          python3 scripts/register-fagverk-source-editorial.py "$D/archive" register "$ZERO" "$JOURNAL" > "$D/register-add.json"
+          HEAD="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$D/register-add.json")"
+          python3 scripts/register-fagverk-source-editorial.py "$D/archive" inspect "$HEAD" > "$D/register-worklist.json"
+          python3 - "$D/register-worklist.json" "$D/editorial.json" <<'PY'
+          import json, sys
+          reg, work = (json.load(open(p)) for p in sys.argv[1:])
+          assert reg['counts'] == {'journals': 1, 'events': 1, 'products': len(work['products']), 'pending': len(work['products']), 'decisions': 0}
+          assert reg['journals'][0]['journalSha256'] == work['journalSha256']
+          assert reg['publicationAllowed'] is False
+          print(json.dumps({'registerCounts': reg['counts'], 'head': reg['head']}))
           PY
   panel:
     runs-on: ubuntu-24.04
