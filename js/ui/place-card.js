@@ -1139,6 +1139,19 @@ async function setPlaceCardQuizBack(card, quizImgEl, quizContentEl, place) {
     return;
   }
 
+  // Another controller can already have rendered the current QuizCard while
+  // this asynchronous legacy lookup returned no card. Do not erase its valid
+  // back or close the flip merely because a secondary lookup missed.
+  if (requestedPlaceId && currentPlaceId === requestedPlaceId &&
+      quizContentEl?.dataset.placeId === requestedPlaceId &&
+      !quizContentEl.hidden && quizContentEl.querySelector(".pc-rendered-quiz-card")) {
+    card.classList.add("has-quiz-card");
+    card.setAttribute("aria-label", card.classList.contains("is-flipped")
+      ? tUI("ui.place.showFrontImage", "Vis frontbilde")
+      : tUI("ui.attr.showQuizCard", "Vis quizkort"));
+    return;
+  }
+
   // Fallback: eksisterende bildebaserte quizkort
   if (quizContentEl) {
     quizContentEl.innerHTML = "";

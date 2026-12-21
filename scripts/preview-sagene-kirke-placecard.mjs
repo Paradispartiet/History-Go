@@ -323,7 +323,9 @@ try{
      for(const row of rows){
       const el=row.target;
       if(!["pcFrontCardFlip","pcQuizCardContent","placeCard","pcQuizExpanded"].includes(el.id))continue;
-      window.__quizFlipTransitions.push({id:el.id,attribute:row.attributeName,old:row.oldValue,value:el.getAttribute(row.attributeName),at:performance.now()});
+      const value=el.getAttribute(row.attributeName);
+      if(row.oldValue===value)continue;
+      window.__quizFlipTransitions.push({id:el.id,attribute:row.attributeName,old:row.oldValue,value,at:performance.now()});
      }
      if(window.__quizFlipTransitions.length>120)window.__quizFlipTransitions.splice(0,window.__quizFlipTransitions.length-120);
     }).observe(document,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:["class","hidden","data-place-id","data-current-place-id","aria-label"]});
@@ -347,7 +349,7 @@ try{
     await page.locator("#pcQuizExpandedClose").click();await page.locator("#pcQuizExpanded").waitFor({state:"hidden"});
     await flip.click();await page.waitForFunction(()=>!document.getElementById("pcFrontCardFlip")?.classList.contains("is-flipped"),null,{timeout:10000});
     assert.equal(errors.length,0,errors.join("; "));screen.passed=true;
-   }catch(e){screen.error=e.stack||String(e);screen.pageErrors=errors;screen.flipTransitions=await page.evaluate(()=>window.__quizFlipTransitions||[]).catch(()=>[]);await page.screenshot({path:path.join(out,tag+"-failure.png"),fullPage:false}).catch(()=>{})}
+   }catch(e){screen.error=e.stack||String(e);screen.pageErrors=errors;screen.flipTransitions=await page.evaluate(()=>window.__quizFlipTransitions||[]).catch(()=>[]);screen.finalQuizState=await page.evaluate(()=>{const flip=document.getElementById("pcFrontCardFlip"),content=document.getElementById("pcQuizCardContent"),btn=document.getElementById("pcQuizExpandBtn");return {flipClass:flip?.className,flipOwner:flip?.dataset.currentPlaceId,contentOwner:content?.dataset.placeId,contentHidden:content?.hidden,questionCount:content?.querySelectorAll(".pc-rendered-quiz-list li").length,expandDisplay:btn?getComputedStyle(btn).display:null,expandVisibility:btn?getComputedStyle(btn).visibility:null}}).catch(()=>null);await page.screenshot({path:path.join(out,tag+"-failure.png"),fullPage:false}).catch(()=>{})}
    finally{await context.close()}
   }
  }
