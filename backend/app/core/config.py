@@ -31,7 +31,9 @@ class Settings(BaseSettings):
     fagverk_editorial_write_enabled: bool = False
     fagverk_source_editorial_read_enabled: bool = False
     fagverk_source_editorial_write_enabled: bool = False
-    fagverk_source_editorial_snapshot_sha256: str = Field(default="", pattern=r"^(?:[a-f0-9]{64})?$")
+    fagverk_source_editorial_snapshot_sha256: str = Field(
+        default="", pattern=r"^(?:[a-f0-9]{64})?$"
+    )
     database_url: SecretStr | None = None
     readiness_require_database: bool = False
 
