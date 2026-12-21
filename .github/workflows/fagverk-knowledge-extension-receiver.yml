@@ -13,6 +13,10 @@ on:
       - 'tests/fagverk-source-editorial.py'
       - 'scripts/register-fagverk-source-editorial.py'
       - 'tests/fagverk-source-register.py'
+      - 'scripts/fagverk-source-panel.py'
+      - 'tools/fagverk-source-editorial-panel.html'
+      - 'tests/fagverk-source-panel.py'
+      - 'tests/fagverk-source-panel-browser.mjs'
       - 'tests/fagverk-measurement-source-acquisition.py'
       - 'reports/fagverk/kunnskapsgenerator-maleusikkerhet-source-plan.json'
       - 'scripts/register-fagverk-editorial-candidate.mjs'
@@ -110,6 +114,7 @@ jobs:
           python3 tests/fagverk-source-recheck.py
           python3 tests/fagverk-source-editorial.py
           python3 tests/fagverk-source-register.py
+          python3 tests/fagverk-source-panel.py
       - name: Acquire actual NIST source evidence
         run: |
           set -euo pipefail
@@ -219,6 +224,7 @@ jobs:
             scripts
             tests
             tools
+            reports/fagverk
             data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap
             backend
       - uses: actions/setup-node@v5
@@ -269,6 +275,26 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/kg-browser" --no-audit --no-fund playwright@1.56.1
           "$RUNNER_TEMP/kg-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Test offline source editorial panel in Chromium and iPad WebKit
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$(mktemp -d "$RUNNER_TEMP/kg-source-panel.XXXXXXXX")"
+          trap 'rm -rf "$D"' EXIT
+          python3 tests/fagverk-source-panel.py --fixture "$D" > "$D/fixture.json"
+          KG_BROWSER_MODULES="$RUNNER_TEMP/kg-browser" node tests/fagverk-source-panel-browser.mjs "$D/fixture.json" "$D/decision.json"
+          HEAD="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$D/fixture.json")"
+          python3 scripts/fagverk-source-panel.py "$D" "$HEAD" import "$D/decision.json" > "$D/receipt.json"
+          NEW="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["head"])' "$D/receipt.json")"
+          python3 scripts/register-fagverk-source-editorial.py "$D" inspect "$NEW" > "$D/after.json"
+          python3 - "$D/after.json" <<'PY'
+          import json, sys
+          x = json.load(open(sys.argv[1]))
+          assert x['counts']['decisions'] == 2
+          assert x['events'][-1]['payload']['action'] == 'defer'
+          assert x['publicationAllowed'] is False
+          print(json.dumps({'browserDecisionImported': True, 'counts': x['counts']}))
+          PY
       - name: Test actual worklist in desktop, iPad and phone viewports
         run: |
           set -euo pipefail
