@@ -87,9 +87,7 @@ def apply(w: dict[str, Any], decision: dict[str, Any], key: str, seq: int) -> No
             w["counts"]["events"] += 1
             w["counts"]["decisions"] += 1
             w["counts"]["pending"] = sum(
-                p["reviewStatus"] == "pending"
-                for j in w["journals"]
-                for p in j["products"]
+                p["reviewStatus"] == "pending" for j in w["journals"] for p in j["products"]
             )
             return
     raise InvalidReview("Unknown product")
@@ -120,11 +118,7 @@ def load(connection: Connection, trusted: str) -> tuple[dict[str, Any], list[dic
         key = digest(
             {"snapshot": trusted, "sequence": seq, "previous": w["head"], "decision": decision}
         )
-        if (
-            row["sequence"] != seq
-            or row["previous"] != w["head"]
-            or row["event_digest"] != key
-        ):
+        if row["sequence"] != seq or row["previous"] != w["head"] or row["event_digest"] != key:
             raise ValueError("Online chain mismatch")
         apply(w, decision, key, seq)
         events.append({"decision": decision, "eventDigest": key})

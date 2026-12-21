@@ -28,13 +28,19 @@ def snapshot() -> dict[str, Any]:
         "canonicalWrites": 0,
         "head": head,
         "events": [{**body, "digest": head}],
-        "journals": [{
-            "journalSha256": JOURNAL,
-            "completeEvidenceVerified": True,
-            "products": [{
-                "id": "mu-a1", "reviewStatus": "pending", "expectedPrevious": ZERO,
-            }],
-        }],
+        "journals": [
+            {
+                "journalSha256": JOURNAL,
+                "completeEvidenceVerified": True,
+                "products": [
+                    {
+                        "id": "mu-a1",
+                        "reviewStatus": "pending",
+                        "expectedPrevious": ZERO,
+                    }
+                ],
+            }
+        ],
         "counts": {"events": 1, "decisions": 0, "pending": 1},
     }
 
@@ -46,8 +52,12 @@ def checksum(w: dict[str, Any]) -> tuple[str, str]:
 
 def payload(w: dict[str, Any]) -> SourceReview:
     return SourceReview(
-        expectedHead=w["head"], journal=JOURNAL, product="mu-a1",
-        expectedPrevious=ZERO, action="defer", reason="  Review  ",
+        expectedHead=w["head"],
+        journal=JOURNAL,
+        product="mu-a1",
+        expectedPrevious=ZERO,
+        action="defer",
+        reason="  Review  ",
     )
 
 
@@ -58,7 +68,9 @@ def test_snapshot_and_gate() -> None:
     with pytest.raises(ValueError, match="Untrusted"):
         online.load_snapshot(raw, sha, ZERO)
     for key, value in (
-        ("publicationAllowed", True), ("head", ZERO), ("canonicalWrites", 1),
+        ("publicationAllowed", True),
+        ("head", ZERO),
+        ("canonicalWrites", 1),
     ):
         broken = {**w, key: value}
         raw, sha = checksum(broken)
@@ -105,11 +117,18 @@ def test_load_replay_and_corruption() -> None:
     w = snapshot()
     raw, sha = checksum(w)
     d = {**payload(w).model_dump(), "reviewerId": str(uuid4())}
-    key = online.digest({
-        "snapshot": sha, "sequence": 2, "previous": w["head"], "decision": d,
-    })
+    key = online.digest(
+        {
+            "snapshot": sha,
+            "sequence": 2,
+            "previous": w["head"],
+            "decision": d,
+        }
+    )
     row = {
-        "sequence": 2, "previous": w["head"], "event_digest": key,
+        "sequence": 2,
+        "previous": w["head"],
+        "event_digest": key,
         "decision_text": online.encode(d),
     }
     conn = MagicMock()
