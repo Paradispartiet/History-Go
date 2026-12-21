@@ -6,6 +6,8 @@ import process from 'node:process';
 import { mergePreservedKnowledgeUnits } from './preserved-knowledge-units.mts';
 import { buildFilmPreview } from './film-knowledge-preview.mts';
 import { buildFilmRegistrationCandidate } from './film-knowledge-registration-candidate.mts';
+import { mergeFilmRegistration } from './film-knowledge-registration.mts';
+import { isDeepStrictEqual } from 'node:util';
 
 type JsonObject = Record<string, any>;
 type QuestionRow = {
@@ -743,22 +745,75 @@ async function runFilmKnowledgePreview(): Promise<void> {
   const fag = await readJson<JsonObject>(FAG_MANIFEST);
   const catalog = await readJson<JsonObject[]>(path.join(ROOT, 'data/fag', fag.film_tv.emner));
   const supplemental = await subjectCanonicalRegistries();
-  const paths = [UNIT_REGISTRY_PATH, ...Object.values(supplemental).map(config => path.join(KNOWLEDGE_ROOT, clean(config.knowledge_units)))];
-  const units = (await Promise.all(paths.map(file => readJson<JsonObject>(file)))).flatMap(registry => registry.units);
+  const scope = Object.values(supplemental);
+  const load = (file: string) => readJson<JsonObject>(file);
+  const unitRegistries = await Promise.all([UNIT_REGISTRY_PATH, ...scope.map(config => path.join(KNOWLEDGE_ROOT, clean(config.knowledge_units)))].map(load));
+  const units = unitRegistries.flatMap(registry => registry.units);
   const preview = buildFilmPreview({review, units, emner: catalog, manifestFiles: manifestFiles(manifest)}, stableId, normalize);
-  if (process.argv.includes('--film-knowledge-registration-preview')) {
-    const terminology = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_terminology_review_phase39_v1.json'));
-    const plan = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_registration_plan_phase38_v1.json'));
-    const conceptPaths = [CONCEPT_REGISTRY_PATH, ...Object.values(supplemental).map(config => path.join(KNOWLEDGE_ROOT, clean(config.concepts)))];
-    const termPaths = [TERM_REGISTRY_PATH, ...Object.values(supplemental).map(config => path.join(KNOWLEDGE_ROOT, clean(config.terms)))];
-    const concepts = (await Promise.all(conceptPaths.map(file => readJson<JsonObject>(file)))).flatMap(registry => registry.concepts);
-    const terms = (await Promise.all(termPaths.map(file => readJson<JsonObject>(file)))).flatMap(registry => registry.terms);
-    console.log(JSON.stringify(buildFilmRegistrationCandidate({preview, terminology, plan, concepts, terms}, stableId, normalize, digest), null, 2));
-  } else console.log(JSON.stringify(preview, null, 2));
+  const trial = process.argv.includes('--film-knowledge-registration-trial');
+  if (!trial && !process.argv.includes('--film-knowledge-registration-preview')) {
+    console.log(JSON.stringify(preview, null, 2));
+    return;
+  }
+
+  const terminology = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_terminology_review_phase39_v1.json'));
+  const plan = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_registration_plan_phase38_v1.json'));
+  const conceptRegistries = await Promise.all([CONCEPT_REGISTRY_PATH, ...scope.map(config => path.join(KNOWLEDGE_ROOT, clean(config.concepts)))].map(load));
+  const termRegistries = await Promise.all([TERM_REGISTRY_PATH, ...scope.map(config => path.join(KNOWLEDGE_ROOT, clean(config.terms)))].map(load));
+  const concepts = conceptRegistries.flatMap(registry => registry.concepts);
+  const terms = termRegistries.flatMap(registry => registry.terms);
+  const candidate = buildFilmRegistrationCandidate({preview, terminology, plan, concepts, terms}, stableId, normalize, digest);
+  if (!trial) {
+    console.log(JSON.stringify(candidate, null, 2));
+    return;
+  }
+
+  const [baseUnitFile, ...unitSupplements] = unitRegistries;
+  const [baseConceptFile, ...conceptSupplements] = conceptRegistries;
+  const [baseTermFile, ...termSupplements] = termRegistries;
+  const base = {units: baseUnitFile.units, concepts: baseConceptFile.concepts, terms: baseTermFile.terms};
+  const supplementalRows = {
+    units: unitSupplements.flatMap(file => file.units),
+    concepts: conceptSupplements.flatMap(file => file.concepts),
+    terms: termSupplements.flatMap(file => file.terms),
+  };
+  const original = structuredClone({base, supplementalRows});
+  const first = mergeFilmRegistration(base, supplementalRows, candidate, normalize);
+  const second = mergeFilmRegistration(first.registries, supplementalRows, candidate, normalize);
+  if (!isDeepStrictEqual({base, supplementalRows}, original)
+    || !isDeepStrictEqual(first.registries, second.registries)) {
+    throw new Error('Film Knowledge registration must preserve existing records and be idempotent');
+  }
+  const identities = {units: 'knowledge_unit_id', concepts: 'concept_id', terms: 'term_id'} as const;
+  for (const kind of ['units', 'concepts', 'terms'] as const) {
+    const identity = identities[kind];
+    const registered = new Map(first.registries[kind].map(row => [row[identity], row]));
+    if (base[kind].some((row: JsonObject) => !isDeepStrictEqual(registered.get(row[identity]), row))) {
+      throw new Error(`Film Knowledge trial changed a pre-existing ${kind} record`);
+    }
+  }
+
+  const output = process.argv.find(arg => arg.startsWith('--film-trial-output='));
+  if (output) {
+    const directory = path.resolve(output.slice('--film-trial-output='.length));
+    await fs.mkdir(directory); // Require a fresh directory, including when rerun.
+    await Promise.all([
+      fs.writeFile(path.join(directory, path.basename(UNIT_REGISTRY_PATH)), JSON.stringify({...baseUnitFile, units: first.registries.units}) + '\n', {flag: 'wx'}),
+      fs.writeFile(path.join(directory, path.basename(CONCEPT_REGISTRY_PATH)), jsonText({...baseConceptFile, concepts: first.registries.concepts}), {flag: 'wx'}),
+      fs.writeFile(path.join(directory, path.basename(TERM_REGISTRY_PATH)), jsonText({...baseTermFile, terms: first.registries.terms}), {flag: 'wx'}),
+    ]);
+  }
+  const existingCounts = {units: units.length, concepts: concepts.length, terms: terms.length};
+  console.log(JSON.stringify({
+    status: 'trial_complete', existingCounts, firstPass: first.registrations,
+    secondPass: second.registrations, activation: candidate.activation, registryWrites: 0,
+    focalizationOwner: candidate.referenceOnly.existingKnowledgeUnitId,
+  }, null, 2));
 }
 
 async function main(): Promise<void> {
-  if (process.argv.includes('--film-knowledge-preview') || process.argv.includes('--film-knowledge-registration-preview')) {
+  if (process.argv.includes('--film-knowledge-preview') || process.argv.includes('--film-knowledge-registration-preview')
+    || process.argv.includes('--film-knowledge-registration-trial')) {
     await runFilmKnowledgePreview();
     return;
   }

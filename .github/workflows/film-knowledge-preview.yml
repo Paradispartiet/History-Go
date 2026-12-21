@@ -6,6 +6,8 @@ on:
       - 'data/education/film_academy_knowledge_identity_review_phase36_v1.json'
       - 'scripts/film-knowledge-preview.mts'
       - 'scripts/film-knowledge-registration-candidate.mts'
+      - 'scripts/film-knowledge-registration.mts'
+      - 'tests/film-knowledge-registration.test.mjs'
       - 'tests/film-knowledge-registration-candidate.test.mjs'
       - 'data/education/film_academy_knowledge_terminology_review_phase39_v1.json'
       - 'data/education/film_academy_knowledge_registration_plan_phase38_v1.json'
@@ -84,6 +86,27 @@ jobs:
           assert.equal(p.canonicalWriteAllowed,false);
           console.log('13 units, 13 new terms/concepts, 2 owner references, 1 reused unit, no writes');
           NODE
+      - name: Rehearse additive canonical registration
+        run: |
+          node --test tests/film-knowledge-registration.test.mjs
+          stage="$RUNNER_TEMP/film-registration-trial"
+          node dist/scripts/knowledge-canonical-data.mjs --film-knowledge-registration-trial --film-trial-output="$stage" > "$RUNNER_TEMP/film-trial-report.json"
+          mv "$RUNNER_TEMP/film-trial-report.json" "$stage/report.json"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const report=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/film-registration-trial/report.json','utf8'));
+          assert.deepEqual(report.firstPass,{units:13,concepts:13,terms:13});
+          assert.deepEqual(report.secondPass,{units:0,concepts:0,terms:0});
+          assert.equal(report.registryWrites,0);
+          assert.equal(report.activation,'none');
+          console.log(report);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-knowledge-registration-trial
+          path: ${{ runner.temp }}/film-registration-trial/
+          retention-days: 7
       - name: Confirm preview did not change data
         run: |
           git diff --exit-code -- data/knowledge data/quiz data/fag data/education
