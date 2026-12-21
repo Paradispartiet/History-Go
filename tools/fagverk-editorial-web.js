@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const origin='https://history-go-backend.onrender.com';
- const endpoints={'/api/worklist':'/worklist','/api/reviews':'/reviews'};
+ const endpoints={'/api/worklist':'/worklist','/api/reviews':'/reviews','/api/source-worklist':'/source-worklist','/api/source-reviews':'/source-reviews'};
  let clientPromise=null,client=null,identity=null,epoch=0;
  const listeners=new Set();
  function lost(message){epoch++;identity=null;for(const callback of listeners)callback(message)}
@@ -34,7 +34,7 @@
   const options={headers,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'};
   if(decision){
    const {version,reviewerId,...payload}=decision;
-   if(path!=='/api/reviews')throw Error('Ugyldig vurdering.');
+   if(path!=='/api/reviews'&&path!=='/api/source-reviews')throw Error('Ugyldig vurdering.');
    headers['Content-Type']='application/json';options.method='POST';options.body=JSON.stringify(payload);
   }
   let response;

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src https://history-go-backend.onrender.com https://wshmybqyksrwkawqleiz.supabase.co">
+<title>Fagverk · Kilderedaksjon V67</title>
+<style>
+:root{color-scheme:dark;--bg:#121719;--panel:#1c2528;--line:#38474a;--ink:#edf4f3;--muted:#a7b6b9;--accent:#8fd4bb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header,main{max-width:1180px;margin:auto;padding:16px}h1{font-size:23px;margin:0}h2{font-size:20px}h3{font-size:16px}small,.muted{color:var(--muted);overflow-wrap:anywhere}p{margin:8px 0}label{display:block;margin-top:10px}button,input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px;width:100%;min-width:0}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent)}button[aria-current=true]{border-color:var(--accent)}button:disabled{opacity:.5}aside,article{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px;overflow-wrap:anywhere}.layout{display:grid;grid-template-columns:minmax(230px,320px) minmax(0,1fr);gap:16px}.list{display:grid;gap:8px;margin-top:12px;max-height:65vh;overflow:auto}.list button{text-align:left}.primary{background:var(--accent);color:#10221c;font-weight:bold;margin-top:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer}textarea{min-height:100px;resize:vertical}#export-json{font:12px/1.4 monospace;min-height:160px}[hidden]{display:none!important}@media(max-width:720px){.layout{grid-template-columns:minmax(0,1fr)}.list{max-height:250px}header,main{padding:10px}} 
+</style><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><script src="../js/aha.js"></script><script src="fagverk-editorial-web.js"></script></head><body>
+<header><h1>Fagverk · Kilderedaksjon</h1><p class="muted">V68 · Administratortilgang. Ingen publisering.</p><button id="refresh">Hent arbeidsliste</button><p id="load-status" role="status"></p><p id="counts"></p><small id="head"></small></header>
+<main><p>Logg inn med godkjent History Go-administratorkonto.</p><div class="layout"><aside>
+<label for="journal">Kildejournal</label><select id="journal"></select>
+<label for="kind">Innholdstype</label><select id="kind"><option value="">Alle typer</option><option value="article">Fagavsnitt</option><option value="terms">Begreper</option><option value="quiz">Quiz</option></select>
+<label for="state">Vurderingsstatus</label><select id="state"><option value="">Alle statuser</option><option value="pending">Avventer</option><option value="needs-revision">Revider</option><option value="defer">Utsett</option><option value="reject">Avvis</option><option value="recommend-for-further-review">Videre vurdering</option></select>
+<label for="search">Søk</label><input id="search" type="search" placeholder="Produkt, påstand, kilde …"><div id="list" class="list"></div></aside>
+<article><p id="empty">Ingen berørte produkter valgt.</p><section id="editor" hidden>
+<h2 id="title"></h2><p id="meta" class="muted"></p><div id="sources"></div><details><summary>Produktinnhold</summary><pre id="content"></pre></details><details open><summary>Revisjonshistorikk</summary><div id="history"></div></details>
+
+<label for="action">Vurdering</label><select id="action"><option value="needs-revision">Revider</option><option value="defer">Utsett</option><option value="reject">Avvis</option><option value="recommend-for-further-review">Anbefal videre vurdering</option></select>
+<label for="reason">Begrunnelse</label><textarea id="reason" maxlength="2000"></textarea>
+<button class="primary" id="export">Registrer vurdering</button><p id="feedback" role="status"></p>
+</section></article></div></main>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id), node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+const labels={article:'Fagavsnitt',terms:'Begrep',quiz:'Quiz',pending:'Avventer','needs-revision':'Revider',defer:'Utsett',reject:'Avvis','recommend-for-further-review':'Videre vurdering','raw-changed':'Endrede rådata','text-changed':'Endret tekst','anchor-deviation':'Ankeravvik',unavailable:'Utilgjengelig'};
+let active=null,data={journals:[],events:[],counts:{},head:''},busy=false,epoch=0;
+const title=p=>p.content.heading||p.content.term||p.content.question||p.id;
+const current=()=>data.journals[Number($('journal').value)]||null;
+function clearExport(){ $('feedback').textContent=''; }
+function select(p){active=p;clearExport();$('reason').value='';$('action').value='needs-revision';$('editor').hidden=!p;$('empty').hidden=!!p;if(!p)return;
+const j=current();$('title').textContent=title(p);$('meta').textContent=labels[p.kind]+' · '+p.id+' · '+labels[p.reviewStatus];$('content').textContent=JSON.stringify(p.content,null,2);
+$('sources').replaceChildren(node('h3','Kildeavvik'));for(const s of p.sources)$('sources').append(node('p',s.id+' · '+(labels[s.status]||s.status)+' · '+s.claimIds.join(', ')));
+$('history').replaceChildren();const history=data.events.filter(e=>e.payload.type==='decision'&&e.payload.journal===j.journalSha256&&e.payload.product===p.id);
+if(!history.length)$('history').append(node('p','Ingen tidligere vurderinger.'));
+for(const e of history)$('history').append(node('p','#'+e.seq+' · '+labels[e.payload.action]+' · '+e.payload.reviewer+' · '+e.payload.reason));
+$('action').querySelector('[value="recommend-for-further-review"]').disabled=!j.completeEvidenceVerified;
+for(const n of $('list').children)n.setAttribute('aria-current',String(n.dataset.product===p.id));}
+function render(){const j=current(),q=$('search').value.trim().toLocaleLowerCase('nb');const rows=(j?.products||[]).filter(p=>(!$('kind').value||p.kind===$('kind').value)&&(!$('state').value||p.reviewStatus===$('state').value)&&JSON.stringify(p).toLocaleLowerCase('nb').includes(q));
+$('list').replaceChildren();for(const p of rows){const b=node('button',title(p)+' · '+labels[p.reviewStatus]);b.dataset.product=p.id;b.addEventListener('click',()=>select(p));$('list').append(b)}
+select(rows.find(p=>p===active)||rows[0]||null);}
+function populate(w){
+ if(w.schema!=='hg-fagverk-source-editorial-register-v1'||w.publicationAllowed!==false||w.runtimeAllowed!==false||w.independentApproval!==false)throw Error('Ugyldig arbeidsliste');
+ data=w;active=null;$('journal').replaceChildren();$('counts').textContent=data.counts.journals+' journaler · '+data.counts.products+' produkter · '+data.counts.pending+' avventer';$('head').textContent='Registerversjon: '+data.head;
+ data.journals.forEach((j,i)=>{const o=node('option',j.journalSha256.slice(0,12)+' · '+j.products.length+' produkter');o.value=i;$('journal').append(o)});render();
+}
+function clear(message){epoch++;busy=false;data={journals:[],events:[],counts:{},head:''};active=null;$('journal').replaceChildren();$('list').replaceChildren();$('counts').textContent='';$('head').textContent='';$('reason').value='';$('load-status').textContent=message||'Logg inn på nytt.';select(null);$('refresh').disabled=false;}
+function lock(value){busy=value;$('refresh').disabled=value;$('export').disabled=value;}
+const bridge=window.HGFagverkEditorial;
+bridge?.onIdentityLost(clear);
+async function refresh(){
+ if(busy)return;clear('Henter arbeidsliste …');lock(true);const before=epoch;
+ try{if(!bridge)throw Error('Innlogging utilgjengelig');const w=await bridge.request('/api/source-worklist');if(before!==epoch)return;populate(w);$('load-status').textContent='Arbeidsliste hentet.';}
+ catch(e){if(before===epoch)clear(e.message)}finally{if(before===epoch)lock(false)}
+}
+for(const id of ['journal','kind','state'])$(id).addEventListener('change',render);$('search').addEventListener('input',render);
+$('refresh').addEventListener('click',refresh);
+$('export').addEventListener('click',async()=>{
+ if(!active||busy)return;const reason=$('reason').value.trim(),action=$('action').value,j=current();
+ if(!reason){$('feedback').textContent='Begrunnelse er påkrevd.';return}
+ if(action==='recommend-for-further-review'&&!j.completeEvidenceVerified){$('feedback').textContent='Ufullstendig kildebevis.';return}
+ const packet={expectedHead:data.head,journal:j.journalSha256,product:active.id,action,reason,expectedPrevious:active.expectedPrevious};
+ lock(true);const before=epoch;
+ try{const result=await bridge.request('/api/source-reviews',packet);if(before!==epoch)return;populate(result.worklist);$('load-status').textContent='Vurdering bekreftet av registeret. Ingen publisering.'}
+ catch(e){if(before===epoch){clear(e.message+' Hent arbeidslisten før nytt forsøk.')}}finally{if(before===epoch)lock(false)}
+});
+render();
+</script></body></html>
