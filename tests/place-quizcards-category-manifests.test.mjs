@@ -141,3 +141,77 @@ test("Villa Romsli loads QuizCard through the art-category manifest", async () =
   assert.equal(window.document.querySelectorAll("#pcQuizCardContent .pc-rendered-quiz-card li").length,10);
   dom.window.close();
 });
+
+test("rendered quiz ownership survives same-place progressive image refresh, but not a different place", async () => {
+  const source = fs.readFileSync("js/ui/place-card.js", "utf8");
+  const start = source.indexOf("function setPlaceCardQuizImage(");
+  const end = source.indexOf("// Data-renderet quizkort", start);
+  assert.ok(start >= 0 && end > start);
+  const dom = new JSDOM('<!doctype html><body><div id="placeCard" data-current-place-id="fixture_school"><button id="pcFrontCardFlip"></button><div id="pcQuizCardContent" hidden></div><img id="pcQuizCardImage" alt=""></div></body>', {url:"https://history-go.test/",runScripts:"outside-only"});
+  try {
+    const {window}=dom;
+    window.TEST_MODE=true;window.visited={};window.HG_I18N={t:(_k,fallback)=>fallback};
+    window.openPlaceCard=async()=>true;
+    window.DataHub={loadQuizCardsCollection:async p=>p==="utdanning/manifest.json"?{collections:["fixture.json"]}:p==="utdanning/fixture.json"?{cards:[{categoryId:"utdanning",targetId:"fixture_school",title:"Fixture school",questions:[{number:1,question:"Fixture?",answer:"Yes"}]}]}:null};
+    window.resolveQuizCardImage=()=>"";window.tUI=(_key,fallback)=>fallback;
+    window.eval(source.slice(start,end));
+    window.eval(bundle);
+    const card=window.document.getElementById("pcFrontCardFlip"),content=window.document.getElementById("pcQuizCardContent"),img=window.document.getElementById("pcQuizCardImage");
+    const place={id:"fixture_school",category:"utdanning",name:"Fixture school"};
+    await window.openPlaceCard(place);
+    assert.equal(content.dataset.placeId,place.id);
+    card.dataset.currentPlaceId=place.id;
+    card.classList.add("is-flipped");
+    window.setPlaceCardQuizImage(card,img,place);
+    assert.ok(card.classList.contains("is-flipped"));
+    assert.ok(card.classList.contains("has-quiz-card"));
+    assert.equal(card.getAttribute("aria-label"),"Vis frontbilde");
+    await window.openPlaceCard(place);
+    assert.equal(card.getAttribute("aria-label"),"Vis frontbilde");
+    window.setPlaceCardQuizImage(card,img,{id:"different_place"});
+    assert.equal(card.classList.contains("is-flipped"),false);
+    assert.equal(card.classList.contains("has-quiz-card"),false);
+  } finally {dom.window.close()}
+});
+
+test("late legacy lookup miss cannot erase a current rendered QuizCard; stale owner is rejected", async () => {
+  const source = fs.readFileSync("js/ui/place-card.js", "utf8");
+  const start = source.indexOf("async function setPlaceCardQuizBack(");
+  const end = source.indexOf("window.openPlaceCard = async function", start);
+  assert.ok(start >= 0 && end > start);
+  const dom = new JSDOM('<!doctype html><div id="pcFrontCardFlip" data-current-place-id="current" class="has-quiz-card is-flipped"></div><div id="pcQuizCardContent" data-place-id="current"><div class="pc-rendered-quiz-card">Current quiz</div></div><img id="pcQuizCardImage">', {runScripts:"outside-only"});
+  try {
+    const {window} = dom;
+    const card = window.document.getElementById("pcFrontCardFlip");
+    const content = window.document.getElementById("pcQuizCardContent");
+    const img = window.document.getElementById("pcQuizCardImage");
+    let finishLookup;
+    window.resolvePlaceCardQuizData = () => new Promise(resolve => { finishLookup = resolve; });
+    window.tUI = (_key, fallback) => fallback;
+    let fallbackCalls = 0;
+    window.setPlaceCardQuizImage = () => { fallbackCalls++; card.classList.remove("has-quiz-card", "is-flipped"); };
+    window.eval(source.slice(start,end));
+    const pending = window.setPlaceCardQuizBack(card,img,content,{id:"current"});
+    finishLookup(null);
+    await pending;
+    assert.equal(content.textContent,"Current quiz");
+    assert.equal(content.hidden,false);
+    assert.equal(card.classList.contains("is-flipped"),true);
+    assert.equal(card.classList.contains("has-quiz-card"),true);
+    assert.equal(fallbackCalls,0);
+    const stale = window.setPlaceCardQuizBack(card,img,content,{id:"current"});
+    card.dataset.currentPlaceId = "next";
+    content.dataset.placeId = "next";
+    content.textContent = "Next quiz";
+    finishLookup(null);
+    await stale;
+    assert.equal(content.textContent,"Next quiz");
+    assert.equal(fallbackCalls,0);
+    const missing = window.setPlaceCardQuizBack(card,img,content,{id:"next"});
+    finishLookup(null);
+    await missing;
+    assert.equal(content.hidden,true);
+    assert.equal(content.textContent,"");
+    assert.equal(fallbackCalls,1);
+  } finally {dom.window.close()}
+});
