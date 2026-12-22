@@ -155,18 +155,18 @@ test("new artwork can be selected independently of the preserved legacy version"
 });
 
 
-test("city illustration size is continuous and preserves close zoom", () => {
+test("city illustration size grows continuously to readable close zoom", () => {
   for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
     const code = fs.readFileSync(path, "utf8");
     const fn = code.match(/function mapLogoSize\(zoom\) \{[\s\S]*?\n\s*\}/)?.[0];
     assert.ok(fn);
     const size = new Function("PLACE_MAP_LOGO_MIN_ZOOM", "PLACE_DETAIL_BADGE_MIN_ZOOM", fn + "\nreturn mapLogoSize")(11.5, 15.8);
-    assert.equal(size(11.5), 18);
-    assert.ok(size(13) > 18 && size(13) < size(15));
+    assert.equal(size(11.5), 24);
+    assert.ok(size(13) > 24 && size(13) < size(15));
     assert.ok(Math.abs(size(15.7999) - size(15.8)) < .001);
-    assert.equal(size(15.8), 40);
-    assert.ok(Math.abs(size(18) - 53.2) < .0001);
-    assert.equal(size(22), 68);
+    assert.equal(size(15.8), 60);
+    assert.ok(Math.abs(size(18) - 126) < .0001);
+    assert.equal(size(22), 220);
     assert.match(code, /zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !mapLogoSrc/);
   }
 });
@@ -198,7 +198,7 @@ test("city collisions reserve minimum art first, expand safely and keep a determ
     const lineEntries=line.map(p=>entry(p.properties.id));
     assert.equal(choose(lineEntries,line,13).size,12,"dense line reserves all twelve minimum illustrations");
     // Test across grid-cell boundaries, modes, sizes and 2-D layouts.
-    for (const touch of [false,true]) for (const badges of [false,true]) for (const target of [18,26,40,68]) {
+    for (const touch of [false,true]) for (const badges of [false,true]) for (const target of [18,26,40,68,126,220]) {
       const {choose,fallback}=make(touch,badges,target);
       const features=Array.from({length:80},(_,i)=>point((i%7===0?"plain":"p")+String(i).padStart(2,"0"),-97+(i%10)*23,-82+Math.floor(i/10)*24,i%11===0?"area":"detail"));
       const entries=features.map(p=>entry(p.properties.id));

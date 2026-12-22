@@ -693,8 +693,8 @@
       return !favoriteViewOnly && zoom >= PLACE_MAP_LOGO_MIN_ZOOM && !!image && image.dataset.placeMapLogo === "1" && image.complete && image.naturalWidth > 0;
     }
     function mapLogoSize(zoom) {
-      if (zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return 18 + 22 * Math.max(0, zoom - PLACE_MAP_LOGO_MIN_ZOOM) / (PLACE_DETAIL_BADGE_MIN_ZOOM - PLACE_MAP_LOGO_MIN_ZOOM);
-      return Math.min(68, 40 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 6);
+      if (zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return 24 + 36 * Math.max(0, zoom - PLACE_MAP_LOGO_MIN_ZOOM) / (PLACE_DETAIL_BADGE_MIN_ZOOM - PLACE_MAP_LOGO_MIN_ZOOM);
+      return Math.min(220, 60 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 30);
     }
     function mapLogoFallbackSide(feature, zoom) {
       const area = feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL;
@@ -890,8 +890,8 @@
       return markerMode;
     }
     function mapBadgeDiameter(zoom) {
-      if (Number.isNaN(zoom)) return 5;
-      return Math.max(5, Math.min(12, 5 + (zoom - 8) * 0.5));
+      if (Number.isNaN(zoom)) return 8;
+      return Math.max(8, Math.min(64, 8 + (zoom - 8) * 4));
     }
     function badgeCategoryId(value) {
       var _a2;
