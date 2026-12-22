@@ -23,6 +23,8 @@
     let placeDetailMarkerEventsBound = false;
     let nativeLabelLayoutPending = false;
     let lastPlaceMarkerFeatures = [];
+    let appliedPlaceSource = null;
+    let appliedPlaceSourceData = "";
     const MAX_TOUCH_DETAIL_MARKERS = 240;
     const placeBadgeImages = /* @__PURE__ */ new Map();
     let r2MapPilotPromise = null;
@@ -123,6 +125,7 @@
     const L_GLOW = "hg-places-glow";
     const L_HIT = "hg-places-hit";
     const L_DOTS = "hg-places-dots";
+    const L_OVERVIEW_DOTS = "hg-places-overview-dots";
     const L_LAB = "hg-places-label";
     const L_AREA_GLOW = "hg-place-areas-glow";
     const L_AREA_HIT = "hg-place-areas-hit";
@@ -134,6 +137,7 @@
     const PLACE_DETAIL_HIT_MIN_ZOOM = 9.8;
     const PLACE_DETAIL_LABEL_MIN_ZOOM = 15;
     const PLACE_DETAIL_BADGE_MIN_ZOOM = 15.8;
+    const PLACE_MAP_LOGO_MIN_ZOOM = 11.5;
     const PLACE_DETAIL_FULL_ZOOM = 12.7;
     const PLACE_SCOPE_AREA = "area";
     const PLACE_MAP_LOD_OVERVIEW = "overview";
@@ -141,10 +145,10 @@
     const PLACE_MAP_LOD_DETAIL = "detail";
     const PLACE_AREA_LOD_FILTER = ["in", ["get", "mapLod"], ["literal", [PLACE_MAP_LOD_OVERVIEW, PLACE_MAP_LOD_AREA]]];
     const PLACE_DETAIL_LOD_FILTER = ["==", ["get", "mapLod"], PLACE_MAP_LOD_DETAIL];
-    const PLACE_HIT_LAYERS = [L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_LAB, L_LAB, L_AREA_GLOW, L_GLOW];
-    const PLACE_HIT_PRIORITY = [L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_LAB, L_LAB, L_AREA_GLOW, L_GLOW];
-    const REQUIRED_PLACE_LAYERS = [L_GLOW, L_DOTS, L_LAB, L_AREA_LAB, L_HIT, L_AREA_HIT];
-    const PLACE_TAP_TOLERANCE_PX = 12;
+    const PLACE_HIT_LAYERS = [L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_LAB, L_LAB, L_AREA_GLOW, L_GLOW, L_OVERVIEW_DOTS];
+    const PLACE_HIT_PRIORITY = [L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_LAB, L_LAB, L_AREA_GLOW, L_GLOW, L_OVERVIEW_DOTS];
+    const REQUIRED_PLACE_LAYERS = [L_OVERVIEW_DOTS, L_GLOW, L_DOTS, L_LAB, L_AREA_LAB, L_HIT, L_AREA_HIT];
+    const PLACE_TAP_TOLERANCE_PX = 22;
     const PLACE_POINTER_MOVE_TOLERANCE_PX = 7;
     const PLACE_GESTURE_COOLDOWN_MS = 180;
     function num(v) {
@@ -443,6 +447,7 @@
     function setPaintPropertyIfSupported(layerId, property, value) {
       if (!MAP || !MAP.getLayer(layerId)) return;
       try {
+        if (typeof MAP.getPaintProperty === "function" && JSON.stringify(MAP.getPaintProperty(layerId, property)) === JSON.stringify(value)) return;
         MAP.setPaintProperty(layerId, property, value);
       } catch {
       }
@@ -616,7 +621,7 @@
     }
     function removeIfExists() {
       if (!MAP) return;
-      [L_AREA_LAB, L_LAB, L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_GLOW, L_GLOW].forEach((id) => {
+      [L_AREA_LAB, L_LAB, L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_GLOW, L_GLOW, L_OVERVIEW_DOTS].forEach((id) => {
         if (MAP.getLayer(id)) MAP.removeLayer(id);
       });
       if (MAP.getSource(SRC)) MAP.removeSource(SRC);
@@ -667,14 +672,15 @@
       const zoom = Number(((_a2 = MAP.getZoom) == null ? void 0 : _a2.call(MAP)) || 10);
       const selectedLogos = selectMapLogoEntries([...placeAreaMarkers.values()], lastPlaceMarkerFeatures, zoom);
       for (const entry of placeAreaMarkers.values()) {
-        const showBadge = isBadgeMarkerMode() && !!((_b = entry.badgeImage) == null ? void 0 : _b.complete) && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
+        const logoSide = selectedLogos.get(entry) || 0;
+        const showLogo = logoSide > 0;
+        const showBadge = !showLogo && isBadgeMarkerMode() && !!((_b = entry.badgeImage) == null ? void 0 : _b.complete) && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
         (_d = (_c = entry.element.classList) == null ? void 0 : _c.toggle) == null ? void 0 : _d.call(_c, "has-category-badge", showBadge);
         const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
         (_f = (_e = entry.element.classList) == null ? void 0 : _e.toggle) == null ? void 0 : _f.call(_e, "has-favorite-icon", showFavorite);
-        const showLogo = selectedLogos.has(entry);
         if (entry.element.classList && typeof entry.element.classList.toggle === "function") entry.element.classList.toggle("has-place-illustration", showLogo);
         const side = showBadge ? mapBadgeDiameter(zoom) : interpolatePlaceAreaMarkerSide(zoom, entry.visited);
-        const renderedSide = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? mapLogoSize(zoom) : side;
+        const renderedSide = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? logoSide : side;
         if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, renderedSide * 0.66).toFixed(1)}px`;
         entry.element.style.width = `${renderedSide.toFixed(2)}px`;
         entry.element.style.height = `${renderedSide.toFixed(2)}px`;
@@ -683,14 +689,23 @@
       scheduleNativeDetailLabelLayout();
     }
     function mapLogoVisible(entry, zoom) {
-      const image = entry.badgeImage;
-      return !isBadgeMarkerMode() && !favoriteSymbolMode() && zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM && !!image && image.dataset.placeMapLogo === "1" && image.complete && image.naturalWidth > 0;
+      const image = entry.logoImage;
+      return !favoriteViewOnly && zoom >= PLACE_MAP_LOGO_MIN_ZOOM && !!image && image.dataset.placeMapLogo === "1" && image.complete && image.naturalWidth > 0;
     }
     function mapLogoSize(zoom) {
-      return Math.min(68, 40 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 6);
+      if (zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return 24 + 36 * Math.max(0, zoom - PLACE_MAP_LOGO_MIN_ZOOM) / (PLACE_DETAIL_BADGE_MIN_ZOOM - PLACE_MAP_LOGO_MIN_ZOOM);
+      return Math.min(220, 60 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 30);
+    }
+    function mapLogoFallbackSide(feature, zoom) {
+      const area = feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL;
+      const badge = isBadgeMarkerMode() || !area && zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM ? mapBadgeDiameter(zoom) : 0;
+      if (area) return Math.max(badge, interpolatePlaceAreaMarkerSide(zoom, feature.properties.visited === 1) + 2);
+      if (useNativeTouchDetailMarkers()) return Math.max(badge, nativeDetailDotDiameter(zoom) + 1);
+      const vectorRadius = Math.max(3.4, Math.min(6.8, 3.4 + (zoom - 9.8) * 0.42));
+      return Math.max(badge, 2 * (vectorRadius + getPlaceMarkerStrokeWidth(false)));
     }
     function selectMapLogoEntries(entries, features, zoom) {
-      const selected = /* @__PURE__ */ new Set();
+      const selected = /* @__PURE__ */ new Map();
       const candidates = entries.filter((entry) => mapLogoVisible(entry, zoom) && entry.element.style.opacity !== "0");
       if (!candidates.length || !MAP || typeof MAP.project !== "function") return selected;
       const points = /* @__PURE__ */ new Map();
@@ -700,27 +715,86 @@
         const point = MAP.project(feature.geometry.coordinates);
         if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
         const area = feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL;
-        const fallback = area ? interpolatePlaceAreaMarkerSide(zoom, feature.properties.visited === 1) : Math.max(12, nativeDetailDotDiameter(zoom));
-        const half2 = Math.max(fallback, mapLogoSrc(id, zoom) ? mapLogoSize(zoom) : 0) / 2;
-        points.set(id, { point, half: half2 });
+        const fallback = mapLogoFallbackSide(feature, zoom);
+        points.set(id, { point, half: fallback / 2, area, logo: !!mapLogoSrc(id, zoom), size: 0 });
       }
-      const half = mapLogoSize(zoom) / 2;
+      const target = mapLogoSize(zoom);
+      const minimum = Math.min(target, Math.max(18, target * 0.55));
+      const gap = 3;
+      const cell = 64;
+      const grid = /* @__PURE__ */ new Map();
+      let largestHalf = target / 2;
+      for (const item of points.values()) {
+        const key = Math.floor(item.point.x / cell) + ":" + Math.floor(item.point.y / cell);
+        let bucket = grid.get(key);
+        if (!bucket) {
+          bucket = [];
+          grid.set(key, bucket);
+        }
+        bucket.push(item);
+        largestHalf = Math.max(largestHalf, item.half);
+      }
+      function availableHalf(candidate, limit) {
+        const reach = limit + largestHalf + gap;
+        let available = limit;
+        for (let x = Math.floor((candidate.point.x - reach) / cell); x <= Math.floor((candidate.point.x + reach) / cell); x++) {
+          for (let y = Math.floor((candidate.point.y - reach) / cell); y <= Math.floor((candidate.point.y + reach) / cell); y++) {
+            for (const other of grid.get(x + ":" + y) || []) {
+              if (other === candidate) continue;
+              const distance = Math.max(Math.abs(candidate.point.x - other.point.x), Math.abs(candidate.point.y - other.point.y));
+              available = Math.min(available, distance - other.half - gap);
+            }
+          }
+        }
+        return available;
+      }
+      const eligible = [...points.entries()].filter(([, item]) => item.logo).sort(([a, left], [b, right]) => Number(right.area) - Number(left.area) || (a < b ? -1 : a > b ? 1 : 0));
+      for (const [, item] of eligible) {
+        if (availableHalf(item, minimum / 2) < minimum / 2) continue;
+        item.half = minimum / 2;
+        item.size = minimum;
+      }
+      for (const [, item] of eligible) {
+        if (!item.size) continue;
+        item.half = Math.max(item.half, availableHalf(item, target / 2));
+        item.size = item.half * 2;
+      }
       for (const entry of candidates) {
-        const id = entry.element.dataset.placeId;
-        const candidate = points.get(id);
-        if (!candidate) continue;
-        const blocked = [...points].some(([otherId, other]) => otherId !== id && Math.abs(candidate.point.x - other.point.x) < half + other.half + 5 && Math.abs(candidate.point.y - other.point.y) < half + other.half + 5);
-        if (!blocked) selected.add(entry);
+        const item = points.get(entry.element.dataset.placeId);
+        if (item && item.size) selected.set(entry, item.size);
       }
       return selected;
     }
     function mapLogoSrc(id, zoom) {
-      if (isBadgeMarkerMode() || favoriteSymbolMode() || zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return "";
+      if (favoriteViewOnly || zoom < PLACE_MAP_LOGO_MIN_ZOOM) return "";
       const registry = window.HGPlaceMapLogos;
       return registry ? registry.getMapSource(id, zoom, false, false) : "";
     }
+    function syncMapMarkerImage(entry, kind, src, badgeClass, onChange) {
+      const srcKey = kind + "Src";
+      const imageKey = kind + "Image";
+      if ((entry[srcKey] || "") === src) return;
+      if (entry[imageKey]) entry[imageKey].remove();
+      entry[srcKey] = src;
+      entry[imageKey] = null;
+      if (!src) return;
+      const image = document.createElement("img");
+      image.className = kind === "logo" ? "hg-place-map-illustration" : badgeClass;
+      image.alt = "";
+      image.draggable = false;
+      if (kind === "logo") image.dataset.placeMapLogo = "1";
+      const changed = () => {
+        if (entry[imageKey] === image) onChange();
+      };
+      image.addEventListener("load", changed);
+      image.addEventListener("error", changed);
+      entry[imageKey] = image;
+      entry.element.appendChild(image);
+      if (kind === "logo") image.src = src;
+      else loadMapBadgeImage(image, src);
+    }
     function syncPlaceAreaDomMarkers(features) {
-      var _a2, _b, _c;
+      var _a2, _b;
       if (!MAP || typeof (maplibregl == null ? void 0 : maplibregl.Marker) !== "function") return;
       const activeIds = /* @__PURE__ */ new Set();
       for (const feature of features) {
@@ -778,28 +852,9 @@
           }
         }
         const logoSrc = mapLogoSrc(id, Number(MAP.getZoom() || 10));
-        const badgeSrc = logoSrc || (isBadgeMarkerMode() ? placeBadgeImages.get(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)) || "" : "");
-        if (badgeSrc !== entry.badgeSrc) {
-          (_c = entry.badgeImage) == null ? void 0 : _c.remove();
-          entry.badgeSrc = badgeSrc;
-          entry.badgeImage = null;
-          if (badgeSrc) {
-            const image = document.createElement("img");
-            image.className = "hg-place-area-badge";
-            image.alt = "";
-            image.draggable = false;
-            image.addEventListener("load", updatePlaceAreaDomMarkerSizes);
-            image.addEventListener("error", updatePlaceAreaDomMarkerSizes);
-            entry.element.appendChild(image);
-            entry.badgeImage = image;
-            if (logoSrc) {
-              image.dataset.placeMapLogo = "1";
-              image.src = logoSrc;
-            } else {
-              loadMapBadgeImage(image, badgeSrc);
-            }
-          }
-        }
+        const badgeSrc = isBadgeMarkerMode() ? placeBadgeImages.get(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)) || "" : "";
+        syncMapMarkerImage(entry, "badge", badgeSrc, "hg-place-area-badge", updatePlaceAreaDomMarkerSizes);
+        syncMapMarkerImage(entry, "logo", logoSrc, "hg-place-area-badge", updatePlaceAreaDomMarkerSizes);
       }
       for (const [id, entry] of placeAreaMarkers) {
         if (activeIds.has(id)) continue;
@@ -808,6 +863,8 @@
       }
       if (!placeAreaMarkerZoomBound) {
         MAP.on("zoom", updatePlaceAreaDomMarkerSizes);
+        MAP.on("moveend", updatePlaceAreaDomMarkerSizes);
+        MAP.on("resize", updatePlaceAreaDomMarkerSizes);
         MAP.on("zoomend", () => syncPlaceAreaDomMarkers(lastPlaceMarkerFeatures));
         placeAreaMarkerZoomBound = true;
       }
@@ -833,11 +890,8 @@
       return markerMode;
     }
     function mapBadgeDiameter(zoom) {
-      const distant = 2 * Math.pow(1.3, Math.min(zoom, 11) - 8);
-      if (zoom <= 11) return Math.max(1, distant * 0.5);
-      const close = distant * Math.pow(1.6, Math.min(zoom, 16) - 11);
-      const overviewScale = Math.min(1, 0.5 + 0.5 * Math.max(0, zoom - 14));
-      return Math.min(160, (close + 18 * Math.max(0, zoom - 16)) * overviewScale);
+      if (Number.isNaN(zoom)) return 8;
+      return Math.max(8, Math.min(64, 8 + (zoom - 8) * 4));
     }
     function badgeCategoryId(value) {
       var _a2;
@@ -886,8 +940,7 @@
       return Math.max(3.5, Math.min(8.5, 3.5 + (zoom - PLACE_DETAIL_MIN_ZOOM) * 0.78));
     }
     function nativeDetailBadgeDiameter(zoom) {
-      if (isBadgeMarkerMode()) return mapBadgeDiameter(zoom);
-      return Math.max(18, Math.min(42, 18 + (zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 8));
+      return mapBadgeDiameter(zoom);
     }
     function hideNativeDetailLabels() {
       for (const entry of [...placeAreaMarkers.values(), ...placeDetailMarkers.values()]) {
@@ -912,7 +965,8 @@
       if (!MAP) return;
       hideNativeDetailLabels();
       const zoom = Number(MAP.getZoom ? MAP.getZoom() : START.zoom);
-      if (zoom < PLACE_DETAIL_LABEL_MIN_ZOOM || MAP.isMoving && MAP.isMoving()) return;
+      const illustratedMinZoom = 13.5;
+      if (!Number.isFinite(zoom) || zoom < illustratedMinZoom || MAP.isMoving && MAP.isMoving()) return;
       const container = MAP.getContainer ? MAP.getContainer() : document.getElementById("map");
       if (!container || typeof container.getBoundingClientRect !== "function" || typeof container.querySelectorAll !== "function") return;
       const viewport = container.getBoundingClientRect();
@@ -926,12 +980,39 @@
         const rect = obstacle.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0 && rect.right > viewport.left && rect.left < viewport.right && rect.bottom > viewport.top && rect.top < viewport.bottom) occupied.push(rect);
       }
-      const entries = [...placeAreaMarkers.values(), ...placeDetailMarkers.values()];
-      const maxLabels = zoom < 16 ? 48 : 90;
+      const entries = [];
+      for (const [id, entry] of placeAreaMarkers) entries.push({ id: String(id), entry, area: true });
+      for (const [id, entry] of placeDetailMarkers) entries.push({ id: String(id), entry, area: false });
+      const ranked = entries.map((item) => {
+        const classes = item.entry.element.classList;
+        const illustrated = !!(classes && classes.contains && classes.contains("has-place-illustration"));
+        return { ...item, illustrated, priority: illustrated ? item.area ? 0 : 1 : item.area ? 2 : 3 };
+      }).sort((a, b) => a.priority - b.priority || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+      if (typeof MAP.queryRenderedFeatures === "function" && typeof MAP.project === "function" && typeof MAP.getLayer === "function" && MAP.getLayer(L_DOTS) && !useNativeTouchDetailMarkers()) {
+        try {
+          for (const feature of MAP.queryRenderedFeatures(void 0, { layers: [L_DOTS] })) {
+            if (!feature.properties || !feature.geometry || feature.geometry.type !== "Point") continue;
+            const id = String(feature.properties.id || "");
+            if (!id || feature.properties.coordinateTrust === "invalid") continue;
+            const point = MAP.project(feature.geometry.coordinates);
+            if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
+            const half = mapLogoFallbackSide(feature, zoom) / 2;
+            if (!Number.isFinite(half) || half <= 0) continue;
+            const x = viewport.left + point.x;
+            const y = viewport.top + point.y;
+            if (x + half > viewport.left && x - half < viewport.right && y + half > viewport.top && y - half < viewport.bottom) occupied.push({ left: x - half, right: x + half, top: y - half, bottom: y + half, placeId: id });
+          }
+        } catch {
+        }
+      }
+      const densityLimit = Math.max(12, Math.floor(viewport.width * viewport.height / 6500));
+      const maxLabels = Math.min(zoom < 16 ? 48 : 90, densityLimit);
       let shown = 0;
-      for (const entry of entries) {
+      for (const item of ranked) {
+        const entry = item.entry;
         const label = entry.label;
         if (!label || !label.textContent || shown >= maxLabels || entry.element.style.opacity === "0") continue;
+        if (zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !item.illustrated) continue;
         label.style.display = "block";
         let accepted = false;
         for (const side of ["below", "above", "right", "left"]) {
@@ -943,7 +1024,7 @@
           label.style.transform = vertical ? "translateX(-50%)" : "translateY(-50%)";
           const rect = label.getBoundingClientRect();
           const inside = rect.width > 0 && rect.height > 0 && rect.left >= viewport.left + 4 && rect.right <= viewport.right - 4 && rect.top >= viewport.top + 4 && rect.bottom <= viewport.bottom - 4;
-          const collides = occupied.some((other) => rect.left < other.right + 5 && rect.right > other.left - 5 && rect.top < other.bottom + 4 && rect.bottom > other.top - 4);
+          const collides = occupied.some((other) => other.placeId !== item.id && rect.left < other.right + 5 && rect.right > other.left - 5 && rect.top < other.bottom + 4 && rect.bottom > other.top - 4);
           if (!inside || collides) continue;
           occupied.push(rect);
           label.style.visibility = "visible";
@@ -974,12 +1055,13 @@
       const width = Math.max(0.9, Math.min(1.4, diameter * 0.2));
       const selectedLogos = selectMapLogoEntries([...placeDetailMarkers.values()], lastPlaceMarkerFeatures, zoom);
       for (const entry of placeDetailMarkers.values()) {
-        const showLogo = selectedLogos.has(entry);
-        syncMapLogoFeatureState(entry, showLogo && !useNativeTouchDetailMarkers());
+        const logoSide = selectedLogos.get(entry) || 0;
+        const showLogo = logoSide > 0;
         if (entry.element.classList && typeof entry.element.classList.toggle === "function") entry.element.classList.toggle("has-place-illustration", showLogo);
         const showBadge = !showLogo && !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) && ((_d = entry.badgeImage) == null ? void 0 : _d.complete) && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
+        syncMapLogoFeatureState(entry, (showLogo || showBadge) && !useNativeTouchDetailMarkers());
         const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
-        const size = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? mapLogoSize(zoom) : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
+        const size = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? logoSide : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
         entry.element.classList.toggle("has-favorite-icon", showFavorite);
         if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, size * 0.66).toFixed(1)}px`;
         entry.hasCategoryBadge = !!showBadge;
@@ -992,7 +1074,7 @@
       scheduleNativeDetailLabelLayout();
     }
     function syncPlaceDetailDomMarkers(features) {
-      var _a2, _b, _c, _d, _e, _f, _g, _h, _i, _j;
+      var _a2, _b, _c, _d, _e, _f, _g, _h, _i;
       if (!MAP || typeof (maplibregl == null ? void 0 : maplibregl.Marker) !== "function") return;
       const zoom = Number((_c = (_b = (_a2 = MAP.getZoom) == null ? void 0 : _a2.call(MAP)) != null ? _b : START.zoom) != null ? _c : 13);
       if (!placeDetailMarkerEventsBound) {
@@ -1007,7 +1089,7 @@
       }
       const badgesReady = isBadgeMarkerMode() && placeBadgeImages.size > 0;
       const favoriteReady = favoriteSymbolMode();
-      if (!badgesReady && !favoriteReady && zoom < PLACE_DETAIL_MIN_ZOOM || !badgesReady && !favoriteReady && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM) {
+      if (!badgesReady && !favoriteReady && zoom < PLACE_DETAIL_MIN_ZOOM || !badgesReady && !favoriteReady && !useNativeTouchDetailMarkers() && zoom < PLACE_MAP_LOGO_MIN_ZOOM) {
         for (const entry of placeDetailMarkers.values()) removeMapLogoDetailMarker(entry);
         placeDetailMarkers.clear();
         return;
@@ -1020,7 +1102,7 @@
         var _a3, _b2;
         if (((_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.mapLod) !== PLACE_MAP_LOD_DETAIL) return false;
         if (!favoriteSymbolMode() && zoom < PLACE_DETAIL_MIN_ZOOM && !(badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)))) return false;
-        if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !(badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)))) return false;
+        if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !mapLogoSrc(String(feature.properties.id || ""), zoom) && !(badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)))) return false;
         const coords = (_b2 = feature.geometry) == null ? void 0 : _b2.coordinates;
         if (!Array.isArray(coords) || coords.length < 2) return false;
         return typeof (bounds == null ? void 0 : bounds.contains) !== "function" || bounds.contains(coords);
@@ -1032,7 +1114,7 @@
       if (!visible.length) {
         visible = features.filter((feature) => {
           var _a3;
-          return ((_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.mapLod) === PLACE_MAP_LOD_DETAIL && (favoriteSymbolMode() || zoom >= PLACE_DETAIL_MIN_ZOOM || badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category))) && (favoriteSymbolMode() || useNativeTouchDetailMarkers() || zoom >= PLACE_DETAIL_LABEL_MIN_ZOOM || badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)));
+          return ((_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.mapLod) === PLACE_MAP_LOD_DETAIL && (favoriteSymbolMode() || zoom >= PLACE_DETAIL_MIN_ZOOM || badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category))) && (favoriteSymbolMode() || useNativeTouchDetailMarkers() || zoom >= PLACE_DETAIL_LABEL_MIN_ZOOM || !!mapLogoSrc(String(feature.properties.id || ""), zoom) || badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)));
         }).sort((a, b) => {
           const [ax, ay] = a.geometry.coordinates;
           const [bx, by] = b.geometry.coordinates;
@@ -1066,10 +1148,9 @@
           label.style.display = "none";
           element.appendChild(label);
           element.addEventListener("click", (event) => {
-            var _a3, _b2;
-            (_a3 = event.preventDefault) == null ? void 0 : _a3.call(event);
-            (_b2 = event.stopPropagation) == null ? void 0 : _b2.call(event);
-            onPlaceClick(id);
+            if (typeof event.stopPropagation === "function") event.stopPropagation();
+            if (!MAP.__hgPlaceHandlers) bindPlaceLayerHandlers();
+            if (MAP.__hgPlaceHandlers) MAP.__hgPlaceHandlers.handlePlaceClick({ originalEvent: event, nativeId: id });
           });
           const marker = new maplibregl.Marker({ element, anchor: "center" }).setLngLat(feature.geometry.coordinates).addTo(MAP);
           entry = {
@@ -1110,28 +1191,9 @@
           }
         }
         const logoSrc = mapLogoSrc(id, zoom);
-        const badgeSrc = logoSrc || (!favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) ? placeBadgeImages.get(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)) || "" : "");
-        if (badgeSrc !== entry.badgeSrc) {
-          (_j = entry.badgeImage) == null ? void 0 : _j.remove();
-          entry.badgeSrc = badgeSrc;
-          entry.badgeImage = null;
-          if (badgeSrc) {
-            const image = document.createElement("img");
-            image.className = "hg-place-detail-badge";
-            image.alt = "";
-            image.draggable = false;
-            image.addEventListener("load", updateNativeDetailDotSizes);
-            image.addEventListener("error", updateNativeDetailDotSizes);
-            entry.element.insertBefore(image, entry.label);
-            entry.badgeImage = image;
-            if (logoSrc) {
-              image.dataset.placeMapLogo = "1";
-              image.src = logoSrc;
-            } else {
-              loadMapBadgeImage(image, badgeSrc);
-            }
-          }
-        }
+        const badgeSrc = !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) ? placeBadgeImages.get(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)) || "" : "";
+        syncMapMarkerImage(entry, "badge", badgeSrc, "hg-place-detail-badge", updateNativeDetailDotSizes);
+        syncMapMarkerImage(entry, "logo", logoSrc, "hg-place-detail-badge", updateNativeDetailDotSizes);
         entry.element.style.backgroundColor = feature.properties.fill;
         const borderColor = String(feature.properties.border || "").trim();
         const fillColor = String(feature.properties.fill || "").trim();
@@ -1149,7 +1211,7 @@
     function getPlaceGlowPaint(isArea = false) {
       const radius = isArea ? ["interpolate", ["linear"], ["zoom"], 7, 3.5, 9.5, 6, 12, 8.2, 16, 11.5, 18, 15] : ["interpolate", ["linear"], ["zoom"], 10, 1.8, 12, 2.5, 14, 3.7, 16, 5.2, 18, 7.4];
       const visibility = isArea ? 1 : getPlaceDetailVisibility();
-      const noBadgeGlow = ["case", ["any", ["==", ["get", "badgeAvailable"], 1], ["boolean", ["feature-state", "illustrated"], false]], 0, 1];
+      const noBadgeGlow = ["case", ["boolean", ["feature-state", "illustrated"], false], 0, 1];
       if (!isStandardMapStyle()) {
         return {
           "circle-radius": radius,
@@ -1253,7 +1315,7 @@
         "circle-stroke-opacity": ["case", ["boolean", ["feature-state", "illustrated"], false], 0, 1],
         "circle-opacity": [
           "case",
-          ["any", ["==", ["get", "badgeAvailable"], 1], ["boolean", ["feature-state", "illustrated"], false]],
+          ["boolean", ["feature-state", "illustrated"], false],
           0,
           ["in", ["get", "coordinateTrust"], ["literal", ["review", "unknown"]]],
           0.58,
@@ -1294,6 +1356,7 @@
       if (!MAP) return;
       if (!Array.isArray(PLACES) || PLACES.length === 0) return;
       const places = typeof ((_a2 = window.HG_I18N) == null ? void 0 : _a2.localizePlaces) === "function" ? window.HG_I18N.localizePlaces(PLACES) : PLACES;
+      ensurePlaceBadgeImages();
       const features = [];
       for (const p of places) {
         if (favoriteViewOnly && !((_c = (_b = window.HGFavoritePlaces) == null ? void 0 : _b.has) == null ? void 0 : _c.call(_b, p.id))) continue;
@@ -1314,7 +1377,7 @@
           properties: {
             id: p.id,
             name: p.name || "",
-            badgeAvailable: isBadgeMarkerMode() && placeBadgeImages.has(badgeKeyForPlace(p)) ? 1 : 0,
+            badgeAvailable: placeBadgeImages.has(badgeKeyForPlace(p)) ? 1 : 0,
             category: p.category || "",
             badgeKey: badgeKeyForPlace(p),
             visited: isVisited ? 1 : 0,
@@ -1331,27 +1394,48 @@
       const fc = { type: "FeatureCollection", features };
       applyStandardMapPalette();
       lastPlaceMarkerFeatures = features;
-      ensurePlaceBadgeImages();
       syncPlaceAreaDomMarkers(features);
       syncPlaceDetailDomMarkers(features);
+      if (!MAP.__hgPlaceHandlers) bindPlaceLayerHandlers();
       if (!styleReady) return;
       const src = MAP.getSource(SRC);
       if (src && REQUIRED_PLACE_LAYERS.every((id) => MAP.getLayer(id))) {
-        src.setData(fc);
+        const serialized = JSON.stringify(fc);
+        if (src !== appliedPlaceSource || serialized !== appliedPlaceSourceData) {
+          src.setData(fc);
+          appliedPlaceSource = src;
+          appliedPlaceSourceData = serialized;
+        }
+        const overviewVisibility = favoriteSymbolMode() ? "none" : "visible";
+        if (typeof MAP.setLayoutProperty === "function" && (typeof MAP.getLayoutProperty !== "function" || (MAP.getLayoutProperty(L_OVERVIEW_DOTS, "visibility") || "visible") !== overviewVisibility)) MAP.setLayoutProperty(L_OVERVIEW_DOTS, "visibility", overviewVisibility);
         updateNativeDetailDotSizes();
         for (const layer of [L_DOTS, L_GLOW, L_LAB, L_AREA_LAB]) {
-          if (MAP.getLayer(layer) && typeof MAP.setLayoutProperty === "function") MAP.setLayoutProperty(
-            layer,
-            "visibility",
-            layer === L_LAB || layer === L_AREA_LAB || favoriteSymbolMode() || useNativeTouchDetailMarkers() ? "none" : "visible"
-          );
+          const visibility = layer === L_LAB || layer === L_AREA_LAB || favoriteSymbolMode() || useNativeTouchDetailMarkers() ? "none" : "visible";
+          if (MAP.getLayer(layer) && typeof MAP.setLayoutProperty === "function" && (typeof MAP.getLayoutProperty !== "function" || (MAP.getLayoutProperty(layer, "visibility") || "visible") !== visibility)) MAP.setLayoutProperty(layer, "visibility", visibility);
         }
         moveMarkersOnTop();
         return;
       }
       removeIfExists();
       MAP.addSource(SRC, { type: "geojson", data: fc, promoteId: "id" });
+      appliedPlaceSource = MAP.getSource(SRC);
+      appliedPlaceSourceData = JSON.stringify(fc);
       updateNativeDetailDotSizes();
+      MAP.addLayer({
+        id: L_OVERVIEW_DOTS,
+        layout: { visibility: favoriteSymbolMode() ? "none" : "visible" },
+        maxzoom: PLACE_DETAIL_MIN_ZOOM,
+        filter: PLACE_DETAIL_LOD_FILTER,
+        type: "circle",
+        source: SRC,
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 2.2, 5, 2.5, 9.8, 3.1],
+          "circle-color": ["get", "fill"],
+          "circle-stroke-color": "#17212a",
+          "circle-stroke-width": 0.75,
+          "circle-opacity": 0.95
+        }
+      });
       MAP.addLayer({
         id: L_GLOW,
         layout: { visibility: favoriteSymbolMode() || useNativeTouchDetailMarkers() ? "none" : "visible" },
@@ -1427,74 +1511,123 @@
       return { x: clientX - rect.left, y: clientY - rect.top };
     }
     function getPlaceFeatureFromEvent(e) {
-      var _a2, _b;
-      if (!MAP || typeof MAP.queryRenderedFeatures !== "function") return null;
+      if (!MAP || !e) return null;
+      const original = e.originalEvent;
+      const nativeId = String(e.nativeId || "");
+      if (nativeId && original && original.detail === 0 && placeDetailMarkers.has(nativeId)) return { properties: { id: nativeId } };
+      const point = e.point || getPointFromOriginalEvent(original);
+      if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return null;
+      const pointerType = original && original.pointerType;
+      const isTouch = e.touchInput === true || pointerType === "touch" || pointerType === "pen" || !!(original && (original.changedTouches && original.changedTouches.length || original.touches && original.touches.length || original.sourceCapabilities && original.sourceCapabilities.firesTouchEvents));
+      const radius = isTouch ? PLACE_TAP_TOLERANCE_PX : 0;
+      const seen = /* @__PURE__ */ new Set();
+      let best = null;
+      let bestDistance = Infinity;
+      function consider(feature, id, x, y, exact) {
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+        const distance = Math.hypot(x - point.x, y - point.y);
+        if (!exact && distance > radius) return;
+        if (distance < bestDistance || distance === bestDistance && (!best || id < String(best.properties.id))) {
+          best = feature;
+          bestDistance = distance;
+        }
+      }
+      const canvas = typeof MAP.getCanvas === "function" ? MAP.getCanvas() : null;
+      const viewport = canvas && typeof canvas.getBoundingClientRect === "function" ? canvas.getBoundingClientRect() : null;
+      if (viewport) {
+        for (const [id, entry] of [...placeAreaMarkers, ...placeDetailMarkers]) {
+          const element = entry.element;
+          if (!element || element.isConnected === false || element.style.opacity === "0" || typeof element.getBoundingClientRect !== "function") continue;
+          if (element.classList && typeof element.classList.contains === "function" && element.classList.contains("is-label-only")) continue;
+          const rect = element.getBoundingClientRect();
+          if (!(rect.width > 0 && rect.height > 0)) continue;
+          const left = rect.left - viewport.left;
+          const top = rect.top - viewport.top;
+          const right = rect.right - viewport.left;
+          const bottom = rect.bottom - viewport.top;
+          if (right < 0 || bottom < 0 || left > viewport.width || top > viewport.height) continue;
+          seen.add(String(id));
+          const exact = point.x >= left && point.x <= right && point.y >= top && point.y <= bottom;
+          consider({ properties: { id: String(id) } }, String(id), (left + right) / 2, (top + bottom) / 2, exact);
+        }
+      }
       const layers = PLACE_HIT_LAYERS.filter(hasLayer);
-      if (!layers.length) return null;
-      const eventFeatures = Array.isArray(e == null ? void 0 : e.features) ? e.features : [];
-      for (const layerId of PLACE_HIT_PRIORITY) {
-        const match = eventFeatures.find((feature) => {
-          var _a3, _b2;
-          return ((_a3 = feature == null ? void 0 : feature.layer) == null ? void 0 : _a3.id) === layerId && ((_b2 = feature == null ? void 0 : feature.properties) == null ? void 0 : _b2.id);
-        });
-        if (match) return match;
+      if (!layers.length || typeof MAP.queryRenderedFeatures !== "function" || typeof MAP.project !== "function") return best;
+      const queryArea = isTouch ? [[point.x - radius, point.y - radius], [point.x + radius, point.y + radius]] : point;
+      let features = [];
+      try {
+        const queried = MAP.queryRenderedFeatures(queryArea, { layers });
+        if (Array.isArray(queried)) features = queried;
+      } catch {
+        return best;
       }
-      const point = (e == null ? void 0 : e.point) || getPointFromOriginalEvent(e == null ? void 0 : e.originalEvent);
-      if (!point) return null;
-      const originalEvent = e == null ? void 0 : e.originalEvent;
-      const isTouch = !!(((_a2 = originalEvent == null ? void 0 : originalEvent.changedTouches) == null ? void 0 : _a2.length) || ((_b = originalEvent == null ? void 0 : originalEvent.touches) == null ? void 0 : _b.length) || (originalEvent == null ? void 0 : originalEvent.pointerType) === "touch");
-      const queryArea = isTouch ? [
-        [point.x - PLACE_TAP_TOLERANCE_PX, point.y - PLACE_TAP_TOLERANCE_PX],
-        [point.x + PLACE_TAP_TOLERANCE_PX, point.y + PLACE_TAP_TOLERANCE_PX]
-      ] : point;
-      const features = MAP.queryRenderedFeatures(queryArea, { layers });
-      if (!Array.isArray(features) || !features.length) return null;
-      for (const layerId of PLACE_HIT_PRIORITY) {
-        const match = features.find((feature) => {
-          var _a3, _b2;
-          return ((_a3 = feature == null ? void 0 : feature.layer) == null ? void 0 : _a3.id) === layerId && ((_b2 = feature == null ? void 0 : feature.properties) == null ? void 0 : _b2.id);
-        });
-        if (match) return match;
+      const eventFeatures = Array.isArray(e.features) ? e.features : [];
+      const zoom = Number(typeof MAP.getZoom === "function" ? MAP.getZoom() : START.zoom);
+      const native = useNativeTouchDetailMarkers();
+      const ordered = [...features, ...eventFeatures].sort((a, b) => PLACE_HIT_PRIORITY.indexOf(a && a.layer && a.layer.id) - PLACE_HIT_PRIORITY.indexOf(b && b.layer && b.layer.id));
+      for (const feature of ordered) {
+        if (!feature || !feature.properties || !feature.geometry || feature.geometry.type !== "Point") continue;
+        const id = String(feature.properties.id || "");
+        if (!id || seen.has(id) || feature.properties.coordinateTrust === "invalid") continue;
+        const layer = feature.layer && feature.layer.id;
+        if (!layers.includes(layer)) continue;
+        if (feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL) continue;
+        if (layer === L_OVERVIEW_DOTS) {
+          if (zoom >= PLACE_DETAIL_MIN_ZOOM || favoriteSymbolMode()) continue;
+        } else if (native || zoom < PLACE_DETAIL_MIN_ZOOM || favoriteSymbolMode()) {
+          continue;
+        }
+        const center = MAP.project(feature.geometry.coordinates);
+        if (!center) continue;
+        consider(feature, id, center.x, center.y, !isTouch);
       }
-      return features.find((feature) => {
-        var _a3;
-        return (_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.id;
-      }) || null;
+      return best;
     }
     function bindPlaceLayerHandlers() {
-      var _a2, _b, _c, _d;
-      if (!MAP || ![L_AREA_HIT, L_HIT].some(hasLayer)) return;
-      if (MAP.__hgPlaceHandlers) {
-        const prev = MAP.__hgPlaceHandlers;
-        for (const layerId of prev.hoverLayers || [L_HIT]) {
-          MAP.off("mouseenter", layerId, prev.setPointer);
-          MAP.off("mouseleave", layerId, prev.clearPointer);
-        }
-        MAP.off("click", prev.handlePlaceClick);
-        MAP.off("dragstart", prev.markMapGesture);
-        MAP.off("zoomstart", prev.markMapGesture);
-        MAP.off("rotatestart", prev.markMapGesture);
-        MAP.off("dragend", prev.finishMapGesture);
-        MAP.off("zoomend", prev.finishMapGesture);
-        MAP.off("rotateend", prev.finishMapGesture);
-        (_a2 = prev.canvas) == null ? void 0 : _a2.removeEventListener("pointerdown", prev.handlePointerDown);
-        (_b = prev.canvas) == null ? void 0 : _b.removeEventListener("pointermove", prev.handlePointerMove);
-        (_c = prev.canvas) == null ? void 0 : _c.removeEventListener("pointerup", prev.handlePointerUp);
-        (_d = prev.canvas) == null ? void 0 : _d.removeEventListener("pointercancel", prev.handlePointerCancel);
-      }
+      if (!MAP || typeof MAP.getCanvas !== "function") return;
       const canvas = MAP.getCanvas();
+      if (!canvas || typeof canvas.addEventListener !== "function") return;
+      const container = typeof MAP.getCanvasContainer === "function" ? MAP.getCanvasContainer() : null;
+      const pointerTarget = container && typeof container.addEventListener === "function" ? container : canvas;
+      const releaseTarget = typeof window.addEventListener === "function" && typeof window.removeEventListener === "function" ? window : pointerTarget;
+      const hoverLayers = [L_AREA_HIT, L_HIT].filter(hasLayer);
+      const previous = MAP.__hgPlaceHandlers;
+      if (previous && previous.pointerTarget === pointerTarget && previous.hoverLayers.join("|") === hoverLayers.join("|")) return;
+      if (previous) {
+        for (const layerId of previous.hoverLayers) {
+          MAP.off("mouseenter", layerId, previous.setPointer);
+          MAP.off("mouseleave", layerId, previous.clearPointer);
+        }
+        MAP.off("click", previous.handlePlaceClick);
+        MAP.off("dragstart", previous.markMapGesture);
+        MAP.off("zoomstart", previous.markMapGesture);
+        MAP.off("rotatestart", previous.markMapGesture);
+        MAP.off("dragend", previous.finishMapGesture);
+        MAP.off("zoomend", previous.finishMapGesture);
+        MAP.off("rotateend", previous.finishMapGesture);
+        if (previous.pointerTarget && typeof previous.pointerTarget.removeEventListener === "function") {
+          previous.pointerTarget.removeEventListener("pointerdown", previous.handlePointerDown, true);
+          previous.pointerTarget.removeEventListener("pointermove", previous.handlePointerMove, true);
+        }
+        if (previous.releaseTarget && typeof previous.releaseTarget.removeEventListener === "function") {
+          previous.releaseTarget.removeEventListener("pointerup", previous.handlePointerUp, true);
+          previous.releaseTarget.removeEventListener("pointercancel", previous.handlePointerCancel, true);
+        }
+      }
+      const activePointers = /* @__PURE__ */ new Set();
       let pointerStart = null;
       let pointerMoved = false;
+      let pointerType = "";
       let mapGestureActive = false;
       let suppressPlaceClickUntil = 0;
-      let lastOpenedPlace = { id: null, at: 0 };
+      let lastOpenedPlace = { id: "", at: 0 };
       const prefetchFeature = (event) => {
-        var _a3, _b2, _c2;
         const feature = getPlaceFeatureFromEvent(event);
-        const id = (_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.id;
+        const id = feature && feature.properties && feature.properties.id;
         if (!id) return;
-        const place = PLACES.find((candidate) => String((candidate == null ? void 0 : candidate.id) || "") === String(id));
-        void ((_c2 = (_b2 = window.HGPlaceOpen) == null ? void 0 : _b2.preload) == null ? void 0 : _c2.call(_b2, place || id));
+        const place = PLACES.find((candidate) => String(candidate && candidate.id || "") === String(id));
+        const owner = window.HGPlaceOpen;
+        if (owner && typeof owner.preload === "function") void owner.preload(place || id);
       };
       const setPointer = (event) => {
         canvas.style.cursor = "pointer";
@@ -1503,55 +1636,65 @@
       const clearPointer = () => {
         canvas.style.cursor = "";
       };
-      const markMapGesture = () => {
-        mapGestureActive = true;
+      const suppressGestureClick = () => {
         pointerMoved = true;
         suppressPlaceClickUntil = Date.now() + PLACE_GESTURE_COOLDOWN_MS;
+      };
+      const markMapGesture = () => {
+        mapGestureActive = true;
+        suppressGestureClick();
       };
       const finishMapGesture = () => {
         mapGestureActive = false;
-        suppressPlaceClickUntil = Date.now() + PLACE_GESTURE_COOLDOWN_MS;
+        suppressGestureClick();
       };
       const handlePointerDown = (event) => {
-        pointerStart = { x: event.clientX, y: event.clientY };
-        pointerMoved = false;
+        const id = event.pointerId;
+        if (!activePointers.size) {
+          pointerStart = { id, x: event.clientX, y: event.clientY };
+          pointerMoved = false;
+          pointerType = String(event.pointerType || "");
+        }
+        activePointers.add(id);
+        if (activePointers.size > 1 || event.isPrimary === false) {
+          suppressGestureClick();
+          return;
+        }
         prefetchFeature({ originalEvent: event });
       };
       const handlePointerMove = (event) => {
-        if (!pointerStart || pointerMoved) return;
+        if (!pointerStart || pointerMoved || event.pointerId !== pointerStart.id) return;
         const dx = event.clientX - pointerStart.x;
         const dy = event.clientY - pointerStart.y;
-        if (Math.hypot(dx, dy) > PLACE_POINTER_MOVE_TOLERANCE_PX) {
-          pointerMoved = true;
-          suppressPlaceClickUntil = Date.now() + PLACE_GESTURE_COOLDOWN_MS;
-        }
+        if (Math.hypot(dx, dy) > PLACE_POINTER_MOVE_TOLERANCE_PX) suppressGestureClick();
       };
-      const handlePointerUp = () => {
-        if (pointerMoved) suppressPlaceClickUntil = Date.now() + PLACE_GESTURE_COOLDOWN_MS;
-        pointerStart = null;
+      const handlePointerUp = (event) => {
+        if (!activePointers.delete(event.pointerId)) return;
+        if (pointerMoved || activePointers.size) suppressGestureClick();
+        if (!activePointers.size) pointerStart = null;
       };
-      const handlePointerCancel = () => {
+      const handlePointerCancel = (event) => {
+        if (!activePointers.delete(event.pointerId)) return;
         pointerStart = null;
-        pointerMoved = true;
-        suppressPlaceClickUntil = Date.now() + PLACE_GESTURE_COOLDOWN_MS;
+        suppressGestureClick();
       };
       const handlePlaceClick = (e) => {
-        var _a3, _b2, _c2, _d2, _e, _f;
         const now = Date.now();
-        if (mapGestureActive || pointerMoved || now < suppressPlaceClickUntil) return;
-        const feature = getPlaceFeatureFromEvent(e);
-        const id = (_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.id;
-        if (!id) return;
-        if (lastOpenedPlace.id === id && now - lastOpenedPlace.at < PLACE_GESTURE_COOLDOWN_MS) return;
+        if (mapGestureActive || pointerMoved || activePointers.size || now < suppressPlaceClickUntil) return;
+        const original = e && e.originalEvent;
+        const touchInput = pointerType === "touch" || pointerType === "pen" || !pointerType && useNativeTouchDetailMarkers();
+        const feature = getPlaceFeatureFromEvent({ ...e, touchInput });
+        const id = feature && feature.properties && feature.properties.id;
+        if (!id || lastOpenedPlace.id === id && now - lastOpenedPlace.at < PLACE_GESTURE_COOLDOWN_MS) return;
         lastOpenedPlace = { id, at: now };
-        (_b2 = e == null ? void 0 : e.preventDefault) == null ? void 0 : _b2.call(e);
-        (_d2 = (_c2 = e == null ? void 0 : e.originalEvent) == null ? void 0 : _c2.preventDefault) == null ? void 0 : _d2.call(_c2);
-        (_f = (_e = e == null ? void 0 : e.originalEvent) == null ? void 0 : _e.stopPropagation) == null ? void 0 : _f.call(_e);
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+        if (original && typeof original.preventDefault === "function") original.preventDefault();
+        if (original && typeof original.stopPropagation === "function") original.stopPropagation();
         onPlaceClick(id);
       };
-      const hoverLayers = [L_AREA_HIT, L_HIT].filter(hasLayer);
       MAP.__hgPlaceHandlers = {
-        canvas,
+        pointerTarget,
+        releaseTarget,
         hoverLayers,
         setPointer,
         clearPointer,
@@ -1563,10 +1706,10 @@
         handlePointerCancel,
         handlePlaceClick
       };
-      canvas.addEventListener("pointerdown", handlePointerDown, { passive: true });
-      canvas.addEventListener("pointermove", handlePointerMove, { passive: true });
-      canvas.addEventListener("pointerup", handlePointerUp, { passive: true });
-      canvas.addEventListener("pointercancel", handlePointerCancel, { passive: true });
+      pointerTarget.addEventListener("pointerdown", handlePointerDown, { passive: true, capture: true });
+      pointerTarget.addEventListener("pointermove", handlePointerMove, { passive: true, capture: true });
+      releaseTarget.addEventListener("pointerup", handlePointerUp, { passive: true, capture: true });
+      releaseTarget.addEventListener("pointercancel", handlePointerCancel, { passive: true, capture: true });
       for (const layerId of hoverLayers) {
         MAP.on("mouseenter", layerId, setPointer);
         MAP.on("mouseleave", layerId, clearPointer);
@@ -1581,9 +1724,11 @@
     }
     function moveMarkersOnTop() {
       if (!MAP) return;
-      [L_AREA_GLOW, L_GLOW, L_AREA_DOTS, L_DOTS, L_LAB, L_AREA_LAB, L_HIT, L_AREA_HIT].forEach((id) => {
-        if (MAP.getLayer(id)) MAP.moveLayer(id);
-      });
+      const desired = [L_OVERVIEW_DOTS, L_AREA_GLOW, L_GLOW, L_AREA_DOTS, L_DOTS, L_LAB, L_AREA_LAB, L_HIT, L_AREA_HIT].filter((id) => MAP.getLayer(id));
+      const style = typeof MAP.getStyle === "function" ? MAP.getStyle() : null;
+      const layers = style && Array.isArray(style.layers) ? style.layers : [];
+      if (desired.length && layers.length >= desired.length && desired.every((id, i) => layers[layers.length - desired.length + i].id === id)) return;
+      for (const id of desired) MAP.moveLayer(id);
     }
     function ensureMarkers() {
       if (!MAP || !styleReady || !mapReady || isApplyingStyle) return;

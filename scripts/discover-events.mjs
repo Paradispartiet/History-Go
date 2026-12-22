@@ -90,7 +90,7 @@ const venueHosts = {
   munch_museet:"www.munch.no", operahuset:"www.operaen.no",
   nationaltheatret:"www.nationaltheatret.no", det_norske_teatret:"www.detnorsketeatret.no",
   rockefeller:"www.rockefeller.no", john_dee:"www.rockefeller.no", sentrum_scene:"www.rockefeller.no",
-  litteraturhuset:"www.litteraturhuset.no", kunstnernes_hus:"kunstnerneshus.no", astrup_fearnley:"www.afmuseet.no", nasjonalmuseet:"www.nasjonalmuseet.no"
+  litteraturhuset:"www.litteraturhuset.no", kunstnernes_hus:"kunstnerneshus.no", astrup_fearnley:"www.afmuseet.no", nasjonalmuseet:"www.nasjonalmuseet.no", vega_scene:"www.vegascene.no"
 };
 function validatedUrl(source,places){
   const url=new URL(source.url);
@@ -954,12 +954,96 @@ function verifyMuseumProgramme(){
  if(checks.some(x=>!x))throw Error("Museum programme fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
  return checks.length;
 }
-const checks=verifyMuseumProgramme()+verifyCulturalDetailAdapter()+verifyCultureAdapter()+verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter()+verifyNationalAdapter()+verifyDntAdapter()+verifyConcertAdapter();
+// Confirm a calendar candidate against its exact linked museum detail page.
+// Never infer the year from the candidate itself. Evidence remains review-only.
+function astrupDetailProof(html,c,now){
+ const source={place_id:"astrup_fearnley",url:culturalSources.astrup_fearnley.index};
+ const norm=x=>typeof x==="string"?x.normalize("NFKC").replace(/[–—]/g,"-").replace(/\s+/g," ").trim().toLowerCase():"";
+ const fail=reason=>({status:"held",reason});
+ if(c.place_id!==source.place_id||c.source_url!==source.url||c.evidence_kind!=="museum_calendar_card"||!c.detail_url||cultureLink(c.detail_url,source)!==c.detail_url)return fail("unverified_card_link");
+ const body=html.replace(/<!--[\s\S]*?-->|<(script|style|nav|footer)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+ const heads=[...body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/gi)];
+ if(heads.length!==1||norm(operaText(heads[0][1]))!==norm(c.title))return fail("detail_title_unconfirmed");
+ const next=body.slice(heads[0].index+heads[0][0].length).split(/<h[1-3]\b/i)[0];
+ const text=operaText(next);
+ if(/\b(avlyst|utsatt|cancelled|canceled|postponed)\b/i.test(text))return fail("status_requires_review");
+ const month=["jan","feb","mar","apr","mai","jun","jul","aug","sep","okt","nov","des"];
+ const date=/\b(\d{1,2})\.?\s+(jan(?:uar)?|feb(?:ruar)?|mar(?:s)?|apr(?:il)?|mai|jun(?:i)?|jul(?:i)?|aug(?:ust)?|sep(?:tember)?|okt(?:ober)?|nov(?:ember)?|des(?:ember)?)\.?\s+(\d{4})\s*[,–—-]?\s*(?:kl\.\s*)?(\d{2})[.:](\d{2})\s*[-–—]\s*(\d{2})[.:](\d{2})(?!\d)/gi;
+ const slots=new Map();
+ for(const m of text.matchAll(date)){
+  const day=cultureDate(+m[1],month.indexOf(m[2].toLowerCase().slice(0,3))+1,+m[3],null,now);
+  const start=day&&operaStart(day,m[4]+":"+m[5]),end=day&&operaStart(day,m[6]+":"+m[7]);
+  if(start&&end&&Date.parse(end)>Date.parse(start))slots.set(start+"|"+end,{start,end,evidence:m[0]});
+ }
+ if(slots.size!==1)return fail("explicit_detail_year_or_single_slot_unconfirmed");
+ const row=[...slots.values()][0];
+ if(row.start!==c.start||row.end!==c.end)return fail("calendar_detail_time_conflict");
+ return {status:"confirmed_review",...row,year_inferred:false,detail_url:c.detail_url};
+}
+function verifyAstrupDetailProof(){
+ const now="2026-12-15T08:00:00Z",url=culturalSources.astrup_fearnley.index;
+ const c={place_id:"astrup_fearnley",source_url:url,detail_url:url+"test/",title:"Test | Foredrag",start:"2027-01-20T17:30:00+01:00",end:"2027-01-20T18:30:00+01:00",evidence_kind:"museum_calendar_card"};
+ const page=(row="20. januar 2027, kl. 17:30–18:30",title=c.title)=>"<h1>"+title+"</h1><p>"+row+"</p><h2>Andre arrangementer</h2><p>21. januar 2027, 17:30–18:30</p>";
+ const run=(html=page(),entry=c)=>astrupDetailProof(html,entry,now);
+ const checks=[run().status==="confirmed_review",run().year_inferred===false,run(page("20. jan, 17:30–18:30")).status==="held",run(page("20. januar 2026, 17:30–18:30")).status==="held",run(page("20. januar 2027, 17:30–19:30")).reason==="calendar_detail_time_conflict",run(page(undefined,"Annet")).status==="held",run(page(),{...c,detail_url:"https://evil.example/arrangementer/test/"}).status==="held",run(page(),{...c,detail_url:url+"test/?x=1"}).status==="held",run(page("Avlyst 20. januar 2027, 17:30–18:30")).status==="held",run(page("20. januar 2027, 17:30–18:30 21. januar 2027, 17:30–18:30")).status==="held",run(page("20. jan. 2027, 17.30–18.30")).status==="confirmed_review",run(page("20. januar 2027, 17:30–18:30 20. januar 2027, 17:30–18:30")).status==="confirmed_review"];
+ if(checks.some(x=>!x))throw Error("Astrup detail proof fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
+ return checks.length;
+}
+// Voksenfri film club: explicit season/year and film start, never infer end from film length.
+const vegaUrl="https://www.vegascene.no/nyheter/voksenfri";
+function vegaCalendar(html,source,existing,now){
+ const candidates=[],issues=[],seasons=[],seen=new Set();let rows=0;
+ const empty=()=>({candidates,issues,seasons,rows,matched:0});
+ if(source.place_id!=="vega_scene"||source.url!==vegaUrl)return empty();
+ const body=html.replace(/<!--[\s\S]*?-->|<(script|style|nav|footer)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+ const headings=[...body.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]\s*>/gi)];
+ const title=headings.find(h=>/^<h1\b/i.test(h[0]));
+ if(!title||operaText(title[1]).toLowerCase()!=="voksenfri"){issues.push({reason:"vega_heading_unconfirmed"});return empty();}
+ const sections=headings.map((h,i)=>({h,i,m:operaText(h[1]).match(/^PROGRAM\s+(VÅREN|HØSTEN)\s+(20\d{2})\s*:?\s*$/iu)})).filter(x=>x.m);
+ const intro=operaText(body.slice(title.index,sections[0]?.h.index??title.index));
+ if(!/15[.:]00\s+Filmvisning\s+i\s+kinosal/i.test(intro)||!/9\s*[-–]\s*12\s*år/i.test(intro)||!/\bgratis\b/i.test(intro)||!/\bdrop[- ]in\b/i.test(intro)){issues.push({reason:"vega_film_club_context_unconfirmed"});return empty();}
+ const norm=v=>v.normalize("NFKC").replace(/[–—]/g,"-").replace(/\s+/g," ").trim().toLowerCase();
+ for(const {h,i,m} of sections){
+  const season=m[1].toLowerCase(),year=+m[2];seasons.push({season,year});
+  const content=body.slice(h.index+h[0].length,headings.slice(i+1).find(x=>/^<h[1-3]\b/i.test(x[0]))?.index??body.length);
+  // Preserve line boundaries instead of merging programme rows into prose.
+  const lines=content.split(/<\/(?:p|li|div)>|<br\s*\/?>/gi).map(operaText).filter(Boolean);
+  for(const line of lines){
+   const v=line.match(/^(\d{1,2})\.(\d{1,2})\s*:\s*(.+?)\s*\((\d{4}),\s*(\d{1,3})\s*min\.?\)\s*$/u);
+   if(!v)continue;rows++;
+   const month=+v[2],film=v[3].trim(),minutes=+v[5];
+   if((season==="våren"?month>6:month<7)||minutes<1||minutes>240||!film||film.length>180){issues.push({reason:"invalid_vega_programme_row",line});continue;}
+   const day=cultureDate(+v[1],month,year,"tirsdag",now),start=day&&operaStart(day,"15:00");
+   if(!start)continue;
+   const title="Voksenfri filmklubb: "+film,key=JSON.stringify([start,norm(title)]);
+   if(seen.has(key))continue;seen.add(key);
+   const exact=existing.filter(e=>e.place_id==="vega_scene"&&e.source_url===vegaUrl&&norm(e.title)===norm(title)&&Date.parse(e.start)===Date.parse(start));
+   const sameDay=existing.some(e=>e.place_id==="vega_scene"&&e.source_url===vegaUrl&&e.start.slice(0,10)===day);
+   candidates.push({action:exact.length>1?"ambiguous_match":exact.length===1?"matched":sameDay?"title_review":"html_calendar_review",existing_id:exact.length===1?exact[0].id:null,place_id:"vega_scene",title,start,end:"",source_url:vegaUrl,event_type:"ScreeningEvent",structured_status:"",evidence_kind:"vega_film_club_programme",year_inferred:false,film_minutes:minutes});
+  }
+ }
+ // A missing current season is a source coverage issue, not a cancellation.
+ const today=osloDate.format(new Date(now));
+ const future=existing.filter(e=>e.place_id==="vega_scene"&&e.source_url===vegaUrl&&e.start.slice(0,10)>=today);
+ const uncovered=future.filter(e=>!seasons.some(x=>x.year===+e.start.slice(0,4)&&x.season===(+e.start.slice(5,7)<=6?"våren":"høsten")));
+ if(uncovered.length)issues.push({reason:"programme_season_not_observed",ids:uncovered.map(e=>e.id)});
+ return {candidates,issues,seasons,rows,matched:candidates.filter(c=>c.action==="matched").length};
+}
+function verifyVegaCalendar(){
+ const now="2026-12-16T08:00:00Z",source={place_id:"vega_scene",url:vegaUrl};
+ const old={id:"test",place_id:"vega_scene",source_url:vegaUrl,title:"Voksenfri filmklubb: Test",start:"2027-01-12T15:00:00+01:00",end:""};
+ const page=(rows="<p>12.01: Test (2020, 90 min)</p><p>19.01: Ny film (2022, 80 min)</p>",heading="PROGRAM VÅREN 2027:",intro="Gratis drop-in for 9–12 år. 15:00 Filmvisning i kinosal")=>"<h1>Voksenfri</h1><p>"+intro+"</p><h2>"+heading+"</h2>"+rows+"<h2>Kontakt</h2><p>26.01: Annet (2020, 90 min)</p>";
+ const run=(html=page(),entries=[old],src=source)=>vegaCalendar(html,src,entries,now),a=run();
+ const checks=[a.rows===2,a.matched===1,a.candidates.length===2,a.candidates[1]?.action==="html_calendar_review",a.candidates.every(c=>c.end===""&&!c.year_inferred),run(page("<p>12.01: Annen film (2020, 90 min)</p>")).candidates[0]?.action==="title_review",run(page(undefined,"PROGRAM HØSTEN 2026:")).issues.some(x=>x.reason==="programme_season_not_observed"),run(page(undefined,"PROGRAM VÅREN:")).candidates.length===0,run(page(undefined,undefined,"15:00 Teatergruppe")).candidates.length===0,run(page("<p>13.01: Feil ukedag (2020, 90 min)</p>")).candidates.length===0,run(page("<p>12.01: Test (2020, 90 min)</p><p>12.01: Test (2020, 90 min)</p>")).candidates.length===1,run(page("<p>23.02: Vinterferie (Ingen filmvisning)</p>")).candidates.length===0,run(page("<p>06.04: Ny film (2020, 90 min)</p>")).candidates[0]?.start==="2027-04-06T15:00:00+02:00",run(page(),[old],{...source,url:vegaUrl+"?x=1"}).candidates.length===0];
+ if(checks.some(x=>!x))throw Error("Vega fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
+ return checks.length;
+}
+const checks=verifyVegaCalendar()+verifyAstrupDetailProof()+verifyMuseumProgramme()+verifyCulturalDetailAdapter()+verifyCultureAdapter()+verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter()+verifyNationalAdapter()+verifyDntAdapter()+verifyConcertAdapter();
 console.log("Source discovery fixtures passed:",checks);
 if(process.argv.includes("--live")){
  const config=JSON.parse(readFileSync(new URL("../data/events/source-registry.json",import.meta.url),"utf8"));
  const existing=JSON.parse(readFileSync(new URL("../data/runtime/events-all.json",import.meta.url),"utf8"));
- if(config.schema_version!==1||!Array.isArray(config.sources)||config.sources.length>30)throw Error("Invalid source registry");
+ if(config.schema_version!==1||!Array.isArray(config.sources)||config.sources.length>40)throw Error("Invalid source registry");
  const manifest=JSON.parse(readFileSync(new URL("../data/events/events_manifest.json",import.meta.url),"utf8"));
  const places=new Set(manifest.files.map(x=>x.entity_id));
  const results=[], cache=new Map();
@@ -987,6 +1071,12 @@ if(process.argv.includes("--live")){
      result.candidates.push(...calendar.candidates);result.issues.push(...calendar.issues);
      if(calendar.candidates.length&&!result.structured)result.outcome="html_calendar_events_found";
    }
+   if(source.place_id==="vega_scene"&&source.url===vegaUrl){
+     const calendar=vegaCalendar(html,source,existing,new Date().toISOString());
+     result.candidates=calendar.candidates;result.issues.push(...calendar.issues);
+     result.calendar_diagnostics={rows:calendar.rows,accepted:calendar.candidates.length,matched:calendar.matched,seasons:calendar.seasons};
+     result.outcome=calendar.candidates.length?"html_calendar_events_found":"no_html_calendar_events";
+   }
    if(source.place_id==="nasjonalmuseet"&&source.programme_title){
      const calendar=museumProgramme(html,source,existing,new Date().toISOString());
      result.candidates=calendar.candidates;result.issues.push(...calendar.issues);
@@ -1008,6 +1098,19 @@ if(process.argv.includes("--live")){
     if(!cache.has(target.href))cache.set(target.href,fetchHtml(target));
     results.push(extractCandidates(await cache.get(target.href),source,existing));
   }catch(error){results.push({source_url:url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
+ }
+ // Probe only new, calendar-linked Astrup Fearnley rows (maximum 16).
+ const astrupDetailReview=[];
+ const astrupCards=results.filter(r=>r.place_id==="astrup_fearnley"&&r.source_url===culturalSources.astrup_fearnley.index).flatMap(r=>r.candidates||[]).filter(c=>c.action==="html_calendar_review"&&c.evidence_kind==="museum_calendar_card").slice(0,16);
+ for(const c of astrupCards){
+  try{
+   const source={place_id:c.place_id,url:c.detail_url,aliases:["astrup fearnley museet"],discovery_only:true};
+   const url=validatedUrl(source,places);
+   if(cultureLink(url.href,{place_id:c.place_id,url:culturalSources.astrup_fearnley.index})!==url.href)throw Error("Unexpected museum detail URL");
+   if(!cache.has(url.href))cache.set(url.href,fetchHtml(url));
+   const proof=astrupDetailProof(await cache.get(url.href),c,new Date().toISOString());
+   astrupDetailReview.push({title:c.title,calendar_start:c.start,calendar_end:c.end,detail_url:c.detail_url,...proof});
+  }catch(error){astrupDetailReview.push({title:c.title,calendar_start:c.start,calendar_end:c.end,detail_url:c.detail_url,status:"held",reason:"detail_fetch_failed",error:String(error.message)});}
  }
  const cultureDiscovered=results.flatMap(r=>r.cultural_links||[]);
  for(const detail of cultureDiscovered){
@@ -1055,7 +1158,7 @@ if(process.argv.includes("--live")){
    }catch(error){dntRendered={...dntRendered,error:String(error.message).slice(0,500)};}
  }
  const queue=consolidate(results);
- const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,discovered_detail_urls:discovered,cultural_discovered:cultureDiscovered,dnt_discovered:dntDiscovered,dnt_rendered:dntRendered,concert,results,queue};
+ const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,discovered_detail_urls:discovered,cultural_discovered:cultureDiscovered,astrup_detail_review:astrupDetailReview,dnt_discovered:dntDiscovered,dnt_rendered:dntRendered,concert,results,queue};
  writeFileSync("events-source-review.json",JSON.stringify(report,null,2)+"\n");
  console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,opera:results.find(x=>x.place_id==="operahuset")?.calendar_diagnostics||null,nationaltheatret:results.filter(x=>x.place_id==="nationaltheatret").map(x=>({url:x.source_url,...x.calendar_diagnostics})),dnt:{details:dntDiscovered.length,rows:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+(x.calendar_diagnostics?.rows||0),0),accepted:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+x.candidates.length,0)},dnt_rendered:dntRendered,concert,actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
 }

@@ -110,7 +110,7 @@
     button.className = "pc-photo-expand";
     button.setAttribute("aria-haspopup", "dialog");
     button.setAttribute("aria-controls", viewer.id);
-    button.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>';
+    button.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>';
     button.onclick = event => {
       event.preventDefault();
       event.stopPropagation();
@@ -129,13 +129,14 @@
     const roots = card.matches(".is-unified-place.is-place-sheet-direct") && card.getAttribute("aria-hidden") !== "true"
       ? [...card.querySelectorAll(".pc-sheet-shell, dialog[open]"), ...document.querySelectorAll(popup)] : [];
     for (const root of roots) for (const image of root.querySelectorAll("img")) {
+      // Badge artwork is an identity marker, not an expandable photograph.
+      if (image.closest("#pcBadgesIcon, .pc-badge-round-img, .pc-underbadge-thumb")) continue;
       // The QuizCard back already has its own expansion and reading controls.
       if (!image.naturalWidth || image.closest("[hidden], .pc-side-stack, .pc-card-face-back, .is-flipped .pc-card-face-front, [data-pc-editorial-source]")) continue;
       const box = image.getBoundingClientRect();
       if (!box.width || !box.height || getComputedStyle(image).visibility !== "visible") continue;
       const action = image.closest('button,a,summary,[role="button"],.pc-frontcard,.pc-round');
       const host = action?.matches("summary") ? action.closest(".pc-people-context-host") :
-        action?.id === "pcBadgesIcon" ? action.closest(".pc-heading-content") :
         (action || image.closest("picture") || image).parentElement;
       if (!host || !root.contains(host)) continue;
       const previous = controls.get(image);

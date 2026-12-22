@@ -186,7 +186,7 @@ test("Place Sheet bottom section bar scrolls horizontally without moving collect
 test("PlaceCard keeps a single full-width article on tablets and desktop", () => {
   const magazine = fs.readFileSync("css/place-card-magazine.css", "utf8");
   const index = fs.readFileSync("index.html", "utf8");
-  assert.match(index, /css\/place-card-magazine\.css\?v=20261217-inline1/);
+  assert.match(index, /css\/place-card-magazine\.css\?v=20261218-subtle-expand1/);
   assert.ok(index.indexOf("css/place-card-magazine.css") > index.indexOf("css/place-image-framing.css"));
   assert.match(magazine, /@media \(min-width:740px\)[\s\S]*?max-width:1200px;/);
   assert.doesNotMatch(magazine, /grid-template-areas:|grid-area:collections|border-left:1px/);
@@ -196,4 +196,16 @@ test("PlaceCard keeps a single full-width article on tablets and desktop", () =>
   assert.match(magazine, /data-pc-editorial-source/);
   assert.match(magazine, /pc-editorial-round-slot/);
   assert.match(index, /js\/ui\/place-card-image-viewer\.js/);
+});
+
+test("PlaceCard badge artwork has no photo zoom and other controls retain touch targets", () => {
+  const viewer = fs.readFileSync("js/ui/place-card-image-viewer.js", "utf8");
+  const magazine = fs.readFileSync("css/place-card-magazine.css", "utf8");
+  assert.match(viewer, /if \(image\.closest\("#pcBadgesIcon, \.pc-badge-round-img, \.pc-underbadge-thumb"\)\) continue;/);
+  assert.doesNotMatch(viewer, /action\?\.id === "pcBadgesIcon"/);
+  assert.match(viewer, /const size = small \? 28 : 40;/);
+  assert.match(magazine, /button\.pc-photo-expand\s*\{[^}]*width:40px;[^}]*height:40px;/);
+  assert.match(magazine, /button\.pc-photo-expand::before\s*\{[^}]*inset:5px;/);
+  assert.match(magazine, /button\.pc-photo-expand\.is-small\s*\{width:28px;height:28px\}/);
+  assert.match(magazine, /button\.pc-photo-expand\.is-small::before\s*\{inset:3px\}/);
 });
