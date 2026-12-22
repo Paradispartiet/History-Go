@@ -2,14 +2,14 @@ name: Akerselva inactive candidate acceptance
 on:
   pull_request:
     paths:
-      - 'data/places/**'
-      - 'data/leksikon/places/oslo/**'
-      - 'data/stories/stories_*.json'
       - 'scripts/preview-akerselva-radius-regeneration.mjs'
       - 'tests/akerselva-inactive-candidates.test.mjs'
       - '.github/workflows/akerselva-inactive-candidate-acceptance.yml'
 permissions:
   contents: read
+concurrency:
+  group: akerselva-inactive-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   inactive-candidates:
     runs-on: ubuntu-latest
