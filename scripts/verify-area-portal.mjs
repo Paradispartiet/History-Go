@@ -144,3 +144,13 @@ assert.equal(fallV50.length,2);
 assert.deepEqual(fallV50.map(e=>e.start),["2027-02-20T17:30:00+01:00","2027-02-21T17:30:00+01:00"]);
 assert.deepEqual(fallV50.map(e=>e.end),["2027-02-20T18:00:00+01:00","2027-02-21T18:45:00+01:00"]);
 assert.ok(fallV50.every(e=>e.additional_source_urls.includes("https://www.dansenshus.com/presse")&&e.source_url.startsWith("https://www.afmuseet.no/arrangementer/")));
+
+// V51 two existing places, first reviewed programme intake.
+const intakeV51 = ["evt_auto_blaa_julejazzen_20261225","evt_auto_blaa_gundelach_dj_20261226","evt_auto_blaa_frank_znort_20261227","evt_auto_blaa_gode_venner_20261231","evt_auto_blaa_zemzk_frie_arealer_20270102","evt_auto_blaa_frank_znort_20270103","evt_auto_blaa_skatebaard_rulefinn_20270108","evt_auto_blaa_frank_znort_20270110","evt_auto_blaa_frank_znort_20270117","evt_auto_blaa_courtesy_annette_k_20270123","evt_auto_blaa_frank_znort_20270124","evt_auto_blaa_enemy_spr1te_20270129","evt_auto_blaa_rnb_baby_20270130","evt_auto_blaa_frank_znort_20270131","evt_auto_blaa_scientist_20270204","evt_auto_blaa_frank_znort_20270207","evt_auto_blaa_the_ape_20270213","evt_auto_blaa_frank_znort_20270214","evt_auto_blaa_gustav1000_20270219","evt_auto_blaa_gustav1000_20270220","evt_auto_blaa_frank_znort_20270221","evt_auto_blaa_frank_znort_20270228","evt_auto_kulturkirken_jakob_litteratur_draumkvedet_20270109_2000","evt_auto_kulturkirken_jakob_litteratur_nyttaarskonsert_puls_20270110_1800","evt_auto_kulturkirken_jakob_litteratur_sada_trio_20270116_2000","evt_auto_kulturkirken_jakob_litteratur_mendelssohn_20270128_1900","evt_auto_kulturkirken_jakob_litteratur_miniatures_conversations_20270130_2000","evt_auto_kulturkirken_jakob_litteratur_gjoekungen_20270207_1300","evt_auto_kulturkirken_jakob_litteratur_geirr_lystrups_melodiskatt_20270210_1900","evt_auto_kulturkirken_jakob_litteratur_red_barn_tomren_20270212_2000","evt_auto_kulturkirken_jakob_litteratur_lewi_bergrud_trio_20270218_2000","evt_auto_kulturkirken_jakob_litteratur_tallest_man_on_earth_20270223_2000","evt_auto_kulturkirken_jakob_litteratur_tallest_man_on_earth_20270224_2000","evt_auto_kulturkirken_jakob_litteratur_interpuls_hat_city_life_20270225_1900"];
+const v51 = canonical.filter(e=>intakeV51.includes(e.id));
+assert.equal(v51.length,34);
+assert.equal(v51.filter(e=>e.place_id==="blaa").length,22);
+assert.equal(v51.filter(e=>e.place_id==="kulturkirken_jakob_litteratur").length,12);
+assert.ok(v51.filter(e=>e.place_id==="blaa").every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.start)&&e.end===""));
+assert.ok(v51.filter(e=>e.place_id==="kulturkirken_jakob_litteratur").every(e=>e.start.endsWith("+01:00")&&e.end===""));
+assert.equal(v51.filter(e=>e.description.includes("Utsolgt")).length,3);
