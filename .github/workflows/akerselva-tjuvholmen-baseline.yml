@@ -1,0 +1,39 @@
+name: Akerselva dependency - Tjuvholmen baseline
+on:
+  push:
+    branches:
+      - qa/akerselva-regeneration-isolated-20261215
+    paths:
+      - '.github/workflows/akerselva-tjuvholmen-baseline.yml'
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 241d2fc42e0b7f55391310901c43ad9f7b455723
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify exact baseline
+        run: test "$(git rev-parse HEAD)" = "241d2fc42e0b7f55391310901c43ad9f7b455723"
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Reproduce exact Tjuvholmen acceptance test without QuizCard patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset CHROME_BIN
+          node tests/tjuvholmen-structures-placecard-real-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tjuvholmen-baseline-evidence
+          path: artifacts/tjuvholmen-structures-browser/
+          if-no-files-found: warn
+          retention-days: 14
