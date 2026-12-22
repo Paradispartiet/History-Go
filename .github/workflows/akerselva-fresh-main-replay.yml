@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f9e2a6a9ffffc2ad1e149048f0ae0deaf89acc7d
+          ref: 5501799faab53f2c040c01013aad2d0857704adc
           path: canonical
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -32,7 +32,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "f9e2a6a9ffffc2ad1e149048f0ae0deaf89acc7d"
+          test "$(git rev-parse HEAD)" = "5501799faab53f2c040c01013aad2d0857704adc"
           test "$(git -C ../candidates rev-parse HEAD)" = "a6a5a2c4a1084f058ce6719e82d94e2a61fdecb3"
           for file in \
             data/places/religion/oslo/sagene_kirke/sagene_kirke.json \
