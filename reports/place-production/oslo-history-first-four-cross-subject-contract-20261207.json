@@ -1,0 +1,93 @@
+{
+  "schema": "history_go_cross_subject_knowledge_contract_review_v1",
+  "date": "2026-12-07",
+  "status": "blocked_pending_implementation",
+  "registry_source_ref": "00a2f119e2fbede4c475206494c7d10c8dc70c2f",
+  "research_source_ref": "a86053f3bda16594359a23a96d7486d815aaf1db",
+  "date_repair": {
+    "pr": 7758,
+    "commit": "984a9a7de58e64160a7299f62ade98c0d9a1132a",
+    "base": "00a2f119e2fbede4c475206494c7d10c8dc70c2f",
+    "status": "draft_not_merged",
+    "typecheck": "pass",
+    "core_tests": "33/33",
+    "storage_tests": "1/1",
+    "new_regression_tests": 14,
+    "browser": "not_run_missing_executable_download_http_403",
+    "remote_readback": "source_identical_and_local_tested_tree_matches_remote_tree",
+    "ci": "ordinary_checks_queued_no_manual_dispatch"
+  },
+  "canonical_unit": {
+    "registry": "data/knowledge/knowledge_units.generated.json",
+    "knowledge_unit_id": "ku_naeringsliv_oslo_byleksikon_beskrive_5542499a39",
+    "subject_id": "naeringsliv",
+    "emne_ids": [
+      "em_naering_teknologi_infrastruktur"
+    ],
+    "concept_ids": [
+      "co_naeringsliv_hovedbanen_939986df13",
+      "co_naeringsliv_christiania_eidsvoll_44b537dbde",
+      "co_naeringsliv_1854_a11f085c4e"
+    ],
+    "canonical_claim": "Oslo byleksikon beskriver at Norges første jernbanestrekning mellom Christiania og Eidsvoll åpnet 1. september 1854.",
+    "existing_quiz_ref": "naeringsliv_jernbaneverkstedet_lodalen_set_5_q2",
+    "source": "https://oslobyleksikon.no/side/Jernbaner"
+  },
+  "findings": [
+    {
+      "path": "js/knowledgeQuizMemory.ts",
+      "functions": [
+        "buildKnowledgeUnit",
+        "unitEntry"
+      ],
+      "finding": "Unit and read-model subject currently come from the quiz category/bundle, not a canonical registry lookup. The register itself is already correctly assigned to naeringsliv."
+    },
+    {
+      "path": "js/knowledgeV2.ts",
+      "functions": [
+        "entryIdentity",
+        "mergeEntry"
+      ],
+      "finding": "Read-model identity includes subject and target plus normalized text; merge spreads incoming metadata over previous metadata. These paths require cross-subject contract tests before reuse can be certified."
+    },
+    {
+      "path": "js/knowledgeQuizMemory.ts",
+      "functions": [
+        "memorySummary",
+        "rebuildIndexes",
+        "renderOverview"
+      ],
+      "finding": "Memory summaries count unit occurrences in bundles and indexes use bundle subject. Occurrence counts are not evidence of unique canonical-unit counts."
+    }
+  ],
+  "required_implementation_contract": [
+    "Resolve canonical metadata from the manifest-declared registries by exact ID; never infer subject from an ID prefix or rewrite the register to the encounter category.",
+    "Keep canonical text, subject, emne and concept links distinct from the encounter's quiz category, place, set, question and assessment evidence.",
+    "Keep per-question assessment/review evidence even when multiple encounters refer to one canonical unit.",
+    "Specify whether each displayed count represents encounters or unique canonical units; validate the aggregation before changing identity or counters.",
+    "Retain uncertain or failed metadata lookups explicitly unresolved; do not silently certify canonical ownership from delivery context."
+  ],
+  "required_regression_cases": [
+    "Existing Lodalen encounter in naeringsliv followed by Bånkall encounter in historie, and reverse order.",
+    "Repeated save/profile/reload remains idempotent with unchanged canonical ID, claim and subject.",
+    "Wrong answer in one encounter never creates mastery evidence; repetition retains question-specific context.",
+    "Missing registry ID, unavailable registry and conflicting canonical records produce explicit unresolved/error states.",
+    "Historical emne evidence remains attached to the encounter without replacing canonical naeringsliv links.",
+    "Date fix preserves the full exact canonical date end-to-end."
+  ],
+  "limits": [
+    "This is an implementation contract and metadata inspection, not a completed category repair.",
+    "No new canonical IDs, quiz edits, register edits or theory approval.",
+    "The isolated date repair does not reconstruct previously truncated personal storage."
+  ],
+  "quality": {
+    "correctness": 4,
+    "coverage": 2,
+    "editorial": 4,
+    "technical": 3,
+    "responsibility": 5,
+    "traceability": 4,
+    "total": 22,
+    "conclusion": "Overall integration remains blocked; date repair has an independent draft PR."
+  }
+}

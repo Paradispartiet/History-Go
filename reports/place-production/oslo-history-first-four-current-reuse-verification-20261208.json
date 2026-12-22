@@ -1,0 +1,98 @@
+{
+  "schema": "history_go_current_canonical_reuse_verification_v1",
+  "date": "2026-12-08",
+  "research_source_ref": "bc72fc3e4d9558741ccc79a179360f9514c2f81e",
+  "current_registry": {
+    "ref": "509b4a615194cad729a10e64178a1c341dd8a4ca",
+    "main_registry_units": 11793,
+    "unit": {
+      "schema": "history_go_knowledge_unit_v1",
+      "version": 1,
+      "knowledge_unit_id": "ku_naeringsliv_oslo_byleksikon_beskrive_5542499a39",
+      "subject_id": "naeringsliv",
+      "emne_ids": [
+        "em_naering_teknologi_infrastruktur"
+      ],
+      "unit_type": "fact",
+      "title": "Hovedbanen",
+      "summary": "Oslo byleksikon beskriver at Norges første jernbanestrekning mellom Christiania og Eidsvoll åpnet 1. september 1854.",
+      "canonical_claim": "Oslo byleksikon beskriver at Norges første jernbanestrekning mellom Christiania og Eidsvoll åpnet 1. september 1854.",
+      "concept_ids": [
+        "co_naeringsliv_hovedbanen_939986df13",
+        "co_naeringsliv_christiania_eidsvoll_44b537dbde",
+        "co_naeringsliv_1854_a11f085c4e"
+      ],
+      "term_ids": [],
+      "delivery_surfaces": [
+        "quiz",
+        "knowledge_page"
+      ],
+      "quiz_refs": [
+        "naeringsliv_jernbaneverkstedet_lodalen_set_5_q2"
+      ],
+      "sources": [
+        {
+          "source_id": "src_e87dcbe76be299d8",
+          "source_type": "web",
+          "title": "https://oslobyleksikon.no/side/Jernbaner",
+          "url": "https://oslobyleksikon.no/side/Jernbaner",
+          "claim_basis": "external_verified_claim"
+        },
+        {
+          "source_id": "src_quiz_87f512dbb581621c",
+          "source_type": "history_go_quiz_source",
+          "title": "data/quiz/naeringsliv/jernbaneverkstedet_lodalen_sets_merged.json · naeringsliv_jernbaneverkstedet_lodalen_set_5_q2",
+          "claim_basis": "Quizleveranse som peker til registrerte kilder."
+        }
+      ],
+      "status": "reviewed"
+    }
+  },
+  "staged_metadata_matches": {
+    "knowledge_unit_id": true,
+    "canonical_claim": true,
+    "subject_id": true,
+    "emne_ids": true,
+    "concept_ids": true
+  },
+  "duplicate_delivery_groups": [
+    {
+      "claim": "Jakob VI av Skottland og prinsesse Anna feiret bryllup i Christen Mules hus i Oslo i 1589.",
+      "question_ids": [
+        "oslo_ladegard_set1_new_03",
+        "oslo_ladegard_set2_new_03"
+      ],
+      "decision": "One canonical unit per identical claim at final materialization; no new IDs assigned here."
+    },
+    {
+      "claim": "Gangveien Justiskroken følger den vestligste av de tre historiske veigrenene ved Galgeberget.",
+      "question_ids": [
+        "galgeberg_set1_new_04",
+        "galgeberg_set5_new_04"
+      ],
+      "decision": "One canonical unit per identical claim at final materialization; no new IDs assigned here."
+    },
+    {
+      "claim": "Staten eksproprierte Oslo ladegård til jernbaneformål i forbindelse med utvidelsen av Østbanestasjonen.",
+      "question_ids": [
+        "oslo_ladegard_set3_new_01",
+        "oslo_ladegard_set6_new_07"
+      ],
+      "decision": "One canonical unit per identical claim at final materialization; no new IDs assigned here."
+    }
+  ],
+  "runtime_pr": {
+    "number": 7758,
+    "state": "open",
+    "draft": true,
+    "mergeable": false,
+    "merged": false
+  },
+  "limits": [
+    "Earlier exact comparison used d1c4ccd snapshot; not claimed current-global audit.",
+    "Only Hovedbanen unit freshly confirmed here; current subject registries not recounted.",
+    "Runtime mergeability requires investigation; no merge or activation performed.",
+    "Theory and case gates remain unresolved."
+  ],
+  "new_ids": 0
+}
