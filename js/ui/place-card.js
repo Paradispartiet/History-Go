@@ -1743,8 +1743,9 @@ if (!card) return;
     (typeof PEOPLE !== "undefined" && Array.isArray(PEOPLE)) ? PEOPLE :
     (Array.isArray(window.PEOPLE) ? window.PEOPLE : []);
 
-  const persons = place.id === "youngstorget" && Array.isArray(place.related_people_ids)
-    ? getPeopleForPlace(place.id).filter(person => place.related_people_ids.includes(person.id))
+  const curatedPeopleIds = Array.isArray(place.related_people_ids) ? place.related_people_ids : null;
+  const persons = place.id === "youngstorget" && curatedPeopleIds
+    ? getPeopleForPlace(place.id).filter(person => curatedPeopleIds.includes(person.id))
     : getPeopleForPlace(place.id);
   if (!window.HGAhaMusic?.state?.loaded && !PLACE_CARD_PROGRESSIVE_LOADS.music.has(placeId)) {
     PLACE_CARD_PROGRESSIVE_LOADS.music.add(placeId);

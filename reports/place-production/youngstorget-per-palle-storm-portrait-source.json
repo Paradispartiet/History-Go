@@ -2,7 +2,7 @@
   "schema": "history_go_place_portrait_source_handoff_v1",
   "place_id": "youngstorget",
   "person_id": "per_palle_storm",
-  "status": "source_verified_asset_pending",
+  "status": "source_and_assets_verified_activation_pending",
   "canonical_person_file": "data/people/politikk/oslo/people_politikk_oslo.json",
   "canonical_person_index": 23,
   "source": {
@@ -15,28 +15,76 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "credit": "Henrik Ørsted / Oslo Museum",
     "license_evidence": "https://snl.no/billedhugger",
-    "catalog_url": "https://www.oslobilder.no/OMU/OB.A8239",
+    "catalog_url": "https://www.oslobilder.no/OMU/OB.A8239?count=738&page=7&pos=649&query=%22Skulptur%22&search_context=1",
     "original_url": "https://media.snl.no/media/297005/standard_compressed_OB.A8239.jpg",
     "identity_evidence": "Oslo Museum identifies Per Palle Storm on the right and Boge Berg on the left."
   },
   "materialization": {
     "target_portrait": "bilder/people/per_palle_storm.webp",
     "target_card": "bilder/kort/people/per_palle_storm.webp",
-    "crop_status": "requires_visual_review",
-    "crop_instruction": "Crop the right-hand person's head and shoulders from the upright original; exclude the other person. Do not invent coordinates or upscale beyond useful source resolution.",
+    "crop_status": "visually_reviewed",
     "transformation": "Document the crop and retain CC BY-SA 4.0 and attribution.",
     "pipeline": "tools/people-image-pipeline.mts",
     "provider_limitation": "Current apply path records only Wikimedia Commons or Sceneweb. Do not mislabel SNL; use a provenance-preserving manual ingestion or extend provider support in a separately coordinated change.",
-    "activation": false
+    "activation": false,
+    "workflow_run": 49811441790,
+    "assets": [
+      {
+        "path": "reports/place-production/youngstorget-portrait-assets/original.jpg",
+        "dimensions": [
+          1159,
+          1200
+        ],
+        "sha256": "5fe22c5936868a9c989b0a49f3b3a7048cdb1316de108d61f43743474b9b70f7"
+      },
+      {
+        "path": "reports/place-production/youngstorget-portrait-assets/per_palle_storm-portrait.webp",
+        "dimensions": [
+          290,
+          290
+        ],
+        "crop": {
+          "x": 633,
+          "y": 350,
+          "width": 290,
+          "height": 290
+        },
+        "sha256": "60c9f1f04bb3462f1282645971a4b828fd20c29e06869c40ca268b825fd40810"
+      },
+      {
+        "path": "reports/place-production/youngstorget-portrait-assets/per_palle_storm-card.webp",
+        "dimensions": [
+          350,
+          420
+        ],
+        "crop": {
+          "x": 590,
+          "y": 325,
+          "width": 350,
+          "height": 420
+        },
+        "sha256": "2564002846ddd0d0783f8f759ec3b1f1dcd4ec4084e83f76ac68fb282c4c53b8"
+      }
+    ],
+    "review": {
+      "identity": "Confirmed right-hand person through Oslo Museum record OB.A8239; original and both crops inspected.",
+      "quality": "Face and shoulders isolated; other person excluded; archival softness and edge of foreground sculpture retained. No enlargement or generative alteration.",
+      "license": "CC BY-SA 4.0 shown in SNL image caption. Keep original credit, source page and crop disclosure with derivatives.",
+      "source_dimensions": [
+        1159,
+        1200
+      ],
+      "derivative_license": "CC BY-SA 4.0",
+      "method": "ImageMagick auto-orient, crop and WebP conversion, quality 94; no resizing."
+    }
   },
   "blockers": [
-    "Original JPEG download failed in execution environment",
-    "No crop or output file verified",
-    "Canonical image metadata and generated payload not yet updated"
+    "Canonical PEOPLE_IMAGES.md requires a supported provider and full licence/attribution contract; SNL is not yet supported by the current apply pipeline.",
+    "Activate only after provider approval and canonical person, attribution, generated place-open/Civication data, and browser checks are verified."
   ],
   "parallel_prs": [
     8169,
     8166
   ],
-  "reviewed_against_head": "70d8fa6e8b875102b7561d30e25b1b588976be62"
+  "reviewed_against_head": "13151be26e7352397aa561962d49a9e14bb622bf"
 }
