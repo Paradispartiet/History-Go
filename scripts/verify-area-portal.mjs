@@ -118,3 +118,12 @@ assert.equal(new Set(vega.map(e=>e.start)).size,10);
 assert.ok(vega.every(e=>e.start.endsWith("T15:00:00+01:00")&&e.end===""&&e.source_url==="https://www.vegascene.no/nyheter/voksenfri"&&e.description.includes("9–12 år")));
 assert.equal(filterCategory(vega,"film").length,10);
 assert.equal(selectEvents(vega,new Date("2026-12-16T08:00:00Z")).length,10);
+
+const majestets = canonical.filter(e=>e.id.startsWith("evt_auto_nationaltheatret_majestetsfornaermelse_"));
+assert.equal(majestets.length,13);
+assert.equal(new Set(majestets.map(e=>e.start)).size,13);
+assert.ok(majestets.every(e=>e.start.includes("T21:00:00")&&e.end===""&&e.description.includes("Hovedscenen")&&e.additional_source_urls.includes("https://www.nationaltheatret.no/forestillinger/majestetsfornaermelse")));
+assert.equal(majestets.filter(e=>e.start.endsWith("+02:00")).length,6);
+assert.equal(filterCategory(majestets,"stage").length,13);
+const studie = canonical.find(e=>e.id==="evt_auto_operahuset_studie_ringen_om_rhingullet_20270112_1700");
+assert.ok(studie&&studie.start==="2027-01-12T17:00:00+01:00"&&studie.end===""&&studie.description.includes("Formidlingssenteret"));
