@@ -130,8 +130,11 @@ try{
       return original?.(payload);
     };
    });
-   const tile=page.locator('button[data-pc-round-gallery-item="pcCategoryCollectionIcon"]');
+   const tile=page.locator('[data-pc-editorial-round="pcCategoryCollectionIcon"] > button.pc-editorial-round-button');
    await tile.waitFor({state:"visible",timeout:20000});
+   assert.equal(await tile.count(),1,tag+": one Structures editorial action");
+   await tile.scrollIntoViewIfNeeded();
+   assert.equal(await tile.isVisible(),true,tag+": actual editorial Structures action visible");
    await tile.click({timeout:20000});
    await page.waitForFunction(()=>window.__akerBryggeStructuresPopup?.kind==="structures",null,{timeout:30000});
    const popup=await page.evaluate(()=>window.__akerBryggeStructuresPopup);
