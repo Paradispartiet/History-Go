@@ -1,0 +1,43 @@
+name: Criciuma Casa Londres V561 one-time materialization
+on:
+  push:
+    branches:
+      - editorial/criciuma-casa-londres-v561-materialize
+    paths:
+      - '.github/workflows/criciuma-casa-londres-v561-materialize.yml'
+permissions:
+  contents: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: editorial/criciuma-casa-londres-v561-materialize
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Generate canonical Knowledge artifact and verify other candidate bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run knowledge:canonical:write
+          test "$(git hash-object data/knowledge/knowledge_units.generated.json)" = "5d01f1b75446e1187b684aa58e212cd2992ac014"
+          git diff --name-only
+          git diff --exit-code -- . ':!data/knowledge/knowledge_units.generated.json'
+          node scripts/build-fagverk-release-manifest.mjs --check
+          node scripts/build-place-open-payloads.mjs --check
+          node scripts/check-distinct-place-photos.mjs --place data/places/by/america/brazil/criciuma/places_criciuma_01/criciuma_casa_londres.json --require-both
+      - name: Commit only the canonical artifact and remove this one-time workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/knowledge/knowledge_units.generated.json
+          git rm .github/workflows/criciuma-casa-londres-v561-materialize.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Materialize canonical Casa Londres content artifact"
+          git push origin HEAD:editorial/criciuma-casa-londres-v561-materialize
