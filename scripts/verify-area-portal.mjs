@@ -127,3 +127,14 @@ assert.equal(majestets.filter(e=>e.start.endsWith("+02:00")).length,6);
 assert.equal(filterCategory(majestets,"stage").length,13);
 const studie = canonical.find(e=>e.id==="evt_auto_operahuset_studie_ringen_om_rhingullet_20270112_1700");
 assert.ok(studie&&studie.start==="2027-01-12T17:00:00+01:00"&&studie.end===""&&studie.description.includes("Formidlingssenteret"));
+
+// V49 explicit dates: exact selected IDs, rather than a permanent cap on future programme growth.
+const reviewedV49 = ["evt_auto_kunstnernes_hus_velkommen_til_familien_20261229_1500","evt_auto_kunstnernes_hus_velkommen_til_familien_20261230_1345","evt_auto_kunstnernes_hus_werwulf_20270115_1900","evt_auto_kunstnernes_hus_club_kid_20270108_1845","evt_auto_kunstnernes_hus_fatherland_20261229_1700","evt_auto_kunstnernes_hus_fatherland_20261230_1800","evt_auto_kunstnernes_hus_wicker_20261230_1545","evt_auto_litteraturhuset_mot_hat_med_kunnskap_og_trygghet_20270127_1300","evt_auto_litteraturhuset_billedanalyse_iii_20270209_1730","evt_auto_litteraturhuset_billedanalyse_iii_20270216_1730","evt_auto_litteraturhuset_billedanalyse_iii_20270223_1730","evt_auto_litteraturhuset_billedanalyse_iii_20270302_1730"];
+const v49 = canonical.filter(e=>reviewedV49.includes(e.id));
+assert.equal(v49.length,12);
+assert.equal(new Set(v49.map(e=>e.id)).size,12);
+assert.ok(v49.every(e=>Date.parse(e.end)>Date.parse(e.start)&&e.start.endsWith("+01:00")&&e.end.endsWith("+01:00")&&e.source_url.startsWith("https://")));
+assert.equal(filterCategory(v49,"film").length,7);
+const billed = v49.filter(e=>e.id.startsWith("evt_auto_litteraturhuset_billedanalyse_iii_"));
+assert.equal(billed.length,4);
+assert.ok(billed.every(e=>e.description.includes("felles påmelding")&&e.description.includes("ikke en selvstendig billett")));
