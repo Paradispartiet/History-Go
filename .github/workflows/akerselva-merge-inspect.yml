@@ -1,0 +1,20 @@
+name: Inspect Akerselva merge conflicts
+on:
+  push:
+    branches: [release/akerselva-quiz-knowledge-20261223]
+    paths: [.github/workflows/akerselva-merge-inspect.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git fetch origin main
+          git merge --no-commit --no-ff origin/main || true
+          echo "CONFLICTS"
+          git diff --name-only --diff-filter=U
+          git merge --abort || true
