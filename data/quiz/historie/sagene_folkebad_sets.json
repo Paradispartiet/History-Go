@@ -1,0 +1,1268 @@
+{
+  "targetId": "sagene_folkebad",
+  "categoryId": "historie",
+  "sources": {
+    "src_sagene_folkebad_01": "https://oslobyleksikon.no/side/Sagene_bad",
+    "src_sagene_folkebad_02": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+    "src_sagene_folkebad_03": "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
+    "src_sagene_folkebad_04": "https://sagenefolkebad.no/historie",
+    "src_sagene_folkebad_05": "https://marywoodthesisresearch.wordpress.com/wp-content/uploads/2014/03/riegl_the-modern-cult-of-monuments_sm.pdf",
+    "src_sagene_folkebad_06": "https://www.vartoslo.no/byantikvaren-bydel-sagene-marit-kristine-vea/fredag-apnet-sagene-folkebad-for-allmennheten-jeg-liker-det-nakenbadeinitiativet-det-er-det-deiligste-a-holde-pa-med/822503"
+  },
+  "production_context": {
+    "manifest_category": "historie",
+    "profile": "narrow_3x7",
+    "standard_version": "3.4",
+    "source_brief": "data/quiz/production_briefs/historie/sagene_folkebad.json",
+    "context_artifact": "data/quiz/production_context/historie/sagene_folkebad.json",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "his_industri_arbeid_sosialhistorie",
+      "his_velferd_rett_hverdagsliv",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_sosialhistorie_hverdagsliv",
+      "em_his_boligpolitikk_materiell_velferd",
+      "em_his_kulturminner_bevaring"
+    ],
+    "topic_hook_ids": [
+      "his_kulturminneutvelgelse_verdi"
+    ],
+    "method_ids": [
+      "met_sporlesning",
+      "met_for_etter_historisk",
+      "met_velferdsordningsanalyse"
+    ],
+    "thinker_ids": [
+      "alois_riegl"
+    ],
+    "works": [
+      "The Modern Cult of Monuments"
+    ],
+    "source_review_status": "partial",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/historie/sagene_folkebad_sets.json",
+        "data/quiz/production_context/historie/sagene_folkebad.json"
+      ],
+      "active_before": {
+        "sets": 0,
+        "questions": 0
+      },
+      "decisions": [],
+      "knowledge_migration": {
+        "status": "checked_new_target_preserve_existing_registry"
+      }
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Avgrenset stedsquiz med tre sett om dokumenterte fakta, lokale sammenhenger og faglig perspektiv. 21 læringspunkter fra de registrerte kildene."
+    },
+    "held_back_candidates": [
+      {
+        "reason": "Partial evidence and final profile review remain open; no activation."
+      }
+    ],
+    "theory_start_phase": "final",
+    "method_start_phase": "final"
+  },
+  "sets": [
+    {
+      "set_id": "historie_sagene_folkebad_set_1",
+      "level": 1,
+      "order": 1,
+      "phase": "opening",
+      "questions": [
+        {
+          "id": "sagene_folkebad_q_01",
+          "quiz_id": "historie_sagene_folkebad_set_1_q1",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvorfor ble folkebadet anlagt i en arbeiderbydel?",
+          "options": [
+            "Manglende skoleplasser",
+            "Manglende vaskemuligheter hjemme",
+            "Mangel på fabrikkarbeid",
+            "Mangel på kollektivtransport"
+          ],
+          "answer": "Manglende vaskemuligheter hjemme",
+          "answerIndex": 1,
+          "knowledge": "Sagene folkebad ble anlagt for arbeidere i boliger uten innlagt vann.",
+          "difficulty": 1,
+          "question_type": "context",
+          "emne_id": "em_his_boligpolitikk_materiell_velferd",
+          "source": [
+            "src_sagene_folkebad_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_01",
+          "claim_basis": "Badet ble anlagt for arbeidere uten innlagt vann i boligen.",
+          "concepts": [
+            "folkehygiene",
+            "arbeiderbolig"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_sagene_folkebad_ble_anla_5778e4bfc7",
+          "knowledge_unit_ids": [
+            "ku_historie_sagene_folkebad_ble_anla_5778e4bfc7"
+          ],
+          "concept_ids": [
+            "co_historie_folkehygiene_1f4dc817f5",
+            "co_historie_arbeiderbolig_cab18726b3"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_02",
+          "quiz_id": "historie_sagene_folkebad_set_1_q2",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvem tegnet det opprinnelige badet?",
+          "options": [
+            "Balthazar Lange",
+            "Christian Fürst",
+            "Ove Ekman",
+            "Hagbarth Schytte-Berg"
+          ],
+          "answer": "Hagbarth Schytte-Berg",
+          "answerIndex": 3,
+          "knowledge": "Hagbarth Schytte-Berg (også skrevet Hagbart) tegnet badet.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_sagene_folkebad_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_02",
+          "claim_basis": "Badet ble tegnet av Hagbart Schytte-Berg.",
+          "concepts": [
+            "folkebad",
+            "arkitektur"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_hagbarth_schytte_berg_og_5fc8c94091",
+          "knowledge_unit_ids": [
+            "ku_historie_hagbarth_schytte_berg_og_5fc8c94091"
+          ],
+          "concept_ids": [
+            "co_historie_folkebad_7d7a8abecf",
+            "co_historie_arkitektur_62c619da83"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_03",
+          "quiz_id": "historie_sagene_folkebad_set_1_q3",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvilke badetilbud fantes før svømmehallen kom?",
+          "options": [
+            "Dusj-, kar- og fotbad",
+            "Bare svømmebasseng",
+            "Kun badstuer",
+            "Kun karbad"
+          ],
+          "answer": "Dusj-, kar- og fotbad",
+          "answerIndex": 0,
+          "knowledge": "Badet tilbød dusjer, karbad og fotbad.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "source": [
+            "src_sagene_folkebad_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_03",
+          "claim_basis": "Anlegget hadde dusj, karbad og fotbad.",
+          "concepts": [
+            "folkebad",
+            "hygiene"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_badet_tilb_d_dusjer_karb_944fbfe123",
+          "knowledge_unit_ids": [
+            "ku_historie_badet_tilb_d_dusjer_karb_944fbfe123"
+          ],
+          "concept_ids": [
+            "co_historie_folkebad_7d7a8abecf",
+            "co_historie_hygiene_27026c55bf"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_04",
+          "quiz_id": "historie_sagene_folkebad_set_1_q4",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvem stilte tomten til rådighet?",
+          "options": [
+            "En privat skole",
+            "Kirken",
+            "Kommunen",
+            "En fagforening"
+          ],
+          "answer": "Kommunen",
+          "answerIndex": 2,
+          "knowledge": "Kommunen ga tomten, mens et legat fra Kristiania Brændevinssamlag finansierte badet.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_boligpolitikk_materiell_velferd",
+          "source": [
+            "src_sagene_folkebad_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_04",
+          "claim_basis": "Kommunen avga tomten; Kristiania Brændevinssamlags legat finansierte badet.",
+          "concepts": [
+            "kommunal tomt",
+            "offentlig bad"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_kommunen_ga_tomten_mens__a88d72cb94",
+          "knowledge_unit_ids": [
+            "ku_historie_kommunen_ga_tomten_mens__a88d72cb94"
+          ],
+          "concept_ids": [
+            "co_historie_kommunal_tomt_4ad66eb3e1",
+            "co_historie_offentlig_bad_5aa227754d"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_05",
+          "quiz_id": "historie_sagene_folkebad_set_1_q5",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvilken skole ble knyttet til svømmehallen?",
+          "options": [
+            "Bjølsen skole",
+            "Ila skole",
+            "Sagene skole",
+            "Grünerløkka skole"
+          ],
+          "answer": "Sagene skole",
+          "answerIndex": 2,
+          "knowledge": "På 1920-tallet ble badet utvidet med svømmebasseng i tilknytning til Sagene skole.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_boligpolitikk_materiell_velferd",
+          "source": [
+            "src_sagene_folkebad_01",
+            "src_sagene_folkebad_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_05",
+          "claim_basis": "På 1920-tallet fikk anlegget et basseng på 12,5 meter. Bassenget ble knyttet til Sagene skole.",
+          "concepts": [
+            "svømmeopplæring"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            },
+            {
+              "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Fortidsminneforeningen, avsnittene om 1926-utforming, fredning, tekniske anlegg, materialfunn, restaureringsvalg og tidslinje: kontrollert skolefunksjon, 2019-kontrakt, fliser/fargespor, Byantikvaren og teknisk flytting.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_folkebad_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_pa_1920_tallet_ble_badet_f402463569",
+          "knowledge_unit_ids": [
+            "ku_historie_pa_1920_tallet_ble_badet_f402463569"
+          ],
+          "concept_ids": [
+            "co_historie_sv_mmeoppl_ring_901ca392c2"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_06",
+          "quiz_id": "historie_sagene_folkebad_set_1_q6",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvilken type finansiering bidro til oppføringen av folkebadet?",
+          "options": [
+            "Et lån fra Sagene skole",
+            "Et legat fra Kristiania Brændevinssamlag",
+            "En avgift på trikkebilletter",
+            "En gave fra Grünerfamilien"
+          ],
+          "answer": "Et legat fra Kristiania Brændevinssamlag",
+          "answerIndex": 1,
+          "knowledge": "Kommunen stilte tomten til rådighet, mens et legat fra Kristiania Brændevinssamlag finansierte badet.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_boligpolitikk_materiell_velferd",
+          "source": [
+            "src_sagene_folkebad_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_06",
+          "claim_basis": "Kommunen avga tomten; Kristiania Brændevinssamlags legat finansierte badet.",
+          "concepts": [
+            "legat",
+            "finansiering"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_kommunen_stilte_tomten_t_8052d43b59",
+          "knowledge_unit_ids": [
+            "ku_historie_kommunen_stilte_tomten_t_8052d43b59"
+          ],
+          "concept_ids": [
+            "co_historie_legat_1fa5f1762f",
+            "co_historie_finansiering_b4503a25d4"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_07",
+          "quiz_id": "historie_sagene_folkebad_set_1_q7",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hva ble tilført badeanlegget på 1920-tallet?",
+          "options": [
+            "Et 25 meter langt svømmebasseng",
+            "Et 50 meter langt svømmebasseng",
+            "Et 75 meter langt svømmebasseng",
+            "Et 12,5 meter langt svømmebasseng"
+          ],
+          "answer": "Et 12,5 meter langt svømmebasseng",
+          "answerIndex": 3,
+          "knowledge": "På 1920-tallet fikk anlegget et basseng på 12,5 meter.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_boligpolitikk_materiell_velferd",
+          "source": [
+            "src_sagene_folkebad_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_07",
+          "claim_basis": "På 1920-tallet fikk anlegget et basseng på 12,5 meter.",
+          "concepts": [
+            "svømmebasseng"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_pa_1920_tallet_fikk_anle_38d7c2fa7f",
+          "knowledge_unit_ids": [
+            "ku_historie_pa_1920_tallet_fikk_anle_38d7c2fa7f"
+          ],
+          "concept_ids": [
+            "co_historie_sv_mmebasseng_04e8fb2b63"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Badets opprinnelse og tilbud"
+    },
+    {
+      "set_id": "historie_sagene_folkebad_set_2",
+      "level": 2,
+      "order": 2,
+      "phase": "bridge",
+      "questions": [
+        {
+          "id": "sagene_folkebad_q_08",
+          "quiz_id": "historie_sagene_folkebad_set_2_q1",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvem gjenåpnet folkebadet for allmennheten våren 2025?",
+          "options": [
+            "Oslo Badstuforening",
+            "Oslo Idrettskrets",
+            "Oslo og Omland Friluftsråd",
+            "Fortidsminneforeningen"
+          ],
+          "answer": "Oslo Badstuforening",
+          "answerIndex": 0,
+          "knowledge": "Badet stengte i 2000 og ble gjenåpnet for allmennheten av Oslo Badstuforening våren 2025.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_sagene_folkebad_01",
+            "src_sagene_folkebad_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_08",
+          "claim_basis": "Badet stengte i 2000. Oslo Badstuforening gjenåpnet badet for allmennheten våren 2025.",
+          "concepts": [
+            "folkebad",
+            "gjenåpning"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            },
+            {
+              "url": "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo Badstuforening, Beliggenhet: uttrykkelig opplysning om gjenåpning våren 2025.",
+              "source_type": "web_publication",
+              "source_id": "src_sagene_folkebad_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_badet_stengte_i_2000_og__034c57c420",
+          "knowledge_unit_ids": [
+            "ku_historie_badet_stengte_i_2000_og__034c57c420"
+          ],
+          "concept_ids": [
+            "co_historie_folkebad_7d7a8abecf",
+            "co_historie_gjenapning_e2a341a856"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_09",
+          "quiz_id": "historie_sagene_folkebad_set_2_q2",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvilken plass hadde Sagene folkebad i rekken av offentlige bad i Kristiania?",
+          "options": [
+            "Det første",
+            "Det tredje",
+            "Det femte",
+            "Det tiende"
+          ],
+          "answer": "Det tredje",
+          "answerIndex": 1,
+          "knowledge": "Torvgatens og Enerhaugens folkebad kom før Sagene.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "source": [
+            "src_sagene_folkebad_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_09",
+          "claim_basis": "Torvgatens og Enerhaugens folkebad kom før Sagene.",
+          "concepts": [
+            "offentlig bad"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_torvgatens_og_enerhaugen_088e07b631",
+          "knowledge_unit_ids": [
+            "ku_historie_torvgatens_og_enerhaugen_088e07b631"
+          ],
+          "concept_ids": [
+            "co_historie_offentlig_bad_5aa227754d"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_10",
+          "quiz_id": "historie_sagene_folkebad_set_2_q3",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Omtrent hvor stor var bruken av badet i 1905?",
+          "options": [
+            "Over 110 000 besøkende/brukere",
+            "Under 1000",
+            "Rundt 5000",
+            "Rundt 20 000"
+          ],
+          "answer": "Over 110 000 besøkende/brukere",
+          "answerIndex": 0,
+          "knowledge": "Oslo byleksikon oppgir over 110 000 brukere i 1905; tallet bør ikke tolkes som dokumentert antall unike personer.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "source": [
+            "src_sagene_folkebad_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_10",
+          "claim_basis": "Oslo byleksikon oppgir over 110 000 brukere i 1905; tallet bør ikke tolkes som dokumentert antall unike personer.",
+          "concepts": [
+            "badekultur",
+            "brukstall"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_oslo_byleksikon_oppgir_o_f8daf7509e",
+          "knowledge_unit_ids": [
+            "ku_historie_oslo_byleksikon_oppgir_o_f8daf7509e"
+          ],
+          "concept_ids": [
+            "co_historie_badekultur_f448e38018",
+            "co_historie_brukstall_ec21966cf1"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_11",
+          "quiz_id": "historie_sagene_folkebad_set_2_q4",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvilken status fikk selve bygningen i 1996?",
+          "options": [
+            "Vedtatt revet",
+            "Gjort om til skole",
+            "Fredet",
+            "Flyttet til museum"
+          ],
+          "answer": "Fredet",
+          "answerIndex": 2,
+          "knowledge": "Fredningen kom før stengingen i 2000.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_sagene_folkebad_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_11",
+          "claim_basis": "Fredningen kom før stengingen i 2000.",
+          "concepts": [
+            "fredning",
+            "kulturminne"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_fredningen_kom_f_r_steng_854946c7b4",
+          "knowledge_unit_ids": [
+            "ku_historie_fredningen_kom_f_r_steng_854946c7b4"
+          ],
+          "concept_ids": [
+            "co_historie_fredning_32a8a51721",
+            "co_historie_kulturminne_c393a1efb0"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_12",
+          "quiz_id": "historie_sagene_folkebad_set_2_q5",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvorfor ble badet stengt i 2000?",
+          "options": [
+            "Svømming ble flyttet til Akerselva",
+            "Skolen ble nedlagt",
+            "Badet ble erstattet av et nytt bygg på samme tomt",
+            "Det trengte rehabilitering"
+          ],
+          "answer": "Det trengte rehabilitering",
+          "answerIndex": 3,
+          "knowledge": "Bygningen sto deretter ubrukt i lang tid.",
+          "difficulty": 2,
+          "question_type": "context",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_sagene_folkebad_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_12",
+          "claim_basis": "Bygningen sto deretter ubrukt i lang tid.",
+          "concepts": [
+            "rehabilitering",
+            "folkebad"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_folkebad_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_bygningen_sto_deretter_u_557befb5a0",
+          "knowledge_unit_ids": [
+            "ku_historie_bygningen_sto_deretter_u_557befb5a0"
+          ],
+          "concept_ids": [
+            "co_historie_rehabilitering_a7e4347493",
+            "co_historie_folkebad_7d7a8abecf"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_13",
+          "quiz_id": "historie_sagene_folkebad_set_2_q6",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hva kom i tillegg til det opprinnelige opplæringsbassenget i rehabilitert anlegg?",
+          "options": [
+            "Et utendørs stupetårn",
+            "Et terapibasseng",
+            "En vannskliehall",
+            "En kunstisbane"
+          ],
+          "answer": "Et terapibasseng",
+          "answerIndex": 1,
+          "knowledge": "Eierens historikk beskriver et nytt terapibasseng i tillegg til det opprinnelige bassenget.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_boligpolitikk_materiell_velferd",
+          "source": [
+            "src_sagene_folkebad_04"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_13",
+          "claim_basis": "Eierens historikk beskriver et nytt terapibasseng i tillegg til det opprinnelige bassenget.",
+          "concepts": [
+            "terapibasseng"
+          ],
+          "sources": [
+            {
+              "url": "https://sagenefolkebad.no/historie",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Eierens historikk: kontrollert historisme, tilknytning til skolen, nytt terapibasseng og undervisningsstart høsten 2021.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_folkebad_04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_eierens_historikk_beskri_35ca42a9c5",
+          "knowledge_unit_ids": [
+            "ku_historie_eierens_historikk_beskri_35ca42a9c5"
+          ],
+          "concept_ids": [
+            "co_historie_terapibasseng_520ff60339"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_14",
+          "quiz_id": "historie_sagene_folkebad_set_2_q7",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvem inngikk eier kontrakt med i 2019 for å sikre skolesvømming?",
+          "options": [
+            "Oslo Havn",
+            "Bymiljøetaten",
+            "Utdanningsetaten",
+            "Sporveien"
+          ],
+          "answer": "Utdanningsetaten",
+          "answerIndex": 2,
+          "knowledge": "Fortidsminneforeningen omtaler en kontrakt i 2019. Dette er ikke nødvendigvis datoen for undervisningsstart.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_boligpolitikk_materiell_velferd",
+          "source": [
+            "src_sagene_folkebad_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_14",
+          "claim_basis": "Fortidsminneforeningen omtaler en kontrakt i 2019. Dette er ikke nødvendigvis datoen for undervisningsstart.",
+          "concepts": [
+            "skolesvømming",
+            "avtale"
+          ],
+          "sources": [
+            {
+              "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Fortidsminneforeningen, avsnittene om 1926-utforming, fredning, tekniske anlegg, materialfunn, restaureringsvalg og tidslinje: kontrollert skolefunksjon, 2019-kontrakt, fliser/fargespor, Byantikvaren og teknisk flytting.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_folkebad_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_fortidsminneforeningen_o_a16a8ec4f4",
+          "knowledge_unit_ids": [
+            "ku_historie_fortidsminneforeningen_o_a16a8ec4f4",
+            "ku_historie_dette_er_ikke_n_dvendigv_048cbadcc0"
+          ],
+          "concept_ids": [
+            "co_historie_skolesv_mming_c8625e947c",
+            "co_historie_avtale_6e05266df2"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Bruk, vern og ny drift"
+    },
+    {
+      "set_id": "historie_sagene_folkebad_set_3",
+      "level": 3,
+      "order": 3,
+      "phase": "final",
+      "questions": [
+        {
+          "id": "sagene_folkebad_q_15",
+          "quiz_id": "historie_sagene_folkebad_set_3_q1",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvorfor kan restaureringen av 1926-utformingen og fortsatt bruk som bad representere to ulike kulturminneverdier?",
+          "options": [
+            "Historisk utforming og dagens praktiske bruk må begge ivaretas",
+            "All nyere bruk er uforenlig med kulturminnevern",
+            "Restaurering gjør historisk dokumentasjon overflødig",
+            "En gammel bygning har bare verdi hvis alle rom står ubrukt"
+          ],
+          "answer": "Historisk utforming og dagens praktiske bruk må begge ivaretas",
+          "answerIndex": 0,
+          "knowledge": "Alois Riegl skiller mellom ulike monumentverdier, blant annet historisk verdi og bruksverdi. Badet er et konkret eksempel på at dokumentert eldre utforming og dagens bruk kan kreve ulike hensyn. Dette er en faglig anvendelse, ikke en påstand om at restauratørene fulgte Riegl.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_sagene_folkebad_02",
+            "src_sagene_folkebad_05"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_15",
+          "claim_basis": "Restaureringen tok utgangspunkt i utformingen fra 1926. Riegls monumentverdier gir et analytisk rammeverk for restaurering og bruk. Tilbakeføring til 1926-utforming.",
+          "topic_hook_id": "his_kulturminneutvelgelse_verdi",
+          "thinker_id": "alois_riegl",
+          "work": "The Modern Cult of Monuments",
+          "theory_ref": {
+            "topic_hook_id": "his_kulturminneutvelgelse_verdi",
+            "thinker_id": "alois_riegl",
+            "work": "The Modern Cult of Monuments",
+            "why_it_helps": "Gir et presist skille mellom historiske bevaringshensyn og badets praktiske funksjon."
+          },
+          "concepts": [
+            "historisk verdi",
+            "bruksverdi"
+          ],
+          "sources": [
+            {
+              "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Fortidsminneforeningen, avsnittene om 1926-utforming, fredning, tekniske anlegg, materialfunn, restaureringsvalg og tidslinje: kontrollert skolefunksjon, 2019-kontrakt, fliser/fargespor, Byantikvaren og teknisk flytting.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_folkebad_02"
+            },
+            {
+              "url": "https://marywoodthesisresearch.wordpress.com/wp-content/uploads/2014/03/riegl_the-modern-cult-of-monuments_sm.pdf",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12 V32: Riegl, The Modern Cult of Monuments, translated excerpt printed pp. 76–80, PDF pages 5–7 visually verified; historical value and section A Use Value distinguish historic preservation from practical use. Application does not imply restoration followed Riegl.",
+              "source_type": "primary_theory_text",
+              "previous_source": {
+                "url": "https://www.tandfonline.com/doi/full/10.1080/13556207.2020.1738727",
+                "review_status": "partial",
+                "review_note": "2026-12-12: Søkeresultatet fra artikkelen støtter Riegls verditypologi; fullteksten lot seg ikke åpne. Springer-artikkel om Riegl kontrollert som supplerende faglig kontekst, men full kontroll av den konkrete historisk verdi/bruksverdi-koblingen gjenstår."
+              },
+              "source_id": "src_sagene_folkebad_05"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_alois_riegl_skiller_mell_719afdd4a1",
+          "knowledge_unit_ids": [
+            "ku_historie_alois_riegl_skiller_mell_719afdd4a1",
+            "ku_historie_badet_er_et_konkret_ekse_3d9a90bedb",
+            "ku_historie_dette_er_en_faglig_anven_36404ac0bb"
+          ],
+          "concept_ids": [
+            "co_historie_historisk_verdi_a948678935",
+            "co_historie_bruksverdi_bf4c48ef54"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_16",
+          "quiz_id": "historie_sagene_folkebad_set_3_q2",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvilket belegg gir best grunnlag for å tilbakeføre de opprinnelige overflatene?",
+          "options": [
+            "Dagens motefarger uten historisk dokumentasjon",
+            "Et fotografi av et annet bad uten kjent forbindelse",
+            "Et udatert prospekt uten opplysninger om materialer",
+            "Bevarte fliser og fargerester fra den eldre innredningen"
+          ],
+          "answer": "Bevarte fliser og fargerester fra den eldre innredningen",
+          "answerIndex": 3,
+          "knowledge": "Gamle materialspor kan gi direkte informasjon om tidligere overflater. Fortidsminneforeningen beskriver både flisfunn og fargerester; slike spor må tolkes i sammenheng med øvrige kilder.",
+          "difficulty": 3,
+          "question_type": "observation",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_sagene_folkebad_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_16",
+          "claim_basis": "Gamle fliser og rester av original farge ble funnet under restaureringen.",
+          "method_id": "met_sporlesning",
+          "guidance_basis": [
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "concepts": [
+            "materielle spor",
+            "restaurering"
+          ],
+          "sources": [
+            {
+              "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Fortidsminneforeningen, avsnittene om 1926-utforming, fredning, tekniske anlegg, materialfunn, restaureringsvalg og tidslinje: kontrollert skolefunksjon, 2019-kontrakt, fliser/fargespor, Byantikvaren og teknisk flytting.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_folkebad_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_gamle_materialspor_kan_g_23fa6c3690",
+          "knowledge_unit_ids": [
+            "ku_historie_gamle_materialspor_kan_g_23fa6c3690",
+            "ku_historie_fortidsminneforeningen_b_bb3dcaea86"
+          ],
+          "concept_ids": [
+            "co_historie_materielle_spor_8b125e149b",
+            "co_historie_restaurering_50b16bea4f"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_17",
+          "quiz_id": "historie_sagene_folkebad_set_3_q3",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hva endret seg da folkebadet ble utvidet med basseng knyttet til Sagene skole?",
+          "options": [
+            "Det gikk over til bare å være vaskeri for boliger",
+            "Det fikk også en funksjon for svømmeopplæring",
+            "Det ble en bolig for lærere",
+            "Det ble tatt permanent ut av skolebruk"
+          ],
+          "answer": "Det fikk også en funksjon for svømmeopplæring",
+          "answerIndex": 1,
+          "knowledge": "Utvidelsen knyttet en ny undervisningsfunksjon til et bad som opprinnelig skulle dekke grunnleggende vaskebehov. Det er to ulike hverdagsfunksjoner.",
+          "difficulty": 3,
+          "question_type": "context",
+          "emne_id": "em_his_boligpolitikk_materiell_velferd",
+          "source": [
+            "src_sagene_folkebad_04"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_17",
+          "claim_basis": "Bassenganlegget knyttet svømmeopplæring til skolebygget.",
+          "concepts": [
+            "svømmeopplæring",
+            "folkebad"
+          ],
+          "sources": [
+            {
+              "url": "https://sagenefolkebad.no/historie",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Eierens historikk: kontrollert historisme, tilknytning til skolen, nytt terapibasseng og undervisningsstart høsten 2021.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_folkebad_04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_utvidelsen_knyttet_en_ny_dc2b94e17d",
+          "knowledge_unit_ids": [
+            "ku_historie_utvidelsen_knyttet_en_ny_dc2b94e17d",
+            "ku_historie_det_er_to_ulike_hverdags_d2cc5895cf"
+          ],
+          "concept_ids": [
+            "co_historie_sv_mmeoppl_ring_901ca392c2",
+            "co_historie_folkebad_7d7a8abecf"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_18",
+          "quiz_id": "historie_sagene_folkebad_set_3_q4",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hva kan samarbeidet med Byantikvaren fortelle om restaureringsvalget?",
+          "options": [
+            "At alle materialer måtte erstattes av nye",
+            "At fredningen ble opphevet da bygningen åpnet",
+            "At badet ikke lenger kunne brukes til bading",
+            "At kulturminnefaglige hensyn inngikk i valget av historisk utforming"
+          ],
+          "answer": "At kulturminnefaglige hensyn inngikk i valget av historisk utforming",
+          "answerIndex": 3,
+          "knowledge": "Eierne valgte 1926-utformingen i samarbeid med Byantikvaren. Dette dokumenterer et bevaringsvalg, men ikke at enhver detalj ble beholdt uendret.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_sagene_folkebad_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_18",
+          "claim_basis": "Valget om å tilbakeføre 1926-utformingen ble gjort i samarbeid med Byantikvaren.",
+          "concepts": [
+            "kulturminnevern",
+            "restaurering"
+          ],
+          "sources": [
+            {
+              "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Fortidsminneforeningen, avsnittene om 1926-utforming, fredning, tekniske anlegg, materialfunn, restaureringsvalg og tidslinje: kontrollert skolefunksjon, 2019-kontrakt, fliser/fargespor, Byantikvaren og teknisk flytting.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_folkebad_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_eierne_valgte_1926_utfor_651466b77c",
+          "knowledge_unit_ids": [
+            "ku_historie_eierne_valgte_1926_utfor_651466b77c",
+            "ku_historie_dette_dokumenterer_et_be_05ce8fad4a"
+          ],
+          "concept_ids": [
+            "co_historie_kulturminnevern_8b71fc2c0d",
+            "co_historie_restaurering_50b16bea4f"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_19",
+          "quiz_id": "historie_sagene_folkebad_set_3_q5",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvor ble mye av det tekniske utstyret plassert etter rehabiliteringen?",
+          "options": [
+            "I skolegården og ved hovedinngangen",
+            "I et nybygg på motsatt elvebredd",
+            "På loftet og under hovedbassenget",
+            "I den gamle svømmehallen alene"
+          ],
+          "answer": "På loftet og under hovedbassenget",
+          "answerIndex": 2,
+          "knowledge": "Flyttingen frigjorde tidligere tekniske rom i underetasjen til badeanlegget.",
+          "difficulty": 3,
+          "question_type": "context",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_sagene_folkebad_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_19",
+          "claim_basis": "Flyttingen frigjorde tidligere tekniske rom i underetasjen til badeanlegget.",
+          "concepts": [
+            "tekniske anlegg",
+            "rehabilitering"
+          ],
+          "sources": [
+            {
+              "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Fortidsminneforeningen, avsnittene om 1926-utforming, fredning, tekniske anlegg, materialfunn, restaureringsvalg og tidslinje: kontrollert skolefunksjon, 2019-kontrakt, fliser/fargespor, Byantikvaren og teknisk flytting.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_folkebad_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_flyttingen_frigjorde_tid_0c286ab896",
+          "knowledge_unit_ids": [
+            "ku_historie_flyttingen_frigjorde_tid_0c286ab896"
+          ],
+          "concept_ids": [
+            "co_historie_tekniske_anlegg_65a0b59af7",
+            "co_historie_rehabilitering_a7e4347493"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_20",
+          "quiz_id": "historie_sagene_folkebad_set_3_q6",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvordan kan badets historistiske arkitektur undersøkes uten å forveksle eldre og nyere bygningsdeler?",
+          "options": [
+            "Sammenligne daterte bilder og bygningsbeskrivelser",
+            "Bruke dagens åpningstider som byggebevis",
+            "Bruke bare navnet på badet som stilbevis",
+            "Anta at alt inventar stammer fra første byggetrinn"
+          ],
+          "answer": "Sammenligne daterte bilder og bygningsbeskrivelser",
+          "answerIndex": 0,
+          "knowledge": "Badets egen historikk omtaler den opprinnelige bygningen som historistisk. Daterte fotografier og beskrivelser kan brukes til å skille byggefaser.",
+          "difficulty": 3,
+          "question_type": "method",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_sagene_folkebad_04"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_20",
+          "claim_basis": "Badets historikk beskriver bygningen fra 1899 som historistisk.",
+          "method_id": "met_for_etter_historisk",
+          "guidance_basis": [
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "concepts": [
+            "historisme",
+            "bygningshistorie"
+          ],
+          "sources": [
+            {
+              "url": "https://sagenefolkebad.no/historie",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Eierens historikk: kontrollert historisme, tilknytning til skolen, nytt terapibasseng og undervisningsstart høsten 2021.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_folkebad_04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_badets_egen_historikk_om_67af268c3b",
+          "knowledge_unit_ids": [
+            "ku_historie_badets_egen_historikk_om_67af268c3b",
+            "ku_historie_daterte_fotografier_og_b_d82577b168"
+          ],
+          "concept_ids": [
+            "co_historie_historisme_42f33826e6",
+            "co_historie_bygningshistorie_452be4e985"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_folkebad_q_21",
+          "quiz_id": "historie_sagene_folkebad_set_3_q7",
+          "categoryId": "historie",
+          "targetId": "sagene_folkebad",
+          "placeId": "sagene_folkebad",
+          "question_scope": "place",
+          "question": "Hvorfor må en historiker skille avtalen om skolesvømming i 2019 fra offentlig gjenåpning i 2025?",
+          "options": [
+            "Avtalen betyr at badet var åpent for alle i 2019",
+            "En avtale for skolebruk og adgang for allmennheten gjelder ulike brukergrupper og hendelser",
+            "Offentlig åpning og skoleavtale må alltid ha samme dato",
+            "Gjenåpning i 2025 betyr at det aldri var brukt av skolebarn tidligere"
+          ],
+          "answer": "En avtale for skolebruk og adgang for allmennheten gjelder ulike brukergrupper og hendelser",
+          "answerIndex": 1,
+          "knowledge": "Fortidsminneforeningen dokumenterer kontrakten med Utdanningsetaten i 2019. Badets eier oppgir undervisningsstart høsten 2021, og Oslo Badstuforening oppgir offentlig gjenåpning våren 2025. Dette er tre forskjellige hendelser.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_his_boligpolitikk_materiell_velferd",
+          "source": [
+            "src_sagene_folkebad_06",
+            "src_sagene_folkebad_02",
+            "src_sagene_folkebad_04",
+            "src_sagene_folkebad_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_folkebad_21",
+          "claim_basis": "Skolebruk og offentlig adgang må skilles i tidslinjen: avtale med Utdanningsetaten i 2019 og offentlig gjenåpning i mars 2025.",
+          "method_id": "met_velferdsordningsanalyse",
+          "guidance_basis": [
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "concepts": [
+            "skolesvømming",
+            "offentlig adgang"
+          ],
+          "sources": [
+            {
+              "url": "https://www.vartoslo.no/byantikvaren-bydel-sagene-marit-kristine-vea/fredag-apnet-sagene-folkebad-for-allmennheten-jeg-liker-det-nakenbadeinitiativet-det-er-det-deiligste-a-holde-pa-med/822503",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: VårtOslo, tittel, ingress og dato 21.03.2025: offentlig gjenåpning bekreftet. Brukes bare for gjenåpning, ikke for 2019-kontrakten.",
+              "source_type": "web_publication",
+              "source_id": "src_sagene_folkebad_06"
+            },
+            {
+              "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Fortidsminneforeningen, avsnittene om 1926-utforming, fredning, tekniske anlegg, materialfunn, restaureringsvalg og tidslinje: kontrollert skolefunksjon, 2019-kontrakt, fliser/fargespor, Byantikvaren og teknisk flytting.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_folkebad_02"
+            },
+            {
+              "url": "https://sagenefolkebad.no/historie",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Eierens historikk: kontrollert historisme, tilknytning til skolen, nytt terapibasseng og undervisningsstart høsten 2021.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_folkebad_04"
+            },
+            {
+              "url": "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo Badstuforening, Beliggenhet: uttrykkelig opplysning om gjenåpning våren 2025.",
+              "source_type": "web_publication",
+              "source_id": "src_sagene_folkebad_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_fortidsminneforeningen_d_6590e0a64a",
+          "knowledge_unit_ids": [
+            "ku_historie_fortidsminneforeningen_d_6590e0a64a",
+            "ku_historie_badets_eier_oppgir_under_8637971418",
+            "ku_historie_dette_er_tre_forskjellig_fc1f547b8c"
+          ],
+          "concept_ids": [
+            "co_historie_skolesv_mming_c8625e947c",
+            "co_historie_offentlig_adgang_31c15cd90f"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Kulturminneverdier, kildespor og tilgang"
+    }
+  ]
+}

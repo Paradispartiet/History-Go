@@ -1,0 +1,1224 @@
+{
+  "targetId": "grunerbrua",
+  "categoryId": "by",
+  "sources": {
+    "src_grunerbrua_01": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+    "src_grunerbrua_02": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+    "src_grunerbrua_03": "https://lokalhistoriewiki.no/wiki/Gr%C3%BCnerbrua",
+    "src_grunerbrua_04": "https://lokalhistoriewiki.no/Gr%C3%BCnerbrua",
+    "src_grunerbrua_05": "https://studylib.net/doc/28258581/aldo-rossi---the-architecture-of-the-city-mit-press--1984-"
+  },
+  "production_context": {
+    "manifest_category": "by",
+    "profile": "narrow_3x7",
+    "standard_version": "3.4",
+    "source_brief": "data/quiz/production_briefs/by/grunerbrua.json",
+    "context_artifact": "data/quiz/production_context/by/grunerbrua.json",
+    "resolved_files": {
+      "pensum": "data/fag/by/pensum_by.json",
+      "emner": "data/fag/by/emner_by.json",
+      "fagkart": "data/fag/by/fagkart_by.json",
+      "methods": "data/fag/by/methods_by.json",
+      "supersetQuizMal": "data/fag/by/supersetQUIZMAL_by.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "kur_by_03_infrastruktur_og_bevegelse",
+      "kur_by_04_historiske_lag_og_transformasjon"
+    ],
+    "emne_ids": [
+      "em_by_historiske_lag_i_hverdagsrom",
+      "em_by_barrierer_forbindelser",
+      "em_by_infrastruktur_mobilitet"
+    ],
+    "topic_hook_ids": [
+      "urb_historiske_visjoner"
+    ],
+    "method_ids": [
+      "met_arkiv_minne_spor",
+      "met_for_etter"
+    ],
+    "thinker_ids": [
+      "aldo_rossi"
+    ],
+    "works": [
+      "The Architecture of the City"
+    ],
+    "source_review_status": "partial",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/by/grunerbrua_sets.json",
+        "data/quiz/production_context/by/grunerbrua.json"
+      ],
+      "active_before": {
+        "sets": 0,
+        "questions": 0
+      },
+      "decisions": [],
+      "knowledge_migration": {
+        "status": "checked_new_target_preserve_existing_registry"
+      }
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Avgrenset stedsquiz med tre sett om dokumenterte fakta, lokale sammenhenger og faglig perspektiv. 21 læringspunkter fra de registrerte kildene."
+    },
+    "held_back_candidates": [
+      {
+        "reason": "Partial evidence and final profile review remain open; no activation."
+      }
+    ],
+    "theory_start_phase": "final",
+    "method_start_phase": "final"
+  },
+  "sets": [
+    {
+      "set_id": "by_grunerbrua_set_1",
+      "level": 1,
+      "order": 1,
+      "phase": "opening",
+      "questions": [
+        {
+          "id": "grunerbrua_q_01",
+          "quiz_id": "by_grunerbrua_set_1_q1",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvilken foss ligger Grünerbrua ved?",
+          "options": [
+            "Vøyenfallene",
+            "Nedre Foss",
+            "Bjølsenfossen",
+            "Hjulafossen"
+          ],
+          "answer": "Nedre Foss",
+          "answerIndex": 1,
+          "knowledge": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_by_barrierer_forbindelser",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_01",
+          "claim_basis": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
+          "concepts": [
+            "bro",
+            "krysningssted"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_grunerbrua_forbinder_m_l_e03df0d337",
+          "knowledge_unit_ids": [
+            "ku_by_grunerbrua_forbinder_m_l_e03df0d337"
+          ],
+          "concept_ids": [
+            "co_by_bro_a543491f60",
+            "co_by_krysningssted_6aaa105977"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_02",
+          "quiz_id": "by_grunerbrua_set_1_q2",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvordan knytter Grünerbrua gatenettet på de to sidene av elva sammen?",
+          "options": [
+            "Møllerveien forbindes med Sandakerveien",
+            "Nordre gate forbindes med Kirkeveien",
+            "Nordre gate forbindes med Bentsebrugata",
+            "Møllerveien forbindes med Nordre gate"
+          ],
+          "answer": "Møllerveien forbindes med Nordre gate",
+          "answerIndex": 3,
+          "knowledge": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
+          "difficulty": 1,
+          "question_type": "context",
+          "emne_id": "em_by_barrierer_forbindelser",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_02",
+          "claim_basis": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
+          "concepts": [
+            "forbindelse",
+            "gatenett"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_grunerbrua_forbinder_m_l_e03df0d337",
+          "knowledge_unit_ids": [
+            "ku_by_grunerbrua_forbinder_m_l_e03df0d337"
+          ],
+          "concept_ids": [
+            "co_by_forbindelse_ad61e13850",
+            "co_by_gatenett_d5655434ed"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_03",
+          "quiz_id": "by_grunerbrua_set_1_q3",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hva måtte reisende en gang betale ved den gamle broforbindelsen for å komme inn til byen?",
+          "options": [
+            "Bompenger",
+            "Skolepenger",
+            "Havneavgift",
+            "Badeavgift"
+          ],
+          "answer": "Bompenger",
+          "answerIndex": 0,
+          "knowledge": "Oslo kommunes turguide opplyser at reisende tidligere måtte betale bompenger for å komme inn til byen. Den oppgir ikke tidspunkt eller takst.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "source": [
+            "src_grunerbrua_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_03",
+          "claim_basis": "Tidligere ble det krevd bompenger for å komme inn til byen ved broforbindelsen.",
+          "concepts": [
+            "bompenger",
+            "byforbindelse"
+          ],
+          "sources": [
+            {
+              "url": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo kommunes Turguide Akerselva, trykt side 37, punkt 46. Både tekst og sidebilde kontrollert; tidligere navn, bompenger og eldre brohistorie.",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_grunerbrua_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_oslo_kommunes_turguide_o_555f79e3d0",
+          "knowledge_unit_ids": [
+            "ku_by_oslo_kommunes_turguide_o_555f79e3d0",
+            "ku_by_den_oppgir_ikke_tidspunk_a8dfc7e3ba"
+          ],
+          "concept_ids": [
+            "co_by_bompenger_03042aad2d",
+            "co_by_byforbindelse_8e8b270e8d"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_04",
+          "quiz_id": "by_grunerbrua_set_1_q4",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvorfor fikk den eldre forbindelsen navnet Møllebroen?",
+          "options": [
+            "Den førte til et kommunalt folkebad",
+            "Den førte til en jernbanestasjon",
+            "Den førte til Kongens Mølle",
+            "Den førte til en brannstasjon"
+          ],
+          "answer": "Den førte til Kongens Mølle",
+          "answerIndex": 2,
+          "knowledge": "Den gamle forbindelsen var knyttet til Kongens Mølle. Navnet Møllebroen viser denne funksjonen.",
+          "difficulty": 1,
+          "question_type": "context",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_04",
+          "claim_basis": "Den private broen førte til Kongens Mølle; forbindelsen ble kalt Møllebroen.",
+          "concepts": [
+            "navnespor",
+            "mølledrift"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_den_gamle_forbindelsen_v_4235022a12",
+          "knowledge_unit_ids": [
+            "ku_by_den_gamle_forbindelsen_v_4235022a12",
+            "ku_by_navnet_m_llebroen_viser__a7d5653a31"
+          ],
+          "concept_ids": [
+            "co_by_navnespor_57e7cd988a",
+            "co_by_m_lledrift_0e0793fc8c"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_05",
+          "quiz_id": "by_grunerbrua_set_1_q5",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvilken ny broforbindelse kom i 1654 og avsluttet Grünerbruas tid som eneste bro over Akerselva?",
+          "options": [
+            "Bentsebrua",
+            "Ankerbrua",
+            "Vaterlandsbrua",
+            "Vøyenbrua"
+          ],
+          "answer": "Vaterlandsbrua",
+          "answerIndex": 2,
+          "knowledge": "Vaterlandsbrua kom i 1654. Før den tid var forbindelsen ved Grünerbrua den eneste broen over Akerselva ifølge kommunens turguide. Opplysningen gjelder broforbindelser, ikke alle mulige krysningssteder.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_by_barrierer_forbindelser",
+          "source": [
+            "src_grunerbrua_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_05",
+          "claim_basis": "Kommunens turguide oppgir Vaterlandsbrua i 1654 som den neste broforbindelsen over Akerselva.",
+          "concepts": [
+            "broforbindelse",
+            "gatenett"
+          ],
+          "sources": [
+            {
+              "url": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo kommunes Turguide Akerselva, trykt side 37, punkt 46. Både tekst og sidebilde kontrollert; tidligere navn, bompenger og eldre brohistorie.",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_grunerbrua_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_vaterlandsbrua_kom_i_165_e4b1370328",
+          "knowledge_unit_ids": [
+            "ku_by_vaterlandsbrua_kom_i_165_e4b1370328",
+            "ku_by_f_r_den_tid_var_forbinde_8ca773ffa8",
+            "ku_by_opplysningen_gjelder_bro_4645b75319"
+          ],
+          "concept_ids": [
+            "co_by_broforbindelse_fd13fc693f",
+            "co_by_gatenett_d5655434ed"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_06",
+          "quiz_id": "by_grunerbrua_set_1_q6",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hva var den gamle broen bygget av?",
+          "options": [
+            "Granitt",
+            "Tre",
+            "Støpejern",
+            "Betong"
+          ],
+          "answer": "Tre",
+          "answerIndex": 1,
+          "knowledge": "I 1953 erstattet dagens bro den gamle trebroen.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_06",
+          "claim_basis": "Dagens bro erstattet trebroen i 1953.",
+          "concepts": [
+            "trebro",
+            "bæresystem"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_i_1953_erstattet_dagens__cf4a8a7aed",
+          "knowledge_unit_ids": [
+            "ku_by_i_1953_erstattet_dagens__cf4a8a7aed"
+          ],
+          "concept_ids": [
+            "co_by_trebro_127e204d99",
+            "co_by_b_resystem_0d18f1dc7b"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_07",
+          "quiz_id": "by_grunerbrua_set_1_q7",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvem lot broen brenne under felttoget i 1716?",
+          "options": [
+            "Christian IV",
+            "Gustav III",
+            "Fredrik III",
+            "Karl XII"
+          ],
+          "answer": "Karl XII",
+          "answerIndex": 3,
+          "knowledge": "Under felttoget i 1716 brente Karl XII ned trebroen.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_07",
+          "claim_basis": "Trebroen ble brent ned av Karl XII under felttoget i 1716.",
+          "concepts": [
+            "krigshistorie",
+            "bro"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_under_felttoget_i_1716_b_0d3a5a5336",
+          "knowledge_unit_ids": [
+            "ku_by_under_felttoget_i_1716_b_0d3a5a5336"
+          ],
+          "concept_ids": [
+            "co_by_krigshistorie_9589186aa9",
+            "co_by_bro_a543491f60"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Sted, navn og brohistorie"
+    },
+    {
+      "set_id": "by_grunerbrua_set_2",
+      "level": 2,
+      "order": 2,
+      "phase": "bridge",
+      "questions": [
+        {
+          "id": "grunerbrua_q_08",
+          "quiz_id": "by_grunerbrua_set_2_q1",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvem overtok broen fra privat eie i 1865?",
+          "options": [
+            "Byen/kommunen",
+            "Kirken",
+            "Grüner-slekten",
+            "Hæren"
+          ],
+          "answer": "Byen/kommunen",
+          "answerIndex": 0,
+          "knowledge": "Byen overtok broen i 1865.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_08",
+          "claim_basis": "Kommunen overtok broen i 1865.",
+          "concepts": [
+            "kommunalt eierskap"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_byen_overtok_broen_i_186_7af7830d46",
+          "knowledge_unit_ids": [
+            "ku_by_byen_overtok_broen_i_186_7af7830d46"
+          ],
+          "concept_ids": [
+            "co_by_kommunalt_eierskap_aa2ac3864b"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_09",
+          "quiz_id": "by_grunerbrua_set_2_q2",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvilken slekt har dagens bro navn etter?",
+          "options": [
+            "Anker",
+            "Grüner",
+            "Collett",
+            "Schou"
+          ],
+          "answer": "Grüner",
+          "answerIndex": 1,
+          "knowledge": "Grüner-slekten ga navn til broen.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_09",
+          "claim_basis": "Grünerfamilien eide gården og broen, og har gitt broen navn.",
+          "concepts": [
+            "navnehistorie"
+          ],
+          "sources": [
+            {
+              "url": "https://lokalhistoriewiki.no/wiki/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Lokalhistoriewiki, avsnitt 1–3: kontrollert Frysja bru, familien Grüner, sagareferansen og utskiftingen.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_gruner_slekten_ga_navn_t_2a3ed75ebc",
+          "knowledge_unit_ids": [
+            "ku_by_gruner_slekten_ga_navn_t_2a3ed75ebc"
+          ],
+          "concept_ids": [
+            "co_by_navnehistorie_093be144d0"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_10",
+          "quiz_id": "by_grunerbrua_set_2_q3",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Når erstattet dagens bro trebroen?",
+          "options": [
+            "1953",
+            "1933",
+            "1945",
+            "1972"
+          ],
+          "answer": "1953",
+          "answerIndex": 0,
+          "knowledge": "I 1953 erstattet dagens bro den gamle trebroen.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_10",
+          "claim_basis": "Dagens bro erstattet trebroen i 1953.",
+          "concepts": [
+            "bro",
+            "historiske lag"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_i_1953_erstattet_dagens__cf4a8a7aed",
+          "knowledge_unit_ids": [
+            "ku_by_i_1953_erstattet_dagens__cf4a8a7aed"
+          ],
+          "concept_ids": [
+            "co_by_bro_a543491f60",
+            "co_by_historiske_lag_b5eb5eb432"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_11",
+          "quiz_id": "by_grunerbrua_set_2_q4",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvor langt tilbake er krysningsstedet ved Grünerbrua kjent?",
+          "options": [
+            "1500-tallet",
+            "1700-tallet",
+            "1200-tallet",
+            "1800-tallet"
+          ],
+          "answer": "1200-tallet",
+          "answerIndex": 2,
+          "knowledge": "Krysningsstedet er dokumentert fra middelalderen, selv om dagens bro er yngre.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_11",
+          "claim_basis": "Krysningsstedet er dokumentert fra middelalderen, selv om dagens bro er yngre.",
+          "concepts": [
+            "krysningssted",
+            "middelalder"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_krysningsstedet_er_dokum_d570908e83",
+          "knowledge_unit_ids": [
+            "ku_by_krysningsstedet_er_dokum_d570908e83"
+          ],
+          "concept_ids": [
+            "co_by_krysningssted_6aaa105977",
+            "co_by_middelalder_c795a411ae"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_12",
+          "quiz_id": "by_grunerbrua_set_2_q5",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvilket enda eldre navn hadde krysningsstedet før Akers Bro?",
+          "options": [
+            "Ankerbrua",
+            "Nybrua",
+            "Sannerbrua",
+            "Frysja bru"
+          ],
+          "answer": "Frysja bru",
+          "answerIndex": 3,
+          "knowledge": "Lokalhistoriewiki oppgir Frysja bru som det tidligste navnet.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_12",
+          "claim_basis": "Lokalhistoriewiki oppgir Frysja bru som det tidligste navnet.",
+          "concepts": [
+            "historiske stedsnavn"
+          ],
+          "sources": [
+            {
+              "url": "https://lokalhistoriewiki.no/wiki/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Lokalhistoriewiki, avsnitt 1–3: kontrollert Frysja bru, familien Grüner, sagareferansen og utskiftingen.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_lokalhistoriewiki_oppgir_0bbca08401",
+          "knowledge_unit_ids": [
+            "ku_by_lokalhistoriewiki_oppgir_0bbca08401"
+          ],
+          "concept_ids": [
+            "co_by_historiske_stedsnavn_09f82fcc23"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_13",
+          "quiz_id": "by_grunerbrua_set_2_q6",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hva hang kommunens ombygging av broen sammen med?",
+          "options": [
+            "Utvidelsen av jernbanen",
+            "Utbyggingen av gatenettet",
+            "Anlegget av et nytt folkebad",
+            "Byggingen av en ny brannstasjon"
+          ],
+          "answer": "Utbyggingen av gatenettet",
+          "answerIndex": 1,
+          "knowledge": "Ombyggingen etter kommunal overtakelse inngikk i utviklingen av det lokale gatenettet.",
+          "difficulty": 2,
+          "question_type": "context",
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_13",
+          "claim_basis": "Ombyggingen etter kommunal overtakelse inngikk i utviklingen av det lokale gatenettet.",
+          "concepts": [
+            "gatenett",
+            "byutvikling"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_ombyggingen_etter_kommun_fc7549de9f",
+          "knowledge_unit_ids": [
+            "ku_by_ombyggingen_etter_kommun_fc7549de9f"
+          ],
+          "concept_ids": [
+            "co_by_gatenett_d5655434ed",
+            "co_by_byutvikling_a1ccb78446"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_14",
+          "quiz_id": "by_grunerbrua_set_2_q7",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvem står bak det blå historiske skiltet på Grünerbrua?",
+          "options": [
+            "Oslo Sporveier",
+            "Oslo Havn",
+            "Selskabet for Oslo Byes Vel",
+            "Norges vassdrags- og energidirektorat"
+          ],
+          "answer": "Selskabet for Oslo Byes Vel",
+          "answerIndex": 2,
+          "knowledge": "Broen har et blått skilt fra Oslo Byes Vel.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_14",
+          "claim_basis": "Broen har et blått skilt fra Oslo Byes Vel.",
+          "concepts": [
+            "historisk skilt"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_broen_har_et_blatt_skilt_9da9dd81d0",
+          "knowledge_unit_ids": [
+            "ku_by_broen_har_et_blatt_skilt_9da9dd81d0"
+          ],
+          "concept_ids": [
+            "co_by_historisk_skilt_3245382bf2"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Eierskap og byutvikling"
+    },
+    {
+      "set_id": "by_grunerbrua_set_3",
+      "level": 3,
+      "order": 3,
+      "phase": "final",
+      "questions": [
+        {
+          "id": "grunerbrua_q_15",
+          "quiz_id": "by_grunerbrua_set_3_q1",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hva skiller broens middelalderhistorie fra broen som står her nå?",
+          "options": [
+            "Krysningsstedet er eldre enn dagens konstruksjon",
+            "Dagens trebro er uendret siden middelalderen",
+            "Krysningsstedet ble først brukt i 1953",
+            "Middelalderbroen lå ved Vaterlandsbrua"
+          ],
+          "answer": "Krysningsstedet er eldre enn dagens konstruksjon",
+          "answerIndex": 0,
+          "knowledge": "Kilder fra middelalderen gjelder forbindelsen; dagens konstruksjon erstattet trebroen i 1953.",
+          "difficulty": 3,
+          "question_type": "context",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_15",
+          "claim_basis": "Kilder fra middelalderen gjelder forbindelsen; dagens konstruksjon erstattet trebroen i 1953.",
+          "concepts": [
+            "historiske lag",
+            "krysningssted"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_kilder_fra_middelalderen_7dd50a8fa4",
+          "knowledge_unit_ids": [
+            "ku_by_kilder_fra_middelalderen_7dd50a8fa4"
+          ],
+          "concept_ids": [
+            "co_by_historiske_lag_b5eb5eb432",
+            "co_by_krysningssted_6aaa105977"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_16",
+          "quiz_id": "by_grunerbrua_set_3_q2",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvilke kilder kan belyse påstanden om at Grünerbrua lenge var eneste broforbindelse over elva?",
+          "options": [
+            "Dagens ruteplan og et moderne gatefoto",
+            "Et udatert nærbilde av broens rekkverk",
+            "Dagens trafikktall og bruas bredde",
+            "Historiske kart og beskrivelser av broene"
+          ],
+          "answer": "Historiske kart og beskrivelser av broene",
+          "answerIndex": 3,
+          "knowledge": "Oslo byleksikon oppgir at forbindelsen var den eneste fram til 1654. Historiske kart og beskrivelser kan undersøkes sammen; manglende kartmerking er ikke alene bevis for fravær.",
+          "difficulty": 3,
+          "question_type": "method",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_16",
+          "claim_basis": "Oslo byleksikon beskriver forbindelsen som den eneste over elva fram til 1654. Det gjelder det eldre krysningsstedet, ikke dagens bro.",
+          "method_id": "met_arkiv_minne_spor",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ],
+          "concepts": [
+            "kildekritikk",
+            "bro"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_oslo_byleksikon_oppgir_a_9844a0d1ed",
+          "knowledge_unit_ids": [
+            "ku_by_oslo_byleksikon_oppgir_a_9844a0d1ed",
+            "ku_by_historiske_kart_og_beskr_575e35aeec"
+          ],
+          "concept_ids": [
+            "co_by_kildekritikk_090634950d",
+            "co_by_bro_a543491f60"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_17",
+          "quiz_id": "by_grunerbrua_set_3_q3",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "I hvilken historisk sammenheng omtales den tidlige broen i sagaene?",
+          "options": [
+            "Byggingen av Ring 2",
+            "Borgerkrigstidas stridigheter",
+            "Grunnleggelsen av jernbanen",
+            "Etterkrigstidens boligbygging"
+          ],
+          "answer": "Borgerkrigstidas stridigheter",
+          "answerIndex": 1,
+          "knowledge": "Lokalhistoriewiki viser til sagaenes omtale av krysningsstedet. Det er eldre historie om stedet, ikke om konstruksjonen fra 1953.",
+          "difficulty": 3,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_04"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_17",
+          "claim_basis": "Lokalhistoriewiki viser til sagaenes omtale av krysningsstedet. Det er eldre historie om stedet, ikke om konstruksjonen fra 1953.",
+          "concepts": [
+            "middelalder",
+            "saga"
+          ],
+          "sources": [
+            {
+              "url": "https://lokalhistoriewiki.no/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Alternativ URL til samme Lokalhistoriewiki-artikkel; kontrollert samme tekst. Ikke en uavhengig kilde.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_lokalhistoriewiki_viser__0d468b99ed",
+          "knowledge_unit_ids": [
+            "ku_by_lokalhistoriewiki_viser__0d468b99ed",
+            "ku_by_det_er_eldre_historie_om_30569dab1e"
+          ],
+          "concept_ids": [
+            "co_by_middelalder_c795a411ae",
+            "co_by_saga_b2f3d17867"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_18",
+          "quiz_id": "by_grunerbrua_set_3_q4",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hva endret seg i hvem som eide forbindelsen i 1865?",
+          "options": [
+            "Kommunalt eierskap ble avløst av klostereie",
+            "Byen overførte broen til et jernbaneselskap",
+            "Den gamle broen ble et selvstendig riksvei-anlegg",
+            "Privat eierskap ble avløst av kommunalt eierskap"
+          ],
+          "answer": "Privat eierskap ble avløst av kommunalt eierskap",
+          "answerIndex": 3,
+          "knowledge": "Kommunen overtok den tidligere private forbindelsen. Dette må holdes fra spørsmålet om når dagens bro ble oppført.",
+          "difficulty": 3,
+          "question_type": "context",
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_18",
+          "claim_basis": "Kommunen overtok den tidligere private forbindelsen. Dette må holdes fra spørsmålet om når dagens bro ble oppført.",
+          "concepts": [
+            "kommunalt eierskap"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_kommunen_overtok_den_tid_757bfe6c8e",
+          "knowledge_unit_ids": [
+            "ku_by_kommunen_overtok_den_tid_757bfe6c8e",
+            "ku_by_dette_ma_holdes_fra_sp_r_b991682c4b"
+          ],
+          "concept_ids": [
+            "co_by_kommunalt_eierskap_aa2ac3864b"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_19",
+          "quiz_id": "by_grunerbrua_set_3_q5",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvordan kan gamle gatenavn og navnene på broen bidra til å undersøke områdets tidligere bruk?",
+          "options": [
+            "Navnene gir sikker dato for hver byggefase",
+            "Navnene beviser dagens eiendomsgrenser",
+            "Navnene gir spor som kan prøves mot eldre kilder",
+            "Navnene fastslår dagens trafikkmengde"
+          ],
+          "answer": "Navnene gir spor som kan prøves mot eldre kilder",
+          "answerIndex": 2,
+          "knowledge": "Møllebroen og Grünerbrua viser til henholdsvis mølletilknytning og familien Grüner. Navnehistorie trenger støtte fra dokumenter.",
+          "difficulty": 3,
+          "question_type": "method",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_04"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_19",
+          "claim_basis": "Møllebroen og Grünerbrua viser til henholdsvis mølletilknytning og familien Grüner. Navnehistorie trenger støtte fra dokumenter.",
+          "method_id": "met_arkiv_minne_spor",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ],
+          "concepts": [
+            "navnespor",
+            "kildekritikk"
+          ],
+          "sources": [
+            {
+              "url": "https://lokalhistoriewiki.no/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Alternativ URL til samme Lokalhistoriewiki-artikkel; kontrollert samme tekst. Ikke en uavhengig kilde.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_m_llebroen_og_grunerbrua_e6fe981301",
+          "knowledge_unit_ids": [
+            "ku_by_m_llebroen_og_grunerbrua_e6fe981301",
+            "ku_by_navnehistorie_trenger_st_55da047688"
+          ],
+          "concept_ids": [
+            "co_by_navnespor_57e7cd988a",
+            "co_by_kildekritikk_090634950d"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_20",
+          "quiz_id": "by_grunerbrua_set_3_q6",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvilke kilder kan best undersøke hvordan den kommunale overtakelsen endret forbindelsen i gatenettet?",
+          "options": [
+            "Kommunale vedtak og daterte før/etter-kart",
+            "Dagens skilt og en udatert gateplan",
+            "Et nyere reisebilde og dagens rutetabell",
+            "Dagens trafikkmåling og en navneliste"
+          ],
+          "answer": "Kommunale vedtak og daterte før/etter-kart",
+          "answerIndex": 0,
+          "knowledge": "Kart kan vise de fysiske endringene i gateforbindelser, mens vedtak kan dokumentere eierskap og beslutninger. Kilden opplyser at ombyggingen hang sammen med det nye gatenettet.",
+          "difficulty": 3,
+          "question_type": "method",
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "source": [
+            "src_grunerbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_20",
+          "claim_basis": "Kart kan vise de fysiske endringene i gateforbindelser, mens vedtak kan dokumentere eierskap og beslutninger. Kilden opplyser at ombyggingen hang sammen med det nye gatenettet.",
+          "method_id": "met_for_etter",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ],
+          "concepts": [
+            "før/etter-analyse",
+            "gatenett"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_kart_kan_vise_de_fysiske_481b409965",
+          "knowledge_unit_ids": [
+            "ku_by_kart_kan_vise_de_fysiske_481b409965",
+            "ku_by_kilden_opplyser_at_ombyg_9cf3ca275a"
+          ],
+          "concept_ids": [
+            "co_by_f_r_etter_analyse_d94dc5b7b1",
+            "co_by_gatenett_d5655434ed"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "grunerbrua_q_21",
+          "quiz_id": "by_grunerbrua_set_3_q7",
+          "categoryId": "by",
+          "targetId": "grunerbrua",
+          "placeId": "grunerbrua",
+          "question_scope": "place",
+          "question": "Hvordan kan Grünerbruas historie belyse Aldo Rossis idé om kontinuitet i bystrukturen?",
+          "options": [
+            "Alle materialer består uendret over tid",
+            "Forbindelsen består selv om broen skiftes ut",
+            "Eierskapet forblir privat etter overtakelsen",
+            "Gatenettet oppstår først etter 1953"
+          ],
+          "answer": "Forbindelsen består selv om broen skiftes ut",
+          "answerIndex": 1,
+          "knowledge": "Rossis begrep om byens varige strukturer kan brukes til å skille vedvarende forbindelser fra utskiftbare konstruksjoner. Dette er et faglig perspektiv, ikke en påstand om Rossis arbeid i Oslo.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_grunerbrua_01",
+            "src_grunerbrua_05"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_grunerbrua_21",
+          "claim_basis": "Rossis begrep om byens varige strukturer kan brukes til å skille vedvarende forbindelser fra utskiftbare konstruksjoner. Dette er et faglig perspektiv, ikke en påstand om Rossis arbeid i Oslo. Faglig perspektiv: Forklarer kontinuitet i bystrukturen selv om den fysiske broen er erstattet.",
+          "topic_hook_id": "urb_historiske_visjoner",
+          "thinker_id": "aldo_rossi",
+          "work": "The Architecture of the City",
+          "theory_ref": {
+            "topic_hook_id": "urb_historiske_visjoner",
+            "thinker_id": "aldo_rossi",
+            "work": "The Architecture of the City",
+            "why_it_helps": "Forklarer kontinuitet i bystrukturen selv om den fysiske broen er erstattet."
+          },
+          "concepts": [
+            "historisk kontinuitet",
+            "bystruktur"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon avsnitt 1–2: kontrollert trasé, mølle, middelalder, eldre trebru, 1865, 1953, gatenett og blått skilt. Metodiske tolkninger er ikke egne historiske fakta.",
+              "source_type": "reference_work",
+              "source_id": "src_grunerbrua_01"
+            },
+            {
+              "url": "https://studylib.net/doc/28258581/aldo-rossi---the-architecture-of-the-city-mit-press--1984-",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12 V32: Rossi, The Architecture of the City (MIT Press English edition), chapter 1, The Theory of Permanences and Monuments, printed p. 59; primary-text transcription checked, street and plan persist while individual artifacts may change. Not a claim about Rossi in Oslo.",
+              "source_type": "primary_theory_text",
+              "previous_source": {
+                "url": "https://www.tandfonline.com/doi/full/10.1080/20507828.2020.1788296",
+                "review_status": "partial",
+                "review_note": "2026-12-12: Søkeresultatet dokumenterer Rossis kategorier, herunder permanence, men selve artikkelen er utilgjengelig ved åpning. MIT Press' bokbeskrivelse er gjennomgått som supplerende referanse, ikke full teoriartikkel."
+              },
+              "source_id": "src_grunerbrua_05"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_rossis_begrep_om_byens_v_63a8834d51",
+          "knowledge_unit_ids": [
+            "ku_by_rossis_begrep_om_byens_v_63a8834d51",
+            "ku_by_dette_er_et_faglig_persp_c86603465a"
+          ],
+          "concept_ids": [
+            "co_by_historisk_kontinuitet_3b53fd5d0e",
+            "co_by_bystruktur_56c21b456e"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Historiske lag og offentlig forbindelse"
+    }
+  ]
+}

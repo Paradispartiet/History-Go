@@ -8,11 +8,18 @@
     "production_standard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
     "question_schema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
     "template_registry": "data/quiz/regler/QUIZ_TEMPLATE_REGISTRY_V2.json",
-    "authority": "category_content_only",
-    "may_override_global_rules": false
+    "authority": "category_content_and_orchestration",
+    "may_override_global_rules": false,
+    "package_schema": "data/quiz/regler/QUIZ_PACKAGE_SCHEMA_V1.json",
+    "subject_manifest": "data/fag/fag_manifest.json"
   },
   "required_emne_prefix": "em_utdanning_",
-  "content_priorities": ["pedagogikk og læringsteori", "didaktikk og vurdering", "utdanningsinstitusjoner og profesjoner", "inkludering, politikk og teknologi"],
+  "content_priorities": [
+    "pedagogikk og læringsteori",
+    "didaktikk og vurdering",
+    "utdanningsinstitusjoner og profesjoner",
+    "inkludering, politikk og teknologi"
+  ],
   "essential_concepts": [
     "læring",
     "didaktikk",
@@ -34,5 +41,36 @@
     "Unngå å fremstille én pedagogisk teori eller metode som universelt virksom.",
     "Bruk bare emne_id som finnes i kategoriens canonicale emnefil.",
     "Kategori-profilen styrer faglig utvalg, men ikke global quizbalanse eller språk."
-  ]
+  ],
+  "adaptive_profiles": {
+    "narrow": {
+      "sets": 3,
+      "questions_per_set": 7,
+      "use_when": "Avgrenset lokal institusjon med 21 uavhengige, kildebelagte læringsmål. Ikke en endelig profilbeslutning."
+    }
+  },
+  "relative_progression": {
+    "phase_sequences": {
+      "3": [
+        "opening",
+        "bridge",
+        "final"
+      ]
+    },
+    "phase_requirements": {
+      "opening": {
+        "minimum_fact_share": 0.5
+      },
+      "bridge": {
+        "focus": [
+          "lokalhistorie",
+          "dokumenterte sammenhenger"
+        ]
+      },
+      "final": {
+        "requires_theory_binding": true
+      }
+    },
+    "absolute_theory_set_numbers_forbidden": true
+  }
 }
