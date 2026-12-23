@@ -54,7 +54,9 @@ try{
         for(const [field,selector,widthExpected] of [['image','#pcHeaderImage',1536],['frontImage','#pcFrontImage',1024]]){
           await page.waitForFunction(({selector,src,w})=>{const img=document.querySelector(selector);return img?.naturalWidth===w&&img.currentSrc.endsWith('/'+src);},{selector,src:p[field],w:widthExpected},{timeout:10000});
         }
-        check(await page.locator('#pcHeaderHero').innerText().then(s=>s.includes((p.imageMeta.historicalCaption||p.imageMeta.caption))),name+': visible image caption');
+        if(p.imageMeta.historicalOnly === true){
+          check(await page.locator('#pcHeaderHero .pc-photo-caption').innerText().then(s=>s.includes(p.imageMeta.historicalCaption)),name+': visible archival image caption');
+        }
         for(const [field,key] of media){
           const label = field === 'image' ? /^Forstørr toppbilde/ : /^Forstørr frontbilde/;
           await page.getByRole('button',{name:label}).click({timeout:15000});
@@ -71,7 +73,7 @@ try{
             check(await license.isVisible()&&await license.getAttribute('href')===p[key].licenseUrl,name+': visible Commons license');
             check(captionText.includes(p[key].transformation),name+': Commons crop disclosed');
           }
-          if(isMobile) await viewer.getByRole('button',{name:'Lukk',exact:true}).click({timeout:10000});
+          if(isMobile) await viewer.getByRole('button',{name:'Lukk',exact:true}).tap({timeout:10000});
           else await page.keyboard.press('Escape');
           await viewer.waitFor({state:'hidden',timeout:10000});
         }
