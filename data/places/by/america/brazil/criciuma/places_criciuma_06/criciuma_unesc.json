@@ -4,8 +4,8 @@
   "visual": {
     "designCode": "science_miniature"
   },
-  "lat": -28.7002,
-  "lon": -49.4087,
+  "lat": -28.7032231,
+  "lon": -49.4099337,
   "r": 260,
   "category": "vitenskap",
   "year": 1968,
@@ -42,8 +42,8 @@
       "hvorfor Universidade do Extremo Sul Catarinense (Unesc) hører hjemme i Criciúmas samlede byfortelling"
     ]
   },
-  "coordStatus": "needs_source",
-  "coordSource": "criciuma_official_address_candidate:avenida_universitaria_1105_bairro_universitario",
+  "coordStatus": "verified_geometry",
+  "coordSource": "OpenStreetMap relation 11807314 v4; named full campus outer ring; verified institutional address",
   "source_urls": [
     "https://www.unesc.net/a-unesc/historico",
     "https://www.unesc.net/a-unesc/localizacao",
@@ -56,6 +56,20 @@
   "cityId": "criciuma",
   "country": "BR",
   "region": "Santa Catarina",
-  "coordType": "candidate_display_marker",
-  "coordNote": "Official campus address resolved at Avenida Universitária 1105, Bairro Universitário. Exact campus polygon or a documented principal entrance is still required before verification."
+  "coordType": "campus_area_anchor",
+  "coordNote": "Arealanker beregnet fra den navngitte campusens lukkede ytre OSM-ring og kontrollert innenfor egen flate, utenfor nabocampus. Det gamle punktet lå i den separate bussterminalen Pinheirinho; campuskartet skiller terminal og universitet. Ingen inngang, besøksrute eller aktiv GPS-innsjekk. Fysisk besøk er eksplisitt sperret; opprinnelig radius beholdt som områdevisning, ikke fysisk innsjekk. OSM-grensen er kartlagt flate, ikke offentlig rettslig oppmåling.",
+  "physicalVisitDisabled": true,
+  "locatorType": "institutional_area",
+  "sourceProvider": "osm",
+  "sourceObjectId": "osm:relation:11807314",
+  "geocodeAccuracy": "semantic_anchor",
+  "coordRole": "area_anchor",
+  "coordVerifiedAt": "2026-12-23",
+  "address": {
+    "street": "Avenida Universitária",
+    "number": "1105",
+    "postcode": "88806-000",
+    "city": "Criciúma",
+    "country": "BR"
+  }
 }
