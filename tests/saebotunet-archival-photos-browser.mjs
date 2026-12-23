@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+const root=path.resolve(process.argv.slice(2).find(arg=>!arg.startsWith('--'))||process.cwd());
+const require=createRequire(path.join(root,'package.json'));
+const id=process.argv.includes('--stodle')?'stodle_kyrkje':'saebotunet_etne', rel='data/places/historie/vestland/etne/'+id+'.json';
+const p=JSON.parse(fs.readFileSync(path.join(root,rel)));
+assert.equal(p.id,id);
+assert.equal(p.fagverk.status,'curated');
+assert.equal(p.externalLinks.length,5);
+const runtime='data/runtime/place-open/'+id+'.json';
+const media=[['image','imageMeta'],['frontImage','frontImageMeta']];
+assert.equal(new Set(media.map(([_,key])=>p[key].sourcePage)).size,2);
+const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
+const server=http.createServer((req,res)=>{
+  let target;
+  try{target=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));}catch{res.writeHead(400).end();return;}
+  if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile()){res.writeHead(404).end();return;}
+  res.writeHead(200,{'content-type':mime[path.extname(target)]||'application/octet-stream','cache-control':'no-store'});
+  fs.createReadStream(target).pipe(res);
+});
+await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+const base='http://127.0.0.1:'+server.address().port;
+const fail=[];let browser;
+function check(c,msg){if(!c)fail.push(msg);}
+function payload(place){for(const k of ['image','imageMeta','frontImage','frontImageMeta','popupDesc','externalLinks','fagverk'])assert.deepEqual(place[k],p[k],k);}
+const visibleCredit=(page,region,url,creator)=>page.locator(region+' a').evaluateAll((links,{url,creator})=>links.some(a=>{
+  const line=a.closest('li,p,figcaption')||a.parentElement;
+  const css=getComputedStyle(a);
+  return a.href===url&&a.getClientRects().length>0&&css.visibility==='visible'&&line?.innerText?.includes(creator);
+}),{url,creator});
+try{
+  const response=await fetch(base+'/'+runtime);assert.equal(response.status,200);payload((await response.json()).place);
+  for(const [field] of media){
+    const response=await fetch(base+'/'+p[field]);assert.equal(response.status,200);
+    assert.equal(response.headers.get('content-type'),'image/webp');
+    assert(Buffer.from(await response.arrayBuffer()).equals(fs.readFileSync(path.join(root,p[field]))));
+  }
+  console.log('Preview HTTP payload and both exact WebPs verified');
+  if(!process.argv.includes('--http-only')){
+    const {chromium}=require('playwright');
+    browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined});
+    for(const [name,width,height,isMobile] of [['phone',390,844,true],['desktop',1440,960,false]]){
+      const context=await browser.newContext({viewport:{width,height},isMobile,hasTouch:isMobile,locale:'nb-NO',serviceWorkers:'block'});
+      await context.addInitScript(()=>{localStorage.setItem('hg_onboarding_shown_v1','1');localStorage.setItem('HG_TEST_MODE','1');localStorage.setItem('hg_lang','nb');});
+      try{
+        const page=await context.newPage();
+        const seen=page.waitForResponse(r=>r.url()===base+'/'+runtime&&r.ok(),{timeout:45000});
+        await Promise.all([page.goto(base+'/index.html?hgTest=1#/place/'+id,{waitUntil:'domcontentloaded',timeout:45000}),seen]);
+        payload((await (await seen).json()).place);
+        await page.waitForFunction(id=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true&&document.querySelector('#placeCard')?.dataset.currentPlaceId===id,id,{timeout:45000});
+        for(const [field,selector,widthExpected] of [['image','#pcHeaderImage',1536],['frontImage','#pcFrontImage',1024]]){
+          await page.waitForFunction(({selector,src,w})=>{const img=document.querySelector(selector);return img?.naturalWidth===w&&img.currentSrc.endsWith('/'+src);},{selector,src:p[field],w:widthExpected},{timeout:10000});
+        }
+        if(p.imageMeta.historicalOnly === true){
+          check(await page.locator('#pcHeaderHero .pc-photo-caption').innerText().then(s=>s.includes(p.imageMeta.historicalCaption)),name+': visible archival image caption');
+        }
+        for(const [field,key] of media){
+          const label = field === 'image' ? /^Forstørr toppbilde/ : /^Forstørr frontbilde/;
+          await page.getByRole('button',{name:label}).click({timeout:15000});
+          const viewer=page.locator('#pcImageViewer[open]');
+          await viewer.waitFor({state:'visible'});
+          const caption=viewer.locator('#pcImageCaption');
+          const expectedCaption=p[key].historicalCaption||p[key].caption;
+          const captionText=await caption.innerText();
+          check(captionText.includes(expectedCaption)&&captionText.includes(p[key].creator),name+': exact caption and photographer for '+field);
+          const original=caption.getByRole('link',{name:'Originalfoto',exact:true});
+          check(await original.isVisible()&&await original.getAttribute('href')===p[key].sourcePage,name+': correct clickable original for '+field);
+          if(p[key].source==='wikimedia_commons'){
+            const license=caption.getByRole('link',{name:p[key].license,exact:true});
+            check(await license.isVisible()&&await license.getAttribute('href')===p[key].licenseUrl,name+': visible Commons license');
+            check(captionText.includes(p[key].transformation),name+': Commons crop disclosed');
+          }
+          if(isMobile) await viewer.getByRole('button',{name:'Lukk',exact:true}).tap({timeout:10000});
+          else await page.keyboard.press('Escape');
+          await viewer.waitFor({state:'hidden',timeout:10000});
+        }
+        const fag=await context.newPage();
+        await fag.goto(base+'/fagverk-sted.html?place='+id,{waitUntil:'domcontentloaded',timeout:45000});
+        await fag.waitForFunction(id=>document.body.dataset.placeId===id&&document.querySelector('#fagverkPlaceCoverageStatus')?.dataset.level==='standard'&&document.querySelector('#fagverkPlaceContent')?.hidden===false,id,{timeout:45000});
+        await fag.waitForFunction(src=>{const img=document.querySelector('#fagverkPlaceImage');return !img?.hidden&&img?.naturalWidth===1536&&img.currentSrc.endsWith('/'+src);},p.image,{timeout:10000});
+        check(await fag.locator('#fagverkPlaceArticle').isVisible(),name+': curated article must display');
+        check((await fag.locator('#fagverkPlaceArticle p').count())===p.fagverk.article.length,name+': exact three article paragraphs');
+        for(const [field,key] of media){
+          const displayed=await fag.locator('img').evaluateAll((imgs,src)=>imgs.some(img=>img.currentSrc.endsWith('/'+src)&&img.naturalWidth>0&&img.getClientRects().length>0),p[field]);
+          if(displayed)check(await visibleCredit(fag,'main',p[key].sourcePage,p[key].creator),name+': visible Fagverk credit for '+field);
+        }
+        if(id==='stodle_kyrkje'){
+          const archive=p.frontImageMeta.sourcePage;
+          check(await fag.locator('main a').evaluateAll((links,archive)=>links.some(a=>a.href===archive&&a.getClientRects().length>0),archive),name+': archive linked among Fagverk sources');
+        }
+        check(await fag.locator('#fagverkPlaceMapLink').getAttribute('href').then(x=>x?.includes(id)),name+': map link returns to same place');
+      }catch(error){fail.push(name+': '+error.message.slice(0,2200));}
+      finally{await context.close();}
+    }
+    assert.deepEqual(fail,[],'Applying the release gate requires visible credit, not only metadata');
+  }
+}finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

@@ -1,0 +1,1220 @@
+{
+  "targetId": "sagene_kirke",
+  "categoryId": "religion",
+  "sources": {
+    "src_sagene_kirke_01": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+    "src_sagene_kirke_02": "https://snl.no/Sagene_kirke",
+    "src_sagene_kirke_03": "https://oslobyleksikon.no/side/Sagene_kirke",
+    "src_sagene_kirke_04": "https://lokalhistoriewiki.no/wiki/Sagene_kirke",
+    "src_sagene_kirke_05": "https://snl.no/prekestol",
+    "src_sagene_kirke_06": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/hollenbach/",
+    "src_sagene_kirke_07": "https://lokalhistoriewiki.no/index.php?mobileaction=toggle_view_desktop&title=Sagene_menighet",
+    "src_sagene_kirke_08": "https://www.gutenberg.org/files/41360/41360-h/41360-h.htm"
+  },
+  "production_context": {
+    "manifest_category": "religion",
+    "profile": "narrow_3x7",
+    "standard_version": "3.4",
+    "source_brief": "data/quiz/production_briefs/religion/sagene_kirke.json",
+    "context_artifact": "data/quiz/production_context/religion/sagene_kirke.json",
+    "resolved_files": {
+      "pensum": "data/fag/religion/religionpensum_canonical_v1.json",
+      "emner": "data/fag/religion/emner_religion_canonical_v1.json",
+      "fagkart": "data/fag/religion/fagkart_religion_canonical_v1.json",
+      "methods": "data/fag/religion/methods_religion_canonical_v1.json",
+      "supersetQuizMal": "data/fag/religion/supersetQUIZMAL_religion.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "kur_religion_01_rom_ritual",
+      "kur_religion_02_tradisjoner_historie"
+    ],
+    "emne_ids": [
+      "em_religion_religionshistorie_lokalt",
+      "em_religion_hellige_rom",
+      "em_religion_ritualer_praksis"
+    ],
+    "topic_hook_ids": [
+      "religion_ritual_fellesskap"
+    ],
+    "method_ids": [
+      "met_religion_historisk_kildeanalyse"
+    ],
+    "thinker_ids": [
+      "emile_durkheim"
+    ],
+    "works": [
+      "The Elementary Forms of Religious Life"
+    ],
+    "source_review_status": "partial",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/religion/sagene_kirke_sets.json",
+        "data/quiz/production_context/religion/sagene_kirke.json"
+      ],
+      "active_before": {
+        "sets": 0,
+        "questions": 0
+      },
+      "decisions": [],
+      "knowledge_migration": {
+        "status": "checked_new_target_preserve_existing_registry"
+      }
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Avgrenset stedsquiz med tre sett om dokumenterte fakta, lokale sammenhenger og faglig perspektiv. 21 læringspunkter fra de registrerte kildene."
+    },
+    "held_back_candidates": [
+      {
+        "reason": "Partial evidence and final profile review remain open; no activation."
+      }
+    ],
+    "theory_start_phase": "final",
+    "method_start_phase": "final"
+  },
+  "sets": [
+    {
+      "set_id": "religion_sagene_kirke_set_1",
+      "level": 1,
+      "order": 1,
+      "phase": "opening",
+      "questions": [
+        {
+          "id": "sagene_kirke_q_01",
+          "quiz_id": "religion_sagene_kirke_set_1_q1",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvem tegnet Sagene kirke?",
+          "options": [
+            "Jacob Wilhelm Nordan",
+            "Christian H. Grosch",
+            "Balthazar Lange",
+            "Christian Fürst"
+          ],
+          "answer": "Christian Fürst",
+          "answerIndex": 3,
+          "knowledge": "Christian Fürst tegnet Sagene kirke, som ble innviet i 1891.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_religion_religionshistorie_lokalt",
+          "source": [
+            "src_sagene_kirke_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_01",
+          "claim_basis": "Christian Fürst tegnet Sagene kirke, som ble innviet i 1891.",
+          "concepts": [
+            "kirkearkitektur"
+          ],
+          "sources": [
+            {
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Menighetens side Om Sagene kirke: kontrollert arkitekt, nygotikk, byggeår, alterbilde, orgel og stenging 2005–2010.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_kirke_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_christian_furst_tegnet_s_a0269bb9db",
+          "knowledge_unit_ids": [
+            "ku_religion_christian_furst_tegnet_s_a0269bb9db"
+          ],
+          "concept_ids": [
+            "co_religion_kirkearkitektur_bbbf173242"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_02",
+          "quiz_id": "religion_sagene_kirke_set_1_q2",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvilken stil kjennetegner kirken?",
+          "options": [
+            "Jugendstil",
+            "Nygotikk",
+            "Nybarokk",
+            "Funksjonalisme"
+          ],
+          "answer": "Nygotikk",
+          "answerIndex": 1,
+          "knowledge": "Kirken er oppført i nygotisk stil med rød tegl.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_religion_hellige_rom",
+          "source": [
+            "src_sagene_kirke_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_02",
+          "claim_basis": "Sagene kirke er oppført i nygotisk stil med rød tegl.",
+          "concepts": [
+            "nygotikk"
+          ],
+          "sources": [
+            {
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Menighetens side Om Sagene kirke: kontrollert arkitekt, nygotikk, byggeår, alterbilde, orgel og stenging 2005–2010.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_kirke_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_kirken_er_oppf_rt_i_nygo_61bfe1cf0f",
+          "knowledge_unit_ids": [
+            "ku_religion_kirken_er_oppf_rt_i_nygo_61bfe1cf0f"
+          ],
+          "concept_ids": [
+            "co_religion_nygotikk_cf3662e151"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_03",
+          "quiz_id": "religion_sagene_kirke_set_1_q3",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvor på bygningen står hovedtårnet?",
+          "options": [
+            "Over hovedinngangen",
+            "Over sakristiet",
+            "Over krysset mellom kirkeskip og tverrskip",
+            "Ved siden av koret"
+          ],
+          "answer": "Over krysset mellom kirkeskip og tverrskip",
+          "answerIndex": 2,
+          "knowledge": "Hovedtårnet står over krysset mellom kirkens hovedskip og tverrskip.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_religion_hellige_rom",
+          "source": [
+            "src_sagene_kirke_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_03",
+          "claim_basis": "Hovedtårnet står over krysset mellom hovedskipet og tverrskipet.",
+          "concepts": [
+            "kirkeskip",
+            "tverrskip"
+          ],
+          "sources": [
+            {
+              "url": "https://snl.no/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: SNL, Kirkebygget: kontrollert sentraltårn, rosevindu og mindre tårns funksjoner.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_hovedtarnet_star_over_kr_df1ecc6dea",
+          "knowledge_unit_ids": [
+            "ku_religion_hovedtarnet_star_over_kr_df1ecc6dea"
+          ],
+          "concept_ids": [
+            "co_religion_kirkeskip_e07f6dcad9",
+            "co_religion_tverrskip_2148a4e85e"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_04",
+          "quiz_id": "religion_sagene_kirke_set_1_q4",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvilket vindu dominerer hovedfasaden?",
+          "options": [
+            "Rosevinduet",
+            "Et ovalt vindu",
+            "Et karnapp",
+            "Et smalt spissbuet vindu"
+          ],
+          "answer": "Rosevinduet",
+          "answerIndex": 0,
+          "knowledge": "Rosevinduet i hovedfasaden har mindre tårn på hver side.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_religion_hellige_rom",
+          "source": [
+            "src_sagene_kirke_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_04",
+          "claim_basis": "Hovedfasaden har et rosevindu flankert av mindre tårn.",
+          "concepts": [
+            "rosevindu"
+          ],
+          "sources": [
+            {
+              "url": "https://snl.no/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: SNL, Kirkebygget: kontrollert sentraltårn, rosevindu og mindre tårns funksjoner.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_rosevinduet_i_hovedfasad_c01b11dc2c",
+          "knowledge_unit_ids": [
+            "ku_religion_rosevinduet_i_hovedfasad_c01b11dc2c"
+          ],
+          "concept_ids": [
+            "co_religion_rosevindu_8a4cf48b95"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_05",
+          "quiz_id": "religion_sagene_kirke_set_1_q5",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvordan ble de mindre tårnene brukt i kirkens praktiske organisering?",
+          "options": [
+            "Klokker, sideinnganger og trapper",
+            "Sakristier",
+            "Presteboliger",
+            "Konfirmantsaler"
+          ],
+          "answer": "Klokker, sideinnganger og trapper",
+          "answerIndex": 0,
+          "knowledge": "De mindre tårnene rommer klokker, sideinnganger og trapper til orgelgalleriet.",
+          "difficulty": 1,
+          "question_type": "context",
+          "emne_id": "em_religion_hellige_rom",
+          "source": [
+            "src_sagene_kirke_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_05",
+          "claim_basis": "Tårnene ved hovedfasaden inneholder klokker, sideinnganger og trapper til orgelgalleriet.",
+          "concepts": [
+            "orgelgalleri",
+            "kirketårn"
+          ],
+          "sources": [
+            {
+              "url": "https://snl.no/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: SNL, Kirkebygget: kontrollert sentraltårn, rosevindu og mindre tårns funksjoner.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_de_mindre_tarnene_rommer_5695683a88",
+          "knowledge_unit_ids": [
+            "ku_religion_de_mindre_tarnene_rommer_5695683a88"
+          ],
+          "concept_ids": [
+            "co_religion_orgelgalleri_a4e356d1cc",
+            "co_religion_kirketarn_a2073e5a56"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_06",
+          "quiz_id": "religion_sagene_kirke_set_1_q6",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvem malte kirkens alterbilde?",
+          "options": [
+            "Otto Sinding",
+            "Eilif Peterssen",
+            "Adolph Tidemand",
+            "Christen Brun"
+          ],
+          "answer": "Christen Brun",
+          "answerIndex": 3,
+          "knowledge": "Christen Brun malte alterbildet, som fremstiller Kristus tatt ned fra korset.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_religion_hellige_rom",
+          "source": [
+            "src_sagene_kirke_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_06",
+          "claim_basis": "Christen Brun malte alterbildet med motivet nedtakelsen fra korset.",
+          "concepts": [
+            "alterbilde"
+          ],
+          "sources": [
+            {
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Menighetens side Om Sagene kirke: kontrollert arkitekt, nygotikk, byggeår, alterbilde, orgel og stenging 2005–2010.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_kirke_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_christen_brun_malte_alte_f0bb268f22",
+          "knowledge_unit_ids": [
+            "ku_religion_christen_brun_malte_alte_f0bb268f22"
+          ],
+          "concept_ids": [
+            "co_religion_alterbilde_c8687ff778"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_07",
+          "quiz_id": "religion_sagene_kirke_set_1_q7",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvilken hendelse fremstiller alterbildet?",
+          "options": [
+            "Jesu fødsel",
+            "Jesu nedtakelse fra korset",
+            "Bergprekenen",
+            "Inntoget i Jerusalem"
+          ],
+          "answer": "Jesu nedtakelse fra korset",
+          "answerIndex": 1,
+          "knowledge": "Christen Brun malte alterbildet, som fremstiller Kristus tatt ned fra korset.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_religion_ritualer_praksis",
+          "source": [
+            "src_sagene_kirke_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_07",
+          "claim_basis": "Christen Brun malte alterbildet med motivet nedtakelsen fra korset.",
+          "concepts": [
+            "nedtakelsen fra korset",
+            "alterbilde"
+          ],
+          "sources": [
+            {
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Menighetens side Om Sagene kirke: kontrollert arkitekt, nygotikk, byggeår, alterbilde, orgel og stenging 2005–2010.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_kirke_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_christen_brun_malte_alte_f0bb268f22",
+          "knowledge_unit_ids": [
+            "ku_religion_christen_brun_malte_alte_f0bb268f22"
+          ],
+          "concept_ids": [
+            "co_religion_nedtakelsen_fra_korset_f5bed215e2",
+            "co_religion_alterbilde_c8687ff778"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Kirkebygning og inventar"
+    },
+    {
+      "set_id": "religion_sagene_kirke_set_2",
+      "level": 2,
+      "order": 2,
+      "phase": "bridge",
+      "questions": [
+        {
+          "id": "sagene_kirke_q_08",
+          "quiz_id": "religion_sagene_kirke_set_2_q1",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvilken by ligger katedralen med forbildet til alterbildet i?",
+          "options": [
+            "Brugge",
+            "Berlin",
+            "Antwerpen",
+            "København"
+          ],
+          "answer": "Antwerpen",
+          "answerIndex": 2,
+          "knowledge": "Forbildet var altertavlen i katedralen i Antwerpen.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_religion_hellige_rom",
+          "source": [
+            "src_sagene_kirke_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_08",
+          "claim_basis": "Bruns alterbilde er basert på Rubens' maleri i katedralen i Antwerpen.",
+          "concepts": [
+            "alterbilde",
+            "forbilde"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, inventar og historikk: kontrollert Rubens-forbilde, døpefont, glassmalerier, klokker, separat kororgel og gudstjenester i Nordre gravlund kapell.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_forbildet_var_altertavle_4ceaf4b59c",
+          "knowledge_unit_ids": [
+            "ku_religion_forbildet_var_altertavle_4ceaf4b59c"
+          ],
+          "concept_ids": [
+            "co_religion_alterbilde_c8687ff778",
+            "co_religion_forbilde_bd838ef2c7"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_09",
+          "quiz_id": "religion_sagene_kirke_set_2_q2",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvilket historisk orgel forbindes med kirken?",
+          "options": [
+            "Olsen & Jørgensen-orgelet",
+            "Walcker-orgelet",
+            "Marcussen-orgelet",
+            "Hollenbach-orgelet"
+          ],
+          "answer": "Hollenbach-orgelet",
+          "answerIndex": 3,
+          "knowledge": "Hollenbach-orgelet har vært i kirken siden åpningen i 1891.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_religion_ritualer_praksis",
+          "source": [
+            "src_sagene_kirke_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_09",
+          "claim_basis": "Hollenbach-orgelet har vært i kirken siden innvielsen i 1891.",
+          "concepts": [
+            "hovedorgel"
+          ],
+          "sources": [
+            {
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Menighetens side Om Sagene kirke: kontrollert arkitekt, nygotikk, byggeår, alterbilde, orgel og stenging 2005–2010.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_kirke_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_hollenbach_orgelet_har_v_e8f66431c2",
+          "knowledge_unit_ids": [
+            "ku_religion_hollenbach_orgelet_har_v_e8f66431c2"
+          ],
+          "concept_ids": [
+            "co_religion_hovedorgel_5d224a4c7a"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_10",
+          "quiz_id": "religion_sagene_kirke_set_2_q3",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvorfor måtte kirken holde stengt i fem år?",
+          "options": [
+            "Hussopp",
+            "Setningsskader",
+            "Lynnedslag",
+            "Frostsprengning"
+          ],
+          "answer": "Hussopp",
+          "answerIndex": 0,
+          "knowledge": "Kirken var stengt fra 2005 til 2010 for omfattende arbeid mot hussopp.",
+          "difficulty": 2,
+          "question_type": "context",
+          "emne_id": "em_religion_religionshistorie_lokalt",
+          "source": [
+            "src_sagene_kirke_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_10",
+          "claim_basis": "Kirken var stengt fra 2005 til 2010 under omfattende arbeid mot hussopp.",
+          "concepts": [
+            "hussopp",
+            "rehabilitering"
+          ],
+          "sources": [
+            {
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Menighetens side Om Sagene kirke: kontrollert arkitekt, nygotikk, byggeår, alterbilde, orgel og stenging 2005–2010.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_kirke_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_kirken_var_stengt_fra_20_5edb0b842c",
+          "knowledge_unit_ids": [
+            "ku_religion_kirken_var_stengt_fra_20_5edb0b842c"
+          ],
+          "concept_ids": [
+            "co_religion_hussopp_6b12f609a6",
+            "co_religion_rehabilitering_8f712b2eab"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_11",
+          "quiz_id": "religion_sagene_kirke_set_2_q4",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvordan kunne menigheten samles før Sagene kirke var ferdig?",
+          "options": [
+            "Ved å bruke en ny svømmehall",
+            "Ved å bruke bedehuset Effata",
+            "Ved å bruke et kommunalt brannhus",
+            "Ved å bruke en jernbanestasjon"
+          ],
+          "answer": "Ved å bruke bedehuset Effata",
+          "answerIndex": 1,
+          "knowledge": "Menigheten brukte en sal i Effata før innvielsen.",
+          "difficulty": 2,
+          "question_type": "context",
+          "emne_id": "em_religion_religionshistorie_lokalt",
+          "source": [
+            "src_sagene_kirke_04"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_11",
+          "claim_basis": "Menigheten brukte en sal i Effata før innvielsen.",
+          "concepts": [
+            "menighet",
+            "bedehus"
+          ],
+          "sources": [
+            {
+              "url": "https://lokalhistoriewiki.no/wiki/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Lokalhistoriewiki, historikk: Effata som midlertidig kirke og prosesjonen 23.12.1891.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_menigheten_brukte_en_sal_97de74288b",
+          "knowledge_unit_ids": [
+            "ku_religion_menigheten_brukte_en_sal_97de74288b"
+          ],
+          "concept_ids": [
+            "co_religion_menighet_c54e10e72b",
+            "co_religion_bedehus_752a667f0f"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_12",
+          "quiz_id": "religion_sagene_kirke_set_2_q5",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvilken stein er kirkens døpefont laget av?",
+          "options": [
+            "Marmor",
+            "Sandstein",
+            "Granitt",
+            "Kalkstein"
+          ],
+          "answer": "Granitt",
+          "answerIndex": 2,
+          "knowledge": "Døpefonten er utført i granitt etter en eldre modell.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_religion_hellige_rom",
+          "source": [
+            "src_sagene_kirke_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_12",
+          "claim_basis": "Døpefonten er utført i granitt etter en eldre modell.",
+          "concepts": [
+            "døpefont",
+            "granitt"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, inventar og historikk: kontrollert Rubens-forbilde, døpefont, glassmalerier, klokker, separat kororgel og gudstjenester i Nordre gravlund kapell.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_d_pefonten_er_utf_rt_i_g_bc96d684e3",
+          "knowledge_unit_ids": [
+            "ku_religion_d_pefonten_er_utf_rt_i_g_bc96d684e3"
+          ],
+          "concept_ids": [
+            "co_religion_d_pefont_07b51e9e88",
+            "co_religion_granitt_fcca1fe3f4"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_13",
+          "quiz_id": "religion_sagene_kirke_set_2_q6",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvem tegnet glassmaleriene som ble bestilt i 1906?",
+          "options": [
+            "Christen Brun",
+            "Carsten Lien",
+            "Christian Fürst",
+            "Sigurd Nilsen"
+          ],
+          "answer": "Sigurd Nilsen",
+          "answerIndex": 3,
+          "knowledge": "Glassmaleriene ble bestilt hos glassmester G. A. Larsen etter Sigurd Nilsens tegninger.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_religion_hellige_rom",
+          "source": [
+            "src_sagene_kirke_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_13",
+          "claim_basis": "Glassmaleriene ble bestilt hos glassmester G. A. Larsen etter Sigurd Nilsens tegninger.",
+          "concepts": [
+            "glassmaleri"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, inventar og historikk: kontrollert Rubens-forbilde, døpefont, glassmalerier, klokker, separat kororgel og gudstjenester i Nordre gravlund kapell.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_glassmaleriene_ble_besti_55cbac45d7",
+          "knowledge_unit_ids": [
+            "ku_religion_glassmaleriene_ble_besti_55cbac45d7",
+            "ku_religion_larsen_etter_sigurd_nils_15dfa8fd79"
+          ],
+          "concept_ids": [
+            "co_religion_glassmaleri_a3e0916e1d"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_14",
+          "quiz_id": "religion_sagene_kirke_set_2_q7",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvor ble de tre kirkeklokkene støpt?",
+          "options": [
+            "Neuruppin",
+            "Antwerpen",
+            "Dresden",
+            "Christiania"
+          ],
+          "answer": "Dresden",
+          "answerIndex": 2,
+          "knowledge": "Klokkene er fra C. Albert Bierling i Dresden.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_religion_ritualer_praksis",
+          "source": [
+            "src_sagene_kirke_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_14",
+          "claim_basis": "Klokkene er fra C. Albert Bierling i Dresden.",
+          "concepts": [
+            "kirkeklokker"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, inventar og historikk: kontrollert Rubens-forbilde, døpefont, glassmalerier, klokker, separat kororgel og gudstjenester i Nordre gravlund kapell.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_klokkene_er_fra_c_1c19b4b941",
+          "knowledge_unit_ids": [
+            "ku_religion_klokkene_er_fra_c_1c19b4b941",
+            "ku_religion_albert_bierling_i_dresde_e7b7d160de"
+          ],
+          "concept_ids": [
+            "co_religion_kirkeklokker_a5dff81edf"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Menighet, kunst og kirkehistorie"
+    },
+    {
+      "set_id": "religion_sagene_kirke_set_3",
+      "level": 3,
+      "order": 3,
+      "phase": "final",
+      "questions": [
+        {
+          "id": "sagene_kirke_q_15",
+          "quiz_id": "religion_sagene_kirke_set_3_q1",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvilken oppgave har prekestolen i kirkerommet, i motsetning til døpefonten?",
+          "options": [
+            "Den brukes primært til å holde dåpsvannet",
+            "Den er et sted for forkynnelse",
+            "Den er et oppbevaringssted for kirkeklokker",
+            "Den er hovedorgelets spillebord"
+          ],
+          "answer": "Den er et sted for forkynnelse",
+          "answerIndex": 1,
+          "knowledge": "Prekestolen og døpefonten har ulike liturgiske oppgaver. Sagene kirkes prekestol er i furu, mens døpefonten er i granitt. Inventaret kan brukes til å forstå rommets funksjoner.",
+          "difficulty": 3,
+          "question_type": "concept",
+          "emne_id": "em_religion_hellige_rom",
+          "source": [
+            "src_sagene_kirke_03",
+            "src_sagene_kirke_05"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_15",
+          "claim_basis": "Prekestolen fra 1890 er i furu. Kirkens prekestol og døpefont er beskrevet som eget inventar. Prekestolen er en plass for forkynnelse.",
+          "concepts": [
+            "prekestol",
+            "forkynnelse"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, inventar og historikk: kontrollert Rubens-forbilde, døpefont, glassmalerier, klokker, separat kororgel og gudstjenester i Nordre gravlund kapell.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_03"
+            },
+            {
+              "url": "https://snl.no/prekestol",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: SNL, innledningen til prekestol: opphøyd plass for predikant/forkynnelse.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_05"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_prekestolen_og_d_pefonte_066dec88ec",
+          "knowledge_unit_ids": [
+            "ku_religion_prekestolen_og_d_pefonte_066dec88ec",
+            "ku_religion_sagene_kirkes_prekestol__3c4766c6de",
+            "ku_religion_inventaret_kan_brukes_ti_600ef6e051"
+          ],
+          "concept_ids": [
+            "co_religion_prekestol_784ad3c4b0",
+            "co_religion_forkynnelse_00581f8e66"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_16",
+          "quiz_id": "religion_sagene_kirke_set_3_q2",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hva kan opplysningen om 16 relativt godt bevarte originalstemmer fortelle om hovedorgelet?",
+          "options": [
+            "Deler av originalorgelet er bevart",
+            "Alle senere utvidelser er fjernet",
+            "Hele orgelet er fra nyere tid",
+            "Ingen originalstemmer er bevart"
+          ],
+          "answer": "Deler av originalorgelet er bevart",
+          "answerIndex": 0,
+          "knowledge": "Menigheten beskriver 16 av 18 opprinnelige stemmer som relativt godt bevart. Orgelet er samtidig reparert og utvidet. Bevaring av deler er ikke det samme som at hele instrumentet er uendret.",
+          "difficulty": 3,
+          "question_type": "context",
+          "emne_id": "em_religion_ritualer_praksis",
+          "source": [
+            "src_sagene_kirke_06"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_16",
+          "claim_basis": "Menighetens orgelhistorikk dokumenterer 16 relativt godt bevarte originalstemmer.",
+          "concepts": [
+            "orgelstemmer",
+            "bevaring"
+          ],
+          "sources": [
+            {
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/hollenbach/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Menighetens orgelhistorikk, avsnitt om bevaring og utvidelser: 16 av 18 originalstemmer, ryggpositiv og gallerifront bekreftet.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_kirke_06"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_menigheten_beskriver_16__b2b31124a4",
+          "knowledge_unit_ids": [
+            "ku_religion_menigheten_beskriver_16__b2b31124a4",
+            "ku_religion_orgelet_er_samtidig_repa_6cb86ab074",
+            "ku_religion_bevaring_av_deler_er_ikk_cfb3ae85da"
+          ],
+          "concept_ids": [
+            "co_religion_orgelstemmer_feffff9a4f",
+            "co_religion_bevaring_27ff003f8a"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_17",
+          "quiz_id": "religion_sagene_kirke_set_3_q3",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hva kan en dokumentert prosesjon fra Effata til den nye kirken fortelle om innvielsen i 1891?",
+          "options": [
+            "Alle innbyggerne delte nødvendigvis samme tro",
+            "Prosesjonen viser hva hver deltaker følte",
+            "En felles handling markerte overgangen til menighetens nye kirkerom",
+            "Menigheten ble først opprettet den dagen"
+          ],
+          "answer": "En felles handling markerte overgangen til menighetens nye kirkerom",
+          "answerIndex": 2,
+          "knowledge": "Durkheims religionssosiologi gir et perspektiv på ritualer som kollektive handlinger. Prosesjonen knyttet det midlertidige kirkerommet til det nye. Kildene dokumenterer handlingen, ikke alle deltakernes indre opplevelser.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_religion_ritualer_praksis",
+          "source": [
+            "src_sagene_kirke_07",
+            "src_sagene_kirke_08"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_17",
+          "claim_basis": "Innvielsesprosesjonen gikk fra Effata til Sagene kirke 23. desember 1891. Durkheims teori om religion omfatter sosial samhørighet og kollektiv handling.",
+          "topic_hook_id": "religion_ritual_fellesskap",
+          "thinker_id": "emile_durkheim",
+          "work": "The Elementary Forms of Religious Life",
+          "theory_ref": {
+            "topic_hook_id": "religion_ritual_fellesskap",
+            "thinker_id": "emile_durkheim",
+            "work": "The Elementary Forms of Religious Life",
+            "why_it_helps": "Skiller dokumentert kollektiv praksis fra udokumenterte antakelser om enkeltpersoners tro eller følelser."
+          },
+          "concepts": [
+            "ritual",
+            "fellesskap"
+          ],
+          "sources": [
+            {
+              "url": "https://lokalhistoriewiki.no/index.php?mobileaction=toggle_view_desktop&title=Sagene_menighet",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Den ordinære wiki-URL-en til Sagene menighet, avsnittet Kirken, bekrefter prosesjonen 23.12.1891. Samme artikkel som registrert URL med mobilparameter.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_07"
+            },
+            {
+              "url": "https://www.gutenberg.org/files/41360/41360-h/41360-h.htm",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12 V32: Durkheim, The Elementary Forms of the Religious Life, introduction II, printed p. 10 (English translation Joseph Ward Swain), primary text on collective representations and rites arising in assembled groups. No inference about individual believers.",
+              "source_type": "primary_theory_text",
+              "previous_source": {
+                "url": "https://academic.oup.com/book/7598/chapter-abstract/152610212",
+                "review_status": "partial",
+                "review_note": "2026-12-12: Oxford Academic søkeresultat beskriver kollektiv handling og rituell solidaritet i Durkheim-forskningen; kapittelvisningen kunne ikke åpnes. Holdes delvis."
+              },
+              "source_id": "src_sagene_kirke_08"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_durkheims_religionssosio_9485adf80e",
+          "knowledge_unit_ids": [
+            "ku_religion_durkheims_religionssosio_9485adf80e",
+            "ku_religion_prosesjonen_knyttet_det__795c0f9b47",
+            "ku_religion_kildene_dokumenterer_han_ac9206225e"
+          ],
+          "concept_ids": [
+            "co_religion_ritual_96f6157890",
+            "co_religion_fellesskap_8e00617cd3"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_18",
+          "quiz_id": "religion_sagene_kirke_set_3_q4",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hvorfor må en skille kororgelet fra Hollenbach-orgelet i en historisk undersøkelse?",
+          "options": [
+            "Begge er samme instrument flyttet mellom to rom",
+            "De er forskjellige instrumenter med hver sin historie",
+            "Kirkens hovedorgel kom fra Abildsø kapell",
+            "Kororgelet består av alle hovedorgelets opprinnelige piper"
+          ],
+          "answer": "De er forskjellige instrumenter med hver sin historie",
+          "answerIndex": 1,
+          "knowledge": "Kororgelet kom fra Abildsø kapell, mens Hollenbach-hovedorgelet har en historie tilbake til kirkens innvielse. Inventarets identitet må avklares før historiske kilder kobles sammen.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_religion_ritualer_praksis",
+          "source": [
+            "src_sagene_kirke_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_18",
+          "claim_basis": "Kororgelet er et annet instrument enn Hollenbach-hovedorgelet.",
+          "method_id": "met_religion_historisk_kildeanalyse",
+          "guidance_basis": [
+            "data/fag/religion/fagkart_religion_canonical_v1.json",
+            "data/fag/religion/methods_religion_canonical_v1.json"
+          ],
+          "concepts": [
+            "kororgel",
+            "hovedorgel"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, inventar og historikk: kontrollert Rubens-forbilde, døpefont, glassmalerier, klokker, separat kororgel og gudstjenester i Nordre gravlund kapell.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_kororgelet_kom_fra_abild_70068677bb",
+          "knowledge_unit_ids": [
+            "ku_religion_kororgelet_kom_fra_abild_70068677bb",
+            "ku_religion_inventarets_identitet_ma_78f8d8e96f"
+          ],
+          "concept_ids": [
+            "co_religion_kororgel_c04ff5943f",
+            "co_religion_hovedorgel_5d224a4c7a"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_19",
+          "quiz_id": "religion_sagene_kirke_set_3_q5",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hva fremstiller seks av glassmaleriene nær kirkeskipet?",
+          "options": [
+            "To apostler i hvert vindu",
+            "Én evangelist i hvert vindu",
+            "Scener fra byens industrihistorie",
+            "Kirkens tidligere prester"
+          ],
+          "answer": "To apostler i hvert vindu",
+          "answerIndex": 0,
+          "knowledge": "Motivene er apostler, skilt av ornamenter.",
+          "difficulty": 3,
+          "question_type": "fact",
+          "emne_id": "em_religion_hellige_rom",
+          "source": [
+            "src_sagene_kirke_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_19",
+          "claim_basis": "Motivene er apostler, skilt av ornamenter.",
+          "concepts": [
+            "apostler",
+            "glassmaleri"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, inventar og historikk: kontrollert Rubens-forbilde, døpefont, glassmalerier, klokker, separat kororgel og gudstjenester i Nordre gravlund kapell.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_motivene_er_apostler_ski_cee42370fd",
+          "knowledge_unit_ids": [
+            "ku_religion_motivene_er_apostler_ski_cee42370fd"
+          ],
+          "concept_ids": [
+            "co_religion_apostler_332263be23",
+            "co_religion_glassmaleri_a3e0916e1d"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_20",
+          "quiz_id": "religion_sagene_kirke_set_3_q6",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hva viser flyttingen av kirketjenestene under rehabiliteringen om forholdet mellom menighet og kirkebygning?",
+          "options": [
+            "Menigheten ble automatisk oppløst da bygningen stengte",
+            "Kirketjenestene krevde alltid akkurat dette hovedorgelet",
+            "Kirken ble permanent erstattet av Nordre gravlund kapell",
+            "Menighetens praksis kunne videreføres i et annet kirkerom"
+          ],
+          "answer": "Menighetens praksis kunne videreføres i et annet kirkerom",
+          "answerIndex": 3,
+          "knowledge": "Kirketjenestene ble holdt i Nordre gravlund kapell mens arbeidet pågikk. Menighet og bygning er derfor ikke identiske størrelser.",
+          "difficulty": 3,
+          "question_type": "context",
+          "emne_id": "em_religion_religionshistorie_lokalt",
+          "source": [
+            "src_sagene_kirke_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_20",
+          "claim_basis": "Menighetens virksomhet fortsatte i et annet kapell mens bygget var utilgjengelig.",
+          "concepts": [
+            "menighet",
+            "kirkerom"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Oslo byleksikon, inventar og historikk: kontrollert Rubens-forbilde, døpefont, glassmalerier, klokker, separat kororgel og gudstjenester i Nordre gravlund kapell.",
+              "source_type": "reference_work",
+              "source_id": "src_sagene_kirke_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_kirketjenestene_ble_hold_9cffced3ee",
+          "knowledge_unit_ids": [
+            "ku_religion_kirketjenestene_ble_hold_9cffced3ee",
+            "ku_religion_menighet_og_bygning_er_d_d018a230b1"
+          ],
+          "concept_ids": [
+            "co_religion_menighet_c54e10e72b",
+            "co_religion_kirkerom_fec2e4219b"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "sagene_kirke_q_21",
+          "quiz_id": "religion_sagene_kirke_set_3_q7",
+          "categoryId": "religion",
+          "targetId": "sagene_kirke",
+          "placeId": "sagene_kirke",
+          "question_scope": "place",
+          "question": "Hva er et ryggpositiv på kirkens hovedorgel?",
+          "options": [
+            "Et register foran alteret",
+            "Et pedalverk under prekestolen",
+            "Et orgelverk bak organisten",
+            "En belg utenfor kirkerommet"
+          ],
+          "answer": "Et orgelverk bak organisten",
+          "answerIndex": 2,
+          "knowledge": "Ryggpositivet er plassert bak organisten og ble tilført ved en senere utvidelse.",
+          "difficulty": 3,
+          "question_type": "concept",
+          "emne_id": "em_religion_ritualer_praksis",
+          "source": [
+            "src_sagene_kirke_06"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_sagene_kirke_21",
+          "claim_basis": "Ryggpositivet er plassert bak organisten og ble tilført ved en senere utvidelse.",
+          "concepts": [
+            "ryggpositiv",
+            "orgelverk"
+          ],
+          "sources": [
+            {
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/hollenbach/",
+              "review_status": "reviewed",
+              "review_note": "2026-12-12: Menighetens orgelhistorikk, avsnitt om bevaring og utvidelser: 16 av 18 originalstemmer, ryggpositiv og gallerifront bekreftet.",
+              "source_type": "institutional_source",
+              "source_id": "src_sagene_kirke_06"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_religion_ryggpositivet_er_plasser_a4576fe909",
+          "knowledge_unit_ids": [
+            "ku_religion_ryggpositivet_er_plasser_a4576fe909"
+          ],
+          "concept_ids": [
+            "co_religion_ryggpositiv_c324714084",
+            "co_religion_orgelverk_6a9f01570e"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Ritual, bruk og bevaring"
+    }
+  ]
+}

@@ -251,7 +251,9 @@ test('Helse og Utdanning er strict-complete med monotont fulltekstgrunnlag', () 
     assert.ok(emner.flatMap((emne) => emne.method_ids).every((methodId) => methodIds.has(methodId)));
     assert.ok(methods.methods.every((method) => ['planned', 'materialized'].includes(method.canonical_status)));
     assert.equal(quizProfile.status, 'canonical_category_profile');
-    assert.equal(quizProfile.governance.authority, 'category_content_only');
+    // Production-enabled profiles also govern quiz orchestration.
+    assert.equal(quizProfile.governance.authority, entry.quizProduction
+      ? 'category_content_and_orchestration' : 'category_content_only');
     assert.equal(subjectStatus.navigationStatus, 'materialized');
     assert.equal(subjectStatus.assessmentStatus, 'audited');
     assert.equal(subjectStatus.editorialStatus, 'complete');

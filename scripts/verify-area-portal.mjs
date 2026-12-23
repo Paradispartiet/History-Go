@@ -110,3 +110,54 @@ assert.equal(v11Events.filter(e=>e.place_id!=="litteraturhuset"&&/^\d{4}-\d{2}-\
 assert.equal(v11Events.filter(e=>e.title==="Dagny").length,3);
 assert.ok(v11Events.every(e=>Number.isFinite(Date.parse(e.start))&&e.source_url.startsWith("https://")));
 console.log("Her og nå V11: canonical Events, literature and concert calendars passed");
+
+// Vega Scene first intake: public drop-in film club is not a school-group block.
+const vega = canonical.filter(e=>e.place_id==="vega_scene"&&e.id.startsWith("evt_auto_vega_scene_voksenfri_"));
+assert.equal(vega.length,10);
+assert.equal(new Set(vega.map(e=>e.start)).size,10);
+assert.ok(vega.every(e=>e.start.endsWith("T15:00:00+01:00")&&e.end===""&&e.source_url==="https://www.vegascene.no/nyheter/voksenfri"&&e.description.includes("9–12 år")));
+assert.equal(filterCategory(vega,"film").length,10);
+assert.equal(selectEvents(vega,new Date("2026-12-16T08:00:00Z")).length,10);
+
+const majestets = canonical.filter(e=>e.id.startsWith("evt_auto_nationaltheatret_majestetsfornaermelse_"));
+assert.equal(majestets.length,13);
+assert.equal(new Set(majestets.map(e=>e.start)).size,13);
+assert.ok(majestets.every(e=>e.start.includes("T21:00:00")&&e.end===""&&e.description.includes("Hovedscenen")&&e.additional_source_urls.includes("https://www.nationaltheatret.no/forestillinger/majestetsfornaermelse")));
+assert.equal(majestets.filter(e=>e.start.endsWith("+02:00")).length,6);
+assert.equal(filterCategory(majestets,"stage").length,13);
+const studie = canonical.find(e=>e.id==="evt_auto_operahuset_studie_ringen_om_rhingullet_20270112_1700");
+assert.ok(studie&&studie.start==="2027-01-12T17:00:00+01:00"&&studie.end===""&&studie.description.includes("Formidlingssenteret"));
+
+// V49 explicit dates: exact selected IDs, rather than a permanent cap on future programme growth.
+const reviewedV49 = ["evt_auto_kunstnernes_hus_velkommen_til_familien_20261229_1500","evt_auto_kunstnernes_hus_velkommen_til_familien_20261230_1345","evt_auto_kunstnernes_hus_werwulf_20270115_1900","evt_auto_kunstnernes_hus_club_kid_20270108_1845","evt_auto_kunstnernes_hus_fatherland_20261229_1700","evt_auto_kunstnernes_hus_fatherland_20261230_1800","evt_auto_kunstnernes_hus_wicker_20261230_1545","evt_auto_litteraturhuset_mot_hat_med_kunnskap_og_trygghet_20270127_1300","evt_auto_litteraturhuset_billedanalyse_iii_20270209_1730","evt_auto_litteraturhuset_billedanalyse_iii_20270216_1730","evt_auto_litteraturhuset_billedanalyse_iii_20270223_1730","evt_auto_litteraturhuset_billedanalyse_iii_20270302_1730"];
+const v49 = canonical.filter(e=>reviewedV49.includes(e.id));
+assert.equal(v49.length,12);
+assert.equal(new Set(v49.map(e=>e.id)).size,12);
+assert.ok(v49.every(e=>Date.parse(e.end)>Date.parse(e.start)&&e.start.endsWith("+01:00")&&e.end.endsWith("+01:00")&&e.source_url.startsWith("https://")));
+assert.equal(filterCategory(v49,"film").length,7);
+const billed = v49.filter(e=>e.id.startsWith("evt_auto_litteraturhuset_billedanalyse_iii_"));
+assert.equal(billed.length,4);
+assert.ok(billed.every(e=>e.description.includes("felles påmelding")&&e.description.includes("ikke en selvstendig billett")));
+
+const fallV50 = canonical.filter(e=>["evt_auto_astrup_fearnley_fall_performance_20270220_1730","evt_auto_astrup_fearnley_fall_performance_og_samtale_20270221_1730"].includes(e.id));
+assert.equal(fallV50.length,2);
+assert.deepEqual(fallV50.map(e=>e.start),["2027-02-20T17:30:00+01:00","2027-02-21T17:30:00+01:00"]);
+assert.deepEqual(fallV50.map(e=>e.end),["2027-02-20T18:00:00+01:00","2027-02-21T18:45:00+01:00"]);
+assert.ok(fallV50.every(e=>e.additional_source_urls.includes("https://www.dansenshus.com/presse")&&e.source_url.startsWith("https://www.afmuseet.no/arrangementer/")));
+
+// V51 two existing places, first reviewed programme intake.
+const intakeV51 = ["evt_auto_blaa_julejazzen_20261225","evt_auto_blaa_gundelach_dj_20261226","evt_auto_blaa_frank_znort_20261227","evt_auto_blaa_gode_venner_20261231","evt_auto_blaa_zemzk_frie_arealer_20270102","evt_auto_blaa_frank_znort_20270103","evt_auto_blaa_skatebaard_rulefinn_20270108","evt_auto_blaa_frank_znort_20270110","evt_auto_blaa_frank_znort_20270117","evt_auto_blaa_courtesy_annette_k_20270123","evt_auto_blaa_frank_znort_20270124","evt_auto_blaa_enemy_spr1te_20270129","evt_auto_blaa_rnb_baby_20270130","evt_auto_blaa_frank_znort_20270131","evt_auto_blaa_scientist_20270204","evt_auto_blaa_frank_znort_20270207","evt_auto_blaa_the_ape_20270213","evt_auto_blaa_frank_znort_20270214","evt_auto_blaa_gustav1000_20270219","evt_auto_blaa_gustav1000_20270220","evt_auto_blaa_frank_znort_20270221","evt_auto_blaa_frank_znort_20270228","evt_auto_kulturkirken_jakob_litteratur_draumkvedet_20270109_2000","evt_auto_kulturkirken_jakob_litteratur_nyttaarskonsert_puls_20270110_1800","evt_auto_kulturkirken_jakob_litteratur_sada_trio_20270116_2000","evt_auto_kulturkirken_jakob_litteratur_mendelssohn_20270128_1900","evt_auto_kulturkirken_jakob_litteratur_miniatures_conversations_20270130_2000","evt_auto_kulturkirken_jakob_litteratur_gjoekungen_20270207_1300","evt_auto_kulturkirken_jakob_litteratur_geirr_lystrups_melodiskatt_20270210_1900","evt_auto_kulturkirken_jakob_litteratur_red_barn_tomren_20270212_2000","evt_auto_kulturkirken_jakob_litteratur_lewi_bergrud_trio_20270218_2000","evt_auto_kulturkirken_jakob_litteratur_tallest_man_on_earth_20270223_2000","evt_auto_kulturkirken_jakob_litteratur_tallest_man_on_earth_20270224_2000","evt_auto_kulturkirken_jakob_litteratur_interpuls_hat_city_life_20270225_1900"];
+const v51 = canonical.filter(e=>intakeV51.includes(e.id));
+assert.equal(v51.length,34);
+assert.equal(v51.filter(e=>e.place_id==="blaa").length,22);
+assert.equal(v51.filter(e=>e.place_id==="kulturkirken_jakob_litteratur").length,12);
+assert.ok(v51.filter(e=>e.place_id==="blaa").every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.start)&&e.end===""));
+assert.ok(v51.filter(e=>e.place_id==="kulturkirken_jakob_litteratur").every(e=>e.start.endsWith("+01:00")&&e.end===""));
+assert.equal(v51.filter(e=>e.description.includes("Utsolgt")).length,3);
+
+// V52: directly reviewed Jakob detail pages.
+const intakeV52 = ["evt_auto_kulturkirken_jakob_litteratur_interpuls_tegnekonsert_20270227_1300","evt_auto_kulturkirken_jakob_litteratur_heather_nova_20270310_2000","evt_auto_kulturkirken_jakob_litteratur_malte_marten_20270312_2000","evt_auto_kulturkirken_jakob_litteratur_william_sundman_20270313_2000","evt_auto_kulturkirken_jakob_litteratur_mats_eilertsen_20270318_2000","evt_auto_kulturkirken_jakob_litteratur_villfarande_barn_20270319_2000"];
+const v52 = canonical.filter(e=>intakeV52.includes(e.id));
+assert.equal(v52.length,6);
+assert.equal(new Set(v52.map(e=>e.start)).size,6);
+assert.ok(v52.every(e=>e.place_id==="kulturkirken_jakob_litteratur"&&e.source_url.startsWith("https://www.jakob.no/program/")&&e.start.endsWith("+01:00")));

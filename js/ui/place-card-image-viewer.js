@@ -91,6 +91,61 @@
     return [...new Set(parts.filter(Boolean))].join(" · ");
   }
 
+  function originalCredit(image) {
+    const field = image.id === "pcHeaderImage" ? "image" : image.id === "pcFrontImage" ? "frontImage" : "";
+    const place = window.HGPlaceUnifiedSurface?.currentPlace?.();
+    if (!field || !place || place.id !== card.dataset.currentPlaceId || !place[field]) return null;
+    const meta = place[field + "Meta"];
+    if (meta?.assetType !== "documentary_photo" || !meta?.credit) return null;
+    try {
+      if (new URL(place[field], document.baseURI).href !== (image.currentSrc || image.src)) return null;
+    } catch { return null; }
+
+    if (meta.source === "nasjonalbiblioteket" && meta.license === "Public domain") {
+      const source = /^https:\/\/www\.nb\.no\/items\/([a-f0-9]{32}|URN:NBN:no-nb_digifoto_[0-9]{8}_[0-9]{5}_NB_RA_M[0-9]+_A[0-9]+_[0-9]{4}_[A-Z])$/.exec(meta.sourcePage || "");
+      if (!source || meta.licenseUrl !== "https://api.nb.no/catalog/v1/items/" + source[1]) return null;
+      return { source: source[0] };
+    }
+
+    if (meta.source === "wikimedia_commons" && meta.license === "CC BY-SA 4.0" &&
+        meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/4.0/" &&
+        typeof meta.creator === "string" && meta.creator.trim() && meta.credit.includes(meta.creator) &&
+        typeof meta.transformation === "string" && meta.transformation.trim()) {
+      try {
+        const url = new URL(meta.sourcePage);
+        if (url.origin === "https://commons.wikimedia.org" && !url.username && !url.password &&
+            !url.search && !url.hash && /^\/wiki\/File:[^/]+\.(?:jpe?g|png|tiff?|webp)$/i.test(decodeURIComponent(url.pathname))) {
+          return { source: url.href, license: meta.license, licenseUrl: meta.licenseUrl, transformation: meta.transformation };
+        }
+      } catch { return null; }
+    }
+    return null;
+  }
+
+  function updateCaption(image) {
+    const description = describe(image);
+    const credit = originalCredit(image);
+    const label = " · Originalfoto";
+    const terms = credit?.license ? " · " + credit.license + " · " + credit.transformation : "";
+    if (caption.textContent === description + (credit ? label : "") + terms &&
+        (caption.querySelector("a")?.getAttribute("href") || "") === (credit?.source || "")) return;
+    caption.textContent = description;
+    if (!credit) return;
+    const addLink = (href, text) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = text;
+      caption.append(" · ", link);
+    };
+    addLink(credit.source, "Originalfoto");
+    if (credit.license) {
+      addLink(credit.licenseUrl, credit.license);
+      caption.append(" · " + credit.transformation);
+    }
+  }
+
   function open(image, button) {
     const preview = image.currentSrc || image.src;
     const larger = image.dataset.fullSrc || image.dataset.fullImage ||
@@ -99,7 +154,7 @@
     active = { image, button, preview, round, placeId:card.dataset.currentPlaceId };
     setScale(false);
     full.alt = image.alt;
-    caption.textContent = describe(image);
+    updateCaption(image);
     full.src = larger;
     viewer.showModal();
   }
@@ -110,7 +165,7 @@
     button.className = "pc-photo-expand";
     button.setAttribute("aria-haspopup", "dialog");
     button.setAttribute("aria-controls", viewer.id);
-    button.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>';
+    button.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>';
     button.onclick = event => {
       event.preventDefault();
       event.stopPropagation();
@@ -129,13 +184,14 @@
     const roots = card.matches(".is-unified-place.is-place-sheet-direct") && card.getAttribute("aria-hidden") !== "true"
       ? [...card.querySelectorAll(".pc-sheet-shell, dialog[open]"), ...document.querySelectorAll(popup)] : [];
     for (const root of roots) for (const image of root.querySelectorAll("img")) {
+      // Badge artwork is an identity marker, not an expandable photograph.
+      if (image.closest("#pcBadgesIcon, .pc-badge-round-img, .pc-underbadge-thumb")) continue;
       // The QuizCard back already has its own expansion and reading controls.
       if (!image.naturalWidth || image.closest("[hidden], .pc-side-stack, .pc-card-face-back, .is-flipped .pc-card-face-front, [data-pc-editorial-source]")) continue;
       const box = image.getBoundingClientRect();
       if (!box.width || !box.height || getComputedStyle(image).visibility !== "visible") continue;
       const action = image.closest('button,a,summary,[role="button"],.pc-frontcard,.pc-round');
       const host = action?.matches("summary") ? action.closest(".pc-people-context-host") :
-        action?.id === "pcBadgesIcon" ? action.closest(".pc-heading-content") :
         (action || image.closest("picture") || image).parentElement;
       if (!host || !root.contains(host)) continue;
       const previous = controls.get(image);
@@ -183,8 +239,7 @@
     active.button = controls.get(image);
     if (!active.failed) {
       full.alt = image.alt;
-      const description = describe(image);
-      if (caption.textContent !== description) caption.textContent = description;
+      updateCaption(image);
     }
   }
 

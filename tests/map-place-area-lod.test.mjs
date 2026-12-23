@@ -311,7 +311,7 @@ test("Badge-markører vises på alle zoom, og gamle prikker er reversible", () =
 });
 
 
-test("Ordinære badges bruker én kontinuerlig og begrenset 5–12 px kurve", () => {
+test("Ordinære badges bruker én kontinuerlig og begrenset 8–64 px kurve", () => {
   for (const [name, code] of [["TypeScript", source], ["legacy", legacy], ["web", dist]]) {
     const functionCode = code.match(/function mapBadgeDiameter\(zoom\) \{[\s\S]*?\n\s*\}/)?.[0];
     const nativeCode = code.match(/function nativeDetailBadgeDiameter\(zoom\) \{[\s\S]*?\n\s*\}/)?.[0];
@@ -319,15 +319,15 @@ test("Ordinære badges bruker én kontinuerlig og begrenset 5–12 px kurve", ()
     assert.ok(nativeCode, name + ": missing native Badge sizing function");
     const size = vm.runInNewContext("(" + functionCode + ")");
     const nativeSize = vm.runInNewContext("(" + nativeCode + ")", { mapBadgeDiameter: size });
-    let previous = 5;
+    let previous = 8;
     for (let zoom = -8; zoom <= 30; zoom += 0.125) {
       const diameter = size(zoom);
-      assert.ok(Number.isFinite(diameter) && diameter >= 5 && diameter <= 12, name + ": bounds at " + zoom);
+      assert.ok(Number.isFinite(diameter) && diameter >= 8 && diameter <= 64, name + ": bounds at " + zoom);
       assert.ok(diameter >= previous, name + ": monotone at " + zoom);
       assert.equal(nativeSize(zoom), diameter, name + ": identical native curve at " + zoom);
       previous = diameter;
     }
-    for (const [zoom, expected] of [[0, 5], [5, 5], [8, 5], [10, 6], [12, 7], [15, 8.5], [18, 10], [22, 12], [24, 12], [100, 12], [NaN, 5]]) {
+    for (const [zoom, expected] of [[0, 8], [5, 8], [8, 8], [10, 16], [12, 24], [15, 36], [18, 48], [22, 64], [24, 64], [100, 64], [NaN, 8]]) {
       assert.equal(size(zoom), expected, name + ": expected diameter at " + zoom);
       assert.equal(nativeSize(zoom), expected, name + ": expected native diameter at " + zoom);
     }

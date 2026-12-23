@@ -179,18 +179,34 @@ body.hg-app button.pc-photo-expand {
   height:40px;
   padding:0;
   margin:0;
-  border:1px solid #ffffff75;
+  border:0;
   border-radius:50%;
-  background:#080808c9;
-  color:white;
-  box-shadow:0 1px 4px #0005;
+  background:transparent;
+  color:#fff;
+  box-shadow:none;
   cursor:zoom-in;
   pointer-events:auto;
   touch-action:manipulation;
 }
+/* Keep the existing touch target; only the visible chrome is smaller. */
+body.hg-app button.pc-photo-expand::before {
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px solid #ffffff50;
+  border-radius:50%;
+  background:#10101099;
+  pointer-events:none;
+}
+body.hg-app button.pc-photo-expand svg {position:relative;width:16px;height:16px;pointer-events:none}
 body.hg-app button.pc-photo-expand.is-small {width:28px;height:28px}
-body.hg-app button.pc-photo-expand.is-small svg {width:16px}
-body.hg-app button.pc-photo-expand:hover { background:#161616;color:#f6d15a }
+body.hg-app button.pc-photo-expand.is-small::before {inset:3px}
+body.hg-app button.pc-photo-expand.is-small svg {width:13px;height:13px}
+body.hg-app button.pc-photo-expand:hover,
+body.hg-app button.pc-photo-expand:focus-visible {color:#fff;background:transparent}
+body.hg-app button.pc-photo-expand:hover::before,
+body.hg-app button.pc-photo-expand:focus-visible::before {background:#161616e0;border-color:#ffffffa0}
+
 #pcImageViewer {
   width:100%;
   height:100%;
@@ -208,7 +224,18 @@ body.hg-app button.pc-photo-expand:hover { background:#161616;color:#f6d15a }
 }
 #pcImageViewer::backdrop {background:#030303e6}
 #pcImageViewer[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
-#pcImageViewer header {display:flex;justify-content:flex-end;gap:10px}
+#pcImageViewer header {
+  display:flex;
+  position:relative;
+  inset:auto;
+  z-index:1;
+  justify-content:flex-end;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  min-height:44px;
+  transform:none;
+}
 #pcImageViewer button {
   min-height:44px;
   min-width:64px;
@@ -249,6 +276,15 @@ body.hg-app button.pc-photo-expand:hover { background:#161616;color:#f6d15a }
   max-height:22vh;
   overflow:auto;
   overflow-wrap:anywhere;
+}
+#pcImageViewer #pcImageCaption a {
+  color:#b9ddff;
+  text-decoration:underline;
+  text-underline-offset:.16em;
+}
+#pcImageViewer #pcImageCaption a:focus-visible {
+  outline:2px solid #b9ddff;
+  outline-offset:2px;
 }
 /* Long place names, catalogue identifiers and source references can otherwise
    widen min-content tracks in a narrow reading section. */
