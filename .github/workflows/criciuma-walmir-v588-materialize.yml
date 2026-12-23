@@ -1,0 +1,44 @@
+name: Criciuma Walmir V588 one-time content materialization
+on:
+  push:
+    branches:
+      - editorial/criciuma-walmir-v588-materialize
+    paths:
+      - '.github/workflows/criciuma-walmir-v588-materialize.yml'
+permissions:
+  contents: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: editorial/criciuma-walmir-v588-materialize
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Generate only the two canonical artifacts and verify exact content
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run knowledge:canonical:write
+          node scripts/build-epoke-place-index.mjs
+          test "$(git hash-object data/knowledge/knowledge_units.generated.json)" = "d20ba3682936d99ee23fb6c1ba2f820ad5370b17"
+          test "$(git hash-object data/epoker/epoke-place-index.json)" = "d54da1a7566c6c00471dad1b4e7c8b6c93a25b97"
+          git diff --exit-code -- . ':!data/knowledge/knowledge_units.generated.json' ':!data/epoker/epoke-place-index.json'
+          node scripts/build-fagverk-release-manifest.mjs --check
+          node scripts/build-place-open-payloads.mjs --check
+          node scripts/check-distinct-place-photos.mjs --place data/places/by/america/brazil/criciuma/places_criciuma_08/criciuma_ginasio_walmir_orsi.json --require-both
+      - name: Commit generated artifacts and remove temporary workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/knowledge/knowledge_units.generated.json data/epoker/epoke-place-index.json
+          git rm .github/workflows/criciuma-walmir-v588-materialize.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Materialize exact Walmir Criciuma content on main39"
+          git push origin HEAD:editorial/criciuma-walmir-v588-materialize
