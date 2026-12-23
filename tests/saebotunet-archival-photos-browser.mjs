@@ -66,7 +66,9 @@ try{
           check(captionText.includes(expectedCaption)&&captionText.includes(p[key].creator),name+': exact caption and photographer for '+field);
           const original=caption.getByRole('link',{name:'Originalfoto',exact:true});
           check(await original.isVisible()&&await original.getAttribute('href')===p[key].sourcePage,name+': correct clickable original for '+field);
-          await viewer.getByRole('button',{name:'Lukk',exact:true}).click();
+          if(isMobile) await viewer.getByRole('button',{name:'Lukk',exact:true}).click({timeout:10000});
+          else await page.keyboard.press('Escape');
+          await viewer.waitFor({state:'hidden',timeout:10000});
         }
         const fag=await context.newPage();
         await fag.goto(base+'/fagverk-sted.html?place='+id,{waitUntil:'domcontentloaded',timeout:45000});
@@ -79,7 +81,7 @@ try{
           if(displayed)check(await visibleCredit(fag,'main',p[key].sourcePage,p[key].creator),name+': visible Fagverk credit for '+field);
         }
         check(await fag.locator('#fagverkPlaceMapLink').getAttribute('href').then(x=>x?.includes(id)),name+': map link returns to same place');
-      }catch(error){fail.push(name+': '+error.message.split('\n')[0]);}
+      }catch(error){fail.push(name+': '+error.message.slice(0,2200));}
       finally{await context.close();}
     }
     assert.deepEqual(fail,[],'Applying the release gate requires visible credit, not only metadata');
