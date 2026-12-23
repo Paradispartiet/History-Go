@@ -2,6 +2,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { expandFaunaPacks } from "./lib/nature-pack-rows.mjs";
 import { loadDigitalCityPlaces } from "./lib/digital-city-places.mjs";
 
 const ROOT = process.cwd();
@@ -163,7 +164,10 @@ function loadNature(group) {
   const all = [];
   for (const entry of list(readJson(manifestFile).files)) {
     const file = `data/natur/${group}/${text(entry)}`;
-    if (exists(file)) all.push(...rows(readJson(file), group));
+    if (exists(file)) {
+      const values = rows(readJson(file), group);
+      all.push(...(group === "fauna" ? expandFaunaPacks(values) : values));
+    }
   }
   return uniqById(all);
 }
