@@ -11,7 +11,7 @@
     "schema": "history_go_fagverk_registry_v1",
     "version": "3.17.15",
     "updated_at": "2026-10-28",
-    "content_sha256": "8b325e38add89c03f1539c672a09fe68ac10b8b038f69cb067bb2c7bce73d361"
+    "content_sha256": "0ab50836f085e6838ce52ee617409bbdcbc715c552f96a951565cc911b52b7e6"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "b573cf005c00514d13d88fe7dd42a6da1ac26a35ca03c361d49a5547862b203b"
+    "content_sha256": "bc63fb348a5fc189574d3a6871823bc206f59454df56cc146789754849904b76"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 603,
+    "package_file_count": 606,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1467,
+    "referenced_file_count": 1470,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -6452,9 +6452,9 @@
         "universityFramework"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 76,
+      "package_file_count": 79,
       "required_package_file_count": 4,
-      "optional_package_file_count": 72,
+      "optional_package_file_count": 75,
       "package_files": [
         {
           "path": "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
@@ -6671,6 +6671,18 @@
           ],
           "exists": true,
           "content_sha256": "48f1fed60b290c9314d161110714def395607a960a0845cd031bb855f97e63df"
+        },
+        {
+          "path": "data/quiz/naeringsliv/criciuma_casa_londres_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_casa_londres.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "4af31f84112dbd41f132e44cdaf65b0db4318eea2066465929d7a4b8896cbece"
         },
         {
           "path": "data/quiz/naeringsliv/criciuma_locomovel_praca_da_chamine_sets.json",
@@ -6901,6 +6913,18 @@
           "content_sha256": "fe3aa5b33f5c947bdd4b2351efe784cfce02b5e15d89dec4338895ec7979b4e6"
         },
         {
+          "path": "data/quiz/production_briefs/naeringsliv/criciuma_casa_londres.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_casa_londres.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "a45e878b59a7af04fe90a0542d0dd26ca25d82daef98bdbe0ef1fffc1fe3f5a4"
+        },
+        {
           "path": "data/quiz/production_briefs/naeringsliv/criciuma_locomovel_praca_da_chamine.json",
           "required": false,
           "fields": [
@@ -7127,6 +7151,18 @@
           ],
           "exists": true,
           "content_sha256": "354962c2b409b2bb6dc57c898e2848c1ebd8e27b86bb88b716f6beabdd05e011"
+        },
+        {
+          "path": "data/quiz/production_context/naeringsliv/criciuma_casa_londres.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_casa_londres.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "3da3d1c8089440c889970ec76981723b9c84877fb9333fcec3672b39d0eaf77f"
         },
         {
           "path": "data/quiz/production_context/naeringsliv/criciuma_locomovel_praca_da_chamine.json",
@@ -7369,20 +7405,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "f8ca099819a596934fa7e0ad8ff19deafe2de12c4cd81e3ac990a602f5953365",
+      "package_content_sha256": "6a9807885abb1ec83f2b5f3d2db0e107849ddc1f99ddbdce6ac449309a86e84c",
       "chapter_count": 12,
       "module_file_count": 36,
       "brief_file_count": 12,
       "claims_file_count": 12,
       "chapter_referenced_file_count": 72,
       "chapter_content_sha256": "06d3f52d2c3e2ff12545cbbc2fc0c1a783071c46a79f1e46ae368e44562143d1",
-      "referenced_file_count": 148,
+      "referenced_file_count": 151,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "d926013921a37a0740d2313966a3c817414c68cb8af797aca2116352a1ea2b2b",
-      "content_sha256": "437f16c1629ae9a746a5fb7800a0288b4bc6393b311967efbbc1a02e1d0b4cfb",
+      "structure_sha256": "06a35fdc4dc2dded274bfe7870eb105e86699b25970c8e0d104e82a69b9b69bc",
+      "content_sha256": "b5738fb3f664cef1d8c45437dcb895a4a8d559a58ef3e70eab7ed1547a3bc167",
       "chapters": [
         {
           "chapter_id": "arbeid-produksjon-verdiskaping",
@@ -9957,5 +9993,5 @@
       ]
     }
   },
-  "release_sha256": "d1a1bd5db9795d48dfe6234889e5484546747d5edfcc840e5da73e8949855044"
+  "release_sha256": "f60859acf06a745429617802e6cd98f4df9ba65b422e551c9255efbf5b8d7dfd"
 }

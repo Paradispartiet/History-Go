@@ -1,0 +1,1006 @@
+{
+  "targetId": "criciuma_casa_londres",
+  "categoryId": "naeringsliv",
+  "sources": {
+    "viva": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+    "council": "https://comccri.blogspot.com/2017/11/?m=0",
+    "article": "https://revistades.jur.puc-rio.br/index.php/revistades/article/download/2098/764/9695#page=14"
+  },
+  "production_context": {
+    "manifest_category": "naeringsliv",
+    "source_brief": "data/quiz/production_briefs/naeringsliv/criciuma_casa_londres.json",
+    "context_artifact": "data/quiz/production_context/naeringsliv/criciuma_casa_londres.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/naeringsliv/naeringslivpensum_canonical_v4_5.json",
+      "emner": "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
+      "fagkart": "data/fag/naeringsliv/fagkart_naeringsliv_canonical_v4_5.json",
+      "methods": "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/naeringsliv/supersetQUIZMAL_naeringsliv.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/naeringsliv/",
+        "data/quizcards/naeringsliv/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. Ni eksisterende kildepåstander beholdes. Figur 6 er avgrenset til synlige trekk, tidsrom og arkivkreditering."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett dekker blandet bruk, byromshistorie og tolkning av dokumentasjon."
+    },
+    "held_back_candidates": [
+      "Dagens inngang og eierform",
+      "Presist verneomfang uten originalvedtak",
+      "Eksakt byggeår eller antatt salgsvirkning"
+    ],
+    "pensum_module_ids": [
+      "arbeid_produksjon_verdiskaping",
+      "kapital_eierskap_finans",
+      "handel_forbruk_marked"
+    ],
+    "emne_ids": [
+      "em_naering_arbeid_verdiskaping",
+      "em_naering_eiendom_kapital_byutvikling",
+      "em_naering_forbruk_marked",
+      "em_naering_handel_butikk_byrom"
+    ],
+    "topic_hook_ids": [
+      "omstilling_av_naeringsrom",
+      "handel_som_bystruktur"
+    ],
+    "method_ids": [
+      "met_naering_byhistorisk_naeringsanalyse",
+      "met_naering_markedsanalyse"
+    ],
+    "thinker_ids": [
+      "henri_lefebvre",
+      "georg_simmel"
+    ],
+    "works": []
+  },
+  "sets": [
+    {
+      "set_id": "naeringsliv_criciuma_casa_londres_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Handel ved torget",
+      "questions": [
+        {
+          "id": "quiz_criciuma_casa_londres_01",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_1_q1",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Ved hvilket torg ligger Casa Londres?",
+          "options": [
+            "Praça do Congresso",
+            "Praça da Chaminé",
+            "Praça Nereu Ramos",
+            "Praça da Bandeira"
+          ],
+          "answer": "Praça Nereu Ramos",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Casa Londres ligger ved Praça Nereu Ramos i Criciúma.",
+          "difficulty": 1,
+          "emne_id": "em_naering_handel_butikk_byrom",
+          "claim_id": "claim_criciuma_casa_londres_01",
+          "claim_basis": "Casa Londres ligger ved Praça Nereu Ramos i Criciúma.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_b0a796c006a2",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_b0a796c006a2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_02",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_1_q2",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilket tiår daterer kommunen forretningsgården til?",
+          "options": [
+            "1920-tallet",
+            "1910-tallet",
+            "1930-tallet",
+            "1940-tallet"
+          ],
+          "answer": "1920-tallet",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Bygningen er fra 1920-tallet ifølge kommunen.",
+          "difficulty": 1,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_02",
+          "claim_basis": "Bygningen er fra 1920-tallet ifølge kommunen.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_e2360c05ded1",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_e2360c05ded1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_03",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_1_q3",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvor mange etasjer beskriver kommunen i Casa Londres?",
+          "options": [
+            "Én",
+            "Tre",
+            "Fire",
+            "To"
+          ],
+          "answer": "To",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Bygningen har to etasjer.",
+          "difficulty": 1,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_03",
+          "claim_basis": "Bygningen har to etasjer.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_cb257c11e63d",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_cb257c11e63d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_04",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_1_q4",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvem hadde boligen sin i den øvre etasjen?",
+          "options": [
+            "Kirkens ansatte",
+            "Eierfamiliene",
+            "Kommunens gjester",
+            "Arbeidere fra torget"
+          ],
+          "answer": "Eierfamiliene",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Eierfamiliene i Casa Londres hadde boligen sin i den øvre etasjen.",
+          "difficulty": 1,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_04",
+          "claim_basis": "Eierfamiliene bodde ovenpå.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_53cfdc078d64",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_53cfdc078d64"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_06",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_1_q5",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva slags bruk beskriver kommunen på gateplan over tid?",
+          "options": [
+            "Kommunale kontorer",
+            "Ulike handelsvirksomheter",
+            "En fast utstillingssal",
+            "Pensjonat og gjesterom"
+          ],
+          "answer": "Ulike handelsvirksomheter",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Gateplanet har huset forskjellige handelsvirksomheter.",
+          "difficulty": 1,
+          "emne_id": "em_naering_handel_butikk_byrom",
+          "claim_id": "claim_criciuma_casa_londres_06",
+          "claim_basis": "Gateplanet har huset forskjellige handelsvirksomheter.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_1c20e81311d5",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_1c20e81311d5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_sign",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_1_q6",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilket navn er synlig på butikkfasaden i arkivbildet fra torgarbeidet?",
+          "options": [
+            "Casa Londres",
+            "Casa do Vô Justi",
+            "Casa de Pedra",
+            "Casa da Cultura"
+          ],
+          "answer": "Casa Londres",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Navnet CASA LONDRES kan leses på fasaden i figur 6 i studien.",
+          "difficulty": 1,
+          "emne_id": "em_naering_handel_butikk_byrom",
+          "claim_id": "claim_criciuma_casa_londres_quiz_sign",
+          "claim_basis": "Navnet CASA LONDRES kan leses på fasaden i figur 6 i studien.",
+          "source": [
+            "article"
+          ],
+          "sources": [
+            {
+              "source_id": "article",
+              "url": "https://revistades.jur.puc-rio.br/index.php/revistades/article/download/2098/764/9695#page=14",
+              "title": "Forskningsartikkel, figur 6 på trykt s. 361: arkivfoto; bruksrett ikke bekreftet"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_a9d04ad5da1b",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_a9d04ad5da1b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_mixed",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_1_q7",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvordan ble bolig og handel kombinert i samme bygning?",
+          "options": [
+            "Bolig nede og handel oppe",
+            "Bolig ut mot torget og handel mot bakgården",
+            "Handel oppe og lager nede",
+            "Handel nede og bolig oppe"
+          ],
+          "answer": "Handel nede og bolig oppe",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Kommunen beskriver en vertikal inndeling med handel ved gaten og eierfamilienes bolig i øvre etasje.",
+          "difficulty": 1,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_quiz_mixed",
+          "claim_basis": "Kommunen beskriver en vertikal inndeling med handel ved gaten og eierfamilienes bolig i øvre etasje.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_6419d93e7771",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_6419d93e7771"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_casa_londres_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Bygningsarbeid og vern",
+      "questions": [
+        {
+          "id": "quiz_criciuma_casa_londres_05",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_2_q1",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Fram til hvilket tiår beskriver kommunen eierfamilienes boligbruk ovenpå?",
+          "options": [
+            "1940-årene",
+            "1960-årene",
+            "1980-årene",
+            "2000-årene"
+          ],
+          "answer": "1980-årene",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Den øvre etasjen var bolig for eierfamiliene fram til 1980-årene.",
+          "difficulty": 2,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_05",
+          "claim_basis": "Den øvre etasjen var bolig for eierfamiliene fram til 1980-årene.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_dfa0671a6e6d",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_dfa0671a6e6d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_07",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_2_q2",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva skjedde med bygningen i 1986?",
+          "options": [
+            "Den ble oppgradert",
+            "Den ble først oppført",
+            "Den ble omgjort til byarkiv",
+            "Den ble vernet ved dekret"
+          ],
+          "answer": "Den ble oppgradert",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Bygningen ble oppgradert i 1986.",
+          "difficulty": 2,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_07",
+          "claim_basis": "Bygningen ble oppgradert i 1986.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_37f5ef5d16bd",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_37f5ef5d16bd"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_08",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_2_q3",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilken status fikk bygningen ved kommunalt dekret i 2003?",
+          "options": [
+            "Godkjent torghall",
+            "Kommunalt museum",
+            "Vernet kulturminne",
+            "Ny handelssone"
+          ],
+          "answer": "Vernet kulturminne",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Bygningen ble vernet ved kommunalt dekret i 2003.",
+          "difficulty": 2,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_08",
+          "claim_basis": "Bygningen ble vernet ved kommunalt dekret i 2003.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_7430ab761c4f",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_7430ab761c4f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_09",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_2_q4",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvordan er eierformen ført i kulturrådets oversikt fra 2017?",
+          "options": [
+            "Kommunal",
+            "Privat",
+            "Delstatlig",
+            "Føderal"
+          ],
+          "answer": "Privat",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kulturrådets liste fører bygningen som privateid ved registreringen.",
+          "difficulty": 2,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_09",
+          "claim_basis": "Kulturrådets liste fører bygningen som privateid ved registreringen.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets oversikt for 2017, rad 4: dekret og registrert eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_a60e4bd24ad0",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_a60e4bd24ad0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_paving",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_2_q5",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilket arbeid viser arkivbildet fra kirkeplassen med Casa Londres i bakgrunnen?",
+          "options": [
+            "Utskifting av butikkvinduer",
+            "Reparasjon av katedralens tak",
+            "Innredning av butikklokaler",
+            "Arbeid med gatedekket"
+          ],
+          "answer": "Arbeid med gatedekket",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Figur 6 viser arbeidere ved gatedekket foran katedralen i perioden 1977–78.",
+          "difficulty": 2,
+          "emne_id": "em_naering_arbeid_verdiskaping",
+          "claim_id": "claim_criciuma_casa_londres_quiz_paving",
+          "claim_basis": "Figur 6 viser arbeidere ved gatedekket foran katedralen i perioden 1977–78.",
+          "source": [
+            "article"
+          ],
+          "sources": [
+            {
+              "source_id": "article",
+              "url": "https://revistades.jur.puc-rio.br/index.php/revistades/article/download/2098/764/9695#page=14",
+              "title": "Forskningsartikkel, figur 6 på trykt s. 361: arkivfoto; bruksrett ikke bekreftet"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_92207246e163",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_92207246e163"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_archive",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_2_q6",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilken institusjon er kreditert for arkivbildet med butikkfasaden?",
+          "options": [
+            "Conselho Municipal de Cultura de Criciúma",
+            "Centro de Memória da Unesc",
+            "Arquivo Histórico Municipal Pedro Milanez",
+            "Fundação Cultural de Criciúma"
+          ],
+          "answer": "Arquivo Histórico Municipal Pedro Milanez",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Studien krediterer kommunearkivet Pedro Milanez som kilde til fotografiet.",
+          "difficulty": 2,
+          "emne_id": "em_naering_arbeid_verdiskaping",
+          "claim_id": "claim_criciuma_casa_londres_quiz_archive",
+          "claim_basis": "Studien krediterer kommunearkivet Pedro Milanez som kilde til fotografiet.",
+          "source": [
+            "article"
+          ],
+          "sources": [
+            {
+              "source_id": "article",
+              "url": "https://revistades.jur.puc-rio.br/index.php/revistades/article/download/2098/764/9695#page=14",
+              "title": "Forskningsartikkel, figur 6 på trykt s. 361: arkivfoto; bruksrett ikke bekreftet"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_7ad64113c593",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_7ad64113c593"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_order",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_2_q7",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva skjedde først av oppgraderingen i 1986 og vernet i 2003?",
+          "options": [
+            "Vernet kom før oppgraderingen",
+            "Oppgraderingen kom før vernet",
+            "De kom samme år",
+            "Kommunen daterer bare vernet"
+          ],
+          "answer": "Oppgraderingen kom før vernet",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Kommunens kulturminneomtale skiller bygningsarbeidet i 1986 fra vernevedtaket i 2003.",
+          "difficulty": 2,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_quiz_order",
+          "claim_basis": "Kommunens kulturminneomtale skiller bygningsarbeidet i 1986 fra vernevedtaket i 2003.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_ac458fdb3392",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_ac458fdb3392"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_casa_londres_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hva kildene kan fortelle",
+      "questions": [
+        {
+          "id": "quiz_criciuma_casa_londres_photo_limits",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_3_q1",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva kan vi slutte om Casa Londres fra skiltet i arkivbildet?",
+          "options": [
+            "Navnet var synlig da bildet ble tatt",
+            "Butikken åpnet da bildet ble tatt",
+            "Butikken hadde størst omsetning på torget",
+            "Fasaden så identisk ut før torgarbeidet"
+          ],
+          "answer": "Navnet var synlig da bildet ble tatt",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Bildet dokumenterer det synlige skiltet i perioden 1977–78, men ikke butikkens åpningstidspunkt eller omsetning.",
+          "difficulty": 3,
+          "emne_id": "em_naering_handel_butikk_byrom",
+          "claim_id": "claim_criciuma_casa_londres_quiz_photo_limits",
+          "claim_basis": "Bildet dokumenterer det synlige skiltet i perioden 1977–78, men ikke butikkens åpningstidspunkt eller omsetning.",
+          "source": [
+            "article"
+          ],
+          "sources": [
+            {
+              "source_id": "article",
+              "url": "https://revistades.jur.puc-rio.br/index.php/revistades/article/download/2098/764/9695#page=14",
+              "title": "Forskningsartikkel, figur 6 på trykt s. 361: arkivfoto; bruksrett ikke bekreftet"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_0bb946b4e7f4",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_0bb946b4e7f4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_dated_register",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_3_q2",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hva kan vi bruke den daterte vernelisten til å slå fast om eierskapet?",
+          "options": [
+            "Hvem som eier gården i dag",
+            "Hvilke leieavtaler som fortsatt gjelder",
+            "Om boligen kan besøkes i dag",
+            "Hvilken eierform som var registrert da"
+          ],
+          "answer": "Hvilken eierform som var registrert da",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Vernelisten dokumenterer registrert eierform i 2017, ikke senere salg eller besøksvilkår.",
+          "difficulty": 3,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_quiz_dated_register",
+          "claim_basis": "Vernelisten dokumenterer registrert eierform i 2017, ikke senere salg eller besøksvilkår.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets oversikt for 2017, rad 4: dekret og registrert eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_72ee9d901213",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_72ee9d901213"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_two_changes",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_3_q3",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvordan skiller kildene torgarbeidet på slutten av 1970-årene fra oppgraderingen i 1986?",
+          "options": [
+            "Begge endringene gjaldt bare butikkfasaden",
+            "Den ene gjaldt et eierskifte, den andre gatedekket",
+            "Den ene endringen gjaldt byrommet, den andre bygningen",
+            "Begge endringene var egne vernevedtak"
+          ],
+          "answer": "Den ene endringen gjaldt byrommet, den andre bygningen",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Studien viser arbeid i byrommet mens kommunens bygningsomtale fører opp en senere oppgradering av selve Casa Londres.",
+          "difficulty": 3,
+          "emne_id": "em_naering_handel_butikk_byrom",
+          "claim_id": "claim_criciuma_casa_londres_quiz_two_changes",
+          "claim_basis": "Studien viser arbeid i byrommet mens kommunens bygningsomtale fører opp en senere oppgradering av selve Casa Londres.",
+          "source": [
+            "viva",
+            "article"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            },
+            {
+              "source_id": "article",
+              "url": "https://revistades.jur.puc-rio.br/index.php/revistades/article/download/2098/764/9695#page=14",
+              "title": "Forskningsartikkel, figur 6 på trykt s. 361: arkivfoto; bruksrett ikke bekreftet"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_799baaf52c07",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_799baaf52c07"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_mixed_use",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_3_q4",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilket trekk ved Casa Londres gjør gården til et eksempel på blandet bruk?",
+          "options": [
+            "Butikkene solgte ulike varetyper",
+            "Bygningen kombinerte bolig og handel",
+            "Bygningen lå nær flere gater",
+            "Bygningen ble oppgradert flere ganger"
+          ],
+          "answer": "Bygningen kombinerte bolig og handel",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Blandet bruk handler her om at bolig og forretning deler én bygning, ikke om antall butikker eller vareslag.",
+          "difficulty": 3,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_quiz_mixed_use",
+          "claim_basis": "Blandet bruk handler her om at bolig og forretning deler én bygning, ikke om antall butikker eller vareslag.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_392039669f62",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_392039669f62"
+          ],
+          "topic_hook_id": "omstilling_av_naeringsrom",
+          "thinker_id": "henri_lefebvre",
+          "theory_ref": {
+            "topic_hook_id": "omstilling_av_naeringsrom",
+            "why_it_helps": "Ser butikk og bolig som to bruksformer organisert i samme fysiske rom, ikke som to navn på den samme virksomheten."
+          },
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_access",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_3_q5",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilket belegg trengs før et historisk kulturminne som Casa Londres kan merkes med offentlig inngang i et kart?",
+          "options": [
+            "En aktuell bekreftelse på inngang og adgang",
+            "En eldre oversikt som oppgir eierformen",
+            "Et fotografi av fasaden fra før vernet",
+            "En datert omtale av en tidligere oppgradering"
+          ],
+          "answer": "En aktuell bekreftelse på inngang og adgang",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Dagens adgang og inngang må dokumenteres separat fra historisk eierskap og vern.",
+          "difficulty": 3,
+          "emne_id": "em_naering_eiendom_kapital_byutvikling",
+          "claim_id": "claim_criciuma_casa_londres_quiz_access",
+          "claim_basis": "Dagens adgang og inngang må dokumenteres separat fra historisk eierskap og vern.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets oversikt for 2017, rad 4: dekret og registrert eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_3429993d9406",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_3429993d9406"
+          ],
+          "method_id": "met_naering_byhistorisk_naeringsanalyse",
+          "guidance_basis": [
+            "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+            "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_sales",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_3_q6",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilket materiale ville best hjelpe oss å undersøke om torgombyggingen påvirket omsetningen ved Casa Londres?",
+          "options": [
+            "Bilder av broleggerne fra flere arbeidsdager",
+            "En senere verneliste med bygningenes eierform",
+            "Tegninger som viser hvordan gatedekket ble lagt",
+            "Sammenlignbare salgstall før og etter med relevant sammenligningsgrunnlag"
+          ],
+          "answer": "Sammenlignbare salgstall før og etter med relevant sammenligningsgrunnlag",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Et arkivfoto dokumenterer byromsendring, men for å undersøke salgsvirkning trengs omsetningstall og et grunnlag for å skille mellom mulige forklaringer.",
+          "difficulty": 3,
+          "emne_id": "em_naering_forbruk_marked",
+          "claim_id": "claim_criciuma_casa_londres_quiz_sales",
+          "claim_basis": "Et arkivfoto dokumenterer byromsendring, men for å undersøke salgsvirkning trengs omsetningstall og et grunnlag for å skille mellom mulige forklaringer.",
+          "source": [
+            "article"
+          ],
+          "sources": [
+            {
+              "source_id": "article",
+              "url": "https://revistades.jur.puc-rio.br/index.php/revistades/article/download/2098/764/9695#page=14",
+              "title": "Forskningsartikkel, figur 6 på trykt s. 361: arkivfoto; bruksrett ikke bekreftet"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_ee7e7f6f672d",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_ee7e7f6f672d"
+          ],
+          "method_id": "met_naering_markedsanalyse",
+          "guidance_basis": [
+            "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+            "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_casa_londres_frontage",
+          "quiz_id": "naeringsliv_criciuma_casa_londres_set_3_q7",
+          "targetId": "criciuma_casa_londres",
+          "placeId": "criciuma_casa_londres",
+          "categoryId": "naeringsliv",
+          "question_scope": "place",
+          "question": "Hvilken del av en bygning som Casa Londres er mest relevant når man undersøker kontakt mellom butikk og forbipasserende?",
+          "options": [
+            "Boligens innvendige romfordeling",
+            "Butikkfronten mot ganglinjen i gateplanet",
+            "Bygningens takfall mot bakgården",
+            "Trappens plassering inne i boligen"
+          ],
+          "answer": "Butikkfronten mot ganglinjen i gateplanet",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "For en analyse av kontakt med forbipasserende er forholdet mellom gateplanets butikkfront og ferdselen i byrommet den relevante observasjonen.",
+          "difficulty": 3,
+          "emne_id": "em_naering_handel_butikk_byrom",
+          "claim_id": "claim_criciuma_casa_londres_quiz_frontage",
+          "claim_basis": "For en analyse av kontakt med forbipasserende er forholdet mellom gateplanets butikkfront og ferdselen i byrommet den relevante observasjonen.",
+          "source": [
+            "viva",
+            "article"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+              "title": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+            },
+            {
+              "source_id": "article",
+              "url": "https://revistades.jur.puc-rio.br/index.php/revistades/article/download/2098/764/9695#page=14",
+              "title": "Forskningsartikkel, figur 6 på trykt s. 361: arkivfoto; bruksrett ikke bekreftet"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_naeringsliv_criciuma_casa_londres_072fad2f21cd",
+          "knowledge_unit_ids": [
+            "ku_naeringsliv_criciuma_casa_londres_072fad2f21cd"
+          ],
+          "topic_hook_id": "handel_som_bystruktur",
+          "thinker_id": "georg_simmel",
+          "theory_ref": {
+            "topic_hook_id": "handel_som_bystruktur",
+            "why_it_helps": "Setter handelen i sammenheng med hverdagsmøtene mellom kunde, butikk og forbipasserende i byrommet."
+          },
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

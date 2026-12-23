@@ -1,0 +1,169 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "joao_manoel_da_rocha",
+  "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
+  "identity": {
+    "canonical_identity": "João Manoel da Rocha, kjent som Joquinha, skredder med 1953-tilknytning til Criciúma og Casa Londres.",
+    "name_variants": [
+      "João Manoel da Rocha",
+      "Joquinha"
+    ],
+    "not": [
+      "Andre personer med tilnavnet Joquinha"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "identity",
+      "claim": "Jubileumsreportasjen fra 2008 navngir João Manoel da Rocha som Joquinha, knyttet til Casa Londres.",
+      "source_url": "https://engeplus.com.br/noticia/memoria/2008/memoria-casa-londres-completa-42-anos",
+      "source_location": "04.09.2008, første avsnitt",
+      "source_type": "editorial",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "craft",
+      "claim": "Reportasjen beskriver hans arbeid som skredder og oppgir at han kom fra Araranguá til Criciúma i 1953.",
+      "source_url": "https://engeplus.com.br/noticia/memoria/2008/memoria-casa-londres-completa-42-anos",
+      "source_location": "04.09.2008, første avsnitt",
+      "source_type": "editorial",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "retail",
+      "claim": "Jubileumsreportasjen regnet butikkens 42-årsjubileum fra 1966.",
+      "source_url": "https://engeplus.com.br/noticia/memoria/2008/memoria-casa-londres-completa-42-anos",
+      "source_location": "04.09.2008, jubileumsdato, V535 registry evidence separately",
+      "source_type": "editorial",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct",
+      "limitation": "1966 er jubileets historiske datering, ikke bevist åpningsdato; selskapsregisteret er gjengitt i V535."
+    },
+    {
+      "id": "scissors",
+      "claim": "Jubileumsreportasjen omtaler hans første saks som en del av skredderens profesjonelle samling ved jubileet.",
+      "source_url": "https://engeplus.com.br/noticia/memoria/2008/memoria-casa-londres-completa-42-anos",
+      "source_location": "04.09.2008, andre avsnitt",
+      "source_type": "editorial",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct",
+      "limitation": "Ikke bevis på nåværende eier eller plassering."
+    },
+    {
+      "id": "portrait",
+      "claim": "Ingen entydig gjenbruksavklart navngitt portrettreferanse for João er funnet.",
+      "source_url": "https://engeplus.com.br/noticia/memoria/2008/memoria-casa-londres-completa-42-anos",
+      "source_location": "Kilde krediterer familiearkiv; direkte URL 404 i denne kontrollen",
+      "source_type": "editorial",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "insufficient_support",
+      "evidence_level": "direct",
+      "limitation": "Ikke generer et tilfeldig ansikt; V542 Fototeca-søk gjentas ikke."
+    },
+    {
+      "id": "workshop",
+      "claim": "Lelena Borges satte sammen gjenskapingen av skredderstuen på loftet ved jubileet.",
+      "source_url": "https://engeplus.com.br/noticia/memoria/2008/memoria-casa-londres-completa-42-anos",
+      "source_location": "04.09.2008, andre avsnitt",
+      "source_type": "editorial",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct",
+      "limitation": "Ikke opprinnelig verksted."
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "identity"
+    ],
+    "initials": [
+      "identity"
+    ],
+    "year": [
+      "craft"
+    ],
+    "placeId": [
+      "identity"
+    ],
+    "places[criciuma_casa_londres]": [
+      "identity"
+    ],
+    "category": [
+      "craft"
+    ],
+    "tags": [
+      "identity"
+    ],
+    "cityId": [
+      "identity",
+      "workshop"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "craft"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "craft"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "retail"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "scissors"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "workshop"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "scissors",
+          "workshop"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "5/6",
+    "fact_review": "pending",
+    "editorial_review": "pending",
+    "source_verified_at": "2026-12-22",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}
