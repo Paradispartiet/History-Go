@@ -5,11 +5,11 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 const root=path.resolve(process.argv.slice(2).find(arg=>!arg.startsWith('--'))||process.cwd());
 const require=createRequire(path.join(root,'package.json'));
-const id=process.argv.includes('--stodle')?'stodle_kyrkje':'saebotunet_etne', rel='data/places/historie/vestland/etne/'+id+'.json';
+const id=process.argv.includes('--grindheim')?'grindheim_kyrkje_etne':process.argv.includes('--stodle')?'stodle_kyrkje':'saebotunet_etne', rel='data/places/historie/vestland/etne/'+id+'.json';
 const p=JSON.parse(fs.readFileSync(path.join(root,rel)));
 assert.equal(p.id,id);
 assert.equal(p.fagverk.status,'curated');
-assert.equal(p.externalLinks.length,5);
+assert.equal(p.externalLinks.length,id==='grindheim_kyrkje_etne'?6:5);
 const runtime='data/runtime/place-open/'+id+'.json';
 const media=[['image','imageMeta'],['frontImage','frontImageMeta']];
 assert.equal(new Set(media.map(([_,key])=>p[key].sourcePage)).size,2);
@@ -86,6 +86,19 @@ try{
         for(const [field,key] of media){
           const displayed=await fag.locator('img').evaluateAll((imgs,src)=>imgs.some(img=>img.currentSrc.endsWith('/'+src)&&img.naturalWidth>0&&img.getClientRects().length>0),p[field]);
           if(displayed)check(await visibleCredit(fag,'main',p[key].sourcePage,p[key].creator),name+': visible Fagverk credit for '+field);
+        }
+        if(id==='grindheim_kyrkje_etne'){
+          // Each active photo has its own credit row. A credit in the general
+          // reference list, or the non-Norwegian 3.0 deed, is not enough.
+          for(const [field,key] of media){
+            const rows=fag.locator('.hg-active-photo-credit').filter({has:fag.locator('a[href="'+p[key].sourcePage+'"]')});
+            check(await rows.count()===1,name+': exactly one Fagverk credit row for '+field);
+            if(await rows.count()===1){
+              check(await rows.isVisible()&&await rows.innerText().then(t=>t.includes(p[key].creator)&&t.includes(p[key].transformation)),name+': visible author and transformation for '+field);
+              const license=rows.getByRole('link',{name:'CC BY-SA 3.0 NO',exact:true});
+              check(await license.isVisible()&&await license.getAttribute('href')===p[key].licenseUrl,name+': exact Norwegian license for '+field);
+            }
+          }
         }
         if(id==='stodle_kyrkje'){
           const archive=p.frontImageMeta.sourcePage;
