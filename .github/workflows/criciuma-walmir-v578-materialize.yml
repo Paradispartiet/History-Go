@@ -1,0 +1,45 @@
+name: Criciuma Walmir V578 one-time content materialization
+on:
+  push:
+    branches:
+      - editorial/criciuma-walmir-v578-materialize
+    paths:
+      - '.github/workflows/criciuma-walmir-v578-materialize.yml'
+permissions:
+  contents: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: editorial/criciuma-walmir-v578-materialize
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Generate canonical artifacts and verify exact targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run knowledge:canonical:write
+          node scripts/build-epoke-place-index.mjs
+          test "$(git hash-object data/knowledge/knowledge_units.generated.json)" = "4da6fb55c4730dffb990eb67474a9a278dd2bea5"
+          test "$(git hash-object data/epoker/epoke-place-index.json)" = "5492f9a288cbfc74a0ce73c5ed7e596e8bd54f46"
+          git diff --name-only
+          git diff --exit-code -- . ':!data/knowledge/knowledge_units.generated.json' ':!data/epoker/epoke-place-index.json'
+          node scripts/build-fagverk-release-manifest.mjs --check
+          node scripts/build-place-open-payloads.mjs --check
+          node scripts/check-distinct-place-photos.mjs --place data/places/by/america/brazil/criciuma/places_criciuma_08/criciuma_ginasio_walmir_orsi.json --require-both
+      - name: Commit only generated artifacts and remove this one-time workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/knowledge/knowledge_units.generated.json data/epoker/epoke-place-index.json
+          git rm .github/workflows/criciuma-walmir-v578-materialize.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Materialize canonical Walmir content artifacts"
+          git push origin HEAD:editorial/criciuma-walmir-v578-materialize
