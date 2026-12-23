@@ -3,8 +3,17 @@
   "placeId": "criciuma_parque_ecologico_jose_milanese",
   "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_10/criciuma_parque_ecologico_jose_milanese.json",
   "evidenceStatus": "applied_to_place",
-  "coordinateDecision": "do_not_change_coordinates_yet",
+  "coordinateDecision": "candidate_ready_for_production",
   "currentCoordinate": {
+    "lat": -28.68996,
+    "lon": -49.432017,
+    "r": 220,
+    "coordStatus": "verified_geometry",
+    "coordSource": "OSM way 444590538 (Horto Florestal, 7,82 ha) + kommunens åpne enhetsregister og UDESC 2023, fig. 10; digitalt arealanker.",
+    "coordType": "mapped_institutional_area_centroid",
+    "coordNote": "Digitalt områdeanker beregnet som arealtyngdepunkt i navngitt lukket OSM-polygon. Eldre forskningskoordinat lå ca. 6,24 km feil ved bysentrum. Kommunens register bekrefter Mina União mellom Rua Líbano José Gomes og Rua Valdir João Gerônimo, og UDESC 2023-feltpunkt ligger inne i polygonet. Ikke lovfestet grense, besøksinngang, rute eller GPS-innsjekk."
+  },
+  "previousCoordinate": {
     "lat": -28.6775,
     "lon": -49.369722,
     "r": 220,
@@ -13,29 +22,19 @@
     "coordType": "research_fragment_area_anchor",
     "coordNote": "Kanonisk punkt er den presise publiserte koordinaten for det undersøkte 5,2-hektars skogfragmentet inne i den 7,7 hektar store parken. Punktet er et dokumentert arealanker, ikke en påstått hovedinngang eller full polygon."
   },
-  "previousCoordinate": {
-    "lat": -28.8,
-    "lon": -49.416667,
-    "r": 320,
-    "coordStatus": "needs_source",
-    "coordSource": "academic_area_coordinate:parque_ecologico_jose_milanese_28_48s_49_25w",
-    "coordType": "candidate_area_anchor",
-    "distanceToAppliedCoordinateM": 14369.8,
-    "reasonReplaced": "Den grove koordinaten 28°48′S, 49°25′W lå flere kilometer sørvest for det presise forskningsankeret og var bare publisert områdekontekst."
-  },
   "identity": {
     "currentName": "Parque Ecológico Municipal José Milanese e Horto Florestal Antônio José Tolé Guglielmi",
     "resolvedIdentity": "The 7.7-hectare municipal ecological park and co-located municipal forest nursery in Mina União",
     "identityStatus": "resolved",
     "identityProblem": "",
-    "locatorTypeCandidate": "park",
+    "locatorTypeCandidate": "institutional_area",
     "requiresSplit": false,
     "splitReason": "Forest, nursery, educational trail and meliponary operate as one co-located environmental site."
   },
   "requiredEvidence": [
-    "presis publisert forskningskoordinat inne i skogfragmentet",
-    "kryssjekk mot parkens dokumenterte 5,2-hektars skogdel og 7,7-hektars totalareal",
-    "eksplisitt skille mellom forskningsanker, parkgrense og besøksinngang"
+    "navngitt lukket OSM-polygon, digitalt arealtyngdepunkt",
+    "uavhengig kommunalt enhetsregister og UDESC 2023-feltpunkt inne i polygonet",
+    "skille mellom kartlagt område, rettslig grense og besøksinngang"
   ],
   "evidence": [
     {
@@ -45,8 +44,8 @@
       "sourceObjectId": "doi:10.33240/rba.v15i5.22907",
       "sourceQuality": "peer_reviewed_exact_research_anchor",
       "finding": "Artikkelen plasserer studieområdet i Parque Ecológico Municipal José Milanese ved 28°40′39″S, 49°22′11″W og beskriver det 5,2 hektar store skogfragmentet.",
-      "canVerifyCoordinate": true,
-      "reason": "Gir en presis, stabil og kildeidentifisert koordinat inne i det naturarealet stedet faktisk representerer."
+      "canVerifyCoordinate": false,
+      "reason": "Publisert tidligere forskningskoordinat ligger ca. 6,24 km feil ved sentrum; artikkelen beholdes som historisk fagkilde, ikke som Horto-anker."
     },
     {
       "sourceProvider": "manual_research",
@@ -55,8 +54,8 @@
       "sourceObjectId": "ufsm:35335",
       "sourceQuality": "peer_reviewed_area_and_species_cross_check",
       "finding": "Studien dokumenterer 7,7 hektar totalareal, omtrent 5,2 hektar submontan atlanterhavsskog, 100 prøveflater og 137 treslag.",
-      "canVerifyCoordinate": true,
-      "reason": "Kryssjekker at DOI-ankeret gjelder riktig navngitt skogfragment og ikke et annet sted."
+      "canVerifyCoordinate": false,
+      "reason": "Kryssjekker navngitt park og historisk dokumentert areal, men bekrefter ikke koordinaten i DOI-artikkelen."
     },
     {
       "sourceProvider": "municipality",
@@ -99,13 +98,20 @@
     {
       "sourceProvider": "manual_research",
       "sourceObjectId": "doi:10.33240/rba.v15i5.22907",
-      "canApplyToPlace": true,
-      "applied": true
+      "canApplyToPlace": false,
+      "applied": false,
+      "reason": "Tidligere forskningspunkt avvist som digitalt Horto-anker."
     },
     {
       "sourceProvider": "legacy_unknown",
       "sourceObjectId": "legacy:criciuma_parque_ecologico_jose_milanese",
       "canApplyToPlace": false
+    },
+    {
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm:way:444590538",
+      "canApplyToPlace": true,
+      "applied": true
     }
   ],
   "geometryCandidates": [
@@ -114,6 +120,15 @@
       "sourceObjectId": "doi:10.33240/rba.v15i5.22907",
       "geometryType": "Point",
       "geometryRole": "published_research_fragment_area_anchor",
+      "canApplyToPlace": false,
+      "applied": false,
+      "reason": "Tidligere forskningspunkt avvist som digitalt Horto-anker."
+    },
+    {
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm:way:444590538",
+      "geometryType": "Polygon",
+      "geometryRole": "mapped_institutional_area",
       "canApplyToPlace": true,
       "applied": true
     }
@@ -121,13 +136,24 @@
   "anchors": [
     {
       "id": "criciuma_parque_jose_milanese_forskningsanker",
-      "name": "Parque José Milanese – publisert skogfragmentanker",
+      "name": "Historisk publisert, feilplassert forskningsanker (ikke besøksanker)",
       "lat": -28.6775,
       "lon": -49.369722,
       "r": 220,
-      "type": "unlock_anchor",
+      "type": "retired_research_anchor",
       "sourceProvider": "manual_research",
       "sourceObjectId": "doi:10.33240/rba.v15i5.22907",
+      "canApplyToPlace": false
+    },
+    {
+      "id": "criciuma_parque_jose_milanese_digital_area_anchor",
+      "name": "Horto José Milanese – digitalt arealtyngdepunkt (GPS av)",
+      "lat": -28.68996,
+      "lon": -49.432017,
+      "r": 220,
+      "type": "mapped_institutional_area_centroid",
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm:way:444590538",
       "canApplyToPlace": true
     }
   ],
@@ -147,6 +173,16 @@
       "lat": -28.6775,
       "lon": -49.369722,
       "coordRole": "area_anchor",
+      "canApplyToPlace": false,
+      "applied": false,
+      "reason": "Tidligere forskningspunkt avvist som digitalt Horto-anker."
+    },
+    {
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm:way:444590538",
+      "lat": -28.68996,
+      "lon": -49.432017,
+      "coordRole": "area_anchor",
       "canApplyToPlace": true,
       "applied": true
     }
@@ -154,11 +190,51 @@
   "decision": {
     "canBecomeVerified": true,
     "blockedReason": "",
-    "nextAction": "Applied to canonical place as a source-backed research-fragment area anchor; retain explicit note that this is not a full park polygon or entrance."
+    "nextAction": "Behold fysisk sperre; digital visning innen godkjent to-stedsscope, ingen fysisk innsjekk."
   },
   "notes": [
-    "The exact research coordinate replaces the earlier coarse academic coordinate.",
-    "The place represents the combined park and nursery, while the applied point specifically anchors the documented 5.2-hectare forest fragment.",
-    "A later official entrance or polygon may refine unlock behaviour without invalidating the current source-backed area identity."
-  ]
+    "Den tidligere grove og den publiserte, feilplasserte forskningskoordinaten er bevart som historiske, avviste kandidater.",
+    "Digitalt arealtyngdepunkt i navngitt OSM-polygon, kryssjekket mot kommunalt enhetsregister og UDESC 2023. Ikke juridisk grense.",
+    "Fysisk adkomst og innsjekk er ikke godkjent."
+  ],
+  "retiredCoordinate": {
+    "lat": -28.6775,
+    "lon": -49.369722,
+    "r": 220,
+    "coordStatus": "verified_geometry",
+    "coordSource": "Revista Brasileira de Agroecologia 15(5), DOI 10.33240/rba.v15i5.22907 – publisert forskningsanker 28°40′39″S, 49°22′11″W",
+    "coordType": "research_fragment_area_anchor",
+    "coordNote": "Kanonisk punkt er den presise publiserte koordinaten for det undersøkte 5,2-hektars skogfragmentet inne i den 7,7 hektar store parken. Punktet er et dokumentert arealanker, ikke en påstått hovedinngang eller full polygon."
+  },
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/444590538",
+      "objectId": "way/444590538",
+      "version": 1,
+      "timestamp": "2016-09-27T15:00:23Z",
+      "role": "Navngitt Horto Florestal, lukket ring; kartlagt areal ca. 7,82 ha, digitalt arealtyngdepunkt inne i polygonet. Ingen påstand om juridisk grense.",
+      "sha256": "93e0ebe08257aca4407e0d845a09abd67a32179118997667e4117a5c2a098eff",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://www.transparencia.criciuma.sc.gov.br/unidades?page=4&url=unidades",
+      "role": "Offisielt enhetsregister navngir Parque Ecológico Municipal José Milanese, mellom Rua Líbano José Gomes og Rua Valdir João Gerônimo i Mina União; separate innebygde kartvisninger for parken og Horto Florestal José Milanese. Innebygd kartvisnings senter er ikke en inngang.",
+      "sha256": "5bc21ee8b1442a79836dc214801c8d2151f41901f72ca24e41ea87254ce41cf8"
+    },
+    {
+      "url": "https://www.udesc.br/arquivos/cav/id_cpmenu/3406/Disserta__o___MARIANA_FARIAS_BRAND_O_16987558819023_3406.pdf#page=34",
+      "role": "M. Farias Brandão, UDESC 2023, figur 10, trykt s. 31/PDF s.34: visuelt kontrollert studiepunkt Horto Florestal José Milanese 28°41′19.0″S 49°25′53.0″W inne i OSM-polygonet; ikke besøksinngang eller nåtidsadgang.",
+      "sha256": "0e0a1b8356db1e59ed926266ee028dab51ed611cb7acca986e087b18ad0ebc08"
+    }
+  ],
+  "osmResponseSha256": "93e0ebe08257aca4407e0d845a09abd67a32179118997667e4117a5c2a098eff",
+  "physicalVisitDisabled": true,
+  "coordRole": "area_anchor",
+  "scope": "Digital produksjon godkjent 23.12.2026; kun kildeverifisert displayanker. Ingen GPS, fysisk adgang eller besøksrute.",
+  "limitations": [
+    "Tidligere forskningskoordinat 28°40′39″S 49°22′11″W ligger utenfor polygonet ved sentrum og kan ikke brukes som Horto-anker.",
+    "OSM-polygonet er kartlagt Horto-utstrekning, ikke rettslig parkgrense. Kommunens 2026 arbeid/overdragelse og aktuell inngang fortsatt uavklart.",
+    "Ingen verifisert besøksrute, adgang eller GPS. Digitale kartdata er ikke fysisk sjekklistesvar."
+  ],
+  "baselineOwnerBlob": "5dc91ecd9c632501ba8d104cc2ad6218552a32f4"
 }
