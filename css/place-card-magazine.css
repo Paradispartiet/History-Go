@@ -266,6 +266,15 @@ body.hg-app button.pc-photo-expand:focus-visible::before {background:#161616e0;b
   overflow:auto;
   overflow-wrap:anywhere;
 }
+#pcImageViewer #pcImageCaption a {
+  color:#b9ddff;
+  text-decoration:underline;
+  text-underline-offset:.16em;
+}
+#pcImageViewer #pcImageCaption a:focus-visible {
+  outline:2px solid #b9ddff;
+  outline-offset:2px;
+}
 /* Long place names, catalogue identifiers and source references can otherwise
    widen min-content tracks in a narrow reading section. */
 body.hg-app #placeCard.is-unified-place.is-place-sheet-direct .pc-sheet-shell {

@@ -91,6 +91,37 @@
     return [...new Set(parts.filter(Boolean))].join(" · ");
   }
 
+  function archiveOriginal(image) {
+    const field = image.id === "pcHeaderImage" ? "image" : image.id === "pcFrontImage" ? "frontImage" : "";
+    const place = window.HGPlaceUnifiedSurface?.currentPlace?.();
+    if (!field || !place || place.id !== card.dataset.currentPlaceId || !place[field]) return "";
+    const meta = place[field + "Meta"];
+    if (meta?.source !== "nasjonalbiblioteket" || meta?.license !== "Public domain" ||
+        meta?.assetType !== "documentary_photo" || !meta?.credit) return "";
+    const source = /^https:\/\/www\.nb\.no\/items\/([a-f0-9]{32})$/.exec(meta.sourcePage || "");
+    if (!source || meta.licenseUrl !== "https://api.nb.no/catalog/v1/items/" + source[1]) return "";
+    try {
+      if (new URL(place[field], document.baseURI).href !== (image.currentSrc || image.src)) return "";
+    } catch { return ""; }
+    return source[0];
+  }
+
+  function updateCaption(image) {
+    const description = describe(image);
+    const source = archiveOriginal(image);
+    const label = " · Originalfoto";
+    if (caption.textContent === description + (source ? label : "") &&
+        (caption.querySelector("a")?.getAttribute("href") || "") === source) return;
+    caption.textContent = description;
+    if (!source) return;
+    const link = document.createElement("a");
+    link.href = source;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Originalfoto";
+    caption.append(" · ", link);
+  }
+
   function open(image, button) {
     const preview = image.currentSrc || image.src;
     const larger = image.dataset.fullSrc || image.dataset.fullImage ||
@@ -99,7 +130,7 @@
     active = { image, button, preview, round, placeId:card.dataset.currentPlaceId };
     setScale(false);
     full.alt = image.alt;
-    caption.textContent = describe(image);
+    updateCaption(image);
     full.src = larger;
     viewer.showModal();
   }
@@ -184,8 +215,7 @@
     active.button = controls.get(image);
     if (!active.failed) {
       full.alt = image.alt;
-      const description = describe(image);
-      if (caption.textContent !== description) caption.textContent = description;
+      updateCaption(image);
     }
   }
 
