@@ -1,0 +1,167 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "vanessa_medeiros_da_silva_madeira",
+  "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
+  "identity": {
+    "canonical_identity": "Vanessa Medeiros da Silva Madeira, astronomiunderviser knyttet til Criciúma og pedagogisk faggruppe ved Parque Astronômico i 2025.",
+    "name_variants": [
+      "Vanessa Medeiros da Silva Madeira",
+      "Vanessa Medeiros"
+    ],
+    "not": [
+      "Andre personer med samme navn uten astronomi- og stedsforankring"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "identity",
+      "claim": "Videiras program navngir Vanessa Medeiros da Silva Madeira og knytter henne til astronomimiljøet Estrelas Carvoeiras/ASTROCRI i Criciúma.",
+      "source_url": "https://poloastronomico.videira.sc.gov.br/formacao.html",
+      "source_location": "Palestrantes og program for 22.07.2026.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "club",
+      "claim": "Criciúmas kommunale omtale navngir Vanessa Medeiros som koordinator for skoleklubben Estrelas Carvoeiras, som inspirerte astronomiparken.",
+      "source_url": "https://criciuma.sc.gov.br/noticia/secretaria-municipal-de-educacao-promove-aulas-preparatoratorias-para-a-olimpiada-de-astronomia-e-astronautica-oba/18837",
+      "source_location": "Avsnittene om klubbens opprinnelse og uttalelsen fra Vanessa.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "bolide",
+      "claim": "Engeplus 23.04.2025 navngir Vanessa Medeiros som pedagogisk fagperson ved astronomiparken og knytter henne til forklaringen av gruppens bolideobservasjon.",
+      "source_url": "https://engeplus.com.br/noticia/meteoro-e-avistado-no-ceu-de-criciuma-afirma-especialista-215598",
+      "source_location": "Dato og navngitt intervjuperson.",
+      "source_type": "reputable_secondary",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "meteor",
+      "claim": "I samme intervju skiller Medeiros meteorfenomenet i atmosfæren fra meteoritten som når bakken.",
+      "source_url": "https://engeplus.com.br/noticia/meteoro-e-avistado-no-ceu-de-criciuma-afirma-especialista-215598",
+      "source_location": "Avsnitt om meteoro og meteorito.",
+      "source_type": "reputable_secondary",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "education",
+      "claim": "Lærerutdanningsprogrammet i Videira beskriver geografistudier ved UNESC og spesialisering i undervisning i astronomi.",
+      "source_url": "https://poloastronomico.videira.sc.gov.br/formacao.html",
+      "source_location": "Navngitt foredragsholderbiografi.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "workshop",
+      "claim": "Programmet for 22.07.2026 oppfører Vanessa Medeiros i en fagsamtale og workshop om Astronomia de Posição; dette er programbelegg, ikke gjennomføringsbevis.",
+      "source_url": "https://poloastronomico.videira.sc.gov.br/formacao.html",
+      "source_location": "Programkl. 9 og workshop nr. 4.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "direct"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "identity"
+    ],
+    "initials": [
+      "identity"
+    ],
+    "placeId": [
+      "bolide"
+    ],
+    "places[criciuma_parque_astronomico]": [
+      "bolide"
+    ],
+    "category": [
+      "club",
+      "education"
+    ],
+    "year": [
+      "bolide"
+    ],
+    "tags": [
+      "club"
+    ],
+    "cityId": [
+      "identity",
+      "bolide"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "club"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "bolide"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "club"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "bolide",
+          "meteor"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "identity",
+          "education"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "workshop"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "6/6",
+    "fact_review": "pending",
+    "editorial_review": "pending",
+    "source_verified_at": "2026-12-23",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}

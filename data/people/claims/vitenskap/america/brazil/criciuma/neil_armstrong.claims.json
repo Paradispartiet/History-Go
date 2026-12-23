@@ -1,0 +1,130 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "neil_armstrong",
+  "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
+  "identity": {
+    "canonical_identity": "Neil A. Armstrong, NASA-astronaut og kommandoansvarlig på Apollo 11. Parkkoblingen er en dokumentert statue.",
+    "name_variants": [
+      "Neil Armstrong",
+      "Neil A. Armstrong"
+    ],
+    "not": [
+      "En person som er dokumentert å ha besøkt astronomiparken",
+      "Statuens kunstner"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "name",
+      "claim": "Viva Criciúma beskriver en statue i naturlig størrelse av den amerikanske astronauten Neil Armstrong.",
+      "source_url": "https://viva.criciuma.sc.gov.br/pontoturistico/33",
+      "source_location": "Avsluttende avsnitt om kunst og vitenskapsformidling.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "apollo",
+      "claim": "NASA dokumenterer at Neil Armstrong var Apollo 11-kommandør og første menneske som gikk på Månen i juli 1969.",
+      "source_url": "https://www.nasa.gov/mission/apollo-11/",
+      "source_location": "Crew og mission overview.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "photo",
+      "claim": "NASA identifiserer sitt offisielle portrett som Neil Armstrong, kommandør for Apollo 11.",
+      "source_url": "https://www.nasa.gov/image-article/official-portrait-of-neil-armstrong/",
+      "source_location": "Bildetekst.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "explicit"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "name"
+    ],
+    "initials": [
+      "name"
+    ],
+    "placeId": [
+      "name"
+    ],
+    "places[criciuma_parque_astronomico]": [
+      "name"
+    ],
+    "category": [
+      "apollo"
+    ],
+    "year": [
+      "apollo"
+    ],
+    "tags": [
+      "apollo"
+    ],
+    "cityId": [
+      "name"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "apollo"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "name"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "apollo"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "apollo"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "name"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "photo"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "3/3",
+    "fact_review": "pending",
+    "editorial_review": "pending",
+    "source_verified_at": "2026-12-23",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "vitenskap",
+  "targetId": "criciuma_parque_astronomico",
+  "reviewed_at": "2026-12-23",
+  "sources": {
+    "viva": {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/33",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Gjenbruk av eksplisitt dokumentert V475-kilde; arrangementets forhåndsomtale er ikke bekreftelse på faktisk observasjon."
+    },
+    "ecl": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-Astronomico-de-Criciuma-promove-programacao-especial-para-observacao-do-eclipse-lunar-penumbral/18381",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Gjenbruk av eksplisitt dokumentert V475-kilde; arrangementets forhåndsomtale er ikke bekreftelse på faktisk observasjon."
+    },
+    "oba": {
+      "url": "https://criciuma.sc.gov.br/noticia/secretaria-municipal-de-educacao-promove-aulas-preparatorias-para-a-olimpiada-de-astronomia-e-astronautica-oba/18837",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Gjenbruk av eksplisitt dokumentert V475-kilde; arrangementets forhåndsomtale er ikke bekreftelse på faktisk observasjon."
+    },
+    "jub": {
+      "url": "https://criciuma.sc.gov.br/noticia/parque-astronomico-de-criciuma-realiza-sessao-especial-em-comemoracao-aos-100-anos-do-primeiro-planetario-do-mundo/18807",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Gjenbruk av eksplisitt dokumentert V475-kilde; arrangementets forhåndsomtale er ikke bekreftelse på faktisk observasjon."
+    },
+    "conj": {
+      "url": "https://www.criciuma.sc.gov.br/noticia/parque-astronomico-de-criciuma-promove-observacao-gratuita-da-conjuncao-entre-a-lua-e-venus-nesta-sexta-feira/19818",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Gjenbruk av eksplisitt dokumentert V475-kilde; arrangementets forhåndsomtale er ikke bekreftelse på faktisk observasjon."
+    },
+    "aug": {
+      "url": "https://criciuma.sc.gov.br/noticia/parque-astronomico-promove-observacao-de-eclipse-lunar-nesta-quinta-feira/19910",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Gjenbruk av eksplisitt dokumentert V475-kilde; arrangementets forhåndsomtale er ikke bekreftelse på faktisk observasjon."
+    },
+    "nasa": {
+      "url": "https://science.nasa.gov/moon/eclipses/",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Gjenbruk av eksplisitt dokumentert V475-kilde; arrangementets forhåndsomtale er ikke bekreftelse på faktisk observasjon."
+    }
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "institusjoner_laboratorier_kunnskapssteder",
+      "teknologi_data_infrastruktur",
+      "natur_medisin_miljo"
+    ],
+    "emne_ids": [
+      "em_vit_kunnskap_formidling_utdanning",
+      "em_vit_modeller_simulering",
+      "em_vit_observasjon_maling"
+    ],
+    "topic_hook_ids": [
+      "beregning",
+      "datavisualisering",
+      "feltarbeid",
+      "klima_maling"
+    ],
+    "method_ids": [
+      "met_vit_modellanalyse",
+      "met_vit_feilkildeanalyse",
+      "met_vit_observasjonsanalyse"
+    ],
+    "thinker_ids": [
+      "charles_darwin"
+    ],
+    "works": []
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/vitenskap/",
+      "data/quizcards/vitenskap/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Eksakt V475-arkiv gjenbrukt; alle 21 spørsmål, ID-er, alternativer, fasiter og Knowledge ID-er bevart. Ett teorispørsmål får metadata for feltarbeid og Darwin for gjeldende quizstandard. Alle 10 lesekort beholdes byteidentiske. Ikke aktivert på hovedgrenen."
+    ],
+    "knowledge_migration": [
+      "Stabile ID-er for nye spørsmål; eksisterende steds- og tekst-claim-ID-er beholdt."
+    ]
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Et avgrenset kommunalt planetarium: sted og utstyr først, skole og arrangementsdokumenter deretter, så fire stedsspesifikke metodespørsmål."
+  },
+  "held_back_candidates": [
+    "Ingen endring av digital publiseringsport, felles Vitenskap-kortlaster eller besøksinnsjekk."
+  ],
+  "claims": [
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Astronomiparken ligger på Morro Cechinel.",
+      "source_ids": [
+        "ecl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_kunnskap_formidling_utdanning"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Astronomiparken åpnet 6. januar 2023.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_kunnskap_formidling_utdanning"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Klubben Estrelas Carvoeiras ble opprettet ved EMEB Jorge da Cunha Carneiro i 2018.",
+      "source_ids": [
+        "oba"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_kunnskap_formidling_utdanning"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_quiz_kuppel",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunens stedsbeskrivelse sier at kuppelen viser til Mars.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_modeller_simulering"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_06",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Parken kunngjorde en kveld i mars 2024 for observasjon av en halvskyggeformørkelse av månen.",
+      "source_ids": [
+        "ecl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_observasjon_maling"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_07",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Det var annonsert observasjon med fire teleskoper ved den anledningen.",
+      "source_ids": [
+        "ecl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_observasjon_maling"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_09",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Informasjonssenterets samling omfatter bergarter, fossiler og meteoritter.",
+      "source_ids": [
+        "ecl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_kunnskap_formidling_utdanning"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_10",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Senteret viser blant annet en omvendt modell av solsystemet.",
+      "source_ids": [
+        "ecl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_modeller_simulering"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_05",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Opplæringsprogrammet i astronomi omfattet praktiske øvelser inne i planetariet.",
+      "source_ids": [
+        "oba"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_kunnskap_formidling_utdanning"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_quiz_venushimmel",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Parkens kunngjøring for juli 2026 gjaldt en konjunksjon mellom Månen og Venus sett fra jorda.",
+      "source_ids": [
+        "conj"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_observasjon_maling"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_quiz_jubileum",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunen knyttet forestillingen til hundreårsjubileet for åpningen av det første planetariet.",
+      "source_ids": [
+        "jub"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_kunnskap_formidling_utdanning"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_quiz_instrument",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunen oppgir soluret blant parkens utendørs formidlingsutstyr.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_observasjon_maling"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_04",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kommunen knytter parkens tilblivelse til astronomiklubben Estrelas Carvoeiras.",
+      "source_ids": [
+        "oba"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_kunnskap_formidling_utdanning"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_11",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "2025-programmet skilte økta innendørs fra teleskopobservasjon som var avhengig av været.",
+      "source_ids": [
+        "jub"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_observasjon_maling"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_08",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Det var også annonsert økter i det digitale planetariet.",
+      "source_ids": [
+        "ecl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_modeller_simulering"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_quiz_augsky",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "I august 2026 sa kommunen at de annonserte innendørsaktivitetene ville fortsette ved overskyet himmel.",
+      "source_ids": [
+        "aug"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_observasjon_maling"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_quiz_obaoppgave",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Utdanningsmeldingen beskriver et forberedende kurs til den brasilianske astronomi- og astronautikkolympiaden.",
+      "source_ids": [
+        "oba"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_kunnskap_formidling_utdanning"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_quiz_blyant",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kommunen forklarer konjunksjonen som tilsynelatende nærhet fra jorda, ikke en tilsvarende liten fysisk avstand.",
+      "source_ids": [
+        "conj"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_modeller_simulering",
+      "method_id": "met_vit_modellanalyse"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_quiz_bilder",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "I jordas halvskygge kan måneformørkelsen gi en svak lysendring som kan være vanskelig å skille fra andre forhold.",
+      "source_ids": [
+        "nasa"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_observasjon_maling",
+      "method_id": "met_vit_feilkildeanalyse"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_quiz_logg",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kommunens augustmelding var en forhåndsannonsering og viser ikke hva observatører registrerte den kvelden.",
+      "source_ids": [
+        "aug"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_observasjon_maling",
+      "method_id": "met_vit_observasjonsanalyse",
+      "topic_hook_id": "feltarbeid",
+      "thinker_id": "charles_darwin"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_astronomico_quiz_skygge",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "I en halvskyggeformørkelse passerer Månen i den ytre delen av jordas skygge, ikke gjennom kjerneskyggen.",
+      "source_ids": [
+        "nasa"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_modeller_simulering",
+      "method_id": "met_vit_modellanalyse"
+    }
+  ]
+}

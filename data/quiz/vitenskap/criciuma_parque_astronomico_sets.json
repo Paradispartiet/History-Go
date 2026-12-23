@@ -1,0 +1,1005 @@
+{
+  "targetId": "criciuma_parque_astronomico",
+  "categoryId": "vitenskap",
+  "sources": {
+    "viva": "https://viva.criciuma.sc.gov.br/pontoturistico/33",
+    "ecl": "https://fcc.criciuma.sc.gov.br/noticia/Parque-Astronomico-de-Criciuma-promove-programacao-especial-para-observacao-do-eclipse-lunar-penumbral/18381",
+    "oba": "https://criciuma.sc.gov.br/noticia/secretaria-municipal-de-educacao-promove-aulas-preparatorias-para-a-olimpiada-de-astronomia-e-astronautica-oba/18837",
+    "jub": "https://criciuma.sc.gov.br/noticia/parque-astronomico-de-criciuma-realiza-sessao-especial-em-comemoracao-aos-100-anos-do-primeiro-planetario-do-mundo/18807",
+    "conj": "https://www.criciuma.sc.gov.br/noticia/parque-astronomico-de-criciuma-promove-observacao-gratuita-da-conjuncao-entre-a-lua-e-venus-nesta-sexta-feira/19818",
+    "aug": "https://criciuma.sc.gov.br/noticia/parque-astronomico-promove-observacao-de-eclipse-lunar-nesta-quinta-feira/19910",
+    "nasa": "https://science.nasa.gov/moon/eclipses/"
+  },
+  "production_context": {
+    "manifest_category": "vitenskap",
+    "source_brief": "data/quiz/production_briefs/vitenskap/criciuma_parque_astronomico.json",
+    "context_artifact": "data/quiz/production_context/vitenskap/criciuma_parque_astronomico.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/vitenskap/vitenskappensum_canonical_v4_6.json",
+      "emner": "data/fag/vitenskap/emner_vitenskap_canonical_v4_6.json",
+      "fagkart": "data/fag/vitenskap/fagkart_vitenskap_canonical_v4_6.json",
+      "methods": "data/fag/vitenskap/methods_vitenskap_canonical_v4_6.json",
+      "supersetQuizMal": "data/fag/vitenskap/supersetQUIZMAL_vitenskap.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "institusjoner_laboratorier_kunnskapssteder",
+      "teknologi_data_infrastruktur",
+      "natur_medisin_miljo"
+    ],
+    "emne_ids": [
+      "em_vit_kunnskap_formidling_utdanning",
+      "em_vit_modeller_simulering",
+      "em_vit_observasjon_maling"
+    ],
+    "topic_hook_ids": [
+      "beregning",
+      "datavisualisering",
+      "feltarbeid",
+      "klima_maling"
+    ],
+    "method_ids": [
+      "met_vit_modellanalyse",
+      "met_vit_feilkildeanalyse",
+      "met_vit_observasjonsanalyse"
+    ],
+    "thinker_ids": [
+      "charles_darwin"
+    ],
+    "works": [],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/vitenskap/",
+        "data/quizcards/vitenskap/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Eksakt V475-arkiv gjenbrukt; alle 21 spørsmål, ID-er, alternativer, fasiter og Knowledge ID-er bevart. Ett teorispørsmål får metadata for feltarbeid og Darwin for gjeldende quizstandard. Alle 10 lesekort beholdes byteidentiske. Ikke aktivert på hovedgrenen."
+      ],
+      "knowledge_migration": [
+        "Stabile ID-er for nye spørsmål; eksisterende steds- og tekst-claim-ID-er beholdt."
+      ]
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Et avgrenset kommunalt planetarium: sted og utstyr først, skole og arrangementsdokumenter deretter, så fire stedsspesifikke metodespørsmål."
+    },
+    "held_back_candidates": [
+      "Ingen endring av digital publiseringsport, felles Vitenskap-kortlaster eller besøksinnsjekk."
+    ],
+    "theory_start_phase": "final",
+    "method_start_phase": "final"
+  },
+  "sets": [
+    {
+      "set_id": "vitenskap_criciuma_parque_astronomico_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Parken og redskapene",
+      "questions": [
+        {
+          "id": "quiz_criciuma_parque_astronomico_01",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_1_q1",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "På hvilken høyde i Criciúma ligger astronomiparken?",
+          "options": [
+            "Morro Casagrande",
+            "Morro Albino",
+            "Morro Cechinel",
+            "Morro Estevão"
+          ],
+          "answer": "Morro Cechinel",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Astronomiparken ligger på Morro Cechinel.",
+          "difficulty": 1,
+          "emne_id": "em_vit_kunnskap_formidling_utdanning",
+          "claim_id": "claim_criciuma_parque_astronomico_01",
+          "claim_basis": "Astronomiparken ligger på Morro Cechinel.",
+          "source": [
+            "ecl"
+          ],
+          "sources": [
+            {
+              "source_id": "ecl",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-Astronomico-de-Criciuma-promove-programacao-especial-para-observacao-do-eclipse-lunar-penumbral/18381",
+              "title": "FCC, 20.03.2024: fire kikkerter, måneskygge, planetarium og informasjonssenter."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_e42a892bf258",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_e42a892bf258"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_02",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_1_q2",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilket år åpnet astronomiparken på Morro Cechinel?",
+          "options": [
+            "2023",
+            "2018",
+            "2024",
+            "2025"
+          ],
+          "answer": "2023",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Astronomiparken åpnet 6. januar 2023.",
+          "difficulty": 1,
+          "emne_id": "em_vit_kunnskap_formidling_utdanning",
+          "claim_id": "claim_criciuma_parque_astronomico_02",
+          "claim_basis": "Astronomiparken åpnet 6. januar 2023.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/33",
+              "title": "Om parken: åpning, utstyr og Mars-kuppelen."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_f0dfd8b9e363",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_f0dfd8b9e363"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_03",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_1_q3",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Ved hvilken skole ble astronomiklubben Estrelas Carvoeiras startet?",
+          "options": [
+            "EMEB Filho do Mineiro",
+            "EMEB Hercílio Amante",
+            "EMEB Ângelo de Luca",
+            "EMEB Jorge da Cunha Carneiro"
+          ],
+          "answer": "EMEB Jorge da Cunha Carneiro",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Klubben Estrelas Carvoeiras ble opprettet ved EMEB Jorge da Cunha Carneiro i 2018.",
+          "difficulty": 1,
+          "emne_id": "em_vit_kunnskap_formidling_utdanning",
+          "claim_id": "claim_criciuma_parque_astronomico_03",
+          "claim_basis": "Klubben Estrelas Carvoeiras ble opprettet ved EMEB Jorge da Cunha Carneiro i 2018.",
+          "source": [
+            "oba"
+          ],
+          "sources": [
+            {
+              "source_id": "oba",
+              "url": "https://criciuma.sc.gov.br/noticia/secretaria-municipal-de-educacao-promove-aulas-preparatorias-para-a-olimpiada-de-astronomia-e-astronautica-oba/18837",
+              "title": "Utdanningsmelding, mai 2025: praktiske øvelser, klubbens opprinnelse og OBA."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_7fc42b37c6b4",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_7fc42b37c6b4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_kuppel",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_1_q4",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken planet inspirerte den røde kuppelen til planetariet?",
+          "options": [
+            "Merkur",
+            "Mars",
+            "Venus",
+            "Jupiter"
+          ],
+          "answer": "Mars",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kommunens stedsbeskrivelse sier at kuppelen viser til Mars.",
+          "difficulty": 1,
+          "emne_id": "em_vit_modeller_simulering",
+          "claim_id": "claim_criciuma_parque_astronomico_quiz_kuppel",
+          "claim_basis": "Kommunens stedsbeskrivelse sier at kuppelen viser til Mars.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/33",
+              "title": "Om parken: åpning, utstyr og Mars-kuppelen."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_866e0515d613",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_866e0515d613"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_06",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_1_q5",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken type formørkelse annonserte parken for i mars 2024?",
+          "options": [
+            "En total solformørkelse",
+            "En delvis solformørkelse",
+            "En halvskyggeformørkelse av månen",
+            "En total måneformørkelse"
+          ],
+          "answer": "En halvskyggeformørkelse av månen",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Parken kunngjorde en kveld i mars 2024 for observasjon av en halvskyggeformørkelse av månen.",
+          "difficulty": 1,
+          "emne_id": "em_vit_observasjon_maling",
+          "claim_id": "claim_criciuma_parque_astronomico_06",
+          "claim_basis": "Parken kunngjorde en kveld i mars 2024 for observasjon av en halvskyggeformørkelse av månen.",
+          "source": [
+            "ecl"
+          ],
+          "sources": [
+            {
+              "source_id": "ecl",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-Astronomico-de-Criciuma-promove-programacao-especial-para-observacao-do-eclipse-lunar-penumbral/18381",
+              "title": "FCC, 20.03.2024: fire kikkerter, måneskygge, planetarium og informasjonssenter."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_a237ec4c785d",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_a237ec4c785d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_07",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_1_q6",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvor mange teleskoper nevnte parken i programmet for den måneformørkelsen?",
+          "options": [
+            "Fire",
+            "To",
+            "Tre",
+            "Seks"
+          ],
+          "answer": "Fire",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Det var annonsert observasjon med fire teleskoper ved den anledningen.",
+          "difficulty": 1,
+          "emne_id": "em_vit_observasjon_maling",
+          "claim_id": "claim_criciuma_parque_astronomico_07",
+          "claim_basis": "Det var annonsert observasjon med fire teleskoper ved den anledningen.",
+          "source": [
+            "ecl"
+          ],
+          "sources": [
+            {
+              "source_id": "ecl",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-Astronomico-de-Criciuma-promove-programacao-especial-para-observacao-do-eclipse-lunar-penumbral/18381",
+              "title": "FCC, 20.03.2024: fire kikkerter, måneskygge, planetarium og informasjonssenter."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_bb64d59c278c",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_bb64d59c278c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_09",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_1_q7",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilke eksempler på gjenstander nevner kommunen fra informasjonssenterets samling?",
+          "options": [
+            "Kart, globuser og skipskompass",
+            "Bergarter, fossiler og meteoritter",
+            "Historiske kikkerter, ur og linser",
+            "Bilderammer, glassplater og teleskoprør"
+          ],
+          "answer": "Bergarter, fossiler og meteoritter",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Informasjonssenterets samling omfatter bergarter, fossiler og meteoritter.",
+          "difficulty": 1,
+          "emne_id": "em_vit_kunnskap_formidling_utdanning",
+          "claim_id": "claim_criciuma_parque_astronomico_09",
+          "claim_basis": "Informasjonssenterets samling omfatter bergarter, fossiler og meteoritter.",
+          "source": [
+            "ecl"
+          ],
+          "sources": [
+            {
+              "source_id": "ecl",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-Astronomico-de-Criciuma-promove-programacao-especial-para-observacao-do-eclipse-lunar-penumbral/18381",
+              "title": "FCC, 20.03.2024: fire kikkerter, måneskygge, planetarium og informasjonssenter."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_c38faa58e192",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_c38faa58e192"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "vitenskap_criciuma_parque_astronomico_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Fra skole til himmel",
+      "questions": [
+        {
+          "id": "quiz_criciuma_parque_astronomico_10",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_2_q1",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilket motiv viser den omvendte modellen i informasjonssenteret?",
+          "options": [
+            "Melkeveien",
+            "Stjernebildet Løven",
+            "Jordas atmosfære",
+            "Solsystemet"
+          ],
+          "answer": "Solsystemet",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Senteret viser blant annet en omvendt modell av solsystemet.",
+          "difficulty": 2,
+          "emne_id": "em_vit_modeller_simulering",
+          "claim_id": "claim_criciuma_parque_astronomico_10",
+          "claim_basis": "Senteret viser blant annet en omvendt modell av solsystemet.",
+          "source": [
+            "ecl"
+          ],
+          "sources": [
+            {
+              "source_id": "ecl",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-Astronomico-de-Criciuma-promove-programacao-especial-para-observacao-do-eclipse-lunar-penumbral/18381",
+              "title": "FCC, 20.03.2024: fire kikkerter, måneskygge, planetarium og informasjonssenter."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_7375f0d14617",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_7375f0d14617"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_05",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_2_q2",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvor foregikk de praktiske astronomiøvelsene som utdanningsmeldingen beskriver?",
+          "options": [
+            "På utsiktsplattformen ved Mirante",
+            "Inne i planetariet",
+            "I byarkivets lesesal",
+            "På observasjonsplassen under åpen himmel"
+          ],
+          "answer": "Inne i planetariet",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Opplæringsprogrammet i astronomi omfattet praktiske øvelser inne i planetariet.",
+          "difficulty": 2,
+          "emne_id": "em_vit_kunnskap_formidling_utdanning",
+          "claim_id": "claim_criciuma_parque_astronomico_05",
+          "claim_basis": "Opplæringsprogrammet i astronomi omfattet praktiske øvelser inne i planetariet.",
+          "source": [
+            "oba"
+          ],
+          "sources": [
+            {
+              "source_id": "oba",
+              "url": "https://criciuma.sc.gov.br/noticia/secretaria-municipal-de-educacao-promove-aulas-preparatorias-para-a-olimpiada-de-astronomia-e-astronautica-oba/18837",
+              "title": "Utdanningsmelding, mai 2025: praktiske øvelser, klubbens opprinnelse og OBA."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_40684eb450e3",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_40684eb450e3"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_venushimmel",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_2_q3",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken planet skulle publikum se ved siden av den voksende månen i juli 2026?",
+          "options": [
+            "Venus",
+            "Mars",
+            "Jupiter",
+            "Saturn"
+          ],
+          "answer": "Venus",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Parkens kunngjøring for juli 2026 gjaldt en konjunksjon mellom Månen og Venus sett fra jorda.",
+          "difficulty": 2,
+          "emne_id": "em_vit_observasjon_maling",
+          "claim_id": "claim_criciuma_parque_astronomico_quiz_venushimmel",
+          "claim_basis": "Parkens kunngjøring for juli 2026 gjaldt en konjunksjon mellom Månen og Venus sett fra jorda.",
+          "source": [
+            "conj"
+          ],
+          "sources": [
+            {
+              "source_id": "conj",
+              "url": "https://www.criciuma.sc.gov.br/noticia/parque-astronomico-de-criciuma-promove-observacao-gratuita-da-conjuncao-entre-a-lua-e-venus-nesta-sexta-feira/19818",
+              "title": "16.07.2026: Månen og Venus; tilsynelatende nærhet forklart med synsretningen."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_61078b009290",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_61078b009290"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_jubileum",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_2_q4",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilket jubileum markerte planetarieforestillingen i mai 2025 sammen med Criciúmas eget jubileum?",
+          "options": [
+            "Hundre år siden parkens teleskoper ble installert",
+            "Hundre år siden skoleklubben ble stiftet",
+            "Hundre år siden det første planetariet åpnet",
+            "Hundre år siden det første månebildet"
+          ],
+          "answer": "Hundre år siden det første planetariet åpnet",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Kommunen knyttet forestillingen til hundreårsjubileet for åpningen av det første planetariet.",
+          "difficulty": 2,
+          "emne_id": "em_vit_kunnskap_formidling_utdanning",
+          "claim_id": "claim_criciuma_parque_astronomico_quiz_jubileum",
+          "claim_basis": "Kommunen knyttet forestillingen til hundreårsjubileet for åpningen av det første planetariet.",
+          "source": [
+            "jub"
+          ],
+          "sources": [
+            {
+              "source_id": "jub",
+              "url": "https://criciuma.sc.gov.br/noticia/parque-astronomico-de-criciuma-realiza-sessao-especial-em-comemoracao-aos-100-anos-do-primeiro-planetario-do-mundo/18807",
+              "title": "Jubileumskunngjøring: 100 år, økt etterfulgt av kikkert bare hvis været tillot det."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_1f4adb1eaf0c",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_1f4adb1eaf0c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_instrument",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_2_q5",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilket instrument ute i parken kan vise tiden ved hjelp av en skygge?",
+          "options": [
+            "En armillarsfære",
+            "Et teleskop",
+            "Et digitalt planetarium",
+            "Et solur"
+          ],
+          "answer": "Et solur",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Kommunen oppgir soluret blant parkens utendørs formidlingsutstyr.",
+          "difficulty": 2,
+          "emne_id": "em_vit_observasjon_maling",
+          "claim_id": "claim_criciuma_parque_astronomico_quiz_instrument",
+          "claim_basis": "Kommunen oppgir soluret blant parkens utendørs formidlingsutstyr.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/33",
+              "title": "Om parken: åpning, utstyr og Mars-kuppelen."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_f49ef386cece",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_f49ef386cece"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_04",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_2_q6",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilket lokalt initiativ oppgir kommunen som inspirasjon for byggingen av astronomiparken?",
+          "options": [
+            "En skoleklubb der elever fordypet seg i astronomi",
+            "En ny radioklubb drevet av byarkivet",
+            "Et prosjekt om bergverksutstyr ved kullmuseet",
+            "Et kartleggingsprosjekt om skogen på høyden"
+          ],
+          "answer": "En skoleklubb der elever fordypet seg i astronomi",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Kommunen knytter parkens tilblivelse til astronomiklubben Estrelas Carvoeiras.",
+          "difficulty": 2,
+          "emne_id": "em_vit_kunnskap_formidling_utdanning",
+          "claim_id": "claim_criciuma_parque_astronomico_04",
+          "claim_basis": "Kommunen knytter parkens tilblivelse til astronomiklubben Estrelas Carvoeiras.",
+          "source": [
+            "oba"
+          ],
+          "sources": [
+            {
+              "source_id": "oba",
+              "url": "https://criciuma.sc.gov.br/noticia/secretaria-municipal-de-educacao-promove-aulas-preparatorias-para-a-olimpiada-de-astronomia-e-astronautica-oba/18837",
+              "title": "Utdanningsmelding, mai 2025: praktiske øvelser, klubbens opprinnelse og OBA."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_1e4a15dbb35f",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_1e4a15dbb35f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_11",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_2_q7",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvorfor var teleskopdelen av jubileumsprogrammet i 2025 ikke like sikker som planetarievisningen?",
+          "options": [
+            "Den krevde at innendørskuppelen var åpen",
+            "Den skulle først starte når sola sto opp",
+            "Utendørsdelen var avhengig av værforholdene",
+            "Den var avhengig av om utstillingen var ferdig"
+          ],
+          "answer": "Utendørsdelen var avhengig av værforholdene",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "2025-programmet skilte økta innendørs fra teleskopobservasjon som var avhengig av været.",
+          "difficulty": 2,
+          "emne_id": "em_vit_observasjon_maling",
+          "claim_id": "claim_criciuma_parque_astronomico_11",
+          "claim_basis": "2025-programmet skilte økta innendørs fra teleskopobservasjon som var avhengig av været.",
+          "source": [
+            "jub"
+          ],
+          "sources": [
+            {
+              "source_id": "jub",
+              "url": "https://criciuma.sc.gov.br/noticia/parque-astronomico-de-criciuma-realiza-sessao-especial-em-comemoracao-aos-100-anos-do-primeiro-planetario-do-mundo/18807",
+              "title": "Jubileumskunngjøring: 100 år, økt etterfulgt av kikkert bare hvis været tillot det."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_d9d661bfe813",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_d9d661bfe813"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "vitenskap_criciuma_parque_astronomico_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Undersøk det du ser",
+      "questions": [
+        {
+          "id": "quiz_criciuma_parque_astronomico_08",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_3_q1",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken del av marsprogrammet kunne vise en framstilling av himmelen mens teleskopene var rettet mot nattehimmelen?",
+          "options": [
+            "Samlingen med fossiler og bergarter",
+            "Øktene i det digitale planetariet",
+            "Gjennomgangen av inngangsskiltet",
+            "Utstillingen av fotografier i gangen"
+          ],
+          "answer": "Øktene i det digitale planetariet",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Det var også annonsert økter i det digitale planetariet.",
+          "difficulty": 3,
+          "emne_id": "em_vit_modeller_simulering",
+          "claim_id": "claim_criciuma_parque_astronomico_08",
+          "claim_basis": "Det var også annonsert økter i det digitale planetariet.",
+          "source": [
+            "ecl"
+          ],
+          "sources": [
+            {
+              "source_id": "ecl",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-Astronomico-de-Criciuma-promove-programacao-especial-para-observacao-do-eclipse-lunar-penumbral/18381",
+              "title": "FCC, 20.03.2024: fire kikkerter, måneskygge, planetarium og informasjonssenter."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_5f6bc92aa6c4",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_5f6bc92aa6c4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_augsky",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_3_q2",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva hadde parken planlagt å holde i gang dersom skyer hindret formørkelsen i august 2026?",
+          "options": [
+            "Teleskopobservasjonene i samme omfang",
+            "Bare plasseringen av teleskopene på høyden",
+            "En uendret serie med bilder av formørkelsen",
+            "Det annonserte innendørsprogrammet"
+          ],
+          "answer": "Det annonserte innendørsprogrammet",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "I august 2026 sa kommunen at de annonserte innendørsaktivitetene ville fortsette ved overskyet himmel.",
+          "difficulty": 3,
+          "emne_id": "em_vit_observasjon_maling",
+          "claim_id": "claim_criciuma_parque_astronomico_quiz_augsky",
+          "claim_basis": "I august 2026 sa kommunen at de annonserte innendørsaktivitetene ville fortsette ved overskyet himmel.",
+          "source": [
+            "aug"
+          ],
+          "sources": [
+            {
+              "source_id": "aug",
+              "url": "https://criciuma.sc.gov.br/noticia/parque-astronomico-promove-observacao-de-eclipse-lunar-nesta-quinta-feira/19910",
+              "title": "25.08.2026: forhåndsprogram, innendørs ved skyer og annonsert observasjon."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_e2aa767bbb0b",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_e2aa767bbb0b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_obaoppgave",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_3_q3",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvorfor samlet kommunen skoleklubben til en felles økt våren 2025?",
+          "options": [
+            "For å velge hvilken farge den ferdige planetariekuppelen skulle få",
+            "For å gjøre opptak til en jubileumsfilm om byens teater",
+            "For å forberede elevene til en astronomi- og romfartsolympiade",
+            "For å sette sammen en katalog over skolens geologiske samling"
+          ],
+          "answer": "For å forberede elevene til en astronomi- og romfartsolympiade",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Utdanningsmeldingen beskriver et forberedende kurs til den brasilianske astronomi- og astronautikkolympiaden.",
+          "difficulty": 3,
+          "emne_id": "em_vit_kunnskap_formidling_utdanning",
+          "claim_id": "claim_criciuma_parque_astronomico_quiz_obaoppgave",
+          "claim_basis": "Utdanningsmeldingen beskriver et forberedende kurs til den brasilianske astronomi- og astronautikkolympiaden.",
+          "source": [
+            "oba"
+          ],
+          "sources": [
+            {
+              "source_id": "oba",
+              "url": "https://criciuma.sc.gov.br/noticia/secretaria-municipal-de-educacao-promove-aulas-preparatorias-para-a-olimpiada-de-astronomia-e-astronautica-oba/18837",
+              "title": "Utdanningsmelding, mai 2025: praktiske øvelser, klubbens opprinnelse og OBA."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_50bdb9f8ec16",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_50bdb9f8ec16"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_blyant",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_3_q4",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "To blyanter plassert i ulik avstand kan dekke nesten samme retning fra øyet. Hva hjelper modellen deg å forstå om Månen og Venus den annonserte julikvelden?",
+          "options": [
+            "De kan se nære ut selv om avstanden mellom dem er stor.",
+            "De må ha samme avstand fra jorda når de ser nære ut.",
+            "Den som ser størst ut, må være det fjerneste objektet.",
+            "De må møtes på himmelen når synslinjene nærmer seg."
+          ],
+          "answer": "De kan se nære ut selv om avstanden mellom dem er stor.",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Kommunen forklarer konjunksjonen som tilsynelatende nærhet fra jorda, ikke en tilsvarende liten fysisk avstand.",
+          "difficulty": 3,
+          "emne_id": "em_vit_modeller_simulering",
+          "claim_id": "claim_criciuma_parque_astronomico_quiz_blyant",
+          "claim_basis": "Kommunen forklarer konjunksjonen som tilsynelatende nærhet fra jorda, ikke en tilsvarende liten fysisk avstand.",
+          "source": [
+            "conj"
+          ],
+          "sources": [
+            {
+              "source_id": "conj",
+              "url": "https://www.criciuma.sc.gov.br/noticia/parque-astronomico-de-criciuma-promove-observacao-gratuita-da-conjuncao-entre-a-lua-e-venus-nesta-sexta-feira/19818",
+              "title": "16.07.2026: Månen og Venus; tilsynelatende nærhet forklart med synsretningen."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_dbc61e0a5b8f",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_dbc61e0a5b8f"
+          ],
+          "method_id": "met_vit_modellanalyse",
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/vitenskap/methods_vitenskap_canonical_v4_6.json",
+            "data/fag/vitenskap/emner_vitenskap_canonical_v4_6.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_bilder",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_3_q5",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "To grupper vil sammenligne lyset fra Månen før og under halvskyggeformørkelsen. Hvilket opplegg gir den beste sammenligningen?",
+          "options": [
+            "La kameraet endre eksponering fritt og behold bare siste bilde.",
+            "Ta begge bilder med samme eksponering og noter skydekket.",
+            "Øk forstørrelsen på det andre bildet og sammenlign flatene.",
+            "Velg det lyseste bildet fra hver gruppe uten å notere tidspunktet."
+          ],
+          "answer": "Ta begge bilder med samme eksponering og noter skydekket.",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "I jordas halvskygge kan måneformørkelsen gi en svak lysendring som kan være vanskelig å skille fra andre forhold.",
+          "difficulty": 3,
+          "emne_id": "em_vit_observasjon_maling",
+          "claim_id": "claim_criciuma_parque_astronomico_quiz_bilder",
+          "claim_basis": "I jordas halvskygge kan måneformørkelsen gi en svak lysendring som kan være vanskelig å skille fra andre forhold.",
+          "source": [
+            "nasa"
+          ],
+          "sources": [
+            {
+              "source_id": "nasa",
+              "url": "https://science.nasa.gov/moon/eclipses/",
+              "title": "Penumbral eclipse: jordas ytre, lyse skygge og svak dimming."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_802d2f75bf53",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_802d2f75bf53"
+          ],
+          "method_id": "met_vit_feilkildeanalyse",
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/vitenskap/methods_vitenskap_canonical_v4_6.json",
+            "data/fag/vitenskap/emner_vitenskap_canonical_v4_6.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_logg",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_3_q6",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken opplysning ville skille en faktisk observasjon på Morro Cechinel fra den annonserte starttiden i augustprogrammet?",
+          "options": [
+            "En kopi av tidstabellen med en understreket starttid.",
+            "Et bilde av planetarieprogrammet uten opplysninger om opptaket.",
+            "En liste over filmene kommunen hadde planlagt å vise.",
+            "En logg med tidspunkt, skydekke og det som ble sett."
+          ],
+          "answer": "En logg med tidspunkt, skydekke og det som ble sett.",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Kommunens augustmelding var en forhåndsannonsering og viser ikke hva observatører registrerte den kvelden.",
+          "difficulty": 3,
+          "emne_id": "em_vit_observasjon_maling",
+          "claim_id": "claim_criciuma_parque_astronomico_quiz_logg",
+          "claim_basis": "Kommunens augustmelding var en forhåndsannonsering og viser ikke hva observatører registrerte den kvelden.",
+          "source": [
+            "aug"
+          ],
+          "sources": [
+            {
+              "source_id": "aug",
+              "url": "https://criciuma.sc.gov.br/noticia/parque-astronomico-promove-observacao-de-eclipse-lunar-nesta-quinta-feira/19910",
+              "title": "25.08.2026: forhåndsprogram, innendørs ved skyer og annonsert observasjon."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_0c99081b95b1",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_0c99081b95b1"
+          ],
+          "method_id": "met_vit_observasjonsanalyse",
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "topic_hook_id": "feltarbeid",
+          "thinker_id": "charles_darwin",
+          "theory_ref": {
+            "topic_hook_id": "feltarbeid",
+            "why_it_helps": "Darwins systematiske feltobservasjoner gir et faglig perspektiv på hvorfor faktisk registrering av tid, forhold og observasjon skiller dokumentasjon fra en plan. Ikke en påstand om at Darwin besøkte parken."
+          },
+          "guidance_basis": [
+            "data/fag/vitenskap/methods_vitenskap_canonical_v4_6.json",
+            "data/fag/vitenskap/emner_vitenskap_canonical_v4_6.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_parque_astronomico_skygge",
+          "quiz_id": "vitenskap_criciuma_parque_astronomico_set_3_q7",
+          "targetId": "criciuma_parque_astronomico",
+          "placeId": "criciuma_parque_astronomico",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "I en modell med lyskilde, jord og måne passerer månen bare gjennom ytterkanten av jordskyggen. Hvilken lokal hendelsestype kan modellen forklare?",
+          "options": [
+            "Konjunksjonen mellom Månen og Venus i juli 2026",
+            "En total solformørkelse sett fra astronomiparken",
+            "Halvskyggeformørkelsen annonsert for mars 2024",
+            "At Mars ser rød ut fra jorda"
+          ],
+          "answer": "Halvskyggeformørkelsen annonsert for mars 2024",
+          "answerIndex": 2,
+          "question_type": "theory",
+          "knowledge": "I en halvskyggeformørkelse passerer Månen i den ytre delen av jordas skygge, ikke gjennom kjerneskyggen.",
+          "difficulty": 3,
+          "emne_id": "em_vit_modeller_simulering",
+          "claim_id": "claim_criciuma_parque_astronomico_quiz_skygge",
+          "claim_basis": "I en halvskyggeformørkelse passerer Månen i den ytre delen av jordas skygge, ikke gjennom kjerneskyggen.",
+          "source": [
+            "nasa"
+          ],
+          "sources": [
+            {
+              "source_id": "nasa",
+              "url": "https://science.nasa.gov/moon/eclipses/",
+              "title": "Penumbral eclipse: jordas ytre, lyse skygge og svak dimming."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_parque_astronomico_eb5855fa644f",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_parque_astronomico_eb5855fa644f"
+          ],
+          "method_id": "met_vit_modellanalyse",
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/vitenskap/methods_vitenskap_canonical_v4_6.json",
+            "data/fag/vitenskap/emner_vitenskap_canonical_v4_6.json"
+          ]
+        }
+      ]
+    }
+  ]
+}
