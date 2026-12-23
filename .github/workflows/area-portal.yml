@@ -44,10 +44,10 @@ jobs:
       - run: node scripts/plan-event-import.mjs
       - run: node scripts/plan-event-end-times.mjs
       - name: Verify public Events data (read-only)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v41-production-verification' || github.head_ref == 'feature/events-v42-post-deploy-verification'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v41-production-verification' || github.head_ref == 'feature/events-v42-post-deploy-verification' || github.head_ref == 'feature/events-v50-astrup-corroborated'
         run: node scripts/verify-events-production.mjs --live
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v41-production-verification' || github.head_ref == 'feature/events-v42-post-deploy-verification'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v41-production-verification' || github.head_ref == 'feature/events-v42-post-deploy-verification' || github.head_ref == 'feature/events-v50-astrup-corroborated'
         with:
           name: events-production-review
           path: events-production-review.json

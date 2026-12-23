@@ -138,3 +138,9 @@ assert.equal(filterCategory(v49,"film").length,7);
 const billed = v49.filter(e=>e.id.startsWith("evt_auto_litteraturhuset_billedanalyse_iii_"));
 assert.equal(billed.length,4);
 assert.ok(billed.every(e=>e.description.includes("felles påmelding")&&e.description.includes("ikke en selvstendig billett")));
+
+const fallV50 = canonical.filter(e=>["evt_auto_astrup_fearnley_fall_performance_20270220_1730","evt_auto_astrup_fearnley_fall_performance_og_samtale_20270221_1730"].includes(e.id));
+assert.equal(fallV50.length,2);
+assert.deepEqual(fallV50.map(e=>e.start),["2027-02-20T17:30:00+01:00","2027-02-21T17:30:00+01:00"]);
+assert.deepEqual(fallV50.map(e=>e.end),["2027-02-20T18:00:00+01:00","2027-02-21T18:45:00+01:00"]);
+assert.ok(fallV50.every(e=>e.additional_source_urls.includes("https://www.dansenshus.com/presse")&&e.source_url.startsWith("https://www.afmuseet.no/arrangementer/")));
