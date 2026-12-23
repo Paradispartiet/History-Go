@@ -154,3 +154,10 @@ assert.equal(v51.filter(e=>e.place_id==="kulturkirken_jakob_litteratur").length,
 assert.ok(v51.filter(e=>e.place_id==="blaa").every(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.start)&&e.end===""));
 assert.ok(v51.filter(e=>e.place_id==="kulturkirken_jakob_litteratur").every(e=>e.start.endsWith("+01:00")&&e.end===""));
 assert.equal(v51.filter(e=>e.description.includes("Utsolgt")).length,3);
+
+// V52: directly reviewed Jakob detail pages.
+const intakeV52 = ["evt_auto_kulturkirken_jakob_litteratur_interpuls_tegnekonsert_20270227_1300","evt_auto_kulturkirken_jakob_litteratur_heather_nova_20270310_2000","evt_auto_kulturkirken_jakob_litteratur_malte_marten_20270312_2000","evt_auto_kulturkirken_jakob_litteratur_william_sundman_20270313_2000","evt_auto_kulturkirken_jakob_litteratur_mats_eilertsen_20270318_2000","evt_auto_kulturkirken_jakob_litteratur_villfarande_barn_20270319_2000"];
+const v52 = canonical.filter(e=>intakeV52.includes(e.id));
+assert.equal(v52.length,6);
+assert.equal(new Set(v52.map(e=>e.start)).size,6);
+assert.ok(v52.every(e=>e.place_id==="kulturkirken_jakob_litteratur"&&e.source_url.startsWith("https://www.jakob.no/program/")&&e.start.endsWith("+01:00")));
