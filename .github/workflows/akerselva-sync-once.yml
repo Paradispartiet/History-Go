@@ -1,0 +1,30 @@
+name: Synchronize Akerselva activation outputs
+on:
+  push:
+    branches: [release/akerselva-quiz-knowledge-20261223]
+    paths: [.github/workflows/akerselva-sync-once.yml]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:scripts
+      - run: |
+          node dist/scripts/knowledge-canonical-data.mjs --write
+          node dist/scripts/knowledge-canonical-data.mjs --check
+          node scripts/build-fagverk-release-manifest.mjs
+          node scripts/build-fagverk-release-manifest.mjs --check
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/knowledge reports/knowledge-id-backfill.json data/fagverk/fagverk_release.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Synchronize Knowledge audit and Fagverk release outputs"
+            git push origin HEAD:release/akerselva-quiz-knowledge-20261223
+          fi
