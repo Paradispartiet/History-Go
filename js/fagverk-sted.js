@@ -321,6 +321,31 @@
     return rows.join("");
   }
 
+  function nbVisibleHeroCredit(place) {
+    const value = v => typeof v === 'string' ? v.trim() : '';
+    const visible = value(place?.popupImage || place?.cardImage || place?.image);
+    const meta = place?.imageMeta;
+    if (!visible || visible !== value(place.image) ||
+        !/^bilder\/places\/[a-z0-9_-]+\.webp$/i.test(visible) ||
+        meta?.source !== 'nasjonalbiblioteket' ||
+        meta?.license !== 'Public domain' ||
+        meta?.assetType !== 'documentary_photo') return null;
+    const source = /^https:\/\/www\.nb\.no\/items\/([a-f0-9]{32})$/.exec(value(meta.sourcePage));
+    if (!source || value(meta.licenseUrl) !== 'https://api.nb.no/catalog/v1/items/' + source[1]) return null;
+    const credit = value(meta.credit), creator = value(meta.creator), transformation = value(meta.transformation);
+    if (!credit || !creator || !credit.includes(creator) || !transformation) return null;
+    return { image:visible, credit, source:source[0], rights:meta.licenseUrl, license:meta.license, transformation };
+  }
+
+  function renderNbHeroCredit(place) {
+    const c=nbVisibleHeroCredit(place);
+    if (!c) return "";
+    return '<li class="hg-active-photo-credit"><strong>Stedsbilde:</strong> '+escapeHtml(c.credit)+
+      ' · <a href="'+escapeHtml(c.source)+'" target="_blank" rel="noopener noreferrer">Originalfoto</a>'+
+      ' · <a href="'+escapeHtml(c.rights)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(c.license)+
+      '</a><p>'+escapeHtml(c.transformation)+'</p></li>';
+  }
+
   function renderSources(model, place) {
     const section = document.getElementById('fagverkPlaceSourcesSection');
     const host = document.getElementById('fagverkPlaceSources');
@@ -328,7 +353,7 @@
     const allowed = new Set(model.curated ? list(model.fagverk?.source_urls).map(text) : []);
     const rows = sourceRows(place).filter((row) => allowed.has(row.url));
     host.innerHTML = rows.map((row) => `<li><a href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.label)} ↗</a></li>`).join('');
-    const activePhotoCredits = renderActivePhotoCredits(place);
+    const activePhotoCredits = renderActivePhotoCredits(place) + renderNbHeroCredit(place);
     host.innerHTML += activePhotoCredits;
     section.hidden = rows.length === 0 && !activePhotoCredits;
   }
