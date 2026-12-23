@@ -26,10 +26,8 @@ jobs:
           set -euo pipefail
           npm run knowledge:canonical:write
           node scripts/build-epoke-place-index.mjs
-          git hash-object data/knowledge/knowledge_units.generated.json data/epoker/epoke-place-index.json
-          node -p 'JSON.stringify(process.versions)'
           test "$(git hash-object data/knowledge/knowledge_units.generated.json)" = "96da4c213c820e8b97ec86dbbb73e354d338aaf4"
-          test "$(git hash-object data/epoker/epoke-place-index.json)" = "be6a17e964acdf5517d515c3e16b8b5481f"
+          test "$(git hash-object data/epoker/epoke-place-index.json)" = "be6a17e964acdf5517d515c3e16b8ce9b8b5481f"
           git diff --name-only
           git diff --exit-code -- . ':!data/knowledge/knowledge_units.generated.json' ':!data/epoker/epoke-place-index.json'
           node scripts/build-fagverk-release-manifest.mjs --check
