@@ -2,7 +2,6 @@
   "schema": "history_go_people_claims_v1",
   "version": "1.0.0",
   "person_id": "cristiane_maccari_uliana_zappelini",
-  "place_id": "criciuma_locomovel_praca_da_chamine",
   "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
   "identity": {
     "canonical_identity": "Cristiane Maccari Uliana Zappelini, omtalt som FCC-leder ved de konkrete restaureringsmeldingene i 2025 og 2026.",
@@ -59,6 +58,28 @@
       "verified_at": "2026-12-20",
       "status": "verified",
       "evidence_level": "direct"
+    },
+    {
+      "id": "casa_rehabilitation_2025",
+      "claim": "I januar 2025 forklarte Cristiane, som president i FCC, den planlagte revitaliseringen av Casa da Cultura Neusa Nunes Vieira som del av kommunens hundreårsmarkering.",
+      "source_url": "https://fcc.criciuma.sc.gov.br/noticia/Governo-de-Criciuma-inicia-estudos-para-revitalizacao-da-Casa-da-Cultura/18602",
+      "source_location": "08.01.2025, avsnittet som begynner Segundo a presidente da FCC og sitatet under",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "casa_planned_uses_2025",
+      "claim": "Ved omtalen av Casa da Cultura beskriver hun framtidig plass til Memorial da Educação, kunstundervisning, bibliotek og kulturformidling. Dette var planstadiet, ikke en fullført ombygging.",
+      "source_url": "https://fcc.criciuma.sc.gov.br/noticia/Governo-de-Criciuma-inicia-estudos-para-revitalizacao-da-Casa-da-Cultura/18602",
+      "source_location": "08.01.2025, avsnittene med presidentens forklaring om memorial, kunstundervisning og bibliotek; avslutningen om planlegging",
+      "source_type": "institutional",
+      "temporal_status": "planned",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct"
     }
   ],
   "field_claim_map": {
@@ -94,6 +115,9 @@
     ],
     "cityId": [
       "fcc_plan"
+    ],
+    "places[criciuma_casa_da_cultura]": [
+      "casa_rehabilitation_2025"
     ]
   },
   "sentence_claim_map": {
@@ -108,6 +132,12 @@
         "sentence": 2,
         "claim_ids": [
           "fcc_plan"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "casa_rehabilitation_2025"
         ]
       }
     ],
@@ -129,7 +159,28 @@
         "claim_ids": [
           "restorer_distinction"
         ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "casa_rehabilitation_2025"
+        ]
+      },
+      {
+        "sentence": 5,
+        "claim_ids": [
+          "casa_planned_uses_2025"
+        ]
       }
     ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "6/6",
+    "fact_review": "pending",
+    "editorial_review": "pending",
+    "source_verified_at": "2026-12-22",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
   }
 }

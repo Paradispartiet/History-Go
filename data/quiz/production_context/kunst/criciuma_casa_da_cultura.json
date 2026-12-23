@@ -1,0 +1,790 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "kunst",
+  "targetId": "criciuma_casa_da_cultura",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1125,
+    "selection_sha256": "4dccaadca37761cf9642ab780b272f002efa4dcfa606047abe6f9fe6d0a12cb4",
+    "category_id": "kunst",
+    "target_id": "criciuma_casa_da_cultura"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/kunst/kunstpensum_canonical_v4_5.json",
+      "bytes": 25563,
+      "sha256": "3cf20b4e5db1d66e89288e2ec9f87a32e498a1c2a9c70c7e110317d771293c02",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/kunst/emner_kunst_canonical_v4_5.json",
+      "bytes": 220362,
+      "sha256": "042945bb66c1eb3523f7fe93cbfc30eb7488ac611cfbc4d3f9e33377ed3bc0dd",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/kunst/fagkart_kunst_canonical_v4_5.json",
+      "bytes": 287506,
+      "sha256": "08fdccf16746c6ac70f9f7997ce123dd844a1af3dc77aa23394795f05eb2f292",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/kunst/methods_kunst_canonical_v4_5.json",
+      "bytes": 56666,
+      "sha256": "c320cd42f58aeb08cb29ceb8cce458e557ad24bac1c607551d3db1096b3c8156",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/kunst/supersetQUIZMAL_kunst.json",
+      "bytes": 7134,
+      "sha256": "58590863ed5a39bc346142e6dd9ba9d42368ed0eef6701a199d5856cea13708c",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/kunst/criciuma_casa_da_cultura.json",
+      "bytes": 12261,
+      "sha256": "cdd9975675a6fccb8ac9a97ea704f7f43ed5b9d5d557b09be1a51ab370a8f8e1"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_criciuma_casa_da_cultura.json",
+        "matches": 1,
+        "selection_bytes": 2598,
+        "selection_sha256": "a06841249252a9d84801abe18f5ba0e9e3955164ea8d9a6af67d4dc25a373906"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/kunst/criciuma_casa_da_cultura_sets.json",
+  "source_registry": {
+    "v": {
+      "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/3",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Existing quiz source mapped to specific prior-reviewed question claim; no new answer or claim ID."
+    },
+    "c": {
+      "url": "https://comccri.blogspot.com/2017/11/?m=0",
+      "source_type": "institutional_primary",
+      "review_status": "reviewed",
+      "review_note": "Existing quiz source mapped to specific prior-reviewed question claim; no new answer or claim ID."
+    },
+    "f": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Governo-de-Criciuma-inicia-estudos-para-revitalizacao-da-Casa-da-Cultura/18602",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Existing quiz source mapped to specific prior-reviewed question claim; no new answer or claim ID."
+    },
+    "p": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/682f8cdd5f3ee22052025.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Existing quiz source mapped to specific prior-reviewed question claim; no new answer or claim ID."
+    },
+    "u": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/unidades",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Existing quiz source mapped to specific prior-reviewed question claim; no new answer or claim ID."
+    },
+    "x": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Exposicao-Memorias-Escolares-celebra-a-educacao-de-Criciuma-ao-longo-do-centenario-do-municipio/19200",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Existing quiz source mapped to specific prior-reviewed question claim; no new answer or claim ID."
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/kunst/",
+      "data/quizcards/kunst/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Verneregisteret brukes til separate eieroppføringer og ikke som kilde til dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett skiller institusjonens historie, kulturformidling og anvendt kildekritikk."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Ubekreftede år og adresser",
+    "Detaljert verneomfang uten originalvedtak"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 6,
+      "emner": 21,
+      "topic_hooks": 60,
+      "methods": 21
+    },
+    "candidate_emner": [
+      {
+        "id": "em_kunst_arbeidsformer_og_prosess",
+        "title": "Arbeidsformer, atelierlogikk og prosess",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+        "title": "Epoker og kunsthistorisk narrativ",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_institusjoner_kanon",
+        "title": "Kunstinstitusjoner og kanondannelse",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_materialitet_teknikk_handverk",
+        "title": "Materialitet, teknikk og håndverk i kunst",
+        "score": 100
+      },
+      {
+        "id": "em_kunst_publikum_klasse_og_kapital",
+        "title": "Publikum, klasse og kapital",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "arbeidsvilkar_og_prekaritet",
+        "title": "Arbeidsvilkår og prekariat",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "arkiv_og_minne",
+        "title": "Arkiv og minne",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "atelierlogikk_og_arbeidsformer",
+        "title": "Atelierlogikk og arbeidsformer",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "autonomi_vs_avhengighet",
+        "title": "Autonomi vs avhengighet",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "avantgarde_og_brudd",
+        "title": "Avantgarde og brudd",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "deltakende_praksiser",
+        "title": "Deltakende praksiser",
+        "category_id": "publikum_offentlighet",
+        "score": 10
+      },
+      {
+        "id": "digital_offentlighet",
+        "title": "Digital offentlighet",
+        "category_id": "publikum_offentlighet",
+        "score": 10
+      },
+      {
+        "id": "distribusjonsinfrastruktur",
+        "title": "Distribusjonsinfrastruktur",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "dokumentasjon_og_prosess",
+        "title": "Dokumentasjon og prosess",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "epokefortellinger",
+        "title": "Epokefortellinger",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "historisk_rekontekstualisering",
+        "title": "Historisk rekontekstualisering",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "institusjonell_legitimering",
+        "title": "Institusjonell legitimering",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "institusjonskritikk",
+        "title": "Institusjonskritikk",
+        "category_id": "makt_legitimitet",
+        "score": 10
+      },
+      {
+        "id": "kanonisering",
+        "title": "Kanonisering",
+        "category_id": "makt_legitimitet",
+        "score": 10
+      },
+      {
+        "id": "klasse_og_kulturell_kapital",
+        "title": "Klasse og kulturell kapital",
+        "category_id": "publikum_offentlighet",
+        "score": 10
+      },
+      {
+        "id": "kollektiv_vs_individuell_praksis",
+        "title": "Kollektiv vs individuell praksis",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "kunst_som_sosial_moteplass",
+        "title": "Kunst som sosial møteplass",
+        "category_id": "publikum_offentlighet",
+        "score": 10
+      },
+      {
+        "id": "kunsthistorisk_skriving",
+        "title": "Kunsthistorisk skriving",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "kunstnerisk_risiko",
+        "title": "Kunstnerisk risiko",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "kunstutdanning_og_rekruttering",
+        "title": "Kunstutdanning og rekruttering",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "kuratorisk_makt",
+        "title": "Kuratorisk makt",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "materialvalg_som_metode",
+        "title": "Materialvalg som metode",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "mediumspesifisitet",
+        "title": "Mediumspesifisitet",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "mot_offentligheter",
+        "title": "Mot-offentligheter",
+        "category_id": "publikum_offentlighet",
+        "score": 10
+      },
+      {
+        "id": "nettverk_og_portvoktere",
+        "title": "Nettverk og portvoktere",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "nostalgi_og_retromodernitet",
+        "title": "Nostalgi og retromodernitet",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "offentlig_kunst_og_byrom",
+        "title": "Offentlig kunst og byrom",
+        "category_id": "publikum_offentlighet",
+        "score": 10
+      },
+      {
+        "id": "offentlig_vs_privat_kunststruktur",
+        "title": "Offentlig vs privat kunststruktur",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "produksjonstempo_og_prosjektlogikk",
+        "title": "Produksjonstempo og prosjektlogikk",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      },
+      {
+        "id": "publikumssegmentering",
+        "title": "Publikumssegmentering",
+        "category_id": "publikum_offentlighet",
+        "score": 10
+      },
+      {
+        "id": "regional_vs_sentralisert_kunstfelt",
+        "title": "Regionalt vs sentralisert kunstfelt",
+        "category_id": "felt_institusjon",
+        "score": 10
+      },
+      {
+        "id": "representasjon_vs_abstraksjon",
+        "title": "Representasjon vs abstraksjon",
+        "category_id": "estetisk_sprak_form",
+        "score": 10
+      },
+      {
+        "id": "resepsjon_og_fortolkning",
+        "title": "Resepsjon og fortolkning",
+        "category_id": "publikum_offentlighet",
+        "score": 10
+      },
+      {
+        "id": "subkulturell_legitimitet",
+        "title": "Subkulturell legitimitet",
+        "category_id": "publikum_offentlighet",
+        "score": 10
+      },
+      {
+        "id": "sykluser_og_trender",
+        "title": "Sykluser og trender",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "temporale_estetiske_strategier",
+        "title": "Temporale estetiske strategier",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "tilgjengelighet_og_terskler",
+        "title": "Tilgjengelighet og terskler",
+        "category_id": "publikum_offentlighet",
+        "score": 10
+      },
+      {
+        "id": "tradisjon_og_kontinuitet",
+        "title": "Tradisjon og kontinuitet",
+        "category_id": "tid_transformasjon",
+        "score": 10
+      },
+      {
+        "id": "tverrfaglighet_og_hybridformer",
+        "title": "Tverrfaglighet og hybridformer",
+        "category_id": "produksjon_praksis",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "felt_institusjon",
+      "produksjon_praksis",
+      "publikum_offentlighet",
+      "tid_transformasjon"
+    ],
+    "emne_ids": [
+      "em_kunst_arbeidsformer_og_prosess",
+      "em_kunst_epoker_og_kunsthistorisk_narrativ",
+      "em_kunst_institusjoner_kanon",
+      "em_kunst_materialitet_teknikk_handverk",
+      "em_kunst_publikum_klasse_og_kapital"
+    ],
+    "topic_hook_ids": [
+      "tilgjengelighet_og_terskler"
+    ],
+    "method_ids": [
+      "met_kunst_institusjonsanalyse",
+      "met_kunst_materialitetsanalyse",
+      "met_kunst_kanon_og_arkivanalyse"
+    ],
+    "thinker_ids": [
+      "jacques_ranciere"
+    ],
+    "works": [
+      "The Emancipated Spectator"
+    ]
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Den kommunale kulturstiftelsen identifiserer Casa da Cultura Professora Neusa Nunes Vieira ved Praça Nereu Ramos.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Bygningen ble reist som Criciúmas rådhus.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Bygningen har rommet bystyret, domstolen og den tidligere utdanningsstiftelsen Fucri.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kulturstiftelsen viser til dekret 815/AS/2003 for kulturminnevernet.",
+      "source_ids": [
+        "f",
+        "c"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "I 2025 beskrev kulturstiftelsen prosjektets fase som innledende tekniske undersøkelser.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Den lokale avdelingen av Brasils arkitektinstitutt deltok i det forberedende arbeidet.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_quiz_usage",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Bygget ble oppført som rådhus; kulturformål kom senere.",
+      "source_ids": [
+        "v",
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_07",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Prosjektomtalen nevnte auditorium og kunstundervisning som planlagte funksjoner.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_publikum_klasse_og_kapital"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_08",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Planen omtalte et eget minnesenter for utdanning, opprettet ved lov 8.463.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_09",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Minnesenteret var ment å bevare dokumenter, gjenstander og andre spor etter kommunens utdanningshistorie.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_10",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "2025-omtalen nevnte kommunebiblioteket Donatila Borba og en kafé som forslag etter restaurering.",
+      "source_ids": [
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_publikum_klasse_og_kapital"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_quiz_tender",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Lovtidende av 22. mai 2025 dokumenterer anbud for arkitekt- og fagprosjektering, ikke utførte byggearbeider.",
+      "source_ids": [
+        "p"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_quiz_decrees",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Raden identifiserer begge, men gjengir ikke vedtakene og deres juridiske forhold.",
+      "source_ids": [
+        "c"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_quiz_status",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "FCCs plan avgrenser ønsket bruk, mens enhetslisten gjelder driftsstatus; ingen av dem alene gir en gjenåpningsdato.",
+      "source_ids": [
+        "u",
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_publikum_klasse_og_kapital"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_quiz_identity",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Rådets rad identifiserer dette bestemte rådhuset; et bilde må passe til bygningen på Praça Nereu Ramos.",
+      "source_ids": [
+        "c",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_quiz_program",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "FCC beskrev foreslåtte funksjoner, mens utlysningen gjaldt prosjektering av tilpasning av bygget.",
+      "source_ids": [
+        "p",
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_arbeidsformer_og_prosess"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_quiz_fucri",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Viva Criciúma omtaler administrasjonen 1972–1980, ikke alle undervisningslokalene.",
+      "source_ids": [
+        "v",
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_quiz_scope",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Detaljert verneomfang krever vedtakstekst og eventuelt kart, beskrivelse eller inventarliste.",
+      "source_ids": [
+        "c"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon",
+      "method_id": "met_kunst_institusjonsanalyse"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_quiz_public",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En institusjons etablering på papiret er noe annet enn dokumentert adgang til et bestemt sted.",
+      "source_ids": [
+        "u",
+        "f"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_publikum_klasse_og_kapital",
+      "thinker_id": "jacques_ranciere",
+      "topic_hook_id": "tilgjengelighet_og_terskler",
+      "work": "The Emancipated Spectator"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_quiz_reuse",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Sammenhold daterte planer med den faktiske bygningen for å skille mellom tidligere og senere inngrep.",
+      "source_ids": [
+        "p",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_materialitet_teknikk_handverk",
+      "method_id": "met_kunst_materialitetsanalyse"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_da_cultura_quiz_objects",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "FCC dokumenterer en skolehistorisk utstilling på Jorge Zanatta, men omtaler typer utstyr, ikke et inventarkort for en bestemt mimeograf. En dokumentert gjenstandspost kan binde et eksemplar til samlingen.",
+      "source_ids": [
+        "f",
+        "x"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_kunst_institusjoner_kanon",
+      "method_id": "met_kunst_kanon_og_arkivanalyse"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_criciuma_casa_rom_til_lans",
+      "source_file": "data/stories/stories_criciuma_casa_da_cultura.json",
+      "summary": "Et tidligere rådhus ble brukt til midlertidige utstillinger, tegneserier og barnefilm."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "kunst_criciuma_casa_da_cultura_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casa_da_cultura_01",
+        "claim_criciuma_casa_da_cultura_02",
+        "claim_criciuma_casa_da_cultura_03",
+        "claim_criciuma_casa_da_cultura_04",
+        "claim_criciuma_casa_da_cultura_05",
+        "claim_criciuma_casa_da_cultura_06",
+        "claim_criciuma_casa_da_cultura_quiz_usage"
+      ]
+    },
+    {
+      "set_id": "kunst_criciuma_casa_da_cultura_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casa_da_cultura_07",
+        "claim_criciuma_casa_da_cultura_08",
+        "claim_criciuma_casa_da_cultura_09",
+        "claim_criciuma_casa_da_cultura_10",
+        "claim_criciuma_casa_da_cultura_quiz_tender",
+        "claim_criciuma_casa_da_cultura_quiz_decrees",
+        "claim_criciuma_casa_da_cultura_quiz_status"
+      ]
+    },
+    {
+      "set_id": "kunst_criciuma_casa_da_cultura_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casa_da_cultura_quiz_identity",
+        "claim_criciuma_casa_da_cultura_quiz_program",
+        "claim_criciuma_casa_da_cultura_quiz_fucri",
+        "claim_criciuma_casa_da_cultura_quiz_scope",
+        "claim_criciuma_casa_da_cultura_quiz_public",
+        "claim_criciuma_casa_da_cultura_quiz_reuse",
+        "claim_criciuma_casa_da_cultura_quiz_objects"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}
