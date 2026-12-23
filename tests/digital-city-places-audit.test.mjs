@@ -30,3 +30,148 @@ test('invalid owner, active physical access, missing id and duplicate id fail cl
   assert.throws(() => readFixture({ rows: [] }), /place list incomplete/);
   assert.throws(() => readFixture({ rows: [venue, venue] }), /check identity and disabled physical access/);
 });
+
+// Real Criciúma source records. Only the in-memory digital opt-in changes;
+// this test must never activate an actual place or rewrite its coordinates.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { requiredReportsForChanges as historyReports } from '../scripts/audit-historie-place-production.mjs';
+import { requiredReportsForChanges as businessReports } from '../scripts/audit-naeringsliv-place-production.mjs';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const cityFile = 'data/cities/criciuma/manifest.json';
+const registryFile = 'data/cities/manifest.json';
+const readActual = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+const cityManifest = readActual(cityFile);
+const evidenceDirectory = 'data/coordinate-evidence/brasil/santa-catarina/criciuma';
+const approvedIds = [
+  'criciuma_parque_astronomico',
+  'criciuma_satc',
+  'criciuma_unesc',
+  'criciuma_avenida_centenario',
+  'criciuma_pavilhao_jose_ijair_conti',
+  'criciuma_ct_antenor_angeloni',
+  'criciuma_ginasio_walmir_orsi',
+];
+const ownerFile = id => cityManifest.places.files.find(p => p.endsWith('/' + id + '.json'));
+const evidenceFile = id => evidenceDirectory + '/' + id + '.json';
+function readCriciuma(ids, edits = new Map()) {
+  const manifest = { ...cityManifest, runtimeIntegration: { ...cityManifest.runtimeIntegration, digitalPlaceIds: ids } };
+  const records = new Map([[registryFile, { cities: [{ cityId: 'criciuma', manifest: 'criciuma/manifest.json' }] }], [cityFile, manifest], ...edits]);
+  return loadDigitalCityPlaces({
+    exists: file => records.has(file) ? records.get(file) !== null : fs.existsSync(path.join(root, file)),
+    readJson: file => records.has(file) ? records.get(file) : readActual(file)
+  });
+}
+
+test('all seven source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
+  assert.equal(readCriciuma([]).places.length, 0);
+  const actual = readCriciuma(approvedIds).places;
+  assert.deepEqual(actual.map(x => x.id).sort(), [...approvedIds].sort());
+  for (const p of actual) {
+    assert.deepEqual(p, {...readActual(ownerFile(p.id)), sourceFile: ownerFile(p.id).slice(5)});
+    assert.equal(p.physicalVisitDisabled, true);
+  }
+});
+test('verified branch fails closed for missing evidence, invalid source, unlocked, mismatched, wrong-city and identity split', () => {
+  const id = 'criciuma_ct_antenor_angeloni';
+  const owner = readActual(ownerFile(id));
+  const e = readActual(evidenceFile(id));
+  const negativeOwners = [
+    {...owner, physicalVisitDisabled: false},
+    {...owner, physicalVisitDisabled: undefined},
+    {...owner, cityId: 'different'},
+    {...owner, coordStatus: 'needs_source'},
+    {...owner, coordStatus: 'verified_historical_source'},
+    {...owner, lat: owner.lat+0.0001},
+    {...owner, r: owner.r+1},
+    {...owner, coordSource: 'wrong source'},
+    {...owner, coordNote: 'wrong note'},
+    {...owner, sourceObjectId: 'osm:way:99999'},
+    {...owner, sourceProvider: 'legacy_unknown'},
+    {...owner, coordVerifiedAt: ''},
+    {...owner, coordRole: 'unlock_point'},
+    {...owner, geocodeAccuracy: 'approximate'},
+  ];
+  for (const bad of negativeOwners) assert.throws(() => readCriciuma([id],new Map([[ownerFile(id),bad]])), /Cannot expose digital city place/);
+  for (const bad of [
+    null, {...e, placeId: 'wrong'}, {...e, placeFile: 'wrong.json'},
+    {...e, evidenceStatus: 'ready_for_coordinate_pr'}, {...e, coordinateDecision: 'needs_identity_split'},
+    {...e, physicalVisitDisabled: false}, {...e, coordRole: 'unlock_point'},
+    {...e, sourceEvidence: []},
+    {...e, sourceEvidence: e.sourceEvidence.slice(0,1)},
+    {...e, sourceEvidence: e.sourceEvidence.map(x => ({...x, url:'https://example.com/unrelated'}))},
+    {...e, sourceEvidence: e.sourceEvidence.map(x => x.url.includes('openstreetmap.org') ? x : ({...x, url:'https://example.com/unrelated'}))},
+    {...e, currentCoordinate: {...e.currentCoordinate, coordType: 'wrong'}}
+  ]) assert.throws(() => readCriciuma([id],new Map([[evidenceFile(id),bad]])), /Cannot expose digital city place/);
+  for (const id of ['criciuma_parque_ecologico_jose_milanese','criciuma_rio_criciuma','criciuma_museu_zoologia']) assert.throws(() => readCriciuma([id]), /Cannot expose digital city place/);
+  assert.throws(() => readCriciuma([id,id]), /[Dd]uplicate|Cannot expose digital city place/);
+  assert.throws(() => readCriciuma(['criciuma_missing']), /incomplete/);
+});
+test('Historie and Næringsliv report gates include evidence-backed hard-locked digital owners, not unselected or unsupported owners', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hg-digital-evidence-'));
+  try {
+    const put = (file, value) => {
+      const dest = path.join(tmp,file);
+      fs.mkdirSync(path.dirname(dest), {recursive:true});
+      fs.writeFileSync(dest, JSON.stringify(value));
+    };
+    const id = 'criciuma_ct_antenor_angeloni', file=ownerFile(id), evidence=readActual(evidenceFile(id));
+    put('data/places/manifest.json',{files:[]});
+    put(registryFile,{cities:[{cityId:'criciuma',manifest:'criciuma/manifest.json'}]});
+    put(cityFile,{cityId:'criciuma', coordinateEvidence:{directory:evidenceDirectory},places:{files:[file]},runtimeIntegration:{digitalPlaceIds:[id]}});
+    put(evidenceFile(id),evidence);
+    for (const [category,report] of [['historie',historyReports],['naeringsliv',businessReports]]) {
+      put(file,{...readActual(file),category});
+      assert.deepEqual([...report(tmp,[file],'HEAD').keys()],[id]);
+      put(evidenceFile(id),{...evidence,currentCoordinate:{...evidence.currentCoordinate,lat:0}});
+      assert.deepEqual([...report(tmp,[file],'HEAD').keys()],[]);
+      put(evidenceFile(id),evidence);
+    }
+  } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
+});
+
+import vm from 'node:vm';
+test('admitted verified coordinates do not become GPS targets even at the exact position in test mode', () => {
+  const source = fs.readFileSync(path.join(root,'js/ui/popup-utils.js'),'utf8');
+  const first = source.indexOf('function getPlaceUnlockAnchors('), last = source.indexOf('function fmtDist(',first);
+  assert.ok(first >= 0 && last > first);
+  for (const place of readCriciuma(approvedIds).places) {
+    const window = {TEST_MODE: true, getPos:() => ({lat:place.lat, lon:place.lon}), distMeters:()=>0};
+    const ctx = vm.createContext({window});
+    vm.runInContext(source.slice(first,last),ctx);
+    assert.equal(window.getPlaceUnlockAnchors(place).length,0);
+    assert.equal(window.getPlaceDistanceTargets(place).length,0);
+    assert.equal(vm.runInContext('canUnlockPlaceNow',ctx)(place).ok,false);
+  }
+});
+
+test('actual compiled physical visit service rejects supplied owners and id-only records for all seven admitted places', () => {
+  const places = readCriciuma(approvedIds).places;
+  const visited = {};
+  let writes = 0;
+  const window = {
+    visited, TEST_MODE: true, PLACES: places, DataHub: {},
+    HG_I18N: {t: (_key, fallback) => fallback},
+    saveVisitedFromQuiz(id) { writes++; visited[String(id)] = true; },
+    openPlaceCard: async () => undefined,
+    addEventListener() {}, dispatchEvent() {}, showToast() {}
+  };
+  const context = vm.createContext({
+    window, document: {getElementById(){return null;}},
+    CustomEvent: class {}, console,
+    setInterval: () => 1, clearInterval() {}, setTimeout: () => 1,
+    requestAnimationFrame: fn => fn()
+  });
+  vm.runInContext(fs.readFileSync(path.join(root,'dist/web/place-card-quizcards-patch.js'),'utf8'),context);
+  for (const place of places) {
+    for (const arg of [place, place.id]) {
+      const result = window.HGPhysicalVisits.record(arg);
+      assert.equal(result.ok,false);
+      assert.equal(result.reason,'physical_visit_disabled');
+    }
+  }
+  assert.equal(writes,0);
+  assert.deepEqual(visited,{});
+});

@@ -1,3 +1,4 @@
+import { isDigitalCityPlaceAdmissible } from './lib/digital-city-places.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -205,7 +206,11 @@ function manifestPlacePaths(root) {
       if (!ids.has(id)) continue;
       const rows = asPlaces(readJson(root, canonicalPath));
       if (rows.length === 1 && rows[0].id === id && rows[0].cityId === cityId
-          && rows[0].coordStatus === 'invalid' && rows[0].physicalVisitDisabled === true) {
+          && isDigitalCityPlaceAdmissible({
+            item: rows[0], cityId, manifest: city, file: canonicalPath,
+            exists: file => fs.existsSync(path.join(root, file)),
+            readJson: file => readJson(root, file)
+          })) {
         paths.add(canonicalPath);
       }
     }
