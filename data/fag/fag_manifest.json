@@ -1421,7 +1421,41 @@
     },
     "emneMappings": "vitenskap/emnemapping_vitenskap_canonical_v4_6.json",
     "universityBreadthReconciliation": "vitenskap/vitenskap_university_breadth_reconciliation_v1.json",
-    "canonicalModelVersion": "4.6"
+    "canonicalModelVersion": "4.6",
+    "quizPackageSchema": "../quiz/regler/QUIZ_PACKAGE_SCHEMA_V1.json",
+    "quizProduction": {
+      "status": "pilot",
+      "required_inputs": [
+        "pensum",
+        "emner",
+        "fagkart",
+        "methods",
+        "supersetQuizMal",
+        "quizStandard",
+        "quizQuestionSchema"
+      ],
+      "context_builder": "scripts/build-quiz-production-context.mjs",
+      "profile_system": "adaptive_relative_superset",
+      "package_schema": "quizPackageSchema",
+      "context_artifact_root": "data/quiz/production_context",
+      "targets": {
+        "criciuma_parque_astronomico": {
+          "source_brief": "../quiz/production_briefs/vitenskap/criciuma_parque_astronomico.json",
+          "context_artifact": "../quiz/production_context/vitenskap/criciuma_parque_astronomico.json",
+          "quiz_file": "../quiz/vitenskap/criciuma_parque_astronomico_sets.json"
+        },
+        "criciuma_satc": {
+          "source_brief": "../quiz/production_briefs/vitenskap/criciuma_satc.json",
+          "context_artifact": "../quiz/production_context/vitenskap/criciuma_satc.json",
+          "quiz_file": "../quiz/vitenskap/criciuma_satc_sets.json"
+        },
+        "criciuma_unesc": {
+          "source_brief": "../quiz/production_briefs/vitenskap/criciuma_unesc.json",
+          "context_artifact": "../quiz/production_context/vitenskap/criciuma_unesc.json",
+          "quiz_file": "../quiz/vitenskap/criciuma_unesc_sets.json"
+        }
+      }
+    }
   },
   "filosofi": {
     "pensum": "filosofi/filosofipensum_canonical_v1.json",

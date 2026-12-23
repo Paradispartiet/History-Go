@@ -1,1 +1,115 @@
-{"version":"2.2","status":"canonical_category_profile","type":"category_quiz_profile","categoryId":"vitenskap","title":"Vitenskap","governance":{"production_standard":"data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md","question_schema":"data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json","template_registry":"data/quiz/regler/QUIZ_TEMPLATE_REGISTRY_V2.json","authority":"category_content_only","may_override_global_rules":false},"required_emne_prefix":"em_vit_","content_priorities":["forsker, oppdagelse, teori og historisk kontekst","observasjon, eksperiment, instrument og måling","metode, evidens, reproduksjon og feilkilder","matematisk modell, usikkerhet, korrelasjon og kausalitet","naturvitenskap, medisin, klima og miljøvitenskap","fagfellevurdering, institusjoner og faglig uenighet"],"essential_concepts":["hypotese","evidens","reproduserbarhet","måleusikkerhet","modell","korrelasjon","kausalitet","fagfellevurdering","kalibrering","validitet"],"preferred_source_types":["original forskning og datasett","universiteter, forskningsinstitusjoner, museer og observatorier","metode-, instrument- og datasettbeskrivelser","vitenskapshistorie og faglige oppslagsverk"],"category_rules":["Start med dokumentert vitenskapelig stoff, ikke med emneetiketten.","Bruk bare emne_id som finnes i kategoriens canonical emnefil.","Tekniske systemer, programvare, maskiner og infrastruktur som hovedsak hører til teknologi.","Kategori-profilen styrer faglig utvalg, men ikke global quizbalanse eller språk."],"question_design":{"blocked_moves":["generisk spørsmål om vitenskap som fremskritt","navnegjetting uten oppdagelse, verk eller vitenskapelig problem","personlig mening vurdert som kunnskap"]},"example_question":{"question":"Hva uttrykker måleusikkerhet?","options":["Spennet av verdier som med rimelighet kan knyttes til målingen","At målingen nødvendigvis er feil","At instrumentet ikke trenger kalibrering"],"answer":"Spennet av verdier som med rimelighet kan knyttes til målingen","question_type":"concept","knowledge":"Måleusikkerhet beskriver hvor presist en måleverdi kan tolkes gitt instrument, metode og kalibrering.","emne_id":"em_vit_eksperiment_maling","source":["<konkret_kilde>"],"note":"Eksempel, ikke ferdig produksjonsquiz."}}
+{
+  "version": "2.2",
+  "status": "canonical_category_profile",
+  "type": "category_quiz_profile",
+  "categoryId": "vitenskap",
+  "title": "Vitenskap",
+  "governance": {
+    "production_standard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+    "question_schema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+    "template_registry": "data/quiz/regler/QUIZ_TEMPLATE_REGISTRY_V2.json",
+    "authority": "category_content_only",
+    "may_override_global_rules": false
+  },
+  "required_emne_prefix": "em_vit_",
+  "content_priorities": [
+    "forsker, oppdagelse, teori og historisk kontekst",
+    "observasjon, eksperiment, instrument og måling",
+    "metode, evidens, reproduksjon og feilkilder",
+    "matematisk modell, usikkerhet, korrelasjon og kausalitet",
+    "naturvitenskap, medisin, klima og miljøvitenskap",
+    "fagfellevurdering, institusjoner og faglig uenighet"
+  ],
+  "essential_concepts": [
+    "hypotese",
+    "evidens",
+    "reproduserbarhet",
+    "måleusikkerhet",
+    "modell",
+    "korrelasjon",
+    "kausalitet",
+    "fagfellevurdering",
+    "kalibrering",
+    "validitet"
+  ],
+  "preferred_source_types": [
+    "original forskning og datasett",
+    "universiteter, forskningsinstitusjoner, museer og observatorier",
+    "metode-, instrument- og datasettbeskrivelser",
+    "vitenskapshistorie og faglige oppslagsverk"
+  ],
+  "category_rules": [
+    "Start med dokumentert vitenskapelig stoff, ikke med emneetiketten.",
+    "Bruk bare emne_id som finnes i kategoriens canonical emnefil.",
+    "Tekniske systemer, programvare, maskiner og infrastruktur som hovedsak hører til teknologi.",
+    "Kategori-profilen styrer faglig utvalg, men ikke global quizbalanse eller språk."
+  ],
+  "question_design": {
+    "blocked_moves": [
+      "generisk spørsmål om vitenskap som fremskritt",
+      "navnegjetting uten oppdagelse, verk eller vitenskapelig problem",
+      "personlig mening vurdert som kunnskap"
+    ]
+  },
+  "example_question": {
+    "question": "Hva uttrykker måleusikkerhet?",
+    "options": [
+      "Spennet av verdier som med rimelighet kan knyttes til målingen",
+      "At målingen nødvendigvis er feil",
+      "At instrumentet ikke trenger kalibrering"
+    ],
+    "answer": "Spennet av verdier som med rimelighet kan knyttes til målingen",
+    "question_type": "concept",
+    "knowledge": "Måleusikkerhet beskriver hvor presist en måleverdi kan tolkes gitt instrument, metode og kalibrering.",
+    "emne_id": "em_vit_eksperiment_maling",
+    "source": [
+      "<konkret_kilde>"
+    ],
+    "note": "Eksempel, ikke ferdig produksjonsquiz."
+  },
+  "adaptive_profiles": {
+    "narrow": {
+      "sets": 3,
+      "questions_per_set": 7,
+      "use_when": "Avgrenset, kildebelagt vitenskapssted; produksjonsmålene registreres eksplisitt i fagmanifestet."
+    }
+  },
+  "relative_progression": {
+    "phase_sequences": {
+      "3": [
+        "opening",
+        "bridge",
+        "final"
+      ]
+    },
+    "phase_requirements": {
+      "opening": {
+        "focus": [
+          "sted",
+          "dokumenterte personer, institusjoner og instrumenter",
+          "konkrete fakta"
+        ],
+        "minimum_fact_share": 0.5
+      },
+      "bridge": {
+        "focus": [
+          "kontekst",
+          "observasjon",
+          "metode og kilder"
+        ],
+        "requires_method_or_context": true
+      },
+      "final": {
+        "focus": [
+          "emner",
+          "måleusikkerhet",
+          "modeller",
+          "evidens og kildekritikk"
+        ],
+        "requires_theory_binding": true
+      }
+    },
+    "short_quiz_rule": "De tre godkjente stedene skal nå metode-, emne- og teorilaget i siste del.",
+    "absolute_theory_set_numbers_forbidden": true
+  }
+}

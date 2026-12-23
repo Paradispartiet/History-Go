@@ -1,0 +1,133 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "nicolaus_copernicus",
+  "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
+  "identity": {
+    "canonical_identity": "Nikolaus Kopernikus (Nicolaus Copernicus), polsk astronom 1473–1543. Parkkoblingen er en dokumentert statue.",
+    "name_variants": [
+      "Nikolaus Kopernikus",
+      "Nicolaus Copernicus",
+      "Nicolau Copérnico",
+      "Mikołaj Kopernik"
+    ],
+    "not": [
+      "En dokumentert lokal besøkende",
+      "Statuens kunstner"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "name",
+      "claim": "Viva Criciúma beskriver en statue i naturlig størrelse av den polske astronomen og matematikeren Nicolau Copérnico.",
+      "source_url": "https://viva.criciuma.sc.gov.br/pontoturistico/33",
+      "source_location": "Avsluttende avsnitt om kunst og vitenskapsformidling.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "astronomy",
+      "claim": "Det polske astronomiske senteret beskriver Kopernikus’ heliosentriske teori, egne observasjoner og dødsdato i 1543.",
+      "source_url": "https://www.camk.edu.pl/en/about/copernicus/",
+      "source_location": "Biografien.",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "painting",
+      "claim": "Muzeum Okręgowe w Toruniu beskriver forsker Józef Fliks datering av det historiske maleriet til omkring 1580, basert på trevirket.",
+      "source_url": "https://muzeum.torun.pl/aktualnosci/portret-mikolaja-kopernika-w-nowej-odslonie/",
+      "source_location": "Avsnittet om dendrokronologi og datering.",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "explicit"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "name"
+    ],
+    "initials": [
+      "name"
+    ],
+    "placeId": [
+      "name"
+    ],
+    "places[criciuma_parque_astronomico]": [
+      "name"
+    ],
+    "category": [
+      "astronomy"
+    ],
+    "year": [
+      "astronomy"
+    ],
+    "tags": [
+      "astronomy"
+    ],
+    "cityId": [
+      "name"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "astronomy"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "name"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "astronomy"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "name"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "painting",
+          "astronomy"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "painting"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "3/3",
+    "fact_review": "pending",
+    "editorial_review": "pending",
+    "source_verified_at": "2026-12-23",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}

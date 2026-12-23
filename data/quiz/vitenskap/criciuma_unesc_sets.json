@@ -1,0 +1,1028 @@
+{
+  "targetId": "criciuma_unesc",
+  "categoryId": "vitenskap",
+  "sources": {
+    "h": "https://med.unesc.net/a-unesc/historico",
+    "p": "https://files.unesc.net/unesc-55-anos",
+    "i": "https://files.unesc.net/es/iparque/parque-tecnologico",
+    "b": "https://www.unesc.net/portal/resources/official_documents/23623.pdf#page=11",
+    "r": "https://commons.wikimedia.org/wiki/File:DRONE_UNESC_03-11-2022_(33).jpg",
+    "l01": "https://files.unesc.net/unesc-55-anos",
+    "l02": "https://homologa1.unesc.net/a-unesc/historico",
+    "l03": "https://homologa1.unesc.net/a-unesc/historico",
+    "l04": "https://files.unesc.net/unesc-55-anos",
+    "l05": "https://files.unesc.net/unesc-55-anos",
+    "l06": "https://files.unesc.net/unesc-55-anos",
+    "l07": "https://files.unesc.net/unesc-55-anos",
+    "l08": "https://files.unesc.net/unesc-55-anos",
+    "l09": "https://homologa1.unesc.net/a-unesc/historico",
+    "l10": "https://www.unesc.net/portal/resources/official_documents/3164.pdf#page=14"
+  },
+  "production_context": {
+    "manifest_category": "vitenskap",
+    "source_brief": "data/quiz/production_briefs/vitenskap/criciuma_unesc.json",
+    "context_artifact": "data/quiz/production_context/vitenskap/criciuma_unesc.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/vitenskap/vitenskappensum_canonical_v4_6.json",
+      "emner": "data/fag/vitenskap/emner_vitenskap_canonical_v4_6.json",
+      "fagkart": "data/fag/vitenskap/fagkart_vitenskap_canonical_v4_6.json",
+      "methods": "data/fag/vitenskap/methods_vitenskap_canonical_v4_6.json",
+      "supersetQuizMal": "data/fag/vitenskap/supersetQUIZMAL_vitenskap.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "institusjoner_laboratorier_kunnskapssteder"
+    ],
+    "emne_ids": [
+      "em_vit_byens_vitenskapssteder",
+      "em_vit_forskning_industri",
+      "em_vit_forskningsinfrastruktur"
+    ],
+    "topic_hook_ids": [
+      "forskning_og_industri"
+    ],
+    "method_ids": [
+      "met_vit_industriell_forskningsanalyse"
+    ],
+    "thinker_ids": [
+      "helen_longino"
+    ],
+    "works": [],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/vitenskap/",
+        "data/quizcards/vitenskap/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Campus, arkiv og tidligere undervisningslokaler holdes adskilt. Ingen fasit gjelder dagens adgang."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett skiller institusjonens historie, kulturformidling og anvendt kildekritikk."
+    },
+    "held_back_candidates": [
+      "Dagens inngang og eierform",
+      "Ubekreftede år og adresser",
+      "Detaljert verneomfang uten originalvedtak"
+    ],
+    "theory_start_phase": "final",
+    "method_start_phase": "final"
+  },
+  "sets": [
+    {
+      "set_id": "vitenskap_criciuma_unesc_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Stedet og de historiske sporene",
+      "questions": [
+        {
+          "id": "quiz_criciuma_unesc_01",
+          "quiz_id": "vitenskap_criciuma_unesc_set_1_q1",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "I hvilken bydel ligger hovedcampus til UNESC?",
+          "options": [
+            "Próspera",
+            "Rio Maina",
+            "Bairro Universitário",
+            "São Luiz"
+          ],
+          "answer": "Bairro Universitário",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Universitetets hovedcampus ligger i Bairro Universitário.",
+          "difficulty": 1,
+          "emne_id": "em_vit_byens_vitenskapssteder",
+          "claim_id": "claim_criciuma_unesc_01",
+          "claim_basis": "Universitetets hovedcampus ligger i Bairro Universitário.",
+          "source": [
+            "l01"
+          ],
+          "sources": [
+            {
+              "source_id": "l01",
+              "url": "https://files.unesc.net/unesc-55-anos",
+              "title": "Tidligere godkjent kilde 01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_86454eb12104",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_86454eb12104"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_02",
+          "quiz_id": "vitenskap_criciuma_unesc_set_1_q2",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Når ble stiftelsen FUCRI opprettet?",
+          "options": [
+            "Juni 1968",
+            "Mars 1970",
+            "Juni 1974",
+            "August 1997"
+          ],
+          "answer": "Juni 1968",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Fucri ble opprettet i juni 1968.",
+          "difficulty": 1,
+          "emne_id": "em_vit_byens_vitenskapssteder",
+          "claim_id": "claim_criciuma_unesc_02",
+          "claim_basis": "Fucri ble opprettet i juni 1968.",
+          "source": [
+            "l02"
+          ],
+          "sources": [
+            {
+              "source_id": "l02",
+              "url": "https://homologa1.unesc.net/a-unesc/historico",
+              "title": "Tidligere godkjent kilde 02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_f708886543b4",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_f708886543b4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_03",
+          "quiz_id": "vitenskap_criciuma_unesc_set_1_q3",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilket yrke var det tidlige tilbudet særlig rettet mot?",
+          "options": [
+            "Gruvearbeid",
+            "Arkivarbeid",
+            "Teaterproduksjon",
+            "Læreryrket"
+          ],
+          "answer": "Læreryrket",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Fucri startet med utdanning rettet mot læreryrket.",
+          "difficulty": 1,
+          "emne_id": "em_vit_byens_vitenskapssteder",
+          "claim_id": "claim_criciuma_unesc_03",
+          "claim_basis": "Fucri startet med utdanning rettet mot læreryrket.",
+          "source": [
+            "l03"
+          ],
+          "sources": [
+            {
+              "source_id": "l03",
+              "url": "https://homologa1.unesc.net/a-unesc/historico",
+              "title": "Tidligere godkjent kilde 03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_cfcb70f87c65",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_cfcb70f87c65"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_04",
+          "quiz_id": "vitenskap_criciuma_unesc_set_1_q4",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Når begynte undervisningen ifølge jubileumstidslinjen?",
+          "options": [
+            "9. mars 1968",
+            "9. mars 1970",
+            "9. mars 1974",
+            "9. mars 1997"
+          ],
+          "answer": "9. mars 1970",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Universitetets tidslinje oppgir undervisningsstart 9. mars 1970.",
+          "difficulty": 1,
+          "emne_id": "em_vit_byens_vitenskapssteder",
+          "claim_id": "claim_criciuma_unesc_04",
+          "claim_basis": "Universitetets tidslinje oppgir undervisningsstart 9. mars 1970.",
+          "source": [
+            "l04"
+          ],
+          "sources": [
+            {
+              "source_id": "l04",
+              "url": "https://files.unesc.net/unesc-55-anos",
+              "title": "Tidligere godkjent kilde 04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_932c0caea36b",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_932c0caea36b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_05",
+          "quiz_id": "vitenskap_criciuma_unesc_set_1_q5",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken fagkombinasjon hørte til de tidlige tilbudene?",
+          "options": [
+            "Landmåling, økonomi, fysikk og botanikk",
+            "Tegning og form, pedagogikk, matematikk og biologi",
+            "Arkivfag, keramikk, historie og kjemi",
+            "Geologi, språk, økonomi og ingeniørfag"
+          ],
+          "answer": "Tegning og form, pedagogikk, matematikk og biologi",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "De tidlige fagene omfattet tegning og form, pedagogikk, matematikk og biologi.",
+          "difficulty": 1,
+          "emne_id": "em_vit_byens_vitenskapssteder",
+          "claim_id": "claim_criciuma_unesc_05",
+          "claim_basis": "De tidlige fagene omfattet tegning og form, pedagogikk, matematikk og biologi.",
+          "source": [
+            "l05"
+          ],
+          "sources": [
+            {
+              "source_id": "l05",
+              "url": "https://files.unesc.net/unesc-55-anos",
+              "title": "Tidligere godkjent kilde 05"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_171965340daa",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_171965340daa"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_06",
+          "quiz_id": "vitenskap_criciuma_unesc_set_1_q6",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Når flyttet undervisningen til området som er dagens campus?",
+          "options": [
+            "Juni 1974",
+            "Juni 1968",
+            "Juni 1971",
+            "Juni 1997"
+          ],
+          "answer": "Juni 1974",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Fucri flyttet til campus i Bairro Universitário i juni 1974, ifølge tidslinjen under 1974.",
+          "difficulty": 1,
+          "emne_id": "em_vit_byens_vitenskapssteder",
+          "claim_id": "claim_criciuma_unesc_06",
+          "claim_basis": "Fucri flyttet til campus i Bairro Universitário i juni 1974, ifølge tidslinjen under 1974.",
+          "source": [
+            "l06"
+          ],
+          "sources": [
+            {
+              "source_id": "l06",
+              "url": "https://files.unesc.net/unesc-55-anos",
+              "title": "Tidligere godkjent kilde 06"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_206124d3b410",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_206124d3b410"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_07",
+          "quiz_id": "vitenskap_criciuma_unesc_set_1_q7",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken utdanning åpnet et føderalt dekret for i 1975?",
+          "options": [
+            "Arkivkonservering",
+            "Landskapshistorie",
+            "Teaterteknikk",
+            "Landmålingsteknikk"
+          ],
+          "answer": "Landmålingsteknikk",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Et føderalt dekret fra 1975 godkjente opprettelsen av et utdanningstilbud i landmålingsteknikk ved forløperen til UNESC.",
+          "difficulty": 1,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_unesc_07",
+          "claim_basis": "Et føderalt dekret i 1975 åpnet for utdanning i landmålingsteknikk.",
+          "source": [
+            "l07"
+          ],
+          "sources": [
+            {
+              "source_id": "l07",
+              "url": "https://files.unesc.net/unesc-55-anos",
+              "title": "Tidligere godkjent kilde 07"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_a67485610ed2",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_a67485610ed2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "vitenskap_criciuma_unesc_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Kulturbruk og formidling",
+      "questions": [
+        {
+          "id": "quiz_criciuma_unesc_08",
+          "quiz_id": "vitenskap_criciuma_unesc_set_2_q1",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvor mange undervisningsenheter ble samlet i Unifacri i 1991?",
+          "options": [
+            "To",
+            "Tre",
+            "Fire",
+            "Fem"
+          ],
+          "answer": "Fire",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Fire undervisningsenheter ble samlet i Unifacri i 1991.",
+          "difficulty": 2,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_unesc_08",
+          "claim_basis": "Fire undervisningsenheter ble samlet i Unifacri i 1991.",
+          "source": [
+            "l08"
+          ],
+          "sources": [
+            {
+              "source_id": "l08",
+              "url": "https://files.unesc.net/unesc-55-anos",
+              "title": "Tidligere godkjent kilde 08"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_086f61ea7851",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_086f61ea7851"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_09",
+          "quiz_id": "vitenskap_criciuma_unesc_set_2_q2",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Når godkjente delstatens utdanningsledelse omdanningen til universitet?",
+          "options": [
+            "Juni 1997",
+            "Juni 1991",
+            "Juni 1974",
+            "November 1997"
+          ],
+          "answer": "Juni 1997",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Den delstatlige utdanningsledelsen godkjente universitetstransformasjonen i juni 1997.",
+          "difficulty": 2,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_unesc_09",
+          "claim_basis": "Den delstatlige utdanningsledelsen godkjente universitetstransformasjonen i juni 1997.",
+          "source": [
+            "l09"
+          ],
+          "sources": [
+            {
+              "source_id": "l09",
+              "url": "https://homologa1.unesc.net/a-unesc/historico",
+              "title": "Tidligere godkjent kilde 09"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_29e5a1db7c15",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_29e5a1db7c15"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_10",
+          "quiz_id": "vitenskap_criciuma_unesc_set_2_q3",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken måned kom den formelle stadfestingen ifølge institusjonsplanen?",
+          "options": [
+            "April 1997",
+            "Juni 1997",
+            "August 1997",
+            "November 1997"
+          ],
+          "answer": "August 1997",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Institusjonsplanen skiller juniavgjørelsen fra den formelle stadfestingen i august 1997.",
+          "difficulty": 2,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_unesc_10",
+          "claim_basis": "Institusjonsplanen skiller juniavgjørelsen fra den formelle stadfestingen i august 1997.",
+          "source": [
+            "l10"
+          ],
+          "sources": [
+            {
+              "source_id": "l10",
+              "url": "https://www.unesc.net/portal/resources/official_documents/3164.pdf#page=14",
+              "title": "Tidligere godkjent kilde 10"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_0794472d25f6",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_0794472d25f6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_11",
+          "quiz_id": "vitenskap_criciuma_unesc_set_2_q4",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvor foregikk undervisningen fra 1971 før flyttingen til hovedcampus?",
+          "options": [
+            "I forskningsparken Iparque",
+            "I lokalene til den tekniske skolen SATC",
+            "I Teatro Elias Angeloni",
+            "I CEDOCs dokumentlaboratorium"
+          ],
+          "answer": "I lokalene til den tekniske skolen SATC",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Forløperen til universitetet brukte lokalene til den tekniske skolen SATC fra 1971.",
+          "difficulty": 2,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_unesc_quiz_11",
+          "claim_basis": "Forløperen til universitetet brukte lokalene til den tekniske skolen SATC fra 1971.",
+          "source": [
+            "h"
+          ],
+          "sources": [
+            {
+              "source_id": "h",
+              "url": "https://med.unesc.net/a-unesc/historico",
+              "title": "UNESCs institusjonshistorie"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_e0b526a8eab6",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_e0b526a8eab6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_12",
+          "quiz_id": "vitenskap_criciuma_unesc_set_2_q5",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "I hvilket år daterer UNESC åpningen av forskningsparken Iparque?",
+          "options": [
+            "1997",
+            "2002",
+            "2022",
+            "2011"
+          ],
+          "answer": "2011",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "UNESC daterer åpningen av forskningsparken Iparque til 2011.",
+          "difficulty": 2,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_unesc_quiz_12",
+          "claim_basis": "UNESC daterer åpningen av forskningsparken Iparque til 2011.",
+          "source": [
+            "b",
+            "i"
+          ],
+          "sources": [
+            {
+              "source_id": "b",
+              "url": "https://www.unesc.net/portal/resources/official_documents/23623.pdf#page=11",
+              "title": "UNESCs Balanço Social 2022"
+            },
+            {
+              "source_id": "i",
+              "url": "https://files.unesc.net/es/iparque/parque-tecnologico",
+              "title": "Iparques institusjonshistorie"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_9be454ea3bd7",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_9be454ea3bd7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_13",
+          "quiz_id": "vitenskap_criciuma_unesc_set_2_q6",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilke to milepæler skiller institusjonshistorien i 1997?",
+          "options": [
+            "Flytting i juni og undervisningsstart i november",
+            "Opprettelse av FUCRI i juni og åpning av Iparque i november",
+            "Godkjenning i juni og installasjon i november",
+            "Installering i juni og nedleggelse i november"
+          ],
+          "answer": "Godkjenning i juni og installasjon i november",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Godkjenningen i juni og installasjonen i november var ulike milepæler.",
+          "difficulty": 2,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_unesc_quiz_13",
+          "claim_basis": "Godkjenningen i juni og installasjonen i november var ulike milepæler.",
+          "source": [
+            "h",
+            "p"
+          ],
+          "sources": [
+            {
+              "source_id": "h",
+              "url": "https://med.unesc.net/a-unesc/historico",
+              "title": "UNESCs institusjonshistorie"
+            },
+            {
+              "source_id": "p",
+              "url": "https://files.unesc.net/unesc-55-anos",
+              "title": "UNESCs jubileumskronologi"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_59f997f29281",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_59f997f29281"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_14",
+          "quiz_id": "vitenskap_criciuma_unesc_set_2_q7",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilket sted dokumenterer det daterte dronefotoet fra 2022?",
+          "options": [
+            "En verifisert inngang til CEDOC",
+            "UNESCs hovedcampus",
+            "Den gamle SATC-skolen i 1971",
+            "Interiøret i Iparque"
+          ],
+          "answer": "UNESCs hovedcampus",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Dronefotoet viser hovedcampus i 2022 uten å identifisere et arkivrom.",
+          "difficulty": 2,
+          "emne_id": "em_vit_byens_vitenskapssteder",
+          "claim_id": "claim_criciuma_unesc_quiz_14",
+          "claim_basis": "Dronefotoet viser hovedcampus i 2022 uten å identifisere et arkivrom.",
+          "source": [
+            "r"
+          ],
+          "sources": [
+            {
+              "source_id": "r",
+              "url": "https://commons.wikimedia.org/wiki/File:DRONE_UNESC_03-11-2022_(33).jpg",
+              "title": "Isabelathomes daterte campusfoto"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_3dd1e01876db",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_3dd1e01876db"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "vitenskap_criciuma_unesc_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hva kildene kan fortelle",
+      "questions": [
+        {
+          "id": "quiz_criciuma_unesc_15",
+          "quiz_id": "vitenskap_criciuma_unesc_set_3_q1",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvordan knyttes arealet for Iparque til regionens industri?",
+          "options": [
+            "Deler av forskningsparken bygger på et tidligere kullkjemisk anlegg",
+            "Parken startet som et teaterbygg i sentrum",
+            "Parken ligger på den gamle jernbanestasjonen",
+            "Iparque er et annet navn på det gamle skolebygget til SATC"
+          ],
+          "answer": "Deler av forskningsparken bygger på et tidligere kullkjemisk anlegg",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Iparques historikk knytter parkarealet til den tidligere kullkjemiske industrien.",
+          "difficulty": 3,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_unesc_quiz_15",
+          "claim_basis": "Iparques historikk knytter parkarealet til den tidligere kullkjemiske industrien.",
+          "source": [
+            "i"
+          ],
+          "sources": [
+            {
+              "source_id": "i",
+              "url": "https://files.unesc.net/es/iparque/parque-tecnologico",
+              "title": "Iparques institusjonshistorie"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_2b4ecd910cf9",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_2b4ecd910cf9"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_16",
+          "quiz_id": "vitenskap_criciuma_unesc_set_3_q2",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvorfor utelukker ikke flyttingen i 1974 at et campusbygg ble oppført i 1976?",
+          "options": [
+            "Flyttingen gjaldt bare et navnebytte på et universitet som allerede var godkjent",
+            "Et fotografi fra 1976 kan alltid datere når all undervisning startet",
+            "1974 og 1976 er to dateringer av samme statsvedtak",
+            "Flytting av undervisningen og bygging av en enkelt bygning er forskjellige hendelser"
+          ],
+          "answer": "Flytting av undervisningen og bygging av en enkelt bygning er forskjellige hendelser",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Flytting av undervisningen og bygging på campus må tidfestes separat.",
+          "difficulty": 3,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_unesc_quiz_16",
+          "claim_basis": "Flytting av undervisningen og bygging på campus må tidfestes separat.",
+          "source": [
+            "h",
+            "b"
+          ],
+          "sources": [
+            {
+              "source_id": "h",
+              "url": "https://med.unesc.net/a-unesc/historico",
+              "title": "UNESCs institusjonshistorie"
+            },
+            {
+              "source_id": "b",
+              "url": "https://www.unesc.net/portal/resources/official_documents/23623.pdf#page=11",
+              "title": "UNESCs Balanço Social 2022"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_5276f329c9b0",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_5276f329c9b0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_17",
+          "quiz_id": "vitenskap_criciuma_unesc_set_3_q3",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva skiller vedtaket i 1997 fra Iparque i 2011?",
+          "options": [
+            "Vedtaket åpnet parken, mens 2011 var universitetsgodkjenningen",
+            "Begge datoene viser flyttingen fra SATC",
+            "Vedtaket ga universitetsstatus, mens parken er forskningsinfrastruktur",
+            "Begge datoene viser opprettelsen av FUCRI"
+          ],
+          "answer": "Vedtaket ga universitetsstatus, mens parken er forskningsinfrastruktur",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Universitetsstatus og forskningsinfrastruktur er forskjellige milepæler.",
+          "difficulty": 3,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_unesc_quiz_17",
+          "claim_basis": "Universitetsstatus og forskningsinfrastruktur er forskjellige milepæler.",
+          "source": [
+            "h",
+            "i"
+          ],
+          "sources": [
+            {
+              "source_id": "h",
+              "url": "https://med.unesc.net/a-unesc/historico",
+              "title": "UNESCs institusjonshistorie"
+            },
+            {
+              "source_id": "i",
+              "url": "https://files.unesc.net/es/iparque/parque-tecnologico",
+              "title": "Iparques institusjonshistorie"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_390a4835bef2",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_390a4835bef2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_18",
+          "quiz_id": "vitenskap_criciuma_unesc_set_3_q4",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvordan ville du undersøke om en synlig bygning faktisk ble brukt til undervisning i 1974?",
+          "options": [
+            "Lese kamerakoordinatene fra et bilde tatt i 2022",
+            "Sammenholde samtidige romplaner eller timeplaner med daterte bilder",
+            "Bruke dagens campusnavn til å datere hvert bygg",
+            "Anta at alle synlige bygg har stått der siden flyttingen"
+          ],
+          "answer": "Sammenholde samtidige romplaner eller timeplaner med daterte bilder",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Daterte dokumenter om rombruk kan knytte undervisning til en bestemt bygning.",
+          "difficulty": 3,
+          "emne_id": "em_vit_byens_vitenskapssteder",
+          "claim_id": "claim_criciuma_unesc_quiz_18",
+          "claim_basis": "Daterte dokumenter om rombruk kan knytte undervisning til en bestemt bygning.",
+          "source": [
+            "h",
+            "r"
+          ],
+          "sources": [
+            {
+              "source_id": "h",
+              "url": "https://med.unesc.net/a-unesc/historico",
+              "title": "UNESCs institusjonshistorie"
+            },
+            {
+              "source_id": "r",
+              "url": "https://commons.wikimedia.org/wiki/File:DRONE_UNESC_03-11-2022_(33).jpg",
+              "title": "Isabelathomes daterte campusfoto"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_1755f0b9c5e0",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_1755f0b9c5e0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_19",
+          "quiz_id": "vitenskap_criciuma_unesc_set_3_q5",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvordan avgjør du om ordet etablering viser til godkjenning eller seremoni?",
+          "options": [
+            "Les datoen sammen med dokumenttypen og hendelsen den beskriver",
+            "Bruk alltid den seneste datoen i en jubileumstekst",
+            "Gi seremonien og vedtaket samme dato",
+            "Velg datoen som står nærmest et bilde"
+          ],
+          "answer": "Les datoen sammen med dokumenttypen og hendelsen den beskriver",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Dokumenttypen viser om en dato knyttes til vedtak, stadfesting eller markering.",
+          "difficulty": 3,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_unesc_quiz_19",
+          "claim_basis": "Dokumenttypen viser om en dato knyttes til vedtak, stadfesting eller markering.",
+          "source": [
+            "h"
+          ],
+          "sources": [
+            {
+              "source_id": "h",
+              "url": "https://med.unesc.net/a-unesc/historico",
+              "title": "UNESCs institusjonshistorie"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_8190acf11ec1",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_8190acf11ec1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_unesc_20",
+          "quiz_id": "vitenskap_criciuma_unesc_set_3_q6",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilket belegg skiller en parkplan fra et dokumentert forskningsresultat?",
+          "options": [
+            "En skisse av planlagte bygninger",
+            "En liste over parkinstitutter",
+            "Pressemeldingen om åpningen",
+            "Rapporterte undersøkelser med data og metode"
+          ],
+          "answer": "Rapporterte undersøkelser med data og metode",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "En plan dokumenterer hensikt, mens et forskningsresultat trenger data og etterprøvbar metode.",
+          "difficulty": 3,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_unesc_quiz_20",
+          "claim_basis": "En plan dokumenterer hensikt, mens et forskningsresultat trenger data og etterprøvbar metode.",
+          "source": [
+            "i"
+          ],
+          "sources": [
+            {
+              "source_id": "i",
+              "url": "https://files.unesc.net/es/iparque/parque-tecnologico",
+              "title": "Iparques institusjonshistorie"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_7a303563ef6c",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_7a303563ef6c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_vit_industriell_forskningsanalyse",
+          "topic_hook_id": "forskning_og_industri",
+          "thinker_id": "helen_longino",
+          "theory_ref": {
+            "topic_hook_id": "forskning_og_industri",
+            "why_it_helps": "Longinos kontekstuelle empirisme gjør det relevant å skille påstand om plan fra dokumenterte data og metode som kan etterprøves. Ikke en påstand om at forskeren arbeidet ved UNESC.",
+            "source_url": "https://press.princeton.edu/books/ebook/9780691209753/science-as-social-knowledge"
+          },
+          "guidance_basis": [
+            "data/fag/vitenskap/methods_vitenskap_canonical_v4_6.json",
+            "data/fag/vitenskap/emner_vitenskap_canonical_v4_6.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_unesc_21",
+          "quiz_id": "vitenskap_criciuma_unesc_set_3_q7",
+          "targetId": "criciuma_unesc",
+          "placeId": "criciuma_unesc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva trengs for å beskrive dagens offentlige adgang fra et campusfoto?",
+          "options": [
+            "Bildets filformat og farger",
+            "En aktuell kilde om riktig inngang",
+            "Koordinatene til dronen i luften",
+            "Datoen da stiftelsen FUCRI ble opprettet"
+          ],
+          "answer": "En aktuell kilde om riktig inngang",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Et oversiktsfoto er ikke nok til å bekrefte en nåværende offentlig inngang.",
+          "difficulty": 3,
+          "emne_id": "em_vit_byens_vitenskapssteder",
+          "claim_id": "claim_criciuma_unesc_quiz_21",
+          "claim_basis": "Et oversiktsfoto er ikke nok til å bekrefte en nåværende offentlig inngang.",
+          "source": [
+            "r",
+            "h"
+          ],
+          "sources": [
+            {
+              "source_id": "r",
+              "url": "https://commons.wikimedia.org/wiki/File:DRONE_UNESC_03-11-2022_(33).jpg",
+              "title": "Isabelathomes daterte campusfoto"
+            },
+            {
+              "source_id": "h",
+              "url": "https://med.unesc.net/a-unesc/historico",
+              "title": "UNESCs institusjonshistorie"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_unesc_5676a2b0e220",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_unesc_5676a2b0e220"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

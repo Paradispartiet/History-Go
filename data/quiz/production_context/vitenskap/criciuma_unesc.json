@@ -1,0 +1,615 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "vitenskap",
+  "targetId": "criciuma_unesc",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 2807,
+    "selection_sha256": "f15933378bead263e0c94ba20d103cbfcd10bd2b67a5d0aed7e3e013c4289741",
+    "category_id": "vitenskap",
+    "target_id": "criciuma_unesc"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/vitenskap/vitenskappensum_canonical_v4_6.json",
+      "bytes": 38054,
+      "sha256": "8dcf44e57ed2428d8a912ada655c7dfe1bfbeef359096f19230ddaae0e59cad1",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/vitenskap/emner_vitenskap_canonical_v4_6.json",
+      "bytes": 1118366,
+      "sha256": "decf027266a4b72d1e969d3d536cb40229294adfac1b78e96fa6952ac24c7440",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/vitenskap/fagkart_vitenskap_canonical_v4_6.json",
+      "bytes": 343242,
+      "sha256": "1ed1b204695556ae596589f02cd479d973046d86a3622a82a4877ec638793546",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/vitenskap/methods_vitenskap_canonical_v4_6.json",
+      "bytes": 288840,
+      "sha256": "bedadf2a05dba8a28d86391a30feb7c93bf54fa6de884a39105f95f9fea0b45b",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/vitenskap/supersetQUIZMAL_vitenskap.json",
+      "bytes": 3719,
+      "sha256": "c2609742149096137554387425afb0bb2e95782231f2e769b5b7e111a7169203",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/vitenskap/criciuma_unesc.json",
+      "bytes": 12620,
+      "sha256": "cf0443fb1e0b5805b72312ef9b683807e8f3fc82b90e46845aa06f5840985397"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_criciuma_unesc.json",
+        "matches": 1,
+        "selection_bytes": 3154,
+        "selection_sha256": "10d41e328505ce7c27296178ae328e7b15e04b625b67dd37815b572bb8765a62"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/vitenskap/criciuma_unesc_sets.json",
+  "source_registry": {
+    "h": {
+      "url": "https://med.unesc.net/a-unesc/historico",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "UNESCs institusjonshistorie"
+    },
+    "p": {
+      "url": "https://files.unesc.net/unesc-55-anos",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "UNESCs jubileumskronologi"
+    },
+    "i": {
+      "url": "https://files.unesc.net/es/iparque/parque-tecnologico",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Iparques institusjonshistorie"
+    },
+    "b": {
+      "url": "https://www.unesc.net/portal/resources/official_documents/23623.pdf#page=11",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "UNESCs Balanço Social 2022"
+    },
+    "r": {
+      "url": "https://commons.wikimedia.org/wiki/File:DRONE_UNESC_03-11-2022_(33).jpg",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Isabelathomes daterte campusfoto"
+    },
+    "l01": {
+      "url": "https://files.unesc.net/unesc-55-anos",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 01"
+    },
+    "l02": {
+      "url": "https://homologa1.unesc.net/a-unesc/historico",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 02"
+    },
+    "l03": {
+      "url": "https://homologa1.unesc.net/a-unesc/historico",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 03"
+    },
+    "l04": {
+      "url": "https://files.unesc.net/unesc-55-anos",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 04"
+    },
+    "l05": {
+      "url": "https://files.unesc.net/unesc-55-anos",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 05"
+    },
+    "l06": {
+      "url": "https://files.unesc.net/unesc-55-anos",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 06"
+    },
+    "l07": {
+      "url": "https://files.unesc.net/unesc-55-anos",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 07"
+    },
+    "l08": {
+      "url": "https://files.unesc.net/unesc-55-anos",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 08"
+    },
+    "l09": {
+      "url": "https://homologa1.unesc.net/a-unesc/historico",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 09"
+    },
+    "l10": {
+      "url": "https://www.unesc.net/portal/resources/official_documents/3164.pdf#page=14",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 10"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/vitenskap/",
+      "data/quizcards/vitenskap/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Campus, arkiv og tidligere undervisningslokaler holdes adskilt. Ingen fasit gjelder dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett skiller institusjonens historie, kulturformidling og anvendt kildekritikk."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Ubekreftede år og adresser",
+    "Detaljert verneomfang uten originalvedtak"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 6,
+      "emner": 117,
+      "topic_hooks": 64,
+      "methods": 84
+    },
+    "candidate_emner": [
+      {
+        "id": "em_vit_byens_vitenskapssteder",
+        "title": "Byens vitenskapssteder",
+        "score": 100
+      },
+      {
+        "id": "em_vit_forskning_industri",
+        "title": "Forskning og industri",
+        "score": 100
+      },
+      {
+        "id": "em_vit_forskningsinfrastruktur",
+        "title": "Forskningsinfrastruktur",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "forskning_og_industri",
+        "title": "Forskning og industri",
+        "category_id": "samfunn_makt_etikk",
+        "score": 10
+      },
+      {
+        "id": "forskningsinfrastruktur",
+        "title": "Forskningsinfrastruktur",
+        "category_id": "institusjoner_laboratorier_kunnskapssteder",
+        "score": 10
+      },
+      {
+        "id": "forskningspark_og_innovasjon",
+        "title": "Forskningspark og innovasjon",
+        "category_id": "institusjoner_laboratorier_kunnskapssteder",
+        "score": 10
+      },
+      {
+        "id": "industri_og_forskning",
+        "title": "Industri og forskning",
+        "category_id": "teknologi_data_infrastruktur",
+        "score": 10
+      },
+      {
+        "id": "kunnskapskart_oslo",
+        "title": "Kunnskapskart i Oslo",
+        "category_id": "institusjoner_laboratorier_kunnskapssteder",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "institusjoner_laboratorier_kunnskapssteder"
+    ],
+    "emne_ids": [
+      "em_vit_byens_vitenskapssteder",
+      "em_vit_forskning_industri",
+      "em_vit_forskningsinfrastruktur"
+    ],
+    "topic_hook_ids": [
+      "forskning_og_industri"
+    ],
+    "method_ids": [
+      "met_vit_industriell_forskningsanalyse"
+    ],
+    "thinker_ids": [
+      "helen_longino"
+    ],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_unesc_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Universitetets hovedcampus ligger i Bairro Universitário.",
+      "source_ids": [
+        "l01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_byens_vitenskapssteder"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Fucri ble opprettet i juni 1968.",
+      "source_ids": [
+        "l02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_byens_vitenskapssteder"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Fucri startet med utdanning rettet mot læreryrket.",
+      "source_ids": [
+        "l03"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_byens_vitenskapssteder"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Universitetets tidslinje oppgir undervisningsstart 9. mars 1970.",
+      "source_ids": [
+        "l04"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_byens_vitenskapssteder"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "De tidlige fagene omfattet tegning og form, pedagogikk, matematikk og biologi.",
+      "source_ids": [
+        "l05"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_byens_vitenskapssteder"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Fucri flyttet til campus i Bairro Universitário i juni 1974, ifølge tidslinjen under 1974.",
+      "source_ids": [
+        "l06"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_byens_vitenskapssteder"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Et føderalt dekret i 1975 åpnet for utdanning i landmålingsteknikk.",
+      "source_ids": [
+        "l07"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Fire undervisningsenheter ble samlet i Unifacri i 1991.",
+      "source_ids": [
+        "l08"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Den delstatlige utdanningsledelsen godkjente universitetstransformasjonen i juni 1997.",
+      "source_ids": [
+        "l09"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Institusjonsplanen skiller juniavgjørelsen fra den formelle stadfestingen i august 1997.",
+      "source_ids": [
+        "l10"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_quiz_11",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Forløperen til universitetet brukte lokalene til den tekniske skolen SATC fra 1971.",
+      "source_ids": [
+        "h"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_quiz_12",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "UNESC daterer åpningen av forskningsparken Iparque til 2011.",
+      "source_ids": [
+        "b",
+        "i"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_quiz_13",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Godkjenningen i juni og installasjonen i november var ulike milepæler.",
+      "source_ids": [
+        "h",
+        "p"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_quiz_14",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Dronefotoet viser hovedcampus i 2022 uten å identifisere et arkivrom.",
+      "source_ids": [
+        "r"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_byens_vitenskapssteder"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_quiz_15",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Iparques historikk knytter parkarealet til den tidligere kullkjemiske industrien.",
+      "source_ids": [
+        "i"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_quiz_16",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Flytting av undervisningen og bygging på campus må tidfestes separat.",
+      "source_ids": [
+        "h",
+        "b"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_quiz_17",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Universitetsstatus og forskningsinfrastruktur er forskjellige milepæler.",
+      "source_ids": [
+        "h",
+        "i"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_quiz_18",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Daterte dokumenter om rombruk kan knytte undervisning til en bestemt bygning.",
+      "source_ids": [
+        "h",
+        "r"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_byens_vitenskapssteder"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_quiz_19",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Dokumenttypen viser om en dato knyttes til vedtak, stadfesting eller markering.",
+      "source_ids": [
+        "h"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_quiz_20",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En plan dokumenterer hensikt, mens et forskningsresultat trenger data og etterprøvbar metode.",
+      "source_ids": [
+        "i"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri",
+      "method_id": "met_vit_industriell_forskningsanalyse",
+      "topic_hook_id": "forskning_og_industri",
+      "thinker_id": "helen_longino"
+    },
+    {
+      "claim_id": "claim_criciuma_unesc_quiz_21",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Et oversiktsfoto er ikke nok til å bekrefte en nåværende offentlig inngang.",
+      "source_ids": [
+        "r",
+        "h"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_byens_vitenskapssteder"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_criciuma_unesc_lovtidende_multilab",
+      "source_file": "data/stories/stories_criciuma_unesc.json",
+      "summary": "Lovtidendet og en utstyrsliste viser to ulike former for etterprøvbart belegg."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "vitenskap_criciuma_unesc_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_unesc_01",
+        "claim_criciuma_unesc_02",
+        "claim_criciuma_unesc_03",
+        "claim_criciuma_unesc_04",
+        "claim_criciuma_unesc_05",
+        "claim_criciuma_unesc_06",
+        "claim_criciuma_unesc_07"
+      ]
+    },
+    {
+      "set_id": "vitenskap_criciuma_unesc_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_unesc_08",
+        "claim_criciuma_unesc_09",
+        "claim_criciuma_unesc_10",
+        "claim_criciuma_unesc_quiz_11",
+        "claim_criciuma_unesc_quiz_12",
+        "claim_criciuma_unesc_quiz_13",
+        "claim_criciuma_unesc_quiz_14"
+      ]
+    },
+    {
+      "set_id": "vitenskap_criciuma_unesc_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_unesc_quiz_15",
+        "claim_criciuma_unesc_quiz_16",
+        "claim_criciuma_unesc_quiz_17",
+        "claim_criciuma_unesc_quiz_18",
+        "claim_criciuma_unesc_quiz_19",
+        "claim_criciuma_unesc_quiz_20",
+        "claim_criciuma_unesc_quiz_21"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

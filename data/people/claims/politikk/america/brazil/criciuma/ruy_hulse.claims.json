@@ -1,0 +1,136 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "ruy_hulse",
+  "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
+  "identity": {
+    "canonical_identity": "Ruy Hülse, gruveingeniør, tidligere ordfører og SATC-direktør.",
+    "identity_status": "verified",
+    "name_variants": [
+      "Ruy Hülse",
+      "Ruy Hulse"
+    ],
+    "not": [
+      "Heriberto Hülse, faren og guvernør i Santa Catarina.",
+      "Portrettfotografi."
+    ]
+  },
+  "claims": [
+    {
+      "id": "identity",
+      "claim": "ALESC identifiserer Ruy Hülse som gruveingeniør og tidligere ordfører i Criciúma.",
+      "source_url": "https://alesc.sc.gov.br/agencia/noticia/ex-deputado-e-presidente-da-alesc-ruy-hulse-morre-aos-98-anos/",
+      "source_location": "Linje 46–59, nekrolog og bildetekst.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "mayor",
+      "claim": "Kommunens historikk navngir Ruy Hülse som ordfører 1966–1970.",
+      "source_url": "https://www.viva.criciuma.sc.gov.br/historia",
+      "source_location": "Ordførerhistorikken.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "fucri",
+      "claim": "ALESC oppgir at Ruy Hülse opprettet FUCRI, dagens UNESC.",
+      "source_url": "https://alesc.sc.gov.br/agencia/noticia/ex-deputado-e-presidente-da-alesc-ruy-hulse-morre-aos-98-anos/",
+      "source_location": "Avsnitt om kommunaladministrasjonen.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "satc",
+      "claim": "ALESC navngir Ruy Hülse som SATCs direktør under institusjonens femtiårsmarkering i 2009.",
+      "source_url": "https://alesc.sc.gov.br/deputados/noticia/dos-gabinetes-deputado-faz-homenagem-aos-50-anos-de-fundacaeo-da-satc/",
+      "source_location": "Avsnitt om overrekkelsen av fortjenestebeviset.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "direct"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "identity"
+    ],
+    "initials": [
+      "identity"
+    ],
+    "placeId": [
+      "mayor"
+    ],
+    "places[criciuma_paco_municipal]": [
+      "mayor"
+    ],
+    "places[criciuma_satc]": [
+      "satc"
+    ],
+    "category": [
+      "mayor"
+    ],
+    "cityId": [
+      "mayor"
+    ],
+    "year": [
+      "mayor"
+    ],
+    "tags": [
+      "identity",
+      "mayor"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "mayor",
+          "satc"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "mayor"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "fucri"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "satc"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "4/4",
+    "fact_review": "pending",
+    "editorial_review": "pending",
+    "source_verified_at": "2026-12-23",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}
