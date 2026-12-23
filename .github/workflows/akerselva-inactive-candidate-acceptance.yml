@@ -1,23 +1,17 @@
-name: Akerselva place acceptance
+name: Akerselva inactive candidate acceptance
 on:
   pull_request:
     paths:
+      - 'scripts/preview-akerselva-radius-regeneration.mjs'
       - 'tests/akerselva-inactive-candidates.test.mjs'
-      - 'data/places/**/bentsebrua.json'
-      - 'data/places/**/grunerbrua.json'
-      - 'data/places/**/voyenbrua.json'
-      - 'data/places/**/sagene_brannstasjon.json'
-      - 'data/places/**/bjoelsen_skole.json'
-      - 'data/places/**/sagene_folkebad.json'
-      - 'data/places/**/sagene_kirke.json'
       - '.github/workflows/akerselva-inactive-candidate-acceptance.yml'
 permissions:
   contents: read
 concurrency:
-  group: akerselva-acceptance-${{ github.event.pull_request.number || github.ref }}
+  group: akerselva-inactive-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
-  places:
+  inactive-candidates:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -30,4 +24,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node --test tests/akerselva-inactive-candidates.test.mjs
-      - run: npm run places:index:check && npm run place-open:check
+      - name: Disposable regeneration preview
+        env:
+          AKERSELVA_DISPOSABLE_PREVIEW: '1'
+        run: node scripts/preview-akerselva-radius-regeneration.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-inactive-preview
+          path: ${{ runner.temp }}/akerselva-radius-regeneration.json
+          if-no-files-found: warn
+          retention-days: 14

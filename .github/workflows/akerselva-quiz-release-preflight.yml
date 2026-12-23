@@ -1,0 +1,72 @@
+name: Akerselva quiz publication preflight
+on:
+  push:
+    branches: [qa/akerselva-quiz-release-20261223]
+    paths: [.github/workflows/akerselva-quiz-release-preflight.yml]
+permissions:
+  contents: read
+concurrency:
+  group: akerselva-quiz-release-preflight
+  cancel-in-progress: true
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4ac12921b8330220beba1ea576034b91bb3fa800
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 32ecfcb724e00a310ca01578e3b88e9db7324667
+          path: old
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Copy isolated quiz inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=docs/research/akerselva-nine-sites-20261210
+          for f in scripts/simulate-akerselva-quiz-knowledge.mjs scripts/akerselva-quizcard-candidates.mjs scripts/verify-akerselva-quizcard-candidate-dom.mjs "$root/bjoelsen-skole-profile-overlay-v29.json"; do
+            mkdir -p "candidate/$(dirname "$f")"
+            cp "old/$f" "candidate/$f"
+          done
+          for row in "by bentsebrua v24" "by grunerbrua v24" "by sagene_brannstasjon v24" "by voyenbrua v29" "religion sagene_kirke v23" "historie sagene_folkebad v23" "utdanning bjoelsen_skole v23"; do
+            read -r category id version <<< "$row"
+            for f in "$root/quiz-$version/$id-sets-draft.json" "$root/quiz-$version/$id-source-brief.json" "data/quiz/production_briefs/$category/$id.json"; do
+              mkdir -p "candidate/$(dirname "$f")"
+              cp "old/$f" "candidate/$f"
+            done
+          done
+      - run: npm ci
+        working-directory: candidate
+      - run: npm run build:scripts
+        working-directory: candidate
+      - name: Run disposable canonical quiz and Knowledge audit
+        working-directory: candidate
+        env:
+          AKERSELVA_DISPOSABLE_PREVIEW: '1'
+        shell: bash
+        run: |
+          set +e
+          node scripts/simulate-akerselva-quiz-knowledge.mjs > "$RUNNER_TEMP/akerselva-quiz.log" 2>&1
+          result=$?
+          if test -f "$RUNNER_TEMP/akerselva-preview/result.json"; then
+            node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/akerselva-preview/result.json")); console.log(JSON.stringify({status:r.status,technical_pass:r.technical_pass,canonical_pass:r.canonical_pass,knowledge_pass:r.knowledge_pass,targets:r.targets,stages:r.stages,error:r.error},null,2))'
+          else
+            tail -80 "$RUNNER_TEMP/akerselva-quiz.log"
+          fi
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-quiz-preflight
+          path: ${{ runner.temp }}/akerselva-preview/
+          if-no-files-found: warn
+          retention-days: 14
