@@ -1,0 +1,165 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "sandra_botelho",
+  "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
+  "identity": {
+    "canonical_identity": "Sandra Botelho, navngitt administrator av besøksstedet Castelo Britânico i Mina do Toco, Criciúma.",
+    "identity_status": "verified",
+    "name_variants": [
+      "Sandra Botelho"
+    ]
+  },
+  "claims": [
+    {
+      "id": "identity",
+      "claim": "Rádio 92.5 identifiserer Sandra Botelho som administrator av Castelo Britânico i Criciúma i intervjuet 11.04.2025.",
+      "source_url": "https://www.92rockpop.com.br/castelo-britanico-em-criciuma-uma-imersao-na-historia-e-gastronomia-inglesa/",
+      "source_location": "Overskrift og første avsnitt, navngitt gjest.",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "portrait_identity",
+      "claim": "Intervjuartikkelens hovedfoto viser den eneste gjesten Sandra Botelho alene i radiostudioet; artikkelen navngir henne.",
+      "source_url": "https://www.92rockpop.com.br/castelo-britanico-em-criciuma-uma-imersao-na-historia-e-gastronomia-inglesa/",
+      "source_location": "Hovedfoto/OG image castelo-britanico-criciuma.jpg; faktisk JPEG visuelt kontrollert.",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "tour_shift",
+      "claim": "I intervjuet 11.04.2025 beskrev administrasjonen at anlegget først var beregnet på arrangementer og senere tilpasset turisme under pandemien.",
+      "source_url": "https://www.92rockpop.com.br/castelo-britanico-em-criciuma-uma-imersao-na-historia-e-gastronomia-inglesa/",
+      "source_location": "Avsnittet om overgangen til turisme.",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "themed_rooms",
+      "claim": "Sandra Botelho beskrev i 2025 de ulike temarommene og husets idé om britisk historie og gastronomi i samme intervju.",
+      "source_url": "https://www.92rockpop.com.br/castelo-britanico-em-criciuma-uma-imersao-na-historia-e-gastronomia-inglesa/",
+      "source_location": "Avsnittene om ulike rom og gastronomi.",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "return_2026",
+      "claim": "Rádio 92.5 intervjuet Sandra Botelho som administrator på nytt 04.09.2026.",
+      "source_url": "https://www.92rockpop.com.br/castelo-britanico-de-criciuma-um-pedaco-da-inglaterra-que-surpreende-moradores-da-regiao/",
+      "source_location": "Dato, første avsnitt og oppfølgende sitater.",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "guided_visits",
+      "claim": "I intervjuet 04.09.2026 forklarte Botelho at besøksoppleggene på det tidspunktet omfattet avtalte omvisninger, tradisjonell engelsk te og brunch.",
+      "source_url": "https://www.92rockpop.com.br/castelo-britanico-de-criciuma-um-pedaco-da-inglaterra-que-surpreende-moradores-da-regiao/",
+      "source_location": "Avsnittet om besøksordningen i september 2026; ikke dagens åpningstider.",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-22",
+      "status": "verified",
+      "evidence_level": "direct"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "identity"
+    ],
+    "initials": [
+      "identity"
+    ],
+    "desc": [
+      "guided_visits",
+      "identity",
+      "return_2026",
+      "themed_rooms"
+    ],
+    "popupDesc": [
+      "guided_visits",
+      "themed_rooms",
+      "tour_shift"
+    ],
+    "year": [
+      "identity"
+    ],
+    "placeId": [
+      "identity"
+    ],
+    "places[id=criciuma_castelo_britanico]": [
+      "identity"
+    ],
+    "category": [
+      "identity"
+    ],
+    "tags": [
+      "identity"
+    ],
+    "cityId": [
+      "identity"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "return_2026"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "themed_rooms",
+          "guided_visits"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "tour_shift"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "themed_rooms"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "guided_visits"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "6/6",
+    "fact_review": "pending",
+    "editorial_review": "pending",
+    "source_verified_at": "2026-12-22",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}
