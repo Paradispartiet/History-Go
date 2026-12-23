@@ -1,0 +1,1026 @@
+{
+  "targetId": "criciuma_ct_antenor_angeloni",
+  "categoryId": "sport",
+  "sources": {
+    "o": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+    "n": "https://www.criciuma.com.br/noticias/o-clube/ct-do-tigre-ganha-o-nome-de-antenor-angeloni",
+    "s": "https://criciuma.com.br/estrutura/centro-de-treinamentos",
+    "f": "https://criciuma.com.br/noticias/o-clube/criciuma-amplia-estrutura-do-ct-com-reforma-da-cozinha-e-dos-refeitorios",
+    "b": "https://www.criciuma.com.br/noticias/o-clube/bandeirao-tricolor-e-inaugurado-no-ct-antenor-angeloni",
+    "l01": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+    "l02": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+    "l03": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+    "l04": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+    "l05": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+    "l06": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+    "l07": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+    "l08": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+    "l09": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+    "l10": "https://www.criciuma.com.br/m/noticias/o-clube/criciuma-amplia-estrutura-do-ct-com-reforma-da-cozinha-e-dos-refeitorios"
+  },
+  "production_context": {
+    "manifest_category": "sport",
+    "source_brief": "data/quiz/production_briefs/sport/criciuma_ct_antenor_angeloni.json",
+    "context_artifact": "data/quiz/production_context/sport/criciuma_ct_antenor_angeloni.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/sport/sportpensum_canonical_v4_5.json",
+      "emner": "data/fag/sport/emner_sport_canonical_v4_5.json",
+      "fagkart": "data/fag/sport/fagkart_sport_canonical_v4_5.json",
+      "methods": "data/fag/sport/methods_sport_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/sport/supersetQUIZMAL_sport.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/sport/",
+        "data/quizcards/sport/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Byggetrinn, klubbopplysninger og faktisk besøksadgang holdes adskilt. Ingen fasit gjelder dagens adgang."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett skiller anleggets funksjon, kildebelagt bruk og tolkning."
+    },
+    "held_back_candidates": [
+      "Dagens inngang og eierform",
+      "Ubekreftede år og adresser",
+      "Detaljert verneomfang uten originalvedtak"
+    ],
+    "pensum_module_ids": [
+      "arenaer_steder_groundhopper",
+      "inkludering_helse_lek_samfunn"
+    ],
+    "emne_ids": [
+      "em_sport_idrettsarena_sted",
+      "em_sport_inkludering_idrett",
+      "em_sport_tribune_publikum"
+    ],
+    "topic_hook_ids": [
+      "tribune_og_publikum"
+    ],
+    "method_ids": [
+      "met_sport_prestasjonsdataanalyse",
+      "met_sport_organisasjonsanalyse"
+    ],
+    "thinker_ids": [
+      "john_bale"
+    ],
+    "works": []
+  },
+  "sets": [
+    {
+      "set_id": "sport_criciuma_ct_antenor_angeloni_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Treningssenterets utvikling",
+      "questions": [
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_01",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_1_q1",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "I hvilken bydel ligger Criciúma-klubbens treningssenter?",
+          "options": [
+            "Comerciário",
+            "Mina do Toco",
+            "Cristo Redentor",
+            "Santa Bárbara"
+          ],
+          "answer": "Cristo Redentor",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Criciúma Esporte Clube har et treningssenter i Cristo Redentor.",
+          "difficulty": 1,
+          "emne_id": "em_sport_idrettsarena_sted",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_01",
+          "claim_basis": "Criciúma Esporte Clube har et treningssenter i Cristo Redentor.",
+          "source": [
+            "l01"
+          ],
+          "sources": [
+            {
+              "source_id": "l01",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Tidligere godkjent kilde 01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_197da110fb09",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_197da110fb09"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_02",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_1_q2",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva bidro kommunen med i oppstarten av treningssenterprosjektet i 1995?",
+          "options": [
+            "Den donerte tomta",
+            "Den bygde de seks banene",
+            "Den åpnet den nye spisesalen",
+            "Den satte opp supporterflagget"
+          ],
+          "answer": "Den donerte tomta",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Kommunen ga klubben tomt i 1995.",
+          "difficulty": 1,
+          "emne_id": "em_sport_idrettsarena_sted",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_02",
+          "claim_basis": "Kommunen ga klubben tomt i 1995.",
+          "source": [
+            "l02"
+          ],
+          "sources": [
+            {
+              "source_id": "l02",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Tidligere godkjent kilde 02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_a11c79ddadc5",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_a11c79ddadc5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_03",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_1_q3",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvor stort oppga klubben at tomtearealet var ved innvielsen?",
+          "options": [
+            "Omtrent én hektar",
+            "Under to hektar",
+            "Nøyaktig fem hektar",
+            "Over ti hektar"
+          ],
+          "answer": "Over ti hektar",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Klubben oppga tomta til over ti hektar i 2018.",
+          "difficulty": 1,
+          "emne_id": "em_sport_idrettsarena_sted",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_03",
+          "claim_basis": "Klubben oppga tomta til over ti hektar i 2018.",
+          "source": [
+            "l03"
+          ],
+          "sources": [
+            {
+              "source_id": "l03",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Tidligere godkjent kilde 03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_8167a6a0af9a",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_8167a6a0af9a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_04",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_1_q4",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva gjaldt prosjektet som fikk grønt lys i 2010?",
+          "options": [
+            "Flytting av ligakampene til Cristo Redentor",
+            "Finansiering av anlegg og spillerboliger",
+            "Oppstart av et kurs for nye kampdommere",
+            "Navngiving av tribunen på Heriberto Hülse"
+          ],
+          "answer": "Finansiering av anlegg og spillerboliger",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Første prosjekt for å hente finansiering til anlegg og spillerboliger ble godkjent i 2010.",
+          "difficulty": 1,
+          "emne_id": "em_sport_inkludering_idrett",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_04",
+          "claim_basis": "Første prosjekt for å hente finansiering til anlegg og spillerboliger ble godkjent i 2010.",
+          "source": [
+            "l04"
+          ],
+          "sources": [
+            {
+              "source_id": "l04",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Tidligere godkjent kilde 04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_a22c774544f4",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_a22c774544f4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_05",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_1_q5",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva skjedde på treningssenteret under Antenor Angeloni i 2013?",
+          "options": [
+            "Hele anlegget ble offisielt åpnet",
+            "Første byggetrinn startet",
+            "Det nye supporterflagget ble innviet",
+            "Ungdomslaget tok i bruk eget spiserom"
+          ],
+          "answer": "Første byggetrinn startet",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Første byggetrinn startet i 2013 under klubbpresident Antenor Angeloni.",
+          "difficulty": 1,
+          "emne_id": "em_sport_idrettsarena_sted",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_05",
+          "claim_basis": "Første byggetrinn startet i 2013 under klubbpresident Antenor Angeloni.",
+          "source": [
+            "l05"
+          ],
+          "sources": [
+            {
+              "source_id": "l05",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Tidligere godkjent kilde 05"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_764cf4295440",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_764cf4295440"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_06",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_1_q6",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvor mange sengeplasser for spillere oppga klubben i det første byggetrinnet?",
+          "options": [
+            "80 plasser",
+            "60 plasser",
+            "90 plasser",
+            "40 plasser"
+          ],
+          "answer": "80 plasser",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Første trinn hadde innkvartering for 80 spillere samt blant annet garderober og treningsrom.",
+          "difficulty": 1,
+          "emne_id": "em_sport_inkludering_idrett",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_06",
+          "claim_basis": "Første trinn hadde innkvartering for 80 spillere samt blant annet garderober og treningsrom.",
+          "source": [
+            "l06"
+          ],
+          "sources": [
+            {
+              "source_id": "l06",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Tidligere godkjent kilde 06"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_33e5aeb211fd",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_33e5aeb211fd"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_project",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_1_q7",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvorfor er godkjenningen i 2010 ikke det samme som åpningen av anlegget?",
+          "options": [
+            "Den gjaldt bare navnet på bana under en kamp",
+            "Den kom etter at alt byggearbeidet var avsluttet",
+            "Den gjaldt den nye spisesalen for ungdomsavdelingen",
+            "Den gjaldt finansieringsprosjektet, ikke et ferdig treningssenter"
+          ],
+          "answer": "Den gjaldt finansieringsprosjektet, ikke et ferdig treningssenter",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Klubbens historikk skiller godkjenning av finansieringsprosjektet fra byggestart og den senere offisielle åpningen.",
+          "difficulty": 1,
+          "emne_id": "em_sport_idrettsarena_sted",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_quiz_project",
+          "claim_basis": "Klubbens historikk skiller godkjenning av finansieringsprosjektet fra byggestart og den senere offisielle åpningen.",
+          "source": [
+            "o"
+          ],
+          "sources": [
+            {
+              "source_id": "o",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Klubben ved den offisielle innvielsen, mai 2018"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_7875d3bc5915",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_7875d3bc5915"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "sport_criciuma_ct_antenor_angeloni_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Baner og hverdag",
+      "questions": [
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_07",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_2_q1",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Når ble arbeidet med første byggetrinn avsluttet ifølge klubben?",
+          "options": [
+            "Ved utgangen av 2010",
+            "Tidlig i 1995",
+            "Midt i 2015",
+            "I september 2026"
+          ],
+          "answer": "Midt i 2015",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Arbeidet på første trinn ble avsluttet midt i 2015.",
+          "difficulty": 2,
+          "emne_id": "em_sport_idrettsarena_sted",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_07",
+          "claim_basis": "Arbeidet på første trinn ble avsluttet midt i 2015.",
+          "source": [
+            "l07"
+          ],
+          "sources": [
+            {
+              "source_id": "l07",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Tidligere godkjent kilde 07"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_659c43c9f711",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_659c43c9f711"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_08",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_2_q2",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva ga blokk C da den ble ferdig i 2018?",
+          "options": [
+            "Mer plass til ungdomsavdelingen",
+            "Nye publikumsfelt på kampstadionet",
+            "Eget kontor for det nasjonale forbundet",
+            "Plass for flaggstanga til laget"
+          ],
+          "answer": "Mer plass til ungdomsavdelingen",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "I 2018 stod blokk C ferdig med mer plass til ungdomsavdelingen.",
+          "difficulty": 2,
+          "emne_id": "em_sport_inkludering_idrett",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_08",
+          "claim_basis": "I 2018 stod blokk C ferdig med mer plass til ungdomsavdelingen.",
+          "source": [
+            "l08"
+          ],
+          "sources": [
+            {
+              "source_id": "l08",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Tidligere godkjent kilde 08"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_c804f3a48e2a",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_c804f3a48e2a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_09",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_2_q3",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvor mange baner med offisielle mål oppga klubben ved innvielsen?",
+          "options": [
+            "Tre",
+            "Åtte",
+            "Seks",
+            "Fire"
+          ],
+          "answer": "Seks",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Klubben oppga seks baner med offisielle mål ved innvielsen i 2018.",
+          "difficulty": 2,
+          "emne_id": "em_sport_idrettsarena_sted",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_09",
+          "claim_basis": "Klubben oppga seks baner med offisielle mål ved innvielsen i 2018.",
+          "source": [
+            "l09"
+          ],
+          "sources": [
+            {
+              "source_id": "l09",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Tidligere godkjent kilde 09"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_55e27d927156",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_55e27d927156"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_10",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_2_q4",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva gjorde den nye spiseromsløsningen mulig i 2026?",
+          "options": [
+            "Begge gruppene måtte spise i samme rom til forskjellige tider",
+            "Proff- og ungdomsspillerne kunne spise samtidig i hvert sitt rom",
+            "Ungdommene flyttet måltidene sine til Heriberto Hülse",
+            "Begge gruppene byttet mellom kjøkken og garderobe til hvert måltid"
+          ],
+          "answer": "Proff- og ungdomsspillerne kunne spise samtidig i hvert sitt rom",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Klubben rapporterte i 2026 at kjøkkenet og det gamle spiserommet var oppgradert og at ungdoms- og proffspillere nå kunne spise samtidig i separate rom.",
+          "difficulty": 2,
+          "emne_id": "em_sport_inkludering_idrett",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_10",
+          "claim_basis": "Klubben rapporterte i 2026 at kjøkkenet og det gamle spiserommet var oppgradert og at ungdoms- og proffspillere nå kunne spise samtidig i separate rom.",
+          "source": [
+            "l10",
+            "f"
+          ],
+          "sources": [
+            {
+              "source_id": "l10",
+              "url": "https://www.criciuma.com.br/m/noticias/o-clube/criciuma-amplia-estrutura-do-ct-com-reforma-da-cozinha-e-dos-refeitorios",
+              "title": "Tidligere godkjent kilde 10"
+            },
+            {
+              "source_id": "f",
+              "url": "https://criciuma.com.br/noticias/o-clube/criciuma-amplia-estrutura-do-ct-com-reforma-da-cozinha-e-dos-refeitorios",
+              "title": "Klubben om kjøkken og spiserom i september 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_0ec2999e0c8b",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_0ec2999e0c8b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_before",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_2_q5",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvorfor hadde ungdom og proffer ifølge klubben tidligere ulike måltidstider?",
+          "options": [
+            "De bodde i hver sin by",
+            "De hadde ikke tilgang til det samme treningsområdet",
+            "De brukte separate spiserom med forskjellige innganger",
+            "De brukte det samme spiserommet"
+          ],
+          "answer": "De brukte det samme spiserommet",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Klubben sier at de to avdelingene tidligere delte ett rom, så måltidene ble holdt på ulike tidspunkter.",
+          "difficulty": 2,
+          "emne_id": "em_sport_inkludering_idrett",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_quiz_before",
+          "claim_basis": "Klubben sier at de to avdelingene tidligere delte ett rom, så måltidene ble holdt på ulike tidspunkter.",
+          "source": [
+            "f"
+          ],
+          "sources": [
+            {
+              "source_id": "f",
+              "url": "https://criciuma.com.br/noticias/o-clube/criciuma-amplia-estrutura-do-ct-com-reforma-da-cozinha-e-dos-refeitorios",
+              "title": "Klubben om kjøkken og spiserom i september 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_5eae2510b5aa",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_5eae2510b5aa"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_use",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_2_q6",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvorfor gir antall treningsbaner ikke svaret på hvor mange tilskuere anlegget tar?",
+          "options": [
+            "Tallet er en måling av hvor mange som får sove der",
+            "Antall baner og plasser følger alltid samme klubbregel",
+            "Tallet teller spilleflater, ikke godkjente publikumsplasser",
+            "Publikumskapasiteten blir automatisk seks ganger banebredden"
+          ],
+          "answer": "Tallet teller spilleflater, ikke godkjente publikumsplasser",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Antall baner er et mål på treningsressurser og sier ikke hvor mange publikumsplasser som er godkjent.",
+          "difficulty": 2,
+          "emne_id": "em_sport_idrettsarena_sted",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_quiz_use",
+          "claim_basis": "Antall baner er et mål på treningsressurser og sier ikke hvor mange publikumsplasser som er godkjent.",
+          "source": [
+            "o",
+            "s"
+          ],
+          "sources": [
+            {
+              "source_id": "o",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Klubben ved den offisielle innvielsen, mai 2018"
+            },
+            {
+              "source_id": "s",
+              "url": "https://criciuma.com.br/estrutura/centro-de-treinamentos",
+              "title": "Klubbens oversikt over treningssenteret"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_4672e424bf67",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_4672e424bf67"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_name",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_2_q7",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvem ga klubben navn til treningssenteret etter?",
+          "options": [
+            "Stadionets navngiver Heriberto Hülse",
+            "Den tidligere presidenten Antenor Angeloni",
+            "Karatetreneren João Batista Cândido",
+            "Ferroviário-museets Mário Ghisi"
+          ],
+          "answer": "Den tidligere presidenten Antenor Angeloni",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Klubben opplyser at navnet ved åpningen hedret tidligere president Antenor Angeloni.",
+          "difficulty": 2,
+          "emne_id": "em_sport_idrettsarena_sted",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_quiz_name",
+          "claim_basis": "Klubben opplyser at navnet ved åpningen hedret tidligere president Antenor Angeloni.",
+          "source": [
+            "n"
+          ],
+          "sources": [
+            {
+              "source_id": "n",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/ct-do-tigre-ganha-o-nome-de-antenor-angeloni",
+              "title": "Klubben om navngivning og anlegget i 2018"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_12fc5958e84a",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_12fc5958e84a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "sport_criciuma_ct_antenor_angeloni_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Å lese kildene",
+      "questions": [
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_space",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_3_q1",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva skiller spillerboliger og treningsrom på senteret fra kampstadionets hovedfunksjon?",
+          "options": [
+            "De støtter spillernes daglige trening og opphold",
+            "De brukes bare for å selge kampbilletter",
+            "De gir publikum adgang til alle treninger",
+            "De avgjør hvilken klubb som får spille hjemmekamp"
+          ],
+          "answer": "De støtter spillernes daglige trening og opphold",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Innlosjering og treningsrom er fasiliteter for den daglige klubbdriften, ikke dokumentasjon på publikumstilgang.",
+          "difficulty": 3,
+          "emne_id": "em_sport_inkludering_idrett",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_quiz_space",
+          "claim_basis": "Innlosjering og treningsrom er fasiliteter for den daglige klubbdriften, ikke dokumentasjon på publikumstilgang.",
+          "source": [
+            "o",
+            "s"
+          ],
+          "sources": [
+            {
+              "source_id": "o",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Klubben ved den offisielle innvielsen, mai 2018"
+            },
+            {
+              "source_id": "s",
+              "url": "https://criciuma.com.br/estrutura/centro-de-treinamentos",
+              "title": "Klubbens oversikt over treningssenteret"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_1d4c5cfd7414",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_1d4c5cfd7414"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_inference",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_3_q2",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvilken slutning går lenger enn klubbens omtale av de nye spiserommene?",
+          "options": [
+            "At ungdom fikk et eget spiserom på senteret",
+            "At det ene kjøkkenet fikk nytt utstyr",
+            "At gruppene kunne spise på samme tidspunkt",
+            "At spillerne presterte bedre i kamp på grunn av oppgraderingen"
+          ],
+          "answer": "At spillerne presterte bedre i kamp på grunn av oppgraderingen",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Klubben dokumenterer endret måltidslogistikk, men omtalen gir ikke måledata som viser endring i kampresultat.",
+          "difficulty": 3,
+          "emne_id": "em_sport_inkludering_idrett",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_quiz_inference",
+          "claim_basis": "Klubben dokumenterer endret måltidslogistikk, men omtalen gir ikke måledata som viser endring i kampresultat.",
+          "source": [
+            "f"
+          ],
+          "sources": [
+            {
+              "source_id": "f",
+              "url": "https://criciuma.com.br/noticias/o-clube/criciuma-amplia-estrutura-do-ct-com-reforma-da-cozinha-e-dos-refeitorios",
+              "title": "Klubben om kjøkken og spiserom i september 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_0b467c47ea04",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_0b467c47ea04"
+          ],
+          "method_id": "met_sport_prestasjonsdataanalyse",
+          "guidance_basis": [
+            "data/fag/sport/methods_sport_canonical_v4_5.json",
+            "data/fag/sport/emner_sport_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_flag",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_3_q3",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva ble innviet ved treningssenteret i september 2026?",
+          "options": [
+            "Den første banen med offisielle mål",
+            "Spillerboligene i første byggeetappe",
+            "Det store supporterflagget Bandeirão Tricolor",
+            "Selve navnet på treningssenteret"
+          ],
+          "answer": "Det store supporterflagget Bandeirão Tricolor",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Klubbens oppsummering omtaler innvielsen av Bandeirão Tricolor den 26. september 2026.",
+          "difficulty": 3,
+          "emne_id": "em_sport_tribune_publikum",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_quiz_flag",
+          "claim_basis": "Klubbens oppsummering omtaler innvielsen av Bandeirão Tricolor den 26. september 2026.",
+          "source": [
+            "b"
+          ],
+          "sources": [
+            {
+              "source_id": "b",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/bandeirao-tricolor-e-inaugurado-no-ct-antenor-angeloni",
+              "title": "Klubben om innvielsen av Bandeirão Tricolor"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_81ad9b74e5c3",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_81ad9b74e5c3"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_separate",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_3_q4",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvordan skiller du navngivningen i 2018 fra begivenheten i september 2026?",
+          "options": [
+            "Den første gjaldt et flagg, den andre ga senteret sitt første navn",
+            "Den første ga senteret navn, den andre innviet et supporterflagg",
+            "Begge kildene omtaler den samme seremonien med ulike bilder",
+            "Begge kildene bekrefter innvielsen av den samme spillerboligen"
+          ],
+          "answer": "Den første ga senteret navn, den andre innviet et supporterflagg",
+          "answerIndex": 1,
+          "question_type": "concept",
+          "knowledge": "Klubben navnga treningssenteret i 2018 og innviet et supporterflagg der ved en annen anledning i 2026.",
+          "difficulty": 3,
+          "emne_id": "em_sport_tribune_publikum",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_quiz_separate",
+          "claim_basis": "Klubben navnga treningssenteret i 2018 og innviet et supporterflagg der ved en annen anledning i 2026.",
+          "source": [
+            "n",
+            "b"
+          ],
+          "sources": [
+            {
+              "source_id": "n",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/ct-do-tigre-ganha-o-nome-de-antenor-angeloni",
+              "title": "Klubben om navngivning og anlegget i 2018"
+            },
+            {
+              "source_id": "b",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/bandeirao-tricolor-e-inaugurado-no-ct-antenor-angeloni",
+              "title": "Klubben om innvielsen av Bandeirão Tricolor"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_f6e8601c7cfb",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_f6e8601c7cfb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_supporter",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_3_q5",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvorfor viser ikke flagginnvielsen at publikum kan møte opp når som helst?",
+          "options": [
+            "En datert samling dokumenterer adgang til en anledning, ikke en fast ordning",
+            "Flaggets størrelse fastsetter automatisk adgang til alle baner",
+            "Et klubbsymbol markerer alltid den offentlige hovedinngangen",
+            "Folk som deltar én gang får adgang til alle vanlige treninger"
+          ],
+          "answer": "En datert samling dokumenterer adgang til en anledning, ikke en fast ordning",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Et offentlig omtalt arrangement er ikke i seg selv dokumentasjon på en alminnelig besøksordning.",
+          "difficulty": 3,
+          "emne_id": "em_sport_tribune_publikum",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_quiz_supporter",
+          "claim_basis": "Et offentlig omtalt arrangement er ikke i seg selv dokumentasjon på en alminnelig besøksordning.",
+          "source": [
+            "b"
+          ],
+          "sources": [
+            {
+              "source_id": "b",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/bandeirao-tricolor-e-inaugurado-no-ct-antenor-angeloni",
+              "title": "Klubben om innvielsen av Bandeirão Tricolor"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_25ad7d466c1c",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_25ad7d466c1c"
+          ],
+          "topic_hook_id": "tribune_og_publikum",
+          "thinker_id": "john_bale",
+          "theory_ref": {
+            "topic_hook_id": "tribune_og_publikum",
+            "why_it_helps": "Skiller publikumsbruk ved én avgrenset anledning fra den ordinære bruken av et treningsanlegg."
+          },
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_date",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_3_q6",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva slags dato er 1. september 2026 i klubbens kjøkkensak?",
+          "options": [
+            "Bekreftet første byggedag i kjøkkenprosjektet",
+            "Bekreftet dato for det første måltidet etter endringen",
+            "Datoen for offisiell innvielse av hele senteret",
+            "Datoen klubben publiserte oppsummeringen"
+          ],
+          "answer": "Datoen klubben publiserte oppsummeringen",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Artikkelen er datert 1. september 2026, men den oppgir ikke nødvendigvis datoen for den første serveringen.",
+          "difficulty": 3,
+          "emne_id": "em_sport_inkludering_idrett",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_quiz_date",
+          "claim_basis": "Artikkelen er datert 1. september 2026, men den oppgir ikke nødvendigvis datoen for den første serveringen.",
+          "source": [
+            "f"
+          ],
+          "sources": [
+            {
+              "source_id": "f",
+              "url": "https://criciuma.com.br/noticias/o-clube/criciuma-amplia-estrutura-do-ct-com-reforma-da-cozinha-e-dos-refeitorios",
+              "title": "Klubben om kjøkken og spiserom i september 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_48215ab11eb4",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_48215ab11eb4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_ct_antenor_angeloni_chronology",
+          "quiz_id": "sport_criciuma_ct_antenor_angeloni_set_3_q7",
+          "targetId": "criciuma_ct_antenor_angeloni",
+          "placeId": "criciuma_ct_antenor_angeloni",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva må vi gjøre før seks baner i 2018 kan brukes som et sikkert tall for i dag?",
+          "options": [
+            "Lese antall stoler som ble kjøpt til den nye kantina",
+            "Kontrollere en oppdatert og datert oversikt over banene",
+            "Regne alle rom i blokk C som treningsbaner",
+            "Bruke sengetallet som nytt mål på de offisielle banene"
+          ],
+          "answer": "Kontrollere en oppdatert og datert oversikt over banene",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "En historisk opplysning om antall baner må skilles fra en uavhengig kontroll av dagens tilstand.",
+          "difficulty": 3,
+          "emne_id": "em_sport_idrettsarena_sted",
+          "claim_id": "claim_criciuma_ct_antenor_angeloni_quiz_chronology",
+          "claim_basis": "En historisk opplysning om antall baner må skilles fra en uavhengig kontroll av dagens tilstand.",
+          "source": [
+            "o",
+            "f"
+          ],
+          "sources": [
+            {
+              "source_id": "o",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-inaugura-centro-de-treinamento",
+              "title": "Klubben ved den offisielle innvielsen, mai 2018"
+            },
+            {
+              "source_id": "f",
+              "url": "https://criciuma.com.br/noticias/o-clube/criciuma-amplia-estrutura-do-ct-com-reforma-da-cozinha-e-dos-refeitorios",
+              "title": "Klubben om kjøkken og spiserom i september 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_ct_antenor_angeloni_dd8cdeae9af2",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_ct_antenor_angeloni_dd8cdeae9af2"
+          ],
+          "method_id": "met_sport_organisasjonsanalyse",
+          "guidance_basis": [
+            "data/fag/sport/methods_sport_canonical_v4_5.json",
+            "data/fag/sport/emner_sport_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

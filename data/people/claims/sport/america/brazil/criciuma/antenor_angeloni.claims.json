@@ -1,0 +1,129 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "antenor_angeloni",
+  "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
+  "identity": {
+    "canonical_identity": "Antenor Angeloni, tidligere president i Criciúma Esporte Clube og navneperson ved innvielsen av senteret i 2018.",
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "a_id",
+      "claim": "Antenor Angeloni var president for Criciúma Esporte Clube.",
+      "source_url": "https://www.criciuma.com.br/noticias/o-clube/criciuma-parabeniza-o-presidente-angeloni",
+      "source_location": "Innledning, 15.05.2015",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "a_deal",
+      "claim": "Klubben signerte avtalen for første trinn i treningssenteret den 19.11.2012 mens Antenor Angeloni var klubbpresident.",
+      "source_url": "https://criciuma.com.br/noticias/o-clube/tigre-da-passo-importante",
+      "source_location": "Første avsnitt og navngitt bildetekst",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "a_naming",
+      "claim": "Den tidligere klubbpresidenten Antenor Angeloni ga navn til treningssenteret ved innvielsen 17.05.2018.",
+      "source_url": "https://www.criciuma.com.br/noticias/o-clube/ct-do-tigre-ganha-o-nome-de-antenor-angeloni",
+      "source_location": "Avsnittet om navngivning og innvielse",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "a_credit",
+      "claim": "Klubbpresident Jaime Dal Farra takket Angeloni for å ha startet arbeidet.",
+      "source_url": "https://www.criciuma.com.br/noticias/o-clube/ct-do-tigre-ganha-o-nome-de-antenor-angeloni",
+      "source_location": "Åpningstalen, direkte utsagn",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "a_id"
+    ],
+    "year": [
+      "a_naming"
+    ],
+    "kindLabel": [
+      "a_id",
+      "a_naming"
+    ],
+    "placeId": [
+      "a_naming"
+    ],
+    "places[criciuma_ct_antenor_angeloni]": [
+      "a_naming"
+    ],
+    "source_urls": [
+      "a_id",
+      "a_deal",
+      "a_naming",
+      "a_credit"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "a_id",
+          "a_naming"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "a_id",
+          "a_deal"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "a_naming"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "a_credit"
+        ]
+      }
+    ]
+  },
+  "image_provenance": {
+    "source": "original_ai_generated_illustration",
+    "isPhotographicEvidence": false,
+    "isFaceIdentityProof": false,
+    "depictionDisclaimer": "Redaksjonell illustrasjon basert på navngitt identitetsreferanse, ikke fotografi.",
+    "file": "bilder/kort/people/antenor_angeloni_illustration.webp",
+    "sha256": "74550ffb6b99b9cf61fc47ca23b5ed40e46accbaaa42dae053bfa5c575935555"
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "4/4",
+    "fact_review": "passed",
+    "editorial_review": "passed",
+    "source_verified_at": "2026-12-20",
+    "validator_version": "1.0.0",
+    "current_status": "ready_people_v1"
+  }
+}

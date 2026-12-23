@@ -1,0 +1,145 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "eder_citadin_martins",
+  "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
+  "identity": {
+    "canonical_identity": "Éder Citadin Martins, den italiensk-brasilianske fotballspilleren og Criciúma-direktøren; ikke Éderzito Lopes.",
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "e_id",
+      "claim": "Éder Citadin Martins er fotballspilleren Éder som er identifisert i Sampdoria-fotoet.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:EderCitadin.png",
+      "source_location": "Beskrivelse, kreditering og Wikimedia-identitet",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "e_goal",
+      "claim": "Éder scoret ett av Criciúmas to mål i 2–1-kampen mot Ituano i 2023.",
+      "source_url": "https://www.criciuma.com.br/noticias/o-clube/elenco-se-reapresenta-apos-a-vitoria-3",
+      "source_location": "Innledningen 08.05.2023",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "e_meeting",
+      "claim": "Éder Citadin deltok som klubbdirektør 17.12.2025 ved presentasjonen av Thiago Gasparino på CT Antenor Angeloni.",
+      "source_url": "https://www.criciuma.com.br/noticias/o-clube/executivo-thiago-gasparino-e-apresentado-oficialmente",
+      "source_location": "Innledningen, dato, rolle og presserom",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "e_shirt",
+      "claim": "Éder Citadin og Emerson Almeida overrakte klubbtrøya til Thiago Gasparino i CTs presserom.",
+      "source_url": "https://www.criciuma.com.br/noticias/o-clube/executivo-thiago-gasparino-e-apresentado-oficialmente",
+      "source_location": "Innledningen, overrekkelsen",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "e_academy_talk_2023",
+      "claim": "Éder møtte U15- og U17-spillerne i treningssenterets auditorium og fortalte om sin egen vei fra talentavdelingen til profesjonell fotball.",
+      "source_url": "https://www.criciuma.com.br/noticias/o-clube/eder-fala-sobre-sua-trajetoria-para-os-atletas-da-base",
+      "source_location": "Klubbens referat 14.08.2023, første avsnitt: auditorium, klubbprosjekt og U15/U17",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-21",
+      "status": "verified",
+      "evidence_level": "explicit"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "e_id"
+    ],
+    "year": [
+      "e_meeting"
+    ],
+    "kindLabel": [
+      "e_id",
+      "e_meeting"
+    ],
+    "placeId": [
+      "e_meeting"
+    ],
+    "places[criciuma_ct_antenor_angeloni]": [
+      "e_meeting"
+    ],
+    "source_urls": [
+      "e_id",
+      "e_goal",
+      "e_meeting",
+      "e_shirt",
+      "e_academy_talk_2023"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "e_goal",
+          "e_meeting"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "e_goal"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "e_meeting"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "e_shirt"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "e_academy_talk_2023"
+        ]
+      }
+    ]
+  },
+  "image_provenance": {
+    "source": "wikimedia_commons",
+    "file": "bilder/kort/people/eder_citadin_martins.webp",
+    "sha256": "33cb2e41c40af61fe4120b79a1a294eb50229c6077449ab82b2b132ae4bc3b09",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:EderCitadin.png"
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "5/5",
+    "fact_review": "passed",
+    "editorial_review": "passed",
+    "source_verified_at": "2026-12-20",
+    "validator_version": "1.0.0",
+    "current_status": "ready_people_v1"
+  }
+}

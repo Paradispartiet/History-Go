@@ -1,0 +1,142 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "luiz_felipe_scolari",
+  "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
+  "identity": {
+    "canonical_identity": "Luiz Felipe Scolari, den kildeidentifiserte fotballtreneren i klubbens rapporter.",
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "ls_manager",
+      "claim": "Luiz Felipe Scolari tok over som Criciúma-trener i andre runde av Copa do Brasil 1991 og trente klubben til tittel.",
+      "source_url": "https://www.criciuma.com.br/noticias/o-clube/o-feito-fantastico-de-1991",
+      "source_location": "Innledningen, avsnitt «Na segunda fase» og finalen",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "ls_final",
+      "claim": "Criciúma spilte 1–1 mot Grêmio borte og 0–0 i returoppgjøret på Heriberto Hülse i 1991-finalen.",
+      "source_url": "https://www.criciuma.com.br/noticias/o-clube/o-feito-fantastico-de-1991",
+      "source_location": "De to avsluttende finaleavsnittene",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "ls_visit",
+      "claim": "Luiz Felipe Scolari og Cícero Souza besøkte CT Antenor Angeloni 12. april 2019 og så deler av førstelagets trening.",
+      "source_url": "https://www.criciuma.com.br/noticias/o-clube/presidente-jaime-dal-farra-recebe-a-visita-de-felipao",
+      "source_location": "Innledningen og avsnittet om Gilson Kleina",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "ls_photo",
+      "claim": "Mattythewhites portrett viser Luiz Felipe Scolari 18. oktober 2008, ikke finalen i 1991 eller besøket i 2019.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Luiz_Felipe_Scolari_18-10-2008_1.jpg",
+      "source_location": "Summary, datofelt og Licensing",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-20",
+      "status": "verified",
+      "evidence_level": "explicit"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "ls_manager",
+      "ls_photo"
+    ],
+    "kindLabel": [
+      "ls_manager"
+    ],
+    "year": [
+      "ls_manager",
+      "ls_final"
+    ],
+    "placeId": [
+      "ls_final"
+    ],
+    "places[criciuma_estadio_heriberto_hulse]": [
+      "ls_final"
+    ],
+    "places[criciuma_ct_antenor_angeloni]": [
+      "ls_visit"
+    ],
+    "source_urls": [
+      "ls_manager",
+      "ls_final",
+      "ls_visit",
+      "ls_photo"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "ls_manager"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "ls_visit"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "ls_manager"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "ls_final"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "ls_visit"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "ls_photo"
+        ]
+      }
+    ]
+  },
+  "image_provenance": {
+    "source": "wikimedia_commons",
+    "file": "bilder/people/criciuma/luiz_felipe_scolari_mattythewhite_2008.webp",
+    "sha256": "af1e460f83335d10078b7d7996c667d4ccaa3b701bb70f8dc7d13482439fb48a",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luiz_Felipe_Scolari_18-10-2008_1.jpg"
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "4/4",
+    "fact_review": "passed",
+    "editorial_review": "passed",
+    "source_verified_at": "2026-12-20",
+    "validator_version": "1.0.0",
+    "current_status": "ready_people_v1"
+  }
+}
