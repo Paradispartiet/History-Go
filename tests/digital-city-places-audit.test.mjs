@@ -53,6 +53,8 @@ const approvedIds = [
   'criciuma_pavilhao_jose_ijair_conti',
   'criciuma_ct_antenor_angeloni',
   'criciuma_ginasio_walmir_orsi',
+  'criciuma_rio_criciuma',
+  'criciuma_parque_ecologico_jose_milanese',
 ];
 const ownerFile = id => cityManifest.places.files.find(p => p.endsWith('/' + id + '.json'));
 const evidenceFile = id => evidenceDirectory + '/' + id + '.json';
@@ -65,7 +67,7 @@ function readCriciuma(ids, edits = new Map()) {
   });
 }
 
-test('all seven source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
+test('all nine source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
   assert.equal(readCriciuma([]).places.length, 0);
   const actual = readCriciuma(approvedIds).places;
   assert.deepEqual(actual.map(x => x.id).sort(), [...approvedIds].sort());
@@ -105,7 +107,26 @@ test('verified branch fails closed for missing evidence, invalid source, unlocke
     {...e, sourceEvidence: e.sourceEvidence.map(x => x.url.includes('openstreetmap.org') ? x : ({...x, url:'https://example.com/unrelated'}))},
     {...e, currentCoordinate: {...e.currentCoordinate, coordType: 'wrong'}}
   ]) assert.throws(() => readCriciuma([id],new Map([[evidenceFile(id),bad]])), /Cannot expose digital city place/);
-  for (const id of ['criciuma_parque_ecologico_jose_milanese','criciuma_rio_criciuma','criciuma_museu_zoologia']) assert.throws(() => readCriciuma([id]), /Cannot expose digital city place/);
+  // The two approved Nature evidence-backed anchors must pass only in their exact owner/evidence pairing.
+  for (const id of ['criciuma_rio_criciuma','criciuma_parque_ecologico_jose_milanese']) {
+    const owner = readActual(ownerFile(id)), evidence = readActual(evidenceFile(id));
+    assert.equal(readCriciuma([id]).places[0].id, id);
+    for (const bad of [
+      {...owner, physicalVisitDisabled:false},
+      {...owner, coordStatus:'needs_source'},
+      {...owner, sourceObjectId:undefined},
+      {...owner, lat:owner.lat+0.0001},
+      {...owner, coordRole:'unlock_point'},
+    ]) assert.throws(() => readCriciuma([id],new Map([[ownerFile(id),bad]])), /Cannot expose digital city place/);
+    for (const bad of [null, {...evidence, sourceEvidence:[]}, {...evidence, currentCoordinate:{...evidence.currentCoordinate, lon:0}}])
+      assert.throws(() => readCriciuma([id],new Map([[evidenceFile(id),bad]])), /Cannot expose digital city place/);
+  }
+  // Five remaining Nature candidates must never be admitted just by inclusion or a fabricated lock.
+  for (const id of ['criciuma_apa_bosque_do_repouso','criciuma_apa_morro_albino_estevao','criciuma_morro_cechinel','criciuma_morro_casagrande_morro_do_ceu','criciuma_museu_zoologia']) {
+    assert.throws(() => readCriciuma([id]), /Cannot expose digital city place/);
+    const owner=readActual(ownerFile(id));
+    assert.throws(() => readCriciuma([id], new Map([[ownerFile(id), {...owner, physicalVisitDisabled:true}]])), /Cannot expose digital city place/);
+  }
   assert.throws(() => readCriciuma([id,id]), /[Dd]uplicate|Cannot expose digital city place/);
   assert.throws(() => readCriciuma(['criciuma_missing']), /incomplete/);
 });
@@ -147,7 +168,7 @@ test('admitted verified coordinates do not become GPS targets even at the exact 
   }
 });
 
-test('actual compiled physical visit service rejects supplied owners and id-only records for all seven admitted places', () => {
+test('actual compiled physical visit service rejects supplied owners and id-only records for all nine admitted places', () => {
   const places = readCriciuma(approvedIds).places;
   const visited = {};
   let writes = 0;
