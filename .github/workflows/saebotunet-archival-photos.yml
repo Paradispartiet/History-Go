@@ -8,6 +8,10 @@ on:
       - 'data/places/historie/vestland/etne/stodle_kyrkje.json'
       - 'data/runtime/place-open/stodle_kyrkje.json'
       - 'bilder/places/stodle-kyrkje*.webp'
+      - 'data/places/historie/vestland/etne/grindheim_kyrkje_etne.json'
+      - 'data/runtime/place-open/grindheim_kyrkje_etne.json'
+      - 'bilder/places/grindheim-kyrkje-etne*.webp'
+      - 'js/fagverk-sted.js'
       - 'js/ui/place-card-image-viewer.js'
       - 'tests/saebotunet-archival-photos-browser.mjs'
       - '.github/workflows/saebotunet-archival-photos.yml'
@@ -30,4 +34,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: node tests/saebotunet-archival-photos-browser.mjs
-      - run: node tests/saebotunet-archival-photos-browser.mjs --stodle
+      - if: ${{ !cancelled() }}
+        run: node tests/saebotunet-archival-photos-browser.mjs --stodle
+      - if: ${{ !cancelled() }}
+        run: node tests/saebotunet-archival-photos-browser.mjs --grindheim

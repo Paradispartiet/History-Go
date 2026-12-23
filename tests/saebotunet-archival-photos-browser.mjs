@@ -5,11 +5,11 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 const root=path.resolve(process.argv.slice(2).find(arg=>!arg.startsWith('--'))||process.cwd());
 const require=createRequire(path.join(root,'package.json'));
-const id=process.argv.includes('--stodle')?'stodle_kyrkje':'saebotunet_etne', rel='data/places/historie/vestland/etne/'+id+'.json';
+const id=process.argv.includes('--grindheim')?'grindheim_kyrkje_etne':process.argv.includes('--stodle')?'stodle_kyrkje':'saebotunet_etne', rel='data/places/historie/vestland/etne/'+id+'.json';
 const p=JSON.parse(fs.readFileSync(path.join(root,rel)));
 assert.equal(p.id,id);
 assert.equal(p.fagverk.status,'curated');
-assert.equal(p.externalLinks.length,5);
+assert.equal(p.externalLinks.length,id==='grindheim_kyrkje_etne'?6:5);
 const runtime='data/runtime/place-open/'+id+'.json';
 const media=[['image','imageMeta'],['frontImage','frontImageMeta']];
 assert.equal(new Set(media.map(([_,key])=>p[key].sourcePage)).size,2);
@@ -45,8 +45,36 @@ try{
     for(const [name,width,height,isMobile] of [['phone',390,844,true],['desktop',1440,960,false]]){
       const context=await browser.newContext({viewport:{width,height},isMobile,hasTouch:isMobile,locale:'nb-NO',serviceWorkers:'block'});
       await context.addInitScript(()=>{localStorage.setItem('hg_onboarding_shown_v1','1');localStorage.setItem('HG_TEST_MODE','1');localStorage.setItem('hg_lang','nb');});
+      let page,activeField='before viewer';
       try{
-        const page=await context.newPage();
+        page=await context.newPage();
+        await page.addInitScript(()=>{
+          // Keep a bounded, read-only trace of the viewer lifetime. No waits,
+          // synthetic clicks or changes to the page's modal/scroll behavior.
+          const trace=[]; window.__hgPhotoTrace=trace;
+          function snapshot(event,stack=''){
+            const dialog=document.getElementById('pcImageViewer'); if(!dialog)return;
+            const card=document.getElementById('placeCard');
+            const button=dialog.querySelector('button[autofocus]');
+            const rect=e=>{const r=e?.getBoundingClientRect();return r?[r.x,r.y,r.width,r.height]:null;};
+            const br=rect(button);const hit=br?document.elementFromPoint(br[0]+br[2]/2,br[1]+br[3]/2):null;
+            const images=['pcHeaderImage','pcFrontImage'].map(id=>{const e=document.getElementById(id);return {id,src:e?.currentSrc,box:rect(e),visible:e&&getComputedStyle(e).visibility,expand:e?.parentElement?.querySelector('.pc-photo-expand')?.isConnected};});
+            trace.push({ms:Math.round(performance.now()),event,stack:stack.slice(0,900),open:dialog.open,modal:dialog.matches(':modal'),dialog:rect(dialog),button:br,hit:hit?.id||hit?.className||hit?.tagName,place:card?.dataset.currentPlaceId,cardClass:card?.className,cardHidden:card?.getAttribute('aria-hidden'),full:dialog.querySelector('img')?.currentSrc,images,scroll:[scrollX,scrollY],viewport:[visualViewport?.offsetTop,visualViewport?.height]});
+            if(trace.length>32)trace.shift();
+          }
+          for(const method of ['showModal','close']){
+            const original=HTMLDialogElement.prototype[method];
+            HTMLDialogElement.prototype[method]=function(...args){
+              if(this.id==='pcImageViewer')snapshot(method+':before',new Error().stack||'');
+              const result=Reflect.apply(original,this,args);
+              if(this.id==='pcImageViewer')snapshot(method+':after');
+              return result;
+            };
+          }
+          for(const event of ['close','cancel','pointerdown','touchstart','scroll'])document.addEventListener(event,e=>{
+            if(e.target?.id==='pcImageViewer'||document.getElementById('pcImageViewer')?.open)snapshot(event);
+          },{capture:true,passive:true});
+        });
         const seen=page.waitForResponse(r=>r.url()===base+'/'+runtime&&r.ok(),{timeout:45000});
         await Promise.all([page.goto(base+'/index.html?hgTest=1#/place/'+id,{waitUntil:'domcontentloaded',timeout:45000}),seen]);
         payload((await (await seen).json()).place);
@@ -58,6 +86,7 @@ try{
           check(await page.locator('#pcHeaderHero .pc-photo-caption').innerText().then(s=>s.includes(p.imageMeta.historicalCaption)),name+': visible archival image caption');
         }
         for(const [field,key] of media){
+          activeField=field;
           const label = field === 'image' ? /^Forstørr toppbilde/ : /^Forstørr frontbilde/;
           await page.getByRole('button',{name:label}).click({timeout:15000});
           const viewer=page.locator('#pcImageViewer[open]');
@@ -87,12 +116,29 @@ try{
           const displayed=await fag.locator('img').evaluateAll((imgs,src)=>imgs.some(img=>img.currentSrc.endsWith('/'+src)&&img.naturalWidth>0&&img.getClientRects().length>0),p[field]);
           if(displayed)check(await visibleCredit(fag,'main',p[key].sourcePage,p[key].creator),name+': visible Fagverk credit for '+field);
         }
+        if(id==='grindheim_kyrkje_etne'){
+          // Each active photo has its own credit row. A credit in the general
+          // reference list, or the non-Norwegian 3.0 deed, is not enough.
+          for(const [field,key] of media){
+            const rows=fag.locator('.hg-active-photo-credit').filter({has:fag.locator('a[href="'+p[key].sourcePage+'"]')});
+            check(await rows.count()===1,name+': exactly one Fagverk credit row for '+field);
+            if(await rows.count()===1){
+              check(await rows.isVisible()&&await rows.innerText().then(t=>t.includes(p[key].creator)&&t.includes(p[key].transformation)),name+': visible author and transformation for '+field);
+              const license=rows.getByRole('link',{name:'CC BY-SA 3.0 NO',exact:true});
+              check(await license.isVisible()&&await license.getAttribute('href')===p[key].licenseUrl,name+': exact Norwegian license for '+field);
+            }
+          }
+        }
         if(id==='stodle_kyrkje'){
           const archive=p.frontImageMeta.sourcePage;
           check(await fag.locator('main a').evaluateAll((links,archive)=>links.some(a=>a.href===archive&&a.getClientRects().length>0),archive),name+': archive linked among Fagverk sources');
         }
         check(await fag.locator('#fagverkPlaceMapLink').getAttribute('href').then(x=>x?.includes(id)),name+': map link returns to same place');
-      }catch(error){fail.push(name+': '+error.message.slice(0,2200));}
+      }catch(error){
+        const trace=await page?.evaluate(()=>window.__hgPhotoTrace||[]).catch(()=>[]);
+        console.log('Viewer failure trace '+id+' '+name+' '+activeField+': '+JSON.stringify(trace));
+        fail.push(name+' '+activeField+': '+error.message.slice(0,2200));
+      }
       finally{await context.close();}
     }
     assert.deepEqual(fail,[],'Applying the release gate requires visible credit, not only metadata');

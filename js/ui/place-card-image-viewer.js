@@ -20,6 +20,8 @@
   const caption = viewer.querySelector("p");
   let active = null;
   let pending = false;
+  let hiddenCloseTimer;
+  const cancelHiddenClose = () => { clearTimeout(hiddenCloseTimer); hiddenCloseTimer = undefined; };
 
   // Keep the caption directly beneath landscape photos even on tall screens.
   function fitCaption() {
@@ -45,6 +47,7 @@
   viewer.addEventListener("keydown", event => event.stopPropagation());
   viewer.addEventListener("close", () => {
     if (viewer.open) return;
+    cancelHiddenClose();
     if (active && active.placeId === card.dataset.currentPlaceId) active.button.focus({ preventScroll:true });
     active = null;
     full.removeAttribute("src");
@@ -107,8 +110,10 @@
       return { source: source[0] };
     }
 
-    if (meta.source === "wikimedia_commons" && meta.license === "CC BY-SA 4.0" &&
-        meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/4.0/" &&
+    const hasCommonsLicense =
+      (meta.license === "CC BY-SA 4.0" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/4.0/") ||
+      (meta.license === "CC BY-SA 3.0 NO" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en");
+    if (meta.source === "wikimedia_commons" && hasCommonsLicense &&
         typeof meta.creator === "string" && meta.creator.trim() && meta.credit.includes(meta.creator) &&
         typeof meta.transformation === "string" && meta.transformation.trim()) {
       try {
@@ -147,6 +152,7 @@
   }
 
   function open(image, button) {
+    cancelHiddenClose();
     const preview = image.currentSrc || image.src;
     const larger = image.dataset.fullSrc || image.dataset.fullImage ||
       image.closest(".pc-aerial-photo a")?.href || preview;
@@ -178,11 +184,34 @@
     return button;
   }
 
+  function currentRoots() {
+    return card.matches(".is-unified-place.is-place-sheet-direct") && card.getAttribute("aria-hidden") !== "true"
+      ? [...card.querySelectorAll(".pc-sheet-shell, dialog[open]"), ...document.querySelectorAll(popup)] : [];
+  }
+
   function sync() {
     pending = false;
     const wanted = new Set();
-    const roots = card.matches(".is-unified-place.is-place-sheet-direct") && card.getAttribute("aria-hidden") !== "true"
-      ? [...card.querySelectorAll(".pc-sheet-shell, dialog[open]"), ...document.querySelectorAll(popup)] : [];
+    const roots = currentRoots();
+    if (viewer.open && active) {
+      if (active.placeId !== card.dataset.currentPlaceId ||
+          card.dataset.userCollapsedPlaceId === active.placeId) {
+        cancelHiddenClose();
+        viewer.close();
+      } else if (!roots.length) {
+        // Background hydration temporarily hides and reopens the same sheet.
+        // Match the sources modal's grace period; never delay explicit
+        // navigation/collapse and never keep a permanently hidden card's photo.
+        if (hiddenCloseTimer === undefined) hiddenCloseTimer = setTimeout(() => {
+          hiddenCloseTimer = undefined;
+          if (viewer.open && active && !currentRoots().length) viewer.close();
+          schedule();
+        }, 250);
+        return;
+      } else {
+        cancelHiddenClose();
+      }
+    }
     for (const root of roots) for (const image of root.querySelectorAll("img")) {
       // Badge artwork is an identity marker, not an expandable photograph.
       if (image.closest("#pcBadgesIcon, .pc-badge-round-img, .pc-underbadge-thumb")) continue;
@@ -258,7 +287,7 @@
   });
   observer.observe(document.body, {subtree:true, childList:true, attributes:true,
     attributeFilter:["open","src","srcset","alt","data-caption","data-credit","data-image-credit",
-      "hidden","aria-hidden","class","data-current-place-id"]});
+      "hidden","aria-hidden","class","data-current-place-id","data-user-collapsed-place-id"]});
   document.addEventListener("load", event => {
     if (event.target instanceof HTMLImageElement && (card.contains(event.target) || event.target.closest(popup))) schedule();
   }, true);

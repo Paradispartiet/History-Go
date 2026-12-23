@@ -301,21 +301,28 @@
       const path = text(place?.[field]);
       const meta = place?.[field + "Meta"];
       const license = /^CC BY-SA (3\.0|4\.0)$/.exec(text(meta?.license));
+      const norway = text(meta?.license) === "CC BY-SA 3.0 NO";
+      const norwayDeed = "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en";
+      if (norway && (meta.source !== "wikimedia_commons" ||
+          meta.licenseUrl !== norwayDeed || meta.assetType !== "documentary_photo" ||
+          !text(meta.creator) || !text(meta.credit).includes(text(meta.creator)))) return "";
       const transformation = text(meta?.transformation || meta?.localCopyNote || meta?.note);
       if (!/^bilder\/places\/[a-z0-9_/-]+\.(webp|png|jpe?g)$/i.test(path) || path.includes("..") ||
-          !license || !text(meta?.creator || meta?.author) || !text(meta?.credit) || !transformation) return "";
+          (!license && !norway) || !text(meta?.creator || meta?.author) || !text(meta?.credit) || !transformation) return "";
       let source;
       try {
         const url = new URL(text(meta.sourcePage || meta.source));
         const commons = url.origin === "https://commons.wikimedia.org" && url.pathname.startsWith("/wiki/File:");
         const localHistory = url.origin === "https://lokalhistoriewiki.no" && url.pathname.startsWith("/wiki/Fil:");
         if ((!commons && !localHistory) || url.username || url.password) return "";
+        if (norway && (!commons || url.search || url.hash ||
+            !/^\/wiki\/File:[^/]+\.(?:jpe?g|png|tiff?|webp)$/i.test(decodeURIComponent(url.pathname)))) return "";
         source = url.href;
       } catch { return ""; }
       const illustration = meta.imageKind === "illustration" || meta.source === "history_go_editorial_illustration";
       const disclosure = illustration ? " · Illustrasjon – ikke fotografi" : "";
       const sourceLabel = illustration ? "Fotoreferanse" : "Originalfoto";
-      const licenseUrl = `https://creativecommons.org/licenses/by-sa/${license[1]}/`;
+      const licenseUrl = norway ? norwayDeed : `https://creativecommons.org/licenses/by-sa/${license[1]}/`;
       return `<li class="hg-active-photo-credit"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(meta.credit)}${disclosure} · <a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a> · <a href="${licenseUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(meta.license)}</a><p>${escapeHtml(transformation)}</p></li>`;
     }).filter(Boolean);
     return rows.join("");
