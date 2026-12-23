@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_avenida_centenario",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_07/criciuma_avenida_centenario.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.6802256,
+    "lon": -49.3679143,
+    "r": 260,
+    "coordStatus": "verified_geometry",
+    "coordSource": "Municipal DTT Croqui 24.09.2018 p.9, Ponto 9; current OSM shared named way node 1028993323",
+    "coordType": "documented_named_street_segment_anchor",
+    "coordNote": "Kartanker på den navngitte Avenida Centenário ved Rua Marechal Deodoro, på et felles OSM-veipunkt som er kontrollert mot kommunens daterte tekniske kryssplan (punkt 9, 24.09.2018). Dette er ett dokumentert delstrekningsanker, ikke hele avenyens avgrensning, gangrute, fotgjengerposisjon eller besøksinngang. Fysisk besøk sperret; opprinnelig radius beholdt som områdevisning uten GPS-innsjekk."
+  },
+  "previousCoordinate": {
+    "lat": -28.679,
+    "lon": -49.3681,
+    "r": 260,
+    "coordStatus": "needs_source",
+    "coordSource": "criciuma_geometry_required:avenida_centenario_former_railway_corridor",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Official municipal history resolves the former railway corridor and the start of central-track removal on 5 April 1975. The current point is only a representative marker; exact line geometry or a documented segment anchor is required before verification."
+  },
+  "identity": {
+    "name": "Avenida Centenário",
+    "scope": "named road segment anchor only",
+    "currentOSMNode": "1028993323",
+    "nodeVersion": "9",
+    "sharedNamedWays": [
+      {
+        "id": "165550190",
+        "version": "20",
+        "name": "Avenida Centenário"
+      },
+      {
+        "id": "246784317",
+        "version": "7",
+        "name": "Avenida Centenário"
+      },
+      {
+        "id": "165524096",
+        "version": "17",
+        "name": "Rua Marechal Deodoro"
+      }
+    ],
+    "secondIntersectionNode": "1770787325",
+    "officialPlanPoint": [
+      -28.680283333333335,
+      -49.36768611111111
+    ],
+    "toOfficialPointM": 23.17,
+    "secondIntersectionToOfficialPointM": 29.25
+  },
+  "oldToAnchorM": 137.48,
+  "previousOwnerBlob": "25baff270b5604941edd79a9f3afe5cae8ddf58a",
+  "physicalVisitDisabled": true,
+  "sourceEvidence": [
+    {
+      "url": "https://www.dtt.criciuma.sc.gov.br/files/croqui-fiscalizacao-focalle.pdf#page=9",
+      "sha256": "20f6f7a4bcf882924efdb266728271d8e9a5c7ff37ae9f603e793eb47084733d",
+      "role": "Municipal traffic plan page 9 visually verified: both named adjoining intersections and coordinate for point 9. Not current crossing access."
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/1028993323",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "sha256": "ee0a0804bcde9666b54d25adb30592fd182b2f11170c8662bdb388dcd66b2100",
+      "role": "Current shared named avenue / Marechal Deodoro node, verified geometry of one segment"
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/1770787325",
+      "role": "Independent second junction named in the official point 9 plan"
+    }
+  ],
+  "limitations": [
+    "Official plan point is distinct from OSM intersection node; not silently substituted.",
+    "No inference of entire highway geometry, pedestrian route, physical visit or digital opt-in."
+  ]
+}
