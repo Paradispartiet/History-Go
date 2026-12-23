@@ -1352,6 +1352,18 @@
     {
       "placeId": "vollen_maudbukta",
       "src": "bilder/kart/steder/vollen_maudbukta-v1.webp"
+    },
+    {
+      "placeId": "sagene_kirke",
+      "src": "bilder/kart/steder/sagene_kirke-v2.webp"
+    },
+    {
+      "placeId": "sagene_brannstasjon",
+      "src": "bilder/kart/steder/sagene_brannstasjon-archive-v1.webp"
+    },
+    {
+      "placeId": "frysjadammen",
+      "src": "bilder/kart/steder/frysjadammen.webp"
     }
   ],
   "candidates": [
@@ -1466,17 +1478,19 @@
       "src": "bilder/kart/steder/frysjadammen.webp",
       "gitBlob": "4e064ef7f831b04857a428e816d1fbbf739efd47",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "identity_review",
+      "review": "approved_stylized_landmark",
       "canonicalName": "Oset slusebru – damanlegget ved Maridalsoset",
       "placeIdVerified": true,
-      "reviewNote": "Canonical name differs from legacy file ID; verify exact physical motif before approval.",
+      "reviewNote": "Legacy canonical ID retained; exact Oset slusebru motif established against source and confirmed by map/PlaceCard tests.",
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "oblique",
-        "note": "Bru og sluseanlegg sett fra siden; kontroller identitet Oset slusebru.",
-        "approved": false,
-        "date": "2026-12-08"
-      }
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "4e064ef7f831b04857a428e816d1fbbf739efd47",
+        "reference": "https://oslobyleksikon.no/side/Oset_slusebru; https://www.openstreetmap.org/way/79506476",
+        "date": "2026-12-23",
+        "note": "Existing legacy version corresponds to Kjell Egil Sterten photo: wooden walkway on concrete supports with horizontal dark railing, central triangular bracing descending into water and manually operated wheel. More source faithful than v2 (vertical sluse/gate above parapet) and archive v1 (wrong building/dam). Canonical ID remains legacy frysjadammen but actual title is Oset slusebru; preserve variants. Existing legacy WebP 256×171, no artificial enlargement; crisp at typical map marker and 100–160px card width, original source history preserved. Natural file width exceeds the configured 220px maximum. 512px regeneration only from original or source-specific illustration after cap if actually needed. Remote source and map geometry checks only; no changes to canonical point, radius, coordinate trust or visit status. Actual app map and PlaceCard selection/image 4/4 on mobile390 and desktop1440, dots and badges, plus nearby place controls across both modes. Original/other variants retained."
+      },
+      "approved": true
     },
     {
       "placeId": "glads_molle",
@@ -6469,15 +6483,15 @@
       "sha256": "4e3085427774d8c68da2c2d95d44d504da537325ccecc439f35e47a239b1ebc5",
       "gitBlob": "e6ca5d5427bde2dc055887b1f43d60bd2eeba022",
       "bytes": 67440,
-      "review": "canonical_id_review",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "visualReview": {
-        "approved": false,
-        "status": "canonical_id_review",
+        "approved": true,
+        "status": "approved_stylized_landmark",
         "reviewedGitBlob": "e6ca5d5427bde2dc055887b1f43d60bd2eeba022",
-        "date": "2026-12-09",
-        "reference": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/aktuelt/ny-rekord-i-sagene/ ; https://www.visitoslo.com/en/product/?tlp=2979013 ; https://snl.no/Sagene_kirke ; https://digitaltmuseum.no/011014330321/grabeinsletta-med-sagene-kirke",
-        "note": "V2 corrects clock faces to triangular copper gables at the base of central spire, and includes paired western conical towers, circular rose-window openings and projected entrance. Recognizable symbolic church silhouette; proportions, decorative details, exact ground plan and orientation remain unverified. No canonical church Place ID exists; see issue #7820. Preserve V1 and keep V2 inactive until place creation and visual acceptance."
+        "reference": "https://snl.no/Sagene_kirke; https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/ ; https://www.visitoslo.com/en/product/?tlp=2979013 ; https://digitaltmuseum.no/011014330321/grabeinsletta-med-sagene-kirke",
+        "date": "2026-12-23",
+        "note": "V2 retains the recognizable brick facade, rose windows, paired copper turrets, central gables and clocks. Unlike V1, the clock placement matches the exterior reference. The geometry remains stylized, not architectural survey. Preserve V1. OSM mapped public sidewalk 19.69 m from canonical point (r60); actual accessibility not measured on site. Remote source and map geometry checks only; no changes to canonical point, radius, coordinate trust or visit status. Actual app map and PlaceCard selection/image 4/4 on mobile390 and desktop1440, dots and badges, plus nearby place controls across both modes. Original/other variants retained."
       },
       "canonicalName": "Sagene kirke",
       "placeFile": "data/places/religion/oslo/sagene_kirke/sagene_kirke.json"
@@ -7177,12 +7191,15 @@
       "sha256": "f5c61c36cb68460e2dd54a006f44f2498e8a35662e31b453e0799544b1703b97",
       "gitBlob": "bd955286e8509ac849b52f5240ab18c527627314",
       "bytes": 43588,
-      "review": "canonical_id_review",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "visualReview": {
-        "approved": false,
-        "status": "canonical_id_review",
-        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "bd955286e8509ac849b52f5240ab18c527627314",
+        "reference": "https://www.opak.no/prosjekter/sagene-brannstasjon; https://oslobyleksikon.no/side/Sagene_brannstasjon; https://virksomhet.brreg.no/nb/oppslag/underenheter/976820525; https://www.oslo.kommune.no/etater-foretak-og-ombud/brann-og-redningsetaten",
+        "date": "2026-12-23",
+        "note": "OPAK exterior photo shows pale stucco, twin hipped orange tiled roofs, central three arched doors and fire station name. Existing art matches these features, but simplifies windows/chimneys and adds a decorative plaque. Acceptable stylization; no reconstruction claim. Public mapped sidewalk 31.58 m from anchor (r60); active emergency station, viewing only from public sidewalk, no entry or obstructing emergency access. Remote source and map geometry checks only; no changes to canonical point, radius, coordinate trust or visit status. Actual app map and PlaceCard selection/image 4/4 on mobile390 and desktop1440, dots and badges, plus nearby place controls across both modes. Original/other variants retained."
       },
       "canonicalName": "Sagene brannstasjon",
       "placeFile": "data/places/by/oslo/sagene_brannstasjon/sagene_brannstasjon.json"
@@ -12560,6 +12577,90 @@
         "date": "2026-12-19",
         "reference": "https://mia.no/oslofjordmuseet/om-gammel",
         "note": "Historisk illustrasjon av sjøsettingen av Maud i Vollen, etter arkivfoto 019EE6EfCddLB hos MiA. Dette viser den historiske slippen og sjøsettingen, ikke hvordan bukta ser ut i dag. Stedets registrerte punkt ligger 6,57 m fra OSM-node 6593405632 ved Oslofjordmuseet, Chr. Jensens vei 8. Punkt og radius er uendret."
+      }
+    },
+    {
+      "placeId": "akershus_slott",
+      "src": "bilder/kart/steder/akershus_slott-v1.webp",
+      "variantId": "akershus_slott-v1",
+      "originalFilename": "akershus_slott-v1-original.png",
+      "originalSize": [
+        1774,
+        887
+      ],
+      "originalSha256": "e2f75ca64cd0f9caae0ba7393adf760ddc4827c143c7105293593d9db5e72088",
+      "width": 512,
+      "height": 256,
+      "sha256": "86214523ce265eac25b28271c4230154d157657f76e858a5755493c4a7885c60",
+      "gitBlob": "d34e9cb22f6933e5ac8eca552cc90455b93e8ed7",
+      "bytes": 121250,
+      "placeFile": "data/places/historie/oslo/places_historie/akershus_slott.json",
+      "canonicalName": "Akershus slott",
+      "review": "awaiting_activation_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_activation_review",
+        "reviewedGitBlob": "d34e9cb22f6933e5ac8eca552cc90455b93e8ed7",
+        "reference": "https://www.regjeringen.no/globalassets/upload/fad/vedlegg/statsforvaltning/ske_husrom.pdf#page=21 ; https://commons.wikimedia.org/wiki/File:Akershus_slott_fra_sj%C3%B8sida.jpg",
+        "date": "2026-12-23",
+        "note": "Stilisert slottsfasade sett fra sjøsiden; ikke festningen eller slottskirken. Kartmotiv undertrykkes ved tettliggende steder og separat valg må avklares. Original uendret."
+      }
+    },
+    {
+      "placeId": "etne_tinghus",
+      "src": "bilder/kart/steder/etne_tinghus-v1.webp",
+      "variantId": "etne_tinghus-v1",
+      "originalFilename": "etne_tinghus-v1-original.png",
+      "originalSize": [
+        2172,
+        724
+      ],
+      "originalSha256": "fb4d5b934266a67b11420c6b322d87283c9f5fbbb70e56e7f0783a39787c3545",
+      "width": 512,
+      "height": 166,
+      "sha256": "2d600f8b4a38b860dcf871f4e11dea231865c5e97100ec8d8c322bb3ac714f2e",
+      "gitBlob": "bc54b4b48b48c01eb79829b59d98caa92549d452",
+      "bytes": 91414,
+      "placeFile": "data/places/politikk/vestland/etne/etne_tinghus.json",
+      "canonicalName": "Etne Tinghus",
+      "review": "awaiting_activation_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_activation_review",
+        "reviewedGitBlob": "bc54b4b48b48c01eb79829b59d98caa92549d452",
+        "reference": "https://www.etne.kommune.no/_f/p1/iaba0c597-d60e-4a8b-83d5-4615b3b9c1a8/02-planomtale-etnesjoen-torg-og-kai-06112026.pdf#page=76",
+        "date": "2026-12-23",
+        "note": "Betongbygning med vindusbånd og utkraget hjørne, samme bygning som kommunens planomtale. Etnesjøen torg og kai og Ingvar Moe-bysten deler kartpunktet; hold separat valg. Original uendret."
+      }
+    },
+    {
+      "placeId": "laagdalsmuseet",
+      "src": "bilder/kart/steder/laagdalsmuseet-tarnlaven-v1.webp",
+      "variantId": "laagdalsmuseet-tarnlaven-v1",
+      "originalFilename": "Lagdalsmuseet-tarnlaven-original-v1.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "d4004aeaa8f8f8ff31a5e50c44ef92e96e52af94e91f12d39091c9ded71440eb",
+      "width": 512,
+      "height": 341,
+      "sha256": "0d88a71cfeebcce530f7f00ff1cd310d90fbfb6e06680187e19d650e7221e06e",
+      "gitBlob": "d7950dab598cfe870820124219189a64995b374d",
+      "bytes": 178132,
+      "placeFile": "data/places/historie/buskerud/places_historie_buskerud_batch4/laagdalsmuseet.json",
+      "canonicalName": "Lågdalsmuseet",
+      "review": "awaiting_activation_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_activation_review",
+        "reviewedGitBlob": "d7950dab598cfe870820124219189a64995b374d",
+        "reference": "https://digitaltmuseum.no/021058379708/lave ; https://buskerudmuseene.no/laagdalsmuseet/historien-til-lagdalsmuseet",
+        "date": "2026-12-23",
+        "note": "Den faktiske tårnlåven fra Haukeliløkka, ikke en separat steds-ID. Kartpunktet ligger 52,2 m utenfor det navngitte museumsområdet; hold koordinatavklaring. Original uendret."
       }
     }
   ]
