@@ -900,7 +900,36 @@
     "methods": "natur/methods_natur_canonical_v4_5.json",
     "supersetQuizMal": "natur/supersetQUIZMAL_natur.json",
     "quizStandard": "../quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
-    "quizQuestionSchema": "../quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    "quizQuestionSchema": "../quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+    "quizPackageSchema": "../quiz/regler/QUIZ_PACKAGE_SCHEMA_V1.json",
+    "quizProduction": {
+      "status": "pilot",
+      "required_inputs": [
+        "pensum",
+        "emner",
+        "fagkart",
+        "methods",
+        "supersetQuizMal",
+        "quizStandard",
+        "quizQuestionSchema"
+      ],
+      "context_builder": "scripts/build-quiz-production-context.mjs",
+      "profile_system": "adaptive_relative_superset",
+      "package_schema": "quizPackageSchema",
+      "context_artifact_root": "data/quiz/production_context",
+      "targets": {
+        "criciuma_rio_criciuma": {
+          "source_brief": "../quiz/production_briefs/natur/criciuma_rio_criciuma.json",
+          "context_artifact": "../quiz/production_context/natur/criciuma_rio_criciuma.json",
+          "quiz_file": "../quiz/natur/criciuma_rio_criciuma_sets.json"
+        },
+        "criciuma_parque_ecologico_jose_milanese": {
+          "source_brief": "../quiz/production_briefs/natur/criciuma_parque_ecologico_jose_milanese.json",
+          "context_artifact": "../quiz/production_context/natur/criciuma_parque_ecologico_jose_milanese.json",
+          "quiz_file": "../quiz/natur/criciuma_parque_ecologico_jose_milanese_sets.json"
+        }
+      }
+    }
   },
   "politikk": {
     "pensum": "politikk/politikkpensum_canonical_v4_5.json",

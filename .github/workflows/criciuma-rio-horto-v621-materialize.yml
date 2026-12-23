@@ -1,0 +1,44 @@
+name: Criciuma Rio Horto V621 one-time canonical Knowledge materialization
+on:
+  push:
+    branches:
+      - editorial/criciuma-rio-horto-v621-materialize
+    paths:
+      - '.github/workflows/criciuma-rio-horto-v621-materialize.yml'
+permissions:
+  contents: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: editorial/criciuma-rio-horto-v621-materialize
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Generate only the two canonical large artifacts and validate exact bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run knowledge:canonical:write
+          test "$(git hash-object data/knowledge/knowledge_units.generated.json)" = "38266b90f915c5e6d05f273b49a61a34db179a20"
+          test "$(git hash-object data/knowledge/concepts.generated.json)" = "5bb0402c6f0e9890ee17f492a2281d25ce8fe36f"
+          git diff --name-only
+          git diff --exit-code -- . ':!data/knowledge/knowledge_units.generated.json' ':!data/knowledge/concepts.generated.json'
+          node scripts/build-fagverk-release-manifest.mjs --check
+          node scripts/build-place-open-payloads.mjs --check
+          node --test tests/digital-city-places-audit.test.mjs
+      - name: Commit only generated canonical data and remove this materializer
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/knowledge/knowledge_units.generated.json data/knowledge/concepts.generated.json
+          git rm .github/workflows/criciuma-rio-horto-v621-materialize.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Materialize exact Rio and Horto Knowledge data"
+          git push origin HEAD:editorial/criciuma-rio-horto-v621-materialize

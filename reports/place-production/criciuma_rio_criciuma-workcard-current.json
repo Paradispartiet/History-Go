@@ -1,0 +1,91 @@
+{
+  "schema": "history_go_place_workcard_v2",
+  "place_id": "criciuma_rio_criciuma",
+  "category": "natur",
+  "status": "preflight",
+  "scope": "Brukergodkjent avgrenset digital publisering av dette stedet, 23.12.2026. Ingen fysisk adgang, GPS-innsjekk eller fysisk ferdigstatus.",
+  "production_profile": "standard",
+  "profile_status": "confirmed",
+  "profile_reason": "Nedbørfelt, dokumentert prøvedesign, vedlikehold og hydrologisk kildekritikk.",
+  "content_plan": {
+    "Story": "Elva som forsvant under byen",
+    "Flora": "2 kildedokumenterte artsreferanser, ingen nåtidsbestand eller lokale fotopåstander.",
+    "Fauna": "3 kildedokumenterte artsreferanser, ingen nåtidsbestand eller lokale fotopåstander.",
+    "Lesekort": "Ti av 21 kildespørsmål valgt uten duplikater.",
+    "Adgang": "Fysisk sperre sann, ingen GPS eller offentlig besøksrute.",
+    "Kartikon": "Arkivert original og 512 px WebP, eksakt variant godkjent for digital visning; sluttkontroll av faktisk kandidat kreves.",
+    "Quiz": "21+10 avgrenset digital quizprofil; én eldre privat Rio-finale erstattet med kildebelagt alternativ, samtlige Horto-spørsmål og 20 lesekortspørsmål beholdt; faktisk sluttkontroll kreves."
+  },
+  "rule_preflight": {
+    "schema": "history_go_place_rule_preflight_v1",
+    "status": "PASS",
+    "place_id": "criciuma_rio_criciuma",
+    "category": "natur",
+    "recorded_at": "2026-12-23T21:41:32.084Z",
+    "rule": "Files must be read in full before this evidence is recorded; hashes prove freshness, not comprehension.",
+    "files": [
+      {
+        "path": "docs/PLACE_PRODUCTION_CHECKLIST.md",
+        "sha256": "e3439d29b9a387e622c5840f69e3caac1377b1304d48206cbeb57a5112b27fe7"
+      },
+      {
+        "path": "docs/PLACE_PRODUCTION_CHECKLIST_REFERENCE_V1.md",
+        "sha256": "2fba6e0e7e6747b6c95266c57ca875ce7b6b2bfbe5e9e1abac79c02ad35aee0d"
+      },
+      {
+        "path": "docs/PLACE_PRODUCTION_PROFILES.md",
+        "sha256": "b42bb5cc086737acc0046d8d871c54f10b2b7fdf1d56cf0a447b02b9227feb8b"
+      },
+      {
+        "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+        "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213"
+      },
+      {
+        "path": "data/places/README_place_rounds.md",
+        "sha256": "9e7eb88f4c701b8588473e63bb03697762f3c178df7716acdc12a16d406c4525"
+      },
+      {
+        "path": "data/badges/index.json",
+        "sha256": "7a796a0902c6ec0f651241d062363f2dfd8a196e9eebfc78baf960e4f507fdbf"
+      },
+      {
+        "path": "data/badges/place_production_routing_v1.json",
+        "sha256": "97e1b78c1797a5194492ef16a66f3c9d3d5b543c093a35962fd60bbb7be3d721"
+      },
+      {
+        "path": "docs/PLACE_OBJECTS_CANONICAL.md",
+        "sha256": "fbd5e39905942e116c1fef9e375253c54f93d292b82bac03379d011f38fe93c6"
+      },
+      {
+        "path": "data/brands/brand_rules_v1_1.json",
+        "sha256": "c8009c5f872560c46a164d3399e193cd7fd33d80ecb70f37496f8ad1b89b786a"
+      },
+      {
+        "path": "data/badges/natur.json",
+        "sha256": "9402d441f5958cd71d3f8a06f4d563ac2fb505b58314d8dd5a6e6473fb27b94f"
+      }
+    ],
+    "contract_snapshot": {
+      "full_place_collection_count": 4,
+      "candidate_collections": [
+        "map",
+        "flora",
+        "fauna",
+        "destinations"
+      ],
+      "category_expression": "destinations",
+      "related_is_placecard_collection": false,
+      "no_filler": true,
+      "routing_order": [
+        "universal_canonical_core",
+        "primary_badge_family",
+        "active_underbadge_ids",
+        "place_specific_source_review",
+        "confirmed_production_profile",
+        "final_content_plan"
+      ]
+    }
+  },
+  "physical_closeout": "Ikke fysisk verifisert; kun kildeverifisert digitalt kartanker. GPS sperret.",
+  "tested_digital_scope": "V612 privat faktisk app og komponentkontroll: 21 fullquiz og 10 lesekort ved 390/820, kartikon og kildefaner, fysisk sperre. Faktisk kandidat må gjennom ny sluttkontroll og GitHub CI før publisering."
+}
