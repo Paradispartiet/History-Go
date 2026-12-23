@@ -1,0 +1,67 @@
+name: Isolated Oslo pointer diagnosis (not a release gate)
+on:
+  push:
+    branches: [diagnostic/criciuma-walmir-oslo-pointer-v594]
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: base
+            revision: e25e6ec2932cfdfb091346d97c6d0a251f4689e2
+          - label: candidate
+            revision: c5e29d39a21259cc99de5a742f0f918eb3a2092d
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Observe the exact first mobile pointer assertion with normal startup
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          src=Path('tests/oslo-batch04-v1-real-browser.mjs').read_text()
+          assert src.count('const selected = ids.filter((id,index)=>index%4===shard);')==1
+          src=src.replace('const selected = ids.filter((id,index)=>index%4===shard);','const selected = ["akershus_kaier"];')
+          src=src.replace('for (const width of [390,1440])','for (const width of [390])')
+          anchor='        assert.ok(point, "PlaceCard has no unobstructed pointer target");'
+          assert src.count(anchor)==1
+          instrument="""        const detail = await flip.evaluate(el => {
+            const rect=el.getBoundingClientRect();
+            const hits=[];
+            for(let y=0;y<innerHeight;y+=12) for(let x=0;x<innerWidth;x+=12) {
+              if(x<rect.left||x>rect.right||y<rect.top||y>rect.bottom) continue;
+              const hit=document.elementFromPoint(x,y);
+              hits.push({x,y,id:hit?.id,cls:String(hit?.className),belongs:el.contains(hit)});
+            }
+            const ancestors=[]; for(let n=el;n;n=n.parentElement) { const s=getComputedStyle(n); ancestors.push({id:n.id,cls:String(n.className),rect:n.getBoundingClientRect().toJSON(),overflow:s.overflow,z:s.zIndex,position:s.position,scrollTop:n.scrollTop}); }
+            return {rect:rect.toJSON(),viewport:{width:innerWidth,height:innerHeight},hits,ancestors};
+          });
+          fs.writeFileSync(path.join(out,"pointer.json"),JSON.stringify({point,detail},null,2));
+          await page.screenshot({path:path.join(out,"pointer.png")});
+          console.log("pointer",point);
+          """
+          src=src.replace(anchor,instrument+anchor)
+          src=src[:src.index('assert.equal(report.summary.checks,selected.length*2);')]+'assert.equal(report.summary.checks,1);assert.equal(report.summary.failed,0);assert.equal(report.summary.appErrors,0);\n'
+          Path('tests/_isolated-pointer-diagnostic.mjs').write_text(src)
+          PY
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          HG_QUIZCARD_OUT=artifacts/pointer-diagnosis CHROME_BIN="$CHROME_BIN" node tests/_isolated-pointer-diagnostic.mjs 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pointer-diagnosis-${{ matrix.label }}
+          path: artifacts/pointer-diagnosis/**
+          if-no-files-found: warn
+          retention-days: 7
