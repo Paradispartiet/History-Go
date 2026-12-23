@@ -1,0 +1,37 @@
+name: Build Akerselva activation outputs
+on:
+  push:
+    branches:
+      - release/akerselva-seven-20261223
+    paths:
+      - '.github/workflows/build-akerselva-activation.yml'
+permissions:
+  contents: write
+concurrency:
+  group: akerselva-activation-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run places:index:build
+      - run: npm run place-open:build
+      - run: node --test tests/akerselva-inactive-candidates.test.mjs
+      - run: npm run places:index:check && npm run place-open:check
+      - name: Save generated outputs to release branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- data/places/places_index.json data/runtime/place-open
+          git diff --cached --name-only
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com -c commit.gpgsign=false commit -m "Generate Akerselva place index and runtime payloads"
+          git push origin HEAD:refs/heads/release/akerselva-seven-20261223
