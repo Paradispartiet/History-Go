@@ -1,0 +1,622 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "vitenskap",
+  "targetId": "criciuma_satc",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 2803,
+    "selection_sha256": "7ba854d761c7ede6a40e9b608a702c8647333ce711e317c9a153974b40795769",
+    "category_id": "vitenskap",
+    "target_id": "criciuma_satc"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/vitenskap/vitenskappensum_canonical_v4_6.json",
+      "bytes": 38054,
+      "sha256": "8dcf44e57ed2428d8a912ada655c7dfe1bfbeef359096f19230ddaae0e59cad1",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/vitenskap/emner_vitenskap_canonical_v4_6.json",
+      "bytes": 1118366,
+      "sha256": "decf027266a4b72d1e969d3d536cb40229294adfac1b78e96fa6952ac24c7440",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/vitenskap/fagkart_vitenskap_canonical_v4_6.json",
+      "bytes": 343242,
+      "sha256": "1ed1b204695556ae596589f02cd479d973046d86a3622a82a4877ec638793546",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/vitenskap/methods_vitenskap_canonical_v4_6.json",
+      "bytes": 288840,
+      "sha256": "bedadf2a05dba8a28d86391a30feb7c93bf54fa6de884a39105f95f9fea0b45b",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/vitenskap/supersetQUIZMAL_vitenskap.json",
+      "bytes": 3719,
+      "sha256": "c2609742149096137554387425afb0bb2e95782231f2e769b5b7e111a7169203",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/vitenskap/criciuma_satc.json",
+      "bytes": 13441,
+      "sha256": "f430b25466ce9d58e04548416db11a313d34847a3e82f06d7a0fa5cd03c373e1"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_criciuma_satc.json",
+        "matches": 1,
+        "selection_bytes": 2994,
+        "selection_sha256": "bbb03def8e9520962730fcb6cd93a026fca5eda8a5ddf7b47f0d5c014f21cf0b"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/vitenskap/criciuma_satc_sets.json",
+  "source_registry": {
+    "a": {
+      "url": "https://www.alesc.sc.gov.br/agencia/noticia/satc-e-homenageada-por-seu-cinquentenario/",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "ALESCs jubileumsreportasje: stiftelse og formål"
+    },
+    "v": {
+      "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/view/264",
+      "source_type": "secondary",
+      "review_status": "reviewed",
+      "review_note": "Ribeiro og Freitas: arkivstudie om skolebiblioteket"
+    },
+    "s": {
+      "url": "https://www.alesc.sc.gov.br/diarios/pdf/6030dia.pdf#page=5",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Delstatsforsamlingens referat: SATC-lederen om skolen i 1963"
+    },
+    "n": {
+      "url": "https://hemeroteca.ciasc.sc.gov.br/oestadofpolis/1978/EST197819183.pdf#page=10",
+      "source_type": "secondary",
+      "review_status": "reviewed",
+      "review_note": "O Estado, 27. september 1978, side 10"
+    },
+    "e": {
+      "url": "https://www.sef.sc.gov.br/api-portal/Documento/ver/1972?origem=legado#page=4",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Santa Catarinas lovtidende: den tekniske læreplanen i 2022"
+    },
+    "l01": {
+      "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 01"
+    },
+    "l02": {
+      "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 02"
+    },
+    "l03": {
+      "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 03"
+    },
+    "l04": {
+      "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 04"
+    },
+    "l05": {
+      "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 05"
+    },
+    "l06": {
+      "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 06"
+    },
+    "l07": {
+      "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 07"
+    },
+    "l08": {
+      "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 08"
+    },
+    "l09": {
+      "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 09"
+    },
+    "l10": {
+      "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 10"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/vitenskap/",
+      "data/quizcards/vitenskap/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Offentlig folkebibliotek og SATCs skolebibliotek holdes adskilt. Ingen fasit gjelder dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett skiller institusjonens historie, kulturformidling og anvendt kildekritikk."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Ubekreftede år og adresser",
+    "Detaljert verneomfang uten originalvedtak"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 6,
+      "emner": 117,
+      "topic_hooks": 64,
+      "methods": 84
+    },
+    "candidate_emner": [
+      {
+        "id": "em_vit_fagmiljo_standarder",
+        "title": "Fagmiljø og standarder",
+        "score": 100
+      },
+      {
+        "id": "em_vit_forskning_industri",
+        "title": "Forskning og industri",
+        "score": 100
+      },
+      {
+        "id": "em_vit_forskningsinfrastruktur",
+        "title": "Forskningsinfrastruktur",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "fagmiljo_og_standarder",
+        "title": "Fagmiljø og standarder",
+        "category_id": "institusjoner_laboratorier_kunnskapssteder",
+        "score": 10
+      },
+      {
+        "id": "forskning_og_industri",
+        "title": "Forskning og industri",
+        "category_id": "samfunn_makt_etikk",
+        "score": 10
+      },
+      {
+        "id": "forskningsinfrastruktur",
+        "title": "Forskningsinfrastruktur",
+        "category_id": "institusjoner_laboratorier_kunnskapssteder",
+        "score": 10
+      },
+      {
+        "id": "forskningspark_og_innovasjon",
+        "title": "Forskningspark og innovasjon",
+        "category_id": "institusjoner_laboratorier_kunnskapssteder",
+        "score": 10
+      },
+      {
+        "id": "industri_og_forskning",
+        "title": "Industri og forskning",
+        "category_id": "teknologi_data_infrastruktur",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "institusjoner_laboratorier_kunnskapssteder"
+    ],
+    "emne_ids": [
+      "em_vit_fagmiljo_standarder",
+      "em_vit_forskning_industri",
+      "em_vit_forskningsinfrastruktur"
+    ],
+    "topic_hook_ids": [
+      "forskning_og_industri"
+    ],
+    "method_ids": [
+      "met_vit_standardiseringsanalyse"
+    ],
+    "thinker_ids": [
+      "robert_k_merton"
+    ],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_satc_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Gruveindustrien tok initiativ til SATC i 1959.",
+      "source_ids": [
+        "l01",
+        "a"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Yrkessatsingen skulle gi utdanning til gruveansattes sønner.",
+      "source_ids": [
+        "l02",
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Den opprinnelige organisasjonen skulle også yte gratis sosial støtte til arbeidere og familier.",
+      "source_ids": [
+        "l03",
+        "a"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Industriskolen åpnet i april 1963.",
+      "source_ids": [
+        "l04",
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Den første industriskolen ble åpnet i samarbeid med SENAI.",
+      "source_ids": [
+        "l05",
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Det første tekniske studiet var elektromekanikk.",
+      "source_ids": [
+        "l06",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Skolen hadde internat som gjorde det lettere for elever fra andre byer å delta.",
+      "source_ids": [
+        "l07",
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Skolebiblioteket åpnet i oktober 1965.",
+      "source_ids": [
+        "l08",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Det opprinnelige biblioteknavnet var Biblioteca John Kennedy.",
+      "source_ids": [
+        "l09",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Sônia Maria Koerich ble bibliotekets første bibliotekar i 1977.",
+      "source_ids": [
+        "l10",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_fagmiljo_standarder"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_quiz_11",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "O Estado omtalte et laboratorium for kullanalyse ved siden av skolen og dens kurs.",
+      "source_ids": [
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_quiz_12",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Delstatens lovtidende registrerte en oppdatert læreplan for elektroteknikk ved Colégio SATC.",
+      "source_ids": [
+        "e"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_fagmiljo_standarder"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_quiz_13",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "SATC ble stiftet i 1959, fire år før industriskolen ble opprettet i 1963.",
+      "source_ids": [
+        "a",
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_quiz_14",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Bibliotekstudien bygger blant annet på rapporter utgitt av institusjonen selv.",
+      "source_ids": [
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_quiz_15",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Avisens reportasje er samtidig med historisk undervisning, men beskriver ikke skolens nåværende kurstilbud.",
+      "source_ids": [
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_quiz_16",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Å åpne en samling og å ansette dens første bibliotekar er ulike organisatoriske hendelser.",
+      "source_ids": [
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_quiz_17",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Den offisielle kunngjøringen dokumenterer læreplanvedtaket, mens avisen beskriver en eldre situasjon.",
+      "source_ids": [
+        "e",
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_fagmiljo_standarder"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_quiz_18",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Timeplaner og elevarbeid kan dokumentere praktisk gjennomføring, ikke bare den vedtatte planen.",
+      "source_ids": [
+        "e"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_fagmiljo_standarder"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_quiz_19",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "For å sammenligne målinger må prøvens art, metoden og måleenheten være kjent.",
+      "source_ids": [
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskning_industri",
+      "method_id": "met_vit_standardiseringsanalyse",
+      "topic_hook_id": "forskning_og_industri",
+      "thinker_id": "robert_k_merton"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_quiz_20",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Dokumentasjon av bokbestand kan ikke erstatte direkte eller uavhengige bevis for bruk.",
+      "source_ids": [
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_forskningsinfrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_satc_quiz_21",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Et sted kan være riktig identifisert uten at bildet eller en skoleadresse viser en trygg, åpen inngang.",
+      "source_ids": [
+        "n",
+        "e"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_vit_fagmiljo_standarder"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_criciuma_satc_finn_og_test",
+      "source_file": "data/stories/stories_criciuma_satc.json",
+      "summary": "To konkrete gjenstander viser hvordan SATC gjorde fagstoff søkbart og materialegenskaper målbare."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "vitenskap_criciuma_satc_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_satc_01",
+        "claim_criciuma_satc_02",
+        "claim_criciuma_satc_03",
+        "claim_criciuma_satc_04",
+        "claim_criciuma_satc_05",
+        "claim_criciuma_satc_06",
+        "claim_criciuma_satc_07"
+      ]
+    },
+    {
+      "set_id": "vitenskap_criciuma_satc_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_satc_08",
+        "claim_criciuma_satc_09",
+        "claim_criciuma_satc_10",
+        "claim_criciuma_satc_quiz_11",
+        "claim_criciuma_satc_quiz_12",
+        "claim_criciuma_satc_quiz_13",
+        "claim_criciuma_satc_quiz_14"
+      ]
+    },
+    {
+      "set_id": "vitenskap_criciuma_satc_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_satc_quiz_15",
+        "claim_criciuma_satc_quiz_16",
+        "claim_criciuma_satc_quiz_17",
+        "claim_criciuma_satc_quiz_18",
+        "claim_criciuma_satc_quiz_19",
+        "claim_criciuma_satc_quiz_20",
+        "claim_criciuma_satc_quiz_21"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

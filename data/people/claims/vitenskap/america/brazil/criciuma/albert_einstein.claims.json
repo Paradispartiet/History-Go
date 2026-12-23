@@ -1,0 +1,129 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "albert_einstein",
+  "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
+  "identity": {
+    "canonical_identity": "Albert Einstein, teoretisk fysiker, navneperson for kommunal astronomipark. Ikke lokal biografisk kobling.",
+    "name_variants": [
+      "Albert Einstein"
+    ],
+    "not": [
+      "En lokal besøkende i Criciúma"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "name",
+      "claim": "Parkens turistregister identifiserer Parque Astronômico Albert Einstein E=mc².",
+      "source_url": "https://viva.criciuma.sc.gov.br/pontoturistico/33",
+      "source_location": "Navn og beskrivelse av stedet.",
+      "source_type": "official",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "physics",
+      "claim": "Nobelprisens dokumentasjon framhever Einsteins arbeid med teoretisk fysikk, særlig den fotoelektriske effekten, og daterer forklaringen til 1905.",
+      "source_url": "https://www.nobelprize.org/prizes/physics/1921/einstein/facts/",
+      "source_location": "Prisbegrunnelse og arbeid.",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "photo",
+      "claim": "Commons identifiserer fotografiet fra 1921 som Albert Einstein, tatt av Ferdinand Schmutzer. Retusjert gjengivelse av originalt bilde.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_1921_by_F_Schmutzer.jpg?oldid=1061100553",
+      "source_location": "Description, author, date and license.",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "explicit"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "name"
+    ],
+    "initials": [
+      "name"
+    ],
+    "placeId": [
+      "name"
+    ],
+    "places[criciuma_parque_astronomico]": [
+      "name"
+    ],
+    "category": [
+      "physics"
+    ],
+    "year": [
+      "physics"
+    ],
+    "tags": [
+      "physics"
+    ],
+    "cityId": [
+      "name"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "name",
+          "physics"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "physics"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "physics"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "physics"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "name"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "photo"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "3/3",
+    "fact_review": "pending",
+    "editorial_review": "pending",
+    "source_verified_at": "2026-12-23",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}

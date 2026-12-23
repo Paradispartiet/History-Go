@@ -1,0 +1,1070 @@
+{
+  "targetId": "criciuma_satc",
+  "categoryId": "vitenskap",
+  "sources": {
+    "a": "https://www.alesc.sc.gov.br/agencia/noticia/satc-e-homenageada-por-seu-cinquentenario/",
+    "v": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/view/264",
+    "s": "https://www.alesc.sc.gov.br/diarios/pdf/6030dia.pdf#page=5",
+    "n": "https://hemeroteca.ciasc.sc.gov.br/oestadofpolis/1978/EST197819183.pdf#page=10",
+    "e": "https://www.sef.sc.gov.br/api-portal/Documento/ver/1972?origem=legado#page=4",
+    "l01": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+    "l02": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+    "l03": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+    "l04": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+    "l05": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+    "l06": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+    "l07": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+    "l08": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+    "l09": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+    "l10": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2"
+  },
+  "production_context": {
+    "manifest_category": "vitenskap",
+    "source_brief": "data/quiz/production_briefs/vitenskap/criciuma_satc.json",
+    "context_artifact": "data/quiz/production_context/vitenskap/criciuma_satc.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/vitenskap/vitenskappensum_canonical_v4_6.json",
+      "emner": "data/fag/vitenskap/emner_vitenskap_canonical_v4_6.json",
+      "fagkart": "data/fag/vitenskap/fagkart_vitenskap_canonical_v4_6.json",
+      "methods": "data/fag/vitenskap/methods_vitenskap_canonical_v4_6.json",
+      "supersetQuizMal": "data/fag/vitenskap/supersetQUIZMAL_vitenskap.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "institusjoner_laboratorier_kunnskapssteder"
+    ],
+    "emne_ids": [
+      "em_vit_fagmiljo_standarder",
+      "em_vit_forskning_industri",
+      "em_vit_forskningsinfrastruktur"
+    ],
+    "topic_hook_ids": [
+      "forskning_og_industri"
+    ],
+    "method_ids": [
+      "met_vit_standardiseringsanalyse"
+    ],
+    "thinker_ids": [
+      "robert_k_merton"
+    ],
+    "works": [],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/vitenskap/",
+        "data/quizcards/vitenskap/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Offentlig folkebibliotek og SATCs skolebibliotek holdes adskilt. Ingen fasit gjelder dagens adgang."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett skiller institusjonens historie, kulturformidling og anvendt kildekritikk."
+    },
+    "held_back_candidates": [
+      "Dagens inngang og eierform",
+      "Ubekreftede år og adresser",
+      "Detaljert verneomfang uten originalvedtak"
+    ],
+    "theory_start_phase": "final",
+    "method_start_phase": "final"
+  },
+  "sets": [
+    {
+      "set_id": "vitenskap_criciuma_satc_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Stedet og de historiske sporene",
+      "questions": [
+        {
+          "id": "quiz_criciuma_satc_01",
+          "quiz_id": "vitenskap_criciuma_satc_set_1_q1",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken bransje tok initiativ til SATC i 1959?",
+          "options": [
+            "Tekstilindustrien",
+            "Papirindustrien",
+            "Kullindustrien",
+            "Fiskeindustrien"
+          ],
+          "answer": "Kullindustrien",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Gruveindustrien tok initiativ til SATC i 1959.",
+          "difficulty": 1,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_satc_01",
+          "claim_basis": "Gruveindustrien tok initiativ til SATC i 1959.",
+          "source": [
+            "l01",
+            "a"
+          ],
+          "sources": [
+            {
+              "source_id": "l01",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+              "title": "Tidligere godkjent kilde 01"
+            },
+            {
+              "source_id": "a",
+              "url": "https://www.alesc.sc.gov.br/agencia/noticia/satc-e-homenageada-por-seu-cinquentenario/",
+              "title": "ALESCs jubileumsreportasje: stiftelse og formål"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_79cc3107ac42",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_79cc3107ac42"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_02",
+          "quiz_id": "vitenskap_criciuma_satc_set_1_q2",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvem var yrkesutdanningen først særlig rettet mot?",
+          "options": [
+            "Gruveansattes sønner",
+            "Havneansattes sønner",
+            "Lærernes sønner",
+            "Jernbaneansattes sønner"
+          ],
+          "answer": "Gruveansattes sønner",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Yrkessatsingen skulle gi utdanning til gruveansattes sønner.",
+          "difficulty": 1,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_satc_02",
+          "claim_basis": "Yrkessatsingen skulle gi utdanning til gruveansattes sønner.",
+          "source": [
+            "l02",
+            "s"
+          ],
+          "sources": [
+            {
+              "source_id": "l02",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+              "title": "Tidligere godkjent kilde 02"
+            },
+            {
+              "source_id": "s",
+              "url": "https://www.alesc.sc.gov.br/diarios/pdf/6030dia.pdf#page=5",
+              "title": "Delstatsforsamlingens referat: SATC-lederen om skolen i 1963"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_6ea621ac46d6",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_6ea621ac46d6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_03",
+          "quiz_id": "vitenskap_criciuma_satc_set_1_q3",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken oppgave hadde SATC ved siden av yrkesopplæring?",
+          "options": [
+            "Voksenopplæring i fremmedspråk",
+            "Planlegging av kommunale veier",
+            "Omsetning av maskiner til gruver",
+            "Sosial støtte til arbeidere og familier"
+          ],
+          "answer": "Sosial støtte til arbeidere og familier",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Den opprinnelige organisasjonen skulle også yte gratis sosial støtte til arbeidere og familier.",
+          "difficulty": 1,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_satc_03",
+          "claim_basis": "Den opprinnelige organisasjonen skulle også yte gratis sosial støtte til arbeidere og familier.",
+          "source": [
+            "l03",
+            "a"
+          ],
+          "sources": [
+            {
+              "source_id": "l03",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+              "title": "Tidligere godkjent kilde 03"
+            },
+            {
+              "source_id": "a",
+              "url": "https://www.alesc.sc.gov.br/agencia/noticia/satc-e-homenageada-por-seu-cinquentenario/",
+              "title": "ALESCs jubileumsreportasje: stiftelse og formål"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_6793b1ee67ca",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_6793b1ee67ca"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_04",
+          "quiz_id": "vitenskap_criciuma_satc_set_1_q4",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken måned oppgir kildene for opprettelsen av industriskolen i 1963?",
+          "options": [
+            "Februar",
+            "April",
+            "Juni",
+            "Oktober"
+          ],
+          "answer": "April",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Industriskolen åpnet i april 1963.",
+          "difficulty": 1,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_satc_04",
+          "claim_basis": "Industriskolen åpnet i april 1963.",
+          "source": [
+            "l04",
+            "s"
+          ],
+          "sources": [
+            {
+              "source_id": "l04",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+              "title": "Tidligere godkjent kilde 04"
+            },
+            {
+              "source_id": "s",
+              "url": "https://www.alesc.sc.gov.br/diarios/pdf/6030dia.pdf#page=5",
+              "title": "Delstatsforsamlingens referat: SATC-lederen om skolen i 1963"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_ef5317ab3753",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_ef5317ab3753"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_05",
+          "quiz_id": "vitenskap_criciuma_satc_set_1_q5",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilken fagopplæringsorganisasjon samarbeidet SATC med om den første industriskolen?",
+          "options": [
+            "UNESC",
+            "SENAI",
+            "CONARQ",
+            "FCC"
+          ],
+          "answer": "SENAI",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Den første industriskolen ble åpnet i samarbeid med SENAI.",
+          "difficulty": 1,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_satc_05",
+          "claim_basis": "Den første industriskolen ble åpnet i samarbeid med SENAI.",
+          "source": [
+            "l05",
+            "s"
+          ],
+          "sources": [
+            {
+              "source_id": "l05",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+              "title": "Tidligere godkjent kilde 05"
+            },
+            {
+              "source_id": "s",
+              "url": "https://www.alesc.sc.gov.br/diarios/pdf/6030dia.pdf#page=5",
+              "title": "Delstatsforsamlingens referat: SATC-lederen om skolen i 1963"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_d8d85f2bbb99",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_d8d85f2bbb99"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_06",
+          "quiz_id": "vitenskap_criciuma_satc_set_1_q6",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva var det første tekniske studiet ifølge bibliotekstudien?",
+          "options": [
+            "Elektromekanikk",
+            "Landmålingsteknikk",
+            "Kjemiprosess",
+            "Byggteknikk"
+          ],
+          "answer": "Elektromekanikk",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Det første tekniske studiet var elektromekanikk.",
+          "difficulty": 1,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_satc_06",
+          "claim_basis": "Det første tekniske studiet var elektromekanikk.",
+          "source": [
+            "l06",
+            "v"
+          ],
+          "sources": [
+            {
+              "source_id": "l06",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+              "title": "Tidligere godkjent kilde 06"
+            },
+            {
+              "source_id": "v",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/view/264",
+              "title": "Ribeiro og Freitas: arkivstudie om skolebiblioteket"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_31c7ba7db722",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_31c7ba7db722"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_07",
+          "quiz_id": "vitenskap_criciuma_satc_set_1_q7",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva gjorde det lettere for elever fra andre byer å gå på skolen?",
+          "options": [
+            "Gratis lærebøker til alle",
+            "Reisetilskudd",
+            "Ukentlige fjernkurs",
+            "Internat"
+          ],
+          "answer": "Internat",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Skolen hadde internat som gjorde det lettere for elever fra andre byer å delta.",
+          "difficulty": 1,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_satc_07",
+          "claim_basis": "Skolen hadde internat som gjorde det lettere for elever fra andre byer å delta.",
+          "source": [
+            "l07",
+            "n"
+          ],
+          "sources": [
+            {
+              "source_id": "l07",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+              "title": "Tidligere godkjent kilde 07"
+            },
+            {
+              "source_id": "n",
+              "url": "https://hemeroteca.ciasc.sc.gov.br/oestadofpolis/1978/EST197819183.pdf#page=10",
+              "title": "O Estado, 27. september 1978, side 10"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_3f4af0fb83e4",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_3f4af0fb83e4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "vitenskap_criciuma_satc_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Kulturbruk og formidling",
+      "questions": [
+        {
+          "id": "quiz_criciuma_satc_08",
+          "quiz_id": "vitenskap_criciuma_satc_set_2_q1",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Når åpnet SATCs skolebibliotek?",
+          "options": [
+            "April 1963",
+            "Mai 1959",
+            "Oktober 1965",
+            "Desember 1977"
+          ],
+          "answer": "Oktober 1965",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Skolebiblioteket åpnet i oktober 1965.",
+          "difficulty": 2,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_satc_08",
+          "claim_basis": "Skolebiblioteket åpnet i oktober 1965.",
+          "source": [
+            "l08",
+            "v"
+          ],
+          "sources": [
+            {
+              "source_id": "l08",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+              "title": "Tidligere godkjent kilde 08"
+            },
+            {
+              "source_id": "v",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/view/264",
+              "title": "Ribeiro og Freitas: arkivstudie om skolebiblioteket"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_1f3aae2eca31",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_1f3aae2eca31"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_09",
+          "quiz_id": "vitenskap_criciuma_satc_set_2_q2",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva het SATCs skolebibliotek opprinnelig?",
+          "options": [
+            "Biblioteca John Kennedy",
+            "Biblioteca Donatila Borba",
+            "Biblioteca Pedro Milanez",
+            "Biblioteca Museu do Carvão"
+          ],
+          "answer": "Biblioteca John Kennedy",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Det opprinnelige biblioteknavnet var Biblioteca John Kennedy.",
+          "difficulty": 2,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_satc_09",
+          "claim_basis": "Det opprinnelige biblioteknavnet var Biblioteca John Kennedy.",
+          "source": [
+            "l09",
+            "v"
+          ],
+          "sources": [
+            {
+              "source_id": "l09",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+              "title": "Tidligere godkjent kilde 09"
+            },
+            {
+              "source_id": "v",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/view/264",
+              "title": "Ribeiro og Freitas: arkivstudie om skolebiblioteket"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_21044799a1d1",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_21044799a1d1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_10",
+          "quiz_id": "vitenskap_criciuma_satc_set_2_q3",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvem var skolebibliotekets første bibliotekar ifølge studien?",
+          "options": [
+            "Donatila Borba",
+            "Neusa Nunes Vieira",
+            "Sônia Maria Koerich",
+            "Octávia Búrigo Gaidzinski"
+          ],
+          "answer": "Sônia Maria Koerich",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Sônia Maria Koerich ble bibliotekets første bibliotekar i 1977.",
+          "difficulty": 2,
+          "emne_id": "em_vit_fagmiljo_standarder",
+          "claim_id": "claim_criciuma_satc_10",
+          "claim_basis": "Sônia Maria Koerich ble bibliotekets første bibliotekar i 1977.",
+          "source": [
+            "l10",
+            "v"
+          ],
+          "sources": [
+            {
+              "source_id": "l10",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/download/264/212/667#page=2",
+              "title": "Tidligere godkjent kilde 10"
+            },
+            {
+              "source_id": "v",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/view/264",
+              "title": "Ribeiro og Freitas: arkivstudie om skolebiblioteket"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_8aa2a1da44a5",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_8aa2a1da44a5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_11",
+          "quiz_id": "vitenskap_criciuma_satc_set_2_q4",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva analyserte laboratoriet som ble omtalt i O Estado i 1978?",
+          "options": [
+            "Papir",
+            "Kull",
+            "Tekstiler",
+            "Korn"
+          ],
+          "answer": "Kull",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "O Estado omtalte et laboratorium for kullanalyse ved siden av skolen og dens kurs.",
+          "difficulty": 2,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_satc_quiz_11",
+          "claim_basis": "O Estado omtalte et laboratorium for kullanalyse ved siden av skolen og dens kurs.",
+          "source": [
+            "n"
+          ],
+          "sources": [
+            {
+              "source_id": "n",
+              "url": "https://hemeroteca.ciasc.sc.gov.br/oestadofpolis/1978/EST197819183.pdf#page=10",
+              "title": "O Estado, 27. september 1978, side 10"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_60a6f878532a",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_60a6f878532a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_12",
+          "quiz_id": "vitenskap_criciuma_satc_set_2_q5",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilket fag gjaldt læreplanvedtaket omtalt i lovtidende i 2022?",
+          "options": [
+            "Landmålingsteknikk",
+            "Industridesign",
+            "Musikkteater",
+            "Elektroteknikk"
+          ],
+          "answer": "Elektroteknikk",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Delstatens lovtidende registrerte en oppdatert læreplan for elektroteknikk ved Colégio SATC.",
+          "difficulty": 2,
+          "emne_id": "em_vit_fagmiljo_standarder",
+          "claim_id": "claim_criciuma_satc_quiz_12",
+          "claim_basis": "Delstatens lovtidende registrerte en oppdatert læreplan for elektroteknikk ved Colégio SATC.",
+          "source": [
+            "e"
+          ],
+          "sources": [
+            {
+              "source_id": "e",
+              "url": "https://www.sef.sc.gov.br/api-portal/Documento/ver/1972?origem=legado#page=4",
+              "title": "Santa Catarinas lovtidende: den tekniske læreplanen i 2022"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_c7ec22024ce4",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_c7ec22024ce4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_13",
+          "quiz_id": "vitenskap_criciuma_satc_set_2_q6",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva er forskjellen på SATCs milepæler i 1959 og 1963?",
+          "options": [
+            "Skolen ble stiftet før foreningen ble opprettet",
+            "Skolen flyttet fra UNESC til SATC i perioden",
+            "Foreningen ble stiftet før industriskolen ble opprettet",
+            "Biblioteket åpnet før foreningen ble opprettet"
+          ],
+          "answer": "Foreningen ble stiftet før industriskolen ble opprettet",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "SATC ble stiftet i 1959, fire år før industriskolen ble opprettet i 1963.",
+          "difficulty": 2,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_satc_quiz_13",
+          "claim_basis": "SATC ble stiftet i 1959, fire år før industriskolen ble opprettet i 1963.",
+          "source": [
+            "a",
+            "s"
+          ],
+          "sources": [
+            {
+              "source_id": "a",
+              "url": "https://www.alesc.sc.gov.br/agencia/noticia/satc-e-homenageada-por-seu-cinquentenario/",
+              "title": "ALESCs jubileumsreportasje: stiftelse og formål"
+            },
+            {
+              "source_id": "s",
+              "url": "https://www.alesc.sc.gov.br/diarios/pdf/6030dia.pdf#page=5",
+              "title": "Delstatsforsamlingens referat: SATC-lederen om skolen i 1963"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_aca1fdf61bef",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_aca1fdf61bef"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_14",
+          "quiz_id": "vitenskap_criciuma_satc_set_2_q7",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvilket kildespor ligger til grunn for mye av studien om skolebiblioteket?",
+          "options": [
+            "Kart målte med drone",
+            "Institusjonens årsrapporter",
+            "Avisens overskrifter om kullpris",
+            "De første undervisningsvedtakene fra UNESC"
+          ],
+          "answer": "Institusjonens årsrapporter",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Bibliotekstudien bygger blant annet på rapporter utgitt av institusjonen selv.",
+          "difficulty": 2,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_satc_quiz_14",
+          "claim_basis": "Bibliotekstudien bygger blant annet på rapporter utgitt av institusjonen selv.",
+          "source": [
+            "v"
+          ],
+          "sources": [
+            {
+              "source_id": "v",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/view/264",
+              "title": "Ribeiro og Freitas: arkivstudie om skolebiblioteket"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_a2f440a59895",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_a2f440a59895"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "vitenskap_criciuma_satc_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hva kildene kan fortelle",
+      "questions": [
+        {
+          "id": "quiz_criciuma_satc_15",
+          "quiz_id": "vitenskap_criciuma_satc_set_3_q1",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva viser artikkelen i O Estado om SATC?",
+          "options": [
+            "Hvordan skolen og kullaboratoriet ble omtalt i 1978",
+            "Hvilke fag skolen har i dagens opptak",
+            "Når alle anlegg én gang for alle ble ferdige",
+            "Hvordan en bestemt elev opplevde undervisningen"
+          ],
+          "answer": "Hvordan skolen og kullaboratoriet ble omtalt i 1978",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Avisens reportasje er samtidig med historisk undervisning, men beskriver ikke skolens nåværende kurstilbud.",
+          "difficulty": 3,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_satc_quiz_15",
+          "claim_basis": "Avisens reportasje er samtidig med historisk undervisning, men beskriver ikke skolens nåværende kurstilbud.",
+          "source": [
+            "n"
+          ],
+          "sources": [
+            {
+              "source_id": "n",
+              "url": "https://hemeroteca.ciasc.sc.gov.br/oestadofpolis/1978/EST197819183.pdf#page=10",
+              "title": "O Estado, 27. september 1978, side 10"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_0493e8371795",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_0493e8371795"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_16",
+          "quiz_id": "vitenskap_criciuma_satc_set_3_q2",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvorfor er åpningen i 1965 og ansettelsen i 1977 ulike milepæler?",
+          "options": [
+            "Biblioteket åpnet først da stillingen ble opprettet",
+            "Ansettelsen åpnet folkebiblioteket Donatila Borba",
+            "Begge daterer samme flytting mellom to campus",
+            "Biblioteket var etablert før første bibliotekar ble ansatt"
+          ],
+          "answer": "Biblioteket var etablert før første bibliotekar ble ansatt",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Å åpne en samling og å ansette dens første bibliotekar er ulike organisatoriske hendelser.",
+          "difficulty": 3,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_satc_quiz_16",
+          "claim_basis": "Å åpne en samling og å ansette dens første bibliotekar er ulike organisatoriske hendelser.",
+          "source": [
+            "v"
+          ],
+          "sources": [
+            {
+              "source_id": "v",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/view/264",
+              "title": "Ribeiro og Freitas: arkivstudie om skolebiblioteket"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_2fa72fd5a7e9",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_2fa72fd5a7e9"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_17",
+          "quiz_id": "vitenskap_criciuma_satc_set_3_q3",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva tilfører lovtidende sammenlignet med reportasjen fra 1978?",
+          "options": [
+            "En oppdatert presentasjon av alle laboratorium",
+            "En evaluering av elevenes praktiske ferdigheter",
+            "Et nyere formelt spor etter en godkjent læreplan",
+            "En telling av alle som hadde gjennomført kurset"
+          ],
+          "answer": "Et nyere formelt spor etter en godkjent læreplan",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Den offisielle kunngjøringen dokumenterer læreplanvedtaket, mens avisen beskriver en eldre situasjon.",
+          "difficulty": 3,
+          "emne_id": "em_vit_fagmiljo_standarder",
+          "claim_id": "claim_criciuma_satc_quiz_17",
+          "claim_basis": "Den offisielle kunngjøringen dokumenterer læreplanvedtaket, mens avisen beskriver en eldre situasjon.",
+          "source": [
+            "e",
+            "n"
+          ],
+          "sources": [
+            {
+              "source_id": "e",
+              "url": "https://www.sef.sc.gov.br/api-portal/Documento/ver/1972?origem=legado#page=4",
+              "title": "Santa Catarinas lovtidende: den tekniske læreplanen i 2022"
+            },
+            {
+              "source_id": "n",
+              "url": "https://hemeroteca.ciasc.sc.gov.br/oestadofpolis/1978/EST197819183.pdf#page=10",
+              "title": "O Estado, 27. september 1978, side 10"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_498f96a3f99c",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_498f96a3f99c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_18",
+          "quiz_id": "vitenskap_criciuma_satc_set_3_q4",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvordan undersøker du om læreplanvedtaket endret det elevene gjorde?",
+          "options": [
+            "Tell hvor mange ganger faget er nevnt i lovtidende",
+            "Sammenhold planen med timeplaner og elevoppgaver",
+            "Bruk bare datoen på godkjenningsbrevet",
+            "Regn tidligere laboratorier som nye kurstilbud"
+          ],
+          "answer": "Sammenhold planen med timeplaner og elevoppgaver",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Timeplaner og elevarbeid kan dokumentere praktisk gjennomføring, ikke bare den vedtatte planen.",
+          "difficulty": 3,
+          "emne_id": "em_vit_fagmiljo_standarder",
+          "claim_id": "claim_criciuma_satc_quiz_18",
+          "claim_basis": "Timeplaner og elevarbeid kan dokumentere praktisk gjennomføring, ikke bare den vedtatte planen.",
+          "source": [
+            "e"
+          ],
+          "sources": [
+            {
+              "source_id": "e",
+              "url": "https://www.sef.sc.gov.br/api-portal/Documento/ver/1972?origem=legado#page=4",
+              "title": "Santa Catarinas lovtidende: den tekniske læreplanen i 2022"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_844e7d39991c",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_844e7d39991c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_19",
+          "quiz_id": "vitenskap_criciuma_satc_set_3_q5",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva bør en sammenligning av to historiske kullmålinger begynne med?",
+          "options": [
+            "Undersøk om prøver, målemetode og enhet samsvarer",
+            "Sammenlign bare tallene med flest siffer",
+            "Bruk laboratoriets navn som bevis på lik metode",
+            "Sorter resultatene etter avisens publiseringsdato"
+          ],
+          "answer": "Undersøk om prøver, målemetode og enhet samsvarer",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "For å sammenligne målinger må prøvens art, metoden og måleenheten være kjent.",
+          "difficulty": 3,
+          "emne_id": "em_vit_forskning_industri",
+          "claim_id": "claim_criciuma_satc_quiz_19",
+          "claim_basis": "For å sammenligne målinger må prøvens art, metoden og måleenheten være kjent.",
+          "source": [
+            "n"
+          ],
+          "sources": [
+            {
+              "source_id": "n",
+              "url": "https://hemeroteca.ciasc.sc.gov.br/oestadofpolis/1978/EST197819183.pdf#page=10",
+              "title": "O Estado, 27. september 1978, side 10"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_3c9c114e3750",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_3c9c114e3750"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_vit_standardiseringsanalyse",
+          "topic_hook_id": "forskning_og_industri",
+          "thinker_id": "robert_k_merton",
+          "theory_ref": {
+            "topic_hook_id": "forskning_og_industri",
+            "why_it_helps": "Mertons organiserte skepsis er en forklaringslinse for å undersøke om gamle kullmålinger virkelig kan sammenlignes: dokumenter prøve, målemetode og enhet før konklusjon. Ikke en påstand om at Merton arbeidet ved SATC.",
+            "source_url": "https://www.stephanieruphy.com/wp-content/uploads/2018/09/I-Merton-1973.pdf#page=6"
+          },
+          "guidance_basis": [
+            "data/fag/vitenskap/methods_vitenskap_canonical_v4_6.json",
+            "data/fag/vitenskap/emner_vitenskap_canonical_v4_6.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_satc_20",
+          "quiz_id": "vitenskap_criciuma_satc_set_3_q6",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hva kan du gjøre når gamle årsrapporter ikke sier hvor ofte noen brukte biblioteket?",
+          "options": [
+            "Regne antall donerte bøker som antall utlån",
+            "Telle bibliotekarer som et mål på daglig besøk",
+            "Slå fast at enhver ikke-registrert bok var ubrukt",
+            "Lete etter utlånsregistre eller andre bruksspor"
+          ],
+          "answer": "Lete etter utlånsregistre eller andre bruksspor",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Dokumentasjon av bokbestand kan ikke erstatte direkte eller uavhengige bevis for bruk.",
+          "difficulty": 3,
+          "emne_id": "em_vit_forskningsinfrastruktur",
+          "claim_id": "claim_criciuma_satc_quiz_20",
+          "claim_basis": "Dokumentasjon av bokbestand kan ikke erstatte direkte eller uavhengige bevis for bruk.",
+          "source": [
+            "v"
+          ],
+          "sources": [
+            {
+              "source_id": "v",
+              "url": "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/view/264",
+              "title": "Ribeiro og Freitas: arkivstudie om skolebiblioteket"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_d39ccaf2877d",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_d39ccaf2877d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_satc_21",
+          "quiz_id": "vitenskap_criciuma_satc_set_3_q7",
+          "targetId": "criciuma_satc",
+          "placeId": "criciuma_satc",
+          "categoryId": "vitenskap",
+          "question_scope": "place",
+          "question": "Hvordan kan du fastslå dagens inngang uten å overtolke avisfotoet og læreplanen?",
+          "options": [
+            "Bruk den gamle fotovinkelen som hovedinngang",
+            "Kryssjekk et aktuelt besøkskart og bekreftet offentlig adgang",
+            "Bytt fra skoleadressen til laboratoriets navn",
+            "Les læreplanvedtaket som tillatelse til fysisk besøk"
+          ],
+          "answer": "Kryssjekk et aktuelt besøkskart og bekreftet offentlig adgang",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Et sted kan være riktig identifisert uten at bildet eller en skoleadresse viser en trygg, åpen inngang.",
+          "difficulty": 3,
+          "emne_id": "em_vit_fagmiljo_standarder",
+          "claim_id": "claim_criciuma_satc_quiz_21",
+          "claim_basis": "Et sted kan være riktig identifisert uten at bildet eller en skoleadresse viser en trygg, åpen inngang.",
+          "source": [
+            "n",
+            "e"
+          ],
+          "sources": [
+            {
+              "source_id": "n",
+              "url": "https://hemeroteca.ciasc.sc.gov.br/oestadofpolis/1978/EST197819183.pdf#page=10",
+              "title": "O Estado, 27. september 1978, side 10"
+            },
+            {
+              "source_id": "e",
+              "url": "https://www.sef.sc.gov.br/api-portal/Documento/ver/1972?origem=legado#page=4",
+              "title": "Santa Catarinas lovtidende: den tekniske læreplanen i 2022"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_vitenskap_criciuma_satc_f49edfb3b320",
+          "knowledge_unit_ids": [
+            "ku_vitenskap_criciuma_satc_f49edfb3b320"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}
