@@ -34,5 +34,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: node tests/saebotunet-archival-photos-browser.mjs
-      - run: node tests/saebotunet-archival-photos-browser.mjs --stodle
-      - run: node tests/saebotunet-archival-photos-browser.mjs --grindheim
+      - if: ${{ !cancelled() }}
+        run: node tests/saebotunet-archival-photos-browser.mjs --stodle
+      - if: ${{ !cancelled() }}
+        run: node tests/saebotunet-archival-photos-browser.mjs --grindheim
