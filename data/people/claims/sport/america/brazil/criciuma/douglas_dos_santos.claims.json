@@ -1,0 +1,92 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "douglas_dos_santos",
+  "profile_file": "data/people/by/america/brazil/criciuma/people_criciuma.json",
+  "identity": {
+    "canonical_identity": "Douglas dos Santos, Criciúma-født tidligere spiller omtalt som Douglas i 2013-reportasjen.",
+    "identity_status": "verified",
+    "name_variants": [
+      "Douglas"
+    ]
+  },
+  "claims": [
+    {
+      "id": "player",
+      "claim": "Reportasjen i 2013 beskriver Douglas som spiller født og utviklet i Criciúma, ikke en annen spiller ved dagens CT.",
+      "source_url": "https://ge.globo.com/futebol/times/corinthians/noticia/2013/08/cinco-anos-apos-titulo-da-serie-b-veteranos-do-timao-voltam-criciuma.html",
+      "source_location": "Avsnittene om Douglas og Criciúma.",
+      "source_type": "recognized",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "titles",
+      "claim": "Reportasjen knytter ham til Série B 2002, delstatsmesterskap 2005 og Série C 2006 i Criciúma.",
+      "source_url": "https://ge.globo.com/futebol/times/corinthians/noticia/2013/08/cinco-anos-apos-titulo-da-serie-b-veteranos-do-timao-voltam-criciuma.html",
+      "source_location": "Avsnittet om spillerens meritter.",
+      "source_type": "recognized",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-23",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "legacy_ct",
+      "claim": "CT-reversrelasjonen finnes i tidligere stedsregister; gjennomgåtte karrierekilder dokumenterer ikke en direkte aktivitet ved navngitt CT Antenor Angeloni. Behold eldre relasjon, ingen ny verifisering.",
+      "status": "insufficient_support"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "player"
+    ],
+    "year": [
+      "titles"
+    ],
+    "desc": [
+      "player",
+      "titles"
+    ],
+    "popupDesc": [
+      "player",
+      "titles"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "player",
+          "titles"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "player"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "titles"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "2/3",
+    "fact_review": "pending",
+    "editorial_review": "pending",
+    "source_verified_at": "2026-12-23",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}

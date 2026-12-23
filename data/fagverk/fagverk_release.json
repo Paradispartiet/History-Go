@@ -11,7 +11,7 @@
     "schema": "history_go_fagverk_registry_v1",
     "version": "3.17.15",
     "updated_at": "2026-10-28",
-    "content_sha256": "17e38f11252b9261919b9550eba79e4bc263fd6ec8da2c664804367844f4c11c"
+    "content_sha256": "fa885c01990b5082cfe7a1efef4fef8178e64d10e59434ec6299b7e596be1876"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "072b671ae7497d95bff48e4078415b2e2b2fa9ec5dded78c10bdd1a1882d098f"
+    "content_sha256": "a03997b3fd737520032919f950ded12473f060f44a82afdd9cd8ca6a27d7692d"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 606,
+    "package_file_count": 609,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1470,
+    "referenced_file_count": 1473,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -76,9 +76,9 @@
         "supersetQuizMal"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 141,
+      "package_file_count": 144,
       "required_package_file_count": 4,
-      "optional_package_file_count": 137,
+      "optional_package_file_count": 140,
       "package_files": [
         {
           "path": "data/fag/by/emner_by.json",
@@ -199,6 +199,18 @@
           ],
           "exists": true,
           "content_sha256": "aa0c70bf8b2b3a7b02bdd96ae27a8463fd816fc67020d938579349650cababda"
+        },
+        {
+          "path": "data/quiz/by/criciuma_avenida_centenario_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_avenida_centenario.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "13e0d50ad4dfe4c16267bc5d9688b66cf63cda4ae331607dd3a401296944bd6a"
         },
         {
           "path": "data/quiz/by/criciuma_parque_das_nacoes_sets.json",
@@ -715,6 +727,18 @@
           ],
           "exists": true,
           "content_sha256": "4c097ffd4900a1567e2cc920fdbba70bb941ee90a9a3de2a869c8ee95f9ba5ab"
+        },
+        {
+          "path": "data/quiz/production_briefs/by/criciuma_avenida_centenario.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_avenida_centenario.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "002c6310b9144fe5895237bb69c61bbfc918594c0f175e16afc5d9e330d87e4f"
         },
         {
           "path": "data/quiz/production_briefs/by/criciuma_parque_das_nacoes.json",
@@ -1245,6 +1269,18 @@
           "content_sha256": "20b7549d4bff610b612c0a607df8fc8d85818ff88a69e776feeb8b9eec061017"
         },
         {
+          "path": "data/quiz/production_context/by/criciuma_avenida_centenario.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_avenida_centenario.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "352a5da6f58493512515048b3127d64e1ced04a01e0c563bf2a9e14d0f1de689"
+        },
+        {
           "path": "data/quiz/production_context/by/criciuma_parque_das_nacoes.json",
           "required": false,
           "fields": [
@@ -1773,20 +1809,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "ce6633c8dd9598dff3cf825daac4583aa5ac3a8d5f4500e09444282c4feca4c0",
+      "package_content_sha256": "cfa016513492c8d4823a3dc5cd4ea0e097bc0dacf51922da3b30e44564e22f3a",
       "chapter_count": 17,
       "module_file_count": 51,
       "brief_file_count": 17,
       "claims_file_count": 17,
       "chapter_referenced_file_count": 102,
       "chapter_content_sha256": "38e5be5259e0aa3d733f4ddeeb46df87769c935ad9dd76cd175f8bb645ee79fa",
-      "referenced_file_count": 243,
+      "referenced_file_count": 246,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "b52808263c03b007027012767747cad9fa71f23e202278b77ab9a419bf539a77",
-      "content_sha256": "748e47a346e91d1ce996dacc5967f46e36578aa957a703bad1917251b523f925",
+      "structure_sha256": "b4baf6845a655e4c561af7499cce594877471eba4256a76c34d52990f3642651",
+      "content_sha256": "2c131fcd1bcb5f84d73817b4d0b3ed7f6b2e96a19ed4c6cc7323e99e444090aa",
       "chapters": [
         {
           "chapter_id": "byliv-offentlige-rom",
@@ -9993,5 +10029,5 @@
       ]
     }
   },
-  "release_sha256": "d8e4273c3433fab9172d38b2283a08199376e8a9b7b03678bcf459dc78403f01"
+  "release_sha256": "bb5685b19d39cbbe5ea159d9e7bb3d1aca12e775b709a86efab7013881ddf30e"
 }

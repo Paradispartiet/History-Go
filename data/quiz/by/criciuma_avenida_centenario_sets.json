@@ -1,0 +1,1060 @@
+{
+  "targetId": "criciuma_avenida_centenario",
+  "categoryId": "by",
+  "sources": {
+    "viva": "https://www.viva.criciuma.sc.gov.br/historia",
+    "mob159": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+    "mob160": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+    "ufsc": "https://ojs.sites.ufsc.br/index.php/cobrac/article/download/9664/8159/36367#page=7",
+    "book": "https://aluno.criciuma.sc.gov.br/documents/6079a803afe5c-livro-com-capa-criciuma-uma-historia-de-todos.pdf#page=106",
+    "foto": "https://commons.wikimedia.org/wiki/File:Centenario_criciuma.jpg"
+  },
+  "production_context": {
+    "manifest_category": "by",
+    "source_brief": "data/quiz/production_briefs/by/criciuma_avenida_centenario.json",
+    "context_artifact": "data/quiz/production_context/by/criciuma_avenida_centenario.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/by/pensum_by.json",
+      "emner": "data/fag/by/emner_by.json",
+      "fagkart": "data/fag/by/fagkart_by.json",
+      "methods": "data/fag/by/methods_by.json",
+      "supersetQuizMal": "data/fag/by/supersetQUIZMAL_by.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "kur_by_03_infrastruktur_og_bevegelse",
+      "kur_by_04_historiske_lag_og_transformasjon"
+    ],
+    "emne_ids": [
+      "em_by_historiske_lag_i_hverdagsrom",
+      "em_by_infrastruktur_mobilitet",
+      "em_by_tilgjengelighet_universell_utforming"
+    ],
+    "topic_hook_ids": [
+      "bolig_endring_tid",
+      "universell_utforming_inkludering",
+      "urb_historiske_visjoner"
+    ],
+    "method_ids": [
+      "met_arkiv_minne_spor",
+      "met_gaanalyse"
+    ],
+    "thinker_ids": [
+      "aldo_rossi",
+      "jan_gehl",
+      "lewis_mumford"
+    ],
+    "works": [
+      "The Architecture of the City",
+      "Life Between Buildings",
+      "The City in History"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/by/",
+        "data/quizcards/by/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. V57s sted, bilde og kronologi beholdes, og fysisk adkomst vurderes separat."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett om den gamle traseen, bussystemet og stedlig kildekritikk. Testen omfatter én byakse, ikke andre terminalers eller parkers stedsfakta."
+    },
+    "held_back_candidates": [
+      "Eksakt offentlig ståpunkt og faktisk tilgjengelighet",
+      "Dagens rutetabell",
+      "En bestemt åpningsdag for hele avenyen"
+    ]
+  },
+  "sets": [
+    {
+      "set_id": "by_criciuma_avenida_centenario_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Fra jernbane til bygate",
+      "questions": [
+        {
+          "id": "quiz_criciuma_avenida_centenario_carga",
+          "quiz_id": "by_criciuma_avenida_centenario_set_1_q1",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken last var jernbanen bygd for å frakte gjennom Criciúma?",
+          "options": [
+            "Tømmer fra plantasjer",
+            "Kaffe til eksport",
+            "Kull",
+            "Stein til veibygging"
+          ],
+          "answer": "Kull",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Kommunens historikk knytter Dona Teresa Cristina-banen til kulltransporten.",
+          "difficulty": 1,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_carga",
+          "claim_basis": "Kommunens historikk knytter Dona Teresa Cristina-banen til kulltransporten.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia",
+              "title": "Viva Criciúma: jernbane, passasjertog og 5. april 1975"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_ce7cf3d54d3a",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_ce7cf3d54d3a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_passasjer",
+          "quiz_id": "by_criciuma_avenida_centenario_set_1_q2",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva slags trafikk kom i tillegg til kullfrakten i 1923, ifølge kommunens historikk?",
+          "options": [
+            "Passasjertog",
+            "Langdistansebusser",
+            "Trikkelinjer",
+            "Gods med lastebil"
+          ],
+          "answer": "Passasjertog",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Kommunen daterer starten på passasjertransport med tog i Criciúma til 1923.",
+          "difficulty": 1,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_passasjer",
+          "claim_basis": "Kommunen daterer starten på passasjertransport med tog i Criciúma til 1923.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia",
+              "title": "Viva Criciúma: jernbane, passasjertog og 5. april 1975"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_165f26972ff6",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_165f26972ff6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_fjerning",
+          "quiz_id": "by_criciuma_avenida_centenario_set_1_q3",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva daterer kommunehistorikken til 5. april 1975?",
+          "options": [
+            "Åpning av første bussterminal",
+            "Åpning av det integrerte bussnettet",
+            "Offisiell åpning av hele avenyen",
+            "Start på fjerning av skinnene i sentrum"
+          ],
+          "answer": "Start på fjerning av skinnene i sentrum",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Datoen gjelder starten på å ta bort sentrumsstrekningen, ikke en åpningsdag.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_fjerning",
+          "claim_basis": "Datoen gjelder starten på å ta bort sentrumsstrekningen, ikke en åpningsdag.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia",
+              "title": "Viva Criciúma: jernbane, passasjertog og 5. april 1975"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_d03944365b50",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_d03944365b50"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_trase",
+          "quiz_id": "by_criciuma_avenida_centenario_set_1_q4",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilket anlegg lå der den nye avenyen tok form?",
+          "options": [
+            "Et nedlagt flyplassområde",
+            "Den gamle jernbanetraseen",
+            "En lukket kullgruvegang",
+            "Et ombygd elveløp"
+          ],
+          "answer": "Den gamle jernbanetraseen",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Mobilitetsrapporten beskriver at avenyen overtok jernbanekorridoren.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_trase",
+          "claim_basis": "Mobilitetsrapporten beskriver at avenyen overtok jernbanekorridoren.",
+          "source": [
+            "mob159"
+          ],
+          "sources": [
+            {
+              "source_id": "mob159",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 159: trasé og første terminal"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_978b6f455bd5",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_978b6f455bd5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_terminal",
+          "quiz_id": "by_criciuma_avenida_centenario_set_1_q5",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva het byens første bussterminal, bygd i 1979?",
+          "options": [
+            "Terminal Próspera",
+            "Terminal Ângelo Guidi",
+            "Terminal Pinheirinho",
+            "Terminal Rodoviário de Içara"
+          ],
+          "answer": "Terminal Ângelo Guidi",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kommunens mobilitetsrapport navngir Ângelo Guidi som byens første bussterminal.",
+          "difficulty": 1,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_terminal",
+          "claim_basis": "Kommunens mobilitetsrapport navngir Ângelo Guidi som byens første bussterminal.",
+          "source": [
+            "mob159"
+          ],
+          "sources": [
+            {
+              "source_id": "mob159",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 159: trasé og første terminal"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_69d8002b5aa1",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_69d8002b5aa1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_utskifting",
+          "quiz_id": "by_criciuma_avenida_centenario_set_1_q6",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva skjedde med det gamle Ângelo Guidi-anlegget i 1995, ifølge kartleggingsstudien?",
+          "options": [
+            "Det ble revet for å gi plass til dagens bussterminal",
+            "Det ble flyttet intakt til Próspera",
+            "Det ble bygd om til en jernbanestasjon",
+            "Det ble tatt i bruk som bymuseum"
+          ],
+          "answer": "Det ble revet for å gi plass til dagens bussterminal",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Kartleggingsbidraget fra 2004 skiller det revne bussterminalbygget fra dagens sentrale terminal.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_utskifting",
+          "claim_basis": "Kartleggingsbidraget fra 2004 skiller det revne bussterminalbygget fra dagens sentrale terminal.",
+          "source": [
+            "ufsc"
+          ],
+          "sources": [
+            {
+              "source_id": "ufsc",
+              "url": "https://ojs.sites.ufsc.br/index.php/cobrac/article/download/9664/8159/36367#page=7",
+              "title": "COBRAC 2004, PDF-side 7: terminallaget fra 1979 og utskifting 1995"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_21107ac5f775",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_21107ac5f775"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_nett",
+          "quiz_id": "by_criciuma_avenida_centenario_set_1_q7",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilke tre knutepunkter knyttet det integrerte bussystemet sammen?",
+          "options": [
+            "Sangão, Centro og Rio Maina",
+            "Pinheirinho, Rio Maina og Comerciário",
+            "Próspera, Sangão og Mina do Mato",
+            "Pinheirinho, Centro og Próspera"
+          ],
+          "answer": "Pinheirinho, Centro og Próspera",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Mobilitetsrapporten beskriver tre terminaler i systemet som åpnet i 1996.",
+          "difficulty": 1,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_nett",
+          "claim_basis": "Mobilitetsrapporten beskriver tre terminaler i systemet som åpnet i 1996.",
+          "source": [
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 160: tre terminaler og busskorridor"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_7cb0e4f7285d",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_7cb0e4f7285d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "by_criciuma_avenida_centenario_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Terminaler og busskorridor",
+      "questions": [
+        {
+          "id": "quiz_criciuma_avenida_centenario_ende",
+          "quiz_id": "by_criciuma_avenida_centenario_set_2_q1",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken aveny møter Centenário ved kirkeplassen i Pinheirinho, ifølge skoleboka?",
+          "options": [
+            "Avenida Universitária",
+            "Avenida Santos Dumont",
+            "Avenida Jorge Lacerda",
+            "Avenida Centenário Norte"
+          ],
+          "answer": "Avenida Jorge Lacerda",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Skoleboka beskriver hvor Centenário møter Avenida Jorge Lacerda ved Pinheirinho.",
+          "difficulty": 2,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_ende",
+          "claim_basis": "Skoleboka beskriver hvor Centenário møter Avenida Jorge Lacerda ved Pinheirinho.",
+          "source": [
+            "book"
+          ],
+          "sources": [
+            {
+              "source_id": "book",
+              "url": "https://aluno.criciuma.sc.gov.br/documents/6079a803afe5c-livro-com-capa-criciuma-uma-historia-de-todos.pdf#page=106",
+              "title": "Kommunens skolebok, side 106: gateender og Amarelinho"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_6134f6721437",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_6134f6721437"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_amarelinho",
+          "quiz_id": "by_criciuma_avenida_centenario_set_2_q2",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva omtales som Amarelinho i skolebokas avsnitt om avenyen?",
+          "options": [
+            "Et tilbud i busstrafikken",
+            "En av de gamle stasjonsbygningene",
+            "Et lokomotiv på visning i parken",
+            "En sidegate mot sentrum"
+          ],
+          "answer": "Et tilbud i busstrafikken",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Skoleboka plasserer Amarelinho blant bussforbindelsene på Centenário.",
+          "difficulty": 2,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_amarelinho",
+          "claim_basis": "Skoleboka plasserer Amarelinho blant bussforbindelsene på Centenário.",
+          "source": [
+            "book"
+          ],
+          "sources": [
+            {
+              "source_id": "book",
+              "url": "https://aluno.criciuma.sc.gov.br/documents/6079a803afe5c-livro-com-capa-criciuma-uma-historia-de-todos.pdf#page=106",
+              "title": "Kommunens skolebok, side 106: gateender og Amarelinho"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_6cbc2bb4df25",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_6cbc2bb4df25"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_motiv",
+          "quiz_id": "by_criciuma_avenida_centenario_set_2_q3",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva viser fotografiet fra 2010 i gatebildet?",
+          "options": [
+            "Et passasjertog ved en perrong",
+            "En gangbru over en godsbane",
+            "En buss, palmer og kjørefelt",
+            "Et torg med en bytrikk"
+          ],
+          "answer": "En buss, palmer og kjørefelt",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Det daterte bildet viser buss, palmer og veifelt; ikke en aktiv jernbanelinje i denne rammen.",
+          "difficulty": 2,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_motiv",
+          "claim_basis": "Det daterte bildet viser buss, palmer og veifelt; ikke en aktiv jernbanelinje i denne rammen.",
+          "source": [
+            "foto"
+          ],
+          "sources": [
+            {
+              "source_id": "foto",
+              "url": "https://commons.wikimedia.org/wiki/File:Centenario_criciuma.jpg",
+              "title": "Antoniomglmachado, 15. juli 2010. CC BY-SA 3.0; dokumenterer ikke dagens gate."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_64bd62e56284",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_64bd62e56284"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_system",
+          "quiz_id": "by_criciuma_avenida_centenario_set_2_q4",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva ble åpnet i 1996, ifølge mobilitetsrapporten?",
+          "options": [
+            "Den første passasjerstasjonen",
+            "Det integrerte kollektivsystemet",
+            "Byens første bussterminal",
+            "Bygata på de første fjernede skinnene"
+          ],
+          "answer": "Det integrerte kollektivsystemet",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Rapportens årstall 1996 gjelder det integrerte nettet, ikke den første bussterminalen.",
+          "difficulty": 2,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_system",
+          "claim_basis": "Rapportens årstall 1996 gjelder det integrerte nettet, ikke den første bussterminalen.",
+          "source": [
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 160: tre terminaler og busskorridor"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_d495b4ea31f5",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_d495b4ea31f5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_bussfelt",
+          "quiz_id": "by_criciuma_avenida_centenario_set_2_q5",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken egen infrastruktur langs Centenário beskriver mobilitetsrapporten?",
+          "options": [
+            "Egne spor for bytrikk",
+            "En parallell godsbane",
+            "En underjordisk bybane",
+            "En korridor for buss"
+          ],
+          "answer": "En korridor for buss",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Kommunens rapport beskriver en egen busskorridor, ikke en ny skinnegående linje.",
+          "difficulty": 2,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_bussfelt",
+          "claim_basis": "Kommunens rapport beskriver en egen busskorridor, ikke en ny skinnegående linje.",
+          "source": [
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 160: tre terminaler og busskorridor"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_a4c2f72537ef",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_a4c2f72537ef"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_forst",
+          "quiz_id": "by_criciuma_avenida_centenario_set_2_q6",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvorfor er 1979 og 1996 ikke alternative datoer for den samme åpningen?",
+          "options": [
+            "Begge årstallene gjelder samme stasjonsbygning",
+            "Det første er byggestart for jernbanen og det andre dens siste avgang",
+            "Årstallene gjelder henholdsvis første terminal og et senere integrert nett",
+            "Begge daterer åpningen av hele avenyen"
+          ],
+          "answer": "Årstallene gjelder henholdsvis første terminal og et senere integrert nett",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Rapporten skiller det første terminalbygget fra nettverket av integrerte terminaler.",
+          "difficulty": 2,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_forst",
+          "claim_basis": "Rapporten skiller det første terminalbygget fra nettverket av integrerte terminaler.",
+          "source": [
+            "mob159",
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "mob159",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 159: trasé og første terminal"
+            },
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 160: tre terminaler og busskorridor"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_a83c753e2a35",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_a83c753e2a35"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_gate",
+          "quiz_id": "by_criciuma_avenida_centenario_set_2_q7",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva ble bevart da jernbanen i sentrum ble erstattet med en vei?",
+          "options": [
+            "Det opprinnelige sporet som kjørbar jernbane",
+            "Retningen på den gjennomgående transportkorridoren",
+            "Den gamle stasjonens rolle som togknutepunkt",
+            "Alle de gamle overgangene mellom tog og gate"
+          ],
+          "answer": "Retningen på den gjennomgående transportkorridoren",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Jernbanens drift opphørte i korridoren, men linjen gjennom byen ble gjenbrukt til veien.",
+          "difficulty": 2,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_gate",
+          "claim_basis": "Jernbanens drift opphørte i korridoren, men linjen gjennom byen ble gjenbrukt til veien.",
+          "source": [
+            "viva",
+            "mob159"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia",
+              "title": "Viva Criciúma: jernbane, passasjertog og 5. april 1975"
+            },
+            {
+              "source_id": "mob159",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 159: trasé og første terminal"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_c42d95b96736",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_c42d95b96736"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "by_criciuma_avenida_centenario_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hva gaten og kildene faktisk viser",
+      "questions": [
+        {
+          "id": "quiz_criciuma_avenida_centenario_holdeplass",
+          "quiz_id": "by_criciuma_avenida_centenario_set_3_q1",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva trengs for å avgjøre om holdeplassen på 2010-fotografiet er trinnfri nå?",
+          "options": [
+            "En ny, stedfestet kontroll av hele veien til påstigning",
+            "Et mer detaljert utsnitt av palmetrærne på samme foto",
+            "Å kjenne fotografens navn og lisens",
+            "Byens gamle åpningsdato for bussnettet"
+          ],
+          "answer": "En ny, stedfestet kontroll av hele veien til påstigning",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Et historisk foto sier ikke hvordan dagens vei til påstigning fungerer.",
+          "difficulty": 3,
+          "emne_id": "em_by_tilgjengelighet_universell_utforming",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_holdeplass",
+          "claim_basis": "Et historisk foto sier ikke hvordan dagens vei til påstigning fungerer.",
+          "source": [
+            "foto"
+          ],
+          "sources": [
+            {
+              "source_id": "foto",
+              "url": "https://commons.wikimedia.org/wiki/File:Centenario_criciuma.jpg",
+              "title": "Antoniomglmachado, 15. juli 2010. CC BY-SA 3.0; dokumenterer ikke dagens gate."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_287fd2694be6",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_287fd2694be6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_sammenligne",
+          "quiz_id": "by_criciuma_avenida_centenario_set_3_q2",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva får du ved å kombinere gatefotoet med mobilitetsrapporten?",
+          "options": [
+            "En nøyaktig telling av alle passasjerer den dagen",
+            "En full oversikt over hvordan hele banen var bygd",
+            "Et bevis for at alle ruter fortsatt går som før",
+            "Et synlig tidsutsnitt ved siden av dokumentasjon av bussnettets oppbygning"
+          ],
+          "answer": "Et synlig tidsutsnitt ved siden av dokumentasjon av bussnettets oppbygning",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Foto og rapport besvarer forskjellige spørsmål: synlig situasjon og beskrevet transportsystem.",
+          "difficulty": 3,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_sammenligne",
+          "claim_basis": "Foto og rapport besvarer forskjellige spørsmål: synlig situasjon og beskrevet transportsystem.",
+          "source": [
+            "foto",
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "foto",
+              "url": "https://commons.wikimedia.org/wiki/File:Centenario_criciuma.jpg",
+              "title": "Antoniomglmachado, 15. juli 2010. CC BY-SA 3.0; dokumenterer ikke dagens gate."
+            },
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 160: tre terminaler og busskorridor"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_733614eb68d5",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_733614eb68d5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "topic_hook_id": "bolig_endring_tid",
+          "thinker_id": "aldo_rossi",
+          "work": "The Architecture of the City",
+          "theory_ref": {
+            "topic_hook_id": "bolig_endring_tid",
+            "why_it_helps": "Skiller den synlige, arvede byformen fra funksjonene ulike kilder dokumenterer: foto viser et øyeblikk, rapport viser et bussystem."
+          },
+          "method_id": "met_arkiv_minne_spor",
+          "guidance_basis": [
+            "data/fag/by/methods_by.json",
+            "data/fag/by/emner_by_canonical_v4_5.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_navn",
+          "quiz_id": "by_criciuma_avenida_centenario_set_3_q3",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvorfor bør ikke veinavnet og busskorridoren brukes som synonymer?",
+          "options": [
+            "Veinavnet brukes bare inne i bussterminalen",
+            "Busskorridoren er navnet på hele den tidligere jernbanen",
+            "Rapporten beskriver busskorridoren som en egen delstrekning langs veien",
+            "Busskorridoren og avenyen ligger i to forskjellige kommuner"
+          ],
+          "answer": "Rapporten beskriver busskorridoren som en egen delstrekning langs veien",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Den fysiske veien og den delen som er reservert for buss har ikke nødvendigvis samme utstrekning.",
+          "difficulty": 3,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_navn",
+          "claim_basis": "Den fysiske veien og den delen som er reservert for buss har ikke nødvendigvis samme utstrekning.",
+          "source": [
+            "book",
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "book",
+              "url": "https://aluno.criciuma.sc.gov.br/documents/6079a803afe5c-livro-com-capa-criciuma-uma-historia-de-todos.pdf#page=106",
+              "title": "Kommunens skolebok, side 106: gateender og Amarelinho"
+            },
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 160: tre terminaler og busskorridor"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_e08cac0fb335",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_e08cac0fb335"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_tilgang",
+          "quiz_id": "by_criciuma_avenida_centenario_set_3_q4",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva kan et kart over de tre terminalene ikke avgjøre alene?",
+          "options": [
+            "Hvilket nett kartet viser",
+            "Om en bestemt fotgjengerovergang fungerer for alle brukere",
+            "Hvilke terminalnavn som finnes på kartet",
+            "Hvordan terminalene ligger relativt til sentrum"
+          ],
+          "answer": "Om en bestemt fotgjengerovergang fungerer for alle brukere",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Et nettverkskart er ikke en kontroll av underlag, kryssing eller terskler.",
+          "difficulty": 3,
+          "emne_id": "em_by_tilgjengelighet_universell_utforming",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_tilgang",
+          "claim_basis": "Et nettverkskart er ikke en kontroll av underlag, kryssing eller terskler.",
+          "source": [
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 160: tre terminaler og busskorridor"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_cf9603354ed5",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_cf9603354ed5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "topic_hook_id": "universell_utforming_inkludering",
+          "thinker_id": "jan_gehl",
+          "work": "Life Between Buildings",
+          "theory_ref": {
+            "topic_hook_id": "universell_utforming_inkludering",
+            "why_it_helps": "Skiller at et transportsystem er tegnet inn på et kart fra om en fotgjenger faktisk kan krysse der."
+          },
+          "method_id": "met_gaanalyse",
+          "guidance_basis": [
+            "data/fag/by/methods_by.json",
+            "data/fag/by/emner_by_canonical_v4_5.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_kull",
+          "quiz_id": "by_criciuma_avenida_centenario_set_3_q5",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvordan endret hovedbruken av traseen seg i sentrum?",
+          "options": [
+            "Fra bane for blant annet kull og passasjerer til bygate med busstrafikk",
+            "Fra lokal bussgate til jernbane for kull og passasjerer",
+            "Fra elvetransport til en trikk uten forbindelse til sentrum",
+            "Fra en skogssti til en parallell ny godsbane"
+          ],
+          "answer": "Fra bane for blant annet kull og passasjerer til bygate med busstrafikk",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "De to kommunale kildene beskriver bane først og bruk av den samme korridoren til vei senere.",
+          "difficulty": 3,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_kull",
+          "claim_basis": "De to kommunale kildene beskriver bane først og bruk av den samme korridoren til vei senere.",
+          "source": [
+            "viva",
+            "mob159"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia",
+              "title": "Viva Criciúma: jernbane, passasjertog og 5. april 1975"
+            },
+            {
+              "source_id": "mob159",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+              "title": "Kommunal mobilitetsdiagnose, PDF-side 159: trasé og første terminal"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_00b19ab1fd14",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_00b19ab1fd14"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_belegg",
+          "quiz_id": "by_criciuma_avenida_centenario_set_3_q6",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva kan en datert skinnefjerning og en skolebok om avenyen støtte sammen?",
+          "options": [
+            "At hele avenyen åpnet samme dag som første skinne ble fjernet",
+            "At alle gateendene var uendret siden passasjertoget startet",
+            "At alle bussrutene ble tatt i bruk samtidig",
+            "En rekkefølge for ombyggingen, men ikke én sikker åpningsdag for hele veien"
+          ],
+          "answer": "En rekkefølge for ombyggingen, men ikke én sikker åpningsdag for hele veien",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "De to kildene beskriver ulike faser og inneholder ikke en komplett åpningsprotokoll.",
+          "difficulty": 3,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_belegg",
+          "claim_basis": "De to kildene beskriver ulike faser og inneholder ikke en komplett åpningsprotokoll.",
+          "source": [
+            "viva",
+            "book"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia",
+              "title": "Viva Criciúma: jernbane, passasjertog og 5. april 1975"
+            },
+            {
+              "source_id": "book",
+              "url": "https://aluno.criciuma.sc.gov.br/documents/6079a803afe5c-livro-com-capa-criciuma-uma-historia-de-todos.pdf#page=106",
+              "title": "Kommunens skolebok, side 106: gateender og Amarelinho"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_429e9db505bd",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_429e9db505bd"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "topic_hook_id": "urb_historiske_visjoner",
+          "thinker_id": "lewis_mumford",
+          "work": "The City in History",
+          "theory_ref": {
+            "topic_hook_id": "urb_historiske_visjoner",
+            "why_it_helps": "Byomforming kan leses som et forløp. En dato for skinnefjerning og et dokument om den nye gata trenger ikke datere hele åpningen."
+          }
+        },
+        {
+          "id": "quiz_criciuma_avenida_centenario_ankeret",
+          "quiz_id": "by_criciuma_avenida_centenario_set_3_q7",
+          "targetId": "criciuma_avenida_centenario",
+          "placeId": "criciuma_avenida_centenario",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvorfor kan ikke et enkelt kamerapunkt representere hele avenyen?",
+          "options": [
+            "Hele avenyen ligger inne i en terminalbygning",
+            "Avenyen er en lang korridor, mens bildet har et begrenset utsnitt",
+            "Fotografen sto nødvendigvis ved gateenden i Pinheirinho",
+            "Et bilde definerer den offentlige fotgjengerinngangen til hvert kvartal"
+          ],
+          "answer": "Avenyen er en lang korridor, mens bildet har et begrenset utsnitt",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Skoleboka beskriver en lang akse. Bildet er ikke kart over alle ender, kryss eller adkomster.",
+          "difficulty": 3,
+          "emne_id": "em_by_tilgjengelighet_universell_utforming",
+          "claim_id": "claim_criciuma_avenida_centenario_quiz_ankeret",
+          "claim_basis": "Skoleboka beskriver en lang akse. Bildet er ikke kart over alle ender, kryss eller adkomster.",
+          "source": [
+            "book",
+            "foto"
+          ],
+          "sources": [
+            {
+              "source_id": "book",
+              "url": "https://aluno.criciuma.sc.gov.br/documents/6079a803afe5c-livro-com-capa-criciuma-uma-historia-de-todos.pdf#page=106",
+              "title": "Kommunens skolebok, side 106: gateender og Amarelinho"
+            },
+            {
+              "source_id": "foto",
+              "url": "https://commons.wikimedia.org/wiki/File:Centenario_criciuma.jpg",
+              "title": "Antoniomglmachado, 15. juli 2010. CC BY-SA 3.0; dokumenterer ikke dagens gate."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_avenida_centenario_fc242ddbbf3a",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_avenida_centenario_fc242ddbbf3a",
+            "ku_by_bildet_er_ikke_kart_over_7a069557f0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "topic_hook_id": "universell_utforming_inkludering",
+          "thinker_id": "jan_gehl",
+          "work": "Life Between Buildings",
+          "theory_ref": {
+            "topic_hook_id": "universell_utforming_inkludering",
+            "why_it_helps": "Skiller gatens forløp og ulike lokale terskler fra hva ett kamerapunkt lar en fotgjenger se."
+          }
+        }
+      ]
+    }
+  ]
+}
