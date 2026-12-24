@@ -22,7 +22,7 @@
   "textHashes": {
     "algorithm": "sha256",
     "desc": "8fa2c451abe45fb79967ef7f47ab6c7d4eca10b7b242fe22203482f5524e25c5",
-    "popupDesc": "b739ee97fd6c0fb0c8a3c38de508994dc86993b0f96ca0994c41d9bc0c0f8448"
+    "popupDesc": "b3ed1c1132f63e854ec6b4702daa027c4a7f3bf47ceeccac896c85b5dfa3be24"
   },
   "claims": [
     {
@@ -180,6 +180,30 @@
       "claimKind": "normal",
       "evidenceMode": "explicit",
       "temporalStatus": "current"
+    },
+    {
+      "id": "claim_criciuma_monumento_as_etnias_tac_compensation",
+      "claim": "Avtalen gjaldt kompensasjon etter at ombyggingen av den vernede plassen Abelle Colle hadde påført kulturmiljøet uopprettelig skade.",
+      "sourceUrl": "https://www.mpsc.mp.br/w/noticias/museu-augusto-casagrande-sera-restaurado-e-seis-novos-bens-culturais-de-criciuma-serao-tombados-apos-atuacao-do-mpsc",
+      "sourceLocation": "MPSC 16.05.2025, avsnittene om bakgrunn for avtalen og kompensasjon.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_criciuma_monumento_as_etnias_tac_six",
+      "claim": "Påtalemyndigheten navnga monumentet med Memorial Dino Gorini blant seks kulturminner kommunen skulle sette i gang vern av.",
+      "sourceUrl": "https://www.mpsc.mp.br/w/noticias/museu-augusto-casagrande-sera-restaurado-e-seis-novos-bens-culturais-de-criciuma-serao-tombados-apos-atuacao-do-mpsc",
+      "sourceLocation": "MPSC: liste over seks kulturminner, Monumento das Etnias – Memorial Dino Gorini.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
     }
   ],
   "sentenceCoverage": {
@@ -357,18 +381,30 @@
       {
         "sentence": 23,
         "claimIds": [
-          "claim_criciuma_monumento_as_etnias_protection"
+          "claim_criciuma_monumento_as_etnias_tac_compensation"
         ]
       },
       {
         "sentence": 24,
+        "claimIds": [
+          "claim_criciuma_monumento_as_etnias_tac_six"
+        ]
+      },
+      {
+        "sentence": 25,
+        "claimIds": [
+          "claim_criciuma_monumento_as_etnias_protection"
+        ]
+      },
+      {
+        "sentence": 26,
         "claimIds": [
           "claim_criciuma_monumento_as_etnias_protection",
           "claim_criciuma_monumento_as_etnias_status"
         ]
       },
       {
-        "sentence": 25,
+        "sentence": 27,
         "claimIds": [
           "claim_criciuma_monumento_as_etnias_path",
           "claim_criciuma_monumento_as_etnias_status"
@@ -379,16 +415,16 @@
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-18",
+      "reviewedAt": "2026-12-24",
       "reviewer": "Dot",
-      "notes": "Skiller prosjektbeskrivelse, jubileum, avtale, vernemelding og driftsstatus."
+      "notes": "Skiller prosjektbeskrivelse, jubileum, avtale, vernemelding og driftsstatus. V652: MPSC-meldingen, primærdokumenter og eventuelle kontrakts-/vernegrenser er kildeavgrenset; ingen individuell 1975/25–1977/25-tilordning, besøk, ferdigstillelse eller ny geometri utledet."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-18",
+      "reviewedAt": "2026-12-24",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Avtalens dato og varighet er angitt fra originalutdraget, uten å gjøre formålet om til faktisk bruk."
+      "notes": "Avtalens dato og varighet er angitt fra originalutdraget, uten å gjøre formålet om til faktisk bruk. V652: den tidligere fortellingen beholdes; ny kulturminnekontekst forklarer hvorfor vern og restaurering ble aktuelle uten å gjøre ingressen til en vedtaksliste."
     }
   },
   "quizReadiness": {
@@ -470,10 +506,10 @@
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-18",
+    "sourceVerifiedAt": "2026-12-24",
     "claimsVerified": {
-      "verified": 13,
-      "total": 13
+      "verified": 15,
+      "total": 15
     },
     "factualReview": "passed",
     "editorialReview": "passed",
