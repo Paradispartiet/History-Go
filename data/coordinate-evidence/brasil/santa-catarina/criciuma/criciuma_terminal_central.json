@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_terminal_central",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_07/criciuma_terminal_central.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.6800806,
+    "lon": -49.3698739,
+    "r": 95,
+    "coordStatus": "verified",
+    "coordSource": "Navngitt OSM way165550219 v8 + CriBus og DTT, digitalt bygningsanker for Terminal Central de Passageiros.",
+    "coordType": "mapped_building_center",
+    "coordNote": "Kartanker er tyngdepunkt i navngitt lukket OSM-bygning for det urbane bussterminalanlegget, ikke interurban rodoviária. Det tidligere punktet ligger utenfor polygonet, ca. 345,47 m fra senteret. Operatørens daterte beskrivelse av tunneler og DTTs galleriadresse bekrefter identitet, men dokumenterer ikke dagens konkrete inngang. Fysisk besøk/GPS av, radius uendret."
+  },
+  "previousCoordinate": {
+    "lat": -28.67715,
+    "lon": -49.37105,
+    "r": 95,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_known_wrong_candidate:terminal_building_and_actu_transport_map",
+    "coordType": "rejected_original_coordinate",
+    "coordNote": "Gammelt punkt er ca. 298 m fra OSM-bygning 165550219. ACTU fig. 53 plasserer terminalen ved Avenida Centenário. Det gamle punktet skal ikke brukes for navigasjon eller innsjekk."
+  },
+  "identity": {
+    "currentName": "Terminal Central de Criciúma",
+    "resolvedIdentity": "Terminal Central de Passageiros, urbant kollektivterminalbygg ved Avenida Centenário, ikke interurban rodoviária eller jernbanemuseet.",
+    "identityStatus": "resolved",
+    "locatorTypeCandidate": "building",
+    "requiresSplit": false
+  },
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/165550219",
+      "role": "Lukket kartlagt bygningspolygon; digitalt arealtyngdepunkt, ikke dør.",
+      "objectId": "way:165550219",
+      "version": 8,
+      "timestamp": "2026-11-09T11:29:20Z",
+      "sha256": "4383260dd1ea2b7ad18491f6b4b9d895f24aaa183417d46a3cf9436726da8a43",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://www.cribus.com.br/noticias/administracao-dos-terminais-alerta-para-invasoes-e-risco-de-novos-acidentes",
+      "role": "Operatørens daterte kilde bekrefter det urbane Terminal Central og adskilte tunneler; ingen dagens inngang eller reiseanvisning.",
+      "sha256": "ed391996c16da7ebce9521512a3b2a1d794a7dc1b9ecf84ff56c651c8db5833f"
+    },
+    {
+      "url": "https://dtt.criciuma.sc.gov.br/noticia/Horarios-do-transporte-coletivo-de-Criciuma-retornam-ao-normal-na-proxima-segunda-feira/14477",
+      "role": "Kommunen beskriver terminalgalleriets ACTU-adresse Avenida Centenário 3400, ikke terminalbyggets hovedinngang.",
+      "sha256": "30a9d526682e73c0ec91e9a408dcae76ed44462a37e5eb3ef364cf1a2b567168"
+    }
+  ],
+  "coordinateCandidates": [
+    {
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm:way:165550219",
+      "lat": -28.6800806,
+      "lon": -49.3698739,
+      "coordRole": "building_center",
+      "canApplyToPlace": true,
+      "applied": true
+    }
+  ],
+  "osmResponseSha256": "4383260dd1ea2b7ad18491f6b4b9d895f24aaa183417d46a3cf9436726da8a43",
+  "sourceAttribution": "© OpenStreetMap contributors, ODbL; official sources link-only",
+  "distancesM": {
+    "oldToBuildingCenter": 345.47
+  },
+  "geoEvidence": {
+    "directApi": "https://api.openstreetmap.org/api/0.6/way/165550219/full",
+    "polygonAreaApproxM2": 5111.09,
+    "centroidInside": true,
+    "officialPoiWithinMappedPolygon": null
+  },
+  "decision": {
+    "canBecomeVerified": true,
+    "blockedReason": "",
+    "nextAction": "Behold digital visning og fysisk sperre; ikke ganginngang eller GPS."
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "scope": "Avgrenset privat kandidat, digitalt visningsanker for allerede publisert sted. Ikke ny fysisk tillatelse.",
+  "limitations": [
+    "Ingen bekreftet offentlig ganginngang, fysisk checklist-godkjenning, fysisk feltkontroll eller aktiv GPS-radius.",
+    "Bygningsgeometri og POI-kartlenker dokumenterer identitet, ikke nåværende offentlig adgang."
+  ],
+  "notes": [
+    "Kildebevis og tidligere koordinater beholdt; kartpunktet gjelder digital visning."
+  ],
+  "baselineOwnerBlob": "fc45fc84f61c2ffd4d3f5e3a33e0d2fdd6e3ea64"
+}
