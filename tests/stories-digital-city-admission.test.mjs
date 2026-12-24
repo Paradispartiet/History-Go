@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync,writeFileSync,mkdirSync,copyFileSync,rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+const sourceRoot=process.cwd();
+const cli=path.resolve(process.argv[2]||'dist/tools/check_stories_integrity.mjs');
+const admission=path.resolve(process.argv[3]||'scripts/lib/digital-city-places.mjs');
+const root=mkdtempSync(path.join(tmpdir(),'hg-story-city-'));
+const write=(file,value)=>{const p=path.join(root,file);mkdirSync(path.dirname(p),{recursive:true});writeFileSync(p,JSON.stringify(value,null,2)+'\n')};
+const city='criciuma',admitted='criciuma_test_digital',inactive='criciuma_test_inactive',person='test_city_person',global='test_global_place',globalPerson='test_global_person',owner=(id)=>'data/places/by/america/brazil/criciuma/places_criciuma_01/'+id+'.json',peopleFile='data/people/by/america/brazil/criciuma/people_criciuma_test.json',storyFile='data/stories/stories_fixture.json';
+const story=(id,place,p)=>({id,type:'cultural',title:'Test episode',year:2025,quality_profile:'episode_v1',place_id:place,person_id:null,summary:'Et dokumentert skifte.',story:'Kommunen tok et dokumentert valg.',sources:[{title:'Source one',url:'https://example.com/one'},{title:'Source two',url:'https://example.com/two'}],episode:{actors:['Municipality'],date:'2025',action:'Et vedtak.',consequence:'Et dokumentert resultat.'},related_people:[p],related_places:[],next_scenes:[],score:{narrative:3,historical:3,source:4,play_value:3,originality:3,total:16}});
+const run=(stories)=>{write(storyFile,stories);const r=spawnSync(process.execPath,[cli],{cwd:root,encoding:'utf8'});return{status:r.status,output:(r.stdout||'')+'\n'+(r.stderr||'')}};
+try{
+ mkdirSync(path.join(root,'scripts/lib'),{recursive:true});copyFileSync(admission,path.join(root,'scripts/lib/digital-city-places.mjs'));
+ write('data/categories/category_contract.json',{runtimeCategories:['historie']});
+ write('data/stories/story_types.json',{types:[{id:'cultural'}]});
+ write('data/stories/stories_manifest.json',{files:[{category:'historie',entity_id:global,path:storyFile}]});
+ write('data/stories/stories_episode_v1_manifest.json',{version:'episode_v1',files:[storyFile]});
+ write('data/places/manifest.json',{files:['data/places/test_global.json']});write('data/places/test_global.json',{id:global});
+ write('data/people/manifest.json',{files:['data/people/test_global.json']});write('data/people/test_global.json',{id:globalPerson});
+ write('data/cities/manifest.json',{cities:[{cityId:city,manifest:'criciuma/manifest.json'}]});
+ write('data/cities/criciuma/manifest.json',{cityId:city,places:{files:[owner(admitted),owner(inactive)]},people:{file:peopleFile},runtimeIntegration:{digitalPlaceIds:[admitted]},coordinateEvidence:{directory:'data/coordinate-evidence/brasil/santa-catarina/criciuma'}});
+ const place=(id,lock=true)=>({id,cityId:city,coordStatus:'invalid',physicalVisitDisabled:lock});
+ write(owner(admitted),place(admitted));write(owner(inactive),place(inactive));write(peopleFile,[{id:person}]);
+ const old=story('test_global_story',global,globalPerson),valid=story('test_city_story',admitted,person);
+ let r=run([old]);assert.equal(r.status,0,r.output);
+ r=run([old,valid]);assert.equal(r.status,0,'Explicitly admitted digital place and canonical city person must pass:\n'+r.output);
+ r=run([old,story('inactive_story',inactive,person)]);assert.equal(r.status,1,r.output);assert.match(r.output,/Ugyldig place_id:.*criciuma_test_inactive/);
+ r=run([old,story('unknown_person',admitted,'nonexistent_city_person')]);assert.equal(r.status,1,r.output);assert.match(r.output,/Ugyldig related_people person_id:.*nonexistent_city_person/);
+ r=run([old,{...valid,related_places:[inactive]}]);assert.equal(r.status,1,r.output);assert.match(r.output,/related_places\[0\].*criciuma_test_inactive/);
+ write(owner(admitted),place(admitted,false));r=run([old,valid]);assert.equal(r.status,1,r.output);assert.match(r.output,/Cannot expose digital city place criciuma_test_digital/);
+ console.log('Stories digital-city admission: global preserved, approved city positive, inactive city/unknown person/related place/unlocked four negative checks pass.');
+}finally{rmSync(root,{recursive:true,force:true})}
