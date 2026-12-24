@@ -743,7 +743,7 @@ function bindPlaceCardQuizFlip(card, quizImgEl) {
 
   const hasRenderedQuizBack = () => {
     const content = document.getElementById("pcQuizCardContent");
-    return Boolean(content && !content.hidden && content.querySelector(".pc-rendered-quiz-card"));
+    return Boolean(content && card.dataset.currentPlaceId && content.dataset.placeId === card.dataset.currentPlaceId && !content.hidden && content.querySelector(".pc-rendered-quiz-card"));
   };
 
   const toggle = (event) => {
@@ -793,7 +793,7 @@ function bindPlaceCardQuizFlip(card, quizImgEl) {
       if (!card.classList.contains("has-quiz-card") || !card.classList.contains("is-flipped")) return;
 
       // Data-rendered QuizCards take precedence over a legacy image back.
-      const hasRenderedBack = renderedBack && !renderedBack.hidden && Boolean(renderedBack.textContent.trim());
+      const hasRenderedBack = renderedBack && hasRenderedQuizBack();
       expandedContent.replaceChildren();
       if (hasRenderedBack) {
         const fullText = /** @type {HTMLElement} */ (renderedBack.cloneNode(true));
@@ -910,7 +910,9 @@ const PLACE_CARD_QUIZ_CARD_MANIFEST_PATHS = Object.freeze([
   "data/quizcards/subkultur/manifest.json",
   "data/quizcards/naeringsliv/manifest.json",
   "data/quizcards/politikk/manifest.json",
-  "data/quizcards/sport/manifest.json"
+  "data/quizcards/sport/manifest.json",
+  "data/quizcards/religion/manifest.json",
+  "data/quizcards/utdanning/manifest.json"
 ]);
 const PLACE_CARD_QUIZ_CARD_FALLBACK_COLLECTIONS = Object.freeze([
   "by/topp10_by_kort_batch1.json",
@@ -1127,7 +1129,22 @@ async function setPlaceCardQuizBack(card, quizImgEl, quizContentEl, place) {
       quizImgEl.style.display = "none";
     }
     card.classList.add("has-quiz-card");
-    card.setAttribute("aria-label", tUI("ui.attr.showQuizCard", "Vis quizkort"));
+    card.setAttribute("aria-label", card.classList.contains("is-flipped")
+      ? tUI("ui.place.showFrontImage", "Vis frontbilde")
+      : tUI("ui.attr.showQuizCard", "Vis quizkort"));
+    return;
+  }
+
+  // Another controller can already have rendered the current QuizCard while
+  // this asynchronous legacy lookup returned no card. Do not erase its valid
+  // back or close the flip merely because a secondary lookup missed.
+  if (requestedPlaceId && currentPlaceId === requestedPlaceId &&
+      quizContentEl?.dataset.placeId === requestedPlaceId &&
+      !quizContentEl.hidden && quizContentEl.querySelector(".pc-rendered-quiz-card")) {
+    card.classList.add("has-quiz-card");
+    card.setAttribute("aria-label", card.classList.contains("is-flipped")
+      ? tUI("ui.place.showFrontImage", "Vis frontbilde")
+      : tUI("ui.attr.showQuizCard", "Vis quizkort"));
     return;
   }
 
@@ -1242,7 +1259,13 @@ const nextPlaceId = String(place.id || "").trim();
 const samePlace = previousPlaceId && previousPlaceId === nextPlaceId;
 if (!samePlace) {
   frontCardFlipEl?.dispatchEvent(new Event("hg:quiz-expanded-close"));
-  frontCardFlipEl?.classList.remove("is-flipped");
+  frontCardFlipEl?.classList.remove("is-flipped", "has-quiz-card");
+  if (quizCardContentEl) {
+    quizCardContentEl.hidden = true;
+    quizCardContentEl.replaceChildren();
+    delete quizCardContentEl.dataset.placeId;
+    delete quizCardContentEl.dataset.quizCardSignature;
+  }
   const scrollBody = card.querySelector(".pc-body");
   if (scrollBody instanceof HTMLElement) scrollBody.scrollTop = 0;
 }

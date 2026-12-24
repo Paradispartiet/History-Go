@@ -96,6 +96,8 @@ try {
               const img = document.getElementById("pcQuizCardImage");
               const content = document.getElementById("pcQuizCardContent");
               if (mode === "rendered") {
+                document.getElementById("pcFrontCardFlip").dataset.currentPlaceId = "teststed";
+                content.dataset.placeId = "teststed";
                 img.hidden = true;
                 img.style.display = "none";
                 content.hidden = false;
