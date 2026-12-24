@@ -4,8 +4,8 @@
   "visual": {
     "designCode": "city_landmark_miniature"
   },
-  "lat": -28.67715,
-  "lon": -49.37105,
+  "lat": -28.6800806,
+  "lon": -49.3698739,
   "r": 95,
   "category": "by",
   "year": 1996,
@@ -41,8 +41,8 @@
       "hvorfor Terminal Central de Criciúma hører hjemme i Criciúmas samlede byfortelling"
     ]
   },
-  "coordStatus": "invalid",
-  "coordSource": "criciuma_known_wrong_candidate:terminal_building_and_actu_transport_map",
+  "coordStatus": "verified",
+  "coordSource": "Navngitt OSM way165550219 v8 + CriBus og DTT, digitalt bygningsanker for Terminal Central de Passageiros.",
   "source_urls": [
     "https://www.viva.criciuma.sc.gov.br/historia",
     "https://dtt.criciuma.sc.gov.br/noticia/Terminal-Central-recebe-novas-escadas-rolantes/10979",
@@ -68,8 +68,8 @@
   "cityId": "criciuma",
   "country": "BR",
   "region": "Santa Catarina",
-  "coordType": "rejected_original_coordinate",
-  "coordNote": "Gammelt punkt er ca. 298 m fra OSM-bygning 165550219. ACTU fig. 53 plasserer terminalen ved Avenida Centenário. Det gamle punktet skal ikke brukes for navigasjon eller innsjekk.",
+  "coordType": "mapped_building_center",
+  "coordNote": "Kartanker er tyngdepunkt i navngitt lukket OSM-bygning for det urbane bussterminalanlegget, ikke interurban rodoviária. Det tidligere punktet ligger utenfor polygonet, ca. 345,47 m fra senteret. Operatørens daterte beskrivelse av tunneler og DTTs galleriadresse bekrefter identitet, men dokumenterer ikke dagens konkrete inngang. Fysisk besøk/GPS av, radius uendret.",
   "fagverk": {
     "schema": "history_go_place_fagverk_v2",
     "level": "full",
@@ -305,8 +305,8 @@
     "outputDimensions": "900×1200",
     "assetSha256": "ed2d99ef16e0318f5e92c3a376569a7a2759f95bea0677ee2ab11b24ff1813d9"
   },
-  "locatorType": "poi",
-  "sourceProvider": "legacy_unknown",
+  "locatorType": "building",
+  "sourceProvider": "osm",
   "objects": [
     {
       "id": "criciuma_terminal_central_object_criciumacard",
@@ -369,5 +369,18 @@
     "reason": "Busskortet og leseren er to fysiske, dokumenterte deler av billettsystemet som brukes på terminalene.",
     "verifiedAt": "2026-12-16"
   },
-  "physicalVisitDisabled": true
+  "physicalVisitDisabled": true,
+  "coordSourceUrl": "https://www.openstreetmap.org/way/165550219",
+  "coordSourceId": "osm:way:165550219",
+  "coordVerifiedAt": "2026-12-24",
+  "sourceObjectId": "osm:way:165550219",
+  "geocodeAccuracy": "building",
+  "coordRole": "building_center",
+  "address": {
+    "street": "Avenida Centenário",
+    "number": "",
+    "postcode": "",
+    "city": "Criciúma",
+    "country": "BR"
+  }
 }
