@@ -55,7 +55,11 @@
         || !card.classList.contains("is-unified-place")
         || !card.classList.contains("is-place-sheet-direct")
         || !shell || shell.dataset.placeId !== id || !hero || !shell.contains(hero)) return null;
-    return { id, hero };
+    // The sticky hero clips its contents to the original photograph. Place art
+    // belongs in the normal sheet flow after that wrapper, not inside its crop.
+    const wrapper = hero.closest(".pc-sheet-hero");
+    const anchor = wrapper && shell.contains(wrapper) ? wrapper : hero;
+    return { id, anchor };
   }
   function sync() {
     const place = current();
@@ -64,7 +68,7 @@
     if (!entry) { clear(); return; }
     const key = place.id + "\n" + entry.src;
     if (failedKey === key) { clear(); return; }
-    if (activeKey === key && image && image.previousElementSibling === place.hero) return;
+    if (activeKey === key && image && image.previousElementSibling === place.anchor) return;
     clear();
     failedKey = "";
     activeKey = key;
@@ -81,7 +85,7 @@
       if (image === node && activeKey === key) { failedKey = key; clear(); }
     }, { once: true });
     image = node;
-    place.hero.after(node);
+    place.anchor.after(node);
     node.src = entry.src;
   }
   function schedule() {
