@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_estacao_ferroviaria_replica",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_03/criciuma_estacao_ferroviaria_replica.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.6815662,
+    "lon": -49.3501355,
+    "r": 75,
+    "coordStatus": "verified",
+    "coordSource": "OSM way 336701915 v5 + FCC 2012/Criciúma Viva #23; digitalt bygningsanker for Estação Cresciúma.",
+    "coordType": "mapped_building_center",
+    "coordNote": "Digitalt bygningsanker beregnet som tyngdepunkt i navngitt lukket OSM-bygningspolygon for replikaen Estação Cresciúma. Kommunens omtale identifiserer replikaen som miniatyrjernbanens avgangsstasjon; UNESC beskriver det andre museumsbygget som en separat stasjon. Tidligere punkt ligger 32,11 m fra bygningssenteret. Fysisk besøk og GPS fortsatt sperret; ikke en dokumentert ganginngang, offentlig adkomst eller aktiv besøksradius."
+  },
+  "previousCoordinate": {
+    "lat": -28.68128,
+    "lon": -49.35018,
+    "r": 75,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_foundation_candidate:openstreetmap_nearby_feature",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Arvet punkt beholdes som kildehistorikk. Det ligger rundt 23 meter fra navngitt replikabygning i OSM og dokumenterer ikke en ganginngang. Samme parkadresse gjelder også en annen stasjon. Ingen veivisning eller fysisk innsjekk."
+  },
+  "identity": {
+    "currentName": "Réplica da primeira Estação Ferroviária",
+    "identityStatus": "resolved",
+    "resolvedIdentity": "Réplica da primeira Estação Ferroviária / Estação Cresciúma, ikke Estação Mata Atlântica/MuZoo og ikke original jernbanestasjon fra 1919",
+    "locatorTypeCandidate": "building"
+  },
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/336701915",
+      "objectId": "way/336701915",
+      "version": 5,
+      "timestamp": "2025-12-17T01:25:09Z",
+      "role": "Navngitt lukket bygningspolygon for replikaen, kartgrunnlag; ikke dør.",
+      "sha256": "910a9889521aee270a8c2c81d3fadedf0d266d1d5119c849d372b9ad1902f6ad",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+      "role": "Municipality identifies Cresciúma replica as departure station; not the second museum station or historical original building.",
+      "sha256": "29b802487dff581db90b11962317f9359e8a0e7e6ab896ae29c5d3b3e649777c"
+    },
+    {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/23",
+      "role": "Official municipal park identity, shared avenue; map link redirects to distinct Google POI -28.6827496,-49.3500408, within named OSM park polygon; not specific current pedestrian entrance.",
+      "sha256": "d724aece2fa325f2f51d257d829ab1f08b65e5b80ea1853d38da7e940f203b70"
+    },
+    {
+      "url": "https://www.unesc.net/noticias/categoria/extensao/museu-de-zoologia-unesc-inaugura-unidade-inedita-no-parque-das-nacoes",
+      "role": "Universitetets opplysning om separate museumsbygg i andre stasjon; avgrenser replikaens identitet.",
+      "sha256": "5590467142720e9e55faf1f3029b810ca50eba9c9da315a0311c6d0c6f79257b"
+    }
+  ],
+  "osmResponseSha256": "910a9889521aee270a8c2c81d3fadedf0d266d1d5119c849d372b9ad1902f6ad",
+  "sourceAttribution": "© OpenStreetMap contributors, ODbL; municipal/university references link-only",
+  "distancesM": {
+    "oldToBuildingCenter": 32.11,
+    "separateMuseumBuilding": 137.73
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "scope": "Privat kandidat for kildeverifisert digital bygningsvisning på allerede digitalt publisert sted. Ingen GPS/fysisk godkjenning.",
+  "limitations": [
+    "Ingen offentlig ganginngang, feltkontroll eller aktiv GPS-radius.",
+    "OSM polygon og tyngdepunkt er ikke dagens inngang. Kommunale og universitetskilder identifiserer separate stasjoner. Virtuell tur har en navngitt stasjonsscene, men panoramabildet lot seg ikke visuelt kontrollere."
+  ],
+  "baselineOwnerBlob": "0ef5f13098d0a77500228f51e7cca529598489b5"
+}
