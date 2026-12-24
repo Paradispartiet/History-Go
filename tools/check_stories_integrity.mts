@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import { readFile } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { validateStoryDating } from './lib/storyDating.mjs';
 
@@ -303,6 +305,33 @@ async function main(): Promise<void> {
   const manifest = await json(STORIES_MANIFEST, 'Stories-manifest');
   const placeData = await placeIds();
   const people = await peopleIds();
+  // Match PlaceOpen and Lesespor: city-owned places are valid story references
+  // only after the existing digital admission gate succeeds. Do not add them to
+  // the global mapped-place inventory or alter any visit/coordinate policy.
+  try {
+    const absolute = (relative: string) => path.join(ROOT, relative);
+    const { loadDigitalCityPlaces }: {
+      loadDigitalCityPlaces(options: {
+        exists: (relative: string) => boolean;
+        readJson: (relative: string) => unknown;
+      }): { places: Array<{ id: string }>; peopleByCity: Map<string, unknown[]> };
+    } = await import(pathToFileURL(absolute('scripts/lib/digital-city-places.mjs')).href);
+    const digital = loadDigitalCityPlaces({
+      exists: (relative) => existsSync(absolute(relative)),
+      readJson: (relative) => JSON.parse(readFileSync(absolute(relative), 'utf8')),
+    });
+    for (const place of digital.places) placeData.ids.add(place.id);
+    if (people) {
+      for (const [city, rows] of digital.peopleByCity) {
+        for (const row of rows) {
+          if (!isObj(row) || !text(row.id)) errors.push(`City-People-entry mangler id: city=${city}`);
+          else people.add(text(row.id));
+        }
+      }
+    }
+  } catch (error) {
+    errors.push(`Digital city admission feilet: ${errorText(error)}`);
+  }
   const categories = await validCategories();
   const types = await validTypes();
   const strictPaths = await episodePaths();
