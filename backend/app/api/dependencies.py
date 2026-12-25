@@ -97,6 +97,7 @@ def get_social_meet_moderation_service(
 
 def get_spotmeeting_invite_service(
     database: Database = Depends(get_database),
+    settings: Settings = Depends(get_settings),
 ) -> SpotmeetingInviteService:
     _require_database(database)
     identity_repository = PostgresSocialMeetIdentityRepository(database)
@@ -111,7 +112,9 @@ def get_spotmeeting_invite_service(
     )
     return SpotmeetingInviteService(
         identity_repository,
-        PostgresSpotmeetingInviteRepository(database),
+        PostgresSpotmeetingInviteRepository(
+            database, require_discovery_pilot=settings.is_production
+        ),
         abuse_service,
         safety_service,
     )
