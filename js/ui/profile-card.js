@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const trigger = document.getElementById("miniProfile");
-  const panel = document.getElementById("hgProfileCard");
+  const panel = /** @type {HTMLDialogElement | null} */ (document.getElementById("hgProfileCard"));
   const content = document.getElementById("hgProfileCardContent");
   const closeButton = document.getElementById("hgProfileCardClose");
   if (!trigger || !panel || !content || !closeButton || typeof panel.showModal !== "function") return;
