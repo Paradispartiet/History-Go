@@ -209,7 +209,8 @@
     const canonical = list(stories);
     const canonicalTitles = new Set(canonical.map(story => text(story?.title || story?.name).toLowerCase()).filter(Boolean));
     const legacy = list(legacyStories).filter(story => !canonicalTitles.has(text(story?.title || story?.name).toLowerCase()));
-    const canonicalHtml = canonical.length ? `<div class="hg-place-story-list">${canonical.map(story => {
+    const canonicalHtml = canonical.length ? `<div class="hg-place-story-list">${canonical.map(source => {
+      const story = global.HG_I18N?.localizeStory?.(source) || source;
       const meta = [story?.type, story?.year].map(text).filter(Boolean).join(" · ");
       const summary = text(story?.summary || story?.story);
       return `<article class="hg-place-story-card"><strong>${esc(story?.title || story?.name || story?.id || "Fortelling")}</strong>${meta ? `<span>${esc(meta)}</span>` : ""}${summary ? `<p>${esc(summary)}</p>` : ""}</article>`;
