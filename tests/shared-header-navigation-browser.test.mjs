@@ -17,6 +17,107 @@ const server = http.createServer((request, response) => {
 });
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const base = "http://127.0.0.1:" + server.address().port;
+
+// Same browser/HTTP harness as shared-header acceptance. The real index/profile
+// documents and scripts are served; only external dependencies are blocked.
+async function exerciseProfileCard(browser, width) {
+  const height = width <= 390 ? (width === 320 ? 568 : 844) : 900;
+  const context = await browser.newContext({ viewport: { width, height }, hasTouch: width <= 768, isMobile: width <= 390 });
+  await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => route.abort());
+  const page = await context.newPage();
+  try {
+    await page.addInitScript(() => localStorage.setItem("hg_onboarding_shown_v1", "1"));
+    await page.goto(base + "/index.html#/map", { waitUntil: "domcontentloaded", timeout: 30000 });
+    // Existing shared-navigation harness also releases this shell because
+    // external map/CDN requests are deliberately unavailable here.
+    await page.evaluate(() => {
+      document.body.classList.remove("hg-load-failed");
+      document.body.classList.add("hg-loaded");
+      window.__profileCardHomeSentinel = { route: location.hash, timeOrigin: performance.timeOrigin };
+      localStorage.setItem("quiz_progress", JSON.stringify({ historie: { completed: ["profile-card-fixture-1", "profile-card-fixture-2"] } }));
+    });
+    await page.waitForFunction(() => !!window.HGProfileCard);
+    const initialUrl = page.url();
+    const trigger = page.locator("#miniProfile");
+    const card = page.locator("#hgProfileCard");
+    const profile = page.frameLocator("#hgProfileCardContent iframe");
+    const clickOrTap = async (locator) => width <= 768 ? locator.tap() : locator.click();
+    const opened = async () => {
+      await card.waitFor({ state: "visible" });
+      await profile.locator("#profileMain").waitFor({ state: "visible", timeout: 30000 });
+      await page.waitForFunction(() => {
+        const frame = document.querySelector("#hgProfileCardContent iframe");
+        return frame?.contentDocument?.readyState === "complete";
+      }, null, { timeout: 30000 });
+      assert.equal(page.url(), initialUrl, "Home route unchanged");
+      assert.equal(await trigger.getAttribute("aria-expanded"), "true");
+      assert.equal(await profile.locator(".profile-tab").count(), 7, "All canonical profile tabs present");
+      assert.equal(await profile.locator(".profile-header-left").isVisible(), false, "No duplicate profile branding");
+      assert.equal(await profile.locator(".site-footer").isVisible(), false, "No duplicate footer");
+      assert.equal(await profile.locator("#editProfileBtn").isVisible(), true, "Existing settings still reachable");
+      const bounds = await card.boundingBox();
+      assert.ok(bounds && bounds.x >= -1 && bounds.y >= -1 &&
+        bounds.x + bounds.width <= width + 1 && bounds.y + bounds.height <= height + 1,
+        "Profile card must fit viewport " + width + ": " + JSON.stringify(bounds));
+    };
+    const closed = async () => {
+      await card.waitFor({ state: "hidden", timeout: 12000 });
+      await page.waitForFunction(() => !history.state?.hgProfileCardOpen);
+      assert.equal(page.url(), initialUrl, "Closing keeps home route");
+      assert.equal(await trigger.getAttribute("aria-expanded"), "false");
+      assert.equal(await page.evaluate(() => document.activeElement?.id), "miniProfile", "Focus returns to mini profile");
+      assert.equal(await page.locator("#hgProfileCardContent iframe").count(), 0);
+      assert.equal(await page.evaluate(() =>
+        window.__profileCardHomeSentinel.timeOrigin === performance.timeOrigin), true, "Home document not reloaded");
+    };
+
+    await clickOrTap(trigger);
+    await opened();
+    await clickOrTap(profile.locator("[data-tab='samling']"));
+    assert.equal(await profile.locator("[data-tab='samling']").getAttribute("aria-selected"), "true");
+    await profile.locator("[data-panel='samling']").waitFor({ state: "visible" });
+    await clickOrTap(profile.locator("[data-tab='merker']"));
+    assert.equal(await profile.locator("[data-tab='merker']").getAttribute("aria-selected"), "true");
+    await clickOrTap(profile.locator("[data-tab='oversikt']"));
+    assert.equal(await profile.locator("[data-tab='oversikt']").getAttribute("aria-selected"), "true");
+    // Profile progress is read from shared origin storage rather than copied.
+    assert.equal(await profile.locator("#statQuizzes").textContent(), "2");
+    if (width <= 390) {
+      const scrolled = await profile.locator("[data-panel='oversikt']").evaluate(el => {
+        const surfaces = [el, document.querySelector("#profileMain")];
+        return surfaces.some(node => {
+          if (!node || node.scrollHeight <= node.clientHeight) return false;
+          node.scrollTop = 30;
+          return node.scrollTop > 0;
+        });
+      });
+      assert.ok(scrolled, "Long profile contents must scroll on mobile");
+    }
+    await clickOrTap(page.locator("#hgProfileCardClose"));
+    await closed();
+    // Opening with Enter and Escape in the child document (not only in parent).
+    await trigger.focus();
+    await trigger.press("Enter");
+    await opened();
+    await profile.locator("[data-tab='oversikt']").focus();
+    await page.keyboard.press("Escape");
+    await closed();
+    // Real browser history navigation must operate on the card, not the map.
+    await clickOrTap(trigger);
+    await opened();
+    await page.goBack({ waitUntil: "commit" });
+    await closed();
+    await page.goForward({ waitUntil: "commit" });
+    await opened();
+    await clickOrTap(page.locator("#hgProfileCardClose"));
+    await closed();
+    assert.equal(await trigger.getAttribute("href"), "profile.html", "Standalone fallback remains");
+    console.log("PROFILE CARD browser acceptance passed at " + width + "x" + height + " (" + (width <= 768 ? "touch" : "pointer") + ")");
+  } finally {
+    await context.close();
+  }
+}
+
 let browser;
 try {
   browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
@@ -132,7 +233,11 @@ try {
     await context.close();
     console.log("Shared header browser navigation ok at " + width + "px");
   }
+  for (const width of [320, 390, 768, 1440]) {
+    await exerciseProfileCard(browser, width);
+  }
 } finally {
   if (browser) await browser.close();
   await new Promise((resolve) => server.close(resolve));
 }
+
