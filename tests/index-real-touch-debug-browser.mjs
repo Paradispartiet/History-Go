@@ -13,7 +13,63 @@ const server=http.createServer((req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const results=[];
-async function ready(page){await page.waitForFunction(()=>window.__HG_APP_READY__===true,null,{timeout:90000});}
+// Keep the same readiness requirement and deadline; distinguish explicit boot failure
+// from a boot that never completes. Inspect state rather than modifying the app.
+async function ready(page){
+ try {
+  await page.waitForFunction(()=>window.__HG_APP_READY__===true||(window.__HG_APP_READY__===false&&!!window.__HG_APP_LOAD_ERROR__),null,{timeout:90000});
+  assert.equal(await page.evaluate(()=>window.__HG_APP_READY__),true,'App reported startup failure');
+ } catch(error) {
+  // Do not let a hung WebKit document mask the original failure or consume the job.
+  let timer;
+  try {
+   const detail=await Promise.race([
+    page.evaluate(()=>{
+     const map=window.HGMap?.getMap?.();
+     const scripts=Object.keys(window.__HG_SCRIPT_PROMISES__||{});
+     const loaded=new Set([...document.scripts].filter(s=>s.dataset.hgLoaded==='1').map(s=>new URL(s.src,location.href).href));
+     const pending=scripts.filter(s=>!loaded.has(new URL(s,location.href).href)).map(s=>new URL(s,location.href).pathname);
+     const summarizeError=e=>e?{label:e.label||null,message:String(e.message||e).slice(0,500)}:null;
+     return {path:location.pathname,hash:location.hash,documentReady:document.readyState,
+      appReady:window.__HG_APP_READY__??null,loginAllowed:window.HGLoginGate?.allowed??null,
+      routerReady:window.__HG_ROUTER_STARTED__??null,bodyClass:document.body?.className,
+      loadError:summarizeError(window.__HG_APP_LOAD_ERROR__),lastError:summarizeError(window.__HG_LAST_ERROR__),
+      missing:window.__HG_INDEX_RUNTIME_MISSING__||[],pendingScripts:pending.slice(-12),
+      scriptsStarted:scripts.length,places:Array.isArray(window.PLACES)?window.PLACES.length:null,
+      map:!!map,mapLibre:!!window.maplibregl,styleLoaded:map?.isStyleLoaded?.()??null};
+    }),
+    new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Startup diagnostic timed out')),5000);})
+   ]);
+   console.error('APP READY STATE '+JSON.stringify(detail));
+  } catch(diagnosticError) {
+   console.error('APP READY STATE unavailable: '+String(diagnosticError));
+  } finally {clearTimeout(timer);}
+  throw error;
+ }
+}
+// Record bounded network metadata for failed runs only; do not log headers, bodies,
+// cookies or URL query strings and do not intercept or stub any requests.
+function observeRequests(page){
+ const pending=new Map(),failed=[];
+ const describe=request=>{
+  const url=new URL(request.url());
+  return {path:url.origin+url.pathname,type:request.resourceType()};
+ };
+ page.on('request',request=>pending.set(request,{...describe(request),start:Date.now()}));
+ page.on('requestfinished',request=>pending.delete(request));
+ page.on('requestfailed',request=>{
+  failed.push({...describe(request),error:request.failure()?.errorText||'unknown'});
+  if(failed.length>20)failed.shift();
+  pending.delete(request);
+ });
+ page.on('response',response=>{
+  if(response.status()<400)return;
+  failed.push({...describe(response.request()),status:response.status()});
+  if(failed.length>20)failed.shift();
+ });
+ return ()=>({pendingCount:pending.size,pending:[...pending.values()].sort((a,b)=>a.start-b.start).slice(0,15)
+  .map(({start,...request})=>({...request,ageMs:Date.now()-start})),failed:[...failed]});
+}
 async function tap(page,selector){
  const hit=await page.locator(selector).evaluate(el=>{
   const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
@@ -71,6 +127,18 @@ async function exerciseOverviewLayer(page) {
       previousPositive=count>0;
       await new Promise(resolve=>setTimeout(resolve,250));
      }
+     // Diagnose an empty render without altering source, style, camera or gate.
+     // Compare canonical source data, loaded source tiles and rendered features.
+     try {
+      const style=map.getStyle(),source=style?.sources?.['hg-places'],layerSpec=style?.layers?.find(l=>l.id===layer);
+      const canvas=map.getCanvas();
+      last.styleLoaded=map.isStyleLoaded();
+      last.sourceExists=!!map.getSource('hg-places');
+      last.sourceDataCount=Array.isArray(source?.data?.features)?source.data.features.length:null;
+      last.sourceTileFeatures=last.sourceExists?map.querySourceFeatures('hg-places').length:null;
+      last.layer={visibility:layerSpec?.layout?.visibility||'visible',minzoom:layerSpec?.minzoom,maxzoom:layerSpec?.maxzoom};
+      last.canvas={width:canvas.clientWidth,height:canvas.clientHeight};
+     }catch(error){last.diagnosticError=String(error);}
      throw new Error('Overview did not stabilize: '+JSON.stringify({mode,zoom,...last}));
     },{layer,zoom,mode});
     assert.ok(rendered>0,'Actual overview rendering in '+mode+' at zoom '+zoom);
@@ -194,7 +262,7 @@ async function exerciseCard(page,id){
 try{
  for(const [name,engine,width,height] of [['webkit-ipad',webkit,820,1180],['chromium-phone',chromium,390,844]]){
   for(const tracing of [false,true]){
-   let browser;
+   let browser,requestSnapshot;
    const result={name,tracing,flows:[],errors:[]};
    try{
     browser=await engine.launch({headless:true});
@@ -202,6 +270,7 @@ try{
     ctx.setDefaultTimeout(15000);
     // Keep native observers and input handling: never repair the app from the test.
     const page=await ctx.newPage();
+    requestSnapshot=observeRequests(page);
     page.on('pageerror',e=>result.errors.push(e.message));
     const entry=base+'/index.html'+(tracing?'?hgTapTrace=1':'');
     await page.goto(entry+'#/map',{waitUntil:'domcontentloaded',timeout:60000});await ready(page);
@@ -280,7 +349,11 @@ try{
     if(cancelledNavigationRequests.length) console.log('CANCELLED NAVIGATION FETCHES '+cancelledNavigationRequests.length);
     assert.deepEqual(applicationErrors,[],'No uncaught application JavaScript errors');
     result.passed=true;await ctx.close();
-   }catch(e){result.passed=false;result.failure=String(e.stack||e);console.error(result.failure);}
+   }catch(e){
+    result.passed=false;result.failure=String(e.stack||e);
+    if(requestSnapshot)console.error('FAILED RUN NETWORK '+JSON.stringify(requestSnapshot()));
+    console.error(result.failure);
+   }
    finally{await browser?.close();results.push(result);console.log('NAVIGATION RESULT '+JSON.stringify(result));}
   }
  }
