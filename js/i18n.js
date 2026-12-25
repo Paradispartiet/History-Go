@@ -37,6 +37,7 @@
   let currentReadingDict = null;
   let currentLanguageDict = null;
   let currentStoryDict = null;
+  let currentChronologyDict = null;
   let i18nObserver = null;
   let i18nApplying = false;
   let i18nApplyQueued = false;
@@ -184,6 +185,43 @@
     return JSON.stringify(stableStoryValue(a)) === JSON.stringify(stableStoryValue(b));
   }
 
+  // Display-only chronology: each translation belongs to the exact place and
+  // complete canonical row. IDs, dates, confidence and source URLs remain canonical.
+  async function loadChronologyTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const data = await loadContentJson("chronology", lang);
+      return data?.version === 1 && data.language === lang && data.entries && typeof data.entries === "object" ? data : null;
+    } catch { return null; }
+  }
+
+  function localizeChronology(row, placeId) {
+    if (!row || currentChronologyDict?.language !== currentLang ||
+        typeof row.id !== "string" || typeof placeId !== "string" ||
+        !Object.prototype.hasOwnProperty.call(currentChronologyDict.entries, row.id)) return row;
+    const entry = currentChronologyDict.entries[row.id], tr = entry?.translation;
+    if (entry?.placeId !== placeId || !entry.source || !tr ||
+        !sameStoryValue(row, entry.source) ||
+        !sameStoryValue(Object.keys(row).sort(), Object.keys(tr).sort())) return row;
+    const strings = ["title", "desc", "summary", "period"];
+    const isText = value => typeof value === "string" && !!value.trim();
+    const textFields = new Set([...strings, "limitations", "sources"]);
+    if (Object.keys(row).some(key => !textFields.has(key) && !sameStoryValue(row[key], tr[key])) ||
+        strings.some(key => Object.prototype.hasOwnProperty.call(row, key) && !isText(tr[key]))) return row;
+    if (Object.prototype.hasOwnProperty.call(row, "period") &&
+        !sameStoryValue(String(row.period).match(/\d+/g) || [], String(tr.period).match(/\d+/g) || [])) return row;
+    if (Object.prototype.hasOwnProperty.call(row, "limitations") &&
+        (!Array.isArray(row.limitations) || !Array.isArray(tr.limitations) ||
+         tr.limitations.length !== row.limitations.length || !tr.limitations.every(isText))) return row;
+    if (!Array.isArray(row.sources) || !Array.isArray(tr.sources) || tr.sources.length !== row.sources.length ||
+        !tr.sources.every((item, i) => typeof row.sources[i] === "string" ? item === row.sources[i] :
+          item && isText(item.title) && sameStoryValue({...item, title: row.sources[i]?.title}, row.sources[i]))) return row;
+    const view = {...row, sources: row.sources.map((item, i) => typeof item === "string" ? item : ({...item, title: tr.sources[i].title}))};
+    for (const key of strings) if (Object.prototype.hasOwnProperty.call(row, key)) view[key] = tr[key];
+    if (Object.prototype.hasOwnProperty.call(row, "limitations")) view.limitations = tr.limitations.slice();
+    return view;
+  }
+
   function localizeStory(story) {
     if (!story || currentStoryDict?.language !== currentLang) return story;
     const id = story.id;
@@ -289,6 +327,7 @@
     currentReadingDict = await loadReadingTranslations(normalized);
     currentLanguageDict = await loadLanguageTranslations(normalized);
     currentStoryDict = await loadStoryTranslations(normalized);
+    currentChronologyDict = await loadChronologyTranslations(normalized);
 
     if (normalized === HG_FALLBACK_LANG) {
       currentDict = fallbackDict;
@@ -768,6 +807,7 @@
     localizeLanguageEntry,
     localizeLanguageTitle,
     localizeStory,
+    localizeChronology,
     supportedLangs: HG_SUPPORTED_LANGS,
     languageLabels: HG_LANGUAGE_LABELS
   };
