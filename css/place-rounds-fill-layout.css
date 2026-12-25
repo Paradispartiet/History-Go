@@ -314,3 +314,38 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   outline-offset:2px;
 }
 
+
+
+/* Source-bound Portuguese visual collection rows remain fully readable on
+   phone and tablet. Existing Norwegian and other locale layouts are unchanged. */
+.hg-popup.placecard-round-popup .pc-structure-member[data-visual-locale="pt"] > .pc-person{
+  grid-template-columns: minmax(0,112px) minmax(0,1fr);
+}
+.hg-popup.placecard-round-popup .pc-structure-member[data-visual-locale="pt"] > .pc-person > img.pc-person-img{
+  width:100%;
+  height:auto;
+  aspect-ratio:1 / 1;
+  object-fit:contain;
+}
+.hg-popup.placecard-round-popup .pc-structure-member[data-visual-locale="pt"] .pc-person-period{
+  font-size:12px;
+  line-height:1.35;
+  color:rgba(255,255,255,.78);
+}
+@media(max-width:520px){
+  .hg-popup.placecard-round-popup .pc-structure-member[data-visual-locale="pt"] > .pc-person{
+    grid-template-columns: minmax(0,90px) minmax(0,1fr);
+    padding:10px;
+    gap:10px;
+  }
+}
+
+/* Translated category headings can be longer than the Norwegian labels.
+   Reserve independent close-button space only in the localized collection. */
+.hg-popup.placecard-round-popup .pc-round-popup:has(.pc-structure-member[data-visual-locale="pt"]) > .pc-round-popup-head{
+  padding-inline-end:72px;
+}
+.hg-popup.placecard-round-popup .pc-round-popup:has(.pc-structure-member[data-visual-locale="pt"]) .pc-round-popup-title,
+.hg-popup.placecard-round-popup .pc-round-popup:has(.pc-structure-member[data-visual-locale="pt"]) .pc-round-popup-sub{
+  overflow-wrap:anywhere;
+}
