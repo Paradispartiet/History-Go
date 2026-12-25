@@ -190,9 +190,31 @@ test('all runtime loaders share one cache-versioned URL for each changed display
  const extract=(s,path)=>s.match(new RegExp('["\x27]('+path.replaceAll('.','\\.')+'\\?v=[^"\x27]+)["\x27]'))?.[1];
  for(const [first,second,path] of [[app,status,'js/ui/place-popup-tabs.js'],[config,status,'dist/web/place-unified-surface.js'],[html,config,'js/i18n.js']]){
   const a=extract(first,path),b=extract(second,path);
-  assert(a&&a===b&&/details-pt1/.test(a),path);
+  assert(a&&a===b&&a.endsWith(path.startsWith("dist/")?"details-pt2":"details-pt1"),path);
  }
  assert.match(status,/place-rounds-visual-collections\.js\?v=[^"]*details-pt1/);
  assert.match(app,/place-card\.js\?v=[^"]*details-pt1/);
- assert.match(html,/js\/config\.js\?v=[^"]*details-pt1/);
+ assert.match(html,/js\/config\.js\?v=[^"]*details-pt2/);
+});
+
+test('unified Nature and landscape section uses the PT profile and restores Norwegian on language changes',async()=>{
+ const {JSDOM}=await import('jsdom');
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const id='criciuma_rio_criciuma';
+ const payload=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8'));
+ const dom=new JSDOM(`<!doctype html><html><head></head><body><div id="placeCard" class="is-open" aria-hidden="false" data-current-place-id="${id}"><section data-hg-place-sheet-shell="1" data-place-id="${id}"></section></div></body></html>`,{url:'https://history-go.test/',runScripts:'outside-only'});
+ const w=dom.window;let locale='pt';
+ w.PLACES=[payload.place];w.HGPlaceOpen={getPlace:()=>payload.place,get:()=>payload};
+ w.HG_I18N={getLang:()=>locale,localizePlace:p=>localizePlaceDetails(p,locale,pack)};
+ try{
+  w.eval(readFileSync(new URL('../dist/web/place-unified-surface.js',import.meta.url),'utf8'));
+  const slot=w.HGPlaceSheetSections.special.adopt(id);assert(slot);
+  const summary=()=>slot.querySelector('.hg-place-nature-summary')?.textContent;
+  const pt=localizePlaceDetails(payload.place,'pt',pack).nature_profile.summary;
+  assert.equal(summary(),pt);
+  locale='nb';w.dispatchEvent(new w.Event('hg:langchange'));assert.equal(summary(),payload.place.nature_profile.summary);
+  locale='pt';w.dispatchEvent(new w.Event('hg:langchange'));assert.equal(summary(),pt);
+  assert.equal(slot.querySelector('[data-hg-place-sheet-special-owner="sport-training"]'),null,'digital nature must not activate sports training');
+ }finally{w.close()}
 });

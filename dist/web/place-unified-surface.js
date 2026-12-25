@@ -1365,6 +1365,14 @@
     if (!items.length) return "";
     return `<div class="hg-place-chip-list">${items.map((item) => `<span class="hg-place-chip">${escapeHtml9(humanize2(item))}</span>`).join("")}</div>`;
   }
+  function naturePresentation(place) {
+    var _a, _b;
+    try {
+      return ((_b = (_a = runtime12.HG_I18N) == null ? void 0 : _a.localizePlace) == null ? void 0 : _b.call(_a, place)) || place;
+    } catch {
+      return place;
+    }
+  }
   function renderNature(place) {
     const profile = object((place == null ? void 0 : place.nature_profile) || (place == null ? void 0 : place.natureProfile));
     if (!Object.keys(profile).length) return "";
@@ -1462,7 +1470,9 @@
     const place = placeFor5(id);
     const slot2 = ensureSlot3(id);
     if (!id || !place || !(slot2 instanceof HTMLElement)) return null;
-    const html = [renderNature(place), renderTraining(place)].filter(Boolean).join("");
+    const view = naturePresentation(place);
+    const html = [renderNature(view), renderTraining(place)].filter(Boolean).join("");
+    slot2.dataset.hgLocalizedNature = view.nature_profile !== place.nature_profile ? "1" : "0";
     slot2.innerHTML = html;
     slot2.hidden = !html;
     return html ? slot2 : null;
@@ -1472,8 +1482,19 @@
     const id = text12((_a = event.detail) == null ? void 0 : _a.placeId);
     if (id && specialSectionsApply(id)) adoptCanonicalSpecialSections(id);
   }
+  function onLanguageChange2() {
+    var _a, _b;
+    const slot2 = (_a = shell3()) == null ? void 0 : _a.querySelector('[data-hg-place-sheet-special="1"]');
+    const id = text12(slot2 == null ? void 0 : slot2.dataset.placeId);
+    if (!slot2 || !id || text12((_b = shell3()) == null ? void 0 : _b.dataset.placeId) !== id) return;
+    const place = placeFor5(id);
+    if (!place) return;
+    const view = naturePresentation(place);
+    if (view.nature_profile !== place.nature_profile || slot2.dataset.hgLocalizedNature === "1") adoptCanonicalSpecialSections(id);
+  }
   ensureStylesheet5();
   runtime12.addEventListener("hg:place-unified-ready", onUnifiedReady6);
+  runtime12.addEventListener("hg:langchange", onLanguageChange2);
   runtime12.HGPlaceSheetSections = {
     ...runtime12.HGPlaceSheetSections || {},
     special: {

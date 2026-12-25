@@ -74,7 +74,7 @@
     // Unified Place Surface is a primary PlaceCard presentation layer, not a
     // low-priority post-ready extra. Its own installer waits fail-closed for
     // popup/direct-tab dependencies before patching the public entry points.
-    ensureScript("dist/web/place-unified-surface.js?v=20261216-sources-popup2-details-pt1");
+    ensureScript("dist/web/place-unified-surface.js?v=20261216-sources-popup2-details-pt2");
     ensureScript("js/ui/nature-detailed-map.js");
     ensureScript("js/ui/place-rounds-visual-collections.js?v=20261225-criciuma-details-pt1");
     ensureScript("js/ui/micro-place-card.js");
