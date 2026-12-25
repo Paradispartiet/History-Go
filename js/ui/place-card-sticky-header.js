@@ -52,12 +52,33 @@
       // Continuous crop of the ORIGINAL photograph; font, badges, positions,
       // source image and image scaling stay exactly the same.
       let crop = Math.min(naturalHeight - minimumHeight, Math.max(0, scroller.scrollTop));
+      const currentCrop = parseFloat(card.style.getPropertyValue('--pc-hero-collapse-offset')) || 0;
+      // The fixed corner must not be clipped or covered by moving text. Only
+      // constrain horizontal intersections, so short titles can still scroll
+      // up beside the illustrations. Recompute from real geometry each frame.
+      const fixed = (headingRow ? [...headingRow.querySelectorAll(
+        ':scope > #pcBadgesIcon, :scope > #pcPeopleIcon, :scope > .pc-map-logo:not([hidden])'
+      )] : []).map(node => node.getBoundingClientRect())
+        .filter(rect => rect.width > 0 && rect.height > 0);
+      const wrapper = shellHero.getBoundingClientRect();
+      const moving = [title, hero.querySelector('#pcFavorite'),
+        ...hero.querySelectorAll('#pcMeta > *, #pcStatusBar > .pc-progress-status-line')]
+        .filter(node => node instanceof HTMLElement)
+        .map(node => node.getBoundingClientRect())
+        .filter(rect => rect.width > 0 && rect.height > 0);
+      for (const icon of fixed) {
+        crop = Math.min(crop, Math.max(0, naturalHeight - (icon.bottom - wrapper.top) - 4));
+        for (const text of moving) {
+          if (Math.min(text.right, icon.right) > Math.max(text.left, icon.left)) {
+            crop = Math.min(crop, Math.max(0, text.top + currentCrop - icon.bottom - 4));
+          }
+        }
+      }
       const caption = hero.querySelector('.pc-photo-caption');
       if (caption instanceof HTMLElement && caption.getBoundingClientRect().height > 0) {
         // The dated caption is counter-translated by CSS. Reserve its real
         // height before moving the quiz/title/meta upward; otherwise the date
         // stays inside the photo but overlaps those controls after collapse.
-        const currentCrop = parseFloat(card.style.getPropertyValue('--pc-hero-collapse-offset')) || 0;
         const captionBounds = caption.getBoundingClientRect();
         const textTops = [
           hero.querySelector('#pcStatusBar > .pc-progress-status-line'),
@@ -167,7 +188,12 @@
     window.addEventListener("resize", scheduleMeasure, { passive: true });
     new ResizeObserver(scheduleMeasure).observe(hero);
     new MutationObserver(scheduleMeasure).observe(title, { childList: true, characterData: true, subtree: true });
-    if (headingRow) new ResizeObserver(scheduleMeasure).observe(headingRow);
+    if (headingRow) {
+      new ResizeObserver(scheduleMeasure).observe(headingRow);
+      new MutationObserver(scheduleMeasure).observe(headingRow, {
+        childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"]
+      });
+    }
     new MutationObserver(scheduleMeasure).observe(hero, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(scheduleMeasure).observe(card, { attributes: true, attributeFilter: ["data-current-place-id", "class"] });
     scheduleMeasure();

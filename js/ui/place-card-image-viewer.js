@@ -222,8 +222,8 @@
       }
     }
     for (const root of roots) for (const image of root.querySelectorAll("img")) {
-      // Badge artwork is an identity marker, not an expandable photograph.
-      if (image.closest("#pcBadgesIcon, .pc-badge-round-img, .pc-underbadge-thumb")) continue;
+      // Badge and map artwork are identity marks, not expandable photographs.
+      if (image.closest("#pcBadgesIcon, .pc-badge-round-img, .pc-underbadge-thumb, .pc-map-logo")) continue;
       // The QuizCard back already has its own expansion and reading controls.
       if (!image.naturalWidth || image.closest("[hidden], .pc-side-stack, .pc-card-face-back, .is-flipped .pc-card-face-front, [data-pc-editorial-source]")) continue;
       const box = image.getBoundingClientRect();

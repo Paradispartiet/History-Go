@@ -17,7 +17,8 @@ const files = [
   "/css/placeCard.css", "/css/place-popup-shortcuts.css",
   "/css/place-unified-surface.css", "/css/place-sheet.css", "/css/place-card-reader.css",
   "/css/place-sheet-phase6.css", "/css/place-card-sticky-header.css",
-  "/css/place-image-framing.css",
+  "/css/place-image-framing.css", "/css/place-map-logos.css",
+  "/js/ui/place-map-logos.js",
   "/js/ui/place-card-sticky-header.js"
 ];
 const fixture = `<!doctype html><html lang="nb"><head><meta charset="utf-8">
@@ -31,9 +32,9 @@ html,body{margin:0;background:#111;color:white;font-family:system-ui;}
 #placeCard .pc-sheet-canonical-about{height:1400px}
 #placeCard .pc-sheet-section-nav{flex:0 0 auto}
 </style></head><body class="hg-app">
-<div id="placeCard" class="is-open is-unified-place is-place-sheet-phase1 is-place-sheet-direct">
+<div id="placeCard" data-current-place-id="a" class="is-open is-unified-place is-place-sheet-phase1 is-place-sheet-direct">
 <button id="pcCollapseBtn" class="pc-collapse-btn" type="button">▾</button>
-<div class="pc-body"><section class="pc-sheet-shell">
+<div class="pc-body"><section class="pc-sheet-shell" data-hg-place-sheet-shell="1" data-place-id="a">
 <div class="pc-sheet-hero" data-hg-place-sheet-hero><div class="pc-sheet-hero-copy">
 <div class="pc-text"><div id="pcHeaderHero" class="pc-heading-hero">
 <img id="pcHeaderImage" class="pc-heading-image" alt="">
@@ -41,7 +42,7 @@ html,body{margin:0;background:#111;color:white;font-family:system-ui;}
 <div class="pc-title-row"><h2 id="pcTitle">Olaf Ryes plass</h2>
 <button id="pcFavorite" class="pc-favorite-btn" type="button">☆</button>
 <button id="pcPeopleIcon" class="pc-round" type="button">Person</button>
-<button id="pcBadgesIcon" class="pc-round" type="button">Medier</button>
+<button id="pcBadgesIcon" class="pc-round pc-title-badge" type="button">Medier</button>
 </div>
 <div id="pcMeta" class="pc-meta"><button class="pc-category-meta" type="button">MEDIER · 1980–1999</button>
 <button class="pc-epoke" type="button">Epoke: Kommersialisering, kabel og konkurranse</button></div>
@@ -53,12 +54,21 @@ html,body{margin:0;background:#111;color:white;font-family:system-ui;}
 <section class="pc-sheet-canonical-about"><h3><span>Om stedet</span><button id="pcReaderToggle" class="pc-reader-toggle" type="button">Lyd</button></h3><p>Langt historisk innhold</p></section>
 </section></div></div>
 <script defer src="/js/ui/place-card-sticky-header.js"></script>
+<script defer src="/js/ui/place-map-logos.js"></script>
 </body></html>`;
 
 const server = http.createServer((req,res)=>{
   const u = new URL(req.url,"http://localhost");
   if (u.pathname === "/__audit__/original-hero.html") {
     res.writeHead(200,{"content-type":"text/html; charset=utf-8"});res.end(fixture);return;
+  }
+  if (u.pathname.endsWith("/data/places/map-logos.json")) {
+    res.writeHead(200,{"content-type":"application/json"});
+    res.end(JSON.stringify({version:1,approved:[{placeId:"a",src:"bilder/kart/steder/a.webp"},{placeId:"b",src:"bilder/kart/steder/b.webp"}]}));return;
+  }
+  if (u.pathname.endsWith("/bilder/kart/steder/a.webp")) {
+    res.writeHead(200,{"content-type":"image/webp"});
+    res.end(Buffer.from("UklGRjIAAABXRUJQVlA4TCUAAAAvP8APEA8wiCMyRPMf8FASAA2Do39DmrCncHMR/Z8AxMon/wSxAA==","base64"));return;
   }
   if (files.includes(u.pathname)) {
     res.writeHead(200,{"content-type":u.pathname.endsWith(".css")?"text/css":"text/javascript"});
@@ -69,7 +79,7 @@ const server = http.createServer((req,res)=>{
 await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 let browser;
 try {
-  browser = await chromium.launch({headless:true});
+  browser = await chromium.launch({headless:true,...(process.env.HG_TEST_CHROMIUM_EXECUTABLE ? {executablePath:process.env.HG_TEST_CHROMIUM_EXECUTABLE} : {})});
   for (const [width,height] of [[320,700],[390,844],[768,1024],[900,1200],[1024,1366],[1280,900]]) {
     const page = await browser.newPage({viewport:{width,height}});
     await page.goto(`http://127.0.0.1:${server.address().port}/__audit__/original-hero.html`);
@@ -91,6 +101,29 @@ try {
     });
     await page.waitForFunction(()=>document.querySelector("#placeCard")?.classList.contains("is-original-photo-pinned")
       && document.querySelector("#pcHeaderHero")?.dataset.pcContrast==="light");
+    await page.waitForFunction(()=>document.querySelector(".pc-map-logo:not([hidden])")?.naturalWidth>0);
+    const verifyIcons = async (stage) => {
+      const geometry = await page.evaluate(()=>{
+        const r=selector=>{const n=document.querySelector(selector), b=n.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}};
+        const wrapper=r(".pc-sheet-hero"), visible=parseFloat(getComputedStyle(document.querySelector("#placeCard")).getPropertyValue("--pc-visible-hero-height"));
+        const badge=r("#pcBadgesIcon"), people=r("#pcPeopleIcon"), logo=r(".pc-map-logo");
+        const hit=document.elementFromPoint((badge.left+badge.right)/2,(badge.top+badge.bottom)/2);
+        return {wrapper,visible,badge,people,logo,title:r("#pcTitle"),hit:Boolean(hit?.closest("#pcBadgesIcon")),number:document.querySelectorAll(".pc-map-logo").length};
+      });
+      const context=stage+" at "+width+"px: "+JSON.stringify(geometry);
+      const {wrapper,visible,badge,logo,people,title}=geometry;
+      assert.equal(geometry.number,1,"Exactly one approved map art: "+context);
+      for(const [name,icon] of [["badge",badge],["people",people],["map art",logo]]){
+        assert.ok(icon.width>=30&&icon.height>=30&&icon.top>=wrapper.top-1&&icon.bottom<=wrapper.top+visible+1&&icon.right<=wrapper.right+1&&icon.left>=wrapper.left-1,name+" remains entirely inside visible crop: "+context);
+        const overlaps=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+        assert.ok(!overlaps(icon,title),name+" must not overlap title: "+context);
+      }
+      assert.ok(logo.right<=badge.left+1&&badge.left-logo.right<=18&&Math.abs(logo.top-badge.top)<=3,"Illustration adjacent to badge at top right: "+context);
+      assert.ok(people.right<=logo.left+1,"People stays separate: "+context);
+      assert.ok(geometry.hit,"Badge remains clickable: "+context);
+      return geometry;
+    };
+    await verifyIcons("expanded");
     const initial=await page.evaluate(()=>{
       const rect=(s)=>{const r=document.querySelector(s).getBoundingClientRect();
         return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
@@ -206,6 +239,7 @@ try {
       return Number.isFinite(expanded) && Number.isFinite(visible)
         && expanded-visible>=45;
     });
+    await verifyIcons("collapsed");
     const scrolled=await page.evaluate(()=>{
       const r=(s)=>{const x=document.querySelector(s).getBoundingClientRect();
         return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height}};
@@ -282,6 +316,24 @@ try {
       return Math.abs(parseFloat(c.style.getPropertyValue("--pc-visible-hero-height"))-
         parseFloat(c.style.getPropertyValue("--pc-original-hero-height")))<3;
     });
+    await verifyIcons("restored");
+    if (width === 390) {
+      // Switch to an approved entry with an unsuccessful image: the old art
+      // must disappear while the original badge remains inside the header.
+      await page.evaluate(()=>{
+        document.querySelector("#placeCard").dataset.currentPlaceId="b";
+        document.querySelector(".pc-sheet-shell").dataset.placeId="b";
+      });
+      await page.waitForFunction(()=>!document.querySelector(".pc-map-logo"));
+      await page.waitForTimeout(150);
+      assert.equal(await page.locator(".pc-map-logo").count(),0,"Failed or stale art stays absent");
+      await page.evaluate(()=>{
+        document.querySelector("#placeCard").dataset.currentPlaceId="a";
+        document.querySelector(".pc-sheet-shell").dataset.placeId="a";
+      });
+      await page.waitForFunction(()=>document.querySelector(".pc-map-logo:not([hidden])")?.naturalWidth>0);
+      await verifyIcons("switched back");
+    }
     await page.close();
     console.log("Original PlaceCard hero stays pinned, unchanged and interactive at "+width+"x"+height);
   }
