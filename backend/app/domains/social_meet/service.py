@@ -6,6 +6,7 @@ from uuid import UUID
 
 from app.domains.social_meet.models import (
     CurrentSocialMeetState,
+    DisplayNameUpdateRequest,
     KnowledgeFingerprint,
     ProfileUpsertRequest,
     ProfileVisibility,
@@ -73,6 +74,28 @@ class SocialMeetIdentityService:
         )
         return _safe_profile(saved)
 
+    def update_display_name(
+        self, auth_user_id: UUID, update: DisplayNameUpdateRequest
+    ) -> CurrentSocialMeetState:
+        if not update.preview_confirmed:
+            raise SocialMeetDomainError(
+                code="profile_preview_required",
+                detail="Confirm that the selected name is visible in Social Meet",
+            )
+        saved = self._repository.update_display_name(
+            auth_user_id,
+            expected_profile_id=update.expected_profile_id,
+            expected_display_name=update.expected_display_name,
+            display_name=update.display_name,
+            consent_version=SUPPORTED_CONSENT_VERSION,
+        )
+        if saved is None:
+            raise SocialMeetDomainError(
+                code="profile_unavailable",
+                detail="Refresh your own discoverable profile before changing its name",
+            )
+        return _current_state(saved)
+
     def get_public_profile(
         self,
         requester_auth_user_id: UUID,
@@ -127,6 +150,13 @@ def _current_state(record: SocialMeetProfileRecord) -> CurrentSocialMeetState:
         consented_at=record.consented_at,
         can_publish_profile=record.profile_visibility
         not in {ProfileVisibility.BLOCKED_OR_SUSPENDED, ProfileVisibility.DELETED},
+        display_name=(
+            record.display_name
+            if record.profile_visibility
+            not in {ProfileVisibility.BLOCKED_OR_SUSPENDED, ProfileVisibility.DELETED}
+            and record.consent_version == SUPPORTED_CONSENT_VERSION
+            else None
+        ),
         current_place_id=record.current_place_id if place_status_active else None,
         current_place_visible_until=(
             record.current_place_visible_until if place_status_active else None

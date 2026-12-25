@@ -274,3 +274,62 @@ def _record(
         consented_at=consented_at,
         updated_at=datetime(2026, 7, 20, 12, 0, tzinfo=UTC),
     )
+
+
+def test_changing_discoverable_alias_requires_preview_and_preserves_profile_state() -> None:
+    from dataclasses import replace
+    from datetime import timedelta
+    from unittest.mock import MagicMock
+
+    from app.domains.social_meet.models import DisplayNameUpdateRequest
+    from app.domains.social_meet.repository import SocialMeetIdentityRepository
+
+    now = datetime.now(UTC)
+    record = replace(
+        _record(
+            profile_id=uuid4(),
+            visibility=ProfileVisibility.DISCOVERABLE,
+            consent_version=SUPPORTED_CONSENT_VERSION,
+            consented_at=now - timedelta(days=30),
+        ),
+        current_place_id="test-place",
+        current_place_visible_until=now + timedelta(minutes=30),
+        current_place_consent_version="social_meet_place_status_v1",
+    )
+    repo = MagicMock(spec=SocialMeetIdentityRepository)
+    repo.update_display_name.return_value = replace(record, display_name="Valgt navn")
+    service = SocialMeetIdentityService(repo)
+    request = DisplayNameUpdateRequest(
+        display_name="Valgt navn",
+        expected_display_name="Ada",
+        expected_profile_id=record.profile_id,
+        preview_confirmed=False,
+    )
+    with pytest.raises(SocialMeetDomainError) as error:
+        service.update_display_name(record.auth_user_id, request)
+    assert error.value.code == "profile_preview_required"
+    repo.update_display_name.assert_not_called()
+
+    state = service.update_display_name(
+        record.auth_user_id, request.model_copy(update={"preview_confirmed": True})
+    )
+    assert state.display_name == "Valgt navn"
+    assert state.profile_id == record.profile_id
+    assert state.consented_at == record.consented_at
+    assert state.current_place_id == record.current_place_id
+    assert state.current_place_visible_until == record.current_place_visible_until
+    repo.update_display_name.assert_called_once_with(
+        record.auth_user_id,
+        expected_profile_id=record.profile_id,
+        expected_display_name="Ada",
+        display_name="Valgt navn",
+        consent_version=SUPPORTED_CONSENT_VERSION,
+    )
+    repo.save_profile.assert_not_called()
+    repo.set_place_status.assert_not_called()
+    repo.update_display_name.return_value = None
+    with pytest.raises(SocialMeetDomainError) as unavailable:
+        service.update_display_name(
+            record.auth_user_id, request.model_copy(update={"preview_confirmed": True})
+        )
+    assert unavailable.value.code == "profile_unavailable"

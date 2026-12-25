@@ -210,7 +210,8 @@ async function testLazyLoadsTypedClientOnce() {
   window.document.head.appendChild = (node) => {
     if (node?.dataset?.hgSocialMeetFastapiClient === '1') {
       scriptLoads += 1;
-      assert(node.src.endsWith('/dist/web/hgSocialMeetFastApiClient.js'));
+      assert(new URL(node.src).pathname.endsWith('/dist/web/hgSocialMeetFastApiClient.js'));
+      assert.equal(new URL(node.src).searchParams.get('v'),'20261225-motes-alias1');
       window.HG_SocialMeetFastApiClient = fakeFastApiClient();
       queueMicrotask(() => node.dispatchEvent(new window.Event('load')));
     }
@@ -263,7 +264,61 @@ async function testProductionFailureDoesNotCreateLocalInvite() {
   assert(window.document.getElementById('hgSpotmeetingSheet').textContent.includes('Kunne ikke sende møteforslag'));
 }
 
+async function testDisplayNameUsesOnlyExplicitOwnAliasContract(){
+  const window=makeWindow();
+  window.HG_SOCIAL_MEET_BACKEND='fastapi';
+  window.HG_SOCIAL_MEET_API={enabled:true,baseUrl:'https://api.example.test'};
+  let calls=[];
+  window.HG_SocialMeetFastApiClient=fakeFastApiClient({
+    updateDisplayName:async payload=>{
+      calls.push(payload);
+      return {ok:true,data:{displayName:payload.displayName,profileId:payload.expectedProfileId}};
+    },
+    upsertProfile:async()=>{throw Error('Must not republish');}
+  });
+  runScript(window,'js/social/HGSocialMeetAdapter.js');
+  const api=window.HG_SocialMeetAdapter;
+  const update={displayName:' Valgt navn ',expectedDisplayName:'Historieutforsker',
+    expectedProfileId:'11111111-1111-4111-8111-111111111111',previewConfirmed:true};
+  assert.equal((await api.updateMyDisplayName({...update,previewConfirmed:false})).ok,false);
+  assert.equal((await api.updateMyDisplayName({...update,gps:true})).ok,false);
+  assert.equal(calls.length,0);
+  const result=await api.updateMyDisplayName(update);
+  assert.equal(result.ok,true);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(calls[0])),{...update,displayName:'Valgt navn'});
+  window.close();
+}
+
+async function testCompiledNameClientRequiresAuthAndUsesNarrowRoute(){
+  const window=makeWindow();
+  window.HG_SOCIAL_MEET_BACKEND='fastapi';
+  window.HG_SOCIAL_MEET_API={enabled:true,baseUrl:'https://api.example.test'};
+  let syntheticToken='', requests=[];
+  window.HG_SocialMeetSupabaseClient={getClient:()=>({ok:true,client:{auth:{
+    getSession:async()=>({data:{session:{access_token:syntheticToken}}})
+  }}})};
+  window.Headers=global.Headers;
+  window.fetch=async(url,init)=>{
+    requests.push({url,method:init.method,body:JSON.parse(init.body),
+      authenticated:init.headers.get('Authorization')==='Bearer fixture-token'});
+    return {ok:true,status:200,text:async()=>JSON.stringify({displayName:'Valgt navn'})};
+  };
+  runScript(window,'dist/web/hgSocialMeetFastApiClient.js');
+  const client=window.HG_SocialMeetFastApiClient;
+  const payload={displayName:'Valgt navn',expectedDisplayName:'Historieutforsker',
+    expectedProfileId:'11111111-1111-4111-8111-111111111111',previewConfirmed:true};
+  assert.equal((await client.updateDisplayName(payload)).ok,false);
+  assert.equal(requests.length,0);
+  syntheticToken='fixture-token';
+  assert.equal((await client.updateDisplayName(payload)).ok,true);
+  assert.deepStrictEqual(requests,[{url:'https://api.example.test/api/v1/social-meet/profile/display-name',
+    method:'PUT',body:payload,authenticated:true}]);
+  window.close();
+}
+
 (async () => {
+  await testCompiledNameClientRequiresAuthAndUsesNarrowRoute();
+  await testDisplayNameUsesOnlyExplicitOwnAliasContract();
   await testAdapterUsesPublicProfileIdsAndFastApiPayloads();
   await testPlaceStatusUsesCanonicalPlaceOnly();
   await testLazyLoadsTypedClientOnce();
