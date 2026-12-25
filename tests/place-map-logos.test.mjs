@@ -55,7 +55,7 @@ test("presentation has a dedicated stylesheet and remains hidden before image lo
   assert.match(index,/js\/ui\/place-map-logos\.js\?v=/);
   assert.match(code,/node\.hidden = true/);
   assert.match(code,/current\(\)\?\.id === place\.id/);
-  assert.match(code,/place\.hero\.after\(node\)/);
+  assert.match(code,/place\.row\.append\(node\)/);
   assert.match(css,/object-fit: contain/);
   assert.match(css,/\.pc-map-logo\[hidden\]/);
 });

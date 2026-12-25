@@ -12,3 +12,5 @@ For hvert sted i Criciúma skal sjekklisten dokumentere:
 - [ ] Følg eksisterende kilde-, innholds-, CI- og publiseringsregler. Registrert ikon, faktisk runtime-visning og fysisk stedsgodkjenning er tre separate statusfelter.
 
 Dette er et innholdstillegg for Criciúma; eksisterende globale kvalitetsporter og regel-preflight endres ikke.
+
+**PlaceCard ved scrolling (25.12.2026):** Godkjent kartillustrasjon ligger ved siden av Badges øverst til høyre; begge skal være helt synlige før, under og etter krymping av toppbildet. Personer og øvrige kontroller skal ikke overlappe. Test faktisk klippet synlig område og stedsbytte, ikke bare at DOM-noden finnes.
