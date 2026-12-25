@@ -292,3 +292,5 @@ test("Tjuvholmen Structures retain photo attribution and eight illustrated Objec
 
 // Source-bound Criciúma object locale regression, run by the existing collection gate.
 import "./criciuma-pt-objects.test.mjs";
+
+import "./criciuma-pt-visual-collections.test.mjs";
