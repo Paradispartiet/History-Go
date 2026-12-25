@@ -71,7 +71,18 @@ async function exerciseOverviewLayer(page) {
       previousPositive=count>0;
       await new Promise(resolve=>setTimeout(resolve,250));
      }
-     throw new Error('Overview did not stabilize: '+JSON.stringify({mode,zoom,...last}));
+     // Only on failure, capture source and renderer state; never alter the
+     // existing count, mode, zoom, movement or deadline acceptance criteria.
+     const details={};
+     try {
+      const source=map.getSource('hg-places'),canvas=map.getCanvas(),serialized=source?.serialize?.();
+      details.styleLoaded=map.isStyleLoaded();details.mapLoaded=map.loaded();
+      details.canvas={width:canvas.width,height:canvas.height,clientWidth:canvas.clientWidth,clientHeight:canvas.clientHeight};
+      details.sourceFeatureCount=Array.isArray(serialized?.data?.features)?serialized.data.features.length:null;
+      details.tileFeatures=map.querySourceFeatures('hg-places').length;
+      details.layerVisibility=map.getLayoutProperty(layer,'visibility')||'visible';
+     }catch(error){details.error=String(error);}
+     throw new Error('Overview did not stabilize: '+JSON.stringify({mode,zoom,...last,details}));
     },{layer,zoom,mode});
     assert.ok(rendered>0,'Actual overview rendering in '+mode+' at zoom '+zoom);
     console.log('REAL OVERVIEW '+JSON.stringify({mode,zoom,rendered}));
@@ -161,7 +172,10 @@ async function exerciseFavoriteMapPicker(page, favoriteId) {
  await tap(page,'[data-favorite-style="star"]');
  await page.waitForFunction(()=>window.HGMap?.getFavoriteMarkerStyle?.()==='star');
  await tap(page,'[data-favorite-view="all"]');
- try { await page.waitForFunction(()=>window.HGMap?.getFavoriteViewOnly?.()===false); }
+ // The state transition below is not a visual-frame assertion. Use the same
+ // predicate and default deadline, but task-based polling so a stalled RAF
+ // cannot hide an already-observed state change during map repaints.
+ try { await page.waitForFunction(()=>window.HGMap?.getFavoriteViewOnly?.()===false,null,{polling:100}); }
  catch(error) { console.error('FAVORITE ALL STATE '+JSON.stringify(await page.evaluate(()=>({only:window.HGMap?.getFavoriteViewOnly?.(),panelHidden:document.getElementById('hgHomeFavoriteMapPicker')?.hidden,trigger:!!document.getElementById('hgMapFavoriteTrigger'),pressed:document.querySelector('[data-favorite-view="all"]')?.getAttribute('aria-pressed')}))));throw error; }
  await tap(page,'[data-favorite-close]');
  await page.locator('#hgHomeFavoriteMapPicker').waitFor({state:'hidden'});

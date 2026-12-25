@@ -216,9 +216,12 @@
     }
   }
   function renderCanonicalStoriesHtml(stories) {
+    var _a, _b;
     const rows2 = Array.isArray(stories) ? stories : [];
     if (!rows2.length) return "";
-    const items = rows2.map((story) => {
+    const items = rows2.map((source) => {
+      var _a2, _b2;
+      const story = ((_b2 = (_a2 = runtime4.HG_I18N) == null ? void 0 : _a2.localizeStory) == null ? void 0 : _b2.call(_a2, source)) || source;
       const fullStory = text4(story == null ? void 0 : story.story);
       const summary = text4(story == null ? void 0 : story.summary);
       const hasBoth = Boolean(fullStory && summary && summary !== fullStory);
@@ -231,9 +234,9 @@
       ].filter(Boolean);
       const tags = Array.isArray(story == null ? void 0 : story.tags) ? story.tags.map(text4).filter(Boolean) : [];
       const sources = Array.isArray(story == null ? void 0 : story.sources) ? story.sources.slice(0, 3) : [];
-      const sourceLinks = sources.map((source) => {
-        const url = safeHttpUrl(source == null ? void 0 : source.url);
-        const title = text4((source == null ? void 0 : source.title) || (source == null ? void 0 : source.author) || (source == null ? void 0 : source.url));
+      const sourceLinks = sources.map((source2) => {
+        const url = safeHttpUrl(source2 == null ? void 0 : source2.url);
+        const title = text4((source2 == null ? void 0 : source2.title) || (source2 == null ? void 0 : source2.author) || (source2 == null ? void 0 : source2.url));
         if (!title && !url) return "";
         return url ? `<a href="${escapeHtml4(url)}" target="_blank" rel="noopener" class="pc-story-source">${escapeHtml4(title || url)}</a>` : `<span class="pc-story-source">${escapeHtml4(title)}</span>`;
       }).filter(Boolean).join(" \xB7 ");
@@ -253,7 +256,7 @@
     }).join("");
     return `
     <section class="hg-section hg-section-stories" data-hg-place-sheet-owner="stories">
-      <h3>Fortellinger</h3>
+      <h3>${escapeHtml4(((_b = (_a = runtime4.HG_I18N) == null ? void 0 : _a.t) == null ? void 0 : _b.call(_a, "ui.nav.stories", "Fortellinger")) || "Fortellinger")}</h3>
       <div class="pc-stories-list">${items}</div>
     </section>
   `;
@@ -289,6 +292,15 @@
     bindRelatedTargets(container);
     return container.querySelector('[data-hg-place-sheet-owner="stories"]');
   }
+  runtime4.addEventListener("hg:langchange", () => {
+    var _a;
+    const shell4 = document.querySelector('#placeCard [data-hg-place-sheet-shell="1"]');
+    const slot2 = shell4 == null ? void 0 : shell4.querySelector("[data-hg-place-sheet-stories]");
+    const id = text4(shell4 == null ? void 0 : shell4.dataset.placeId);
+    if (id && slot2 && !slot2.hidden && slot2.querySelector('[data-hg-place-sheet-owner="stories"]')) {
+      (_a = mountCanonicalStories(slot2, { id })) == null ? void 0 : _a.classList.add("pc-sheet-canonical-stories");
+    }
+  });
   var storiesApi = {
     forPlace: canonicalStoriesForPlace,
     renderHtml: renderCanonicalStoriesHtml,
