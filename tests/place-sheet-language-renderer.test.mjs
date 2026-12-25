@@ -165,3 +165,6 @@ import "./criciuma-pt-leksikon-cache.test.mjs";
 
 // Verify closing a pending welcome never reopens it over the user’s PlaceCard.
 import "./history-go-onboarding-dismiss-race.test.mjs";
+
+// Source-bound place detail translations are checked by the existing Place Sheet gate.
+import "./criciuma-pt-place-details.test.mjs";

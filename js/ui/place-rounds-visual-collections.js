@@ -183,8 +183,21 @@
     return view;
   }
 
+  // The shared, source-bound place-details sidecar also covers Civication
+  // display text and destinations. Existing published visual translations keep
+  // priority; this fallback can only match a canonical, unchanged item.
+  function detailViewItem(place, key, item) {
+    if (!ptObjectScope(place) || !item || typeof item !== "object") return item;
+    const canonical = global.HGPlaceOpen?.getPlace?.(place.id) || place;
+    const index = arr(canonical?.[key]).findIndex(source => objectSourceEqual(source,item));
+    if (index < 0) return item;
+    const view = global.HG_I18N?.localizePlace?.(canonical) || canonical;
+    return view[key] !== canonical[key] ? view[key]?.[index] || item : item;
+  }
+
   function normalizeVisual(item, index, sourceKind, place) {
-    const view = place ? translatedVisual(place,sourceKind,item) : item;
+    let view = place ? translatedVisual(place,sourceKind,item) : item;
+    if (view === item && place && sourceKind === "destinations") view = detailViewItem(place,"destinations",item);
     const normalized = normalizeItem(view,index,sourceKind);
     if (normalized && view !== item) {
       normalized.locale = "pt";
@@ -263,7 +276,7 @@
       ...arr(global.CIVICATION_STORE_BY_PLACE?.[id]),
       ...arr(place?.civication_store), ...arr(place?.civicationStore),
       ...arr(place?.civication_items), ...arr(place?.civicationItems)
-    ];
+    ].map(item => detailViewItem(place,"civication_store",item));
   }
 
   function physicalCivication(item) {

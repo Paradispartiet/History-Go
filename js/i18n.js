@@ -41,6 +41,11 @@
   let currentLeksikonDict = null;
   let currentPersonDict = null;
   let currentNatureDict = null;
+  let currentPlaceDetailsDict = null;
+  // Keep the helper available for restoring an already localized display
+  // copy on NB/other locale switches, but never fetch its PT pack for them.
+  let placeDetailsHelper = null;
+  const placeDetailsModuleUrl = "./i18n/place-details.mjs?v=20261225-criciuma-details-pt1";
   let i18nObserver = null;
   let i18nApplying = false;
   let i18nApplyQueued = false;
@@ -105,6 +110,23 @@
     }
   }
 
+
+  // Optional, source-bound place presentation fields. The shared helper
+  // checks complete roots and only changes explicitly allowed display paths.
+  async function loadPlaceDetailsTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const [helper, data] = await Promise.all([
+        import(placeDetailsModuleUrl),
+        loadContentJson("place-details", lang)
+      ]);
+      if (typeof helper.localizePlaceDetails !== "function" ||
+          data?.version !== 1 || data.language !== lang || data.locale !== "pt-BR" ||
+          !data.entries || typeof data.entries !== "object") return null;
+      placeDetailsHelper = helper.localizePlaceDetails;
+      return data;
+    } catch { return null; }
+  }
 
   // Quiz translations are display-only and bound to the reviewed Norwegian source.
   async function loadQuizTranslations(lang) {
@@ -469,6 +491,7 @@
     currentLeksikonDict = await loadLeksikonTranslations(normalized);
     currentPersonDict = await loadPersonTranslations(normalized);
     currentNatureDict = await loadNatureTranslations(normalized);
+    currentPlaceDetailsDict = await loadPlaceDetailsTranslations(normalized);
 
     if (normalized === HG_FALLBACK_LANG) {
       currentDict = fallbackDict;
@@ -720,7 +743,12 @@
 
     const tr = currentPlaceDict && currentPlaceDict[id];
     const original = getOriginalPlaceText(place, tr);
-    const out = attachOriginalPlaceText({ ...place }, original);
+    // Detail localization may carry its own non-enumerable provenance.
+    // Do not spread that fresh view again and lose the canonical roots.
+    const detailView = placeDetailsHelper
+      ? placeDetailsHelper(place, currentLang, currentPlaceDetailsDict)
+      : place;
+    const out = attachOriginalPlaceText(detailView === place ? { ...place } : detailView, original);
 
     if (!tr || typeof tr !== "object") {
       return applyOriginalPlaceText(out, original);

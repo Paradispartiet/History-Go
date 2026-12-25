@@ -9,6 +9,7 @@
   const readingByPopup = new WeakMap();
   const chronologyByPopup = new WeakMap();
   const leksikonByPopup = new WeakMap();
+  const sourcesByPopup = new WeakMap();
   const TAB_DEFS = Object.freeze([
     ["about", "Om"],
     ["history", "Historie"],
@@ -567,7 +568,13 @@
     append(tabs.panels.reading, renderLesespor(lesespor, placeId), "reading");
     readingByPopup.set(popup, { panel: tabs.panels.reading, items: lesespor, placeId });
     const hasExistingSourceProfile = Boolean(tabs.panels.sources.querySelector(".hg-place-sources-section"));
-    append(tabs.panels.sources, renderSources(place, visibleArticles, !hasExistingSourceProfile), "sources");
+    const sourceView = global.HG_I18N?.localizePlace?.(place) || place;
+    append(tabs.panels.sources, renderSources(sourceView, visibleArticles, !hasExistingSourceProfile), "sources");
+    sourcesByPopup.set(popup, {
+      panel: tabs.panels.sources, place, articles: visibleArticles,
+      includeProfileLabels: !hasExistingSourceProfile,
+      localized: sourceView.externalLinks !== place.externalLinks
+    });
     append(tabs.panels.more, renderMore(mainView, buckets.objects, language, localizedMain), "more");
     leksikonByPopup.set(popup, { tabs, main, place, placeId, objects: buckets.objects, language, stories: existingStories ? [] : stories, localized: localizedMain });
 
@@ -647,6 +654,14 @@
           if (legacy?.isConnected && list(article.main.stories).length) legacy.innerHTML = renderStories(article.stories, article.main.stories, localized ? list(view.stories) : null);
         }
         article.localized = localized;
+      }
+      const sources = sourcesByPopup.get(popup);
+      const sourcesHolder = sources?.panel?.querySelector('[data-generated="sources"]');
+      if (sourcesHolder?.isConnected) {
+        const view = global.HG_I18N?.localizePlace?.(sources.place) || sources.place;
+        const localized = view.externalLinks !== sources.place.externalLinks;
+        if (localized || sources.localized) sourcesHolder.innerHTML = renderSources(view, sources.articles, sources.includeProfileLabels);
+        sources.localized = localized;
       }
       const chronology = chronologyByPopup.get(popup);
       const timelineHolder = chronology?.panel?.querySelector('[data-generated="chronology"]');

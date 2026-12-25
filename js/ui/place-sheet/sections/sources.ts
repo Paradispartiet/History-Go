@@ -12,12 +12,18 @@ type PlaceSheetSourcesApi = {
 type PlaceSheetSourcesRuntime = Window & typeof globalThis & {
   PLACES?: PlaceLike[];
   HGPlaceOpen?: { getPlace?: (place: unknown) => PlaceLike | null };
+  HG_I18N?: { localizePlace?: (place: PlaceLike) => PlaceLike | null | undefined };
   HGPlaceSheetSections?: Record<string, unknown> & { sources?: PlaceSheetSourcesApi };
 };
 
 const runtime = window as PlaceSheetSourcesRuntime;
 let hydrationGeneration = 0;
 let sourceCardObserver: MutationObserver | null = null;
+const sourcesBySlot = new WeakMap<HTMLElement, { place: PlaceLike; articles: SourceLike[]; localized: boolean }>();
+
+function sourcePresentation(place: PlaceLike): PlaceLike {
+  try { return runtime.HG_I18N?.localizePlace?.(place) || place; } catch { return place; }
+}
 
 function text(value: unknown): string {
   return String(value == null ? "" : value).trim();
@@ -107,6 +113,10 @@ function renderPlaceImageCredits(place: PlaceLike): string {
 }
 
 export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLike[] = []): string {
+  return renderSourceView(sourcePresentation(place), articles);
+}
+
+function renderSourceView(place: PlaceLike, articles: SourceLike[] = []): string {
   const imageCredits = renderPlaceImageCredits(place);
   const sourceProfile = place?.source_summary && typeof place.source_summary === "object"
     ? place.source_summary
@@ -221,6 +231,7 @@ function placeFor(placeId: string): PlaceLike | null {
 
 function invalidate(slot: HTMLElement): void {
   if (slot instanceof HTMLDialogElement && slot.open) slot.close("sources-invalidated");
+  sourcesBySlot.delete(slot);
   slot.replaceChildren();
   slot.hidden = true;
   delete slot.dataset.placeId;
@@ -237,7 +248,9 @@ async function hydrate(placeId: string): Promise<void> {
   if (generation !== hydrationGeneration || !slot.isConnected) return;
   const shellId = text(shell()?.dataset.placeId);
   if (shellId && shellId !== id) return;
-  slot.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk ×</button>` + renderCanonicalSourcesHtml(place, context.visibleArticles);
+  const view = sourcePresentation(place);
+  slot.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk ×</button>` + renderSourceView(view, context.visibleArticles);
+  sourcesBySlot.set(slot, { place, articles: context.visibleArticles, localized: view.externalLinks !== place.externalLinks });
   slot.dataset.placeId = id;
   slot.hidden = false;
 }
@@ -257,8 +270,21 @@ function onUnifiedReady(event: Event): void {
   if (id) adoptCanonicalSources(id);
 }
 
+function onLanguageChange(): void {
+  const slot = document.querySelector<HTMLElement>('#placeCard > [data-hg-place-sheet-sources="1"]');
+  const owner = slot?.querySelector<HTMLElement>('[data-hg-place-sheet-owner="sources"]');
+  const state = slot && sourcesBySlot.get(slot);
+  if (!state || !slot || !owner || slot.hidden || text(slot.dataset.placeId) !== text(state.place.id)) return;
+  const view = sourcePresentation(state.place);
+  const localized = view.externalLinks !== state.place.externalLinks;
+  // Change only the display subtree; never invalidate or close the dialog.
+  if (localized || state.localized) owner.outerHTML = renderSourceView(view, state.articles);
+  state.localized = localized;
+}
+
 ensureStylesheet();
 runtime.addEventListener("hg:place-unified-ready", onUnifiedReady);
+runtime.addEventListener("hg:langchange", onLanguageChange);
 
 runtime.HGPlaceSheetSections = {
   ...(runtime.HGPlaceSheetSections || {}),

@@ -8,6 +8,53 @@
   const text = (value) => String(value == null ? '' : value).trim();
   const list = (value) => Array.isArray(value) ? value : [];
 
+  // Only source-matched Criciúma place content is localized here; shared
+  // subject curricula, canonical ids, link parameters and rights stay intact.
+  let ptPlaceView = false;
+  const ui = (nb, pt) => ptPlaceView ? pt : nb;
+
+  async function localizePlacePresentation(place) {
+    let lang = '';
+    try { lang = text(global.localStorage.getItem('hg_lang') || global.navigator.language).toLowerCase(); } catch {}
+    if (!/^pt(?:-|$)/.test(lang) || !/^criciuma_[a-z0-9_]+$/.test(text(place?.id))) return place;
+    try {
+      const [helper, pack] = await Promise.all([
+        import('./i18n/place-details.mjs?v=20261225-criciuma-details-pt1'),
+        fetchJson('data/i18n/content/place-details/pt.json')
+      ]);
+      const view = helper.localizePlaceDetails(place, 'pt', pack);
+      ptPlaceView = view.fagverk !== place.fagverk;
+      return view;
+    } catch { return place; }
+  }
+
+  function localizePlaceChrome() {
+    if (!ptPlaceView) return;
+    document.documentElement.lang = 'pt-BR';
+    const labels = {
+      '.fagverk-skip-link': 'Ir para o conteúdo de aprendizagem do lugar',
+      '.fagverk-topbar nav a[href="index.html"]': 'Mapa',
+      '.fagverk-topbar nav a[href="fagverk-forside.html"]': 'Áreas de conhecimento',
+      '.fagverk-topbar nav a[href="emner.html"]': 'Meu progresso',
+      '.fagverk-place-hero-copy > .fagverk-kicker': 'Conhecimento do lugar',
+      '#fagverkPlaceMapLink': 'Abrir o lugar no mapa →',
+      '#fagverkPlaceArticleTitle': 'O lugar como estudo de caso',
+      '#fagverkPlaceLensesTitle': 'Perspectivas de investigação',
+      '#fagverkPlaceLensesSection > .fagverk-section-intro': 'As perspectivas propõem diferentes perguntas para investigar o lugar. Não substituem as páginas de conhecimento, mas conduzem a elas.',
+      '#fagverkPlaceQuestionsTitle': 'Perguntas para levar ao lugar',
+      '#fagverkPlaceTracesTitle': 'Fontes históricas',
+      '#fagverkPlaceChaptersTitle': 'Áreas de conhecimento e capítulos relevantes',
+      '#fagverkPlaceConceptsTitle': 'Conceitos e temas documentados',
+      '#fagverkPlaceSourcesTitle': 'Fontes do lugar'
+    };
+    for (const [selector, label] of Object.entries(labels)) {
+      const el = document.querySelector(selector);
+      if (el) el.textContent = label;
+    }
+    document.querySelector('.fagverk-topbar nav')?.setAttribute('aria-label','Navegação do conhecimento do lugar');
+    document.querySelector('.fagverk-brand')?.setAttribute('aria-label','History Go – voltar ao mapa');
+  }
+
   function unique(values) {
     const seen = new Set();
     return list(values).map(text).filter((value) => value && !seen.has(value) && seen.add(value));
@@ -158,15 +205,15 @@
     const subjectCards = model.subjects.filter((entry) => entry.model).map(({ id, model: subjectModel }) => `
       <a class="fagverk-case" href="${escapeHtml(subjectUrl(id, { place: model.placeId }))}">
         <strong>${escapeHtml(text(subjectModel.subject?.title) || humanizeId(id))}</strong>
-        <span>Dokumentert fagkobling</span>
-        <small>Åpne faget →</small>
+        <span>${ui('Dokumentert fagkobling','Vínculo documentado com a área')}</span>
+        <small>${ui('Åpne faget →','Abrir a área →')}</small>
       </a>
     `).join('');
     host.innerHTML = `
-      <p class="fagverk-kicker">Fra merke til fag</p>
-      <h2>Merke og fag</h2>
-      <p>Undermerkene viser stedets merkeidentitet. Fagkortene åpner canonicale fagsider.</p>
-      ${badgeIds.length ? `<div class="fagverk-canonical-underbadges">${badgeIds.map((id) => `<a href="${escapeHtml(progressUrl)}">${escapeHtml(humanizeId(id))}<span class="fagverk-link-cue">Åpne progresjon →</span></a>`).join('')}</div>` : ''}
+      <p class="fagverk-kicker">${ui("Fra merke til fag","Do distintivo ao conhecimento")}</p>
+      <h2>${ui('Merke og fag','Distintivos e áreas')}</h2>
+      <p>${ui('Undermerkene viser stedets merkeidentitet. Fagkortene åpner canonicale fagsider.','Os distintivos específicos mostram a identidade do lugar. Os cartões abrem as páginas oficiais das áreas de conhecimento.')}</p>
+      ${badgeIds.length ? `<div class="fagverk-canonical-underbadges">${badgeIds.map((id) => `<a href="${escapeHtml(progressUrl)}">${escapeHtml(humanizeId(id))}<span class="fagverk-link-cue">${ui("Åpne progresjon →","Abrir progresso →")}</span></a>`).join('')}</div>` : ''}
       ${subjectCards ? `<div class="fagverk-canonical-domain-grid">${subjectCards}</div>` : ''}
     `;
     host.hidden = false;
@@ -199,11 +246,11 @@
     if (!host) return;
     host.innerHTML = lensRows(model).map((row) => `
       <a class="fagverk-learning-card fagverk-place-lens-link" href="${escapeHtml(row.href)}">
-        <p class="fagverk-kicker">Faglig linse</p>
+        <p class="fagverk-kicker">${ui("Faglig linse","Perspectiva de investigação")}</p>
         <h3>${escapeHtml(row.title)}</h3>
         <p>${escapeHtml(row.prompt)}</p>
         <small>${escapeHtml(row.evidence)}</small>
-        <span class="fagverk-card-action">Utforsk i faget →</span>
+        <span class="fagverk-card-action">${ui("Utforsk i faget →","Explore na área →")}</span>
       </a>
     `).join('');
   }
@@ -256,14 +303,14 @@
       <a class="fagverk-case" href="${escapeHtml(domainUrl(domain.subjectId, domain.id, { place: model.placeId }))}">
         <strong>${escapeHtml(domain.label)}</strong>
         ${text(domain.definition) ? `<span>${escapeHtml(domain.definition)}</span>` : ''}
-        <small>Åpne fagområdet →</small>
+        <small>${ui('Åpne fagområdet →','Abrir área temática →')}</small>
       </a>
     `);
     const chapterCards = model.chapters.map((chapter) => `
       <a class="fagverk-case" href="${escapeHtml(chapterUrl(chapter.subjectId, chapter.id, { place: model.placeId }))}">
         <strong>${escapeHtml(chapter.title)}</strong>
         ${text(chapter.subtitle) ? `<span>${escapeHtml(chapter.subtitle)}</span>` : ''}
-        <small>Les lærekapitlet →</small>
+        <small>${ui('Les lærekapitlet →','Ler o capítulo →')}</small>
       </a>
     `);
     const cards = [...domainCards, ...chapterCards];
@@ -286,7 +333,7 @@
       const href = owner
         ? emneUrl(owner.subjectId, owner.domainId, owner.id, { place: model.placeId, concept })
         : subjectUrl(model.subject, { place: model.placeId, concept });
-      return `<a href="${escapeHtml(href)}">${escapeHtml(concept)}</a>`;
+      return `<a href="${escapeHtml(href)}">${escapeHtml(model.displayConcepts?.get(concept) || concept)}</a>`;
     }).join('') : '';
     emneHost.innerHTML = model.emners.map((emne) => (
       `<a href="${escapeHtml(emneUrl(emne.subjectId, emne.domainId, emne.id, { place: model.placeId }))}">${escapeHtml(emne.title)}</a>`
@@ -297,7 +344,7 @@
   // Show credits for the exact active landscape/portrait files, not unrelated
   // source photos. Restrict links to the recorded Commons work and CC license.
   function renderActivePhotoCredits(place) {
-    const rows = [["image", "Stedsbilde"], ["frontImage", "Stående bilde"]].map(([field, label]) => {
+    const rows = [["image", ui("Stedsbilde","Imagem do lugar")], ["frontImage", ui("Stående bilde","Imagem vertical")]].map(([field, label]) => {
       const path = text(place?.[field]);
       const meta = place?.[field + "Meta"];
       const license = /^CC BY-SA (3\.0|4\.0)$/.exec(text(meta?.license));
@@ -320,8 +367,8 @@
         source = url.href;
       } catch { return ""; }
       const illustration = meta.imageKind === "illustration" || meta.source === "history_go_editorial_illustration";
-      const disclosure = illustration ? " · Illustrasjon – ikke fotografi" : "";
-      const sourceLabel = illustration ? "Fotoreferanse" : "Originalfoto";
+      const disclosure = illustration ? ui(" · Illustrasjon – ikke fotografi"," · Ilustração – não é fotografia") : "";
+      const sourceLabel = illustration ? ui("Fotoreferanse","Referência fotográfica") : ui("Originalfoto","Foto original");
       const licenseUrl = norway ? norwayDeed : `https://creativecommons.org/licenses/by-sa/${license[1]}/`;
       return `<li class="hg-active-photo-credit"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(meta.credit)}${disclosure} · <a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a> · <a href="${licenseUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(meta.license)}</a><p>${escapeHtml(transformation)}</p></li>`;
     }).filter(Boolean);
@@ -376,7 +423,7 @@
   function renderCoverageStatus(model) {
     const status = document.getElementById('fagverkPlaceCoverageStatus');
     if (!status) return;
-    status.textContent = model.curated ? 'Kuratert stedsfagverk' : 'Fagverk under produksjon';
+    status.textContent = model.curated ? ui('Kuratert stedsfagverk','Conteúdo revisado do lugar') : ui('Fagverk under produksjon','Conteúdo em produção');
     status.dataset.level = model.curated ? model.fagverk.level : 'unfinished';
   }
 
@@ -411,16 +458,24 @@
       const registeredPlace = canonicalSource
         ? await global.DataHub.loadFullPlace(placeId, { bust: true, sourceFile }).catch(() => null)
         : null;
-      const place = registeredPlace || await loadPlace(placeId);
-      if (!place) throw new Error(`Fant ikke canonical sted: ${placeId}`);
+      const canonical = registeredPlace || await loadPlace(placeId);
+      if (!canonical) throw new Error(`Fant ikke canonical sted: ${placeId}`);
+      const place = await localizePlacePresentation(canonical);
       document.body.dataset.placeId = placeId;
 
-      const model = await modelFor(registry, place, placeId);
+      const model = await modelFor(registry, canonical, placeId);
+      // Concept owner lookup and concept query values use canonical NB text.
+      // The PT string is the visible link label only.
+      if (ptPlaceView) {
+        model.fagverk = place.fagverk;
+        model.displayConcepts = new Map(list(canonical.fagverk?.concepts).map((value, index) => [text(value), text(place.fagverk?.concepts?.[index])]));
+        localizePlaceChrome();
+      }
       if (model.subjectIds.length && model.subjects.some((entry) => !entry.model)) {
         throw new Error('En dokumentert fagkobling kunne ikke lastes.');
       }
       const title = placeTitle(place, placeId);
-      document.title = `${title} – History Go Fagverk`;
+      document.title = `${title} – ${ui('History Go Fagverk','History Go Conhecimento')}`;
       document.getElementById('fagverkPlaceTitle').textContent = title;
       document.getElementById('fagverkPlaceMeta').textContent = [placeCategory(place), text(place?.period || place?.year), formatAddress(place?.address)].filter(Boolean).join(' · ');
       document.getElementById('fagverkPlaceLead').textContent = model.curated
