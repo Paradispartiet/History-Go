@@ -9,13 +9,19 @@
     ['pending', 'Venter'],
     ['accepted', 'Avtalt'],
     ['completed', 'Gjennomført'],
-    ['declinedCancelled', 'Avslått']
+    ['declinedCancelled', 'Avsluttet']
   ]);
 
   let currentOptions = { filter: 'all', placeId: '', sourceSurface: 'unknown' };
   let currentData = makeEmptyInbox();
   let currentWarning = '';
   let currentMode = 'local';
+  let currentCanRetry = false;
+  let currentInboxKnown = false;
+  let currentCursor = 0;
+  let currentHasMore = false;
+  let currentLoadingMore = false;
+  const pendingTransitions = new Set();
   let currentRequestId = 0;
   let currentTab = 'pending';
 
@@ -99,41 +105,54 @@
 
   function bucketInvites(invites){
     const inbox = makeEmptyInbox();
+    const otherClosed = [];
     list(invites).forEach(invite => {
-      const status = String(invite?.status || 'pending');
+      const status = String(invite?.status || '').toLowerCase();
       if (status === 'accepted') inbox.accepted.push(invite);
       else if (status === 'completed') inbox.completed.push(invite);
       else if (status === 'declined') inbox.declined.push(invite);
       else if (status === 'cancelled') inbox.cancelled.push(invite);
-      else inbox.pending.push(invite);
+      else if (status === 'pending') inbox.pending.push(invite);
+      else otherClosed.push(invite);
     });
-    inbox.declinedCancelled = inbox.declined.concat(inbox.cancelled);
+    inbox.declinedCancelled = inbox.declined.concat(inbox.cancelled, otherClosed);
     return inbox;
   }
 
-  async function loadInbox(options){
+  function fastApiExpected(){
+    return currentMode === 'fastapi' || String(root.HG_SOCIAL_MEET_BACKEND || '').toLowerCase() === 'fastapi' ||
+      root.HG_SocialMeetBackend?.backendMode?.() === 'fastapi' ||
+      root.HG_SocialMeetBackend?.health?.()?.mode === 'fastapi';
+  }
+
+  async function loadInbox(options, cursor = 0){
     const requestOptions = normalizeOptions(options);
     const backend = root.HG_SocialMeetBackend;
     if (backend?.listInvites) {
       try {
-        const result = await backend.listInvites({ filter: requestOptions.filter, placeId: requestOptions.placeId, sourceSurface: requestOptions.sourceSurface });
+        const result = await backend.listInvites({ filter: requestOptions.filter, placeId: requestOptions.placeId, sourceSurface: requestOptions.sourceSurface, cursor });
         if (result?.ok === false) {
           const reason = String(result.reason || '');
-          const warning = ['not_authenticated', 'supabase_auth_unavailable'].includes(reason)
+          const warning = ['not_authenticated', 'supabase_auth_unavailable', 'auth_session_error'].includes(reason)
             ? 'Logg inn med AHA for å se dine møter.'
             : ['backend_not_enabled', 'missing_backend_url'].includes(reason)
               ? 'Møteoversikten er ikke aktivert på serveren ennå.'
-              : 'Kunne ikke hente møter fra serveren. Prøv igjen senere.';
-          return { inbox: makeEmptyInbox(), warning, mode: 'unavailable' };
+              : reason === 'database_unavailable'
+                ? 'Møtes-serveren mangler databaseforbindelse. Møteoversikten er ikke bekreftet.'
+                : 'Kunne ikke hente møter fra serveren. Prøv igjen senere.';
+          const retryable = !['not_authenticated','supabase_auth_unavailable','auth_session_error','backend_not_enabled','missing_backend_url'].includes(reason);
+          return { inbox: makeEmptyInbox(), warning, mode: 'unavailable', retryable };
         }
-        if (result && Array.isArray(result.invites)) return { inbox: bucketInvites(result.invites), warning: '', mode: backend.health?.()?.mode || backend.health?.()?.backend || 'backend' };
-        return { inbox: normalizeInbox(result), warning: '', mode: backend.health?.()?.mode || backend.health?.()?.backend || 'backend' };
+        const mode = result?.backend || backend.health?.()?.mode || backend.health?.()?.backend || 'backend';
+        if (result && Array.isArray(result.invites)) return { inbox: bucketInvites(result.invites), warning: '', mode, hasMore: result.hasMore === true, cursor: Number.isSafeInteger(result.cursor) && result.cursor >= 0 ? result.cursor : 0 };
+        if (mode === 'fastapi' || fastApiExpected()) return { inbox: makeEmptyInbox(), warning: 'Møteoversikten kunne ikke bekreftes.', mode: 'unavailable', retryable: true };
+        return { inbox: normalizeInbox(result), warning: '', mode };
       } catch (_err) {
-        return { inbox: makeEmptyInbox(), warning: 'Kunne ikke kontakte møteserveren. Prøv igjen senere.', mode: 'unavailable' };
+        return { inbox: makeEmptyInbox(), warning: 'Kunne ikke kontakte møteserveren. Prøv igjen senere.', mode: 'unavailable', retryable: true };
       }
     }
-    if (root.HG_SOCIAL_MEET_BACKEND === 'fastapi') {
-      return { inbox: makeEmptyInbox(), warning: 'Møteserveren er ikke tilgjengelig.', mode: 'unavailable' };
+    if (fastApiExpected()) {
+      return { inbox: makeEmptyInbox(), warning: 'Møteserveren er ikke tilgjengelig.', mode: 'unavailable', retryable: true };
     }
     return { inbox: localInbox(), warning: '', mode: 'local' };
   }
@@ -172,12 +191,16 @@
     const pending = sourceForStatus('pending', options).length;
     const accepted = sourceForStatus('accepted', options).length;
     const active = pending + accepted;
+    if (!currentInboxKnown || currentMode === 'unavailable' ||
+        (currentOptions.filter === 'place' && currentOptions.placeId !== options.placeId)) {
+      return { pending: 0, accepted: 0, active: 0, known: false, label: 'Møteoversikten er ikke bekreftet' };
+    }
     let label = 'Ingen aktive forslag her';
     if (pending === 1) label = '1 forslag venter her';
     else if (pending > 1) label = `${pending} forslag venter her`;
     else if (accepted === 1) label = '1 avtale her';
     else if (accepted > 1) label = `${accepted} avtaler her`;
-    return { pending, accepted, active, label };
+    return { pending, accepted, active, known: true, label };
   }
 
   function inviteId(invite){
@@ -185,20 +208,27 @@
   }
 
   function statusValue(invite){
-    return String(invite?.status || 'pending').toLowerCase();
+    return String(invite?.status || '').toLowerCase();
   }
 
-  function statusText(status){
-    if (status === 'pending') return 'Venter på svar.';
+  function statusText(status, invite){
+    if (status === 'pending') {
+      if (fastApiExpected() && actorAllows(invite,'cancel') && !actorAllows(invite,'accept')) return 'Sendt. Venter på svar.';
+      if (fastApiExpected() && actorAllows(invite,'accept')) return 'Mottatt møteforslag.';
+      return 'Venter på svar.';
+    }
     if (status === 'accepted') return 'Avtalt.';
     if (status === 'completed') return 'Gjennomført.';
     if (status === 'declined') return 'Avslått.';
     if (status === 'cancelled') return 'Avbrutt.';
+    if (status === 'expired') return 'Utløpt.';
+    if (status === 'reported') return 'Rapportert.';
+    if (status === 'blocked') return 'Blokkert.';
     return 'Status ukjent.';
   }
 
   function actionButton(action, label, id){
-    return `<button class="hg-social-meet-action" type="button" data-hg-social-meet-action="${escapeHTML(action)}" data-hg-social-meet-invite-id="${escapeHTML(id)}">${escapeHTML(label)}</button>`;
+    return `<button class="hg-social-meet-action" type="button" data-hg-social-meet-action="${escapeHTML(action)}" data-hg-social-meet-invite-id="${escapeHTML(id)}"${pendingTransitions.has(id) ? " disabled" : ""}>${escapeHTML(label)}</button>`;
   }
 
   function chatActionButton(id){
@@ -206,22 +236,39 @@
     return `<button class="hg-social-meet-action" type="button" data-hg-social-meet-chat="${escapeHTML(id)}">Privat chat</button>`;
   }
 
+  function actorAllows(invite, action){
+    if (!fastApiExpected()) return true;
+    const flag = { accept:'canAccept', decline:'canDecline', cancel:'canCancel', complete:'canComplete' }[action];
+    const snake = { accept:'can_accept', decline:'can_decline', cancel:'can_cancel', complete:'can_complete' }[action];
+    const capabilities = invite?.actorCanAct || invite?.actor_can_act;
+    return Boolean(flag && Number.isSafeInteger(invite?.version) && invite.version > 0 &&
+      (capabilities?.[flag] === true || capabilities?.[snake] === true));
+  }
+
+  function canTransition(invite, action){
+    const status = statusValue(invite);
+    const eligible = status === 'pending' ? ['accept','decline','cancel'] : status === 'accepted' ? ['complete','cancel'] : [];
+    return eligible.includes(action) && actorAllows(invite, action);
+  }
+
   function inviteActions(invite){
     const id = inviteId(invite);
     if (!id) return '';
     const status = statusValue(invite);
-    if (status === 'pending') return `<div class="hg-social-meet-actions">${actionButton('accept', 'Godta', id)}${actionButton('decline', 'Avslå', id)}</div>`;
-    if (status === 'accepted') return `<div class="hg-social-meet-actions">${actionButton('complete', 'Marker gjennomført', id)}${actionButton('cancel', 'Avbryt', id)}${chatActionButton(id)}</div>`;
-    if (status === 'completed') return `<div class="hg-social-meet-actions">${chatActionButton(id)}</div>`;
-    return '';
+    const labels = { accept:'Godta',decline:'Avslå',cancel:'Avbryt',complete:'Marker gjennomført' };
+    const actions = status === 'pending' ? ['accept','decline','cancel'] : status === 'accepted' ? ['complete','cancel'] : [];
+    const nodes = actions.filter(action => fastApiExpected() ? canTransition(invite,action) : !(status === 'pending' && action === 'cancel')).map(action=>actionButton(action,labels[action],id));
+    if (status === 'accepted' || status === 'completed') nodes.push(chatActionButton(id));
+    const html=nodes.filter(Boolean).join('');
+    return html ? `<div class="hg-social-meet-actions">${html}</div>` : '';
   }
 
   function inviteCard(invite){
     const title = invite?.context?.title || invite?.context?.contextId || 'Sted';
-    const person = invite?.targetDisplayName || invite?.targetUserId || 'Person';
+    const person = invite?.targetDisplayName || (!fastApiExpected() && invite?.targetUserId) || 'Person';
     const preset = invite?.presetLabel || invite?.presetMessageId || 'Kunnskapsmøte';
     const status = statusValue(invite);
-    return `<article class="hg-social-card"><strong>${escapeHTML(title)}</strong><p>${escapeHTML([person, preset].filter(Boolean).join(' · '))}</p><p>${escapeHTML(statusText(status))}</p>${inviteActions(invite)}</article>`;
+    return `<article class="hg-social-card"><strong>${escapeHTML(title)}</strong><p>${escapeHTML([person, preset].filter(Boolean).join(' · '))}</p><p>${escapeHTML(statusText(status, invite))}</p>${inviteActions(invite)}</article>`;
   }
 
   function renderBlock(title, items, empty){
@@ -229,11 +276,14 @@
   }
 
   function renderProfileSocialContent(options){
+    if (currentMode === 'unavailable') {
+      return `<section class="profile-section profile-social-stack" aria-label="Mine møter"><p class="muted" role="status">${escapeHTML(currentWarning || 'Møteoversikten er ikke tilgjengelig.')}</p>${currentCanRetry ? '<button class="hg-social-meet-find" type="button" data-hg-social-meet-retry="1">Hent møter på nytt</button>' : ''}</section>`;
+    }
     const groups = {
       pending: ['Møteforslag', sourceForStatus('pending', options), 'Ingen møteforslag akkurat nå.'],
       accepted: ['Avtalte møter', sourceForStatus('accepted', options), 'Ingen avtalte møter.'],
       completed: ['Gjennomførte møter', sourceForStatus('completed', options), 'Ingen gjennomførte møter ennå.'],
-      declinedCancelled: ['Avslåtte og avbrutte', sourceForStatus('declinedCancelled', options), 'Ingen avslåtte eller avbrutte møter.']
+      declinedCancelled: ['Avsluttede møter', sourceForStatus('declinedCancelled', options), 'Ingen avsluttede møter.']
     };
     const [heading, invites, empty] = groups[currentTab] || groups.pending;
     const counts = Object.fromEntries(TABS.map(([status]) => [status, sourceForStatus(status, options).length]));
@@ -247,8 +297,11 @@
       <section class="profile-section knowledge-match-section profile-social-stack" id="hgSocialMeetPopupLayer" aria-label="Mine møter">
         ${findPeople}
         ${currentWarning ? `<p class="muted" role="status">${escapeHTML(currentWarning)}</p>` : ''}
+        ${currentWarning && currentCanRetry ? '<button class="hg-social-meet-find" type="button" data-hg-social-meet-retry="1">Hent møter på nytt</button>' : ''}
         <nav class="hg-social-meet-tabs" role="tablist" aria-label="Møtestatus">${tabs}</nav>
-        <div id="hg-meet-active-list" role="tabpanel">${renderBlock(heading, invites, empty)}</div>
+        <div id="hg-meet-active-list" role="tabpanel">${renderBlock(heading, invites, currentHasMore ? 'Ingen i den innlastede delen ennå.' : empty)}</div>
+        ${currentHasMore ? '<p class="muted" role="status">Flere møter kan finnes. Tallene gjelder den innlastede delen.</p>' : ''}
+        ${currentHasMore && currentCursor > 0 ? `<button class="hg-social-meet-find" type="button" data-hg-social-meet-more="1"${currentLoadingMore ? ' disabled' : ''}>${currentLoadingMore ? 'Laster flere møter …' : 'Vis flere møter'}</button>` : ''}
         <p class="muted">Meldinger åpnes i AHA Chat etter at et møte er godtatt.</p>
       </section>
     `;
@@ -285,6 +338,8 @@
     if (!preserveTab) currentTab = 'pending';
     const sheet = ensureSheet();
     const requestId = ++currentRequestId;
+    currentInboxKnown = false;
+    currentLoadingMore = false;
     renderLoading(currentOptions);
     sheet.hidden = false;
     const closeButton = sheet.querySelector('[data-hg-social-meet-close]');
@@ -294,6 +349,11 @@
     currentData = loaded.inbox;
     currentWarning = loaded.warning || '';
     currentMode = loaded.mode || 'local';
+    currentCanRetry = loaded.retryable === true;
+    currentHasMore = loaded.hasMore === true;
+    currentCursor = loaded.cursor || 0;
+    currentLoadingMore = false;
+    currentInboxKnown = currentMode !== 'unavailable' && !currentHasMore;
     if (!preserveTab) {
       currentTab = TABS.map(([status]) => status).find(status => sourceForStatus(status, currentOptions).length > 0) || 'pending';
     }
@@ -301,7 +361,41 @@
     return { ok: true, options: currentOptions, mode: loaded.mode };
   }
 
+  function inboxItems(inbox){
+    return list(inbox.pending).concat(list(inbox.accepted),list(inbox.completed),getDeclinedCancelled(inbox));
+  }
+
+  async function loadMore(){
+    if (currentMode !== 'fastapi' || !currentHasMore || currentCursor <= 0 || currentLoadingMore) return;
+    const requestId = currentRequestId;
+    const cursor = currentCursor;
+    currentLoadingMore = true;
+    render(currentOptions);
+    const loaded = await loadInbox(currentOptions, cursor);
+    if (requestId !== currentRequestId) return;
+    currentLoadingMore = false;
+    if (loaded.mode !== 'fastapi' || (loaded.hasMore && loaded.cursor <= cursor)) {
+      currentWarning = loaded.warning || 'Flere møter kunne ikke bekreftes. Prøv igjen senere.';
+      render(currentOptions);
+      return;
+    }
+    const unique = new Map();
+    for (const invite of inboxItems(currentData).concat(inboxItems(loaded.inbox))) {
+      const id = inviteId(invite);
+      if (!id) continue;
+      const previous = unique.get(id);
+      if (!previous || (invite.version || 0) >= (previous.version || 0)) unique.set(id,invite);
+    }
+    currentData = bucketInvites([...unique.values()]);
+    currentHasMore = loaded.hasMore === true;
+    currentCursor = loaded.cursor || cursor;
+    currentInboxKnown = !currentHasMore;
+    currentWarning = '';
+    render(currentOptions);
+  }
+
   function close(){
+    ++currentRequestId;
     const sheet = root.document?.getElementById?.(SHEET_ID);
     sheet?.querySelector('.hg-social-meet-chat-layer')?.remove();
     if (sheet) sheet.hidden = true;
@@ -341,14 +435,14 @@
     return '';
   }
 
-  async function callStatusAction(action, id){
+  async function callStatusAction(action, id, version){
     const backendMethod = methodForAction(action);
     const localMethod = localMethodForAction(action);
     const adapters = [root.HG_SocialMeetBackend, root.HG_SocialMeetAdapter].filter(Boolean);
     for (const adapter of adapters) {
       if (typeof adapter?.[backendMethod] !== 'function') continue;
       try {
-        const result = await adapter[backendMethod](id);
+        const result = await adapter[backendMethod](id, version);
         if (result?.ok === false) throw new Error(result.reason || 'social_meet_status_error');
         return { ok: true, mode: 'backend', result };
       } catch (_err) {
@@ -356,7 +450,7 @@
       }
     }
     // A rejected server transition must never be replaced by a local success in production.
-    if (root.HG_SOCIAL_MEET_BACKEND === 'fastapi') return { ok: false };
+    if (fastApiExpected()) return { ok: false };
     if (typeof root.HG_Spotmeeting?.[localMethod] === 'function') {
       try {
         const result = await root.HG_Spotmeeting[localMethod](id);
@@ -369,11 +463,17 @@
     return { ok: false };
   }
 
-  async function refreshAfterStatusAction(inviteId, status){
+  async function refreshAfterStatusAction(inviteId, status, requestId){
     const loaded = await loadInbox(currentOptions);
+    if (requestId !== currentRequestId) return;
     currentData = loaded.inbox;
     currentWarning = loaded.warning || '';
     currentMode = loaded.mode || 'local';
+    currentCanRetry = loaded.retryable === true;
+    currentHasMore = loaded.hasMore === true;
+    currentCursor = loaded.cursor || 0;
+    currentLoadingMore = false;
+    currentInboxKnown = currentMode !== 'unavailable' && !currentHasMore;
     currentTab = status === 'accepted' ? 'accepted' : status === 'completed' ? 'completed' : ['declined','cancelled'].includes(status) ? 'declinedCancelled' : 'pending';
     render(currentOptions);
     root.dispatchEvent?.(new root.CustomEvent('hg:spotmeetingChanged', { detail: { source: 'socialMeetStatusAction', inviteId, status } }));
@@ -384,20 +484,38 @@
     const action = String(target.getAttribute('data-hg-social-meet-action') || '').trim();
     const inviteId = String(target.getAttribute('data-hg-social-meet-invite-id') || '').trim();
     const status = statusForAction(action);
-    if (!inviteId || !status) return;
+    if (!inviteId || !status || target.disabled || pendingTransitions.has(inviteId) || currentMode === 'unavailable') return;
+    const invite = ['pending','accepted','completed','declinedCancelled'].flatMap(key=>sourceForStatus(key,currentOptions)).find(item=>String(item?.inviteId || item?.id || '')===inviteId);
+    if (!invite || !canTransition(invite,action)) return;
+    const requestId = currentRequestId;
+    pendingTransitions.add(inviteId);
+    for (const button of target.closest('.hg-social-card')?.querySelectorAll('[data-hg-social-meet-action]') || []) button.disabled = true;
     target.disabled = true;
     currentWarning = '';
-    const result = await callStatusAction(action, inviteId);
+    let result;
+    try { result = await callStatusAction(action, inviteId, fastApiExpected() ? invite.version : null); }
+    finally { pendingTransitions.delete(inviteId); }
+    if (requestId !== currentRequestId) {
+      // The current inbox may have refreshed while the old request was in flight.
+      // Release only its matching controls; never apply a stale transition result.
+      for (const button of ensureSheet().querySelectorAll('[data-hg-social-meet-action]')) {
+        if (button.getAttribute('data-hg-social-meet-invite-id') === inviteId) button.disabled = false;
+      }
+      return;
+    }
     if (!result.ok) {
       currentWarning = 'Kunne ikke oppdatere møteforslaget akkurat nå.';
+      currentCanRetry = fastApiExpected();
       render(currentOptions);
       return;
     }
-    await refreshAfterStatusAction(inviteId, status);
+    await refreshAfterStatusAction(inviteId, status, requestId);
   }
 
   function openChat(inviteId){
     if (currentMode !== 'fastapi' || !/^[a-f0-9-]{36}$/i.test(inviteId)) return;
+    const authorized = ['accepted','completed'].flatMap(key=>sourceForStatus(key,currentOptions)).some(invite=>String(invite?.inviteId || invite?.id || '')===inviteId);
+    if (!authorized) return;
     const sheet = ensureSheet();
     const panel = sheet.querySelector('.hg-social-meet-panel');
     if (!panel) return;
@@ -434,7 +552,7 @@
   }
 
   function handleClick(event){
-    const target = event.target?.closest?.('[data-hg-social-meet-open], [data-hg-social-meet-close], [data-hg-social-meet-action], [data-hg-social-meet-chat], [data-hg-social-meet-chat-close], [data-hg-social-meet-tab], [data-hg-social-meet-find]');
+    const target = event.target?.closest?.('[data-hg-social-meet-open], [data-hg-social-meet-close], [data-hg-social-meet-action], [data-hg-social-meet-chat], [data-hg-social-meet-chat-close], [data-hg-social-meet-tab], [data-hg-social-meet-find], [data-hg-social-meet-retry], [data-hg-social-meet-more]');
     if (!target) return;
     event.preventDefault?.();
     event.stopPropagation?.();
@@ -442,6 +560,8 @@
     if (target.hasAttribute('data-hg-social-meet-chat-close')) { target.closest('.hg-social-meet-chat-layer')?.remove(); return; }
     if (target.hasAttribute('data-hg-social-meet-chat')) { openChat(String(target.getAttribute('data-hg-social-meet-chat') || '')); return; }
     if (target.hasAttribute('data-hg-social-meet-action')) { handleStatusClick(target); return; }
+    if (target.hasAttribute('data-hg-social-meet-more')) { loadMore(); return; }
+    if (target.hasAttribute('data-hg-social-meet-retry')) { if (currentCanRetry) open(currentOptions,true); return; }
     if (target.hasAttribute('data-hg-social-meet-find')) { openFindPeople(); return; }
     if (target.hasAttribute('data-hg-social-meet-tab')) {
       const tab = target.getAttribute('data-hg-social-meet-tab');
@@ -460,7 +580,7 @@
     root.__HG_SOCIAL_MEET_UI_BOUND__ = true;
     injectStyles();
     root.document?.addEventListener?.('click', handleClick, true);
-    root.addEventListener?.('hg:spotmeetingChanged', () => { enhanceOnSiteLinks(); const sheet = root.document?.getElementById?.(SHEET_ID); if (sheet && !sheet.hidden) open(currentOptions, true); });
+    root.addEventListener?.('hg:spotmeetingChanged', event => { enhanceOnSiteLinks(); if (event.detail?.source === 'socialMeetStatusAction') return; const sheet = root.document?.getElementById?.(SHEET_ID); if (sheet && !sheet.hidden) open(currentOptions, true); });
     enhanceOnSiteLinks();
   }
 
