@@ -546,3 +546,17 @@
 .nature-unlock-close:hover {
   background: rgba(0,0,0,0.06);
 }
+
+/* Documented species use a light modal inside the dark app. Keep the real
+   source links and close action legible without changing other surfaces. */
+#natureCard .nature-card-inner[data-documented-scope="1"] [data-nature-documented-sources] a {
+  color: #175b39;
+  text-decoration: underline;
+}
+#natureCard .nature-card-inner[data-documented-scope="1"] [data-nature-documented-sources] a:focus-visible {
+  outline: 2px solid #175b39;
+  outline-offset: 2px;
+}
+#natureCard .nature-card-inner[data-documented-scope="1"] .nature-card-close {
+  color: #263529;
+}
