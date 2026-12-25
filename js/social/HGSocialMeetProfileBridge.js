@@ -6,6 +6,8 @@
   const STATE_KEY = 'hg_social_meet_server_profile_state_v1';
   let lastState = null;
   let refreshPromise = null;
+  let authGeneration = 0;
+  let liveAlias = null;
 
   const text = value => String(value == null ? '' : value).trim();
   const list = value => Array.isArray(value) ? value.filter(Boolean) : [];
@@ -66,7 +68,7 @@
     return {
       ok:true,
       payload:{
-        displayName: displayName(),
+        displayName: liveAlias?.displayName || displayName(),
         avatarRef: null,
         shortBio: null,
         preferredThemes: themes,
@@ -88,8 +90,30 @@
     };
   }
 
+  function nameFreeState(state){
+    if (!state || typeof state !== 'object') return state || null;
+    const safe={...state};
+    delete safe.displayName;
+    delete safe.display_name;
+    if(safe.profile && typeof safe.profile==='object'){
+      safe.profile={...safe.profile};
+      delete safe.profile.displayName;
+      delete safe.profile.display_name;
+    }
+    return safe;
+  }
+
+  function rememberLiveAlias(state){
+    const profileId=text(state?.profileId || state?.profile_id);
+    const displayName=text(state?.displayName || state?.display_name);
+    const consent=text(state?.consentVersion || state?.consent_version);
+    liveAlias=['discoverable','private','paused','draft'].includes(stateVisibility(state))
+      && state?.canPublishProfile!==false && state?.can_publish_profile!==false
+      && consent===CONSENT_VERSION && profileId && displayName ? {profileId,displayName} : null;
+  }
+
   function persistState(state){
-    lastState = state || null;
+    lastState = nameFreeState(state);
     try { root.localStorage?.setItem?.(STATE_KEY, JSON.stringify({ state:lastState, updatedAt:new Date().toISOString() })); } catch {}
     root.dispatchEvent?.(new root.CustomEvent('hg:social-meet-profile-state', { detail:lastState }));
     return lastState;
@@ -99,7 +123,7 @@
     if (lastState) return lastState;
     try {
       const parsed = JSON.parse(root.localStorage?.getItem?.(STATE_KEY) || '{}');
-      return parsed?.state || null;
+      return nameFreeState(parsed?.state);
     } catch {
       return null;
     }
@@ -151,27 +175,62 @@
 
   async function refresh(){
     if (refreshPromise) return refreshPromise;
+    const generation=authGeneration;
     refreshPromise = (async () => {
       if (!backendConfigured()) {
+        liveAlias=null;
         render();
         return { ok:false, reason:'backend_not_configured' };
       }
       const api = adapter();
       if (typeof api?.getMyProfile !== 'function') {
+        liveAlias=null;
         render();
         return { ok:false, reason:'profile_api_missing' };
       }
-      try {
-        const result = await api.getMyProfile();
-        if (result?.ok) persistState(result.profile || result.data || result);
-        else if (['not_authenticated','supabase_auth_unavailable','auth_session_error'].includes(text(result?.reason))) persistState({ error:result.reason });
-        render();
-        return result;
-      } finally {
-        refreshPromise = null;
+      const result = await api.getMyProfile();
+      if(generation!==authGeneration) return {ok:false,reason:'stale_auth'};
+      if (result?.ok) {
+        const state=result.profile || result.data || result;
+        rememberLiveAlias(state);
+        persistState(state);
+      } else {
+        liveAlias=null;
+        if (['not_authenticated','supabase_auth_unavailable','auth_session_error'].includes(text(result?.reason))) persistState({ error:result.reason });
       }
+      render();
+      return result;
     })();
-    return refreshPromise;
+    try { return await refreshPromise; }
+    catch { if(generation===authGeneration) {liveAlias=null; render();} return {ok:false,reason:'backend_error'}; }
+    finally { refreshPromise=null; }
+  }
+
+  async function updateDisplayName(value, expected=liveAlias){
+    const generation=authGeneration;
+    if(!expected || expected!==liveAlias || !backendConfigured() || stateVisibility(cachedState())!=='discoverable')
+      return {ok:false,reason:'stale_profile'};
+    const displayName=text(value).replace(/\s+/g,' ');
+    if(!displayName || displayName.length>40 || /[@<>]/.test(displayName) || /:\/\/|^www\./i.test(displayName) ||
+      (displayName.match(/\d/g)||[]).length>=7) return {ok:false,reason:'invalid_display_name'};
+    if(displayName===expected.displayName) return {ok:true,unchanged:true};
+    const api=adapter();
+    if(typeof api?.updateMyDisplayName!=='function') return {ok:false,reason:'backend_not_enabled'};
+    let result;
+    try {
+      result=await api.updateMyDisplayName({
+        displayName,expectedDisplayName:expected.displayName,
+        expectedProfileId:expected.profileId,previewConfirmed:true
+      });
+    } catch {return {ok:false,reason:'backend_error'};}
+    if(generation!==authGeneration || expected!==liveAlias) return {ok:false,reason:'stale_auth'};
+    if(result?.ok){
+      const state=result.profile || result.data || result;
+      rememberLiveAlias(state);
+      persistState(state);
+      render();
+    }
+    return result;
   }
 
   async function publish(){
@@ -183,9 +242,13 @@
     if (!built.ok) return built;
     const api = adapter();
     if (typeof api?.upsertMyProfile !== 'function') return { ok:false, reason:'profile_api_missing' };
+    const generation=authGeneration;
     const result = await api.upsertMyProfile(built.payload);
+    if(generation!==authGeneration) return {ok:false,reason:'stale_auth'};
     if (result?.ok) {
-      persistState(result.profile || result.data || result);
+      const saved=result.profile || result.data || result;
+      rememberLiveAlias({...saved,consentVersion:CONSENT_VERSION});
+      persistState(saved);
       root.savePrivacySettings?.(undefined, {
         publicProfile:true,
         visibleInMatchLists:true,
@@ -203,9 +266,13 @@
     }
     const api = adapter();
     if (typeof api?.unpublishMyProfile !== 'function') return { ok:false, reason:'unpublish_api_missing' };
+    const generation=authGeneration;
     const result = await api.unpublishMyProfile();
+    if(generation!==authGeneration) return {ok:false,reason:'stale_auth'};
     if (result?.ok) {
-      persistState(result.profile || result.data || result);
+      const saved=result.profile || result.data || result;
+      rememberLiveAlias(saved);
+      persistState(saved);
       root.savePrivacySettings?.(undefined, {
         publicProfile:false,
         visibleInMatchLists:false,
@@ -228,7 +295,7 @@
     const preview = buildProfilePayload('discoverable');
     const profile = preview.ok ? preview.payload : null;
     const previewBits = profile ? [
-      profile.displayName,
+      discoverable ? (liveAlias?.displayName || 'Hent oppdatert visningsnavn fra serveren') : profile.displayName,
       profile.preferredThemes.length ? `${profile.preferredThemes.length} kunnskapsfelt` : '',
       profile.interestPlaces.length ? `${profile.interestPlaces.length} interesse-steder` : ''
     ].filter(Boolean).join(' · ') : 'Profilen kan ikke publiseres før personvernkontrollen er grønn';
@@ -245,6 +312,14 @@
           <strong>Dette blir synlig i matcher</strong>
           <span>${escapeHTML(previewBits)}</span>
         </div>
+        ${discoverable && liveAlias ? `<div class="hg-social-meet-profile-preview">
+          <label for="hg-social-profile-display-name"><strong>Visningsnavn i Møtes</strong></label>
+          <input id="hg-social-profile-display-name" type="text" maxlength="40" autocomplete="off"
+            data-hg-social-profile-name value="${escapeHTML(liveAlias.displayName)}">
+          <p class="muted">Velg selv et navn eller alias. Dette blir synlig for andre i Møtes. Ikke bruk e-post eller telefonnummer.</p>
+          <button type="button" class="collection-action" data-hg-social-profile-name-save>Lagre synlig navn</button>
+          <p role="status" class="muted" data-hg-social-profile-name-feedback></p>
+        </div>` : ''}
         <p class="muted">Denne profilinnstillingen gjelder kun kunnskaps- og interessematcher. Frivillig stedsstatus aktiveres separat i Møtes, utløper automatisk og bruker ikke GPS, avstand eller sist sett.</p>
         <div class="profile-action-row">
           ${backend && !discoverable ? '<button type="button" class="collection-action primary" data-hg-social-profile-publish>Bekreft og gjør profilen oppdagbar</button>' : ''}
@@ -253,6 +328,32 @@
         </div>
       </div>
     `;
+
+    const renderedAlias=liveAlias;
+    mount.querySelector?.('[data-hg-social-profile-name-save]')?.addEventListener('click', async event=>{
+      const button=event.currentTarget;
+      const input=mount.querySelector('[data-hg-social-profile-name]');
+      const feedback=mount.querySelector('[data-hg-social-profile-name-feedback]');
+      if(!input || !feedback) return;
+      button.disabled=true;
+      feedback.textContent='Lagrer navn …';
+      const result=await updateDisplayName(input.value,renderedAlias);
+      if(result?.ok){
+        if(result.unchanged && feedback.isConnected) feedback.textContent='Navnet er allerede lagret.';
+        else {
+          const savedFeedback=mount.querySelector('[data-hg-social-profile-name-feedback]');
+          if(savedFeedback) savedFeedback.textContent='Navnet er lagret.';
+          root.showToast?.('Visningsnavnet er oppdatert.');
+        }
+      }else if(feedback.isConnected){
+        feedback.textContent=result?.reason==='invalid_display_name'
+          ? 'Velg et navn eller alias på 1–40 tegn uten kontaktinformasjon.'
+          : result?.reason==='profile_unavailable' || result?.reason==='stale_profile'
+            ? 'Profilen kan ha blitt endret i en annen nettleser. Oppdater status før du prøver igjen.'
+            : 'Kunne ikke lagre navnet akkurat nå. Prøv igjen senere.';
+      }
+      if(button.isConnected) button.disabled=false;
+    });
 
     mount.querySelector?.('[data-hg-social-profile-publish]')?.addEventListener('click', async event => {
       const button = event.currentTarget;
@@ -287,7 +388,15 @@
 
   function bind(){
     render();
-    root.addEventListener?.('aha:auth-ready', () => void refresh());
+    root.addEventListener?.('aha:auth-ready', () => {
+      authGeneration+=1;
+      liveAlias=null;
+      lastState=null;
+      render();
+      const pending=refreshPromise;
+      if(pending) void pending.catch(()=>{}).finally(()=>void refresh());
+      else void refresh();
+    });
     root.addEventListener?.('hg:publicProfileSettingsChanged', () => render());
     root.addEventListener?.('hg:social-meet-profile-state', () => render());
     if (backendConfigured()) void refresh();
@@ -300,6 +409,7 @@
     statusSummary,
     refresh,
     publish,
+    updateDisplayName,
     unpublish,
     render,
     health,

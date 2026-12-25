@@ -126,7 +126,7 @@
 
     fastApiLoadPromise = new Promise(resolve => {
       const script = root.document.createElement('script');
-      script.src = 'dist/web/hgSocialMeetFastApiClient.js';
+      script.src = 'dist/web/hgSocialMeetFastApiClient.js?v=20261225-motes-alias1';
       script.async = true;
       script.dataset.hgSocialMeetFastapiClient = '1';
       const finish = () => resolve(root.HG_SocialMeetFastApiClient || null);
@@ -209,6 +209,24 @@
     const { data, error } = await client.from('hg_profiles').upsert(payload).select('*').single();
     if (error) return { ok:false, reason:'supabase_error', error };
     return { ok:true, profile:data };
+  }
+
+  async function updateMyDisplayName(update){
+    const privacy=scanForbiddenFields(update);
+    if(!privacy.ok) return {ok:false,reason:'forbidden_privacy_field'};
+    const allowed=new Set(['displayName','expectedDisplayName','expectedProfileId','previewConfirmed']);
+    if(Object.keys(update||{}).some(key=>!allowed.has(key))) return {ok:false,reason:'invalid_display_name'};
+    const displayName=str(update?.displayName).replace(/\s+/g,' ');
+    const expectedDisplayName=str(update?.expectedDisplayName);
+    const expectedProfileId=str(update?.expectedProfileId);
+    if(update?.previewConfirmed!==true || !displayName || displayName.length>40 ||
+      !expectedDisplayName || !expectedProfileId) return {ok:false,reason:'invalid_display_name'};
+    if(backendMode()!=='fastapi') return {ok:false,reason:'backend_not_enabled'};
+    const resolved=await resolveFastApi(); if(!resolved.ok) return resolved;
+    if(typeof resolved.client.updateDisplayName!=='function') return {ok:false,reason:'backend_not_enabled'};
+    return apiResult(await resolved.client.updateDisplayName({
+      displayName, expectedDisplayName, expectedProfileId, previewConfirmed:true
+    }), 'profile');
   }
 
   function discoveryReason(reasons){
@@ -401,7 +419,7 @@
     };
   }
 
-  const api = { backendMode, scanForbiddenFields, normalizeContext, mapInvite, presetMessages:clone(PRESETS), getMyProfile, upsertMyProfile, unpublishMyProfile, discoverCandidates, setPlaceStatus, clearPlaceStatus, createInvite, listInvites, acceptInvite, declineInvite, cancelInvite, completeInvite, blockInviteParticipant, reportInviteParticipant, listSubmittedReports, listBlocks, listCircles, joinCircle, leaveCircle, listActivity, health };
+  const api = { backendMode, scanForbiddenFields, normalizeContext, mapInvite, presetMessages:clone(PRESETS), getMyProfile, upsertMyProfile, updateMyDisplayName, unpublishMyProfile, discoverCandidates, setPlaceStatus, clearPlaceStatus, createInvite, listInvites, acceptInvite, declineInvite, cancelInvite, completeInvite, blockInviteParticipant, reportInviteParticipant, listSubmittedReports, listBlocks, listCircles, joinCircle, leaveCircle, listActivity, health };
   root.HG_SocialMeetAdapter = api;
   root.HG_SocialMeetBackend = api;
   if (wantsFastApi()) void ensureFastApiClient();

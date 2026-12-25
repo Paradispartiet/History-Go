@@ -49,6 +49,16 @@ class SocialMeetIdentityRepository(Protocol):
         consented_at: datetime | None,
     ) -> SocialMeetProfileRecord: ...
 
+    def update_display_name(
+        self,
+        auth_user_id: UUID,
+        *,
+        expected_profile_id: UUID,
+        expected_display_name: str,
+        display_name: str,
+        consent_version: str,
+    ) -> SocialMeetProfileRecord | None: ...
+
     def get_profile_by_public_id(self, profile_id: UUID) -> SocialMeetProfileRecord | None: ...
 
     def get_discoverable_profile(self, profile_id: UUID) -> SocialMeetProfileRecord | None: ...
@@ -163,6 +173,46 @@ class PostgresSocialMeetIdentityRepository:
                 .one()
             )
         return _map_record(row)
+
+    def update_display_name(
+        self,
+        auth_user_id: UUID,
+        *,
+        expected_profile_id: UUID,
+        expected_display_name: str,
+        display_name: str,
+        consent_version: str,
+    ) -> SocialMeetProfileRecord | None:
+        # A stale browser or a request for another account cannot overwrite the
+        # current alias. No consent, visibility, fingerprint or presence writes.
+        with self._database.engine.begin() as connection:
+            row = (
+                connection.execute(
+                    text(
+                        f"""
+                    update public.hg_profiles
+                    set display_name = :display_name
+                    where user_id = :user_id
+                      and profile_id = :expected_profile_id
+                      and display_name = :expected_display_name
+                      and profile_visibility = 'discoverable'
+                      and consent_version = :consent_version
+                      and deleted_at is null
+                    returning {_PROFILE_COLUMNS}
+                    """
+                    ),
+                    {
+                        "user_id": auth_user_id,
+                        "expected_profile_id": expected_profile_id,
+                        "expected_display_name": expected_display_name,
+                        "display_name": display_name,
+                        "consent_version": consent_version,
+                    },
+                )
+                .mappings()
+                .one_or_none()
+            )
+        return _map_record(row) if row is not None else None
 
     def get_profile_by_public_id(self, profile_id: UUID) -> SocialMeetProfileRecord | None:
         with self._database.engine.connect() as connection:
