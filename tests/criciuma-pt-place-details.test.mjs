@@ -190,9 +190,9 @@ test('all runtime loaders share one cache-versioned URL for each changed display
  const extract=(s,path)=>s.match(new RegExp('["\x27]('+path.replaceAll('.','\\.')+'\\?v=[^"\x27]+)["\x27]'))?.[1];
  for(const [first,second,path] of [[app,status,'js/ui/place-popup-tabs.js'],[config,status,'dist/web/place-unified-surface.js'],[html,config,'js/i18n.js']]){
   const a=extract(first,path),b=extract(second,path);
-  assert(a&&a===b&&a.endsWith(path.startsWith("dist/")?"details-pt2":"details-pt1"),path);
+  assert(a&&a===b&&a.endsWith(path==="js/i18n.js"?"details-pt1":"details-pt2"),path);
  }
- assert.match(status,/place-rounds-visual-collections\.js\?v=[^"]*details-pt1/);
+ assert.match(status,/place-rounds-visual-collections\.js\?v=[^"]*details-pt2/);
  assert.match(app,/place-card\.js\?v=[^"]*details-pt1/);
  assert.match(html,/js\/config\.js\?v=[^"]*details-pt2/);
 });

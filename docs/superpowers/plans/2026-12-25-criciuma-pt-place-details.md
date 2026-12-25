@@ -6,6 +6,7 @@
 - [x] Legacy popup and canonical Place Sheet Source owner, preserving the existing dialog; late Nature round bridge, unified Nature and landscape owner, and physical-object/destination display integration. Prior source-bound object/visual translations retain precedence.
 - [x] Build baseline verified byte-identical to main before the narrow TS renderer change; regenerate the required browser bundle and sourcemap.
 - [x] Cache-version matching of direct and paced/status owners; wire new tests into existing Place Sheet language suite without changing its workflow or access gates.
+- [x] Preserve source profile deduplication contract; reproduce and correct lazy backing-image decode only when Objects is opened, no weakened assertions.
 - [ ] Final local browser and mandatory CI on exact final head; six-dimension quality gate, compare fresh main, review and merge only if green.
 - [ ] Verify Main integrity and Pages build/deploy/report, exact raw/public file parity, ordinary AHA login route behavior. Store a versioned private release proof.
 

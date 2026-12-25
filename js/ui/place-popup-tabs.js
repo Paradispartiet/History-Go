@@ -348,6 +348,7 @@
   }
 
   function renderSources(place, articles, includeProfileLabels = true) {
+    place = global.HG_I18N?.localizePlace?.(place) || place;
     const sourceProfile = place?.source_summary && typeof place.source_summary === "object" ? place.source_summary : (place?.sourceSummary || {});
     const labels = includeProfileLabels ? uniqueBy(strings(sourceProfile?.safe_sources || sourceProfile?.sources), value => value) : [];
     const configuredLinks = [place, ...list(articles)].flatMap(value => list(value?.externalLinks)).map(link => ({
@@ -569,7 +570,7 @@
     readingByPopup.set(popup, { panel: tabs.panels.reading, items: lesespor, placeId });
     const hasExistingSourceProfile = Boolean(tabs.panels.sources.querySelector(".hg-place-sources-section"));
     const sourceView = global.HG_I18N?.localizePlace?.(place) || place;
-    append(tabs.panels.sources, renderSources(sourceView, visibleArticles, !hasExistingSourceProfile), "sources");
+    append(tabs.panels.sources, renderSources(place, visibleArticles, !hasExistingSourceProfile), "sources");
     sourcesByPopup.set(popup, {
       panel: tabs.panels.sources, place, articles: visibleArticles,
       includeProfileLabels: !hasExistingSourceProfile,
@@ -660,7 +661,7 @@
       if (sourcesHolder?.isConnected) {
         const view = global.HG_I18N?.localizePlace?.(sources.place) || sources.place;
         const localized = view.externalLinks !== sources.place.externalLinks;
-        if (localized || sources.localized) sourcesHolder.innerHTML = renderSources(view, sources.articles, sources.includeProfileLabels);
+        if (localized || sources.localized) sourcesHolder.innerHTML = renderSources(sources.place, sources.articles, sources.includeProfileLabels);
         sources.localized = localized;
       }
       const chronology = chronologyByPopup.get(popup);
