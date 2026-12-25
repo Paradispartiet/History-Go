@@ -334,7 +334,7 @@
       const button=event.currentTarget;
       const input=mount.querySelector('[data-hg-social-profile-name]');
       const feedback=mount.querySelector('[data-hg-social-profile-name-feedback]');
-      if(!input || !feedback) return;
+      if(!(button instanceof HTMLButtonElement) || !(input instanceof HTMLInputElement) || !feedback) return;
       button.disabled=true;
       feedback.textContent='Lagrer navn …';
       const result=await updateDisplayName(input.value,renderedAlias);

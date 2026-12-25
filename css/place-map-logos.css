@@ -1,18 +1,78 @@
-/* The approved map illustration is independent of the title photo and QuizCard. */
-#placeCard .pc-map-logo {
+/* The approved map illustration is an identity mark in the live title row,
+   separate from the category badge and the collectible QuizCard. */
+#placeCard .pc-title-row > .pc-map-logo {
   display: block;
-  width: clamp(100px, 22vw, 160px);
-  height: auto;
-  max-height: 112px;
-  max-width: 100%;
+  order: 100;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
-  margin: 12px auto 8px;
+  margin: 0;
+  padding: 0;
   background: transparent;
   border: 0;
   box-shadow: none;
   pointer-events: none;
 }
 #placeCard .pc-map-logo[hidden] { display: none !important; }
+
+/* Keep all three original identity marks at the upper-right of the photo.
+   The heading itself translates upwards with the crop; counter that offset
+   only for these top-anchored controls. Their sizes and live nodes remain. */
+#placeCard .pc-heading-hero.has-photo-source .pc-heading-content .pc-title-row {
+  --pc-corner-top: 12px;
+  --pc-map-right: 82px;
+  --pc-people-with-map-right: 146px;
+}
+#placeCard .pc-heading-hero.has-photo-source .pc-heading-content .pc-title-row > :is(#pcBadgesIcon,#pcPeopleIcon,.pc-map-logo) {
+  top: calc(var(--pc-corner-top) + var(--pc-hero-collapse-offset, 0px));
+}
+#placeCard .pc-heading-hero.has-photo-source .pc-heading-content .pc-title-row > .pc-map-logo {
+  position: absolute;
+  right: var(--pc-map-right);
+  left: auto;
+  z-index: 3;
+}
+#placeCard .pc-heading-hero.has-photo-source .pc-heading-content .pc-title-row:has(> .pc-map-logo:not([hidden])) > #pcPeopleIcon {
+  right: var(--pc-people-with-map-right);
+}
+/* The photo-expand control is not an identity icon. Keep its existing action
+   but shift it clear of the extra top-right illustration. */
+body.hg-app #placeCard.is-place-sheet-direct #pcHeaderHero:has(.pc-map-logo:not([hidden])) > .pc-photo-expand {
+  left: auto !important;
+  right: 206px;
+}
+body.hg-app #placeCard.is-place-sheet-direct #pcHeaderHero:has(.pc-map-logo:not([hidden])) .pc-photo-caption {
+  max-width: min(300px, calc(100% - 264px));
+}
+/* On narrow cards the expanded photo needs enough real headroom for a
+   meaningful crop before the moving title meets the stationary corner.
+   Reserve that room only when a corner control exists; do not relax the
+   scroll or overlap guards, and do not enlarge the tablet/desktop heading. */
+@media (max-width: 720px) {
+  #placeCard .pc-heading-hero.has-photo-source .pc-heading-content:has(> .pc-title-row > :is(#pcBadgesIcon,#pcPeopleIcon,.pc-map-logo):not([hidden])) {
+    --pc-corner-headroom: 114px;
+    grid-template-rows: minmax(var(--pc-corner-headroom),1fr) auto auto auto;
+  }
+}
+@media (max-width: 520px) {
+  #placeCard .pc-title-row > .pc-map-logo {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+  #placeCard .pc-heading-hero.has-photo-source .pc-heading-content .pc-title-row {
+    --pc-corner-top: 10px;
+    --pc-map-right: 68px;
+    --pc-people-with-map-right: 120px;
+  }
+  body.hg-app #placeCard.is-place-sheet-direct #pcHeaderHero:has(.pc-map-logo:not([hidden])) > .pc-photo-expand {
+    right: 166px;
+  }
+  body.hg-app #placeCard.is-place-sheet-direct #pcHeaderHero:has(.pc-map-logo:not([hidden])) .pc-photo-caption {
+    max-width: min(300px, calc(100% - 224px));
+  }
+}
 
 /* Approved place art has a separate presentation from the category badge. */
 body.hg-app #map .hg-place-map-illustration {
