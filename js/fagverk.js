@@ -504,6 +504,48 @@
     host.hidden = false;
   }
 
+  function academicLink(subject, placeId, academic = '1', specialization = '') {
+    return MODEL.subjectUrl(subject, { academic, specialization, place: placeId });
+  }
+
+  function academicEntryCard(model, placeId) {
+    const url=MODEL.academicLibraryUrl(model.subject.id,placeId);
+    if(!url)return '';
+    const title=model.subject.id==='vitenskap'?'Fordypning: Teknologi':'Fagbibliotek';
+    return '<section><h3>'+escapeHtml(title)+'</h3><p class="fagverk-section-intro">Les eksisterende fagartikler og fagområder i den vitenskapelige pakken.</p><a class="fagverk-general-domain-card" href="'+escapeHtml(url)+'"><strong>Åpne fagbiblioteket</strong><small>Faglig fordypning →</small></a></section>';
+  }
+
+  function academicSources(items) {
+    if(!list(items).length)return '';
+    const html=list(items).map(s=>{
+      let safe='';
+      try { const u=new URL(s.url);if(['https:','http:'].includes(u.protocol))safe=u.toString(); } catch {}
+      const label=escapeHtml(s.title||s.id);
+      return '<li>'+(safe?'<a href="'+escapeHtml(safe)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':label)+(s.location?'<small> · '+escapeHtml(s.location)+'</small>':'')+'</li>';
+    }).join('');
+    return '<details class="fagverk-question"><summary>Kilder ('+list(items).length+')</summary><ul>'+html+'</ul></details>';
+  }
+
+  async function renderAcademicLibrary(model, academicId, specialization, placeId) {
+    hideAllViews();
+    const subject=model.subject.id;
+    const options={specialization};
+    const lib=await MODEL.loadAcademicLibrary(subject,options);
+    const host=document.getElementById('fagverkSubjectOverview');
+    const back='<p><a href="'+escapeHtml(MODEL.subjectUrl(subject,{place:placeId}))+'">Til fagoversikten</a></p>';
+    if(!academicId||academicId==='1'){
+      renderHero('Fagbibliotek',lib.title,lib.entries.length+' eksisterende lærestoffenheter',lib.scope);
+      const groups=new Map();
+      for(const entry of lib.entries){if(!groups.has(entry.group))groups.set(entry.group,[]);groups.get(entry.group).push(entry);}
+      host.innerHTML=back+[...groups].map(([title,entries])=>'<section><h3>'+escapeHtml(title)+'</h3><div class="fagverk-general-domain-grid">'+entries.map(e=>'<a class="fagverk-general-domain-card" href="'+escapeHtml(academicLink(subject,placeId,e.id,specialization))+'"><strong>'+escapeHtml(e.title)+'</strong><small>Les lærestoffet →</small></a>').join('')+'</div></section>').join('');
+    } else {
+      const entry=await MODEL.loadAcademicEntry(subject,academicId,options);
+      renderHero('Eksisterende lærestoff',entry.title,lib.title,entry.lead);
+      host.innerHTML=back+'<p><a href="'+escapeHtml(academicLink(subject,placeId,'1',specialization))+'">Til fagbiblioteket</a></p>'+entry.blocks.map(b=>'<section class="fagverk-section">'+(b.title?'<h3>'+escapeHtml(b.title)+'</h3>':'')+'<div class="fagverk-prose">'+list(b.paragraphs).filter(Boolean).map(p=>'<p>'+escapeHtml(p)+'</p>').join('')+'</div>'+academicSources(b.sources)+'</section>').join('')+academicSources(entry.sources);
+    }
+    host.hidden=false;
+  }
+
   function renderOverview(model, progress, placeId) {
     if (model.subject.id === 'historie' && model.source.curriculum?.status === 'active_curriculum_navigation') {
       renderHistoryCurriculumOverview(model, progress, placeId);
@@ -524,6 +566,7 @@
         <div><strong>${model.summary.methodCount}</strong><span>metoder</span></div>
         <div><strong>${model.summary.hookCount}</strong><span>faglige hooks</span></div>
       </div>
+      ${academicEntryCard(model, placeId)}
       <section>
         <h3>Fagområder</h3>
         <div class="fagverk-general-domain-grid">${model.domains.map((domain) => domainCard(model, domain, progressById, placeId)).join('')}</div>
@@ -681,6 +724,8 @@
     const chapterId = text(params.get('chapter'));
     const placeId = text(params.get('place'));
     const selectedConcept = text(params.get('concept'));
+    const academicId = text(params.get('academic'));
+    const specialization = text(params.get('specialization'));
     const loading = document.getElementById('fagverkLoading');
     const content = document.getElementById('fagverkContent');
     const errorBox = document.getElementById('fagverkError');
@@ -708,7 +753,9 @@
       renderChapterNav(model, chapterId, placeId);
       renderPlaceContext(model, placeId);
 
-      if (chapter) await renderChapter(model, chapter, selectedConcept);
+      if ((academicId || specialization) && (chapter || emne || domain)) throw new Error('Velg én faglig inngang');
+      if (academicId || specialization) await renderAcademicLibrary(model, academicId, specialization, placeId);
+      else if (chapter) await renderChapter(model, chapter, selectedConcept);
       else if (emne) renderEmne(model, emne, placeId, selectedConcept);
       else if (domain) renderDomain(model, domain, progress, placeId);
       else renderOverview(model, progress, placeId);

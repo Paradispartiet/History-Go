@@ -464,10 +464,169 @@
     return `fagverk-sted.html?place=${encodeURIComponent(CORE.text(placeId))}`;
   }
 
+  // Read the existing academic collections via their authoritative manifests.
+  // These are reading projections only: no new Knowledge or quiz identities,
+  // status promotion, or duplicated article bodies.
+  const academicPromises = new Map();
+
+  function academicPath(pointer, prefix, relativeTo = '') {
+    const raw = CORE.text(pointer);
+    if (!raw || raw.includes('\\') || raw.includes('?') || raw.includes('#') || /^[a-z]+:/i.test(raw)) throw new Error('Ugyldig fagbibliotek-peker');
+    const p = raw.startsWith('data/') ? raw : new URL(raw, new URL(relativeTo, PROJECT_ROOT)).pathname.slice(new URL(PROJECT_ROOT).pathname.length);
+    if (!p.startsWith(prefix) || p.split('/').includes('..')) throw new Error('Fagbibliotek-peker er utenfor canonical eier');
+    return p;
+  }
+
+  function academicLibraryUrl(subjectId, placeId='') {
+    if (subjectId==='religion'||subjectId==='litteratur') return subjectUrl(subjectId,{academic:'1',place:placeId});
+    if (subjectId==='vitenskap') return subjectUrl(subjectId,{academic:'1',specialization:'teknologi',place:placeId});
+    return '';
+  }
+
+  function uniqueEntries(entries) {
+    const ids = new Set();
+    for (const e of entries) {
+      if (!e.id || ids.has(e.id) || !e.title) throw new Error('Duplikat eller ugyldig fagbibliotek-ID');
+      ids.add(e.id);
+    }
+    return entries;
+  }
+
+  async function loadAcademicLibrary(subjectId, { specialization = '' } = {}) {
+    const key = subjectId + ':' + specialization;
+    if (!academicPromises.has(key)) academicPromises.set(key, (async () => {
+      const controls = await loadControls();
+      const m = controls.manifest[subjectId];
+      if (!m) throw new Error('Ukjent fag');
+      if (specialization && !(subjectId === 'vitenskap' && specialization === 'teknologi')) throw new Error('Ukjent faglig spesialisering');
+      if (subjectId === 'religion' && !specialization && m.academicLibrary?.kind === 'religion_university') {
+        const prefix = 'data/fag/religion/';
+        const completion = await fetchJson(academicPath(m.academicLibrary.completion, prefix));
+        const readiness = await fetchJson(academicPath(completion.readiness_matrix, prefix));
+        if (completion.subject_id !== subjectId || readiness.subject_id !== subjectId) throw new Error('Blandet faglig eierskap');
+        const contract = readiness.topic_article_contract;
+        const directory = academicPath(contract.directory + '/', 'data/fagverk/religion/emneartikler/');
+        const matrix = CORE.list(readiness.university_core_matrix);
+        const announced = new Set(CORE.list(readiness.production_progress?.materialized_topic_ids));
+        const requests = matrix.flatMap(area => CORE.list(readiness.required_topics_by_area[area.area_id]).map(id => ({id,area})));
+        if (requests.length !== completion.standalone_article_count || matrix.length !== completion.university_area_count || requests.some(x => !announced.has(x.id))) throw new Error('Uavklart omfang for religionsbiblioteket');
+        const entries = [];
+        for (let i = 0; i < requests.length; i += 8) {
+          entries.push(...await Promise.all(requests.slice(i,i+8).map(async ({id,area}) => {
+            if (!/^[a-z0-9_]+$/.test(id)) throw new Error('Ugyldig emneidentitet');
+            const article = await fetchJson(academicPath(directory + id + '.json',directory));
+            if (article.topic_id !== id || article.area_id !== area.area_id || article.subject_id !== subjectId || article.schema !== contract.article_schema || article.article_status !== contract.article_status_required) throw new Error('Ugyldig canonical religionsartikkel: '+id);
+            return {id,title:article.title,group:area.label,area_id:area.area_id,article};
+          })));
+        }
+        return {kind:'religion',title:'Religionsvitenskap – fagartikler',entries:uniqueEntries(entries),scope:'Artiklene er eksisterende fagstoff. Læringsprogresjonen i grunnfaget endres ikke.',claimsByArea:m.academicLibrary.claims_by_area};
+      }
+      if (subjectId === 'litteratur' && !specialization) {
+        const prefix = 'data/fag/litteratur/litteraturvitenskap_canonical_v1/';
+        const indexPath = academicPath(CORE.resolveManifestPointer(m.scientificPackage),prefix);
+        const index = await fetchJson(indexPath);
+        if (index.subject_id !== subjectId || index.schema !== 'history_go_literature_scientific_package_v1') throw new Error('Ugyldig litteraturpakke');
+        const pointers = CORE.list(index.files?.foundation_chapters);
+        const entries = [];
+        for (let i = 0; i < pointers.length; i += 8) {
+          entries.push(...await Promise.all(pointers.slice(i,i+8).map(async pointer => {
+            const chapter = await fetchJson(academicPath(pointer,prefix,indexPath));
+            if (chapter.subject !== subjectId || chapter.schema !== 'history_go_literature_foundation_chapter_v1') throw new Error('Ugyldig litteraturkapittel');
+            return {id:chapter.id,title:chapter.title,group:'Litteraturvitenskap',chapter};
+          })));
+        }
+        if (entries.length !== index.summary?.materialized_foundation_chapter_count) throw new Error('Uavklart kapitteldekning');
+        return {kind:'literature',title:'Litteraturvitenskap – lærebøker',entries:uniqueEntries(entries),scope:'Eksisterende vitenskapelig fagpakke, ikke en ny bokserie.'};
+      }
+      if (subjectId === 'vitenskap' && specialization === 'teknologi') {
+        const prefix = 'data/fag/teknologi/teknologi_scientific_v2/';
+        const spec = m.specializations?.teknologi;
+        const index = await fetchJson(academicPath(CORE.resolveManifestPointer(spec.scientificPackage),prefix));
+        if (index.subject_id !== 'teknologi' || index.schema !== 'teknologi_scientific_subject_index_v2') throw new Error('Ugyldig teknologipakke');
+        const entries = [];
+        for (let i=0;i<index.area_files.length;i+=8) entries.push(...await Promise.all(index.area_files.slice(i,i+8).map(async p=>{
+          const area=await fetchJson(academicPath(p,prefix));
+          if (area.subject_id !== 'teknologi' || area.schema !== 'teknologi_scientific_area_v2') throw new Error('Ugyldig teknologiområde');
+          return {id:area.area_id,title:area.title,group:'Teknologi',area};
+        })));
+        if(entries.length !== spec.universalCoverage.areas || entries.reduce((n,e)=>n+CORE.list(e.area.topics).length,0)!==spec.universalCoverage.topics) throw new Error('Uavklart teknologiomfang');
+        return {kind:'technology',title:'Teknologi – faglig fordypning',entries:uniqueEntries(entries),sourceRegistry:academicPath(index.evidence_layer.source_registry,prefix),scope:'Lesetilgang til eksisterende teknologipakke. Dette aktiverer ikke vurdering, Knowledge eller spesialiseringens produksjonsstatus.'};
+      }
+      throw new Error('Faget har ingen registrert fagbibliotekinngang');
+    })().catch(error => {academicPromises.delete(key);throw error;}));
+    return academicPromises.get(key);
+  }
+
+  function resolveAcademicSources(pack, claimIds, extraIds = []) {
+    const claims=new Map(CORE.list(pack.claims).map(c=>[c.id,c]));
+    const src=new Map(CORE.list(pack.sources).map(s=>[s.id,s]));
+    const ids=new Set(extraIds);
+    for(const id of claimIds) {
+      const claim=claims.get(id);if(!claim)throw new Error('Ukjent påstands-ID: '+id);
+      for(const sourceId of CORE.list(claim.source_ids))ids.add(sourceId);
+    }
+    return [...ids].map(id=>{const s=src.get(id);if(!s)throw new Error('Ukjent kilde-ID: '+id);return {id,title:s.title||s.label||id,url:s.url,location:s.source_location||''};});
+  }
+
+  async function loadAcademicEntry(subjectId, entryId, options = {}) {
+    const library=await loadAcademicLibrary(subjectId,options);
+    const entry=library.entries.find(e=>e.id===entryId);
+    if(!entry)throw new Error('Ukjent lærestoff-ID');
+    if(library.kind==='religion') {
+      const pack=await fetchJson(academicPath(library.claimsByArea[entry.area_id],'data/fagverk/religion/'));
+      if(pack.area_id!==entry.area_id||pack.subject_id!==subjectId)throw new Error('Ugyldig kilderegister for religionsområde');
+      const a=entry.article;
+      const claims=new Set(CORE.list(pack.claims).filter(c=>c.topic_id===a.topic_id).map(c=>c.id));
+      if(CORE.list(a.claim_ids).some(c=>!claims.has(c)))throw new Error('Påstand tilhører annet religionsemne');
+      const subjectModel=await load(subjectId);
+      const methods=CORE.list(a.methods_and_limitations).map(x=>({title:subjectModel.methodsById.get(x.method_id)?.title || x.method_id,text:[x.application,x.limitations]}));
+      const blocks=[
+        {title:'Historisk og faglig bakgrunn',paragraphs:CORE.list(a.historical_or_systemic_background)},
+        ...CORE.list(a.theories_researchers_and_findings).map(x=>({title:x.title,paragraphs:[x.content],sources:resolveAcademicSources(pack,CORE.list(x.claim_ids),CORE.list(x.source_ids))})),
+        ...methods.map(x=>({title:'Metode: '+x.title,paragraphs:x.text})),
+        ...CORE.list(a.boundaries_and_disagreements).map(x=>({title:x.question,paragraphs:[...CORE.list(x.positions),x.evidence_needed]})),
+        ...CORE.list(a.documented_cases_or_teaching_scenarios).map(x=>({title:x.title,paragraphs:[x.analysis],sources:resolveAcademicSources(pack,CORE.list(x.claim_ids),CORE.list(x.source_ids))})),
+        {title:'Spørsmål til faglig refleksjon',paragraphs:CORE.list(a.key_questions)},
+        {title:'Avgrensning og representasjon',paragraphs:[a.representation_guard]}
+      ];
+      return {title:a.title,lead:a.definition,blocks,sources:resolveAcademicSources(pack,CORE.list(a.claim_ids),CORE.list(a.source_ids)),kind:library.kind};
+    }
+    if(library.kind==='literature') {
+      const prefix='data/fag/litteratur/litteraturvitenskap_canonical_v1/';
+      const chapter=entry.chapter;
+      const [pack,...modules]=await Promise.all([fetchJson(academicPath(chapter.claimsFile,prefix)),...CORE.list(chapter.moduleFiles).map(p=>fetchJson(academicPath(p,prefix)))]);
+      if(pack.chapter_id!==chapter.id||pack.subject_id!==subjectId)throw new Error('Ugyldig kilderegister for litteraturkapittel');
+      const blocks=[];
+      for(const module of modules) for(const s of CORE.list(module.sections)){
+        if(!CORE.list(chapter.coverage_topics).includes(s.coverageTopic)||s.paragraphs.length!==s.paragraphClaimIds.length)throw new Error('Ugyldig kapittel- eller avsnittskobling');
+        for(let i=0;i<s.paragraphs.length;i++)blocks.push({title:i===0?s.title:'',paragraphs:[s.paragraphs[i]],sources:resolveAcademicSources(pack,CORE.list(s.paragraphClaimIds[i]))});
+      }
+      if(!blocks.length)throw new Error('Kapittelet mangler fagavsnitt');
+      return {title:chapter.title,lead:chapter.lead,blocks,sources:[],kind:library.kind};
+    }
+    const area=entry.area;
+    const registry=await fetchJson(library.sourceRegistry);
+    if(registry.subject_id!=='teknologi')throw new Error('Ugyldig teknologikilderegister');
+    const sources=new Map(CORE.list(registry.sources).map(s=>[s.id,s]));
+    const scoped=(ids)=>CORE.list(ids).map(id=>{
+      const s=sources.get(id);if(!s)throw new Error('Ukjent teknologikilde: '+id);
+      return {id,title:s.title,url:s.url,location:s.locator || ''};
+    });
+    const bindings=(rows,key,id)=>CORE.list(rows).find(b=>b.area_id===area.area_id&&b[key]===id);
+    const concepts=CORE.list(area.concepts).map(c=>({title:c.label,paragraphs:[c.definition,c.distinction],sources:scoped(bindings(registry.concept_bindings,'concept_id',c.id)?.source_ids)}));
+    const theories=CORE.list(area.theory_objects).map(t=>({title:t.label,paragraphs:[t.definition],sources:scoped(bindings(registry.knowledge_object_bindings,'knowledge_object_id',t.id)?.source_ids)}));
+    const areaPolicy=CORE.list(registry.area_source_policies).find(p=>p.area_id===area.area_id);
+    const blocks=[...CORE.list(area.topics).map(t=>({title:t.title,paragraphs:[t.definition]})),{title:'Forskningsspørsmål',paragraphs:CORE.list(area.research_questions)},...CORE.list(area.methods).map(m=>({title:m.label,paragraphs:[m.purpose]})),...concepts,...theories,{title:'Fagområdets referanser',paragraphs:['Dette er områdets registrerte referansegrunnlag, ikke i seg selv dokumentasjon av alle enkeltpåstander.'],sources:scoped(areaPolicy?.source_ids)}];
+    return {title:area.title,lead:area.definition,blocks,sources:[],kind:library.kind};
+  }
+
   global.HGFagverkSubjectModel = {
     PATHS,
     PROJECT_ROOT,
     loadControls,
+    loadAcademicLibrary,
+    loadAcademicEntry,
+    academicLibraryUrl,
     load,
     readProgress,
     subjectUrl,

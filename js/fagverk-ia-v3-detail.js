@@ -113,7 +113,7 @@
     const emneId = text(params.get('emne'));
     const chapterId = text(params.get('chapter'));
     const placeId = text(params.get('place'));
-    if (!subjectId || (!domainId && !emneId && !chapterId)) return;
+    if (!subjectId || params.has('academic') || params.has('specialization') || (!domainId && !emneId && !chapterId)) return;
 
     try {
       await waitForBaseRender();
