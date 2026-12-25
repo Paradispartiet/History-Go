@@ -154,3 +154,5 @@ import "./criciuma-pt-language-i18n.test.mjs";
 import "./place-sheet-chronology-renderer.test.mjs";
 
 import "./criciuma-pt-people-i18n.test.mjs";
+
+import "./criciuma-pt-nature-i18n.test.mjs";
