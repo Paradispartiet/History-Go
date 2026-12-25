@@ -38,6 +38,7 @@
   let currentLanguageDict = null;
   let currentStoryDict = null;
   let currentChronologyDict = null;
+  let currentPersonDict = null;
   let i18nObserver = null;
   let i18nApplying = false;
   let i18nApplyQueued = false;
@@ -222,6 +223,55 @@
     return view;
   }
 
+  // Display-only person profiles. Keep canonical identity, source URLs, portrait
+  // provenance and all non-translated fields on the original person record.
+  async function loadPersonTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const data = await loadContentJson("people", lang);
+      return data?.version === 1 && data.language === lang && data.entries && typeof data.entries === "object" ? data : null;
+    } catch { return null; }
+  }
+
+  function localizePerson(person) {
+    if (!person || currentPersonDict?.language !== currentLang || typeof person.id !== "string" ||
+        !Object.prototype.hasOwnProperty.call(currentPersonDict.entries, person.id)) return person;
+    const entry = currentPersonDict.entries[person.id], source = entry?.source, tr = entry?.translation;
+    if (!source || !tr) return person;
+    const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+    const textFields = ["desc", "popupDesc", "kindLabel", "education", "works"];
+    const fixedFields = ["id", "name", "category", "cityId", "placeId", "places", "source_urls", "tags", "year"];
+    const allFields = [...fixedFields, ...textFields];
+    if (!fixedFields.filter(k => k !== "year").every(k => own(source, k)) ||
+        !allFields.every(k => own(person, k) === own(source, k) && sameStoryValue(person[k], source[k])) ||
+        Object.keys(source).some(k => !allFields.includes(k)) ||
+        !sameStoryValue(Object.keys(tr).sort(), textFields.filter(k => own(source, k)).sort())) return person;
+    const isText = value => typeof value === "string" && !!value.trim();
+    const view = {...person};
+    for (const key of ["desc", "popupDesc", "kindLabel"]) {
+      if (!own(source, key)) continue;
+      if (!isText(tr[key])) return person;
+      view[key] = tr[key];
+    }
+    if (own(source, "education")) {
+      if (!Array.isArray(person.education) || !Array.isArray(tr.education) ||
+          tr.education.length !== person.education.length || !tr.education.every(isText)) return person;
+      view.education = tr.education.slice();
+    }
+    if (own(source, "works")) {
+      const workText = ["title", "role", "summary"];
+      if (!Array.isArray(person.works) || !Array.isArray(tr.works) || tr.works.length !== person.works.length ||
+          !tr.works.every((work, i) => work && sameStoryValue(Object.keys(work).sort(), Object.keys(person.works[i]).sort()) &&
+            Object.keys(work).every(k => workText.includes(k) ? isText(work[k]) : sameStoryValue(work[k], person.works[i][k])))) return person;
+      view.works = person.works.map((work, i) => {
+        const result = {...work};
+        for (const k of workText) if (own(work, k)) result[k] = tr.works[i][k];
+        return result;
+      });
+    }
+    return view;
+  }
+
   function localizeStory(story) {
     if (!story || currentStoryDict?.language !== currentLang) return story;
     const id = story.id;
@@ -328,6 +378,7 @@
     currentLanguageDict = await loadLanguageTranslations(normalized);
     currentStoryDict = await loadStoryTranslations(normalized);
     currentChronologyDict = await loadChronologyTranslations(normalized);
+    currentPersonDict = await loadPersonTranslations(normalized);
 
     if (normalized === HG_FALLBACK_LANG) {
       currentDict = fallbackDict;
@@ -808,6 +859,7 @@
     localizeLanguageTitle,
     localizeStory,
     localizeChronology,
+    localizePerson,
     supportedLangs: HG_SUPPORTED_LANGS,
     languageLabels: HG_LANGUAGE_LABELS
   };

@@ -96,3 +96,6 @@ test('MapView starts canonical set target without global warmup', async () => {
  assert.equal(await started,'selected');
  assert.deepEqual(requests,[]);
 });
+
+// Guard passive PlaceCard warmup separately from explicit legacy quiz start.
+import "./mapview-placecard-warmup.test.mjs";

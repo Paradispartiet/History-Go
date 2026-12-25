@@ -152,3 +152,5 @@ import "./criciuma-pt-language-i18n.test.mjs";
 
 // Keep canonical chronology and its source-bound Portuguese display under the same runtime gate.
 import "./place-sheet-chronology-renderer.test.mjs";
+
+import "./criciuma-pt-people-i18n.test.mjs";

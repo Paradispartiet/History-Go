@@ -303,7 +303,17 @@ try{
      assert.equal(await page.evaluate(()=>typeof window.HGDeviceTapTrace),'undefined');
     }
     await page.waitForFunction(()=>!!window.HGMap?.getMap());
-    if(!tracing) await exerciseOverviewLayer(page);
+    // A constructed MapLibre instance can precede its initial style/source.
+    // Establish the real initial map readiness before changing camera/mode;
+    // exerciseOverviewLayer keeps its original 30s per rendered sample and
+    // every feature/zoom/handover assertion.
+    if(!tracing) {
+     await page.waitForFunction(()=>{
+      const map=window.HGMap?.getMap?.();
+      return !!map && map.isStyleLoaded() && !!map.getSource('hg-places') && !!map.getLayer('hg-places-overview-dots');
+     },null,{timeout:30000,polling:100});
+     await exerciseOverviewLayer(page);
+    }
     let previousId;
     for(let i=0;i<2;i++){
      const id=await mapHit(page,previousId);
