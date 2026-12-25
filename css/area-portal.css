@@ -22,3 +22,11 @@ body.hg-app .app-footer #hgAreaPortalButton{flex:0 0 auto;min-height:44px;displa
 #hgAreaPortalButton [data-hg-area-event-count]{color:#101010;background:#f6c800;border-radius:10px;font:700 11px/1 system-ui;min-width:18px;padding:4px;box-sizing:border-box;text-align:center}
 #hgAreaPortalButton [data-hg-area-event-count][hidden],.hg-area-toolbar button[hidden]{display:none}
 .hg-area-toolbar button:disabled{opacity:.5;cursor:default}
+
+/* Keep each localized filter label with its select and allow the pair to wrap. */
+.hg-area-dialog section > label{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:0 12px 8px 0;flex-wrap:wrap}
+.hg-area-dialog section > label select{max-width:100%;min-width:0}
+@media (max-width:480px){
+  .hg-area-dialog section > label{display:flex;margin-right:0;justify-content:space-between}
+  .hg-area-dialog section > label select{flex:1 1 auto}
+}

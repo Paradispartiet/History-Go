@@ -73,10 +73,39 @@
       return true;
     }).sort((a,b) => b.date.localeCompare(a.date));
   }
+  function tr(key, fallback, vars = {}) {
+    let value = fallback;
+    try { value = global.HG_I18N?.t?.(key, fallback) || fallback; } catch {}
+    return String(value).replace(/\{(\w+)\}/g, (whole, name) =>
+      Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : whole);
+  }
+  const staticLabels = [];
+  function localizedElement(tag, key, fallback, className) {
+    const node = element(tag, tr(key, fallback), className);
+    staticLabels.push({node, key, fallback});
+    return node;
+  }
+  function refreshTriggerLabel() {
+    const label = trigger?.querySelector?.('[data-i18n="ui.area.hereNow"]');
+    if (label) label.textContent = tr("ui.area.hereNow", "Her og nå");
+  }
+  function refreshStaticLabels() {
+    refreshTriggerLabel();
+    for (const {node,key,fallback} of staticLabels) {
+      const label = tr(key, fallback);
+      if (node.firstChild?.nodeType === 3) node.firstChild.textContent = label;
+      else node.insertBefore(document.createTextNode(label), node.firstChild);
+    }
+    nav?.setAttribute("aria-label", tr("ui.area.hereNow", "Her og nå"));
+  }
+  function displayLocale() {
+    return {pt:"pt-BR",en:"en-GB",es:"es-ES",nb:"nb-NO"}[global.HG_I18N?.getLang?.()] || "nb-NO";
+  }
   const formatters = new Map();
   function formatFor(zone, options) {
-    const key = zone + JSON.stringify(options);
-    if (!formatters.has(key)) formatters.set(key,new Intl.DateTimeFormat(options.year ? "sv-SE" : "nb-NO", {timeZone:zone,...options}));
+    const locale = options.year ? "sv-SE" : displayLocale();
+    const key = locale + zone + JSON.stringify(options);
+    if (!formatters.has(key)) formatters.set(key,new Intl.DateTimeFormat(locale, {timeZone:zone,...options}));
     return formatters.get(key);
   }
   const day = (value, zone = area.timeZone) => formatFor(zone,{year:"numeric",month:"2-digit",day:"2-digit"}).format(value);
@@ -165,13 +194,13 @@
     cityButton.setAttribute("aria-pressed", String(next === "city"));
     placeButton.setAttribute("aria-pressed", String(next === "place"));
     nearButton.setAttribute("aria-pressed", String(next === "near"));
-    locationLabel.textContent = next === "place" ? "Arrangementer ved " + (place(selectedPlace)?.name || selectedPlace) + "."
-      : next === "near" ? "Arrangementer innen 2 km fra valgt posisjon." : "Arrangementer i hele " + activeArea.name + ".";
+    locationLabel.textContent = next === "place" ? tr("ui.area.placeEvents", "Arrangementer ved {place}.", {place:place(selectedPlace)?.name || selectedPlace})
+      : next === "near" ? tr("ui.area.nearbyEvents", "Arrangementer innen 2 km fra valgt posisjon.") : tr("ui.area.cityEvents", "Arrangementer i hele {city}.", {city:activeArea.name});
     render();
   }
   async function render() {
     const token = ++generation;
-    eventsList.replaceChildren(element("p", "Henter arrangementer …"));
+    eventsList.replaceChildren(element("p", tr("ui.area.loadingEvents", "Henter arrangementer …")));
     try {
       const runtime = global.HGEvents;
       if (!runtime) throw new Error("Events runtime unavailable");
@@ -193,7 +222,7 @@
       }
       eventsList.replaceChildren();
       if (!events.length) {
-        eventsList.append(element("p", scope === "near" && !position ? "Finn posisjonen din for å se arrangementer innen 2 km." : "Ingen aktuelle arrangementer er registrert i dette utvalget. Kalenderen er under oppbygging."));
+        eventsList.append(element("p", scope === "near" && !position ? tr("ui.area.noLocation", "Finn posisjonen din for å se arrangementer innen 2 km.") : tr("ui.area.noEvents", "Ingen aktuelle arrangementer er registrert i dette utvalget. Kalenderen er under oppbygging.")));
         return;
       }
       for (const event of events) {
@@ -201,25 +230,25 @@
         const formatDate = value => dateFor(value,zone);
         const period = formatDate(event.start) + (event.end && event.end !== event.start && validDate(event.end) ? " – " + formatDate(event.end) : "");
         item.append(element("h3", event.title), element("p", (place(event.place_id)?.name || event.place_id) + " · " + period));
-        if (dateOnly(event.start) && !event.end) item.append(element("p", "Klokkeslett ikke bekreftet – se arrangørens program."));
+        if (dateOnly(event.start) && !event.end) item.append(element("p", tr("ui.area.timeUnconfirmed", "Klokkeslett ikke bekreftet – se arrangørens program.")));
         if (event.description) item.append(element("p", event.description));
         const source = safeLink(event.source_url);
-        if (source) item.append(link(event.source || "Arrangørens informasjon", source));
+        if (source) item.append(link(event.source || tr("ui.area.organizer", "Arrangørens informasjon"), source));
         for (const extra of new Set(Array.isArray(event.additional_source_urls) ? event.additional_source_urls : [])) {
           const href = safeLink(extra);
-          if (href && href !== source) item.append(element("span"," · "),link("Les mer hos kilden",href));
+          if (href && href !== source) item.append(element("span"," · "),link(tr("ui.area.moreAtSource", "Les mer hos kilden"),href));
         }
         eventsList.append(item);
       }
     } catch {
-      if (token === generation && dialog.open) eventsList.replaceChildren(element("p", "Arrangementene kunne ikke lastes. Lukk og åpne Her og nå for å prøve igjen."));
+      if (token === generation && dialog.open) eventsList.replaceChildren(element("p", tr("ui.area.eventsUnavailable", "Arrangementene kunne ikke lastes. Lukk og åpne Her og nå for å prøve igjen.")));
     }
   }
   async function loadNews() {
     const epoch = openEpoch;
-    newsList.replaceChildren(element("p", "Henter lokale artikler …"));
+    newsList.replaceChildren(element("p", tr("ui.area.loadingNews", "Henter lokale artikler …")));
     if (activeArea?.id !== "oslo") {
-      newsList.replaceChildren(element("p", "Ingen redaksjonell lokal nyhetsindeks er registrert for dette området ennå."));
+      newsList.replaceChildren(element("p", tr("ui.area.noNewsIndex", "Ingen redaksjonell lokal nyhetsindeks er registrert for dette området ennå.")));
       return;
     }
     const feeds = await Promise.allSettled(["Nyhetshjul.json", "Nyhetshjul2.json", "Kulturhjul.json", "Sportshjul.json", "oslo.json"].map(async file => {
@@ -234,9 +263,9 @@
     const categories = index.status === "fulfilled" ? indexCategories(index.value) : localNews;
     const items = selectNews(feeds.flatMap(f => f.status === "fulfilled" ? f.value : []), day(new Date()), categories);
     newsList.replaceChildren();
-    if (index.status === "rejected") newsList.append(element("p", "Viser redaksjonelt pilotutvalg mens Oslo-indeksen er utilgjengelig."));
-    if (feeds.some(f => f.status === "rejected")) newsList.append(element("p", "En eller flere avisstrømmer er utilgjengelige."));
-    if (!items.length) newsList.append(element("p", "Ingen lokale artikler kunne vises i dette utvalget."));
+    if (index.status === "rejected") newsList.append(element("p", tr("ui.area.newsPilot", "Viser redaksjonelt pilotutvalg mens Oslo-indeksen er utilgjengelig.")));
+    if (feeds.some(f => f.status === "rejected")) newsList.append(element("p", tr("ui.area.newsUnavailable", "En eller flere avisstrømmer er utilgjengelige.")));
+    if (!items.length) newsList.append(element("p", tr("ui.area.noNews", "Ingen lokale artikler kunne vises i dette utvalget.")));
     for (const item of items) {
       const article = element("article", "", "hg-area-event");
       article.append(element("p", categories[item.url] + " · " + item.date), link(item.title, new URL(item.url, newspaper).href));
@@ -248,19 +277,19 @@
     const manual = global.HGPos?.getLocationOverride?.();
     const manualPoint = coords(manual);
     if (manualPoint) { position = manualPoint; setScope("near"); return; }
-    if (!navigator.geolocation) { locationLabel.textContent = "Posisjon er ikke tilgjengelig. Du kan fortsatt se registrerte arrangementer."; return; }
+    if (!navigator.geolocation) { locationLabel.textContent = tr("ui.area.positionUnavailable", "Posisjon er ikke tilgjengelig. Du kan fortsatt se registrerte arrangementer."); return; }
     const epoch = openEpoch;
     locateButton.disabled = true;
     navigator.geolocation.getCurrentPosition(result => {
       if (!dialog.open || epoch !== openEpoch) return;
       locateButton.disabled = false;
       position = { lat: result.coords.latitude, lon: result.coords.longitude };
-      locationLabel.textContent = "Nærområdet: arrangementer innen 2 km fra posisjonen din.";
+      locationLabel.textContent = tr("ui.area.positionNearby", "Nærområdet: arrangementer innen 2 km fra posisjonen din.");
       setScope("near");
     }, () => {
       if (!dialog.open || epoch !== openEpoch) return;
       locateButton.disabled = false;
-      locationLabel.textContent = "Kunne ikke hente posisjonen. Du kan fortsatt se registrerte arrangementer.";
+      locationLabel.textContent = tr("ui.area.positionFailed", "Kunne ikke hente posisjonen. Du kan fortsatt se registrerte arrangementer.");
     }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
   }
   function init() {
@@ -273,16 +302,16 @@
     const header = element("header", "", "hg-area-header");
     heading = element("h1", area.name);
     heading.id = "hgAreaHeading";
-    const close = element("button", "Lukk");
+    const close = localizedElement("button", "ui.area.close", "Lukk");
     close.type = "button";
     close.addEventListener("click", () => dialog.close());
     header.append(heading, close);
     locationLabel = element("p", "Oslo er første områdeportal. Finn nærområdet hvis du ønsker det.");
     const toolbar = element("div", "", "hg-area-toolbar");
-    placeButton = element("button", "Dette stedet");
-    cityButton = element("button", "Hele byen");
-    nearButton = element("button", "Nærområdet");
-    locateButton = element("button", "Finn posisjon");
+    placeButton = localizedElement("button", "ui.area.thisPlace", "Dette stedet");
+    cityButton = localizedElement("button", "ui.area.wholeCity", "Hele byen");
+    nearButton = localizedElement("button", "ui.area.nearby", "Nærområdet");
+    locateButton = localizedElement("button", "ui.area.locate", "Finn posisjon");
     for (const button of [placeButton, cityButton, nearButton, locateButton]) button.type = "button";
     placeButton.addEventListener("click", () => setScope("place"));
     cityButton.addEventListener("click", () => setScope("city"));
@@ -291,36 +320,38 @@
     toolbar.append(placeButton, cityButton, nearButton, locateButton);
     const main = element("main");
     const events = element("section");
-    events.append(element("h2", "Hva skjer"));
-    const label = element("label", "Når: ");
+    events.append(localizedElement("h2", "ui.area.whatsOn", "Hva skjer"));
+    const label = localizedElement("label", "ui.area.when", "Når: ");
     dateFilter = element("select");
-    for (const [value, title] of [["all", "Kommende"], ["today", "I dag"], ["week", "Neste 7 dager"]]) {
-      const option = element("option", title); option.value = value; dateFilter.append(option);
+    for (const [value, title, key] of [["all", "Kommende", "upcoming"], ["today", "I dag", "today"], ["week", "Neste 7 dager", "week"]]) {
+      const option = localizedElement("option", "ui.area."+key, title); option.value = value; dateFilter.append(option);
     }
     label.append(dateFilter); dateFilter.addEventListener("change", render);
     eventsList = element("div"); eventsList.setAttribute("aria-live", "polite");
-    const categoryLabel = element("label", "Kategori: ");
+    const categoryLabel = localizedElement("label", "ui.area.category", "Kategori: ");
     categoryFilter = element("select");
     for (const [value, title] of eventCategories) {
-      const option = element("option", title); option.value = value; categoryFilter.append(option);
+      const option = localizedElement("option", "ui.area.category."+value, title); option.value = value; categoryFilter.append(option);
     }
     categoryLabel.append(categoryFilter); categoryFilter.addEventListener("change", render);
     events.append(label, categoryLabel, eventsList);
     const news = element("section");
     newsList = element("div"); newsList.setAttribute("aria-live", "polite");
     newsHeading = element("h2", "Paradisavisa Oslo"); newsIntro = element("p", "Redaksjonelt avgrenset utvalg av publiserte Oslo-saker · hele byen");
-    news.append(newsHeading, newsIntro, newsList, link("Åpne Paradisavisa", newspaper));
+    const newsLink = link(tr("ui.area.openNewspaper","Åpne Paradisavisa"), newspaper);
+    staticLabels.push({node:newsLink,key:"ui.area.openNewspaper",fallback:"Åpne Paradisavisa"});
+    news.append(newsHeading, newsIntro, newsList, newsLink);
     const discover = element("section");
     discoverHeading = element("h2", "Oppdag Oslo");
-    discover.append(discoverHeading, element("p", "Historiske steder, personer, natur, ruter og merker i History Go."));
-    const explore = element("button", "Åpne Utforsk");
+    discover.append(discoverHeading, localizedElement("p", "ui.area.discoverDescription", "Historiske steder, personer, natur, ruter og merker i History Go."));
+    const explore = localizedElement("button", "ui.area.openExplore", "Åpne Utforsk");
     explore.type = "button";
     explore.addEventListener("click", () => { dialog.close(); document.getElementById("nearbyExploreToggle")?.click(); });
     discover.append(explore);
     nav = element("nav", "", "hg-area-nav");
     nav.setAttribute("aria-label", "Her og nå");
-    for (const [label, section] of [["Hva skjer", events], ["Nyheter", news], ["Oppdag", discover]]) {
-      const button = element("button", label); button.type = "button";
+    for (const [label, section, key] of [["Hva skjer", events, "whatsOn"], ["Nyheter", news, "news"], ["Oppdag", discover, "discover"]]) {
+      const button = localizedElement("button", "ui.area."+key, label); button.type = "button";
       button.addEventListener("click", () => section.scrollIntoView({block:"start"}));
       nav.append(button);
     }
@@ -329,8 +360,23 @@
     document.body.append(dialog);
     dialog.addEventListener("close", () => { generation++; openEpoch++; position = null; trigger.setAttribute("aria-expanded", "false"); previousFocus?.focus(); });
     trigger.addEventListener("click", () => open({placeId:activePlaceId()}));
+    refreshTriggerLabel();
     global.HGPlaceOnSiteSurface?.decorate?.(true);
   }
+  function refreshAreaLabels() {
+    newsHeading.textContent = activeArea?.id === "oslo" ? "Paradisavisa Oslo" : tr("ui.area.localNews", "Lokale nyheter");
+    newsIntro.textContent = activeArea?.id === "oslo" ? tr("ui.area.osloNewsIntro", "Redaksjonelt avgrenset utvalg av publiserte Oslo-saker · hele byen") : tr("ui.area.localNewsIntro", "Lokale artikler vises når en redaksjonell områdeindeks finnes.");
+    discoverHeading.textContent = activeArea ? tr("ui.area.discoverCity", "Oppdag {city}", {city:activeArea.name}) : tr("ui.area.discoverArea", "Oppdag området");
+    heading.textContent = activeArea?.name || place(selectedPlace)?.name || tr("ui.area.hereNow","Her og nå");
+  }
+  global.addEventListener?.("hg:langchange", () => {
+    refreshTriggerLabel();
+    if (!dialog?.open) return;
+    refreshStaticLabels();
+    refreshAreaLabels();
+    setScope(scope);
+    loadNews();
+  });
   function open(options = {}) {
     init();
     if (!dialog) return false;
@@ -348,9 +394,8 @@
     placeButton.setAttribute("aria-pressed", String(scope === "place"));
     cityButton.setAttribute("aria-pressed", String(scope === "city"));
     nearButton.setAttribute("aria-pressed", "false");
-    newsHeading.textContent = activeArea?.id === "oslo" ? "Paradisavisa Oslo" : "Lokale nyheter";
-    newsIntro.textContent = activeArea?.id === "oslo" ? "Redaksjonelt avgrenset utvalg av publiserte Oslo-saker · hele byen" : "Lokale artikler vises når en redaksjonell områdeindeks finnes.";
-    discoverHeading.textContent = activeArea ? "Oppdag " + activeArea.name : "Oppdag området";
+    refreshStaticLabels();
+    refreshAreaLabels();
     dateFilter.value = "all";
     categoryFilter.value = "all";
     if (!dialog.open) { previousFocus = document.activeElement; dialog.showModal(); }
