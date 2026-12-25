@@ -1,11 +1,28 @@
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 
 from sqlalchemy import Engine, create_engine, text
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import OperationalError, SQLAlchemyError
 
 from app.core.config import Settings
+
+logger = logging.getLogger(__name__)
+
+
+def log_database_failure(exc: BaseException) -> None:
+    """Emit a fixed category, never driver text, SQL, credentials or parameters."""
+    original = exc.orig if isinstance(exc, OperationalError) else exc
+    message = str(original).lower()
+    sqlstate = getattr(original, "sqlstate", None)
+    if "ecircuitbreaker" in message or "too many authentication failures" in message:
+        category = "database_connection_blocked"
+    elif sqlstate == "28P01" or "password authentication failed" in message:
+        category = "database_authentication_failed"
+    else:
+        category = "database_unavailable"
+    logger.warning("%s", category)
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,6 +80,7 @@ class Database:
             with self.engine.connect() as connection:
                 connection.execute(text("select 1"))
         except (SQLAlchemyError, OSError) as exc:
+            log_database_failure(exc)
             return DatabaseStatus(
                 configured=True,
                 ok=False,

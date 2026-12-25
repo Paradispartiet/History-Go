@@ -201,3 +201,36 @@ def _public_profile(profile_id: UUID) -> PublicSocialMeetProfile:
         profile_visibility=ProfileVisibility.DISCOVERABLE,
         profile_updated_at=datetime(2026, 7, 20, 12, 0, tzinfo=UTC),
     )
+
+
+def test_database_connection_failure_is_safe_retryable_response(caplog) -> None:
+    from sqlalchemy.exc import OperationalError
+
+    app = create_app(
+        Settings(environment="test", cors_allowed_origins="https://paradispartiet.github.io")
+    )
+    principal = AuthPrincipal(user_id=uuid4())
+    app.dependency_overrides[get_current_user] = lambda: principal
+
+    # The actual API dependency encounters the same connection failure seen in Render.
+    def unavailable_service():
+        raise OperationalError(
+            "select confidential",
+            {"test": "sensitive-value"},
+            OSError("(ECIRCUITBREAKER) too many authentication failures secret-marker"),
+        )
+
+    app.dependency_overrides[get_social_meet_identity_service] = unavailable_service
+    client = TestClient(app, raise_server_exceptions=False)
+    response = client.get(
+        "/api/v1/social-meet/me", headers={"Origin": "https://paradispartiet.github.io"}
+    )
+
+    assert response.status_code == 503
+    assert response.json()["detail"]["code"] == "database_unavailable"
+    assert response.headers["access-control-allow-origin"] == "https://paradispartiet.github.io"
+    assert response.headers["X-Request-ID"]
+    for sensitive in ("secret-marker", "sensitive-value", "select confidential"):
+        assert sensitive not in response.text
+        assert sensitive not in caplog.text
+    assert "database_connection_blocked" in caplog.text

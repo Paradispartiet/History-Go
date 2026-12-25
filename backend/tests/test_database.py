@@ -63,3 +63,21 @@ def test_database_ping_reports_connection_failure(monkeypatch) -> None:
     assert status.configured is True
     assert status.ok is False
     assert status.detail == "unavailable:OSError"
+
+
+def test_database_ping_logs_auth_failure_without_credentials(monkeypatch, caplog) -> None:
+    from sqlalchemy.exc import OperationalError
+
+    error = OperationalError(
+        None,
+        None,
+        OSError("password authentication failed for user secret-user"),
+    )
+    monkeypatch.setattr(database_module, "create_engine", MagicMock(side_effect=error))
+    database = Database(
+        Settings(environment="test", database_url="postgresql://user:pass@example.com/db")
+    )
+
+    assert database.ping().detail == "unavailable:OperationalError"
+    assert "database_authentication_failed" in caplog.text
+    assert "secret-user" not in caplog.text

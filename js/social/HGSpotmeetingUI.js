@@ -300,7 +300,7 @@
       const disabled = duplicate ? ' disabled' : '';
       const status = duplicate ? 'Allerede sendt' : 'Send forslag';
       return `<article class="hg-spotmeeting-candidate"><div><strong>${escapeHTML(candidate.displayName || candidate.targetUserId || 'Kandidat')}</strong><p>${escapeHTML(candidate.reason || 'Deler kunnskap, ruter eller begreper')}</p></div><button type="button" data-hg-spotmeeting-send="1" data-hg-spotmeeting-target="${escapeHTML(candidate.targetUserId)}" data-hg-spotmeeting-preset="${escapeHTML(presetMessageId)}"${disabled}>${status}</button></article>`;
-    }).join('')}</div><p class="hg-spotmeeting-status">${escapeHTML(note)}</p>${socialMeetFollowUpButton(contextForAction, 'Mine møter')}`;
+    }).join('')}</div><p class="hg-spotmeeting-status">${escapeHTML(note)}</p>`;
   }
 
   async function renderOwnPlaceStatus(context){
@@ -320,7 +320,9 @@
         ? 'Logg inn med AHA for å bruke Møtes.'
         : ['backend_not_enabled', 'missing_backend_url'].includes(reason)
           ? 'Møtes er ikke aktivert på serveren ennå. Andre kontoer kan ikke vises før dette er klart.'
-          : 'Møtes-serveren svarer ikke. Stedssynlighet er ikke aktivert.';
+          : reason === 'database_unavailable'
+            ? 'Møtes-serveren mangler databaseforbindelse. Stedsstatus er ikke bekreftet. Prøv igjen senere.'
+            : 'Møtes-serveren svarer ikke. Stedsstatus er ikke bekreftet.';
       mount.innerHTML = `<p role="status">${escapeHTML(message)}</p>`;
       return;
     }
@@ -399,7 +401,7 @@
         return;
       }
       if (!suggestions.length) {
-        target.innerHTML = `${renderStatus('Ingen demo-kandidater akkurat nå. Seed HG Social demo først.', 'noCandidates')}${socialMeetFollowUpButton(context, 'Mine møter')}`;
+        target.innerHTML = `${renderStatus('Ingen demo-kandidater akkurat nå. Seed HG Social demo først.', 'noCandidates')}`;
         return;
       }
       target.innerHTML = renderSuggestionCards(suggestions, contextForAction, presetMessageId, label, { demoOnly:true });
@@ -409,7 +411,7 @@
     if (!canTryBackendDiscovery()) {
       const readiness = root.HG_SocialMeetProfileBridge?.statusSummary?.();
       const message = readiness?.label || 'Ekte personmatching er ikke koblet til server i denne versjonen ennå.';
-      target.innerHTML = `${renderStatus(message, 'backendDisabled')}${socialMeetFollowUpButton(context, 'Mine møter')}`;
+      target.innerHTML = `${renderStatus(message, 'backendDisabled')}`;
       return;
     }
 
@@ -436,17 +438,19 @@
           ? 'Møtes-profilen din må være oppdagbar før du kan finne andre matcher.'
           : reason === 'backend_not_enabled'
             ? 'Personmatching er ikke aktivert på serveren ennå.'
-            : reason === 'network_error' || reason === 'backend_unavailable'
-              ? 'Møtes-serveren svarer ikke akkurat nå.'
+            : reason === 'database_unavailable'
+              ? 'Møtes-serveren mangler databaseforbindelse. Prøv igjen senere.'
+              : reason === 'network_error' || reason === 'backend_unavailable'
+                ? 'Møtes-serveren svarer ikke akkurat nå.'
               : action === 'here'
                 ? 'Kunne ikke hente stedsstatus akkurat nå.'
                 : 'Kunne ikke hente kunnskapsmatcher akkurat nå.';
       const disabled = ['backend_not_enabled','profile_not_published','not_authenticated','supabase_auth_unavailable'].includes(reason);
-      target.innerHTML = `${renderStatus(message, disabled ? 'backendDisabled' : 'error')}${socialMeetFollowUpButton(context, 'Mine møter')}`;
+      target.innerHTML = `${renderStatus(message, disabled ? 'backendDisabled' : 'error')}`;
       return;
     }
     if (!suggestions.length) {
-      target.innerHTML = `${renderStatus(action === 'here' ? 'Ingen andre har valgt å vise seg her akkurat nå.' : 'Ingen trygge kunnskapsmatcher akkurat nå.', 'noCandidates')}${socialMeetFollowUpButton(context, 'Mine møter')}`;
+      target.innerHTML = `${renderStatus(action === 'here' ? 'Ingen andre har valgt å vise seg her akkurat nå.' : 'Ingen trygge kunnskapsmatcher akkurat nå.', 'noCandidates')}`;
       return;
     }
     target.innerHTML = renderSuggestionCards(suggestions, contextForAction, presetMessageId, action === 'here' ? 'Folk her nå' : label, { placeStatus: action === 'here' });
@@ -499,7 +503,7 @@
     root.dispatchEvent?.(new CustomEvent('updateProfile', { detail }));
     if (currentState) currentState.lastSentContext = context;
     const target = ensureSheet().querySelector('[data-hg-spotmeeting-candidates]');
-    if (target) target.insertAdjacentHTML('beforeend', `<p class="hg-spotmeeting-status" data-hg-spotmeeting-state="sent">Forslag sendt. Se Mine møter for oppfølging.</p>${socialMeetFollowUpButton(context, 'Mine møter')}`);
+    if (target) target.insertAdjacentHTML('beforeend', `<p class="hg-spotmeeting-status" data-hg-spotmeeting-state="sent">Forslag sendt. Se Mine møter for oppfølging.</p>`);
     return result;
   }
 
