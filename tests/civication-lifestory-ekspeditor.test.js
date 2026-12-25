@@ -789,7 +789,9 @@ console.log("civication lifestory ekspeditor ok (" + state.arkiv.length + " scen
 // First-week extension: play the original days 1–3 without faking earlier
 // choices, and prove that days 4–7 preserve work, handoff and approval boundaries.
 const WeekOneEndings = require("../js/Civication/lifestory/lifestoryEndings.js");
-const addedWeekOne=raw.roleScenes.scenes.filter(s=>s.dag>=4 && s.dag<=7);
+// The optional cross-role Thursday pilot has its own branch tests.
+const isThursdayPilot = s => /^wave_e_c01_torsdag_(butikk|vakt)$/.test(s.id);
+const addedWeekOne=raw.roleScenes.scenes.filter(s=>s.dag>=4 && s.dag<=7 && !isThursdayPilot(s));
 assert.strictEqual(addedWeekOne.length,17,"17 new first-week scenes");
 assert.deepStrictEqual([...new Set(addedWeekOne.map(s=>s.dag))],[4,5,6,7]);
 assert.strictEqual(new Set(addedWeekOne.map(s=>s.id)).size,17);
@@ -968,8 +970,9 @@ console.log("Ekspeditør days 1–14: three actual routes, causal follow-up, arc
 // decisions, actual branch preconditions and Symposium continuity. No test
 // directly writes evidence flags or grants money, refunds, work or promotion.
 const thirdWeek=raw.roleScenes.scenes.filter(s=>s.dag>=15&&s.dag<=21);
-assert.strictEqual(thirdWeek.length,27,"27 new scenes, 130 total");
-assert.strictEqual(raw.roleScenes.scenes.length,130);
+assert.strictEqual(thirdWeek.length,27,"27 scenes in the third workweek");
+assert.strictEqual(raw.roleScenes.scenes.filter(s=>!isThursdayPilot(s)).length,130);
+assert.strictEqual(raw.roleScenes.scenes.filter(isThursdayPilot).length,2);
 assert.deepStrictEqual([...new Set(thirdWeek.map(s=>s.dag))],[15,16,17,18,19,20,21]);
 assert.strictEqual(new Set(thirdWeek.map(s=>s.id)).size,27);
 for(const [day,count] of Object.entries({15:4,16:4,17:4,18:4,19:3,20:3,21:5})){
