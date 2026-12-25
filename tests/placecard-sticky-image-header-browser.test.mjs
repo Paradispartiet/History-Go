@@ -55,8 +55,38 @@ html,body{margin:0;background:#111;color:white;font-family:system-ui;}
 <script defer src="/js/ui/place-card-sticky-header.js"></script>
 </body></html>`;
 
+// Regression: a separate approved map motif must never be clipped by the
+// fixed-height, sticky photograph, including after selection changes.
+const logoIds = ["criciuma_rio_criciuma", "drobak_kirke"];
+const logoRegister = JSON.parse(fs.readFileSync(path.join(root, "data/places/map-logos.json"),"utf8"));
+const logoEntries = logoRegister.approved.filter(entry=>logoIds.includes(entry.placeId));
+assert.equal(logoEntries.length,2,"Use already approved Criciúma and Oslo-region artwork");
+const logoFixture = `<!doctype html><html><head><meta charset="utf-8"><base href="/">
+<link rel="stylesheet" href="/css/place-card-sticky-header.css">
+<link rel="stylesheet" href="/css/place-map-logos.css">
+<style>#placeCard{width:min(360px,100vw);height:600px;overflow:auto;--pc-original-hero-height:220px}
+#pcHeaderHero{height:220px;background:#214362} .pc-sheet-shell{display:block} #about{height:900px}</style>
+</head><body class="hg-app"><div id="placeCard" data-current-place-id="${logoIds[0]}" class="is-unified-place is-place-sheet-direct is-original-photo-pinned">
+<section class="pc-sheet-shell" data-hg-place-sheet-shell="1" data-place-id="${logoIds[0]}">
+<div class="pc-sheet-hero"><div class="pc-sheet-hero-copy"><div id="pcHeaderHero">Original photo</div></div></div>
+<section id="about">About</section></section></div><script src="/js/ui/place-map-logos.js"></script></body></html>`;
+
 const server = http.createServer((req,res)=>{
   const u = new URL(req.url,"http://localhost");
+  if (u.pathname === "/__audit__/map-logo.html") {
+    res.writeHead(200,{"content-type":"text/html; charset=utf-8"});res.end(logoFixture);return;
+  }
+  if (u.pathname === "/data/places/map-logos.json") {
+    // Preserve actual approved entries while keeping the small fixture isolated.
+    res.writeHead(200,{"content-type":"application/json"});res.end(JSON.stringify({version:1,approved:logoEntries}));return;
+  }
+  if (logoEntries.some(entry=>u.pathname==="/"+entry.src)) {
+    res.writeHead(200,{"content-type":"image/webp"});res.end(fs.readFileSync(path.join(root,u.pathname.slice(1))));return;
+  }
+  if (["/css/place-map-logos.css","/js/ui/place-map-logos.js"].includes(u.pathname)) {
+    res.writeHead(200,{"content-type":u.pathname.endsWith(".css")?"text/css":"text/javascript"});
+    res.end(fs.readFileSync(path.join(root,u.pathname.slice(1))));return;
+  }
   if (u.pathname === "/__audit__/original-hero.html") {
     res.writeHead(200,{"content-type":"text/html; charset=utf-8"});res.end(fixture);return;
   }
@@ -70,6 +100,35 @@ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 let browser;
 try {
   browser = await chromium.launch({headless:true});
+  for (const width of [390,820,1440]) {
+    const page=await browser.newPage({viewport:{width,height:844}});
+    await page.goto(`http://127.0.0.1:${server.address().port}/__audit__/map-logo.html`);
+    const select=async id=>page.evaluate(id=>{
+      const card=document.querySelector("#placeCard");
+      card.dataset.currentPlaceId=id;
+      card.querySelector(".pc-sheet-shell").dataset.placeId=id;
+    },id);
+    for (const id of logoIds) {
+      await select(id);
+      const entry=logoEntries.find(entry=>entry.placeId===id);
+      const state=await page.waitForFunction(src=>{
+        const logo=document.querySelector(".pc-map-logo"),hero=document.querySelector(".pc-sheet-hero");
+        if(!logo||logo.hidden||!logo.naturalWidth||logo.getAttribute("src")!==src)return false;
+        const a=logo.getBoundingClientRect(),b=hero.getBoundingClientRect();
+        return {count:document.querySelectorAll(".pc-map-logo").length,inside:hero.contains(logo),
+          adjacent:hero.nextElementSibling===logo&&logo.nextElementSibling===document.querySelector("#about"),
+          outsideCrop:!hero.contains(logo)&&a.top>=b.bottom&&a.height>0,
+          heroUnchanged:document.querySelector("#pcHeaderHero").textContent==="Original photo"};
+      },entry.src);
+      const result=await state.jsonValue();
+      assert.deepEqual(result,{count:1,inside:false,adjacent:true,outsideCrop:true,heroUnchanged:true},
+        "Approved map art must be visible outside sticky photo at "+width+": "+id);
+      await select("unapproved-fixture-place");
+      await page.waitForFunction(()=>!document.querySelector(".pc-map-logo"));
+    }
+    await page.close();
+    console.log("Approved map art stays outside the sticky photo at "+width+"px");
+  }
   for (const [width,height] of [[320,700],[390,844],[768,1024],[900,1200],[1024,1366],[1280,900]]) {
     const page = await browser.newPage({viewport:{width,height}});
     await page.goto(`http://127.0.0.1:${server.address().port}/__audit__/original-hero.html`);
