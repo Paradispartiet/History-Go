@@ -200,7 +200,9 @@
       badge.textContent = count ? String(count) : "";
       badge.hidden = !count;
     }
-    portal.setAttribute("aria-label", count ? "Her og nå · " + count + " kommende arrangementer ved " + text(place.name || place.id) : "Her og nå");
+    const label = global.HG_I18N?.t?.("ui.events.hereNow", "Her og nå") || "Her og nå";
+    const countLabel = global.HG_I18N?.t?.("ui.events.upcomingAt", "{count} kommende arrangementer ved {place}") || "{count} kommende arrangementer ved {place}";
+    portal.setAttribute("aria-label", count ? label + " · " + countLabel.replace("{count}", String(count)).replace("{place}", text(place.name || place.id)) : label);
   }
 
   function syncFooterActions(place, force = false) {

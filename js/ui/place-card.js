@@ -735,6 +735,7 @@ function setPlaceCardImgSrcStable(img, src, alt) {
     img.dataset.pcFrontFallbackBound = "1";
     img.addEventListener("load", () => { frontFace.dataset.mediaState = "ready"; });
     img.addEventListener("error", () => {
+      if (retryCanonicalPlaceArt(img)) return;
       img.removeAttribute("src");
       frontFace.dataset.mediaState = "fallback";
     });
@@ -755,6 +756,32 @@ function setPlaceCardImgSrcStable(img, src, alt) {
 
   if (frontFace) frontFace.dataset.mediaState = "loading";
   img.src = next;
+}
+
+// Select only a resolved display variant. Canonical image fields and credits
+// are never mutated; a missing localized file falls back to the actual asset.
+function retryCanonicalPlaceArt(img) {
+  if (!img) return false;
+  const original = img.dataset.hgCanonicalArtFallback;
+  if (!original || img.getAttribute("src") === original) return false;
+  delete img.dataset.hgCanonicalArtFallback;
+  img.src = original;
+  return true;
+}
+
+function setLocalizedPlaceArt(img, place, asset, original) {
+  if (!img) return;
+  const canonical = String(original || "").trim();
+  const display = canonical && canonical === place?.[asset]
+    ? (window.HG_I18N?.localizeMediaAsset?.(place, asset) || canonical)
+    : canonical;
+  if (display !== canonical) img.dataset.hgCanonicalArtFallback = canonical;
+  else delete img.dataset.hgCanonicalArtFallback;
+  if (!img.closest?.(".pc-card-face-front") && img.id !== "pcHeaderImage" && img.dataset.hgArtRetryBound !== "1") {
+    img.dataset.hgArtRetryBound = "1";
+    img.addEventListener("error", () => retryCanonicalPlaceArt(img));
+  }
+  setPlaceCardImgSrcStable(img, display);
 }
 
 function bindPlaceCardQuizFlip(card, quizImgEl) {
@@ -1612,13 +1639,14 @@ if (!card) return;
         headerHeroEl.classList.toggle("has-image", headerImgEl.naturalWidth > 0);
       });
       headerImgEl.addEventListener("error", () => {
+        if (retryCanonicalPlaceArt(headerImgEl)) return;
         headerHeroEl.classList.remove("has-image", "has-photo-source");
         headerImgEl.removeAttribute("src");
       });
     }
     headerHeroEl.classList.remove("has-image");
     headerHeroEl.classList.toggle("has-photo-source", Boolean(String(place.image || "").trim()));
-    setPlaceCardImgSrcStable(headerImgEl, place.image || "");
+    setLocalizedPlaceArt(headerImgEl, place, "image", place.image || "");
     if (headerImgEl.complete && headerImgEl.naturalWidth > 0) {
       headerHeroEl.classList.add("has-image");
     }
@@ -1642,7 +1670,9 @@ if (!card) return;
     headerImgEl.style.objectPosition = mediaPosition(imageComposition.heroPosition);
     headerImgEl.style.setProperty("--hg-place-media-position", mediaPosition(imageComposition.heroPosition));
   }
-  setPlaceCardImgSrcStable(frontImgEl, place.frontImage || place.cardImage || place.image || "");
+  const portraitSource = place.frontImage || place.cardImage || place.image || "";
+  const portraitAsset = portraitSource === place.frontImage ? "frontImage" : portraitSource === place.image ? "image" : "";
+  setLocalizedPlaceArt(frontImgEl, place, portraitAsset, portraitSource);
   setPlaceCardQuizImage(frontCardFlipEl, quizCardImgEl, place);
   const quizStart = performance.now();
   void setPlaceCardQuizBack(frontCardFlipEl, quizCardImgEl, quizCardContentEl, place)
@@ -1650,7 +1680,7 @@ if (!card) return;
     .catch((e) => console.warn("[openPlaceCard.quiz]", e));
   // ---- MINI PREVIEW BILDE ----
   const miniImgEl = /** @type {HTMLImageElement|null} */ (document.getElementById("pcMiniImg"));
-  setPlaceCardImgSrcStable(miniImgEl, frontImgEl?.getAttribute("src") || String(place.image ?? ""));
+  setLocalizedPlaceArt(miniImgEl, place, portraitAsset, portraitSource || String(place.image ?? ""));
   
   if (titleEl) {
     titleEl.textContent = String(place.name || "");
@@ -1713,8 +1743,8 @@ if (!card) return;
       if (index === 0) {
         row.className = "pc-category-meta";
         row.setAttribute("type", "button");
-        row.setAttribute("aria-label", `Åpne fagområde og epoke for ${String(place.name || "stedet")}`);
-        row.title = "Åpne fagområde og epoke";
+        row.setAttribute("aria-label", tfUI("ui.place.openSubjectEpoch", "Åpne fagområde og epoke for {place}", { place: String(place.name || tUI("ui.place.fallbackPlace", "stedet")) }));
+        row.title = tUI("ui.place.openSubjectEpochShort", "Åpne fagområde og epoke");
         row.onclick = (event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -1728,7 +1758,7 @@ if (!card) return;
       const qaRow = document.createElement("div");
       qaRow.className = "pc-coordinate-trust-note";
       qaRow.dataset.coordinateTrust = coordinateTrust;
-      qaRow.textContent = "Koordinat trenger kontroll";
+      qaRow.textContent = tUI("ui.place.coordinateReview", "Koordinat trenger kontroll");
       lineNodes.push(qaRow);
     }
     metaEl.replaceChildren(...lineNodes);

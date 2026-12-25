@@ -44,7 +44,7 @@
   let currentPlaceDetailsDict = null;
   let currentPlaceMediaDict = null;
   let placeMediaModule = null;
-  const placeMediaModuleUrl = "./i18n/place-media-labels.mjs?v=20261225-criciuma-media-pt1";
+  const placeMediaModuleUrl = "./i18n/place-media-labels.mjs?v=20261225-criciuma-media-pt2-svg1";
   // Keep the helper available for restoring an already localized display
   // copy on NB/other locale switches, but never fetch its PT pack for them.
   let placeDetailsHelper = null;
@@ -152,6 +152,10 @@
     if (asset !== "image" && asset !== "frontImage") return undefined;
     return placeMediaModule?.mediaLabel(place, asset, field, currentLang, currentPlaceMediaDict)
       ?? place?.[asset + "Meta"]?.[field];
+  }
+
+  function localizeMediaAsset(place, asset) {
+    return placeMediaModule?.mediaAsset?.(place, asset, currentLang, currentPlaceMediaDict) ?? place?.[asset];
   }
 
   function hasMediaLabels(place) {
@@ -1001,6 +1005,7 @@
     localizePlace,
     localizePlaces,
     localizeMediaLabel,
+    localizeMediaAsset,
     hasMediaLabels,
     localizeQuizQuestion,
     localizeQuizCard,

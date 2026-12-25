@@ -1,3 +1,5 @@
+import { placeSheetLabel } from "../translated-label";
+
 type PlaceLike = Record<string, any>;
 type BeforeAfterLike = Record<string, any>;
 
@@ -77,12 +79,12 @@ export function renderBeforeAfterContentHtml(inputPlace: PlaceLike): string {
 
   const images = [
     {
-      label: text(data.beforeImageLabel || data.before_image_label || "Før"),
+      label: text(data.beforeImageLabel || data.before_image_label || placeSheetLabel("ui.placeSheet.before", "Før")),
       url: safeImageUrl(data.beforeImage || data.before_image || data.imageBefore),
       meta: data.beforeImageMeta || data.before_image_meta
     },
     {
-      label: text(data.nowImageLabel || data.now_image_label || "Nå"),
+      label: text(data.nowImageLabel || data.now_image_label || placeSheetLabel("ui.placeSheet.now", "Nå")),
       url: safeImageUrl(data.nowImage || data.now_image || data.imageNow),
       meta: data.nowImageMeta || data.now_image_meta
     }
@@ -94,16 +96,16 @@ export function renderBeforeAfterContentHtml(inputPlace: PlaceLike): string {
         const license = text(item.meta?.license);
         const sourcePage = safeHttpsUrl(item.meta?.sourcePage || item.meta?.sourceUrl);
         const attribution = [credit, license].filter(Boolean).join(" · ");
-        return `<figure><img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.label)}: ${escapeHtml(place?.name || "stedet")}" loading="lazy"><figcaption><strong>${escapeHtml(item.label)}</strong>${attribution ? `<span>${escapeHtml(attribution)}</span>` : ""}${sourcePage ? `<a href="${escapeHtml(sourcePage)}" target="_blank" rel="noopener noreferrer">Bildekilde ↗</a>` : ""}</figcaption></figure>`;
+        return `<figure><img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.label)}: ${escapeHtml(place?.name || "stedet")}" loading="lazy"><figcaption><strong>${escapeHtml(item.label)}</strong>${attribution ? `<span>${escapeHtml(attribution)}</span>` : ""}${sourcePage ? `<a href="${escapeHtml(sourcePage)}" target="_blank" rel="noopener noreferrer">${escapeHtml(placeSheetLabel("ui.placeSheet.imageSource", "Bildekilde"))} ↗</a>` : ""}</figcaption></figure>`;
       }).join("")}</div>`
     : "";
 
   const lookFor = strings(data.lookFor || data.look_for || data.observe || data.observer);
   return imageHtml + [
-    text(data.before) ? detailSection("Før", `<p>${escapeHtml(data.before)}</p>`) : "",
-    text(data.now) ? detailSection("Nå", `<p>${escapeHtml(data.now)}</p>`) : "",
-    text(data.change) ? detailSection("Endring", `<p>${escapeHtml(data.change)}</p>`) : "",
-    lookFor.length ? detailSection("Se etter i dag", `<ul>${lookFor.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`) : ""
+    text(data.before) ? detailSection(placeSheetLabel("ui.placeSheet.before", "Før"), `<p>${escapeHtml(data.before)}</p>`) : "",
+    text(data.now) ? detailSection(placeSheetLabel("ui.placeSheet.now", "Nå"), `<p>${escapeHtml(data.now)}</p>`) : "",
+    text(data.change) ? detailSection(placeSheetLabel("ui.placeSheet.change", "Endring"), `<p>${escapeHtml(data.change)}</p>`) : "",
+    lookFor.length ? detailSection(placeSheetLabel("ui.placeSheet.lookFor", "Se etter i dag"), `<ul>${lookFor.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`) : ""
   ].join("");
 }
 
@@ -112,7 +114,7 @@ export function renderCanonicalBeforeAfterHtml(place: PlaceLike): string {
   if (!content) return "";
   return `
     <section class="hg-section hg-place-before-after-section" data-hg-place-sheet-owner="before-after">
-      <h3>Før/etter</h3>
+      <h3>${escapeHtml(placeSheetLabel("ui.placeSheet.beforeAfter", "Før/etter"))}</h3>
       ${content}
     </section>
   `;

@@ -36,3 +36,19 @@ export function mediaLabel(place,asset,field,lang,pack){
 export function hasMediaLabels(place,lang,pack){
   return [...ASSETS].some(asset=>Boolean(matchingFields(place,asset,lang,pack)));
 }
+
+// Keep the stored asset path and full metadata immutable. Only the visible
+// original History Go illustration may select its reviewed PT text variant.
+export function mediaAsset(place,asset,lang,pack){
+  if(!ASSETS.has(asset))return undefined;
+  const original=place?.[asset];
+  if(!matchingFields(place,asset,lang,pack))return original;
+  const name=/^bilder\/illustrasjoner\/places\/([a-z0-9_-]+\.svg)$/i.exec(original||'');
+  const meta=place[asset+'Meta'];
+  const variant=pack.entries[place.id][asset].illustrationVariant;
+  const hash=/^[a-f0-9]{64}$/;
+  if(!name||meta?.source!=='history_go_original_editorial_illustration'||meta?.imageKind!=='illustration'||
+     !variant||variant.path!=='bilder/illustrasjoner/places/pt-BR/'+name[1]||
+     !hash.test(variant.sourceSha256)||!hash.test(variant.variantSha256)||variant.sourceSha256===variant.variantSha256)return original;
+  return variant.path;
+}
