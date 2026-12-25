@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadNatureUnlockToast", () => loadScriptOnce("js/ui/nature-unlock-toast.js"));
     await safeRun("loadPersonPlaceUnlockToast", () => loadScriptOnce("js/ui/person-place-unlock-toast.js"));
     await safeRun("loadBadgeUnlockToast", () => loadScriptOnce("js/ui/badge-unlock-toast.js"));
-    await safeRun("loadMap", () => loadScriptOnce("js/map.js?v=20261218-compact-overview-badges1-discovery-v7b-map-logos5-measured-labels3-labeltype1-approved-art2-overview2-city-art2-source-stable1-kart04-badges-kart05-art-kart06-spacing-kart08-labels-kart09-hit-kart10-source-style-stable-kart11-glow-expression-marker-image-frame1"));
+    await safeRun("loadMap", () => loadScriptOnce("js/map.js?v=20261218-compact-overview-badges1-discovery-v7b-map-logos5-measured-labels3-labeltype1-approved-art2-overview2-city-art2-source-stable1-kart04-badges-kart05-art-kart06-spacing-kart08-labels-kart09-hit-kart10-source-style-stable-kart11-glow-expression-marker-image-frame1-tier1-reconciled143"));
     await safeRun("loadAhaMusicBridge", () => loadScriptOnce("js/integrations/aha-music.js"));
     await safeRun("loadNearbyPlaceSelector", () => loadScriptOnce("dist/web/nearbyPlaceSelector.js"));
     await safeRun("loadNearbyPlacesList", () => loadScriptOnce("dist/web/nearbyPlacesList.js?v=20261127-mobile1"));

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import vm from "node:vm";
+import "./place-map-icon-tiers.test.mjs";
 const code = fs.readFileSync("js/ui/place-map-logos.js","utf8");
 const registry = JSON.parse(fs.readFileSync("data/places/map-logos.json","utf8"));
 const index = fs.readFileSync("index.html","utf8");
@@ -180,7 +181,7 @@ test("city collisions reserve minimum art first, expand safely and keep a determ
     const fn = code.slice(start, end);
     const point = (id, x, y = 0, lod = "detail", trust = "verified") => ({properties:{id,mapLod:lod,visited:0,coordinateTrust:trust},geometry:{coordinates:[x,y]}});
     const entry = (id, loaded = true) => ({loaded,element:{dataset:{placeId:id},style:{}}});
-    const make = (touch = true, badges = true, target = 26) => new Function("MAP", "mapLogoVisible", "PLACE_MAP_LOD_DETAIL", "interpolatePlaceAreaMarkerSide", "nativeDetailDotDiameter", "mapLogoSrc", "mapLogoSize", "isBadgeMarkerMode", "mapBadgeDiameter", "PLACE_DETAIL_BADGE_MIN_ZOOM", "useNativeTouchDetailMarkers", "getPlaceMarkerStrokeWidth", fn + "\nreturn {choose:selectMapLogoEntries,fallback:mapLogoFallbackSide}")({project: ([x,y]) => ({x,y})}, e => e.loaded, "detail", () => 10, () => 6, id => !id.startsWith("plain"), () => target, () => badges, () => 7.5, 15.8, () => touch, () => 1.45);
+    const make = (touch = true, badges = true, target = 26) => new Function("MAP", "mapLogoVisible", "PLACE_MAP_LOD_DETAIL", "interpolatePlaceAreaMarkerSide", "nativeDetailDotDiameter", "mapLogoSrc", "mapLogoSize", "isBadgeMarkerMode", "mapBadgeDiameter", "PLACE_DETAIL_BADGE_MIN_ZOOM", "useNativeTouchDetailMarkers", "getPlaceMarkerStrokeWidth", "mapStandardSrc", "mapStandardIconSize", fn + "\nreturn {choose:selectMapLogoEntries,fallback:mapLogoFallbackSide}")({project: ([x,y]) => ({x,y})}, e => e.loaded, "detail", () => 10, () => 6, id => !id.startsWith("plain"), () => target, () => badges, () => 7.5, 15.8, () => touch, () => 1.45, () => "", () => 24);
     const {choose,fallback}=make();
     const a=entry("a"), b=entry("b"), area=entry("area");
     const sizes = plan => [...plan].map(([e,size])=>[e.element.dataset.placeId,size]).sort(([a],[b])=>a.localeCompare(b));
@@ -264,7 +265,7 @@ test("category badge and approved illustration load independently and preserve f
     assert.equal(changes,1,"ignore stale events after removal");
     badge.handlers.load();
     assert.equal(changes,2);
-    assert.match(code,/syncMapLogoFeatureState\(entry, \(showLogo \|\| showBadge\) && !useNativeTouchDetailMarkers\(\)\)/);
+    assert.match(code,/syncMapLogoFeatureState\(entry, \(showLogo \|\| showStandard \|\| showBadge\) && !useNativeTouchDetailMarkers\(\)\)/);
     assert.doesNotMatch(code,/\["==", \["get", "badgeAvailable"\], 1\]/,"catalog availability must not hide the vector fallback");
   }
 });
