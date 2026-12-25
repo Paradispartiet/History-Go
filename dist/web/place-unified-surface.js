@@ -684,12 +684,18 @@
     if (!id) return [];
     return uniqueBy(list2(items).filter((item) => list2(item == null ? void 0 : item.place_ids).map(text8).includes(id) && isOpenReading(item))).sort((a, b) => sortYear(b) - sortYear(a));
   }
+  function readingLabel(key, fallback) {
+    var _a, _b;
+    return ((_b = (_a = runtime8.HG_I18N) == null ? void 0 : _a.t) == null ? void 0 : _b.call(_a, key, fallback)) || fallback;
+  }
   function readingCards(rows2) {
-    return `<div class="hg-place-reading-list pc-sheet-reading-list">${rows2.map((item) => {
+    return `<div class="hg-place-reading-list pc-sheet-reading-list">${rows2.map((source) => {
+      var _a, _b;
+      const item = ((_b = (_a = runtime8.HG_I18N) == null ? void 0 : _a.localizeReading) == null ? void 0 : _b.call(_a, source)) || source;
       const url = safeHttpsUrl3(item == null ? void 0 : item.url);
       const meta = [item == null ? void 0 : item.author, item == null ? void 0 : item.publication, (item == null ? void 0 : item.year) || (item == null ? void 0 : item.date), item == null ? void 0 : item.type].map(text8).filter(Boolean).join(" \xB7 ");
       const relevance = text8(item == null ? void 0 : item.relevance);
-      return `<article class="hg-place-reading-card pc-sheet-reading-card"><strong>${escapeHtml7((item == null ? void 0 : item.title) || "Uten tittel")}</strong>${meta ? `<span>${escapeHtml7(meta)}</span>` : ""}${relevance ? `<p>${escapeHtml7(relevance)}</p>` : ""}${url ? `<a href="${escapeHtml7(url)}" target="_blank" rel="noopener noreferrer">Les teksten \u2197</a>` : ""}</article>`;
+      return `<article class="hg-place-reading-card pc-sheet-reading-card"><strong>${escapeHtml7((item == null ? void 0 : item.title) || readingLabel("ui.reading.untitled", "Uten tittel"))}</strong>${meta ? `<span>${escapeHtml7(meta)}</span>` : ""}${relevance ? `<p>${escapeHtml7(relevance)}</p>` : ""}${url ? `<a href="${escapeHtml7(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml7(readingLabel("ui.reading.openText", "Les teksten \u2197"))}</a>` : ""}</article>`;
     }).join("")}</div>`;
   }
   function renderReadingContentHtml(items, placeId2) {
@@ -701,7 +707,7 @@
     if (!content) return "";
     return `
     <section class="hg-section hg-place-reading-section pc-sheet-canonical-reading" data-hg-place-sheet-owner="reading">
-      <h3>Lesespor</h3>
+      <h3>${escapeHtml7(readingLabel("ui.nav.readingTracks", "Lesespor"))}</h3>
       ${content}
     </section>
   `;
@@ -798,6 +804,12 @@
   }
   ensureStylesheet();
   runtime8.addEventListener("hg:place-unified-ready", onUnifiedReady2);
+  runtime8.addEventListener("hg:langchange", () => {
+    const shell4 = document.querySelector('#placeCard [data-hg-place-sheet-shell="1"]');
+    const slot2 = shell4 == null ? void 0 : shell4.querySelector("[data-hg-place-sheet-reading]");
+    const id = text8(shell4 == null ? void 0 : shell4.dataset.placeId);
+    if (id && (slot2 == null ? void 0 : slot2.dataset.placeId) === id && !slot2.hidden) void hydrateUnifiedReading(id);
+  });
   var readingApi = {
     filterForPlace: filterReadingForPlace,
     renderContentHtml: renderReadingContentHtml,
