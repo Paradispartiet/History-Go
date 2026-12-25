@@ -335,6 +335,51 @@
   const cancelInvite = (id, version) => transitionInvite(id, 'cancelled', version);
   const completeInvite = (id, version) => transitionInvite(id, 'completed', version);
 
+  // Safety actions are server-only. Never infer the other person from
+  // targetUserId (which is the recipient even for incoming invites).
+  const SAFETY_REASONS = new Set(['harassment','spam','unsafe_behavior','impersonation','minor_safety','other_policy_violation']);
+  const profileUuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value) ? value.toLowerCase() : '';
+  async function inviteSafetyTarget(invite, action){
+    const id=profileUuid(invite?.inviteId), sender=profileUuid(invite?.senderProfileId), recipient=profileUuid(invite?.recipientProfileId);
+    const caps=invite?.actorCanAct || invite?.actor_can_act;
+    const allowed=action==='block' ? (caps?.canBlock===true||caps?.can_block===true) : (caps?.canReport===true||caps?.can_report===true);
+    if(!id||!sender||!recipient||sender===recipient||!allowed||!['pending','accepted','completed','declined','cancelled','expired','reported'].includes(invite?.status)) return {ok:false,reason:'invalid_safety_invite'};
+    const resolved=await resolveFastApi();if(!resolved.ok)return resolved;
+    const own=await resolved.client.getMe();
+    if(!own?.ok)return {ok:false,reason:own?.reason||'profile_unavailable'};
+    const me=profileUuid(own.data?.profileId||own.data?.profile_id);
+    if(me!==sender&&me!==recipient)return {ok:false,reason:'not_invite_participant'};
+    return {ok:true,client:resolved.client,id,other:me===sender?recipient:sender};
+  }
+
+  async function submitSafety(invite,action,reason){
+    if(action==='report'&&!SAFETY_REASONS.has(reason))return {ok:false,reason:'invalid_report_reason'};
+    try{
+      const resolved=await inviteSafetyTarget(invite,action);if(!resolved.ok)return resolved;
+      const payload=action==='block' ? {blockedProfileId:resolved.other,scope:'social_meet',relatedInviteId:resolved.id,sourceSurface:'socialMeetInbox'} :
+        {reportedProfileId:resolved.other,relatedInviteId:resolved.id,reasonCode:reason,sourceSurface:'socialMeetInbox'};
+      const result=await resolved.client.request(action==='block'?'/social-meet/blocks':'/social-meet/reports',{method:'POST',body:JSON.stringify(payload)});
+      if(!result?.ok)return {ok:false,reason:result?.reason||'safety_request_failed',status:result?.status};
+      const receipt=result.data;
+      const receiptId=profileUuid(action==='block'?(receipt?.blockId||receipt?.block_id):(receipt?.reportId||receipt?.report_id));
+      if(!receiptId||!(action==='block'?receipt?.status==='active':['submitted','queued','under_review','actioned','no_action','appealed','closed','retained_for_safety'].includes(receipt?.status)))return {ok:false,reason:'invalid_safety_receipt'};
+      return action==='block'?{ok:true,block:receipt}:{ok:true,receipt};
+    }catch(_error){return {ok:false,reason:'safety_request_failed'};}
+  }
+
+  async function readSafety(path,key){
+    try{
+      const resolved=await resolveFastApi();if(!resolved.ok)return resolved;
+      const result=await resolved.client.request(path);
+      if(!result?.ok||!Array.isArray(result.data))return {ok:false,reason:result?.reason||'safety_read_failed'};
+      return {ok:true,[key]:result.data};
+    }catch(_error){return {ok:false,reason:'safety_read_failed'};}
+  }
+  const blockInviteParticipant=invite=>submitSafety(invite,'block');
+  const reportInviteParticipant=(invite,reason)=>submitSafety(invite,'report',reason);
+  const listSubmittedReports=()=>readSafety('/social-meet/reports/submitted','reports');
+  const listBlocks=()=>readSafety('/social-meet/blocks','blocks');
+
   async function listCircles(){ const client=sb(); const {data,error}=await client.from('hg_learning_circles').select('*').order('created_at',{ascending:false}); return error?{ok:false,reason:'supabase_error',error,circles:[]}:{ok:true,circles:list(data)}; }
   async function joinCircle(id){ const client=sb(); const userId=await getUserId(client); if(!userId)return{ok:false,reason:'not_authenticated'}; const {data,error}=await client.from('hg_learning_circle_members').insert({circle_id:id,user_id:userId,role:'member'}).select('*').single(); return error?{ok:false,reason:'supabase_error',error}:{ok:true,membership:data}; }
   async function leaveCircle(id){ const client=sb(); const userId=await getUserId(client); if(!userId)return{ok:false,reason:'not_authenticated'}; const {error}=await client.from('hg_learning_circle_members').delete().eq('circle_id',id).eq('user_id',userId); return error?{ok:false,reason:'supabase_error',error}:{ok:true}; }
@@ -356,7 +401,7 @@
     };
   }
 
-  const api = { backendMode, scanForbiddenFields, normalizeContext, mapInvite, presetMessages:clone(PRESETS), getMyProfile, upsertMyProfile, unpublishMyProfile, discoverCandidates, setPlaceStatus, clearPlaceStatus, createInvite, listInvites, acceptInvite, declineInvite, cancelInvite, completeInvite, listCircles, joinCircle, leaveCircle, listActivity, health };
+  const api = { backendMode, scanForbiddenFields, normalizeContext, mapInvite, presetMessages:clone(PRESETS), getMyProfile, upsertMyProfile, unpublishMyProfile, discoverCandidates, setPlaceStatus, clearPlaceStatus, createInvite, listInvites, acceptInvite, declineInvite, cancelInvite, completeInvite, blockInviteParticipant, reportInviteParticipant, listSubmittedReports, listBlocks, listCircles, joinCircle, leaveCircle, listActivity, health };
   root.HG_SocialMeetAdapter = api;
   root.HG_SocialMeetBackend = api;
   if (wantsFastApi()) void ensureFastApiClient();

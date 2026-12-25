@@ -22,6 +22,17 @@
   let currentHasMore = false;
   let currentLoadingMore = false;
   const pendingTransitions = new Set();
+  const SAFETY_REASONS = Object.freeze([['harassment','Trakassering'],['spam','Spam'],['unsafe_behavior','Utrygg atferd'],['impersonation','Falsk identitet'],['minor_safety','Barns sikkerhet'],['other_policy_violation','Annet regelbrudd']]);
+  const blockedPairs = new Set();
+  const reportedInvites = new Set();
+  let safetyNotice = '';
+  let safetyStatusKnown = true;
+  let safetyOverview = null;
+  const REPORT_STATES = Object.freeze({
+    submitted:'Mottatt', queued:'I kø', under_review:'Under behandling',
+    actioned:'Tiltak registrert', no_action:'Ingen tiltak', appealed:'Til ny vurdering',
+    closed:'Avsluttet', retained_for_safety:'Bevart for sikkerhet', unknown:'Ukjent status'
+  });
   let currentRequestId = 0;
   let currentTab = 'pending';
 
@@ -72,6 +83,10 @@
       #${SHEET_ID} .hg-social-meet-action{min-height:32px;border-radius:999px;border:1px solid rgba(247,226,163,.38);background:rgba(247,226,163,.14);color:#f7e2a3;font-size:12px;font-weight:900;cursor:pointer;padding:0 12px}
       #${SHEET_ID} .hg-social-meet-action[data-hg-social-meet-action=decline],#${SHEET_ID} .hg-social-meet-action[data-hg-social-meet-action=cancel]{border-color:rgba(255,255,255,.20);background:rgba(255,255,255,.08);color:rgba(255,255,255,.82)}
       #${SHEET_ID} .hg-social-meet-action:disabled{opacity:.55;cursor:wait}
+      #${SHEET_ID} .hg-social-safety{display:grid;gap:8px;margin-top:6px;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
+      #${SHEET_ID} .hg-social-safety select{width:100%;min-height:38px;background:#252622;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;font:inherit;padding:6px;box-sizing:border-box}
+      #${SHEET_ID} .hg-social-safety summary{cursor:pointer;font-size:13px;color:#f7e2a3}
+      #${SHEET_ID} .hg-social-safety-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
       #${SHEET_ID} .hg-social-empty{margin:0;color:rgba(255,255,255,.60);font-size:13px;line-height:1.35}
     `;
     root.document.head?.appendChild(style);
@@ -212,6 +227,7 @@
   }
 
   function statusText(status, invite){
+    if (isBlocked(invite)) return 'Blokkert i Møtes.';
     if (status === 'pending') {
       if (fastApiExpected() && actorAllows(invite,'cancel') && !actorAllows(invite,'accept')) return 'Sendt. Venter på svar.';
       if (fastApiExpected() && actorAllows(invite,'accept')) return 'Mottatt møteforslag.';
@@ -232,7 +248,7 @@
   }
 
   function chatActionButton(id){
-    if (currentMode !== 'fastapi' || !/^[a-f0-9-]{36}$/i.test(id)) return '';
+    if (currentMode !== 'fastapi' || !safetyStatusKnown || !/^[a-f0-9-]{36}$/i.test(id)) return '';
     return `<button class="hg-social-meet-action" type="button" data-hg-social-meet-chat="${escapeHTML(id)}">Privat chat</button>`;
   }
 
@@ -251,9 +267,104 @@
     return eligible.includes(action) && actorAllows(invite, action);
   }
 
+  const safetyUuid=value=>typeof value==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)?value.toLowerCase():'';
+  function pairKey(invite){
+    const one=safetyUuid(invite?.senderProfileId),two=safetyUuid(invite?.recipientProfileId);
+    return one&&two&&one!==two?[one,two].sort().join(':'):'';
+  }
+  function isBlocked(invite){return blockedPairs.has(pairKey(invite));}
+  function safetyAllowed(invite,action){
+    const caps=invite?.actorCanAct||invite?.actor_can_act;
+    return currentMode==='fastapi'&&Boolean(safetyUuid(inviteId(invite))&&pairKey(invite))&&
+      ['pending','accepted','completed','declined','cancelled','expired','reported'].includes(statusValue(invite))&&
+      (action==='block'?!isBlocked(invite)&&(caps?.canBlock===true||caps?.can_block===true):!reportedInvites.has(inviteId(invite))&&(caps?.canReport===true||caps?.can_report===true));
+  }
+  function safetyControls(invite){
+    const id=escapeHTML(inviteId(invite));
+    const block=safetyAllowed(invite,'block'),report=safetyAllowed(invite,'report');
+    if(!block&&!report)return '';
+    const button=(action,label)=>`<button class="hg-social-meet-action" type="button" data-hg-social-meet-safety="${action}" data-hg-social-meet-invite-id="${id}"${pendingTransitions.has(inviteId(invite))?' disabled':''}>${label}</button>`;
+    return `<details class="hg-social-safety"><summary>Sikkerhet</summary>${report?`<label>Rapporter årsak<select data-hg-social-meet-report-reason><option value="">Velg årsak</option>${SAFETY_REASONS.map(([code,label])=>`<option value="${code}">${label}</option>`).join('')}</select></label>`:''}<div class="hg-social-safety-actions">${report?button('report','Send rapport'):''}${block?button('block','Blokker person'):''}</div></details>`;
+  }
+  function currentInvite(id){return inboxItems(currentData).find(invite=>inviteId(invite)===id);}
+  async function readSafetySnapshot(){
+    const adapter=root.HG_SocialMeetBackend;
+    // Compatibility adapters without the modern safety API keep their
+    // existing flow. Production always exposes the canonical read methods.
+    if(!fastApiExpected()||typeof adapter?.listBlocks!=='function')return null;
+    try{
+      const [me,blocked,reports]=await Promise.all([
+        adapter.getMyProfile(),adapter.listBlocks(),
+        typeof adapter.listSubmittedReports==='function'?adapter.listSubmittedReports():Promise.resolve(null)
+      ]);
+      const profile=safetyUuid(me?.profile?.profileId||me?.profile?.profile_id);
+      const pairs=new Set(),reported=new Set(),reportCounts={};
+      if(!me?.ok||!profile||!blocked?.ok||!Array.isArray(blocked.blocks))return {known:false};
+      for(const row of blocked.blocks){
+        const other=safetyUuid(row.blockedProfileId||row.blocked_profile_id);
+        if(row.status==='active'&&other&&other!==profile)pairs.add([profile,other].sort().join(':'));
+      }
+      if(reports?.ok&&Array.isArray(reports.reports)){
+        for(const row of reports.reports){
+          const id=safetyUuid(row.relatedInviteId||row.related_invite_id);
+          if(id)reported.add(id);
+          const state=Object.hasOwn(REPORT_STATES,row.status)?row.status:'unknown';
+          reportCounts[state]=(reportCounts[state]||0)+1;
+        }
+      }
+      return {known:true,pairs,reported,reportsKnown:reports?.ok===true&&Array.isArray(reports.reports),reportCounts};
+    }catch(_err){return {known:false};}
+  }
+  function applySafetySnapshot(snapshot){
+    if(snapshot===null){safetyStatusKnown=true;safetyOverview=null;return;}
+    safetyStatusKnown=snapshot.known===true;
+    safetyOverview={known:safetyStatusKnown,reportsKnown:false,reportCounts:{}};
+    if(!safetyStatusKnown)return;
+    blockedPairs.clear();for(const pair of snapshot.pairs)blockedPairs.add(pair);
+    if(snapshot.reportsKnown){
+      reportedInvites.clear();for(const id of snapshot.reported)reportedInvites.add(id);
+      safetyOverview.reportsKnown=true;safetyOverview.reportCounts=snapshot.reportCounts;
+    }
+  }
+  async function handleSafetyClick(target){
+    const action=target.getAttribute('data-hg-social-meet-safety');
+    const id=String(target.getAttribute('data-hg-social-meet-invite-id')||'');
+    const invite=currentInvite(id);
+    if(!['block','report'].includes(action)||!invite||!safetyAllowed(invite,action)||target.disabled||pendingTransitions.has(id)||
+       !ensureSheet().contains(target))return;
+    const reason=target.closest('.hg-social-safety')?.querySelector('[data-hg-social-meet-report-reason]')?.value;
+    if(action==='report'&&!SAFETY_REASONS.some(([code])=>code===reason))return;
+    const person=invite.targetDisplayName||'den andre deltakeren';
+    const question=action==='block'?`Vil du blokkere ${person} i Møtes?`:`Vil du sende en rapport om ${person} til moderering?`;
+    if(typeof root.confirm!=='function'||!root.confirm(question))return;
+    const adapter=root.HG_SocialMeetBackend;
+    const method=action==='block'?'blockInviteParticipant':'reportInviteParticipant';
+    if(typeof adapter?.[method]!=='function')return;
+    const requestId=currentRequestId;
+    pendingTransitions.add(id);
+    const controls=target.closest('.hg-social-card')?.querySelectorAll('button')||[];
+    for(const button of controls)button.disabled=true;
+    let result;
+    try{result=await adapter[method](invite,reason);}catch(_err){result={ok:false};}
+    finally{pendingTransitions.delete(id);}
+    if(result?.ok===true){
+      if(action==='block')blockedPairs.add(pairKey(invite));else {
+        reportedInvites.add(id);
+        if(safetyOverview?.reportsKnown){
+          const state=Object.hasOwn(REPORT_STATES,result.receipt?.status)?result.receipt.status:'unknown';
+          safetyOverview.reportCounts[state]=(safetyOverview.reportCounts[state]||0)+1;
+        }
+      }
+    }
+    if(requestId!==currentRequestId)return;
+    safetyNotice=result?.ok===true?(action==='block'?'Blokkering registrert på Møtes-serveren.':'Rapport mottatt av Møtes-serveren.'):
+      'Kunne ikke bekrefte sikkerhetshandlingen. Kontroller status før du prøver på nytt.';
+    render(currentOptions);
+  }
+
   function inviteActions(invite){
     const id = inviteId(invite);
-    if (!id) return '';
+    if (!id || isBlocked(invite)) return '';
     const status = statusValue(invite);
     const labels = { accept:'Godta',decline:'Avslå',cancel:'Avbryt',complete:'Marker gjennomført' };
     const actions = status === 'pending' ? ['accept','decline','cancel'] : status === 'accepted' ? ['complete','cancel'] : [];
@@ -268,11 +379,21 @@
     const person = invite?.targetDisplayName || (!fastApiExpected() && invite?.targetUserId) || 'Person';
     const preset = invite?.presetLabel || invite?.presetMessageId || 'Kunnskapsmøte';
     const status = statusValue(invite);
-    return `<article class="hg-social-card"><strong>${escapeHTML(title)}</strong><p>${escapeHTML([person, preset].filter(Boolean).join(' · '))}</p><p>${escapeHTML(statusText(status, invite))}</p>${inviteActions(invite)}</article>`;
+    return `<article class="hg-social-card"><strong>${escapeHTML(title)}</strong><p>${escapeHTML([person, preset].filter(Boolean).join(' · '))}</p><p>${escapeHTML(statusText(status, invite))}</p>${inviteActions(invite)}${safetyControls(invite)}</article>`;
   }
 
   function renderBlock(title, items, empty){
     return `<div class="hg-social-block"><div class="hg-social-block-title">${escapeHTML(title)}</div>${items.length ? items.map(inviteCard).join('') : `<p class="hg-social-empty">${escapeHTML(empty)}</p>`}</div>`;
+  }
+
+  function renderSafetyOverview(){
+    if(currentMode!=='fastapi'||safetyOverview===null)return '';
+    const blocks=safetyOverview.known?`<p>Aktive blokkeringer: ${blockedPairs.size}</p>`:'<p>Blokkeringer kunne ikke bekreftes.</p>';
+    const counts=safetyOverview.reportCounts;
+    const reports=safetyOverview.reportsKnown
+      ? `<p>Rapporter: ${Object.values(counts).reduce((sum,n)=>sum+n,0)}</p><ul>${Object.entries(REPORT_STATES).filter(([key])=>counts[key]>0).map(([key,label])=>`<li>${escapeHTML(label)}: ${counts[key]}</li>`).join('')}</ul>`
+      : '<p>Rapporthistorikk kunne ikke bekreftes.</p>';
+    return `<details class="hg-social-safety" data-hg-social-meet-safety-overview><summary>Min sikkerhetsoversikt</summary>${blocks}${reports}</details>`;
   }
 
   function renderProfileSocialContent(options){
@@ -298,10 +419,13 @@
         ${findPeople}
         ${currentWarning ? `<p class="muted" role="status">${escapeHTML(currentWarning)}</p>` : ''}
         ${currentWarning && currentCanRetry ? '<button class="hg-social-meet-find" type="button" data-hg-social-meet-retry="1">Hent møter på nytt</button>' : ''}
+        ${safetyNotice ? `<p class="muted" role="status">${escapeHTML(safetyNotice)}</p>` : ''}
+        ${!safetyStatusKnown ? '<p class="muted" role="status">Sikkerhetsstatus kunne ikke bekreftes. Privat chat er midlertidig skjult.</p>' : ''}
         <nav class="hg-social-meet-tabs" role="tablist" aria-label="Møtestatus">${tabs}</nav>
         <div id="hg-meet-active-list" role="tabpanel">${renderBlock(heading, invites, currentHasMore ? 'Ingen i den innlastede delen ennå.' : empty)}</div>
         ${currentHasMore ? '<p class="muted" role="status">Flere møter kan finnes. Tallene gjelder den innlastede delen.</p>' : ''}
         ${currentHasMore && currentCursor > 0 ? `<button class="hg-social-meet-find" type="button" data-hg-social-meet-more="1"${currentLoadingMore ? ' disabled' : ''}>${currentLoadingMore ? 'Laster flere møter …' : 'Vis flere møter'}</button>` : ''}
+        ${renderSafetyOverview()}
         <p class="muted">Meldinger åpnes i AHA Chat etter at et møte er godtatt.</p>
       </section>
     `;
@@ -335,7 +459,7 @@
 
   async function open(options = {}, preserveTab = false){
     currentOptions = normalizeOptions(options);
-    if (!preserveTab) currentTab = 'pending';
+    if (!preserveTab) { currentTab = 'pending'; safetyNotice = ''; }
     const sheet = ensureSheet();
     const requestId = ++currentRequestId;
     currentInboxKnown = false;
@@ -344,8 +468,9 @@
     sheet.hidden = false;
     const closeButton = sheet.querySelector('[data-hg-social-meet-close]');
     if (closeButton instanceof HTMLElement) closeButton.focus();
-    const loaded = await loadInbox(currentOptions);
+    const [loaded,safety] = await Promise.all([loadInbox(currentOptions),readSafetySnapshot()]);
     if (requestId !== currentRequestId) return { ok: true, options: currentOptions, stale: true };
+    applySafetySnapshot(safety);
     currentData = loaded.inbox;
     currentWarning = loaded.warning || '';
     currentMode = loaded.mode || 'local';
@@ -486,7 +611,7 @@
     const status = statusForAction(action);
     if (!inviteId || !status || target.disabled || pendingTransitions.has(inviteId) || currentMode === 'unavailable') return;
     const invite = ['pending','accepted','completed','declinedCancelled'].flatMap(key=>sourceForStatus(key,currentOptions)).find(item=>String(item?.inviteId || item?.id || '')===inviteId);
-    if (!invite || !canTransition(invite,action)) return;
+    if (!invite || isBlocked(invite) || !canTransition(invite,action)) return;
     const requestId = currentRequestId;
     pendingTransitions.add(inviteId);
     for (const button of target.closest('.hg-social-card')?.querySelectorAll('[data-hg-social-meet-action]') || []) button.disabled = true;
@@ -513,8 +638,8 @@
   }
 
   function openChat(inviteId){
-    if (currentMode !== 'fastapi' || !/^[a-f0-9-]{36}$/i.test(inviteId)) return;
-    const authorized = ['accepted','completed'].flatMap(key=>sourceForStatus(key,currentOptions)).some(invite=>String(invite?.inviteId || invite?.id || '')===inviteId);
+    if (currentMode !== 'fastapi' || !safetyStatusKnown || !/^[a-f0-9-]{36}$/i.test(inviteId)) return;
+    const authorized = ['accepted','completed'].flatMap(key=>sourceForStatus(key,currentOptions)).some(invite=>String(invite?.inviteId || invite?.id || '')===inviteId&&!isBlocked(invite));
     if (!authorized) return;
     const sheet = ensureSheet();
     const panel = sheet.querySelector('.hg-social-meet-panel');
@@ -552,13 +677,14 @@
   }
 
   function handleClick(event){
-    const target = event.target?.closest?.('[data-hg-social-meet-open], [data-hg-social-meet-close], [data-hg-social-meet-action], [data-hg-social-meet-chat], [data-hg-social-meet-chat-close], [data-hg-social-meet-tab], [data-hg-social-meet-find], [data-hg-social-meet-retry], [data-hg-social-meet-more]');
+    const target = event.target?.closest?.('[data-hg-social-meet-open], [data-hg-social-meet-close], [data-hg-social-meet-action], [data-hg-social-meet-safety], [data-hg-social-meet-chat], [data-hg-social-meet-chat-close], [data-hg-social-meet-tab], [data-hg-social-meet-find], [data-hg-social-meet-retry], [data-hg-social-meet-more]');
     if (!target) return;
     event.preventDefault?.();
     event.stopPropagation?.();
     if (target.hasAttribute('data-hg-social-meet-close')) { close(); return; }
     if (target.hasAttribute('data-hg-social-meet-chat-close')) { target.closest('.hg-social-meet-chat-layer')?.remove(); return; }
     if (target.hasAttribute('data-hg-social-meet-chat')) { openChat(String(target.getAttribute('data-hg-social-meet-chat') || '')); return; }
+    if (target.hasAttribute('data-hg-social-meet-safety')) { handleSafetyClick(target); return; }
     if (target.hasAttribute('data-hg-social-meet-action')) { handleStatusClick(target); return; }
     if (target.hasAttribute('data-hg-social-meet-more')) { loadMore(); return; }
     if (target.hasAttribute('data-hg-social-meet-retry')) { if (currentCanRetry) open(currentOptions,true); return; }

@@ -88,3 +88,92 @@ test('disabled discovery does not present itself as a server outage', async () =
     assert.equal(writes(),0);
   } finally { dom.window.close(); }
 });
+
+test('a disabled temporary place status has its own message; ordinary matching is distinct', async () => {
+  const {dom, win, writes} = setup({ok:false, reason:'backend_not_enabled'});
+  try {
+    await settle();
+    const sheet=win.document.querySelector('#hgSpotmeetingSheet');
+    const candidates=sheet.querySelector('[data-hg-spotmeeting-candidates]');
+    assert.match(candidates.textContent,/Midlertidig stedsstatus er ikke aktivert/);
+    sheet.querySelector('[data-hg-spotmeeting-action="match"]').click();
+    await settle();
+    assert.match(sheet.querySelector('[data-hg-spotmeeting-candidates]').textContent,/Personmatching er ikke aktivert/);
+    assert.equal(writes(),0);
+  }finally{dom.window.close();}
+});
+
+function openTestPlace(win, id) {
+  win.HG_SpotmeetingUI.open({
+    contextType: 'place', contextId: id, title: id,
+    sourceSurface: 'placeCardOnSite', preferredAction: 'match'
+  });
+}
+function visibleCandidates(win) {
+  return win.document.querySelector('[data-hg-spotmeeting-candidates]');
+}
+function deferred() {
+  let resolve;
+  const promise = new Promise(r => { resolve = r; });
+  return { promise, resolve };
+}
+
+test('a late failed send at place A must not replace current candidates at place B', async () => {
+  const {dom, win} = setup({ok:true, suggestions:[{targetUserId:'profile-a',displayName:'Test A'}]});
+  try {
+    await settle();
+    const response = deferred();
+    const calls = [];
+    win.HG_SocialMeetBackend.createInvite = (context, recipient, preset) => {
+      calls.push({contextId:context.contextId,recipient,preset});
+      return response.promise;
+    };
+    const outgoing = win.HG_SpotmeetingUI.sendInvite(visibleCandidates(win).querySelector('button'));
+    win.HG_SocialMeetBackend.discoverCandidates = async () => ({ok:true, suggestions:[{targetUserId:'profile-b',displayName:'Test B'}]});
+    openTestPlace(win,'p2');
+    await settle();
+    assert.match(visibleCandidates(win).textContent,/Test B/);
+    response.resolve({ok:false,reason:'backend_not_enabled'});
+    await outgoing;
+    assert.match(visibleCandidates(win).textContent,/Test B/);
+    assert.doesNotMatch(visibleCandidates(win).textContent,/Kunne ikke sende/);
+    assert.deepEqual(calls.map(x=>x.contextId),['p1']);
+  } finally { dom.window.close(); }
+});
+
+test('late success is a real global confirmation, not a sent receipt on another place', async () => {
+  const {dom, win} = setup({ok:true,suggestions:[{targetUserId:'profile-a',displayName:'Test A'}]});
+  try {
+    await settle();
+    const response=deferred();
+    const changes=[];
+    win.addEventListener('hg:spotmeetingChanged',e=>changes.push(e.detail.context.contextId));
+    win.HG_SocialMeetBackend.createInvite=()=>response.promise;
+    const outgoing=win.HG_SpotmeetingUI.sendInvite(visibleCandidates(win).querySelector('button'));
+    win.HG_SpotmeetingUI.close();
+    win.HG_SocialMeetBackend.discoverCandidates=async()=>({ok:true,suggestions:[{targetUserId:'profile-b',displayName:'Test B'}]});
+    openTestPlace(win,'p2');
+    await settle();
+    response.resolve({ok:true,invite:{id:'invite-a'}});
+    await outgoing;
+    assert.match(visibleCandidates(win).textContent,/Test B/);
+    assert.equal(visibleCandidates(win).querySelectorAll('[data-hg-spotmeeting-state="sent"]').length,0);
+    assert.deepEqual(changes,['p1']);
+  } finally { dom.window.close(); }
+});
+
+test('a detached or already disabled send action cannot initiate an invite for current place', async () => {
+  const {dom, win, writes} = setup({ok:true,suggestions:[{targetUserId:'profile-a',displayName:'Test A'}]});
+  try {
+    await settle();
+    const stale=visibleCandidates(win).querySelector('button');
+    openTestPlace(win,'p2');
+    await settle();
+    await win.HG_SpotmeetingUI.sendInvite(stale);
+    assert.equal(writes(),0);
+    const active=visibleCandidates(win).querySelector('button');
+    active.disabled=true;
+    await win.HG_SpotmeetingUI.sendInvite(active);
+    assert.equal(writes(),0);
+  } finally { dom.window.close(); }
+});

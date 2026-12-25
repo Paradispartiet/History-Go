@@ -373,7 +373,7 @@
     mount.querySelector('[data-hg-place-status-set]')?.addEventListener('click', async event => {
       event.currentTarget.disabled = true;
       const saved = await root.HG_SocialMeetBackend.setPlaceStatus?.(context.contextId, 60);
-      if (!saved?.ok) root.showToast?.('Kunne ikke aktivere stedsstatusen akkurat nå.');
+      if (!saved?.ok) root.showToast?.(saved?.reason === 'backend_not_enabled' ? 'Midlertidig stedsstatus er ikke aktivert på serveren ennå.' : 'Kunne ikke aktivere stedsstatusen akkurat nå.');
       await renderOwnPlaceStatus(context);
       if (currentState?.action === 'here') void renderCandidates(context, 'here');
     });
@@ -437,7 +437,7 @@
         : reason === 'profile_not_published'
           ? 'Møtes-profilen din må være oppdagbar før du kan finne andre matcher.'
           : reason === 'backend_not_enabled'
-            ? 'Personmatching er ikke aktivert på serveren ennå.'
+            ? (action === 'here' ? 'Midlertidig stedsstatus er ikke aktivert på serveren ennå. Velg Folk å møte for kunnskapsmatching.' : 'Personmatching er ikke aktivert på serveren ennå.')
             : reason === 'database_unavailable'
               ? 'Møtes-serveren mangler databaseforbindelse. Prøv igjen senere.'
               : reason === 'network_error' || reason === 'backend_unavailable'
@@ -488,27 +488,42 @@
     if (sheet) sheet.hidden = true;
   }
 
-  function finishSendInvite(button, context, presetMessageId, result){
+  function finishSendInvite(button, context, presetMessageId, result, origin){
+    // A pending request belongs to its original rendered candidates panel, not
+    // to another place or action opened while the server was answering.
+    const current = currentState === origin.state && !origin.sheet.hidden &&
+      origin.target.isConnected && origin.target.contains(button);
     if (!result?.ok) {
-      button.disabled = false;
-      const target = ensureSheet().querySelector('[data-hg-spotmeeting-candidates]');
-      if (target) target.innerHTML = renderStatus('Kunne ikke sende møteforslag akkurat nå.', 'error');
+      if (current) {
+        button.disabled = false;
+        origin.target.innerHTML = renderStatus('Kunne ikke sende møteforslag akkurat nå.', 'error');
+      }
       return result;
     }
-    button.textContent = 'Sendt';
-    button.disabled = true;
+    if (current) {
+      button.textContent = 'Sendt';
+      button.disabled = true;
+    }
     root.showToast?.('Kunnskapsmøte sendt.');
     const detail = { invite: result.invite, source: 'spotmeeting', context: inviteContextForBackend(context), presetMessageId };
     root.dispatchEvent?.(new CustomEvent('hg:spotmeetingChanged', { detail }));
     root.dispatchEvent?.(new CustomEvent('updateProfile', { detail }));
-    if (currentState) currentState.lastSentContext = context;
-    const target = ensureSheet().querySelector('[data-hg-spotmeeting-candidates]');
-    if (target) target.insertAdjacentHTML('beforeend', `<p class="hg-spotmeeting-status" data-hg-spotmeeting-state="sent">Forslag sendt. Se Mine møter for oppfølging.</p>`);
+    if (current) {
+      origin.state.lastSentContext = context;
+      origin.target.insertAdjacentHTML('beforeend', `<p class="hg-spotmeeting-status" data-hg-spotmeeting-state="sent">Forslag sendt. Se Mine møter for oppfølging.</p>`);
+    }
     return result;
   }
 
   function sendInvite(button){
     if (!button || !currentState) return { ok: false, reason: 'missing_runtime' };
+    const sheet = root.document?.getElementById?.(SHEET_ID);
+    const target = sheet?.querySelector('[data-hg-spotmeeting-candidates]');
+    if (!target || sheet.hidden || !target.contains(button) ||
+        !button.hasAttribute('data-hg-spotmeeting-send') || button.disabled) {
+      return { ok: false, reason: 'inactive_send_action' };
+    }
+    const origin = { state: currentState, sheet, target };
     const presetMessageId = String(button.getAttribute('data-hg-spotmeeting-preset') || PRESET_BY_ACTION[currentState.action] || PRESET_BY_ACTION.match);
     const targetUserId = String(button.getAttribute('data-hg-spotmeeting-target') || '').trim();
     const context = Object.assign({}, currentState.context, { contextType: CONTEXT_TYPE_BY_ACTION[currentState.action] || currentState.context.contextType || 'place' });
@@ -521,8 +536,8 @@
     }
     button.disabled = true;
     const result = createInviteWithBackendFallback(targetUserId, context, presetMessageId);
-    if (result && typeof result.then === 'function') return result.then(finalResult => finishSendInvite(button, context, presetMessageId, finalResult));
-    return finishSendInvite(button, context, presetMessageId, result);
+    if (result && typeof result.then === 'function') return result.then(finalResult => finishSendInvite(button, context, presetMessageId, finalResult, origin));
+    return finishSendInvite(button, context, presetMessageId, result, origin);
   }
 
   function renderPeopleCta(placeId){
