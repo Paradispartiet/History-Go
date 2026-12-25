@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261225-unified-area-v14"));
     await safeRun("loadMicroPlaceCard", () => loadScriptOnce("js/ui/micro-place-card.js"));
     await safeRun("loadPlacePopupV2", () => loadScriptOnce("js/ui/place-popup-v2.js"));
-    await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js?v=20261225-criciuma-leksikon-pt1"));
+    await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js?v=20261225-criciuma-leksikon-pt2"));
 
     // Leksikon-runtime: leksikon_loader.js definerer window.HGLeksikon og patcher
     // window.openPlaceCard, så den må lastes etter place-card.js (som definerer

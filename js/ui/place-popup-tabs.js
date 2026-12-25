@@ -398,11 +398,13 @@
     const interpretation = article?.interpretation && typeof article.interpretation === "object" ? article.interpretation : {};
     const artifacts = [...list(article?.artifacts), ...list(article?.objects), ...list(objectArticles)];
     const languageEntries = list(languageArticle?.entries);
+    // The legacy direct-tabs router classifies these three headings verbatim.
+    // Keep its canonical routing keys while the article body is localized.
     return [
       artifacts.length ? section("Spor og objekter", cards(artifacts, true)) : "",
-      strings(interpretation.what_to_notice).length ? section(localized ? "Observe" : "Legg merke til", `<ul>${strings(interpretation.what_to_notice).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
-      strings(interpretation.why_it_matters).length ? section(localized ? "Por que isso importa" : "Hvorfor det betyr noe", `<ul>${strings(interpretation.why_it_matters).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
-      strings(interpretation.counterpoints).length ? section(localized ? "Contrapontos" : "Motpunkter", `<ul>${strings(interpretation.counterpoints).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
+      strings(interpretation.what_to_notice).length ? section("Legg merke til", `<ul>${strings(interpretation.what_to_notice).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
+      strings(interpretation.why_it_matters).length ? section("Hvorfor det betyr noe", `<ul>${strings(interpretation.why_it_matters).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
+      strings(interpretation.counterpoints).length ? section("Motpunkter", `<ul>${strings(interpretation.counterpoints).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
       languageEntries.length ? section("Språkleksikon", languageCards(languageEntries)) : ""
     ].join("");
   }
