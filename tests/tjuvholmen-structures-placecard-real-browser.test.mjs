@@ -141,6 +141,20 @@ try{
         },iconId,{timeout:15000});
       }
 
+      // A same-place canonical refresh must not transiently remove live actions.
+      const remount = await page.evaluate(async()=> {
+        const place=window.PLACES.find(p=>p.id==="tjuvholmen");
+        const sel='[data-hg-place-sheet-shell="1"] [data-pc-editorial-round] button.pc-editorial-round-button';
+        const snap=()=>[...document.querySelectorAll(sel)].map(x=>x.closest("[data-pc-editorial-round]").dataset.pcEditorialRound);
+        const before=snap();
+        await window.HGPlaceUnifiedSurface.ensure(place,{refresh:true});
+        return {before,after:snap()};
+      });
+      for(const id of ["pcObjectsIcon","pcBrandsIcon","pcCategoryCollectionIcon"]){
+        assert.equal(remount.before.filter(x=>x===id).length,1,tag+": before refresh "+id);
+        assert.equal(remount.after.filter(x=>x===id).length,1,tag+": same-place remount preserves "+id+" immediately");
+      }
+
       await page.waitForFunction(()=>{
         const image=document.querySelector("#pcCategoryCollectionIcon img");
         return image?.complete && image.naturalWidth>0;
@@ -178,3 +192,4 @@ try{
   await browser?.close();
   await new Promise(resolve=>server.close(resolve));
 }
+

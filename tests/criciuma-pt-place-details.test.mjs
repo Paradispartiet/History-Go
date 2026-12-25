@@ -61,7 +61,8 @@ test('all 42 canonical runtime places localize every approved display field with
  const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
  const actualIds=Object.keys(pack.entries);
  assert.equal(actualIds.length,42);
- let count=0;
+ let count=0, taskCount=0;
+ const taskRoots=new Set(['tasks_profile','for_na','training_profile']);
  const at=(o,path)=>path.reduce((v,k)=>v[k],o);
  for(const id of actualIds){
    const file=new URL('../data/runtime/place-open/'+id+'.json',import.meta.url);
@@ -73,6 +74,7 @@ test('all 42 canonical runtime places localize every approved display field with
      assert.equal(parent[row.path.at(-1)],row.source);
      parent[row.path.at(-1)]=row.translation;
      count++;
+     if(taskRoots.has(row.path[0]))taskCount++;
    }
    const view=localizePlaceDetails(original,'pt',pack);
    assert.deepEqual(view,expected,id);
@@ -80,7 +82,9 @@ test('all 42 canonical runtime places localize every approved display field with
    assert.deepEqual(localizePlaceDetails(view,'nb',null),original,id+' NB round trip');
    assert.deepEqual(localizePlaceDetails(view,'pt',pack),expected,id+' repeated PT localization');
  }
- assert.equal(count,2504);
+ assert.equal(taskCount,54);
+ assert.equal(count-taskCount,2504);
+ assert.equal(count,2558);
 });
 
 test('rejects missing display row and out-of-city forged entry',async()=>{
@@ -190,11 +194,12 @@ test('all runtime loaders share one cache-versioned URL for each changed display
  const extract=(s,path)=>s.match(new RegExp('["\x27]('+path.replaceAll('.','\\.')+'\\?v=[^"\x27]+)["\x27]'))?.[1];
  for(const [first,second,path] of [[app,status,'js/ui/place-popup-tabs.js'],[config,status,'dist/web/place-unified-surface.js'],[html,config,'js/i18n.js']]){
   const a=extract(first,path),b=extract(second,path);
-  assert(a&&a===b&&a.endsWith(path==="js/i18n.js"?"details-pt1":"details-pt2"),path);
+  assert(a&&a===b&&a.endsWith(path==="js/i18n.js"?"details-pt1-media1":path==="dist/web/place-unified-surface.js"?"details-pt2-media-pt1-remount1":"details-pt2-media-pt1"),path);
  }
  assert.match(status,/place-rounds-visual-collections\.js\?v=[^"]*details-pt2/);
- assert.match(app,/place-card\.js\?v=[^"]*details-pt1/);
- assert.match(html,/js\/config\.js\?v=[^"]*details-pt2/);
+ assert.match(app,/place-card\.js\?v=[^"]*details-pt1-tasks-pt1"/);
+ assert.match(html,/js\/config\.js\?v=[^"]*details-pt2-media-pt1-remount1"/);
+ assert.match(html,/place-card-image-viewer\.js\?v=[^"]*media-pt1"/);
 });
 
 test('unified Nature and landscape section uses the PT profile and restores Norwegian on language changes',async()=>{

@@ -11,6 +11,8 @@
   // Only source-matched Criciúma place content is localized here; shared
   // subject curricula, canonical ids, link parameters and rights stay intact.
   let ptPlaceView = false;
+  let ptMediaHelper = null;
+  let ptMediaPack = null;
   const ui = (nb, pt) => ptPlaceView ? pt : nb;
 
   async function localizePlacePresentation(place) {
@@ -19,11 +21,23 @@
     if (!/^pt(?:-|$)/.test(lang) || !/^criciuma_[a-z0-9_]+$/.test(text(place?.id))) return place;
     try {
       const [helper, pack] = await Promise.all([
-        import('./i18n/place-details.mjs?v=20261225-criciuma-details-pt1'),
+        import('./i18n/place-details.mjs?v=20261225-criciuma-details-pt2'),
         fetchJson('data/i18n/content/place-details/pt.json')
       ]);
       const view = helper.localizePlaceDetails(place, 'pt', pack);
       ptPlaceView = view.fagverk !== place.fagverk;
+      if (ptPlaceView) {
+        try {
+          const [mediaHelper, mediaPack] = await Promise.all([
+            import('./i18n/place-media-labels.mjs?v=20261225-criciuma-media-pt1'),
+            fetchJson('data/i18n/content/place-media/pt.json')
+          ]);
+          if (typeof mediaHelper.mediaLabel === 'function') {
+            ptMediaHelper = mediaHelper.mediaLabel;
+            ptMediaPack = mediaPack;
+          }
+        } catch { /* Keep the exact original media credits if the pack is absent. */ }
+      }
       return view;
     } catch { return place; }
   }
@@ -341,6 +355,10 @@
     section.hidden = model.concepts.length === 0 && model.emners.length === 0;
   }
 
+  function localizedMediaLabel(place, asset, field) {
+    return ptPlaceView && ptMediaHelper ? ptMediaHelper(place, asset, field, 'pt', ptMediaPack) : undefined;
+  }
+
   // Show credits for the exact active landscape/portrait files, not unrelated
   // source photos. Restrict links to the recorded Commons work and CC license.
   function renderActivePhotoCredits(place) {
@@ -354,7 +372,10 @@
           meta.licenseUrl !== norwayDeed || meta.assetType !== "documentary_photo" ||
           !text(meta.creator) || !text(meta.credit).includes(text(meta.creator)))) return "";
       const transformation = text(meta?.transformation || meta?.localCopyNote || meta?.note);
-      if (!/^bilder\/places\/[a-z0-9_/-]+\.(webp|png|jpe?g)$/i.test(path) || path.includes("..") ||
+      const approvedPath = /^bilder\/places\/[a-z0-9_/-]+\.(webp|png|jpe?g)$/i.test(path) ||
+        (/^criciuma_[a-z0-9_]+$/.test(text(place?.id)) &&
+          /^bilder\/(?:steder\/criciuma|objects\/criciuma\/source-photos)\/[a-z0-9_/-]+\.(webp|png|jpe?g)$/i.test(path));
+      if (!approvedPath || path.includes("..") ||
           (!license && !norway) || !text(meta?.creator || meta?.author) || !text(meta?.credit) || !transformation) return "";
       let source;
       try {
@@ -370,7 +391,8 @@
       const disclosure = illustration ? ui(" · Illustrasjon – ikke fotografi"," · Ilustração – não é fotografia") : "";
       const sourceLabel = illustration ? ui("Fotoreferanse","Referência fotográfica") : ui("Originalfoto","Foto original");
       const licenseUrl = norway ? norwayDeed : `https://creativecommons.org/licenses/by-sa/${license[1]}/`;
-      return `<li class="hg-active-photo-credit"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(meta.credit)}${disclosure} · <a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a> · <a href="${licenseUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(meta.license)}</a><p>${escapeHtml(transformation)}</p></li>`;
+      const displayTransformation = text(localizedMediaLabel(place, field, "transformation")) || transformation;
+      return `<li class="hg-active-photo-credit"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(meta.credit)}${disclosure} · <a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a> · <a href="${licenseUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(meta.license)}</a><p>${escapeHtml(displayTransformation)}</p></li>`;
     }).filter(Boolean);
     return rows.join("");
   }

@@ -9,7 +9,13 @@ const patterns = new Set([
   'nature_profile.themes.#', 'nature_profile.documented_species.rule',
   'destinations.#.title', 'destinations.#.desc', 'destinations.#.imageAlt',
   'destinations.#.imageMeta.disclosure', 'civication_store.#.title', 'civication_store.#.desc',
-  'civication_store.#.historicalFunction', 'civication_store.#.placeSpecificReason', 'period'
+  'civication_store.#.historicalFunction', 'civication_store.#.placeSpecificReason', 'period',
+  'tasks_profile.title', 'tasks_profile.summary', 'tasks_profile.tasks.#.title',
+  'tasks_profile.tasks.#.instruction', 'tasks_profile.tasks.#.why',
+  'for_na.title', 'for_na.before', 'for_na.now', 'for_na.change', 'for_na.look_for.#',
+  'training_profile.title', 'training_profile.summary', 'training_profile.safety',
+  'training_profile.exercises.#.title', 'training_profile.exercises.#.instruction',
+  'training_profile.exercises.#.why'
 ]);
 const roots = new Set([...patterns].map(p=>p.split('.')[0]));
 const prefixes = new Set([...patterns].flatMap(p=>p.split('.').map((_,i)=>p.split('.').slice(0,i+1).join('.'))));

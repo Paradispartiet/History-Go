@@ -67,6 +67,16 @@
     const owner = image.closest(".pc-editorial-round-slot, .pc-structure-member, .pc-object-member, .pc-person, .pc-round-gallery-item, .pc-heading-hero");
     const detail = owner?.querySelector(".pc-photo-caption, .pc-round-gallery-caption, .pc-person-name")?.textContent;
     const credit = image.dataset.credit || image.dataset.imageCredit || owner?.querySelector(".pc-round-gallery-credit, .pc-object-credit, .pc-structure-credit")?.textContent;
+    const place = window.HGPlaceUnifiedSurface?.currentPlace?.();
+    const asset = image.id === "pcHeaderImage" ? "image" : image.id === "pcFrontImage" ? "frontImage" : "";
+    let exactAsset = false;
+    if (asset && place?.id === card.dataset.currentPlaceId && place[asset]) {
+      try { exactAsset = new URL(place[asset], document.baseURI).href === (image.currentSrc || image.src); }
+      catch { /* Leave unrelated and stale images unchanged. */ }
+    }
+    const canonicalCredit = exactAsset ? place[asset + "Meta"]?.credit : "";
+    const mediaCredit = canonicalCredit && window.HG_I18N?.localizeMediaLabel?.(place, asset, "credit");
+    const displayCredit = value => canonicalCredit && value === canonicalCredit ? (mediaCredit || value) : value;
     const parts = [];
     if (aerial && figure) {
       parts.push(figure.textContent.split(" · ")[0].trim());
@@ -78,7 +88,6 @@
       }
     }
     if (!parts.length) {
-      const place = window.HGPlaceUnifiedSurface?.currentPlace?.();
       const hero = image.id === "pcHeaderImage" && place?.id === card.dataset.currentPlaceId;
       parts.push(image.dataset.caption || detail || (hero && (place.imageMeta?.caption || place.imageCaption)) ||
         (image.id === "pcFrontImage" && (place?.frontImageMeta?.caption || place?.frontImageCaption)) ||
@@ -91,7 +100,7 @@
       parts.push("Illustrasjon");
     }
     if (credit) parts.push(credit);
-    return [...new Set(parts.filter(Boolean))].join(" · ");
+    return [...new Set(parts.filter(Boolean).map(displayCredit))].join(" · ");
   }
 
   function originalCredit(image) {
@@ -277,6 +286,7 @@
     pending = true;
     requestAnimationFrame(sync);
   }
+  window.addEventListener("hg:langchange", schedule);
   const resize = new ResizeObserver(schedule);
   resize.observe(card);
   const observer = new MutationObserver(records => {
