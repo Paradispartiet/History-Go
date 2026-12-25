@@ -237,9 +237,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     const runtimeError = assertCriticalIndexRuntime();
     if (runtimeError) throw runtimeError;
 
-    markAppReady();
-    window.HistoryGoAHAAuth?.startAutosave?.();
-    releaseQueuedToasts();
+    // Keep loading UI until every required first-route runtime is available.
+    // appReady listeners start optional post-ready scripts; firing them here
+    // competes with the remaining critical script loads and permits early taps.
+    window.__HG_BOOT_STAGE__ = "firstRouteDependencies";
 
     // QuizEngine lastes fra app-entry (samme kanal som resten av index-runtime).
     // Må være tilgjengelig før AppRouter kan route til #/quiz, og før bootBackground
@@ -270,7 +271,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadHistoricalRoutesRuntime", () => loadScriptOnce("js/historical-routes.js"));
     await safeRun("loadRoutesRuntime", () => loadScriptOnce("js/routes.js?v=20261017-footer-actions1"));
 
-    await safeRun("HGAppRouter.start", () => window.HGAppRouter?.start?.());
+    // Keep readiness events adjacent: all quiz, NextUp and route APIs have
+    // loaded before consumers or onboarding can observe appReady.
+    if (typeof window.HGAppRouter?.start !== "function") {
+      throw new Error("AppRouter mangler før første navigasjon");
+    }
+    window.__HG_BOOT_STAGE__ = "firstRouteStart";
+    markAppReady();
+    await safeRun("HGAppRouter.start", () => window.HGAppRouter.start());
+    if (window.__HG_ROUTER_STARTED__ !== true) {
+      throw new Error("AppRouter signaliserte ikkje klar navigasjon");
+    }
+    window.__HG_BOOT_STAGE__ = "interactive";
+    window.HistoryGoAHAAuth?.startAutosave?.();
+    releaseQueuedToasts();
 
     // Ikke blokker app-ready på søk/tunge bakgrunnsdata. Ruteruntime må derimot
     // finnes før HGRoutes.init planlegges.

@@ -82,7 +82,9 @@ try{
     routerReady:window.__HG_ROUTER_STARTED__??null,openPlaceCard:typeof window.openPlaceCard,
     pcFrontImage:!!document.getElementById("pcFrontImage"),maplibre:typeof window.maplibregl,
     appLoadError:window.__HG_APP_LOAD_ERROR__?.message?.slice(0,500)??null,
-    runtimeMissing:window.__HG_INDEX_RUNTIME_MISSING__??null
+    runtimeMissing:window.__HG_INDEX_RUNTIME_MISSING__??null,
+    bootStage:window.__HG_BOOT_STAGE__??null,lastErrorLabel:window.__HG_LAST_ERROR__?.label??null,
+    firstRouteScripts:Array.from(document.scripts).filter(s=>/\/(hg_unlocks|hgDebates|hgReads|answer-shuffle|quizzes|hgNavigator|nextUpRuntime|historical-routes|routes)\.js(?:\?|$)/.test(s.src)).map(s=>({file:new URL(s.src).pathname,loaded:s.dataset.hgLoaded==="1"}))
    })).catch(()=>null);
    const blocker={width,reason:"Native index/app boot unavailable",stage:bootStage,error:String(e).slice(0,380),pageErrors:errs.slice(0,6),readiness,criticalFailures:criticalFailures.slice(0,10)};
    report.blockers.push(blocker);

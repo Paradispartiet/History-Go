@@ -86,3 +86,14 @@ test("style separates standard from art and never changes the PlaceCard resolver
  const code=fs.readFileSync("js/ui/place-map-logos.js","utf8");
  assert.doesNotMatch(code,/place-map-icon-tiers|standardMapIcon/);
 });
+
+test("app-ready is emitted only after the first route dependencies and requires a started router",()=>{
+ const app=fs.readFileSync("js/app.js","utf8"),ready=app.indexOf("markAppReady();"),start=app.indexOf('safeRun("HGAppRouter.start"');
+ for(const owner of ["loadHGUnlocks","loadHGDebates","loadHGReads","loadQuizAnswerShuffle","loadQuizzes","initQuizEngine","loadNextUpRuntime","loadHistoricalRoutesRuntime","loadRoutesRuntime"]){
+  const pos=app.indexOf('safeRun("'+owner+'"');assert.ok(pos>=0&&pos<ready,owner+" before appReady");
+ }
+ assert.ok(ready<start);
+ assert.match(app,/if \(window\.__HG_ROUTER_STARTED__ !== true\) \{\s*throw new Error/);
+ const diagnostic=fs.readFileSync("tests/index-real-touch-debug-browser.mjs","utf8");
+ assert.match(diagnostic,/async function ready\(page\).*__HG_APP_READY__===true&&window\.__HG_ROUTER_STARTED__===true/);
+});
