@@ -44,7 +44,28 @@ test("source assets and explicit assignments match reviewed binaries and canonic
   const b=fs.readFileSync(x.src);
   assert.equal(crypto.createHash("sha256").update(b).digest("hex"),x.sha256);
   assert.equal(crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex"),x.gitBlob);
-  assert.equal(variants.filter(v=>v.placeId===x.placeId&&v.src===x.src&&v.gitBlob===x.gitBlob&&v.visualReview?.approved===true).length,1);
+  const matching=variants.filter(v=>v.placeId===x.placeId&&v.src===x.src&&v.gitBlob===x.gitBlob);
+  assert.equal(matching.length,1,`unique exact visual review for ${key}`);
+  const review=matching[0].visualReview;
+  if(review?.approved===true) continue;
+  // A source-approved place can have a superseded symbolic variant retained
+  // exclusively as an already registered shared fallback, not as current art.
+  assert.equal(x.tier,"standard");
+  assert.equal(review?.approved,false);
+  assert.equal(review.status,"superseded");
+  assert.equal(review.reviewedGitBlob,x.gitBlob);
+  assert.ok(review.note?.trim()&&review.date&&review.reference);
+  assert.equal(data.standardIcons.filter(a=>a.type===x.type&&a.sourcePlaceId===x.placeId&&a.src===x.src&&a.gitBlob===x.gitBlob&&a.sha256===x.sha256).length,1);
+  const current=reg.approved.filter(a=>a.placeId===x.placeId);
+  assert.equal(current.length,1);
+  assert.notEqual(current[0].src,x.src);
+  const replacement=variants.filter(v=>v.placeId===x.placeId&&v.src===current[0].src&&v.visualReview?.approved===true);
+  assert.equal(replacement.length,1);
+  assert.equal(replacement[0].visualReview.reviewedGitBlob,replacement[0].gitBlob);
+  const next=fs.readFileSync(replacement[0].src);
+  assert.equal(crypto.createHash("sha1").update(Buffer.from("blob "+next.length+"\0")).update(next).digest("hex"),replacement[0].gitBlob);
+  assert.notEqual(policy.classify(x.placeId,current[0].src).tier,"standard");
+  assert.deepEqual(policy.fallback(x.placeId),{src:x.src,tier:"standard",scope:"type",type:x.type});
  }
  const ids=new Set();
  for(const a of data.assignments){
