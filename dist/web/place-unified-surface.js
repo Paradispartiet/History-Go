@@ -140,35 +140,59 @@
   var ownerSelector = '[data-hg-place-sheet-owner="chronology"]';
   var text3 = (value) => String(value != null ? value : "").trim();
   var escapeHtml3 = (value) => text3(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-  function mountCanonicalChronology(container, place) {
+  function rowsForPlace(placeId2) {
     var _a;
-    container.querySelectorAll(ownerSelector).forEach((node) => node.remove());
-    const placeId2 = text3(place == null ? void 0 : place.id);
     const articles = ((_a = runtime3.LEKSIKON_BY_PLACE) == null ? void 0 : _a[placeId2]) || [];
     const seen = /* @__PURE__ */ new Set();
-    const rows2 = articles.filter((article) => !text3(article.place_id || article.place) || text3(article.place_id || article.place) === placeId2).flatMap((article) => Array.isArray(article.chronology) ? article.chronology : []).filter((row) => row && typeof row === "object" && !Array.isArray(row)).filter((row) => {
+    return articles.filter((article) => !text3(article.place_id || article.place) || text3(article.place_id || article.place) === placeId2).flatMap((article) => Array.isArray(article.chronology) ? article.chronology : []).filter((row) => row && typeof row === "object" && !Array.isArray(row)).filter((row) => {
       const key = [row.year || row.date || row.period, row.title || row.text || row.event].map(text3).join("|");
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     }).sort((a, b) => (Number(a.year) || 0) - (Number(b.year) || 0));
+  }
+  var displayRow = (row, placeId2) => {
+    var _a, _b;
+    return ((_b = (_a = runtime3.HG_I18N) == null ? void 0 : _a.localizeChronology) == null ? void 0 : _b.call(_a, row, placeId2)) || row;
+  };
+  function mountCanonicalChronology(container, place) {
+    var _a, _b;
+    container.querySelectorAll(ownerSelector).forEach((node) => node.remove());
+    const placeId2 = text3(place == null ? void 0 : place.id);
+    const rows2 = rowsForPlace(placeId2);
     if (!rows2.length) return null;
-    const html = rows2.map((row) => {
+    const displayRows = rows2.map((row) => displayRow(row, placeId2));
+    const translated = displayRows.some((row, i) => row !== rows2[i]);
+    const heading = translated ? ((_b = (_a = runtime3.HG_I18N) == null ? void 0 : _a.t) == null ? void 0 : _b.call(_a, "ui.place.chronology", "Kronologi")) || "Kronologi" : "Kronologi";
+    const html = displayRows.map((row, index) => {
+      var _a2, _b2;
+      const sourceLabel = row !== rows2[index] ? ((_b2 = (_a2 = runtime3.HG_I18N) == null ? void 0 : _a2.t) == null ? void 0 : _b2.call(_a2, "ui.place.chronologySource", "Kilde")) || "Kilde" : "Kilde";
       const title = text3(row.title || row.text || row.event);
       const summary = text3(row.summary || row.description || row.desc || row.text);
       const sources = Array.isArray(row.sources) ? row.sources : [];
       const links = sources.map((source) => {
-        const item = typeof source === "string" ? { url: source, title: "Kilde" } : source;
+        const item = typeof source === "string" ? { url: source, title: sourceLabel } : source;
         const url = text3(item == null ? void 0 : item.url);
         if (!/^https:\/\//.test(url)) return "";
-        return `<a href="${escapeHtml3(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml3(item.title || "Kilde")} \u2197</a>`;
+        return `<a href="${escapeHtml3(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml3(item.title || sourceLabel)} \u2197</a>`;
       }).filter(Boolean).join(" \xB7 ");
       return `<article class="hg-place-timeline-item"><span class="hg-place-timeline-marker" aria-hidden="true"></span><div class="hg-place-timeline-copy"><span class="hg-place-timeline-period">${escapeHtml3(row.period || row.year || row.date)}</span><strong>${escapeHtml3(title)}</strong>${summary && summary !== title ? `<p>${escapeHtml3(summary)}</p>` : ""}${links ? `<p>${links}</p>` : ""}</div></article>`;
     }).join("");
     container.hidden = false;
-    container.insertAdjacentHTML("beforeend", `<section class="hg-section hg-place-section hg-place-history-section" data-hg-place-sheet-owner="chronology"><h3>Kronologi</h3><div class="hg-place-timeline">${html}</div></section>`);
+    container.insertAdjacentHTML("beforeend", `<section class="hg-section hg-place-section hg-place-history-section" data-hg-place-sheet-owner="chronology" data-chronology-localized="${translated ? "1" : "0"}"><h3>${escapeHtml3(heading)}</h3><div class="hg-place-timeline">${html}</div></section>`);
     return container.querySelector(ownerSelector);
   }
+  runtime3.addEventListener("hg:langchange", () => {
+    var _a;
+    const shell4 = document.querySelector('#placeCard [data-hg-place-sheet-shell="1"]');
+    const slot2 = shell4 == null ? void 0 : shell4.querySelector("[data-hg-place-sheet-history]");
+    const owner = slot2 == null ? void 0 : slot2.querySelector(ownerSelector);
+    const id = text3(shell4 == null ? void 0 : shell4.dataset.placeId);
+    if (!id || !slot2 || slot2.hidden || !owner) return;
+    if (owner.dataset.chronologyLocalized === "1" || rowsForPlace(id).some((row) => displayRow(row, id) !== row)) {
+      (_a = mountCanonicalChronology(slot2, { id })) == null ? void 0 : _a.classList.add("pc-sheet-canonical-history");
+    }
+  });
 
   // js/ui/place-sheet/sections/stories.ts
   var runtime4 = window;

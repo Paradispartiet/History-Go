@@ -7,6 +7,7 @@
   const INSTALL_FLAG = "__HG_PLACE_POPUP_TABS_INSTALLED__";
   const DECORATED_ATTR = "data-hg-place-tabs";
   const readingByPopup = new WeakMap();
+  const chronologyByPopup = new WeakMap();
   const TAB_DEFS = Object.freeze([
     ["about", "Om"],
     ["history", "Historie"],
@@ -193,16 +194,26 @@
     ].join("");
   }
 
-  function renderTimeline(rows) {
+  function renderTimeline(rows, placeId) {
     const normalized = uniqueBy(list(rows).filter(Boolean), row => [row?.date, row?.year, row?.period, row?.desc].map(text).join("|"))
       .sort((a, b) => (Number(a?.year || String(a?.date || "").slice(0, 4)) || 0) - (Number(b?.year || String(b?.date || "").slice(0, 4)) || 0));
     if (!normalized.length) return "";
-    return `<div class="hg-place-tab-timeline">${normalized.map(row => {
+    return `<div class="hg-place-tab-timeline">${normalized.map(source => {
+      const row = global.HG_I18N?.localizeChronology?.(source, placeId) || source;
       const when = text(row?.date || row?.year || row?.period || "Tidslag");
       const title = text(row?.title || row?.label || (row?.period !== when ? row?.period : ""));
       const desc = text(row?.desc || row?.summary || row?.description);
       return `<article class="hg-place-tab-timeline-item"><span>${esc(when)}</span><div>${title ? `<strong>${esc(title)}</strong>` : ""}${desc ? `<p>${esc(desc)}</p>` : ""}</div></article>`;
     }).join("")}</div>`;
+  }
+
+  function chronologyLocalized(rows, placeId) {
+    return rows.some(row => row && global.HG_I18N?.localizeChronology && global.HG_I18N.localizeChronology(row, placeId) !== row);
+  }
+
+  function renderTimelineSection(rows, placeId) {
+    const title = chronologyLocalized(rows, placeId) ? global.HG_I18N?.t?.("ui.place.timeline", "Tidslinje") || "Tidslinje" : "Tidslinje";
+    return section(title, renderTimeline(rows, placeId));
   }
 
   function renderStories(stories, legacyStories) {
@@ -510,8 +521,12 @@
     });
 
     append(tabs.panels.about, renderAbout(main, place?.popupDesc || place?.description || place?.desc), "leksikon-about");
-    const timeline = renderTimeline([...list(main?.chronology), ...extras.flatMap(article => list(article?.chronology))]);
-    if (timeline) append(tabs.panels.history, section("Tidslinje", timeline), "chronology");
+    const chronologyRows = [...list(main?.chronology), ...extras.flatMap(article => list(article?.chronology))];
+    const timeline = renderTimelineSection(chronologyRows, placeId);
+    if (timeline) {
+      append(tabs.panels.history, timeline, "chronology");
+      chronologyByPopup.set(popup, { panel: tabs.panels.history, rows: chronologyRows, placeId, localized: chronologyLocalized(chronologyRows, placeId) });
+    }
     if (buckets.history.length) append(tabs.panels.history, section("Historie og bruksspor", cards(buckets.history)), "history-articles");
     const events = [...list(main?.events?.politics_society), ...buckets.events];
     if (events.length) append(tabs.panels.history, section("Hendelser og samfunn", cards(events)), "events");
@@ -604,6 +619,13 @@
 
   global.addEventListener?.("hg:langchange", () => {
     for (const popup of document.querySelectorAll(".hg-popup.place-popup-v2")) {
+      const chronology = chronologyByPopup.get(popup);
+      const timelineHolder = chronology?.panel?.querySelector('[data-generated="chronology"]');
+      if (timelineHolder?.isConnected) {
+        const localized = chronologyLocalized(chronology.rows, chronology.placeId);
+        if (localized || chronology.localized) timelineHolder.innerHTML = renderTimelineSection(chronology.rows, chronology.placeId);
+        chronology.localized = localized;
+      }
       const reading = readingByPopup.get(popup);
       const holder = reading?.panel?.querySelector('[data-generated="reading"]');
       if (holder?.isConnected) holder.innerHTML = renderLesespor(reading.items, reading.placeId);
