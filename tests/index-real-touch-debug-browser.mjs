@@ -121,7 +121,32 @@ async function backToMap(page){
  console.log('BACK TO MAP '+page.url());
 }
 async function exerciseFavoriteMapPicker(page, favoriteId) {
- await page.waitForFunction(() => !!document.querySelector('.map-controls .hg-map-favorite-filter #hgMapFavoriteTrigger'),null,{timeout:15000});
+ try {
+  await page.waitForFunction(() => !!document.querySelector('.map-controls .hg-map-favorite-filter #hgMapFavoriteTrigger'),null,{timeout:15000});
+ } catch (error) {
+  // Preserve the original timeout and failure. Record only DOM/bootstrap state
+  // needed to distinguish an unloaded optional module from a replaced map dock.
+  const evidence = await page.evaluate(() => {
+   const describe = (el) => {
+    if (!el) return null;
+    const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+    return {id:el.id,cls:String(el.className),connected:el.isConnected,parent:el.parentElement?.className||'',hidden:el.hidden,display:s.display,visibility:s.visibility,rect:{x:r.x,y:r.y,width:r.width,height:r.height}};
+   };
+   return {
+    href:location.href,ready:window.__HG_APP_READY__===true,router:window.__HG_ROUTER_STARTED__===true,
+    mapApi:!!window.HGMap,hasMap:!!window.HGMap?.getMap?.(),pickerApi:!!window.HGHomeFavoriteMapPicker,
+    lastBootError:window.__HG_LAST_ERROR__?.label||null,
+    bodyClass:document.body?.className||'',docks:[...document.querySelectorAll('.map-controls')].map(dock=>({dock:describe(dock),category:describe(dock.querySelector('.hg-map-category-filter')),host:describe(dock.querySelector('.hg-map-favorite-filter')),trigger:describe(dock.querySelector('#hgMapFavoriteTrigger'))})),
+    triggers:[...document.querySelectorAll('#hgMapFavoriteTrigger')].map(describe),
+    panels:[...document.querySelectorAll('#hgHomeFavoriteMapPicker')].map(describe),
+    pickerScripts:[...document.scripts].filter(script=>script.src.includes('home-favorite-map-picker.js')).map(script=>({src:script.src,connected:script.isConnected})),
+    pickerPromiseKeys:Object.keys(window.__HG_SCRIPT_PROMISES__||{}).filter(key=>key.includes('home-favorite-map-picker.js')),
+    favoriteCount:window.HGFavoritePlaces?.count?.()??null
+   };
+  }).catch(e => ({diagnosticError:String(e)}));
+  console.error('FAVORITE DOCK TIMEOUT '+JSON.stringify(evidence));
+  throw error;
+ }
  const button=page.locator('#hgMapFavoriteTrigger');
  assert.equal(await button.evaluate(el=>el.closest('.map-controls')!==null),true);
  await tap(page,'#hgMapFavoriteTrigger');
