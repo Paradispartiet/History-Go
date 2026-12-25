@@ -161,6 +161,3 @@ test("områdeeierskap bruker canonical placeScope, ikke koordinatrollen", () => 
   assert.match(checklist, /coordRole[\s\S]{0,180}gir aldri dialekt-eierskap/i);
   assert.doesNotMatch(contract, /coordRole:\s*"area_anchor"[^\n]*primær/i);
 });
-
-// The shared language loader also owns the source-bound Portuguese place and quiz display.
-import "./criciuma-pt-language-i18n.test.mjs";
