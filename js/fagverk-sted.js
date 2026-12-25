@@ -12,6 +12,7 @@
   // subject curricula, canonical ids, link parameters and rights stay intact.
   let ptPlaceView = false;
   let ptMediaHelper = null;
+  let ptMediaAsset = null;
   let ptMediaPack = null;
   const ui = (nb, pt) => ptPlaceView ? pt : nb;
 
@@ -29,11 +30,12 @@
       if (ptPlaceView) {
         try {
           const [mediaHelper, mediaPack] = await Promise.all([
-            import('./i18n/place-media-labels.mjs?v=20261225-criciuma-media-pt1'),
+            import('./i18n/place-media-labels.mjs?v=20261225-criciuma-media-pt2-svg1'),
             fetchJson('data/i18n/content/place-media/pt.json')
           ]);
           if (typeof mediaHelper.mediaLabel === 'function') {
             ptMediaHelper = mediaHelper.mediaLabel;
+            ptMediaAsset = mediaHelper.mediaAsset;
             ptMediaPack = mediaPack;
           }
         } catch { /* Keep the exact original media credits if the pack is absent. */ }
@@ -508,7 +510,12 @@
       const imageUrl = text(place?.popupImage || place?.cardImage || place?.image);
       const image = document.getElementById('fagverkPlaceImage');
       if (imageUrl && image) {
-        image.src = imageUrl;
+        const asset = imageUrl === place.image ? 'image' : imageUrl === place.frontImage ? 'frontImage' : '';
+        const display = ptPlaceView && asset && ptMediaAsset ? ptMediaAsset(place, asset, 'pt', ptMediaPack) : imageUrl;
+        if (display !== imageUrl) image.addEventListener('error', () => {
+          if (image.getAttribute('src') === display) image.src = imageUrl;
+        }, { once:true });
+        image.src = display || imageUrl;
         image.alt = title;
         image.hidden = false;
       }
