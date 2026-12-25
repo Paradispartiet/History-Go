@@ -1089,7 +1089,7 @@ for (const place of list(global.PLACES)) {
       const filter = panel.querySelector('[data-language-filter][aria-pressed="true"]')?.getAttribute("data-language-filter");
       panel.innerHTML = renderLanguagePanel(context.place, context.article, context.atlas, context.sourceFile);
       if (filter && filter !== "all") panel.querySelectorAll("[data-language-filter]").forEach(button => {
-        if (button.getAttribute("data-language-filter") === filter) button.click();
+        if (button instanceof HTMLElement && button.getAttribute("data-language-filter") === filter) button.click();
       });
     });
   });
