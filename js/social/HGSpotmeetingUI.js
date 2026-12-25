@@ -495,12 +495,39 @@
       origin.target.isConnected && origin.target.contains(button);
     if (!result?.ok) {
       if (current) {
-        button.disabled = false;
-        origin.target.innerHTML = renderStatus('Kunne ikke sende møteforslag akkurat nå.', 'error');
+        const reason = String(result?.reason || '');
+        const message = reason === 'backend_not_enabled'
+          ? 'Møteforslag er ikke aktivert på serveren ennå.'
+          : reason === 'duplicate_active_invite'
+            ? 'Du har allerede sendt et aktivt forslag. Se Mine møter.'
+            : reason === 'rate_limited'
+              ? 'Vent litt før du sender et nytt møteforslag.'
+              : reason === 'recipient_unavailable' || reason === 'interaction_blocked' || reason === 'moderation_restricted'
+                ? 'Møteforslaget kan ikke sendes til denne profilen akkurat nå.'
+                : reason === 'not_authenticated' || reason === 'supabase_auth_unavailable'
+                  ? 'Logg inn med AHA på nytt før du sender møteforslag.'
+                  : reason === 'database_unavailable' || reason === 'backend_unavailable' || reason === 'network_error'
+                    ? 'Møtes-serveren svarer ikke akkurat nå. Prøv igjen senere.'
+                    : 'Kunne ikke sende møteforslag akkurat nå.';
+        const card = button.closest('.hg-spotmeeting-candidate');
+        const content = card?.firstElementChild;
+        if (content) {
+          content.querySelector('[data-hg-spotmeeting-send-error]')?.remove();
+          const feedback = root.document.createElement('p');
+          feedback.className = 'hg-spotmeeting-status';
+          feedback.setAttribute('data-hg-spotmeeting-send-error', '1');
+          feedback.setAttribute('role', 'status');
+          feedback.textContent = message;
+          content.appendChild(feedback);
+        }
+        button.disabled = reason === 'duplicate_active_invite' || reason === 'recipient_unavailable' ||
+          reason === 'interaction_blocked' || reason === 'moderation_restricted';
+        if (reason === 'duplicate_active_invite') button.textContent = 'Allerede sendt';
       }
       return result;
     }
     if (current) {
+      button.closest('.hg-spotmeeting-candidate')?.querySelector('[data-hg-spotmeeting-send-error]')?.remove();
       button.textContent = 'Sendt';
       button.disabled = true;
     }
