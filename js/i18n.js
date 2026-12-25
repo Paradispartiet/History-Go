@@ -34,6 +34,9 @@
   let fallbackDict = {};
   let currentPlaceDict = {};
   let currentQuizDict = null;
+  let currentReadingDict = null;
+  let currentLanguageDict = null;
+  let currentStoryDict = null;
   let i18nObserver = null;
   let i18nApplying = false;
   let i18nApplyQueued = false;
@@ -110,17 +113,119 @@
     }
   }
 
+  // The Portuguese reading trail is an optional display-only sidecar.
+  // Source identity, type, text and source URL must match the canonical row.
+  async function loadReadingTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const data = await loadContentJson("readings", lang);
+      return data?.version === 1 && data.language === lang && data.entries && typeof data.entries === "object" ? data : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function localizeReading(item) {
+    if (!item || currentReadingDict?.language !== currentLang) return item;
+    const id = item.id;
+    if (typeof id !== "string" || !Object.prototype.hasOwnProperty.call(currentReadingDict.entries, id)) return item;
+    const entry = currentReadingDict.entries[id];
+    const source = [id, item.title, item.type, item.relevance, item.url];
+    if (!Array.isArray(entry?.source) || entry.source.length !== source.length ||
+        source.some((value, i) => typeof value !== "string" || value !== entry.source[i]) ||
+        !["title", "type", "relevance"].every(key => typeof entry[key] === "string" && entry[key].trim())) return item;
+    return { ...item, title: entry.title, type: entry.type, relevance: entry.relevance };
+  }
+
+  // Place-language translations are presentation views, bound to the reviewed source.
+  async function loadLanguageTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const data = await loadContentJson("language", lang);
+      return data?.version === 1 && data.language === lang && data.entries && data.places ? data : null;
+    } catch { return null; }
+  }
+
+  function localizeLanguageTitle(article, sourceFile) {
+    if (!article || currentLanguageDict?.language !== currentLang) return article?.title;
+    const placeId = article.place_id;
+    if (typeof placeId !== "string" || !Object.prototype.hasOwnProperty.call(currentLanguageDict.places, placeId)) return article.title;
+    const row = currentLanguageDict.places[placeId];
+    return row?.sourceTitle === article.title && row?.sourceFile === sourceFile && typeof row.title === "string" && row.title.trim() ? row.title : article.title;
+  }
+
+  function localizeLanguageEntry(entry) {
+    if (!entry || currentLanguageDict?.language !== currentLang || typeof entry.id !== "string" || !Object.prototype.hasOwnProperty.call(currentLanguageDict.entries, entry.id)) return entry;
+    const row = currentLanguageDict.entries[entry.id], source = row?.source, translated = row?.translation;
+    if (!source || !translated || !["id", "term", "type", "meaning", "context"].every(key => source[key] === entry[key])) return entry;
+    const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    if (!equal(source.tags ?? null, entry.tags ?? null) || !Array.isArray(source.sources) || !Array.isArray(entry.sources) || source.sources.length !== entry.sources.length || !source.sources.every((s,i) => s.url === entry.sources[i]?.url && s.label === entry.sources[i]?.label)) return entry;
+    if (!["meaning", "context"].every(key => typeof translated[key] === "string" && translated[key].trim()) || !Array.isArray(translated.tags) || translated.tags.length !== (entry.tags?.length || 0) || translated.tags.some(t => typeof t !== "string" || !t.trim()) || !Array.isArray(translated.sources) || translated.sources.length !== entry.sources.length || !translated.sources.every((s,i) => s.url === entry.sources[i].url && typeof s.label === "string" && s.label.trim())) return entry;
+    const view = { ...entry, meaning: translated.meaning, context: translated.context, sources: entry.sources.map((s,i) => ({ ...s, label: translated.sources[i].label })) };
+    if (Array.isArray(entry.tags)) view.tags = translated.tags.slice();
+    return view;
+  }
+
+  async function loadStoryTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const data = await loadContentJson("stories", lang);
+      return data?.version === 1 && data.language === lang && data.entries && typeof data.entries === "object" ? data : null;
+    } catch { return null; }
+  }
+
+  function stableStoryValue(value) {
+    if (Array.isArray(value)) return value.map(stableStoryValue);
+    if (value && typeof value === "object") return Object.fromEntries(Object.keys(value).sort().map(key => [key, stableStoryValue(value[key])]));
+    return value ?? null;
+  }
+
+  function sameStoryValue(a, b) {
+    return JSON.stringify(stableStoryValue(a)) === JSON.stringify(stableStoryValue(b));
+  }
+
+  function localizeStory(story) {
+    if (!story || currentStoryDict?.language !== currentLang) return story;
+    const id = story.id;
+    if (typeof id !== "string" || !Object.prototype.hasOwnProperty.call(currentStoryDict.entries, id)) return story;
+    const entry = currentStoryDict.entries[id], source = entry?.source, tr = entry?.translation;
+    const fields = ["id", "title", "summary", "story", "arc", "episode", "sources", "tags"];
+    if (!source || !tr || !fields.every(key => Object.prototype.hasOwnProperty.call(source, key) && sameStoryValue(story[key], source[key]))) return story;
+    const isText = value => typeof value === "string" && !!value.trim();
+    if (!["title", "summary", "story"].every(k => isText(tr[k])) ||
+        !tr.arc || !["start", "middle", "end"].every(k => isText(tr.arc[k])) ||
+        (source.episode == null ? tr.episode !== null : !tr.episode || !["action", "consequence", "date"].every(k => isText(tr.episode[k])) || !Array.isArray(tr.episode.actors) || tr.episode.actors.length !== source.episode.actors.length || !tr.episode.actors.every(isText)) ||
+        !Array.isArray(story.tags) || !Array.isArray(tr.tags) || tr.tags.length !== story.tags.length || !tr.tags.every(isText) ||
+        !Array.isArray(story.sources) || !Array.isArray(tr.sources) || tr.sources.length !== story.sources.length ||
+        !tr.sources.every((s, i) => s?.url === story.sources[i]?.url && isText(s.title))) return story;
+    return { ...story, title: tr.title, summary: tr.summary, story: tr.story,
+      arc: { ...story.arc, start: tr.arc.start, middle: tr.arc.middle, end: tr.arc.end },
+      episode: tr.episode == null ? story.episode : { ...story.episode, action: tr.episode.action, consequence: tr.episode.consequence, date: tr.episode.date, actors: [...tr.episode.actors] },
+      tags: [...tr.tags], sources: story.sources.map((s, i) => ({ ...s, title: tr.sources[i].title })) };
+  }
+
   function fingerprint(q){return JSON.stringify([q.id,q.quiz_id,q.question,q.options,q.answer,q.answerIndex,q.knowledge??null,q.explanation??null,q.claim_id,q.canonical_claim,q.primary_knowledge_unit_id,q.knowledge_unit_ids]);}
 
-  function findQuizEntry(q,pack){
+  // Generated cards may carry different, independently reviewed knowledge-unit links.
+  // A card-specific checksum is only accepted for that card and source question,
+  // with every other field still identical to the canonical quiz entry.
+  function matchesReviewedQuizCardSource(entry,q,reviewedCardSource){
+   if(typeof reviewedCardSource!=="string"||reviewedCardSource!==fingerprint(q))return false;
+   try {
+    const canonical=JSON.parse(entry.source), reviewed=JSON.parse(reviewedCardSource);
+    return Array.isArray(canonical)&&canonical.length===12&&Array.isArray(reviewed)&&reviewed.length===12&&JSON.stringify(canonical.slice(0,10))===JSON.stringify(reviewed.slice(0,10));
+   } catch {return false;}
+  }
+
+  function findQuizEntry(q,pack,reviewedCardSource){
    const entry=pack?.entries?.[q.quiz_id];
-   if(!entry||entry.source!==fingerprint(q)||typeof entry.question!=="string"||!entry.question.trim()||typeof entry.knowledge!=="string"||!Array.isArray(q.options)||!Array.isArray(entry.options)||entry.options.length!==q.options.length||entry.options.some(x=>typeof x!=="string"||!x.trim())||new Set(entry.options).size!==entry.options.length||new Set(q.options).size!==q.options.length)return null;
+   if(!entry||(entry.source!==fingerprint(q)&&!matchesReviewedQuizCardSource(entry,q,reviewedCardSource))||typeof entry.question!=="string"||!entry.question.trim()||typeof entry.knowledge!=="string"||!Array.isArray(q.options)||!Array.isArray(entry.options)||entry.options.length!==q.options.length||entry.options.some(x=>typeof x!=="string"||!x.trim())||new Set(entry.options).size!==entry.options.length||new Set(q.options).size!==q.options.length)return null;
    return entry;
   }
 
-  function quizQuestionView(q,pack,presentation){
+  function quizQuestionView(q,pack,presentation,reviewedCardSource){
    const original={question:q.question??q.text??"",options:presentation.options,answerIndex:presentation.answerIndex,knowledge:q.knowledge??q.explanation??""};
-   const entry=findQuizEntry(q,pack);
+   const entry=findQuizEntry(q,pack,reviewedCardSource);
    if(!entry)return original;
    const order=presentation.options.map(opt=>q.options.indexOf(opt));
    if(order.length!==q.options.length||order.some(i=>i<0)||new Set(order).size!==order.length||order[presentation.answerIndex]!==q.answerIndex)return original;
@@ -132,8 +237,15 @@
    if(!card||!pack||card.targetId!==pack.targetId||!title||title.sourceTitle!==card.title||title.sourceSubtitle!==card.subtitle||!Array.isArray(card.questions)||!card.questions.length)return card;
    const questions=[];
    for(const q of card.questions){
-    if(q.sourceQuestionId!==q.id||q.sourceQuizId!==q.quiz_id||!findQuizEntry(q,pack))return card;
-    const view=quizQuestionView(q,pack,{options:q.options,answerIndex:q.answerIndex});
+    // Older generated cards retain the canonical identities in sourceQuestionId/
+    // sourceQuizId rather than duplicating id/quiz_id. Reconstruct only for
+    // validation; all source text, answers, and knowledge links must still
+    // match the exact existing quiz entry fingerprint.
+    const source=q.id==null&&q.quiz_id==null&&typeof q.sourceQuestionId==="string"&&q.sourceQuestionId&&typeof q.sourceQuizId==="string"&&q.sourceQuizId
+      ? {...q,id:q.sourceQuestionId,quiz_id:q.sourceQuizId}:q;
+    const reviewed = title.cardSources && Object.prototype.hasOwnProperty.call(title.cardSources,q.sourceQuizId) ? title.cardSources[q.sourceQuizId] : undefined;
+    if(q.sourceQuestionId!==source.id||q.sourceQuizId!==source.quiz_id||!findQuizEntry(source,pack,reviewed))return card;
+    const view=quizQuestionView(source,pack,{options:q.options,answerIndex:q.answerIndex},reviewed);
     questions.push({...q,question:view.question,options:view.options,answer:view.options[view.answerIndex],knowledge:view.knowledge});
    }
    return {...card,title:title.title,subtitle:title.subtitle,questions,answerKey:questions.map(q=>({number:q.number,answer:q.answer}))};
@@ -174,6 +286,9 @@
 
     currentPlaceDict = await loadPlaceTranslations(normalized);
     currentQuizDict = await loadQuizTranslations(normalized);
+    currentReadingDict = await loadReadingTranslations(normalized);
+    currentLanguageDict = await loadLanguageTranslations(normalized);
+    currentStoryDict = await loadStoryTranslations(normalized);
 
     if (normalized === HG_FALLBACK_LANG) {
       currentDict = fallbackDict;
@@ -649,6 +764,10 @@
     localizeQuizQuestion,
     localizeQuizCard,
     localizeQuizSetTitle,
+    localizeReading,
+    localizeLanguageEntry,
+    localizeLanguageTitle,
+    localizeStory,
     supportedLangs: HG_SUPPORTED_LANGS,
     languageLabels: HG_LANGUAGE_LABELS
   };

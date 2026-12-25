@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="nb">
 <head>
+  <!-- History Go browser and home-screen identity; derived from the existing logo. -->
+  <link rel="icon" type="image/png" sizes="32x32" href="bilder/historygo-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="bilder/historygo-favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="bilder/historygo-apple-touch-icon.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060708">
@@ -40,7 +44,7 @@
     @media(max-width:370px){.panel{padding:22px 18px}.links{gap:18px}}
     @media(prefers-reduced-motion:no-preference){.panel{animation:appear .32s ease-out}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
   </style>
-  <script src="js/aha.js"></script>
+  <script src="js/aha.js?v=20261225-login-route1"></script>
 </head>
 <body>
   <main>
@@ -67,7 +71,7 @@
         <button class="link-button" id="hgResetPassword" type="button" hidden>Glemt passord?</button>
       </div>
     </section>
-    <p class="provider">Trenger du å opprette eller administrere AHA-profilen? <a href="https://paradispartiet.github.io/AHA-EchoNet/?auth=login&amp;source=historygo">Åpne AHA</a></p>
+    <p class="provider">Trenger du å opprette eller administrere AHA-profilen? <a href="https://echonetaha.github.io/AHA-EchoNet/?auth=login&amp;source=historygo">Åpne AHA</a></p>
     <p class="footer">Du trenger en konto for å gå videre til History Go.</p>
   </main>
   <script>

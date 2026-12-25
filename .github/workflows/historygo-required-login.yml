@@ -5,6 +5,9 @@ on:
       - "login.html"
       - "index.html"
       - "js/auth/require-login.js"
+      - "js/aha.js"
+      - "js/profile.js"
+      - "tests/historygo-login-route.test.mjs"
       - "sw.js"
       - "js/app.js"
       - "profile.html"
@@ -38,4 +41,4 @@ jobs:
         with:
           node-version: "22"
       - name: Check login guard and deep-link behavior
-        run: node --test tests/login-landing-guard.test.mjs
+        run: node --test tests/login-landing-guard.test.mjs tests/historygo-login-route.test.mjs

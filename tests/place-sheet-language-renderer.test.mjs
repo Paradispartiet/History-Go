@@ -146,3 +146,6 @@ for (const order of ["owner-first", "language-first"]) {
     } finally {dom.window.close();}
   });
 }
+
+// The direct owner and shared i18n loader must retain source-bound Portuguese language and quiz views.
+import "./criciuma-pt-language-i18n.test.mjs";

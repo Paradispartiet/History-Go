@@ -17,6 +17,33 @@ const server=http.createServer((req,res)=>{
  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
 });
+// On desktop Chromium the locator action can stall after scrolling even when
+// the native target is visible, stable and unobstructed. The reading jump is
+// fixed to the Place Sheet bottom navigation. Verify the exact native hit on
+// consecutive samples, then dispatch a real mouse click (never DOM click/force).
+async function desktopReadingJump(page) {
+ const selector='#placeCard [data-hg-place-sheet-jump="reading"]';
+ const deadline=Date.now()+30000;
+ let previous=null,stable=0,last=null;
+ while(Date.now()<deadline){
+  last=await page.evaluate(selector=>{
+   const nodes=document.querySelectorAll(selector);
+   if(nodes.length!==1)return {ok:false,count:nodes.length};
+   const el=nodes[0],r=el.getBoundingClientRect(),style=getComputedStyle(el);
+   const x=r.left+r.width/2,y=r.top+r.height/2;
+   const hit=x>=0&&x<innerWidth&&y>=0&&y<innerHeight?document.elementFromPoint(x,y):null;
+   const enabled=!el.disabled&&el.getAttribute('aria-disabled')!=='true';
+   return {ok:enabled&&style.visibility==='visible'&&style.display!=='none'&&Number(style.opacity)>0&&r.width>0&&r.height>0&&!!hit&&(hit===el||el.contains(hit)),x,y,w:r.width,h:r.height};
+  },selector);
+  const same=last.ok&&previous?.ok&&['x','y','w','h'].every(k=>Math.abs(last[k]-previous[k])<0.5);
+  stable=same?stable+1:0;
+  if(stable>=1){await page.mouse.click(last.x,last.y);return;}
+  previous=last;
+  await new Promise(resolve=>setTimeout(resolve,100));
+ }
+ throw new Error('Desktop Reading jump was not a stable, visible native hit: '+JSON.stringify(last));
+}
+
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let browser;const results=[];
 try{
@@ -30,8 +57,9 @@ try{
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   try{
    await page.goto(`http://127.0.0.1:${server.address().port}/index.html?hgTest=1#/place/${id}`,{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(id=>window.__HG_APP_READY__===true&&document.querySelector('#placeCard')?.dataset.currentPlaceId===id,id,{timeout:90000});
-   await page.locator('#placeCard [data-hg-place-sheet-jump="reading"]').click();
+   await page.waitForFunction(id=>window.__HG_APP_READY__===true&&document.querySelector('#placeCard')?.dataset.currentPlaceId===id&&window.HGPlaceUnifiedSurface?.directStandardPlaces===true&&document.querySelector('#placeCard [data-hg-place-sheet-shell="1"]')?.dataset.placeId===id,id,{timeout:90000,polling:100});
+   if(width===1440)await desktopReadingJump(page);
+   else await page.locator('#placeCard [data-hg-place-sheet-jump="reading"]').click();
    const panel=page.locator('#placeCard [data-hg-place-sheet-owner="reading"]');await panel.waitFor({state:'visible'});
    assert.equal(await panel.locator('.hg-place-reading-card').count(),2);
    const text=await panel.innerText();
