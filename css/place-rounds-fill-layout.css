@@ -244,6 +244,17 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   margin:0;
   pointer-events:none;
 }
+/* The translated disclosure must remain legible beside the independent
+   image zoom control, including a 90px-wide mobile object thumbnail. */
+.pc-object-member[data-object-locale="pt"] .pc-object-disclosure{
+  position:static;
+  display:block;
+  box-sizing:border-box;
+  max-width:100%;
+  margin:4px 0 0;
+  text-align:center;
+  white-space:normal;
+}
 .pc-object-member-copy .pc-person-desc,
 .pc-object-context,
 .pc-object-credit{display:block;white-space:normal;line-height:1.5;margin:7px 0;font-size:13px;}
