@@ -128,7 +128,7 @@ test("PlaceCard-kjernen kan ikke skjule eller tømme onsite-flaten etter render"
 });
 
 test("PlaceCard har canonicale snarveier til Events og samlet Møtes", () => {
-  assert.equal(contract.movedSurfaces.events, "PlaceCard → Utforsk → Events");
+  assert.equal(contract.movedSurfaces.events, "Her og nå → Hva skjer → Dette stedet / Hele byen / Nærområdet");
   assert.match(contract.movedSurfaces["social-meet"], /PlaceCard → Utforsk → Møtes/);
   assert.equal(contract.actions.events.label, "Events");
   assert.equal(contract.actions.meet.label, "Møtes");

@@ -105,6 +105,14 @@
   // explicit instants for timed events. Editorial cancellation always wins.
   const osloDayFormat = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo", year: "numeric", month: "2-digit", day: "2-digit" });
   const osloDay = ms => osloDayFormat.format(new Date(ms));
+  const dayFormats = new Map();
+  function calendarDay(ms, timeZone = "Europe/Oslo") {
+    if (timeZone === "Europe/Oslo") return osloDay(ms);
+    try {
+      if (!dayFormats.has(timeZone)) dayFormats.set(timeZone, new Intl.DateTimeFormat("sv-SE", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }));
+      return dayFormats.get(timeZone).format(new Date(ms));
+    } catch { return osloDay(ms); }
+  }
   const dateOnly = value => /^\d{4}-\d{2}-\d{2}$/.test(value);
   function validDate(value) {
     if (typeof value !== "string" || !value) return false;
@@ -113,20 +121,20 @@
     if (!dateOnly(prefix) || !Number.isFinite(+check) || check.toISOString().slice(0,10) !== prefix) return false;
     return dateOnly(value) || (/(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value)));
   }
-  function eventWindow(evt) {
+  function eventWindow(evt, timeZone = "Europe/Oslo") {
     if (!evt || !validDate(evt.start)) return null;
     const end = evt.end || evt.start;
     if (!validDate(end)) return null;
-    const startDay = dateOnly(evt.start) ? evt.start : osloDay(Date.parse(evt.start));
-    const endDay = dateOnly(end) ? end : osloDay(Date.parse(end));
+    const startDay = dateOnly(evt.start) ? evt.start : calendarDay(Date.parse(evt.start), timeZone);
+    const endDay = dateOnly(end) ? end : calendarDay(Date.parse(end), timeZone);
     if (endDay < startDay || (!dateOnly(evt.start) && !dateOnly(end) && Date.parse(end) < Date.parse(evt.start))) return null;
     return { start: evt.start, end };
   }
-  function eventIsUpcoming(evt, nowMs = Date.now()) {
+  function eventIsUpcoming(evt, nowMs = Date.now(), timeZone = "Europe/Oslo") {
     if (!evt || ["cancelled", "past"].includes(evt.status)) return false;
-    const range = eventWindow(evt);
+    const range = eventWindow(evt, timeZone);
     if (!range) return false;
-    return dateOnly(range.end) ? range.end >= osloDay(nowMs) : Date.parse(range.end) >= nowMs;
+    return dateOnly(range.end) ? range.end >= calendarDay(nowMs, timeZone) : Date.parse(range.end) >= nowMs;
   }
 
   function eventIsPast(evt, nowMs = Date.now()) {
@@ -241,8 +249,8 @@
       return this.byTag[asString(tag)] || [];
     },
 
-    isCurrent(event, nowMs = Date.now()) {
-      return eventIsUpcoming(event, nowMs);
+    isCurrent(event, nowMs = Date.now(), timeZone = "Europe/Oslo") {
+      return eventIsUpcoming(event, nowMs, timeZone);
     },
 
     getCurrent(nowMs = Date.now()) {
