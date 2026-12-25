@@ -174,9 +174,33 @@
     return normalizeStoreShape({ version: 1, items: [] });
   }
 
+  // Preserve population delivery history inside the canonical mail store,
+  // including envelopes removed by inbox capacity or archived by the player.
+  function syncPopulationHistory(store) {
+    const rows=(store.items||[]).filter(m=>m.event?.source_type==="civication_population_invitation_review");
+    if(!rows.length&&!store.meta.populationInvitationHistory)return;
+    const ledger={...(store.meta.populationInvitationHistory||{})};
+    for(const row of rows){
+      const p=row.event.populationReview,o=p?.offerSnapshot;
+      if(!o||o.offer_id!==p.offerId||o.occurrence_id!==p.occurrenceId||o.friendId!==row.event.friendId)continue;
+      ledger[o.offer_id]={offer_id:o.offer_id,occurrence_id:o.occurrence_id,candidate_id:o.candidate_id,
+        offered_absolute_minute:o.offered_absolute_minute,expires_absolute_minute:o.expires_absolute_minute,
+        status:p.status==="pending_review"?(row.archived||row.deleted||row.resolved?"dismissed":"pending"):p.status};
+    }
+    store.meta.populationInvitationHistory=ledger;
+  }
+
+  function populationHistory(store,now) {
+    ensureMeta(store);
+    syncPopulationHistory(store);
+    return Object.values(store.meta.populationInvitationHistory||{}).map(h=>({...h,
+      status:h.status==="pending"&&Number.isSafeInteger(now)&&now>=h.expires_absolute_minute?"expired":h.status}));
+  }
+
   function saveStore(store, options) {
     const opts = options && typeof options === "object" ? options : {};
     ensureMeta(store);
+    syncPopulationHistory(store);
     const serialized = JSON.stringify(store);
     localStorage.setItem(LS_MAIL, serialized);
     // Prim cachen med det vi skrev, så neste lesning slipper re-parse.
@@ -409,6 +433,208 @@
   }
 
   const api = {
+
+    // Opt-in staging integration. The population runtime adapter must supply
+    // authoritative offers and fresh validation; never use caller-authored
+    // activity data as a booking or as a general EventEngine choice.
+    registerPopulationInvitationReview(offerId) {
+      const adapter = window.CivicationPopulationRuntimeAdapter;
+      const review = window.CivicationPopulationInvitationReview;
+      if (window.CIVICATION_POPULATION_INVITATIONS_ENABLED !== true ||
+          !adapter?.getReviewOffer || !review?.view) return {ok:false,reason:"not_enabled"};
+      const now = adapter.getAbsoluteMinute?.();
+      const offer = adapter.getReviewOffer(offerId);
+      if (offer?.offer_id !== offerId) return {ok:false,reason:"unknown_offer"};
+      const card = review.view([offer],now)[0];
+      if (card?.status !== "preview_only") return {ok:false,reason:"invalid_or_expired_offer"};
+      const store = migrateOldInboxIfNeeded();
+      ensureMeta(store);
+      const key = "population_review:" + offerId;
+      if (store.meta.delivery.byKey[key] || store.items.some(row => row.key === key)) return {ok:false,reason:"duplicate_key"};
+      if (populationHistory(store,now).some(h=>h.occurrence_id===offer.occurrence_id))
+        return {ok:false,reason:"duplicate_occurrence"};
+      if (populationHistory(store,now).some(h=>h.candidate_id===offer.candidate_id &&
+          (h.status==="pending"||!Number.isSafeInteger(h.offered_absolute_minute)||now-h.offered_absolute_minute<10080)))
+        return {ok:false,reason:"candidate_cooldown"};
+      if (store.items.length >= MAX_INBOX) return {ok:false,reason:"inbox_capacity"};
+      // Use the existing envelope and delivery history. A review has no
+      // activityProposal: the appointment engine must not interpret it as one.
+      const event = {id:key,mail_key:key,thread_key:"population_review:"+offer.friendId,
+        mail_type:"private_message",mail_class:"private_message",channel:"private",
+        source:"civication_population_invitation_review",source_type:"civication_population_invitation_review",
+        friendId:offer.friendId,friendName:offer.name,from:offer.name,subject:card.title,
+        summary:card.body,populationReview:{offerId,occurrenceId:offer.occurrence_id,status:"pending_review",
+          activity:card.activity,placeId:card.placeId,dayIndex:card.dayIndex,startLabel:card.startLabel,
+          endLabel:card.endLabel,durationMinutes:card.durationMinutes,priceStatus:"unverified",
+          offerSnapshot:JSON.parse(JSON.stringify(offer))}};
+      return this.sendMail(event);
+    },
+    getPopulationInvitationHistory() {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
+      return populationHistory(migrateOldInboxIfNeeded(),window.CivicationPopulationRuntimeAdapter?.getAbsoluteMinute?.());
+    },
+    getPopulationInvitationSnapshot(offerId) {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return null;
+      const row=migrateOldInboxIfNeeded().items.find(m=>m.event?.source_type==="civication_population_invitation_review"&&m.event?.populationReview?.offerId===offerId);
+      const o=row?.event?.populationReview?.offerSnapshot;
+      return o&&o.offer_id===offerId?JSON.parse(JSON.stringify(o)):null;
+    },
+    expirePopulationInvitationReviews() {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return 0;
+      const now=window.CivicationPopulationRuntimeAdapter?.getAbsoluteMinute?.();
+      if(!Number.isSafeInteger(now)||now<0)return 0;
+      const store=migrateOldInboxIfNeeded();let count=0;
+      const items=store.items.map(row=>{
+        const p=row.event?.populationReview,o=p?.offerSnapshot;
+        if(row.event?.source_type!=="civication_population_invitation_review"||row.resolved||row.deleted||row.archived||
+          p?.status!=="pending_review"||!Number.isSafeInteger(o?.expires_absolute_minute)||now<o.expires_absolute_minute)return row;
+        count++;
+        return {...row,read:true,resolved:true,status:"resolved",resolvedAt:new Date().toISOString(),
+          event:{...row.event,populationReview:{...p,status:"expired",respondedAbsoluteMinute:now}}};
+      });
+      if(count)saveStore({...store,items});
+      return count;
+    },
+    respondToPopulationInvitationReview(mailId, choice, proposedStart) {
+      const adapter = window.CivicationPopulationRuntimeAdapter;
+      const review = window.CivicationPopulationInvitationReview;
+      if (window.CIVICATION_POPULATION_INVITATIONS_ENABLED !== true ||
+          !adapter?.getReviewOffer || !review?.reviewResponse) return {ok:false,reason:"not_enabled"};
+      const store = migrateOldInboxIfNeeded();
+      const row = store.items.find(m => m.id === mailId && m.event?.id === mailId);
+      const p = row?.event?.populationReview;
+      if (!row || row.deleted || row.archived || row.resolved ||
+          row.event.source_type !== "civication_population_invitation_review" ||
+          p?.status !== "pending_review") return {ok:false,reason:"not_pending"};
+      const now = adapter.getAbsoluteMinute?.();
+      // The displayed terms are immutable. An adapter must revalidate those
+      // exact terms, not silently replace the offer with a newly generated one.
+      const offer = p.offerSnapshot || adapter.getReviewOffer(p.offerId);
+      if (offer?.offer_id !== p.offerId || offer.occurrence_id !== p.occurrenceId ||
+          offer.friendId !== row.event.friendId || offer.place_id !== p.placeId ||
+          offer.activity !== p.activity || offer.duration_minutes !== p.durationMinutes)
+        return {ok:false,reason:"offer_changed"};
+      const current=choice==="decline"?null:adapter.getReviewOffer(p.offerId);
+      if(choice!=="decline"&&(!current||["offer_id","occurrence_id","candidate_id","friendId","activity_id","place_id","kind",
+          "earliest_start_absolute_minute","latest_start_absolute_minute","duration_minutes","npc_duration_minutes"]
+          .some(k=>current[k]!==offer[k])))return {ok:false,reason:"offer_changed"};
+      const validation = choice === "decline" ? null :
+        adapter.validateReviewResponse?.(p.offerId,choice,proposedStart);
+      const result = review.reviewResponse({offer,now,choice,proposedStart,history:[],validation});
+      if (!result?.ok) return result || {ok:false,reason:"invalid_response"};
+      // Only the intent is stored. No calendar entry, cost, relationship
+      // change, or activity receipt is created by this operation.
+      const next = {...row,read:true,resolved:true,status:"resolved",
+        resolvedAt:new Date().toISOString(),event:{...row.event,populationReview:{...p,
+          status:result.status,choice:result.choice,startAbsoluteMinute:result.start_absolute_minute,
+          endAbsoluteMinute:result.end_absolute_minute,respondedAbsoluteMinute:now}}};
+      try { saveStore({...store,items:store.items.map(m=>m.id===mailId?next:m)}); }
+      catch { return {ok:false,reason:"storage"}; }
+      return {ok:true,status:result.status,persisted:true,appointment_created:false,charged:false};
+    },
+    // Calendar appointments remain in the canonical mailbox store, rather
+    // than being duplicated in a separate calendar database. Execution,
+    // payment and UI activation are deliberately not part of this pilot.
+    confirmPopulationAppointment(mailId) {
+      const adapter=window.CivicationPopulationRuntimeAdapter, api=window.CivicationPopulationAppointments;
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true||
+        !api?.appointmentForReview||!adapter?.confirmReviewedAppointment||!adapter?.getCalendarCommitments)
+        return {ok:false,reason:"not_enabled"};
+      const clock=window.CivicationCalendar?.getClock?.();
+      const store=migrateOldInboxIfNeeded();
+      const row=store.items.find(m=>m.id===mailId&&m.event?.id===mailId);
+      const p=row?.event?.populationReview;
+      if(!p||!["accept_review_requested","counter_review_requested"].includes(p.status))
+        return {ok:false,reason:"not_reviewed"};
+      const existing=Object.values(store.meta.populationAppointments||{});
+      if(existing.some(a=>a.occurrence_id===p.occurrenceId))return {ok:false,reason:"duplicate_appointment"};
+      const commitments=adapter.getCalendarCommitments(clock?.startDateISO);
+      if(!Array.isArray(commitments))return {ok:false,reason:"commitments_unavailable"};
+      const confirmation=adapter.confirmReviewedAppointment(p.offerId,p.startAbsoluteMinute,p.endAbsoluteMinute);
+      const current=window.CivicationCalendar?.getClock?.();
+      if(!clock||current?.startDateISO!==clock.startDateISO||api.absoluteMinute(current)!==api.absoluteMinute(clock))
+        return {ok:false,reason:"clock_changed"};
+      const result=api.appointmentForReview({row,clock,confirmation,commitments:[
+        ...commitments,...existing.filter(a=>a.calendar_anchor===clock.startDateISO&&a.status==="confirmed")
+      ]});
+      if(!result.ok)return result;
+      const appointment=result.appointment;
+      const next={...row,event:{...row.event,populationReview:{...p,status:"appointment_confirmed",appointmentId:appointment.id}}};
+      const ledger={...(store.meta.populationAppointments||{}),[appointment.id]:appointment};
+      try{saveStore({...store,meta:{...store.meta,populationAppointments:ledger},items:store.items.map(m=>m.id===mailId?next:m)});}
+      catch{return {ok:false,reason:"storage"};}
+      return {ok:true,appointment:{...appointment},persisted:true,charged:false};
+    },
+    getPopulationUpcomingAppointments() {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
+      const clock=window.CivicationCalendar?.getClock?.(),api=window.CivicationPopulationAppointments;
+      const now=api?.absoluteMinute?.(clock);
+      if(!Number.isSafeInteger(now)||!clock?.startDateISO)return [];
+      const execution=window.CivicationPopulationActivityExecution;
+      return Object.values(migrateOldInboxIfNeeded().meta.populationAppointments||{})
+        .filter(a=>a.calendar_anchor===clock.startDateISO&&a.status==="confirmed"&&
+          Number.isSafeInteger(a.start_absolute_minute)&&a.start_absolute_minute>now&&
+          !execution?.completedReceipt?.(a,clock))
+        .map(a=>({...a}))
+        .sort((a,b)=>a.start_absolute_minute-b.start_absolute_minute||a.id.localeCompare(b.id));
+    },
+    getPopulationAppointmentsForDay(dayIndex) {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
+      const clock=window.CivicationCalendar?.getClock?.(),api=window.CivicationPopulationAppointments;
+      if(!clock||!api?.project||!Number.isSafeInteger(dayIndex)||dayIndex!==clock.dayIndex)return [];
+      const store=migrateOldInboxIfNeeded();
+      const execution=window.CivicationPopulationActivityExecution;
+      return api.project(Object.values(store.meta.populationAppointments||{}),clock).map(a=>{
+        const receipt=execution?.completedReceipt?.(a,clock);
+        return receipt?{...a,status:"completed",timeState:"completed",receiptId:receipt.id}:a;
+      });
+    },
+    // Complete only an explicitly selected free activity. The calendar is the
+    // single writer of both elapsed time and the canonical leisure receipt.
+    completePopulationAppointment(appointmentId) {
+      const execution=window.CivicationPopulationActivityExecution,adapter=window.CivicationPopulationRuntimeAdapter;
+      const calendar=window.CivicationCalendar;
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true||
+        !execution?.completionPatch||!adapter?.confirmAppointmentExecution||!calendar?.getClock||!calendar?.setClock)
+        return {ok:false,reason:"not_enabled"};
+      const store=migrateOldInboxIfNeeded(),a=store.meta.populationAppointments?.[appointmentId];
+      if(!a||a.id!==appointmentId)return {ok:false,reason:"unknown_appointment"};
+      const clock=calendar.getClock();
+      if(execution.completedReceipt(a,clock))return {ok:false,reason:"already_completed"};
+      const confirmation=adapter.confirmAppointmentExecution(appointmentId);
+      const current=calendar.getClock();
+      if(JSON.stringify(current)!==JSON.stringify(clock))return {ok:false,reason:"clock_changed"};
+      const currentAppointment=migrateOldInboxIfNeeded().meta.populationAppointments?.[appointmentId];
+      if(JSON.stringify(currentAppointment)!==JSON.stringify(a))return {ok:false,reason:"appointment_changed"};
+      const q=execution.completionPatch({appointment:a,clock,confirmation});
+      if(!q.ok)return q;
+      try{calendar.setClock({...q.patch,lastAdvancedAt:Date.now()});}
+      catch{return {ok:false,reason:"storage"};}
+      const saved=calendar.getClock(),receipt=execution.completedReceipt(a,saved);
+      if(!receipt||saved.currentMinutes!==a.endMinute||saved.dayIndex!==a.dayIndex)
+        return {ok:false,reason:"calendar_verification_failed"};
+      // The parallel day-rhythm branch owns the relationship effect and its
+      // idempotency marker. Never fabricate a second relationship writer.
+      let relationshipApplied=false;
+      try{relationshipApplied=window.CivicationFriendMessages?.reconcilePopulationActivityRelationship?.(receipt.id)?.ok===true;}catch{}
+      try{window.dispatchEvent(new Event("civi:inboxChanged"));}catch{}
+      return {ok:true,completed:true,minutes:a.durationMinutes,receiptId:receipt.id,charged:false,relationshipApplied,relationshipPending:!relationshipApplied};
+    },
+    reconcilePopulationActivityRelationships() {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
+      const reconcile=window.CivicationFriendMessages?.reconcilePopulationActivityRelationship;
+      if(typeof reconcile!=="function")return [];
+      return this.getPopulationActivityReceipts().map(receipt=>{
+        try{return {receiptId:receipt.id,...reconcile(receipt.id)};}
+        catch{return {receiptId:receipt.id,ok:false,reason:"relationship_unavailable"};}
+      });
+    },
+    getPopulationActivityReceipts() {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
+      const execution=window.CivicationPopulationActivityExecution,clock=window.CivicationCalendar?.getClock?.();
+      if(!execution?.completedReceipt||!clock)return [];
+      return Object.values(migrateOldInboxIfNeeded().meta.populationAppointments||{}).map(a=>execution.completedReceipt(a,clock)).filter(Boolean).map(r=>({...r}));
+    },
     getInbox() {
       const store = migrateOldInboxIfNeeded();
       return dedupeActiveInboxItems((store.items || []).filter((m) => !m.deleted && !m.archived))
@@ -535,6 +761,9 @@
     async answerMail(mailId, choiceId) {
       const mail = this.getMail(mailId);
       const eventId = mail?.event?.id || mailId;
+      if (mail?.event?.source_type === "civication_population_invitation_review") {
+        return {ok:false,reason:"population_review_response_required"};
+      }
       // Wave-A is one Life Story scene with two presentation surfaces.
       // Do not send its choice through EventEngine's unrelated numeric
       // scoring logic; the canonical Life Story runner is the sole writer.
