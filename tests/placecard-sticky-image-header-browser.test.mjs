@@ -232,13 +232,39 @@ try {
       const c=document.querySelector("#placeCard");
       return parseFloat(c.style.getPropertyValue("--pc-visible-hero-height"))>0;
     });
-    await page.waitForFunction(()=>{
-      const c=document.querySelector("#placeCard");
-      const expanded=parseFloat(c.style.getPropertyValue("--pc-original-hero-height"));
-      const visible=parseFloat(c.style.getPropertyValue("--pc-visible-hero-height"));
-      return Number.isFinite(expanded) && Number.isFinite(visible)
-        && expanded-visible>=45;
-    });
+    try {
+      await page.waitForFunction(()=>{
+        const c=document.querySelector("#placeCard");
+        const expanded=parseFloat(c.style.getPropertyValue("--pc-original-hero-height"));
+        const visible=parseFloat(c.style.getPropertyValue("--pc-visible-hero-height"));
+        return Number.isFinite(expanded) && Number.isFinite(visible)
+          && expanded-visible>=45;
+      });
+    } catch (error) {
+      // Preserve the actual crop minimum; report concrete geometry rather
+      // than leaving CI with an opaque timeout if another layout regresses.
+      console.error("CORNER_CROP_FAILURE", width, await page.evaluate(()=>{
+        const c=document.querySelector("#placeCard");
+        const heading=document.querySelector(".pc-heading-content");
+        const bounds=selector=>{
+          const n=document.querySelector(selector);
+          if(!n) return null;
+          const r=n.getBoundingClientRect();
+          return {top:r.top,bottom:r.bottom,left:r.left,right:r.right};
+        };
+        return {
+          natural:c.style.getPropertyValue("--pc-original-hero-height"),
+          visible:c.style.getPropertyValue("--pc-visible-hero-height"),
+          crop:c.style.getPropertyValue("--pc-hero-collapse-offset"),
+          row:getComputedStyle(heading).gridTemplateRows,
+          headroom:getComputedStyle(heading).getPropertyValue("--pc-corner-headroom"),
+          hero:bounds("#pcHeaderHero"), title:bounds("#pcTitle"), favorite:bounds("#pcFavorite"),
+          badge:bounds("#pcBadgesIcon"), logo:bounds(".pc-map-logo"), people:bounds("#pcPeopleIcon"),
+          category:bounds(".pc-category-meta"), epoch:bounds(".pc-epoke"), status:bounds("#pcStatusBar")
+        };
+      }));
+      throw error;
+    }
     await verifyIcons("collapsed");
     const scrolled=await page.evaluate(()=>{
       const r=(s)=>{const x=document.querySelector(s).getBoundingClientRect();

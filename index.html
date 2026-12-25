@@ -85,7 +85,7 @@
   <link rel="stylesheet" href="css/place-popup-v2.css?v=20261111-overview-fit1">
   <link rel="stylesheet" href="css/place-popup-tabs.css">
   <link rel="stylesheet" href="css/place-card-round-gallery.css?v=20261201-aerial-pilot1">
-  <link rel="stylesheet" href="css/place-map-logos.css?v=20261225-corner-map-v912">
+  <link rel="stylesheet" href="css/place-map-logos.css?v=20261225-corner-map-v912r2">
   <link rel="stylesheet" href="css/place-card-editorial-polish.css?v=20261103-editorial1-20261214-editorial-v8">
   <link rel="stylesheet" href="css/person-popup-v2.css?v=20261113-people-illustration-label1">
   <link rel="stylesheet" href="css/place-image-framing.css?v=20261207-compact-landscape1">
@@ -104,7 +104,7 @@
       .pc-heading-hero.has-photo-source .pc-heading-content{
       display:grid!important;
       grid-template-columns:minmax(0,1fr)!important;
-      grid-template-rows:minmax(68px,1fr) auto auto auto!important;
+      grid-template-rows:minmax(var(--pc-corner-headroom,68px),1fr) auto auto auto!important;
     }
     body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1
       .pc-heading-hero.has-photo-source .pc-heading-content .pc-title-row{
@@ -520,10 +520,10 @@
     <div id="hgProfileCardContent" class="hg-profile-card-content"></div>
   </dialog>
   <script defer src="js/ui/profile-card.js?v=20261225-1"></script>
-  <script defer src="js/ui/place-card-sticky-header.js?v=20261225-corner-map-v912"></script>
+  <script defer src="js/ui/place-card-sticky-header.js?v=20261225-corner-map-v912r2"></script>
   <script defer src="js/ui/place-card-round-gallery.js?v=20261202-aerial-local1-20261216-people-context-v2-inline4"></script>
-  <script defer src="js/ui/place-card-image-viewer.js?v=20261225-corner-map-v912"></script>
-  <script defer src="js/ui/place-map-logos.js?v=20261225-corner-map-v912"></script>
+  <script defer src="js/ui/place-card-image-viewer.js?v=20261225-corner-map-v912r2"></script>
+  <script defer src="js/ui/place-map-logos.js?v=20261225-corner-map-v912r2"></script>
   <script defer src="js/ui/nearby-explore-guide.js?v=20261208-discovery-v5"></script>
   <script defer src="js/ui/personal-collection-v1.js"></script>
   <script defer src="js/ui/area-portal.js?v=14"></script>

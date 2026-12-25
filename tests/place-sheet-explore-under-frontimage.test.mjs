@@ -202,6 +202,7 @@ test("PlaceCard badge artwork has no photo zoom and other controls retain touch 
   const viewer = fs.readFileSync("js/ui/place-card-image-viewer.js", "utf8");
   const magazine = fs.readFileSync("css/place-card-magazine.css", "utf8");
   assert.match(viewer, /if \(image\.closest\("#pcBadgesIcon, \.pc-badge-round-img, \.pc-underbadge-thumb"\)\) continue;/);
+  assert.match(viewer, /if \(image\.closest\("\.pc-map-logo"\)\) continue;/);
   assert.doesNotMatch(viewer, /action\?\.id === "pcBadgesIcon"/);
   assert.match(viewer, /const size = small \? 28 : 40;/);
   assert.match(magazine, /button\.pc-photo-expand\s*\{[^}]*width:40px;[^}]*height:40px;/);

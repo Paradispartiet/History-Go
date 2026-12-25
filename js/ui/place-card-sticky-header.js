@@ -123,8 +123,12 @@
       // Pinned CSS fixes the previous hero height. Release it when the place,
       // width or wrapped title row changes so the next heading is measured at
       // its own natural height, rather than clipped inside the previous one.
+      const headingContent = hero.querySelector(".pc-heading-content");
+      const cornerHeadroom = headingContent instanceof HTMLElement
+        ? getComputedStyle(headingContent).getPropertyValue("--pc-corner-headroom")
+        : "";
       const layout = [card.dataset.currentPlaceId || "", hero.clientWidth,
-        headingRow?.scrollHeight || title.scrollHeight].join("|");
+        headingRow?.scrollHeight || title.scrollHeight, cornerHeadroom].join("|");
       if (layout !== measuredLayout) {
         release();
         measuredLayout = layout;
