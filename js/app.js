@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadViewportManager", () => loadScriptOnce("js/core/viewportManager.js"));
     await safeRun("loadDom", () => loadScriptOnce("js/ui/dom.js"));
     await safeRun("loadToast", () => loadScriptOnce("js/ui/toast.js"));
-    await safeRun("loadOnboardingWelcome", () => loadScriptOnce("js/ui/onboarding-welcome.js?v=20261027-logo-home1"));
+    await safeRun("loadOnboardingWelcome", () => loadScriptOnce("js/ui/onboarding-welcome.js?v=20261027-logo-home1-dismiss-race1"));
     await safeRun("loadNatureUnlockToast", () => loadScriptOnce("js/ui/nature-unlock-toast.js"));
     await safeRun("loadPersonPlaceUnlockToast", () => loadScriptOnce("js/ui/person-place-unlock-toast.js"));
     await safeRun("loadBadgeUnlockToast", () => loadScriptOnce("js/ui/badge-unlock-toast.js"));
@@ -135,13 +135,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261225-unified-area-v14"));
     await safeRun("loadMicroPlaceCard", () => loadScriptOnce("js/ui/micro-place-card.js"));
     await safeRun("loadPlacePopupV2", () => loadScriptOnce("js/ui/place-popup-v2.js"));
-    await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js"));
+    await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js?v=20261225-criciuma-leksikon-pt2"));
 
     // Leksikon-runtime: leksikon_loader.js definerer window.HGLeksikon og patcher
     // window.openPlaceCard, så den må lastes etter place-card.js (som definerer
     // window.openPlaceCard), men før brukeren rekker å åpne/bruke PlaceCard – ellers
     // mangler window.HGLeksikon.openPlace når #pcLeksikonIcon klikkes.
-    await safeRun("loadLeksikon", () => loadScriptOnce("js/leksikon/leksikon_loader.js"));
+    await safeRun("loadLeksikon", () => loadScriptOnce("js/leksikon/leksikon_loader.js?v=20261225-criciuma-leksikon-pt1"));
 
     // Debatt-runtime: debates_loader.js definerer window.HGDebatesContent og patcher
     // window.openPlaceCard (Debatter her-knapp). Lastes etter place-card.js, og før

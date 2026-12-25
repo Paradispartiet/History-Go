@@ -38,6 +38,7 @@
   let currentLanguageDict = null;
   let currentStoryDict = null;
   let currentChronologyDict = null;
+  let currentLeksikonDict = null;
   let currentPersonDict = null;
   let currentNatureDict = null;
   let i18nObserver = null;
@@ -185,6 +186,61 @@
 
   function sameStoryValue(a, b) {
     return JSON.stringify(stableStoryValue(a)) === JSON.stringify(stableStoryValue(b));
+  }
+
+  // Optional article-only translation: the full runtime source row must match.
+  // The approved text paths are the only mutable fields in the display copy.
+  async function loadLeksikonTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const data = await loadContentJson("leksikon", lang);
+      return data?.version === 1 && data.language === lang && data.locale === "pt-BR" &&
+        data.entries && typeof data.entries === "object" ? data : null;
+    } catch { return null; }
+  }
+
+  const leksikonTextPaths = new Set([
+    "title", "popupDesc", "wikiText", "wikiText.#", "summary", "summary.one_liner",
+    "summary.themes.#", "summary.tone.#", "facts.#.label", "facts.#.desc",
+    "facts.#.sources.#", "sources.#.title", "built_environment.materials.#",
+    "built_environment.style.#", "built_environment.original_function",
+    "built_environment.current_function", "built_environment.changes.#",
+    "stories.#.title", "stories.#.one_liner", "stories.#.sources.#",
+    "interpretation.what_to_notice.#", "interpretation.why_it_matters.#",
+    "interpretation.counterpoints.#"
+  ]);
+
+  function localizeLeksikon(article, placeId) {
+    if (!article || currentLeksikonDict?.language !== currentLang || typeof placeId !== "string" ||
+        !placeId.startsWith("criciuma_") || article.place_id !== placeId ||
+        !Object.prototype.hasOwnProperty.call(currentLeksikonDict.entries, placeId)) return article;
+    const entry = currentLeksikonDict.entries[placeId];
+    if (!entry?.source || !sameStoryValue(article, entry.source) ||
+        !Array.isArray(entry.edits) || !entry.edits.length || entry.editCount !== entry.edits.length) return article;
+    const seen = new Set();
+    const numbers = text => (text.match(/[0-9]+(?:[.,][0-9]+)?/g) || []).sort();
+    const view = clonePlaceI18nValue(article);
+    for (const edit of entry.edits) {
+      const path = edit?.path;
+      if (!Array.isArray(path) || !path.length ||
+          !path.every(k => typeof k === "string" ? /^[A-Za-z_]+$/.test(k) : Number.isSafeInteger(k) && k >= 0) ||
+          !leksikonTextPaths.has(path.map(k => typeof k === "number" ? "#" : k).join(".")) ||
+          typeof edit.text !== "string" || !edit.text.trim()) return article;
+      const key = JSON.stringify(path);
+      if (seen.has(key)) return article;
+      seen.add(key);
+      let source = article, output = view;
+      for (const segment of path.slice(0, -1)) {
+        if (!source || typeof source !== "object" || !Object.prototype.hasOwnProperty.call(source, segment)) return article;
+        source = source[segment];
+        output = output[segment];
+      }
+      const last = path[path.length - 1];
+      if (!source || typeof source !== "object" || !Object.prototype.hasOwnProperty.call(source, last) ||
+          typeof source[last] !== "string" || !sameStoryValue(numbers(source[last]), numbers(edit.text))) return article;
+      output[last] = edit.text;
+    }
+    return view;
   }
 
   // Display-only chronology: each translation belongs to the exact place and
@@ -410,6 +466,7 @@
     currentLanguageDict = await loadLanguageTranslations(normalized);
     currentStoryDict = await loadStoryTranslations(normalized);
     currentChronologyDict = await loadChronologyTranslations(normalized);
+    currentLeksikonDict = await loadLeksikonTranslations(normalized);
     currentPersonDict = await loadPersonTranslations(normalized);
     currentNatureDict = await loadNatureTranslations(normalized);
 
@@ -892,6 +949,7 @@
     localizeLanguageTitle,
     localizeStory,
     localizeChronology,
+    localizeLeksikon,
     localizePerson,
     localizeNature,
     supportedLangs: HG_SUPPORTED_LANGS,
