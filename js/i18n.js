@@ -35,6 +35,7 @@
   let currentPlaceDict = {};
   let currentQuizDict = null;
   let currentReadingDict = null;
+  let currentLanguageDict = null;
   let i18nObserver = null;
   let i18nApplying = false;
   let i18nApplyQueued = false;
@@ -135,6 +136,35 @@
     return { ...item, title: entry.title, type: entry.type, relevance: entry.relevance };
   }
 
+  // Place-language translations are presentation views, bound to the reviewed source.
+  async function loadLanguageTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const data = await loadContentJson("language", lang);
+      return data?.version === 1 && data.language === lang && data.entries && data.places ? data : null;
+    } catch { return null; }
+  }
+
+  function localizeLanguageTitle(article, sourceFile) {
+    if (!article || currentLanguageDict?.language !== currentLang) return article?.title;
+    const placeId = article.place_id;
+    if (typeof placeId !== "string" || !Object.prototype.hasOwnProperty.call(currentLanguageDict.places, placeId)) return article.title;
+    const row = currentLanguageDict.places[placeId];
+    return row?.sourceTitle === article.title && row?.sourceFile === sourceFile && typeof row.title === "string" && row.title.trim() ? row.title : article.title;
+  }
+
+  function localizeLanguageEntry(entry) {
+    if (!entry || currentLanguageDict?.language !== currentLang || typeof entry.id !== "string" || !Object.prototype.hasOwnProperty.call(currentLanguageDict.entries, entry.id)) return entry;
+    const row = currentLanguageDict.entries[entry.id], source = row?.source, translated = row?.translation;
+    if (!source || !translated || !["id", "term", "type", "meaning", "context"].every(key => source[key] === entry[key])) return entry;
+    const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    if (!equal(source.tags ?? null, entry.tags ?? null) || !Array.isArray(source.sources) || !Array.isArray(entry.sources) || source.sources.length !== entry.sources.length || !source.sources.every((s,i) => s.url === entry.sources[i]?.url && s.label === entry.sources[i]?.label)) return entry;
+    if (!["meaning", "context"].every(key => typeof translated[key] === "string" && translated[key].trim()) || !Array.isArray(translated.tags) || translated.tags.length !== (entry.tags?.length || 0) || translated.tags.some(t => typeof t !== "string" || !t.trim()) || !Array.isArray(translated.sources) || translated.sources.length !== entry.sources.length || !translated.sources.every((s,i) => s.url === entry.sources[i].url && typeof s.label === "string" && s.label.trim())) return entry;
+    const view = { ...entry, meaning: translated.meaning, context: translated.context, sources: entry.sources.map((s,i) => ({ ...s, label: translated.sources[i].label })) };
+    if (Array.isArray(entry.tags)) view.tags = translated.tags.slice();
+    return view;
+  }
+
   function fingerprint(q){return JSON.stringify([q.id,q.quiz_id,q.question,q.options,q.answer,q.answerIndex,q.knowledge??null,q.explanation??null,q.claim_id,q.canonical_claim,q.primary_knowledge_unit_id,q.knowledge_unit_ids]);}
 
   function findQuizEntry(q,pack){
@@ -206,6 +236,7 @@
     currentPlaceDict = await loadPlaceTranslations(normalized);
     currentQuizDict = await loadQuizTranslations(normalized);
     currentReadingDict = await loadReadingTranslations(normalized);
+    currentLanguageDict = await loadLanguageTranslations(normalized);
 
     if (normalized === HG_FALLBACK_LANG) {
       currentDict = fallbackDict;
@@ -682,6 +713,8 @@
     localizeQuizCard,
     localizeQuizSetTitle,
     localizeReading,
+    localizeLanguageEntry,
+    localizeLanguageTitle,
     supportedLangs: HG_SUPPORTED_LANGS,
     languageLabels: HG_LANGUAGE_LABELS
   };
