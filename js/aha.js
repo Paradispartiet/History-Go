@@ -3,7 +3,7 @@
 // localStorage remains fallback/cache. When AHA/Supabase auth exists, auth.uid() is the profile_id.
 // AHA owns the account display name. History Go only reads it.
 
-const HG_AHA_APP_URL = "https://paradispartiet.github.io/AHA-EchoNet/";
+const HG_AHA_APP_URL = "https://echonetaha.github.io/AHA-EchoNet/";
 const HG_AHA_SUPABASE_URL = "https://wshmybqyksrwkawqleiz.supabase.co";
 const HG_AHA_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fgfxuPJBpZ9CFcYufBBgjg_8YEmi13m";
 const HG_AHA_PROFILE_ID_KEY = "aha_profile_id";
@@ -482,11 +482,14 @@ async function syncHistoryGoPayloadToAhaInner(payloadInput) {
   return { ok: true, data, profile_id: user.id };
 }
 
-function openAhaLogin() {
-  const url = new URL(HG_AHA_APP_URL, window.location.href);
-  url.searchParams.set("auth", "login");
-  url.searchParams.set("source", "historygo");
-  window.location.href = url.toString();
+function openAhaLogin(event) {
+  if (event?.defaultPrevented) return;
+  event?.preventDefault?.();
+  // Sign in on History Go's own origin so the existing Supabase session
+  // and return destination are available to the History Go login gate.
+  const url = new URL("login.html", window.location.href);
+  url.searchParams.set("next", window.location.pathname + window.location.search + window.location.hash);
+  window.location.href = url.href;
 }
 
 function bindHistoryGoAhaButtons() {
