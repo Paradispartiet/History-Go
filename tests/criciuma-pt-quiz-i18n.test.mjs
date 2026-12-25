@@ -70,6 +70,46 @@ const code=fs.readFileSync('js/i18n.js','utf8'),pack=read('data/i18n/content/qui
     "target": "criciuma_locomovel_praca_da_chamine",
     "source": "data/quiz/naeringsliv/criciuma_locomovel_praca_da_chamine_sets.json",
     "card": "data/quizcards/naeringsliv/criciuma_locomovel_praca_da_chamine_quizcard_v1.json"
+  },
+  {
+    "target": "criciuma_avenida_centenario",
+    "source": "data/quiz/by/criciuma_avenida_centenario_sets.json",
+    "card": "data/quizcards/by/criciuma_avenida_centenario_quizcard_v1.json"
+  },
+  {
+    "target": "criciuma_mirante_realdo_guglielmi",
+    "source": "data/quiz/by/criciuma_mirante_realdo_guglielmi_sets.json",
+    "card": "data/quizcards/by/criciuma_mirante_realdo_guglielmi_quizcard_v1.json"
+  },
+  {
+    "target": "criciuma_parque_da_prefeitura",
+    "source": "data/quiz/by/criciuma_parque_da_prefeitura_sets.json",
+    "card": "data/quizcards/by/criciuma_parque_da_prefeitura_quizcard_v1.json"
+  },
+  {
+    "target": "criciuma_parque_das_nacoes",
+    "source": "data/quiz/by/criciuma_parque_das_nacoes_sets.json",
+    "card": "data/quizcards/by/nacoes-quizcard.json"
+  },
+  {
+    "target": "criciuma_parque_dos_imigrantes",
+    "source": "data/quiz/by/criciuma_parque_dos_imigrantes_sets.json",
+    "card": "data/quizcards/by/imigrantes-quizcard.json"
+  },
+  {
+    "target": "criciuma_praca_do_congresso",
+    "source": "data/quiz/by/criciuma_praca_do_congresso_sets.json",
+    "card": "data/quizcards/by/congresso-quizcard.json"
+  },
+  {
+    "target": "criciuma_terminal_central",
+    "source": "data/quiz/by/criciuma_terminal_central_sets.json",
+    "card": "data/quizcards/by/criciuma_terminal_central_quizcard_v1.json"
+  },
+  {
+    "target": "criciuma_arquivo_historico_pedro_milanez",
+    "source": "data/quiz/historie/criciuma_arquivo_historico_pedro_milanez_sets.json",
+    "card": "data/quizcards/historie/criciuma_arquivo_historico_pedro_milanez_quizcard_v1.json"
   }
 ];
 const doc={documentElement:{},querySelectorAll:()=>[],getElementById:()=>null,addEventListener:()=>{}};
@@ -83,4 +123,4 @@ for(const q of set.questions){const e=t.entries[q.quiz_id];for(const order of pe
 const translated=api.localizeQuizCard(card);assert.equal(translated.subtitle,t.cards[card.card_id].subtitle,'Legacy sourceQuestionId/sourceQuizId card should localize without changing its canonical data');for(const [i,q] of translated.questions.entries()){const orig=card.questions[i],e=t.entries[orig.sourceQuizId];assert.equal(q.question,e.question);assert.equal(JSON.stringify(q.options),JSON.stringify(e.options));assert.equal(q.answerIndex,orig.answerIndex);assert.equal(q.answer,e.options[orig.answerIndex]);assert.equal(translated.answerKey[i].answer,q.answer);cards++}
 let stale={...card,questions:card.questions.map((q,i)=>i?q:{...q,question:q.question+'!'})};assert.equal(api.localizeQuizCard(stale),stale);let wrong={...card,questions:card.questions.map((q,i)=>i?q:{...q,sourceQuestionId:q.sourceQuestionId+'x'})};assert.equal(api.localizeQuizCard(wrong),wrong);fallbacks+=2;assert.equal(JSON.stringify([src,card]),snapshot)}
 await api.setLang('nb');for(const row of proof){const card=read(r+'/'+row.card).cards.find(x=>x.targetId===row.target);assert.equal(api.localizeQuizCard(card),card)}
-console.log(JSON.stringify({questions,permutations:perms,cardQuestions:cards,fallbacks,canonicalUnchanged:true}));
+assert.equal(questions,462);assert.equal(perms,11088);assert.equal(cards,220);assert.equal(fallbacks,506);console.log(JSON.stringify({questions,permutations:perms,cardQuestions:cards,fallbacks,canonicalUnchanged:true}));

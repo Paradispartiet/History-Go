@@ -14,6 +14,7 @@
   const SOURCE_TYPE = "language_lexicon";
   const COLLECTION_KIND = "language";
   const articleCache = new Map();
+  const renderedLanguagePanels = new WeakMap();
   let manifestPromise = null;
   let atlasPromise = null;
   let atlasPlaceLinksPromise = null;
@@ -408,13 +409,16 @@ for (const place of list(global.PLACES)) {
     return clean ? `<p class="hg-language-meta-row"><strong>${esc(label)}</strong><span>${esc(clean)}</span></p>` : "";
   }
 
+  const PT_TYPE_LABELS = Object.freeze({word:"Palavra", expression:"Expressão", dialect_feature:"Traço dialetal", pronunciation:"Pronúncia", place_name:"Topônimo", language_history:"História da língua", term:"Conceito"});
   function entryCard(entry, article = null) {
     const canonical = canonicalType(entry);
     const layer = languageLayer(entry, article);
     const dialect = layer === "dialect";
     const dialectArea = text(entry?.dialect_area || article?.dialect_area);
     const term = text(entry?.term || entry?.title || entry?.id || "Språkoppføring");
-    const meaning = text(entry?.meaning || entry?.description || entry?.desc);
+    const view = global.HG_I18N?.localizeLanguageEntry?.(entry) || entry;
+    const localized = view !== entry;
+    const meaning = text(view?.meaning || view?.description || view?.desc);
     const status = STATUS_LABELS[slug(entry?.status)] || text(entry?.status);
     const relatedPlaces = relatedValues(entry?.related_places);
     const relatedEntries = relatedValues(entry?.related_entries);
@@ -425,7 +429,7 @@ for (const place of list(global.PLACES)) {
         <header>
           <div>
             <div class="hg-language-entry-labels">
-              <span class="hg-language-entry-type">${esc(typeLabel(entry))}</span>
+              <span class="hg-language-entry-type">${esc(localized ? PT_TYPE_LABELS[canonical] || "Conceito" : typeLabel(entry))}</span>
               ${dialect ? `<span class="hg-language-layer-badge">Dialekt${dialectArea ? ` · ${esc(dialectArea)}` : ""}</span>` : ""}
             </div>
             <h3>${esc(term)}</h3>
@@ -442,13 +446,13 @@ for (const place of list(global.PLACES)) {
           ${metaRow("Opphav", entry?.etymology)}
           ${metaRow("Språkfamilie", entry?.language_family)}
         </div>
-        ${entry?.context ? `<p class="hg-language-context"><strong>Kontekst</strong>${esc(entry.context)}</p>` : ""}
+        ${view?.context ? `<p class="hg-language-context"><strong>${localized ? "Contexto" : "Kontekst"}</strong>${esc(view.context)}</p>` : ""}
         ${relatedPlaces.length ? `<p class="hg-language-related"><strong>Relaterte steder</strong>${esc(relatedPlaces.join(" · "))}</p>` : ""}
         ${relatedEntries.length ? `<p class="hg-language-related"><strong>Relaterte språkspor</strong>${esc(relatedEntries.join(" · "))}</p>` : ""}
-        ${list(entry?.tags).length ? `<div class="hg-language-tags">${list(entry.tags).map(tag => `<span>${esc(tag)}</span>`).join("")}</div>` : ""}
+        ${list(view?.tags).length ? `<div class="hg-language-tags">${list(view.tags).map(tag => `<span>${esc(tag)}</span>`).join("")}</div>` : ""}
         <footer>
-          ${sourceLinks(entry)}
-          <button type="button" class="hg-language-collect${collected ? " is-collected" : ""}" data-language-collect="${esc(entry?.id || term)}" ${collected ? "disabled" : ""}>${collected ? "Samlet" : "Samle kunnskapen"}</button>
+          ${sourceLinks(view)}
+          <button type="button" class="hg-language-collect${collected ? " is-collected" : ""}" data-language-collect="${esc(entry?.id || term)}" ${collected ? "disabled" : ""}>${localized ? (collected ? "Coletado" : "Colecionar conhecimento") : (collected ? "Samlet" : "Samle kunnskapen")}</button>
         </footer>
       </article>
     `;
@@ -610,21 +614,23 @@ for (const place of list(global.PLACES)) {
     return counts;
   }
 
-  function renderLanguagePanel(place, article, atlas = null) {
+  function renderLanguagePanel(place, article, atlas = null, sourceFile = "") {
+    const localizedTitle = global.HG_I18N?.localizeLanguageTitle?.(article, sourceFile);
+    const localized = Boolean(localizedTitle && localizedTitle !== article?.title);
     const entries = list(article?.entries).filter(entry => isAllowedLanguageEntry(entry, article, place));
     const dialectEntries = entries.filter(entry => isDialectEntry(entry, article));
     const counts = countByType(entries);
     const dialectArea = text(article?.dialect_area || dialectEntries.map(entry => entry?.dialect_area).find(Boolean));
     const atlasTarget = atlasNavigationTarget(article, atlas);
     const atlasLocal = list(atlas?.local_varieties).find(row => text(row?.id) === atlasTarget) || null;
-    const heroText = entries.length
+    const heroText = localized && entries.length ? `${entries.length} ${entries.length === 1 ? "verbete" : "verbetes"}. Palavras, expressões, nomes e traços dialetais como conhecimento documentado do lugar.` : entries.length
       ? `${entries.length} ${entries.length === 1 ? "språkoppføring" : "språkoppføringer"}${dialectArea ? ` · ${dialectArea}` : ""}. Ord, uttrykk, navn og dialekttrekk samles som dokumentert stedskunnskap.`
       : atlasLocal
         ? `Dokumentert lokal talemålsprofil${dialectArea ? ` · ${dialectArea}` : ""}. Konkrete målmerker, variasjon og kilder ligger i Språkatlas Norge, som åpnes som egen side fra hovedmenyen.`
         : "Språkatlas Norge ligger som en egen side i hovedmenyen; denne fanen viser bare stedets eget Språkleksikon.";
     const typeFilters = [...counts.entries()]
       .sort((a, b) => b[1] - a[1])
-      .map(([type, count]) => `<button type="button" data-language-filter="${esc(type)}" aria-pressed="false">${esc(TYPE_LABELS[type] || "Begrep")} <span>${count}</span></button>`)
+      .map(([type, count]) => `<button type="button" data-language-filter="${esc(type)}" aria-pressed="false">${esc(localized ? PT_TYPE_LABELS[type] || "Conceito" : TYPE_LABELS[type] || "Begrep")} <span>${count}</span></button>`)
       .join("");
     const dialectFilter = dialectEntries.length
       ? `<button type="button" data-language-filter="dialect" aria-pressed="false">Dialekt <span>${dialectEntries.length}</span></button>`
@@ -634,13 +640,13 @@ for (const place of list(global.PLACES)) {
     return `
       <div class="hg-language-layer" data-language-place="${esc(place?.id || article?.place_id)}">
         <header class="hg-language-hero">
-          <div class="hg-language-kicker">Språk på stedet</div>
-          <h2>${esc(place?.name || article?.title || "Språkleksikon")}</h2>
+          <div class="hg-language-kicker">${localized ? "Língua no local" : "Språk på stedet"}</div>
+          <h2>${esc(localized ? localizedTitle : place?.name || article?.title || "Språkleksikon")}</h2>
           <p>${esc(heroText)}</p>
           <div class="hg-language-summary">
             ${atlasLocal ? `<span class="is-dialect"><strong>${list(atlasLocal?.feature_evidence).length}</strong> dokumenterte atlasbelegg</span>` : ""}
             ${dialectEntries.length ? `<span class="is-dialect"><strong>${dialectEntries.length}</strong> dialektspor</span>` : ""}
-            ${[...counts.entries()].map(([type, count]) => `<span><strong>${count}</strong> ${esc((TYPE_LABELS[type] || "begrep").toLowerCase())}</span>`).join("")}
+            ${[...counts.entries()].map(([type, count]) => `<span><strong>${count}</strong> ${esc((localized ? PT_TYPE_LABELS[type] || "conceito" : TYPE_LABELS[type] || "begrep").toLowerCase())}</span>`).join("")}
           </div>
         </header>
         ${dialectEntries.length ? `
@@ -650,7 +656,7 @@ for (const place of list(global.PLACES)) {
             <p>Disse språksporene er kildebelagt som del av talemålet i området. Et ord kan også finnes i andre dialektområder; lokal attestasjon betyr ikke at formen er unik her.</p>
           </section>
         ` : ""}
-        ${filters ? `<nav class="hg-language-filters" aria-label="Filtrer Språkleksikon"><button type="button" data-language-filter="all" aria-pressed="true">Alle <span>${entries.length}</span></button>${filters}</nav>` : ""}
+        ${filters ? `<nav class="hg-language-filters" aria-label="${localized ? "Filtrar glossário" : "Filtrer Språkleksikon"}"><button type="button" data-language-filter="all" aria-pressed="true">${localized ? "Todos" : "Alle"} <span>${entries.length}</span></button>${filters}</nav>` : ""}
         <div class="hg-language-list">${entries.map(entry => entryCard(entry, article)).join("")}</div>
       </div>
     `;
@@ -784,6 +790,9 @@ for (const place of list(global.PLACES)) {
     panel.dataset.hgLanguageBound = "1";
 
     panel.addEventListener("click", event => {
+      const current = renderedLanguagePanels.get(panel);
+      if (!current) return;
+      const {place, article, sourceFile, atlas} = current;
       const target = event.target instanceof Element ? event.target : null;
 
       const atlasPlace = target?.closest("[data-atlas-open-place]");
@@ -860,7 +869,7 @@ for (const place of list(global.PLACES)) {
         return;
       }
       panel.querySelectorAll(`[data-language-collect="${CSS.escape(entryId)}"]`).forEach(button => {
-        button.textContent = "Samlet";
+        button.textContent = global.HG_I18N?.localizeLanguageEntry?.(entry) !== entry && global.HG_I18N?.getLang?.() === "pt" ? "Coletado" : "Samlet";
         button.classList.add("is-collected");
         button.setAttribute("disabled", "");
       });
@@ -1055,7 +1064,8 @@ for (const place of list(global.PLACES)) {
       panelWrap.insertBefore(panel, morePanel || null);
     }
 
-    panel.innerHTML = renderLanguagePanel(place, loaded.article, atlas);
+    renderedLanguagePanels.set(panel, {place, article:loaded.article, sourceFile:loaded.sourceFile, atlas});
+    panel.innerHTML = renderLanguagePanel(place, loaded.article, atlas, loaded.sourceFile);
     bindLanguagePanel(panel, place, loaded.article, loaded.sourceFile, atlas);
     addLanguageTeaser(tabsArticle, entries, tablist, panelWrap, loaded.article, atlas);
     tabsArticle.dataset.hgLanguageLayer = "1";
@@ -1069,6 +1079,20 @@ for (const place of list(global.PLACES)) {
       setTimeout(() => observer.disconnect(), 10000);
     }
   }
+
+  // Both the legacy popup and the direct adopted PlaceSheet keep their canonical
+  // owner and click listener. Only the presentation is refreshed on locale change.
+  global.addEventListener("hg:langchange", () => {
+    document.querySelectorAll(".hg-place-language-panel").forEach(panel => {
+      const context = renderedLanguagePanels.get(panel);
+      if (!context || !String(context.article?.place_id || "").startsWith("criciuma_")) return;
+      const filter = panel.querySelector('[data-language-filter][aria-pressed="true"]')?.getAttribute("data-language-filter");
+      panel.innerHTML = renderLanguagePanel(context.place, context.article, context.atlas, context.sourceFile);
+      if (filter && filter !== "all") panel.querySelectorAll("[data-language-filter]").forEach(button => {
+        if (button.getAttribute("data-language-filter") === filter) button.click();
+      });
+    });
+  });
 
   function install() {
     ensureStyle();
