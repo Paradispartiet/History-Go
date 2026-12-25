@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - 'profile.html'
+      - 'js/profileIdentity.js'
+      - 'js/profile.js'
+      - 'css/miniProfile.css'
+      - 'tests/profile-chromium-acceptance.test.mjs'
       - 'knowledge.html'
       - 'knowledge-profile.html'
       - 'css/personal-collection-v1.css'
@@ -73,6 +77,21 @@ jobs:
         run: |
           node tests/personal-collection-browser-smoke.test.js
           node tests/social-meet-spotmeeting-browser-smoke.test.js
+
+      - name: Install Chromium for profile acceptance
+        run: npx playwright install --with-deps chromium
+
+      - name: Test personal player card in five real browser viewports
+        run: node tests/profile-chromium-acceptance.test.mjs
+
+      - name: Upload profile browser acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: profile-browser-review
+          path: profile-browser-review/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Validate image staging inputs without network
         run: python3 scripts/stage-stave-church-images.py --check

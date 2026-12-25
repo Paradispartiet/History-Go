@@ -68,7 +68,7 @@ Det finnes én profilside, `profile.html`. Det skal ikke opprettes en konkurrere
 
 ### Visuell sluttkontroll
 
-V26 har som mål at popupen først viser spillerkortet, med egen handling for redigering. Inntil PR #8093 er godkjent og merget, er dette ikke en bekreftet hovedgrenfunksjon.
+V26 (PR #8093) er merget. Popupen viser spillerkortet først, med egen handling for redigering. Integrert kildekode og CI er kontrollert; full visuell og publisert sluttgodkjenning er fortsatt separat.
 
 Før samlet profilsluttgodkjenning kontrolleres faktiske nettlesere ved 320, 375, 768, 1024 og 1440 CSS-piksler: header uten overlapp, profilidentitet og navigasjon, popupens fokus/lukking, mobilrulling, bildevalg med ekte fotografi, lagring etter reload, sletting, kontobytte, firemerkegrensen, samt direkte tilgang til karriere og ekspedisjoner. Registrer faktisk resultat og head/deploy-SHA; DOM-stubber og grønn CI alene dokumenterer ikke visuell eller live-godkjenning.
 
