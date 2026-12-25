@@ -82,6 +82,51 @@
   let scheduled = false;
   let badgeBound = false;
   let categoryBound = false;
+  let objectPortuguese = null;
+  let objectPortuguesePromise = null;
+
+  function ptObjectScope(place) {
+    return /^criciuma_/.test(s(place?.id)) && /^pt(?:-|$)/i.test(s(global.HG_I18N?.getLang?.()));
+  }
+
+  async function ensureObjectPortuguese(place) {
+    if (!ptObjectScope(place) || !arr(place?.objects).length) return;
+    if (!objectPortuguesePromise) {
+      objectPortuguesePromise = (async () => {
+        try {
+          const res = await global.fetch("data/i18n/content/objects/pt.json", { cache:"no-cache" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data?.version === 1 && data.language === "pt" && data.entries && typeof data.entries === "object") objectPortuguese = data.entries;
+        } catch { /* Canonical view remains usable offline. */ }
+      })();
+    }
+    await objectPortuguesePromise;
+  }
+
+  // The public runtime can materialize the same JSON object in a different key
+  // order. Compare values recursively while preserving array order.
+  function objectSourceEqual(a, b) {
+    if (a === b) return true;
+    if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false;
+    if (Array.isArray(a) || Array.isArray(b)) {
+      return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v,i)=>objectSourceEqual(v,b[i]));
+    }
+    const keys = Object.keys(a);
+    return keys.length === Object.keys(b).length && keys.every(key=>Object.prototype.hasOwnProperty.call(b,key) && objectSourceEqual(a[key],b[key]));
+  }
+
+  function translatedObject(place, item) {
+    if (!ptObjectScope(place) || !objectPortuguese || !item || typeof item !== "object" || item.physicalObject !== true ||
+        !Object.prototype.hasOwnProperty.call(objectPortuguese,item.id)) return item;
+    const row = objectPortuguese[item.id], t = row?.translation;
+    if (!t || row.owner !== place.id || item.placeId !== place.id || !objectSourceEqual(item,row.source)) return item;
+    const descKey = typeof item.description === "string" ? "description" : "desc";
+    const keys = ["title",descKey,"imageAlt","disclosure"];
+    if (Object.keys(t).length !== keys.length || !keys.every(k=>typeof t[k] === "string" && t[k].trim())) return item;
+    return {...item,title:t.title,[descKey]:t[descKey],imageAlt:t.imageAlt,imageMeta:{...item.imageMeta,disclosure:t.disclosure}};
+  }
+
 
   function normalizeCategory(place) {
     const raw = s(place?.category || "by").toLowerCase();
@@ -164,11 +209,16 @@
   }
 
   function objectItems(place) {
-    return flattenSources([
-      [place?.objects, "objects"],
+    const explicit = arr(place?.objects).map((item,index)=>{
+      const view = translatedObject(place,item);
+      const normalized = normalizeItem(view,index,"objects");
+      if (normalized && view !== item) normalized.locale = "pt";
+      return normalized;
+    });
+    return dedupe([...explicit,...flattenSources([
       [place?.artifacts, "artifacts"],
       [civicationItems(place).filter(physicalCivication), "civication"]
-    ]);
+    ])]);
   }
 
   function peopleItems(place) {
@@ -370,6 +420,7 @@
   }
 
   function collectionLabel(place, id) {
+    if (id === "objects" && ptObjectScope(place) && objectItems(place).some(item=>item.locale === "pt")) return "Objetos";
     if (id === "productions") return PRODUCTION_LABELS[normalizeCategory(place)] || CATEGORY_DEFS.productions.label;
     return BY_ID.get(id)?.label || "Samling";
   }
@@ -505,16 +556,17 @@
       // The same popup works for all places; nothing is hard-coded to the theatre.
       return items.map(item => {
         const kind = item.imageKind === "illustration" ? "illustration" : "photo";
-        const context = kind === "illustration" ? s(item.imageDisclosure).replace(/^Illustrasjon\s*[–-]\s*ikke fotografi[.;,]?\s*/i, "") : s(item.imageDisclosure);
+        const pt = item.locale === "pt";
+        const context = kind === "illustration" && !pt ? s(item.imageDisclosure).replace(/^Illustrasjon\s*[–-]\s*ikke fotografi[.;,]?\s*/i, "") : s(item.imageDisclosure);
         const source = [item.imageSource, ...item.sourceUrls].find(url => /^https:\/\//i.test(url));
-        return `<article class="pc-visual-round-item pc-object-member" data-visual-round-item="${esc(item.id)}" data-image-kind="${kind}">
-          ${item.image ? `<div class="pc-object-member-media"><img src="${esc(item.image)}" class="pc-person-img pc-object-member-image" alt="${esc(item.imageAlt)}" loading="lazy" decoding="async">${kind === "illustration" ? '<span class="pc-object-disclosure">Illustrasjon</span>' : ""}</div>` : ""}
+        return `<article class="pc-visual-round-item pc-object-member" data-visual-round-item="${esc(item.id)}" data-image-kind="${kind}"${pt ? ' data-object-locale="pt"' : ""}>
+          ${item.image ? `<div class="pc-object-member-media"><img src="${esc(item.image)}" class="pc-person-img pc-object-member-image" alt="${esc(item.imageAlt)}" loading="lazy" decoding="async">${kind === "illustration" ? (pt ? '<span class="pc-object-disclosure">Ilustração</span>' : '<span class="pc-object-disclosure">Illustrasjon</span>') : ""}</div>` : ""}
           <div class="pc-person-meta pc-object-member-copy">
             <strong class="pc-person-name">${esc(item.title)}</strong>
             ${item.description ? `<p class="pc-person-desc">${esc(item.description)}</p>` : ""}
             ${context ? `<p class="pc-object-context">${esc(context)}</p>` : ""}
-            ${item.imageCredit ? `<p class="pc-object-credit">Bilde: ${esc(item.imageCredit)}${item.imageLicense ? ` · ${esc(item.imageLicense)}` : ""}</p>` : ""}
-            ${source ? `<a class="pc-object-source" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${kind === "illustration" ? "Historisk kilde for gjenstanden" : "Se historisk kilde og bildeopphav"}</a>` : ""}
+            ${item.imageCredit ? `<p class="pc-object-credit">${pt ? "Imagem: " : "Bilde: "}${esc(item.imageCredit)}${item.imageLicense ? ` · ${esc(item.imageLicense)}` : ""}</p>` : ""}
+            ${source ? `<a class="pc-object-source" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${pt ? (kind === "illustration" ? "Fonte histórica do objeto" : "Ver fonte histórica e autoria da imagem") : (kind === "illustration" ? "Historisk kilde for gjenstanden" : "Se historisk kilde og bildeopphav")}</a>` : ""}
           </div>
         </article>`;
       }).join("");
@@ -556,7 +608,7 @@
     }
     const alt = s(preview.imageAlt || preview.title);
     const previewDisclosure = illustrated
-      ? '<span class="pc-object-preview-disclosure">Illustrasjon</span>'
+      ? (preview?.locale === "pt" ? '<span class="pc-object-preview-disclosure">Ilustração</span>' : '<span class="pc-object-preview-disclosure">Illustrasjon</span>')
       : "";
     icon.innerHTML = `<img src="${esc(preview.image)}" class="pc-person-img" alt="${esc(alt)}">${previewDisclosure}`;
     icon.dataset.previewStatus = "member-image";
@@ -648,9 +700,12 @@
       const place = currentPlace();
       if (!place) return;
       if (def.id === "map") return openNatureMap(place);
+      if (def.id === "objects" && ptObjectScope(place)) await ensureObjectPortuguese(place);
+      if (currentPlace()?.id !== place.id) return;
       await renderFixed(place, def);
+      if (currentPlace()?.id !== place.id) return;
       const html = s(document.getElementById(def.listId)?.innerHTML) || '<div class="pc-empty">Ingen innhold ennå</div>';
-      global.showPlaceCardRoundPopup?.({ title:def.label, subtitle:s(place.name || place.title), html, place, kind:def.kind });
+      global.showPlaceCardRoundPopup?.({ title:collectionLabel(place,def.id), subtitle:s(place.name || place.title), html, place, kind:def.kind });
     };
     icon.addEventListener("click", open);
     icon.addEventListener("keydown", open);
@@ -695,6 +750,10 @@
   async function apply(place = currentPlace()) {
     const card = document.getElementById("placeCard");
     if (!card || !place) return;
+    if (ptObjectScope(place) && arr(place.objects).length) {
+      await ensureObjectPortuguese(place);
+      if (s(card.dataset.currentPlaceId) !== s(place.id)) return;
+    }
     ensureDom();
     bindBadge();
     ensureTitleRoundPlacement();
@@ -855,5 +914,5 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once:true });
   else init();
-  ["hg:appReady", "hg:place-selected", "hg:place-open-ready", "hg:places-ready", "hg:placesUpdated", "updateProfile", "hg:nature-detailed-map-ready"].forEach(name => global.addEventListener?.(name, () => { patchOpenPlaceCard(); scheduleApply(); }));
+  ["hg:appReady", "hg:place-selected", "hg:place-open-ready", "hg:places-ready", "hg:placesUpdated", "updateProfile", "hg:nature-detailed-map-ready", "hg:langchange"].forEach(name => global.addEventListener?.(name, () => { patchOpenPlaceCard(); scheduleApply(); }));
 })(window);
