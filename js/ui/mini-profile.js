@@ -358,9 +358,12 @@ function showQuizHistory() {
 }
 
 function routeMiniProfileToProfilePage(event) {
-  event.preventDefault();
-  event.stopPropagation();
-  window.location.href = "profile.html";
+  // Keep normal link behaviour for opening the standalone page in another tab.
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+  if (window.HGProfileCard?.open?.()) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
 }
 
 function wireMiniProfileNavigation() {
@@ -371,7 +374,7 @@ function wireMiniProfileNavigation() {
   miniProfile.setAttribute("href", "profile.html");
 
   // Bind in capture phase so legacy child handlers for stats/badges/quizzes cannot
-  // open inline map/profile/quiz panels before the profile-page navigation runs.
+  // open inline map/profile/quiz panels before the profile card opens.
   miniProfile.addEventListener("click", routeMiniProfileToProfilePage, true);
 }
 
@@ -381,33 +384,9 @@ function wireMiniProfileNavigation() {
 function wireMiniProfileLinks() {
   wireMiniProfileNavigation();
 
-  const linkPlaces = document.getElementById("linkPlaces");
-  if (linkPlaces && linkPlaces.dataset.hgMiniProfileBound !== "1") {
-    linkPlaces.dataset.hgMiniProfileBound = "1";
-    linkPlaces.addEventListener("click", (e) => {
-      e.preventDefault(); e.stopPropagation();
-      window.location.href = "profile.html";
-    });
-  }
 
-  const linkBadges = document.getElementById("linkBadges");
-  if (linkBadges && linkBadges.dataset.hgMiniProfileBound !== "1") {
-    linkBadges.dataset.hgMiniProfileBound = "1";
-    linkBadges.addEventListener("click", (e) => {
-      e.preventDefault(); e.stopPropagation();
-      window.location.href = "profile.html";
-    });
-  }
-
-  const linkQuiz = document.getElementById("linkQuiz");
-  if (linkQuiz && linkQuiz.dataset.hgMiniProfileBound !== "1") {
-    linkQuiz.dataset.hgMiniProfileBound = "1";
-    linkQuiz.addEventListener("click", (e) => {
-      e.preventDefault(); e.stopPropagation();
-      window.location.href = "profile.html";
-    });
-  }
 }
 
 window.initMiniProfile = initMiniProfile;
 window.wireMiniProfileLinks = wireMiniProfileLinks;
+
