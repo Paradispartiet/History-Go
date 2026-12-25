@@ -185,3 +185,106 @@ assert.throws(()=>{const broken=JSON.parse(JSON.stringify(raw));broken.role.endi
  assert.equal(Endings.resolveEnding(fresh,{role:{endings:[strict]}}),null,'strict fallback cannot bypass its own facts');
  assert.equal(Endings.resolveEnding(fresh,{role:{endings:[strict,neutral]}}).id,neutral.id);
 }
+
+// Test the events that lead to each ending, not just ending-score changes.
+const { test } = require("node:test");
+
+function runWithConsequences(content, targetIds, initialChoice, finalChoice, legacy) {
+  let state = State.createInitialState(content);
+  let save;
+  global.CivicationStorageAdapter = {
+    writeJson(key, value) { save = JSON.stringify(value); },
+    readJson(key, fallback) { return save ? JSON.parse(save) : fallback; }
+  };
+  try {
+    const touched = new Set();
+    let reloads = 0;
+    let steps = 0;
+    while (state.dag <= 6) {
+      assert.ok(++steps < 150, "seks fortellingsdager må terminere");
+      Runner.advance(state, content);
+      const { scene } = Runner.getView(state, content);
+      if (state.dagFerdig) {
+        Runner.startNextDay(state, content);
+        continue;
+      }
+      assert.ok(scene, 'en aktiv dag må tilby en scene');
+      const isRoleScene = targetIds.has(scene.id);
+      const isOpening = isRoleScene && scene.id.endsWith('_01');
+      const choice = isRoleScene
+        ? scene.valg.find(v => v.id === (isOpening ? initialChoice : finalChoice))
+        : scene.valg.find(v => Runner.getChoiceAvailability(v).available);
+      assert.ok(choice, scene.id);
+      if (isRoleScene) {
+        assert.equal(touched.has(scene.id), false, scene.id);
+        touched.add(scene.id);
+        assert.equal(new Set(scene.valg.map(v => v.tekst)).size, 2, scene.id);
+        assert.equal(new Set(scene.valg.map(v => v.konsekvensTekst)).size, 2, scene.id);
+        if (!isOpening) {
+          const branch = scene.id.match(/^(.+)_02/)[1];
+          const candidates = Runner.getCandidateScenes(state, content).filter(s => s.id.startsWith(branch + '_02'));
+          assert.deepEqual(candidates.map(s => s.id), [scene.id]);
+        }
+      }
+      const result = Runner.applyChoice(state, content, scene.id, choice.id);
+      if (isRoleScene) {
+        assert.ok(result.konsekvensTekst.startsWith(choice.konsekvensTekst));
+        if (isOpening) {
+          assert.equal(result.laasteOpp.length, 1);
+          const originalFollowUp = scene.id.replace(/_01$/, '_02');
+          const alternateFollowUp = originalFollowUp + '_alternativ';
+          const isAlternate = initialChoice === 'B';
+          assert.deepEqual(result.laasteOpp, [isAlternate ? alternateFollowUp : originalFollowUp]);
+          const early = Runner.getCandidateScenes(state, content);
+          assert.ok(!early.some(s => s.id === alternateFollowUp || s.id === originalFollowUp));
+          if (legacy) {
+            // Reproduce an older in-progress save: the old B action unlocked
+            // the original scene and did not set the new routing flag.
+            delete state.tidligereValg[scene.id.replace(/_01$/, '_alternativt_spor')];
+            state.opplaasteScener = state.opplaasteScener.map(id => id === alternateFollowUp ? originalFollowUp : id);
+          }
+          State.save(state);
+          state = State.reconcileContent(State.load(), content);
+          assert.ok(state.spilteScener.includes(scene.id), 'valget skal overleve gjeninnlasting');
+          reloads += 1;
+        }
+      }
+    }
+    assert.equal(reloads, 5);
+    return state.arkiv.filter(entry => targetIds.has(entry.sceneId));
+  } finally {
+    delete global.CivicationStorageAdapter;
+  }
+}
+
+for (const roleId of ['controller', 'sport_utover']) {
+  test(roleId + ': begge valg fører til egne scener og avslutninger, også etter gjeninnlasting', () => {
+    const role = manifest.roles[roleId];
+    const roleScenes = readJson(role.scenes);
+    const roleThreads = readJson(role.threads);
+    const content = build(roleId);
+    const ids = new Set(roleScenes.scenes.map(s => s.id));
+    assert.equal(ids.size, 15);
+    const route = (first, last, legacy = false) => runWithConsequences(content, ids, first, last, legacy);
+    const aa = route('A', 'A');
+    const ab = route('A', 'B');
+    const ba = route('B', 'A');
+    const bb = route('B', 'B');
+    const old = route('B', 'A', true);
+    for (const history of [aa, ab, ba, bb, old]) assert.equal(history.length, 10);
+    for (const { id } of roleThreads.threads) {
+      const branch = history => history.filter(entry => entry.threadId === id);
+      const [a0,a1] = branch(aa), [,ab1] = branch(ab), [b0,b1] = branch(ba), [,bb1] = branch(bb), [,old1] = branch(old);
+      for (const entry of [a0,a1,ab1,b0,b1,bb1,old1]) assert.ok(entry, id);
+      assert.equal(a0.sceneId, b0.sceneId);
+      assert.notEqual(a0.konsekvensTekst, b0.konsekvensTekst);
+      assert.equal(b1.sceneId, a1.sceneId + '_alternativ');
+      assert.equal(a1.sceneId, ab1.sceneId);
+      assert.equal(b1.sceneId, bb1.sceneId);
+      assert.equal(a1.sceneId, old1.sceneId, 'gamle lagringer får ikke et hull');
+      assert.equal(new Set([a1,ab1,b1,bb1].map(e => e.konsekvensTekst)).size, 4, id);
+      const readScene = entry => roleScenes.scenes.find(s => s.id === entry.sceneId);
+      assert.notEqual(readScene(a1).tekst, readScene(b1).tekst, id);
+    }
+  });
+}
