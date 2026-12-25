@@ -134,6 +134,8 @@ async function backToMap(page){
 async function exerciseFavoriteMapPicker(page, favoriteId) {
  try {
   await page.waitForFunction(() => !!document.querySelector('.map-controls .hg-map-favorite-filter #hgMapFavoriteTrigger'),null,{timeout:15000});
+  const button=page.locator('#hgMapFavoriteTrigger');
+  assert.equal(await button.evaluate(el=>el.closest('.map-controls')!==null),true);
  } catch (error) {
   // Preserve the original timeout and failure. Record only DOM/bootstrap state
   // needed to distinguish an unloaded optional module from a replaced map dock.
@@ -158,8 +160,6 @@ async function exerciseFavoriteMapPicker(page, favoriteId) {
   console.error('FAVORITE DOCK TIMEOUT '+JSON.stringify(evidence));
   throw error;
  }
- const button=page.locator('#hgMapFavoriteTrigger');
- assert.equal(await button.evaluate(el=>el.closest('.map-controls')!==null),true);
  await tap(page,'#hgMapFavoriteTrigger');
  await page.locator('#hgHomeFavoriteMapPicker').waitFor({state:'visible'});
  await tap(page,'[data-favorite-view="favorites"]');
@@ -235,6 +235,16 @@ try{
   for(const tracing of [false,true]){
    let browser;
    const result={name,tracing,flows:[],errors:[]};
+   const carto={requests:0,responses:0,finished:0,failed:0,pending:new Map(),failures:[],slow:[]};
+   const cartoUrl=url=>{try {const u=new URL(url);return ["basemaps.cartocdn.com","tiles.basemaps.cartocdn.com"].includes(u.hostname)?u.origin+u.pathname:null;}catch{return null;}};
+   function recordCartoEnd(req,failed) {
+    const url=cartoUrl(req.url());if(!url)return;
+    const started=carto.pending.get(req);carto.pending.delete(req);
+    const elapsed=started==null?null:Date.now()-started;
+    if(failed){carto.failed++;if(carto.failures.length<20)carto.failures.push({url,elapsed,error:req.failure()?.errorText});}
+    else{carto.finished++;if(elapsed>5000&&carto.slow.length<20)carto.slow.push({url,elapsed});}
+   }
+
    try{
     browser=await engine.launch({headless:true});
     const ctx=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true,locale:'nb-NO'});
@@ -242,6 +252,12 @@ try{
     // Keep native observers and input handling: never repair the app from the test.
     const page=await ctx.newPage();
     page.on('pageerror',e=>result.errors.push(e.message));
+    // Record only the public basemap dependency; no interception, retries,
+    // timing changes or alternate basemap. Preserve each native assertion.
+    page.on('request',req=>{if(cartoUrl(req.url())){carto.requests++;carto.pending.set(req,Date.now());}});
+    page.on('response',res=>{if(cartoUrl(res.url()))carto.responses++;});
+    page.on('requestfinished',req=>recordCartoEnd(req,false));
+    page.on('requestfailed',req=>recordCartoEnd(req,true));
     const entry=base+'/index.html'+(tracing?'?hgTapTrace=1':'');
     await page.goto(entry+'#/map',{waitUntil:'domcontentloaded',timeout:60000});await ready(page);
     try {
@@ -251,7 +267,8 @@ try{
       const m=document.getElementById('hgOnboardingModal');
       let flag,mission,storageError;
       try { flag=localStorage.getItem('hg_onboarding_shown_v1');mission=localStorage.getItem('hg_civication_mode_v1'); } catch(e) { storageError=String(e); }
-      return {appReady:window.__HG_APP_READY__,routerReady:window.__HG_ROUTER_STARTED__,documentReady:document.readyState,hasOnboarding:!!window.HGOnboarding,modal:!!m,display:m?getComputedStyle(m).display:null,flag,missionActive:!!mission,storageError};
+      const style=m?getComputedStyle(m):null,rect=m?.getBoundingClientRect(),close=m?.querySelector('.hg-onb-close');
+      return {appReady:window.__HG_APP_READY__,routerReady:window.__HG_ROUTER_STARTED__,documentReady:document.readyState,hasOnboarding:!!window.HGOnboarding,modal:!!m,display:style?.display,visibility:style?.visibility,pointerEvents:style?.pointerEvents,rect:rect?.toJSON(),closeRect:close?.getBoundingClientRect()?.toJSON(),flag,missionActive:!!mission,storageError};
      })));
      throw error;
     }
@@ -319,7 +336,10 @@ try{
     if(cancelledNavigationRequests.length) console.log('CANCELLED NAVIGATION FETCHES '+cancelledNavigationRequests.length);
     assert.deepEqual(applicationErrors,[],'No uncaught application JavaScript errors');
     result.passed=true;await ctx.close();
-   }catch(e){result.passed=false;result.failure=String(e.stack||e);console.error(result.failure);}
+   }catch(e){result.passed=false;result.failure=String(e.stack||e);console.error(result.failure);
+    result.cartoEvidence={requests:carto.requests,responses:carto.responses,finished:carto.finished,failed:carto.failed,failures:carto.failures,slow:carto.slow,pending:[...carto.pending.entries()].slice(0,30).map(([req,started])=>({url:cartoUrl(req.url()),elapsed:Date.now()-started}))};
+    console.error('CARTO DEPENDENCY EVIDENCE '+JSON.stringify(result.cartoEvidence));
+   }
    finally{await browser?.close();results.push(result);console.log('NAVIGATION RESULT '+JSON.stringify(result));}
   }
  }

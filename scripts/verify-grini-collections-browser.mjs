@@ -143,31 +143,23 @@ try {
           if (!(el instanceof HTMLElement)) return false;
           const rect = el.getBoundingClientRect();
           if (el.hidden || el.getAttribute('aria-hidden') === 'true' || el.dataset.collectionId !== id) return false;
-          if (editorial && (id === 'objects' || id === 'historical_events')) {
-            // Place Sheet Direct deliberately hides original round icons.
-            // Require their real editorial gallery buttons in the proper
-            // section, then exercise those buttons below after scrolling.
-            const section = id === 'objects' ? 'history' : 'about';
-            const button = card.querySelector('[data-pc-round-gallery-section="'+section+'"] [data-pc-round-gallery-item="'+iconId+'"]');
-            const image = button?.querySelector('img');
-            return getComputedStyle(el).display === 'none'
-              && el.dataset.pcRoundGallerySource === '1'
-              && button instanceof HTMLButtonElement
-              && image instanceof HTMLImageElement && Boolean(image.getAttribute('src'));
-          }
-          if (id === 'brands' && editorial) {
-            // The canonical Brands action remains in the old grid, while the
-            // visible, uncropped logo belongs at the end of the About section.
-            const gallery = card.querySelector('.pc-sheet-canonical-about [data-pc-round-gallery-brand="1"]');
-            const button = gallery?.querySelector('button');
+          if (editorial) {
+            // Place Sheet Direct moved qualifying collection actions into the
+            // longread. The old round still owns the canonical popup handler,
+            // but exactly one visible inline button must represent that item.
+            const slots = card.querySelectorAll('[data-pc-editorial-round="'+iconId+'"]');
+            const slot = slots[0];
+            const button = slot?.querySelector('button.pc-editorial-round-button');
             const image = button?.querySelector('img');
             const box = button?.getBoundingClientRect();
-            // The About-section brand is below long prose and its image is
-            // intentionally loading="lazy". Check that the real preview exists
-            // here, then scroll it into view before requiring decoded pixels.
-            return getComputedStyle(el).display === 'none'
-              && box?.width > 0 && box?.height > 0
-              && image instanceof HTMLImageElement && Boolean(image.getAttribute('src'));
+            const sourceImage = el.querySelector(':scope > img');
+            return slots.length === 1
+              && getComputedStyle(el).display === 'none'
+              && el.dataset.pcEditorialSource === '1'
+              && slot.closest('.pc-sheet-canonical-about')
+              && button instanceof HTMLButtonElement && box?.width > 0 && box?.height > 0
+              && sourceImage instanceof HTMLImageElement
+              && image instanceof HTMLImageElement && image.getAttribute('src') === sourceImage.getAttribute('src');
           }
           return rect.width > 0 && rect.height > 0;
         });
@@ -178,7 +170,7 @@ try {
     } catch (error) {
       const diagnostic = await page.evaluate((collections) => {
         const card = document.getElementById('placeCard');
-        const brand = card?.querySelector('.pc-sheet-canonical-about [data-pc-round-gallery-brand="1"]');
+        const brand = card?.querySelector('.pc-sheet-canonical-about [data-pc-editorial-round="pcBrandsIcon"]');
         const button = brand?.querySelector('button');
         const img = button?.querySelector('img');
         const box = button?.getBoundingClientRect();
@@ -204,9 +196,8 @@ try {
       console.error('Grini collections preflight diagnostics:',JSON.stringify(full));
       throw error;
     }
-    // Do not scroll to the bottom-of-About Brands logo before clicking the
-    // People round in the hero. Every editorial image is scrolled into view
-    // and checked for actual loaded pixels at its own popup step below.
+    // Every inline collection preview is scrolled into view and checked for
+    // actual loaded pixels at its own popup step below.
     await page.waitForFunction(
       () => {
         const flip = document.getElementById('pcFrontCardFlip');
@@ -251,7 +242,7 @@ try {
         itemCount: Number(el?.dataset?.collectionItemCount || 0),
         previewLoaded: image instanceof HTMLImageElement ? image.complete && image.naturalWidth > 0 : false,
         brandInEditorialAbout: id === 'brands' && Boolean(
-          document.querySelector('#placeCard .pc-sheet-canonical-about [data-pc-round-gallery-brand="1"] button')?.getBoundingClientRect().width > 0
+          document.querySelector('#placeCard .pc-sheet-canonical-about [data-pc-editorial-round="pcBrandsIcon"] button.pc-editorial-round-button')?.getBoundingClientRect().width > 0
         ),
         brandSourceHiddenByEditorialLayout: id === 'brands' && getComputedStyle(el).display === 'none',
       };
@@ -261,19 +252,12 @@ try {
     for (const expected of expectedUiCollections) {
       const before = await page.evaluate(() => window.__HG_PLACE_CLOSEOUT_POPUPS__?.length || 0);
       // The canonical source rounds are CSS-hidden under Place Sheet Direct.
-      // Select their real editorial section and click the visible gallery
-      // button, which forwards to the original popup handler.
-      const section = expected.id === 'objects' ? 'history'
-        : expected.id === 'historical_events' || expected.id === 'brands' ? 'about' : null;
-      if (section) {
-        await page.locator('#placeCard > [data-hg-place-sheet-nav="1"] [data-hg-place-sheet-jump="'+section+'"]').press('Enter');
-        await page.locator('#placeCard [data-hg-place-sheet-section="'+section+'"]').first().waitFor({state:'visible',timeout:15_000});
-      }
-      const gallerySelector = expected.id === 'brands'
-        ? '#placeCard .pc-sheet-canonical-about [data-pc-round-gallery-brand="1"] button'
-        : section
-          ? '#placeCard [data-pc-round-gallery-section="'+section+'"] [data-pc-round-gallery-item="'+expected.iconId+'"]'
-          : null;
+      // Use the actual visible inline action; the source remains distinct.
+      const editorial = await page.locator('#placeCard').evaluate(card =>
+        card.classList.contains('is-place-sheet-direct') && card.classList.contains('is-unified-place'));
+      const gallerySelector = editorial
+        ? '#placeCard [data-pc-editorial-round="'+expected.iconId+'"] button.pc-editorial-round-button'
+        : null;
       const action = page.locator(gallerySelector || `#${expected.iconId}`);
       if (gallerySelector) {
         // The gallery can be re-rendered during editorial section activation.
@@ -291,11 +275,14 @@ try {
         await page.waitForFunction((selector) => {
           const button = document.querySelector(selector);
           const image = button?.querySelector('img');
+          const source = document.getElementById(button?.closest('[data-pc-editorial-round]')?.dataset.pcEditorialRound);
+          const sourceImage = source?.querySelector(':scope > img');
           const rect = button?.getBoundingClientRect();
           return button instanceof HTMLButtonElement
             && rect?.width > 0 && rect?.height > 0
             && image instanceof HTMLImageElement
-            && image.complete && image.naturalWidth > 0;
+            && image.complete && image.naturalWidth > 0
+            && image.getAttribute('src') === sourceImage?.getAttribute('src');
         }, gallerySelector, {timeout:30_000});
       }
       await action.click();
