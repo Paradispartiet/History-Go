@@ -69,14 +69,14 @@
     if (!global.__HG_PLACE_POPUP_V2_INSTALLED__) ensureScript("js/ui/place-popup-v2.js");
     ensureScript("js/ui/place-popup-sport-training.js");
     ensureStylesheet("css/place-popup-tabs.css");
-    ensureScript("js/ui/place-popup-tabs.js");
+    ensureScript("js/ui/place-popup-tabs.js?v=20261225-criciuma-details-pt2");
     ensureScript("js/ui/place-popup-direct-tabs.js");
     // Unified Place Surface is a primary PlaceCard presentation layer, not a
     // low-priority post-ready extra. Its own installer waits fail-closed for
     // popup/direct-tab dependencies before patching the public entry points.
-    ensureScript("dist/web/place-unified-surface.js?v=20261216-sources-popup2");
+    ensureScript("dist/web/place-unified-surface.js?v=20261216-sources-popup2-details-pt2");
     ensureScript("js/ui/nature-detailed-map.js");
-    ensureScript("js/ui/place-rounds-visual-collections.js");
+    ensureScript("js/ui/place-rounds-visual-collections.js?v=20261225-criciuma-details-pt2");
     ensureScript("js/ui/micro-place-card.js");
     ensureScript("js/ui/place-collection-knowledge-routing.js");
     ensureStylesheet("css/place-rounds-fill-layout.css");

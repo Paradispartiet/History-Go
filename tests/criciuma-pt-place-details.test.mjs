@@ -1,0 +1,220 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const source = {id:'criciuma_example',fagverk:{intro:'Norsk',article:['Norsk artikkel'],source_urls:['https://source.example/a']},externalLinks:[{label:'Kilde',url:'https://source.example/a',license:'CC BY 4.0'}],gpsEnabled:false};
+const entry={roots:{fagverk:source.fagverk,externalLinks:source.externalLinks},rows:[
+  {path:['fagverk','intro'],source:'Norsk',translation:'Português'},
+  {path:['fagverk','article',0],source:'Norsk artikkel',translation:'Artigo português'},
+  {path:['externalLinks',0,'label'],source:'Kilde',translation:'Fonte'}
+]};
+const sidecar={version:1,language:'pt',locale:'pt-BR',entries:{[source.id]:entry}};
+const load=async()=>{try{return await import('../js/i18n/place-details.mjs')}catch(err){if(err.code==='ERR_MODULE_NOT_FOUND')return {};throw err;}};
+test('localizes only exact display roots without altering canonical data',async()=>{
+ const {localizePlaceDetails}=await load();
+ assert.equal(typeof localizePlaceDetails,'function','shared source-bound display helper must exist');
+ const input=structuredClone(source),view=localizePlaceDetails(input,'pt',sidecar);
+ assert.equal(view.fagverk.intro,'Português');
+ assert.deepEqual(view.fagverk.article,['Artigo português']);
+ assert.equal(view.externalLinks[0].label,'Fonte');
+ assert.equal(view.externalLinks[0].url,source.externalLinks[0].url);
+ assert.equal(view.externalLinks[0].license,'CC BY 4.0');
+ assert.equal(view.gpsEnabled,false);
+ assert.deepEqual(input,source);
+ assert.deepEqual(localizePlaceDetails(view,'nb',null),source);
+});
+test('rejects stale root and forged metadata path, while preserving independent valid root',async()=>{
+ const {localizePlaceDetails}=await load();
+ assert.equal(typeof localizePlaceDetails,'function');
+ const input=structuredClone(source);input.externalLinks[0].url='https://source.example/new';
+ let view=localizePlaceDetails(input,'pt',sidecar);
+ assert.equal(view.externalLinks[0].label,'Kilde');
+ assert.equal(view.fagverk.intro,'Português');
+ const forged=structuredClone(sidecar);forged.entries[source.id].rows.push({path:['externalLinks',0,'url'],source:source.externalLinks[0].url,translation:'https://unverified.example'});
+ view=localizePlaceDetails(source,'pt',forged);
+ assert.deepEqual(view.externalLinks,source.externalLinks);
+});
+test('non-PT and unlisted places remain unchanged',async()=>{
+ const {localizePlaceDetails}=await load();
+ assert.equal(typeof localizePlaceDetails,'function');
+ assert.deepEqual(localizePlaceDetails(source,'en',sidecar),source);
+ const other={...source,id:'lisboa_example'};
+ assert.deepEqual(localizePlaceDetails(other,'pt',sidecar),other);
+});
+
+test('non-PT and unlisted places preserve object identity, and prior base provenance is retained',async()=>{
+ const {localizePlaceDetails}=await load();
+ assert.equal(localizePlaceDetails(source,'nb',null),source);
+ const other={...source,id:'lisboa_example'};
+ assert.equal(localizePlaceDetails(other,'pt',sidecar),other);
+ const input=structuredClone(source);
+ Object.defineProperty(input,'__hgI18nOriginal',{value:{name:'original'},enumerable:false});
+ const view=localizePlaceDetails(input,'pt',sidecar);
+ assert.deepEqual(view.__hgI18nOriginal,{name:'original'});
+ assert.equal(Object.keys(view).includes('__hgI18nOriginal'),false);
+ assert.equal(Object.keys(view).includes('__hgPlaceDetailsOriginal'),false);
+ assert.deepEqual(localizePlaceDetails(view,'nb',null).fagverk,input.fagverk);
+});
+
+test('all 42 canonical runtime places localize every approved display field with metadata preserved',async()=>{
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const actualIds=Object.keys(pack.entries);
+ assert.equal(actualIds.length,42);
+ let count=0;
+ const at=(o,path)=>path.reduce((v,k)=>v[k],o);
+ for(const id of actualIds){
+   const file=new URL('../data/runtime/place-open/'+id+'.json',import.meta.url);
+   const original=JSON.parse(readFileSync(file,'utf8')).place;
+   const copy=structuredClone(original);
+   const expected=structuredClone(original);
+   for(const row of pack.entries[id].rows){
+     const parent=at(expected,row.path.slice(0,-1));
+     assert.equal(parent[row.path.at(-1)],row.source);
+     parent[row.path.at(-1)]=row.translation;
+     count++;
+   }
+   const view=localizePlaceDetails(original,'pt',pack);
+   assert.deepEqual(view,expected,id);
+   assert.deepEqual(original,copy,id+' canonical not mutated');
+   assert.deepEqual(localizePlaceDetails(view,'nb',null),original,id+' NB round trip');
+   assert.deepEqual(localizePlaceDetails(view,'pt',pack),expected,id+' repeated PT localization');
+ }
+ assert.equal(count,2504);
+});
+
+test('rejects missing display row and out-of-city forged entry',async()=>{
+ const {localizePlaceDetails}=await load();
+ const missing=structuredClone(sidecar);missing.entries[source.id].rows.splice(1,1);
+ assert.deepEqual(localizePlaceDetails(source,'pt',missing).fagverk,source.fagverk);
+ const other={...source,id:'lisboa_example'};
+ const forged=structuredClone(sidecar);forged.entries[other.id]=forged.entries[source.id];
+ assert.equal(localizePlaceDetails(other,'pt',forged),other);
+});
+
+test('native popup tab source renderer localizes source-link labels and restores NB on open tab without changing hrefs',async()=>{
+ const {JSDOM}=await import('jsdom');
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const id='criciuma_casa_londres';
+ const payload=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8'));
+ const dom=new JSDOM('<!doctype html><html><body><div class="hg-popup place-popup-v2"><article class="hg-place-popup-v2"><div class="hg-place-popup-body"></div></article></div></body></html>',{url:'https://history-go.test/',runScripts:'outside-only'});
+ const w=dom.window;let locale='pt';
+ w.fetch=async url=>{try{return {ok:true,json:async()=>JSON.parse(readFileSync(String(url),'utf8'))}}catch{return {ok:false,status:404}}};
+ w.PLACES=[payload.place];w.HGPlaceOpen={get:()=>payload};w.LEKSIKON_BY_PLACE={[id]:payload.leksikon};w.HGStories={byPlace:{[id]:[]},getByPlace:()=>[]};w.LESESPOR=[];w.WK_BY_PLACE={};
+ w.HG_I18N={getLang:()=>locale,localizePlace:p=>localizePlaceDetails(p,locale,pack)};
+ w.CSS={escape:x=>x};w.showPlacePopup=()=>{};w.showPlacePopup.__hgPlacePopupV2=true;
+ try{
+   w.eval(readFileSync(new URL('../js/ui/place-popup-tabs.js',import.meta.url),'utf8'));
+   const popup=w.document.querySelector('.hg-popup.place-popup-v2');
+   w.HGPlacePopupTabs.decoratePopup(payload.place,popup);
+   const until=Date.now()+2000;
+   while(!popup.querySelector('[data-generated="sources"] .hg-place-source-link-list a')&&Date.now()<until)await new Promise(r=>setTimeout(r,20));
+   const expected=(place)=>new Map(place.externalLinks.filter(x=>/^https:\/\//.test(x.url)).map(x=>[new URL(x.url).href,x.label]));
+   const testLabels=(place)=>{const map=expected(place);const nodes=[...popup.querySelectorAll('[data-generated="sources"] .hg-place-source-link-list a')];let checked=0;for(const n of nodes){if(!map.has(n.href))continue;assert.equal(n.querySelector('strong').textContent,map.get(n.href));checked++;}assert(checked>0);return nodes.map(n=>n.href);};
+   const links=testLabels(localizePlaceDetails(payload.place,'pt',pack));
+   const tab=popup.querySelector('[data-place-tab="sources"]');tab?.click();const selected=popup.querySelector('[aria-selected="true"]')?.id;assert(selected&&selected.includes('sources'));
+   locale='nb';w.dispatchEvent(new w.Event('hg:langchange'));assert.deepEqual(testLabels(payload.place),links);
+   locale='pt';w.dispatchEvent(new w.Event('hg:langchange'));assert.deepEqual(testLabels(localizePlaceDetails(payload.place,'pt',pack)),links);
+   assert.equal(popup.querySelector('[aria-selected="true"]')?.id,selected);
+ } finally {w.close();}
+});
+
+test('actual unified Place Sheet source owner applies PT labels and changes language in-place without replacing or closing the dialog',async()=>{
+ const {JSDOM}=await import('jsdom');
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const id='criciuma_casa_londres';
+ const payload=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8'));
+ const dom=new JSDOM(`<!doctype html><html><head></head><body><div id="placeCard" class="is-open" aria-hidden="false" data-current-place-id="${id}"><section data-hg-place-sheet-shell="1" data-place-id="${id}"></section></div></body></html>`,{url:'https://history-go.test/',runScripts:'outside-only'});
+ const w=dom.window;let locale='pt';
+ w.PLACES=[payload.place];w.LEKSIKON_BY_PLACE={[id]:payload.leksikon};w.HGPlaceOpen={getPlace:()=>payload.place,get:()=>payload};
+ w.HG_I18N={getLang:()=>locale,localizePlace:p=>localizePlaceDetails(p,locale,pack)};
+ try{
+  w.eval(readFileSync(new URL('../dist/web/place-unified-surface.js',import.meta.url),'utf8'));
+  w.HGPlaceSheetSections.sources.adopt(id);
+  const until=Date.now()+2000;
+  let slot;
+  while(!(slot=w.document.querySelector('[data-hg-place-sheet-sources="1"]'))?.querySelector('.hg-place-source-link-list a')&&Date.now()<until)await new Promise(r=>setTimeout(r,20));
+  assert(slot);assert.equal(slot.dataset.placeId,id);
+  const check=(place)=>{const map=new Map();for(const row of place.externalLinks){if(!/^https:\/\//.test(row.url))continue;const url=new URL(row.url).href;if(!map.has(url))map.set(url,row.label);}let n=0;const links=[...slot.querySelectorAll('.hg-place-source-link-list a')];for(const a of links){if(!map.has(a.href))continue;assert.equal(a.querySelector('strong').textContent,map.get(a.href));n++}assert(n>0);return links.map(a=>a.href);};
+  const links=check(localizePlaceDetails(payload.place,'pt',pack));
+  slot.open=true;
+  locale='nb';w.dispatchEvent(new w.Event('hg:langchange'));assert.deepEqual(check(payload.place),links);
+  locale='pt';w.dispatchEvent(new w.Event('hg:langchange'));assert.deepEqual(check(localizePlaceDetails(payload.place,'pt',pack)),links);
+  assert.equal(w.document.querySelector('[data-hg-place-sheet-sources="1"]'),slot);
+  assert.equal(slot.open,true);assert.equal(slot.hidden,false);
+ }finally{w.close()}
+});
+
+test('Nature bridge renderer and actual collection owner expose PT place-specific display roots from canonical data',async()=>{
+ const {JSDOM}=await import('jsdom');
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const id='criciuma_parque_ecologico_jose_milanese';
+ const payload=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8'));
+ const dom=new JSDOM('<!doctype html><html><head></head><body></body></html>',{url:'https://history-go.test/',runScripts:'outside-only'});
+ const w=dom.window;let locale='pt';
+ w.PLACES=[payload.place];w.HGPlaceOpen={getPlace:()=>payload.place};
+ w.HG_I18N={getLang:()=>locale,localizePlace:p=>localizePlaceDetails(p,locale,pack)};
+ try{
+  const cardSource=readFileSync(new URL('../js/ui/place-card.js',import.meta.url),'utf8');
+  const start=cardSource.indexOf('function normalizePlaceCardNatureProfile(place)');
+  const end=cardSource.indexOf('window.HGPlaceNatureProfile =',start);
+  assert(start>=0&&end>start);
+  // Execute the real pure renderer and its normalization, independent of unrelated startup.
+  w.eval('const PLACE_CARD_NATURE_FALLBACK_PROFILE={title:"Natur",summary:"",themes:[]};const normalizePlaceCardStringList=v=>Array.isArray(v)?v.map(x=>String(x).trim()).filter(Boolean):[];const escapePlaceCardHTML=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");const resolvePlaceCardNameById=id=>id;'+cardSource.slice(start,end)+'window.renderNativeNatureProfile=renderPlaceCardNatureProfile;');
+  const localized=localizePlaceDetails(payload.place,'pt',pack);
+  const root=w.document.createElement('div');root.innerHTML=w.renderNativeNatureProfile(payload.place);
+  assert.equal(root.querySelector('h3').textContent,localized.nature_profile.title);
+  assert.equal(root.querySelector('p').textContent,localized.nature_profile.summary);
+  assert.deepEqual([...root.querySelectorAll('.pc-nature-theme')].map(n=>n.textContent),localized.nature_profile.themes);
+  w.eval(readFileSync(new URL('../js/ui/place-rounds-visual-collections.js',import.meta.url),'utf8'));
+  const rounds=w.HGVisualPlaceCardCollections;
+  for(const [key,items] of [['destinations',localized.destinations],['objects',localized.civication_store]]) {
+   const found=rounds.getItems(payload.place,key);
+   for(const item of items){
+     const row=found.find(x=>x.id===item.id);assert(row,item.id);assert.equal(row.title,item.title);assert.equal(row.description,item.desc);
+     if(item.imageAlt)assert.equal(row.imageAlt,item.imageAlt);
+   }
+  }
+  locale='nb';root.innerHTML=w.renderNativeNatureProfile(payload.place);
+  assert.equal(root.querySelector('h3').textContent,payload.place.nature_profile.title);
+  assert.equal(rounds.getItems(payload.place,'destinations')[0].title,payload.place.destinations[0].title);
+ }finally{w.close()}
+});
+
+test('all runtime loaders share one cache-versioned URL for each changed display owner',()=>{
+ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+ const app=read('js/app.js'),config=read('js/config.js'),status=read('js/ui/place-card-status-surface.js'),html=read('index.html');
+ const extract=(s,path)=>s.match(new RegExp('["\x27]('+path.replaceAll('.','\\.')+'\\?v=[^"\x27]+)["\x27]'))?.[1];
+ for(const [first,second,path] of [[app,status,'js/ui/place-popup-tabs.js'],[config,status,'dist/web/place-unified-surface.js'],[html,config,'js/i18n.js']]){
+  const a=extract(first,path),b=extract(second,path);
+  assert(a&&a===b&&a.endsWith(path==="js/i18n.js"?"details-pt1":"details-pt2"),path);
+ }
+ assert.match(status,/place-rounds-visual-collections\.js\?v=[^"]*details-pt2/);
+ assert.match(app,/place-card\.js\?v=[^"]*details-pt1/);
+ assert.match(html,/js\/config\.js\?v=[^"]*details-pt2/);
+});
+
+test('unified Nature and landscape section uses the PT profile and restores Norwegian on language changes',async()=>{
+ const {JSDOM}=await import('jsdom');
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const id='criciuma_rio_criciuma';
+ const payload=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8'));
+ const dom=new JSDOM(`<!doctype html><html><head></head><body><div id="placeCard" class="is-open" aria-hidden="false" data-current-place-id="${id}"><section data-hg-place-sheet-shell="1" data-place-id="${id}"></section></div></body></html>`,{url:'https://history-go.test/',runScripts:'outside-only'});
+ const w=dom.window;let locale='pt';
+ w.PLACES=[payload.place];w.HGPlaceOpen={getPlace:()=>payload.place,get:()=>payload};
+ w.HG_I18N={getLang:()=>locale,localizePlace:p=>localizePlaceDetails(p,locale,pack)};
+ try{
+  w.eval(readFileSync(new URL('../dist/web/place-unified-surface.js',import.meta.url),'utf8'));
+  const slot=w.HGPlaceSheetSections.special.adopt(id);assert(slot);
+  const summary=()=>slot.querySelector('.hg-place-nature-summary')?.textContent;
+  const pt=localizePlaceDetails(payload.place,'pt',pack).nature_profile.summary;
+  assert.equal(summary(),pt);
+  locale='nb';w.dispatchEvent(new w.Event('hg:langchange'));assert.equal(summary(),payload.place.nature_profile.summary);
+  locale='pt';w.dispatchEvent(new w.Event('hg:langchange'));assert.equal(summary(),pt);
+  assert.equal(slot.querySelector('[data-hg-place-sheet-special-owner="sport-training"]'),null,'digital nature must not activate sports training');
+ }finally{w.close()}
+});

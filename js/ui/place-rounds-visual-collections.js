@@ -183,8 +183,21 @@
     return view;
   }
 
+  // The shared, source-bound place-details sidecar also covers Civication
+  // display text and destinations. Existing published visual translations keep
+  // priority; this fallback can only match a canonical, unchanged item.
+  function detailViewItem(place, key, item) {
+    if (!ptObjectScope(place) || !item || typeof item !== "object") return item;
+    const canonical = global.HGPlaceOpen?.getPlace?.(place.id) || place;
+    const index = arr(canonical?.[key]).findIndex(source => objectSourceEqual(source,item));
+    if (index < 0) return item;
+    const view = global.HG_I18N?.localizePlace?.(canonical) || canonical;
+    return view[key] !== canonical[key] ? view[key]?.[index] || item : item;
+  }
+
   function normalizeVisual(item, index, sourceKind, place) {
-    const view = place ? translatedVisual(place,sourceKind,item) : item;
+    let view = place ? translatedVisual(place,sourceKind,item) : item;
+    if (view === item && place && sourceKind === "destinations") view = detailViewItem(place,"destinations",item);
     const normalized = normalizeItem(view,index,sourceKind);
     if (normalized && view !== item) {
       normalized.locale = "pt";
@@ -263,7 +276,7 @@
       ...arr(global.CIVICATION_STORE_BY_PLACE?.[id]),
       ...arr(place?.civication_store), ...arr(place?.civicationStore),
       ...arr(place?.civication_items), ...arr(place?.civicationItems)
-    ];
+    ].map(item => detailViewItem(place,"civication_store",item));
   }
 
   function physicalCivication(item) {
@@ -627,7 +640,7 @@
       '</span></button>' + structureAttributionHtml(item) + '</div>';
   }
 
-  function renderRows(items, def) {
+  function renderRows(items, def, eagerObjectImages = false) {
     if (def.id === "structures" && items.length) {
       return items.map(visualMemberHtml).join("");
     }
@@ -640,7 +653,7 @@
         const context = kind === "illustration" && !pt ? s(item.imageDisclosure).replace(/^Illustrasjon\s*[–-]\s*ikke fotografi[.;,]?\s*/i, "") : s(item.imageDisclosure);
         const source = [item.imageSource, ...item.sourceUrls].find(url => /^https:\/\//i.test(url));
         return `<article class="pc-visual-round-item pc-object-member" data-visual-round-item="${esc(item.id)}" data-image-kind="${kind}"${pt ? ' data-object-locale="pt"' : ""}>
-          ${item.image ? `<div class="pc-object-member-media"><img src="${esc(item.image)}" class="pc-person-img pc-object-member-image" alt="${esc(item.imageAlt)}" loading="lazy" decoding="async">${kind === "illustration" ? (pt ? '<span class="pc-object-disclosure">Ilustração</span>' : '<span class="pc-object-disclosure">Illustrasjon</span>') : ""}</div>` : ""}
+          ${item.image ? `<div class="pc-object-member-media"><img src="${esc(item.image)}" class="pc-person-img pc-object-member-image" alt="${esc(item.imageAlt)}" loading="${eagerObjectImages ? "eager" : "lazy"}" decoding="async">${kind === "illustration" ? (pt ? '<span class="pc-object-disclosure">Ilustração</span>' : '<span class="pc-object-disclosure">Illustrasjon</span>') : ""}</div>` : ""}
           <div class="pc-person-meta pc-object-member-copy">
             <strong class="pc-person-name">${esc(item.title)}</strong>
             ${item.description ? `<p class="pc-person-desc">${esc(item.description)}</p>` : ""}
@@ -736,7 +749,12 @@
       return;
     }
     const items = ["flora", "fauna"].includes(def.id) ? await natureItems(place, def.id) : collectionItems(place, def.id);
-    list.innerHTML = renderRows(items, def);
+    // The canonical list is hidden behind the unified inline card. After the
+    // user opens Objects, its backing images must load even while hidden.
+    // Keep the initial preview lazy; retain eager loading only for this
+    // already opened place during subsequent same-owner redraws.
+    const eagerObjectImages = def.id === "objects" && list.dataset.objectsOpenedForPlace === s(place.id);
+    list.innerHTML = renderRows(items, def, eagerObjectImages);
     const preview = items.find(item => item.image);
     renderCollectionPreview(icon, preview, def, items.length);
   }
@@ -782,6 +800,10 @@
       if (def.id === "map") return openNatureMap(place);
       if (def.id === "objects" && ptObjectScope(place)) await ensureObjectPortuguese(place);
       if (currentPlace()?.id !== place.id) return;
+      if (def.id === "objects") {
+        const backing = document.getElementById(def.listId);
+        if (backing) backing.dataset.objectsOpenedForPlace = s(place.id);
+      }
       await renderFixed(place, def);
       if (currentPlace()?.id !== place.id) return;
       const html = s(document.getElementById(def.listId)?.innerHTML) || '<div class="pc-empty">Ingen innhold ennå</div>';

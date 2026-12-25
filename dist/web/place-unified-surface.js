@@ -995,6 +995,15 @@
   var runtime10 = window;
   var hydrationGeneration4 = 0;
   var sourceCardObserver = null;
+  var sourcesBySlot = /* @__PURE__ */ new WeakMap();
+  function sourcePresentation(place) {
+    var _a, _b;
+    try {
+      return ((_b = (_a = runtime10.HG_I18N) == null ? void 0 : _a.localizePlace) == null ? void 0 : _b.call(_a, place)) || place;
+    } catch {
+      return place;
+    }
+  }
   function text10(value) {
     return String(value == null ? "" : value).trim();
   }
@@ -1063,6 +1072,9 @@
     return credits.length ? `<section class="hg-place-image-credits"><h4>Bildekreditering</h4>${credits.join("")}</section>` : "";
   }
   function renderCanonicalSourcesHtml(place, articles = []) {
+    return renderSourceView(sourcePresentation(place), articles);
+  }
+  function renderSourceView(place, articles = []) {
     var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s;
     const imageCredits = renderPlaceImageCredits(place);
     const sourceProfile = (place == null ? void 0 : place.source_summary) && typeof place.source_summary === "object" ? place.source_summary : (place == null ? void 0 : place.sourceSummary) || {};
@@ -1168,6 +1180,7 @@
   }
   function invalidate3(slot2) {
     if (slot2 instanceof HTMLDialogElement && slot2.open) slot2.close("sources-invalidated");
+    sourcesBySlot.delete(slot2);
     slot2.replaceChildren();
     slot2.hidden = true;
     delete slot2.dataset.placeId;
@@ -1184,7 +1197,9 @@
     if (generation !== hydrationGeneration4 || !slot2.isConnected) return;
     const shellId = text10((_a = shell()) == null ? void 0 : _a.dataset.placeId);
     if (shellId && shellId !== id) return;
-    slot2.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk \xD7</button>` + renderCanonicalSourcesHtml(place, context.visibleArticles);
+    const view = sourcePresentation(place);
+    slot2.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk \xD7</button>` + renderSourceView(view, context.visibleArticles);
+    sourcesBySlot.set(slot2, { place, articles: context.visibleArticles, localized: view.externalLinks !== place.externalLinks });
     slot2.dataset.placeId = id;
     slot2.hidden = false;
   }
@@ -1202,8 +1217,19 @@
     const id = text10((_a = event.detail) == null ? void 0 : _a.placeId);
     if (id) adoptCanonicalSources(id);
   }
+  function onLanguageChange() {
+    const slot2 = document.querySelector('#placeCard > [data-hg-place-sheet-sources="1"]');
+    const owner = slot2 == null ? void 0 : slot2.querySelector('[data-hg-place-sheet-owner="sources"]');
+    const state = slot2 && sourcesBySlot.get(slot2);
+    if (!state || !slot2 || !owner || slot2.hidden || text10(slot2.dataset.placeId) !== text10(state.place.id)) return;
+    const view = sourcePresentation(state.place);
+    const localized = view.externalLinks !== state.place.externalLinks;
+    if (localized || state.localized) owner.outerHTML = renderSourceView(view, state.articles);
+    state.localized = localized;
+  }
   ensureStylesheet3();
   runtime10.addEventListener("hg:place-unified-ready", onUnifiedReady4);
+  runtime10.addEventListener("hg:langchange", onLanguageChange);
   runtime10.HGPlaceSheetSections = {
     ...runtime10.HGPlaceSheetSections || {},
     sources: { renderHtml: renderCanonicalSourcesHtml, adopt: adoptCanonicalSources }
@@ -1339,6 +1365,14 @@
     if (!items.length) return "";
     return `<div class="hg-place-chip-list">${items.map((item) => `<span class="hg-place-chip">${escapeHtml9(humanize2(item))}</span>`).join("")}</div>`;
   }
+  function naturePresentation(place) {
+    var _a, _b;
+    try {
+      return ((_b = (_a = runtime12.HG_I18N) == null ? void 0 : _a.localizePlace) == null ? void 0 : _b.call(_a, place)) || place;
+    } catch {
+      return place;
+    }
+  }
   function renderNature(place) {
     const profile = object((place == null ? void 0 : place.nature_profile) || (place == null ? void 0 : place.natureProfile));
     if (!Object.keys(profile).length) return "";
@@ -1436,7 +1470,9 @@
     const place = placeFor5(id);
     const slot2 = ensureSlot3(id);
     if (!id || !place || !(slot2 instanceof HTMLElement)) return null;
-    const html = [renderNature(place), renderTraining(place)].filter(Boolean).join("");
+    const view = naturePresentation(place);
+    const html = [renderNature(view), renderTraining(place)].filter(Boolean).join("");
+    slot2.dataset.hgLocalizedNature = view.nature_profile !== place.nature_profile ? "1" : "0";
     slot2.innerHTML = html;
     slot2.hidden = !html;
     return html ? slot2 : null;
@@ -1446,8 +1482,19 @@
     const id = text12((_a = event.detail) == null ? void 0 : _a.placeId);
     if (id && specialSectionsApply(id)) adoptCanonicalSpecialSections(id);
   }
+  function onLanguageChange2() {
+    var _a, _b;
+    const slot2 = (_a = shell3()) == null ? void 0 : _a.querySelector('[data-hg-place-sheet-special="1"]');
+    const id = text12(slot2 == null ? void 0 : slot2.dataset.placeId);
+    if (!slot2 || !id || text12((_b = shell3()) == null ? void 0 : _b.dataset.placeId) !== id) return;
+    const place = placeFor5(id);
+    if (!place) return;
+    const view = naturePresentation(place);
+    if (view.nature_profile !== place.nature_profile || slot2.dataset.hgLocalizedNature === "1") adoptCanonicalSpecialSections(id);
+  }
   ensureStylesheet5();
   runtime12.addEventListener("hg:place-unified-ready", onUnifiedReady6);
+  runtime12.addEventListener("hg:langchange", onLanguageChange2);
   runtime12.HGPlaceSheetSections = {
     ...runtime12.HGPlaceSheetSections || {},
     special: {

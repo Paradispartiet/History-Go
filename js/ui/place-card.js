@@ -586,6 +586,13 @@ function resolvePlaceCardNameById(placeId) {
 }
 
 function normalizePlaceCardNatureProfile(place) {
+  // The late Nature-map bridge may pass the unlocalized index row after
+  // openPlaceCard has rendered. Re-bind only the existing PT display profile.
+  if (window.HG_I18N?.getLang?.() === "pt" && /^criciuma_[a-z0-9_]+$/.test(String(place?.id || ""))) {
+    const canonical = window.HGPlaceOpen?.getPlace?.(place.id) || place;
+    const localized = window.HG_I18N?.localizePlace?.(canonical) || canonical;
+    if (localized.nature_profile !== canonical.nature_profile) place = localized;
+  }
   const raw = place?.nature_profile && typeof place.nature_profile === "object"
     ? place.nature_profile
     : null;
