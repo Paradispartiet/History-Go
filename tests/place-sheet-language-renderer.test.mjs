@@ -156,3 +156,5 @@ import "./place-sheet-chronology-renderer.test.mjs";
 import "./criciuma-pt-people-i18n.test.mjs";
 
 import "./criciuma-pt-nature-i18n.test.mjs";
+
+import "./criciuma-pt-brand-popup.test.mjs";
