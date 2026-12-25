@@ -587,3 +587,5 @@ test("glow opacity keeps zoom at the top-level MapLibre expression", () => {
     }
   }
 });
+
+import "./map-marker-image-frame.test.mjs";

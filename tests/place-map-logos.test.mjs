@@ -226,10 +226,12 @@ test("city collisions reserve minimum art first, expand safely and keep a determ
 test("category badge and approved illustration load independently and preserve fallback", () => {
   for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
     const code = fs.readFileSync(path, "utf8");
-    const start = code.indexOf("function syncMapMarkerImage(");
+    const imageStart = code.indexOf("function syncMapMarkerImage(");
+    const helperStart = code.indexOf("const pendingMapMarkerImageRefreshes =");
+    const start = helperStart >= 0 ? helperStart : imageStart;
     const end = code.indexOf("function syncPlaceAreaDomMarkers(", start);
     assert.ok(start >= 0 && end > start);
-    const fn = code.slice(start, end).replace("entry: any, kind: string, src: string, badgeClass: string, onChange: () => void", "entry, kind, src, badgeClass, onChange");
+    const fn = code.slice(start, end).replace("entry: any, kind: string, src: string, badgeClass: string, onChange: () => void", "entry, kind, src, badgeClass, onChange").replace("onChange: () => void","onChange").replace("new Set<() => void>()","new Set()");
     let changes = 0;
     const images = [];
     const document = {createElement: () => {
@@ -267,3 +269,4 @@ test("category badge and approved illustration load independently and preserve f
     assert.doesNotMatch(code,/\["==", \["get", "badgeAvailable"\], 1\]/,"catalog availability must not hide the vector fallback");
   }
 });
+

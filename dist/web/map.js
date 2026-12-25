@@ -801,6 +801,19 @@
       if ((tier == null ? void 0 : tier.tier) === "standard") return tier.src;
       return ((_a2 = mapIconTierPolicy.fallback(id)) == null ? void 0 : _a2.src) || "";
     }
+    const pendingMapMarkerImageRefreshes = /* @__PURE__ */ new Set();
+    function scheduleMapMarkerImageRefresh(onChange) {
+      if (typeof window === "undefined" || typeof window.requestAnimationFrame !== "function") {
+        onChange();
+        return;
+      }
+      if (pendingMapMarkerImageRefreshes.has(onChange)) return;
+      pendingMapMarkerImageRefreshes.add(onChange);
+      window.requestAnimationFrame(() => {
+        pendingMapMarkerImageRefreshes.delete(onChange);
+        onChange();
+      });
+    }
     function syncMapMarkerImage(entry, kind, src, badgeClass, onChange) {
       const srcKey = kind + "Src";
       const imageKey = kind + "Image";
@@ -816,7 +829,7 @@
       if (kind === "logo") image.dataset.placeMapLogo = "1";
       if (kind === "standard") image.dataset.placeMapStandard = "1";
       const changed = () => {
-        if (entry[imageKey] === image) onChange();
+        if (entry[imageKey] === image) scheduleMapMarkerImageRefresh(onChange);
       };
       image.addEventListener("load", changed);
       image.addEventListener("error", changed);
