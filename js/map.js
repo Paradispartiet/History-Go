@@ -770,6 +770,19 @@
       const registry = window.HGPlaceMapLogos;
       return registry ? registry.getMapSource(id, zoom, false, false) : "";
     }
+    const pendingMapMarkerImageRefreshes = /* @__PURE__ */ new Set();
+    function scheduleMapMarkerImageRefresh(onChange) {
+      if (typeof window === "undefined" || typeof window.requestAnimationFrame !== "function") {
+        onChange();
+        return;
+      }
+      if (pendingMapMarkerImageRefreshes.has(onChange)) return;
+      pendingMapMarkerImageRefreshes.add(onChange);
+      window.requestAnimationFrame(() => {
+        pendingMapMarkerImageRefreshes.delete(onChange);
+        onChange();
+      });
+    }
     function syncMapMarkerImage(entry, kind, src, badgeClass, onChange) {
       const srcKey = kind + "Src";
       const imageKey = kind + "Image";
@@ -784,7 +797,7 @@
       image.draggable = false;
       if (kind === "logo") image.dataset.placeMapLogo = "1";
       const changed = () => {
-        if (entry[imageKey] === image) onChange();
+        if (entry[imageKey] === image) scheduleMapMarkerImageRefresh(onChange);
       };
       image.addEventListener("load", changed);
       image.addEventListener("error", changed);

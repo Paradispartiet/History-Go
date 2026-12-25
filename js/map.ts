@@ -874,6 +874,21 @@
     return registry ? registry.getMapSource(id, zoom, false, false) : "";
   }
 
+  // Many visible marker images can finish decoding together. Refresh each
+  // shared layout callback once per frame rather than once per image.
+  const pendingMapMarkerImageRefreshes = new Set<() => void>();
+  function scheduleMapMarkerImageRefresh(onChange: () => void) {
+    if (typeof window === "undefined" || typeof window.requestAnimationFrame !== "function") {
+      onChange();
+      return;
+    }
+    if (pendingMapMarkerImageRefreshes.has(onChange)) return;
+    pendingMapMarkerImageRefreshes.add(onChange);
+    window.requestAnimationFrame(() => {
+      pendingMapMarkerImageRefreshes.delete(onChange);
+      onChange();
+    });
+  }
   function syncMapMarkerImage(entry: any, kind: string, src: string, badgeClass: string, onChange: () => void) {
     const srcKey = kind + "Src";
     const imageKey = kind + "Image";
@@ -888,7 +903,7 @@
     image.draggable = false;
     if (kind === "logo") image.dataset.placeMapLogo = "1";
     const changed = () => {
-      if (entry[imageKey] === image) onChange();
+      if (entry[imageKey] === image) scheduleMapMarkerImageRefresh(onChange);
     };
     image.addEventListener("load", changed);
     image.addEventListener("error", changed);

@@ -560,3 +560,5 @@ test("KART-09 native and canvas clicks share the same gesture and duplicate guar
 });
 
 import "./map-glow-expression.test.mjs";
+
+import "./map-marker-image-frame.test.mjs";
