@@ -61,8 +61,8 @@
     const OSLO_CITY_BADGE_KEY = "city_oslo_by";
     const OSLO_CITY_BADGE_IMAGE = "bilder/merker/by/oslo-brodert-v1.webp";
     let placeBadgeLoadStarted = false;
-    let markerMode = "badges";
-    const MARKER_MODE_STORAGE_KEY = "hg_map_marker_mode";
+    let markerMode = "dots";
+    const MARKER_MODE_STORAGE_KEY = "hg_map_marker_mode_v2";
     const FAVORITE_ONLY_STORAGE_KEY = "hg_map_favorites_only_v1";
     const FAVORITE_STYLE_STORAGE_KEY = "hg_map_favorite_style_v1";
     const FAVORITE_PLACE_ICONS_KEY = "hg_map_favorite_place_icons_v1";
@@ -77,13 +77,13 @@
       nature: "\u{1F333}"
     });
     let favoriteViewOnly = false;
-    let favoriteMarkerStyle = "badges";
+    let favoriteMarkerStyle = "dots";
     let favoritePlaceIcons = {};
     function readFavoriteSettings() {
       try {
         favoriteViewOnly = localStorage.getItem(FAVORITE_ONLY_STORAGE_KEY) === "1";
-        const storedStyle = localStorage.getItem(FAVORITE_STYLE_STORAGE_KEY) || "badges";
-        favoriteMarkerStyle = storedStyle === "badges" || FAVORITE_SYMBOLS[storedStyle] ? storedStyle : "badges";
+        const storedStyle = localStorage.getItem(FAVORITE_STYLE_STORAGE_KEY) || "dots";
+        favoriteMarkerStyle = FAVORITE_SYMBOLS[storedStyle] ? storedStyle : "dots";
         const parsed = JSON.parse(localStorage.getItem(FAVORITE_PLACE_ICONS_KEY) || "{}");
         favoritePlaceIcons = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? Object.fromEntries(Object.entries(parsed).filter(([id, icon]) => id && typeof icon === "string" && FAVORITE_SYMBOLS[icon])) : {};
       } catch {
@@ -91,7 +91,7 @@
       }
     }
     function favoriteSymbolMode() {
-      return favoriteViewOnly && favoriteMarkerStyle !== "badges";
+      return favoriteViewOnly && favoriteMarkerStyle !== "dots";
     }
     function favoriteSymbolFor(id) {
       return FAVORITE_SYMBOLS[favoritePlaceIcons[String(id)] || favoriteMarkerStyle] || "\u2B50";
@@ -106,7 +106,7 @@
       return favoriteViewOnly;
     }
     function setFavoriteMarkerStyle(value) {
-      favoriteMarkerStyle = value === "badges" || FAVORITE_SYMBOLS[value] ? value : "badges";
+      favoriteMarkerStyle = FAVORITE_SYMBOLS[value] ? value : "dots";
       try {
         localStorage.setItem(FAVORITE_STYLE_STORAGE_KEY, favoriteMarkerStyle);
       } catch {
@@ -717,7 +717,7 @@
     }
     function mapLogoFallbackSide(feature, zoom) {
       const area = feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL;
-      const badge = isBadgeMarkerMode() || !area && zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM ? mapBadgeDiameter(zoom) : 0;
+      const badge = isBadgeMarkerMode() ? mapBadgeDiameter(zoom) : 0;
       const standard = mapStandardSrc(String(feature.properties.id || ""), zoom) ? mapStandardIconSize(zoom) : 0;
       if (area) return Math.max(badge, standard, interpolatePlaceAreaMarkerSide(zoom, feature.properties.visited === 1) + 2);
       if (useNativeTouchDetailMarkers()) return Math.max(badge, standard, nativeDetailDotDiameter(zoom) + 1);
@@ -918,13 +918,13 @@
     }
     function getSavedMarkerMode() {
       try {
-        return window.localStorage.getItem(MARKER_MODE_STORAGE_KEY) === "dots" ? "dots" : "badges";
+        return window.localStorage.getItem(MARKER_MODE_STORAGE_KEY) === "badges" ? "badges" : "dots";
       } catch {
-        return "badges";
+        return "dots";
       }
     }
     function isBadgeMarkerMode() {
-      return favoriteViewOnly ? favoriteMarkerStyle === "badges" : markerMode === "badges";
+      return !favoriteViewOnly && markerMode === "badges";
     }
     function setMarkerMode(nextMode) {
       markerMode = nextMode === "dots" ? "dots" : "badges";
@@ -1106,7 +1106,7 @@
         if (entry.element.classList && typeof entry.element.classList.toggle === "function") entry.element.classList.toggle("has-place-illustration", showLogo);
         const showStandard = !showLogo && standardMapIconVisible(entry, zoom);
         entry.element.classList.toggle("has-standard-map-icon", showStandard);
-        const showBadge = !showLogo && !showStandard && !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) && ((_d = entry.badgeImage) == null ? void 0 : _d.complete) && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
+        const showBadge = !showLogo && !showStandard && !favoriteSymbolMode() && isBadgeMarkerMode() && ((_d = entry.badgeImage) == null ? void 0 : _d.complete) && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
         syncMapLogoFeatureState(entry, (showLogo || showStandard || showBadge) && !useNativeTouchDetailMarkers());
         const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
         const size = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? logoSide : showStandard ? mapStandardIconSize(zoom) : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
@@ -1239,7 +1239,7 @@
           }
         }
         const logoSrc = mapLogoSrc(id, zoom);
-        const badgeSrc = !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) ? placeBadgeImages.get(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)) || "" : "";
+        const badgeSrc = !favoriteSymbolMode() && isBadgeMarkerMode() ? placeBadgeImages.get(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)) || "" : "";
         syncMapMarkerImage(entry, "badge", badgeSrc, "hg-place-detail-badge", updateNativeDetailDotSizes);
         syncMapMarkerImage(entry, "logo", logoSrc, "hg-place-detail-badge", updateNativeDetailDotSizes);
         syncMapMarkerImage(entry, "standard", mapStandardSrc(id, zoom), "hg-place-detail-badge", updateNativeDetailDotSizes);

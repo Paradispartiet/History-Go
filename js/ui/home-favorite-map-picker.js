@@ -4,7 +4,7 @@
   if (window.HGHomeFavoriteMapPicker) return;
 
   const symbols = [
-    ["badges", "🏅", "Badges"],
+    ["dots", "●", "Prikker"],
     ["star", "⭐", "Stjerne"],
     ["heart", "❤️", "Hjerte"],
     ["pin", "📍", "Kartnål"],
@@ -103,7 +103,7 @@
     if (!panel) return;
     const map = window.HGMap;
     const favoritesOnly = !!map?.getFavoriteViewOnly?.();
-    const style = map?.getFavoriteMarkerStyle?.() || "badges";
+    const style = map?.getFavoriteMarkerStyle?.() || "dots";
     const count = window.HGFavoritePlaces?.count?.() || 0;
     const countLabel = panel.querySelector("[data-favorite-count]");
     if (countLabel) countLabel.textContent = count === 1 ? "1 favorittsted" : `${count} favorittsteder`;
@@ -122,7 +122,7 @@
     const select = /** @type {HTMLSelectElement|null} */ (panel.querySelector("[data-favorite-place]"));
     const iconSelect = /** @type {HTMLSelectElement|null} */ (panel.querySelector("[data-favorite-place-icon]"));
     const customSection = panel.querySelector("[data-favorite-custom]");
-    if (customSection) customSection.hidden = style === "badges" || !places.length;
+    if (customSection) customSection.hidden = style === "dots" || !places.length;
     if (select) {
       select.replaceChildren();
       for (const place of places) select.appendChild(new Option(place.name, place.id));
@@ -214,7 +214,7 @@
       const iconSelect = panel.querySelector("[data-favorite-place-icon]");
       iconSelect.appendChild(new Option("Bruk valgt standardikon", "default"));
       for (const [id, emoji, label] of symbols) {
-        if (id !== "badges") iconSelect.appendChild(new Option(`${emoji} ${label}`, id));
+        if (id !== "dots") iconSelect.appendChild(new Option(`${emoji} ${label}`, id));
       }
       host.appendChild(panel);
       bindTapSurface(panel, "[data-favorite-close], [data-favorite-view], [data-favorite-style]", (target) => {
