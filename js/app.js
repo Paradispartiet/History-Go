@@ -135,13 +135,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261225-unified-area-v14"));
     await safeRun("loadMicroPlaceCard", () => loadScriptOnce("js/ui/micro-place-card.js"));
     await safeRun("loadPlacePopupV2", () => loadScriptOnce("js/ui/place-popup-v2.js"));
-    await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js"));
+    await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js?v=20261225-criciuma-leksikon-pt1"));
 
     // Leksikon-runtime: leksikon_loader.js definerer window.HGLeksikon og patcher
     // window.openPlaceCard, så den må lastes etter place-card.js (som definerer
     // window.openPlaceCard), men før brukeren rekker å åpne/bruke PlaceCard – ellers
     // mangler window.HGLeksikon.openPlace når #pcLeksikonIcon klikkes.
-    await safeRun("loadLeksikon", () => loadScriptOnce("js/leksikon/leksikon_loader.js"));
+    await safeRun("loadLeksikon", () => loadScriptOnce("js/leksikon/leksikon_loader.js?v=20261225-criciuma-leksikon-pt1"));
 
     // Debatt-runtime: debates_loader.js definerer window.HGDebatesContent og patcher
     // window.openPlaceCard (Debatter her-knapp). Lastes etter place-card.js, og før

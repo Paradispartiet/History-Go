@@ -8,6 +8,7 @@
   const DECORATED_ATTR = "data-hg-place-tabs";
   const readingByPopup = new WeakMap();
   const chronologyByPopup = new WeakMap();
+  const leksikonByPopup = new WeakMap();
   const TAB_DEFS = Object.freeze([
     ["about", "Om"],
     ["history", "Historie"],
@@ -174,7 +175,7 @@
     return "history";
   }
 
-  function renderAbout(article, currentPopupText) {
+  function renderAbout(article, currentPopupText, localized = false) {
     if (!article) return "";
     const current = text(currentPopupText).replace(/\s+/g, " ");
     const wiki = (Array.isArray(article?.wikiText) ? article.wikiText : [article?.wikiText])
@@ -182,15 +183,15 @@
     const facts = list(article?.facts);
     const built = article?.built_environment && typeof article.built_environment === "object" ? article.built_environment : {};
     const builtRows = [
-      built.original_function ? `<p><strong>Opprinnelig funksjon:</strong> ${esc(built.original_function)}</p>` : "",
-      built.current_function ? `<p><strong>Funksjon i dag:</strong> ${esc(built.current_function)}</p>` : "",
-      ...list(built.changes).map(change => `<p><strong>${esc(change?.label || change?.year || "Endring")}:</strong> ${esc(change?.desc || "")}</p>`)
+      built.original_function ? `<p><strong>${localized ? "Função original:" : "Opprinnelig funksjon:"}</strong> ${esc(built.original_function)}</p>` : "",
+      built.current_function ? `<p><strong>${localized ? "Função atual:" : "Funksjon i dag:"}</strong> ${esc(built.current_function)}</p>` : "",
+      ...list(built.changes).map(change => localized && typeof change === "string" ? `<p>${esc(change)}</p>` : `<p><strong>${esc(change?.label || change?.year || "Endring")}:</strong> ${esc(change?.desc || "")}</p>`)
     ].filter(Boolean).join("");
     const factHtml = facts.length ? `<div class="hg-place-tab-facts">${facts.map(fact => `<div><strong>${esc(fact?.label || fact?.id || "Fakta")}</strong><p>${esc(fact?.desc || "")}</p></div>`).join("")}</div>` : "";
     return [
-      wiki.length ? section("Leksikonartikkel", wiki.map(value => `<p>${esc(value)}</p>`).join("")) : "",
-      factHtml ? section("Fakta", factHtml) : "",
-      builtRows ? section("Bygd miljø og funksjon", builtRows) : ""
+      wiki.length ? section(localized ? "Artigo do léxico" : "Leksikonartikkel", wiki.map(value => `<p>${esc(value)}</p>`).join("")) : "",
+      factHtml ? section(localized ? "Fatos" : "Fakta", factHtml) : "",
+      builtRows ? section(localized ? "Ambiente construído e função" : "Bygd miljø og funksjon", builtRows) : ""
     ].join("");
   }
 
@@ -216,10 +217,16 @@
     return section(title, renderTimeline(rows, placeId));
   }
 
-  function renderStories(stories, legacyStories) {
+  function renderStories(stories, legacyStories, translatedLegacy = null) {
     const canonical = list(stories);
     const canonicalTitles = new Set(canonical.map(story => text(story?.title || story?.name).toLowerCase()).filter(Boolean));
-    const legacy = list(legacyStories).filter(story => !canonicalTitles.has(text(story?.title || story?.name).toLowerCase()));
+    // Deduplicate on canonical titles, then apply the display view. Localization
+    // must not make an already-present legacy story appear a second time.
+    const legacy = list(legacyStories).flatMap((story, index) => {
+      if (canonicalTitles.has(text(story?.title || story?.name).toLowerCase())) return [];
+      const view = translatedLegacy?.[index];
+      return [view && view !== story ? {...view, summary: view.summary || {one_liner: view.one_liner}} : story];
+    });
     const canonicalHtml = canonical.length ? `<div class="hg-place-story-list">${canonical.map(source => {
       const story = global.HG_I18N?.localizeStory?.(source) || source;
       const meta = [story?.type, story?.year].map(text).filter(Boolean).join(" · ");
@@ -387,15 +394,15 @@
     }).join("")}</div>`;
   }
 
-  function renderMore(article, objectArticles, languageArticle) {
+  function renderMore(article, objectArticles, languageArticle, localized = false) {
     const interpretation = article?.interpretation && typeof article.interpretation === "object" ? article.interpretation : {};
     const artifacts = [...list(article?.artifacts), ...list(article?.objects), ...list(objectArticles)];
     const languageEntries = list(languageArticle?.entries);
     return [
       artifacts.length ? section("Spor og objekter", cards(artifacts, true)) : "",
-      strings(interpretation.what_to_notice).length ? section("Legg merke til", `<ul>${strings(interpretation.what_to_notice).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
-      strings(interpretation.why_it_matters).length ? section("Hvorfor det betyr noe", `<ul>${strings(interpretation.why_it_matters).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
-      strings(interpretation.counterpoints).length ? section("Motpunkter", `<ul>${strings(interpretation.counterpoints).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
+      strings(interpretation.what_to_notice).length ? section(localized ? "Observe" : "Legg merke til", `<ul>${strings(interpretation.what_to_notice).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
+      strings(interpretation.why_it_matters).length ? section(localized ? "Por que isso importa" : "Hvorfor det betyr noe", `<ul>${strings(interpretation.why_it_matters).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
+      strings(interpretation.counterpoints).length ? section(localized ? "Contrapontos" : "Motpunkter", `<ul>${strings(interpretation.counterpoints).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
       languageEntries.length ? section("Språkleksikon", languageCards(languageEntries)) : ""
     ].join("");
   }
@@ -520,7 +527,11 @@
       (buckets[key] || buckets.history).push(article);
     });
 
-    append(tabs.panels.about, renderAbout(main, place?.popupDesc || place?.description || place?.desc), "leksikon-about");
+    // Classification and progression use the canonical rows. Only their rendered
+    // article prose is localized, never the stored article or bucket selection.
+    const mainView = global.HG_I18N?.localizeLeksikon?.(main, placeId) || main;
+    const localizedMain = mainView !== main;
+    append(tabs.panels.about, renderAbout(mainView, place?.popupDesc || place?.description || place?.desc, localizedMain), "leksikon-about");
     const chronologyRows = [...list(main?.chronology), ...extras.flatMap(article => list(article?.chronology))];
     const timeline = renderTimelineSection(chronologyRows, placeId);
     if (timeline) {
@@ -533,7 +544,7 @@
 
     const existingStories = tabs.panels.stories.querySelector(".hg-section-stories");
     const legacyStories = list(main?.stories);
-    if (!existingStories || legacyStories.length) append(tabs.panels.stories, renderStories(existingStories ? [] : stories, legacyStories), "stories");
+    if (!existingStories || legacyStories.length) append(tabs.panels.stories, renderStories(existingStories ? [] : stories, legacyStories, localizedMain ? list(mainView?.stories) : null), "stories");
     if (!tabs.panels.stories.children.length) append(tabs.panels.stories, renderStories(stories, legacyStories), "stories-empty");
 
     append(tabs.panels["before-after"], renderBeforeAfter(place), "before-after");
@@ -555,7 +566,8 @@
     readingByPopup.set(popup, { panel: tabs.panels.reading, items: lesespor, placeId });
     const hasExistingSourceProfile = Boolean(tabs.panels.sources.querySelector(".hg-place-sources-section"));
     append(tabs.panels.sources, renderSources(place, visibleArticles, !hasExistingSourceProfile), "sources");
-    append(tabs.panels.more, renderMore(main, buckets.objects, language), "more");
+    append(tabs.panels.more, renderMore(mainView, buckets.objects, language, localizedMain), "more");
+    leksikonByPopup.set(popup, { tabs, main, place, placeId, objects: buckets.objects, language, stories: existingStories ? [] : stories, localized: localizedMain });
 
     if (visibleArticles.length && typeof global.HGLeksikon?.leksikonReadRecordsForPlace === "function") {
       try {
@@ -619,6 +631,21 @@
 
   global.addEventListener?.("hg:langchange", () => {
     for (const popup of document.querySelectorAll(".hg-popup.place-popup-v2")) {
+      const article = leksikonByPopup.get(popup);
+      if (article?.main) {
+        const view = global.HG_I18N?.localizeLeksikon?.(article.main, article.placeId) || article.main;
+        const localized = view !== article.main;
+        if (localized || article.localized) {
+          const place = global.HG_I18N?.localizePlace?.(article.place) || article.place;
+          const about = article.tabs.panels.about.querySelector('[data-generated="leksikon-about"]');
+          const more = article.tabs.panels.more.querySelector('[data-generated="more"]');
+          if (about?.isConnected) about.innerHTML = renderAbout(view, place?.popupDesc || place?.description || place?.desc, localized);
+          if (more?.isConnected) more.innerHTML = renderMore(view, article.objects, article.language, localized);
+          const legacy = article.tabs.panels.stories.querySelector('[data-generated="stories"]');
+          if (legacy?.isConnected && list(article.main.stories).length) legacy.innerHTML = renderStories(article.stories, article.main.stories, localized ? list(view.stories) : null);
+        }
+        article.localized = localized;
+      }
       const chronology = chronologyByPopup.get(popup);
       const timelineHolder = chronology?.panel?.querySelector('[data-generated="chronology"]');
       if (timelineHolder?.isConnected) {

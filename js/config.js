@@ -63,7 +63,7 @@ window.HG_NATURTRO_STYLE_ID = "streets-v4";
 (function installPacedPostReadyRuntime() {
   const scripts = [
     "js/debug/HGTestMode.js",
-    "js/i18n.js",
+    "js/i18n.js?v=20261225-criciuma-leksikon-pt1",
     "dist/web/knowledge.js",
     "dist/web/hgInsights.js",
     "dist/web/knowledgeV2.js",
