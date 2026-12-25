@@ -6,6 +6,9 @@ const REGISTRY_URL = "data/places/map-icon-tiers.json";
   const SAFE_ID = /^[a-z0-9_-]+$/;
   const validId = value => typeof value === "string" && SAFE_ID.test(value);
   const validSrc = value => typeof value === "string" && SAFE_SRC.test(value);
+  const validSHA256 = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+  const validBlob = value => typeof value === "string" && /^[a-f0-9]{40}$/.test(value);
+  const validPlaceFile = value => typeof value === "string" && /^data\/places\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.json$/.test(value);
   const variantKey = (id, src) => id + "\n" + src;
   function unique(rows, key, validate) {
     const counts = new Map(), result = new Map();
@@ -29,17 +32,35 @@ export function createMapIconTierPolicy(data) {
         && (r.type === null || validId(r.type)));
     library = unique(data.standardIcons, r => r?.type,
       r => {
-        if (!validId(r?.type) || !validId(r?.sourcePlaceId) || !validSrc(r?.src)) return false;
+        if (!validId(r?.type)) return false;
+        if (r.sourceKind === "type-original") {
+          const stem = "bilder/kart/typer/" + r.type + "-v1";
+          const master = "bilder/kart/typer/kilde/" + r.type + "-v1";
+          return r.sourcePlaceId === undefined && r.src === stem + ".webp"
+            && validBlob(r.gitBlob) && validSHA256(r.sha256)
+            && r.master?.png === master + ".png" && validSHA256(r.master.pngSHA256)
+            && r.master?.svg === master + ".svg" && validSHA256(r.master.svgSHA256)
+            && r.rights === "original_project_art" && r.visualReview?.approved === true;
+        }
+        if (r.sourceKind !== undefined || !validId(r?.sourcePlaceId) || !validSrc(r?.src)) return false;
         const v = variants.get(variantKey(r.sourcePlaceId, r.src));
         return v?.tier === "standard" && v.type === r.type
           && v.gitBlob === r.gitBlob && v.sha256 === r.sha256;
       });
     assignments = unique(data.assignments, r => r?.placeId,
-      r => validId(r?.placeId) && validId(r?.type) && library.has(r.type));
+      r => {
+        if (!validId(r?.placeId) || !validId(r?.type) || !library.has(r.type)) return false;
+        const icon = library.get(r.type);
+        if (icon.sourceKind !== "type-original" && r.review === undefined) return true;
+        return validPlaceFile(r.placeFile) && typeof r.reason === "string" && r.reason.trim().length > 0
+          && r.review?.status === "source_verified" && validSHA256(r.review.sourceSHA256)
+          && validSHA256(r.review.runtimeSHA256) && validBlob(r.review.sourceCommit)
+          && ["verified", "verified_geometry"].includes(r.review.coordStatus);
+      });
   }
   // A previously approved standard variant can remain the small fallback when
   // a new source-approved building illustration is selected for the same ID.
-  const formerTypes = unique([...variants.values()].filter(r => r.tier === "standard" && library.has(r.type)),
+  const formerTypes = unique([...variants.values()].filter(r => r.tier === "standard" && library.has(r.type) && library.get(r.type).sourceKind !== "type-original"),
     r => r.placeId, r => validId(r.placeId));
   function classify(placeId, src) {
     if (!validId(placeId) || !validSrc(src)) return null;

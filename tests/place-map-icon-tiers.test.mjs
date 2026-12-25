@@ -1,3 +1,5 @@
+import "./place-map-icon-independent.test.mjs";
+import "./place-map-icon-library-assets.test.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

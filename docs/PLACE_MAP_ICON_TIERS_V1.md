@@ -22,3 +22,10 @@ Vedtatt retning 25. desember 2026: bruk gode standardsymboler der stedstro illus
 
 ## Kontrollplan K3
 Delt kart-runtime (ikke nye Places). Kjør `npm run build:web`, `node --test tests/place-map-logos.test.mjs tests/historygo-map-label-layout.test.mjs`. Verifiser både art og generisk reserve, syntetiske pointer/viewport-kollisjoner med faktiske assets, tap/mouse, 404, zoom, style reload, favoritter, uendrede data og gjeldende map marker-paritet. Fysisk iPad/WebKit, ordinær CI og live-produksjon er separate krav. Se testbevis i samlet kandidat. Ingen gate skal kamufleres eller omgås.
+
+
+## Independent library originals (staged V2)
+
+The 48-type library keeps the original 12 exact reviewed reusable variants and adds 36 independent original transparent illustrations. These are generic **map-only** assets, not photographs, place illustrations, exact facades, geometry, entrances or GPS/visit permissions. The PNG and editable SVG masters are under `bilder/kart/typer/kilde/` and the final WebPs under `bilder/kart/typer/`. Each exact hash and source-rights record is in the type registry. Independent entries require explicit source-reviewed assignments; unknown types still use the original badge/dot behavior. Existing approved place illustration remains authoritative.
+
+The source handoff had 117 candidate assignments and 19 distinct original holds. Staging admits 76 additional candidates: 43 whose original source and runtime hashes both matched, 33 independently rebound where the handoff omitted canonical hash but canonical and runtime identity, coordinates and type were reviewed against existing references. 36 unverified coordinate cases and five identity/motif cases are withheld. No places, map index, coordinates, check-in, physical approval or PlaceCard art were modified. Final activation requires combined real-app QA and release CI; staging is not publication.
