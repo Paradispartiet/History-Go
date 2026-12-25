@@ -56,6 +56,8 @@
   let mapIconTierPolicy: any = null;
   let mapIconTierPending: Promise<void> | null = null;
   function ensureMapIconTierPolicy() {
+    // A lightweight embed without a URL/baseURI still uses the stable legacy map.
+    if (typeof URL !== "function" || !document.baseURI) return;
     if (!mapIconTierPending) mapIconTierPending = import(new URL("js/ui/place-map-icon-tiers.mjs?v=20261225-tier1", document.baseURI).href)
       .then(module => module.loadMapIconTiers())
       .then(policy => {
@@ -786,7 +788,7 @@
       const showLogo = logoSide > 0;
       const showStandard = !showLogo && standardMapIconVisible(entry, zoom);
       entry.element.classList?.toggle?.("has-standard-map-icon", showStandard);
-      const showBadge = !showLogo && !showStandard && isBadgeMarkerMode() && !!entry.badgeImage?.complete && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
+      const showBadge = !showLogo && isBadgeMarkerMode() && !!entry.badgeImage?.complete && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0 && !showStandard;
       entry.element.classList?.toggle?.("has-category-badge", showBadge);
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
       entry.element.classList?.toggle?.("has-favorite-icon", showFavorite);
@@ -796,7 +798,7 @@
       if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, renderedSide * .66).toFixed(1)}px`;
       entry.element.style.width = `${renderedSide.toFixed(2)}px`;
       entry.element.style.height = `${renderedSide.toFixed(2)}px`;
-      entry.element.style.borderWidth = showStandard ? "0px" : showBadge ? (side < 6 ? "0px" : `${Math.min(2, side * 0.12).toFixed(2)}px`) : showFavorite ? "0px" : "2px";
+      entry.element.style.borderWidth = showBadge ? (side < 6 ? "0px" : `${Math.min(2, side * 0.12).toFixed(2)}px`) : (showStandard || showFavorite) ? "0px" : "2px";
     }
     scheduleNativeDetailLabelLayout();
   }

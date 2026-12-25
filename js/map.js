@@ -51,6 +51,7 @@
     let mapIconTierPolicy = null;
     let mapIconTierPending = null;
     function ensureMapIconTierPolicy() {
+      if (typeof URL !== "function" || !document.baseURI) return;
       if (!mapIconTierPending) mapIconTierPending = import(new URL("js/ui/place-map-icon-tiers.mjs?v=20261225-tier1", document.baseURI).href).then((module) => module.loadMapIconTiers()).then((policy) => {
         mapIconTierPolicy = policy;
         if (MAP) drawPlaceMarkers();
@@ -685,7 +686,7 @@
         const showLogo = logoSide > 0;
         const showStandard = !showLogo && standardMapIconVisible(entry, zoom);
         (_c = (_b = entry.element.classList) == null ? void 0 : _b.toggle) == null ? void 0 : _c.call(_b, "has-standard-map-icon", showStandard);
-        const showBadge = !showLogo && !showStandard && isBadgeMarkerMode() && !!((_d = entry.badgeImage) == null ? void 0 : _d.complete) && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
+        const showBadge = !showLogo && isBadgeMarkerMode() && !!((_d = entry.badgeImage) == null ? void 0 : _d.complete) && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0 && !showStandard;
         (_f = (_e = entry.element.classList) == null ? void 0 : _e.toggle) == null ? void 0 : _f.call(_e, "has-category-badge", showBadge);
         const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
         (_h = (_g = entry.element.classList) == null ? void 0 : _g.toggle) == null ? void 0 : _h.call(_g, "has-favorite-icon", showFavorite);
@@ -695,7 +696,7 @@
         if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, renderedSide * 0.66).toFixed(1)}px`;
         entry.element.style.width = `${renderedSide.toFixed(2)}px`;
         entry.element.style.height = `${renderedSide.toFixed(2)}px`;
-        entry.element.style.borderWidth = showStandard ? "0px" : showBadge ? side < 6 ? "0px" : `${Math.min(2, side * 0.12).toFixed(2)}px` : showFavorite ? "0px" : "2px";
+        entry.element.style.borderWidth = showBadge ? side < 6 ? "0px" : `${Math.min(2, side * 0.12).toFixed(2)}px` : showStandard || showFavorite ? "0px" : "2px";
       }
       scheduleNativeDetailLabelLayout();
     }
