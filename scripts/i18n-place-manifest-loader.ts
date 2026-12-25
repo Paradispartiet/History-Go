@@ -30,11 +30,14 @@ function resolveRepoRoot(startDir: string): string {
 
 function createPlaceManifestLoader(rootDir: string, label: string): PlaceManifestLoader {
   const MANIFEST_PATH = REPO_MARKER_PATH;
+  const cityLeaves = new Set<string>();
 
   function readJson(relativePath: string): any {
     const filePath = path.join(rootDir, relativePath);
     const raw = fs.readFileSync(filePath, "utf8");
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    // Existing i18n audit and stamp consumers accept arrays and place batches.
+    return cityLeaves.has(relativePath) ? [parsed] : parsed;
   }
 
   function loadManifestPlaceFiles(): string[] {
@@ -48,7 +51,7 @@ function createPlaceManifestLoader(rootDir: string, label: string): PlaceManifes
       throw new Error(`[${label}] Invalid manifest format in ${MANIFEST_PATH}. Expected { files: string[] }.`);
     }
 
-    return manifest.files.map((manifestPath: unknown, index: number) => {
+    const legacyFiles = manifest.files.map((manifestPath: unknown, index: number) => {
       const rel = String(manifestPath || "").trim();
       if (!rel) {
         throw new Error(`[${label}] Invalid empty manifest path at index ${index} in ${MANIFEST_PATH}.`);
@@ -71,6 +74,9 @@ function createPlaceManifestLoader(rootDir: string, label: string): PlaceManifes
 
       return resolvedRelativePath;
     });
+    const { publicCityPlaceFiles } = require(path.join(rootDir, "scripts", "city-public-place-manifest.cjs"));
+    for (const row of publicCityPlaceFiles(rootDir)) cityLeaves.add(row.file);
+    return [...new Set([...legacyFiles, ...cityLeaves])];
   }
 
   return {

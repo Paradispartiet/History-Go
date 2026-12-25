@@ -65,3 +65,31 @@ test('real person popup uses Portuguese on open, preserves links and unchanged n
   }
  }finally{d.window.close();}
 });
+
+test('original Tjuvholmen illustration disclosure remains explicit in both languages, and genuine photos are not relabelled',async()=>{
+ const d=await create(),w=d.window;
+ try{
+  w.showPersonPopup=()=>{};w.makePopup=html=>{w.document.body.innerHTML='<div class="hg-popup person-popup-v2">'+html+'</div>';};
+  w.HGReads={recordPerson:()=>{}};w.HGStories={getByPerson:()=>[]};w.eval(popupCode);
+  const rows=read('data/runtime/place-open/tjuvholmen.json').people;
+  const art=rows.filter(p=>p.imageMeta?.assetKind==='illustration');
+  const photos=rows.filter(p=>p.imageMeta?.assetKind!=='illustration');
+  assert.equal(art.length,3);assert.equal(photos.length,2);
+  for(const [lang,label] of [['nb','Illustrasjon'],['pt','Ilustração'],['nb','Illustrasjon']]){
+   await w.HG_I18N.setLang(lang);
+   for(const person of art){
+    const before=JSON.stringify(person);
+    w.showPersonPopup(person);
+    const disclosure=w.document.querySelector('.hg-person-portrait-kind');
+    assert.equal(disclosure?.textContent,label,person.id);
+    assert.equal(w.document.querySelector('.hg-person-hero-image').alt,'Illustrasjon av '+person.name);
+    assert.equal(JSON.stringify(person),before);
+   }
+   for(const person of photos){
+    w.showPersonPopup(person);
+    assert.equal(w.document.querySelector('.hg-person-portrait-kind'),null,person.id);
+    assert.equal(w.document.querySelector('.hg-person-hero-image').alt,person.name);
+   }
+  }
+ }finally{d.window.close();}
+});
