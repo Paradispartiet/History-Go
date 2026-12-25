@@ -142,3 +142,5 @@ test("PlaceCard har canonicale snarveier til Events og samlet Møtes", () => {
   assert.match(socialUi, /data-hg-social-meet-onsite/);
   assert.match(socialUi, /node\.remove\(\)/);
 });
+
+import "./single-load.test.mjs";

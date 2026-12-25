@@ -224,7 +224,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     // mini-profile.js – fordi ProfileIdentity eier #miniName/profilnavnet, mens
     // mini-profile.js bare rendrer statistikk. i18n.js finnes allerede fra index.html.
     await safeRun("loadProfileIdentity", () => loadScriptOnce("js/profileIdentity.js"));
-    await safeRun("loadHGSocialMeetProfileBridge", () => loadScriptOnce("js/social/HGSocialMeetProfileBridge.js?v=20260913-place-status1"));
+    // The same bridge was loaded before Spotmeeting UI above. Re-render after
+    // ProfileIdentity is available, but do not download and install a second
+    // copy with an older cache key (it duplicates listeners and can block boot).
+    await safeRun("refreshSocialMeetProfileAfterIdentity", () => {
+      const bridge = window.HG_SocialMeetProfileBridge;
+      bridge?.render?.();
+      if (bridge?.backendConfigured?.()) {
+        void Promise.resolve(bridge.refresh?.()).catch(error => {
+          if (window.DEBUG) console.warn("[SocialMeet] late profile refresh failed", error);
+        });
+      }
+    });
     await safeRun("loadMiniProfile", () => loadScriptOnce("js/ui/mini-profile.js"));
 
     await safeRun("initMiniProfile", window.initMiniProfile);
