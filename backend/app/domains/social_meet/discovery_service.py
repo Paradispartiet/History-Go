@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
@@ -13,6 +12,7 @@ from app.domains.social_meet.discovery_models import (
     DiscoveryFeatureGate,
     DiscoveryMode,
     RankedDiscoveryCandidate,
+    discovery_gate_allows,
 )
 from app.domains.social_meet.discovery_repository import PostgresSocialMeetDiscoveryRepository
 from app.domains.social_meet.models import (
@@ -25,7 +25,6 @@ from app.domains.social_meet.models import (
 from app.domains.social_meet.repository import SocialMeetIdentityRepository
 from app.domains.social_meet.service import SUPPORTED_CONSENT_VERSION, SocialMeetDomainError
 
-_ROLLOUT_SALT = b"history-go-spotmeeting-discovery-v1"
 SUPPORTED_PLACE_STATUS_CONSENT_VERSION = "social_meet_place_status_v1"
 _PLACE_STATUS_FEATURE_KEY = "social_meet_place_status"
 
@@ -167,17 +166,7 @@ def _require_discoverable_requester(record: SocialMeetProfileRecord) -> UUID:
 
 
 def _gate_allows(gate: DiscoveryFeatureGate, profile_id: UUID) -> bool:
-    if not gate.enabled:
-        return False
-    if profile_id in gate.allowed_profile_ids:
-        return True
-    if gate.rollout_percent <= 0:
-        return False
-    if gate.rollout_percent >= 100:
-        return True
-    digest = hashlib.sha256(_ROLLOUT_SALT + profile_id.bytes).digest()
-    bucket = int.from_bytes(digest[:8], "big") % 100
-    return bucket < gate.rollout_percent
+    return discovery_gate_allows(gate, profile_id)
 
 
 def _to_candidate(item: RankedDiscoveryCandidate) -> DiscoveryCandidate:

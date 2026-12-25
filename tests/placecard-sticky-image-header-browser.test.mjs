@@ -85,6 +85,16 @@ try {
     await page.goto(`http://127.0.0.1:${server.address().port}/__audit__/original-hero.html`);
     await page.evaluate(()=>{
       if (innerWidth<=520) document.body.classList.add("hg-phone");
+      window.__pinSnapshots = [];
+      const card = document.getElementById("placeCard");
+      new MutationObserver(() => {
+        if (card.classList.contains("is-original-photo-pinned")) {
+          window.__pinSnapshots.push({
+            visible: card.style.getPropertyValue("--pc-visible-hero-height"),
+            original: card.style.getPropertyValue("--pc-original-hero-height")
+          });
+        }
+      }).observe(card, {attributes: true, attributeFilter: ["class"]});
       window.__initialHero = document.getElementById("pcHeaderHero");
       window.__initialTitle = document.getElementById("pcTitle");
       window.__initialPeople = document.getElementById("pcPeopleIcon");
@@ -102,6 +112,10 @@ try {
     await page.waitForFunction(()=>document.querySelector("#placeCard")?.classList.contains("is-original-photo-pinned")
       && document.querySelector("#pcHeaderHero")?.dataset.pcContrast==="light");
     await page.waitForFunction(()=>document.querySelector(".pc-map-logo:not([hidden])")?.naturalWidth>0);
+    await page.waitForFunction(()=>window.__pinSnapshots.length>0);
+    const pinSnapshots=await page.evaluate(()=>window.__pinSnapshots);
+    assert.ok(pinSnapshots.every(p=>parseFloat(p.visible)>0&&parseFloat(p.original)>0),
+      "Pinned class and visible crop must be committed in one frame at "+width+"px: "+JSON.stringify(pinSnapshots));
     const verifyIcons = async (stage) => {
       const geometry = await page.evaluate(()=>{
         const r=selector=>{const n=document.querySelector(selector), b=n.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}};

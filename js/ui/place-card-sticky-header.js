@@ -177,7 +177,14 @@
         card.style.removeProperty("--pc-reader-runway");
       }
       updateTitleContrast();
-      scheduleScroll();
+      // On a new or remeasured layout release() clears the crop variables.
+      // Commit the visible crop in this same frame as the pinned class;
+      // a deferred frame otherwise exposes an undefined crop during layout.
+      if (!card.style.getPropertyValue("--pc-visible-hero-height")) {
+        renderScroll();
+      } else {
+        scheduleScroll();
+      }
     }
 
     function scheduleMeasure() {
