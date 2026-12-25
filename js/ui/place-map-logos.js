@@ -55,7 +55,12 @@
         || !card.classList.contains("is-unified-place")
         || !card.classList.contains("is-place-sheet-direct")
         || !shell || shell.dataset.placeId !== id || !hero || !shell.contains(hero)) return null;
-    return { id, hero };
+    // The current sheet pins and clips its OUTER hero. Inserting after the
+    // inner #pcHeaderHero leaves the art beneath that clipping boundary.
+    // Anchor below the real pinned wrapper, preserving the legacy fallback.
+    const anchor = hero.closest(".pc-sheet-hero") || hero;
+    if (!shell.contains(anchor)) return null;
+    return { id, hero: anchor };
   }
   function sync() {
     const place = current();

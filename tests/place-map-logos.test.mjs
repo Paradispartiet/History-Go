@@ -4,6 +4,7 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import vm from "node:vm";
 import "./place-map-icon-tiers.test.mjs";
+import "./place-map-logo-placement.test.mjs";
 const code = fs.readFileSync("js/ui/place-map-logos.js","utf8");
 const registry = JSON.parse(fs.readFileSync("data/places/map-logos.json","utf8"));
 const index = fs.readFileSync("index.html","utf8");
