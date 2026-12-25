@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 
 const root = process.cwd();
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
@@ -20,7 +20,7 @@ const base = "http://127.0.0.1:" + server.address().port;
 
 // Same browser/HTTP harness as shared-header acceptance. The real index/profile
 // documents and scripts are served; only external dependencies are blocked.
-async function exerciseProfileCard(browser, width) {
+async function exerciseProfileCard(browser, width, engine = "Chromium") {
   const height = width <= 390 ? (width === 320 ? 568 : 844) : 900;
   const context = await browser.newContext({ viewport: { width, height }, hasTouch: width <= 768, isMobile: width <= 390 });
   await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => route.abort());
@@ -93,6 +93,14 @@ async function exerciseProfileCard(browser, width) {
       });
       assert.ok(scrolled, "Long profile contents must scroll on mobile");
     }
+    if (width === 390) {
+      await clickOrTap(profile.locator("#hgPersonalProfileButton"));
+      const inner = profile.locator("#hgPersonalProfileDialog");
+      await inner.waitFor({ state: "visible" });
+      await page.keyboard.press("Escape");
+      await inner.waitFor({ state: "hidden" });
+      assert.equal(await card.isVisible(), true, "Escape closes inner profile dialog first");
+    }
     await clickOrTap(page.locator("#hgProfileCardClose"));
     await closed();
     // Opening with Enter and Escape in the child document (not only in parent).
@@ -112,7 +120,22 @@ async function exerciseProfileCard(browser, width) {
     await clickOrTap(page.locator("#hgProfileCardClose"));
     await closed();
     assert.equal(await trigger.getAttribute("href"), "profile.html", "Standalone fallback remains");
-    console.log("PROFILE CARD browser acceptance passed at " + width + "x" + height + " (" + (width <= 768 ? "touch" : "pointer") + ")");
+    if (width === 390) {
+      // Fixture signs in only the in-browser service seam; destination is fulfilled
+      // locally. Verify the real AHA button does not navigate the child iframe.
+      await context.route("https://paradispartiet.github.io/AHA-EchoNet/**", route =>
+        route.fulfill({ contentType: "text/html", body: "<!doctype html><title>AHA navigation fixture</title>" }));
+      await clickOrTap(trigger);
+      await opened();
+      await profile.locator("[data-collection-aha-button]").evaluate(() => {
+        window.HistoryGoAHAAuth.refresh = async () => ({ signed_in: true });
+        window.exportHistoryGoData = () => {};
+      });
+      await clickOrTap(profile.locator("[data-collection-aha-button]"));
+      await page.waitForURL("https://paradispartiet.github.io/AHA-EchoNet/**", { timeout: 12000 });
+      assert.equal(await page.title(), "AHA navigation fixture", "AHA opens the owning tab");
+    }
+    console.log("PROFILE CARD " + engine + " browser acceptance passed at " + width + "x" + height + " (" + (width <= 768 ? "touch" : "pointer") + ")");
   } finally {
     await context.close();
   }
@@ -235,6 +258,12 @@ try {
   }
   for (const width of [320, 390, 768, 1440]) {
     await exerciseProfileCard(browser, width);
+  }
+  // iOS-like browser engine on the two phone sizes, with the same real UI.
+  await browser.close();
+  browser = await webkit.launch({ headless: true });
+  for (const width of [320, 390]) {
+    await exerciseProfileCard(browser, width, "WebKit");
   }
 } finally {
   if (browser) await browser.close();

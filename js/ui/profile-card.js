@@ -75,7 +75,9 @@
         mounted.contentDocument.addEventListener("keydown", (event) => {
           if (event.key !== "Escape" || event.defaultPrevented) return;
           // Existing profile modals remain responsible for their own close action.
-          if (mounted.contentDocument.querySelector(".profile-modal, #badgeModal[aria-hidden='false']")) return;
+          if (mounted.contentDocument.querySelector(".profile-modal, #badgeModal[aria-hidden='false'], dialog[open]")) return;
+          if (Array.from(mounted.contentDocument.querySelectorAll('[role="dialog"][aria-modal="true"]'))
+            .some(dialog => dialog.getClientRects().length > 0)) return;
           event.preventDefault();
           requestClose();
         });

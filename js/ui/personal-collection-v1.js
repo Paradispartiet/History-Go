@@ -116,11 +116,25 @@
     if (tab instanceof HTMLElement) tab.click();
   }
 
+  // Link actions in the embedded profile must navigate the owning History Go
+  // tab: a base target only affects native links, not scripted location writes.
+  function navigateCollectionDestination(href) {
+    try {
+      if (global.parent && global.parent !== global &&
+          document.documentElement.classList.contains("hg-profile-card-embedded") &&
+          global.parent.location.origin === global.location.origin) {
+        global.parent.location.assign(new URL(href, global.location.href).href);
+        return;
+      }
+    } catch { /* Preserve the pre-existing standalone navigation fallback. */ }
+    global.location.href = href;
+  }
+
   function openCollectedObject(type, id) {
     const key = s(id);
     if (!key) return;
     if (type === "place") {
-      global.location.href = `index.html?collectionPlace=${encodeURIComponent(key)}`;
+      navigateCollectionDestination(`index.html?collectionPlace=${encodeURIComponent(key)}`);
       return;
     }
     const panel = type === "badge" ? "merker" : "samling";
@@ -146,7 +160,7 @@
     hero.querySelector("[data-collection-map]")?.addEventListener("click", () => {
       const mapButton = document.getElementById("btnSeeMap");
       if (mapButton instanceof HTMLElement) mapButton.click();
-      else global.location.href = "index.html";
+      else navigateCollectionDestination("index.html");
     });
     hero.querySelector("[data-collection-aha-button]")?.addEventListener("click", () => void openAhaCollection());
   }
@@ -361,7 +375,7 @@
       if (typeof auth?.openAhaLogin === "function") { auth.openAhaLogin(); return; }
     }
     try { global.exportHistoryGoData?.(); } catch {}
-    global.location.href = AHA_URL;
+    navigateCollectionDestination(AHA_URL);
   }
 
   function renderAhaCard() {

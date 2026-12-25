@@ -24,6 +24,7 @@ function setup() {
     focus() { this.focused = true; }
     getBoundingClientRect() { return {bottom: 60, right: 350, left: 8, top: 68, width: 350, height: 600}; }
     querySelector() { return null; }
+    querySelectorAll() { return []; }
   }
   const nodes = Object.fromEntries(["miniProfile","hgProfileCard","hgProfileCardContent","hgProfileCardClose"].map(k => [k,new Target()]));
   const location = {href: "https://history.example/index.html#/map", pathname:"/index.html", search: "", hash: "#/map", assign: href => {location.assigned = href;}};
@@ -118,4 +119,32 @@ test("tablet card alignment stays inside horizontal viewport",()=>{
   window.HGProfileCard.open();
   assert.equal(nodes.hgProfileCard.attrs["--hg-card-right"],"40px");
   assert.equal(768-720-40,8);
+});
+
+test("Escape belongs to an inner profile modal before the outer card",()=>{
+  const {window,nodes}=setup();
+  window.HGProfileCard.open();
+  const frame=nodes.hgProfileCardContent.children[0];
+  frame.emit("load");
+  frame.contentDocument.querySelector=()=>({open:true});
+  frame.contentDocument.emit("keydown",{key:"Escape",preventDefault(){throw Error("inner native dialog owns Escape");}});
+  assert.equal(nodes.hgProfileCard.open,true);
+  frame.contentDocument.querySelector=()=>null;
+  frame.contentDocument.querySelectorAll=()=>[{getClientRects:()=>[{}]}];
+  frame.contentDocument.emit("keydown",{key:"Escape",preventDefault(){throw Error("inner custom dialog owns Escape");}});
+  assert.equal(nodes.hgProfileCard.open,true);
+});
+test("scripted collection navigation goes to owning tab only in validated embed",()=>{
+  const personal=read("js/ui/personal-collection-v1.js");
+  const body=personal.slice(personal.indexOf("  function navigateCollectionDestination("),personal.indexOf("  function openCollectedObject("));
+  for(const embedded of [true,false]) {
+    const global={location:{origin:"https://history.example",href:"https://history.example/profile.html"},parent:{location:{origin:"https://history.example",assign(href){this.assigned=href;}}}};
+    const document={documentElement:{classList:{contains:()=>embedded}}};
+    const target="https://aha.example/?source=historygo";
+    vm.runInNewContext(body+"navigateCollectionDestination("+JSON.stringify(target)+")",{global,document,URL});
+    assert.equal(embedded?global.parent.location.assigned:global.location.href,target);
+    if(!embedded) assert.equal(global.parent.location.assigned,undefined);
+  }
+  assert.match(personal,/navigateCollectionDestination\(AHA_URL\)/);
+  assert.match(personal,/navigateCollectionDestination\(`index\.html\?collectionPlace=/);
 });
