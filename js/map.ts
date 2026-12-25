@@ -756,11 +756,12 @@
     return isStandardMapStyle() ? 1.45 : 1.15;
   }
 
-  function getPlaceDetailVisibility() {
+
+  function getPlaceDetailVisibility(opacity: number | unknown[] = 1.0) {
     return [
       "interpolate", ["linear"], ["zoom"],
       PLACE_DETAIL_MIN_ZOOM, 0.0,
-      PLACE_DETAIL_FULL_ZOOM, 1.0
+      PLACE_DETAIL_FULL_ZOOM, opacity
     ];
   }
 
@@ -1395,14 +1396,19 @@
     const radius = isArea
       ? ["interpolate", ["linear"], ["zoom"], 7, 3.5, 9.5, 6, 12, 8.2, 16, 11.5, 18, 15]
       : ["interpolate", ["linear"], ["zoom"], 10, 1.8, 12, 2.5, 14, 3.7, 16, 5.2, 18, 7.4];
-    const visibility = isArea ? 1 : getPlaceDetailVisibility();
     const noBadgeGlow = ["case", ["boolean", ["feature-state", "illustrated"], false], 0, 1];
+    // MapLibre requires zoom as input of the top-level interpolate/step.
+    // Interpolate opacity instead of multiplying a nested zoom expression.
+    const glowOpacity = (base) => {
+      const visibleOpacity = ["*", base, noBadgeGlow];
+      return isArea ? visibleOpacity : getPlaceDetailVisibility(visibleOpacity);
+    };
 
     if (!isStandardMapStyle()) {
       return {
         "circle-radius": radius,
         "circle-color": "rgba(0,0,0,0.12)",
-        "circle-opacity": ["*", 0.45, visibility, noBadgeGlow],
+        "circle-opacity": glowOpacity(0.45),
         "circle-blur": 0.8
       };
     }
@@ -1412,16 +1418,11 @@
         ? radius
         : ["interpolate", ["linear"], ["zoom"], 10, 3.0, 12, 3.8, 14, 5.0, 16, 6.8, 18, 9.2],
       "circle-color": ["get", "fill"],
-      "circle-opacity": [
-        "*",
-        [
-          "case",
-          ["in", ["get", "coordinateTrust"], ["literal", ["review", "unknown"]]], 0.12,
-          0.24
-        ],
-        visibility,
-        noBadgeGlow
-      ],
+      "circle-opacity": glowOpacity([
+        "case",
+        ["in", ["get", "coordinateTrust"], ["literal", ["review", "unknown"]]], 0.12,
+        0.24
+      ]),
       "circle-blur": 0.65
     };
   }

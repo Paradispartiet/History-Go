@@ -9,6 +9,7 @@ type PlaceSheetStoriesApi = {
 };
 
 type PlaceSheetStoriesRuntime = Window & typeof globalThis & {
+  HG_I18N?: { localizeStory?: (story: StoryLike) => StoryLike; t?: (key: string, fallback: string) => string };
   PEOPLE?: PlaceLike[];
   PLACES?: PlaceLike[];
   HGStories?: { getByPlace?: (placeId: string) => StoryLike[] | null | undefined };
@@ -79,7 +80,8 @@ export function renderCanonicalStoriesHtml(stories: StoryLike[]): string {
   const rows = Array.isArray(stories) ? stories : [];
   if (!rows.length) return "";
 
-  const items = rows.map(story => {
+  const items = rows.map(source => {
+    const story = runtime.HG_I18N?.localizeStory?.(source) || source;
     const fullStory = text(story?.story);
     const summary = text(story?.summary);
     const hasBoth = Boolean(fullStory && summary && summary !== fullStory);
@@ -120,7 +122,7 @@ export function renderCanonicalStoriesHtml(stories: StoryLike[]): string {
 
   return `
     <section class="hg-section hg-section-stories" data-hg-place-sheet-owner="stories">
-      <h3>Fortellinger</h3>
+      <h3>${escapeHtml(runtime.HG_I18N?.t?.("ui.nav.stories", "Fortellinger") || "Fortellinger")}</h3>
       <div class="pc-stories-list">${items}</div>
     </section>
   `;
@@ -159,6 +161,15 @@ export function mountCanonicalStories(container: HTMLElement, place: PlaceLike):
   bindRelatedTargets(container);
   return container.querySelector<HTMLElement>('[data-hg-place-sheet-owner="stories"]');
 }
+
+runtime.addEventListener("hg:langchange", () => {
+  const shell = document.querySelector<HTMLElement>('#placeCard [data-hg-place-sheet-shell="1"]');
+  const slot = shell?.querySelector<HTMLElement>("[data-hg-place-sheet-stories]");
+  const id = text(shell?.dataset.placeId);
+  if (id && slot && !slot.hidden && slot.querySelector('[data-hg-place-sheet-owner="stories"]')) {
+    mountCanonicalStories(slot, { id })?.classList.add("pc-sheet-canonical-stories");
+  }
+});
 
 const storiesApi: PlaceSheetStoriesApi = {
   forPlace: canonicalStoriesForPlace,

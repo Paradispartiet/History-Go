@@ -13,7 +13,21 @@ const server=http.createServer((req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const results=[];
-async function ready(page){await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true,null,{timeout:90000});}
+async function navigationSnapshot(page,stage){
+ const state=await page.evaluate(()=>({
+  timeOrigin:performance.timeOrigin,href:location.href,documentReady:document.readyState,
+  navigationType:performance.getEntriesByType('navigation')[0]?.type||null,
+  appReady:window.__HG_APP_READY__===true,routerReady:window.__HG_ROUTER_STARTED__===true,
+  bootStage:window.__HG_BOOT_STAGE__||null,lastError:window.__HG_LAST_ERROR__?.label||null,
+  loadError:typeof window.__HG_APP_LOAD_ERROR__==='string'?window.__HG_APP_LOAD_ERROR__.slice(0,300):null,
+  criticalMissing:window.__HG_INDEX_RUNTIME_MISSING__||null,
+  trackedScriptKeys:Object.keys(window.__HG_SCRIPT_PROMISES__||{}).slice(-12)
+ })).catch(e=>({diagnosticError:String(e).slice(0,300)}));
+ console.log('NAVIGATION BOUNDARY '+JSON.stringify({stage,...state}));
+}
+async function ready(page){try { await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true,null,{timeout:90000}); }
+ catch(error){await navigationSnapshot(page,'ready-timeout');throw error;}
+}
 async function tap(page,selector){
  const hit=await page.locator(selector).evaluate(el=>{
   const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
@@ -30,10 +44,48 @@ async function cardVisible(page,id){
   return location.hash==='#/place/'+encodeURIComponent(id)&&c?.dataset.currentPlaceId===id&&r?.height>100&&getComputedStyle(c).display!=='none'&&getComputedStyle(c).visibility!=='hidden'&&getComputedStyle(c).pointerEvents!=='none'&&!document.body.classList.contains('map-only')&&!document.body.classList.contains('mode-map');
  },id,{timeout:30000});
 }
+// Read-only diagnostics of the actual local GeoJSON source, independent of external basemap.
+// Wrap setData only to count calls, preserve original receiver/return/errors; restore afterwards.
+async function beginOverviewDiagnostics(page){
+ await page.evaluate(()=>{
+  const map=window.HGMap.getMap(),sourceId='hg-places',ring=[],identities=new WeakMap(),wrapped=new Map();
+  let serial=0,styleEvents=0,setDataCalls=0;
+  const identify=source=>source?(identities.has(source)?identities.get(source):(identities.set(source,++serial),serial)):null;
+  const push=e=>{ring.push({at:Math.round(performance.now()),...e});if(ring.length>96)ring.shift();};
+  const captureSource=()=>{
+   const source=map.getSource(sourceId);
+   if(!source||wrapped.has(source)||typeof source.setData!=='function')return;
+   const own=Object.getOwnPropertyDescriptor(source,'setData'),original=source.setData;
+   const wrapper=function(...args){setDataCalls++;push({event:'setData',sourceIdentity:identify(source)});return Reflect.apply(original,this,args);};
+   try{source.setData=wrapper;if(source.setData===wrapper)wrapped.set(source,{own,wrapper});}catch{}
+  };
+  const sourceEvent=e=>{if(e.sourceId!==sourceId)return;captureSource();push({event:e.type,sourceIdentity:identify(map.getSource(sourceId)),sourceDataType:e.sourceDataType||null,isSourceLoaded:e.isSourceLoaded??null,coord:e.coord?.canonical?{z:e.coord.canonical.z,x:e.coord.canonical.x,y:e.coord.canonical.y}:null});};
+  const styleEvent=e=>{styleEvents++;push({event:e.type,sourceIdentity:identify(map.getSource(sourceId)),styleEvents});};
+  const errorEvent=e=>{const message=String(e.error?.message||e.error||'');if(e.sourceId===sourceId||e.source?.id===sourceId||message.startsWith('layers.hg-place'))push({event:'source-or-place-layer-error',sourceIdentity:identify(map.getSource(sourceId)),message:message.slice(0,200)});};
+  map.on('sourcedata',sourceEvent);map.on('sourcedataloading',sourceEvent);map.on('styledata',styleEvent);map.on('error',errorEvent);
+  captureSource();
+  window.__HG_TEST_OVERVIEW_DIAGNOSTICS__={
+   snapshot(layer){
+    captureSource();
+    const source=map.getSource(sourceId),l=map.getLayer(layer),canvas=map.getCanvas(),rect=canvas.getBoundingClientRect();
+    const state={sourceIdentity:identify(source),sourceType:source?.type||null,sourceLoaded:null,sourceFeatureCount:null,uniqueSourceIds:null,renderedCount:null,styleEvents,setDataCalls,layerExists:!!l,layerSource:l?.source||null,layerType:l?.type||null,visibility:l?map.getLayoutProperty(layer,'visibility')||'visible':null,filter:l?map.getFilter(layer)||null:null,minzoom:l?.minzoom??null,maxzoom:l?.maxzoom??null,canvas:{pixelWidth:canvas.width,pixelHeight:canvas.height,width:rect.width,height:rect.height},zoom:map.getZoom(),moving:map.isMoving()};
+    try{state.sourceLoaded=!!source&&map.isSourceLoaded(sourceId);const features=source?map.querySourceFeatures(sourceId):[];state.sourceFeatureCount=features.length;state.uniqueSourceIds=new Set(features.map(f=>f.properties?.id).filter(Boolean)).size;}catch(error){state.sourceProbeError=String(error).slice(0,200);}
+    try{state.renderedCount=l?map.queryRenderedFeatures(undefined,{layers:[layer]}).filter(f=>Boolean(f.properties?.id)).length:null;}catch(error){state.renderProbeError=String(error).slice(0,200);}
+    return {...state,ring:[...ring]};
+   },
+   stop(){map.off('sourcedata',sourceEvent);map.off('sourcedataloading',sourceEvent);map.off('styledata',styleEvent);map.off('error',errorEvent);for(const [source,{own,wrapper}] of wrapped){if(source.setData!==wrapper)continue;if(own)Object.defineProperty(source,'setData',own);else delete source.setData;}delete window.__HG_TEST_OVERVIEW_DIAGNOSTICS__;}
+  };
+ });
+}
+async function logOverviewDiagnostics(page,layer,mode,zoom,outcome){
+ const detail=await page.evaluate(layer=>window.__HG_TEST_OVERVIEW_DIAGNOSTICS__?.snapshot(layer)||null,layer).catch(e=>({diagnosticError:String(e).slice(0,300)}));
+ console.log('OVERVIEW BOUNDARY '+JSON.stringify({mode,zoom,outcome,detail}));
+}
 // Exercise the actual MapLibre renderer, not the simulated map fixture.
 // Both marker modes must retain rendered detail-place features at distant zoom.
 async function exerciseOverviewLayer(page) {
  const layer='hg-places-overview-dots';
+ await beginOverviewDiagnostics(page);
  const original=await page.evaluate(()=>{
   const api=window.HGMap,map=api.getMap(),c=map.getCenter();
   return {mode:api.getMarkerMode(),center:[c.lng,c.lat],zoom:map.getZoom(),pitch:map.getPitch(),bearing:map.getBearing()};
@@ -72,8 +124,9 @@ async function exerciseOverviewLayer(page) {
       await new Promise(resolve=>setTimeout(resolve,250));
      }
      throw new Error('Overview did not stabilize: '+JSON.stringify({mode,zoom,...last}));
-    },{layer,zoom,mode});
+    },{layer,zoom,mode}).catch(async error=>{await logOverviewDiagnostics(page,layer,mode,zoom,'failed');throw error;});
     assert.ok(rendered>0,'Actual overview rendering in '+mode+' at zoom '+zoom);
+    await logOverviewDiagnostics(page,layer,mode,zoom,'passed');
     console.log('REAL OVERVIEW '+JSON.stringify({mode,zoom,rendered}));
    }
   }
@@ -85,6 +138,7 @@ async function exerciseOverviewLayer(page) {
   },layer,{timeout:15000});
   console.log('REAL OVERVIEW HANDOVER PASSED');
  }finally{
+  await page.evaluate(()=>window.__HG_TEST_OVERVIEW_DIAGNOSTICS__?.stop()).catch(error=>console.error('OVERVIEW DIAGNOSTIC CLEANUP '+String(error)));
   await page.evaluate(original=>{
    const api=window.HGMap;
    api.setMarkerMode(original.mode);
@@ -113,8 +167,15 @@ async function mapHit(page,previousId){
  console.log('PLACE OPENED '+hit.id+' '+page.url());return hit.id;
 }
 async function backToMap(page){
+ await navigationSnapshot(page,'before-back');
  await tap(page,'[data-hg-nav-back]');
- await page.waitForURL(/#\/map$/,{timeout:30000});await ready(page);
+ // Trace mode deliberately removes the query parameter via a new document.
+ // Like the initial entry and reload, wait for DOM readiness then require the
+ // existing app/router contract and the closed card; unrelated subresources
+ // must not turn the URL phase into a second, implicit startup gate.
+ try { await page.waitForURL(/#\/map$/,{waitUntil:'domcontentloaded',timeout:30000}); } catch(error){await navigationSnapshot(page,'back-url-timeout');throw error;}
+ await navigationSnapshot(page,'back-url-reached');await ready(page);
+ await navigationSnapshot(page,'back-ready');
  await page.waitForFunction(()=>{
   const c=document.getElementById('placeCard');if(!c)return true;const s=getComputedStyle(c);return !c.dataset.currentPlaceId&&c.getAttribute('aria-hidden')==='true'&&(s.display==='none'||(s.pointerEvents==='none'&&Number(s.opacity)===0));
  },null,{timeout:15000});
@@ -195,6 +256,7 @@ try{
  for(const [name,engine,width,height] of [['webkit-ipad',webkit,820,1180],['chromium-phone',chromium,390,844]]){
   for(const tracing of [false,true]){
    let browser;
+   const failedRequests=[];
    const result={name,tracing,flows:[],errors:[]};
    try{
     browser=await engine.launch({headless:true});
@@ -202,6 +264,7 @@ try{
     ctx.setDefaultTimeout(15000);
     // Keep native observers and input handling: never repair the app from the test.
     const page=await ctx.newPage();
+    page.on('requestfailed',req=>{try{const url=new URL(req.url());failedRequests.push({origin:url.origin,path:url.pathname.slice(0,200),reason:req.failure()?.errorText||null});if(failedRequests.length>40)failedRequests.shift();}catch{}});
     page.on('pageerror',e=>result.errors.push(e.message));
     const entry=base+'/index.html'+(tracing?'?hgTapTrace=1':'');
     await page.goto(entry+'#/map',{waitUntil:'domcontentloaded',timeout:60000});await ready(page);
@@ -280,7 +343,7 @@ try{
     if(cancelledNavigationRequests.length) console.log('CANCELLED NAVIGATION FETCHES '+cancelledNavigationRequests.length);
     assert.deepEqual(applicationErrors,[],'No uncaught application JavaScript errors');
     result.passed=true;await ctx.close();
-   }catch(e){result.passed=false;result.failure=String(e.stack||e);console.error(result.failure);}
+   }catch(e){result.passed=false;result.failure=String(e.stack||e);result.failedRequests=failedRequests;console.error(result.failure);}
    finally{await browser?.close();results.push(result);console.log('NAVIGATION RESULT '+JSON.stringify(result));}
   }
  }

@@ -651,7 +651,7 @@
       if (isArea) return isStandardMapStyle() ? 2.4 : 1.8;
       return isStandardMapStyle() ? 1.45 : 1.15;
     }
-    function getPlaceDetailVisibility() {
+    function getPlaceDetailVisibility(opacity = 1) {
       return [
         "interpolate",
         ["linear"],
@@ -659,7 +659,7 @@
         PLACE_DETAIL_MIN_ZOOM,
         0,
         PLACE_DETAIL_FULL_ZOOM,
-        1
+        opacity
       ];
     }
     function interpolatePlaceAreaMarkerSide(zoom, isVisited) {
@@ -1246,30 +1246,28 @@
     }
     function getPlaceGlowPaint(isArea = false) {
       const radius = isArea ? ["interpolate", ["linear"], ["zoom"], 7, 3.5, 9.5, 6, 12, 8.2, 16, 11.5, 18, 15] : ["interpolate", ["linear"], ["zoom"], 10, 1.8, 12, 2.5, 14, 3.7, 16, 5.2, 18, 7.4];
-      const visibility = isArea ? 1 : getPlaceDetailVisibility();
       const noBadgeGlow = ["case", ["boolean", ["feature-state", "illustrated"], false], 0, 1];
+      const glowOpacity = (base) => {
+        const visibleOpacity = ["*", base, noBadgeGlow];
+        return isArea ? visibleOpacity : getPlaceDetailVisibility(visibleOpacity);
+      };
       if (!isStandardMapStyle()) {
         return {
           "circle-radius": radius,
           "circle-color": "rgba(0,0,0,0.12)",
-          "circle-opacity": ["*", 0.45, visibility, noBadgeGlow],
+          "circle-opacity": glowOpacity(0.45),
           "circle-blur": 0.8
         };
       }
       return {
         "circle-radius": isArea ? radius : ["interpolate", ["linear"], ["zoom"], 10, 3, 12, 3.8, 14, 5, 16, 6.8, 18, 9.2],
         "circle-color": ["get", "fill"],
-        "circle-opacity": [
-          "*",
-          [
-            "case",
-            ["in", ["get", "coordinateTrust"], ["literal", ["review", "unknown"]]],
-            0.12,
-            0.24
-          ],
-          visibility,
-          noBadgeGlow
-        ],
+        "circle-opacity": glowOpacity([
+          "case",
+          ["in", ["get", "coordinateTrust"], ["literal", ["review", "unknown"]]],
+          0.12,
+          0.24
+        ]),
         "circle-blur": 0.65
       };
     }
