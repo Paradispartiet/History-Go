@@ -39,6 +39,7 @@
   let currentStoryDict = null;
   let currentChronologyDict = null;
   let currentPersonDict = null;
+  let currentNatureDict = null;
   let i18nObserver = null;
   let i18nApplying = false;
   let i18nApplyQueued = false;
@@ -223,6 +224,37 @@
     return view;
   }
 
+  // Nature translations are display-only and bound to the complete reviewed
+  // species row, including its historical evidence, image license and source URLs.
+  // Only bridge-generated aliases are accepted, and only when they match the source.
+  async function loadNatureTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const data = await loadContentJson("nature", lang);
+      return data?.version === 1 && data.language === lang && data.entries && typeof data.entries === "object" ? data : null;
+    } catch { return null; }
+  }
+
+  function localizeNature(row) {
+    if (!row || currentNatureDict?.language !== currentLang || typeof row.id !== "string" ||
+        !Object.prototype.hasOwnProperty.call(currentNatureDict.entries, row.id)) return row;
+    const entry = currentNatureDict.entries[row.id], source = entry?.source, tr = entry?.translation;
+    if (!source || !tr || !["flora", "fauna"].includes(entry.kind)) return row;
+    const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+    const textKey = own(source, "desc") ? "desc" : "description";
+    if (!own(source, textKey) || !own(source, "imageAlt") || !own(source, "imageMeta") ||
+        !own(source, "source_urls") || !own(source, "taxonomy") ||
+        !sameStoryValue(Object.keys(tr).sort(), [textKey, "imageAlt"].sort()) ||
+        Object.keys(source).some(k => !own(row, k) || !sameStoryValue(row[k], source[k]))) return row;
+    const aliases = { _kind: entry.kind, name: source.title, desc: source[textKey] };
+    if (Object.keys(row).some(k => !own(source, k) && (!own(aliases, k) || !sameStoryValue(row[k], aliases[k])))) return row;
+    for (const k of [textKey, "imageAlt"]) {
+      if (typeof tr[k] !== "string" || !tr[k].trim() ||
+          !sameStoryValue(String(source[k]).match(/\d+/g) || [], tr[k].match(/\d+/g) || [])) return row;
+    }
+    return {...row, ...tr, ...(own(row, "desc") ? { desc: tr[textKey] } : {})};
+  }
+
   // Display-only person profiles. Keep canonical identity, source URLs, portrait
   // provenance and all non-translated fields on the original person record.
   async function loadPersonTranslations(lang) {
@@ -379,6 +411,7 @@
     currentStoryDict = await loadStoryTranslations(normalized);
     currentChronologyDict = await loadChronologyTranslations(normalized);
     currentPersonDict = await loadPersonTranslations(normalized);
+    currentNatureDict = await loadNatureTranslations(normalized);
 
     if (normalized === HG_FALLBACK_LANG) {
       currentDict = fallbackDict;
@@ -860,6 +893,7 @@
     localizeStory,
     localizeChronology,
     localizePerson,
+    localizeNature,
     supportedLangs: HG_SUPPORTED_LANGS,
     languageLabels: HG_LANGUAGE_LABELS
   };

@@ -894,19 +894,20 @@ function renderObsList(obs) {
 // ============================================================
 window.showFloraPopup = function (flora) {
   if (!flora) return;
+  flora = window.HG_I18N?.localizeNature?.(flora) || flora;
 
   const img =
     flora.imageCard || flora.image || flora.img || "";
 
-  const title = String(flora.name || "").trim() || "Plante";
+  const title = String(flora.title || flora.name || "").trim() || "Plante";
   const desc  = String(flora.desc || flora.description || "").trim();
 
   makePopup(
     `
       <div class="hg-flora-popup">
-        ${img ? `<img src="${img}" class="hg-flora-img">` : ``}
-        <h2 class="hg-popup-name">${title}</h2>
-        ${desc ? `<p class="hg-popup-desc">${desc}</p>` : `<p class="hg-muted">${tUI("ui.popup.noDescriptionYet", "Ingen beskrivelse ennå.")}</p>`}
+        ${img ? `<img src="${hgEscAttr(img)}" class="hg-flora-img" alt="${hgEscAttr(flora.imageAlt || "")}">` : ``}
+        <h2 class="hg-popup-name">${hgEsc(title)}</h2>
+        ${desc ? `<p class="hg-popup-desc">${hgEsc(desc)}</p>` : `<p class="hg-muted">${tUI("ui.popup.noDescriptionYet", "Ingen beskrivelse ennå.")}</p>`}
         <button class="reward-ok" data-close-popup>${hgEsc(tUI("ui.attr.close", "Lukk"))}</button>
       </div>
     `,
