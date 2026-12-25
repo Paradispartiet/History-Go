@@ -1,0 +1,6 @@
+# Her og nå + Events: samlet inngang
+Godkjent av bruker 25. desember. Én synlig Her og nå-knapp i standard footeren. Det aktive stedskortet gir «Dette stedet» som standard; kartet gir byoversikten. Brukeren kan skifte til «Hele byen» og «Nærområdet», med eksplisitt lokasjonsvalg. Møtes og alle andre footerhandlinger bevares.
+
+Alternativer: beholde to innganger (dobbelt), bare fjerne Events-knappen (mister lokal kontekst utenfor Oslo), eller samle i den mest utviklede Her og nå-portalen. Valgt siste. HGEvents forblir eneste arrangementsmotor, med uendrede kanoniske data, ID-er, kilde-URL-er, status og datoer. Oslo-nyheter beholdes; utenfor Oslo vises ingen falsk lokal nyhetsdekning. Kjente byer identifiseres ved eksisterende metadata/registrert kildefil, ikke fritekstnavn; ukjent by får nøyaktig sted eller nærområde, ikke uriktig by. Ingen GPS-innsjekk eller besøk fra portalen; posisjon er kun frivillig, midlertidig filter. Eldre innbygginger uten aktiv portal beholder eksisterende Events-reserveløsning. Kartets valgte by respekteres ved eksplisitt lokasjon eller kartets avgrensede bynærhet.
+
+Krav: dato-/kategorifilter og dokumenterte arrangørlenker bevares; lokale kalenderdager bruker riktig kjent tidssone; ingen datoer eller arrangementer oppfinnes. Unngå deling av tilstand mellom stedsskift.

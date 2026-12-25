@@ -558,3 +558,7 @@ test("KART-09 native and canvas clicks share the same gesture and duplicate guar
     assert.match(code,/handlePlaceClick\(\{ originalEvent: event, nativeId: id \}\)/);
   }
 });
+
+import "./map-glow-expression.test.mjs";
+
+import "./map-marker-image-frame.test.mjs";

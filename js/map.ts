@@ -874,6 +874,21 @@
     return registry ? registry.getMapSource(id, zoom, false, false) : "";
   }
 
+  // Many visible marker images can finish decoding together. Refresh each
+  // shared layout callback once per frame rather than once per image.
+  const pendingMapMarkerImageRefreshes = new Set<() => void>();
+  function scheduleMapMarkerImageRefresh(onChange: () => void) {
+    if (typeof window === "undefined" || typeof window.requestAnimationFrame !== "function") {
+      onChange();
+      return;
+    }
+    if (pendingMapMarkerImageRefreshes.has(onChange)) return;
+    pendingMapMarkerImageRefreshes.add(onChange);
+    window.requestAnimationFrame(() => {
+      pendingMapMarkerImageRefreshes.delete(onChange);
+      onChange();
+    });
+  }
   function syncMapMarkerImage(entry: any, kind: string, src: string, badgeClass: string, onChange: () => void) {
     const srcKey = kind + "Src";
     const imageKey = kind + "Image";
@@ -888,7 +903,7 @@
     image.draggable = false;
     if (kind === "logo") image.dataset.placeMapLogo = "1";
     const changed = () => {
-      if (entry[imageKey] === image) onChange();
+      if (entry[imageKey] === image) scheduleMapMarkerImageRefresh(onChange);
     };
     image.addEventListener("load", changed);
     image.addEventListener("error", changed);
@@ -1356,14 +1371,22 @@
     const radius = isArea
       ? ["interpolate", ["linear"], ["zoom"], 7, 3.5, 9.5, 6, 12, 8.2, 16, 11.5, 18, 15]
       : ["interpolate", ["linear"], ["zoom"], 10, 1.8, 12, 2.5, 14, 3.7, 16, 5.2, 18, 7.4];
-    const visibility = isArea ? 1 : getPlaceDetailVisibility();
     const noBadgeGlow = ["case", ["boolean", ["feature-state", "illustrated"], false], 0, 1];
+    const glowOpacity = (opacity) => {
+      const visibleOpacity = ["*", opacity, noBadgeGlow];
+      if (isArea) return visibleOpacity;
+      // MapLibre requires zoom to be the top-level camera expression. Put the
+      // feature-dependent opacity in the full-zoom stop rather than multiplying
+      // by a nested camera expression. The original linear fade is unchanged.
+      const visibility = getPlaceDetailVisibility();
+      return [...visibility.slice(0, -1), visibleOpacity];
+    };
 
     if (!isStandardMapStyle()) {
       return {
         "circle-radius": radius,
         "circle-color": "rgba(0,0,0,0.12)",
-        "circle-opacity": ["*", 0.45, visibility, noBadgeGlow],
+        "circle-opacity": glowOpacity(0.45),
         "circle-blur": 0.8
       };
     }
@@ -1373,16 +1396,11 @@
         ? radius
         : ["interpolate", ["linear"], ["zoom"], 10, 3.0, 12, 3.8, 14, 5.0, 16, 6.8, 18, 9.2],
       "circle-color": ["get", "fill"],
-      "circle-opacity": [
-        "*",
-        [
-          "case",
-          ["in", ["get", "coordinateTrust"], ["literal", ["review", "unknown"]]], 0.12,
-          0.24
-        ],
-        visibility,
-        noBadgeGlow
-      ],
+      "circle-opacity": glowOpacity([
+        "case",
+        ["in", ["get", "coordinateTrust"], ["literal", ["review", "unknown"]]], 0.12,
+        0.24
+      ]),
       "circle-blur": 0.65
     };
   }

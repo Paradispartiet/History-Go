@@ -71,13 +71,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadNatureUnlockToast", () => loadScriptOnce("js/ui/nature-unlock-toast.js"));
     await safeRun("loadPersonPlaceUnlockToast", () => loadScriptOnce("js/ui/person-place-unlock-toast.js"));
     await safeRun("loadBadgeUnlockToast", () => loadScriptOnce("js/ui/badge-unlock-toast.js"));
-    await safeRun("loadMap", () => loadScriptOnce("js/map.js?v=20261218-compact-overview-badges1-discovery-v7b-map-logos5-measured-labels3-labeltype1-approved-art2-overview2-city-art2-source-stable1-kart04-badges-kart05-art-kart06-spacing-kart08-labels-kart09-hit-kart10-source-style-stable"));
+    await safeRun("loadMap", () => loadScriptOnce("js/map.js?v=20261218-compact-overview-badges1-discovery-v7b-map-logos5-measured-labels3-labeltype1-approved-art2-overview2-city-art2-source-stable1-kart04-badges-kart05-art-kart06-spacing-kart08-labels-kart09-hit-kart10-source-style-stable-kart11-glow-expression-marker-image-frame1"));
     await safeRun("loadAhaMusicBridge", () => loadScriptOnce("js/integrations/aha-music.js"));
     await safeRun("loadNearbyPlaceSelector", () => loadScriptOnce("dist/web/nearbyPlaceSelector.js"));
     await safeRun("loadNearbyPlacesList", () => loadScriptOnce("dist/web/nearbyPlacesList.js?v=20261127-mobile1"));
     await safeRun("loadNearbyPeopleList", () => loadScriptOnce("dist/web/nearbyPeopleList.js"));
     await safeRun("loadLists", () => loadScriptOnce("js/ui/lists.js"));
-    await safeRun("loadEventsRuntime", () => loadScriptOnce("js/events/events_loader.js?v=20261214-area-v13"));
+    await safeRun("loadEventsRuntime", () => loadScriptOnce("js/events/events_loader.js?v=20261225-unified-area-v14"));
 
     // persistence.js etter lists.js: saveVisited() kaller renderCollection() (lists.js)
     // og bruker state.js-globalene (personDialogs/peopleCollected/merits). Må være
@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadWonderkammerEntry", () => loadScriptOnce("js/ui/wonderkammer-entry.js"));
     await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1-20261214-badge-identity1"));
     await safeRun("loadPlaceCardReader", () => loadScriptOnce("js/ui/place-card-reader.js?v=20261102-visible-layout6"));
-    await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261027-about-image-inset1"));
+    await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261225-unified-area-v14"));
     await safeRun("loadMicroPlaceCard", () => loadScriptOnce("js/ui/micro-place-card.js"));
     await safeRun("loadPlacePopupV2", () => loadScriptOnce("js/ui/place-popup-v2.js"));
     await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js"));
@@ -199,7 +199,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // appReady or interfere with map, header, footer or PlaceCard actions.
     await safeRun("loadHomeFavoriteMapPicker", async () => {
       try {
-        await loadScriptOnce("js/ui/home-favorite-map-picker.js?v=20261111-safe-map1-kart10-touch");
+        await loadScriptOnce("js/ui/home-favorite-map-picker.js?v=20261111-safe-map1-kart10-touch-sequence-v2");
         window.HGHomeFavoriteMapPicker?.init?.();
       } catch (error) {
         console.warn("[HGHomeFavoriteMapPicker] optional control unavailable", error);
@@ -224,7 +224,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     // mini-profile.js – fordi ProfileIdentity eier #miniName/profilnavnet, mens
     // mini-profile.js bare rendrer statistikk. i18n.js finnes allerede fra index.html.
     await safeRun("loadProfileIdentity", () => loadScriptOnce("js/profileIdentity.js"));
-    await safeRun("loadHGSocialMeetProfileBridge", () => loadScriptOnce("js/social/HGSocialMeetProfileBridge.js?v=20260913-place-status1"));
+    // The same bridge was loaded before Spotmeeting UI above. Re-render after
+    // ProfileIdentity is available, but do not download and install a second
+    // copy with an older cache key (it duplicates listeners and can block boot).
+    await safeRun("refreshSocialMeetProfileAfterIdentity", () => {
+      const bridge = window.HG_SocialMeetProfileBridge;
+      bridge?.render?.();
+      if (bridge?.backendConfigured?.()) {
+        void Promise.resolve(bridge.refresh?.()).catch(error => {
+          if (window.DEBUG) console.warn("[SocialMeet] late profile refresh failed", error);
+        });
+      }
+    });
     await safeRun("loadMiniProfile", () => loadScriptOnce("js/ui/mini-profile.js"));
 
     await safeRun("initMiniProfile", window.initMiniProfile);

@@ -161,3 +161,13 @@ const v52 = canonical.filter(e=>intakeV52.includes(e.id));
 assert.equal(v52.length,6);
 assert.equal(new Set(v52.map(e=>e.start)).size,6);
 assert.ok(v52.every(e=>e.place_id==="kulturkirken_jakob_litteratur"&&e.source_url.startsWith("https://www.jakob.no/program/")&&e.start.endsWith("+01:00")));
+
+// Unified portal must keep the canonically scoped calendar and local day.
+assert.equal(window.HGAreaPortal.areaForPlace({id:"criciuma_a",cityId:"criciuma"}).id,"criciuma");
+assert.equal(window.HGAreaPortal.areaForPlace({sourceFile:"places/by/europe/portugal/lisbon/places_lisbon_by/a.json"}).id,"lisboa");
+assert.equal(window.HGAreaPortal.areaForPlace({sourceFile:"places/by/bergen/places/a.json"}),null);
+const localDay={id:"test-local-day",status:"upcoming",start:"2026-12-25",end:""};
+const localClock=Date.parse("2026-12-25T23:30:00Z");
+assert.equal(window.HGEvents.isCurrent(localDay,localClock),false);
+assert.equal(window.HGEvents.isCurrent(localDay,localClock,"America/Sao_Paulo"),true);
+assert.equal(window.HGEvents.isCurrent({...localDay,status:"cancelled"},localClock,"America/Sao_Paulo"),false);
