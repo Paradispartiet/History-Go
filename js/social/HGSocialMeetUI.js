@@ -130,7 +130,7 @@
     const backend = root.HG_SocialMeetBackend;
     if (backend?.listInvites) {
       try {
-        const result = await backend.listInvites({ filter: requestOptions.filter, placeId: requestOptions.placeId, sourceSurface: requestOptions.sourceSurface, cursor });
+        const result = await backend.listInvites({ filter: requestOptions.filter, placeId: requestOptions.placeId, sourceSurface: requestOptions.sourceSurface, ...(cursor > 0 ? { cursor } : {}) });
         if (result?.ok === false) {
           const reason = String(result.reason || '');
           const warning = ['not_authenticated', 'supabase_auth_unavailable', 'auth_session_error'].includes(reason)
