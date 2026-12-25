@@ -5,19 +5,43 @@ import http from 'node:http';
 import { chromium, webkit } from 'playwright';
 const root=process.cwd();
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
+// Native browsers cancel resource requests when routes are reloaded. Explicitly
+// close paused file streams on disconnect; Node pipe() alone leaves the fd open.
+const serverIO={opened:0,closed:0,aborted:0,readErrors:0,active:new Map()};
 const server=http.createServer((req,res)=>{
  const file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
- res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
+ res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'});
+ const stream=fs.createReadStream(file);
+ serverIO.opened++;serverIO.active.set(stream,path.relative(root,file));
+ stream.once('close',()=>{serverIO.closed++;serverIO.active.delete(stream);});
+ stream.once('error',error=>{serverIO.readErrors++;console.error('STATIC READ ERROR',path.relative(root,file),String(error));res.destroy(error);});
+ res.once('close',()=>{if(!res.writableFinished)serverIO.aborted++;stream.destroy();});
+ stream.pipe(res);
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const results=[];
-async function ready(page){
- // markAppReady intentionally precedes QuizEngine/route runtime initialization.
- // Welcome waits for BOTH real signals. Start its own unchanged deadline only
- // once index routing is actually ready, as other native PlaceCard gates do.
- await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true,null,{timeout:90000,polling:100});
+async function bootEvidence(page,stage) {
+ const state=await Promise.race([page.evaluate(()=>{
+  const scripts=[...document.scripts].filter(x=>x.src).map(x=>({src:new URL(x.src).pathname,loaded:x.dataset.hgLoaded==='1'}));
+  const modal=document.getElementById('hgOnboardingModal'),close=modal?.querySelector('.hg-onb-close');
+  const lastError=window.__HG_LAST_ERROR__,loadError=window.__HG_APP_LOAD_ERROR__;
+  return {appReady:window.__HG_APP_READY__===true,routerReady:window.__HG_ROUTER_STARTED__===true,
+    document:document.readyState,body:document.body?.className,route:location.hash,
+    scriptCount:scripts.length,loadedCount:scripts.filter(x=>x.loaded).length,lastScripts:scripts.slice(-12),
+    unfinishedDynamicScripts:scripts.filter(x=>!x.loaded&&x.src.startsWith('/js/')).slice(-15),
+    lastError:lastError?{label:lastError.label,message:lastError.message}:null,
+    loadError:loadError?.message||null,modal:!!modal,modalHidden:modal?.getAttribute('aria-hidden'),
+    close:!!close,closeRect:close?.getBoundingClientRect().toJSON(),
+    onboardingShown:localStorage.getItem('hg_onboarding_shown_v1')==='1'};
+ }).catch(error=>({error:String(error)})),new Promise(r=>setTimeout(()=>r({diagnosticTimeout:true}),5000))]);
+ console.error('BOOT EVIDENCE '+JSON.stringify({stage,state,serverIO:{opened:serverIO.opened,closed:serverIO.closed,aborted:serverIO.aborted,readErrors:serverIO.readErrors,active:[...serverIO.active.values()].slice(-15)}}));
+}
+async function ready(page,stage='initial'){
+ // App and router are independent signals; retain original deadline.
+ try {await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true,null,{timeout:90000,polling:100});}
+ catch(error){await bootEvidence(page,stage);throw error;}
 }
 async function tap(page,selector){
  const hit=await page.locator(selector).evaluate(el=>{
@@ -39,6 +63,16 @@ async function cardVisible(page,id){
 // Both marker modes must retain rendered detail-place features at distant zoom.
 async function exerciseOverviewLayer(page) {
  const layer='hg-places-overview-dots';
+ await page.evaluate(()=>{
+  const map=window.HGMap.getMap();
+  if(window.__hgTestMapEvents)return;
+  const ring=[];window.__hgTestMapEvents=ring;
+  for(const kind of ['error','styledata','sourcedata','idle'])map.on(kind,e=>{
+    if(kind==='sourcedata'&&e.sourceId!=='hg-places')return;
+    ring.push({kind,at:Math.round(performance.now()),source:e.sourceId||null,sourceType:e.sourceDataType||null,isSourceLoaded:e.isSourceLoaded??null,error:e.error?.message||null});
+    if(ring.length>40)ring.shift();
+  });
+ });
  const original=await page.evaluate(()=>{
   const api=window.HGMap,map=api.getMap(),c=map.getCenter();
   return {mode:api.getMarkerMode(),center:[c.lng,c.lat],zoom:map.getZoom(),pitch:map.getPitch(),bearing:map.getBearing()};
@@ -86,6 +120,10 @@ async function exerciseOverviewLayer(page) {
       details.sourceFeatureCount=Array.isArray(serialized?.data?.features)?serialized.data.features.length:null;
       details.tileFeatures=map.querySourceFeatures('hg-places').length;
       details.layerVisibility=map.getLayoutProperty(layer,'visibility')||'visible';
+      details.events=window.__hgTestMapEvents||[];
+      const cache=map.style?.sourceCaches?.['hg-places']||map.style?._sourceCaches?.['hg-places'];
+      details.sourceCache=cache?{loaded:typeof cache.loaded==='function'?cache.loaded():null,
+        tiles:Object.entries(cache._tiles||{}).slice(0,16).map(([key,t])=>({key,state:t.state,uses:t.uses,hasData:typeof t.hasData==='function'?t.hasData():null}))}:null;
      }catch(error){details.error=String(error);}
      throw new Error('Overview did not stabilize: '+JSON.stringify({mode,zoom,...last,details}));
     },{layer,zoom,mode});
@@ -281,7 +319,7 @@ try{
     page.on('requestfinished',req=>recordCartoEnd(req,false));
     page.on('requestfailed',req=>recordCartoEnd(req,true));
     const entry=base+'/index.html'+(tracing?'?hgTapTrace=1':'');
-    await page.goto(entry+'#/map',{waitUntil:'domcontentloaded',timeout:60000});await ready(page);
+    await page.goto(entry+'#/map',{waitUntil:'domcontentloaded',timeout:60000});await ready(page,'initial-map');
     try {
      await page.locator('#hgOnboardingModal').waitFor({state:'visible',timeout:15000});
     } catch (error) {
@@ -294,7 +332,7 @@ try{
      })));
      throw error;
     }
-    await tap(page,'.hg-onb-close');
+    try {await tap(page,'.hg-onb-close');}catch(error){await bootEvidence(page,'welcome-close');throw error;}
     await page.locator('#hgOnboardingModal').waitFor({state:'hidden'});
     if(tracing){
      await page.waitForFunction(()=>!!window.HGDeviceTapTrace);
@@ -347,14 +385,14 @@ try{
      // The shared back link intentionally navigates to the ordinary map URL.
      // Re-enter the explicit diagnostic URL before the next traced flow.
      if(tracing){
-      await page.goto(entry+'#/map',{waitUntil:'domcontentloaded',timeout:60000});await ready(page);
+      await page.goto(entry+'#/map',{waitUntil:'domcontentloaded',timeout:60000});await ready(page,'trace-return-map');
       await page.waitForFunction(()=>!!window.HGDeviceTapTrace&&!!window.HGMap?.getMap());
      }
     }
     // Retain direct-link and returning-session coverage as a separate path.
-    await page.goto(entry+'#/place/stortinget',{waitUntil:'domcontentloaded',timeout:60000});await ready(page);
+    await page.goto(entry+'#/place/stortinget',{waitUntil:'domcontentloaded',timeout:60000});await ready(page,'direct-link');
     await exerciseCard(page,'stortinget');
-    await page.reload({waitUntil:'domcontentloaded'});await ready(page);
+    await page.reload({waitUntil:'domcontentloaded'});await ready(page,'returning-session-reload');
     await exerciseCard(page,'stortinget');
     result.flows.push({place:'stortinget',directLink:true,reloaded:true});
     // WebKit can report cancelled fetches from a prior document when the test
@@ -372,7 +410,8 @@ try{
     result.cartoEvidence={requests:carto.requests,responses:carto.responses,finished:carto.finished,failed:carto.failed,failures:carto.failures,slow:carto.slow,pending:[...carto.pending.entries()].slice(0,30).map(([req,started])=>({url:cartoUrl(req.url()),elapsed:Date.now()-started}))};
     console.error('CARTO DEPENDENCY EVIDENCE '+JSON.stringify(result.cartoEvidence));
    }
-   finally{await browser?.close();results.push(result);console.log('NAVIGATION RESULT '+JSON.stringify(result));}
+   finally{await browser?.close();result.serverIO={opened:serverIO.opened,closed:serverIO.closed,aborted:serverIO.aborted,readErrors:serverIO.readErrors,active:serverIO.active.size};
+   results.push(result);console.log('NAVIGATION RESULT '+JSON.stringify(result));}
   }
  }
 }finally{await new Promise(r=>server.close(r));}
