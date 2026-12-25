@@ -68,7 +68,7 @@ Det finnes én profilside, `profile.html`. Det skal ikke opprettes en konkurrere
 
 ### Visuell sluttkontroll
 
-V26 har som mål at popupen først viser spillerkortet, med egen handling for redigering. Inntil PR #8093 er godkjent og merget, er dette ikke en bekreftet hovedgrenfunksjon.
+V26 (PR #8093) er merget. Popupen viser spillerkortet først, med egen handling for redigering. Integrert kildekode og CI er kontrollert; full visuell og publisert sluttgodkjenning er fortsatt separat.
 
 Før samlet profilsluttgodkjenning kontrolleres faktiske nettlesere ved 320, 375, 768, 1024 og 1440 CSS-piksler: header uten overlapp, profilidentitet og navigasjon, popupens fokus/lukking, mobilrulling, bildevalg med ekte fotografi, lagring etter reload, sletting, kontobytte, firemerkegrensen, samt direkte tilgang til karriere og ekspedisjoner. Registrer faktisk resultat og head/deploy-SHA; DOM-stubber og grønn CI alene dokumenterer ikke visuell eller live-godkjenning.
 
@@ -175,3 +175,8 @@ Permanent test skal låse at:
 13. Person- og merkebibliotek åpner eksisterende objektvisninger;
 14. profilkartets markør bruker Min samling-accenten.
 15. Spill-fanen og panelet bruker samme canonical `spill`-nøkkel og viser spillregisteret.
+
+
+### V29 – visuell oppfølging
+
+CI-runde 483 bestod alle fem skjermbredder og leverte 15 skjermbilder (artifact 16932540343). Manuell gjennomgang viste at fokus på biografien rullet bort starten av redigeringsdialogen og at handlingsknappene delvis ble avskåret. V29 flytter startfokus til lukkeknappen, gir synlig handlingsrad og enhetlig knappestil. Chromium-testen krever synlig lukkeknapp og lagreknapp, start ved toppen og fokusretur, og tar også skjermbilde av nedre redigeringsområde. Ny visuell kontroll og produksjonsinnlogging gjenstår.
