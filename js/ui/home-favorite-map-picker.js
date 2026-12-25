@@ -27,6 +27,10 @@
       return target && surface.contains(target) ? target : null;
     };
     surface.addEventListener("pointerdown", event => {
+      // A new physical pointer sequence supersedes the prior compatibility
+      // click. Elapsed wall time is not a gesture boundary: a busy browser
+      // can deliver the same tap's click more than 500ms after pointerup.
+      suppressClick = null;
       if (pending || event.isPrimary === false) { pending = null; return; }
       if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
       const target = targetFor(event);
@@ -45,7 +49,7 @@
           Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) return;
       event.preventDefault();
       event.stopPropagation();
-      suppressClick = { target, at: Date.now() };
+      suppressClick = { target };
       activate(target);
     });
     surface.addEventListener("click", event => {
@@ -53,8 +57,10 @@
       if (!target) return;
       event.preventDefault();
       event.stopPropagation();
-      const duplicate = suppressClick && suppressClick.target === target && Date.now() - suppressClick.at < 500 && event.detail !== 0;
-      suppressClick = null;
+      const duplicate = suppressClick && suppressClick.target === target && event.detail !== 0;
+      // Keyboard activation is independent and must remain available. Keep
+      // a pending compatibility click until it arrives or a new pointerdown.
+      if (event.detail !== 0) suppressClick = null;
       if (!duplicate) activate(target);
     });
   }

@@ -128,6 +128,72 @@
   }
 
 
+  // Optional source-bound translations for the five directly owned visual
+  // collections. Never translate derived references or profile aliases.
+  const PT_VISUAL_KINDS = new Set(["structures","historical_events","productions","competitions","destinations"]);
+  const PT_VISUAL_LABELS = Object.freeze({
+    structures:"Edificações e instalações", historical_events:"Acontecimentos históricos",
+    competitions:"Partidas e competições", destinations:"Destinos", productions:"Produções"
+  });
+  const PT_PRODUCTION_LABELS = Object.freeze({
+    kunst:"Obras de arte", litteratur:"Livros e textos", musikk:"Canções e álbuns",
+    film_tv:"Filmes e séries", scenekunst:"Espetáculos", media:"Publicações",
+    naeringsliv:"Produção e serviços", popkultur:"Expressões e lançamentos", subkultur:"Expressões e lançamentos"
+  });
+  let visualPortuguese = null;
+  let visualPortuguesePromise = null;
+
+  function hasDirectVisual(place) {
+    return ptObjectScope(place) && [...PT_VISUAL_KINDS].some(kind=>arr(place?.[kind]).length);
+  }
+
+  async function ensureVisualPortuguese(place) {
+    if (!hasDirectVisual(place)) return;
+    if (!visualPortuguesePromise) {
+      visualPortuguesePromise = (async () => {
+        try {
+          const res = await global.fetch("data/i18n/content/visual-collections/pt.json", {cache:"no-cache"});
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data?.version === 1 && data.language === "pt" && data.collections &&
+              typeof data.collections === "object") visualPortuguese = data.collections;
+        } catch { /* Use canonical content if the optional locale is unavailable. */ }
+      })();
+    }
+    await visualPortuguesePromise;
+  }
+
+  function translatedVisual(place, kind, item) {
+    if (!ptObjectScope(place) || !PT_VISUAL_KINDS.has(kind) || !item || typeof item !== "object" ||
+        !arr(place?.[kind]).includes(item) || (item.placeId != null && item.placeId !== place.id)) return item;
+    const entries = visualPortuguese?.[kind];
+    if (!entries || !Object.prototype.hasOwnProperty.call(entries,item.id)) return item;
+    const row = entries[item.id], t = row?.translation;
+    if (!t || row.owner !== place.id || !objectSourceEqual(item,row.source)) return item;
+    const descKey = typeof item.description === "string" ? "description" : "desc";
+    const disclosureKey = typeof item.imageMeta?.disclosure === "string" ? "disclosure" : "editorialLimit";
+    const keys = ["title",descKey,"imageAlt",disclosureKey];
+    if (typeof item.name === "string") keys.push("name");
+    if (typeof item.period === "string") keys.push("period");
+    if (Object.keys(t).length !== keys.length || !keys.every(k=>typeof t[k] === "string" && t[k].trim())) return item;
+    const view = {...item,title:t.title,[descKey]:t[descKey],imageAlt:t.imageAlt,
+      imageMeta:{...item.imageMeta,[disclosureKey]:t[disclosureKey]}};
+    if (keys.includes("name")) view.name = t.name;
+    if (keys.includes("period")) view.period = t.period;
+    return view;
+  }
+
+  function normalizeVisual(item, index, sourceKind, place) {
+    const view = place ? translatedVisual(place,sourceKind,item) : item;
+    const normalized = normalizeItem(view,index,sourceKind);
+    if (normalized && view !== item) {
+      normalized.locale = "pt";
+      if (typeof view.period === "string") normalized.period = view.period;
+      normalized.imageDisclosure = s(view.imageMeta?.disclosure || view.imageMeta?.editorialLimit);
+    }
+    return normalized;
+  }
+
   function normalizeCategory(place) {
     const raw = s(place?.category || "by").toLowerCase();
     if (["technology", "teknologi", "it", "informasjonsteknologi"].includes(raw)) return "vitenskap";
@@ -187,8 +253,8 @@
     });
   }
 
-  function flattenSources(sources) {
-    return dedupe(sources.flatMap(([value, sourceKind]) => arr(value).map((item, index) => normalizeItem(item, index, sourceKind))));
+  function flattenSources(sources, place = null) {
+    return dedupe(sources.flatMap(([value, sourceKind]) => arr(value).map((item, index) => normalizeVisual(item, index, sourceKind, place))));
   }
 
   function civicationItems(place) {
@@ -270,11 +336,11 @@
         sources.push([profile[key], `${category}_${key}`]);
       }
     }
-    return flattenSources(sources);
+    return flattenSources(sources, place);
   }
 
   function historicalEventItems(place) {
-    return flattenSources([[place?.historical_events, "historical_events"]]);
+    return flattenSources([[place?.historical_events, "historical_events"]],place);
   }
 
   const STRUCTURE_PATTERN = /\b(bygg|bygning|anlegg|hall|arena|stadion|tribune|tårn|tower|kirke|kapell|rom|scene|bro|bru|tunnel|port|gårdsrom|fabrikk|verksted|bane|terminal|stasjon|campus|paviljong|fort|bunker|batteri|ruin|konstruksjon)\b/i;
@@ -291,7 +357,7 @@
       [arr(place?.subplaces).filter(structureCompatible), "subplaces"],
       [arr(place?.subPlaces).filter(structureCompatible), "subplaces"],
       [arr(place?.spots).filter(structureCompatible), "legacy_spots"]
-    ]);
+    ],place);
   }
 
   function competitionItems(place) {
@@ -302,7 +368,7 @@
       [profile.competitions, "sport_profile_competitions"], [profile.matches, "sport_profile_matches"],
       [profile.tournaments, "sport_profile_tournaments"], [profile.major_events, "sport_profile_major_events"],
       [profile.notable_events, "sport_profile_notable_events"], [profile.events, "sport_profile_events"]
-    ]);
+    ],place);
   }
 
   function placeFromReference(value) {
@@ -337,7 +403,7 @@
       [place?.viewpoints, "viewpoints"], [place?.attractions, "attractions"],
       [profile.destinations, "nature_destinations"], [profile.tour_targets, "nature_tour_targets"],
       [profile.trail_targets, "nature_trail_targets"], [profile.viewpoints, "nature_viewpoints"]
-    ]);
+    ],place);
     const linked = dedupe(arr(profile.nearby_place_ids).map((id, index) => normalizeItem(placeFromReference(id) || id, index, "nature_nearby")));
     return dedupe([...direct, ...linked]).filter(item => s(item.id) !== s(place?.id));
   }
@@ -426,6 +492,9 @@
 
   function collectionLabel(place, id) {
     if (id === "objects" && ptObjectScope(place) && objectItems(place).some(item=>item.locale === "pt")) return "Objetos";
+    if (PT_VISUAL_KINDS.has(id) && ptObjectScope(place) && collectionItems(place,id).some(item=>item.locale === "pt")) {
+      return id === "productions" ? PT_PRODUCTION_LABELS[normalizeCategory(place)] || PT_VISUAL_LABELS.productions : PT_VISUAL_LABELS[id];
+    }
     if (id === "productions") return PRODUCTION_LABELS[normalizeCategory(place)] || CATEGORY_DEFS.productions.label;
     return BY_ID.get(id)?.label || "Samling";
   }
@@ -529,32 +598,38 @@
     const source = [item.imageSource, ...item.sourceUrls].find(url => /^https:\/\//i.test(url));
     const licenseUrl = s(item.imageLicenseUrl);
     const illustrated = item.imageKind === "illustration";
-    const disclosure = (illustrated ? s(item.imageDisclosure).replace(/^Illustrasjon\s*[–-]\s*ikke fotografi\.\s*/i, "") : s(item.imageDisclosure));
+    const pt = item.locale === "pt";
+    const disclosure = (illustrated && !pt ? s(item.imageDisclosure).replace(/^Illustrasjon\s*[–-]\s*ikke fotografi\.\s*/i, "") : s(item.imageDisclosure));
     if (!item.image || (!credit && !license && !source && !illustrated && !disclosure)) return "";
-    const kindLabel = illustrated && !credit ? '<span class="pc-structure-illustration-label">Illustrasjon</span>' : "";
+    const kindLabel = illustrated && !credit ? '<span class="pc-structure-illustration-label">' + (pt ? 'Ilustração' : 'Illustrasjon') + '</span>' : "";
     const cleanCredit = credit.replace(/^(?:foto|illustrasjon):\s*/i, "");
-    const namedCredit = cleanCredit ? '<span>' + (illustrated ? "Illustrasjon: " : "Foto: ") + esc(cleanCredit) + '</span>' : "";
+    const namedCredit = cleanCredit ? '<span>' + (illustrated ? (pt ? "Ilustração: " : "Illustrasjon: ") : "Foto: ") + esc(cleanCredit) + '</span>' : "";
     const linkedLicense = /^https:\/\//i.test(licenseUrl)
-      ? '<a class="pc-structure-license-link" href="' + esc(licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(license || "Lisens") + '</a>'
+      ? '<a class="pc-structure-license-link" href="' + esc(licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(license || (pt ? "Licença" : "Lisens")) + '</a>'
       : (license ? '<span>' + esc(license) + '</span>' : "");
     const linkedSource = source
-      ? '<a class="pc-structure-source-link" href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">' + (illustrated ? "Historisk kilde" : "Bildekilde") + '</a>'
+      ? '<a class="pc-structure-source-link" href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">' + (illustrated ? (pt ? "Fonte histórica" : "Historisk kilde") : (pt ? "Fonte da imagem" : "Bildekilde")) + '</a>'
       : "";
     const context = disclosure ? '<span class="pc-structure-context">' + esc(disclosure) + '</span>' : "";
     const adapted = /without crop|without cropping/i.test(s(item.imageTransformation))
-      ? '<span>Tilpasset WebP uten beskjæring</span>'
+      ? '<span>' + (pt ? 'Adaptado para WebP sem recorte' : 'Tilpasset WebP uten beskjæring') + '</span>'
       : "";
     return '<div class="pc-structure-credit">' + kindLabel + namedCredit + linkedLicense + linkedSource + context + adapted + '</div>';
   }
 
+  function visualMemberHtml(item) {
+    return '<div class="pc-structure-member"' + (item.locale === "pt" ? ' data-visual-locale="pt"' : "") + '>' +
+      '<button type="button" class="pc-person pc-visual-round-item" data-visual-round-item="' + esc(item.id) + '">' +
+      (item.image ? '<img src="' + esc(item.image) + '" class="pc-person-img" alt="' + esc(item.imageAlt) + '">' : "") +
+      '<span class="pc-person-meta"><span class="pc-person-name">' + esc(item.title) + '</span>' +
+      (item.locale === "pt" && item.period ? '<span class="pc-person-period">' + esc(item.period) + '</span>' : '') +
+      (item.description ? '<span class="pc-person-desc">' + esc(item.description) + '</span>' : '') +
+      '</span></button>' + structureAttributionHtml(item) + '</div>';
+  }
+
   function renderRows(items, def) {
     if (def.id === "structures" && items.length) {
-      return items.map(item => '<div class="pc-structure-member">' +
-        '<button type="button" class="pc-person pc-visual-round-item" data-visual-round-item="' + esc(item.id) + '">' +
-        (item.image ? '<img src="' + esc(item.image) + '" class="pc-person-img" alt="' + esc(item.imageAlt) + '">' : "") +
-        '<span class="pc-person-meta"><span class="pc-person-name">' + esc(item.title) + '</span>' +
-        (item.description ? '<span class="pc-person-desc">' + esc(item.description) + '</span>' : '') +
-        '</span></button>' + structureAttributionHtml(item) + '</div>').join("");
+      return items.map(visualMemberHtml).join("");
     }
     if (def.id === "objects" && items.length) {
       // A verified physical Object owns its story, sources and image disclosure.
@@ -577,7 +652,7 @@
       }).join("");
     }
     return items.length
-      ? items.map(item => `<button type="button" class="pc-person pc-visual-round-item" data-visual-round-item="${esc(item.id)}">${item.image ? `<img src="${esc(item.image)}" class="pc-person-img" alt="">` : ""}<span class="pc-person-meta"><span class="pc-person-name">${esc(item.title)}</span>${item.description ? `<span class="pc-person-desc">${esc(item.description)}</span>` : ""}</span></button>`).join("")
+      ? items.map(item => item.locale === "pt" && PT_VISUAL_KINDS.has(def.id) ? visualMemberHtml(item) : `<button type="button" class="pc-person pc-visual-round-item" data-visual-round-item="${esc(item.id)}">${item.image ? `<img src="${esc(item.image)}" class="pc-person-img" alt="">` : ""}<span class="pc-person-meta"><span class="pc-person-name">${esc(item.title)}</span>${item.description ? `<span class="pc-person-desc">${esc(item.description)}</span>` : ""}</span></button>`).join("")
       : `<div class="pc-empty">Ingen ${esc(def.label.toLowerCase())} registrert ennå</div>`;
   }
 
@@ -721,12 +796,14 @@
     const icon = document.getElementById("pcCategoryCollectionIcon");
     if (!icon) return;
     categoryBound = true;
-    const open = event => {
+    const open = async event => {
       if (event?.type === "keydown" && !["Enter", " "].includes(event.key)) return;
       event?.preventDefault?.();
       event?.stopPropagation?.();
       const place = currentPlace();
       if (!place) return;
+      if (hasDirectVisual(place)) await ensureVisualPortuguese(place);
+      if (currentPlace()?.id !== place.id) return;
       renderCategoryCollection(place);
       const id = compatibilityFourthId(place);
       const def = defFor(place, id);
@@ -755,8 +832,8 @@
   async function apply(place = currentPlace()) {
     const card = document.getElementById("placeCard");
     if (!card || !place) return;
-    if (ptObjectScope(place) && arr(place.objects).length) {
-      await ensureObjectPortuguese(place);
+    if (ptObjectScope(place) && (arr(place.objects).length || hasDirectVisual(place))) {
+      await Promise.all([ensureObjectPortuguese(place),ensureVisualPortuguese(place)]);
       if (s(card.dataset.currentPlaceId) !== s(place.id)) return;
     }
     ensureDom();
