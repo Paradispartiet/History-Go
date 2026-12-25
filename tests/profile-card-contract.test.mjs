@@ -111,3 +111,11 @@ test("mobile and reduced-motion styles are scoped to card presentation",()=>{
   assert.match(css,/\.hg-profile-card-frame/);
   assert.match(css,/\.profile-page\.map-only \.profile-tabs/);
 });
+
+test("tablet card alignment stays inside horizontal viewport",()=>{
+  const {window,nodes}=setup();
+  window.innerWidth=768;
+  window.HGProfileCard.open();
+  assert.equal(nodes.hgProfileCard.attrs["--hg-card-right"],"40px");
+  assert.equal(768-720-40,8);
+});

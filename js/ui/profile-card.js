@@ -16,7 +16,8 @@
     const viewport = window.visualViewport;
     const height = viewport?.height || window.innerHeight;
     const top = Math.max(8, anchor.bottom + 8);
-    const right = Math.max(8, window.innerWidth - anchor.right);
+    const cardWidth = Math.min(720, window.innerWidth - 16);
+    const right = Math.max(8, Math.min(window.innerWidth - anchor.right, window.innerWidth - cardWidth - 8));
     panel.style.setProperty("--hg-card-top", Math.min(top, Math.max(8, height - 160)) + "px");
     panel.style.setProperty("--hg-card-right", right + "px");
     panel.style.setProperty("--hg-card-height", Math.max(120, height - Math.min(top, Math.max(8, height - 160)) - 8) + "px");
