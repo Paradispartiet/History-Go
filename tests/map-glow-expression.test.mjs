@@ -5,10 +5,10 @@ import vm from "node:vm";
 const sources=["js/map.ts","js/map.js","dist/web/map.js"];
 function getPaint(source){
   const glow=source.match(/function getPlaceGlowPaint\(isArea = false\) \{[\s\S]*?\n\s*\}(?=\n\s*function getPlaceLabelPaint)/)?.[0];
-  const visibility=source.match(/function getPlaceDetailVisibility\(\) \{[\s\S]*?\n\s*\}/)?.[0];
+  const visibility=source.match(/function getPlaceDetailVisibility\([^)]*\) \{[\s\S]*?\n\s*\}/)?.[0];
   assert(glow&&visibility);
   return (standard,area)=>JSON.parse(JSON.stringify(vm.runInNewContext(
-    visibility+"\n"+glow+"\ngetPlaceGlowPaint(isArea)",
+    visibility.replace("opacity?: number | unknown[]","opacity")+"\n"+glow+"\ngetPlaceGlowPaint(isArea)",
     {PLACE_DETAIL_MIN_ZOOM:9.8,PLACE_DETAIL_FULL_ZOOM:12.7,isStandardMapStyle:()=>standard,isArea:area}
   )));
 }
