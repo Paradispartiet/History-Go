@@ -28,6 +28,7 @@ _ERROR_STATUS = {
     "interaction_blocked": status.HTTP_409_CONFLICT,
     "invalid_block_target": status.HTTP_422_UNPROCESSABLE_CONTENT,
     "invalid_report_target": status.HTTP_422_UNPROCESSABLE_CONTENT,
+    "invalid_related_invite": status.HTTP_422_UNPROCESSABLE_CONTENT,
     "profile_not_published": status.HTTP_409_CONFLICT,
     "recipient_unavailable": status.HTTP_404_NOT_FOUND,
     "report_not_found": status.HTTP_404_NOT_FOUND,
