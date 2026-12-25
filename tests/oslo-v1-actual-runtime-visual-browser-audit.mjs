@@ -47,17 +47,25 @@ try{
   const page=await browser.newPage({viewport:{width,height:width===390?844:width===768?1024:width===1024?768:900},deviceScaleFactor:1});
   const errs=[];
   page.on("pageerror",error=>errs.push(String(error.message).slice(0,240)));
-  let booted=false;
+  const criticalFailures=[];
+  page.on("requestfailed",request=>{
+   const url=new URL(request.url());
+   if(url.hostname==="unpkg.com" || url.hostname==="basemaps.cartocdn.com" || url.origin==="http://127.0.0.1:"+port)
+    criticalFailures.push({path:url.origin+url.pathname,error:request.failure()?.errorText});
+  });
+  let booted=false,bootStage="domContentLoaded";
   try{
    await page.goto("http://127.0.0.1:"+port+"/index.html",{waitUntil:"domcontentloaded",timeout:28000});
-   await page.waitForFunction(()=>typeof window.openPlaceCard==="function"&&!!document.getElementById("pcFrontImage"),{timeout:16000});
+   bootStage="nativePlaceCard";
+   await page.waitForFunction(()=>typeof window.openPlaceCard==="function"&&!!document.getElementById("pcFrontImage"),undefined,{timeout:16000});
    // appReady fires before HGAppRouter.start(): opening the first PlaceCard
    // before routerReady races the initial route render, which closes that card.
    // The normal onboarding flow also requires both readiness signals.
+   bootStage="appAndRouterReady";
    await page.waitForFunction(()=>
      window.__HG_APP_READY__===true && window.__HG_ROUTER_STARTED__===true,
-     {timeout:25000});
-   booted=true;
+     undefined,{timeout:25000});
+   booted=true;bootStage="onboarding";
    // Close the actual app onboarding using its public start button before taking screenshots.
    await page.locator("#hgOnboardingModal .hg-onb-primary").click({timeout:1800}).catch(async()=>{
      await page.evaluate(()=>window.HGOnboarding?.close?.());
@@ -68,7 +76,18 @@ try{
    // A delayed first-visit modal can reopen after the first dismissal.
    // Use its actual close control; do not hide it with test-only CSS.
    await page.evaluate(()=>document.querySelector("#hgOnboardingModal .hg-onb-close")?.click());
-  }catch(e){report.blockers.push({width,reason:"Native index/app boot unavailable",error:String(e).slice(0,380),pageErrors:errs.slice(0,6)});}
+  }catch(e){
+   const readiness=await page.evaluate(()=>({
+    documentReady:document.readyState,appReady:window.__HG_APP_READY__??null,
+    routerReady:window.__HG_ROUTER_STARTED__??null,openPlaceCard:typeof window.openPlaceCard,
+    pcFrontImage:!!document.getElementById("pcFrontImage"),maplibre:typeof window.maplibregl,
+    appLoadError:window.__HG_APP_LOAD_ERROR__?.message?.slice(0,500)??null,
+    runtimeMissing:window.__HG_INDEX_RUNTIME_MISSING__??null
+   })).catch(()=>null);
+   const blocker={width,reason:"Native index/app boot unavailable",stage:bootStage,error:String(e).slice(0,380),pageErrors:errs.slice(0,6),readiness,criticalFailures:criticalFailures.slice(0,10)};
+   report.blockers.push(blocker);
+   console.error("APP_BOOT_BLOCKER",JSON.stringify(blocker));
+  }
   // Preserve every original phone/tablet case; add one real-place wide-layout case at each wider viewport.
   const viewportPlaces=width>768?[places.find(p=>p.id==="myralokka")||places[0]]:places;
   for(const place of viewportPlaces){
@@ -240,7 +259,7 @@ try{
          const content=document.querySelector("#pcQuizCardContent");
          return card?.classList.contains("has-quiz-card") && !!content && !content.hidden &&
            !!content.querySelector(".pc-rendered-quiz-card");
-       },{timeout:10000});
+       },undefined,{timeout:10000});
        await page.waitForTimeout(250);
        const flipCard=page.locator("#pcFrontCardFlip");
        const bounds=await flipCard.boundingBox();

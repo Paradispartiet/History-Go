@@ -132,8 +132,14 @@
    if(!card||!pack||card.targetId!==pack.targetId||!title||title.sourceTitle!==card.title||title.sourceSubtitle!==card.subtitle||!Array.isArray(card.questions)||!card.questions.length)return card;
    const questions=[];
    for(const q of card.questions){
-    if(q.sourceQuestionId!==q.id||q.sourceQuizId!==q.quiz_id||!findQuizEntry(q,pack))return card;
-    const view=quizQuestionView(q,pack,{options:q.options,answerIndex:q.answerIndex});
+    // Older generated cards retain the canonical identities in sourceQuestionId/
+    // sourceQuizId rather than duplicating id/quiz_id. Reconstruct only for
+    // validation; all source text, answers, and knowledge links must still
+    // match the exact existing quiz entry fingerprint.
+    const source=q.id==null&&q.quiz_id==null&&typeof q.sourceQuestionId==="string"&&q.sourceQuestionId&&typeof q.sourceQuizId==="string"&&q.sourceQuizId
+      ? {...q,id:q.sourceQuestionId,quiz_id:q.sourceQuizId}:q;
+    if(q.sourceQuestionId!==source.id||q.sourceQuizId!==source.quiz_id||!findQuizEntry(source,pack))return card;
+    const view=quizQuestionView(source,pack,{options:q.options,answerIndex:q.answerIndex});
     questions.push({...q,question:view.question,options:view.options,answer:view.options[view.answerIndex],knowledge:view.knowledge});
    }
    return {...card,title:title.title,subtitle:title.subtitle,questions,answerKey:questions.map(q=>({number:q.number,answer:q.answer}))};
