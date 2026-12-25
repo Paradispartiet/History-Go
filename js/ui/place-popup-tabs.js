@@ -6,6 +6,7 @@
 
   const INSTALL_FLAG = "__HG_PLACE_POPUP_TABS_INSTALLED__";
   const DECORATED_ATTR = "data-hg-place-tabs";
+  const readingByPopup = new WeakMap();
   const TAB_DEFS = Object.freeze([
     ["about", "Om"],
     ["history", "Historie"],
@@ -289,12 +290,13 @@
       const access = [item?.access, item?.access_note, item?.note].map(value => text(value).toLowerCase()).join(" ");
       return !["paywall", "subscription", "subscriber", "abonnement", "betalingsmur", "krever abonnement"].some(term => access.includes(term));
     }), item => text(item?.id) || [item?.title, item?.author, item?.publication, item?.year || item?.date].map(text).join("|"));
-    if (!rows.length) return `<div class="hg-place-tab-empty">Ingen åpne Lesespor for dette stedet ennå.</div>`;
+    if (!rows.length) return `<div class="hg-place-tab-empty">${esc(global.HG_I18N?.t?.("ui.reading.empty", "Ingen åpne Lesespor for dette stedet ennå.") || "Ingen åpne Lesespor for dette stedet ennå.")}</div>`;
     rows.sort((a, b) => (Number(b?.year || String(b?.date || "").slice(0, 4)) || 0) - (Number(a?.year || String(a?.date || "").slice(0, 4)) || 0));
-    return `<div class="hg-place-reading-list">${rows.map(item => {
+    return `<div class="hg-place-reading-list">${rows.map(source => {
+      const item = global.HG_I18N?.localizeReading?.(source) || source;
       const url = safeHttpsUrl(item?.url);
       const meta = [item?.author, item?.publication, item?.year || item?.date, item?.type].map(text).filter(Boolean).join(" · ");
-      return `<article class="hg-place-reading-card"><strong>${esc(item?.title || "Uten tittel")}</strong>${meta ? `<span>${esc(meta)}</span>` : ""}${item?.relevance ? `<p>${esc(item.relevance)}</p>` : ""}${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Les teksten ↗</a>` : ""}</article>`;
+      return `<article class="hg-place-reading-card"><strong>${esc(item?.title || global.HG_I18N?.t?.("ui.reading.untitled", "Uten tittel") || "Uten tittel")}</strong>${meta ? `<span>${esc(meta)}</span>` : ""}${item?.relevance ? `<p>${esc(item.relevance)}</p>` : ""}${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(global.HG_I18N?.t?.("ui.reading.openText", "Les teksten ↗") || "Les teksten ↗")}</a>` : ""}</article>`;
     }).join("")}</div>`;
   }
 
@@ -534,6 +536,7 @@
       append(tabs.panels.news, renderNews(buckets.historical_news, buckets.news_notes), "news");
     }
     append(tabs.panels.reading, renderLesespor(lesespor, placeId), "reading");
+    readingByPopup.set(popup, { panel: tabs.panels.reading, items: lesespor, placeId });
     const hasExistingSourceProfile = Boolean(tabs.panels.sources.querySelector(".hg-place-sources-section"));
     append(tabs.panels.sources, renderSources(place, visibleArticles, !hasExistingSourceProfile), "sources");
     append(tabs.panels.more, renderMore(main, buckets.objects, language), "more");
@@ -597,6 +600,14 @@
     global[INSTALL_FLAG] = true;
     return true;
   }
+
+  global.addEventListener?.("hg:langchange", () => {
+    for (const popup of document.querySelectorAll(".hg-popup.place-popup-v2")) {
+      const reading = readingByPopup.get(popup);
+      const holder = reading?.panel?.querySelector('[data-generated="reading"]');
+      if (holder?.isConnected) holder.innerHTML = renderLesespor(reading.items, reading.placeId);
+    }
+  });
 
   if (!install()) {
     let attempts = 0;
