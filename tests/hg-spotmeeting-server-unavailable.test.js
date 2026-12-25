@@ -177,3 +177,37 @@ test('a detached or already disabled send action cannot initiate an invite for c
     assert.equal(writes(),0);
   } finally { dom.window.close(); }
 });
+
+test('production invite write gate leaves real candidate list intact and explains the disabled action', async () => {
+  const {dom, win} = setup({ok:true,suggestions:[
+    {targetUserId:'profile-a',displayName:'Valgt alias A'},
+    {targetUserId:'profile-b',displayName:'Valgt alias B'}
+  ]});
+  try {
+    await settle();
+    const candidates=visibleCandidates(win);
+    const first=candidates.querySelector('button');
+    const before=win.HG_Spotmeeting.getSpotmeetingInbox().pending.length;
+    let calls=0;
+    win.HG_SocialMeetBackend.createInvite=async()=> {
+      calls++;
+      return {ok:false,reason:'backend_not_enabled',detail:'internal details not for display'};
+    };
+    await win.HG_SpotmeetingUI.sendInvite(first);
+    assert.equal(candidates.querySelectorAll('[data-hg-spotmeeting-send]').length,2);
+    assert.match(candidates.textContent,/Valgt alias A/);
+    assert.match(candidates.textContent,/Valgt alias B/);
+    assert.match(candidates.textContent,/Møteforslag er ikke aktivert på serveren/);
+    assert.doesNotMatch(candidates.textContent,/internal details/);
+    assert.equal(first.disabled,false);
+    await win.HG_SpotmeetingUI.sendInvite(first);
+    assert.equal(calls,2);
+    assert.equal(candidates.querySelectorAll('[data-hg-spotmeeting-send-error]').length,1);
+    assert.equal(win.HG_Spotmeeting.getSpotmeetingInbox().pending.length,before);
+    win.HG_SocialMeetBackend.createInvite=async()=>({ok:true,invite:{id:'test-invite'}});
+    await win.HG_SpotmeetingUI.sendInvite(first);
+    assert.equal(first.textContent,'Sendt');
+    assert.equal(candidates.querySelectorAll('[data-hg-spotmeeting-send-error]').length,0);
+    assert.match(candidates.textContent,/Forslag sendt/);
+  } finally {dom.window.close();}
+});
