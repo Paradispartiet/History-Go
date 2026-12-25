@@ -63,7 +63,7 @@ window.HG_NATURTRO_STYLE_ID = "streets-v4";
 (function installPacedPostReadyRuntime() {
   const scripts = [
     "js/debug/HGTestMode.js",
-    "js/i18n.js?v=20261225-criciuma-leksikon-pt1-details-pt1",
+    "js/i18n.js?v=20261225-criciuma-leksikon-pt1-details-pt1-media1",
     "dist/web/knowledge.js",
     "dist/web/hgInsights.js",
     "dist/web/knowledgeV2.js",
@@ -77,7 +77,7 @@ window.HG_NATURTRO_STYLE_ID = "streets-v4";
     "js/ui/psychology-room-entry.js",
     "js/ui/badges.js?v=20261112-place-underbadge-v1",
     "js/ui/personal-collection-map-bridge.js",
-    "dist/web/place-unified-surface.js?v=20261216-sources-popup2-details-pt2"
+    "dist/web/place-unified-surface.js?v=20261216-sources-popup2-details-pt2-media-pt1-remount1"
   ];
 
   const placeholderType = "application/x-history-go-deferred";

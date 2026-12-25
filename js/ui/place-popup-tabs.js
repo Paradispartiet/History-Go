@@ -10,6 +10,7 @@
   const chronologyByPopup = new WeakMap();
   const leksikonByPopup = new WeakMap();
   const sourcesByPopup = new WeakMap();
+  const comparisonsByPopup = new WeakMap();
   const TAB_DEFS = Object.freeze([
     ["about", "Om"],
     ["history", "Historie"],
@@ -239,6 +240,7 @@
   }
 
   function renderBeforeAfter(place) {
+    place = global.HG_I18N?.localizePlace?.(place) || place;
     const shared = global.HGPlaceSheetSections?.beforeAfter?.renderContentHtml;
     if (typeof shared === "function") {
       try {
@@ -328,6 +330,8 @@
       const meta = place?.[field + "Meta"];
       const license = /^CC BY-SA (3\.0|4\.0)$/.exec(text(meta?.license));
       const transformation = text(meta?.transformation || meta?.localCopyNote || meta?.note);
+      const displayTransformation = text(global.HG_I18N?.localizeMediaLabel?.(place, field, "transformation")) || transformation;
+      const displayCredit = text(global.HG_I18N?.localizeMediaLabel?.(place, field, "credit")) || text(meta?.credit);
       if (!/^bilder\/places\/[a-z0-9_/-]+\.(webp|png|jpe?g)$/i.test(path) || path.includes("..") ||
           !license || !text(meta?.creator || meta?.author) || !text(meta?.credit) || !transformation) return "";
       let source;
@@ -342,7 +346,7 @@
       const disclosure = illustration ? " · Illustrasjon – ikke fotografi" : "";
       const sourceLabel = illustration ? "Fotoreferanse" : "Originalfoto";
       const licenseUrl = `https://creativecommons.org/licenses/by-sa/${license[1]}/`;
-      return `<li class="hg-active-photo-credit"><strong>${esc(label)}:</strong> ${esc(meta.credit)}${disclosure} · <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a> · <a href="${licenseUrl}" target="_blank" rel="noopener noreferrer">${esc(meta.license)}</a><p>${esc(transformation)}</p></li>`;
+      return `<li class="hg-active-photo-credit"><strong>${esc(label)}:</strong> ${esc(displayCredit)}${disclosure} · <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a> · <a href="${licenseUrl}" target="_blank" rel="noopener noreferrer">${esc(meta.license)}</a><p>${esc(displayTransformation)}</p></li>`;
     }).filter(Boolean);
     return rows.join("");
   }
@@ -552,6 +556,8 @@
     if (!tabs.panels.stories.children.length) append(tabs.panels.stories, renderStories(stories, legacyStories), "stories-empty");
 
     append(tabs.panels["before-after"], renderBeforeAfter(place), "before-after");
+    const comparisonView = global.HG_I18N?.localizePlace?.(place) || place;
+    comparisonsByPopup.set(popup, { panel: tabs.panels["before-after"], place, localized: comparisonView.for_na !== place.for_na });
     const unifiedNewsTarget = popup.closest("#pcUnifiedKnowledgeHost")
       ? document.querySelector('#placeCard [data-hg-place-sheet-section="news"]')
       : null;
@@ -574,7 +580,7 @@
     sourcesByPopup.set(popup, {
       panel: tabs.panels.sources, place, articles: visibleArticles,
       includeProfileLabels: !hasExistingSourceProfile,
-      localized: sourceView.externalLinks !== place.externalLinks
+      localized: sourceView.externalLinks !== place.externalLinks || global.HG_I18N?.hasMediaLabels?.(place) === true
     });
     append(tabs.panels.more, renderMore(mainView, buckets.objects, language, localizedMain), "more");
     leksikonByPopup.set(popup, { tabs, main, place, placeId, objects: buckets.objects, language, stories: existingStories ? [] : stories, localized: localizedMain });
@@ -660,9 +666,17 @@
       const sourcesHolder = sources?.panel?.querySelector('[data-generated="sources"]');
       if (sourcesHolder?.isConnected) {
         const view = global.HG_I18N?.localizePlace?.(sources.place) || sources.place;
-        const localized = view.externalLinks !== sources.place.externalLinks;
+        const localized = view.externalLinks !== sources.place.externalLinks || global.HG_I18N?.hasMediaLabels?.(sources.place) === true;
         if (localized || sources.localized) sourcesHolder.innerHTML = renderSources(sources.place, sources.articles, sources.includeProfileLabels);
         sources.localized = localized;
+      }
+      const comparison = comparisonsByPopup.get(popup);
+      const comparisonHolder = comparison?.panel?.querySelector('[data-generated="before-after"]');
+      if (comparisonHolder?.isConnected) {
+        const view = global.HG_I18N?.localizePlace?.(comparison.place) || comparison.place;
+        const localized = view.for_na !== comparison.place.for_na;
+        if (localized || comparison.localized) comparisonHolder.innerHTML = renderBeforeAfter(comparison.place);
+        comparison.localized = localized;
       }
       const chronology = chronologyByPopup.get(popup);
       const timelineHolder = chronology?.panel?.querySelector('[data-generated="chronology"]');

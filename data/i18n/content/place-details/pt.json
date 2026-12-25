@@ -30585,7 +30585,71 @@
             "title": "Sammenløpet med Rio Sangão",
             "type": "vassdragsmerke"
           }
-        ]
+        ],
+        "tasks_profile": {
+          "summary": "Bruk fotografiet, diagrammet og kildebeskrivelsene; ingen fysisk ferdsel eller prøvetaking.",
+          "tasks": [
+            {
+              "id": "rio_criciuma_oppgave_apent_lop",
+              "instruction": "Se på det daterte 2024-fotografiet ved Rua Henrique Lage og finn vannløpet mellom kanalveggene.",
+              "title": "Finn åpent vann i fotografiet",
+              "why": "Bildet dokumenterer én synlig strekning, ikke trygg fysisk inngang."
+            },
+            {
+              "id": "rio_criciuma_oppgave_forsvinning",
+              "instruction": "Bruk tekst og illustrasjon til å forklare forskjellen på et åpent løp og en lukket kulvert.",
+              "title": "Sammenlign åpent løp og kulvert",
+              "why": "En kartlagt vannvei er ikke en gangrute."
+            },
+            {
+              "id": "rio_criciuma_oppgave_bredde",
+              "instruction": "Les den historiske tabellen eller diagrammet: sammenlign RC01 med de øvrige ni prøvene.",
+              "title": "Sammenlign oksygenprøvene",
+              "why": "En enkelt vannprøve kan ikke beskrive hele elva eller dagens vannkvalitet."
+            }
+          ],
+          "title": "Les elva digitalt"
+        },
+        "for_na": {
+          "before": "Rio Criciúma fulgte et mer synlig naturlig løp gjennom daldraget før byvekst, veier og bebyggelse bygde inn store strekninger.",
+          "change": "Elva forsvant ikke da den ble skjult; den skiftet fysisk form og fikk egne regler for bredder, vedlikehold og regularisering.",
+          "look_for": [
+            "åpent vann i fotografiet fra 2024",
+            "historiske prøveverdier i diagrammet",
+            "forskjellen mellom fotografert strekning og hele det kartlagte løpet"
+          ],
+          "now": "I dag finnes elva som naturlige partier, åpne betongkanaler, lukkede seksjoner, rør og dreneringsanlegg. Et sammenhengende OSM-nettverk og kommunale diagnoser gjør hele systemet kartleggbart.",
+          "sources": [
+            "Lei 7.604/2019",
+            "Lei 8.026/2021",
+            "SATC",
+            "OpenStreetMap via WaterwayMap"
+          ],
+          "title": "Fra åpent vassdrag til kanal, rør og ny kartlegging"
+        },
+        "training_profile": {
+          "exercises": [
+            {
+              "duration_minutes": 5,
+              "id": "rio_criciuma_trening_gang",
+              "instruction": "Sammenlign fotodokumentert åpent løp med beskrivelsen av lukkede strekninger.",
+              "intensity": "rolig",
+              "title": "Les elvebildet",
+              "why": "Viser forskjell mellom elv og teknisk infrastruktur."
+            },
+            {
+              "duration_minutes": 5,
+              "id": "rio_criciuma_trening_stopp",
+              "instruction": "Velg tre koder i oksygendiagrammet og sammenlign måltallene.",
+              "intensity": "rolig",
+              "title": "Les tre historiske prøver",
+              "why": "Viser at målinger beskriver sted og tid, ikke et generelt nåbilde."
+            }
+          ],
+          "safety": "Kun digitalt. Ikke oppsøk elveløp, kanal, kulvert, inspeksjonsområder eller prøvestasjoner.",
+          "summary": "En skjermbasert observasjonsøkt med historiske vannmålinger.",
+          "title": "Digital hydrologiøkt"
+        }
       },
       "rows": [
         {
@@ -31424,6 +31488,255 @@
           ],
           "source": "Sammenløpet avslutter det navngitte Rio Criciúma-løpet.",
           "translation": "A confluência encerra o curso identificado como Rio Criciúma."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "summary"
+          ],
+          "source": "Bruk fotografiet, diagrammet og kildebeskrivelsene; ingen fysisk ferdsel eller prøvetaking.",
+          "translation": "Utilize a fotografia, o diagrama e as descrições das fontes; sem deslocamento físico ou coleta de amostras."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            0,
+            "instruction"
+          ],
+          "source": "Se på det daterte 2024-fotografiet ved Rua Henrique Lage og finn vannløpet mellom kanalveggene.",
+          "translation": "Observe a fotografia datada de 2024 junto à Rua Henrique Lage e encontre o curso d'água entre as paredes do canal."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            0,
+            "title"
+          ],
+          "source": "Finn åpent vann i fotografiet",
+          "translation": "Encontre a água a céu aberto na fotografia"
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            0,
+            "why"
+          ],
+          "source": "Bildet dokumenterer én synlig strekning, ikke trygg fysisk inngang.",
+          "translation": "A imagem documenta um trecho visível, não um acesso físico seguro."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            1,
+            "instruction"
+          ],
+          "source": "Bruk tekst og illustrasjon til å forklare forskjellen på et åpent løp og en lukket kulvert.",
+          "translation": "Use o texto e a ilustração para explicar a diferença entre um curso a céu aberto e uma galeria subterrânea fechada."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            1,
+            "title"
+          ],
+          "source": "Sammenlign åpent løp og kulvert",
+          "translation": "Compare o curso a céu aberto e a galeria subterrânea"
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            1,
+            "why"
+          ],
+          "source": "En kartlagt vannvei er ikke en gangrute.",
+          "translation": "Um curso d'água mapeado não é uma rota para pedestres."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            2,
+            "instruction"
+          ],
+          "source": "Les den historiske tabellen eller diagrammet: sammenlign RC01 med de øvrige ni prøvene.",
+          "translation": "Leia a tabela histórica ou o diagrama: compare RC01 com as outras nove amostras."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            2,
+            "title"
+          ],
+          "source": "Sammenlign oksygenprøvene",
+          "translation": "Compare as amostras de oxigênio"
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            2,
+            "why"
+          ],
+          "source": "En enkelt vannprøve kan ikke beskrive hele elva eller dagens vannkvalitet.",
+          "translation": "Uma única amostra de água não descreve todo o rio nem a qualidade atual da água."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "title"
+          ],
+          "source": "Les elva digitalt",
+          "translation": "Leia o rio digitalmente"
+        },
+        {
+          "path": [
+            "for_na",
+            "before"
+          ],
+          "source": "Rio Criciúma fulgte et mer synlig naturlig løp gjennom daldraget før byvekst, veier og bebyggelse bygde inn store strekninger.",
+          "translation": "O Rio Criciúma seguia um curso natural mais visível pelo vale antes que o crescimento urbano, as vias e as construções cobrissem grandes trechos."
+        },
+        {
+          "path": [
+            "for_na",
+            "change"
+          ],
+          "source": "Elva forsvant ikke da den ble skjult; den skiftet fysisk form og fikk egne regler for bredder, vedlikehold og regularisering.",
+          "translation": "O rio não desapareceu quando foi ocultado; mudou de forma física e passou a ter regras próprias para as margens, a manutenção e a regularização."
+        },
+        {
+          "path": [
+            "for_na",
+            "look_for",
+            0
+          ],
+          "source": "åpent vann i fotografiet fra 2024",
+          "translation": "água a céu aberto na fotografia de 2024"
+        },
+        {
+          "path": [
+            "for_na",
+            "look_for",
+            1
+          ],
+          "source": "historiske prøveverdier i diagrammet",
+          "translation": "valores históricos das amostras no diagrama"
+        },
+        {
+          "path": [
+            "for_na",
+            "look_for",
+            2
+          ],
+          "source": "forskjellen mellom fotografert strekning og hele det kartlagte løpet",
+          "translation": "diferença entre o trecho fotografado e todo o curso mapeado"
+        },
+        {
+          "path": [
+            "for_na",
+            "now"
+          ],
+          "source": "I dag finnes elva som naturlige partier, åpne betongkanaler, lukkede seksjoner, rør og dreneringsanlegg. Et sammenhengende OSM-nettverk og kommunale diagnoser gjør hele systemet kartleggbart.",
+          "translation": "Hoje, o rio apresenta trechos naturais, canais de concreto a céu aberto, seções fechadas, tubulações e estruturas de drenagem. Uma rede contínua no OSM e os diagnósticos municipais possibilitam mapear todo o sistema."
+        },
+        {
+          "path": [
+            "for_na",
+            "title"
+          ],
+          "source": "Fra åpent vassdrag til kanal, rør og ny kartlegging",
+          "translation": "De curso d'água aberto a canal, tubulações e novo mapeamento"
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            0,
+            "instruction"
+          ],
+          "source": "Sammenlign fotodokumentert åpent løp med beskrivelsen av lukkede strekninger.",
+          "translation": "Compare o curso a céu aberto documentado em fotografia com a descrição dos trechos fechados."
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            0,
+            "title"
+          ],
+          "source": "Les elvebildet",
+          "translation": "Leia a imagem do rio"
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            0,
+            "why"
+          ],
+          "source": "Viser forskjell mellom elv og teknisk infrastruktur.",
+          "translation": "Mostra a diferença entre o rio e a infraestrutura de engenharia."
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            1,
+            "instruction"
+          ],
+          "source": "Velg tre koder i oksygendiagrammet og sammenlign måltallene.",
+          "translation": "Escolha três códigos no diagrama de oxigênio e compare os valores medidos."
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            1,
+            "title"
+          ],
+          "source": "Les tre historiske prøver",
+          "translation": "Leia três amostras históricas"
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            1,
+            "why"
+          ],
+          "source": "Viser at målinger beskriver sted og tid, ikke et generelt nåbilde.",
+          "translation": "Mostra que as medições descrevem um local e um momento, não um panorama geral atual."
+        },
+        {
+          "path": [
+            "training_profile",
+            "safety"
+          ],
+          "source": "Kun digitalt. Ikke oppsøk elveløp, kanal, kulvert, inspeksjonsområder eller prøvestasjoner.",
+          "translation": "Somente digital. Não vá ao curso do rio, aos canais, galerias subterrâneas, áreas de inspeção ou estações de amostragem."
+        },
+        {
+          "path": [
+            "training_profile",
+            "summary"
+          ],
+          "source": "En skjermbasert observasjonsøkt med historiske vannmålinger.",
+          "translation": "Uma sessão de observação na tela com medições históricas da água."
+        },
+        {
+          "path": [
+            "training_profile",
+            "title"
+          ],
+          "source": "Digital hydrologiøkt",
+          "translation": "Sessão digital de hidrologia"
         }
       ]
     },
@@ -31965,7 +32278,70 @@
             "title": "Artsmerke fra stien",
             "type": "skiltmodell"
           }
-        ]
+        ],
+        "tasks_profile": {
+          "summary": "Digitale observasjonsoppgaver som ikke krever besøk.",
+          "tasks": [
+            {
+              "id": "milanese_oppgave_skog_horto",
+              "instruction": "Sammenlign studieavsnittet om skogfragmentet med omtalen av planteproduksjonen.",
+              "title": "Skill skog fra horto",
+              "why": "Studien skiller skogområdet fra det kommunale hortoet."
+            },
+            {
+              "id": "milanese_oppgave_artsmerking",
+              "instruction": "Bruk tabellene fra de to studiene: Hvilke planter ville blitt utelatt av en minste stammediameter?",
+              "title": "Finn artsmerking",
+              "why": "To metoder gir avgrensede svar om arter."
+            },
+            {
+              "id": "milanese_oppgave_pollinator",
+              "instruction": "Les tabellen med de tre bieartene. Hvilket antall beskriver kasser, og hvilket beskriver arter?",
+              "title": "Observer meliponariet",
+              "why": "Prosjektgruppen beskriver fire kasser fordelt på tre arter."
+            }
+          ],
+          "title": "Les skog, horto og meliponarium"
+        },
+        "for_na": {
+          "before": "Skogfragmentet ble påvirket av selektiv hogst på 1980-tallet, blant annet av palmiteiro og andre verdifulle trær. I 1993 ble området kommunal økologisk park.",
+          "change": "Et presset bynært skogfragment er blitt både forskningsfelt og praktisk anlegg for restaurering, planteformering og undervisning.",
+          "look_for": [
+            "skillet mellom skogutvalg og planteproduksjon i studiens beskrivelse",
+            "stamme og krone i bromeliastudien",
+            "de dokumenterte kassene i prosjektberetningen"
+          ],
+          "now": "Forskningsarbeid og undervisning i skog og horto er dokumentert, blant annet arbeidet med naturstien og meliponariet i 2023. Tilgang i dag er ikke kontrollert.",
+          "sources": [
+            "Ciência Florestal 2018",
+            "Revista Brasileira de Agroecologia 2020",
+            "Prefeitura de Criciúma"
+          ],
+          "title": "Fra skogrest og selektiv hogst til forskning og miljøundervisning"
+        },
+        "training_profile": {
+          "exercises": [
+            {
+              "duration_minutes": 5,
+              "id": "milanese_trening_sti",
+              "instruction": "Bruk tabell 2 og diagrammet for å sammenligne antallet vertstrær for de fire bromeliaene.",
+              "intensity": "rolig",
+              "title": "Sammenlign vertstrær",
+              "why": "Antall registrerte vertstrær er ikke en telling av hver plante."
+            },
+            {
+              "duration_minutes": 5,
+              "id": "milanese_trening_observasjon",
+              "instruction": "Sammenlign forekomstregistreringene i stamme og krone. Forklar hvorfor ett tre kan bidra til begge soner.",
+              "intensity": "rolig",
+              "title": "Stamme og krone",
+              "why": "To soner er ulike deler av det samme vertstreet."
+            }
+          ],
+          "safety": "Kun digitalt, ingen fysisk innsjekk eller ferdsel i hortoet.",
+          "summary": "Les diagrammene og artskortene uten å besøke skogen.",
+          "title": "Digital øvelse: skogens lag"
+        }
       },
       "rows": [
         {
@@ -33154,6 +33530,255 @@
           ],
           "source": "Stiens artsmerking hjelper besøkende å kjenne igjen parkens planter.",
           "translation": "A identificação de espécies na trilha ajuda os visitantes a reconhecer as plantas do parque."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "summary"
+          ],
+          "source": "Digitale observasjonsoppgaver som ikke krever besøk.",
+          "translation": "Atividades digitais de observação que não exigem visita ao local."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            0,
+            "instruction"
+          ],
+          "source": "Sammenlign studieavsnittet om skogfragmentet med omtalen av planteproduksjonen.",
+          "translation": "Compare a seção do estudo sobre o fragmento florestal com a descrição da produção de plantas."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            0,
+            "title"
+          ],
+          "source": "Skill skog fra horto",
+          "translation": "Diferencie a floresta do horto"
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            0,
+            "why"
+          ],
+          "source": "Studien skiller skogområdet fra det kommunale hortoet.",
+          "translation": "O estudo distingue a área de floresta do horto municipal."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            1,
+            "instruction"
+          ],
+          "source": "Bruk tabellene fra de to studiene: Hvilke planter ville blitt utelatt av en minste stammediameter?",
+          "translation": "Utilize as tabelas dos dois estudos: quais plantas seriam excluídas por um diâmetro mínimo de tronco?"
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            1,
+            "title"
+          ],
+          "source": "Finn artsmerking",
+          "translation": "Identifique as espécies registradas"
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            1,
+            "why"
+          ],
+          "source": "To metoder gir avgrensede svar om arter.",
+          "translation": "Dois métodos fornecem respostas delimitadas sobre as espécies."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            2,
+            "instruction"
+          ],
+          "source": "Les tabellen med de tre bieartene. Hvilket antall beskriver kasser, og hvilket beskriver arter?",
+          "translation": "Leia a tabela com as três espécies de abelhas. Qual número descreve as colmeias, e qual descreve as espécies?"
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            2,
+            "title"
+          ],
+          "source": "Observer meliponariet",
+          "translation": "Observe o meliponário"
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "tasks",
+            2,
+            "why"
+          ],
+          "source": "Prosjektgruppen beskriver fire kasser fordelt på tre arter.",
+          "translation": "A equipe do projeto descreve quatro colmeias distribuídas entre três espécies."
+        },
+        {
+          "path": [
+            "tasks_profile",
+            "title"
+          ],
+          "source": "Les skog, horto og meliponarium",
+          "translation": "Leia a floresta, o horto e o meliponário"
+        },
+        {
+          "path": [
+            "for_na",
+            "before"
+          ],
+          "source": "Skogfragmentet ble påvirket av selektiv hogst på 1980-tallet, blant annet av palmiteiro og andre verdifulle trær. I 1993 ble området kommunal økologisk park.",
+          "translation": "O fragmento florestal foi afetado pela exploração seletiva de madeira nos anos 1980, incluindo o palmiteiro e outras árvores valiosas. Em 1993, a área tornou-se parque ecológico municipal."
+        },
+        {
+          "path": [
+            "for_na",
+            "change"
+          ],
+          "source": "Et presset bynært skogfragment er blitt både forskningsfelt og praktisk anlegg for restaurering, planteformering og undervisning.",
+          "translation": "Um fragmento de floresta próximo à cidade, submetido a pressões, tornou-se tanto uma área de pesquisa quanto um espaço prático de restauração, propagação de plantas e ensino."
+        },
+        {
+          "path": [
+            "for_na",
+            "look_for",
+            0
+          ],
+          "source": "skillet mellom skogutvalg og planteproduksjon i studiens beskrivelse",
+          "translation": "a distinção entre a amostra florestal e a produção de plantas na descrição do estudo"
+        },
+        {
+          "path": [
+            "for_na",
+            "look_for",
+            1
+          ],
+          "source": "stamme og krone i bromeliastudien",
+          "translation": "tronco e copa no estudo das bromélias"
+        },
+        {
+          "path": [
+            "for_na",
+            "look_for",
+            2
+          ],
+          "source": "de dokumenterte kassene i prosjektberetningen",
+          "translation": "as colmeias documentadas no relato do projeto"
+        },
+        {
+          "path": [
+            "for_na",
+            "now"
+          ],
+          "source": "Forskningsarbeid og undervisning i skog og horto er dokumentert, blant annet arbeidet med naturstien og meliponariet i 2023. Tilgang i dag er ikke kontrollert.",
+          "translation": "O trabalho de pesquisa e ensino na floresta e no horto está documentado, incluindo a recuperação da trilha ecológica e do meliponário em 2023. O acesso atual não foi verificado."
+        },
+        {
+          "path": [
+            "for_na",
+            "title"
+          ],
+          "source": "Fra skogrest og selektiv hogst til forskning og miljøundervisning",
+          "translation": "De fragmento florestal e exploração seletiva à pesquisa e educação ambiental"
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            0,
+            "instruction"
+          ],
+          "source": "Bruk tabell 2 og diagrammet for å sammenligne antallet vertstrær for de fire bromeliaene.",
+          "translation": "Use a tabela 2 e o diagrama para comparar o número de árvores hospedeiras das quatro bromélias."
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            0,
+            "title"
+          ],
+          "source": "Sammenlign vertstrær",
+          "translation": "Compare as árvores hospedeiras"
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            0,
+            "why"
+          ],
+          "source": "Antall registrerte vertstrær er ikke en telling av hver plante.",
+          "translation": "O número de árvores hospedeiras registradas não é uma contagem de cada planta."
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            1,
+            "instruction"
+          ],
+          "source": "Sammenlign forekomstregistreringene i stamme og krone. Forklar hvorfor ett tre kan bidra til begge soner.",
+          "translation": "Compare os registros de ocorrência no tronco e na copa. Explique por que uma árvore pode contribuir para ambas as zonas."
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            1,
+            "title"
+          ],
+          "source": "Stamme og krone",
+          "translation": "Tronco e copa"
+        },
+        {
+          "path": [
+            "training_profile",
+            "exercises",
+            1,
+            "why"
+          ],
+          "source": "To soner er ulike deler av det samme vertstreet.",
+          "translation": "As duas zonas são partes diferentes da mesma árvore hospedeira."
+        },
+        {
+          "path": [
+            "training_profile",
+            "safety"
+          ],
+          "source": "Kun digitalt, ingen fysisk innsjekk eller ferdsel i hortoet.",
+          "translation": "Somente digital, sem check-in físico ou deslocamento pelo horto."
+        },
+        {
+          "path": [
+            "training_profile",
+            "summary"
+          ],
+          "source": "Les diagrammene og artskortene uten å besøke skogen.",
+          "translation": "Leia os diagramas e as fichas de espécies sem visitar a floresta."
+        },
+        {
+          "path": [
+            "training_profile",
+            "title"
+          ],
+          "source": "Digital øvelse: skogens lag",
+          "translation": "Exercício digital: os estratos da floresta"
         }
       ]
     }

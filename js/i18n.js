@@ -42,10 +42,13 @@
   let currentPersonDict = null;
   let currentNatureDict = null;
   let currentPlaceDetailsDict = null;
+  let currentPlaceMediaDict = null;
+  let placeMediaModule = null;
+  const placeMediaModuleUrl = "./i18n/place-media-labels.mjs?v=20261225-criciuma-media-pt1";
   // Keep the helper available for restoring an already localized display
   // copy on NB/other locale switches, but never fetch its PT pack for them.
   let placeDetailsHelper = null;
-  const placeDetailsModuleUrl = "./i18n/place-details.mjs?v=20261225-criciuma-details-pt1";
+  const placeDetailsModuleUrl = "./i18n/place-details.mjs?v=20261225-criciuma-details-pt2";
   let i18nObserver = null;
   let i18nApplying = false;
   let i18nApplyQueued = false;
@@ -126,6 +129,33 @@
       placeDetailsHelper = helper.localizePlaceDetails;
       return data;
     } catch { return null; }
+  }
+
+  // Media labels are separate, optional renderer strings. Never replace image
+  // metadata, source links or licenses in the localized Place data model.
+  async function loadPlaceMediaTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const [helper, data] = await Promise.all([
+        import(placeMediaModuleUrl),
+        loadContentJson("place-media", lang)
+      ]);
+      if (typeof helper.mediaLabel !== "function" || typeof helper.hasMediaLabels !== "function" ||
+          data?.version !== 1 || data.language !== lang || data.scope !== "criciuma_place_media_labels" ||
+          !data.entries || typeof data.entries !== "object") return null;
+      placeMediaModule = helper;
+      return data;
+    } catch { return null; }
+  }
+
+  function localizeMediaLabel(place, asset, field) {
+    if (asset !== "image" && asset !== "frontImage") return undefined;
+    return placeMediaModule?.mediaLabel(place, asset, field, currentLang, currentPlaceMediaDict)
+      ?? place?.[asset + "Meta"]?.[field];
+  }
+
+  function hasMediaLabels(place) {
+    return placeMediaModule?.hasMediaLabels(place, currentLang, currentPlaceMediaDict) === true;
   }
 
   // Quiz translations are display-only and bound to the reviewed Norwegian source.
@@ -492,6 +522,7 @@
     currentPersonDict = await loadPersonTranslations(normalized);
     currentNatureDict = await loadNatureTranslations(normalized);
     currentPlaceDetailsDict = await loadPlaceDetailsTranslations(normalized);
+    currentPlaceMediaDict = await loadPlaceMediaTranslations(normalized);
 
     if (normalized === HG_FALLBACK_LANG) {
       currentDict = fallbackDict;
@@ -969,6 +1000,8 @@
     load,
     localizePlace,
     localizePlaces,
+    localizeMediaLabel,
+    hasMediaLabels,
     localizeQuizQuestion,
     localizeQuizCard,
     localizeQuizSetTitle,

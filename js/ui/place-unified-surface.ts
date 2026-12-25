@@ -144,6 +144,10 @@ type HistoryGoUnifiedRuntime = Window & typeof globalThis & {
     const generation = ++readyGeneration;
     root.dataset.hgUnifiedGeneration = String(generation);
 
+    // Canonical section mounts replace their reading nodes. Restore the
+    // live editorial actions in the same render transaction; the deferred
+    // ready event still handles asynchronous collection hydration.
+    global.dispatchEvent?.(new CustomEvent("hg:place-sheet-mounted", { detail: { placeId: id } }));
     dispatchDirectReady(place, generation);
     return shell;
   }

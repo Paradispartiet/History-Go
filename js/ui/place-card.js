@@ -149,6 +149,7 @@ function normalizePlaceCardStringList(value) {
 
 
 function normalizePlaceCardForNa(place) {
+  place = localizedDigitalProfilePlace(place, "for_na");
   const data = (place?.for_na && typeof place.for_na === "object") ? place.for_na : null;
   if (!data) return null;
 
@@ -171,7 +172,18 @@ function normalizePlaceCardForNa(place) {
 }
 
 
+// Late round callers can receive a canonical index row. Only an exact
+// source-bound PT profile can replace the display copy; this does not make
+// a hidden task/training round available or change any gameplay fields.
+function localizedDigitalProfilePlace(place, root) {
+  if (window.HG_I18N?.getLang?.() !== "pt" || !/^criciuma_[a-z0-9_]+$/.test(String(place?.id || ""))) return place;
+  const canonical = window.HGPlaceOpen?.getPlace?.(place.id) || place;
+  const view = window.HG_I18N?.localizePlace?.(canonical) || canonical;
+  return view[root] !== canonical[root] ? view : place;
+}
+
 function normalizePlaceCardTasksProfile(place) {
+  place = localizedDigitalProfilePlace(place, "tasks_profile");
   const data = (place?.tasks_profile && typeof place.tasks_profile === "object") ? place.tasks_profile : null;
   if (!data) return null;
 
@@ -199,6 +211,7 @@ function normalizePlaceCardTasksProfile(place) {
 }
 
 function normalizePlaceCardTrainingProfile(place) {
+  place = localizedDigitalProfilePlace(place, "training_profile");
   const data = (place?.training_profile && typeof place.training_profile === "object") ? place.training_profile : null;
   if (!data) return null;
 

@@ -433,6 +433,39 @@
     return details;
   }
 
+  function reconcilePeopleGroups(host, selected, placeId) {
+    const existing = new Map(Array.from(host.querySelectorAll(":scope > .pc-people-context-group"),
+      node => [node.dataset.peopleGroupKey, node]));
+    for (const [index, group] of selected.entries()) {
+      const key = JSON.stringify([placeId, group.title, group.members.map(row => row.id)]);
+      const signature = JSON.stringify(group);
+      let node = existing.get(key);
+      if (!node) {
+        node = renderPeopleGroup(group, placeId);
+        node.dataset.peopleGroupKey = key;
+      } else if (node.dataset.peopleGroupSignature !== signature) {
+        // Image metadata often hydrates after the canonical list is ready.
+        // Update the contents without detaching this live historical group
+        // or discarding the user's opened/scrolling reading state.
+        const scroll = node.querySelector(".pc-people-context-members")?.scrollLeft || 0;
+        const focused = node.contains(document.activeElement) ? document.activeElement : null;
+        const focusId = focused?.closest("[data-pc-people-context-person]")?.dataset.pcPeopleContextPerson;
+        const focusSummary = focused?.closest("summary") != null;
+        const replacement = renderPeopleGroup(group, placeId);
+        node.replaceChildren(...replacement.childNodes);
+        const members = node.querySelector(".pc-people-context-members");
+        if (members) members.scrollLeft = scroll;
+        if (focusId) Array.from(node.querySelectorAll("[data-pc-people-context-person]"))
+          .find(button => button.dataset.pcPeopleContextPerson === focusId)?.focus({ preventScroll:true });
+        else if (focusSummary) node.querySelector("summary")?.focus({ preventScroll:true });
+      }
+      node.dataset.peopleGroupSignature = signature;
+      existing.delete(key);
+      if (host.children[index] !== node) host.insertBefore(node, host.children[index] || null);
+    }
+    existing.forEach(node => node.remove());
+  }
+
   function syncPeopleGroups(shell, placeId) {
     const rows = peopleRows();
     let opened = null;
@@ -464,7 +497,7 @@
       host.dataset.pcPeopleContextSection = section;
       const signature = JSON.stringify([placeId, selected]);
       if (host.dataset.peopleContextSignature !== signature) {
-        host.replaceChildren(...selected.map(group => renderPeopleGroup(group, placeId)));
+        reconcilePeopleGroups(host, selected, placeId);
         host.dataset.peopleContextSignature = signature;
       }
       if (gallery.nextElementSibling !== host) gallery.insertAdjacentElement("afterend", host);
@@ -655,6 +688,14 @@
     attributeFilter: ["class", "hidden", "src", "alt",
       "data-caption", "data-image-caption", "data-credit", "data-image-credit", "data-full-src", "data-full-image",
       "data-collection-item-count", "aria-hidden", "aria-label", "data-round-ready", "data-current-place-id", "data-place-id", "data-collection-id", "data-person"]
+  });
+  window.addEventListener("hg:place-sheet-mounted", function (event) {
+    const placeId = card.dataset.currentPlaceId;
+    const shell = card.querySelector('[data-hg-place-sheet-shell="1"]');
+    if (event.detail?.placeId === placeId && shell instanceof HTMLElement &&
+        shell.dataset.placeId === placeId && card.classList.contains("is-place-sheet-direct") &&
+        card.classList.contains("is-unified-place")) syncInline(shell, placeId);
+    schedule();
   });
   window.addEventListener("hg:place-unified-ready", schedule);
   window.addEventListener("hg:place-selected", schedule);
