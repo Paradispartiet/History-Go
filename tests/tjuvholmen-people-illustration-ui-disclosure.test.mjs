@@ -14,7 +14,12 @@ assert.match(card,/imageMeta\?\.assetKind === "illustration"/);
 assert.match(card,/pc-person-image-kind">Illustrasjon/);
 assert.match(card,/Illustrasjon av \$\{p\.name/);
 assert.match(popup,/imageMeta\?\.assetKind, person\?\.imageKind/);
-assert.match(popup,/hg-person-portrait-kind">Illustrasjon/);
+// Keep the exact disclosure when Norwegian is selected, and use an equally
+// explicit illustration disclosure in Portuguese; the actual popup is exercised
+// in the People i18n runtime regression.
+assert.match(popup,/hg-person-portrait-kind">\$\{escapeHtml\(profileLabel\("illustration", "Illustrasjon"\)\)\}/);
+assert.equal(parse("data/i18n/ui/nb.json")["ui.person.profile.illustration"],"Illustrasjon");
+assert.equal(parse("data/i18n/ui/pt.json")["ui.person.profile.illustration"],"Ilustração");
 assert.match(popup,/Illustrasjon av \$\{name/);
 assert.match(cardCss,/\.pc-person-image-kind/);
 assert.match(personCss,/\.hg-person-portrait-kind/);
