@@ -501,7 +501,7 @@
           : reason === 'duplicate_active_invite'
             ? 'Du har allerede sendt et aktivt forslag. Se Mine møter.'
             : reason === 'rate_limited'
-              ? 'Vent litt før du sender et nytt møteforslag.'
+              ? 'Kunne ikke sende møteforslag akkurat nå. Vent litt før du prøver igjen.'
               : reason === 'recipient_unavailable' || reason === 'interaction_blocked' || reason === 'moderation_restricted'
                 ? 'Møteforslaget kan ikke sendes til denne profilen akkurat nå.'
                 : reason === 'not_authenticated' || reason === 'supabase_auth_unavailable'
