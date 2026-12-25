@@ -13,17 +13,56 @@ const server=http.createServer((req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const results=[];
+// Diagnostic observations only: never delay or bypass the native readiness gate.
+function observeNavigation(page){
+ const pending=new Map(),boundaries=[];let crashed=false;
+ const localPath=request=>{try{const u=new URL(request.url());return u.hostname==='127.0.0.1'?u.pathname.slice(0,160):null;}catch{return null;}};
+ page.on('request',request=>pending.set(request,{type:request.resourceType(),path:localPath(request),started:Date.now()}));
+ const finish=request=>pending.delete(request);
+ page.on('requestfinished',finish);page.on('requestfailed',finish);
+ page.on('crash',()=>{crashed=true;});
+ page.on('framenavigated',frame=>{if(frame!==page.mainFrame())return;try{const u=new URL(frame.url());boundaries.push({path:u.pathname,hash:u.hash,at:Date.now()});if(boundaries.length>8)boundaries.shift();}catch{}});
+ return ()=>({
+  crashed,boundaries:[...boundaries],
+  pendingByType:[...pending.values()].reduce((counts,req)=>(counts[req.type]=(counts[req.type]||0)+1,counts),{}),
+  oldestLocal:[...pending.values()].filter(req=>req.path).slice(0,8).map(req=>({type:req.type,path:req.path,ageMs:Date.now()-req.started}))
+ });
+}
 async function navigationSnapshot(page,stage){
- const state=await page.evaluate(()=>({
-  timeOrigin:performance.timeOrigin,href:location.href,documentReady:document.readyState,
-  navigationType:performance.getEntriesByType('navigation')[0]?.type||null,
-  appReady:window.__HG_APP_READY__===true,routerReady:window.__HG_ROUTER_STARTED__===true,
-  bootStage:window.__HG_BOOT_STAGE__||null,lastError:window.__HG_LAST_ERROR__?.label||null,
-  loadError:typeof window.__HG_APP_LOAD_ERROR__==='string'?window.__HG_APP_LOAD_ERROR__.slice(0,300):null,
-  criticalMissing:window.__HG_INDEX_RUNTIME_MISSING__||null,
-  trackedScriptKeys:Object.keys(window.__HG_SCRIPT_PROMISES__||{}).slice(-12)
- })).catch(e=>({diagnosticError:String(e).slice(0,300)}));
+ const failure=stage.includes('timeout')||stage.includes('failure');
+ let timer;
+ // On a missing renderer, bound extra diagnosis without altering the original assertion.
+ const state=await Promise.race([
+  page.evaluate(failure=>{
+   const errorText=value=>typeof value==='string'?value.slice(0,300):typeof value?.message==='string'?value.message.slice(0,300):null;
+   const keys=Object.keys(window.__HG_SCRIPT_PROMISES__||{}).slice(-12);
+   const snapshot={
+    timeOrigin:performance.timeOrigin,href:location.href,documentReady:document.readyState,
+    navigationType:performance.getEntriesByType('navigation')[0]?.type||null,
+    appReady:window.__HG_APP_READY__===true,routerReady:window.__HG_ROUTER_STARTED__===true,
+    bootStage:window.__HG_BOOT_STAGE__||null,lastError:window.__HG_LAST_ERROR__?.label||null,
+    lastErrorMessage:errorText(window.__HG_LAST_ERROR__),
+    loadError:errorText(window.__HG_APP_LOAD_ERROR__),
+    criticalMissing:window.__HG_INDEX_RUNTIME_MISSING__||null,
+    trackedScriptKeys:keys
+   };
+   if(!failure)return snapshot;
+   const resources=performance.getEntriesByType('resource');
+   const safeUrl=value=>{try{return new URL(value,document.baseURI);}catch{return null;}};
+   const detail=keys.map(key=>{
+    const url=safeUrl(key),script=[...document.scripts].find(item=>url&&safeUrl(item.src)?.href===url.href);
+    const timing=resources.filter(item=>url&&safeUrl(item.name)?.href===url.href).at(-1);
+    return {key,present:!!script,loaded:script?.dataset.hgLoaded==='1',timing:timing?{durationMs:Math.round(timing.duration),responseEndMs:Math.round(timing.responseEnd)}:null};
+   });
+   const header=document.getElementById('headerMenuButton'),card=document.getElementById('placeCard');
+   return {...snapshot,scriptStates:detail,headerPresent:!!header,headerDisplay:header?getComputedStyle(header).display:null,
+    cardId:card?.dataset.currentPlaceId||null,bodyClass:document.body?.className?.toString().slice(0,200)||null,
+    localResourceCounts:resources.filter(item=>safeUrl(item.name)?.origin===location.origin).reduce((counts,item)=>(counts[item.initiatorType]=(counts[item.initiatorType]||0)+1,counts),{})};
+  },failure).catch(e=>({diagnosticError:String(e).slice(0,300)})),
+  new Promise(resolve=>{timer=setTimeout(()=>resolve({diagnosticError:'snapshot unavailable after 5000ms'}),5000);})
+ ]).finally(()=>clearTimeout(timer));
  console.log('NAVIGATION BOUNDARY '+JSON.stringify({stage,...state}));
+ return state;
 }
 async function ready(page){try { await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true,null,{timeout:90000}); }
  catch(error){await navigationSnapshot(page,'ready-timeout');throw error;}
@@ -255,7 +294,7 @@ async function exerciseCard(page,id){
 try{
  for(const [name,engine,width,height] of [['webkit-ipad',webkit,820,1180],['chromium-phone',chromium,390,844]]){
   for(const tracing of [false,true]){
-   let browser;
+   let browser,page,networkSnapshot;
    const failedRequests=[];
    const result={name,tracing,flows:[],errors:[]};
    try{
@@ -263,7 +302,8 @@ try{
     const ctx=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true,locale:'nb-NO'});
     ctx.setDefaultTimeout(15000);
     // Keep native observers and input handling: never repair the app from the test.
-    const page=await ctx.newPage();
+    page=await ctx.newPage();
+    networkSnapshot=observeNavigation(page);
     page.on('requestfailed',req=>{try{const url=new URL(req.url());failedRequests.push({origin:url.origin,path:url.pathname.slice(0,200),reason:req.failure()?.errorText||null});if(failedRequests.length>40)failedRequests.shift();}catch{}});
     page.on('pageerror',e=>result.errors.push(e.message));
     const entry=base+'/index.html'+(tracing?'?hgTapTrace=1':'');
@@ -329,7 +369,9 @@ try{
     // Retain direct-link and returning-session coverage as a separate path.
     await page.goto(entry+'#/place/stortinget',{waitUntil:'domcontentloaded',timeout:60000});await ready(page);
     await exerciseCard(page,'stortinget');
+    await navigationSnapshot(page,'before-direct-reload');
     await page.reload({waitUntil:'domcontentloaded'});await ready(page);
+    await navigationSnapshot(page,'after-direct-reload');
     await exerciseCard(page,'stortinget');
     result.flows.push({place:'stortinget',directLink:true,reloaded:true});
     // WebKit can report cancelled fetches from a prior document when the test
@@ -343,7 +385,10 @@ try{
     if(cancelledNavigationRequests.length) console.log('CANCELLED NAVIGATION FETCHES '+cancelledNavigationRequests.length);
     assert.deepEqual(applicationErrors,[],'No uncaught application JavaScript errors');
     result.passed=true;await ctx.close();
-   }catch(e){result.passed=false;result.failure=String(e.stack||e);result.failedRequests=failedRequests;console.error(result.failure);}
+   }catch(e){result.passed=false;result.failure=String(e.stack||e);result.failedRequests=failedRequests;console.error(result.failure);
+    result.failureNetwork=networkSnapshot?.()||null;
+    if(page&&!page.isClosed())result.failureState=await navigationSnapshot(page,'flow-failure');
+   }
    finally{await browser?.close();results.push(result);console.log('NAVIGATION RESULT '+JSON.stringify(result));}
   }
  }
