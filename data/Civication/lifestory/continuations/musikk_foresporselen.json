@@ -25,7 +25,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En ny forespørsel, med åpne spørsmål",
-      "tekst": "Du møtte medmusikeren i forrige kapittel. Prøven eller samtalen dere hadde, ligger i historieboka. Nå skriver bookeren direkte til deg: «Kan du spille et kort sett på dag 16 klokka 20?» Meldingen sier ikke noe om betaling eller hvem som ordner lyd. Forespørselen er ikke en booking.",
+      "tekst": "Etter møtet med Mira kommer en melding direkte fra bookeren: «Kan du spille et kort sett på dag 16 klokka 20?» Han oppgir verken honorar eller hvem som ordner lyd.",
       "valg": [
         {
           "id": "avklar",
@@ -84,7 +84,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En ny forespørsel, med åpne spørsmål",
-      "tekst": "Du avlyste den nye prøven med medmusikeren. Den står fortsatt som avbrutt i historieboka. Nå skriver bookeren direkte til deg: «Kan du spille et kort sett på dag 16 klokka 20?» Meldingen sier ikke noe om betaling eller hvem som ordner lyd. Forespørselen er ikke en booking.",
+      "tekst": "Du avlyste prøven med Mira i forrige kapittel. Nå skriver bookeren direkte til deg: «Kan du spille et kort sett på dag 16 klokka 20?» Han oppgir verken honorar eller lydansvar.",
       "valg": [
         {
           "id": "avklar",
@@ -143,7 +143,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En ny forespørsel, med åpne spørsmål",
-      "tekst": "Du valgte egen tid uten et nytt møte med medmusikeren. Det er fortsatt ingen ny prøveavtale. Nå skriver bookeren direkte til deg: «Kan du spille et kort sett på dag 16 klokka 20?» Meldingen sier ikke noe om betaling eller hvem som ordner lyd. Forespørselen er ikke en booking.",
+      "tekst": "Du har ingen ny prøveavtale med Mira. Bookeren skriver direkte til deg: «Kan du spille et kort sett på dag 16 klokka 20?» Han har ikke oppgitt honorar eller hvem som ordner lyd.",
       "valg": [
         {
           "id": "avklar",
@@ -204,7 +204,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Lyd er mer enn et halvtimes sett",
-      "tekst": "Bookeren svarer at settet er på 30 minutter, men spør også om du kan rigge lyd før og etter. Ingen pris er avtalt. Vil du holde datoen kort mens omfanget avklares?",
+      "tekst": "Bookeren svarer: «Tretti minutter. Kan du rigge lyden før og etter også?» Dere har ennå ikke avtalt honorar. Du kan holde datoen midlertidig mens dere avklarer oppgaven, eller avslå.",
       "valg": [
         {
           "id": "hold",
@@ -251,7 +251,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Kalenderen har ingen booking",
-      "tekst": "Du avslo forespørselen. Bookeren har bekreftet at datoen ikke holdes for deg.",
+      "tekst": "Bookeren har bekreftet at datoen ikke holdes for deg. Du kan la saken ligge eller notere hva du ville spurt om neste gang.",
       "valg": [
         {
           "id": "fri",
@@ -297,7 +297,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Kalenderen har ingen booking",
-      "tekst": "Du ba om tid uten å holde datoen. Det er ingen avtale om at bookeren skal vente på deg.",
+      "tekst": "Du ba om betenkningstid, men ikke om å holde datoen. Bookeren kan spørre andre musikere.",
       "valg": [
         {
           "id": "fri",
@@ -343,7 +343,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En holdt dato er ikke en spillejobb",
-      "tekst": "Datoen er holdt fram til i morgen klokka 12. Betaling, lydansvar og endelig bekreftelse er fortsatt åpne. Du skal ikke spille noe sett i dag.",
+      "tekst": "Datoen er holdt fram til klokka tolv i morgen. Dere har fortsatt ikke avklart honoraret og lydarbeidet.",
       "valg": [
         {
           "id": "behold",
@@ -390,7 +390,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Det du faktisk har svart",
-      "tekst": "Du har sagt nei til denne forespørselen. Datoen er fri for bookeren.",
+      "tekst": "Du har takket nei til forespørselen. Bookeren kan tilby datoen til andre.",
       "valg": [
         {
           "id": "noter",
@@ -435,7 +435,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Det du faktisk har svart",
-      "tekst": "Du har ikke gitt et svar som holder eller bekrefter datoen. Forespørselen står fortsatt åpen.",
+      "tekst": "Du har ennå ikke bekreftet eller holdt datoen. Bookeren har heller ikke kommet med avklarte vilkår.",
       "valg": [
         {
           "id": "noter",
@@ -480,12 +480,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En forespørsel i historieboka",
-      "tekst": "Du ser over meldingen og svaret ditt. Historieboka tar vare på det som faktisk ble avklart, sammen med musikken i de tidligere kapitlene.",
+      "tekst": "Du leser meldingen fra bookeren og ditt eget svar en siste gang før du legger bort telefonen.",
       "valg": [
         {
           "id": "lukk",
           "tekst": "Avslutt kvelden",
-          "konsekvensTekst": "Du avslutter kapittelet uten å legge til en booking eller gjennomført spillejobb.",
+          "konsekvensTekst": "Du legger telefonen bort. Det er ikke avtalt noen spillejobb.",
           "effekter": {
             "flagg": {
               "musikk_foresporsel_kapittel_avsluttet": true
