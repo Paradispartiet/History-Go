@@ -89,10 +89,10 @@ try {
       const objectSource=page.locator("#pcObjectsIcon");
       assert.equal(await objectSource.getAttribute("data-collection-id"),"objects");
       // Direct Place Sheet intentionally hides the original collection icon
-      // once its image has been promoted into a full-size gallery button.
+      // once its image has been promoted into an inline editorial collection button.
       // Use the visible, real user control; its click forwards to the same
       // canonical Objects popup, never a mock or forced hidden-element click.
-      const objectButton=page.locator('button[data-pc-round-gallery-item="pcObjectsIcon"]');
+      const objectButton=page.locator('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button');
       phase="preview-visible";
       await objectButton.waitFor({state:"visible",timeout:15000});
       const cardPreview=objectButton.locator("img");
@@ -101,10 +101,32 @@ try {
       assert.equal(previewSrc,place.objects[0].image);
       phase="preview-decoded";
       await page.waitForFunction(src=>{
-        const img=document.querySelector('button[data-pc-round-gallery-item="pcObjectsIcon"] > img');
+        const img=document.querySelector('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button > img');
         return img?.getAttribute("src")===src && img.complete && img.naturalWidth===800;
       },place.objects[0].image,{timeout:15000});
-      await objectButton.screenshot({path:artifactPath+"/"+name+"-objects-preview.png"});
+      // The inline control can move during same-owner PlaceCard hydration.
+      // Require a stable, hit-testable real pointer target before the actual click.
+      let editorialStable=false, editorialPrevious="", editorialSince=0;
+      const editorialDeadline=Date.now()+15000;
+      while(Date.now()<editorialDeadline){
+        const state=await page.evaluate(()=>{
+          const el=document.querySelector('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button');
+          if(!el)return null;
+          const rect=el.getBoundingClientRect();
+          if(!rect.width||!rect.height)return null;
+          if(rect.top<90||rect.bottom>innerHeight-120){
+            el.scrollIntoView({block:"center",behavior:"instant"});return {ready:false};
+          }
+          const hit=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+          return {ready:!!hit&&el.contains(hit),x:Math.round(rect.left),y:Math.round(rect.top),w:Math.round(rect.width),h:Math.round(rect.height)};
+        });
+        const key=JSON.stringify(state);
+        if(key!==editorialPrevious){editorialPrevious=key;editorialSince=Date.now();}
+        if(state?.ready&&Date.now()-editorialSince>1000){editorialStable=true;break;}
+        await page.waitForTimeout(180);
+      }
+      assert.ok(editorialStable,"the actual inline Objects pointer target did not stabilize");
+      await page.screenshot({path:artifactPath+"/"+name+"-objects-preview.png"});
       phase="objects-click";
       await objectButton.click({timeout:15000});
       phase="popup-member-rows";

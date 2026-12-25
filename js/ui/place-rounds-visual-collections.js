@@ -209,16 +209,21 @@
   }
 
   function objectItems(place) {
+    const sources = [
+      [place?.objects, "objects"],
+      [place?.artifacts, "artifacts"],
+      [civicationItems(place).filter(physicalCivication), "civication"]
+    ];
+    // Keep the original canonical path byte-for-byte outside the optional
+    // Portuguese overlay, including external image URLs and fallback objects.
+    if (!ptObjectScope(place) || !objectPortuguese) return flattenSources(sources);
     const explicit = arr(place?.objects).map((item,index)=>{
       const view = translatedObject(place,item);
       const normalized = normalizeItem(view,index,"objects");
       if (normalized && view !== item) normalized.locale = "pt";
       return normalized;
     });
-    return dedupe([...explicit,...flattenSources([
-      [place?.artifacts, "artifacts"],
-      [civicationItems(place).filter(physicalCivication), "civication"]
-    ])]);
+    return dedupe([...explicit,...flattenSources(sources.slice(1))]);
   }
 
   function peopleItems(place) {
