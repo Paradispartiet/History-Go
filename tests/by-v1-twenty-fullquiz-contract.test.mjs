@@ -79,7 +79,8 @@ test('canonical quiz startup and summaries do not await unrelated set files; leg
  assert.equal((await engine.getTargetSummary('old')).mode,'legacy');
  assert.equal(calls.filter(x=>x==='data/quiz/manifest.json').length,1);
  assert.equal(calls.filter(x=>x==='compact.json').length,1);
- assert.ok(calls.includes('unrelated.json'));
+ assert.deepEqual(calls,['data/quiz/manifest.json','compact.json','legacy.json']);
+ // An explicit legacy launch still uses full fallback (see quiz-summary-scoped.test.mjs).
 });
 
 test('MapView starts canonical set target without global warmup', async () => {
@@ -96,3 +97,8 @@ test('MapView starts canonical set target without global warmup', async () => {
  assert.equal(await started,'selected');
  assert.deepEqual(requests,[]);
 });
+
+// Guard passive PlaceCard warmup separately from explicit legacy quiz start.
+import "./mapview-placecard-warmup.test.mjs";
+
+import "./quiz-summary-scoped.test.mjs";

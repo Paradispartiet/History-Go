@@ -98,8 +98,11 @@ try{
       assert.equal(afterCoreReapply.source,"place_card_profile_v2",tag+": core reapply preserves canonical profile");
       assert.equal(afterCoreReapply.gridSource,"place_card_profile_v2",tag+": gallery source survives core reapply");
       assert.equal(afterCoreReapply.total,"4",tag+": all four collections survive core reapply");
-      assert.equal(afterCoreReapply.gridCount,"3",tag+": three visible galleries survive core reapply");
-      const structuresTile=page.locator('button[data-pc-round-gallery-item="pcCategoryCollectionIcon"]');
+      assert.equal(afterCoreReapply.gridCount,"3",tag+": three canonical grid slots survive core reapply");
+      // The direct Place Sheet now exposes the canonical collection as an
+      // inline editorial action; the old gallery button is not mounted.
+      const actionFor=id=>page.locator('#placeCard [data-hg-place-sheet-shell="1"] [data-pc-editorial-round="'+id+'"] button.pc-editorial-round-button');
+      const structuresTile=actionFor("pcCategoryCollectionIcon");
       try {
         await structuresTile.waitFor({state:"visible",timeout:20000});
       }catch(error){
@@ -107,7 +110,7 @@ try{
           const card=document.getElementById("placeCard");
           const icon=document.getElementById("pcCategoryCollectionIcon");
           const grid=card?.querySelector(".pc-icons-quad");
-          const tile=card?.querySelector('button[data-pc-round-gallery-item="pcCategoryCollectionIcon"]');
+          const tile=card?.querySelector('[data-hg-place-sheet-shell="1"] [data-pc-editorial-round="pcCategoryCollectionIcon"] button.pc-editorial-round-button');
           const place=window.PLACES?.find(p=>p.id==="tjuvholmen");
           const report=el=>el?{hidden:el.hidden,ariaHidden:el.getAttribute("aria-hidden"),
             className:el.className,inlineStyle:el.getAttribute("style"),
@@ -124,9 +127,19 @@ try{
         await page.screenshot({path:path.join(out,tag+"-structures-failed-visible.png"),fullPage:false}).catch(()=>{});
         throw error;
       }
-      await page.locator('button[data-pc-round-gallery-item="pcBrandsIcon"]').waitFor({state:"visible",timeout:15000});
-      await page.locator('button[data-pc-round-gallery-item="pcObjectsIcon"]').waitFor({state:"visible",timeout:15000});
-      assert.equal(await page.locator('button[data-pc-round-gallery-item="pcObjectsIcon"]').count(),1,tag+": illustrated Objects gallery tile");
+      await actionFor("pcBrandsIcon").waitFor({state:"visible",timeout:15000});
+      await actionFor("pcObjectsIcon").waitFor({state:"visible",timeout:15000});
+      for (const iconId of ["pcCategoryCollectionIcon","pcBrandsIcon","pcObjectsIcon"]) {
+        assert.equal(await actionFor(iconId).count(),1,tag+": exactly one visible editorial action "+iconId);
+        await page.waitForFunction(id=>{
+          const source=document.getElementById(id);
+          const slots=document.querySelectorAll('#placeCard [data-hg-place-sheet-shell="1"] [data-pc-editorial-round="'+id+'"]');
+          const button=slots[0]?.querySelector("button.pc-editorial-round-button");
+          return slots.length===1 && source?.dataset.pcEditorialSource==="1"
+            && getComputedStyle(source).display==="none"
+            && button?.getBoundingClientRect().width>0;
+        },iconId,{timeout:15000});
+      }
 
       await page.waitForFunction(()=>{
         const image=document.querySelector("#pcCategoryCollectionIcon img");

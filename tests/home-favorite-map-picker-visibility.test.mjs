@@ -87,3 +87,25 @@ test("favorite picker keeps an observer after first mount and reattaches its exi
   assert.match(picker,/document.getElementById\("hgHomeFavoriteMapPicker"\) \|\| panel/);
   assert.match(picker,/if \(panel.parentElement !== host\) host.appendChild\(panel\)/);
 });
+
+
+test("a delayed compatibility click cannot re-toggle an accepted touch or pen sequence", () => {
+  const source=read("js/ui/home-favorite-map-picker.js");
+  const begin=source.indexOf("function bindTapSurface("),end=source.indexOf("\n  function close()",begin);
+  let now=1000;
+  class Element { closest() { return this; } }
+  const a=new Element(),b=new Element(),listeners=new Map(),activated=[];
+  const surface={contains:x=>x===a||x===b,addEventListener:(name,fn)=>listeners.set(name,fn)};
+  const bind=runInNewContext(source.slice(begin,end)+"\nbindTapSurface",{Element,Date:{now:()=>now}});
+  bind(surface,"button",target=>activated.push(target));
+  const emit=(name,target=a,extra={})=>listeners.get(name)({target,pointerId:1,pointerType:"touch",isPrimary:true,clientX:10,clientY:20,detail:1,preventDefault(){},stopPropagation(){},...extra});
+  emit("pointerdown");emit("pointerup");now+=1500;emit("click");
+  assert.deepEqual(activated,[a],"late compatibility click from the same physical tap remains duplicate");
+  emit("pointerdown");emit("pointerup");now+=1800;
+  emit("click",b,{detail:0,pointerType:""}); // keyboard action is independent
+  emit("click"); // late companion still suppressed after keyboard activation
+  assert.deepEqual(activated,[a,a,b]);
+  emit("pointerdown",b,{pointerType:"mouse"});emit("pointerup",b,{pointerType:"mouse"});emit("click",b,{pointerType:"mouse"});
+  emit("pointerdown",a,{pointerId:3,pointerType:"pen"});emit("pointerup",a,{pointerId:3,pointerType:"pen"});now+=1000;emit("click",a,{pointerId:3,pointerType:"pen"});
+  assert.deepEqual(activated,[a,a,b,b,a],"new independent pointer sequences and keyboard remain functional");
+});

@@ -35,7 +35,7 @@ test('onsite-profilen har bare handlinger som faktisk passer Regjeringskvartalet
   assert.deepEqual(contract.categoryPolicy.politikk, {
     play: 'never'
   });
-  assert.equal(contract.movedSurfaces.events, 'PlaceCard → Utforsk → Events');
+  assert.equal(contract.movedSurfaces.events, 'Her og nå → Hva skjer → Dette stedet / Hele byen / Nærområdet');
   assert.match(contract.movedSurfaces['social-meet'], /PlaceCard → Utforsk → Møtes/);
   assert.match(contract.movedSurfaces['knowledge-meet'], /PlaceCard → Utforsk → Møtes/);
   for (const field of ['tasks_profile', 'training_profile', 'play_profile']) {

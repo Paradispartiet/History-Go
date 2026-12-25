@@ -757,11 +757,11 @@
   }
 
 
-  function getPlaceDetailVisibility(opacity?: number | unknown[]) {
+  function getPlaceDetailVisibility() {
     return [
       "interpolate", ["linear"], ["zoom"],
       PLACE_DETAIL_MIN_ZOOM, 0.0,
-      PLACE_DETAIL_FULL_ZOOM, opacity === undefined ? 1.0 : opacity
+      PLACE_DETAIL_FULL_ZOOM, 1.0
     ];
   }
 
@@ -909,6 +909,21 @@
     return mapIconTierPolicy.fallback(id)?.src || "";
   }
 
+  // Many visible marker images can finish decoding together. Refresh each
+  // shared layout callback once per frame rather than once per image.
+  const pendingMapMarkerImageRefreshes = new Set<() => void>();
+  function scheduleMapMarkerImageRefresh(onChange: () => void) {
+    if (typeof window === "undefined" || typeof window.requestAnimationFrame !== "function") {
+      onChange();
+      return;
+    }
+    if (pendingMapMarkerImageRefreshes.has(onChange)) return;
+    pendingMapMarkerImageRefreshes.add(onChange);
+    window.requestAnimationFrame(() => {
+      pendingMapMarkerImageRefreshes.delete(onChange);
+      onChange();
+    });
+  }
   function syncMapMarkerImage(entry: any, kind: string, src: string, badgeClass: string, onChange: () => void) {
     const srcKey = kind + "Src";
     const imageKey = kind + "Image";
@@ -924,7 +939,7 @@
     if (kind === "logo") image.dataset.placeMapLogo = "1";
     if (kind === "standard") image.dataset.placeMapStandard = "1";
     const changed = () => {
-      if (entry[imageKey] === image) onChange();
+      if (entry[imageKey] === image) scheduleMapMarkerImageRefresh(onChange);
     };
     image.addEventListener("load", changed);
     image.addEventListener("error", changed);
@@ -1397,11 +1412,14 @@
       ? ["interpolate", ["linear"], ["zoom"], 7, 3.5, 9.5, 6, 12, 8.2, 16, 11.5, 18, 15]
       : ["interpolate", ["linear"], ["zoom"], 10, 1.8, 12, 2.5, 14, 3.7, 16, 5.2, 18, 7.4];
     const noBadgeGlow = ["case", ["boolean", ["feature-state", "illustrated"], false], 0, 1];
-    // MapLibre requires zoom as input of the top-level interpolate/step.
-    // Interpolate opacity instead of multiplying a nested zoom expression.
-    const glowOpacity = (base) => {
-      const visibleOpacity = ["*", base, noBadgeGlow];
-      return isArea ? visibleOpacity : getPlaceDetailVisibility(visibleOpacity);
+    const glowOpacity = (opacity) => {
+      const visibleOpacity = ["*", opacity, noBadgeGlow];
+      if (isArea) return visibleOpacity;
+      // MapLibre requires zoom to be the top-level camera expression. Put the
+      // feature-dependent opacity in the full-zoom stop rather than multiplying
+      // by a nested camera expression. The original linear fade is unchanged.
+      const visibility = getPlaceDetailVisibility();
+      return [...visibility.slice(0, -1), visibleOpacity];
     };
 
     if (!isStandardMapStyle()) {

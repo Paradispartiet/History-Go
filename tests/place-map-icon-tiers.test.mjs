@@ -87,13 +87,16 @@ test("style separates standard from art and never changes the PlaceCard resolver
  assert.doesNotMatch(code,/place-map-icon-tiers|standardMapIcon/);
 });
 
-test("app-ready is emitted only after the first route dependencies and requires a started router",()=>{
- const app=fs.readFileSync("js/app.js","utf8"),ready=app.indexOf("markAppReady();"),start=app.indexOf('safeRun("HGAppRouter.start"');
+// Keep the owner-merged startup and full-index diagnostic gates. The map
+// policy is presentation-only; the earlier speculative startup change is retired.
+test("existing first-route dependencies precede router and full-index test requires both readiness signals",()=>{
+ const app=fs.readFileSync("js/app.js","utf8"),start=app.indexOf('safeRun("HGAppRouter.start"');
+ assert.ok(start>=0);
  for(const owner of ["loadHGUnlocks","loadHGDebates","loadHGReads","loadQuizAnswerShuffle","loadQuizzes","initQuizEngine","loadNextUpRuntime","loadHistoricalRoutesRuntime","loadRoutesRuntime"]){
-  const pos=app.indexOf('safeRun("'+owner+'"');assert.ok(pos>=0&&pos<ready,owner+" before appReady");
+  const pos=app.indexOf('safeRun("'+owner+'"');assert.ok(pos>=0&&pos<start,owner+" before router start");
  }
- assert.ok(ready<start);
- assert.match(app,/if \(window\.__HG_ROUTER_STARTED__ !== true\) \{\s*throw new Error/);
  const diagnostic=fs.readFileSync("tests/index-real-touch-debug-browser.mjs","utf8");
- assert.match(diagnostic,/async function ready\(page\).*__HG_APP_READY__===true&&window\.__HG_ROUTER_STARTED__===true/);
+ assert.match(diagnostic,/window\.__HG_APP_READY__===true&&window\.__HG_ROUTER_STARTED__===true/);
+ assert.match(diagnostic,/timeout:90000,polling:100/);
+ assert.match(diagnostic,/Valid glow layer and stable GeoJSON source/);
 });

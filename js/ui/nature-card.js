@@ -106,14 +106,44 @@
     }[c]));
   }
 
+  function hasDocumentedNatureScope(obj) {
+    const evidence = obj.occurrenceEvidence;
+    const site = obj.siteEvidence;
+    return evidence?.status === "documented_at_inventory" ||
+      evidence?.status === "documented_in_historical_inventory" ||
+      site?.notCurrentSurvey === true || site?.notCurrentInventory === true;
+  }
+
+  function documentedSourceLinks(obj) {
+    const urls = Array.isArray(obj.source_urls) ? obj.source_urls : [];
+    const links = urls.flatMap((value, index) => {
+      try {
+        const url = new URL(String(value));
+        if (url.protocol !== "https:" || url.username || url.password) return [];
+        const label = tfUI("ui.nature.documentedSource", "Kilde {number}", { number: index + 1 });
+        return [`<li><a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a></li>`];
+      } catch { return []; }
+    });
+    return links.length ? `<div data-nature-documented-sources><ul>${links.join("")}</ul></div>` : "";
+  }
+
+  function naturePlacesHeading(unlocked, documented) {
+    if (documented) return tUI("ui.nature.documentedPlaces", "Steder knyttet til dokumentasjonen");
+    return unlocked ? tUI("ui.nature.collectedHere", "Her samlet du den") : tUI("ui.nature.whereToFind", "Hvor du kan finne den");
+  }
+
   function openNatureCard(obj) {
     if (!obj || typeof obj !== "object") return;
+    const documented = hasDocumentedNatureScope(obj);
+    obj = window.HG_I18N?.localizeNature?.(obj) || obj;
 
     const modal = ensureModal();
     const root = /** @type {HTMLElement} */ (modal.querySelector(".nature-card-inner"));
     const kind = obj._kind || (obj.related_fauna_id ? "fauna" : obj.related_flora_id ? "flora" : "flora");
 
     root.dataset.kind = kind;
+    if (documented) root.dataset.documentedScope = "1";
+    else delete root.dataset.documentedScope;
 
     modal.querySelector(".nature-card-title").textContent = obj.title || obj.name || obj.id || "";
     modal.querySelector(".nature-card-latin").textContent = obj.latin || obj.taxonomy?.latin_navn || "";
@@ -121,6 +151,7 @@
 
     const img = /** @type {HTMLImageElement} */ (modal.querySelector(".nature-card-image"));
     const iconEl = modal.querySelector(".nature-card-icon");
+    img.alt = documented ? String(obj.imageAlt || "") : "";
     const imgSrc = (typeof window.resolveNatureImage === "function") ? window.resolveNatureImage(obj, kind) : "";
     if (imgSrc) {
       img.src = imgSrc;
@@ -148,6 +179,8 @@
 
     const sections = modal.querySelector(".nature-card-sections");
     sections.innerHTML = [
+      documented ? sectionHTML(tUI("ui.nature.documentedDescription", "Dokumentert artsomtale"), (obj.desc || obj.description) ? `<p data-nature-documented-description>${escapeHtml(obj.desc || obj.description)}</p>` : "") : "",
+      documented ? sectionHTML(tUI("ui.nature.documentedSources", "Kilder"), documentedSourceLinks(obj)) : "",
       sectionHTML(tUI("ui.nature.traits", "Kjennetegn"), listHTML(obj.kjennetegn)),
       sectionHTML(tUI("ui.nature.habitat", "Habitat"), dlHTML([
         [tUI("ui.nature.biotope", "Biotop"), obj.habitat?.biotop],
@@ -170,7 +203,7 @@
       ])),
       sectionHTML(tUI("ui.nature.observationTips", "Observasjonstips"), listHTML(obj.observasjonstips)),
       `<section class="nature-card-section nature-card-places" data-places-slot>
-         <h3>${escapeHtml(unlocked ? tUI("ui.nature.collectedHere", "Her samlet du den") : tUI("ui.nature.whereToFind", "Hvor du kan finne den"))}</h3>
+         <h3>${escapeHtml(naturePlacesHeading(unlocked, documented))}</h3>
          <div class="nature-places-loading muted">${escapeHtml(tUI("ui.nature.findingPlaces", "Leter etter steder …"))}</div>
        </section>`,
     ].filter(Boolean).join("");
@@ -179,10 +212,10 @@
     modal.setAttribute("aria-hidden", "false");
     document.addEventListener("keydown", onKeyDown);
 
-    renderPlacesForNature(modal, obj.id, unlocked);
+    renderPlacesForNature(modal, obj.id, unlocked, documented, kind);
   }
 
-  async function renderPlacesForNature(modal, natureId, unlocked) {
+  async function renderPlacesForNature(modal, natureId, unlocked, documented, kind) {
     const slot = modal.querySelector("[data-places-slot]");
     if (!slot) return;
 
@@ -194,8 +227,19 @@
     } catch {}
 
     if (!places.length) {
+      // The documentary association is not an unlock-map/visit target.
+      // Confirm the current canonical Place-open payload actually owns this row.
+      const current = document.getElementById("placeCard")?.dataset.currentPlaceId;
+      const payload = documented && current ? window.HGPlaceOpen?.get?.(current) : null;
+      const linkedPlace = payload?.place?.id === current &&
+        Array.isArray(payload?.[kind]) && payload[kind].some(row => row.id === natureId)
+        ? String(payload.place.name || payload.place.title || current) : "";
+      if (linkedPlace) {
+        slot.innerHTML = `<h3>${escapeHtml(naturePlacesHeading(unlocked, documented))}</h3><p>${escapeHtml(linkedPlace)}</p>`;
+        return;
+      }
       slot.innerHTML = `
-        <h3>${escapeHtml(unlocked ? tUI("ui.nature.collectedHere", "Her samlet du den") : tUI("ui.nature.whereToFind", "Hvor du kan finne den"))}</h3>
+        <h3>${escapeHtml(naturePlacesHeading(unlocked, documented))}</h3>
         <p class="muted">${escapeHtml(tUI("ui.nature.noLinkedPlacesYet", "Ingen steder koblet til denne arten ennå."))}</p>
       `;
       return;
@@ -214,7 +258,7 @@
     }).join("");
 
     slot.innerHTML = `
-      <h3>${escapeHtml(unlocked ? tUI("ui.nature.collectedHere", "Her samlet du den") : tUI("ui.nature.whereToFind", "Hvor du kan finne den"))}</h3>
+      <h3>${escapeHtml(naturePlacesHeading(unlocked, documented))}</h3>
       <ul class="nature-places-list">${items}</ul>
     `;
 

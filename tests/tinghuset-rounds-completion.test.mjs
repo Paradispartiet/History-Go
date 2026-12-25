@@ -90,8 +90,11 @@ if (markedProductionReady) {
 
 const cardRuntime = fs.readFileSync('js/ui/place-card.js', 'utf8');
 assert.match(cardRuntime, /persons\?\.find\(person => person\?\.cardImage \|\| person\?\.imageCard \|\| person\?\.image\)/);
-assert.match(cardRuntime, /const personDesc = String\(p\.desc \|\| ""\)\.trim\(\)/);
-assert.doesNotMatch(cardRuntime, /const personDesc = String\(p\.popupDesc \|\| p\.popupdesc \|\| p\.desc/);
+// The preview must remain the short description (never the full popup biography),
+// including when the source-bound i18n view is available.
+assert.match(cardRuntime, /const personView = window\.HG_I18N\?\.localizePerson\?\.\(p\) \|\| p;/);
+assert.match(cardRuntime, /const personDesc = String\(personView\.desc \|\| ""\)\.trim\(\)/);
+assert.doesNotMatch(cardRuntime, /const personDesc = String\((?:p|personView)\.(?:popupDesc|popupdesc)\b/);
 
 const failedGates = Object.entries(quality).filter(([, passed]) => !passed).map(([gate]) => gate);
 console.log(`Oslo tinghus round audit: ${peopleWithImages.length}/${peopleById.size} People med bilde, ${objects.length} Objects, ${brandsByPlace.tinghuset.length} Brands; uferdige porter: ${failedGates.join(', ') || 'ingen'}`);

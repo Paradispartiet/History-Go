@@ -244,6 +244,17 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   margin:0;
   pointer-events:none;
 }
+/* The translated disclosure must remain legible beside the independent
+   image zoom control, including a 90px-wide mobile object thumbnail. */
+.pc-object-member[data-object-locale="pt"] .pc-object-disclosure{
+  position:static;
+  display:block;
+  box-sizing:border-box;
+  max-width:100%;
+  margin:4px 0 0;
+  text-align:center;
+  white-space:normal;
+}
 .pc-object-member-copy .pc-person-desc,
 .pc-object-context,
 .pc-object-credit{display:block;white-space:normal;line-height:1.5;margin:7px 0;font-size:13px;}
@@ -303,3 +314,38 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   outline-offset:2px;
 }
 
+
+
+/* Source-bound Portuguese visual collection rows remain fully readable on
+   phone and tablet. Existing Norwegian and other locale layouts are unchanged. */
+.hg-popup.placecard-round-popup .pc-structure-member[data-visual-locale="pt"] > .pc-person{
+  grid-template-columns: minmax(0,112px) minmax(0,1fr);
+}
+.hg-popup.placecard-round-popup .pc-structure-member[data-visual-locale="pt"] > .pc-person > img.pc-person-img{
+  width:100%;
+  height:auto;
+  aspect-ratio:1 / 1;
+  object-fit:contain;
+}
+.hg-popup.placecard-round-popup .pc-structure-member[data-visual-locale="pt"] .pc-person-period{
+  font-size:12px;
+  line-height:1.35;
+  color:rgba(255,255,255,.78);
+}
+@media(max-width:520px){
+  .hg-popup.placecard-round-popup .pc-structure-member[data-visual-locale="pt"] > .pc-person{
+    grid-template-columns: minmax(0,90px) minmax(0,1fr);
+    padding:10px;
+    gap:10px;
+  }
+}
+
+/* Translated category headings can be longer than the Norwegian labels.
+   Reserve independent close-button space only in the localized collection. */
+.hg-popup.placecard-round-popup .pc-round-popup:has(.pc-structure-member[data-visual-locale="pt"]) > .pc-round-popup-head{
+  padding-inline-end:72px;
+}
+.hg-popup.placecard-round-popup .pc-round-popup:has(.pc-structure-member[data-visual-locale="pt"]) .pc-round-popup-title,
+.hg-popup.placecard-round-popup .pc-round-popup:has(.pc-structure-member[data-visual-locale="pt"]) .pc-round-popup-sub{
+  overflow-wrap:anywhere;
+}

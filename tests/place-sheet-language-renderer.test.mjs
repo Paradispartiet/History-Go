@@ -149,3 +149,12 @@ for (const order of ["owner-first", "language-first"]) {
 
 // The direct owner and shared i18n loader must retain source-bound Portuguese language and quiz views.
 import "./criciuma-pt-language-i18n.test.mjs";
+
+// Keep canonical chronology and its source-bound Portuguese display under the same runtime gate.
+import "./place-sheet-chronology-renderer.test.mjs";
+
+import "./criciuma-pt-people-i18n.test.mjs";
+
+import "./criciuma-pt-nature-i18n.test.mjs";
+
+import "./criciuma-pt-brand-popup.test.mjs";

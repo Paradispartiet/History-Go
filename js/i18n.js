@@ -37,6 +37,9 @@
   let currentReadingDict = null;
   let currentLanguageDict = null;
   let currentStoryDict = null;
+  let currentChronologyDict = null;
+  let currentPersonDict = null;
+  let currentNatureDict = null;
   let i18nObserver = null;
   let i18nApplying = false;
   let i18nApplyQueued = false;
@@ -184,6 +187,123 @@
     return JSON.stringify(stableStoryValue(a)) === JSON.stringify(stableStoryValue(b));
   }
 
+  // Display-only chronology: each translation belongs to the exact place and
+  // complete canonical row. IDs, dates, confidence and source URLs remain canonical.
+  async function loadChronologyTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const data = await loadContentJson("chronology", lang);
+      return data?.version === 1 && data.language === lang && data.entries && typeof data.entries === "object" ? data : null;
+    } catch { return null; }
+  }
+
+  function localizeChronology(row, placeId) {
+    if (!row || currentChronologyDict?.language !== currentLang ||
+        typeof row.id !== "string" || typeof placeId !== "string" ||
+        !Object.prototype.hasOwnProperty.call(currentChronologyDict.entries, row.id)) return row;
+    const entry = currentChronologyDict.entries[row.id], tr = entry?.translation;
+    if (entry?.placeId !== placeId || !entry.source || !tr ||
+        !sameStoryValue(row, entry.source) ||
+        !sameStoryValue(Object.keys(row).sort(), Object.keys(tr).sort())) return row;
+    const strings = ["title", "desc", "summary", "period"];
+    const isText = value => typeof value === "string" && !!value.trim();
+    const textFields = new Set([...strings, "limitations", "sources"]);
+    if (Object.keys(row).some(key => !textFields.has(key) && !sameStoryValue(row[key], tr[key])) ||
+        strings.some(key => Object.prototype.hasOwnProperty.call(row, key) && !isText(tr[key]))) return row;
+    if (Object.prototype.hasOwnProperty.call(row, "period") &&
+        !sameStoryValue(String(row.period).match(/\d+/g) || [], String(tr.period).match(/\d+/g) || [])) return row;
+    if (Object.prototype.hasOwnProperty.call(row, "limitations") &&
+        (!Array.isArray(row.limitations) || !Array.isArray(tr.limitations) ||
+         tr.limitations.length !== row.limitations.length || !tr.limitations.every(isText))) return row;
+    if (!Array.isArray(row.sources) || !Array.isArray(tr.sources) || tr.sources.length !== row.sources.length ||
+        !tr.sources.every((item, i) => typeof row.sources[i] === "string" ? item === row.sources[i] :
+          item && isText(item.title) && sameStoryValue({...item, title: row.sources[i]?.title}, row.sources[i]))) return row;
+    const view = {...row, sources: row.sources.map((item, i) => typeof item === "string" ? item : ({...item, title: tr.sources[i].title}))};
+    for (const key of strings) if (Object.prototype.hasOwnProperty.call(row, key)) view[key] = tr[key];
+    if (Object.prototype.hasOwnProperty.call(row, "limitations")) view.limitations = tr.limitations.slice();
+    return view;
+  }
+
+  // Nature translations are display-only and bound to the complete reviewed
+  // species row, including its historical evidence, image license and source URLs.
+  // Only bridge-generated aliases are accepted, and only when they match the source.
+  async function loadNatureTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const data = await loadContentJson("nature", lang);
+      return data?.version === 1 && data.language === lang && data.entries && typeof data.entries === "object" ? data : null;
+    } catch { return null; }
+  }
+
+  function localizeNature(row) {
+    if (!row || currentNatureDict?.language !== currentLang || typeof row.id !== "string" ||
+        !Object.prototype.hasOwnProperty.call(currentNatureDict.entries, row.id)) return row;
+    const entry = currentNatureDict.entries[row.id], source = entry?.source, tr = entry?.translation;
+    if (!source || !tr || !["flora", "fauna"].includes(entry.kind)) return row;
+    const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+    const textKey = own(source, "desc") ? "desc" : "description";
+    if (!own(source, textKey) || !own(source, "imageAlt") || !own(source, "imageMeta") ||
+        !own(source, "source_urls") || !own(source, "taxonomy") ||
+        !sameStoryValue(Object.keys(tr).sort(), [textKey, "imageAlt"].sort()) ||
+        Object.keys(source).some(k => !own(row, k) || !sameStoryValue(row[k], source[k]))) return row;
+    const aliases = { _kind: entry.kind, name: source.title, desc: source[textKey] };
+    if (Object.keys(row).some(k => !own(source, k) && (!own(aliases, k) || !sameStoryValue(row[k], aliases[k])))) return row;
+    for (const k of [textKey, "imageAlt"]) {
+      if (typeof tr[k] !== "string" || !tr[k].trim() ||
+          !sameStoryValue(String(source[k]).match(/\d+/g) || [], tr[k].match(/\d+/g) || [])) return row;
+    }
+    return {...row, ...tr, ...(own(row, "desc") ? { desc: tr[textKey] } : {})};
+  }
+
+  // Display-only person profiles. Keep canonical identity, source URLs, portrait
+  // provenance and all non-translated fields on the original person record.
+  async function loadPersonTranslations(lang) {
+    if (lang !== "pt") return null;
+    try {
+      const data = await loadContentJson("people", lang);
+      return data?.version === 1 && data.language === lang && data.entries && typeof data.entries === "object" ? data : null;
+    } catch { return null; }
+  }
+
+  function localizePerson(person) {
+    if (!person || currentPersonDict?.language !== currentLang || typeof person.id !== "string" ||
+        !Object.prototype.hasOwnProperty.call(currentPersonDict.entries, person.id)) return person;
+    const entry = currentPersonDict.entries[person.id], source = entry?.source, tr = entry?.translation;
+    if (!source || !tr) return person;
+    const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+    const textFields = ["desc", "popupDesc", "kindLabel", "education", "works"];
+    const fixedFields = ["id", "name", "category", "cityId", "placeId", "places", "source_urls", "tags", "year"];
+    const allFields = [...fixedFields, ...textFields];
+    if (!fixedFields.filter(k => k !== "year").every(k => own(source, k)) ||
+        !allFields.every(k => own(person, k) === own(source, k) && sameStoryValue(person[k], source[k])) ||
+        Object.keys(source).some(k => !allFields.includes(k)) ||
+        !sameStoryValue(Object.keys(tr).sort(), textFields.filter(k => own(source, k)).sort())) return person;
+    const isText = value => typeof value === "string" && !!value.trim();
+    const view = {...person};
+    for (const key of ["desc", "popupDesc", "kindLabel"]) {
+      if (!own(source, key)) continue;
+      if (!isText(tr[key])) return person;
+      view[key] = tr[key];
+    }
+    if (own(source, "education")) {
+      if (!Array.isArray(person.education) || !Array.isArray(tr.education) ||
+          tr.education.length !== person.education.length || !tr.education.every(isText)) return person;
+      view.education = tr.education.slice();
+    }
+    if (own(source, "works")) {
+      const workText = ["title", "role", "summary"];
+      if (!Array.isArray(person.works) || !Array.isArray(tr.works) || tr.works.length !== person.works.length ||
+          !tr.works.every((work, i) => work && sameStoryValue(Object.keys(work).sort(), Object.keys(person.works[i]).sort()) &&
+            Object.keys(work).every(k => workText.includes(k) ? isText(work[k]) : sameStoryValue(work[k], person.works[i][k])))) return person;
+      view.works = person.works.map((work, i) => {
+        const result = {...work};
+        for (const k of workText) if (own(work, k)) result[k] = tr.works[i][k];
+        return result;
+      });
+    }
+    return view;
+  }
+
   function localizeStory(story) {
     if (!story || currentStoryDict?.language !== currentLang) return story;
     const id = story.id;
@@ -289,6 +409,9 @@
     currentReadingDict = await loadReadingTranslations(normalized);
     currentLanguageDict = await loadLanguageTranslations(normalized);
     currentStoryDict = await loadStoryTranslations(normalized);
+    currentChronologyDict = await loadChronologyTranslations(normalized);
+    currentPersonDict = await loadPersonTranslations(normalized);
+    currentNatureDict = await loadNatureTranslations(normalized);
 
     if (normalized === HG_FALLBACK_LANG) {
       currentDict = fallbackDict;
@@ -768,6 +891,9 @@
     localizeLanguageEntry,
     localizeLanguageTitle,
     localizeStory,
+    localizeChronology,
+    localizePerson,
+    localizeNature,
     supportedLangs: HG_SUPPORTED_LANGS,
     languageLabels: HG_LANGUAGE_LABELS
   };

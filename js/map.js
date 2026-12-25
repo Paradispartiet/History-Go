@@ -651,7 +651,7 @@
       if (isArea) return isStandardMapStyle() ? 2.4 : 1.8;
       return isStandardMapStyle() ? 1.45 : 1.15;
     }
-    function getPlaceDetailVisibility(opacity) {
+    function getPlaceDetailVisibility() {
       return [
         "interpolate",
         ["linear"],
@@ -659,7 +659,7 @@
         PLACE_DETAIL_MIN_ZOOM,
         0,
         PLACE_DETAIL_FULL_ZOOM,
-        opacity === void 0 ? 1 : opacity
+        1
       ];
     }
     function interpolatePlaceAreaMarkerSide(zoom, isVisited) {
@@ -801,6 +801,19 @@
       if ((tier == null ? void 0 : tier.tier) === "standard") return tier.src;
       return ((_a2 = mapIconTierPolicy.fallback(id)) == null ? void 0 : _a2.src) || "";
     }
+    const pendingMapMarkerImageRefreshes = /* @__PURE__ */ new Set();
+    function scheduleMapMarkerImageRefresh(onChange) {
+      if (typeof window === "undefined" || typeof window.requestAnimationFrame !== "function") {
+        onChange();
+        return;
+      }
+      if (pendingMapMarkerImageRefreshes.has(onChange)) return;
+      pendingMapMarkerImageRefreshes.add(onChange);
+      window.requestAnimationFrame(() => {
+        pendingMapMarkerImageRefreshes.delete(onChange);
+        onChange();
+      });
+    }
     function syncMapMarkerImage(entry, kind, src, badgeClass, onChange) {
       const srcKey = kind + "Src";
       const imageKey = kind + "Image";
@@ -816,7 +829,7 @@
       if (kind === "logo") image.dataset.placeMapLogo = "1";
       if (kind === "standard") image.dataset.placeMapStandard = "1";
       const changed = () => {
-        if (entry[imageKey] === image) onChange();
+        if (entry[imageKey] === image) scheduleMapMarkerImageRefresh(onChange);
       };
       image.addEventListener("load", changed);
       image.addEventListener("error", changed);
@@ -1247,9 +1260,11 @@
     function getPlaceGlowPaint(isArea = false) {
       const radius = isArea ? ["interpolate", ["linear"], ["zoom"], 7, 3.5, 9.5, 6, 12, 8.2, 16, 11.5, 18, 15] : ["interpolate", ["linear"], ["zoom"], 10, 1.8, 12, 2.5, 14, 3.7, 16, 5.2, 18, 7.4];
       const noBadgeGlow = ["case", ["boolean", ["feature-state", "illustrated"], false], 0, 1];
-      const glowOpacity = (base) => {
-        const visibleOpacity = ["*", base, noBadgeGlow];
-        return isArea ? visibleOpacity : getPlaceDetailVisibility(visibleOpacity);
+      const glowOpacity = (opacity) => {
+        const visibleOpacity = ["*", opacity, noBadgeGlow];
+        if (isArea) return visibleOpacity;
+        const visibility = getPlaceDetailVisibility();
+        return [...visibility.slice(0, -1), visibleOpacity];
       };
       if (!isStandardMapStyle()) {
         return {

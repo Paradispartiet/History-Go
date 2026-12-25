@@ -243,3 +243,6 @@ test("collapsed PlaceCard thumbnail reopens the selected card through its real c
     dom.window.close();
   }
 });
+
+// Unified Here-and-now production entry (legacy fallback cases above stay asserted).
+import "./her-og-na-unified.test.mjs";
