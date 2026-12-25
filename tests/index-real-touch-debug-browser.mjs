@@ -13,7 +13,12 @@ const server=http.createServer((req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const results=[];
-async function ready(page){await page.waitForFunction(()=>window.__HG_APP_READY__===true,null,{timeout:90000});}
+async function ready(page){
+ // markAppReady intentionally precedes QuizEngine/route runtime initialization.
+ // Welcome waits for BOTH real signals. Start its own unchanged deadline only
+ // once index routing is actually ready, as other native PlaceCard gates do.
+ await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true,null,{timeout:90000,polling:100});
+}
 async function tap(page,selector){
  const hit=await page.locator(selector).evaluate(el=>{
   const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
@@ -172,11 +177,28 @@ async function exerciseFavoriteMapPicker(page, favoriteId) {
  await tap(page,'[data-favorite-style="star"]');
  await page.waitForFunction(()=>window.HGMap?.getFavoriteMarkerStyle?.()==='star');
  await tap(page,'[data-favorite-view="all"]');
- // The state transition below is not a visual-frame assertion. Use the same
- // predicate and default deadline, but task-based polling so a stalled RAF
- // cannot hide an already-observed state change during map repaints.
- try { await page.waitForFunction(()=>window.HGMap?.getFavoriteViewOnly?.()===false,null,{polling:100}); }
- catch(error) { console.error('FAVORITE ALL STATE '+JSON.stringify(await page.evaluate(()=>({only:window.HGMap?.getFavoriteViewOnly?.(),panelHidden:document.getElementById('hgHomeFavoriteMapPicker')?.hidden,trigger:!!document.getElementById('hgMapFavoriteTrigger'),pressed:document.querySelector('[data-favorite-view="all"]')?.getAttribute('aria-pressed')}))));throw error; }
+ // setFavoriteViewOnly changes its semantic state synchronously; the picker
+ // renders aria-pressed in that same native event task. Read that outcome
+ // before scheduling polling (WebKit can delay a polling task during map
+ // repaint). If not yet committed, wait within the SAME 15s total deadline.
+ const allDeadline=Date.now()+15000;
+ let timer;
+ try {
+  const immediate=await Promise.race([
+   page.evaluate(()=>({only:window.HGMap?.getFavoriteViewOnly?.(),pressed:document.querySelector('[data-favorite-view="all"]')?.getAttribute('aria-pressed')})),
+   new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Favorite native state read exceeded 15000ms')),15000)})
+  ]);
+  clearTimeout(timer);
+  console.log('FAVORITE ALL IMMEDIATE '+JSON.stringify(immediate));
+  if(immediate.only!==false||immediate.pressed!=='true') {
+   const remaining=allDeadline-Date.now();
+   assert.ok(remaining>0,'Favorite native state must commit inside 15000ms');
+   await page.waitForFunction(()=>window.HGMap?.getFavoriteViewOnly?.()===false&&document.querySelector('[data-favorite-view="all"]')?.getAttribute('aria-pressed')==='true',null,{polling:100,timeout:remaining});
+  }
+ } catch(error) {
+  console.error('FAVORITE ALL STATE '+JSON.stringify(await page.evaluate(()=>({only:window.HGMap?.getFavoriteViewOnly?.(),panelHidden:document.getElementById('hgHomeFavoriteMapPicker')?.hidden,trigger:!!document.getElementById('hgMapFavoriteTrigger'),pressed:document.querySelector('[data-favorite-view="all"]')?.getAttribute('aria-pressed')}))));
+  throw error;
+ } finally { clearTimeout(timer); }
  await tap(page,'[data-favorite-close]');
  await page.locator('#hgHomeFavoriteMapPicker').waitFor({state:'hidden'});
  await tap(page,'#headerMenuButton');
