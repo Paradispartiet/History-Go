@@ -65,6 +65,8 @@ async function exerciseOverviewLayer(page) {
  const layer='hg-places-overview-dots';
  await page.evaluate(()=>{
   const map=window.HGMap.getMap();
+  // Marker-mode/zoom changes must not replace the canonical vector source.
+  window.__hgTestOverviewSource=map.getSource('hg-places');
   if(window.__hgTestMapEvents)return;
   const ring=[];window.__hgTestMapEvents=ring;
   for(const kind of ['error','styledata','sourcedata','idle'])map.on(kind,e=>{
@@ -128,6 +130,10 @@ async function exerciseOverviewLayer(page) {
      throw new Error('Overview did not stabilize: '+JSON.stringify({mode,zoom,...last,details}));
     },{layer,zoom,mode});
     assert.ok(rendered>0,'Actual overview rendering in '+mode+' at zoom '+zoom);
+    assert.equal(await page.evaluate(()=>{
+     const map=window.HGMap.getMap();
+     return !!map.getLayer('hg-places-glow') && map.getSource('hg-places')===window.__hgTestOverviewSource;
+    }),true,'Valid glow layer and stable GeoJSON source in '+mode+' at zoom '+zoom);
     console.log('REAL OVERVIEW '+JSON.stringify({mode,zoom,rendered}));
    }
   }
@@ -348,7 +354,7 @@ try{
     if(!tracing) {
      await page.waitForFunction(()=>{
       const map=window.HGMap?.getMap?.();
-      return !!map && map.isStyleLoaded() && !!map.getSource('hg-places') && !!map.getLayer('hg-places-overview-dots');
+      return !!map && map.isStyleLoaded() && !!map.getSource('hg-places') && !!map.getLayer('hg-places-overview-dots') && !!map.getLayer('hg-places-glow');
      },null,{timeout:30000,polling:100});
      await exerciseOverviewLayer(page);
     }
