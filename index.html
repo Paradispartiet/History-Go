@@ -59,6 +59,7 @@
   <link rel="stylesheet" href="css/themed-collections.css">
   <link rel="stylesheet" href="css/miniProfile.css">
   <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/profile-card.css?v=20261225-1">
   <link rel="stylesheet" href="css/merits.css">
   <link rel="stylesheet" href="css/civi.css">
   <link rel="stylesheet" href="css/quiz.css">
@@ -181,7 +182,7 @@
       <span class="nearby-explore-label" data-i18n="ui.static.explore">Utforsk</span>
     </button>
 
-    <a id="miniProfile" class="miniProfileTop" href="profile.html" aria-label="Profil" data-hg-i18n-aria-label="ui.attr.profile">
+    <a id="miniProfile" class="miniProfileTop" href="profile.html" aria-haspopup="dialog" aria-controls="hgProfileCard" aria-expanded="false" aria-label="Profil" data-hg-i18n-aria-label="ui.attr.profile">
       <span id="miniName" class="mpt-name">Logg inn</span>
       <small id="historygoCloudSaveStatus" style="font-size:10px;white-space:nowrap" role="status" aria-live="polite" title="Skysporing">Kun lokalt</small>
 
@@ -508,6 +509,17 @@
     }, { once: true });
   </script>
 
+  <dialog id="hgProfileCard" class="hg-profile-card" aria-labelledby="hgProfileCardTitle">
+    <div class="hg-profile-card-bar">
+      <h2 id="hgProfileCardTitle">Min profil</h2>
+      <div class="hg-profile-card-actions">
+        <a href="profile.html" class="hg-profile-card-full">Åpne egen side ↗</a>
+        <button type="button" id="hgProfileCardClose" aria-label="Lukk profilen">✕</button>
+      </div>
+    </div>
+    <div id="hgProfileCardContent" class="hg-profile-card-content"></div>
+  </dialog>
+  <script defer src="js/ui/profile-card.js?v=20261225-1"></script>
   <script defer src="js/ui/place-card-sticky-header.js?v=20261116-continuous-scroll1"></script>
   <script defer src="js/ui/place-card-round-gallery.js?v=20261202-aerial-local1-20261216-people-context-v2-inline4"></script>
   <script defer src="js/ui/place-card-image-viewer.js?v=20261218-subtle-expand1-media-pt1"></script>
