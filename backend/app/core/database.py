@@ -2,27 +2,42 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
+from threading import Lock
+from time import monotonic
+from typing import Any
 
-from sqlalchemy import Engine, create_engine, text
+from psycopg import OperationalError as DriverOperationalError
+from sqlalchemy import Engine, create_engine, event, text
+from sqlalchemy.engine import Dialect
 from sqlalchemy.exc import OperationalError, SQLAlchemyError
+from sqlalchemy.pool import ConnectionPoolEntry
 
 from app.core.config import Settings
 
 logger = logging.getLogger(__name__)
 
 
-def log_database_failure(exc: BaseException) -> None:
-    """Emit a fixed category, never driver text, SQL, credentials or parameters."""
+def database_failure_category(exc: BaseException) -> str:
+    """Classify known driver failures without exposing driver text."""
     original = exc.orig if isinstance(exc, OperationalError) else exc
     message = str(original).lower()
     sqlstate = getattr(original, "sqlstate", None)
-    if "ecircuitbreaker" in message or "too many authentication failures" in message:
+    if (
+        "ecircuitbreaker" in message
+        or "too many authentication failures" in message
+        or "circuit breaker open" in message
+    ):
         category = "database_connection_blocked"
     elif sqlstate == "28P01" or "password authentication failed" in message:
         category = "database_authentication_failed"
     else:
         category = "database_unavailable"
-    logger.warning("%s", category)
+    return category
+
+
+def log_database_failure(exc: BaseException) -> None:
+    """Emit a fixed category, never driver text, SQL, credentials or parameters."""
+    logger.warning("%s", database_failure_category(exc))
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,6 +64,8 @@ class Database:
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
         self._engine: Engine | None = None
+        self._connect_lock = Lock()
+        self._blocked_until = 0.0
 
     @property
     def configured(self) -> bool:
@@ -66,7 +83,35 @@ class Database:
                 pool_pre_ping=True,
                 pool_recycle=300,
             )
+            if (
+                self._engine.dialect.name == "postgresql"
+                and self._engine.dialect.driver == "psycopg"
+            ):
+                event.listen(self._engine, "do_connect", self._connect_with_cooldown)
         return self._engine
+
+    def _connect_with_cooldown(
+        self,
+        dialect: Dialect,
+        _record: ConnectionPoolEntry,
+        cargs: list[Any],
+        cparams: dict[str, Any],
+    ) -> Any:
+        # Only new physical connections are serialized; established pool connections are unaffected.
+        with self._connect_lock:
+            if monotonic() < self._blocked_until:
+                raise DriverOperationalError(
+                    "database connection temporarily blocked (ECIRCUITBREAKER)"
+                )
+            try:
+                return dialect.connect(*cargs, **cparams)
+            except DriverOperationalError as exc:
+                if database_failure_category(exc) in {
+                    "database_authentication_failed",
+                    "database_connection_blocked",
+                }:
+                    self._blocked_until = monotonic() + 125.0
+                raise
 
     def ping(self) -> DatabaseStatus:
         if not self.configured:
