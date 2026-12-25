@@ -651,7 +651,7 @@
       if (isArea) return isStandardMapStyle() ? 2.4 : 1.8;
       return isStandardMapStyle() ? 1.45 : 1.15;
     }
-    function getPlaceDetailVisibility(opacity = 1) {
+    function getPlaceDetailVisibility(opacity) {
       return [
         "interpolate",
         ["linear"],
@@ -659,7 +659,7 @@
         PLACE_DETAIL_MIN_ZOOM,
         0,
         PLACE_DETAIL_FULL_ZOOM,
-        opacity
+        opacity === void 0 ? 1 : opacity
       ];
     }
     function interpolatePlaceAreaMarkerSide(zoom, isVisited) {

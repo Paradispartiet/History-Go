@@ -56,8 +56,8 @@ test("kartet har separate område- og detaljlag med gradvis detaljövergang", ()
   assert.match(source, /PLACE_AREA_LABEL_MIN_ZOOM\s*=\s*15\.0/);
   assert.match(source, /PLACE_DETAIL_BADGE_MIN_ZOOM\s*=\s*15\.8/);
   assert.match(source, /getPlaceDetailVisibility/);
-  assert.match(source, /function getPlaceDetailVisibility\(opacity: number \| unknown\[\] = 1\.0\)/);
-  assert.match(source, /PLACE_DETAIL_FULL_ZOOM, opacity/);
+  assert.match(source, /function getPlaceDetailVisibility\(opacity\?: number \| unknown\[\]\)/);
+  assert.match(source, /PLACE_DETAIL_FULL_ZOOM, opacity === undefined \? 1\.0 : opacity/);
   assert.match(source, /filter: PLACE_AREA_LOD_FILTER/);
   assert.match(source, /PLACE_DETAIL_LOD_FILTER/);
   assert.match(source, /id: L_GLOW,[\s\S]*?minzoom: PLACE_DETAIL_MIN_ZOOM,[\s\S]*?filter: PLACE_DETAIL_LOD_FILTER/);
@@ -568,11 +568,12 @@ test("glow opacity keeps zoom at the top-level MapLibre expression", () => {
       assert.ok(start>=0,name+": missing "+fn);
       const next=code.indexOf("\n"+(name==="source"?"  ":"    ")+"function ",start+1);
       assert.ok(next>start,name+": function end "+fn);
-      return code.slice(start,next).replace("opacity: number | unknown[]","opacity");
+      return code.slice(start,next).replace("opacity?: number | unknown[]","opacity");
     };
-    const program=grab("getPlaceDetailVisibility")+"\n"+grab("getPlaceGlowPaint")+"\ngetPlaceGlowPaint";
+    const program=grab("getPlaceDetailVisibility")+"\n"+grab("getPlaceGlowPaint")+"\n({paint:getPlaceGlowPaint,fade:getPlaceDetailVisibility})";
     for (const standard of [true,false]) {
-      const get=vm.runInNewContext(program,{PLACE_DETAIL_MIN_ZOOM:9.8,PLACE_DETAIL_FULL_ZOOM:12.7,isStandardMapStyle:()=>standard});
+      const {paint:get,fade}=vm.runInNewContext(program,{PLACE_DETAIL_MIN_ZOOM:9.8,PLACE_DETAIL_FULL_ZOOM:12.7,isStandardMapStyle:()=>standard});
+      assert.deepEqual(JSON.parse(JSON.stringify(fade())),["interpolate",["linear"],["zoom"],9.8,0,12.7,1]);
       const expression=JSON.parse(JSON.stringify(get(false)["circle-opacity"]));
       assert.deepEqual(expression.slice(0,5),["interpolate",["linear"],["zoom"],9.8,0]);
       assert.equal(expression[5],12.7);

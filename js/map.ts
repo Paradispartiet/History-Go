@@ -757,11 +757,11 @@
   }
 
 
-  function getPlaceDetailVisibility(opacity: number | unknown[] = 1.0) {
+  function getPlaceDetailVisibility(opacity?: number | unknown[]) {
     return [
       "interpolate", ["linear"], ["zoom"],
       PLACE_DETAIL_MIN_ZOOM, 0.0,
-      PLACE_DETAIL_FULL_ZOOM, opacity
+      PLACE_DETAIL_FULL_ZOOM, opacity === undefined ? 1.0 : opacity
     ];
   }
 
