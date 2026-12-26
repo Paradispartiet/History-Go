@@ -1,4 +1,14 @@
 (() => {
+  // js/ui/place-sheet/translated-label.ts
+  function placeSheetLabel(key, fallback) {
+    var _a, _b;
+    try {
+      return ((_b = (_a = window.HG_I18N) == null ? void 0 : _a.t) == null ? void 0 : _b.call(_a, key, fallback)) || fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
   // js/ui/place-sheet/sections/about.ts
   var runtime = window;
   function text(value) {
@@ -36,7 +46,7 @@
     if (options.suppressIfSameAsDesc && normalized(fullText) === normalized(place.desc)) return "";
     return `
     <section class="hg-section hg-place-section hg-place-about-section" data-hg-place-sheet-owner="about">
-      <h3>Om stedet</h3>
+      <h3>${escapeHtml(placeSheetLabel("ui.placeSheet.aboutHeading", "Om stedet"))}</h3>
       <div class="hg-place-longread">${renderParagraphs(fullText)}</div>
     </section>
   `;
@@ -93,7 +103,7 @@
     if (!layers.length) return "";
     return `
     <section class="hg-section hg-place-section hg-place-history-section" data-hg-place-sheet-owner="history">
-      <h3>Historiske lag</h3>
+      <h3>${escapeHtml2(placeSheetLabel("ui.placeSheet.historyLayers", "Historiske lag"))}</h3>
       <div class="hg-place-timeline">
         ${layers.map((item) => {
       const period = text2((item == null ? void 0 : item.period) || (item == null ? void 0 : item.year) || (item == null ? void 0 : item.date));
@@ -386,12 +396,12 @@
     if (!data) return "";
     const images = [
       {
-        label: text5(data.beforeImageLabel || data.before_image_label || "F\xF8r"),
+        label: text5(data.beforeImageLabel || data.before_image_label || placeSheetLabel("ui.placeSheet.before", "F\xF8r")),
         url: safeImageUrl(data.beforeImage || data.before_image || data.imageBefore),
         meta: data.beforeImageMeta || data.before_image_meta
       },
       {
-        label: text5(data.nowImageLabel || data.now_image_label || "N\xE5"),
+        label: text5(data.nowImageLabel || data.now_image_label || placeSheetLabel("ui.placeSheet.now", "N\xE5")),
         url: safeImageUrl(data.nowImage || data.now_image || data.imageNow),
         meta: data.nowImageMeta || data.now_image_meta
       }
@@ -402,14 +412,14 @@
       const license = text5((_c = item.meta) == null ? void 0 : _c.license);
       const sourcePage = safeHttpsUrl(((_d = item.meta) == null ? void 0 : _d.sourcePage) || ((_e = item.meta) == null ? void 0 : _e.sourceUrl));
       const attribution = [credit, license].filter(Boolean).join(" \xB7 ");
-      return `<figure><img src="${escapeHtml5(item.url)}" alt="${escapeHtml5(item.label)}: ${escapeHtml5((place == null ? void 0 : place.name) || "stedet")}" loading="lazy"><figcaption><strong>${escapeHtml5(item.label)}</strong>${attribution ? `<span>${escapeHtml5(attribution)}</span>` : ""}${sourcePage ? `<a href="${escapeHtml5(sourcePage)}" target="_blank" rel="noopener noreferrer">Bildekilde \u2197</a>` : ""}</figcaption></figure>`;
+      return `<figure><img src="${escapeHtml5(item.url)}" alt="${escapeHtml5(item.label)}: ${escapeHtml5((place == null ? void 0 : place.name) || placeSheetLabel("ui.place.fallbackPlace", "stedet"))}" loading="lazy"><figcaption><strong>${escapeHtml5(item.label)}</strong>${attribution ? `<span>${escapeHtml5(attribution)}</span>` : ""}${sourcePage ? `<a href="${escapeHtml5(sourcePage)}" target="_blank" rel="noopener noreferrer">${escapeHtml5(placeSheetLabel("ui.placeSheet.imageSource", "Bildekilde"))} \u2197</a>` : ""}</figcaption></figure>`;
     }).join("")}</div>` : "";
     const lookFor = strings(data.lookFor || data.look_for || data.observe || data.observer);
     return imageHtml + [
-      text5(data.before) ? detailSection("F\xF8r", `<p>${escapeHtml5(data.before)}</p>`) : "",
-      text5(data.now) ? detailSection("N\xE5", `<p>${escapeHtml5(data.now)}</p>`) : "",
-      text5(data.change) ? detailSection("Endring", `<p>${escapeHtml5(data.change)}</p>`) : "",
-      lookFor.length ? detailSection("Se etter i dag", `<ul>${lookFor.map((item) => `<li>${escapeHtml5(item)}</li>`).join("")}</ul>`) : ""
+      text5(data.before) ? detailSection(placeSheetLabel("ui.placeSheet.before", "F\xF8r"), `<p>${escapeHtml5(data.before)}</p>`) : "",
+      text5(data.now) ? detailSection(placeSheetLabel("ui.placeSheet.now", "N\xE5"), `<p>${escapeHtml5(data.now)}</p>`) : "",
+      text5(data.change) ? detailSection(placeSheetLabel("ui.placeSheet.change", "Endring"), `<p>${escapeHtml5(data.change)}</p>`) : "",
+      lookFor.length ? detailSection(placeSheetLabel("ui.placeSheet.lookFor", "Se etter i dag"), `<ul>${lookFor.map((item) => `<li>${escapeHtml5(item)}</li>`).join("")}</ul>`) : ""
     ].join("");
   }
   function renderCanonicalBeforeAfterHtml(place) {
@@ -417,7 +427,7 @@
     if (!content) return "";
     return `
     <section class="hg-section hg-place-before-after-section" data-hg-place-sheet-owner="before-after">
-      <h3>F\xF8r/etter</h3>
+      <h3>${escapeHtml5(placeSheetLabel("ui.placeSheet.beforeAfter", "F\xF8r/etter"))}</h3>
       ${content}
     </section>
   `;
@@ -2061,6 +2071,11 @@
       });
     }
     if (host && nav.parentElement !== host) host.appendChild(nav);
+    nav.setAttribute("aria-label", placeSheetLabel("ui.placeSheet.navLabel", "Hopp til del av stedet"));
+    for (const [id, label] of NAV_ITEMS) {
+      const button = nav.querySelector(`[data-hg-place-sheet-jump="${id}"]`);
+      if (button) button.textContent = placeSheetLabel("ui.placeSheet.nav." + id, label);
+    }
     nav.dataset.placeId = text16(place.id);
     return nav;
   }
@@ -2224,7 +2239,7 @@
         aboutOwner.className = "hg-section hg-place-section hg-place-about-section";
         aboutOwner.setAttribute("data-hg-place-sheet-owner", "about");
         const heading2 = document.createElement("h3");
-        heading2.textContent = "Om stedet";
+        heading2.textContent = placeSheetLabel("ui.placeSheet.aboutHeading", "Om stedet");
         aboutOwner.appendChild(heading2);
         aboutSlot.replaceChildren(aboutOwner);
       }
