@@ -555,25 +555,34 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
     mergePreservedKnowledgeUnits({ units, concepts, terms, stories }, snapshot);
   }
 
-  // The project owner authorized Knowledge-only registration. Quiz remains inactive.
-  const filmSource = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_source_v1.json'));
-  if (filmSource.registration_status !== 'approved_knowledge_only' || filmSource.activation !== 'none') {
-    throw new Error('Film Knowledge registration is not approved for Knowledge-only delivery');
+  // An explicit manifest scope is required to read the approved Film source.
+  // Pending (or absent) editorial input remains completely inert.
+  const subjectRegistries = await subjectCanonicalRegistries();
+  const filmScope = subjectRegistries.film_tv;
+  if (filmScope) {
+    const filmSource = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_source_v1.json'));
+    if (filmSource.registration_status !== 'approved_knowledge_only' || filmSource.activation !== 'none'
+      || !Array.isArray(filmScope.knowledge_unit_ids)
+      || !Array.isArray(filmSource.units)
+      || !isDeepStrictEqual([...filmScope.knowledge_unit_ids].sort(), filmSource.units.map((row: JsonObject) => row.knowledge_unit_id).sort())) {
+      throw new Error('Film Knowledge registration is not approved for the exact Knowledge-only scope');
+    }
+    const film = mergeFilmRegistration(
+      {units: [...units.values()], concepts: [...concepts.values()], terms: [...terms.values()]},
+      {units: [], concepts: [], terms: []},
+      filmSource, normalize,
+    ).registries;
+    for (const unit of film.units) units.set(unit.knowledge_unit_id, unit);
+    for (const concept of film.concepts) concepts.set(concept.concept_id, concept);
+    for (const term of film.terms) terms.set(term.term_id, term);
   }
-  const film = mergeFilmRegistration(
-    {units: [...units.values()], concepts: [...concepts.values()], terms: [...terms.values()]},
-    {units: [], concepts: [], terms: []},
-    filmSource, normalize,
-  ).registries;
-  for (const unit of film.units) units.set(unit.knowledge_unit_id, unit);
-  for (const concept of film.concepts) concepts.set(concept.concept_id, concept);
-  for (const term of film.terms) terms.set(term.term_id, term);
+
   for (const [relative, data] of fileData) await writeOrCheck(path.resolve(ROOT, relative), data, changedFiles);
   const unitList = [...units.values()].sort((a, b) => a.knowledge_unit_id.localeCompare(b.knowledge_unit_id, 'en'));
   const conceptList = [...concepts.values()].sort((a, b) => a.concept_id.localeCompare(b.concept_id, 'en'));
   const termList = [...terms.values()].sort((a, b) => a.term_id.localeCompare(b.term_id, 'en'));
   const storyList = [...stories.values()].sort((a, b) => a.story_id.localeCompare(b.story_id, 'en'));
-  const subjectRegistries = await subjectCanonicalRegistries();
+
   const fullSubjectRegistries = new Set(Object.entries(subjectRegistries)
     .filter(([, config]) => !Array.isArray(config.knowledge_unit_ids))
     .map(([subject]) => subject));

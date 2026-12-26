@@ -117,6 +117,36 @@ test('normal canonical write/check never activates pending Film candidates', asy
     put(sourcePath, {schema:'unreviewed_fixture',activation:'none'});
     run('--check');
     paths.forEach((file,i) => assert.deepEqual(read(file),before[i]));
+
+    // Explicit approval and exact manifest scope are both required.
+    const filmPrefix = 'subjects/film_tv/';
+    const filmScope = {
+      knowledge_units: filmPrefix+'knowledge_units.generated.json',
+      concepts: filmPrefix+'concepts.generated.json',
+      terms: filmPrefix+'terms.generated.json',
+      stories: filmPrefix+'stories.generated.json',
+      knowledge_unit_ids: candidate.units.map(row=>row.knowledge_unit_id)
+    };
+    put(sourcePath, {...candidate, registration_status:'approved_knowledge_only'});
+    put('data/knowledge/knowledge_manifest.json', {runtime:{subjectCanonicalRegistries:{film_tv:filmScope}}});
+    assert.match(run('--write'), /0 questions, 14 units/);
+    const filmFile = 'data/knowledge/'+filmScope.knowledge_units;
+    const filmUnits = JSON.parse(read(filmFile)).units;
+    assert.deepEqual(filmUnits, [...candidate.units].sort((a,b)=>a.knowledge_unit_id.localeCompare(b.knowledge_unit_id,'en')));
+    assert.deepEqual(JSON.parse(read(paths[0])).units,[preserved]);
+    assert.equal(JSON.parse(read(paths[1])).concepts.length,13);
+    assert.equal(JSON.parse(read(paths[2])).terms.length,13);
+    assert.equal(JSON.parse(read(paths[4])).canonical_units,14);
+    const registered = [...paths,filmFile].map(read);
+    assert.match(run('--check'), /0 questions, 14 units/);
+    [...paths,filmFile].forEach((file,i)=>assert.deepEqual(read(file),registered[i]));
+    assert.deepEqual(read('data/quiz/manifest.json'),originalManifest);
+
+    put(sourcePath, {...candidate, registration_status:'pending'});
+    const rejected = spawnSync(process.execPath,[generator,'--write'],{cwd:root,encoding:'utf8'});
+    assert.notEqual(rejected.status,0);
+    assert.match(rejected.stderr,/not approved/);
+    [...paths,filmFile].forEach((file,i)=>assert.deepEqual(read(file),registered[i]));
   } finally {
     rmSync(root,{recursive:true,force:true});
   }
