@@ -360,7 +360,7 @@
   }
 
   // Show credits for the exact active landscape/portrait files, not unrelated
-  // source photos. Restrict links to the recorded Commons work and CC license.
+  // source photos. Restrict links to the recorded work and allowed rights terms.
   function renderActivePhotoCredits(place) {
     const rows = [["image", ui("Stedsbilde","Imagem do lugar")], ["frontImage", ui("Stående bilde","Imagem vertical")]].map(([field, label]) => {
       const path = text(place?.[field]);
@@ -368,29 +368,31 @@
       const license = /^CC BY-SA (3\.0|4\.0)$/.exec(text(meta?.license));
       const norway = text(meta?.license) === "CC BY-SA 3.0 NO";
       const norwayDeed = "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en";
-      if (norway && (meta.source !== "wikimedia_commons" ||
-          meta.licenseUrl !== norwayDeed || meta.assetType !== "documentary_photo" ||
+      const commonsPD = text(meta?.license) === "Public domain" && meta?.source === "wikimedia_commons";
+      const pdMark = "https://creativecommons.org/publicdomain/mark/1.0/";
+      if ((norway || commonsPD) && (meta.source !== "wikimedia_commons" ||
+          meta.licenseUrl !== (norway ? norwayDeed : pdMark) || meta.assetType !== "documentary_photo" ||
           !text(meta.creator) || !text(meta.credit).includes(text(meta.creator)))) return "";
       const transformation = text(meta?.transformation || meta?.localCopyNote || meta?.note);
       const approvedPath = /^bilder\/places\/[a-z0-9_/-]+\.(webp|png|jpe?g)$/i.test(path) ||
         (/^criciuma_[a-z0-9_]+$/.test(text(place?.id)) &&
           /^bilder\/(?:steder\/criciuma|objects\/criciuma\/source-photos)\/[a-z0-9_/-]+\.(webp|png|jpe?g)$/i.test(path));
       if (!approvedPath || path.includes("..") ||
-          (!license && !norway) || !text(meta?.creator || meta?.author) || !text(meta?.credit) || !transformation) return "";
+          (!license && !norway && !commonsPD) || !text(meta?.creator || meta?.author) || !text(meta?.credit) || !transformation) return "";
       let source;
       try {
         const url = new URL(text(meta.sourcePage || meta.source));
         const commons = url.origin === "https://commons.wikimedia.org" && url.pathname.startsWith("/wiki/File:");
         const localHistory = url.origin === "https://lokalhistoriewiki.no" && url.pathname.startsWith("/wiki/Fil:");
         if ((!commons && !localHistory) || url.username || url.password) return "";
-        if (norway && (!commons || url.search || url.hash ||
+        if ((norway || commonsPD) && (!commons || url.search || url.hash ||
             !/^\/wiki\/File:[^/]+\.(?:jpe?g|png|tiff?|webp)$/i.test(decodeURIComponent(url.pathname)))) return "";
         source = url.href;
       } catch { return ""; }
       const illustration = meta.imageKind === "illustration" || meta.source === "history_go_editorial_illustration";
       const disclosure = illustration ? ui(" · Illustrasjon – ikke fotografi"," · Ilustração – não é fotografia") : "";
       const sourceLabel = illustration ? ui("Fotoreferanse","Referência fotográfica") : ui("Originalfoto","Foto original");
-      const licenseUrl = norway ? norwayDeed : `https://creativecommons.org/licenses/by-sa/${license[1]}/`;
+      const licenseUrl = norway ? norwayDeed : commonsPD ? pdMark : `https://creativecommons.org/licenses/by-sa/${license[1]}/`;
       const displayTransformation = text(localizedMediaLabel(place, field, "transformation")) || transformation;
       return `<li class="hg-active-photo-credit"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(meta.credit)}${disclosure} · <a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a> · <a href="${licenseUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(meta.license)}</a><p>${escapeHtml(displayTransformation)}</p></li>`;
     }).filter(Boolean);

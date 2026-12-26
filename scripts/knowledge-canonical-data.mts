@@ -555,9 +555,19 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
     mergePreservedKnowledgeUnits({ units, concepts, terms, stories }, snapshot);
   }
 
-  // Film registration is a review-only candidate with activation "none".
-  // The explicit preview/trial command below may compare registries, but the
-  // normal canonical build must not silently materialize pending source rows.
+  // The project owner authorized Knowledge-only registration. Quiz remains inactive.
+  const filmSource = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_source_v1.json'));
+  if (filmSource.registration_status !== 'approved_knowledge_only' || filmSource.activation !== 'none') {
+    throw new Error('Film Knowledge registration is not approved for Knowledge-only delivery');
+  }
+  const film = mergeFilmRegistration(
+    {units: [...units.values()], concepts: [...concepts.values()], terms: [...terms.values()]},
+    {units: [], concepts: [], terms: []},
+    filmSource, normalize,
+  ).registries;
+  for (const unit of film.units) units.set(unit.knowledge_unit_id, unit);
+  for (const concept of film.concepts) concepts.set(concept.concept_id, concept);
+  for (const term of film.terms) terms.set(term.term_id, term);
   for (const [relative, data] of fileData) await writeOrCheck(path.resolve(ROOT, relative), data, changedFiles);
   const unitList = [...units.values()].sort((a, b) => a.knowledge_unit_id.localeCompare(b.knowledge_unit_id, 'en'));
   const conceptList = [...concepts.values()].sort((a, b) => a.concept_id.localeCompare(b.concept_id, 'en'));
@@ -751,7 +761,25 @@ async function runFilmKnowledgePreview(): Promise<void> {
   const scope = Object.values(supplemental);
   const load = (file: string) => readJson<JsonObject>(file);
   const unitRegistries = await Promise.all([UNIT_REGISTRY_PATH, ...scope.map(config => path.join(KNOWLEDGE_ROOT, clean(config.knowledge_units)))].map(load));
-  const units = unitRegistries.flatMap(registry => registry.units);
+  // Rehearse from the pre-registration view, but only remove exact approved
+  // records. Changed, missing or multiply-owned identities fail the audit.
+  const approved = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_source_v1.json'));
+  const removeApproved = (files: JsonObject[], kind: 'units' | 'concepts' | 'terms', id: string): JsonObject[] => {
+    if (approved.registration_status !== 'approved_knowledge_only') return files;
+    const expected = new Map<string, JsonObject>(approved[kind].map((row: JsonObject) => [row[id], row]));
+    const seen = new Set<string>();
+    const result = files.map(file => ({...file, [kind]: file[kind].filter((row: JsonObject) => {
+      const key = row[id];
+      if (!expected.has(key)) return true;
+      if (seen.has(key) || !isDeepStrictEqual(expected.get(key), row)) throw new Error('Registered Film identity drift: ' + key);
+      seen.add(key);
+      return false;
+    })}));
+    if (seen.size !== expected.size) throw new Error('Missing approved Film ' + kind);
+    return result;
+  };
+  const baseUnitRegistries = removeApproved(unitRegistries, 'units', 'knowledge_unit_id');
+  const units = baseUnitRegistries.flatMap(registry => registry.units);
   const preview = buildFilmPreview({review, units, emner: catalog, manifestFiles: manifestFiles(manifest)}, stableId, normalize);
   const trial = process.argv.includes('--film-knowledge-registration-trial');
   if (!trial && !process.argv.includes('--film-knowledge-registration-preview')) {
@@ -763,17 +791,19 @@ async function runFilmKnowledgePreview(): Promise<void> {
   const plan = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_registration_plan_phase38_v1.json'));
   const conceptRegistries = await Promise.all([CONCEPT_REGISTRY_PATH, ...scope.map(config => path.join(KNOWLEDGE_ROOT, clean(config.concepts)))].map(load));
   const termRegistries = await Promise.all([TERM_REGISTRY_PATH, ...scope.map(config => path.join(KNOWLEDGE_ROOT, clean(config.terms)))].map(load));
-  const concepts = conceptRegistries.flatMap(registry => registry.concepts);
-  const terms = termRegistries.flatMap(registry => registry.terms);
+  const baseConceptRegistries = removeApproved(conceptRegistries, 'concepts', 'concept_id');
+  const baseTermRegistries = removeApproved(termRegistries, 'terms', 'term_id');
+  const concepts = baseConceptRegistries.flatMap(registry => registry.concepts);
+  const terms = baseTermRegistries.flatMap(registry => registry.terms);
   const candidate = buildFilmRegistrationCandidate({preview, terminology, plan, concepts, terms}, stableId, normalize, digest);
   if (!trial) {
     console.log(JSON.stringify(candidate, null, 2));
     return;
   }
 
-  const [baseUnitFile, ...unitSupplements] = unitRegistries;
-  const [baseConceptFile, ...conceptSupplements] = conceptRegistries;
-  const [baseTermFile, ...termSupplements] = termRegistries;
+  const [baseUnitFile, ...unitSupplements] = baseUnitRegistries;
+  const [baseConceptFile, ...conceptSupplements] = baseConceptRegistries;
+  const [baseTermFile, ...termSupplements] = baseTermRegistries;
   const base = {units: baseUnitFile.units, concepts: baseConceptFile.concepts, terms: baseTermFile.terms};
   const supplementalRows = {
     units: unitSupplements.flatMap(file => file.units),

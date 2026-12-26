@@ -1,3 +1,5 @@
+import { placeSheetLabel } from "../translated-label";
+
 type PlaceLike = Record<string, any>;
 
 type HistoryLayer = Record<string, any>;
@@ -57,7 +59,7 @@ export function renderCanonicalHistoryHtml(inputPlace: PlaceLike): string {
 
   return `
     <section class="hg-section hg-place-section hg-place-history-section" data-hg-place-sheet-owner="history">
-      <h3>Historiske lag</h3>
+      <h3>${escapeHtml(placeSheetLabel("ui.placeSheet.historyLayers", "Historiske lag"))}</h3>
       <div class="hg-place-timeline">
         ${layers.map(item => {
           const period = text(item?.period || item?.year || item?.date);

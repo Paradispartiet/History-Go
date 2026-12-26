@@ -13,6 +13,10 @@ on:
       - 'tests/film-knowledge-registration-candidate.test.mjs'
       - 'data/education/film_academy_knowledge_terminology_review_phase39_v1.json'
       - 'data/education/film_academy_knowledge_registration_plan_phase38_v1.json'
+      - 'data/knowledge/knowledge_manifest.json'
+      - 'data/knowledge/subjects/film_tv/**'
+      - 'data/knowledge/concepts.generated.json'
+      - 'data/knowledge/terms.generated.json'
       - 'scripts/knowledge-canonical-data.mts'
       - 'tests/film-knowledge-preview.test.mjs'
       - '.github/workflows/film-knowledge-preview.yml'
@@ -114,7 +118,7 @@ jobs:
           git diff --exit-code -- data/knowledge data/quiz data/fag data/education
           test -z "$(git status --porcelain --untracked-files=all -- data/knowledge data/quiz data/fag data/education)"
 
-      - name: Verify pending Film candidates match preview and remain inactive
+      - name: Verify approved Film candidates match preview and stay quiz-inactive
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -124,6 +128,7 @@ jobs:
           const candidate = read('data/education/film_academy_knowledge_source_v1.json');
           const decisions = read('data/education/film_academy_knowledge_owner_decisions_phase39b_v1.json');
           assert.equal(candidate.activation,'none');
+          assert.equal(candidate.registration_status,'approved_knowledge_only');
           assert.equal(preview.canonicalWriteAllowed,false);
           assert.equal(decisions.activation,'none');
           assert.equal(decisions.canonicalWriteAllowed,false);
@@ -142,8 +147,13 @@ jobs:
           const supplemental = Object.values(read(root+'knowledge_manifest.json').runtime?.subjectCanonicalRegistries ?? {});
           for (const [file,key,id] of [['knowledge_units','units','knowledge_unit_id'],['concepts','concepts','concept_id'],['terms','terms','term_id']]) {
             const files = [file+'.generated.json', ...supplemental.map(config=>config[file])];
-            const registered = new Set(files.flatMap(file=>read(root+file)[key].map(row=>row[id])));
-            for (const row of candidate[key]) assert.ok(!registered.has(row[id]),'Pending candidate unexpectedly registered: '+row[id]);
+            const rows = files.flatMap(file=>read(root+file)[key]);
+            for (const row of candidate[key]) {
+              const matches = rows.filter(entry=>entry[id]===row[id]);
+              assert.equal(matches.length,1,'Expected one canonical registration: '+row[id]);
+              assert.deepEqual(matches[0],row);
+              if (key==='units') assert.ok(!row.quiz_refs&&!row.delivery_surfaces.includes('quiz'));
+            }
           }
           NODE
           git diff --exit-code -- data/knowledge data/quiz data/fag data/education reports/knowledge-id-backfill.json
