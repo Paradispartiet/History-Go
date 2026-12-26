@@ -1,0 +1,51 @@
+{
+  "schema": "history_go_portrait_repair_audit_v1",
+  "base_commit": "1ef039e92926b84cc198e22a5ffed4181b95622e",
+  "scope": "Four nonexistent PNG references only, plus candidate discovery request",
+  "people_ids": [
+    "marit_bjorgen",
+    "therese_johaug",
+    "kjetil_andre_aamodt",
+    "lasse_kjus"
+  ],
+  "missing_assets": [
+    "bilder/kort/people/marit_bjorgen.PNG",
+    "bilder/kort/people/therese_johaug.PNG",
+    "bilder/kort/people/kjetil_andre_aamodt.PNG",
+    "bilder/kort/people/lasse_kjus.PNG"
+  ],
+  "evidence": {
+    "image_tree_sha": "f85b237a6a2eec2e319a058963494f266802fb6f",
+    "image_tree_entries": 3707,
+    "image_tree_truncated": false,
+    "matching_assets": 0,
+    "canonical_source": "data/people/sport/oslo/people_sport_oslo.json",
+    "runtime_shard": "data/runtime/people-all/part-003.json",
+    "place_open": "data/runtime/place-open/holmenkollen_nasjonalanlegg.json"
+  },
+  "changes": "Only image and cardImage values pointing to absent assets are cleared. Existing initial placeholders remain. Names, identities, descriptions, years, places and working portraits are preserved.",
+  "previous_request": {
+    "schema": "history_go_people_image_batch_request_v1",
+    "request_id": "holmenkollen_portraits_12_20261214",
+    "place_id": "",
+    "people_ids": "birger_ruud,thorleif_haug,maren_lundby,petter_northug,gjermund_eggen,lauritz_bergendahl,matti_nykanen,anette_sagen,johannes_thingnes_bo,ole_einar_bjorndalen,vegard_ulvang,oddvar_bra",
+    "limit": 12,
+    "max_candidates_per_person": 5,
+    "candidate_mode": "preserve_existing_and_add_new",
+    "publication": "draft_pr_candidates_only",
+    "requested_at": "2026-12-14",
+    "purpose": "Discover lawful portrait candidates for twelve Holmenkollen identities verified to have no canonical or fallback portrait. Preserve all existing candidates. No approval or asset application.",
+    "source_queue": "docs/research/people-holmenkollen-portrait-candidates-20261214.json",
+    "no_automatic_approval": true
+  },
+  "approvals_created": 0,
+  "new_images_published": 0,
+  "checks": {
+    "json_parse": "PASS",
+    "exact_old_reference_counts": "PASS",
+    "unrelated_fields_preserved": "PASS",
+    "generator_parity": "NOT_RUN",
+    "final_head_ci": "NOT_RUN"
+  },
+  "next": "Existing candidate workflow discovers lawful alternatives on merge, without approval or application."
+}
