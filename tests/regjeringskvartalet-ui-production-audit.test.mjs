@@ -424,7 +424,9 @@ try {
   assert.equal(await fagverk.locator('#fagverkPlaceChapters > a[href*="chapter="]').count(), 3);
   assert.equal(await fagverk.locator('#fagverkPlaceChapters > a[href*="domain="]').count(), 2);
   assert.equal(await fagverk.locator('#fagverkPlaceEmner a').count(), 4);
-  assert.equal(await fagverk.locator('#fagverkPlaceSources a').count(), 4);
+  assert.equal(await fagverk.locator('#fagverkPlaceSources > li:not(.hg-active-photo-credit) > a').count(), 4);
+  assert.equal(await fagverk.locator('#fagverkPlaceSources .hg-active-photo-credit').count(), 1);
+  assert.equal(await fagverk.locator('#fagverkPlaceSources .hg-active-photo-credit a').count(), 2);
   const bispelokketLensHref = await fagverk.locator('#fagverkPlaceLenses a').first().getAttribute('href');
   assert.match(bispelokketLensHref, /^fagverk\.html\?subject=by&domain=[^&]+&emne=em_by_[^&]+&place=bispelokket$/);
   await Promise.all([

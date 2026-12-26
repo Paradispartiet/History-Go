@@ -4,8 +4,8 @@
   "visual": {
     "designCode": "science_miniature"
   },
-  "lat": -28.7032,
-  "lon": -49.4071,
+  "lat": -28.7036769,
+  "lon": -49.4066088,
   "r": 180,
   "category": "vitenskap",
   "year": 1959,
@@ -39,8 +39,8 @@
       "hvorfor SATC hører hjemme i Criciúmas samlede byfortelling"
     ]
   },
-  "coordStatus": "needs_source",
-  "coordSource": "criciuma_official_address_candidate:rua_pascoal_meller_73_bairro_universitario",
+  "coordStatus": "verified_geometry",
+  "coordSource": "OpenStreetMap relation 11807313 v1; named full campus outer ring; verified institutional address",
   "source_urls": [
     "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/article/view/264",
     "https://revistavincci.satc.edu.br/index.php/Revista-Vincci/about/contact",
@@ -54,6 +54,20 @@
   "cityId": "criciuma",
   "country": "BR",
   "region": "Santa Catarina",
-  "coordType": "candidate_display_marker",
-  "coordNote": "Official main address resolved at Rua Pascoal Meller 73, Bairro Universitário. The campus has multiple access points, so an exact campus polygon or documented principal entrance is still required before verification."
+  "coordType": "campus_area_anchor",
+  "coordNote": "Arealanker beregnet fra den navngitte campusens lukkede ytre OSM-ring og kontrollert innenfor egen flate, utenfor nabocampus. Det gamle punktet lå innenfor campus, ikke påvist feil institusjon; reproduserbart flatesentrum brukes som områdeanker. Institusjonen oppgir besøksavtale for teknologisenteret. Ingen inngang, besøksrute eller aktiv GPS-innsjekk. Fysisk besøk er eksplisitt sperret; opprinnelig radius beholdt som områdevisning, ikke fysisk innsjekk. OSM-grensen er kartlagt flate, ikke offentlig rettslig oppmåling.",
+  "physicalVisitDisabled": true,
+  "locatorType": "institutional_area",
+  "sourceProvider": "osm",
+  "sourceObjectId": "osm:relation:11807313",
+  "geocodeAccuracy": "semantic_anchor",
+  "coordRole": "area_anchor",
+  "coordVerifiedAt": "2026-12-23",
+  "address": {
+    "street": "Rua Pascoal Meller",
+    "number": "73",
+    "postcode": "88805-380",
+    "city": "Criciúma",
+    "country": "BR"
+  }
 }

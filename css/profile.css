@@ -1686,3 +1686,41 @@ body.hg-app .hg-popup.match-profile-popup .hg-popup-inner,
   line-height:1.4;
   color:rgba(255,255,255,.76);
 }
+
+
+.hg-social-meet-profile-preview [data-hg-social-profile-name] {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid rgba(247,226,163,.42);
+  border-radius: 9px;
+  color: #fff;
+  background: #171511;
+  font: inherit;
+}
+.hg-social-meet-profile-preview [data-hg-social-profile-name]:focus-visible {
+  outline: 2px solid #f7e2a3;
+  outline-offset: 2px;
+}
+.hg-social-meet-profile-preview [data-hg-social-profile-name-save] {
+  min-height: 44px;
+  justify-self: start;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #201b10;
+  background: #f7e2a3;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hg-social-meet-profile-preview [data-hg-social-profile-name-save]:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+.hg-social-meet-profile-preview [data-hg-social-profile-name-save]:focus-visible {
+  outline: 2px solid #f7e2a3;
+  outline-offset: 2px;
+}

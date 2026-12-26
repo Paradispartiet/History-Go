@@ -41,6 +41,9 @@ class SocialMeetSafetyService:
         actor = self._actor(auth_user_id)
         actor_profile_id = _require_profile_id(actor)
         self._validate_target(actor_profile_id, request.blocked_profile_id, action="block")
+        self._validate_related_invite(
+            actor_profile_id, request.blocked_profile_id, request.related_invite_id
+        )
         return self._safety_repository.create_block(actor_profile_id, request)
 
     def remove_block(self, auth_user_id: UUID, block_id: UUID) -> BlockView:
@@ -83,6 +86,9 @@ class SocialMeetSafetyService:
     def create_report(self, auth_user_id: UUID, request: CreateReportRequest) -> ReportReceipt:
         actor_profile_id = _require_profile_id(self._actor(auth_user_id))
         self._validate_target(actor_profile_id, request.reported_profile_id, action="report")
+        self._validate_related_invite(
+            actor_profile_id, request.reported_profile_id, request.related_invite_id
+        )
         report = self._safety_repository.create_report(actor_profile_id, request)
         return ReportReceipt(
             report_id=report.report_id,
@@ -174,6 +180,22 @@ class SocialMeetSafetyService:
 
     def _actor(self, auth_user_id: UUID) -> SocialMeetProfileRecord:
         return self._identity_repository.get_or_create_for_user(auth_user_id)
+
+    def _validate_related_invite(
+        self,
+        actor_profile_id: UUID,
+        target_profile_id: UUID,
+        invite_id: UUID | None,
+    ) -> None:
+        if invite_id is None:
+            return
+        if not self._safety_repository.invite_matches_participants(
+            invite_id, actor_profile_id, target_profile_id
+        ):
+            raise SocialMeetDomainError(
+                code="invalid_related_invite",
+                detail="The related meeting invitation is unavailable",
+            )
 
     def _validate_target(
         self,

@@ -47,17 +47,25 @@ try{
   const page=await browser.newPage({viewport:{width,height:width===390?844:width===768?1024:width===1024?768:900},deviceScaleFactor:1});
   const errs=[];
   page.on("pageerror",error=>errs.push(String(error.message).slice(0,240)));
-  let booted=false;
+  const criticalFailures=[];
+  page.on("requestfailed",request=>{
+   const url=new URL(request.url());
+   if(url.hostname==="unpkg.com" || url.hostname==="basemaps.cartocdn.com" || url.origin==="http://127.0.0.1:"+port)
+    criticalFailures.push({path:url.origin+url.pathname,error:request.failure()?.errorText});
+  });
+  let booted=false,bootStage="domContentLoaded";
   try{
    await page.goto("http://127.0.0.1:"+port+"/index.html",{waitUntil:"domcontentloaded",timeout:28000});
-   await page.waitForFunction(()=>typeof window.openPlaceCard==="function"&&!!document.getElementById("pcFrontImage"),{timeout:16000});
+   bootStage="nativePlaceCard";
+   await page.waitForFunction(()=>typeof window.openPlaceCard==="function"&&!!document.getElementById("pcFrontImage"),undefined,{timeout:16000});
    // appReady fires before HGAppRouter.start(): opening the first PlaceCard
    // before routerReady races the initial route render, which closes that card.
    // The normal onboarding flow also requires both readiness signals.
+   bootStage="appAndRouterReady";
    await page.waitForFunction(()=>
      window.__HG_APP_READY__===true && window.__HG_ROUTER_STARTED__===true,
-     {timeout:25000});
-   booted=true;
+     undefined,{timeout:25000});
+   booted=true;bootStage="onboarding";
    // Close the actual app onboarding using its public start button before taking screenshots.
    await page.locator("#hgOnboardingModal .hg-onb-primary").click({timeout:1800}).catch(async()=>{
      await page.evaluate(()=>window.HGOnboarding?.close?.());
@@ -68,7 +76,20 @@ try{
    // A delayed first-visit modal can reopen after the first dismissal.
    // Use its actual close control; do not hide it with test-only CSS.
    await page.evaluate(()=>document.querySelector("#hgOnboardingModal .hg-onb-close")?.click());
-  }catch(e){report.blockers.push({width,reason:"Native index/app boot unavailable",error:String(e).slice(0,380),pageErrors:errs.slice(0,6)});}
+  }catch(e){
+   const readiness=await page.evaluate(()=>({
+    documentReady:document.readyState,appReady:window.__HG_APP_READY__??null,
+    routerReady:window.__HG_ROUTER_STARTED__??null,openPlaceCard:typeof window.openPlaceCard,
+    pcFrontImage:!!document.getElementById("pcFrontImage"),maplibre:typeof window.maplibregl,
+    appLoadError:window.__HG_APP_LOAD_ERROR__?.message?.slice(0,500)??null,
+    runtimeMissing:window.__HG_INDEX_RUNTIME_MISSING__??null,
+    bootStage:window.__HG_BOOT_STAGE__??null,lastErrorLabel:window.__HG_LAST_ERROR__?.label??null,
+    firstRouteScripts:Array.from(document.scripts).filter(s=>/\/(hg_unlocks|hgDebates|hgReads|answer-shuffle|quizzes|hgNavigator|nextUpRuntime|historical-routes|routes)\.js(?:\?|$)/.test(s.src)).map(s=>({file:new URL(s.src).pathname,loaded:s.dataset.hgLoaded==="1"}))
+   })).catch(()=>null);
+   const blocker={width,reason:"Native index/app boot unavailable",stage:bootStage,error:String(e).slice(0,380),pageErrors:errs.slice(0,6),readiness,criticalFailures:criticalFailures.slice(0,10)};
+   report.blockers.push(blocker);
+   console.error("APP_BOOT_BLOCKER",JSON.stringify(blocker));
+  }
   // Preserve every original phone/tablet case; add one real-place wide-layout case at each wider viewport.
   const viewportPlaces=width>768?[places.find(p=>p.id==="myralokka")||places[0]]:places;
   for(const place of viewportPlaces){
@@ -120,9 +141,18 @@ try{
       const hero=shell?.querySelector(".pc-sheet-hero"), article=shell?.querySelector(".pc-sheet-hero-media");
       const collections=shell?.querySelector(".pc-sheet-explore-grid");
       const rect=node=>{if(!node)return null;const r=node.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
-      const active=collections?.querySelector('.pc-collection:not([hidden]),#pcEventsBox:not([hidden])');
+      const sidebar=collections?.querySelector(".pc-side-stack");
+      const sources=Array.from(shell.querySelectorAll('.pc-collection[data-collection-id]:not([hidden]):not([aria-hidden="true"]):not(#pcBadgesIcon)'))
+        .filter(node=>node.dataset.collectionItemCount!=="0" && node.querySelector("img[src], .pc-round-emoji"));
+      const controls=Array.from(shell.querySelectorAll("[data-pc-editorial-round]"));
+      const missing=sources.filter(source=>!controls.some(slot=>slot.dataset.pcEditorialRound===source.id &&
+        slot.getBoundingClientRect().width>0 && slot.querySelector(".pc-editorial-round-button"))).map(node=>node.id);
       return {card:rect(card),shell:rect(shell),hero:rect(hero),article:rect(article),collections:rect(collections),
-       hasCollections:!!active,display:shell&&getComputedStyle(shell).display,
+       sidebarWidth:sidebar?.getBoundingClientRect().width,missing,
+       inline:controls.map(slot=>slot.dataset.pcEditorialRound),
+       heroZoom:!!hero?.querySelector("#pcHeaderHero > .pc-photo-expand"),
+       portraitZoom:!!article?.querySelector(":scope > .pc-photo-expand"),
+       display:shell&&getComputedStyle(shell).display,
        columns:shell&&getComputedStyle(shell).gridTemplateColumns,
        maxWidth:card&&getComputedStyle(card).maxWidth,
        titleFont:getComputedStyle(document.getElementById("pcTitle")).fontFamily,
@@ -131,10 +161,14 @@ try{
      if(!magazine.card||!magazine.shell||!magazine.hero||!magazine.article)problems.push("Magazine canonical owners missing");
      else {
       if(magazine.horizontalOverflow)problems.push("Magazine shell has horizontal overflow");
+      if(magazine.sidebarWidth!==0 || Math.abs(magazine.article.width-magazine.hero.width)>2)
+       problems.push("Article must span the cover width without a collection sidebar");
+      if(magazine.missing.length || new Set(magazine.inline).size!==magazine.inline.length)
+       problems.push("Missing or duplicate inline collection");
+      if(!magazine.heroZoom || !magazine.portraitZoom)problems.push("Missing zoom action on cover or portrait");
       if(width>=740){
-       if(magazine.display!=="grid"||magazine.maxWidth!=="1200px")problems.push("V9 magazine grid or wide-card rule not applied");
+       if(magazine.display!=="block"||magazine.maxWidth!=="1200px")problems.push("Full-width article or wide-card rule not applied");
        if(width>=1024&&magazine.card.width<Math.min(width-48,1150))problems.push("Wide PlaceCard still too narrow: "+magazine.card.width);
-       if(magazine.hasCollections&&(!magazine.collections||magazine.collections.left<magazine.article.right-2))problems.push("Collections not alongside article");
        if(Math.abs(magazine.hero.width-magazine.shell.width)>100)problems.push("Hero does not span the magazine");
       }else if(magazine.display==="grid")problems.push("Phone must retain single-column layout");
       if(!/Georgia/i.test(magazine.titleFont))problems.push("Magazine title typography not applied");
@@ -192,6 +226,34 @@ try{
        }catch(e){problems.push("Screenshot "+label+": "+String(e).slice(0,120));}
       }
       try{
+       // Exercise both actions on real photos before flipping the same card.
+       // Scrolling the source into view can hide it behind the pinned hero.
+       const pane=page.locator("#placeCard .pc-body");
+       await pane.evaluate(el=>el.scrollTo({top:0,behavior:"instant"}));
+       for (const selector of ["#pcHeaderHero", ".pc-sheet-hero-media"]) {
+        const zoom=page.locator(selector+" > .pc-photo-expand");
+        await zoom.click({timeout:4500}).catch(async error=>{
+         const hit=await zoom.evaluate(el=>{
+          const rect=el.getBoundingClientRect();
+          const target=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+          return target?.id || target?.getAttribute("class") || target?.nodeName;
+         });
+         throw Error("Zoom "+selector+" intercepted by "+hit+": "+error.message);
+        });
+        const viewer=page.locator("#pcImageViewer[open]");
+        await viewer.waitFor({timeout:2500});
+        const opened=await viewer.evaluate(async node=>{
+         const img=node.querySelector("img");
+         await img.decode();
+         return {src:img.currentSrc,fit:getComputedStyle(img).objectFit,caption:node.querySelector("p").textContent};
+        });
+        const expected=selector==="#pcHeaderHero"?place.image:place.frontImage;
+        if(!opened.src.endsWith(expected)||opened.fit!=="contain"||!opened.caption.trim())
+         problems.push("Zoom image or caption mismatch: "+selector);
+        await page.keyboard.press("Escape");
+        await viewer.waitFor({state:"hidden",timeout:2000});
+        if(await page.locator("#pcFrontCardFlip.is-flipped").count())problems.push("Zoom triggered flip");
+       }
        // DataHub fetches real QuizCard manifests asynchronously. Never click until
        // the first rendered reverse face is ready, or the card can be reset mid-flip.
        await page.waitForFunction(()=>{
@@ -199,7 +261,7 @@ try{
          const content=document.querySelector("#pcQuizCardContent");
          return card?.classList.contains("has-quiz-card") && !!content && !content.hidden &&
            !!content.querySelector(".pc-rendered-quiz-card");
-       },{timeout:10000});
+       },undefined,{timeout:10000});
        await page.waitForTimeout(250);
        const flipCard=page.locator("#pcFrontCardFlip");
        const bounds=await flipCard.boundingBox();

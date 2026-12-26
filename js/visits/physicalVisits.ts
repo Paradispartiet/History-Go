@@ -18,6 +18,7 @@ export type PlaceLike = {
 
 export type PhysicalVisitFailureReason =
   | "missing_place_id"
+  | "physical_visit_disabled"
   | "persistence_unavailable"
   | "persistence_failed";
 
@@ -64,6 +65,8 @@ export type PhysicalVisitRuntimeWindow = Window & typeof globalThis & {
     to: { lat: number; lon: number }
   ) => number;
   getPlaceDistanceTargets?: (place: PlaceLike) => unknown;
+  PLACES?: PlaceLike[];
+  HGPlaceOpen?: { getPlace?: (id: unknown) => PlaceLike | null };
 };
 
 export type LegacyVisitWriter = ((placeId: string) => unknown) | null;
@@ -104,6 +107,14 @@ export function createPhysicalVisitService(
   const record = (place: PlaceLike | unknown): PhysicalVisitRecordResult => {
     const placeId = asPlaceId(place);
     if (!placeId) return { ok: false, reason: "missing_place_id" };
+    const suppliedPlace = place && typeof place === "object" ? place as PlaceLike : null;
+    const openedPlace = runtime.HGPlaceOpen?.getPlace?.(placeId);
+    const indexedPlace = runtime.PLACES?.find((entry) => normalizePlaceId(entry) === placeId);
+    if (suppliedPlace?.physicalVisitDisabled === true ||
+        openedPlace?.physicalVisitDisabled === true ||
+        (indexedPlace as PlaceLike | undefined)?.physicalVisitDisabled === true) {
+      return { ok: false, reason: "physical_visit_disabled", placeId };
+    }
     if (isVisited(placeId)) return { ok: true, alreadyVisited: true, placeId };
     if (typeof legacySaveVisited !== "function") {
       return { ok: false, reason: "persistence_unavailable", placeId };
@@ -151,6 +162,7 @@ export function getPhysicalVisitGate(
   place: PlaceLike
 ): PhysicalVisitGateResult {
   const fallbackRadius = Number(place?.r || 150);
+  if (place?.physicalVisitDisabled === true) return { ok: false, d: null, r: fallbackRadius, reason: "no_anchor" };
   if (runtime.TEST_MODE) return { ok: true, d: null, r: fallbackRadius };
 
   const pos = typeof runtime.getPos === "function" ? runtime.getPos() : null;

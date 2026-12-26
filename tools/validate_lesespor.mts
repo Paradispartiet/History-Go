@@ -1,7 +1,8 @@
 #!/usr/bin/env node
+import { existsSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 type Obj = Record<string, unknown>;
 type Item = Obj & {
@@ -100,6 +101,19 @@ const badgeCategories = new Set(
   strings(badgeIndex.files).map((file) => path.basename(file, '.json')),
 );
 const knownPlaces = placeIdsFromIndex(placesIndex);
+// Use the same strict admission rule as PlaceOpen, without adding city rows
+// to the global map index. Resolve from the project root for source and dist.
+const { loadDigitalCityPlaces }: {
+  loadDigitalCityPlaces(options: {
+    exists: (relative: string) => boolean;
+    readJson: (relative: string) => unknown;
+  }): { places: Array<{ id: string }> };
+} = await import(pathToFileURL(absolute('scripts/lib/digital-city-places.mjs')).href);
+const { places: digitalPlaces } = loadDigitalCityPlaces({
+  exists: (relative) => existsSync(absolute(relative)),
+  readJson: (relative) => JSON.parse(readFileSync(absolute(relative), 'utf8')),
+});
+for (const place of digitalPlaces) knownPlaces.add(place.id);
 const seenItemFiles = new Map<string, string[]>();
 const scopes = new Set<string>();
 

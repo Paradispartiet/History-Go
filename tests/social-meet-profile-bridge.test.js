@@ -103,3 +103,61 @@ run().catch(error => {
   console.error(error);
   process.exitCode = 1;
 });
+
+async function testOwnAliasEditor(){
+  const dom=new JSDOM('<!doctype html><body><div id="social-meet-server-status"></div></body>',{
+    url:'https://history-go.test/',runScripts:'outside-only'
+  });
+  const w=dom.window;
+  const first={profileId:'public-profile-a',profileVisibility:'discoverable',
+    consentVersion:'social_meet_identity_v1',displayName:'Historieutforsker'};
+  let serverState={...first}, calls=[];
+  w.HG_PublicProfileReadModel={
+    getReadModel:()=>({identity:{displayName:'Lokalt ikke publisert'}}),
+    validate:()=>({publicSafe:true})
+  };
+  w.HG_SocialMeetAdapter={
+    backendMode:()=> 'fastapi',
+    health:()=>({ok:true,mode:'fastapi'}),
+    getMyProfile:async()=>({ok:true,profile:{...serverState}}),
+    updateMyDisplayName:async update=>{
+      calls.push(update);
+      serverState={...serverState,displayName:update.displayName};
+      return {ok:true,profile:{...serverState}};
+    },
+    upsertMyProfile:async()=>{throw new Error('Must not republish profile');}
+  };
+  w.eval(script);
+  await tick();
+  const mount=w.document.getElementById('social-meet-server-status');
+  const input=mount.querySelector('[data-hg-social-profile-name]');
+  assert(input,'discoverable server-owned profile has explicit name editor');
+  assert.strictEqual(input.value,'Historieutforsker');
+  assert(!w.localStorage.getItem('hg_social_meet_server_profile_state_v1').includes('Historieutforsker'));
+  input.value='  Valgt navn  ';
+  input.dispatchEvent(new w.Event('input',{bubbles:true}));
+  assert.strictEqual(calls.length,0,'editing alone cannot publish');
+  mount.querySelector('[data-hg-social-profile-name-save]').click();
+  await tick(); await tick();
+  assert.strictEqual(calls.length,1);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(calls[0])),{
+    displayName:'Valgt navn',expectedDisplayName:'Historieutforsker',
+    expectedProfileId:'public-profile-a',previewConfirmed:true
+  });
+  assert.strictEqual(mount.querySelector('[data-hg-social-profile-name]').value,'Valgt navn');
+  assert(!w.localStorage.getItem('hg_social_meet_server_profile_state_v1').includes('Valgt navn'));
+
+  // A different auth session must fetch its own alias, never hydrate the old name.
+  serverState={...first,profileId:'public-profile-b',displayName:'Annen profil'};
+  w.dispatchEvent(new w.CustomEvent('aha:auth-ready'));
+  await tick(); await tick();
+  assert.strictEqual(mount.querySelector('[data-hg-social-profile-name]').value,'Annen profil');
+  assert(!mount.textContent.includes('Valgt navn'));
+  serverState={...serverState,profileVisibility:'private'};
+  await w.HG_SocialMeetProfileBridge.refresh();
+  assert.equal(w.HG_SocialMeetProfileBridge.buildProfilePayload().payload.displayName,'Annen profil');
+  assert.equal(mount.querySelector('[data-hg-social-profile-name]'),null);
+  dom.window.close();
+}
+
+testOwnAliasEditor().catch(error=>{console.error(error);process.exitCode=1;});

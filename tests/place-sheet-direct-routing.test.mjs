@@ -107,8 +107,10 @@ test("Phase 4 promotion remains separate from the full automatic queue after Pha
 test("direct Kilder request is promoted before the normal late batch and full-ready still completes", async () => {
   const dom = createDom();
   const { window } = dom;
-  const place = { id: "direct_place", name: "Direct Place", placeTier: "standard", popupDesc: "Om stedet" };
+  const place = { id: "direct_place", name: "Direct Place", placeTier: "standard", popupDesc: "Om stedet", source_summary: { safe_sources: ["Byarkivet"] } };
   installFixture(window, place);
+  // JSDOM does not implement native modal opening; Chromium verifies the real dialog.
+  window.HTMLDialogElement.prototype.showModal = function () { this.setAttribute("open", ""); };
 
   const states = [];
   window.addEventListener("hg:place-sheet-state", event => {
@@ -127,7 +129,10 @@ test("direct Kilder request is promoted before the normal late batch and full-re
     && (state.sections?.news === "pending" || state.sections?.news === "loading")
   ));
   assert.equal(promotedBeforeNews, true, "direct Kilder must settle before the normal news/reading batch completes");
-  assert.equal(window.__lastScrolledSection, "sources", "direct routing must finish by scrolling to the promoted section");
+  const dialog = window.document.querySelector('#placeCard > dialog[data-hg-place-sheet-section="sources"]');
+  assert.ok(dialog?.open, "direct routing must open the promoted source dialog");
+  assert.match(dialog.textContent, /Byarkivet/);
+  assert.notEqual(window.__lastScrolledSection, "sources", "opening sources must not scroll the reading pane");
 
   await waitFor(() => window.HGPlaceSheetState?.snapshot()?.phase === "full-ready");
   const finalState = window.HGPlaceSheetState.snapshot();

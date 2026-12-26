@@ -47,13 +47,19 @@ const report = {schema:"history_go_dnt_c44_native_route_browser_v1",
 let browser;
 try {
   browser = await chromium.launch({headless:true});
-  for(const [name,width,height] of [["mobile",390,844],["desktop",1280,900]]) {
+  for(const [name,width,height] of [["mobile",390,844],["tablet",768,1024],["desktop",1280,900]]) {
     const context = await browser.newContext({
       viewport:{width,height},locale:"nb-NO",serviceWorkers:"block",
       permissions:[],deviceScaleFactor:1
     });
     const page = await context.newPage();
     const errors = [], caseResult = {name,width,height,outcome:"PENDING"};
+    await page.addInitScript(() => {
+      window.__sourceDialogEvents = [];
+      for (const eventName of ["close", "cancel"]) document.addEventListener(eventName, event => {
+        if (event.target?.matches?.("dialog.pc-sheet-sources")) window.__sourceDialogEvents.push({event:eventName, reason:event.target.returnValue, placeId:event.target.dataset.placeId});
+      }, true);
+    });
     page.on("pageerror",error=>errors.push(error.message));
     try {
       const res = await page.goto(base+"index.html#/map",{waitUntil:"domcontentloaded",timeout:40000});
@@ -78,8 +84,12 @@ try {
       const sourceNav = page.locator('#placeCard [data-hg-place-sheet-jump="sources"]');
       await sourceNav.waitFor({state:"visible",timeout:20000});
       assert.equal(await sourceNav.innerText(),"Kilder");
+      const panel = page.locator('#placeCard dialog[data-hg-place-sheet-section="sources"]');
+      assert.equal(await panel.isVisible(),false,"source list must not be visible in the card");
+      assert.equal(await sourceNav.getAttribute("aria-haspopup"),"dialog");
+      const scroller = page.locator("#placeCard > .pc-body");
+      const initialScroll = await scroller.evaluate(el=>el.scrollTop);
       await sourceNav.click({timeout:15000});
-      const panel = page.locator('#placeCard [data-hg-place-sheet-section="sources"]');
       await panel.waitFor({state:"visible",timeout:15000});
       assert.match(await panel.innerText(),/Kilder/);
       const image = panel.locator(".hg-place-source-photo img");
@@ -131,6 +141,13 @@ try {
       assert.equal(overlayIsOpen,false,"Welcome modal must not obstruct Sources");
       const shot = artifactPath+"/"+name+"-real-route.png";
       await page.screenshot({path:shot,fullPage:true});
+      await panel.locator("[data-hg-place-sources-close]").click();
+      await panel.waitFor({state:"hidden"});
+      assert.equal(await scroller.evaluate(el=>el.scrollTop),initialScroll,"closing sources must preserve reading position");
+      await sourceNav.click();
+      await panel.waitFor({state:"visible"});
+      await page.keyboard.press("Escape");
+      await panel.waitFor({state:"hidden"});
       caseResult.screenshot=shot;
       caseResult.outcome="PASS";
       caseResult.welcome_dismissed=true;
@@ -149,6 +166,7 @@ try {
       process.exitCode=1;
     }finally{
       caseResult.page_errors=errors.slice(0,8);
+      caseResult.source_dialog_state=await page.evaluate(()=>{const root=document.getElementById("placeCard"),d=root?.querySelector("dialog.pc-sheet-sources");return {events:window.__sourceDialogEvents,open:d?.open,placeId:d?.dataset.placeId,cardId:root?.dataset.currentPlaceId,cardClass:root?.className,hidden:root?.getAttribute("aria-hidden")};}).catch(()=>null);
       report.cases.push(caseResult);
       await context.close();
     }

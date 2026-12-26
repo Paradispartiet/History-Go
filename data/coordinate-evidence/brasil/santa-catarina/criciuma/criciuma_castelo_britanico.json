@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_castelo_britanico",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_08/criciuma_castelo_britanico.json",
+  "evidenceStatus": "rejected",
+  "coordinateDecision": "needs_geometry",
+  "mainOwnerBlob": "83132b372e290aa915149440b46f5d275c9e3378",
+  "previousCoordinate": {
+    "lat": -28.64038,
+    "lon": -49.37595,
+    "r": 90,
+    "coordStatus": "needs_source",
+    "coordSource": "criciuma_official_address_candidate:rua_antonio_pavan_mina_do_toco",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Official street and district resolved. Exact building polygon or entrance object is still required."
+  },
+  "currentCoordinate": {
+    "lat": -28.64038,
+    "lon": -49.37595,
+    "r": 90,
+    "coordStatus": "invalid",
+    "coordSource": "Viva Criciúma destination, Integratur UNESC/AMREC and OSM named node 9008715120 v1; reject inherited marker",
+    "coordType": "invalid_legacy_marker_no_replacement",
+    "coordNote": "Det arvede punktet med radius 90 m ligger omtrent 601–628 meter fra tre uavhengige navngitte kartreferanser til Castelo Britânico Persevere ved Rua Antônio Pavan, Mina do Toco. Referansene har forskjellig presisjon og ingen bekreftet besøksinngang. Det arvede punktet avvises; ingen ny koordinat, dør, adgang eller GPS-innsjekk er godkjent."
+  },
+  "physicalVisitDisabled": true,
+  "decision": {
+    "canBecomeVerified": false,
+    "reason": "The three named venue references identify a different area more than 600 m from the inherited 90 m marker; none is a pedestrian entrance."
+  },
+  "comparisonEvidence": {
+    "placeId": "criciuma_castelo_britanico",
+    "old": {
+      "point": [
+        -28.64038,
+        -49.37595
+      ],
+      "r": 90,
+      "status": "needs_source"
+    },
+    "mapped_points": {
+      "municipal_destination": [
+        -28.6369191,
+        -49.371224
+      ],
+      "regional_directory": [
+        -28.6361283,
+        -49.3717167
+      ],
+      "osm_named_node": [
+        -28.6363228,
+        -49.3717271
+      ]
+    },
+    "meters_from_legacy": {
+      "municipal_destination": 600.68,
+      "regional_directory": 627.85,
+      "osm_named_node": 611.04
+    },
+    "meters_between_sources": {
+      "osm-viva": 82.51,
+      "osm-integratur": 21.65,
+      "viva-integratur": 100.22
+    },
+    "legacy_nearest_named_road_node_distance_and_way_version": [
+      23.11,
+      1199614048,
+      1,
+      "Rua Beijamin Pelegrim"
+    ],
+    "conclusion": "Reject legacy marker for this venue; not enough to select a pedestrian entrance or replace the coordinates.",
+    "canBecomeVerified": false
+  },
+  "osmFreshCheck": {
+    "date": "2026-12-23",
+    "id": 9008715120,
+    "version": 1,
+    "lat": -28.6363228,
+    "lon": -49.3717271,
+    "name": "Castelo Britânico",
+    "credit": "© OpenStreetMap contributors, ODbL",
+    "sha256": "cdae05faf66dd8dc17860e45b785d85e25d77ffe441e20daccb4dc2ca4af5057"
+  },
+  "sources": [
+    {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/37",
+      "title": "Kommunal turistportal: navngitt plasseringsreferanse i Rua Antônio Pavan"
+    },
+    {
+      "url": "https://maps.app.goo.gl/QzAeJ6HyGHZAiqx26",
+      "title": "Den kommunale kartknappens destinasjon (ikke inngang)"
+    },
+    {
+      "url": "https://integratursc.com.br/local/7912d1d0-8df8-46f2-9032-31807ee875a1",
+      "title": "Integratur UNESC/AMREC regionalt register"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/node/9008715120.json",
+      "title": "OSM node 9008715120 v1, navngitt POI (ODbL)"
+    },
+    {
+      "url": "https://www.castelobritanico.com.br/gruposturismo",
+      "title": "Operatørens grupperegel skiller bussens vendelomme fra port; ingen dørkoordinat"
+    }
+  ],
+  "limits": [
+    "Coordinates kept unchanged and invalid, no replacement geometry.",
+    "Named OSM node is not physical access.",
+    "Operator group directions are not a validated pedestrian entrance or unrestricted public access.",
+    "No GPS and no digital opt-in. No third-party media copied."
+  ]
+}

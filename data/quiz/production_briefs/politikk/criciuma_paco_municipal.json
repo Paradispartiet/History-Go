@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "politikk",
+  "targetId": "criciuma_paco_municipal",
+  "reviewed_at": "2026-12-18",
+  "sources": {
+    "paco": {
+      "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma, Sobre Paço Municipal Marcos Rovaris."
+    },
+    "oe15": {
+      "url": "https://doe.criciuma.sc.gov.br/files/doe-1324-25-08-2015.pdf#page=3",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Diário Oficial 1324, side 3, brannsikring i rådhuset."
+    },
+    "reopening": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-1899-11-01-2018.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Diário Oficial 1899, dokumentasjon av gjeninnvielsen 6. januar 2018."
+    },
+    "oe17": {
+      "url": "https://doe.criciuma.sc.gov.br/files/doe-1772-28-06-2017.pdf#page=17",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Diário Oficial 1772, side 17, avgrensning av rådhusets omgivelser i 2017."
+    },
+    "park": {
+      "url": "https://www.viva.criciuma.sc.gov.br/pontoturistico/29",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: parkens oppgradering i 2020"
+    },
+    "expo": {
+      "url": "https://www.faed.udesc.br/arquivos/id_submenu/2229/dissertacao__renato_de_araujo_monteiro___completa.pdf#page=150",
+      "source_type": "scholarly",
+      "review_status": "reviewed",
+      "review_note": "Historisk studie knytter rådhusinnvielsen til Expo 100; ikke ordinær åpning."
+    }
+  },
+  "selected_curriculum": {
+    "emne_ids": [
+      "em_pol_byrakrati_forvaltning",
+      "em_pol_kommune_byraadsmodell",
+      "em_pol_krisestyring_samordning",
+      "em_pol_lov_dokument_arkiv",
+      "em_pol_regulering_planlegging",
+      "em_pol_symbolsk_makt"
+    ],
+    "method_ids": [
+      "met_pol_forvaltningsanalyse",
+      "met_pol_dokumentanalyse",
+      "met_pol_rettslig_analyse"
+    ],
+    "topic_hook_ids": [
+      "politiske_symboler"
+    ],
+    "thinker_ids": [
+      "pierre_bourdieu"
+    ],
+    "works": []
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/politikk/",
+      "data/quizcards/politikk/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. V19s ti kildepåstander og V93s rådhustidslinje beholdes. Rådhuset er ikke parken eller monumentet."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett om kommunal funksjon, brann og forvaltning, avgrensning i plansaker og dokumentbevis."
+  },
+  "held_back_candidates": [
+    "Eksakt offentlig ståpunkt og faktisk tilgjengelighet",
+    "Fullført brannsikring uten sluttkontroll",
+    "Parkens grenser som avgrensning for selve rådhuset"
+  ],
+  "claims": [
+    {
+      "claim_id": "claim_criciuma_paco_municipal_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Paço Municipal Marcos Rovaris er sete for kommunens utøvende ledelse.",
+      "source_ids": [
+        "paco"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_kommune_byraadsmodell"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Jubileumsinnvielsen var i 1980. En senere omtale skiller dette fra ordinær publikumsmottakelse i 1981.",
+      "source_ids": [
+        "paco",
+        "expo"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_symbolsk_makt"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Innvielsen inngikk i byens hundreårsmarkering.",
+      "source_ids": [
+        "paco"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_symbolsk_makt"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Rådhuset ble rammet av branner 27. mai og 7. juni 2015.",
+      "source_ids": [
+        "oe15"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_krisestyring_samordning"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Etter brannene ble den skadde bygningen stengt.",
+      "source_ids": [
+        "paco"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_krisestyring_samordning"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Rådhuset ble satt i stand og modernisert før gjenåpningen.",
+      "source_ids": [
+        "paco"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_byrakrati_forvaltning"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Gjeninnvielsen fant sted 6. januar 2018.",
+      "source_ids": [
+        "reopening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_lov_dokument_arkiv"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "I behandlingen av parkprosjektet avgrenset kommunens råd rådhusets omgivelser til det portugisiske steindekket rundt bygget.",
+      "source_ids": [
+        "oe17"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_regulering_planlegging"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Vedtaket beskrev steindekket fra Rua Domênico Sônego fram til bygning og langs sidene.",
+      "source_ids": [
+        "oe17"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_regulering_planlegging"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Også rådhusets indre gårdsrom var med i beskrivelsen.",
+      "source_ids": [
+        "oe17"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_regulering_planlegging"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_quiz_procure",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kunngjøringen avgrenser hasteoppdraget til faglig prosjektering av forebyggende brannsikring.",
+      "source_ids": [
+        "oe15"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_krisestyring_samordning"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_quiz_emergency",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kunngjøringen viser hvilke kommunale nødvedtak oppdraget begrunnes med, ikke at arbeidet ble ferdig samme dag.",
+      "source_ids": [
+        "oe15"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_lov_dokument_arkiv"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_quiz_dates",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Publiseringsdatoen 11. januar må skilles fra datoen 6. januar som kunngjøringen nevner.",
+      "source_ids": [
+        "reopening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_lov_dokument_arkiv"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_quiz_scope",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "2017-teksten skiller presentasjonen av et parkprosjekt fra en snevrere avgrensning rundt rådhuset.",
+      "source_ids": [
+        "oe17"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_regulering_planlegging"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_quiz_institution",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Bygningens rolle gir en kobling til én kommunal funksjon, ikke et fullstendig organisasjonskart.",
+      "source_ids": [
+        "paco"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_kommune_byraadsmodell",
+      "method_id": "met_pol_forvaltningsanalyse"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_quiz_receipt",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Et bestilt prosjekt og en gjenåpningsdato dokumenterer ikke alene en bestemt teknisk sluttkontroll.",
+      "source_ids": [
+        "oe15",
+        "reopening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_lov_dokument_arkiv",
+      "method_id": "met_pol_dokumentanalyse"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_quiz_compare",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kommunen beskriver ulike hendelser for rådhuset og parken selv om de ligger i samme kompleks.",
+      "source_ids": [
+        "paco",
+        "park",
+        "reopening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_regulering_planlegging"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_quiz_trace",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Dokumentet gir en materiell og stedfestet referanse; det gir ikke et ferdig kontrollert areal eller dagens tilgang.",
+      "source_ids": [
+        "oe17"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_regulering_planlegging",
+      "method_id": "met_pol_rettslig_analyse"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_quiz_sequence",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kildene dekker ulike ledd; prosjekteringen kunngjøres etter brannene og før gjenåpningen.",
+      "source_ids": [
+        "paco",
+        "oe15",
+        "reopening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_krisestyring_samordning"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_quiz_access",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En adresse og en eldre avgrensning av steindekket dokumenterer ikke dagens brukbare inngang eller et trygt GPS-punkt.",
+      "source_ids": [
+        "paco",
+        "oe17"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_regulering_planlegging"
+    },
+    {
+      "claim_id": "claim_criciuma_paco_municipal_quiz_legitimacy",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Det første arrangementet gjaldt innvielsen under jubileet; det andre markerte at bygget ble tatt i bruk igjen.",
+      "source_ids": [
+        "paco",
+        "reopening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_pol_symbolsk_makt",
+      "topic_hook_id": "politiske_symboler",
+      "thinker_id": "pierre_bourdieu"
+    }
+  ]
+}

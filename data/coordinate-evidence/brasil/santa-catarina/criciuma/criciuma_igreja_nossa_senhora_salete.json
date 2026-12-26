@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_igreja_nossa_senhora_salete",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_05/criciuma_igreja_nossa_senhora_salete.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.6800541,
+    "lon": -49.3442322,
+    "r": 75,
+    "coordStatus": "verified",
+    "coordSource": "Navngitt OSM way241032309 v4 + Viva Criciúma kulturarv #5 og bispedømmets menighetsprofil, digitalt bygningsanker.",
+    "coordType": "mapped_building_center",
+    "coordNote": "Senter i den navngitte lukkede kartlagte kirkebygningen. Kommunens kartlenke gir navngitt menighets-POI innenfor samme polygon, ca. 13,49 m fra senter. Det tidligere punktet ligger ca. 428,75 m fra bygningssenteret. Bispedømmet bekrefter matriseidentitet og adresse i Próspera. Bygningsvisning, ikke inngang, trinnfri adkomst eller GPS-registrering. Fysisk sperre og radius uendret."
+  },
+  "previousCoordinate": {
+    "lat": -28.6767,
+    "lon": -49.3464,
+    "r": 75,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_official_address_candidate:rua_general_osvaldo_pinto_da_veiga_510",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Det arvede punktet er ca. 442 m fra kommunens navngitte kartmål og 401 m fra nærmeste yttervegg i OpenStreetMap. Det er ikke et gyldig besøksmål. Bispedømmet bekrefter adressen, men dagens offentlige ganginngang og trinnfri adkomst er ikke dokumentert."
+  },
+  "identity": {
+    "currentName": "Igreja Matriz Nossa Senhora da Salete",
+    "resolvedIdentity": "Igreja Matriz Nossa Senhora da Salete, menighetens matrise i Próspera, ikke annen Salete-kirke eller tidligere trekapell.",
+    "identityStatus": "resolved",
+    "locatorTypeCandidate": "building",
+    "requiresSplit": false
+  },
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/241032309",
+      "role": "Lukket navngitt OSM kirkebygningspolygon; digitalt bygningssenter, ikke publikumsdør.",
+      "objectId": "way:241032309",
+      "version": 4,
+      "timestamp": "2016-09-03T04:12:12Z",
+      "sha256": "e729a5451189d2e4df03678b7ea4282d036c1fff57844a5cc6bceef8ad65e414",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/5",
+      "role": "Kommunal kulturarvoppføring, identitet, adresse og kartlenke; ingen inngangsgodkjenning.",
+      "sha256": "a1f2cc73cab5480e7f53f52297e2052ee5b6e50fc739d1a0677f78a50ebf59f0"
+    },
+    {
+      "url": "https://maps.app.goo.gl/ufK4sNopxeddU8J47",
+      "role": "Kommunens lenkede navngitte kart-POI innenfor bygningspolygon, ikke inngang.",
+      "resolvedMapUrl": "https://www.google.com/maps/place/Par%C3%B3quia+Nossa+Senhora+da+Salete/@-28.6802205,-49.3444853,18.5z/data=!4m6!3m5!1s0x9521788d38271b85:0xbe8c4ec774c4e60f!8m2!3d-28.6801724!4d-49.3442014!16s%2Fg%2F1td346my?entry=tts&ucbcb=1"
+    },
+    {
+      "url": "https://www.diocesecriciuma.com.br/paroquia/paroquia-nossa-senhora-da-salete-criciuma-sc-prospera",
+      "role": "Uavhengig dokumentasjon av kirkeidentiteten.",
+      "sha256": "298b43a34b485fba70e701e71132fef7f138bdc772f86cc13965ad21aee36c70"
+    }
+  ],
+  "coordinateCandidates": [
+    {
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm:way:241032309",
+      "lat": -28.6800541,
+      "lon": -49.3442322,
+      "coordRole": "building_center",
+      "canApplyToPlace": true,
+      "applied": true
+    }
+  ],
+  "osmResponseSha256": "e729a5451189d2e4df03678b7ea4282d036c1fff57844a5cc6bceef8ad65e414",
+  "sourceAttribution": "© OpenStreetMap contributors, ODbL; official sources link-only",
+  "distancesM": {
+    "oldToBuildingCenter": 428.75,
+    "officialMapPOIToCenter": 13.49
+  },
+  "geoEvidence": {
+    "directApi": "https://api.openstreetmap.org/api/0.6/way/241032309/full",
+    "polygonAreaApproxM2": 1355.9089437649448,
+    "centroidInside": true,
+    "officialPoiWithinMappedPolygon": true
+  },
+  "decision": {
+    "canBecomeVerified": true,
+    "blockedReason": "",
+    "nextAction": "Kun digital bygningsvisning; behold fysisk sperre, ingen inngang eller GPS."
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "scope": "Avgrenset kandidat: digitalt visningsanker for allerede publisert sted. Ingen ny fysisk tillatelse.",
+  "limitations": [
+    "Ingen dokumentert offentlig ganginngang, fysisk feltkontroll, trinnfri adkomst eller aktiv GPS-radius.",
+    "Kartgeometri og POI dokumenterer identitet, ikke aktuell offentlig adgang."
+  ],
+  "baselineOwnerBlob": "b34a622ff8dce76620aeea68ffd67188cf9d3323"
+}

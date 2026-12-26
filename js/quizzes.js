@@ -299,6 +299,7 @@ function findNextSet(setList, currentSetId) {
 
   let _loaded = false;
   let _loading = null;
+  let _legacyLoading = null;
 
   const _byTarget = new Map();     // targetId -> questions[]
   const _byTargetSets = new Map(); // targetId -> setMeta[]
@@ -388,24 +389,27 @@ for (const entry of sets) {
     return sets.some(entry => entry?.file && s(entry.targetId) === tid);
   };
 
-  async function getTargetSetMetadata(tid) {
+  async function getTargetSetMetadata(tid, { summaryOnly = false } = {}) {
     if (!_loaded) {
       const { sets } = await loadManifestData();
       const scoped = await expandSetMetadata(sets.filter(entry => entry?.file && s(entry.targetId) === tid));
       if (scoped.length) return scoped.sort((a,b) => (a.order||0)-(b.order||0));
-      // Legacy question lists and unresolved compact metadata retain global fallback.
+      // Passive summaries (NextUp, popup previews) need legacy question metadata,
+      // not the contents of every unrelated canonical set. Explicit quiz starts
+      // retain the existing full fallback and share the same legacy index.
+      if (summaryOnly) {
+        await ensureLegacyQuestionsLoaded();
+        return [];
+      }
       await ensureLoaded();
     }
     return _byTargetSets.get(tid) || [];
   }
 
-  async function ensureLoaded() {
-    if (_loaded) return;
-    if (_loading) return _loading;
-
-    _loading = (async () => {
-      const { files, sets } = await loadManifestData();
-
+  function ensureLegacyQuestionsLoaded() {
+    if (_legacyLoading) return _legacyLoading;
+    _legacyLoading = (async () => {
+      const { files } = await loadManifestData();
       const lists = await Promise.all(
         files.map(async (f) => {
           try {
@@ -417,16 +421,25 @@ for (const entry of sets) {
           }
         })
       );
-
-      const flat = lists.flat();
-      flat.forEach((q) => {
+      lists.flat().forEach((q) => {
         _all.push(q);
         indexQuestion(q);
       });
+    })().catch(error => {
+      _legacyLoading = null;
+      throw error;
+    });
+    return _legacyLoading;
+  }
 
+  async function ensureLoaded() {
+    if (_loaded) return;
+    if (_loading) return _loading;
 
+    _loading = (async () => {
+      const { sets } = await loadManifestData();
+      await ensureLegacyQuestionsLoaded();
 
-      
 // ---- INDEX SET METADATA ----
 // Støtter både:
 // A) ferdig ekspandert manifest: { targetId, file, set_id, order }
@@ -1495,7 +1508,7 @@ if (perfect) {
       return { targetId: tid, mode: "none", hasAny: false, totalSets: 0, completedSets: 0, remainingSets: 0, isComplete: false };
     }
 
-    const setList = await getTargetSetMetadata(tid);
+    const setList = await getTargetSetMetadata(tid, { summaryOnly: true });
     if (setList.length) {
       const progress = safeParse("hg_quiz_sets_v1", {});
       const completedSets = countCompletedSets(setList, progress);

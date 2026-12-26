@@ -1,0 +1,341 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "criciuma_casa_londres",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_01/criciuma_casa_londres.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Historisk handels- og boliggård på Praça Nereu Ramos med dokumentert butikkskilt, skredderfag og selskapets avvikling i registeret. Ingen påstand om aktiv forretning nå.",
+    "anchorType": "shop",
+    "placeObjectDistinction": "Gården er et fysisk kulturminne. Casa Londres som bedrift, Joquinhas redskaper, torget og katedralen er særskilte enheter.",
+    "temporalScope": {
+      "start": "Bygningen fra 1920-årene; butikken oppgitt etablert 1966, registrert 31.05.1967.",
+      "end": "Selskapets registrerte avvikling 15.02.2019; senere fysisk bruk er ikke avklart.",
+      "precision": "uncertain",
+      "rationale": "Bygningshistorie, etableringsår, juridisk registrering og senere faktisk bruk må holdes adskilt."
+    },
+    "sourceIds": [
+      "source_londres_viva",
+      "source_londres_jubilee",
+      "source_londres_photo",
+      "source_londres_registry"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_arbeid_verdiskaping",
+      "siteSpecificRationale": "Skredderen Joquinha og de bevarte redskapene ved jubileet viser fagarbeidets plass i butikkens egen fortelling; produksjonsvolum og lønn er ukjent.",
+      "caseIds": [
+        "case_casa_londres_handel_arbeid_byrom"
+      ]
+    },
+    {
+      "emneId": "em_naering_eiendom_kapital_byutvikling",
+      "siteSpecificRationale": "Den toetasjes bygningen kombinerte bolig og handel ved torget, før restaurering i 1986 og vern i 2003. Verken leie, verdi eller eierandel er oppgitt.",
+      "caseIds": [
+        "case_casa_londres_handel_arbeid_byrom"
+      ]
+    },
+    {
+      "emneId": "em_naering_forbruk_marked",
+      "siteSpecificRationale": "Jubileumsreportasjen dokumenterer at butikken markerte sin historie; arkivfotoet dokumenterer kundevendt skilting, ikke etterspørsel eller salgsvolum.",
+      "caseIds": [
+        "case_casa_londres_handel_arbeid_byrom"
+      ]
+    },
+    {
+      "emneId": "em_naering_handel_butikk_byrom",
+      "siteSpecificRationale": "Fotografiet fra 1977–78 viser butikkskiltet bak steinleggerne under etableringen av gågateområdet; endringen kan ikke tilskrives butikkens resultater uten salgsdata.",
+      "caseIds": [
+        "case_casa_londres_handel_arbeid_byrom"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_londres_viva",
+      "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+      "sourceLocation": "Stedshistorikk, avsnitt om bygning, bruk og utbedring.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "mixed",
+      "provenance": "Kommunens kulturminneside Viva Criciúma.",
+      "limitations": "Ingen dokumentert nåværende handelsaktivitet, virksomhet, inntekt eller besøksinngang."
+    },
+    {
+      "id": "source_londres_council",
+      "url": "https://comccri.blogspot.com/2017/11/?m=0",
+      "sourceLocation": "Verneregister, rad 4, 814/SA/2003 og eierform.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "historical",
+      "provenance": "Kulturrådets publiserte oversikt fra 2017.",
+      "limitations": "Privat i oversikten er ikke bevis for nåværende eier, vilkår eller kostnader."
+    },
+    {
+      "id": "source_londres_photo",
+      "url": "https://revistades.jur.puc-rio.br/index.php/revistades/article/download/2098/764/9695#page=14",
+      "sourceLocation": "Trykt s. 360–361, figur 6 og avsnitt om calçadão.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "historical",
+      "provenance": "Forskningsartikkel, arkivfoto fra Arquivo Histórico Municipal Pedro Milanez.",
+      "limitations": "Synlig butikk og veiarbeid dokumenterer ikke kundetall eller salg."
+    },
+    {
+      "id": "source_londres_jubilee",
+      "url": "https://engeplus.com.br/noticia/memoria/2008/memoria-casa-londres-completa-42-anos",
+      "sourceLocation": "Jubileumsreportasje 04.09.2008, første og andre avsnitt.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-18",
+      "temporalCoverage": "historical",
+      "provenance": "Engeplus' samtidige reportasje om feiringen og skredderredskapene.",
+      "limitations": "1966 er reportasjens etableringsår; replikaen beviser ikke verkstedets opprinnelige plass eller nåværende utstilling."
+    },
+    {
+      "id": "source_londres_registry",
+      "url": "https://brasilapi.com.br/api/cnpj/v1/83652792000106",
+      "sourceLocation": "Feltene nome_fantasia, razao_social, data_inicio_atividade, descricao_situacao_cadastral, data_situacao_cadastral og descricao_motivo_situacao_cadastral.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "current",
+      "provenance": "BrasilAPI videresender selskapsregisterdata for CNPJ 83.652.792/0001-06, eksakt navn og by kontrollert 23.12.",
+      "limitations": "Registeropplysning om avregistrert selskap, ikke primær fysisk observasjon av dagens lokale, nåværende eier eller butikkens stengedag."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_casa_londres_handel_arbeid_byrom",
+      "claim": "Gården og virksomheten dokumenterer handelsbruk ved sentralt torg gjennom uavhengige historiske kilder: bolig og næringslokaler, butikkskilt, fagredskaper og juridisk avvikling. Dette er ikke en måling av faktisk lønnsomhet.",
+      "unitOfAnalysis": {
+        "unit": "Den historiske handelsgården og den navngitte Casa Londres-virksomheten.",
+        "boundary": "Handelslokalet i gården, arbeidshistorie og gateforbindelse. Ikke hele Criciúmas sentrum eller nåværende leietakere.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "Bygningen fra 1920-årene; butikken oppgitt etablert 1966, registrert 31.05.1967.",
+          "end": "Selskapets registrerte avvikling 15.02.2019; senere fysisk bruk er ikke avklart.",
+          "precision": "uncertain",
+          "rationale": "Bygningshistorie, etableringsår, juridisk registrering og senere faktisk bruk må holdes adskilt."
+        },
+        "sourceIds": [
+          "source_londres_viva",
+          "source_londres_jubilee",
+          "source_londres_photo",
+          "source_londres_registry"
+        ]
+      },
+      "actors": [
+        {
+          "name": "João Manoel da Rocha (Joquinha)",
+          "roleOrInterest": "Jubileumsreportasjen beskriver hans skreddererfaring og saks i jubileumsutstillingen.",
+          "economicPosition": "Fagarbeid knyttet til bedriftens historie; kilden spesifiserer ikke lønn, kontrakt eller eierandel.",
+          "sourceIds": [
+            "source_londres_jubilee"
+          ]
+        },
+        {
+          "name": "Eierfamiliene i gården",
+          "roleOrInterest": "Kommunen beskriver familiebolig ovenpå og ulike virksomheter på gateplanet.",
+          "economicPosition": "Kombinerte bolig- og næringsbruk; konkret leieavtale, eierandel og finansiering er ikke kjent.",
+          "sourceIds": [
+            "source_londres_viva",
+            "source_londres_council"
+          ]
+        },
+        {
+          "name": "João M. da Rocha & Cia Ltda",
+          "roleOrInterest": "Registerformidlerens navngitte selskap med handelsnavnet CASA LONDRES.",
+          "economicPosition": "Registrert aktivitet fra 1967 og registrert frivillig avvikling i 2019. Regnskaper ikke tilgjengelige i kilden.",
+          "sourceIds": [
+            "source_londres_registry"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Handelslokaler på gateplanet og skredderens dokumenterte fagkunnskap og redskaper; vareinnsats og arbeidstimer ikke oppgitt.",
+            "sourceIds": [
+              "source_londres_viva",
+              "source_londres_jubilee"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Her lå handel ved torget. Joquinhas fagbakgrunn og utstilling i 2008 forteller om skredderarbeid; kildene skiller ikke alle produksjons- og salgsprosesser.",
+          "sourceIds": [
+            "source_londres_viva",
+            "source_londres_jubilee",
+            "source_londres_photo"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Historisk butikkvirksomhet og et dokumentert butikkskilt; jubileet formidlet fagarbeidets historie gjennom to redskaper.",
+            "sourceIds": [
+              "source_londres_photo",
+              "source_londres_jubilee"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Butikkens tilgjengelige gateplan og fagbakgrunn er dokumenterte forutsetninger for handelsvirksomhet; omsetning, fortjeneste og produktivitet er ikke målt.",
+          "sourceIds": [
+            "source_londres_viva",
+            "source_londres_jubilee",
+            "source_londres_registry"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_byhistorisk_naeringsanalyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Tilstedeværelse av gatehandel i kommunens omtale, det lesbare skiltet i arkivfotoet, redskaper omtalt i 2008 og datoene i registeroppslaget.",
+        "unit": "Dokumentert historisk observasjon eller registerdato, ikke kunder eller kroner.",
+        "period": "1920-årene til 2019 med kilder kontrollert i desember 2026.",
+        "comparability": "Skiller byggeår, etablering, registerstart, fotografert tilstedeværelse og avregistrering. De er forskjellige typer observasjoner.",
+        "dataLimitations": "Ingen salgstall, leier, arbeidstimer, lønnsdata eller telling av passanter. Ikke bevis for butikkens åpnings- eller stengedato.",
+        "sourceIds": [
+          "source_londres_viva",
+          "source_londres_photo",
+          "source_londres_jubilee",
+          "source_londres_registry"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Kulturrådet registrerte bygget som privat; juridisk selskapsstatus og bygningseierskap er ulike forhold. Nåværende kontroll er ukjent.",
+        "laborPosition": "Skreddererfaring er dokumentert om Joquinha, ikke arbeidskontrakter, ansatte, lønn eller arbeidsdeling.",
+        "beneficiaries": [
+          "Eierfamiliene brukte øvre etasje som bolig mens næringslokaler lå på gateplanet.",
+          "Butikkens jubileum formidlet dens yrkeshistorie til de som deltok; ingen besøkstall er dokumentert."
+        ],
+        "costRiskBearers": [
+          "Hvem som betalte utbedringene i 1986 eller bar senere vedlikeholdskostnader er ikke oppgitt.",
+          "Registeret dokumenterer frivillig avvikling, men ikke selskapets gjeld, tap eller årsaksforløp."
+        ],
+        "sourceIds": [
+          "source_londres_viva",
+          "source_londres_council",
+          "source_londres_jubilee",
+          "source_londres_registry"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Butikkens forretningsrisiko er ikke målt. Registeret dokumenterer avvikling uten forklaring på marked, kapital eller kostnader; vern dokumenterer ikke vedlikeholdsfinansiering.",
+          "sourceIds": [
+            "source_londres_registry",
+            "source_londres_council"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen måling av økonomiske eksterne virkninger fra gågata eller vern foreligger. Visuell samlokalisering i arkivfotografiet gir ikke årsakseffekt."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Sammenholder kommunens bygningshistorie, fotografiet fra 1977–78, jubileumsreportasjen og registrerte selskapsdatoer.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kildene dokumenterer historiske forhold; ingen kontrollert sammenligning viser at gågata økte salg eller hvorfor selskapet ble avviklet.",
+        "alternativeExplanations": [
+          "1966 kan vise faktisk etablering mens 1967 er juridisk registerstart.",
+          "Endringer i gatebildet kan sammenfalle med andre bedrifts- og markedsforhold, uten at årsak er kjent."
+        ],
+        "uncertainty": "Ingen omsetningsserie, sammenlignbar kontrollgate, verifisert dagens leietaker eller stengedag.",
+        "sourceIds": [
+          "source_londres_photo",
+          "source_londres_viva",
+          "source_londres_jubilee",
+          "source_londres_registry"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "former",
+    "statement": "Registerformidleren oppgir at det historiske navngitte selskapet er avregistrert fra 15.02.2019. Kommunens omtale gjelder kulturminnet. Dagens bruk og adkomst til lokalet er ikke bekreftet.",
+    "originalEconomicRoleRelationship": "Gårdens historiske handelsfunksjon og skredderhistorie er dokumentert; dette er ikke en påstand om at nåværende handel eller selve bygningen opphørte i 2019.",
+    "checkedAt": "2026-12-23",
+    "sourceIds": [
+      "source_londres_registry",
+      "source_londres_viva"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "criciuma_casa_londres",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/naeringsliv/criciuma_casa_londres.json",
+    "productionContext": "data/quiz/production_context/naeringsliv/criciuma_casa_londres.json",
+    "requiredInputs": [
+      "data/fag/naeringsliv/naeringslivpensum_canonical_v4_5.json",
+      "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
+      "data/fag/naeringsliv/fagkart_naeringsliv_canonical_v4_5.json",
+      "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+      "data/fag/naeringsliv/supersetQUIZMAL_naeringsliv.json",
+      "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Ti kronologipunkter og Saksa på loftet er kontrollert mot kildepakken; bygningsår, butikkhistorie, registrert start og avvikling holdes fra hverandre."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go, redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-23",
+    "notes": "A–H gjelder dokumentert økonomihistorie, ikke dagens handel, selskapets lønnsomhet, besøksinngang eller GPS."
+  }
+}

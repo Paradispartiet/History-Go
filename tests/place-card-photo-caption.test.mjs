@@ -24,3 +24,54 @@ test('photo caption is rendered as text rather than executable markup',()=>{
  render(host,{historicalOnly:true,historicalCaption:'2008 <img src=x onerror=alert(1)>'});
  assert.equal(host.querySelector('img'),null);assert.match(host.textContent,/2008 <img/);dom.window.close();
 });
+
+// Preserve the existing source allowlist and independently verify the exact
+// public-domain Commons attribution path for an actual corrected photo.
+const viewerSource=fs.readFileSync('js/ui/place-card-image-viewer.js','utf8');
+const fagSource=fs.readFileSync('js/fagverk-sted.js','utf8');
+const canonical=JSON.parse(fs.readFileSync('data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_04/tollpakkhuset.json','utf8'));
+function viewerCredit(place,field='image',actual=null){
+ const start=viewerSource.indexOf('  function originalCredit(image)');
+ const end=viewerSource.indexOf('  function updateCaption(image)',start);
+ assert.ok(start>=0&&end>start);
+ const baseURI='https://history.invalid/';
+ const context={URL,document:{baseURI},card:{dataset:{currentPlaceId:place.id}},window:{HGPlaceUnifiedSurface:{currentPlace:()=>place}}};
+ vm.createContext(context);vm.runInContext(viewerSource.slice(start,end),context);
+ return context.originalCredit({id:field==='image'?'pcHeaderImage':'pcFrontImage',currentSrc:actual||new URL(place[field],baseURI).href});
+}
+function fagCredit(place){
+ const start=fagSource.indexOf('  function renderActivePhotoCredits(place)');
+ const end=fagSource.indexOf('  function nbVisibleHeroCredit(place)',start);
+ const escapeHtml=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const context={URL,text:v=>String(v??'').trim(),ui:nb=>nb,escapeHtml,localizedMediaLabel:()=>undefined};
+ vm.createContext(context);vm.runInContext(fagSource.slice(start,end),context);
+ const dom=new JSDOM('<ul>'+context.renderActivePhotoCredits(place)+'</ul>');
+ const links=[...dom.window.document.querySelectorAll('li')].map(row=>({text:row.textContent,urls:[...row.querySelectorAll('a')].map(a=>a.href)}));dom.window.close();return links;
+}
+test('Commons public-domain documentary original and CC BY-SA portrait retain their exact visible credit links',()=>{
+ assert.equal(canonical.imageMeta.assetType,'documentary_photo');assert.equal(canonical.frontImageMeta.assetType,'documentary_photo');
+ for(const field of ['image','frontImage']){
+  const m=canonical[field+'Meta'],c=viewerCredit(canonical,field);
+  assert.ok(c);assert.equal(c.source,m.sourcePage);assert.equal(c.license,m.license);assert.equal(c.licenseUrl,m.licenseUrl);assert.equal(c.transformation,m.transformation);
+ }
+ const rows=fagCredit(canonical);assert.equal(rows.length,2);
+ for(const [i,field] of ['image','frontImage'].entries()){
+  const m=canonical[field+'Meta'];assert.deepEqual(rows[i].urls,[m.sourcePage,m.licenseUrl]);assert.ok(rows[i].text.includes(m.creator)&&rows[i].text.includes(m.transformation));
+ }
+});
+test('Commons PD links fail closed for unsafe or mismatched rights and provenance',()=>{
+ for(const patch of [
+  {source:'unknown'}, {assetType:'illustration'}, {creator:''}, {credit:'unrelated'}, {transformation:''},
+  {licenseUrl:'https://example.com/publicdomain/mark/1.0/'},
+  {sourcePage:'https://commons.wikimedia.org.evil.test/wiki/File:Tollbugata_1a_Oslo.jpg'},
+  {sourcePage:'https://evil@commons.wikimedia.org/wiki/File:Tollbugata_1a_Oslo.jpg'},
+  {sourcePage:'https://commons.wikimedia.org/wiki/File:Tollbugata_1a_Oslo.jpg?fake=1'},
+  {sourcePage:'https://commons.wikimedia.org/wiki/File:Tollbugata_1a_Oslo.jpg#fake'},
+  {sourcePage:'https://commons.wikimedia.org/wiki/File:fake.svg'},
+  {sourcePage:'https://commons.wikimedia.org/wiki/Category:Tollboden'}
+ ]){
+  const p={...canonical,imageMeta:{...canonical.imageMeta,...patch}};
+  assert.equal(viewerCredit(p),null,JSON.stringify(patch));assert.equal(fagCredit(p).length,1,JSON.stringify(patch));
+ }
+ assert.equal(viewerCredit(canonical,'image','https://history.invalid/other.webp'),null);
+});

@@ -1,0 +1,1018 @@
+{
+  "targetId": "criciuma_estacao_ferroviaria_replica",
+  "categoryId": "historie",
+  "sources": {
+    "early": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+    "tracks": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+    "demo": "https://fcc.criciuma.sc.gov.br/noticia/Replica-de-locomotiva-e-apresentada-no-Parque-das-Nacoes/6291",
+    "route": "https://fcc.criciuma.sc.gov.br/noticia/Uma-volta-ao-passado-Criciuma-recebe-primeiro-passeio-de-Maria-Fumaca-neste-mes/18423",
+    "later": "https://fcc.criciuma.sc.gov.br/noticia/Uma-volta-ao-passado-Criciuma-contara-com-novos-passeios-de-Maria-Fumaca/18456"
+  },
+  "production_context": {
+    "manifest_category": "historie",
+    "source_brief": "data/quiz/production_briefs/historie/criciuma_estacao_ferroviaria_replica.json",
+    "context_artifact": "data/quiz/production_context/historie/criciuma_estacao_ferroviaria_replica.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "his_tid_periodisering",
+      "his_kilder_arkiv_spor",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_historiske_lag_i_byrom",
+      "em_his_spor_materialitet",
+      "em_his_kulturminner_bevaring"
+    ],
+    "topic_hook_ids": [
+      "his_kulturminneutvelgelse_verdi",
+      "his_spor_materialitet",
+      "his_tidslag_samtidighet"
+    ],
+    "method_ids": [
+      "met_kildekritikk",
+      "met_hendelsesforlop_analyse",
+      "met_arkivlesning",
+      "met_sporlesning"
+    ],
+    "thinker_ids": [
+      "carlo_ginzburg"
+    ],
+    "works": [],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/historie/",
+        "data/quizcards/historie/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Eksisterende 11 kildepåstander og lesestoff gjenbrukes. Ingen aktiv stedsquiz funnet."
+      ],
+      "knowledge_migration": [
+        "Stabile ID-er for nye spørsmål; eksisterende steds- og tekst-claim-ID-er beholdt."
+      ]
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Originalstasjon, parkkopi og kildemetoder gir tre sett som ikke trenger gjentakelser."
+    },
+    "held_back_candidates": []
+  },
+  "sets": [
+    {
+      "set_id": "historie_criciuma_estacao_ferroviaria_replica_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Fra original til kopi",
+      "questions": [
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_01",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_1_q1",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva var Cresciúma i parkens togtilbud ifølge FCCs tidlige omtale?",
+          "options": [
+            "Startsted for regiontoget",
+            "Endestasjon for den gamle kullbanen",
+            "Startsted for den korte parkbanen",
+            "Inngang til jernbanemuseet i Tubarão"
+          ],
+          "answer": "Startsted for den korte parkbanen",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Cresciúma i parken er en kopi og oppgis som parkbanens startsted.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_01",
+          "claim_basis": "Cresciúma i parken er en kopi og oppgis som parkbanens startsted.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_6dcfb034f7ec",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_6dcfb034f7ec"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_02",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_1_q2",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken jernbane hørte originalstasjonen til?",
+          "options": [
+            "Estrada de Ferro Dona Tereza Cristina",
+            "Estrada de Ferro Central do Brasil",
+            "Estrada de Ferro Leopoldina",
+            "Estrada de Ferro Vitória a Minas"
+          ],
+          "answer": "Estrada de Ferro Dona Tereza Cristina",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Originalstasjonen hørte til Estrada de Ferro Dona Tereza Cristina.",
+          "difficulty": 1,
+          "emne_id": "em_his_historiske_lag_i_byrom",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_02",
+          "claim_basis": "Originalstasjonen hørte til Estrada de Ferro Dona Tereza Cristina.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_c84005301808",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_c84005301808"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_03",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_1_q3",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva daterer FCC til 1919?",
+          "options": [
+            "Byggingen av parkstasjonen",
+            "Åpningen av selve parken",
+            "Prøvekjøringen av kopilokomotivet",
+            "Innvielsen av originalstasjonen"
+          ],
+          "answer": "Innvielsen av originalstasjonen",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "FCC daterer innvielsen av originalstasjonen til 1919.",
+          "difficulty": 1,
+          "emne_id": "em_his_historiske_lag_i_byrom",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_03",
+          "claim_basis": "FCC daterer innvielsen av originalstasjonen til 1919.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_6515b3bdadfb",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_6515b3bdadfb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_05",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_1_q4",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva skjedde med originalbygningen etter at den ble tatt ut av bruk?",
+          "options": [
+            "Den ble flyttet til parken",
+            "Den ble revet",
+            "Den ble gjort om til museum",
+            "Den ble satt opp igjen i Tubarão"
+          ],
+          "answer": "Den ble revet",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Originalbygningen ble revet etter nedleggelsen.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_05",
+          "claim_basis": "Originalbygningen ble revet etter nedleggelsen.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_7c42e72163c4",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_7c42e72163c4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_06",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_1_q5",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken gate knytter FCC til den gamle skinnetraseen?",
+          "options": [
+            "Rua São José",
+            "Rua Henrique Lage",
+            "Avenida Centenário",
+            "Rua Lauro Müller"
+          ],
+          "answer": "Avenida Centenário",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "FCC skriver at Avenida Centenário kom der de gamle sporene gikk.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_06",
+          "claim_basis": "FCC skriver at Avenida Centenário kom der de gamle sporene gikk.",
+          "source": [
+            "tracks"
+          ],
+          "sources": [
+            {
+              "source_id": "tracks",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCC 2022: Avenida Centenário og sporenes tidligere trasé"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_b4f82c6cb850",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_b4f82c6cb850"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_08",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_1_q6",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva var forbildet for den lille parkbanens lokomotiv?",
+          "options": [
+            "Et tysk lokomotiv fra 1920-årene",
+            "Et fransk lokomotiv fra 1950-årene",
+            "Et brasiliansk lokomotiv fra 1980-årene",
+            "Et britisk lokomotiv fra 1890-årene"
+          ],
+          "answer": "Et tysk lokomotiv fra 1920-årene",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Parklokomotivet bygger på et tysk lokomotiv fra 1920-årene.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_08",
+          "claim_basis": "Parklokomotivet bygger på et tysk lokomotiv fra 1920-årene.",
+          "source": [
+            "route"
+          ],
+          "sources": [
+            {
+              "source_id": "route",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Uma-volta-ao-passado-Criciuma-recebe-primeiro-passeio-de-Maria-Fumaca-neste-mes/18423",
+              "title": "FCC april 2024: parkbanen og den annonserte avgangen fra Pinheirinho"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_68b215245395",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_68b215245395"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_09",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_1_q7",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket museum bygde kopilokomotivet sammen med kommunen og jernbanen?",
+          "options": [
+            "Gruvemuseet i Criciúma",
+            "Jernbanemuseet i Tubarão",
+            "Bymuseet i Siderópolis",
+            "Jernbanemuseet i São Paulo"
+          ],
+          "answer": "Jernbanemuseet i Tubarão",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Jernbanemuseet i Tubarão oppførte kopilokomotivet i samarbeid med kommune og jernbane.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_09",
+          "claim_basis": "Jernbanemuseet i Tubarão oppførte kopilokomotivet i samarbeid med kommune og jernbane.",
+          "source": [
+            "route"
+          ],
+          "sources": [
+            {
+              "source_id": "route",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Uma-volta-ao-passado-Criciuma-recebe-primeiro-passeio-de-Maria-Fumaca-neste-mes/18423",
+              "title": "FCC april 2024: parkbanen og den annonserte avgangen fra Pinheirinho"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_b9d2bdcae3db",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_b9d2bdcae3db"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_estacao_ferroviaria_replica_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Parkbanen og avgangen utenfor parken",
+      "questions": [
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_10",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_2_q1",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvor skulle den annonserte 2024-turen til Siderópolis starte?",
+          "options": [
+            "Cresciúma-stasjonen i parken",
+            "Gruvemuseet i Criciúma",
+            "Byens sentrale bussterminal",
+            "Jernbanens anlegg i Pinheirinho"
+          ],
+          "answer": "Jernbanens anlegg i Pinheirinho",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "I april 2024 oppga FCC jernbanens anlegg i Pinheirinho som planlagt avgangssted til Siderópolis, ikke parkstasjonen.",
+          "difficulty": 2,
+          "emne_id": "em_his_historiske_lag_i_byrom",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_10",
+          "claim_basis": "I april 2024 oppga FCC jernbanens anlegg i Pinheirinho som planlagt avgangssted til Siderópolis, ikke parkstasjonen.",
+          "source": [
+            "route"
+          ],
+          "sources": [
+            {
+              "source_id": "route",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Uma-volta-ao-passado-Criciuma-recebe-primeiro-passeio-de-Maria-Fumaca-neste-mes/18423",
+              "title": "FCC april 2024: parkbanen og den annonserte avgangen fra Pinheirinho"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_7ce024917688",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_7ce024917688"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_11",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_2_q2",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva fantes i stasjonskopien ifølge omtalen fra 2012?",
+          "options": [
+            "Et hotell",
+            "En kafé",
+            "Et lokomotivverksted",
+            "En kino"
+          ],
+          "answer": "En kafé",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "FCC omtalte en kafé i Cresciúma-kopien i 2012.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_11",
+          "claim_basis": "FCC omtalte en kafé i Cresciúma-kopien i 2012.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_d1cc788c4b31",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_d1cc788c4b31"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_04",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_2_q3",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Når ble originalstasjonen tatt ut av bruk ifølge FCCs første omtale?",
+          "options": [
+            "Rundt 1975",
+            "Rundt 1919",
+            "Rundt 1950",
+            "Rundt 2011"
+          ],
+          "answer": "Rundt 1975",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Originalen ble tatt ut av bruk rundt 1975.",
+          "difficulty": 2,
+          "emne_id": "em_his_historiske_lag_i_byrom",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_04",
+          "claim_basis": "Originalen ble tatt ut av bruk rundt 1975.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_d6748dff3c68",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_d6748dff3c68"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_07",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_2_q4",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvem fikk se lokomotivet på prøvekjøringen før åpningen?",
+          "options": [
+            "Alle som hadde kjøpt billett",
+            "Kullgruvearbeiderne på vei til skift",
+            "Pressen",
+            "Togreisende fra Siderópolis"
+          ],
+          "answer": "Pressen",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Kommunen viste parkens lokomotiv på en prøvekjøring for pressen før åpningen i september 2011.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_07",
+          "claim_basis": "Kommunen viste parkens lokomotiv på en prøvekjøring for pressen før åpningen i september 2011.",
+          "source": [
+            "demo"
+          ],
+          "sources": [
+            {
+              "source_id": "demo",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Replica-de-locomotiva-e-apresentada-no-Parque-das-Nacoes/6291",
+              "title": "FCC 2011: prøvekjøring for pressen før åpningen"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_d2010f1664ee",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_d2010f1664ee"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_park",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_2_q5",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "I hvilken bydel ligger Parque das Nações med stasjonskopien?",
+          "options": [
+            "Pinheirinho",
+            "Rio Maina",
+            "Santa Luzia",
+            "Próspera"
+          ],
+          "answer": "Próspera",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Kulturstiftelsens 150-dagersomtale plasserer Parque das Nações i bydelen Próspera.",
+          "difficulty": 2,
+          "emne_id": "em_his_historiske_lag_i_byrom",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_park",
+          "claim_basis": "Kulturstiftelsens 150-dagersomtale plasserer Parque das Nações i bydelen Próspera.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_6d4ff819ff3b",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_6d4ff819ff3b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_replica",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_2_q6",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvorfor er ikke Cresciúma-bygget den stasjonen som åpnet i 1919?",
+          "options": [
+            "Det står der som en senere kopi",
+            "Det er bare originalens flyttede lokomotiv",
+            "Det var først et verksted i Tubarão",
+            "Det er originalen med et nytt skilt"
+          ],
+          "answer": "Det står der som en senere kopi",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Den tidlige FCC-omtalen skiller den revne originalstasjonen fra stasjonskopien som ble bygget i parken.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_replica",
+          "claim_basis": "Den tidlige FCC-omtalen skiller den revne originalstasjonen fra stasjonskopien som ble bygget i parken.",
+          "source": [
+            "early",
+            "tracks"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+            },
+            {
+              "source_id": "tracks",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCC 2022: Avenida Centenário og sporenes tidligere trasé"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_97c151109712",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_97c151109712"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_rides",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_2_q7",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva skiller den korte parkturen fra den annonserte regionale turen?",
+          "options": [
+            "Begge er samme tur med ulike billettyper",
+            "Parkbanen stopper i Pinheirinho før den når parken",
+            "Parkbanen går i parken, regionturen til en annen by",
+            "Ingen av turene bruker skinner"
+          ],
+          "answer": "Parkbanen går i parken, regionturen til en annen by",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "FCC beskriver en kort parkbane og annonserer regionturen til Siderópolis separat.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_rides",
+          "claim_basis": "FCC beskriver en kort parkbane og annonserer regionturen til Siderópolis separat.",
+          "source": [
+            "route"
+          ],
+          "sources": [
+            {
+              "source_id": "route",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Uma-volta-ao-passado-Criciuma-recebe-primeiro-passeio-de-Maria-Fumaca-neste-mes/18423",
+              "title": "FCC april 2024: parkbanen og den annonserte avgangen fra Pinheirinho"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_706c7e18761c",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_706c7e18761c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_estacao_ferroviaria_replica_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Skiller kildene plan fra hendelse?",
+      "questions": [
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_visual",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_3_q1",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvorfor kan et bilde av Cresciúma-skiltet ikke dokumentere utseendet til en bevart originalstasjon?",
+          "options": [
+            "Skiltet stammer fra dagens bussterminal",
+            "Skiltet står på en gjenoppført kopi",
+            "Originalen ligger utenfor Brasil",
+            "Lokomotivet dekker enhver kilde til stedet"
+          ],
+          "answer": "Skiltet står på en gjenoppført kopi",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "FCC identifiserer huset med Cresciúma-skiltet som en rekonstruksjon av originalstasjonen, ikke den bevarte originalbygningen.",
+          "difficulty": 3,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_visual",
+          "claim_basis": "FCC identifiserer huset med Cresciúma-skiltet som en rekonstruksjon av originalstasjonen, ikke den bevarte originalbygningen.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_e1b48a969fcb",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_e1b48a969fcb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_land",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_3_q2",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva skjedde med den gamle traséen, ifølge FCCs jubileumssak?",
+          "options": [
+            "Den ble parkens korte jernbanesløyfe",
+            "Den ble flyttet til Siderópolis",
+            "Den ble bevart som byens operative kullbane",
+            "Den ga plass til Avenida Centenário"
+          ],
+          "answer": "Den ga plass til Avenida Centenário",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Da den gamle jernbanen langs traséen forsvant, ble det plass til Avenida Centenário ifølge FCCs tilbakeblikk.",
+          "difficulty": 3,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_land",
+          "claim_basis": "Da den gamle jernbanen langs traséen forsvant, ble det plass til Avenida Centenário ifølge FCCs tilbakeblikk.",
+          "source": [
+            "tracks"
+          ],
+          "sources": [
+            {
+              "source_id": "tracks",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+              "title": "FCC 2022: Avenida Centenário og sporenes tidligere trasé"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_08b4f3ce8322",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_08b4f3ce8322"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_demoLimit",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_3_q3",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva skiller prøvekjøringen for pressen fra parkens åpning?",
+          "options": [
+            "Prøvekjøringen var for regionturen i 2024",
+            "Parken stengte resten av året etter prøven",
+            "Prøvekjøringen fant sted før parken åpnet",
+            "Publikum tok regiontog fra parkstasjonen"
+          ],
+          "answer": "Prøvekjøringen fant sted før parken åpnet",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Pressevisningen ble holdt før den planlagte parkåpningen og beviser ikke ordinære avganger den dagen.",
+          "difficulty": 3,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_demoLimit",
+          "claim_basis": "Pressevisningen ble holdt før den planlagte parkåpningen og beviser ikke ordinære avganger den dagen.",
+          "source": [
+            "demo"
+          ],
+          "sources": [
+            {
+              "source_id": "demo",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Replica-de-locomotiva-e-apresentada-no-Parque-das-Nacoes/6291",
+              "title": "FCC 2011: prøvekjøring for pressen før åpningen"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_800676a8e6bb",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_800676a8e6bb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_length",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_3_q4",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Før åpningen nevnte FCC 680 meter. En senere omtale sier 800. Hvordan undersøker du forskjellen?",
+          "options": [
+            "Sjekk dato, hva som ble målt og eventuell omlegging",
+            "Ta gjennomsnittet som sikkert mål",
+            "Bruk det nyeste tallet som eksakt fasit for begge år",
+            "Anta at de to kildene gjelder hvert sitt lokomotiv"
+          ],
+          "answer": "Sjekk dato, hva som ble målt og eventuell omlegging",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Kildene oppgir ulike lengder til ulike tider. Forskjellen alene dokumenterer ikke at traseen ble bygd om.",
+          "difficulty": 3,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_length",
+          "claim_basis": "Kildene oppgir ulike lengder til ulike tider. Forskjellen alene dokumenterer ikke at traseen ble bygd om.",
+          "source": [
+            "demo",
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "demo",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Replica-de-locomotiva-e-apresentada-no-Parque-das-Nacoes/6291",
+              "title": "FCC 2011: prøvekjøring for pressen før åpningen"
+            },
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_ea66ce63e4e0",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_ea66ce63e4e0",
+            "ku_historie_forskjellen_alene_dokume_c64c0488e3"
+          ],
+          "method_id": "met_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_announcement",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_3_q5",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva trenger du for å bekrefte at den annonserte turen faktisk gikk fra Pinheirinho?",
+          "options": [
+            "En ny kopi av den opprinnelige annonsen",
+            "En omtale eller driftslogg fra selve avgangen",
+            "Et bilde av parkens lokomotiv",
+            "Et kart over jernbanen i hele regionen"
+          ],
+          "answer": "En omtale eller driftslogg fra selve avgangen",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Programmet dokumenterer den planlagte avgangen i Pinheirinho, ikke avgangsstedet for den gjennomførte turen.",
+          "difficulty": 3,
+          "emne_id": "em_his_historiske_lag_i_byrom",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_announcement",
+          "claim_basis": "Programmet dokumenterer den planlagte avgangen i Pinheirinho, ikke avgangsstedet for den gjennomførte turen.",
+          "source": [
+            "route",
+            "later"
+          ],
+          "sources": [
+            {
+              "source_id": "route",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Uma-volta-ao-passado-Criciuma-recebe-primeiro-passeio-de-Maria-Fumaca-neste-mes/18423",
+              "title": "FCC april 2024: parkbanen og den annonserte avgangen fra Pinheirinho"
+            },
+            {
+              "source_id": "later",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Uma-volta-ao-passado-Criciuma-contara-com-novos-passeios-de-Maria-Fumaca/18456",
+              "title": "FCCs senere april 2024-melding: oppfølging av regionale turer uten gjentatt avgangsadressen"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_a517eb6c1e0f",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_a517eb6c1e0f"
+          ],
+          "method_id": "met_hendelsesforlop_analyse",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_cafe",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_3_q6",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "En rapport fra 2012 beskriver en kafé i stasjonen. Hva bør du gjøre før du oppgir åpningstider i dag?",
+          "options": [
+            "Bruke de oppgitte tidene uten endring",
+            "Bruke samme tider som parkbanen",
+            "Anta at kaféen alltid er stengt",
+            "Sjekke om kafeen fortsatt finnes og har nye tider"
+          ],
+          "answer": "Sjekke om kafeen fortsatt finnes og har nye tider",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Den daterte rapporten dokumenterer kafeen i 2012, ikke virksomhetens drift eller åpningstider i dag.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_cafe",
+          "claim_basis": "Den daterte rapporten dokumenterer kafeen i 2012, ikke virksomhetens drift eller åpningstider i dag.",
+          "source": [
+            "early"
+          ],
+          "sources": [
+            {
+              "source_id": "early",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+              "title": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_e5206b5e7c41",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_e5206b5e7c41"
+          ],
+          "method_id": "met_arkivlesning",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estacao_ferroviaria_replica_model",
+          "quiz_id": "historie_criciuma_estacao_ferroviaria_replica_set_3_q7",
+          "targetId": "criciuma_estacao_ferroviaria_replica",
+          "placeId": "criciuma_estacao_ferroviaria_replica",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan unngår du å bruke lokomotivets modellår til å datere selve Cresciúma-kopien?",
+          "options": [
+            "Gi begge samme år siden de ligner",
+            "Bruk årstallet for nedleggelsen på begge",
+            "Skill modellens alder fra datoen kopien ble laget",
+            "Les bare når originalstasjonen åpnet"
+          ],
+          "answer": "Skill modellens alder fra datoen kopien ble laget",
+          "answerIndex": 2,
+          "question_type": "theory",
+          "knowledge": "Det tyske forbildet fra 1920-årene og den senere kopien er to forskjellige gjenstander.",
+          "difficulty": 3,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_model",
+          "claim_basis": "Det tyske forbildet fra 1920-årene og den senere kopien er to forskjellige gjenstander.",
+          "source": [
+            "route"
+          ],
+          "sources": [
+            {
+              "source_id": "route",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Uma-volta-ao-passado-Criciuma-recebe-primeiro-passeio-de-Maria-Fumaca-neste-mes/18423",
+              "title": "FCC april 2024: parkbanen og den annonserte avgangen fra Pinheirinho"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_estacao_ferroviaria_replica_a5bb6c7c801f",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_estacao_ferroviaria_replica_a5bb6c7c801f"
+          ],
+          "method_id": "met_sporlesning",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "topic_hook_id": "his_spor_materialitet",
+          "thinker_id": "carlo_ginzburg",
+          "theory_ref": {
+            "topic_hook_id": "his_spor_materialitet",
+            "why_it_helps": "Skiller gjenstandens materielle spor fra det eldre forbildet den viser til."
+          }
+        }
+      ]
+    }
+  ]
+}

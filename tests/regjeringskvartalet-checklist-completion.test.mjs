@@ -35,7 +35,7 @@ test('onsite-profilen har bare handlinger som faktisk passer Regjeringskvartalet
   assert.deepEqual(contract.categoryPolicy.politikk, {
     play: 'never'
   });
-  assert.equal(contract.movedSurfaces.events, 'PlaceCard → Utforsk → Events');
+  assert.equal(contract.movedSurfaces.events, 'Her og nå → Hva skjer → Dette stedet / Hele byen / Nærområdet');
   assert.match(contract.movedSurfaces['social-meet'], /PlaceCard → Utforsk → Møtes/);
   assert.match(contract.movedSurfaces['knowledge-meet'], /PlaceCard → Utforsk → Møtes/);
   for (const field of ['tasks_profile', 'training_profile', 'play_profile']) {
@@ -203,7 +203,29 @@ test('favoritt, profil og spillerstatus bruker eksisterende felleslag', () => {
   assert.match(nearby, /Gjenstår: Registrer besøk/);
   assert.match(collection, /new Set\(\[\.\.\.getVisitedPlaceIds\(\), \.\.\.getQuizCollectedPlaceIds\(\)\]\)/);
   assert.match(collection, /place\.popupImage/);
-  assert.match(miniProfile, /window\.location\.href = "profile\.html"/);
+  // Canonical mini-profile now opens the real profile-card; the normal anchor
+  // remains a standalone fallback and modified clicks must not intercept it.
+  const profileDom = new JSDOM('<a id="miniProfile">Profil</a>', {
+    url: 'https://history-go.test/index.html',
+    runScripts: 'outside-only'
+  });
+  const { window: profileWindow } = profileDom;
+  let opened = 0;
+  profileWindow.HGProfileCard = { open() { opened += 1; return true; } };
+  profileWindow.eval(miniProfile);
+  profileWindow.wireMiniProfileLinks();
+  profileWindow.wireMiniProfileLinks(); // idempotent binding
+  const link = profileWindow.document.getElementById('miniProfile');
+  assert.equal(link.getAttribute('href'), 'profile.html');
+  const normal = new profileWindow.MouseEvent('click', { bubbles: true, cancelable: true });
+  link.dispatchEvent(normal);
+  assert.equal(opened, 1);
+  assert.equal(normal.defaultPrevented, true);
+  const modified = new profileWindow.MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+  link.dispatchEvent(modified);
+  assert.equal(opened, 1);
+  assert.equal(modified.defaultPrevented, false);
+  profileWindow.close();
   assert.match(report, /\| People\/Object\/andre unlocks \| N\/A \|/);
   assert.match(report, /\| Badge\/merit\/Bronse–Sølv–Gull \| N\/A \|/);
 });

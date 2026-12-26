@@ -1,0 +1,76 @@
+name: Place image recovery audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit-place-image-recovery.mjs'
+      - 'scripts/probe-youngstorget-originals.py'
+      - 'scripts/audit-place-external-image-health.py'
+      - '.github/workflows/place-image-recovery-audit.yml'
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Historical commit or ref
+        required: false
+        default: fbda1eec05e8a9fc9567b6bb12c3c608edff1db4
+      places:
+        description: Optional comma-separated place IDs for targeted external health checks
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test audit classification
+        run: node scripts/audit-place-image-recovery.mjs --self-test
+      - name: Compare references and inspect Git asset paths
+        env:
+          HISTORICAL_REF: ${{ inputs.baseline || 'fbda1eec05e8a9fc9567b6bb12c3c608edff1db4' }}
+        run: node scripts/audit-place-image-recovery.mjs --base "$HISTORICAL_REF" --output place-image-recovery.json
+      - name: Probe known Youngstorget source bytes
+        run: |
+          python3 -c 'import PIL' || timeout 60s python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          timeout 240s python3 scripts/probe-youngstorget-originals.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: place-image-recovery
+          path: |
+            place-image-recovery.json
+            youngstorget-image-probe.json
+          if-no-files-found: error
+  external-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Pillow decoder
+        run: |
+          python3 -c 'import PIL' || timeout 60s python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Verify distinct external image references
+        env:
+          TARGET_PLACES: ${{ github.event_name == 'pull_request' && 'tana,radionette_fodested_bygdoy_alle_67,tandbergs_radiofabrikk_kjelsas' || inputs.places || '' }}
+        run: |
+          args=()
+          if [[ -n "$TARGET_PLACES" ]]; then
+            IFS=, read -ra places <<< "$TARGET_PLACES"
+            for place in "${places[@]}"; do
+              args+=(--place-id "$place")
+            done
+          fi
+          timeout 540s python3 scripts/audit-place-external-image-health.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: place-external-image-health
+          path: place-external-image-health.json
+          if-no-files-found: error

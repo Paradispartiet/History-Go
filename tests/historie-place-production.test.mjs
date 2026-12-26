@@ -381,3 +381,33 @@ test('Gamle Aker Story er en manifestert episode og ikke en fossilforklaring', (
   assert.equal(report.chronologyStories.status, 'PASS');
   assert.match(report.chronologyStories.rationale, /19\. april 1940/);
 });
+test('Historie krever rapport for et eksplisitt digitalt bysted uten å inkludere andre steder', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hg-category-city-'));
+  try {
+    const write = (file, json) => {
+      const target = path.join(tmp, file);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, JSON.stringify(json));
+    };
+    const cityId = 'testcity';
+    const base = 'data/places/by/america/brazil/testcity';
+    const paths = ['legit', 'draft', 'physical', 'mismatch', 'foreign'].map(id => `${base}/${id}.json`);
+    const registry = 'data/cities/manifest.json';
+    const manifest = 'data/cities/testcity/manifest.json';
+    write('data/places/manifest.json', { files: [] });
+    write(registry, { cities: [{ cityId, manifest: 'testcity/manifest.json' }] });
+    const noncanonical = `${base}/../unrelated.json`;
+    write(manifest, { cityId, places: { files: [...paths, 'data/places/unrelated.json', noncanonical] }, runtimeIntegration: { digitalPlaceIds: ['legit', 'physical', 'mismatch', 'foreign', 'unrelated'] } });
+    const row = (id, extra = {}) => ({ id, cityId, category: 'historie', physicalVisitDisabled: true, coordStatus: 'invalid', ...extra });
+    write(paths[0], row('legit'));
+    write(paths[1], row('draft'));
+    write(paths[2], row('physical', { physicalVisitDisabled: false }));
+    write(paths[3], row('mismatch', { coordStatus: 'needs_source' }));
+    write(paths[4], row('foreign', { cityId: 'another' }));
+    write('data/places/unrelated.json', row('unrelated'));
+    write('data/places/by/america/brazil/unrelated.json', row('unrelated'));
+    assert.deepEqual([...requiredReportsForChanges(tmp, [...paths,'data/places/unrelated.json', noncanonical], 'HEAD').keys()], ['legit']);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

@@ -581,7 +581,8 @@
         <div class="hg-place-people-grid">
           ${people.map(person => {
             const image = firstText(person?.imageCard, person?.cardImage, person?.image);
-            const summary = compactText(firstText(person?.desc, person?.wiki, person?.description));
+            const personView = global.HG_I18N?.localizePerson?.(person) || person;
+            const summary = compactText(firstText(personView?.desc, personView?.wiki, personView?.description));
             const meta = personMeta(person);
             return `
               <button type="button" class="hg-place-person-card" data-person="${escapeAttr(person?.id)}">

@@ -144,6 +144,10 @@ type HistoryGoUnifiedRuntime = Window & typeof globalThis & {
     const generation = ++readyGeneration;
     root.dataset.hgUnifiedGeneration = String(generation);
 
+    // Canonical section mounts replace their reading nodes. Restore the
+    // live editorial actions in the same render transaction; the deferred
+    // ready event still handles asynchronous collection hydration.
+    global.dispatchEvent?.(new CustomEvent("hg:place-sheet-mounted", { detail: { placeId: id } }));
     dispatchDirectReady(place, generation);
     return shell;
   }
@@ -152,6 +156,13 @@ type HistoryGoUnifiedRuntime = Window & typeof globalThis & {
     const id = canonicalSection(target);
     const section = placeSheetSectionTarget(id);
     if (!(section instanceof HTMLElement)) return false;
+
+    if (id === "sources") {
+      const root = card();
+      if (!(section instanceof HTMLDialogElement) || !root || !root.classList.contains("is-open") || root.getAttribute("aria-hidden") === "true" || text(section.dataset.placeId) !== text(root.dataset.currentPlaceId || root.dataset.hgUnifiedPlaceId) || !section.querySelector(".hg-place-source-list li, .hg-place-source-link-list a, .hg-place-image-credit")) return false;
+      if (!section.open) section.showModal();
+      return true;
+    }
 
     const scroller = card()?.querySelector<HTMLElement>(":scope > .pc-body");
     // Section jumps must uncover the reading pane, not pin an entire photo
@@ -183,6 +194,8 @@ type HistoryGoUnifiedRuntime = Window & typeof globalThis & {
     }
 
     const id = canonicalSection(target);
+    const currentRoot = card();
+    if (id === "sources" && text(currentRoot?.dataset.currentPlaceId || currentRoot?.dataset.hgUnifiedPlaceId) === placeId(place) && scrollToSection(id)) return true;
     const promotion = promoteAutomaticPlaceSheetSection(placeId(place), id);
     const root = card();
     const samePlace = text(root?.dataset?.currentPlaceId || root?.dataset?.hgUnifiedPlaceId) === placeId(place);

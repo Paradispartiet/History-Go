@@ -128,17 +128,19 @@ test('Bispelokket renderer stedsegne undersøkelser med operative fag- og kildel
   assert.equal(document.querySelectorAll('#fagverkPlaceLenses a').length, 4);
   assert.equal(document.querySelectorAll('#fagverkPlaceQuestions li').length, 5);
   assert.equal(document.querySelectorAll('#fagverkPlaceTraces article').length, 3);
-  assert.equal(document.querySelectorAll('#fagverkPlaceSources a').length, 4);
+  assert.equal(document.querySelectorAll('#fagverkPlaceSources > li:not(.hg-active-photo-credit) > a').length, 4);
   assert.ok([...document.querySelectorAll('#fagverkPlaceLenses a')].every((link) => (
     link.href.includes('subject=by') && link.href.includes('place=bispelokket') && link.href.includes('emne=em_by_')
   )));
   assert.deepEqual(
-    [...document.querySelectorAll('#fagverkPlaceSources a')].map((link) => link.href),
+    [...document.querySelectorAll('#fagverkPlaceSources > li:not(.hg-active-photo-credit) > a')].map((link) => link.href),
     place.fagverk.source_urls
   );
   assert.ok([...document.querySelectorAll('#fagverkPlaceSources a, #fagverkPlaceTraces a')].every((link) => (
     link.target === '_blank' && link.rel.includes('noopener') && link.rel.includes('noreferrer')
   )));
+  assert.equal(document.querySelectorAll('#fagverkPlaceSources .hg-active-photo-credit').length, 1);
+  assert.equal(document.querySelectorAll('#fagverkPlaceSources .hg-active-photo-credit a').length, 2);
   dom.window.close();
 });
 

@@ -1,0 +1,46 @@
+{
+  "place_id": "mir_grunerlokka_lufthavn",
+  "status": "MAIN_INTEGRATED_LOCALLY_PUBLICATION_BLOCKED",
+  "classification": "K4: existing candidate includes CI and shared runtime changes; no gates changed by coordination",
+  "source_head": "6bc6e6e3e142ffd2498b91f1895aff0e7be9e9e3",
+  "integrated_main": "1f22d6a77037ec7e3284d475442f310fd3db0da7",
+  "merge": "git merge --no-commit --no-ff origin/main; no unresolved conflicts",
+  "checks": {
+    "MIR_and_quiz_regressions": "PASS 22/22",
+    "web_build": "PASS; no unstaged dist/web changes",
+    "place_open_payloads": "PASS 1538",
+    "rule_preflight": "PASS",
+    "photo_original_distinctness": "FAIL: missing frontImageMeta.sourceSha256 for original photograph",
+    "diff_vs_main": "PASS"
+  },
+  "historical_ci": {
+    "head": "6bc6e6e3e142ffd2498b91f1895aff0e7be9e9e3",
+    "mir_browser": "PASS run 49730815851; not evidence for new merge head",
+    "failed_runs": [
+      49730815567,
+      49730815551,
+      49730815521,
+      49730815926,
+      49730815866,
+      49730815830
+    ]
+  },
+  "quality_review": {
+    "scope": "Coordination checkpoint, not final editorial approval",
+    "scores": {
+      "correctness_evidence": 4,
+      "coverage_completion": 3,
+      "editorial_quality": 4,
+      "technical_integrity": 3,
+      "safety_responsibility": 5,
+      "maintainability_traceability": 4
+    },
+    "total": 23,
+    "conclusion": "NOT_COMPLETE; publication gates do not pass"
+  },
+  "blockers": [
+    "Original photograph behind front illustration has not been retrieved and hashed; derivative hash must not be represented as original hash.",
+    "Required final-head CI and browser acceptance must pass before merge to main."
+  ],
+  "preservation": "All changes from current main retained by ordinary two-parent merge; pre-existing worktrees untouched."
+}

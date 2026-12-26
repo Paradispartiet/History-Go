@@ -199,3 +199,55 @@ test('all-mode kan kjøres permanent selv før første produksjonsrapport er lag
   assert.equal(result.status, 'passed');
   assert.equal(result.summary.failures, 0);
 });
+
+test('Politikk-audit omfatter bare faktisk innrullerte digitale byruter', (t) => {
+  const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'politikk-digital-gate-'));
+  t.after(() => fs.rmSync(fixtureRoot, { recursive: true, force: true }));
+  const put = (file, data) => {
+    const dest = path.join(fixtureRoot, file);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, JSON.stringify(data));
+  };
+  const placePath = 'data/places/by/test/steder.json';
+  const cityPath = 'data/cities/test/manifest.json';
+  const reportPath = 'data/places/politikk-production/test_tinghus.json';
+  const city = (digitalPlaceIds) => ({ places: { files: [placePath] }, runtimeIntegration: { digitalPlaceIds } });
+  const admitted = { ...place, cityId: 'test', coordStatus: 'invalid', physicalVisitDisabled: true };
+  const hidden = { ...admitted, id: 'ikke_innrullert' };
+  put('data/places/manifest.json', { files: [] });
+  put('data/fag/politikk/politikk_runtime_manifest.json', { chapterByEmne: { em_pol_lokaldemokrati: 'lokaldemokrati' } });
+  put('data/places/regler/politikk_place_production_v1.schema.json', { properties: { validatorVersion: { pattern: '^1\\.0\\.[0-9]+$' } } });
+  put('data/cities/manifest.json', { cities: [{ cityId: 'test', manifest: 'test/manifest.json' }] });
+  put(cityPath, city([]));
+  put(placePath, [admitted, hidden]);
+  const git = (...args) => execFileSync('git', args, { cwd: fixtureRoot, encoding: 'utf8' }).trim();
+  git('init', '-q'); git('config', 'user.email', 'test@history-go.invalid'); git('config', 'user.name', 'History Go test');
+  git('add', '.'); git('commit', '-qm', 'fixture base');
+  const beforeAdmission = git('rev-parse', 'HEAD');
+  put(cityPath, city([place.id]));
+  git('add', cityPath); git('commit', '-qm', 'admit without editing place file');
+  const afterAdmission = git('rev-parse', 'HEAD');
+  const changed = () => auditPolitikkPlaceProduction({ root: fixtureRoot, mode: 'changed', base: beforeAdmission });
+  assert.equal(changed().summary.requiredReports, 1, 'manifest-only admission needs a report');
+  assert.match(changed().failures[0], /mangler.*test_tinghus/);
+  put(reportPath, { ...validReport(), placeFile: placePath });
+  assert.equal(changed().status, 'passed');
+
+  put(placePath, [{ ...admitted, desc: 'Ny tekst.' }, { ...hidden, desc: 'Utkast.' }]);
+  assert.deepEqual([...requiredReportsForChanges(fixtureRoot, [placePath], afterAdmission).keys()], [place.id]);
+  put(placePath, [{ ...admitted, lat: 2 }, { ...hidden, desc: 'Utkast.' }]);
+  assert.equal(requiredReportsForChanges(fixtureRoot, [placePath], afterAdmission).size, 0);
+
+  put('data/places/politikk-production/ikke_innrullert.json', { ...validReport(), placeId: hidden.id, placeFile: placePath });
+  assert.match(auditPolitikkPlaceProduction({ root: fixtureRoot }).failures.join('; '), /ikke_innrullert.*ikke manifest-loadet/);
+  put(placePath, [{ ...admitted, physicalVisitDisabled: false }, hidden]);
+  assert.throws(() => changed(), /disabled physical access/);
+  put(placePath, [{ ...admitted, cityId: 'wrong_city' }, hidden]);
+  assert.throws(() => changed(), /check identity/);
+  put(placePath, [{ ...admitted, coordStatus: 'needs_source' }, hidden]);
+  assert.throws(() => changed(), /disabled physical access/);
+  put(placePath, [admitted, admitted, hidden]);
+  assert.throws(() => changed(), /check identity/);
+  put(placePath, [hidden]);
+  assert.throws(() => changed(), /list incomplete/);
+});

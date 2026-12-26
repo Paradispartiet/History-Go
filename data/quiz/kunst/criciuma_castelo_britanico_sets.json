@@ -1,0 +1,1050 @@
+{
+  "targetId": "criciuma_castelo_britanico",
+  "categoryId": "kunst",
+  "sources": {
+    "viva": "https://viva.criciuma.sc.gov.br/pontoturistico/37",
+    "hist": "https://www.castelobritanico.com.br/historia",
+    "reg": "https://integratursc.com.br/local/7912d1d0-8df8-46f2-9032-31807ee875a1",
+    "photo": "https://www.msch.com.br/portfolio/sessao-pre-casamento/495586-pre-wedding-criciuma-larissa-e-matheus",
+    "road": "https://doe.criciuma.sc.gov.br/files/doe-3050-30-08-2022.pdf#page=2",
+    "report": "https://transparencia.criciuma.sc.gov.br/outros/67dafd4eb114d-relatorio-de-atividades-2023-v1.pdf#page=83",
+    "svc": "https://www.castelobritanico.com.br/servicos",
+    "booking": "https://www.castelobritanico.com.br/service-page/visita%C3%A7%C3%A3o-para-01-pessoa",
+    "design": "https://www.revistasulfashion.com.br/noticia/um-castelo-digno-de-contos-de-fadas",
+    "teach": "https://www.4oito.com.br/blog/dani-niero/post/duca-leindecker-e-atracao-principal-no-vino-formaggio-12586"
+  },
+  "production_context": {
+    "manifest_category": "kunst",
+    "source_brief": "data/quiz/production_briefs/kunst/criciuma_castelo_britanico.json",
+    "context_artifact": "data/quiz/production_context/kunst/criciuma_castelo_britanico.json",
+    "standard_version": "3.5",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/kunst/kunstpensum_canonical_v4_5.json",
+      "emner": "data/fag/kunst/emner_kunst_canonical_v4_5.json",
+      "fagkart": "data/fag/kunst/fagkart_kunst_canonical_v4_5.json",
+      "methods": "data/fag/kunst/methods_kunst_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/kunst/supersetQUIZMAL_kunst.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/kunst/",
+        "data/quizcards/kunst/",
+        "V482 private archive and available V540 source package"
+      ],
+      "active_before": [],
+      "decisions": [
+        "No active main quiz for this ID at review time. Exact previous V467 private question JSON unavailable after targeted local/Drive/Library search; old V482 logs prove same 3 set IDs, this private new question draft intentionally labels its new IDs v564. Never claim old IDs are preserved; reconcile if recovered. No data deletion."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett med normal stedsforståelse, formidling og anvendt kildekritikk."
+    },
+    "held_back_candidates": [
+      "Nye GPS- og besøkskoordinater",
+      "Uverifiserte portrettrettigheter, logo og fysisk gjenstand",
+      "Gjenbruk av V467 tidligere private eksakte quiz-ID-er avventer gjenfinning"
+    ],
+    "pensum_module_ids": [
+      "felt_institusjon",
+      "produksjon_praksis",
+      "publikum_offentlighet",
+      "tid_transformasjon"
+    ],
+    "emne_ids": [
+      "em_kunst_arbeidsformer_og_prosess",
+      "em_kunst_digital_offentlighet_og_resepsjon",
+      "em_kunst_epoker_og_kunsthistorisk_narrativ",
+      "em_kunst_institusjoner_kanon",
+      "em_kunst_publikum_klasse_og_kapital"
+    ],
+    "topic_hook_ids": [
+      "tilgjengelighet_og_terskler"
+    ],
+    "method_ids": [
+      "met_kunst_formanalyse",
+      "met_kunst_plattformanalyse",
+      "met_kunst_kanon_og_arkivanalyse"
+    ],
+    "thinker_ids": [
+      "jacques_ranciere"
+    ],
+    "works": [
+      "The Emancipated Spectator"
+    ]
+  },
+  "sets": [
+    {
+      "set_id": "kunst_criciuma_castelo_britanico_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Et moderne slott med historisk uttrykk",
+      "questions": [
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_01",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_1_q1",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvilken bydel i Criciúma oppgir kommunens besøksportal for Castelo Britânico?",
+          "options": [
+            "Rio Maina",
+            "Próspera",
+            "Mina do Toco",
+            "Santa Bárbara"
+          ],
+          "answer": "Mina do Toco",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Kommunens portal plasserer anlegget ved Rua Antônio Pavan i Mina do Toco.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_institusjoner_kanon",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_01",
+          "claim_basis": "Kommunens portal plasserer anlegget ved Rua Antônio Pavan i Mina do Toco.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/37",
+              "title": "Kommunens besøksportal"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_kommunens_portal_plasser_1b37d4dac9",
+          "knowledge_unit_ids": [
+            "ku_kunst_kommunens_portal_plasser_1b37d4dac9"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_02",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_1_q2",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvilken kultur ville anleggets initiativ formidle?",
+          "options": [
+            "Engelsk og skotsk kultur",
+            "Portugisisk og spansk kultur",
+            "Italiensk og tysk kultur",
+            "Norsk og svensk kultur"
+          ],
+          "answer": "Engelsk og skotsk kultur",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Operatøren beskriver prosjektet som et brasiliansk møte med engelsk og skotsk kultur.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_02",
+          "claim_basis": "Operatøren beskriver prosjektet som et brasiliansk møte med engelsk og skotsk kultur.",
+          "source": [
+            "hist"
+          ],
+          "sources": [
+            {
+              "source_id": "hist",
+              "url": "https://www.castelobritanico.com.br/historia",
+              "title": "Operatørens historikk"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_operat_ren_beskriver_pro_e25eeba9f6",
+          "knowledge_unit_ids": [
+            "ku_kunst_operat_ren_beskriver_pro_e25eeba9f6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_03",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_1_q3",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvilket skotsk slott oppgir Integratur som inspirasjon?",
+          "options": [
+            "Edinburgh Castle",
+            "Stirling Castle",
+            "Dunnottar Castle",
+            "Glamis Castle"
+          ],
+          "answer": "Glamis Castle",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Integratur navngir Glamis Castle som arkitektonisk inspirasjon.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_03",
+          "claim_basis": "Integratur navngir Glamis Castle som arkitektonisk inspirasjon.",
+          "source": [
+            "reg"
+          ],
+          "sources": [
+            {
+              "source_id": "reg",
+              "url": "https://integratursc.com.br/local/7912d1d0-8df8-46f2-9032-31807ee875a1",
+              "title": "Integratur, regionalt turistregister"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_integratur_navngir_glami_25d76d5bc4",
+          "knowledge_unit_ids": [
+            "ku_kunst_integratur_navngir_glami_25d76d5bc4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_04",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_1_q4",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Når ble det moderne slottet ferdigstilt ifølge operatøren?",
+          "options": [
+            "1998",
+            "2006",
+            "2019",
+            "2020"
+          ],
+          "answer": "2006",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Operatørens historikk skiller byggearbeid fra 1998 og ferdigstilling i 2006.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_04",
+          "claim_basis": "Operatørens historikk skiller byggearbeid fra 1998 og ferdigstilling i 2006.",
+          "source": [
+            "hist"
+          ],
+          "sources": [
+            {
+              "source_id": "hist",
+              "url": "https://www.castelobritanico.com.br/historia",
+              "title": "Operatørens historikk"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_operat_rens_historikk_sk_054a269097",
+          "knowledge_unit_ids": [
+            "ku_kunst_operat_rens_historikk_sk_054a269097"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_05",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_1_q5",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva brukte man anlegget til før satsingen på turisme?",
+          "options": [
+            "Kullutvinning",
+            "Jernbaneverksted",
+            "Arrangementer og fotografering",
+            "Kommunal skole"
+          ],
+          "answer": "Arrangementer og fotografering",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Operatørens historietekst trekker fram arrangementer, fotografer og videoproduksjon.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_arbeidsformer_og_prosess",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_05",
+          "claim_basis": "Operatørens historietekst trekker fram arrangementer, fotografer og videoproduksjon.",
+          "source": [
+            "hist"
+          ],
+          "sources": [
+            {
+              "source_id": "hist",
+              "url": "https://www.castelobritanico.com.br/historia",
+              "title": "Operatørens historikk"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_operat_rens_historieteks_e3493ccac2",
+          "knowledge_unit_ids": [
+            "ku_kunst_operat_rens_historieteks_e3493ccac2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_06",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_1_q6",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva knytter operatøren pandemiåret 2020 til?",
+          "options": [
+            "Starten på byggearbeidet",
+            "Utvidelse mot turisme",
+            "Ferdigstilling av slottet",
+            "Asfaltering av Rua Antônio Pavan"
+          ],
+          "answer": "Utvidelse mot turisme",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Operatøren forklarer skiftet til et bredere turisttilbud med pandemien i 2020.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_publikum_klasse_og_kapital",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_06",
+          "claim_basis": "Operatøren forklarer skiftet til et bredere turisttilbud med pandemien i 2020.",
+          "source": [
+            "hist"
+          ],
+          "sources": [
+            {
+              "source_id": "hist",
+              "url": "https://www.castelobritanico.com.br/historia",
+              "title": "Operatørens historikk"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_operat_ren_forklarer_ski_944ebdd828",
+          "knowledge_unit_ids": [
+            "ku_kunst_operat_ren_forklarer_ski_944ebdd828"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_07",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_1_q7",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvilket navn oppgir anlegget sammen med Castelo Britânico?",
+          "options": [
+            "Belvedere",
+            "Glamis Heritage",
+            "Marion",
+            "Persevere"
+          ],
+          "answer": "Persevere",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Operatørens nettsted identifiserer det brasilianske anlegget som Castelo Britânico Persevere.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_institusjoner_kanon",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_07",
+          "claim_basis": "Operatørens nettsted identifiserer det brasilianske anlegget som Castelo Britânico Persevere.",
+          "source": [
+            "hist"
+          ],
+          "sources": [
+            {
+              "source_id": "hist",
+              "url": "https://www.castelobritanico.com.br/historia",
+              "title": "Operatørens historikk"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_operat_rens_nettsted_ide_873b6bf4a1",
+          "knowledge_unit_ids": [
+            "ku_kunst_operat_rens_nettsted_ide_873b6bf4a1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "kunst_criciuma_castelo_britanico_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Formidling, foto og design",
+      "questions": [
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_08",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_2_q1",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvem publiserte en førbryllupsserie fra anlegget i 2019?",
+          "options": [
+            "Marcelo Schmoeller",
+            "Yuri Pizzetti",
+            "Pedro Milanez",
+            "Marcos Rovaris"
+          ],
+          "answer": "Marcelo Schmoeller",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Fotografens egen portefølje knytter førbryllupsoppdraget i 2019 til slottet.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_arbeidsformer_og_prosess",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_08",
+          "claim_basis": "Fotografens egen portefølje knytter førbryllupsoppdraget i 2019 til slottet.",
+          "source": [
+            "photo"
+          ],
+          "sources": [
+            {
+              "source_id": "photo",
+              "url": "https://www.msch.com.br/portfolio/sessao-pre-casamento/495586-pre-wedding-criciuma-larissa-e-matheus",
+              "title": "Marcelo Schmoellers portefølje 2019"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_fotografens_egen_portef__594f0db3a8",
+          "knowledge_unit_ids": [
+            "ku_kunst_fotografens_egen_portef__594f0db3a8"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_09",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_2_q2",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvilken designer krediterer Revista Sul Fashion for konseptdraktene i slottets samling?",
+          "options": [
+            "Marcelo Schmoeller",
+            "Augusto Casagrande",
+            "Yuri Pizzetti",
+            "Walmir Orsi"
+          ],
+          "answer": "Yuri Pizzetti",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Motemagasinet navngir Pizzetti som designer for en kolleksjon i samlingen; ikke hvert enkelt plagg.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_arbeidsformer_og_prosess",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_09",
+          "claim_basis": "Motemagasinet navngir Pizzetti som designer for en kolleksjon i samlingen; ikke hvert enkelt plagg.",
+          "source": [
+            "design"
+          ],
+          "sources": [
+            {
+              "source_id": "design",
+              "url": "https://www.revistasulfashion.com.br/noticia/um-castelo-digno-de-contos-de-fadas",
+              "title": "Revista Sul Fashion, tilskrevet konseptklær"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_motemagasinet_navngir_pi_80be5537f1",
+          "knowledge_unit_ids": [
+            "ku_kunst_motemagasinet_navngir_pi_80be5537f1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_10",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_2_q3",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva studerte studentene i opplegget som ble omtalt i april 2024?",
+          "options": [
+            "Industriarkeologi",
+            "Mekanisk ingeniørfag",
+            "Astronomi",
+            "Motehistorie"
+          ],
+          "answer": "Motehistorie",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Reportasjen beskriver motestudenter som hentet inspirasjon fra Pizzettis designarbeid.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_arbeidsformer_og_prosess",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_10",
+          "claim_basis": "Reportasjen beskriver motestudenter som hentet inspirasjon fra Pizzettis designarbeid.",
+          "source": [
+            "teach"
+          ],
+          "sources": [
+            {
+              "source_id": "teach",
+              "url": "https://www.4oito.com.br/blog/dani-niero/post/duca-leindecker-e-atracao-principal-no-vino-formaggio-12586",
+              "title": "4oito, moteundervisning 15.04.2024"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_reportasjen_beskriver_mo_8ccd37baa2",
+          "knowledge_unit_ids": [
+            "ku_kunst_reportasjen_beskriver_mo_8ccd37baa2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_11",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_2_q4",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva gjaldt kommunens anskaffelse i 2022 ved Rua Antônio Pavan?",
+          "options": [
+            "Bygging av slottets tårn",
+            "Asfaltarbeid på veien",
+            "Restaurering av en britisk borg",
+            "Opprettelse av en kunstsamling"
+          ],
+          "answer": "Asfaltarbeid på veien",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Lovtidendet gir belegg for veiarbeid, ikke anleggets byggedato.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_11",
+          "claim_basis": "Lovtidendet gir belegg for veiarbeid, ikke anleggets byggedato.",
+          "source": [
+            "road"
+          ],
+          "sources": [
+            {
+              "source_id": "road",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-3050-30-08-2022.pdf#page=2",
+              "title": "Kommunalt lovtidende, asfaltarbeid"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_lovtidendet_gir_belegg_f_0824d98be7",
+          "knowledge_unit_ids": [
+            "ku_kunst_lovtidendet_gir_belegg_f_0824d98be7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_12",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_2_q5",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvilket tilbud omtaler operatøren ved siden av ordinært besøk?",
+          "options": [
+            "Engelsk te og omvisning",
+            "Gratis selvstendig vitenskapsmuseum",
+            "Omvisning i en kullgruve",
+            "Konsert på en kommunal scene"
+          ],
+          "answer": "Engelsk te og omvisning",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Tjenestesiden skiller ordinært besøk fra en kombinasjon av te og omvisning.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_publikum_klasse_og_kapital",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_12",
+          "claim_basis": "Tjenestesiden skiller ordinært besøk fra en kombinasjon av te og omvisning.",
+          "source": [
+            "svc"
+          ],
+          "sources": [
+            {
+              "source_id": "svc",
+              "url": "https://www.castelobritanico.com.br/servicos",
+              "title": "Operatørens tjenesteside"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_tjenestesiden_skiller_or_fb66834abf",
+          "knowledge_unit_ids": [
+            "ku_kunst_tjenestesiden_skiller_or_fb66834abf"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_13",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_2_q6",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvorfor kan slottet se eldre ut enn det er?",
+          "options": [
+            "Bygget ble flyttet fra middelalderens Skottland",
+            "Alle eldre arkitekturtegn er daterte originaler",
+            "Arkitektonisk formspråk kan hente trekk fra en annen tid",
+            "Byggets alder utledes fra turistbilder"
+          ],
+          "answer": "Arkitektonisk formspråk kan hente trekk fra en annen tid",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Integratur oppgir historisk inspirasjon, mens operatøren oppgir moderne byggeår.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_13",
+          "claim_basis": "Integratur oppgir historisk inspirasjon, mens operatøren oppgir moderne byggeår.",
+          "source": [
+            "reg",
+            "hist"
+          ],
+          "sources": [
+            {
+              "source_id": "reg",
+              "url": "https://integratursc.com.br/local/7912d1d0-8df8-46f2-9032-31807ee875a1",
+              "title": "Integratur, regionalt turistregister"
+            },
+            {
+              "source_id": "hist",
+              "url": "https://www.castelobritanico.com.br/historia",
+              "title": "Operatørens historikk"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_integratur_oppgir_histor_fb3b06318b",
+          "knowledge_unit_ids": [
+            "ku_kunst_integratur_oppgir_histor_fb3b06318b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_14",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_2_q7",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva betyr det at operatøren beskriver fri bevegelse inne og ute under besøket?",
+          "options": [
+            "At hele eiendommen er gratis offentlig område",
+            "Et besøksopplegg kan tillate bevegelse og samtidig være betalt",
+            "At alle rom kan besøkes uten reservasjon",
+            "At porten er verifisert for GPS-innsjekk"
+          ],
+          "answer": "Et besøksopplegg kan tillate bevegelse og samtidig være betalt",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Bestillingssiden og tjenestesiden beskriver et arrangert besøk; ikke generell adgang eller inngangsposisjon.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_publikum_klasse_og_kapital",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_14",
+          "claim_basis": "Bestillingssiden og tjenestesiden beskriver et arrangert besøk; ikke generell adgang eller inngangsposisjon.",
+          "source": [
+            "svc",
+            "booking"
+          ],
+          "sources": [
+            {
+              "source_id": "svc",
+              "url": "https://www.castelobritanico.com.br/servicos",
+              "title": "Operatørens tjenesteside"
+            },
+            {
+              "source_id": "booking",
+              "url": "https://www.castelobritanico.com.br/service-page/visita%C3%A7%C3%A3o-para-01-pessoa",
+              "title": "Operatørens bestillingsside"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_bestillingssiden_og_tjen_f497b69697",
+          "knowledge_unit_ids": [
+            "ku_kunst_bestillingssiden_og_tjen_f497b69697"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "kunst_criciuma_castelo_britanico_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Kunstfaglig kilde- og formspråksanalyse",
+      "questions": [
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_15",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_3_q1",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvorfor skal 2023-programmet om veien ikke brukes som slottets byggeår?",
+          "options": [
+            "Fordi veien ligger i Skottland",
+            "Fordi datoen gjelder fotografens oppdrag i 2019",
+            "Fordi alle kommunale årsrapporter beskriver draktarbeid",
+            "Programmet gjelder veiarbeid, ikke ferdigstillingen av slottet"
+          ],
+          "answer": "Programmet gjelder veiarbeid, ikke ferdigstillingen av slottet",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Årsrapport og operatørhistorikk omhandler forskjellige deler av stedets historie.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_15",
+          "claim_basis": "Årsrapport og operatørhistorikk omhandler forskjellige deler av stedets historie.",
+          "source": [
+            "report",
+            "hist"
+          ],
+          "sources": [
+            {
+              "source_id": "report",
+              "url": "https://transparencia.criciuma.sc.gov.br/outros/67dafd4eb114d-relatorio-de-atividades-2023-v1.pdf#page=83",
+              "title": "Kommunal årsrapport 2023"
+            },
+            {
+              "source_id": "hist",
+              "url": "https://www.castelobritanico.com.br/historia",
+              "title": "Operatørens historikk"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_arsrapport_og_operat_rhi_f5669a5629",
+          "knowledge_unit_ids": [
+            "ku_kunst_arsrapport_og_operat_rhi_f5669a5629"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_16",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_3_q2",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva kan Schmoellers fotooppdrag i 2019 dokumentere sikkert?",
+          "options": [
+            "At slottet ble brukt som kulisse for akkurat dette oppdraget",
+            "At alle rom var tilgjengelige for alle gjester",
+            "At bildet viser et britisk middelalderslott",
+            "At dagens inngangsport og priser var identiske"
+          ],
+          "answer": "At slottet ble brukt som kulisse for akkurat dette oppdraget",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "En datert portefølje dokumenterer et konkret oppdrag, ikke generell eller nåværende adgang.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_arbeidsformer_og_prosess",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_16",
+          "claim_basis": "En datert portefølje dokumenterer et konkret oppdrag, ikke generell eller nåværende adgang.",
+          "source": [
+            "photo"
+          ],
+          "sources": [
+            {
+              "source_id": "photo",
+              "url": "https://www.msch.com.br/portfolio/sessao-pre-casamento/495586-pre-wedding-criciuma-larissa-e-matheus",
+              "title": "Marcelo Schmoellers portefølje 2019"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_en_datert_portef_lje_dok_1e61e3bee2",
+          "knowledge_unit_ids": [
+            "ku_kunst_en_datert_portef_lje_dok_1e61e3bee2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_17",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_3_q3",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva viser omtalen av Pizzettis draktkolleksjon?",
+          "options": [
+            "Hvilket år hvert plagg ble sydd",
+            "En navngitt designer knyttes til et sammensatt designarbeid",
+            "At alle drakter er historiske originaler",
+            "At den redaksjonelle illustrasjonen viser faktiske plagg"
+          ],
+          "answer": "En navngitt designer knyttes til et sammensatt designarbeid",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Motemagasinet identifiserer kolleksjonen, men uten proveniens og datering for hvert plagg.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_arbeidsformer_og_prosess",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_17",
+          "claim_basis": "Motemagasinet identifiserer kolleksjonen, men uten proveniens og datering for hvert plagg.",
+          "source": [
+            "design"
+          ],
+          "sources": [
+            {
+              "source_id": "design",
+              "url": "https://www.revistasulfashion.com.br/noticia/um-castelo-digno-de-contos-de-fadas",
+              "title": "Revista Sul Fashion, tilskrevet konseptklær"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_motemagasinet_identifise_b841c3f4e7",
+          "knowledge_unit_ids": [
+            "ku_kunst_motemagasinet_identifise_b841c3f4e7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_18",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_3_q4",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvordan kan en formanalyse undersøke forbindelsen mellom Glamis og Castelo Britânico?",
+          "options": [
+            "Bruke samme byggeår for begge fordi de har tårn",
+            "Anta identisk planløsning uten tegninger",
+            "Erstatte kildene med en stilistisk illustrasjon",
+            "Sammenligne trekk i arkitekturen og skille dem fra dokumentert byggeperiode"
+          ],
+          "answer": "Sammenligne trekk i arkitekturen og skille dem fra dokumentert byggeperiode",
+          "answerIndex": 3,
+          "question_type": "concept",
+          "knowledge": "Historisk inspirasjon kan analyseres gjennom form; det er ikke det samme som en dokumentert eksakt kopi.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_18",
+          "claim_basis": "Historisk inspirasjon kan analyseres gjennom form; det er ikke det samme som en dokumentert eksakt kopi.",
+          "source": [
+            "reg",
+            "hist"
+          ],
+          "sources": [
+            {
+              "source_id": "reg",
+              "url": "https://integratursc.com.br/local/7912d1d0-8df8-46f2-9032-31807ee875a1",
+              "title": "Integratur, regionalt turistregister"
+            },
+            {
+              "source_id": "hist",
+              "url": "https://www.castelobritanico.com.br/historia",
+              "title": "Operatørens historikk"
+            }
+          ],
+          "method_id": "met_kunst_formanalyse",
+          "guidance_basis": [
+            "data/fag/kunst/fagkart_kunst_canonical_v4_5.json",
+            "data/fag/kunst/methods_kunst_canonical_v4_5.json"
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_historisk_inspirasjon_ka_33eca12c76",
+          "knowledge_unit_ids": [
+            "ku_kunst_historisk_inspirasjon_ka_33eca12c76"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_19",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_3_q5",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Når et besøk på slottet er selvstyrt innenfor et betalt opplegg, hva kan besøkeren selv avgjøre?",
+          "options": [
+            "Hvem som eier anlegget",
+            "At alle rom er åpne",
+            "Hvilke inntrykk og forbindelser de legger merke til",
+            "Hvilke drakter som er autentiske originaler"
+          ],
+          "answer": "Hvilke inntrykk og forbindelser de legger merke til",
+          "answerIndex": 2,
+          "question_type": "concept",
+          "knowledge": "Operatøren skiller fri bevegelse under et betalt besøk fra adgangsvilkårene; egne tolkninger gir ikke automatisk fri adgang til alle rom.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_publikum_klasse_og_kapital",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_19",
+          "claim_basis": "Operatøren skiller fri bevegelse under et betalt besøk fra adgangsvilkårene; egne tolkninger gir ikke automatisk fri adgang til alle rom.",
+          "source": [
+            "svc",
+            "booking"
+          ],
+          "sources": [
+            {
+              "source_id": "svc",
+              "url": "https://www.castelobritanico.com.br/servicos",
+              "title": "Operatørens tjenesteside"
+            },
+            {
+              "source_id": "booking",
+              "url": "https://www.castelobritanico.com.br/service-page/visita%C3%A7%C3%A3o-para-01-pessoa",
+              "title": "Operatørens bestillingsside"
+            }
+          ],
+          "guidance_basis": [
+            "data/fag/kunst/fagkart_kunst_canonical_v4_5.json"
+          ],
+          "topic_hook_id": "tilgjengelighet_og_terskler",
+          "thinker_id": "jacques_ranciere",
+          "work": "The Emancipated Spectator",
+          "theory_ref": {
+            "topic_hook_id": "tilgjengelighet_og_terskler",
+            "why_it_helps": "Rancières forståelse av tilskueren som fortolkende aktør belyser hva gjesten kan velge å legge merke til, mens de konkrete adgangsvilkårene bestemmes av operatørens besøksopplegg. Teorien er ikke belegg for dagens fysiske inngang."
+          },
+          "primary_knowledge_unit_id": "ku_kunst_operat_ren_skiller_fri_b_1759bbd573",
+          "knowledge_unit_ids": [
+            "ku_kunst_operat_ren_skiller_fri_b_1759bbd573"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_20",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_3_q6",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva er et egnet plattformanalytisk spørsmål om Schmoellers skotske stedsmerking?",
+          "options": [
+            "Hvordan endrer en stedsmerking tolkningen av et foto som faktisk er tatt i Criciúma?",
+            "Hvor tungt var hvert kostyme?",
+            "Når åpnet den fysiske porten for første gang?",
+            "Hvilken eksakt stein ble brukt i tårnene?"
+          ],
+          "answer": "Hvordan endrer en stedsmerking tolkningen av et foto som faktisk er tatt i Criciúma?",
+          "answerIndex": 0,
+          "question_type": "concept",
+          "knowledge": "Et digitalt stedsmerke kan styre publikums lesning av et bilde uten å dokumentere den faktiske opptaksadressen.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_digital_offentlighet_og_resepsjon",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_20",
+          "claim_basis": "Et digitalt stedsmerke kan styre publikums lesning av et bilde uten å dokumentere den faktiske opptaksadressen.",
+          "source": [
+            "photo"
+          ],
+          "sources": [
+            {
+              "source_id": "photo",
+              "url": "https://www.msch.com.br/portfolio/sessao-pre-casamento/495586-pre-wedding-criciuma-larissa-e-matheus",
+              "title": "Marcelo Schmoellers portefølje 2019"
+            }
+          ],
+          "method_id": "met_kunst_plattformanalyse",
+          "guidance_basis": [
+            "data/fag/kunst/fagkart_kunst_canonical_v4_5.json",
+            "data/fag/kunst/methods_kunst_canonical_v4_5.json"
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_et_digitalt_stedsmerke_k_2f16f662ce",
+          "knowledge_unit_ids": [
+            "ku_kunst_et_digitalt_stedsmerke_k_2f16f662ce"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_castelo_britanico_v564_21",
+          "quiz_id": "kunst_criciuma_castelo_britanico_set_3_q7",
+          "targetId": "criciuma_castelo_britanico",
+          "placeId": "criciuma_castelo_britanico",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvordan kan en arkivbasert tidslinje behandle byggearbeid, turisme og veiarbeid?",
+          "options": [
+            "Flytte alle datoer til året for den eldste formen",
+            "Koble hvert årstall til den konkrete kilden og handlingen det beskriver",
+            "Bruke en veianskaffelse som byggebevis for slottet",
+            "Velge datoen fra den peneste illustrasjonen"
+          ],
+          "answer": "Koble hvert årstall til den konkrete kilden og handlingen det beskriver",
+          "answerIndex": 1,
+          "question_type": "concept",
+          "knowledge": "Operatørhistorikk og kommunale dokumenter har ulike virkeområder; en tidslinje må holde begivenhetene adskilt.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_castelo_britanico_v564_21",
+          "claim_basis": "Operatørhistorikk og kommunale dokumenter har ulike virkeområder; en tidslinje må holde begivenhetene adskilt.",
+          "source": [
+            "hist",
+            "road",
+            "report"
+          ],
+          "sources": [
+            {
+              "source_id": "hist",
+              "url": "https://www.castelobritanico.com.br/historia",
+              "title": "Operatørens historikk"
+            },
+            {
+              "source_id": "road",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-3050-30-08-2022.pdf#page=2",
+              "title": "Kommunalt lovtidende, asfaltarbeid"
+            },
+            {
+              "source_id": "report",
+              "url": "https://transparencia.criciuma.sc.gov.br/outros/67dafd4eb114d-relatorio-de-atividades-2023-v1.pdf#page=83",
+              "title": "Kommunal årsrapport 2023"
+            }
+          ],
+          "method_id": "met_kunst_kanon_og_arkivanalyse",
+          "guidance_basis": [
+            "data/fag/kunst/fagkart_kunst_canonical_v4_5.json",
+            "data/fag/kunst/methods_kunst_canonical_v4_5.json"
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_operat_rhistorikk_og_kom_81e87ad570",
+          "knowledge_unit_ids": [
+            "ku_kunst_operat_rhistorikk_og_kom_81e87ad570"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

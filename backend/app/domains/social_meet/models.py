@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 from typing import Any
+from unicodedata import category
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -99,6 +100,31 @@ class ProfileUpsertRequest(ApiModel):
         return _normalize_list(value, max_item_length=120)
 
 
+class DisplayNameUpdateRequest(ApiModel):
+    display_name: str = Field(min_length=1, max_length=40)
+    expected_display_name: str = Field(min_length=1, max_length=80)
+    expected_profile_id: UUID
+    preview_confirmed: bool = False
+
+    @field_validator("display_name", mode="before")
+    @classmethod
+    def validate_display_name(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        if any(category(char).startswith("C") for char in value):
+            raise ValueError("Display names cannot contain control characters")
+        normalized = " ".join(value.split())
+        lowered = normalized.lower()
+        if (
+            any(char in normalized for char in "@<>")
+            or "://" in normalized
+            or lowered.startswith("www.")
+            or sum(char.isdigit() for char in normalized) >= 7
+        ):
+            raise ValueError("Use a name or alias, not contact information or markup")
+        return normalized
+
+
 class PlaceStatusUpdateRequest(ApiModel):
     place_id: str = Field(min_length=1, max_length=180)
     duration_minutes: int = Field(default=60, ge=15, le=120)
@@ -126,6 +152,7 @@ class CurrentSocialMeetState(ApiModel):
     consent_version: str | None
     consented_at: datetime | None
     can_publish_profile: bool
+    display_name: str | None = None
     current_place_id: str | None = None
     current_place_visible_until: datetime | None = None
     current_place_consent_version: str | None = None

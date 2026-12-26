@@ -113,6 +113,11 @@
     }
   }
 
+  function epochLabel(key, fallback) {
+    try { return window.HG_I18N?.t?.(key, fallback) || fallback; }
+    catch { return fallback; }
+  }
+
   function renderEpokeLine(place) {
     const metaEl = document.getElementById("pcMeta");
     if (!metaEl || !place) return;
@@ -120,7 +125,7 @@
 
     const res = resolvePlaceTime(place);
     const resolvedLabel = txt(res?.epokeLabel);
-    const label = resolvedLabel || "Ikke registrert";
+    const label = resolvedLabel || epochLabel("ui.place.epochUnknown", "Ikke registrert");
     const domain = txt(res?.domain);
     const epoke = res?.epokeId && window.EPOKER_INDEX?.byDomain?.[domain]?.byId?.[res.epokeId]
       ? window.EPOKER_INDEX.byDomain[domain].byId[res.epokeId]
@@ -138,10 +143,10 @@
     const line = document.createElement("button");
     line.type = "button";
     line.className = "pc-epoke";
-    line.textContent = `Epoke: ${label}`;
+    line.textContent = `${epochLabel("ui.place.epoch", "Epoke")}: ${label}`;
     line.dataset.epokeStatus = resolvedLabel ? "resolved" : "unknown";
-    line.setAttribute("aria-label", `Åpne epoketidslinje: ${label}`);
-    line.title = "Åpne epoketidslinje";
+    line.setAttribute("aria-label", `${epochLabel("ui.place.openEpochTimeline", "Åpne epoketidslinje")}: ${label}`);
+    line.title = epochLabel("ui.place.openEpochTimeline", "Åpne epoketidslinje");
     line.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();

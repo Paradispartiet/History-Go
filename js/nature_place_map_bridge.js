@@ -291,6 +291,7 @@
       return;
     }
 
+    item = window.HG_I18N?.localizeNature?.(item) || item;
     const img = imgOf(item);
     const title = titleOf(item) || (kind === "fauna" ? "Art" : "Plante");
     const latin = latinOf(item);
@@ -302,7 +303,7 @@
       kind: kind || "nature",
       html: `
         <div class="hg-flora-popup hg-fauna-popup">
-          ${img ? `<img src="${esc(img)}" class="hg-flora-img" alt="">` : `<div class="pc-nature-emoji">${kind === "fauna" ? faunaEmoji(item) : "🌿"}</div>`}
+          ${img ? `<img src="${esc(img)}" class="hg-flora-img" alt="${esc(item.imageAlt || "")}">` : `<div class="pc-nature-emoji">${kind === "fauna" ? faunaEmoji(item) : "🌿"}</div>`}
           ${desc ? `<p class="hg-popup-desc">${esc(desc)}</p>` : `<p class="hg-muted">Ingen beskrivelse ennå.</p>`}
         </div>
       `

@@ -151,3 +151,46 @@ def _row(**overrides: object) -> dict[str, object]:
     }
     row.update(overrides)
     return row
+
+
+def test_name_update_is_atomic_owner_scoped_and_changes_only_display_name() -> None:
+    row = _row(display_name="Valgt navn")
+    database = MagicMock(spec=Database)
+    engine = MagicMock()
+    database.engine = engine
+    connection = MagicMock()
+    engine.begin.return_value.__enter__.return_value = connection
+    result = MagicMock()
+    result.mappings.return_value.one_or_none.return_value = row
+    connection.execute.return_value = result
+    repository = PostgresSocialMeetIdentityRepository(database)
+    record = repository.update_display_name(
+        cast(UUID, row["user_id"]),
+        expected_profile_id=cast(UUID, row["profile_id"]),
+        expected_display_name="Historieutforsker",
+        display_name="Valgt navn",
+        consent_version="social_meet_identity_v1",
+    )
+    assert record is not None
+    assert record.display_name == "Valgt navn"
+    assert record.knowledge_fingerprint_summary == {"themeTags": ["industrial_history"]}
+    sql = " ".join(str(connection.execute.call_args.args[0]).lower().split())
+    assert "set display_name = :display_name where" in sql
+    assert "user_id = :user_id" in sql
+    assert "profile_id = :expected_profile_id" in sql
+    assert "display_name = :expected_display_name" in sql
+    assert "profile_visibility = 'discoverable'" in sql
+    assert "consent_version = :consent_version" in sql
+    assert "deleted_at is null" in sql
+    assert connection.execute.call_count == 1
+    result.mappings.return_value.one_or_none.return_value = None
+    assert (
+        repository.update_display_name(
+            cast(UUID, row["user_id"]),
+            expected_profile_id=uuid4(),
+            expected_display_name="stale",
+            display_name="Nytt navn",
+            consent_version="social_meet_identity_v1",
+        )
+        is None
+    )

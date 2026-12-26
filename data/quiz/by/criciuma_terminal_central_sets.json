@@ -1,0 +1,1023 @@
+{
+  "targetId": "criciuma_terminal_central",
+  "categoryId": "by",
+  "sources": {
+    "rail": "https://ojs.sites.ufsc.br/index.php/cobrac/article/download/9664/8159/36367#page=7",
+    "mob160": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+    "gaz96": "https://acervo.arquivopublico.sc.gov.br/uploads/r/arquivo-publico-do-estado-de-santa-catarina-apesc/5/2/6/526bd48e8c365ca4012c716a149a88791c250103fcb017f5e4eb618caf2b30dc/9965f4d3-d798-4513-be70-208aa169baa6-19281-DOE_15484_02_08_1996_20F.pdf#page=16",
+    "dtt": "https://dtt.criciuma.sc.gov.br/noticia/Terminal-Central-recebe-novas-escadas-rolantes/10979",
+    "job": "https://www.criciuma.sc.gov.br/noticia/balcao-de-empregos-reune-mais-de-300-vagas-nesta-sexta-feira-em-criciuma/20000",
+    "art": "https://www.fisiopat.unesc.net/en/noticias/postagem/unesc-e-voluntarios-vao-restaurar-a-obra-de-arte-de-jussara-guimaraes-instalada-no-terminal-central-de-criciuma",
+    "gaz26": "https://apoio.criciuma.sc.gov.br/files/2026-11-11-1794431387-11-11-2026.html",
+    "mob159": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+    "eiv": "https://planodiretor.criciuma.sc.gov.br/pdf/1696417099-EIV-Rogacionistas-corrigido-29-08-2023.pdf#page=79",
+    "ronconi": "https://repositorio.unesc.net/server/api/core/bitstreams/a78efee3-cdce-4350-9685-6d8d01ead98e/content#page=112"
+  },
+  "production_context": {
+    "manifest_category": "by",
+    "source_brief": "data/quiz/production_briefs/by/criciuma_terminal_central.json",
+    "context_artifact": "data/quiz/production_context/by/criciuma_terminal_central.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/by/pensum_by.json",
+      "emner": "data/fag/by/emner_by.json",
+      "fagkart": "data/fag/by/fagkart_by.json",
+      "methods": "data/fag/by/methods_by.json",
+      "supersetQuizMal": "data/fag/by/supersetQUIZMAL_by.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "kur_by_03_infrastruktur_og_bevegelse",
+      "kur_by_04_historiske_lag_og_transformasjon"
+    ],
+    "emne_ids": [
+      "em_by_historiske_lag_i_hverdagsrom",
+      "em_by_infrastruktur_mobilitet",
+      "em_by_tilgjengelighet_universell_utforming"
+    ],
+    "topic_hook_ids": [
+      "arb_industri_havn",
+      "arb_logistikk",
+      "ark_bygningstyper",
+      "bolig_endring_tid"
+    ],
+    "method_ids": [
+      "met_gaanalyse",
+      "met_dataanalyse",
+      "met_arkiv_minne_spor",
+      "met_gis_romlig_analyse"
+    ],
+    "thinker_ids": [],
+    "works": [],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/by/",
+        "data/quizcards/by/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. V80s Fagverk og kronologi og V20s ti kildepåstander beholdes. Spørsmål tester stasjonsområdet og galleriet, ikke avenyens generelle utstrekning."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett om stasjonsområdet, bussbytter, galleri og hvordan kilder skiller planlagt fra ferdig."
+    },
+    "held_back_candidates": [
+      "Eksakt offentlig ståpunkt og faktisk tilgjengelighet",
+      "Dagens rutetabell",
+      "Fullført panelrestaurering uten ferdigmelding"
+    ]
+  },
+  "sets": [
+    {
+      "set_id": "by_criciuma_terminal_central_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Fra stasjon til sentralterminal",
+      "questions": [
+        {
+          "id": "quiz_criciuma_terminal_central_03",
+          "quiz_id": "by_criciuma_terminal_central_set_1_q1",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvor hadde bussrutene i sentrum start- og endepunkt før den første bussterminalen?",
+          "options": [
+            "Ved en plattform på flyplassen",
+            "I Pinheirinho-terminalen",
+            "Ved passasjerstasjonen",
+            "Ved Praça do Congresso"
+          ],
+          "answer": "Ved passasjerstasjonen",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Bussruter brukte den gamle jernbanestasjonen som start- og sluttpunkt.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_03",
+          "claim_basis": "Bussruter brukte den gamle jernbanestasjonen som start- og sluttpunkt.",
+          "source": [
+            "mob159"
+          ],
+          "sources": [
+            {
+              "source_id": "mob159",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+              "title": "Kommunal mobilitetsdiagnose: busslinjene rundt stasjonen, 1960 og terminalen fra 1979"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_fb810bfa018e",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_fb810bfa018e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_02",
+          "quiz_id": "by_criciuma_terminal_central_set_1_q2",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilket tilbud beskriver mobilitetsrapporten i Criciúma allerede i 1960?",
+          "options": [
+            "Et kommunalt bussnett",
+            "En integrert bybane",
+            "En taubane til gruveområdet",
+            "En ekspressbåt mellom bydelene"
+          ],
+          "answer": "Et kommunalt bussnett",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Byen hadde kommunalt busstilbud allerede i 1960.",
+          "difficulty": 1,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_terminal_central_02",
+          "claim_basis": "Byen hadde kommunalt busstilbud allerede i 1960.",
+          "source": [
+            "mob159"
+          ],
+          "sources": [
+            {
+              "source_id": "mob159",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+              "title": "Kommunal mobilitetsdiagnose: busslinjene rundt stasjonen, 1960 og terminalen fra 1979"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_aaa836635be7",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_aaa836635be7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_10",
+          "quiz_id": "by_criciuma_terminal_central_set_1_q3",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilke områder hadde forbindelse med de tidlige bussrutene?",
+          "options": [
+            "Havna og flyplassen",
+            "To internasjonale togstasjoner",
+            "Bare kvartalene rundt rådhuset",
+            "Byens utkant og sentrum"
+          ],
+          "answer": "Byens utkant og sentrum",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Det tidlige busstilbudet bandt utkanten av byen til sentrum.",
+          "difficulty": 1,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_terminal_central_10",
+          "claim_basis": "Det tidlige busstilbudet bandt utkanten av byen til sentrum.",
+          "source": [
+            "mob159"
+          ],
+          "sources": [
+            {
+              "source_id": "mob159",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+              "title": "Kommunal mobilitetsdiagnose: busslinjene rundt stasjonen, 1960 og terminalen fra 1979"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_3226fbcac6cf",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_3226fbcac6cf"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_01",
+          "quiz_id": "by_criciuma_terminal_central_set_1_q4",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilket eldre anlegg sto i området der dagens sentralterminal ligger?",
+          "options": [
+            "Matmarkedets første hall",
+            "Byens jernbanestasjoner",
+            "En kraftstasjon ved elva",
+            "Den regionale rutebilstasjonen"
+          ],
+          "answer": "Byens jernbanestasjoner",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Dagens sentrums­terminal ligger på samme sted som tidligere jernbanestasjoner.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_01",
+          "claim_basis": "Dagens sentrums­terminal ligger på samme sted som tidligere jernbanestasjoner.",
+          "source": [
+            "eiv"
+          ],
+          "sources": [
+            {
+              "source_id": "eiv",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/1696417099-EIV-Rogacionistas-corrigido-29-08-2023.pdf#page=79",
+              "title": "EIV Colégio Rogacionista 2023, s. 79: terminalens plassering og åpning"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_c3ae0e38bc78",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_c3ae0e38bc78"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_04",
+          "quiz_id": "by_criciuma_terminal_central_set_1_q5",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilket år skriver mobilitetsrapporten at den første bussterminalen ble bygd?",
+          "options": [
+            "1960",
+            "1979",
+            "1975",
+            "1995"
+          ],
+          "answer": "1979",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Mobilitetsrapporten daterer byggingen av den første bussterminalen til 1979.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_04",
+          "claim_basis": "Mobilitetsrapporten daterer byggingen av den første bussterminalen til 1979.",
+          "source": [
+            "mob159"
+          ],
+          "sources": [
+            {
+              "source_id": "mob159",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+              "title": "Kommunal mobilitetsdiagnose: busslinjene rundt stasjonen, 1960 og terminalen fra 1979"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_fbd6696c75d2",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_fbd6696c75d2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_05",
+          "quiz_id": "by_criciuma_terminal_central_set_1_q6",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken betegnelse skal et bilde av den første terminalen knyttes til, ikke dagens anlegg?",
+          "options": [
+            "Terminal de Transporte Urbano Ângelo Guidi",
+            "Memorial Casa do Agente Ferroviário Mário Ghisi",
+            "Terminal Rodoviário Prefeito Algemiro Manique Barreto",
+            "Arquivo Histórico Municipal Pedro Milanez"
+          ],
+          "answer": "Terminal de Transporte Urbano Ângelo Guidi",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Det første bussanlegget het Terminal de Transporte Urbano Ângelo Guidi.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_05",
+          "claim_basis": "Det første bussanlegget het Terminal de Transporte Urbano Ângelo Guidi.",
+          "source": [
+            "mob159"
+          ],
+          "sources": [
+            {
+              "source_id": "mob159",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+              "title": "Kommunal mobilitetsdiagnose: busslinjene rundt stasjonen, 1960 og terminalen fra 1979"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_643f1303f8af",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_643f1303f8af"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_06",
+          "quiz_id": "by_criciuma_terminal_central_set_1_q7",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva begynte i 1995 på tomta til Ângelo Guidi-terminalen?",
+          "options": [
+            "Restaurering av den nedlagte jernbanestasjonen",
+            "Ombygging til en regional rutebilstasjon",
+            "Drift av en ny midlertidig passasjerbane",
+            "Riving for å bygge den nåværende bussterminalen"
+          ],
+          "answer": "Riving for å bygge den nåværende bussterminalen",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Den gamle terminalen ble revet fra 1995 for å gi plass til den nye.",
+          "difficulty": 1,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_06",
+          "claim_basis": "Den gamle terminalen ble revet fra 1995 for å gi plass til den nye.",
+          "source": [
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, s. 159–160"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_5d8b65e94bf5",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_5d8b65e94bf5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "by_criciuma_terminal_central_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Bussbytte, galleri og keramikk",
+      "questions": [
+        {
+          "id": "quiz_criciuma_terminal_central_07",
+          "quiz_id": "by_criciuma_terminal_central_set_2_q1",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken milepæl for dagens Terminal Integrado Central dateres til september 1996?",
+          "options": [
+            "Den første rivetillatelsen",
+            "Demontering av bussplattformene",
+            "Innvielsen",
+            "Montering av rulletrappa omtalt i 2016"
+          ],
+          "answer": "Innvielsen",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Den nåværende Terminal Integrado Central ble innviet i september 1996.",
+          "difficulty": 2,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_07",
+          "claim_basis": "Den nåværende Terminal Integrado Central ble innviet i september 1996.",
+          "source": [
+            "eiv"
+          ],
+          "sources": [
+            {
+              "source_id": "eiv",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/1696417099-EIV-Rogacionistas-corrigido-29-08-2023.pdf#page=79",
+              "title": "EIV Colégio Rogacionista 2023, s. 79: terminalens plassering og åpning"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_c1449fa17104",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_c1449fa17104"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_09",
+          "quiz_id": "by_criciuma_terminal_central_set_2_q2",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva slapp passasjeren ved et linjebytte inne i det integrerte terminalsystemet, slik rapporten beskriver det?",
+          "options": [
+            "Å betale en ny billett for neste buss",
+            "Å gå fra den ene plattformen til den andre",
+            "Å forholde seg til stopp underveis",
+            "Å bruke den første bussen til terminalen"
+          ],
+          "answer": "Å betale en ny billett for neste buss",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Systemet lot passasjerer bytte mellom linjer inne ved terminal uten å løse ny billett.",
+          "difficulty": 2,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_terminal_central_09",
+          "claim_basis": "Systemet lot passasjerer bytte mellom linjer inne ved terminal uten å løse ny billett.",
+          "source": [
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, s. 159–160"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_efce49039d33",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_efce49039d33"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_gaz",
+          "quiz_id": "by_criciuma_terminal_central_set_2_q3",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva gjaldt flere av konsesjonene i lovtidende fra 2. august 1996?",
+          "options": [
+            "Bussplattformer på den regionale rutebilstasjonen",
+            "Kontorlokaler ved Próspera-terminalen",
+            "Butikklokaler i galleriet under Avenida Centenário",
+            "Lagre langs den gamle jernbanetraséen"
+          ],
+          "answer": "Butikklokaler i galleriet under Avenida Centenário",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Delstatens lovtidende plasserer konkrete nummererte butikklokaler i terminalgalleriet under avenyen.",
+          "difficulty": 2,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_quiz_gaz",
+          "claim_basis": "Delstatens lovtidende plasserer konkrete nummererte butikklokaler i terminalgalleriet under avenyen.",
+          "source": [
+            "gaz96"
+          ],
+          "sources": [
+            {
+              "source_id": "gaz96",
+              "url": "https://acervo.arquivopublico.sc.gov.br/uploads/r/arquivo-publico-do-estado-de-santa-catarina-apesc/5/2/6/526bd48e8c365ca4012c716a149a88791c250103fcb017f5e4eb618caf2b30dc/9965f4d3-d798-4513-be70-208aa169baa6-19281-DOE_15484_02_08_1996_20F.pdf#page=16",
+              "title": "Delstatens lovtidende, 2. august 1996, trykt s. 16"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_857616d3923e",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_857616d3923e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_08",
+          "quiz_id": "by_criciuma_terminal_central_set_2_q4",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilke to knutepunkter kompletterer Centro i mobilitetsrapportens integrerte nett?",
+          "options": [
+            "Rio Maina og Sangão",
+            "Pinheirinho og Próspera",
+            "Comerciário og Mina do Mato",
+            "Siderópolis og Içara"
+          ],
+          "answer": "Pinheirinho og Próspera",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Det integrerte systemet hadde tre knutepunkter: Pinheirinho, Centro og Próspera.",
+          "difficulty": 2,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_terminal_central_08",
+          "claim_basis": "Det integrerte systemet hadde tre knutepunkter: Pinheirinho, Centro og Próspera.",
+          "source": [
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, s. 159–160"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_3b63310f86f8",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_3b63310f86f8"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_panel",
+          "quiz_id": "by_criciuma_terminal_central_set_2_q5",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvem står bak keramikkpanelet i galleriet på Terminal Central?",
+          "options": [
+            "Simone Milak",
+            "Amalhene Reddig",
+            "Idemar Ghizzo",
+            "Jussara Guimarães"
+          ],
+          "answer": "Jussara Guimarães",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Universitetet og Ronconis bok identifiserer Jussara Guimarães som kunstneren. De øvrige navnene i spørsmålet tilhører senere bevaringsarbeid.",
+          "difficulty": 2,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_quiz_panel",
+          "claim_basis": "Universitetet og Ronconis bok identifiserer Jussara Guimarães som kunstneren. De øvrige navnene i spørsmålet tilhører senere bevaringsarbeid.",
+          "source": [
+            "art",
+            "ronconi"
+          ],
+          "sources": [
+            {
+              "source_id": "art",
+              "url": "https://www.fisiopat.unesc.net/en/noticias/postagem/unesc-e-voluntarios-vao-restaurar-a-obra-de-arte-de-jussara-guimaraes-instalada-no-terminal-central-de-criciuma",
+              "title": "Unesc, 2025: Panelhistorikk, åpning og restaureringsarbeid"
+            },
+            {
+              "source_id": "ronconi",
+              "url": "https://repositorio.unesc.net/server/api/core/bitstreams/a78efee3-cdce-4350-9685-6d8d01ead98e/content#page=112",
+              "title": "Rita de Cássia Vieira Ronconi (2026), Arte e docência, s. 111–114"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_11e825a47d87",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_11e825a47d87",
+            "ku_by_de_vrige_navnene_i_sp_rs_37d50ef392"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_trunk",
+          "quiz_id": "by_criciuma_terminal_central_set_2_q6",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva skiller hovedlinjen fra ekspresslinjene i mobilitetsrapportens beskrivelse?",
+          "options": [
+            "Hovedlinjen har bare endestopp; ekspresslinjene stopper i hvert kvartal",
+            "Hovedlinjen går på skinner; ekspresslinjene går på vei",
+            "Hovedlinjen betjener stopp underveis; ekspresslinjene har få mellomstopp",
+            "Hovedlinjen er nattbuss; ekspresslinjene kjører bare tidlig morgen"
+          ],
+          "answer": "Hovedlinjen betjener stopp underveis; ekspresslinjene har få mellomstopp",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Rapporten skiller hovedlinjens vanlige mellomstopp fra ekspresslinjenes kortere stoppliste.",
+          "difficulty": 2,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_terminal_central_quiz_trunk",
+          "claim_basis": "Rapporten skiller hovedlinjens vanlige mellomstopp fra ekspresslinjenes kortere stoppliste.",
+          "source": [
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, s. 159–160"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_4a303af37599",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_4a303af37599"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_feed",
+          "quiz_id": "by_criciuma_terminal_central_set_2_q7",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva gjør en materute til Terminal Central nyttig selv om den ikke krysser hele byen?",
+          "options": [
+            "Den kjører samme permanente rundtur som alle andre ruter",
+            "Den bringer passasjerer til et knutepunkt hvor de kan bytte rute",
+            "Den erstatter ekspressbussene mellom nabobyene",
+            "Den leverer passasjerene direkte til alle plattformer i de tre terminalene"
+          ],
+          "answer": "Den bringer passasjerer til et knutepunkt hvor de kan bytte rute",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Materutene forsyner terminalene med passasjerer som kan fortsette med en annen linje.",
+          "difficulty": 2,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_terminal_central_quiz_feed",
+          "claim_basis": "Materutene forsyner terminalene med passasjerer som kan fortsette med en annen linje.",
+          "source": [
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, s. 159–160"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_621df6dc147e",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_621df6dc147e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "by_criciuma_terminal_central_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Fra dokument til påstand",
+      "questions": [
+        {
+          "id": "quiz_criciuma_terminal_central_job",
+          "quiz_id": "by_criciuma_terminal_central_set_3_q1",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hvilken endring i bruken av underetasjen kan kildene fra 1996 og 2026 vise?",
+          "options": [
+            "Butikklokaler og senere også arbeidsformidling",
+            "Fra jernbanestasjon til underjordisk gruve",
+            "Fra bilparkering til eget rådhus",
+            "Fra bussverksted til hjem for byarkivet"
+          ],
+          "answer": "Butikklokaler og senere også arbeidsformidling",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Kildene dokumenterer ulike typer bruk i galleriet, ikke en samlet liste over samtidige leietakere.",
+          "difficulty": 3,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_quiz_job",
+          "claim_basis": "Kildene dokumenterer ulike typer bruk i galleriet, ikke en samlet liste over samtidige leietakere.",
+          "source": [
+            "gaz96",
+            "job"
+          ],
+          "sources": [
+            {
+              "source_id": "gaz96",
+              "url": "https://acervo.arquivopublico.sc.gov.br/uploads/r/arquivo-publico-do-estado-de-santa-catarina-apesc/5/2/6/526bd48e8c365ca4012c716a149a88791c250103fcb017f5e4eb618caf2b30dc/9965f4d3-d798-4513-be70-208aa169baa6-19281-DOE_15484_02_08_1996_20F.pdf#page=16",
+              "title": "Delstatens lovtidende, 2. august 1996, trykt s. 16"
+            },
+            {
+              "source_id": "job",
+              "url": "https://www.criciuma.sc.gov.br/noticia/balcao-de-empregos-reune-mais-de-300-vagas-nesta-sexta-feira-em-criciuma/20000",
+              "title": "Kommunen, 2026: Arbeidsformidling i galleriet"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_5b4b93e91cfe",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_5b4b93e91cfe"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_contract",
+          "quiz_id": "by_criciuma_terminal_central_set_3_q2",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva kan du slå fast ut fra Portaria FCC 41/26 om Jussara Guimarães’ panel?",
+          "options": [
+            "Arbeidet var ferdig og panelet godkjent ved kunngjøringen",
+            "Kommunen frigav fotografier av panelet for kommersiell bruk",
+            "Panelet ble permanent flyttet ut av galleriet",
+            "Kommunen utpekte tilsyn med en restaureringskontrakt"
+          ],
+          "answer": "Kommunen utpekte tilsyn med en restaureringskontrakt",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Forordningen identifiserer tilsynsrollen og kontrakten, ikke resultatet av arbeidet.",
+          "difficulty": 3,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_quiz_contract",
+          "claim_basis": "Forordningen identifiserer tilsynsrollen og kontrakten, ikke resultatet av arbeidet.",
+          "source": [
+            "gaz26"
+          ],
+          "sources": [
+            {
+              "source_id": "gaz26",
+              "url": "https://apoio.criciuma.sc.gov.br/files/2026-11-11-1794431387-11-11-2026.html",
+              "title": "Kommunens lovtidende nr. 4101, s. 73: Portaria FCC 41/26"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_75f6eb1235d3",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_75f6eb1235d3"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_ramp",
+          "quiz_id": "by_criciuma_terminal_central_set_3_q3",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Trafikketaten varslet en ny rulletrapp i 2016. Hva må sjekkes før du beskriver dagens rute til plattformen som trinnfri?",
+          "options": [
+            "Om den første terminalen sto på samme tomt",
+            "Om rulletrappa ble kjørt inn på dagtid eller natt",
+            "Om det finnes en sammenhengende trinnfri vei fra fortau til plattform",
+            "Hvilke linjer som har flest avganger i rushtiden"
+          ],
+          "answer": "Om det finnes en sammenhengende trinnfri vei fra fortau til plattform",
+          "answerIndex": 2,
+          "question_type": "theory",
+          "knowledge": "En rulletrapp utgjør ikke en trinnfri trasé, og 2016-nyheten fastslår ikke dagens drift.",
+          "difficulty": 3,
+          "emne_id": "em_by_tilgjengelighet_universell_utforming",
+          "claim_id": "claim_criciuma_terminal_central_quiz_ramp",
+          "claim_basis": "En rulletrapp utgjør ikke en trinnfri trasé, og 2016-nyheten fastslår ikke dagens drift.",
+          "source": [
+            "dtt"
+          ],
+          "sources": [
+            {
+              "source_id": "dtt",
+              "url": "https://dtt.criciuma.sc.gov.br/noticia/Terminal-Central-recebe-novas-escadas-rolantes/10979",
+              "title": "Trafikketaten, 13. januar 2016: Ny rulletrapp"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_96f39ca96fd9",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_96f39ca96fd9"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_artdate",
+          "quiz_id": "by_criciuma_terminal_central_set_3_q4",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva skiller 6. september 1996 fra tilsynsvedtaket som ble kunngjort i november 2026?",
+          "options": [
+            "To alternative åpningsdatoer for selve terminalbygget",
+            "Terminalåpningen og et senere vedtak om tilsyn med restaurering",
+            "Byggestart og ferdigmelding av et nytt galleri",
+            "To datoer for utskifting av den samme rulletrappa"
+          ],
+          "answer": "Terminalåpningen og et senere vedtak om tilsyn med restaurering",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Terminalen åpnet i 1996. Lovtidende fra 2026 gjelder restaureringstilsyn. Omtalen fra 2025 knytter panelpresentasjonen til åpningen, mens Ronconi oppgir montering i 1997.",
+          "difficulty": 3,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_quiz_artdate",
+          "claim_basis": "Terminalen åpnet i 1996. Lovtidende fra 2026 gjelder restaureringstilsyn. Omtalen fra 2025 knytter panelpresentasjonen til åpningen, mens Ronconi oppgir montering i 1997.",
+          "source": [
+            "art",
+            "gaz26",
+            "ronconi"
+          ],
+          "sources": [
+            {
+              "source_id": "art",
+              "url": "https://www.fisiopat.unesc.net/en/noticias/postagem/unesc-e-voluntarios-vao-restaurar-a-obra-de-arte-de-jussara-guimaraes-instalada-no-terminal-central-de-criciuma",
+              "title": "Unesc, 2025: Panelhistorikk, åpning og restaureringsarbeid"
+            },
+            {
+              "source_id": "gaz26",
+              "url": "https://apoio.criciuma.sc.gov.br/files/2026-11-11-1794431387-11-11-2026.html",
+              "title": "Kommunens lovtidende nr. 4101, s. 73: Portaria FCC 41/26"
+            },
+            {
+              "source_id": "ronconi",
+              "url": "https://repositorio.unesc.net/server/api/core/bitstreams/a78efee3-cdce-4350-9685-6d8d01ead98e/content#page=112",
+              "title": "Rita de Cássia Vieira Ronconi (2026), Arte e docência, s. 111–114"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_bdfd8656129a",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_bdfd8656129a",
+            "ku_by_lovtidende_fra_2026_gjel_33c9a12236",
+            "ku_by_omtalen_fra_2025_knytter_c1df4adfec"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_photo",
+          "quiz_id": "by_criciuma_terminal_central_set_3_q5",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Et fotografi i rapporten er datert november 1979. Hvorfor kan den ikke brukes som foto av dagens inngang?",
+          "options": [
+            "Bildet viser forgjengeren, som rapporten forteller ble revet før dagens terminal",
+            "Gamle bilder er for små til å si noe om hvilken bygning de viser",
+            "Ingen bygg på fotografier kan knyttes til et kjent sted",
+            "Inngangen er dokumentert fordi terminalene har ligget på omtrent samme tomt"
+          ],
+          "answer": "Bildet viser forgjengeren, som rapporten forteller ble revet før dagens terminal",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Rapporten knytter den daterte figuren til det første anlegget, og oppgir senere riving og erstatning.",
+          "difficulty": 3,
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "claim_id": "claim_criciuma_terminal_central_quiz_photo",
+          "claim_basis": "Rapporten knytter den daterte figuren til det første anlegget, og oppgir senere riving og erstatning.",
+          "source": [
+            "mob159",
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "mob159",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+              "title": "Kommunal mobilitetsdiagnose: busslinjene rundt stasjonen, 1960 og terminalen fra 1979"
+            },
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, s. 159–160"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_5778014b6bbb",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_5778014b6bbb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_gallery",
+          "quiz_id": "by_criciuma_terminal_central_set_3_q6",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva mangler når en kunngjøring dokumenterer butikklokaler og en nyere kilde dokumenterer en kommunal tjeneste i galleriet?",
+          "options": [
+            "Bevis for at det er samme kommune som står bak begge tekstene",
+            "En fortegnelse over tidligere gallerileietakeres navn",
+            "Dokumentasjon på at terminalen betjener busser",
+            "En stedfestet kontroll av publikumsinngangen og ruten videre"
+          ],
+          "answer": "En stedfestet kontroll av publikumsinngangen og ruten videre",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Tjenestetilhørighet og plassering under avenyen gir ikke i seg selv en verifisert publikumsrute.",
+          "difficulty": 3,
+          "emne_id": "em_by_tilgjengelighet_universell_utforming",
+          "claim_id": "claim_criciuma_terminal_central_quiz_gallery",
+          "claim_basis": "Tjenestetilhørighet og plassering under avenyen gir ikke i seg selv en verifisert publikumsrute.",
+          "source": [
+            "gaz96",
+            "job"
+          ],
+          "sources": [
+            {
+              "source_id": "gaz96",
+              "url": "https://acervo.arquivopublico.sc.gov.br/uploads/r/arquivo-publico-do-estado-de-santa-catarina-apesc/5/2/6/526bd48e8c365ca4012c716a149a88791c250103fcb017f5e4eb618caf2b30dc/9965f4d3-d798-4513-be70-208aa169baa6-19281-DOE_15484_02_08_1996_20F.pdf#page=16",
+              "title": "Delstatens lovtidende, 2. august 1996, trykt s. 16"
+            },
+            {
+              "source_id": "job",
+              "url": "https://www.criciuma.sc.gov.br/noticia/balcao-de-empregos-reune-mais-de-300-vagas-nesta-sexta-feira-em-criciuma/20000",
+              "title": "Kommunen, 2026: Arbeidsformidling i galleriet"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_3170981c03c5",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_3170981c03c5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_terminal_central_scope",
+          "quiz_id": "by_criciuma_terminal_central_set_3_q7",
+          "targetId": "criciuma_terminal_central",
+          "placeId": "criciuma_terminal_central",
+          "categoryId": "by",
+          "question_scope": "place",
+          "question": "Hva skiller et årstall for åpningen av Terminal Central fra rapportens omtale av integrert busstilbud?",
+          "options": [
+            "De daterer to navn på den samme rutebilen",
+            "Det første gjelder ett anlegg, det andre et system med flere terminaler",
+            "Det første gjelder tog og det andre bare kollektivtilbudet utenfor kommunen",
+            "Begge beskriver bare opprettelsen av den regionale rutebilstasjonen"
+          ],
+          "answer": "Det første gjelder ett anlegg, det andre et system med flere terminaler",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Datoen for anlegget og historikken til rutenettet må ikke blandes.",
+          "difficulty": 3,
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "claim_id": "claim_criciuma_terminal_central_quiz_scope",
+          "claim_basis": "Datoen for anlegget og historikken til rutenettet må ikke blandes.",
+          "source": [
+            "eiv",
+            "mob160"
+          ],
+          "sources": [
+            {
+              "source_id": "eiv",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/1696417099-EIV-Rogacionistas-corrigido-29-08-2023.pdf#page=79",
+              "title": "EIV Colégio Rogacionista 2023, s. 79: terminalens plassering og åpning"
+            },
+            {
+              "source_id": "mob160",
+              "url": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+              "title": "Kommunal mobilitetsdiagnose, s. 159–160"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_criciuma_terminal_central_fc1b07ba1b62",
+          "knowledge_unit_ids": [
+            "ku_by_criciuma_terminal_central_fc1b07ba1b62"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

@@ -112,8 +112,15 @@
       });
     };
     const record = (place) => {
+      var _a, _b, _c;
       const placeId = asPlaceId(place);
       if (!placeId) return { ok: false, reason: "missing_place_id" };
+      const suppliedPlace = place && typeof place === "object" ? place : null;
+      const openedPlace = (_b = (_a = runtime.HGPlaceOpen) == null ? void 0 : _a.getPlace) == null ? void 0 : _b.call(_a, placeId);
+      const indexedPlace = (_c = runtime.PLACES) == null ? void 0 : _c.find((entry) => normalizePlaceId(entry) === placeId);
+      if ((suppliedPlace == null ? void 0 : suppliedPlace.physicalVisitDisabled) === true || (openedPlace == null ? void 0 : openedPlace.physicalVisitDisabled) === true || (indexedPlace == null ? void 0 : indexedPlace.physicalVisitDisabled) === true) {
+        return { ok: false, reason: "physical_visit_disabled", placeId };
+      }
       if (isVisited(placeId)) return { ok: true, alreadyVisited: true, placeId };
       if (typeof legacySaveVisited !== "function") {
         return { ok: false, reason: "persistence_unavailable", placeId };
@@ -148,6 +155,7 @@
   function getPhysicalVisitGate(runtime, place) {
     var _a;
     const fallbackRadius = Number((place == null ? void 0 : place.r) || 150);
+    if ((place == null ? void 0 : place.physicalVisitDisabled) === true) return { ok: false, d: null, r: fallbackRadius, reason: "no_anchor" };
     if (runtime.TEST_MODE) return { ok: true, d: null, r: fallbackRadius };
     const pos = typeof runtime.getPos === "function" ? runtime.getPos() : null;
     if (!pos || typeof runtime.distMeters !== "function") {
@@ -184,7 +192,8 @@
     "naeringsliv/manifest.json",
     "natur/manifest.json",
     "politikk/manifest.json",
-    "sport/manifest.json"
+    "sport/manifest.json",
+    "subkultur/manifest.json"
   ]);
   var FALLBACK_COLLECTIONS = Object.freeze([
     "by/topp10_by_kort_batch1.json",
@@ -397,6 +406,11 @@
         button.textContent = text;
         button.setAttribute("aria-label", text);
       };
+      if (place.physicalVisitDisabled === true) {
+        button.onclick = null;
+        setButton(true, tUI("ui.visit.digitalOnly", "Kun digitalt bes\xF8k"));
+        return;
+      }
       const update = () => {
         var _a2;
         if (!button.isConnected) {

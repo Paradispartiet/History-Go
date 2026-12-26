@@ -91,6 +91,38 @@ def reconcile(inventory, transferred, evidence):
     return output
 
 
+def promote_verified_kunst(evidence, transfer_doc, approval):
+    """Reclassify only the five proven copies, retaining their historical review."""
+    require(transfer_doc["production_enabled"] is False
+            and transfer_doc["physical_ipad_acceptance"] is False
+            and transfer_doc["preserve_github_originals"] is True
+            and approval["approved_for_upload"] is True
+            and approval["category"] == "kunst-originalillustrasjoner",
+            "Kunst transfer state changed")
+    rows = transfer_doc["images"]
+    approved = index_rows(approval["images"], "Kunst approval")
+    verified = index_rows(rows, "Kunst transfer")
+    require(len(verified) == 5 and verified.keys() == approved.keys()
+            and sum(row["bytes"] for row in rows) == transfer_doc["total_bytes"]
+            == approval["total_bytes"] == 2673556, "Kunst transfer scope changed")
+    pending = index_rows(evidence, "historical evidence")
+    promoted = []
+    for path, row in verified.items():
+        require(path in pending, f"Missing historical Kunst evidence: {path}")
+        require({k: v for k, v in row.items() if k != "verified_url"} == approved[path],
+                f"Kunst approval mismatch: {path}")
+        require(row["verified_url"] == transfer_doc["public_base"] + "/" + row["key"],
+                f"Kunst public URL mismatch: {path}")
+        prior = pending.pop(path)
+        require(prior["evidence_file"] == "docs/R2_KUNST_ARTWORK_EVIDENCE_20261212.json"
+                and check_prior(row, prior) == "matched_previous_digest",
+                f"Kunst historical evidence mismatch: {path}")
+        promoted.append({**row, "category": "kunst",
+                         "evidence_file": "docs/R2_MEDIA_KUNST_TRANSFER_20261215.json",
+                         "historical_review": prior})
+    return list(pending.values()), promoted
+
+
 def build_report(root, inventory_dir, source_commit):
     categories = {Path(p).stem for p in read_json(root / "data/badges/index.json")["files"]}
     inventory = []
@@ -122,6 +154,11 @@ def build_report(root, inventory_dir, source_commit):
         transferred.extend({**row, "evidence_file": "docs/" + name} for row in rows)
     require(len(categories) == 19 and len(inventory) == 113
             and len(transferred) == 18 and len(evidence) == 95, "Reviewed snapshot scope changed")
+    evidence, promoted = promote_verified_kunst(
+        evidence, read_json(root / "docs" / "R2_MEDIA_KUNST_TRANSFER_20261215.json"),
+        read_json(root / "docs" / "R2_KUNST_PUBLIC_DISTRIBUTION_APPROVAL_20261215.json"))
+    transferred.extend(promoted)
+    require(len(transferred) == 23 and len(evidence) == 90, "Updated transfer scope changed")
     rows = reconcile(inventory, transferred, evidence)
     remaining = [row for row in rows if row["transfer_status"] == "not_transferred_in_evidence"]
     groups = {}

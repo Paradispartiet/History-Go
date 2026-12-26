@@ -44,3 +44,5 @@ test("Grini chronology preserves dated titles, source descriptions and the unres
   assert.match(rendered.textContent, /Datoavviket er ikke avklart/);
   dom.window.close();
 });
+
+import "./criciuma-pt-chronology-i18n.test.mjs";

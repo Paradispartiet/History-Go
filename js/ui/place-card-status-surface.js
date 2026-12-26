@@ -43,13 +43,13 @@
   // The existing owners then reuse these links instead of re-inserting stale
   // unversioned CSS after the larger PlaceCard typography has loaded.
   function loadPlaceSheetTypographyStyles() {
-    const version = "20261102-visible-layout6";
+    const version = "20261216-sources-popup2";
     const styles = [
       ["data-hg-place-unified-style", "css/place-unified-surface.css"],
       ["data-hg-place-sheet-style", "css/place-sheet.css"],
       ["data-hg-place-sheet-phase6-style", "css/place-sheet-phase6.css"],
       ["data-hg-place-sheet-reading-style", "css/place-sheet-reading.css"],
-      ["data-hg-place-sheet-sources-style", "css/place-sheet-sources.css"],
+      ["data-hg-place-sheet-sources-style", "css/place-sheet-sources.css?v=20261216-popup2"],
       ["data-hg-place-sheet-learning-style", "css/place-sheet-learning.css"],
       ["data-hg-place-sheet-special-style", "css/place-sheet-special.css"]
     ];
@@ -69,14 +69,14 @@
     if (!global.__HG_PLACE_POPUP_V2_INSTALLED__) ensureScript("js/ui/place-popup-v2.js");
     ensureScript("js/ui/place-popup-sport-training.js");
     ensureStylesheet("css/place-popup-tabs.css");
-    ensureScript("js/ui/place-popup-tabs.js");
+    ensureScript("js/ui/place-popup-tabs.js?v=20261225-criciuma-details-pt2-media-pt1");
     ensureScript("js/ui/place-popup-direct-tabs.js");
     // Unified Place Surface is a primary PlaceCard presentation layer, not a
     // low-priority post-ready extra. Its own installer waits fail-closed for
     // popup/direct-tab dependencies before patching the public entry points.
-    ensureScript("dist/web/place-unified-surface.js?v=20261102-visible-layout6");
+    ensureScript("dist/web/place-unified-surface.js?v=20261216-sources-popup2-details-pt2-media-pt1-remount1-place-label-v922");
     ensureScript("js/ui/nature-detailed-map.js");
-    ensureScript("js/ui/place-rounds-visual-collections.js");
+    ensureScript("js/ui/place-rounds-visual-collections.js?v=20261225-criciuma-details-pt2");
     ensureScript("js/ui/micro-place-card.js");
     ensureScript("js/ui/place-collection-knowledge-routing.js");
     ensureStylesheet("css/place-rounds-fill-layout.css");
@@ -84,7 +84,7 @@
     ensureStylesheet("css/place-popup-shortcuts.css");
     ensureScript("js/ui/place-popup-shortcuts.js");
     ensureStylesheet("css/place-onsite-surface.css?v=20261027-about-image-inset1");
-    ensureScript("js/ui/place-onsite-surface.js?v=20261009-right-collections2");
+    ensureScript("js/ui/place-onsite-surface.js?v=20261225-unified-area-v14-place-label-v922");
   }
 
   function loadPlaceLearningSurface() {
@@ -126,14 +126,18 @@
     return !!el && !el.disabled && isShownAction(id);
   }
 
+  function statusLabel(key, fallback) {
+    try { return global.HG_I18N?.t?.(key, fallback) || fallback; } catch { return fallback; }
+  }
+
   function remainingActionLabel(summary) {
-    if (summary?.nextAction === "completed") return "Se samling";
-    if (summary?.nextAction === "visit" && isVisibleAction("pcVisit")) return "Registrer besøk";
-    if (!summary?.quizCompleted && isVisibleAction("pcQuiz")) return "Ta quiz";
-    if (isVisibleAction("pcVisit")) return "Registrer besøk";
-    if (isVisibleAction("pcObserve")) return "Observer";
-    if (isVisibleAction("pcRoute")) return "Følg rute";
-    return "Utforsk videre";
+    if (summary?.nextAction === "completed") return statusLabel("ui.placeStatus.collection", "Se samling");
+    if (summary?.nextAction === "visit" && isVisibleAction("pcVisit")) return statusLabel("ui.visit.register", "Registrer besøk");
+    if (!summary?.quizCompleted && isVisibleAction("pcQuiz")) return statusLabel("ui.place.takeQuiz", "Ta quiz");
+    if (isVisibleAction("pcVisit")) return statusLabel("ui.visit.register", "Registrer besøk");
+    if (isVisibleAction("pcObserve")) return statusLabel("ui.place.observe", "Observer");
+    if (isVisibleAction("pcRoute")) return statusLabel("ui.placeStatus.followRoute", "Følg rute");
+    return statusLabel("ui.placeStatus.exploreMore", "Utforsk videre");
   }
 
   function activateStatus(summary) {
@@ -187,8 +191,8 @@
       statusHost.appendChild(row);
     }
     row.textContent = remainingActionLabel(summary);
-    row.setAttribute("aria-label", `Neste handling: ${row.textContent}. Åpne.`);
-    row.title = "Åpne neste handling";
+    row.setAttribute("aria-label", statusLabel("ui.placeStatus.nextAction", "Neste handling: {action}. Åpne.").replace("{action}", () => row.textContent || ""));
+    row.title = statusLabel("ui.placeStatus.openNextAction", "Åpne neste handling");
     row.dataset.status = safeText(summary.status || "unknown");
     row.dataset.visited = summary.visited ? "1" : "0";
     row.dataset.quizCompleted = summary.quizCompleted ? "1" : "0";
@@ -257,7 +261,7 @@
 
     global[BOUND_FLAG] = true;
     global.HGPlaceCardStatusSurface = { render: renderStatus };
-    for (const eventName of ["hg:physicalVisitRegistered", "hg:quizCompleted"]) {
+    for (const eventName of ["hg:physicalVisitRegistered", "hg:quizCompleted", "hg:langchange"]) {
       global.addEventListener?.(eventName, () => {
         if (currentPlace) renderStatus(currentPlace);
       });

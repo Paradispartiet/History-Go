@@ -1,0 +1,311 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "criciuma_locomovel_praca_da_chamine",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_09/criciuma_locomovel_praca_da_chamine.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Bevart, flyttbar kraftmaskin som forklarer tidlig strømforsyning til ulike arbeidsoperasjoner i Criciúmas kullindustri. Dagens økonomiske kobling er formidling av industriminnet, ikke strømleveranse.",
+    "anchorType": "infrastructure",
+    "placeObjectDistinction": "Denne oppføringen gjelder den flyttbare Lanz-maskinen på plassen. Kraftverket med fast pipe, gruveselskapene, fabrikanten og den offentlige rekreasjonsplassen er separate enheter.",
+    "temporalScope": {
+      "start": "1910-årene som teknologi- og brukshistorie; tidligste utstillingsfoto i dette kildeutvalget er fra 2016",
+      "end": "Dokumentert bevaring og gjenplassering 2025–2026",
+      "precision": "uncertain",
+      "rationale": "Kildene skiller maskintype, historisk energibruk og bevart eksemplar. Eksakt driftstid for det utstilte eksemplaret er ikke avklart."
+    },
+    "sourceIds": [
+      "source_loco_fcc",
+      "source_loco_arkeos",
+      "source_loco_retur",
+      "source_loco_praca"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_industri_og_mekanisering",
+      "siteSpecificRationale": "Kjelen og hjulene ved den utstilte maskinen er fysiske spor av dampbasert mekanisering. De er ikke en lokomotivmotor på skinner.",
+      "caseIds": [
+        "case_locomovel_kraftteknologi_og_bevaring"
+      ]
+    },
+    {
+      "emneId": "em_naering_teknologi_infrastruktur",
+      "siteSpecificRationale": "Den utstilte aggregattypen knytter dampkraft til strøm for pumper, belysning og boreutstyr. Historiske leveranser kan ikke spores til akkurat dette serienummeret.",
+      "caseIds": [
+        "case_locomovel_kraftteknologi_og_bevaring"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_loco_fcc",
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "sourceLocation": "16.02.2026, innledningen samt avsnittene om restaurering og industrihistorie",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-20",
+      "temporalCoverage": "current",
+      "provenance": "Fundação Cultural de Criciúma, signert Gregori Flauzino. Kommunens avsluttede restaureringsprosjekt, publisert 16. februar 2026.",
+      "limitations": "Dokumenterer retur og bevaring på rapportdato. Historikk om flere aggregater fastslår ikke serienummer, gjenplasseringsdagen, aktiv generering eller verifisert adkomst."
+    },
+    {
+      "id": "source_loco_arkeos",
+      "url": "https://institutoterramemoria.org/itm/images/sampledata/AF_Ebook_Arkeos%2058.pdf#page=332",
+      "sourceLocation": "ARKEOS 58, s. 331–332, figur 11 og avsnitt om Praça da Chaminé",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-20",
+      "temporalCoverage": "historical",
+      "provenance": "Industrirutestudie publisert i ARKEOS. Figur 11 er merket CEDOC/UNESC og datert 2016.",
+      "limitations": "Viser eksisterende kulturminne ved plassen og skiller det faste verket fra utstillingsobjektet; er ikke driftsjournal eller serienummerbevis."
+    },
+    {
+      "id": "source_loco_retur",
+      "url": "https://engeplus.com.br/noticia/locomovel-da-praca-da-chamine-e-restaurado-em-criciuma-veja-fotos-225238",
+      "sourceLocation": "30.12.2025, innledning og fotografi av maskinen på plassen",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-20",
+      "temporalCoverage": "historical",
+      "provenance": "Patrick Stüpp for Engeplus, datert fotoreportasje med egen observasjon.",
+      "limitations": "Viser at maskinen var tilbake innen 30. desember, ikke dagen for gjenplassering. Uttalelsen om tidlig oppstilling tilskrives den intervjuede."
+    },
+    {
+      "id": "source_loco_praca",
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/13",
+      "sourceLocation": "Om Praça da Chaminé, avsnitt om 1984 og den tidligere usina",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-20",
+      "temporalCoverage": "mixed",
+      "provenance": "Kommunens turistside for selve Praça da Chaminé og den faste pipen.",
+      "limitations": "Kan ikke brukes som maskinens egen driftsrapport, tekniske proveniens eller inngangsdokumentasjon."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_locomovel_kraftteknologi_og_bevaring",
+      "claim": "Den utstilte aggregattypen er et industrispor etter lokal elektrifisering: dampmaskin drev en generator, og strømmen kunne støtte arbeid i gruvene. Stedets bevaringsarbeid er dokumentert separat fra drift.",
+      "unitOfAnalysis": {
+        "unit": "Bevart dampdrevet generatoraggregat og dokumentert funksjon for samme aggregattype i lokal kullindustri.",
+        "boundary": "Komponenter, teknologi og dokumentert brukskontekst. Ikke kraftverket med skorstein, hele kullnæringen eller hele Criciúmas strømnett.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1910-årene som teknologi- og brukshistorie; tidligste utstillingsfoto i dette kildeutvalget er fra 2016",
+          "end": "Dokumentert bevaring og gjenplassering 2025–2026",
+          "precision": "uncertain",
+          "rationale": "Kildene skiller maskintype, historisk energibruk og bevart eksemplar. Eksakt driftstid for det utstilte eksemplaret er ikke avklart."
+        },
+        "sourceIds": [
+          "source_loco_fcc",
+          "source_loco_arkeos",
+          "source_loco_retur"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Lanz i Mannheim",
+          "roleOrInterest": "FCC identifiserer virksomheten som produsent av den utstilte kraftmaskinen.",
+          "economicPosition": "Leverandør av kapitalutstyr. Kjøpesum, kontrakt og forsyningsvilkår er ikke belagt.",
+          "sourceIds": [
+            "source_loco_fcc"
+          ]
+        },
+        {
+          "name": "Gruveselskaper og arbeidere i gruvene",
+          "roleOrInterest": "FCC omtaler særskilte aggregater ved CBCA og Carbonífera Próspera; elektrisk utstyr ble brukt i arbeid med lys, vann og boring.",
+          "economicPosition": "Selskapene disponerte dokumentert kraftutstyr. Arbeidere brukte elektrisk utstyr i arbeidsprosessene; lønn, omstilling og fordeling er ikke målt.",
+          "sourceIds": [
+            "source_loco_fcc",
+            "source_loco_arkeos"
+          ]
+        },
+        {
+          "name": "Fundação Cultural de Criciúma og lokal restaureringsvirksomhet",
+          "roleOrInterest": "FCC organiserte bevaring; kommunen opplyser at en lokal spesialistbedrift utførte arbeidet.",
+          "economicPosition": "Oppdrags-/utførerforhold for restaurering, ikke elektrisitetsproduksjon. Pris, timer, eierforhold og kontraktsvilkår er ikke oppgitt.",
+          "sourceIds": [
+            "source_loco_fcc",
+            "source_loco_retur"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Dampdrevet maskin, generator og teknisk betjening utgjorde teknologigrunnlaget; drivstoffmengde og arbeidsinnsats for eksemplaret er ikke dokumentert.",
+            "sourceIds": [
+              "source_loco_fcc",
+              "source_loco_arkeos"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Aggregattypen omdannet dampkraft til elektrisitet. Restaureringen er en senere separat aktivitet og hadde dokumentert varighet på om lag seks måneder.",
+          "sourceIds": [
+            "source_loco_fcc"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "FCC beskriver elektrisitet til lamper, vannpumper og boreutstyr i gruvene. Den bevarte maskinen ble gjenplassert på plassen etter restaurering.",
+            "sourceIds": [
+              "source_loco_fcc",
+              "source_loco_retur"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Lokal kraft kunne understøtte konkrete arbeidsoperasjoner; grunnlaget måler ikke spart kostnad, økt produktivitet eller netto samfunnsgevinst.",
+          "sourceIds": [
+            "source_loco_fcc",
+            "source_loco_arkeos"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_industrihistorisk_analyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Kjele og hjul som materielle spor; kildenes eksplisitte elektriske bruksformål; datert gjenplasseringsfoto og om lag seks måneders restaurering.",
+        "unit": "Kildedokumentert komponent og bruksobservasjon; måneder for restaurering, ikke kWh.",
+        "period": "Historisk teknologibruk og dokumentert kulturminneforløp 2016, 2025 og 2026.",
+        "comparability": "Kildene sammenlignes om funksjon, objekt og tid; fotografier kan ikke sammenlignes med driftsmålinger eller gi et eksakt start- eller returtidspunkt.",
+        "dataLimitations": "Ingen kontrollert serienummerkjede, effektdata, forbruksserie, lønnstall, kontraktssum eller fast tilgang ved maskinen.",
+        "sourceIds": [
+          "source_loco_fcc",
+          "source_loco_arkeos",
+          "source_loco_retur"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "FCC skiller historiske selskapers energidisponering fra kulturstiftelsens styring av bevaring. Utstilling beviser ikke hvem som eier det enkelte eksemplaret.",
+        "laborPosition": "Kildene navngir arbeid med elektrisk gruveutstyr og restaurering ved en lokal spesialist; de gir ikke lønn, timer eller sikkerhetsdata for disse arbeidsoppgavene.",
+        "beneficiaries": [
+          "Driftsenhetene fikk bruksverdi av strøm til konkret gruveutstyr.",
+          "Besøkende fikk igjen se den bevarte maskinen etter restaureringen."
+        ],
+        "costRiskBearers": [
+          "Kulturstiftelsen organiserte bevaringen og en lokal bedrift utførte arbeidet; konkret fordeling av restaureringskostnader er ikke kjent.",
+          "Energiforsyningssvikt kunne berøre pumpe og belysning; økonomisk belastning for det enkelte aggregatet er ikke målt."
+        ],
+        "sourceIds": [
+          "source_loco_fcc",
+          "source_loco_arkeos",
+          "source_loco_retur"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Gruveutstyrets avhengighet av elektrisitet gir en konkret forsyningsrisiko, men det finnes ikke dokumentert avbruddsserie for maskinen. Den ble midlertidig fjernet under bevaringsarbeidet.",
+          "sourceIds": [
+            "source_loco_fcc",
+            "source_loco_retur"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Caset beregner ikke eksterne kostnader eller nytte for det utstilte aggregatet. Historiske utslipp fra andre kraftverk og dagens bevaringsvirkning kan ikke tilskrives maskinens drift uten kilder."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Offisiell restaureringshistorikk sammenholdes med industrirutestudien og pressefoto fra desember. Felles teknisk type er ikke fysisk proveniens.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kilder beskriver bruksfunksjon og bevaring. De identifiserer ikke effekten på gruvenes produksjon eller leveranse fra eksemplaret til kinoen.",
+        "alternativeExplanations": [
+          "Ulike tidlige leveranser kan ha kommet fra ulike aggregater eller nett.",
+          "Februarbeskrivelsen er offentlig rapportering etter utført arbeid, ikke dokumentert ny gjenplasseringsdag."
+        ],
+        "uncertainty": "Eksakt eksemplarhistorikk og driftsdata mangler; ingen årsaksmåling eller eksakt returdato.",
+        "sourceIds": [
+          "source_loco_fcc",
+          "source_loco_arkeos",
+          "source_loco_retur"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "former",
+    "statement": "FCC dokumenterte at den restaurerte maskinen var tilbake på Praça da Chaminé 16. februar 2026. En datert fotoreportasje viser den på plassen allerede 30. desember 2025. Funksjonen som er dokumentert i dag er utstilling som industriminne, ikke drift.",
+    "originalEconomicRoleRelationship": "Utstillingen formidler tidligere dampdrevet strømproduksjon. Ingen kilde dokumenterer ny tilkobling, oppstart, ordinær besøksinngang eller aktiv strømleveranse.",
+    "checkedAt": "2026-12-20",
+    "sourceIds": [
+      "source_loco_fcc",
+      "source_loco_retur"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "criciuma_locomovel_praca_da_chamine",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/naeringsliv/criciuma_locomovel_praca_da_chamine.json",
+    "productionContext": "data/quiz/production_context/naeringsliv/criciuma_locomovel_praca_da_chamine.json",
+    "requiredInputs": [
+      "data/fag/naeringsliv/naeringslivpensum_canonical_v4_5.json",
+      "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
+      "data/fag/naeringsliv/fagkart_naeringsliv_canonical_v4_5.json",
+      "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+      "data/fag/naeringsliv/supersetQUIZMAL_naeringsliv.json",
+      "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "V401s seks punkter skiller energihistorikk, 2016-foto, borttaking, dokumentert retur og ferdigmelding. Fortellingen bruker motstridende dateringsspor, ikke hele kronologien om igjen."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go, redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-20",
+    "notes": "Avgrenset til maskinens dokumenterte teknologi og bevaring. Ikke serienummer, sikker 1914-identitet, driftsstatistikk, nøyaktig returdag, offentlig inngang eller fysisk innsjekk. A–H gjelder Næringsliv-rapporten og er ikke generell godkjenning av People eller utgivelse."
+  }
+}

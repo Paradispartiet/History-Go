@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "grindheim_kyrkje_etne",
+  "placeFile": "data/places/historie/vestland/etne/grindheim_kyrkje_etne.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Grindheim kyrkje ligg i Etne. Tømmerkyrkja frå tidleg på 1700-talet vart seinare lengd mot vest.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Kyrkjestaden er skriftleg kjend frå 1326. Dagens kyrkje på staden er eit yngre bygg med dokumenterte endringar.",
+    "temporalScope": {
+      "start": "1326",
+      "end": "1955",
+      "precision": "period",
+      "rationale": "1326 avgrensar den dokumenterte skriftlege historia, ikkje første byggjeår. 1955 markerer slutten på restaureringsperioden som er undersøkt."
+    },
+    "sourceIds": [
+      "source_hoff",
+      "source_kringom",
+      "source_ra"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kirke_kloster_middelalder",
+      "siteSpecificRationale": "Eldre kjelder skildrar tømmerskip og stavkor, men synfaringa frå 1721 omtalar eit stavbygg.",
+      "caseIds": [
+        "case_grindheim_skoytar_og_stavbord"
+      ]
+    },
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Bevarte veggbord og skøytar i tømmeret gjev ulike haldepunkt om byggjefasar.",
+      "caseIds": [
+        "case_grindheim_skoytar_og_stavbord"
+      ]
+    },
+    {
+      "emneId": "em_his_sosialhistorie_hverdagsliv",
+      "siteSpecificRationale": "Kyrkjerom og inventar heldt fram i bruk gjennom ombyggingane; dei to klokkene er eit mogleg spor etter slik vidareføring.",
+      "caseIds": [
+        "case_grindheim_skoytar_og_stavbord"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Restaureringa i 1954–1955 er ei eiga fase, og den noverande kyrkja står på kyrkjelista.",
+      "caseIds": [
+        "case_grindheim_skoytar_og_stavbord"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_hoff",
+      "url": "https://norgeskirker.no/wiki/Grindheim_kyrkje",
+      "sourceLocation": "Bakgrunn, Tidlegare kyrkje, Bygningen og Vegger.",
+      "sourceType": "reputable_secondary",
+      "temporalCoverage": "mixed",
+      "provenance": "Anne Marta Hoff, Noregs kyrkjer, med arkivopplysningar og bygningsundersøking.",
+      "limitations": "Dateringa 1723–1724 er ei tolking av eit kjeldeopphald. Det nøyaktige opphavet til dei bevarte veggborda er usikkert.",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "source_kringom",
+      "url": "https://kringom.no/nb/grindheim-kyrkje",
+      "sourceLocation": "Omtalen av tømmerkyrkja og vestutvidinga.",
+      "sourceType": "reputable_secondary",
+      "temporalCoverage": "retrospective",
+      "provenance": "Nils Georg Brekke og Hans Emil Lidén, Kulturhistorisk vegbok, publisert på Kringom.",
+      "limitations": "Oppgir 1728 og 1853, utan å forklare avvika frå Norges Kirker i nettomtalen.",
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "source_ra",
+      "url": "https://riksantikvaren.no/arbeidsomrader/kirker/forvaltning-av-kirkene/",
+      "sourceLocation": "Kyrkjelista, rad 175: 85185-2, Etne.",
+      "sourceType": "institutional",
+      "temporalCoverage": "current",
+      "provenance": "Riksantikvarens nasjonale liste over listeførte kyrkjer.",
+      "limitations": "Oppgir 1728. Rada er ikkje ein byggjerekneskap og er ikkje brukt til koordinatar.",
+      "verifiedAt": "2026-12-23"
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_grindheim_skoytar_og_stavbord",
+      "claim": "Kyrkjestaden er eldre enn tømmerkyrkja. Gjenbrukte bord og langveggene med innskøytt tømmer fortel om ulike byggjefasar.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1326",
+          "end": "1955",
+          "precision": "period",
+          "rationale": "1326 avgrensar den dokumenterte skriftlege historia, ikkje første byggjeår. 1955 markerer slutten på restaureringsperioden som er undersøkt."
+        },
+        "startPoint": "Ei kjelde nemner kyrkja på Grindheim i 1326.",
+        "endPoint": "Restaureringsarbeidet gjekk føre seg i 1954–1955.",
+        "breaks": [
+          "Eldre synfaringar gjev ulike skildringar av konstruksjonen.",
+          "Ei ny tømmerkyrkje kom til tidleg på 1700-talet.",
+          "Skipet vart lengd mot vest på 1850-talet."
+        ],
+        "continuities": [
+          "Den same kyrkjestaden heldt fram i bruk.",
+          "Bord frå ei eldre stavvegg er bevarte."
+        ],
+        "sourceIds": [
+          "source_hoff",
+          "source_kringom"
+        ]
+      },
+      "actors": [
+        {
+          "name": "E. Knoph og K. Bjerknes",
+          "roleOrInterest": "Arkitektar ved restaureringa i 1954–1955.",
+          "powerPosition": "Leidde restaureringsarbeidet, ikkje bygginga på 1700-talet.",
+          "sourceIds": [
+            "source_hoff"
+          ]
+        },
+        {
+          "name": "Ola Seter",
+          "roleOrInterest": "Konservator ved restaureringa.",
+          "powerPosition": "Utførte fargerestaureringa ifølgje Norges Kirker.",
+          "sourceIds": [
+            "source_hoff"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Restaureringa kombinerte vern og endring: konservatoren arbeidde med fargane, medan kyrkja fekk eit tilbygg nord for koret. Hoff dokumenterer rollene, ikkje ein konflikt mellom aktørane.",
+        "sourceIds": [
+          "source_hoff"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_hoff",
+          "source_kringom",
+          "source_ra"
+        ],
+        "comparison": "Hoff kombinerer bygningsspor og skriftlege kjelder. Kringom gjev ei regional framstilling; kyrkjelista viser offentleg registrering.",
+        "contradictionsOrSilences": "Hoff grunngjev 1723–1724, medan Kringom og kyrkjelista gjev 1728. Hoff daterer vestutvidinga til 1854, Kringom til 1853.",
+        "conclusionLimits": "Skøytar og stokkdimensjon viser utvidinga, men kan ikkje avgjere kva for årstal som er rett."
+      },
+      "comparativeScale": {
+        "localFinding": "Ein kyrkjestad frå mellomalderen har ei yngre, ombygd tømmerkyrkje.",
+        "widerContext": "Kirkelista skil listeførte kyrkjebygg frå automatisk freda delar av mellomalderlege gravplassar. Eldre kyrkjestad og yngre kyrkjebygg er difor ikkje same vurdering.",
+        "scale": "national",
+        "sourceIds": [
+          "source_hoff",
+          "source_ra"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Innskøyting i langveggene gjorde kyrkjeskipet lengre. Ulikt tømmer kan knytast til utvidinga, men ikkje til eit eksakt år utan skriftleg dokumentasjon.",
+        "alternativeExplanations": [
+          "Omtalen av eit stavbygg i 1721 kan vere ei skildring av berre ein del eller ei vidare nemning på heile kyrkja; kjeldene avgjer ikkje spørsmålet."
+        ],
+        "uncertainty": "Dateringane sprikjer; dei bevarte stavveggborda høyrde truleg til koret, men plasseringa er ikkje sikker.",
+        "sourceIds": [
+          "source_hoff",
+          "source_kringom",
+          "source_ra"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Utanfrå ser ein skilnaden på kor, skip og våpenhus. Ved tilgang til interiøret kan ein undersøkje skøytar og tømmerdimensjon.",
+    "originalSiteRelationship": "Den noverande kyrkja står på den eldre kyrkjestaden, men er eit seinare og utvida bygg.",
+    "sourceIds": [
+      "source_hoff",
+      "source_kringom",
+      "source_ra"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen aktiv quiz, fasit eller læringsprogresjon endra; kjeldespørsmåla er redaksjonell kontroll."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Fire tidslinjepunkt og Storyen «Fire meter lengre kyrkjeskip» er lesne frå den noverande stadpakken. Dei byggjer på Norges Kirker; det eksisterande byggårfeltet 1724 og Storyens episodeår 1854 er ikkje gjort til uomstridde årstal og blir ikkje endra her."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity",
+        "presentTrace"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics",
+        "caseRealizations.case_grindheim_skoytar_og_stavbord"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_grindheim_skoytar_og_stavbord.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_grindheim_skoytar_og_stavbord.actors",
+        "caseRealizations.case_grindheim_skoytar_og_stavbord.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources",
+        "caseRealizations.case_grindheim_skoytar_og_stavbord.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_grindheim_skoytar_og_stavbord.comparativeScale",
+        "caseRealizations.case_grindheim_skoytar_og_stavbord.causationAndUncertainty"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv quiz, fasit eller læringsprogresjon endra; kjeldespørsmåla er redaksjonell kontroll."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Fire tidslinjepunkt og Storyen «Fire meter lengre kyrkjeskip» er lesne frå den noverande stadpakken. Dei byggjer på Norges Kirker; det eksisterande byggårfeltet 1724 og Storyens episodeår 1854 er ikkje gjort til uomstridde årstal og blir ikkje endra her."
+    }
+  },
+  "review": {
+    "reviewer": "ChatGPT, historisk gjennomgang",
+    "reviewedAt": "2026-12-23",
+    "notes": "Kyrkjelista, bygningsundersøkinga og Kringom dekkjer ulike typar dokumentasjon. Det er ikkje ei ekstern godkjenning. Kalenderår og eldre bygningsform er kvalifiserte."
+  }
+}

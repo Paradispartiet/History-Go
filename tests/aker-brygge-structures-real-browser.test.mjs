@@ -120,8 +120,16 @@ try{
       const preview=await page.locator("#pcCategoryCollectionIcon > img.pc-person-img").getAttribute("src");
       assert.ok(expectedIds.some(id=>canonical.structures.find(s=>s.id===id)?.image===preview),
         tag+": preview is actual Structure member image "+preview);
-      const tile=page.locator('button[data-pc-round-gallery-item="pcCategoryCollectionIcon"]');
+      // Direct PlaceSheet exposes these actions in the reading surface.
+      // The original icon still owns the popup, but is not the player-facing button.
+      const editorialTile=id=>page.locator("#placeCard")
+        .locator(`[data-pc-editorial-round="${id}"] button.pc-editorial-round-button`);
+      const tile=editorialTile("pcCategoryCollectionIcon");
       await tile.waitFor({state:"visible",timeout:20000});
+      const visiblePreview=tile.locator("img");
+      await visiblePreview.waitFor({state:"visible",timeout:20000});
+      await visiblePreview.evaluate(async img=>{ await img.decode(); });
+      assert.equal(await visiblePreview.getAttribute("src"),preview,tag+": visible editorial tile uses the canonical Structure photo");
       await page.evaluate(()=>{
         const original=window.showPlaceCardRoundPopup;
         window.showPlaceCardRoundPopup=payload=>{
@@ -168,7 +176,7 @@ try{
       assert.equal(errors.length,0,tag+": JavaScript errors: "+errors.join(" | "));
       await page.screenshot({path:path.join(output,tag+"-aker-brygge-structures.png"),fullPage:false});
       await page.locator('.hg-popup.placecard-round-popup [data-close-popup]').click();
-      const brandsTile=page.locator('button[data-pc-round-gallery-item="pcBrandsIcon"]');
+      const brandsTile=editorialTile("pcBrandsIcon");
       await brandsTile.waitFor({state:"visible",timeout:20000});
       await brandsTile.click();
       const brandRows=page.locator('.hg-popup.placecard-round-popup .pc-brand-entry');
@@ -207,7 +215,7 @@ try{
       assert.equal(errors.length,0,tag+': no JavaScript errors after all five Brand details');
       fs.writeFileSync(path.join(output,tag+'-brands-result.json'),JSON.stringify({viewport:view,brands:runtime.brands.map(b=>b.id),listImages,allDetailsOpened:true,creditsVisible:true,jsErrors:errors},null,2));
       console.log(tag.toUpperCase()+'_AKER_BRYGGE_BRANDS_PASS '+JSON.stringify({logos:5,detailsOpened:5,creditsVisible:true,jsErrors:errors}));
-      await page.locator('#pcPeopleIcon').click();
+      await editorialTile('pcPeopleIcon').click();
       const nielsRow=page.locator('.hg-popup.placecard-round-popup [data-person="niels_torp"]');
       await nielsRow.waitFor({state:'visible',timeout:20000});
       assert.equal(await nielsRow.locator('img').getAttribute('src'),'bilder/kort/people/niels_torp.jpg');

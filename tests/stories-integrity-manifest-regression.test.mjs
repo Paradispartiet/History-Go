@@ -44,3 +44,5 @@ assert.ok(
 );
 
 console.log(`Stories manifest regression OK: ${uniquePaths.length} unique files, ${expectedStories} stories`);
+
+await import('./stories-digital-city-admission.test.mjs');

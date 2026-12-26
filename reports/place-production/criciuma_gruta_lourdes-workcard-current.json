@@ -1,0 +1,121 @@
+{
+  "schema": "history_go_place_workcard_v2",
+  "status": "preflight",
+  "place_id": "criciuma_gruta_lourdes",
+  "category": "historie",
+  "source_file": "data/places/by/america/brazil/criciuma/places_criciuma_04/criciuma_gruta_lourdes.json",
+  "identity": "Gruta Nossa Senhora de Lourdes, Rua Engenheiro Fiuza da Rocha 512, Lote Seis, Criciúma. Grotta med de to helgenfigurene, ikke kongresstorget, katedralen eller UNESCs hovedmuseum.",
+  "scope": "Kandidat for digital stedsvisning. Ikke v1, vFerdig eller fysisk godkjent. Ingen ny markør, radius, adgangspåstand eller innsjekk.",
+  "underbadge_ids": [
+    "sosialhistorie",
+    "kulturminner_og_bevaring"
+  ],
+  "production_profile": "standard",
+  "profile_status": "confirmed",
+  "profile_reason": "Historisk andaktssted med dokumenterte, ulike kildespor for etablering og prosesjoner, materiell kultur, vern og nyere formidling. Bekreftet profil er et produksjonsmål, ikke ferdigstatus.",
+  "collection_review": {
+    "people": {
+      "status": "BLOCKED",
+      "reason": "Maria Benedet og David Conti har direkte dokumenterte roller, men ikke ferdig identitets- og bildeklarert People-profil. Omtales i historien med kilde; ingen nye People-poster."
+    },
+    "objects": {
+      "status": "PRODUSER",
+      "reason": "Lourdes- og Santa Edviges-figurene er fysisk dokumentert. Lokale symbolillustrasjoner er merket, ikke fotografier eller rekonstruksjoner; den naturlige kilden er ikke en gjenstand."
+    },
+    "brands": {
+      "status": "BLOCKED",
+      "reason": "UNESCs zoologimuseum og FCC har dokumenterte roller i formidling/restaurering. Ingen autentisk, rettighetsklarert Brand-asset er verifisert til denne pakken. Grottas stedsnavn er ikke et selvstendig Brand."
+    },
+    "historical_events": {
+      "status": "PRODUSER",
+      "reason": "To kildebelagte hendelser med egne transparente, merkede prinsippillustrasjoner. Vern i februar dokumentert av kommunal omtale; ikke gjengi originaldokumentet. Overlevering og kor 29. april dokumentert i kommunens samtidige rapport. Ikke dagens åpning, ingen ny kongresspost og ingen duplisering av Objects."
+    }
+  },
+  "physical_closeout": "Gammelt koordinatpunkt avvist. Bekreftet identitet/adresse er ikke inngang eller besøksbevis. Ingen bruk av gammel posisjon. physicalVisitDisabled:true beholdes.",
+  "source_review": [
+    {
+      "url": "https://www.criciuma.sc.gov.br/noticia/gruta-nossa-senhora-de-lourdes-fomenta-o-turismo-religioso-em-criciuma/19720",
+      "evidence": "Kommunens etteromtale av byggeår, stedstilknyttede roller, historisk bruk, figurer og vernehenvisning."
+    },
+    {
+      "url": "https://criciuma.sc.gov.br/noticia/revitalizacao-da-gruta-nossa-senhora-de-lourdes-e-entregue-a-comunidade-em-criciuma/19629",
+      "evidence": "Datert rapport fra overleveringen; arbeider, kor og formidling ved grotta, men ikke bevis for dagens port eller tidspunkt for første museumsvirksomhet."
+    },
+    {
+      "url": "https://www.unesc.net/portal/resources/official_documents/16152.pdf#page=118",
+      "evidence": "UNESC har omtalt utstillingsenheten før overleveringen. Opprettelsesdato er ikke utledet."
+    }
+  ],
+  "tested_digital_scope": "V371 og V374 lokal Chromium/WPE på uendrede berørte data. 21 fullquizspørsmål og ti lesekortspørsmål, Objects, Fagverk, Språk og kildevisning. Ikke GitHub CI eller produksjonsbekreftelse. Ingen registrert fysisk innsjekk.",
+  "quality_closeout": "Preflight dokumenterer gjennomgåtte regelfiler, ikke full produksjonsgodkjenning, green CI eller tillatelse til å aktivere kart eller innsjekk.",
+  "rule_preflight": {
+    "schema": "history_go_place_rule_preflight_v1",
+    "status": "PASS",
+    "place_id": "criciuma_gruta_lourdes",
+    "category": "historie",
+    "recorded_at": "2026-12-19T07:32:41.537Z",
+    "rule": "Files must be read in full before this evidence is recorded; hashes prove freshness, not comprehension.",
+    "files": [
+      {
+        "path": "docs/PLACE_PRODUCTION_CHECKLIST.md",
+        "sha256": "deecc837d80328d5cb7cfe559e12770726fa289de7872a3974d8d50ffef5cb18"
+      },
+      {
+        "path": "docs/PLACE_PRODUCTION_CHECKLIST_REFERENCE_V1.md",
+        "sha256": "2fba6e0e7e6747b6c95266c57ca875ce7b6b2bfbe5e9e1abac79c02ad35aee0d"
+      },
+      {
+        "path": "docs/PLACE_PRODUCTION_PROFILES.md",
+        "sha256": "b42bb5cc086737acc0046d8d871c54f10b2b7fdf1d56cf0a447b02b9227feb8b"
+      },
+      {
+        "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+        "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213"
+      },
+      {
+        "path": "data/places/README_place_rounds.md",
+        "sha256": "9e7eb88f4c701b8588473e63bb03697762f3c178df7716acdc12a16d406c4525"
+      },
+      {
+        "path": "data/badges/index.json",
+        "sha256": "7a796a0902c6ec0f651241d062363f2dfd8a196e9eebfc78baf960e4f507fdbf"
+      },
+      {
+        "path": "data/badges/place_production_routing_v1.json",
+        "sha256": "97e1b78c1797a5194492ef16a66f3c9d3d5b543c093a35962fd60bbb7be3d721"
+      },
+      {
+        "path": "docs/PLACE_OBJECTS_CANONICAL.md",
+        "sha256": "fbd5e39905942e116c1fef9e375253c54f93d292b82bac03379d011f38fe93c6"
+      },
+      {
+        "path": "data/brands/brand_rules_v1_1.json",
+        "sha256": "c8009c5f872560c46a164d3399e193cd7fd33d80ecb70f37496f8ad1b89b786a"
+      },
+      {
+        "path": "data/badges/historie.json",
+        "sha256": "e13bbc4d1d7ecfb2cee76f7af58c1ae4a33578002be7685dd2b772eb751f12e2"
+      }
+    ],
+    "contract_snapshot": {
+      "full_place_collection_count": 4,
+      "candidate_collections": [
+        "people",
+        "objects",
+        "brands",
+        "historical_events"
+      ],
+      "category_expression": "historical_events",
+      "related_is_placecard_collection": false,
+      "no_filler": true,
+      "routing_order": [
+        "universal_canonical_core",
+        "primary_badge_family",
+        "active_underbadge_ids",
+        "place_specific_source_review",
+        "confirmed_production_profile",
+        "final_content_plan"
+      ]
+    }
+  }
+}

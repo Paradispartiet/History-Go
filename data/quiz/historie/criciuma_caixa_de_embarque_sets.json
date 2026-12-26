@@ -1,0 +1,1042 @@
+{
+  "targetId": "criciuma_caixa_de_embarque",
+  "categoryId": "historie",
+  "sources": {
+    "v": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+    "a": "https://viva.criciuma.sc.gov.br/historia/arquivo-historico",
+    "r": "https://comccri.blogspot.com/2017/11/?m=0",
+    "e": "https://www.alesc.sc.gov.br/agencia/noticia/exposicao-alesc-patrimonios-mineracao-criciuma/",
+    "d": "https://acervo.arquivopublico.sc.gov.br/uploads/r/arquivo-publico-do-estado-de-santa-catarina-apesc/e/3/c/e3cb84d5326ef8cb01cbe82f5e34c8e7fbf7d65ad8795be5f3dd33f9e824ee57/d4ec7425-9137-47b1-b0ee-1688e348e393-19271-DOE_15494_16_08_1996_28F.pdf#page=25",
+    "l01": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+    "l02": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+    "l03": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+    "l04": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+    "l05": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+    "l06": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+    "l07": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+    "l08": "https://comccri.blogspot.com/2017/11/?m=0",
+    "l09": "https://www.viva.criciuma.sc.gov.br/historia/arquivo-historico",
+    "l10": "https://comccri.blogspot.com/2017/11/?m=0"
+  },
+  "production_context": {
+    "manifest_category": "historie",
+    "source_brief": "data/quiz/production_briefs/historie/criciuma_caixa_de_embarque.json",
+    "context_artifact": "data/quiz/production_context/historie/criciuma_caixa_de_embarque.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/historie/",
+        "data/quizcards/historie/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Campus, arkiv og tidligere undervisningslokaler holdes adskilt. Ingen fasit gjelder dagens adgang."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett skiller anleggets funksjon, kildebelagt bruk og tolkning."
+    },
+    "held_back_candidates": [
+      "Dagens inngang og eierform",
+      "Ubekreftede år og adresser",
+      "Detaljert verneomfang uten originalvedtak"
+    ],
+    "pensum_module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_industri_arbeid_sosialhistorie",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kulturminner_bevaring",
+      "em_his_sosialhistorie_hverdagsliv"
+    ],
+    "topic_hook_ids": [
+      "his_kildekritikk"
+    ],
+    "method_ids": [
+      "met_visuell_kildekritikk",
+      "met_kildekritikk",
+      "met_historisk_gis",
+      "met_digital_kildekritikk"
+    ],
+    "thinker_ids": [
+      "marc_bloch"
+    ],
+    "works": [
+      "The Historian's Craft"
+    ]
+  },
+  "sets": [
+    {
+      "set_id": "historie_criciuma_caixa_de_embarque_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Kull og lastested",
+      "questions": [
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_01",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_1_q1",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken oppgave hadde steinanlegget i Laranjinha?",
+          "options": [
+            "Å sortere leire til keramikkproduksjon",
+            "Å lagre mel før salg til bakere",
+            "Å laste mineralkull for videre frakt",
+            "Å lede vann til boligområdene"
+          ],
+          "answer": "Å laste mineralkull for videre frakt",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Caixa de Embarque var bygget i stein for lasting av mineralkull.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_caixa_de_embarque_01",
+          "claim_basis": "Caixa de Embarque var bygget i stein for lasting av mineralkull.",
+          "source": [
+            "l01"
+          ],
+          "sources": [
+            {
+              "source_id": "l01",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+              "title": "Tidligere godkjent kilde 01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_7258d44da97a",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_7258d44da97a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_02",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_1_q2",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken bydel oppgir kommunen for steinanlegget?",
+          "options": [
+            "Laranjinha",
+            "Boa Vista",
+            "Próspera",
+            "Santa Bárbara"
+          ],
+          "answer": "Laranjinha",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Anlegget ligger i bydelen Laranjinha.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_caixa_de_embarque_02",
+          "claim_basis": "Anlegget ligger i bydelen Laranjinha.",
+          "source": [
+            "l02"
+          ],
+          "sources": [
+            {
+              "source_id": "l02",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+              "title": "Tidligere godkjent kilde 02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_33423f98a51a",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_33423f98a51a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_03",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_1_q3",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva gjorde det mulig for Pedro Guisi å følge anleggets oppføring?",
+          "options": [
+            "Han gikk på skolen i byarkivet",
+            "Han førte regnskap for jernbanen",
+            "Han tegnet om lasteplassen",
+            "Han bodde i nærheten av anlegget"
+          ],
+          "answer": "Han bodde i nærheten av anlegget",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Pedro Guisi bodde ved anlegget.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_caixa_de_embarque_03",
+          "claim_basis": "Pedro Guisi bodde ved anlegget.",
+          "source": [
+            "l03"
+          ],
+          "sources": [
+            {
+              "source_id": "l03",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+              "title": "Tidligere godkjent kilde 03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_abed8491d62a",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_abed8491d62a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_04",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_1_q4",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken yrkesbakgrunn oppgir kommunen for Pedro Guisi?",
+          "options": [
+            "Pensjonert lokfører",
+            "Pensjonert gruvearbeider",
+            "Tidligere kommunegartner",
+            "Tidligere industrifotograf"
+          ],
+          "answer": "Pensjonert gruvearbeider",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kommunen beskriver Guisi som pensjonert gruvearbeider.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_caixa_de_embarque_04",
+          "claim_basis": "Kommunen beskriver Guisi som pensjonert gruvearbeider.",
+          "source": [
+            "l04"
+          ],
+          "sources": [
+            {
+              "source_id": "l04",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+              "title": "Tidligere godkjent kilde 04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_929a5f69344c",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_929a5f69344c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_05",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_1_q5",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket selskap hadde Guisi jobbet for ifølge kommunens omtale?",
+          "options": [
+            "Carbonífera Próspera",
+            "Carbonífera Metropolitana",
+            "Companhia Siderúrgica Nacional",
+            "Companhia Brasileira Carbonífera de Araranguá"
+          ],
+          "answer": "Carbonífera Metropolitana",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Guisi hadde arbeidet for Carbonífera Metropolitana.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_caixa_de_embarque_05",
+          "claim_basis": "Guisi hadde arbeidet for Carbonífera Metropolitana.",
+          "source": [
+            "l05"
+          ],
+          "sources": [
+            {
+              "source_id": "l05",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+              "title": "Tidligere godkjent kilde 05"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_4b43b61fafe4",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_4b43b61fafe4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_06",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_1_q6",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva daterer året 1945 i kommunens omtale?",
+          "options": [
+            "Gruveselskapets etablering i byen",
+            "Første utskiping fra terminalen",
+            "Det kommunale vernet av anlegget",
+            "Byarkivets foto av steinanlegget"
+          ],
+          "answer": "Gruveselskapets etablering i byen",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Årstallet 1945 gjelder selskapets etablering i Criciúma, ikke dokumentert byggeår for anlegget.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_caixa_de_embarque_06",
+          "claim_basis": "Årstallet 1945 gjelder selskapets etablering i Criciúma, ikke dokumentert byggeår for anlegget.",
+          "source": [
+            "l06"
+          ],
+          "sources": [
+            {
+              "source_id": "l06",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+              "title": "Tidligere godkjent kilde 06"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_4ffb926d0440",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_4ffb926d0440"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_registerplace",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_1_q7",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken institusjon navngir Laranjinha i oppføringen om et eldre bilde?",
+          "options": [
+            "Delstatens lisenskontor i Boa Vista",
+            "Jernbaneselskapets rutekontor",
+            "Kunstgalleriet i delstatsforsamlingen",
+            "Criciúmas kommunale fotoarkiv"
+          ],
+          "answer": "Criciúmas kommunale fotoarkiv",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Kommunens fotoarkiv navngir lasteanlegget i Laranjinha i katalogen.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_caixa_de_embarque_quiz_registerplace",
+          "claim_basis": "Kommunens fotoarkiv navngir lasteanlegget i Laranjinha i katalogen.",
+          "source": [
+            "a"
+          ],
+          "sources": [
+            {
+              "source_id": "a",
+              "url": "https://viva.criciuma.sc.gov.br/historia/arquivo-historico",
+              "title": "Det kommunale byarkivet: fotooppføring for Laranjinha, merket 1950"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_51b43c76815e",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_51b43c76815e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_caixa_de_embarque_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Vern og arkiv",
+      "questions": [
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_07",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_2_q1",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan beskriver turistportalen driftsstatusen til selve anlegget?",
+          "options": [
+            "Anlegget kjøres bare om helgene",
+            "Anlegget laster kull i én sesong",
+            "Anlegget er tatt ut av drift",
+            "Anlegget brukes fremdeles til lagring"
+          ],
+          "answer": "Anlegget er tatt ut av drift",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Kommunen beskriver anlegget som tatt ut av drift.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "claim_criciuma_caixa_de_embarque_07",
+          "claim_basis": "Kommunen beskriver anlegget som tatt ut av drift.",
+          "source": [
+            "l07"
+          ],
+          "sources": [
+            {
+              "source_id": "l07",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+              "title": "Tidligere godkjent kilde 07"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_d0e85003dcf6",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_d0e85003dcf6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_08",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_2_q2",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket år står det kommunale vernet oppført fra?",
+          "options": [
+            "2011",
+            "1996",
+            "1945",
+            "2017"
+          ],
+          "answer": "2011",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Det kommunale kulturrådets liste fører opp kullasteanlegget som vernet i 2011.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_caixa_de_embarque_08",
+          "claim_basis": "Det kommunale kulturrådets liste fører opp kullasteanlegget som vernet i 2011.",
+          "source": [
+            "l08"
+          ],
+          "sources": [
+            {
+              "source_id": "l08",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Tidligere godkjent kilde 08"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_b5454f5b9e24",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_b5454f5b9e24"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_09",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_2_q3",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket år har kommunens fotoarkiv satt på Laranjinha-oppføringen?",
+          "options": [
+            "1945",
+            "1920",
+            "1950",
+            "1960"
+          ],
+          "answer": "1950",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Byens fotoarkiv merker en avbildning av anlegget med 1950.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_caixa_de_embarque_09",
+          "claim_basis": "Byens fotoarkiv merker en avbildning av anlegget med 1950.",
+          "source": [
+            "l09"
+          ],
+          "sources": [
+            {
+              "source_id": "l09",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/arquivo-historico",
+              "title": "Tidligere godkjent kilde 09"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_0572885b7e70",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_0572885b7e70"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_10",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_2_q4",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken eierform står i kulturrådets eldre liste for dette anlegget?",
+          "options": [
+            "Kommunalt eierskap",
+            "Privat eierskap",
+            "Delstatlig eierskap",
+            "Statlig eierskap"
+          ],
+          "answer": "Privat eierskap",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kulturrådets historiske liste registrerer privat eierskap.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_caixa_de_embarque_10",
+          "claim_basis": "Kulturrådets historiske liste registrerer privat eierskap.",
+          "source": [
+            "l10"
+          ],
+          "sources": [
+            {
+              "source_id": "l10",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Tidligere godkjent kilde 10"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_b76c536bbdad",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_b76c536bbdad"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_decree",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_2_q5",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken referanse gir kulturrådet i raden for lasteanlegget?",
+          "options": [
+            "237/SA/2004",
+            "238/SA/2004",
+            "239/SA/2004",
+            "SG/487/11"
+          ],
+          "answer": "SG/487/11",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Rådets verneoversikt fører Laranjinha-anlegget med referanse SG/487/11.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_caixa_de_embarque_quiz_decree",
+          "claim_basis": "Rådets verneoversikt fører Laranjinha-anlegget med referanse SG/487/11.",
+          "source": [
+            "r"
+          ],
+          "sources": [
+            {
+              "source_id": "r",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets verneoversikt fra 2017, rad 15"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_94da2603ec9d",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_94da2603ec9d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_boavista",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_2_q6",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvorfor er søknaden fra 1996 ikke godt belegg om Laranjinha?",
+          "options": [
+            "Den navngir et steinbrudd i Laranjinha",
+            "Den gjelder vernet av en bane i Próspera",
+            "Den navngir et lasteanlegg i Boa Vista",
+            "Den gjelder overføring av foto til byarkivet"
+          ],
+          "answer": "Den navngir et lasteanlegg i Boa Vista",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Søknaden i lovtidende navngir Boa Vista, ikke den vernede steinkonstruksjonen i Laranjinha.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_caixa_de_embarque_quiz_boavista",
+          "claim_basis": "Søknaden i lovtidende navngir Boa Vista, ikke den vernede steinkonstruksjonen i Laranjinha.",
+          "source": [
+            "d",
+            "a"
+          ],
+          "sources": [
+            {
+              "source_id": "d",
+              "url": "https://acervo.arquivopublico.sc.gov.br/uploads/r/arquivo-publico-do-estado-de-santa-catarina-apesc/e/3/c/e3cb84d5326ef8cb01cbe82f5e34c8e7fbf7d65ad8795be5f3dd33f9e824ee57/d4ec7425-9137-47b1-b0ee-1688e348e393-19271-DOE_15494_16_08_1996_28F.pdf#page=25",
+              "title": "Delstatens lovtidende 16. august 1996, side 25: søknad i Boa Vista"
+            },
+            {
+              "source_id": "a",
+              "url": "https://viva.criciuma.sc.gov.br/historia/arquivo-historico",
+              "title": "Det kommunale byarkivet: fotooppføring for Laranjinha, merket 1950"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_94ecdbed6d16",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_94ecdbed6d16"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_neighbor",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_2_q7",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva kan fortellingen om Guisi bidra med uten å fastslå byggeåret?",
+          "options": [
+            "En eksakt dato for første kullast",
+            "Et lokalt vitnespor om installasjonen",
+            "En arbeidsplan for alle kullgruvene",
+            "En tegning av lasteanleggets grenser"
+          ],
+          "answer": "Et lokalt vitnespor om installasjonen",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Guisi omtales som nabo og vitne til installasjonen, men kilden gir ikke en sikker byggedato.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_caixa_de_embarque_quiz_neighbor",
+          "claim_basis": "Guisi omtales som nabo og vitne til installasjonen, men kilden gir ikke en sikker byggedato.",
+          "source": [
+            "v"
+          ],
+          "sources": [
+            {
+              "source_id": "v",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+              "title": "Viva Criciúma: steinanlegget og Pedro Guisis erindring"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_fb2e9089b109",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_fb2e9089b109"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_caixa_de_embarque_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Å lese kildene",
+      "questions": [
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_exhibit",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_3_q1",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvem sto bak utstillingen Ruínas: Fragmentos Poéticos?",
+          "options": [
+            "Andressa Gomes Flor",
+            "Odete Calderan",
+            "Tatiani Magalhães",
+            "Gustavo Willamil"
+          ],
+          "answer": "Andressa Gomes Flor",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Delstatsforsamlingen presenterer Andressa Gomes Flor som utstillingens kunstner.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_caixa_de_embarque_quiz_exhibit",
+          "claim_basis": "Delstatsforsamlingen presenterer Andressa Gomes Flor som utstillingens kunstner.",
+          "source": [
+            "e"
+          ],
+          "sources": [
+            {
+              "source_id": "e",
+              "url": "https://www.alesc.sc.gov.br/agencia/noticia/exposicao-alesc-patrimonios-mineracao-criciuma/",
+              "title": "Delstatsforsamlingen om utstillingen Ruínas: Fragmentos Poéticos"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_d03344a63c3f",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_d03344a63c3f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_art",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_3_q2",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva dokumenterer reportasjen om utstillingen best?",
+          "options": [
+            "At lasteanlegget ble åpnet for daglig besøk",
+            "At lasteanlegget igjen tok imot knust kull",
+            "At anleggets eier overførte alt til kommunen",
+            "At lasteanlegget ble tolket i en kunstutstilling"
+          ],
+          "answer": "At lasteanlegget ble tolket i en kunstutstilling",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Utstillingsreportasjen dokumenterer en nyere kunstnerisk tolkning av tre forskjellige kullminner.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_caixa_de_embarque_quiz_art",
+          "claim_basis": "Utstillingsreportasjen dokumenterer en nyere kunstnerisk tolkning av tre forskjellige kullminner.",
+          "source": [
+            "e"
+          ],
+          "sources": [
+            {
+              "source_id": "e",
+              "url": "https://www.alesc.sc.gov.br/agencia/noticia/exposicao-alesc-patrimonios-mineracao-criciuma/",
+              "title": "Delstatsforsamlingen om utstillingen Ruínas: Fragmentos Poéticos"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_260af8771cda",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_260af8771cda"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_permit",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_3_q3",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva kan man slå fast når lovtidende kun omtaler en søknad?",
+          "options": [
+            "At myndighetene godkjente alle vilkårene",
+            "At søkeren begynte å drive anlegget",
+            "At noen ba om tillatelse i den aktuelle saken",
+            "At saken fikk samme utfall som nabosaken"
+          ],
+          "answer": "At noen ba om tillatelse i den aktuelle saken",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "En omtalt søknad dokumenterer en anmodning, ikke avgjørelse eller gjennomført drift.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_caixa_de_embarque_quiz_permit",
+          "claim_basis": "En omtalt søknad dokumenterer en anmodning, ikke avgjørelse eller gjennomført drift.",
+          "source": [
+            "d"
+          ],
+          "sources": [
+            {
+              "source_id": "d",
+              "url": "https://acervo.arquivopublico.sc.gov.br/uploads/r/arquivo-publico-do-estado-de-santa-catarina-apesc/e/3/c/e3cb84d5326ef8cb01cbe82f5e34c8e7fbf7d65ad8795be5f3dd33f9e824ee57/d4ec7425-9137-47b1-b0ee-1688e348e393-19271-DOE_15494_16_08_1996_28F.pdf#page=25",
+              "title": "Delstatens lovtidende 16. august 1996, side 25: søknad i Boa Vista"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_1065a96c44cf",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_1065a96c44cf"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_photo_time",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_3_q4",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan bør byggeåret formuleres hvis eneste daterte stedsbilde er merket 1950?",
+          "options": [
+            "Bruke 1950 som både byggeår og år for vern",
+            "Skille bildeoppføringens datering fra et ukjent byggeår",
+            "Bruke selskapets startår som byggeår for anlegget",
+            "Datere anlegget etter registreringen av vernet"
+          ],
+          "answer": "Skille bildeoppføringens datering fra et ukjent byggeår",
+          "answerIndex": 1,
+          "question_type": "concept_theory",
+          "knowledge": "En datert billedoppføring og et byggeår er ulike typer informasjon.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_caixa_de_embarque_quiz_photo_time",
+          "claim_basis": "En datert billedoppføring og et byggeår er ulike typer informasjon.",
+          "source": [
+            "a",
+            "v"
+          ],
+          "sources": [
+            {
+              "source_id": "a",
+              "url": "https://viva.criciuma.sc.gov.br/historia/arquivo-historico",
+              "title": "Det kommunale byarkivet: fotooppføring for Laranjinha, merket 1950"
+            },
+            {
+              "source_id": "v",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+              "title": "Viva Criciúma: steinanlegget og Pedro Guisis erindring"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_7455d7aecac5",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_7455d7aecac5"
+          ],
+          "method_id": "met_visuell_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_join",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_3_q5",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva bør kontrolleres før to kilder med uttrykket Caixa de Embarque samles?",
+          "options": [
+            "Om sted, anlegg og aktør samsvarer i uavhengige kilder",
+            "Om kildene har omtrent samme antall ord",
+            "Om begge er skrevet med samme tegnsetting",
+            "Om begge er trykket etter samme kalenderår"
+          ],
+          "answer": "Om sted, anlegg og aktør samsvarer i uavhengige kilder",
+          "answerIndex": 0,
+          "question_type": "concept_theory",
+          "knowledge": "En anleggstype kan gjentas flere steder, så en kobling krever uavhengige opplysninger om identitet.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_caixa_de_embarque_quiz_join",
+          "claim_basis": "En anleggstype kan gjentas flere steder, så en kobling krever uavhengige opplysninger om identitet.",
+          "source": [
+            "d",
+            "r"
+          ],
+          "sources": [
+            {
+              "source_id": "d",
+              "url": "https://acervo.arquivopublico.sc.gov.br/uploads/r/arquivo-publico-do-estado-de-santa-catarina-apesc/e/3/c/e3cb84d5326ef8cb01cbe82f5e34c8e7fbf7d65ad8795be5f3dd33f9e824ee57/d4ec7425-9137-47b1-b0ee-1688e348e393-19271-DOE_15494_16_08_1996_28F.pdf#page=25",
+              "title": "Delstatens lovtidende 16. august 1996, side 25: søknad i Boa Vista"
+            },
+            {
+              "source_id": "r",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets verneoversikt fra 2017, rad 15"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_4e9f758d31ce",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_4e9f758d31ce"
+          ],
+          "method_id": "met_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json"
+          ],
+          "topic_hook_id": "his_kildekritikk",
+          "thinker_id": "marc_bloch",
+          "thinker_name": "Marc Bloch",
+          "work": "The Historian's Craft",
+          "theory_ref": {
+            "topic_hook_id": "his_kildekritikk",
+            "thinker_id": "marc_bloch",
+            "work": "The Historian's Craft",
+            "why_it_helps": "Blochs kildekritikk skiller historiske spor fra ferdige forklaringer. Lik ordlyd er ikke bevis på felles opphav; arkivets stedsnavn og søknadens aktør må prøves mot uavhengige spor før vi identifiserer samme lasteplass."
+          },
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_private",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_3_q6",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva trengs i tillegg til verneoversikten for å anbefale en fysisk inngang?",
+          "options": [
+            "En eldre bekreftelse på selskapets etableringsår",
+            "En ny kilde til kunstutstillingens åpningstid",
+            "En opplisting av andre anlegg for kull i delstaten",
+            "Oppdatert belegg for tilgang og stedets faktiske inngang"
+          ],
+          "answer": "Oppdatert belegg for tilgang og stedets faktiske inngang",
+          "answerIndex": 3,
+          "question_type": "concept_theory",
+          "knowledge": "Vern dokumenterer status, mens besøksråd krever eget belegg om adgang og inngang.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "claim_criciuma_caixa_de_embarque_quiz_private",
+          "claim_basis": "Vern dokumenterer status, mens besøksråd krever eget belegg om adgang og inngang.",
+          "source": [
+            "r",
+            "v"
+          ],
+          "sources": [
+            {
+              "source_id": "r",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådets verneoversikt fra 2017, rad 15"
+            },
+            {
+              "source_id": "v",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/16",
+              "title": "Viva Criciúma: steinanlegget og Pedro Guisis erindring"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_d27a3d65b6be",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_d27a3d65b6be"
+          ],
+          "method_id": "met_historisk_gis",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_caixa_de_embarque_archive",
+          "quiz_id": "historie_criciuma_caixa_de_embarque_set_3_q7",
+          "targetId": "criciuma_caixa_de_embarque",
+          "placeId": "criciuma_caixa_de_embarque",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva må kontrolleres før et bilde fra en offentlig side kan vises i et nytt lærekort?",
+          "options": [
+            "At hovedmotivet kan beskjæres til samme format",
+            "At motivet viser riktig sted og at gjenbruk er tillatt",
+            "At nettsiden får tekst og bilde på én linje",
+            "At bildeteksten er kortere enn stedsnavnet"
+          ],
+          "answer": "At motivet viser riktig sted og at gjenbruk er tillatt",
+          "answerIndex": 1,
+          "question_type": "concept_theory",
+          "knowledge": "Identifisert motiv og dokumentert bruksrett er to separate vilkår for bildebruk.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_caixa_de_embarque_quiz_archive",
+          "claim_basis": "Identifisert motiv og dokumentert bruksrett er to separate vilkår for bildebruk.",
+          "source": [
+            "a",
+            "e"
+          ],
+          "sources": [
+            {
+              "source_id": "a",
+              "url": "https://viva.criciuma.sc.gov.br/historia/arquivo-historico",
+              "title": "Det kommunale byarkivet: fotooppføring for Laranjinha, merket 1950"
+            },
+            {
+              "source_id": "e",
+              "url": "https://www.alesc.sc.gov.br/agencia/noticia/exposicao-alesc-patrimonios-mineracao-criciuma/",
+              "title": "Delstatsforsamlingen om utstillingen Ruínas: Fragmentos Poéticos"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_caixa_de_embarque_18948170d2ea",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_caixa_de_embarque_18948170d2ea"
+          ],
+          "method_id": "met_digital_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

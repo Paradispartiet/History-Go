@@ -17,9 +17,9 @@ test("all main app entries require login and remain hidden until verification", 
     const html = readFileSync(file, "utf8");
     const head = html.slice(0, html.indexOf("</head>"));
     assert.match(head, /html:not\(\.hg-auth-verified\) body/);
-    assert.match(head, /src="js\/aha\.js"/);
+    assert.match(head, /src="js\/aha\.js(?:\?[^"]*)?"/);
     assert.match(head, /src="js\/auth\/require-login\.js/);
-    assert.equal((html.match(/src="js\/aha\.js"/g) || []).length, 1, file);
+    assert.equal((html.match(/src="js\/aha\.js(?:\?[^"]*)?"/g) || []).length, 1, file);
   }
   assert.match(readFileSync("js/app.js", "utf8"), /await window\.HGLoginGate\.ready/);
 });

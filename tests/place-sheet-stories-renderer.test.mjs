@@ -120,3 +120,6 @@ test("Story dates show documentary intervals and ages rather than fabricated yea
   }
   dom.window.close();
 });
+
+// Source-bound PT-BR story content and locale switch, through the existing direct renderer gate.
+import "./criciuma-pt-stories-i18n.test.mjs";

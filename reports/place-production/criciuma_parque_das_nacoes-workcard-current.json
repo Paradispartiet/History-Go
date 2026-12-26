@@ -1,0 +1,96 @@
+{
+  "schema": "history_go_place_workcard_v2",
+  "place_id": "criciuma_parque_das_nacoes",
+  "category": "by",
+  "status": "preflight",
+  "scope": "Digitalt stedskort med stedsquiz, lesekort, Fagverk, Språk, lokal kronologi og kilder. Ingen fysisk godkjenning.",
+  "identity": "Parque das Nações Cincinato Naspolini i Próspera, ikke campusmuseet, stasjonskopien eller en annen bypark.",
+  "source_file": "data/places/by/america/brazil/criciuma/places_criciuma_03/criciuma_parque_das_nacoes.json",
+  "underbadge_ids": [
+    "byplanlegging",
+    "infrastruktur"
+  ],
+  "production_profile": "standard",
+  "profile_status": "confirmed",
+  "profile_reason": "Byplanlegging og infrastruktur dokumentert gjennom endring fra arrangementsområde til bypark, historisk parkbane, ulike aktivitetsanlegg og gjenstandenes faktiske funksjon. Fagverk på eget fullnivå; stedsquiz narrow 3×7.",
+  "collection_review": {
+    "objects": "To fysisk ulike og stedsspesifikke elementer. UNESC observerte elever ved mosaikkbenken; kommunens plassering var planlagt 2024 og oppgitt som montert i Engeplus 2025. Prosjektrapportens tokammerløsning underbygger funksjonen, ikke parkens monteringsdato eller dagens drift. Begge bilder er originale, tydelig merkede skisser. Monumento da Paz holdes tilbake; lokomotiv og stasjonskopi dupliseres ikke.",
+    "structures": "Vannlekeplass og navngitt møtesenter for eldre er to dokumenterte faste anlegg. Gjenbruker begge tidligere illustrasjoner. Togrelatert anlegg og museum har særskilte eiergrenser.",
+    "people": "Ingen ny Place-People-samling i det digitale løftet. Navngivningen beskrives historisk; navnene dokumenterer ikke i seg selv en parkrolle. Ingen tilfeldige personprofiler er lagt til.",
+    "brands": "Unesc/MuZoo og AFASC er kilde- og aktivitetseiere; de er ikke parkens Brands. Ingen ny Brand-samling i dette digitale løftet."
+  },
+  "chronology": "Seks eksisterende kildesatte rader i stedets leksikon beholdes. Epoke-indeksen må kun følge leksikonkilden, ikke aktivere fysisk plassering.",
+  "additional_editorial_work": "To brutte UNESC-vertsnavn er erstattet med identiske artikler hos www.unesc.net. Beskrivelsen skiller 680 m plan, 800 m omtalt jernbane og 1100 m gang-/sykkelbane. Historisk frontfoto fra 2011 forblir kreditert og tidsmerket.",
+  "physical_closeout": "Blokkert: ikke dokumentert fotgjengerinngang. Verdiene for kandidatpunktet og radius beholdes; invalid og physicalVisitDisabled sperrer fysisk innsjekk. Ingen ny geometri eller fysisk rute.",
+  "tested_digital_scope": "Sluttkontroll av hele den genererte digitale pakken og faktisk nettleserbruk er ikke registrert ennå.",
+  "rule_preflight": {
+    "schema": "history_go_place_rule_preflight_v1",
+    "status": "PASS",
+    "place_id": "criciuma_parque_das_nacoes",
+    "category": "by",
+    "recorded_at": "2026-12-17T21:36:09.064Z",
+    "rule": "Files must be read in full before this evidence is recorded; hashes prove freshness, not comprehension.",
+    "files": [
+      {
+        "path": "docs/PLACE_PRODUCTION_CHECKLIST.md",
+        "sha256": "deecc837d80328d5cb7cfe559e12770726fa289de7872a3974d8d50ffef5cb18"
+      },
+      {
+        "path": "docs/PLACE_PRODUCTION_CHECKLIST_REFERENCE_V1.md",
+        "sha256": "2fba6e0e7e6747b6c95266c57ca875ce7b6b2bfbe5e9e1abac79c02ad35aee0d"
+      },
+      {
+        "path": "docs/PLACE_PRODUCTION_PROFILES.md",
+        "sha256": "b42bb5cc086737acc0046d8d871c54f10b2b7fdf1d56cf0a447b02b9227feb8b"
+      },
+      {
+        "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+        "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213"
+      },
+      {
+        "path": "data/places/README_place_rounds.md",
+        "sha256": "9e7eb88f4c701b8588473e63bb03697762f3c178df7716acdc12a16d406c4525"
+      },
+      {
+        "path": "data/badges/index.json",
+        "sha256": "7a796a0902c6ec0f651241d062363f2dfd8a196e9eebfc78baf960e4f507fdbf"
+      },
+      {
+        "path": "data/badges/place_production_routing_v1.json",
+        "sha256": "97e1b78c1797a5194492ef16a66f3c9d3d5b543c093a35962fd60bbb7be3d721"
+      },
+      {
+        "path": "docs/PLACE_OBJECTS_CANONICAL.md",
+        "sha256": "fbd5e39905942e116c1fef9e375253c54f93d292b82bac03379d011f38fe93c6"
+      },
+      {
+        "path": "data/brands/brand_rules_v1_1.json",
+        "sha256": "c8009c5f872560c46a164d3399e193cd7fd33d80ecb70f37496f8ad1b89b786a"
+      },
+      {
+        "path": "data/badges/by.json",
+        "sha256": "27066c2b295f59ab02b780f1cf53e3c956652a8408cba75052a0e9a0bb7a6fee"
+      }
+    ],
+    "contract_snapshot": {
+      "full_place_collection_count": 4,
+      "candidate_collections": [
+        "people",
+        "objects",
+        "brands",
+        "structures"
+      ],
+      "category_expression": "structures",
+      "related_is_placecard_collection": false,
+      "no_filler": true,
+      "routing_order": [
+        "universal_canonical_core",
+        "primary_badge_family",
+        "active_underbadge_ids",
+        "place_specific_source_review",
+        "confirmed_production_profile",
+        "final_content_plan"
+      ]
+    }
+  }
+}

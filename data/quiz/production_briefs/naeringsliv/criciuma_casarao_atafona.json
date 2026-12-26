@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "naeringsliv",
+  "targetId": "criciuma_casarao_atafona",
+  "reviewed_at": "2026-12-14",
+  "sources": {
+    "viva": {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/28",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: møllebygning og regional tradisjon"
+    },
+    "fcc": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-um-marco-na-historia-do-distrito-do-Rio-Maina/18306",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Fundação Cultural: mekanismen og Matemática na Atafona"
+    },
+    "opening": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-e-inaugurado-com-show-nacional-homenagens-e-resgate-historico/13253",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Fundação Cultural: mølledemonstrasjonen ved parkåpningen"
+    },
+    "build": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2011-25-06-2018.pdf#page=30",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Diário Oficial 2011: materialanskaffelse"
+    },
+    "may": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2237-30-05-2019.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Diário Oficial 2237: konkurranse 002/FME, uten budgivere"
+    },
+    "july": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2280-31-07-2019.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Diário Oficial 2280: 006/FME, ikke endelig tildeling"
+    }
+  },
+  "selected_curriculum": {
+    "emne_ids": [
+      "em_naering_arbeid_verdiskaping",
+      "em_naering_eiendom_kapital_byutvikling",
+      "em_naering_forbruk_marked",
+      "em_naering_usynlig_arbeid"
+    ],
+    "method_ids": []
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/naeringsliv/",
+      "data/quizcards/naeringsliv/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Ti eksisterende kildepåstander beholdes. Utlysning og demonstrasjon skilles fra tildeling, drift og dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett dekker møllemekanisme og matforedling, undervisning og avgrenset offentlig dokumentasjon."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og mølledrift",
+    "Endelig tildeling eller restaurantåpning",
+    "Opprinnelsen til de enkelte mølledelene"
+  ],
+  "claims": [
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Casarão huser mølla i Parque dos Imigrantes.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Mølla drives av vann via et vannhjul.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Et tannhjulssystem overfører bevegelsen til kvernsteinen.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunen beskriver slike møller i Sør-Santa Catarina som redskaper for blant annet maismel og produkter av kassava.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_demo",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Ved åpningen viste kommunen hvordan atafonaen malte mais til mel.",
+      "source_ids": [
+        "opening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_05",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunens kunngjøring fra 2018 gjaldt kjøp av materialer til å bygge mølla i parken.",
+      "source_ids": [
+        "build"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_observed",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Turistportalen omtaler flere råvarer i regionen mens åpningsreferatet beskriver én konkret demonstrasjon med mais.",
+      "source_ids": [
+        "viva",
+        "opening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_forbruk_marked"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_07",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Bruksretten som ble lyst ut i 2019 gjaldt restaurant- eller kafédrift.",
+      "source_ids": [
+        "may"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_06",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunens dokument fra mai 2019 oppgir 377,60 kvadratmeter for det navngitte anlegget i en utlysning.",
+      "source_ids": [
+        "may"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_upper",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Julireferatet knytter det utlyste arealet til bygningens øvre hovedsal.",
+      "source_ids": [
+        "july"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_08",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunen daterer undervisningsprosjektet til 2019.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_usynlig_arbeid"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_09",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Matemática na Atafona kobler matematikk med Criciúmas historie.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_usynlig_arbeid"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_10",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Lærerne på hver skole planla timene.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_usynlig_arbeid"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_no_bid",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "I mai møtte ingen budgivere, mens kommisjonen i juli underkjente den eneste deltakeren i den aktuelle vurderingen.",
+      "source_ids": [
+        "may",
+        "july"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_different_scope",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Tallene gjelder ulike konkurranseobjekter i dokumentene og er ikke sammenlignbare målinger av byggevolumet.",
+      "source_ids": [
+        "may",
+        "july"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_teaching",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "I undervisningsprosjektet ble vannhjulet og tannhjulene brukt som grunnlag for matematiske problemer.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_usynlig_arbeid"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_tender_limit",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Referatet dokumenterer planlagt servering og behandling av kvalifikasjoner, ikke endelig tildeling eller åpning.",
+      "source_ids": [
+        "july"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_movement",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kraftoverføring handler her om den mekaniske forbindelsen fra vannhjulet gjennom tannhjulene til kvernsteinen.",
+      "source_ids": [
+        "fcc"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_processing",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Å male mais til mel er et foredlingstrinn som endrer råvaren før videre matlaging.",
+      "source_ids": [
+        "viva",
+        "opening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_award",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En tildelingsbeslutning eller kontrakt kan dokumentere utfallet som det foreløpige julireferatet ikke dokumenterer.",
+      "source_ids": [
+        "july"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casarao_atafona_quiz_operation",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Dagens anledning til å se drift krever en aktuell kilde med program og besøksvilkår fra den ansvarlige.",
+      "source_ids": [
+        "opening"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_forbruk_marked"
+    }
+  ]
+}

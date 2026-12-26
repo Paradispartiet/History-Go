@@ -1,0 +1,1050 @@
+{
+  "targetId": "criciuma_paco_municipal",
+  "categoryId": "politikk",
+  "sources": {
+    "paco": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+    "oe15": "https://doe.criciuma.sc.gov.br/files/doe-1324-25-08-2015.pdf#page=3",
+    "reopening": "https://apoio.criciuma.sc.gov.br/files/doe-1899-11-01-2018.html",
+    "oe17": "https://doe.criciuma.sc.gov.br/files/doe-1772-28-06-2017.pdf#page=17",
+    "park": "https://www.viva.criciuma.sc.gov.br/pontoturistico/29",
+    "expo": "https://www.faed.udesc.br/arquivos/id_submenu/2229/dissertacao__renato_de_araujo_monteiro___completa.pdf#page=150"
+  },
+  "production_context": {
+    "manifest_category": "politikk",
+    "source_brief": "data/quiz/production_briefs/politikk/criciuma_paco_municipal.json",
+    "context_artifact": "data/quiz/production_context/politikk/criciuma_paco_municipal.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/politikk/politikkpensum_canonical_v4_5.json",
+      "emner": "data/fag/politikk/emner_politikk_canonical_v4_5.json",
+      "fagkart": "data/fag/politikk/fagkart_politikk_canonical_v4_5.json",
+      "methods": "data/fag/politikk/methods_politikk_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/politikk/supersetQUIZMAL_politikk.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/politikk/",
+        "data/quizcards/politikk/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. V19s ti kildepåstander og V93s rådhustidslinje beholdes. Rådhuset er ikke parken eller monumentet."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett om kommunal funksjon, brann og forvaltning, avgrensning i plansaker og dokumentbevis."
+    },
+    "held_back_candidates": [
+      "Eksakt offentlig ståpunkt og faktisk tilgjengelighet",
+      "Fullført brannsikring uten sluttkontroll",
+      "Parkens grenser som avgrensning for selve rådhuset"
+    ],
+    "pensum_module_ids": [
+      "styring_institusjoner_forvaltning",
+      "demokrati_representasjon_offentlighet",
+      "offentlig_politikk_beslutning_implementering"
+    ],
+    "emne_ids": [
+      "em_pol_byrakrati_forvaltning",
+      "em_pol_kommune_byraadsmodell",
+      "em_pol_krisestyring_samordning",
+      "em_pol_lov_dokument_arkiv",
+      "em_pol_regulering_planlegging",
+      "em_pol_symbolsk_makt"
+    ],
+    "topic_hook_ids": [
+      "politiske_symboler"
+    ],
+    "method_ids": [
+      "met_pol_forvaltningsanalyse",
+      "met_pol_dokumentanalyse",
+      "met_pol_rettslig_analyse"
+    ],
+    "thinker_ids": [
+      "pierre_bourdieu"
+    ],
+    "works": []
+  },
+  "sets": [
+    {
+      "set_id": "politikk_criciuma_paco_municipal_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Rådhuset, brannene og gjenåpningen",
+      "questions": [
+        {
+          "id": "quiz_criciuma_paco_municipal_01",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_1_q1",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hvilken del av kommunen holder til i Paço Municipal Marcos Rovaris?",
+          "options": [
+            "Kommunens folkevalgte bystyre",
+            "Fylkets sentrale administrasjon",
+            "Den utøvende kommuneledelsen",
+            "Kommunens domstol og rettsarkiv"
+          ],
+          "answer": "Den utøvende kommuneledelsen",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Paço Municipal Marcos Rovaris er sete for kommunens utøvende ledelse.",
+          "difficulty": 1,
+          "emne_id": "em_pol_kommune_byraadsmodell",
+          "claim_id": "claim_criciuma_paco_municipal_01",
+          "claim_basis": "Paço Municipal Marcos Rovaris er sete for kommunens utøvende ledelse.",
+          "source": [
+            "paco"
+          ],
+          "sources": [
+            {
+              "source_id": "paco",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+              "title": "Viva Criciúma, Sobre Paço Municipal Marcos Rovaris."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_de08dc615ce4",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_de08dc615ce4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_02",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_1_q2",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "I hvilket år ble rådhuset innviet under Criciúmas hundreårsmarkering?",
+          "options": [
+            "1980",
+            "1970",
+            "1990",
+            "2000"
+          ],
+          "answer": "1980",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Jubileumsinnvielsen var i 1980. En senere omtale skiller dette fra ordinær publikumsmottakelse i 1981.",
+          "difficulty": 1,
+          "emne_id": "em_pol_symbolsk_makt",
+          "claim_id": "claim_criciuma_paco_municipal_02",
+          "claim_basis": "Jubileumsinnvielsen var i 1980. En senere omtale skiller dette fra ordinær publikumsmottakelse i 1981.",
+          "source": [
+            "paco",
+            "expo"
+          ],
+          "sources": [
+            {
+              "source_id": "paco",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+              "title": "Viva Criciúma, Sobre Paço Municipal Marcos Rovaris."
+            },
+            {
+              "source_id": "expo",
+              "url": "https://www.faed.udesc.br/arquivos/id_submenu/2229/dissertacao__renato_de_araujo_monteiro___completa.pdf#page=150",
+              "title": "UDESC PDF s. 150, Expo 100"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_8c3e637d9465",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_8c3e637d9465",
+            "ku_politikk_en_senere_omtale_skiller_a37e63b0a7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_03",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_1_q3",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hvilken feiring satte rammen for innvielsen av rådhuset?",
+          "options": [
+            "Innvielsen av den nye sentralterminalen",
+            "Markeringen av delstatens frigjøring",
+            "Hundreårsjubileet for Brasils republikk",
+            "Criciúmas hundreårsmarkering"
+          ],
+          "answer": "Criciúmas hundreårsmarkering",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Innvielsen inngikk i byens hundreårsmarkering.",
+          "difficulty": 1,
+          "emne_id": "em_pol_symbolsk_makt",
+          "claim_id": "claim_criciuma_paco_municipal_03",
+          "claim_basis": "Innvielsen inngikk i byens hundreårsmarkering.",
+          "source": [
+            "paco"
+          ],
+          "sources": [
+            {
+              "source_id": "paco",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+              "title": "Viva Criciúma, Sobre Paço Municipal Marcos Rovaris."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_287509b1877c",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_287509b1877c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_04",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_1_q4",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hva skjedde med rådhuset 27. mai og 7. juni 2015?",
+          "options": [
+            "Det ble først stengt og deretter gjenåpnet",
+            "Det ble rammet av to branner",
+            "Det ble evakuert etter to oversvømmelser",
+            "Det fikk to nye administrative fløyer"
+          ],
+          "answer": "Det ble rammet av to branner",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Rådhuset ble rammet av branner 27. mai og 7. juni 2015.",
+          "difficulty": 1,
+          "emne_id": "em_pol_krisestyring_samordning",
+          "claim_id": "claim_criciuma_paco_municipal_04",
+          "claim_basis": "Rådhuset ble rammet av branner 27. mai og 7. juni 2015.",
+          "source": [
+            "oe15"
+          ],
+          "sources": [
+            {
+              "source_id": "oe15",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-1324-25-08-2015.pdf#page=3",
+              "title": "Diário Oficial 1324, side 3, brannsikring i rådhuset."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_05d870f73ab5",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_05d870f73ab5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_05",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_1_q5",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hva ble den umiddelbare følgen for bygningen etter brannskadene?",
+          "options": [
+            "Bare parken ble stengt",
+            "Bygningen ble stengt",
+            "Rådhuset fortsatte som før",
+            "Bygningen ble omgjort til permanent museum"
+          ],
+          "answer": "Bygningen ble stengt",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Etter brannene ble den skadde bygningen stengt.",
+          "difficulty": 1,
+          "emne_id": "em_pol_krisestyring_samordning",
+          "claim_id": "claim_criciuma_paco_municipal_05",
+          "claim_basis": "Etter brannene ble den skadde bygningen stengt.",
+          "source": [
+            "paco"
+          ],
+          "sources": [
+            {
+              "source_id": "paco",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+              "title": "Viva Criciúma, Sobre Paço Municipal Marcos Rovaris."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_6546cfc87459",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_6546cfc87459"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_06",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_1_q6",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hva skjedde med bygningen mellom stengingen og gjenåpningen?",
+          "options": [
+            "Den ble satt i stand og modernisert",
+            "Den ble revet og erstattet av en kopi",
+            "Den ble flyttet til en annen bydel",
+            "Den ble tatt i bruk som midlertidig terminal"
+          ],
+          "answer": "Den ble satt i stand og modernisert",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Rådhuset ble satt i stand og modernisert før gjenåpningen.",
+          "difficulty": 1,
+          "emne_id": "em_pol_byrakrati_forvaltning",
+          "claim_id": "claim_criciuma_paco_municipal_06",
+          "claim_basis": "Rådhuset ble satt i stand og modernisert før gjenåpningen.",
+          "source": [
+            "paco"
+          ],
+          "sources": [
+            {
+              "source_id": "paco",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+              "title": "Viva Criciúma, Sobre Paço Municipal Marcos Rovaris."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_74dfcd9c69d6",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_74dfcd9c69d6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_07",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_1_q7",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hvilken dato oppgir Diário Oficial for gjeninnvielsen?",
+          "options": [
+            "11. januar 2018",
+            "25. august 2015",
+            "28. juni 2017",
+            "6. januar 2018"
+          ],
+          "answer": "6. januar 2018",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Gjeninnvielsen fant sted 6. januar 2018.",
+          "difficulty": 1,
+          "emne_id": "em_pol_lov_dokument_arkiv",
+          "claim_id": "claim_criciuma_paco_municipal_07",
+          "claim_basis": "Gjeninnvielsen fant sted 6. januar 2018.",
+          "source": [
+            "reopening"
+          ],
+          "sources": [
+            {
+              "source_id": "reopening",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-1899-11-01-2018.html",
+              "title": "Diário Oficial 1899, dokumentasjon av gjeninnvielsen 6. januar 2018."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_550b0f32c9cf",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_550b0f32c9cf"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "politikk_criciuma_paco_municipal_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Steindekket, vedtakene og oppdraget",
+      "questions": [
+        {
+          "id": "quiz_criciuma_paco_municipal_08",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_2_q1",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hva brukte rådet som avgrensning av rådhusets omgivelser i behandlingen av parkprosjektet?",
+          "options": [
+            "Gjerdet rundt hele parken",
+            "Tomtegrensen til den tidligere flyplassen",
+            "Det portugisiske steindekket rundt bygningen",
+            "Siktlinjen mellom teateret og rådhuset"
+          ],
+          "answer": "Det portugisiske steindekket rundt bygningen",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "I behandlingen av parkprosjektet avgrenset kommunens råd rådhusets omgivelser til det portugisiske steindekket rundt bygget.",
+          "difficulty": 2,
+          "emne_id": "em_pol_regulering_planlegging",
+          "claim_id": "claim_criciuma_paco_municipal_08",
+          "claim_basis": "I behandlingen av parkprosjektet avgrenset kommunens råd rådhusets omgivelser til det portugisiske steindekket rundt bygget.",
+          "source": [
+            "oe17"
+          ],
+          "sources": [
+            {
+              "source_id": "oe17",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-1772-28-06-2017.pdf#page=17",
+              "title": "Diário Oficial 1772, side 17, avgrensning av rådhusets omgivelser i 2017."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_15834bb39b8d",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_15834bb39b8d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_09",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_2_q2",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Fra hvilken gate følger 2017-beskrivelsen steindekket fram til rådhuset?",
+          "options": [
+            "Rua Domênico Sônego",
+            "Rua Barão do Rio Branco",
+            "Avenida Centenário",
+            "Rua Visconde de Cairú"
+          ],
+          "answer": "Rua Domênico Sônego",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Vedtaket beskrev steindekket fra Rua Domênico Sônego fram til bygning og langs sidene.",
+          "difficulty": 2,
+          "emne_id": "em_pol_regulering_planlegging",
+          "claim_id": "claim_criciuma_paco_municipal_09",
+          "claim_basis": "Vedtaket beskrev steindekket fra Rua Domênico Sônego fram til bygning og langs sidene.",
+          "source": [
+            "oe17"
+          ],
+          "sources": [
+            {
+              "source_id": "oe17",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-1772-28-06-2017.pdf#page=17",
+              "title": "Diário Oficial 1772, side 17, avgrensning av rådhusets omgivelser i 2017."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_b6e8d7bb7c98",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_b6e8d7bb7c98"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_10",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_2_q3",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hvilket indre område nevner vedtaket sammen med de utvendige gangflatene?",
+          "options": [
+            "Parkens underjordiske minnerom",
+            "Rådhusets publikumsmottak",
+            "Rådhusets gårdsrom",
+            "Teaterets inngangshall"
+          ],
+          "answer": "Rådhusets gårdsrom",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Også rådhusets indre gårdsrom var med i beskrivelsen.",
+          "difficulty": 2,
+          "emne_id": "em_pol_regulering_planlegging",
+          "claim_id": "claim_criciuma_paco_municipal_10",
+          "claim_basis": "Også rådhusets indre gårdsrom var med i beskrivelsen.",
+          "source": [
+            "oe17"
+          ],
+          "sources": [
+            {
+              "source_id": "oe17",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-1772-28-06-2017.pdf#page=17",
+              "title": "Diário Oficial 1772, side 17, avgrensning av rådhusets omgivelser i 2017."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_d59535d6cf72",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_d59535d6cf72"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_procure",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_2_q4",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hva gjaldt den hasteanskaffelsen kommunen kunngjorde i august 2015?",
+          "options": [
+            "Entreprisen for hele gjenoppbyggingen av rådhuset",
+            "Fagarbeid for å prosjektere brannforebygging i rådhuset",
+            "Leie av kontorer for den midlertidige kommuneledelsen",
+            "Full utskifting av belegg i Parque Centenário"
+          ],
+          "answer": "Fagarbeid for å prosjektere brannforebygging i rådhuset",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Kunngjøringen avgrenser hasteoppdraget til faglig prosjektering av forebyggende brannsikring.",
+          "difficulty": 2,
+          "emne_id": "em_pol_krisestyring_samordning",
+          "claim_id": "claim_criciuma_paco_municipal_quiz_procure",
+          "claim_basis": "Kunngjøringen avgrenser hasteoppdraget til faglig prosjektering av forebyggende brannsikring.",
+          "source": [
+            "oe15"
+          ],
+          "sources": [
+            {
+              "source_id": "oe15",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-1324-25-08-2015.pdf#page=3",
+              "title": "Diário Oficial 1324, side 3, brannsikring i rådhuset."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_c4a754abe89e",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_c4a754abe89e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_emergency",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_2_q5",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hva viser henvisningene til de to nødvedtakene i brannsikringskunngjøringen?",
+          "options": [
+            "Kommunen godtok ferdig brannsikring allerede på branndagene",
+            "Kommunestyret vedtok en permanent endring i byens brannforskrifter",
+            "Den valgte leverandøren hadde skrevet begge nødvedtakene",
+            "Kommunen knyttet hasteoppdraget til den erklærte nødsituasjonen"
+          ],
+          "answer": "Kommunen knyttet hasteoppdraget til den erklærte nødsituasjonen",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Kunngjøringen viser hvilke kommunale nødvedtak oppdraget begrunnes med, ikke at arbeidet ble ferdig samme dag.",
+          "difficulty": 2,
+          "emne_id": "em_pol_lov_dokument_arkiv",
+          "claim_id": "claim_criciuma_paco_municipal_quiz_emergency",
+          "claim_basis": "Kunngjøringen viser hvilke kommunale nødvedtak oppdraget begrunnes med, ikke at arbeidet ble ferdig samme dag.",
+          "source": [
+            "oe15"
+          ],
+          "sources": [
+            {
+              "source_id": "oe15",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-1324-25-08-2015.pdf#page=3",
+              "title": "Diário Oficial 1324, side 3, brannsikring i rådhuset."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_276f3d7a3dfe",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_276f3d7a3dfe"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_dates",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_2_q6",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hvilken hendelse knytter Diário Oficial nr. 1899 til 6. januar, fem dager før utgaven kom ut?",
+          "options": [
+            "Stengingen av rådhuset",
+            "Vern av hele parken",
+            "Gjeninnvielsen av rådhuset",
+            "En ny brannsikringskontrakt"
+          ],
+          "answer": "Gjeninnvielsen av rådhuset",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Publiseringsdatoen 11. januar må skilles fra datoen 6. januar som kunngjøringen nevner.",
+          "difficulty": 2,
+          "emne_id": "em_pol_lov_dokument_arkiv",
+          "claim_id": "claim_criciuma_paco_municipal_quiz_dates",
+          "claim_basis": "Publiseringsdatoen 11. januar må skilles fra datoen 6. januar som kunngjøringen nevner.",
+          "source": [
+            "reopening"
+          ],
+          "sources": [
+            {
+              "source_id": "reopening",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-1899-11-01-2018.html",
+              "title": "Diário Oficial 1899, dokumentasjon av gjeninnvielsen 6. januar 2018."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_bc92ab4313b4",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_bc92ab4313b4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_scope",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_2_q7",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Et dokument nevner hele parkprosjektet, men avgrenser rådhusets omgivelser til steindekket. Hva er forskjellen?",
+          "options": [
+            "De to geografiske beskrivelsene er en og samme grense",
+            "Parkprosjektets område er bredere enn området som beskrives rundt rådhuset",
+            "Steindekket viser en større vernegrense enn parkens prosjektområde",
+            "Parkprosjektet gjelder bare selve rådhusets gårdsrom"
+          ],
+          "answer": "Parkprosjektets område er bredere enn området som beskrives rundt rådhuset",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "2017-teksten skiller presentasjonen av et parkprosjekt fra en snevrere avgrensning rundt rådhuset.",
+          "difficulty": 2,
+          "emne_id": "em_pol_regulering_planlegging",
+          "claim_id": "claim_criciuma_paco_municipal_quiz_scope",
+          "claim_basis": "2017-teksten skiller presentasjonen av et parkprosjekt fra en snevrere avgrensning rundt rådhuset.",
+          "source": [
+            "oe17"
+          ],
+          "sources": [
+            {
+              "source_id": "oe17",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-1772-28-06-2017.pdf#page=17",
+              "title": "Diário Oficial 1772, side 17, avgrensning av rådhusets omgivelser i 2017."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_6a387edea82c",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_6a387edea82c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "politikk_criciuma_paco_municipal_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Fra dokument til påstand",
+      "questions": [
+        {
+          "id": "quiz_criciuma_paco_municipal_institution",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_3_q1",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hvorfor viser omtalen av Paço som sete for den utøvende ledelsen mer enn byggets adresse?",
+          "options": [
+            "Den sier hvilken funksjon i kommunen som er knyttet til bygget",
+            "Den slår fast hvordan alle folkevalgte representanter velges",
+            "Den viser at bygningen huser både domstol og kommunestyre",
+            "Den forteller hvor samtlige kommunale tjenester har lokaler"
+          ],
+          "answer": "Den sier hvilken funksjon i kommunen som er knyttet til bygget",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Bygningens rolle gir en kobling til én kommunal funksjon, ikke et fullstendig organisasjonskart.",
+          "difficulty": 3,
+          "emne_id": "em_pol_kommune_byraadsmodell",
+          "claim_id": "claim_criciuma_paco_municipal_quiz_institution",
+          "claim_basis": "Bygningens rolle gir en kobling til én kommunal funksjon, ikke et fullstendig organisasjonskart.",
+          "source": [
+            "paco"
+          ],
+          "sources": [
+            {
+              "source_id": "paco",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+              "title": "Viva Criciúma, Sobre Paço Municipal Marcos Rovaris."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_e754ffb51faa",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_e754ffb51faa"
+          ],
+          "method_id": "met_pol_forvaltningsanalyse",
+          "guidance_basis": [
+            "data/fag/politikk/methods_politikk_canonical_v4_5.json",
+            "data/fag/politikk/emner_politikk_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_receipt",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_3_q2",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hvilken påstand trenger mer dokumentasjon enn hasteanskaffelsen og opplysningen om gjeninnvielsen?",
+          "options": [
+            "At et forebyggende prosjekt ble bestilt i 2015",
+            "At kommunen knyttet bestillingen til brannene",
+            "At lovtidende omtaler en gjeninnvielse i 2018",
+            "At brannvernet besto en bestemt sluttkontroll før gjenåpning"
+          ],
+          "answer": "At brannvernet besto en bestemt sluttkontroll før gjenåpning",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Et bestilt prosjekt og en gjenåpningsdato dokumenterer ikke alene en bestemt teknisk sluttkontroll.",
+          "difficulty": 3,
+          "emne_id": "em_pol_lov_dokument_arkiv",
+          "claim_id": "claim_criciuma_paco_municipal_quiz_receipt",
+          "claim_basis": "Et bestilt prosjekt og en gjenåpningsdato dokumenterer ikke alene en bestemt teknisk sluttkontroll.",
+          "source": [
+            "oe15",
+            "reopening"
+          ],
+          "sources": [
+            {
+              "source_id": "oe15",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-1324-25-08-2015.pdf#page=3",
+              "title": "Diário Oficial 1324, side 3, brannsikring i rådhuset."
+            },
+            {
+              "source_id": "reopening",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-1899-11-01-2018.html",
+              "title": "Diário Oficial 1899, dokumentasjon av gjeninnvielsen 6. januar 2018."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_5dd5772bf4df",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_5dd5772bf4df"
+          ],
+          "method_id": "met_pol_dokumentanalyse",
+          "guidance_basis": [
+            "data/fag/politikk/methods_politikk_canonical_v4_5.json",
+            "data/fag/politikk/emner_politikk_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_compare",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_3_q3",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hva skiller 2018 og 2020 i kommunens kilder om anlegget i Santa Bárbara?",
+          "options": [
+            "Parken åpnet igjen før det moderniserte rådhuset ble innviet",
+            "Begge årstallene gjelder innvielsen av den opprinnelige flyplassen",
+            "Rådhuset åpnet igjen før den oppgraderte parken ble innviet",
+            "Begge årstallene gjelder åpningen av en ny rådhusfløy"
+          ],
+          "answer": "Rådhuset åpnet igjen før den oppgraderte parken ble innviet",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Kommunen beskriver ulike hendelser for rådhuset og parken selv om de ligger i samme kompleks.",
+          "difficulty": 3,
+          "emne_id": "em_pol_regulering_planlegging",
+          "claim_id": "claim_criciuma_paco_municipal_quiz_compare",
+          "claim_basis": "Kommunen beskriver ulike hendelser for rådhuset og parken selv om de ligger i samme kompleks.",
+          "source": [
+            "paco",
+            "park",
+            "reopening"
+          ],
+          "sources": [
+            {
+              "source_id": "paco",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+              "title": "Viva Criciúma, Sobre Paço Municipal Marcos Rovaris."
+            },
+            {
+              "source_id": "park",
+              "url": "https://www.viva.criciuma.sc.gov.br/pontoturistico/29",
+              "title": "Viva Criciúma: parkens oppgradering i 2020"
+            },
+            {
+              "source_id": "reopening",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-1899-11-01-2018.html",
+              "title": "Diário Oficial 1899, dokumentasjon av gjeninnvielsen 6. januar 2018."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_40f402f3419d",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_40f402f3419d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_trace",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_3_q4",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hvilke spor bruker 2017-beskrivelsen for å avgrense rådhusets nærmeste omgivelser?",
+          "options": [
+            "Mål et fast sirkelareal rundt sentrum av parken",
+            "Steindekket fra gata, sidepassasjene og gårdsrommet",
+            "Følg parkens løperunde og bruk den som vedtaksgrense",
+            "Bruk postadressen og gi hele komplekset samme avgrensning"
+          ],
+          "answer": "Steindekket fra gata, sidepassasjene og gårdsrommet",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Dokumentet gir en materiell og stedfestet referanse; det gir ikke et ferdig kontrollert areal eller dagens tilgang.",
+          "difficulty": 3,
+          "emne_id": "em_pol_regulering_planlegging",
+          "claim_id": "claim_criciuma_paco_municipal_quiz_trace",
+          "claim_basis": "Dokumentet gir en materiell og stedfestet referanse; det gir ikke et ferdig kontrollert areal eller dagens tilgang.",
+          "source": [
+            "oe17"
+          ],
+          "sources": [
+            {
+              "source_id": "oe17",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-1772-28-06-2017.pdf#page=17",
+              "title": "Diário Oficial 1772, side 17, avgrensning av rådhusets omgivelser i 2017."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_e3d2dfdb338f",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_e3d2dfdb338f"
+          ],
+          "method_id": "met_pol_rettslig_analyse",
+          "guidance_basis": [
+            "data/fag/politikk/methods_politikk_canonical_v4_5.json",
+            "data/fag/politikk/emner_politikk_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_sequence",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_3_q5",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hvilket forløp gir kildene best grunnlag for å beskrive?",
+          "options": [
+            "Brann og stenging, hasteprosjektering, istandsetting og gjenåpning",
+            "Gjenåpning, ny brannforskrift, stenging og salg",
+            "Istandsetting, gjenåpning, nødvedtak og brann",
+            "Hasteprosjektering, permanent avvikling og ny parkåpning"
+          ],
+          "answer": "Brann og stenging, hasteprosjektering, istandsetting og gjenåpning",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Kildene dekker ulike ledd; prosjekteringen kunngjøres etter brannene og før gjenåpningen.",
+          "difficulty": 3,
+          "emne_id": "em_pol_krisestyring_samordning",
+          "claim_id": "claim_criciuma_paco_municipal_quiz_sequence",
+          "claim_basis": "Kildene dekker ulike ledd; prosjekteringen kunngjøres etter brannene og før gjenåpningen.",
+          "source": [
+            "paco",
+            "oe15",
+            "reopening"
+          ],
+          "sources": [
+            {
+              "source_id": "paco",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+              "title": "Viva Criciúma, Sobre Paço Municipal Marcos Rovaris."
+            },
+            {
+              "source_id": "oe15",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-1324-25-08-2015.pdf#page=3",
+              "title": "Diário Oficial 1324, side 3, brannsikring i rådhuset."
+            },
+            {
+              "source_id": "reopening",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-1899-11-01-2018.html",
+              "title": "Diário Oficial 1899, dokumentasjon av gjeninnvielsen 6. januar 2018."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_084991e6e1a1",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_084991e6e1a1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_access",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_3_q6",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hva må sjekkes særskilt før en app kan bekrefte fysisk innsjekk ved rådhuset?",
+          "options": [
+            "Om renovasjonsprosjektet ble vedtatt på en ukedag",
+            "Hvor mange kjøretøy som brukte flyplassen før 1970",
+            "Om gårdsrommet har det samme navnet som parken",
+            "En nøyaktig og egnet publikumsinngang i dagens anlegg"
+          ],
+          "answer": "En nøyaktig og egnet publikumsinngang i dagens anlegg",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "En adresse og en eldre avgrensning av steindekket dokumenterer ikke dagens brukbare inngang eller et trygt GPS-punkt.",
+          "difficulty": 3,
+          "emne_id": "em_pol_regulering_planlegging",
+          "claim_id": "claim_criciuma_paco_municipal_quiz_access",
+          "claim_basis": "En adresse og en eldre avgrensning av steindekket dokumenterer ikke dagens brukbare inngang eller et trygt GPS-punkt.",
+          "source": [
+            "paco",
+            "oe17"
+          ],
+          "sources": [
+            {
+              "source_id": "paco",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+              "title": "Viva Criciúma, Sobre Paço Municipal Marcos Rovaris."
+            },
+            {
+              "source_id": "oe17",
+              "url": "https://doe.criciuma.sc.gov.br/files/doe-1772-28-06-2017.pdf#page=17",
+              "title": "Diário Oficial 1772, side 17, avgrensning av rådhusets omgivelser i 2017."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_8a77e3b7934b",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_8a77e3b7934b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_paco_municipal_legitimacy",
+          "quiz_id": "politikk_criciuma_paco_municipal_set_3_q7",
+          "targetId": "criciuma_paco_municipal",
+          "placeId": "criciuma_paco_municipal",
+          "categoryId": "politikk",
+          "question_scope": "place",
+          "question": "Hva kan jubileumsinnvielsen i 1980 og gjeninnvielsen i 2018 sammen vise?",
+          "options": [
+            "Kommunen ble først opprettet i 1980 og nedlagt i 2018",
+            "Samme kommunale bygg ble markert offentlig ved to ulike overganger",
+            "Begge seremoniene gjaldt opprettelsen av parken",
+            "Bygget skiftet til en annen politisk institusjon ved gjenåpningen"
+          ],
+          "answer": "Samme kommunale bygg ble markert offentlig ved to ulike overganger",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Det første arrangementet gjaldt innvielsen under jubileet; det andre markerte at bygget ble tatt i bruk igjen.",
+          "difficulty": 3,
+          "emne_id": "em_pol_symbolsk_makt",
+          "claim_id": "claim_criciuma_paco_municipal_quiz_legitimacy",
+          "claim_basis": "Det første arrangementet gjaldt innvielsen under jubileet; det andre markerte at bygget ble tatt i bruk igjen.",
+          "source": [
+            "paco",
+            "reopening"
+          ],
+          "sources": [
+            {
+              "source_id": "paco",
+              "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+              "title": "Viva Criciúma, Sobre Paço Municipal Marcos Rovaris."
+            },
+            {
+              "source_id": "reopening",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-1899-11-01-2018.html",
+              "title": "Diário Oficial 1899, dokumentasjon av gjeninnvielsen 6. januar 2018."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_politikk_criciuma_paco_municipal_6f479e452544",
+          "knowledge_unit_ids": [
+            "ku_politikk_criciuma_paco_municipal_6f479e452544"
+          ],
+          "topic_hook_id": "politiske_symboler",
+          "thinker_id": "pierre_bourdieu",
+          "theory_ref": {
+            "topic_hook_id": "politiske_symboler",
+            "thinker_id": "pierre_bourdieu",
+            "why_it_helps": "Symbolsk makt retter oppmerksomheten mot hvem som får markere byggets offentlige rolle; en seremoni må ikke leses som mål på oppslutning eller teknisk ferdigkontroll."
+          },
+          "guidance_basis": [
+            "data/fag/politikk/fagkart_politikk_canonical_v4_5.json"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}
