@@ -10,6 +10,9 @@ on:
       - "tests/place-sheet-explore-under-frontimage.test.mjs"
       - "css/place-card-round-gallery.css"
       - "css/place-card-editorial-polish.css"
+      - "data/places/politikk/oslo/places_politikk/youngstorget.json"
+      - "data/runtime/place-open/youngstorget.json"
+      - "tests/youngstorget-*.mjs"
       - "index.html"
       - "tests/place-card-round-gallery.test.mjs"
       - "tests/place-card-aerial-photo.test.mjs"
@@ -27,7 +30,7 @@ concurrency:
 jobs:
   round-gallery:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,3 +45,15 @@ jobs:
           node --test tests/place-sheet-explore-under-frontimage.test.mjs
           npx playwright install --with-deps chromium
           node tests/placecard-inline-images-browser.test.mjs
+
+      - name: Verify Youngstorget actual app and canonical collections
+        run: |
+          node --test tests/youngstorget-full-completion.test.mjs
+          node tests/youngstorget-editorial-real-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: youngstorget-editorial-browser
+          path: .tmp/youngstorget-editorial-browser/
+          include-hidden-files: true
+          if-no-files-found: ignore
