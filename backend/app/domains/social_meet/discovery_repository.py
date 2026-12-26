@@ -6,7 +6,7 @@ from typing import cast
 from uuid import UUID
 
 from sqlalchemy import text
-from sqlalchemy.engine import RowMapping
+from sqlalchemy.engine import Connection, RowMapping
 
 from app.core.database import Database
 from app.domains.social_meet.abuse_models import BLOCK_COOLDOWN, DECLINE_COOLDOWN, REPORT_COOLDOWN
@@ -20,6 +20,37 @@ from app.domains.social_meet.discovery_models import (
 )
 
 
+def read_discovery_feature_gate(
+    connection: Connection,
+    *,
+    feature_key: str = "spotmeeting_discovery",
+) -> DiscoveryFeatureGate:
+    """Read the current rollout using the caller's transaction, if any."""
+    row = (
+        connection.execute(
+            text(
+                """
+                select enabled, rollout_percent, allowed_profile_ids
+                from public.hg_social_meet_feature_flags
+                where feature_key = :feature_key
+                """
+            ),
+            {"feature_key": feature_key},
+        )
+        .mappings()
+        .one_or_none()
+    )
+    if row is None:
+        return DiscoveryFeatureGate(False, 0, frozenset())
+    return DiscoveryFeatureGate(
+        enabled=bool(row["enabled"]),
+        rollout_percent=int(row["rollout_percent"]),
+        allowed_profile_ids=frozenset(
+            cast(list[UUID] | tuple[UUID, ...], row.get("allowed_profile_ids") or ())
+        ),
+    )
+
+
 class PostgresSocialMeetDiscoveryRepository:
     """Read and rank privacy-safe candidate state from canonical Social Meet tables."""
 
@@ -31,29 +62,7 @@ class PostgresSocialMeetDiscoveryRepository:
         feature_key: str = "spotmeeting_discovery",
     ) -> DiscoveryFeatureGate:
         with self._database.engine.connect() as connection:
-            row = (
-                connection.execute(
-                    text(
-                        """
-                        select enabled, rollout_percent, allowed_profile_ids
-                        from public.hg_social_meet_feature_flags
-                        where feature_key = :feature_key
-                        """
-                    ),
-                    {"feature_key": feature_key},
-                )
-                .mappings()
-                .one_or_none()
-            )
-        if row is None:
-            return DiscoveryFeatureGate(False, 0, frozenset())
-        return DiscoveryFeatureGate(
-            enabled=bool(row["enabled"]),
-            rollout_percent=int(row["rollout_percent"]),
-            allowed_profile_ids=frozenset(
-                cast(list[UUID] | tuple[UUID, ...], row.get("allowed_profile_ids") or ())
-            ),
-        )
+            return read_discovery_feature_gate(connection, feature_key=feature_key)
 
     def rank_context_candidates(
         self,

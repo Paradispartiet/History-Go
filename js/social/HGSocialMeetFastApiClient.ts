@@ -59,6 +59,7 @@ type FastApiClientApi = {
   request: <T>(path: string, init?: RequestInit) => Promise<ApiResult<T>>;
   getMe: () => Promise<ApiResult<unknown>>;
   upsertProfile: (payload: unknown) => Promise<ApiResult<unknown>>;
+  updateDisplayName: (payload: unknown) => Promise<ApiResult<unknown>>;
   getPublicProfile: (profileId: string) => Promise<ApiResult<unknown>>;
   unpublishProfile: () => Promise<ApiResult<unknown>>;
   listPresets: () => Promise<ApiResult<unknown>>;
@@ -265,6 +266,8 @@ const api: FastApiClientApi = {
   getMe: () => request("/social-meet/me"),
   upsertProfile: (payload) =>
     request("/social-meet/profile", { method: "PUT", ...jsonBody(payload) }),
+  updateDisplayName: (payload) =>
+    request("/social-meet/profile/display-name", { method: "PUT", ...jsonBody(payload) }),
   getPublicProfile: (profileId) =>
     request(`/social-meet/profiles/${encodeURIComponent(profileId)}`),
   unpublishProfile: () => request("/social-meet/profile/unpublish", { method: "POST" }),

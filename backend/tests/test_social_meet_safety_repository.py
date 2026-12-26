@@ -130,6 +130,30 @@ def test_interaction_block_check_is_bidirectional() -> None:
     }
 
 
+def test_related_invite_check_scopes_exact_id_and_both_directions() -> None:
+    invite_id, first, second = uuid4(), uuid4(), uuid4()
+    database, connection = _connect_database(scalar=True)
+    repository = PostgresSocialMeetSafetyRepository(database)
+
+    assert repository.invite_matches_participants(invite_id, first, second)
+    statement = str(connection.execute.call_args.args[0]).lower()
+    params = connection.execute.call_args.args[1]
+    assert "where i.id = :invite_id" in statement
+    assert "sender.profile_id = :first_profile_id" in statement
+    assert "recipient.profile_id = :second_profile_id" in statement
+    assert "sender.profile_id = :second_profile_id" in statement
+    assert "recipient.profile_id = :first_profile_id" in statement
+    assert params == {
+        "invite_id": invite_id,
+        "first_profile_id": first,
+        "second_profile_id": second,
+    }
+
+    unavailable_database, _ = _connect_database(scalar=False)
+    unavailable = PostgresSocialMeetSafetyRepository(unavailable_database)
+    assert not unavailable.invite_matches_participants(invite_id, first, second)
+
+
 def test_create_report_stores_only_structured_server_owned_codes() -> None:
     row = _report_row()
     database, connection = _begin_database(rows=[row])

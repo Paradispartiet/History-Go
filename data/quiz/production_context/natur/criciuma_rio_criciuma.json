@@ -1,0 +1,773 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "natur",
+  "targetId": "criciuma_rio_criciuma",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1052,
+    "selection_sha256": "5f7c11bde61821919322556f8dea507b8346bbb277fabf1fee2f7f80eec147f3",
+    "category_id": "natur",
+    "target_id": "criciuma_rio_criciuma"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/natur/naturpensum_canonical_v4_5.json",
+      "bytes": 29229,
+      "sha256": "eb1e224f78de1a889439c88ccd9824ec2770fd15f15422c3caee916b43314d56",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/natur/emner_natur_canonical_v4_5.json",
+      "bytes": 595574,
+      "sha256": "26dc0f780eb949f8c7700cd3f2a9cffe9d08637c5cf12efaadbb7a09f122ef4d",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/natur/fagkart_natur_canonical_v4_5.json",
+      "bytes": 600077,
+      "sha256": "7a694c051ffab71c4a32e0da73ee0d20a5deb432a4b87a44b0bd6fbbf040c1c7",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/natur/methods_natur_canonical_v4_5.json",
+      "bytes": 148057,
+      "sha256": "56611c81effa8c6e451440ff8465b33e5f126ab030ef88a9f65c074a35fb53b7",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/natur/supersetQUIZMAL_natur.json",
+      "bytes": 4875,
+      "sha256": "716623a249dd3a6cd2911594d74106fcb9f889482745d99bf978e488e68ffb76",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/natur/criciuma_rio_criciuma.json",
+      "bytes": 22486,
+      "sha256": "ccfda4473038f6e487f24cd934b189be4b988018cd6de8608b722f035e8895fc"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_criciuma_natur_completion_batch1.json",
+        "matches": 1,
+        "selection_bytes": 3484,
+        "selection_sha256": "64b1405f8409b686f48a09a862908683db4e71eadf159fad73989bec4de10ba0"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/natur/criciuma_rio_criciuma_sets.json",
+  "source_registry": {
+    "rio_source_01": {
+      "source_id": "rio_source_01",
+      "url": "https://commons.wikimedia.org/wiki/File:RIO_CRICIUMA_-_RUA_HENRIQUE_LAGE.jpg",
+      "title": "Filbeskrivelse, opptaksdato, fotograf og kamerakoordinat.",
+      "review_status": "reviewed",
+      "claim_basis": "I juni 2024 viste et fotografi fra Rua Henrique Lage en åpen, murt kanal for Rio Criciúma.",
+      "source_type": "source_document",
+      "review_note": "Filbeskrivelse, opptaksdato, fotograf og kamerakoordinat."
+    },
+    "rio_source_02": {
+      "source_id": "rio_source_02",
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2874-17-12-2021.html",
+      "title": "Lov 8.026/2021, artikkel 1.",
+      "review_status": "reviewed",
+      "claim_basis": "Kommunen vedtok i 2021 egne regler for breddene langs kanaliserte, rørlagte og drenerte deler av Rio Criciúma.",
+      "source_type": "official_primary",
+      "review_note": "Lov 8.026/2021, artikkel 1."
+    },
+    "rio_source_03": {
+      "source_id": "rio_source_03",
+      "url": "https://diasocioambiental.satc.edu.br/municipio/criciuma/",
+      "title": "Kommunesiden, Relatórios Publicados, «Bacia do Rio Criciúma».",
+      "review_status": "reviewed",
+      "claim_basis": "SATC gir Rio Criciúmas nedbørfelt en egen oppføring blant sine publiserte rapporter for kommunen.",
+      "source_type": "source_document",
+      "review_note": "Kommunesiden, Relatórios Publicados, «Bacia do Rio Criciúma»."
+    },
+    "rio_source_04": {
+      "source_id": "rio_source_04",
+      "url": "https://api.openstreetmap.org/api/0.6/node/1265531584/ways.json",
+      "title": "OSM v0.6: node 1265531584 brukes av way 422111683 (Rio Criciúma) og de to Rio Sangão-segmentene 508492236 og 509119155.",
+      "review_status": "reviewed",
+      "claim_basis": "OpenStreetMap viser at Rio Criciúma møter Rio Sangão.",
+      "source_type": "source_document",
+      "review_note": "OSM v0.6: node 1265531584 brukes av way 422111683 (Rio Criciúma) og de to Rio Sangão-segmentene 508492236 og 509119155."
+    },
+    "rio_source_05": {
+      "source_id": "rio_source_05",
+      "url": "https://www.aluno.criciuma.sc.gov.br/documents/6079a803afe5c-livro-com-capa-criciuma-uma-historia-de-todos.pdf#page=112",
+      "title": "Kommunens skolebok, s. 111 / PDF-side 112, avsnitt under Você sabia?",
+      "review_status": "reviewed",
+      "claim_basis": "Boken angir Praça Nereu Ramos og Rua Vitório Serafim som endepunkter for det første omtalte kanalstrekket.",
+      "source_type": "official_primary",
+      "review_note": "Kommunens skolebok, s. 111 / PDF-side 112, avsnitt under Você sabia?"
+    },
+    "rio_source_06": {
+      "source_id": "rio_source_06",
+      "url": "https://www.gov.br/mdr/pt-br/noticias/governo-federal-entrega-obra-de-drenagem-e-canalizacao-em-criciuma-sc",
+      "title": "Ministeriets leveringsmelding 27.05.2021, avsnittet om trecho 2.",
+      "review_status": "reviewed",
+      "claim_basis": "Departementet oppga Rua Álvaro Catão som endepunkt for den overleverte forlengelsen.",
+      "source_type": "official_primary",
+      "review_note": "Ministeriets leveringsmelding 27.05.2021, avsnittet om trecho 2."
+    },
+    "rio_source_07": {
+      "source_id": "rio_source_07",
+      "url": "https://www.gov.br/mdr/pt-br/noticias/governo-federal-entrega-obra-de-drenagem-e-canalizacao-em-criciuma-sc",
+      "title": "Ministeriets leveringsmelding 27.05.2021, konstruksjonen til trecho 2.",
+      "review_status": "reviewed",
+      "claim_basis": "Den overleverte andre delen ble bygd med doble betongelementer.",
+      "source_type": "official_primary",
+      "review_note": "Ministeriets leveringsmelding 27.05.2021, konstruksjonen til trecho 2."
+    },
+    "rio_source_08": {
+      "source_id": "rio_source_08",
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2874-17-12-2021.html",
+      "title": "Lov 8.026/2021, artikkel 3.",
+      "review_status": "reviewed",
+      "claim_basis": "Vedtaket fastsatte en vedlikeholdssone på minst fem meter langs de teknisk endrede strekningene det omfattet.",
+      "source_type": "official_primary",
+      "review_note": "Lov 8.026/2021, artikkel 3."
+    },
+    "rio_source_09": {
+      "source_id": "rio_source_09",
+      "url": "https://criciuma.sc.gov.br/noticia/criciuma-busca-em-brasilia-recursos-para-a-quarta-etapa-do-canal-auxiliar/19421",
+      "title": "Prefeitura, 27.01.2026, tredje og fjerde avsnitt.",
+      "review_status": "reviewed",
+      "claim_basis": "Kommunens prosjekt for fjerde etappe gjaldt strekningen mellom Santa Bárbara og Santo Antônio.",
+      "source_type": "official_primary",
+      "review_note": "Prefeitura, 27.01.2026, tredje og fjerde avsnitt."
+    },
+    "rio_source_10": {
+      "source_id": "rio_source_10",
+      "url": "https://criciuma.sc.gov.br/noticia/criciuma-busca-em-brasilia-recursos-para-a-quarta-etapa-do-canal-auxiliar/19421",
+      "title": "Kommunens melding om fjerde etappe.",
+      "review_status": "reviewed",
+      "claim_basis": "Kommunen opplyste at den søkte midler til en fjerde etappe av hjelpekanalen.",
+      "source_type": "official_primary",
+      "review_note": "Kommunens melding om fjerde etappe."
+    },
+    "rio_source_11": {
+      "source_id": "rio_source_11",
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2874-17-12-2021.html",
+      "title": "Lei 8.026, art. 5.",
+      "review_status": "reviewed",
+      "claim_basis": "Vedtaket viste til den føderale skogloven for breddene som ikke var kanalisert, rørlagt eller drenert.",
+      "source_type": "official_primary",
+      "review_note": "Lei 8.026, art. 5."
+    },
+    "rio_source_12": {
+      "source_id": "rio_source_12",
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2874-17-12-2021.html",
+      "title": "Lei 8.026, art. 1 første ledd og art. 6.",
+      "review_status": "reviewed",
+      "claim_basis": "En miljø- og samfunnskartlegging av elva, godkjent i 2019, var grunnlaget og vedlegget til vedtaket fra 2021.",
+      "source_type": "official_primary",
+      "review_note": "Lei 8.026, art. 1 første ledd og art. 6."
+    },
+    "rio_source_13": {
+      "source_id": "rio_source_13",
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-1342-21-09-2015.html",
+      "title": "Concorrência nº 205/PMC/2015, Aviso de Alteração",
+      "review_status": "reviewed",
+      "claim_basis": "Utlysningen gjaldt forlengelsen av hjelpekanalens andre etappe, delt i to anleggspakker.",
+      "source_type": "official_primary",
+      "review_note": "Concorrência nº 205/PMC/2015, Aviso de Alteração"
+    },
+    "rio_source_14": {
+      "source_id": "rio_source_14",
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2798-27-08-2021.html",
+      "title": "Diário Oficial 2798, Concorrência nº 232/PMC/2021, saksobjekt på s. 7–8.",
+      "review_status": "reviewed",
+      "claim_basis": "Anbudssaken gjelder større dreneringsarbeider i Pio Corrêa mellom Rua João Cechinel og Rua Osvaldo Hulse.",
+      "source_type": "official_primary",
+      "review_note": "Diário Oficial 2798, Concorrência nº 232/PMC/2021, saksobjekt på s. 7–8."
+    },
+    "rio_source_15": {
+      "source_id": "rio_source_15",
+      "url": "https://criciuma.sc.gov.br/noticia/criciuma-busca-em-brasilia-recursos-para-a-quarta-etapa-do-canal-auxiliar/19421",
+      "title": "Prefeitura, 27.01.2026, avsnittet om trecho og escoamento.",
+      "review_status": "reviewed",
+      "claim_basis": "Hjelpekanalprosjektet skulle øke avløpskapasiteten og redusere flomrisiko ved kraftig regn.",
+      "source_type": "official_primary",
+      "review_note": "Prefeitura, 27.01.2026, avsnittet om trecho og escoamento."
+    },
+    "rio_source_16": {
+      "source_id": "rio_source_16",
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-1613-26-10-2016.html",
+      "title": "Dekret i Diário Oficial nr. 1613, art. 1",
+      "review_status": "reviewed",
+      "claim_basis": "Et kommunalt dekret stengte veistykket på brua i Rua Araranguá midlertidig for arbeidet med andre etappe.",
+      "source_type": "official_primary",
+      "review_note": "Dekret i Diário Oficial nr. 1613, art. 1"
+    },
+    "rio_source_17": {
+      "source_id": "rio_source_17",
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2626-18-12-2020.html",
+      "title": "Convite nº 318/PMC/2020, Objeto",
+      "review_status": "reviewed",
+      "claim_basis": "Kommunen lyste ut rensing og fjerning av blokkeringer i den kanaliserte strekningen mellom Rua Vitório Serafim og Rua Artur Pescador i Santa Bárbara.",
+      "source_type": "official_primary",
+      "review_note": "Convite nº 318/PMC/2020, Objeto"
+    },
+    "rio_source_18": {
+      "source_id": "rio_source_18",
+      "url": "https://www.transparencia.criciuma.sc.gov.br/outros/67db05d034f0c-convenios-criciuma_federal_dezembro2023.pdf#page=2",
+      "title": "Relatório dos convênios federais, kolonneoverskrift side 1 og radene på side 2, 0292756-99 og 0446039-81",
+      "review_status": "reviewed",
+      "claim_basis": "Kommunens desemberrapport om to tilskuddsavtaler for hjelpekanalen oppførte 88,54 prosent i kolonnen for økonomisk gjennomføring på begge radene.",
+      "source_type": "official_primary",
+      "review_note": "Relatório dos convênios federais, kolonneoverskrift side 1 og radene på side 2, 0292756-99 og 0446039-81"
+    },
+    "rio_source_19": {
+      "source_id": "rio_source_19",
+      "url": "https://abrh.s3.sa-east-1.amazonaws.com/Sumarios/19/be74ad697d5d9e643c54bf1bdd92054c_298ba009c5d560794646b392428da677.pdf#page=1",
+      "title": "Pedrollo mfl., XVII Simpósio Brasileiro de Recursos Hídricos, PDF-side 1",
+      "review_status": "reviewed",
+      "claim_basis": "Feltarbeidet identifiserte mulige plasseringer av basseng. Modellberegningene ble brukt til å vurdere virkningen.",
+      "source_type": "source_document",
+      "review_note": "Pedrollo mfl., XVII Simpósio Brasileiro de Recursos Hídricos, PDF-side 1"
+    },
+    "rio_source_20": {
+      "source_id": "rio_source_20",
+      "url": "https://abrh.s3.sa-east-1.amazonaws.com/Sumarios/19/be74ad697d5d9e643c54bf1bdd92054c_298ba009c5d560794646b392428da677.pdf#page=6",
+      "title": "Pedrollo mfl., XVII Simpósio Brasileiro de Recursos Hídricos, PDF-side 6",
+      "review_status": "reviewed",
+      "claim_basis": "Ved utløpet av 3A ble toppen i modellen både lavere og senere med to foreslåtte bassenger: 8,33 m³/s ved 88 minutter mot 4,46 m³/s ved 92 minutter.",
+      "source_type": "source_document",
+      "review_note": "Pedrollo mfl., XVII Simpósio Brasileiro de Recursos Hídricos, PDF-side 6"
+    },
+    "rio_source_21": {
+      "source_id": "rio_source_21",
+      "url": "https://abrh.s3.sa-east-1.amazonaws.com/Sumarios/19/be74ad697d5d9e643c54bf1bdd92054c_298ba009c5d560794646b392428da677.pdf#page=7",
+      "title": "Pedrollo mfl., XVII Simpósio Brasileiro de Recursos Hídricos, PDF-side 7",
+      "review_status": "reviewed",
+      "claim_basis": "I modellen ble toppen ved utløpet av 3B 2,87 m³/s både med og uten det foreslåtte bassenget.",
+      "source_type": "source_document",
+      "review_note": "Pedrollo mfl., XVII Simpósio Brasileiro de Recursos Hídricos, PDF-side 7"
+    },
+    "rio_source_diagn_2012_oxygen": {
+      "url": "https://repositorio.unesc.net/server/api/core/bitstreams/85b85f9b-fda0-4495-b6ed-813f10bd966e/content#page=103",
+      "source_type": "scientific_primary",
+      "review_status": "reviewed",
+      "review_note": "Original rapporttabell og teoretikerens publiserte egen tekst kontrollert; skille mellom lokalt funn og teori."
+    },
+    "rio_source_vernadsky_water": {
+      "url": "https://content.cosmos.art/media/pages/library/the-biosphere/cc69af7420-1595268662/vladimir-i-vernadsky-the-biosphere.pdf#page=74",
+      "source_type": "scientific_primary",
+      "review_status": "reviewed",
+      "review_note": "Original rapporttabell og teoretikerens publiserte egen tekst kontrollert; skille mellom lokalt funn og teori."
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/natur/",
+      "data/quizcards/natur/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Tidligere private 21+10 beholdt; Rio alternativ én ny kildebelagt økologisk spørsmål i stedet for private spørsmål om veistenging. Opprinnelig kjøresett/claim arkivert, Horto alle spørsmål/fasit uendret. Ingen dagens vannkvalitet, adgang eller GPS."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre kildeledede sett om stedets identitet, historiske funn og anvendt faglig kildekritikk. Første 14 normale, eksplisitt metode og teori bare i finalen. Avgrenset digital produksjon, GPS av; godkjent 23.12.2026."
+  },
+  "held_back_candidates": [
+    "bading og dagens vannkvalitet",
+    "stedfestet fauna/flora",
+    "GPS"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 12,
+      "emner": 65,
+      "topic_hooks": 110,
+      "methods": 45
+    },
+    "candidate_emner": [
+      {
+        "id": "em_natur_bekkeapning_overvann",
+        "title": "Bekkeåpning og overvann",
+        "score": 100
+      },
+      {
+        "id": "em_natur_elver_bekker_vassdrag",
+        "title": "Elver, bekker og vassdrag",
+        "score": 100
+      },
+      {
+        "id": "em_natur_vannkvalitet_forurensning",
+        "title": "Vannkvalitet og forurensning",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "bekkeapning",
+        "title": "Bekkeåpning",
+        "category_id": "vann_hydrologi_kretslop",
+        "score": 10
+      },
+      {
+        "id": "dalforer",
+        "title": "Dalfører",
+        "category_id": "geologi_landskap_tid",
+        "score": 10
+      },
+      {
+        "id": "ekstremvaer",
+        "title": "Ekstremvær",
+        "category_id": "klima_energi_resiliens",
+        "score": 10
+      },
+      {
+        "id": "elv_som_system",
+        "title": "Elv som system",
+        "category_id": "vann_hydrologi_kretslop",
+        "score": 10
+      },
+      {
+        "id": "elvekant_korridor",
+        "title": "Elvekant som korridor",
+        "category_id": "urban_okologi_gronnstruktur",
+        "score": 10
+      },
+      {
+        "id": "fjord_okologi",
+        "title": "Fjordøkologi",
+        "category_id": "vann_hydrologi_kretslop",
+        "score": 10
+      },
+      {
+        "id": "forurensning",
+        "title": "Forurensning",
+        "category_id": "miljopavirkning_forvaltning_regenerasjon",
+        "score": 10
+      },
+      {
+        "id": "mikroplast_kjemi",
+        "title": "Mikroplast og kjemi",
+        "category_id": "vann_hydrologi_kretslop",
+        "score": 10
+      },
+      {
+        "id": "overvann",
+        "title": "Overvann",
+        "category_id": "vann_hydrologi_kretslop",
+        "score": 10
+      },
+      {
+        "id": "restaurering",
+        "title": "Restaurering",
+        "category_id": "miljopavirkning_forvaltning_regenerasjon",
+        "score": 10
+      },
+      {
+        "id": "vann_som_bygrense",
+        "title": "Vann som bygrense",
+        "category_id": "vann_hydrologi_kretslop",
+        "score": 10
+      },
+      {
+        "id": "vannkvalitet",
+        "title": "Vannkvalitet",
+        "category_id": "vann_hydrologi_kretslop",
+        "score": 10
+      },
+      {
+        "id": "vannskiller",
+        "title": "Vannskiller",
+        "category_id": "geologi_landskap_tid",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "vann_hydrologi_kretslop"
+    ],
+    "emne_ids": [
+      "em_natur_elver_bekker_vassdrag",
+      "em_natur_bekkeapning_overvann",
+      "em_natur_vannkvalitet_forurensning"
+    ],
+    "topic_hook_ids": [
+      "elv_som_system"
+    ],
+    "method_ids": [
+      "met_natur_forvaltningsanalyse",
+      "met_natur_hydrologisk_analyse"
+    ],
+    "thinker_ids": [
+      "vladimir_vernadsky"
+    ],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "CRI-RIO-01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "I juni 2024 viste et fotografi fra Rua Henrique Lage en åpen, murt kanal for Rio Criciúma.",
+      "source_ids": [
+        "rio_source_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_elver_bekker_vassdrag"
+    },
+    {
+      "claim_id": "CRI-RIO-02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunen vedtok i 2021 egne regler for breddene langs kanaliserte, rørlagte og drenerte deler av Rio Criciúma.",
+      "source_ids": [
+        "rio_source_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_elver_bekker_vassdrag"
+    },
+    {
+      "claim_id": "CRI-RIO-11",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "SATC gir Rio Criciúmas nedbørfelt en egen oppføring blant sine publiserte rapporter for kommunen.",
+      "source_ids": [
+        "rio_source_03"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_elver_bekker_vassdrag"
+    },
+    {
+      "claim_id": "CRI-RIO-13",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "OpenStreetMap viser at Rio Criciúma møter Rio Sangão.",
+      "source_ids": [
+        "rio_source_04"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_elver_bekker_vassdrag"
+    },
+    {
+      "claim_id": "CRI-RIO-Q13-first-stretch",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Boken angir Praça Nereu Ramos og Rua Vitório Serafim som endepunkter for det første omtalte kanalstrekket.",
+      "source_ids": [
+        "rio_source_05"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-Q13-second-outlet",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Departementet oppga Rua Álvaro Catão som endepunkt for den overleverte forlengelsen.",
+      "source_ids": [
+        "rio_source_06"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-Q13-second-double-box",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Den overleverte andre delen ble bygd med doble betongelementer.",
+      "source_ids": [
+        "rio_source_07"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-03",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Vedtaket fastsatte en vedlikeholdssone på minst fem meter langs de teknisk endrede strekningene det omfattet.",
+      "source_ids": [
+        "rio_source_08"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-08",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunens prosjekt for fjerde etappe gjaldt strekningen mellom Santa Bárbara og Santo Antônio.",
+      "source_ids": [
+        "rio_source_09"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-05",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kommunen opplyste at den søkte midler til en fjerde etappe av hjelpekanalen.",
+      "source_ids": [
+        "rio_source_10"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-10",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Vedtaket viste til den føderale skogloven for breddene som ikke var kanalisert, rørlagt eller drenert.",
+      "source_ids": [
+        "rio_source_11"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-12",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "En miljø- og samfunnskartlegging av elva, godkjent i 2019, var grunnlaget og vedlegget til vedtaket fra 2021.",
+      "source_ids": [
+        "rio_source_12"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-Q-LOTE",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Utlysningen gjaldt forlengelsen av hjelpekanalens andre etappe, delt i to anleggspakker.",
+      "source_ids": [
+        "rio_source_13"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-Q13-pio-tender-stretch",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Anbudssaken gjelder større dreneringsarbeider i Pio Corrêa mellom Rua João Cechinel og Rua Osvaldo Hulse.",
+      "source_ids": [
+        "rio_source_14"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-09",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Hjelpekanalprosjektet skulle øke avløpskapasiteten og redusere flomrisiko ved kraftig regn.",
+      "source_ids": [
+        "rio_source_15"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-THEORY-DRAFT-01",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "IPAT/UNESCs diagnose, juni 2012, tabell 12: historiske oksygenmålinger fra ti punkter viser variasjon. Vernadsky, The Biosphere §§155–156, forklarer at overflatevann fører oppløst og suspendert materiale fra jord til vannløp; dette underbygger det generelle systemperspektivet, ikke en årsaksanalyse av lokale målinger.",
+      "source_ids": [
+        "rio_source_diagn_2012_oxygen",
+        "rio_source_vernadsky_water"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_vannkvalitet_forurensning",
+      "topic_hook_id": "elv_som_system",
+      "thinker_id": "vladimir_vernadsky"
+    },
+    {
+      "claim_id": "CRI-RIO-Q-VEDLIKEHOLD",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kommunen lyste ut rensing og fjerning av blokkeringer i den kanaliserte strekningen mellom Rua Vitório Serafim og Rua Artur Pescador i Santa Bárbara.",
+      "source_ids": [
+        "rio_source_17"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann"
+    },
+    {
+      "claim_id": "CRI-RIO-Q-REGNSKAP",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kommunens desemberrapport om to tilskuddsavtaler for hjelpekanalen oppførte 88,54 prosent i kolonnen for økonomisk gjennomføring på begge radene.",
+      "source_ids": [
+        "rio_source_18"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann",
+      "method_id": "met_natur_forvaltningsanalyse"
+    },
+    {
+      "claim_id": "CRI-RIO-Q14-field-vs-model",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Feltarbeidet identifiserte mulige plasseringer av basseng. Modellberegningene ble brukt til å vurdere virkningen.",
+      "source_ids": [
+        "rio_source_19"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann",
+      "method_id": "met_natur_hydrologisk_analyse"
+    },
+    {
+      "claim_id": "CRI-RIO-Q14-3a-peak-shift",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Ved utløpet av 3A ble toppen i modellen både lavere og senere med to foreslåtte bassenger: 8,33 m³/s ved 88 minutter mot 4,46 m³/s ved 92 minutter.",
+      "source_ids": [
+        "rio_source_20"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann",
+      "method_id": "met_natur_hydrologisk_analyse"
+    },
+    {
+      "claim_id": "CRI-RIO-Q14-3b-no-improvement",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "I modellen ble toppen ved utløpet av 3B 2,87 m³/s både med og uten det foreslåtte bassenget.",
+      "source_ids": [
+        "rio_source_21"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_bekkeapning_overvann",
+      "method_id": "met_natur_hydrologisk_analyse"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_criciuma_rio_den_skjulte_elva",
+      "source_file": "data/stories/stories_criciuma_natur_completion_batch1.json",
+      "summary": "Rio Criciúma skiftet mellom naturlig løp, kanal og kulvert, men forble ett sammenhengende vassdrag."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "natur_criciuma_rio_criciuma_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "CRI-RIO-01",
+        "CRI-RIO-02",
+        "CRI-RIO-11",
+        "CRI-RIO-13",
+        "CRI-RIO-Q13-first-stretch",
+        "CRI-RIO-Q13-second-outlet",
+        "CRI-RIO-Q13-second-double-box"
+      ]
+    },
+    {
+      "set_id": "natur_criciuma_rio_criciuma_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "CRI-RIO-03",
+        "CRI-RIO-08",
+        "CRI-RIO-05",
+        "CRI-RIO-10",
+        "CRI-RIO-12",
+        "CRI-RIO-Q-LOTE",
+        "CRI-RIO-Q13-pio-tender-stretch"
+      ]
+    },
+    {
+      "set_id": "natur_criciuma_rio_criciuma_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "CRI-RIO-09",
+        "CRI-RIO-THEORY-DRAFT-01",
+        "CRI-RIO-Q-VEDLIKEHOLD",
+        "CRI-RIO-Q-REGNSKAP",
+        "CRI-RIO-Q14-field-vs-model",
+        "CRI-RIO-Q14-3a-peak-shift",
+        "CRI-RIO-Q14-3b-no-improvement"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 11,
+      "context": 5,
+      "concept_theory": 5
+    },
+    "ratios": {
+      "fact": 0.524,
+      "context": 0.238,
+      "concept_theory": 0.238
+    }
+  }
+}

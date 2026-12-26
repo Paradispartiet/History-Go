@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import vm from "node:vm";
+import "./place-map-icon-tiers.test.mjs";
+import "./place-map-logo-placement.test.mjs";
 const code = fs.readFileSync("js/ui/place-map-logos.js","utf8");
 const registry = JSON.parse(fs.readFileSync("data/places/map-logos.json","utf8"));
 const index = fs.readFileSync("index.html","utf8");
@@ -53,7 +55,7 @@ test("presentation has a dedicated stylesheet and remains hidden before image lo
   assert.match(index,/js\/ui\/place-map-logos\.js\?v=/);
   assert.match(code,/node\.hidden = true/);
   assert.match(code,/current\(\)\?\.id === place\.id/);
-  assert.match(code,/place\.hero\.after\(node\)/);
+  assert.match(code,/place\.row\.append\(node\)/);
   assert.match(css,/object-fit: contain/);
   assert.match(css,/\.pc-map-logo\[hidden\]/);
 });
@@ -155,18 +157,18 @@ test("new artwork can be selected independently of the preserved legacy version"
 });
 
 
-test("city illustration size is continuous and preserves close zoom", () => {
+test("city illustration size grows continuously to readable close zoom", () => {
   for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
     const code = fs.readFileSync(path, "utf8");
     const fn = code.match(/function mapLogoSize\(zoom\) \{[\s\S]*?\n\s*\}/)?.[0];
     assert.ok(fn);
     const size = new Function("PLACE_MAP_LOGO_MIN_ZOOM", "PLACE_DETAIL_BADGE_MIN_ZOOM", fn + "\nreturn mapLogoSize")(11.5, 15.8);
-    assert.equal(size(11.5), 18);
-    assert.ok(size(13) > 18 && size(13) < size(15));
+    assert.equal(size(11.5), 24);
+    assert.ok(size(13) > 24 && size(13) < size(15));
     assert.ok(Math.abs(size(15.7999) - size(15.8)) < .001);
-    assert.equal(size(15.8), 40);
-    assert.ok(Math.abs(size(18) - 53.2) < .0001);
-    assert.equal(size(22), 68);
+    assert.equal(size(15.8), 60);
+    assert.ok(Math.abs(size(18) - 126) < .0001);
+    assert.equal(size(22), 220);
     assert.match(code, /zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !mapLogoSrc/);
   }
 });
@@ -180,7 +182,7 @@ test("city collisions reserve minimum art first, expand safely and keep a determ
     const fn = code.slice(start, end);
     const point = (id, x, y = 0, lod = "detail", trust = "verified") => ({properties:{id,mapLod:lod,visited:0,coordinateTrust:trust},geometry:{coordinates:[x,y]}});
     const entry = (id, loaded = true) => ({loaded,element:{dataset:{placeId:id},style:{}}});
-    const make = (touch = true, badges = true, target = 26) => new Function("MAP", "mapLogoVisible", "PLACE_MAP_LOD_DETAIL", "interpolatePlaceAreaMarkerSide", "nativeDetailDotDiameter", "mapLogoSrc", "mapLogoSize", "isBadgeMarkerMode", "mapBadgeDiameter", "PLACE_DETAIL_BADGE_MIN_ZOOM", "useNativeTouchDetailMarkers", "getPlaceMarkerStrokeWidth", fn + "\nreturn {choose:selectMapLogoEntries,fallback:mapLogoFallbackSide}")({project: ([x,y]) => ({x,y})}, e => e.loaded, "detail", () => 10, () => 6, id => !id.startsWith("plain"), () => target, () => badges, () => 7.5, 15.8, () => touch, () => 1.45);
+    const make = (touch = true, badges = true, target = 26) => new Function("MAP", "mapLogoVisible", "PLACE_MAP_LOD_DETAIL", "interpolatePlaceAreaMarkerSide", "nativeDetailDotDiameter", "mapLogoSrc", "mapLogoSize", "isBadgeMarkerMode", "mapBadgeDiameter", "PLACE_DETAIL_BADGE_MIN_ZOOM", "useNativeTouchDetailMarkers", "getPlaceMarkerStrokeWidth", "mapStandardSrc", "mapStandardIconSize", fn + "\nreturn {choose:selectMapLogoEntries,fallback:mapLogoFallbackSide}")({project: ([x,y]) => ({x,y})}, e => e.loaded, "detail", () => 10, () => 6, id => !id.startsWith("plain"), () => target, () => badges, () => 7.5, 15.8, () => touch, () => 1.45, () => "", () => 24);
     const {choose,fallback}=make();
     const a=entry("a"), b=entry("b"), area=entry("area");
     const sizes = plan => [...plan].map(([e,size])=>[e.element.dataset.placeId,size]).sort(([a],[b])=>a.localeCompare(b));
@@ -198,7 +200,7 @@ test("city collisions reserve minimum art first, expand safely and keep a determ
     const lineEntries=line.map(p=>entry(p.properties.id));
     assert.equal(choose(lineEntries,line,13).size,12,"dense line reserves all twelve minimum illustrations");
     // Test across grid-cell boundaries, modes, sizes and 2-D layouts.
-    for (const touch of [false,true]) for (const badges of [false,true]) for (const target of [18,26,40,68]) {
+    for (const touch of [false,true]) for (const badges of [false,true]) for (const target of [18,26,40,68,126,220]) {
       const {choose,fallback}=make(touch,badges,target);
       const features=Array.from({length:80},(_,i)=>point((i%7===0?"plain":"p")+String(i).padStart(2,"0"),-97+(i%10)*23,-82+Math.floor(i/10)*24,i%11===0?"area":"detail"));
       const entries=features.map(p=>entry(p.properties.id));
@@ -225,10 +227,12 @@ test("city collisions reserve minimum art first, expand safely and keep a determ
 test("category badge and approved illustration load independently and preserve fallback", () => {
   for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
     const code = fs.readFileSync(path, "utf8");
-    const start = code.indexOf("function syncMapMarkerImage(");
+    const imageStart = code.indexOf("function syncMapMarkerImage(");
+    const helperStart = code.indexOf("const pendingMapMarkerImageRefreshes =");
+    const start = helperStart >= 0 ? helperStart : imageStart;
     const end = code.indexOf("function syncPlaceAreaDomMarkers(", start);
     assert.ok(start >= 0 && end > start);
-    const fn = code.slice(start, end).replace("entry: any, kind: string, src: string, badgeClass: string, onChange: () => void", "entry, kind, src, badgeClass, onChange");
+    const fn = code.slice(start, end).replace("entry: any, kind: string, src: string, badgeClass: string, onChange: () => void", "entry, kind, src, badgeClass, onChange").replace("onChange: () => void","onChange").replace("new Set<() => void>()","new Set()");
     let changes = 0;
     const images = [];
     const document = {createElement: () => {
@@ -262,7 +266,8 @@ test("category badge and approved illustration load independently and preserve f
     assert.equal(changes,1,"ignore stale events after removal");
     badge.handlers.load();
     assert.equal(changes,2);
-    assert.match(code,/syncMapLogoFeatureState\(entry, \(showLogo \|\| showBadge\) && !useNativeTouchDetailMarkers\(\)\)/);
+    assert.match(code,/syncMapLogoFeatureState\(entry, \(showLogo \|\| showStandard \|\| showBadge\) && !useNativeTouchDetailMarkers\(\)\)/);
     assert.doesNotMatch(code,/\["==", \["get", "badgeAvailable"\], 1\]/,"catalog availability must not hide the vector fallback");
   }
 });
+

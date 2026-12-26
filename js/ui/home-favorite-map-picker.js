@@ -4,7 +4,7 @@
   if (window.HGHomeFavoriteMapPicker) return;
 
   const symbols = [
-    ["badges", "🏅", "Badges"],
+    ["dots", "●", "Prikker"],
     ["star", "⭐", "Stjerne"],
     ["heart", "❤️", "Hjerte"],
     ["pin", "📍", "Kartnål"],
@@ -27,6 +27,10 @@
       return target && surface.contains(target) ? target : null;
     };
     surface.addEventListener("pointerdown", event => {
+      // A new physical pointer sequence supersedes the prior compatibility
+      // click. Elapsed wall time is not a gesture boundary: a busy browser
+      // can deliver the same tap's click more than 500ms after pointerup.
+      suppressClick = null;
       if (pending || event.isPrimary === false) { pending = null; return; }
       if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
       const target = targetFor(event);
@@ -45,7 +49,7 @@
           Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) return;
       event.preventDefault();
       event.stopPropagation();
-      suppressClick = { target, at: Date.now() };
+      suppressClick = { target };
       activate(target);
     });
     surface.addEventListener("click", event => {
@@ -53,8 +57,10 @@
       if (!target) return;
       event.preventDefault();
       event.stopPropagation();
-      const duplicate = suppressClick && suppressClick.target === target && Date.now() - suppressClick.at < 500 && event.detail !== 0;
-      suppressClick = null;
+      const duplicate = suppressClick && suppressClick.target === target && event.detail !== 0;
+      // Keyboard activation is independent and must remain available. Keep
+      // a pending compatibility click until it arrives or a new pointerdown.
+      if (event.detail !== 0) suppressClick = null;
       if (!duplicate) activate(target);
     });
   }
@@ -97,7 +103,7 @@
     if (!panel) return;
     const map = window.HGMap;
     const favoritesOnly = !!map?.getFavoriteViewOnly?.();
-    const style = map?.getFavoriteMarkerStyle?.() || "badges";
+    const style = map?.getFavoriteMarkerStyle?.() || "dots";
     const count = window.HGFavoritePlaces?.count?.() || 0;
     const countLabel = panel.querySelector("[data-favorite-count]");
     if (countLabel) countLabel.textContent = count === 1 ? "1 favorittsted" : `${count} favorittsteder`;
@@ -116,7 +122,7 @@
     const select = /** @type {HTMLSelectElement|null} */ (panel.querySelector("[data-favorite-place]"));
     const iconSelect = /** @type {HTMLSelectElement|null} */ (panel.querySelector("[data-favorite-place-icon]"));
     const customSection = panel.querySelector("[data-favorite-custom]");
-    if (customSection) customSection.hidden = style === "badges" || !places.length;
+    if (customSection) customSection.hidden = style === "dots" || !places.length;
     if (select) {
       select.replaceChildren();
       for (const place of places) select.appendChild(new Option(place.name, place.id));
@@ -208,7 +214,7 @@
       const iconSelect = panel.querySelector("[data-favorite-place-icon]");
       iconSelect.appendChild(new Option("Bruk valgt standardikon", "default"));
       for (const [id, emoji, label] of symbols) {
-        if (id !== "badges") iconSelect.appendChild(new Option(`${emoji} ${label}`, id));
+        if (id !== "dots") iconSelect.appendChild(new Option(`${emoji} ${label}`, id));
       }
       host.appendChild(panel);
       bindTapSurface(panel, "[data-favorite-close], [data-favorite-view], [data-favorite-style]", (target) => {

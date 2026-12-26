@@ -55,7 +55,11 @@
         || !card.classList.contains("is-unified-place")
         || !card.classList.contains("is-place-sheet-direct")
         || !shell || shell.dataset.placeId !== id || !hero || !shell.contains(hero)) return null;
-    return { id, hero };
+    // Use the original title cluster, not a below-photo illustration or a
+    // second sticky heading. CSS keeps this corner outside the moving text.
+    const row = hero.querySelector(".pc-title-row");
+    if (!row || !shell.contains(row)) return null;
+    return { id, row };
   }
   function sync() {
     const place = current();
@@ -64,7 +68,7 @@
     if (!entry) { clear(); return; }
     const key = place.id + "\n" + entry.src;
     if (failedKey === key) { clear(); return; }
-    if (activeKey === key && image && image.previousElementSibling === place.hero) return;
+    if (activeKey === key && image && image.parentElement === place.row) return;
     clear();
     failedKey = "";
     activeKey = key;
@@ -81,7 +85,7 @@
       if (image === node && activeKey === key) { failedKey = key; clear(); }
     }, { once: true });
     image = node;
-    place.hero.after(node);
+    place.row.append(node);
     node.src = entry.src;
   }
   function schedule() {

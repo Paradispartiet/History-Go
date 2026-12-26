@@ -51,12 +51,27 @@
       if (plan.fallback) result.pilot.loadPilotImage(image, plan);
     }).catch(() => {});
   }
+  // Optional presentation policy; the legacy approved PlaceCard resolver remains
+  // authoritative and unchanged. Failure retains the original art/badge/dot map.
+  let mapIconTierPolicy: any = null;
+  let mapIconTierPending: Promise<void> | null = null;
+  function ensureMapIconTierPolicy() {
+    // A lightweight embed without a URL/baseURI still uses the stable legacy map.
+    if (typeof URL !== "function" || !document.baseURI) return;
+    if (!mapIconTierPending) mapIconTierPending = import(new URL("js/ui/place-map-icon-tiers.mjs?v=20261225-tier1", document.baseURI).href)
+      .then(module => module.loadMapIconTiers())
+      .then(policy => {
+        mapIconTierPolicy = policy;
+        if (MAP) drawPlaceMarkers();
+      })
+      .catch(() => {});
+  }
   const OSLO_CITY_BADGE_KEY = "city_oslo_by";
   const OSLO_CITY_BADGE_IMAGE = "bilder/merker/by/oslo-brodert-v1.webp";
   let placeBadgeLoadStarted = false;
-  // Badge-mode experiment; original dots and squares remain available.
-  let markerMode = "badges";
-  const MARKER_MODE_STORAGE_KEY = "hg_map_marker_mode";
+  // Restore dots/squares as the normal fallback; persisted legacy Badge mode is retired.
+  let markerMode = "dots";
+  const MARKER_MODE_STORAGE_KEY = "hg_map_marker_mode_v2";
   const FAVORITE_ONLY_STORAGE_KEY = "hg_map_favorites_only_v1";
   const FAVORITE_STYLE_STORAGE_KEY = "hg_map_favorite_style_v1";
   const FAVORITE_PLACE_ICONS_KEY = "hg_map_favorite_place_icons_v1";
@@ -65,13 +80,13 @@
     museum: "🏛️", book: "📚", music: "🎵", nature: "🌳"
   });
   let favoriteViewOnly = false;
-  let favoriteMarkerStyle = "badges";
+  let favoriteMarkerStyle = "dots";
   let favoritePlaceIcons: Record<string, string> = {};
   function readFavoriteSettings() {
     try {
       favoriteViewOnly = localStorage.getItem(FAVORITE_ONLY_STORAGE_KEY) === "1";
-      const storedStyle = localStorage.getItem(FAVORITE_STYLE_STORAGE_KEY) || "badges";
-      favoriteMarkerStyle = storedStyle === "badges" || FAVORITE_SYMBOLS[storedStyle] ? storedStyle : "badges";
+      const storedStyle = localStorage.getItem(FAVORITE_STYLE_STORAGE_KEY) || "dots";
+      favoriteMarkerStyle = FAVORITE_SYMBOLS[storedStyle] ? storedStyle : "dots";
       const parsed = JSON.parse(localStorage.getItem(FAVORITE_PLACE_ICONS_KEY) || "{}");
       favoritePlaceIcons = parsed && typeof parsed === "object" && !Array.isArray(parsed)
         ? Object.fromEntries(Object.entries(parsed).filter(([id, icon]) => id && typeof icon === "string" && FAVORITE_SYMBOLS[icon])) as Record<string, string>
@@ -79,7 +94,7 @@
     } catch { favoritePlaceIcons = {}; }
   }
   function favoriteSymbolMode() {
-    return favoriteViewOnly && favoriteMarkerStyle !== "badges";
+    return favoriteViewOnly && favoriteMarkerStyle !== "dots";
   }
   function favoriteSymbolFor(id) {
     return FAVORITE_SYMBOLS[favoritePlaceIcons[String(id)] || favoriteMarkerStyle] || "⭐";
@@ -91,7 +106,7 @@
     return favoriteViewOnly;
   }
   function setFavoriteMarkerStyle(value) {
-    favoriteMarkerStyle = value === "badges" || FAVORITE_SYMBOLS[value] ? value : "badges";
+    favoriteMarkerStyle = FAVORITE_SYMBOLS[value] ? value : "dots";
     try { localStorage.setItem(FAVORITE_STYLE_STORAGE_KEY, favoriteMarkerStyle); } catch {}
     if (MAP) drawPlaceMarkers();
     return favoriteMarkerStyle;
@@ -741,11 +756,12 @@
     return isStandardMapStyle() ? 1.45 : 1.15;
   }
 
-  function getPlaceDetailVisibility() {
+
+  function getPlaceDetailVisibility(opacity?: number | unknown[]) {
     return [
       "interpolate", ["linear"], ["zoom"],
       PLACE_DETAIL_MIN_ZOOM, 0.0,
-      PLACE_DETAIL_FULL_ZOOM, 1.0
+      PLACE_DETAIL_FULL_ZOOM, opacity === undefined ? 1.0 : opacity
     ];
   }
 
@@ -771,17 +787,19 @@
     for (const entry of placeAreaMarkers.values()) {
       const logoSide = selectedLogos.get(entry) || 0;
       const showLogo = logoSide > 0;
-      const showBadge = !showLogo && isBadgeMarkerMode() && !!entry.badgeImage?.complete && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
+      const showStandard = !showLogo && standardMapIconVisible(entry, zoom);
+      entry.element.classList?.toggle?.("has-standard-map-icon", showStandard);
+      const showBadge = !showLogo && isBadgeMarkerMode() && !!entry.badgeImage?.complete && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0 && !showStandard;
       entry.element.classList?.toggle?.("has-category-badge", showBadge);
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
       entry.element.classList?.toggle?.("has-favorite-icon", showFavorite);
       if (entry.element.classList && typeof entry.element.classList.toggle === "function") entry.element.classList.toggle("has-place-illustration", showLogo);
       const side = showBadge ? mapBadgeDiameter(zoom) : interpolatePlaceAreaMarkerSide(zoom, entry.visited);
-      const renderedSide = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? logoSide : side;
+      const renderedSide = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? logoSide : showStandard ? mapStandardIconSize(zoom) : side;
       if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, renderedSide * .66).toFixed(1)}px`;
       entry.element.style.width = `${renderedSide.toFixed(2)}px`;
       entry.element.style.height = `${renderedSide.toFixed(2)}px`;
-      entry.element.style.borderWidth = showBadge ? (side < 6 ? "0px" : `${Math.min(2, side * 0.12).toFixed(2)}px`) : showFavorite ? "0px" : "2px";
+      entry.element.style.borderWidth = showBadge ? (side < 6 ? "0px" : `${Math.min(2, side * 0.12).toFixed(2)}px`) : (showStandard || showFavorite) ? "0px" : "2px";
     }
     scheduleNativeDetailLabelLayout();
   }
@@ -791,17 +809,25 @@
     return !favoriteViewOnly && zoom >= PLACE_MAP_LOGO_MIN_ZOOM && !!image && image.dataset.placeMapLogo === "1" && image.complete && image.naturalWidth > 0;
   }
   function mapLogoSize(zoom) {
-    if (zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return 18 + 22 * Math.max(0, zoom - PLACE_MAP_LOGO_MIN_ZOOM) / (PLACE_DETAIL_BADGE_MIN_ZOOM - PLACE_MAP_LOGO_MIN_ZOOM);
-    return Math.min(68, 40 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 6);
+    if (zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return 24 + 36 * Math.max(0, zoom - PLACE_MAP_LOGO_MIN_ZOOM) / (PLACE_DETAIL_BADGE_MIN_ZOOM - PLACE_MAP_LOGO_MIN_ZOOM);
+    return Math.min(220, 60 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 30);
+  }
+  function mapStandardIconSize(zoom) {
+    return Math.max(18, Math.min(36, 18 + (zoom - PLACE_MAP_LOGO_MIN_ZOOM) * 3));
+  }
+  function standardMapIconVisible(entry, zoom) {
+    return !favoriteViewOnly && zoom >= PLACE_MAP_LOGO_MIN_ZOOM
+      && !!entry.standardImage?.complete && entry.standardImage.naturalWidth > 0;
   }
   function mapLogoFallbackSide(feature, zoom) {
     const area = feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL;
-    const badge = isBadgeMarkerMode() || (!area && zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) ? mapBadgeDiameter(zoom) : 0;
-    if (area) return Math.max(badge, interpolatePlaceAreaMarkerSide(zoom, feature.properties.visited === 1) + 2);
-    if (useNativeTouchDetailMarkers()) return Math.max(badge, nativeDetailDotDiameter(zoom) + 1);
+    const badge = isBadgeMarkerMode() ? mapBadgeDiameter(zoom) : 0;
+    const standard = mapStandardSrc(String(feature.properties.id || ""), zoom) ? mapStandardIconSize(zoom) : 0;
+    if (area) return Math.max(badge, standard, interpolatePlaceAreaMarkerSide(zoom, feature.properties.visited === 1) + 2);
+    if (useNativeTouchDetailMarkers()) return Math.max(badge, standard, nativeDetailDotDiameter(zoom) + 1);
     // Upper envelope of getPlaceDotPaint's visited radius and actual stroke.
     const vectorRadius = Math.max(3.4, Math.min(6.8, 3.4 + (zoom - 9.8) * 0.42));
-    return Math.max(badge, 2 * (vectorRadius + getPlaceMarkerStrokeWidth(false)));
+    return Math.max(badge, standard, 2 * (vectorRadius + getPlaceMarkerStrokeWidth(false)));
   }
 
   function selectMapLogoEntries(entries, features, zoom) {
@@ -871,9 +897,33 @@
   function mapLogoSrc(id: string, zoom: number): string {
     if (favoriteViewOnly || zoom < PLACE_MAP_LOGO_MIN_ZOOM) return "";
     const registry = (window as any).HGPlaceMapLogos;
-    return registry ? registry.getMapSource(id, zoom, false, false) : "";
+    const src = registry ? registry.getMapSource(id, zoom, false, false) : "";
+    return src && mapIconTierPolicy?.classify(id, src)?.tier === "standard" ? "" : src;
+  }
+  function mapStandardSrc(id: string, zoom: number): string {
+    if (favoriteViewOnly || zoom < PLACE_MAP_LOGO_MIN_ZOOM || !mapIconTierPolicy) return "";
+    const registry = (window as any).HGPlaceMapLogos;
+    const src = registry ? registry.getMapSource(id, zoom, false, false) : "";
+    const tier = src && mapIconTierPolicy.classify(id, src);
+    if (tier?.tier === "standard") return tier.src;
+    return mapIconTierPolicy.fallback(id)?.src || "";
   }
 
+  // Many visible marker images can finish decoding together. Refresh each
+  // shared layout callback once per frame rather than once per image.
+  const pendingMapMarkerImageRefreshes = new Set<() => void>();
+  function scheduleMapMarkerImageRefresh(onChange: () => void) {
+    if (typeof window === "undefined" || typeof window.requestAnimationFrame !== "function") {
+      onChange();
+      return;
+    }
+    if (pendingMapMarkerImageRefreshes.has(onChange)) return;
+    pendingMapMarkerImageRefreshes.add(onChange);
+    window.requestAnimationFrame(() => {
+      pendingMapMarkerImageRefreshes.delete(onChange);
+      onChange();
+    });
+  }
   function syncMapMarkerImage(entry: any, kind: string, src: string, badgeClass: string, onChange: () => void) {
     const srcKey = kind + "Src";
     const imageKey = kind + "Image";
@@ -883,18 +933,19 @@
     entry[imageKey] = null;
     if (!src) return;
     const image = document.createElement("img");
-    image.className = kind === "logo" ? "hg-place-map-illustration" : badgeClass;
+    image.className = kind === "logo" ? "hg-place-map-illustration" : kind === "standard" ? "hg-place-map-standard" : badgeClass;
     image.alt = "";
     image.draggable = false;
     if (kind === "logo") image.dataset.placeMapLogo = "1";
+    if (kind === "standard") image.dataset.placeMapStandard = "1";
     const changed = () => {
-      if (entry[imageKey] === image) onChange();
+      if (entry[imageKey] === image) scheduleMapMarkerImageRefresh(onChange);
     };
     image.addEventListener("load", changed);
     image.addEventListener("error", changed);
     entry[imageKey] = image;
     entry.element.appendChild(image);
-    if (kind === "logo") image.src = src;
+    if (kind === "logo" || kind === "standard") image.src = src;
     else loadMapBadgeImage(image, src);
   }
   function syncPlaceAreaDomMarkers(features) {
@@ -965,6 +1016,7 @@
       const badgeSrc = (isBadgeMarkerMode() ? (placeBadgeImages.get((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))) || "") : "");
       syncMapMarkerImage(entry, "badge", badgeSrc, "hg-place-area-badge", updatePlaceAreaDomMarkerSizes);
       syncMapMarkerImage(entry, "logo", logoSrc, "hg-place-area-badge", updatePlaceAreaDomMarkerSizes);
+      syncMapMarkerImage(entry, "standard", mapStandardSrc(id, Number(MAP.getZoom() || 10)), "hg-place-area-badge", updatePlaceAreaDomMarkerSizes);
     }
 
     for (const [id, entry] of placeAreaMarkers) {
@@ -984,12 +1036,12 @@
   }
 
   function getSavedMarkerMode() {
-    try { return window.localStorage.getItem(MARKER_MODE_STORAGE_KEY) === "dots" ? "dots" : "badges"; }
-    catch { return "badges"; }
+    try { return window.localStorage.getItem(MARKER_MODE_STORAGE_KEY) === "badges" ? "badges" : "dots"; }
+    catch { return "dots"; }
   }
 
   function isBadgeMarkerMode() {
-    return favoriteViewOnly ? favoriteMarkerStyle === "badges" : markerMode === "badges";
+    return !favoriteViewOnly && markerMode === "badges";
   }
 
   function setMarkerMode(nextMode) {
@@ -1000,9 +1052,9 @@
   }
 
   function mapBadgeDiameter(zoom) {
-    // KART-04: one bounded CSS-pixel diameter for ordinary category badges.
-    if (Number.isNaN(zoom)) return 5;
-    return Math.max(5, Math.min(12, 5 + (zoom - 8) * 0.5));
+    // Readable zoom-scaled category badges; keep distant overview bounded.
+    if (Number.isNaN(zoom)) return 8;
+    return Math.max(8, Math.min(64, 8 + (zoom - 8) * 4));
   }
 
   function badgeCategoryId(value) {
@@ -1184,20 +1236,22 @@
       const logoSide = selectedLogos.get(entry) || 0;
       const showLogo = logoSide > 0;
       if (entry.element.classList && typeof entry.element.classList.toggle === "function") entry.element.classList.toggle("has-place-illustration", showLogo);
-      const showBadge = !showLogo && !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) &&
+      const showStandard = !showLogo && standardMapIconVisible(entry, zoom);
+      entry.element.classList.toggle("has-standard-map-icon", showStandard);
+      const showBadge = !showLogo && !showStandard && !favoriteSymbolMode() && isBadgeMarkerMode() &&
         entry.badgeImage?.complete && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
-      syncMapLogoFeatureState(entry, (showLogo || showBadge) && !useNativeTouchDetailMarkers());
+      syncMapLogoFeatureState(entry, (showLogo || showStandard || showBadge) && !useNativeTouchDetailMarkers());
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
       const size = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2))
-        : showLogo ? logoSide : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
+        : showLogo ? logoSide : showStandard ? mapStandardIconSize(zoom) : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
       entry.element.classList.toggle("has-favorite-icon", showFavorite);
       if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, size * .66).toFixed(1)}px`;
       entry.hasCategoryBadge = !!showBadge;
       entry.element.classList.toggle("has-category-badge", !!showBadge);
-      entry.element.classList.toggle("is-label-only", !useNativeTouchDetailMarkers() && !showLogo && !showBadge && !showFavorite);
+      entry.element.classList.toggle("is-label-only", !useNativeTouchDetailMarkers() && !showLogo && !showStandard && !showBadge && !showFavorite);
       entry.element.style.width = `${size.toFixed(2)}px`;
       entry.element.style.height = `${size.toFixed(2)}px`;
-      entry.element.style.borderWidth = showBadge || showFavorite ? "0px" : `${width.toFixed(2)}px`;
+      entry.element.style.borderWidth = showStandard || showBadge || showFavorite ? "0px" : `${width.toFixed(2)}px`;
     }
     scheduleNativeDetailLabelLayout();
   }
@@ -1233,7 +1287,7 @@
     let visible = features.filter(feature => {
       if (feature?.properties?.mapLod !== PLACE_MAP_LOD_DETAIL) return false;
       if (!favoriteSymbolMode() && zoom < PLACE_DETAIL_MIN_ZOOM && !(badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) return false;
-      if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !mapLogoSrc(String(feature.properties.id || ""), zoom) &&
+      if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !mapLogoSrc(String(feature.properties.id || ""), zoom) && !mapStandardSrc(String(feature.properties.id || ""), zoom) &&
           !(badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) return false;
       const coords = feature.geometry?.coordinates;
       if (!Array.isArray(coords) || coords.length < 2) return false;
@@ -1251,7 +1305,7 @@
     if (!visible.length) {
       visible = features.filter(feature => feature?.properties?.mapLod === PLACE_MAP_LOD_DETAIL &&
           (favoriteSymbolMode() || zoom >= PLACE_DETAIL_MIN_ZOOM || (badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) &&
-          (favoriteSymbolMode() || useNativeTouchDetailMarkers() || zoom >= PLACE_DETAIL_LABEL_MIN_ZOOM || !!mapLogoSrc(String(feature.properties.id || ""), zoom) ||
+          (favoriteSymbolMode() || useNativeTouchDetailMarkers() || zoom >= PLACE_DETAIL_LABEL_MIN_ZOOM || !!mapLogoSrc(String(feature.properties.id || ""), zoom) || !!mapStandardSrc(String(feature.properties.id || ""), zoom) ||
             (badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))))
         .sort((a, b) => {
           const [ax, ay] = a.geometry.coordinates;
@@ -1329,10 +1383,11 @@
         }
       }
       const logoSrc = mapLogoSrc(id, zoom);
-      const badgeSrc = (!favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM)
+      const badgeSrc = (!favoriteSymbolMode() && isBadgeMarkerMode()
         ? (placeBadgeImages.get((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))) || "") : "");
       syncMapMarkerImage(entry, "badge", badgeSrc, "hg-place-detail-badge", updateNativeDetailDotSizes);
       syncMapMarkerImage(entry, "logo", logoSrc, "hg-place-detail-badge", updateNativeDetailDotSizes);
+      syncMapMarkerImage(entry, "standard", mapStandardSrc(id, zoom), "hg-place-detail-badge", updateNativeDetailDotSizes);
       entry.element.style.backgroundColor = feature.properties.fill;
       const borderColor = String(feature.properties.border || "").trim();
       const fillColor = String(feature.properties.fill || "").trim();
@@ -1356,14 +1411,19 @@
     const radius = isArea
       ? ["interpolate", ["linear"], ["zoom"], 7, 3.5, 9.5, 6, 12, 8.2, 16, 11.5, 18, 15]
       : ["interpolate", ["linear"], ["zoom"], 10, 1.8, 12, 2.5, 14, 3.7, 16, 5.2, 18, 7.4];
-    const visibility = isArea ? 1 : getPlaceDetailVisibility();
     const noBadgeGlow = ["case", ["boolean", ["feature-state", "illustrated"], false], 0, 1];
+    // MapLibre requires zoom as input of the top-level interpolate/step.
+    // Interpolate opacity instead of multiplying a nested zoom expression.
+    const glowOpacity = (base) => {
+      const visibleOpacity = ["*", base, noBadgeGlow];
+      return isArea ? visibleOpacity : getPlaceDetailVisibility(visibleOpacity);
+    };
 
     if (!isStandardMapStyle()) {
       return {
         "circle-radius": radius,
         "circle-color": "rgba(0,0,0,0.12)",
-        "circle-opacity": ["*", 0.45, visibility, noBadgeGlow],
+        "circle-opacity": glowOpacity(0.45),
         "circle-blur": 0.8
       };
     }
@@ -1373,16 +1433,11 @@
         ? radius
         : ["interpolate", ["linear"], ["zoom"], 10, 3.0, 12, 3.8, 14, 5.0, 16, 6.8, 18, 9.2],
       "circle-color": ["get", "fill"],
-      "circle-opacity": [
-        "*",
-        [
-          "case",
-          ["in", ["get", "coordinateTrust"], ["literal", ["review", "unknown"]]], 0.12,
-          0.24
-        ],
-        visibility,
-        noBadgeGlow
-      ],
+      "circle-opacity": glowOpacity([
+        "case",
+        ["in", ["get", "coordinateTrust"], ["literal", ["review", "unknown"]]], 0.12,
+        0.24
+      ]),
       "circle-blur": 0.65
     };
   }
@@ -1502,6 +1557,7 @@
       : PLACES;
 
     ensurePlaceBadgeImages();
+    ensureMapIconTierPolicy();
     const features = [];
     for (const p of places) {
       if (favoriteViewOnly && !(window as any).HGFavoritePlaces?.has?.(p.id)) continue;

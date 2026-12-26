@@ -225,6 +225,31 @@
           "source_brief": "../quiz/production_briefs/by/criciuma_praca_do_congresso.json",
           "context_artifact": "../quiz/production_context/by/criciuma_praca_do_congresso.json",
           "quiz_file": "../quiz/by/criciuma_praca_do_congresso_sets.json"
+        },
+        "bentsebrua": {
+          "source_brief": "../quiz/production_briefs/by/bentsebrua.json",
+          "context_artifact": "../quiz/production_context/by/bentsebrua.json",
+          "quiz_file": "../quiz/by/bentsebrua_sets.json"
+        },
+        "grunerbrua": {
+          "source_brief": "../quiz/production_briefs/by/grunerbrua.json",
+          "context_artifact": "../quiz/production_context/by/grunerbrua.json",
+          "quiz_file": "../quiz/by/grunerbrua_sets.json"
+        },
+        "sagene_brannstasjon": {
+          "source_brief": "../quiz/production_briefs/by/sagene_brannstasjon.json",
+          "context_artifact": "../quiz/production_context/by/sagene_brannstasjon.json",
+          "quiz_file": "../quiz/by/sagene_brannstasjon_sets.json"
+        },
+        "voyenbrua": {
+          "source_brief": "../quiz/production_briefs/by/voyenbrua.json",
+          "context_artifact": "../quiz/production_context/by/voyenbrua.json",
+          "quiz_file": "../quiz/by/voyenbrua_sets.json"
+        },
+        "criciuma_avenida_centenario": {
+          "source_brief": "../quiz/production_briefs/by/criciuma_avenida_centenario.json",
+          "context_artifact": "../quiz/production_context/by/criciuma_avenida_centenario.json",
+          "quiz_file": "../quiz/by/criciuma_avenida_centenario_sets.json"
         }
       }
     },
@@ -533,6 +558,11 @@
           "source_brief": "../quiz/production_briefs/historie/criciuma_estacao_ferroviaria_replica.json",
           "context_artifact": "../quiz/production_context/historie/criciuma_estacao_ferroviaria_replica.json",
           "quiz_file": "../quiz/historie/criciuma_estacao_ferroviaria_replica_sets.json"
+        },
+        "sagene_folkebad": {
+          "source_brief": "../quiz/production_briefs/historie/sagene_folkebad.json",
+          "context_artifact": "../quiz/production_context/historie/sagene_folkebad.json",
+          "quiz_file": "../quiz/historie/sagene_folkebad_sets.json"
         }
       }
     },
@@ -613,6 +643,16 @@
           "source_brief": "../quiz/production_briefs/kunst/criciuma_galeria_octavia_gaidzinski.json",
           "context_artifact": "../quiz/production_context/kunst/criciuma_galeria_octavia_gaidzinski.json",
           "quiz_file": "../quiz/kunst/criciuma_galeria_octavia_gaidzinski_sets.json"
+        },
+        "criciuma_casa_da_cultura": {
+          "source_brief": "../quiz/production_briefs/kunst/criciuma_casa_da_cultura.json",
+          "context_artifact": "../quiz/production_context/kunst/criciuma_casa_da_cultura.json",
+          "quiz_file": "../quiz/kunst/criciuma_casa_da_cultura_sets.json"
+        },
+        "criciuma_castelo_britanico": {
+          "source_brief": "../quiz/production_briefs/kunst/criciuma_castelo_britanico.json",
+          "context_artifact": "../quiz/production_context/kunst/criciuma_castelo_britanico.json",
+          "quiz_file": "../quiz/kunst/criciuma_castelo_britanico_sets.json"
         }
       }
     },
@@ -690,6 +730,11 @@
           "source_brief": "../quiz/production_briefs/media/arbeiderbladet_youngstorget.json",
           "context_artifact": "../quiz/production_context/media/arbeiderbladet_youngstorget.json",
           "quiz_file": "../quiz/media/arbeiderbladet_youngstorget_sets.json"
+        },
+        "criciuma_pavilhao_jose_ijair_conti": {
+          "source_brief": "../quiz/production_briefs/media/criciuma_pavilhao_jose_ijair_conti.json",
+          "context_artifact": "../quiz/production_context/media/criciuma_pavilhao_jose_ijair_conti.json",
+          "quiz_file": "../quiz/media/criciuma_pavilhao_jose_ijair_conti_sets.json"
         }
       }
     }
@@ -826,6 +871,11 @@
           "source_brief": "../quiz/production_briefs/naeringsliv/criciuma_locomovel_praca_da_chamine.json",
           "context_artifact": "../quiz/production_context/naeringsliv/criciuma_locomovel_praca_da_chamine.json",
           "quiz_file": "../quiz/naeringsliv/criciuma_locomovel_praca_da_chamine_sets.json"
+        },
+        "criciuma_casa_londres": {
+          "source_brief": "../quiz/production_briefs/naeringsliv/criciuma_casa_londres.json",
+          "context_artifact": "../quiz/production_context/naeringsliv/criciuma_casa_londres.json",
+          "quiz_file": "../quiz/naeringsliv/criciuma_casa_londres_sets.json"
         }
       }
     },
@@ -850,7 +900,36 @@
     "methods": "natur/methods_natur_canonical_v4_5.json",
     "supersetQuizMal": "natur/supersetQUIZMAL_natur.json",
     "quizStandard": "../quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
-    "quizQuestionSchema": "../quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    "quizQuestionSchema": "../quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+    "quizPackageSchema": "../quiz/regler/QUIZ_PACKAGE_SCHEMA_V1.json",
+    "quizProduction": {
+      "status": "pilot",
+      "required_inputs": [
+        "pensum",
+        "emner",
+        "fagkart",
+        "methods",
+        "supersetQuizMal",
+        "quizStandard",
+        "quizQuestionSchema"
+      ],
+      "context_builder": "scripts/build-quiz-production-context.mjs",
+      "profile_system": "adaptive_relative_superset",
+      "package_schema": "quizPackageSchema",
+      "context_artifact_root": "data/quiz/production_context",
+      "targets": {
+        "criciuma_rio_criciuma": {
+          "source_brief": "../quiz/production_briefs/natur/criciuma_rio_criciuma.json",
+          "context_artifact": "../quiz/production_context/natur/criciuma_rio_criciuma.json",
+          "quiz_file": "../quiz/natur/criciuma_rio_criciuma_sets.json"
+        },
+        "criciuma_parque_ecologico_jose_milanese": {
+          "source_brief": "../quiz/production_briefs/natur/criciuma_parque_ecologico_jose_milanese.json",
+          "context_artifact": "../quiz/production_context/natur/criciuma_parque_ecologico_jose_milanese.json",
+          "quiz_file": "../quiz/natur/criciuma_parque_ecologico_jose_milanese_sets.json"
+        }
+      }
+    }
   },
   "politikk": {
     "pensum": "politikk/politikkpensum_canonical_v4_5.json",
@@ -1069,7 +1148,31 @@
       "data/fagverk/utdanning/skoleledelse-organisasjon-ansvar-profesjonsfellesskap-og-utvikling.json",
       "data/fagverk/utdanning/profesjoner-laererrollen-kunnskap-skjonn-etikk-og-samarbeid.json",
       "data/fagverk/utdanning/teknologi-medier-laering-design-deltakelse-og-ansvar.json"
-    ]
+    ],
+    "quizPackageSchema": "../quiz/regler/QUIZ_PACKAGE_SCHEMA_V1.json",
+    "quizProduction": {
+      "status": "pilot",
+      "required_inputs": [
+        "pensum",
+        "emner",
+        "fagkart",
+        "methods",
+        "supersetQuizMal",
+        "quizStandard",
+        "quizQuestionSchema"
+      ],
+      "context_builder": "scripts/build-quiz-production-context.mjs",
+      "profile_system": "adaptive_relative_superset",
+      "package_schema": "quizPackageSchema",
+      "context_artifact_root": "data/quiz/production_context",
+      "targets": {
+        "bjoelsen_skole": {
+          "source_brief": "../quiz/production_briefs/utdanning/bjoelsen_skole.json",
+          "context_artifact": "../quiz/production_context/utdanning/bjoelsen_skole.json",
+          "quiz_file": "../quiz/utdanning/bjoelsen_skole_sets.json"
+        }
+      }
+    }
   },
   "religion": {
     "pensum": "religion/religionpensum_canonical_v1.json",
@@ -1116,6 +1219,11 @@
           "source_brief": "../quiz/production_briefs/religion/gronland_kirke.json",
           "context_artifact": "../quiz/production_context/religion/gronland_kirke.json",
           "quiz_file": "../quiz/religion/gronland_kirke_sets.json"
+        },
+        "sagene_kirke": {
+          "source_brief": "../quiz/production_briefs/religion/sagene_kirke.json",
+          "context_artifact": "../quiz/production_context/religion/sagene_kirke.json",
+          "quiz_file": "../quiz/religion/sagene_kirke_sets.json"
         }
       }
     }
@@ -1218,6 +1326,16 @@
           "source_brief": "../quiz/production_briefs/sport/criciuma_estadio_heriberto_hulse.json",
           "context_artifact": "../quiz/production_context/sport/criciuma_estadio_heriberto_hulse.json",
           "quiz_file": "../quiz/sport/criciuma_estadio_heriberto_hulse_sets.json"
+        },
+        "criciuma_ct_antenor_angeloni": {
+          "source_brief": "../quiz/production_briefs/sport/criciuma_ct_antenor_angeloni.json",
+          "context_artifact": "../quiz/production_context/sport/criciuma_ct_antenor_angeloni.json",
+          "quiz_file": "../quiz/sport/criciuma_ct_antenor_angeloni_sets.json"
+        },
+        "criciuma_ginasio_walmir_orsi": {
+          "source_brief": "../quiz/production_briefs/sport/criciuma_ginasio_walmir_orsi.json",
+          "context_artifact": "../quiz/production_context/sport/criciuma_ginasio_walmir_orsi.json",
+          "quiz_file": "../quiz/sport/criciuma_ginasio_walmir_orsi_sets.json"
         }
       }
     },

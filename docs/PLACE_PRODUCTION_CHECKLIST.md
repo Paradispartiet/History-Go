@@ -1,8 +1,8 @@
-# History GO — Place Production Checklist v2.7
+# History GO — Place Production Checklist v2.8
 
 Status: **canonical produksjonsarbeidsflyt**  
 Eier: `place_by_place_production_workflow`  
-Sist kontrollert: **2026-12-15**
+Sist kontrollert: **2026-12-23**
 
 Denne sjekklisten eier arbeidsrekkefølge, Badge-gate, produksjonsprofil, review-checkpoints og mergekadens for ordinær sted-for-sted-produksjon.
 
@@ -116,6 +116,7 @@ For `major`, `standard` og `focused` kan følgende aldri settes profil-N/A:
 - riktig Hovedbadge/category og korrekte/relevante `underbadge_ids`;
 - relevante emner og fungerende stedsspesifikk Fagverk-side;
 - bildeproveniens for publiserte bilder;
+- egen stedsspesifikk **kartillustrasjon/kartikon**, kontrollert mot canonical Place-ID, med original og transparent kartvariant; se kartikon-checkpoint nedenfor;
 - `frontImage` er en egen PlaceCard-bildeflate og er **alltid stående** når feltet finnes: en faktisk fil/variant med `height > width`, aldri en liggende fil som bare maskeres eller beskjæres til stående av CSS;
 - `frontImage` skal aldri genereres fra, kopiere eller automatisk falle tilbake til `image`; `image` og `frontImage` har separate roller;
 - `cardImage` er legacy og er ikke del av den canonicale Place-bildekontrakten; feltet skal ikke opprettes, materialiseres, videreføres eller gjeninnføres i ny eller revidert Place-produksjon;
@@ -128,6 +129,15 @@ For `major`, `standard` og `focused` kan følgende aldri settes profil-N/A:
 - manuell slutt-QA.
 
 Teknisk PASS er aldri synonymt med redaksjonell ferdigstatus.
+
+### Kartikon — obligatorisk sted-for-sted-checkpoint
+
+- [ ] Sjekk først om et godkjent stedsspesifikt kartikon allerede finnes. Gjenbruk fungerende variant; ikke bruk et generisk Badge eller PlaceCard-bilde som erstatning.
+- [ ] Lag eller gjenbruk en original, tydelig gjenkjennelig eller kildebelagt symbolsk miniatyr for riktig Place-ID. Kontroller motiv, historisk tidspunkt og referanse, dokumenter opphav, bruksrettigheter og eventuell kreditering.
+- [ ] Bevar originalen og lag en transparent WebP-variant (normalt 512 px på lengste side); kontroller ekte alfakanal, dimensjoner, lesbarhet ved eksisterende kartstørrelser og eksakt hash/Git-blob. Registrer varianten i `data/places/map-logos.json` etter [kartillustrasjonenes eksisterende arkiv-/aktiveringskontrakt](PLACE_MAP_LOGOS_INTEGRATION.md).
+- [ ] Arkiver gjerne en ferdig illustrasjon mens stedets geometri eller motivgodkjenning avventer: varianten skal være inaktiv og ikke stå i `approved`. Et ferdig arkivert bilde er ikke en aktiv kartmarkør eller godkjent besøksposisjon.
+- [ ] Etter at eksisterende identitets-, geometri- og visuelle porter er bestått, kontroller godkjent ikon i vanlig kartmodus ved relevante zoomnivåer, fallback ved utzoom/bildefeil og separat i PlaceCard; kontroller mobil/iPad-bredde og desktop der relevant. Kartikon skal aldri endre eller godkjenne koordinat, radius, fysisk inngang eller GPS.
+- [ ] Registrer separat hva som er arkivert, godkjent og faktisk aktivt/verifisert. Et sted uten ferdig kartikon eller med uavklart aktivering er ikke fullført på dette checkpointet. Behold alle gjeldende prosjektporter.
 
 ### Historisk ingress og `popupDesc` — redaksjonell sluttport
 
@@ -715,6 +725,7 @@ Minimum:
 - kontroller Før/etter, Nyheter og Lesespor når de er valgt i innholdsplanen;
 - kontroller Quiz og Stories mot sine egne kontrakter;
 - kontroller `frontImage` som ekte stående fil;
+- kontroller separat kartikon-checkpoint: riktig motiv og Place-ID, transparent variant og proveniens, godkjent register-/visningsstatus i kart og PlaceCard; verifiser uendret besøkskoordinat/GPS og dokumenter eventuell blokkert aktivering;
 - kontroller at stedet har dedikert QuizCard, at eksisterende kort er gjenbrukt der det finnes, og at quizkortet ikke brukes som `image`, `cardImage` eller `frontImage`;
 - flip PlaceCard fra `frontImage` til QuizCard og tilbake på faktisk PR-head; kontroller mus/touch og relevant tastaturinput, at riktig stedskort vises, og at flippen ikke åpner feil sted eller skjuler quiztilgangen;
 - kontroller hver valgt PlaceCard-samling og dens popup;

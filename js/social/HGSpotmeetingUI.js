@@ -300,7 +300,7 @@
       const disabled = duplicate ? ' disabled' : '';
       const status = duplicate ? 'Allerede sendt' : 'Send forslag';
       return `<article class="hg-spotmeeting-candidate"><div><strong>${escapeHTML(candidate.displayName || candidate.targetUserId || 'Kandidat')}</strong><p>${escapeHTML(candidate.reason || 'Deler kunnskap, ruter eller begreper')}</p></div><button type="button" data-hg-spotmeeting-send="1" data-hg-spotmeeting-target="${escapeHTML(candidate.targetUserId)}" data-hg-spotmeeting-preset="${escapeHTML(presetMessageId)}"${disabled}>${status}</button></article>`;
-    }).join('')}</div><p class="hg-spotmeeting-status">${escapeHTML(note)}</p>${socialMeetFollowUpButton(contextForAction, 'Mine møter')}`;
+    }).join('')}</div><p class="hg-spotmeeting-status">${escapeHTML(note)}</p>`;
   }
 
   async function renderOwnPlaceStatus(context){
@@ -320,7 +320,9 @@
         ? 'Logg inn med AHA for å bruke Møtes.'
         : ['backend_not_enabled', 'missing_backend_url'].includes(reason)
           ? 'Møtes er ikke aktivert på serveren ennå. Andre kontoer kan ikke vises før dette er klart.'
-          : 'Møtes-serveren svarer ikke. Stedssynlighet er ikke aktivert.';
+          : reason === 'database_unavailable'
+            ? 'Møtes-serveren mangler databaseforbindelse. Stedsstatus er ikke bekreftet. Prøv igjen senere.'
+            : 'Møtes-serveren svarer ikke. Stedsstatus er ikke bekreftet.';
       mount.innerHTML = `<p role="status">${escapeHTML(message)}</p>`;
       return;
     }
@@ -371,7 +373,7 @@
     mount.querySelector('[data-hg-place-status-set]')?.addEventListener('click', async event => {
       event.currentTarget.disabled = true;
       const saved = await root.HG_SocialMeetBackend.setPlaceStatus?.(context.contextId, 60);
-      if (!saved?.ok) root.showToast?.('Kunne ikke aktivere stedsstatusen akkurat nå.');
+      if (!saved?.ok) root.showToast?.(saved?.reason === 'backend_not_enabled' ? 'Midlertidig stedsstatus er ikke aktivert på serveren ennå.' : 'Kunne ikke aktivere stedsstatusen akkurat nå.');
       await renderOwnPlaceStatus(context);
       if (currentState?.action === 'here') void renderCandidates(context, 'here');
     });
@@ -399,7 +401,7 @@
         return;
       }
       if (!suggestions.length) {
-        target.innerHTML = `${renderStatus('Ingen demo-kandidater akkurat nå. Seed HG Social demo først.', 'noCandidates')}${socialMeetFollowUpButton(context, 'Mine møter')}`;
+        target.innerHTML = `${renderStatus('Ingen demo-kandidater akkurat nå. Seed HG Social demo først.', 'noCandidates')}`;
         return;
       }
       target.innerHTML = renderSuggestionCards(suggestions, contextForAction, presetMessageId, label, { demoOnly:true });
@@ -409,7 +411,7 @@
     if (!canTryBackendDiscovery()) {
       const readiness = root.HG_SocialMeetProfileBridge?.statusSummary?.();
       const message = readiness?.label || 'Ekte personmatching er ikke koblet til server i denne versjonen ennå.';
-      target.innerHTML = `${renderStatus(message, 'backendDisabled')}${socialMeetFollowUpButton(context, 'Mine møter')}`;
+      target.innerHTML = `${renderStatus(message, 'backendDisabled')}`;
       return;
     }
 
@@ -435,18 +437,20 @@
         : reason === 'profile_not_published'
           ? 'Møtes-profilen din må være oppdagbar før du kan finne andre matcher.'
           : reason === 'backend_not_enabled'
-            ? 'Personmatching er ikke aktivert på serveren ennå.'
-            : reason === 'network_error' || reason === 'backend_unavailable'
-              ? 'Møtes-serveren svarer ikke akkurat nå.'
+            ? (action === 'here' ? 'Midlertidig stedsstatus er ikke aktivert på serveren ennå. Velg Folk å møte for kunnskapsmatching.' : 'Personmatching er ikke aktivert på serveren ennå.')
+            : reason === 'database_unavailable'
+              ? 'Møtes-serveren mangler databaseforbindelse. Prøv igjen senere.'
+              : reason === 'network_error' || reason === 'backend_unavailable'
+                ? 'Møtes-serveren svarer ikke akkurat nå.'
               : action === 'here'
                 ? 'Kunne ikke hente stedsstatus akkurat nå.'
                 : 'Kunne ikke hente kunnskapsmatcher akkurat nå.';
       const disabled = ['backend_not_enabled','profile_not_published','not_authenticated','supabase_auth_unavailable'].includes(reason);
-      target.innerHTML = `${renderStatus(message, disabled ? 'backendDisabled' : 'error')}${socialMeetFollowUpButton(context, 'Mine møter')}`;
+      target.innerHTML = `${renderStatus(message, disabled ? 'backendDisabled' : 'error')}`;
       return;
     }
     if (!suggestions.length) {
-      target.innerHTML = `${renderStatus(action === 'here' ? 'Ingen andre har valgt å vise seg her akkurat nå.' : 'Ingen trygge kunnskapsmatcher akkurat nå.', 'noCandidates')}${socialMeetFollowUpButton(context, 'Mine møter')}`;
+      target.innerHTML = `${renderStatus(action === 'here' ? 'Ingen andre har valgt å vise seg her akkurat nå.' : 'Ingen trygge kunnskapsmatcher akkurat nå.', 'noCandidates')}`;
       return;
     }
     target.innerHTML = renderSuggestionCards(suggestions, contextForAction, presetMessageId, action === 'here' ? 'Folk her nå' : label, { placeStatus: action === 'here' });
@@ -484,27 +488,69 @@
     if (sheet) sheet.hidden = true;
   }
 
-  function finishSendInvite(button, context, presetMessageId, result){
+  function finishSendInvite(button, context, presetMessageId, result, origin){
+    // A pending request belongs to its original rendered candidates panel, not
+    // to another place or action opened while the server was answering.
+    const current = currentState === origin.state && !origin.sheet.hidden &&
+      origin.target.isConnected && origin.target.contains(button);
     if (!result?.ok) {
-      button.disabled = false;
-      const target = ensureSheet().querySelector('[data-hg-spotmeeting-candidates]');
-      if (target) target.innerHTML = renderStatus('Kunne ikke sende møteforslag akkurat nå.', 'error');
+      if (current) {
+        const reason = String(result?.reason || '');
+        const message = reason === 'backend_not_enabled'
+          ? 'Møteforslag er ikke aktivert på serveren ennå.'
+          : reason === 'duplicate_active_invite'
+            ? 'Du har allerede sendt et aktivt forslag. Se Mine møter.'
+            : reason === 'rate_limited'
+              ? 'Kunne ikke sende møteforslag akkurat nå. Vent litt før du prøver igjen.'
+              : reason === 'recipient_unavailable' || reason === 'interaction_blocked' || reason === 'moderation_restricted'
+                ? 'Møteforslaget kan ikke sendes til denne profilen akkurat nå.'
+                : reason === 'not_authenticated' || reason === 'supabase_auth_unavailable'
+                  ? 'Logg inn med AHA på nytt før du sender møteforslag.'
+                  : reason === 'database_unavailable' || reason === 'backend_unavailable' || reason === 'network_error'
+                    ? 'Møtes-serveren svarer ikke akkurat nå. Prøv igjen senere.'
+                    : 'Kunne ikke sende møteforslag akkurat nå.';
+        const card = button.closest('.hg-spotmeeting-candidate');
+        const content = card?.firstElementChild;
+        if (content) {
+          content.querySelector('[data-hg-spotmeeting-send-error]')?.remove();
+          const feedback = root.document.createElement('p');
+          feedback.className = 'hg-spotmeeting-status';
+          feedback.setAttribute('data-hg-spotmeeting-send-error', '1');
+          feedback.setAttribute('role', 'status');
+          feedback.textContent = message;
+          content.appendChild(feedback);
+        }
+        button.disabled = reason === 'duplicate_active_invite' || reason === 'recipient_unavailable' ||
+          reason === 'interaction_blocked' || reason === 'moderation_restricted';
+        if (reason === 'duplicate_active_invite') button.textContent = 'Allerede sendt';
+      }
       return result;
     }
-    button.textContent = 'Sendt';
-    button.disabled = true;
+    if (current) {
+      button.closest('.hg-spotmeeting-candidate')?.querySelector('[data-hg-spotmeeting-send-error]')?.remove();
+      button.textContent = 'Sendt';
+      button.disabled = true;
+    }
     root.showToast?.('Kunnskapsmøte sendt.');
     const detail = { invite: result.invite, source: 'spotmeeting', context: inviteContextForBackend(context), presetMessageId };
     root.dispatchEvent?.(new CustomEvent('hg:spotmeetingChanged', { detail }));
     root.dispatchEvent?.(new CustomEvent('updateProfile', { detail }));
-    if (currentState) currentState.lastSentContext = context;
-    const target = ensureSheet().querySelector('[data-hg-spotmeeting-candidates]');
-    if (target) target.insertAdjacentHTML('beforeend', `<p class="hg-spotmeeting-status" data-hg-spotmeeting-state="sent">Forslag sendt. Se Mine møter for oppfølging.</p>${socialMeetFollowUpButton(context, 'Mine møter')}`);
+    if (current) {
+      origin.state.lastSentContext = context;
+      origin.target.insertAdjacentHTML('beforeend', `<p class="hg-spotmeeting-status" data-hg-spotmeeting-state="sent">Forslag sendt. Se Mine møter for oppfølging.</p>`);
+    }
     return result;
   }
 
   function sendInvite(button){
     if (!button || !currentState) return { ok: false, reason: 'missing_runtime' };
+    const sheet = root.document?.getElementById?.(SHEET_ID);
+    const target = sheet?.querySelector('[data-hg-spotmeeting-candidates]');
+    if (!target || sheet.hidden || !target.contains(button) ||
+        !button.hasAttribute('data-hg-spotmeeting-send') || button.disabled) {
+      return { ok: false, reason: 'inactive_send_action' };
+    }
+    const origin = { state: currentState, sheet, target };
     const presetMessageId = String(button.getAttribute('data-hg-spotmeeting-preset') || PRESET_BY_ACTION[currentState.action] || PRESET_BY_ACTION.match);
     const targetUserId = String(button.getAttribute('data-hg-spotmeeting-target') || '').trim();
     const context = Object.assign({}, currentState.context, { contextType: CONTEXT_TYPE_BY_ACTION[currentState.action] || currentState.context.contextType || 'place' });
@@ -517,8 +563,8 @@
     }
     button.disabled = true;
     const result = createInviteWithBackendFallback(targetUserId, context, presetMessageId);
-    if (result && typeof result.then === 'function') return result.then(finalResult => finishSendInvite(button, context, presetMessageId, finalResult));
-    return finishSendInvite(button, context, presetMessageId, result);
+    if (result && typeof result.then === 'function') return result.then(finalResult => finishSendInvite(button, context, presetMessageId, finalResult, origin));
+    return finishSendInvite(button, context, presetMessageId, result, origin);
   }
 
   function renderPeopleCta(placeId){

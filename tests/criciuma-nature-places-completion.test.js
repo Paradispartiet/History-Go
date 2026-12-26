@@ -21,7 +21,14 @@ for (const p of places) {
   assert(p.tasks_profile?.tasks?.length >= 3, `${p.id} mangler konkrete oppgaver`);
   assert(p.nature_profile?.themes?.length >= 4, `${p.id} mangler naturprofil`);
   assert(p.underbadge_ids.length >= 8 && p.underbadge_ids.every(id => badges.has(id)), `${p.id} bruker ugyldige naturmerker`);
-  assert(p.training_profile?.exercises?.length >= 2 && /offentlig|åpne|anviste/i.test(p.training_profile.safety), `${p.id} mangler trygg trening`);
+  assert(p.training_profile?.exercises?.length >= 2, `${p.id} mangler konkrete treningsoppgaver`);
+  if (p.physicalVisitDisabled === true && ids.slice(0, 2).includes(p.id)) {
+    // A hard-locked digital place must never be encouraged to train on-site.
+    assert(/^Kun digitalt[.,]/i.test(p.training_profile.safety) && /ikke oppsøk|ingen fysisk/i.test(p.training_profile.safety), `${p.id} mangler eksplisitt digital sikkerhetsavgrensning`);
+    assert(p.training_profile.exercises.every(e => /^(Les|Sammenlign|Bruk|Velg.+diagram)/i.test(e.instruction)), `${p.id} har en oppgave som ikke er eksplisitt kildebasert`);
+  } else {
+    assert(/offentlig|åpne|anviste/i.test(p.training_profile.safety), `${p.id} mangler trygg trening`);
+  }
   assert(p.civication_store?.length >= 3 && p.civication_store.every(x => x.physicalObject && x.placeSpecific), `${p.id} mangler stedsspesifikke Civication-objekter`);
   assert(p.brands?.length >= 3, `${p.id} mangler aktører`);
   assert(p.for_na?.before && p.for_na?.now && p.for_na?.change, `${p.id} mangler før/nå`);

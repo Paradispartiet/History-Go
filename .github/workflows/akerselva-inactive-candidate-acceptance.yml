@@ -1,0 +1,33 @@
+name: Akerselva place acceptance
+on:
+  pull_request:
+    paths:
+      - 'tests/akerselva-inactive-candidates.test.mjs'
+      - 'data/places/**/bentsebrua.json'
+      - 'data/places/**/grunerbrua.json'
+      - 'data/places/**/voyenbrua.json'
+      - 'data/places/**/sagene_brannstasjon.json'
+      - 'data/places/**/bjoelsen_skole.json'
+      - 'data/places/**/sagene_folkebad.json'
+      - 'data/places/**/sagene_kirke.json'
+      - '.github/workflows/akerselva-inactive-candidate-acceptance.yml'
+permissions:
+  contents: read
+concurrency:
+  group: akerselva-acceptance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  places:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/akerselva-inactive-candidates.test.mjs
+      - run: npm run places:index:check && npm run place-open:check

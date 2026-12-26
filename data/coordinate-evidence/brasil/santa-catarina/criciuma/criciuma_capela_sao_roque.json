@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_capela_sao_roque",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_05/criciuma_capela_sao_roque.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.7570956,
+    "lon": -49.4262358,
+    "r": 55,
+    "coordStatus": "verified",
+    "coordSource": "Navngitt OSM way454591355 v2 + Viva Criciúma kulturarv #11 og menighetens egen omtale, digitalt bygningsanker.",
+    "coordType": "mapped_building_center",
+    "coordNote": "Senter i navngitt OSM-kapellbygning; kommunens kartlenke peker på Capela Padroeiro São Roque inne i samme polygon, ca. 5,89 m fra senter. Det gamle punktet ligger ca. 5,89 km unna. Den kommunale kulturarvoppføringen skiller opprinnelig kapell fra dagens bygning; menighetens historiske omtale bekrefter identitet. Ingen påstand om dagens ganginngang, publikumsadgang eller GPS. Fysisk sperre og radius uendret."
+  },
+  "previousCoordinate": {
+    "lat": -28.7042,
+    "lon": -49.4291,
+    "r": 55,
+    "coordStatus": "invalid",
+    "coordSource": "coord_rejected_old_foundation_point_osm_and_municipal_poi",
+    "coordType": "retained_invalid_candidate_marker",
+    "coordNote": "Det gamle punktet ligger om lag 5,9 km fra den navngitte kapellbygningen. Bygningsflaten samsvarer med kommunens kartlenke; ingen gangadkomst eller publikumsinngang er verifisert. Det gamle punktet beholdes kun for revisjon."
+  },
+  "identity": {
+    "currentName": "Capela de São Roque",
+    "resolvedIdentity": "Capela de São Roque, historisk kapell i bairro São Roque, Criciúma. Ikke en annen kirke eller den tidligere bygningen fra 1914.",
+    "identityStatus": "resolved",
+    "locatorTypeCandidate": "building",
+    "requiresSplit": false
+  },
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/454591355",
+      "role": "Lukket navngitt OSM kirkebygningspolygon; digitalt bygningssenter, ikke publikumsdør.",
+      "objectId": "way:454591355",
+      "version": 2,
+      "timestamp": "2021-04-14T13:45:24Z",
+      "sha256": "fbd26a5300ed8870d7d6767e4f196c7d9ef8a48f915b5d50e8596fc6b5e9ddd2",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+      "role": "Kommunal kulturarvoppføring, identitet, adresse og kartlenke; ingen inngangsgodkjenning.",
+      "sha256": "54b857569af0cc8ae7a344a20becefb4e6d2fdfddab2475bfc508678322e7fe1"
+    },
+    {
+      "url": "https://maps.app.goo.gl/UTwMzN67Qf8rXVov8",
+      "role": "Kommunens lenkede navngitte kart-POI innenfor bygningspolygon, ikke inngang.",
+      "resolvedMapUrl": "https://www.google.com.br/maps/place/Capela+Padroeiro+S%C3%A3o+Roque/@-28.2141189,-52.8507308,625435m/data=!3m1!1e3!4m7!3m6!1s0x9521816a833264c7:0x948e6f60ee5f1492!8m2!3d-28.7571091!4d-49.4261774!15sChVDYXBlbGEgZGUgIFPDo28gUm9xdWWSAQ9jYXRob2xpY19jaHVyY2jgAQA!16s%2Fg%2F11ddxplqqx?entry=tts&ucbcb=1"
+    },
+    {
+      "url": "https://paroquiadeforquilhinha.blogspot.com/2014/05/igreja-de-sao-roque-patrimonio.html",
+      "role": "Uavhengig dokumentasjon av kirkeidentiteten.",
+      "sha256": "941201c4885adb1fe6a588661cac065e4a711d9f3e9b91c86b9a0dc086af71ea"
+    }
+  ],
+  "coordinateCandidates": [
+    {
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm:way:454591355",
+      "lat": -28.7570956,
+      "lon": -49.4262358,
+      "coordRole": "building_center",
+      "canApplyToPlace": true,
+      "applied": true
+    }
+  ],
+  "osmResponseSha256": "fbd26a5300ed8870d7d6767e4f196c7d9ef8a48f915b5d50e8596fc6b5e9ddd2",
+  "sourceAttribution": "© OpenStreetMap contributors, ODbL; official sources link-only",
+  "distancesM": {
+    "oldToBuildingCenter": 5888.36,
+    "officialMapPOIToCenter": 5.89
+  },
+  "geoEvidence": {
+    "directApi": "https://api.openstreetmap.org/api/0.6/way/454591355/full",
+    "polygonAreaApproxM2": 300.9235823461965,
+    "centroidInside": true,
+    "officialPoiWithinMappedPolygon": true
+  },
+  "decision": {
+    "canBecomeVerified": true,
+    "blockedReason": "",
+    "nextAction": "Kun digital bygningsvisning; behold fysisk sperre, ingen inngang eller GPS."
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "scope": "Avgrenset kandidat: digitalt visningsanker for allerede publisert sted. Ingen ny fysisk tillatelse.",
+  "limitations": [
+    "Ingen dokumentert offentlig ganginngang, fysisk feltkontroll, trinnfri adkomst eller aktiv GPS-radius.",
+    "Kartgeometri og POI dokumenterer identitet, ikke aktuell offentlig adgang."
+  ],
+  "baselineOwnerBlob": "079ebfa3cd90c8481df3b13c7992e2748b8623a7"
+}

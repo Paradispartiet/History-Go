@@ -38,6 +38,42 @@
   let activeProfile = null;
   let activeSubjectId = "";
   let activeCollectionId = "";
+  let portugueseKnowledge = null;
+
+  // The Knowledge collection stores canonical learned claims. Translate only
+  // their presentation, never the saved profile, source, progression or IDs.
+  // This optional content pack is loaded only when the user selected PT.
+  async function loadPortugueseKnowledge() {
+    try {
+      const lang = String(localStorage.getItem("hg_lang") || "").trim().toLowerCase();
+      if (lang !== "pt" && !lang.startsWith("pt-")) return null;
+      const res = await fetch("data/i18n/content/knowledge/pt.json", { cache: "no-cache" });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data?.version === 1 && data.language === "pt" && data.entries && typeof data.entries === "object" ? data : null;
+    } catch { return null; }
+  }
+
+  function localizedKnowledge(entry) {
+    if (!entry || !portugueseKnowledge) return entry;
+    const id = entry.knowledge_unit_id || entry.id;
+    if (typeof id !== "string" || !Object.prototype.hasOwnProperty.call(portugueseKnowledge.entries, id)) return entry;
+    const row = portugueseKnowledge.entries[id], source = entry.source;
+    if (!row || !source || source.type !== "quiz" || source.person_id ||
+        entry.subject_id !== row.subjectId || (entry.id && entry.knowledge_unit_id && entry.id !== entry.knowledge_unit_id) ||
+        !Array.isArray(row.quizRefs) || !row.quizRefs.includes(source.quiz_id) || !Array.isArray(row.owners)) return entry;
+    const owners = [source.target_id, source.place_id].filter(Boolean);
+    if (!owners.length || !owners.every(owner => row.owners.includes(owner))) return entry;
+    if (typeof entry.text !== "string" || entry.text !== row.source?.claim ||
+        row.source.claim !== row.source.summary ||
+        typeof row.translation?.claim !== "string" || !row.translation.claim.trim() ||
+        row.translation.claim !== row.translation.summary) return entry;
+    const view = {...entry, text: row.translation.claim};
+    if (entry.topic === row.source.title && typeof row.translation.title === "string" && row.translation.title.trim()) {
+      view.topic = row.translation.title;
+    }
+    return view;
+  }
 
   function s(value) {
     return String(value == null ? "" : value).trim();
@@ -248,7 +284,7 @@
   }
 
   function renderRecent(profile) {
-    const entries = recentEntries(profile);
+    const entries = recentEntries(profile).map(localizedKnowledge);
     if (!entries.length) return `<p class="kv2-empty">Ingen kunnskap er samlet ennå.</p>`;
 
     return `<div class="kv2-recent-list">${entries.map((entry) => `
@@ -337,6 +373,7 @@
   }
 
   function renderEntry(entry) {
+    entry = localizedKnowledge(entry);
     const emneIds = Array.isArray(entry?.resolved_emne_ids) ? entry.resolved_emne_ids : [];
     const concepts = Array.isArray(entry?.concepts) ? entry.concepts : [];
     const provenance = provenanceRows(entry);
@@ -506,7 +543,9 @@
   }
 
   function entryMatches(entry, query) {
+    const localized = localizedKnowledge(entry);
     const haystack = [
+      localized?.topic, localized?.text,
       entry?._subject_label,
       entry?.topic,
       entry?.text,
@@ -625,7 +664,7 @@
     }
 
     try {
-      activeProfile = await window.HGKnowledgeV2.buildProfile();
+      [activeProfile, portugueseKnowledge] = await Promise.all([window.HGKnowledgeV2.buildProfile(), loadPortugueseKnowledge()]);
       window.hgKnowledgeProfileV2 = activeProfile;
       const requestedEntryId = s(params.get("entry"));
       if (requestedEntryId && !activeCollectionId && !activeSubjectId) {

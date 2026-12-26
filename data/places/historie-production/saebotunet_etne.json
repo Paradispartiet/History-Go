@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "saebotunet_etne",
+  "placeFile": "data/places/historie/vestland/etne/saebotunet_etne.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Sæbøtunet i Etne er eit historisk gardstun som Sunnhordland Museum tok over i 1938.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Bygningane står på gardstunet som museet overtok. Verken huslista frå 1799 eller dagens museumsinnreiing er eit komplett bilete av den same garden på eitt tidspunkt.",
+    "temporalScope": {
+      "start": "1799",
+      "end": "2016",
+      "precision": "year",
+      "rationale": "1799 er eit dokumentert skifte, ikkje eit byggjeår; 2016 er restaureringa, ikkje slutten på museumsdrifta."
+    },
+    "sourceIds": [
+      "source_kringom",
+      "source_museum_plan",
+      "source_museum_stad"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_sosialhistorie_hverdagsliv",
+      "siteSpecificRationale": "Kjelda skil gjesteseng nede frå soveplassar for born og tenarar på lemen.",
+      "caseIds": [
+        "case_saebotunet_gard_til_museum"
+      ]
+    },
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Røykstova, glasstova og møkaskuten let lesaren skilje bygningsdelar og seinare bruk.",
+      "caseIds": [
+        "case_saebotunet_gard_til_museum"
+      ]
+    },
+    {
+      "emneId": "em_his_kildekritikk_arkiv_spor",
+      "siteSpecificRationale": "Skiftelista frå 1799 og fotografiet frå 1934 kan svare på ulike spørsmål om tunet.",
+      "caseIds": [
+        "case_saebotunet_gard_til_museum"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Overtakinga i 1938 og amfiet frå 2016 viser ulike former for museumsforvaltning.",
+      "caseIds": [
+        "case_saebotunet_gard_til_museum"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_kringom",
+      "url": "https://kringom.no/nb/sunnhordland/etne/saebotunet",
+      "sourceLocation": "Opning og avsnitta om skiftet, stovehuset og løene",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "mixed",
+      "provenance": "Kulturhistorisk artikkel av Nils Georg Brekke og Tore Lande Mo, med litteraturreferansar.",
+      "limitations": "Omtalen gjengir huslista, men er ikkje ein full transkripsjon eller eit kart frå 1799."
+    },
+    {
+      "id": "source_museum_plan",
+      "url": "https://sunnhordland.museum.no/wp-content/uploads/2022/01/Plan-for-samlingsforvaltning-2021-2025.pdf#page=14",
+      "sourceLocation": "PDF-side 14: omtalen av Sæbøtunet og samlinga",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "retrospective",
+      "provenance": "Sunnhordland Museum si eiga samlingsforvaltningsplan for 2021–2025.",
+      "limitations": "Skil museumserverv og seinare samlingsoppbygging, men identifiserer ikkje opphavet til kvar enkelt gjenstand."
+    },
+    {
+      "id": "source_museum_stad",
+      "url": "https://sunnhordland.museum.no/avdeling/saebotunet/",
+      "sourceLocation": "Stadomtalen og avsnittet om restaureringa i 2016",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "current",
+      "provenance": "Den offisielle stadssida til museet som forvaltar tunet.",
+      "limitations": "Gir opplysningar om dagens museumstun og restaurering, ikkje sikker identitet for kvart hus i 1799."
+    },
+    {
+      "id": "source_nb_1934",
+      "url": "https://www.nb.no/items/d548bf25dae8f02861c236c30618cd2c",
+      "sourceLocation": "Halvor Vreim sitt oversiktsfoto av tunet i 1934",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Fotografi frå Riksantikvaren, digitalisert av Nasjonalbiblioteket.",
+      "limitations": "Viser eit utsnitt av tunet i 1934; dokumenterer ikkje arrangementet av husa i 1799."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_saebotunet_gard_til_museum",
+      "claim": "Sæbøtunet vart bevart som museumstun, men både gjenstandsutvalet og bruken av enkelte rom endra seg.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1799",
+          "end": "2016",
+          "precision": "year",
+          "rationale": "1799 er eit dokumentert skifte, ikkje eit byggjeår; 2016 er restaureringa, ikkje slutten på museumsdrifta."
+        },
+        "startPoint": "Skiftet frå 1799 nemner femten hus, utan sikker plassering eller samankopling.",
+        "endPoint": "I 2016 vart den gamle møkaskuten teken i bruk som eit lite amfi.",
+        "breaks": [
+          "Museet kjøpte tunet i 1938.",
+          "Den gamle møkaskuten fekk ny offentleg bruk i 2016."
+        ],
+        "continuities": [
+          "Gardstunet står framleis på Sæbø.",
+          "Stovehuset kan framleis lesast som røykstove og glasstove."
+        ],
+        "sourceIds": [
+          "source_kringom",
+          "source_nb_1934",
+          "source_museum_plan",
+          "source_museum_stad"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Dei tidlegare eigarane",
+          "roleOrInterest": "Tok med mykje av det opphavlege innbuet ved flytting.",
+          "powerPosition": "Kunne disponere innbuet før museet bygde opp si eiga samling.",
+          "sourceIds": [
+            "source_museum_plan"
+          ]
+        },
+        {
+          "name": "Sunnhordland Museum",
+          "roleOrInterest": "Overtok gardstunet, samla inn gjenstandar og restaurerte bygningane.",
+          "powerPosition": "Forvaltar staden som museum og avgjer korleis dei bevarte romma blir brukte.",
+          "sourceIds": [
+            "source_museum_plan",
+            "source_museum_stad"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Bevaring av bygningane og bevaring av opphavleg innbu var ikkje det same: museet overtok tunet, medan mykje innbu vart teke med og seinare utstilling kunne bruke gjenstandar frå andre stader i Etne. Kjelda dokumenterer ikkje ein konflikt mellom partane.",
+        "sourceIds": [
+          "source_museum_plan"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_kringom",
+          "source_nb_1934",
+          "source_museum_plan"
+        ],
+        "comparison": "Kringom gjengir eit skifte, oversiktsfotografiet viser det synlege tunet i 1934, og museumsplanen forklarer korleis samlinga vart bygd opp etter overtakinga.",
+        "contradictionsOrSilences": "Skiftelista seier ikkje kva bygningar som stod i hop. Fotografiet viser ikkje alt innbu, og planen oppgir ikkje opphav for kvar gjenstand.",
+        "conclusionLimits": "Ein kan ikkje bruke fotoet til å teikne ei sikker 1799-plan eller rekne alt utstilt innbu som opphavleg frå Sæbø."
+      },
+      "comparativeScale": {
+        "localFinding": "Tunet er bevart, men gjenstandane i utstillinga kan kome frå fleire stader i Etne.",
+        "widerContext": "Samlingsplanen set Sæbøtunet inn i det regionale museet si forvaltning av fleire tun og samlingar. Ein må skilje opphavet til bygningen frå opphavet til gjenstanden.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_museum_plan",
+          "source_museum_stad"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Museet dokumenterer at restaureringa i 2016 gav møkaskuten amfi, men kjeldene gir ikkje grunnlag for å tilskrive alle andre endringar same restaurering.",
+        "alternativeExplanations": [
+          "Ein utstilt gjenstand kan vere samla inn ein annan stad i Etne seinare, i staden for å ha stått på garden før museumsovertakinga."
+        ],
+        "uncertainty": "Skiftet og fotoet gir ikkje ei fullstendig byggje- eller eigarhistorie for kvart hus og kvar gjenstand.",
+        "sourceIds": [
+          "source_kringom",
+          "source_museum_plan",
+          "source_museum_stad"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Stovehuset kan lesast som røykstove og glasstove, medan møkaskuten har fått ei ny rolle som lite amfi.",
+    "originalSiteRelationship": "Gardstunet er bevart på Sæbø, men seinare restaurering og samlingsoppbygging gjer ikkje dagens bruk identisk med bruken i 1799.",
+    "sourceIds": [
+      "source_kringom",
+      "source_museum_stad",
+      "source_museum_plan"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Eksisterande quiz med 15 spørsmål er uendra. Ingen ny 14-spørsmålsopning, fasit eller lagringsmigrasjon inngår i leveransen."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Den eksisterande Leksikon-tidslinja viser 1799, 1938 og 2016 i samsvar med kjeldene. Den separate Storyen om skiftet er lesen, men skiftelista er ikkje bevis for korleis alle dei nemnde husa låg. Verken tidslinja eller Storyen inngår i endringa."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity",
+        "presentTrace"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics",
+        "caseRealizations.case_saebotunet_gard_til_museum"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_saebotunet_gard_til_museum.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_saebotunet_gard_til_museum.actors",
+        "caseRealizations.case_saebotunet_gard_til_museum.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources",
+        "caseRealizations.case_saebotunet_gard_til_museum.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_saebotunet_gard_til_museum.comparativeScale",
+        "caseRealizations.case_saebotunet_gard_til_museum.causationAndUncertainty"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny quizopning inngår."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Ingen ny tidslinje- eller Story-leveranse inngår."
+    }
+  },
+  "review": {
+    "reviewer": "ChatGPT, kjelde- og rapportgjennomgang",
+    "reviewedAt": "2026-12-23",
+    "notes": "Skiftelista, arkivfotoet og museets samlingsplan er halde frå kvarandre. Det er ikkje lagt til ei sikker 1799-plan, noko nytt tal på ståande hus eller eit fast byggjeår. Rapporten godkjenner ikkje den eksisterande quizen eller separate Stories. Dette er dokumentert AI-gjennomgang, ikkje attest frå museet."
+  }
+}

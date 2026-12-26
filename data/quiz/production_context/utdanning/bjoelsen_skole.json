@@ -1,0 +1,808 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "utdanning",
+  "targetId": "bjoelsen_skole",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 3410,
+    "selection_sha256": "dbe896605c8332c701b56f70f5bee63b8b1ca4fbc24d19ceafac0309c53d09ea",
+    "category_id": "utdanning",
+    "target_id": "bjoelsen_skole"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/utdanning/utdanningpensum_canonical_v1.json",
+      "bytes": 5064,
+      "sha256": "0ad2d92c3e6d3a6cf5a1bc184c62fca1b9c1626b9ea29589be65834e874f786f",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/utdanning/emner_utdanning_canonical_v1.json",
+      "bytes": 7538,
+      "sha256": "2a7e9036aa62507cf41b7561b0c938ebe5d7721e49307175483d60d175073ac1",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/utdanning/fagkart_utdanning_canonical_v1.json",
+      "bytes": 3719,
+      "sha256": "29cb78541473d00d782756c1a7cd455fb8b929d6f4b3001034e34ebee16aa98d",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/utdanning/methods_utdanning_canonical_v1.json",
+      "bytes": 4573,
+      "sha256": "3472e6235be643e060b7eb82846ef6bcedf5b288ef4cf6f140f50e21063b0c72",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/utdanning/supersetQUIZMAL_utdanning.json",
+      "bytes": 2372,
+      "sha256": "94103cea43f596088aa2110f2c0a7849261565410643ff5065cff06c37878c44",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/utdanning/bjoelsen_skole.json",
+      "bytes": 24125,
+      "sha256": "b83bf9a065b99d41622c8c5abeb116c5a58c907ece293c55e9a06293b05011e9"
+    },
+    "target": {
+      "path": "data/places/utdanning/oslo/bjoelsen_skole/bjoelsen_skole.json",
+      "bytes": 23826,
+      "sha256": "f37c915338e548cf4d1d22918aaf9eae105a274a46852efb0d4a9ee719b67e1b"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 1161,
+      "selection_sha256": "faecf69cf3f782107a10df517641403fa94dc6b52e8e2c7c5bae4fbc3329770c"
+    },
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_bjoelsen_skole.json",
+        "matches": 1,
+        "selection_bytes": 1604,
+        "selection_sha256": "a8f84026fb515f998d8eb3a9cb5110a57045b2a7744411adab8608e4fd4f3ced"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/utdanning/bjoelsen_skole_sets.json",
+  "source_registry": {
+    "src_bjoelsen_skole_01": {
+      "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+      "review_status": "reviewed",
+      "review_note": "School's own history, paragraphs on early years, occupation and renovation, opened 2026-12-12. Source page reopened; package remains provisional.",
+      "source_type": "institutional_source"
+    },
+    "src_bjoelsen_skole_02": {
+      "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+      "review_status": "reviewed",
+      "review_note": "Oslo byleksikon, paragraphs on buildings, occupation, gardens and school bands, opened 2026-12-12. Source page reopened; package remains provisional.",
+      "source_type": "reference_work"
+    },
+    "src_bjoelsen_skole_03": {
+      "url": "https://www.scribd.com/document/964326265/Tyack-Tobin-1994-the-Grammar-of-Schooling-Why-Has-It-Been-So-Hard-to-Change",
+      "review_status": "reviewed",
+      "review_note": "2026-12-12 V32: Tyack and Tobin, AERJ 31(3), 1994, pp. 453–454; article transcription inspected (definition and opening argument: persistence, division of time and space), corroborated by University of Colorado NEPC https://nepc.colorado.edu/blog/reimagine-grammar. Local comparison only.",
+      "source_type": "primary_theory_text",
+      "previous_source": {
+        "url": "https://journals.sagepub.com/doi/10.3102/00028312031003453",
+        "review_status": "partial",
+        "review_note": "Publisher abstract and corroborating academic discussion reviewed 2026-12-12. Full article not read. Theory application is a proposed interpretive exercise; not evidence of local historical influence."
+      }
+    }
+  },
+  "source_review_status": "partial",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/utdanning/bjoelsen_skole_sets.json",
+      "data/quiz/production_context/utdanning/bjoelsen_skole.json"
+    ],
+    "active_before": {
+      "sets": 0,
+      "questions": 0
+    },
+    "decisions": [],
+    "knowledge_migration": {
+      "status": "checked_new_target_preserve_existing_registry"
+    }
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Avgrenset stedsquiz med tre sett om dokumenterte fakta, lokale sammenhenger og faglig perspektiv. 21 læringspunkter fra de registrerte kildene."
+  },
+  "held_back_candidates": [
+    {
+      "reason": "Previously drafted school reopening question retained in V29 report; full activation blocked by category and source review."
+    }
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 14,
+      "emner": 14,
+      "topic_hooks": 1,
+      "methods": 15
+    },
+    "candidate_emner": [
+      {
+        "id": "em_utdanning_grunnskole",
+        "title": "Grunnskole",
+        "score": 100
+      },
+      {
+        "id": "em_utdanning_skoleledelse_organisasjon",
+        "title": "Skoleledelse og organisasjon",
+        "score": 100
+      },
+      {
+        "id": "em_utdanning_utdanningshistorie",
+        "title": "Utdanningshistorie",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "utdanning_skolens_organisatoriske_grammatikk",
+        "title": "Skolens organisatoriske grammatikk",
+        "category_id": "skoleledelse_organisasjon",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "utdanningshistorie",
+      "skoleledelse_organisasjon",
+      "grunnskole"
+    ],
+    "emne_ids": [
+      "em_utdanning_utdanningshistorie",
+      "em_utdanning_skoleledelse_organisasjon",
+      "em_utdanning_grunnskole"
+    ],
+    "topic_hook_ids": [
+      "utdanning_skolens_organisatoriske_grammatikk"
+    ],
+    "method_ids": [
+      "met_utdanning_institusjonsanalyse",
+      "met_utdanning_dokument_lareplananalyse"
+    ],
+    "thinker_ids": [
+      "david_tyack"
+    ],
+    "works": [
+      "The “Grammar” of Schooling: Why Has it Been so Hard to Change?"
+    ]
+  },
+  "claim_bank": [
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Skolebygningen ved Advokat Dehlis plass ble innviet i 1886. Ove Ekman tegnet den eldste bygningen i nyrenessansestil.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_utdanningshistorie",
+      "evidence": [
+        {
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "claim": "Skolebygningen ved Advokat Dehlis plass ble innviet i 1886. Ove Ekman tegnet den eldste bygningen i nyrenessansestil.",
+          "location": "Innledningen om den eldste skolebygningen",
+          "reviewedAt": "2026-12-12"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole-draft-01",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Skolebygningen ved Advokat Dehlis plass ble innviet i 1886. Ove Ekman tegnet den eldste bygningen i nyrenessansestil.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_utdanningshistorie",
+      "evidence": [
+        {
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "claim": "Skolebygningen ved Advokat Dehlis plass ble innviet i 1886. Ove Ekman tegnet den eldste bygningen i nyrenessansestil.",
+          "location": "Innledningen om den eldste skolebygningen",
+          "reviewedAt": "2026-12-12"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole-draft-02",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Skolegården og trappeløpene var opprinnelig delt mellom jenter og gutter.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_utdanningshistorie",
+      "evidence": [
+        {
+          "claimId": "claim_bjoelsen_skole_v12_04",
+          "claim": "Skolegården og trappeløpene var opprinnelig delt mellom jenter og gutter.",
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "location": "Historikk og arkitektur, avsnitt 1–8"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole-draft-03",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Vestbygningen har nybarokke og jugendpregede trekk.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_utdanningshistorie",
+      "evidence": [
+        {
+          "claimId": "claim_bjoelsen_skole_v12_05",
+          "claim": "Vestbygningen har nybarokke og jugendpregede trekk.",
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "location": "Historikk og arkitektur, avsnitt 1–8"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole-draft-04",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "I 1921 hadde skolen over 2000 elever. Undervisningen ble delt i formiddags- og ettermiddagsskift.",
+      "source_ids": [
+        "src_bjoelsen_skole_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_skoleledelse_organisasjon",
+      "evidence": [
+        {
+          "claimId": "claim_bjoelsen_skole_v12_06",
+          "claim": "I 1921 hadde skolen over 2000 elever.",
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+        },
+        {
+          "claimId": "claim_bjoelsen_skole_v12_07",
+          "claim": "Undervisningen ble delt i formiddags- og ettermiddagsskift.",
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole-draft-05",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Skolekorpset ble stiftet i 1909.",
+      "source_ids": [
+        "src_bjoelsen_skole_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_grunnskole",
+      "evidence": [
+        {
+          "claimId": "claim_bjoelsen_skole_v12_08",
+          "claim": "Skolekorpset ble stiftet i 1909.",
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole-draft-06",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Tyske styrker brukte skolen under okkupasjonen.",
+      "source_ids": [
+        "src_bjoelsen_skole_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_skoleledelse_organisasjon",
+      "evidence": [
+        {
+          "claimId": "claim_bjoelsen_skole_v12_09",
+          "claim": "Tyske styrker brukte skolen under okkupasjonen.",
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole-draft-07",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Røde Kors brukte skolen for flyktninger og frigitte fanger etter krigen.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_utdanningshistorie",
+      "evidence": [
+        {
+          "claimId": "claim_bjoelsen_skole_v12_11",
+          "claim": "Røde Kors brukte skolen for flyktninger og frigitte fanger etter krigen.",
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "location": "Historikk og arkitektur, avsnitt 1–8"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole-draft-08",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Undervisning i bydelen startet før skolebygningen fra 1886.",
+      "source_ids": [
+        "src_bjoelsen_skole_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_utdanningshistorie",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bjoelsen_skole_v22_01",
+          "claim": "Undervisning i bydelen startet før skolebygningen fra 1886.",
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "location": "Historieavsnittet",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole_v22_01",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Skolevirksomheten fortsatte i andre lokaler.",
+      "source_ids": [
+        "src_bjoelsen_skole_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_skoleledelse_organisasjon",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bjoelsen_skole_v22_02",
+          "claim": "Skolevirksomheten fortsatte i andre lokaler.",
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "location": "Avsnitt om okkupasjonen",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole_v22_02",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_11",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Skolekorpset var tidligere forbeholdt gutter.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_utdanningshistorie",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bjoelsen_skole_v22_03",
+          "claim": "Skolekorpset var tidligere forbeholdt gutter.",
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "location": "Siste avsnitt om korpset",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole_v22_03",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_12",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Vestbygningen fikk en fjerde etasje der mansardetasjen hadde vært.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_skoleledelse_organisasjon",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bjoelsen_skole_v22_04",
+          "claim": "Vestbygningen fikk en fjerde etasje der mansardetasjen hadde vært.",
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "location": "Avsnitt om rehabilitering 1988–89",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole_v22_04",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_13",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "En separat overlærerbolig ble bygd samme år som den eldste skolebygningen.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_utdanningshistorie",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bjoelsen_skole_v22_05",
+          "claim": "En separat overlærerbolig ble bygd samme år som den eldste skolebygningen.",
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "location": "Innledningen",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole_v22_05",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_14",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Oslo byleksikon omtaler den senere bruken av skolehagen på Geitmyra.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_grunnskole",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bjoelsen_skole_v22_07",
+          "claim": "Oslo byleksikon omtaler den senere bruken av skolehagen på Geitmyra.",
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "location": "Avsnitt om skolehagen",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole_v22_07",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_15",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Innvendig renovering og ventilasjonsoppgradering foregikk i 2015–2017. Elevene på 4.–7. trinn hadde midlertidige lokaler ved Engebråten skole under renoveringen.",
+      "source_ids": [
+        "src_bjoelsen_skole_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_skoleledelse_organisasjon",
+      "evidence": [
+        {
+          "claimId": "claim_bjoelsen_skole_v12_14",
+          "claim": "Innvendig renovering og ventilasjonsoppgradering foregikk i 2015–2017.",
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+        },
+        {
+          "claimId": "claim_bjoelsen_skole_v12_15",
+          "claim": "Elevene på 4.–7. trinn hadde midlertidige lokaler ved Engebråten skole under renoveringen.",
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole-draft-09",
+      "rewritten": true,
+      "method_id": "met_utdanning_institusjonsanalyse",
+      "guidance_basis": [
+        "data/fag/utdanning/methods_utdanning_canonical_v1.json",
+        "data/fag/utdanning/emner_utdanning_canonical_v1.json"
+      ]
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_16",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Utvendige arbeider ble gjort i 2008–2010. Skolens historikk skiller utvendig og innvendig arbeid.",
+      "source_ids": [
+        "src_bjoelsen_skole_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_utdanningshistorie",
+      "evidence": [
+        {
+          "claimId": "claim_bjoelsen_skole_v12_13",
+          "claim": "Utvendige arbeider ble gjort i 2008–2010.",
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+        },
+        {
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "claim": "Skolens historikk skiller utvendig og innvendig arbeid.",
+          "location": "Avsnitt om renovering"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole-draft-10",
+      "rewritten": true,
+      "method_id": "met_utdanning_dokument_lareplananalyse",
+      "guidance_basis": [
+        "data/fag/utdanning/methods_utdanning_canonical_v1.json",
+        "data/fag/utdanning/emner_utdanning_canonical_v1.json"
+      ]
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_17",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Den tidlige skolehagen lå nord for skolegården langs Bjølsengata, atskilt med mur og uværsskur.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_utdanningshistorie",
+      "evidence": [
+        {
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "claim": "Den tidlige skolehagen lå nord for skolegården langs Bjølsengata, atskilt med mur og uværsskur.",
+          "location": "Avsnitt om skolehagen",
+          "reviewedAt": "2026-12-12"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole_v22_06",
+      "rewritten": false,
+      "method_id": "met_utdanning_dokument_lareplananalyse",
+      "guidance_basis": [
+        "data/fag/utdanning/methods_utdanning_canonical_v1.json",
+        "data/fag/utdanning/emner_utdanning_canonical_v1.json"
+      ]
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_18",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Skolens historikk dokumenterer undervisningsskift i 1921 og midlertidige lokaler for 4.–7. trinn i 2015–2017. Tyack og Tobin undersøker hvorfor etablerte organisatoriske former i skolen er vedvarende. Koblingen er en faglig sammenligning, ikke en lokal årsakspåstand.",
+      "source_ids": [
+        "src_bjoelsen_skole_01",
+        "src_bjoelsen_skole_03"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_skoleledelse_organisasjon",
+      "evidence": [
+        {
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "claim": "Undervisningsskift 1921 og midlertidige lokaler 2015–2017.",
+          "location": "Avsnitt om elevtall og renovering"
+        },
+        {
+          "url": "https://journals.sagepub.com/doi/10.3102/00028312031003453",
+          "claim": "Studie av vedvarende organisatoriske former i skolen.",
+          "location": "Publisher abstract; full text review pending"
+        },
+        {
+          "url": "https://www.scribd.com/document/964326265/Tyack-Tobin-1994-the-Grammar-of-Schooling-Why-Has-It-Been-So-Hard-to-Change",
+          "location": "Tyack and Tobin, AERJ 31(3), 1994, pp. 453–454; article transcription inspected (definition and opening argument: persistence, division of time and space), corroborated by University of Colorado NEPC https://nepc.colorado.edu/blog/reimagine-grammar. Local comparison only.",
+          "reviewedAt": "2026-12-12",
+          "status": "relevant_primary_passage_reviewed",
+          "claim": "Theory component of draft_claim_bjoelsen_skole_18; local factual component remains supported by separate site sources."
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole_v22_08",
+      "rewritten": true,
+      "revisionReason": "V26 independent learning goal; prior candidate retained in V22 bank",
+      "topic_hook_id": "utdanning_skolens_organisatoriske_grammatikk",
+      "thinker_id": "david_tyack",
+      "work": "The “Grammar” of Schooling: Why Has it Been so Hard to Change?"
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_19",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "fact",
+      "statement": "Skolen beskriver den innvendige renoveringen i sammenheng med ventilasjonen.",
+      "source_ids": [
+        "src_bjoelsen_skole_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_skoleledelse_organisasjon",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bjoelsen_skole_v22_09",
+          "claim": "Skolen beskriver den innvendige renoveringen i sammenheng med ventilasjonen.",
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "location": "Avsnitt om 2015–2017",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole_v22_09",
+      "rewritten": false
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_20",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Ungdomskorpset ble dannet av gutter som ønsket å spille videre etter skoletiden.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_grunnskole",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bjoelsen_skole_v22_10",
+          "claim": "Ungdomskorpset ble dannet av gutter som ønsket å spille videre etter skoletiden.",
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "location": "Avsnitt om ungdomskorpset",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole_v22_10",
+      "rewritten": true
+    },
+    {
+      "claim_id": "draft_claim_bjoelsen_skole_21",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Samarbeidet startet med Lilleborg og omfattet senere Sagene.",
+      "source_ids": [
+        "src_bjoelsen_skole_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_utdanning_grunnskole",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bjoelsen_skole_v22_11",
+          "claim": "Samarbeidet startet med Lilleborg og omfattet senere Sagene.",
+          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+          "location": "Siste avsnitt",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bjoelsen_skole_v22_11",
+      "rewritten": false
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_bjoelsen_skole_da_klasserommene_forsvant",
+      "source_file": "data/stories/stories_bjoelsen_skole.json",
+      "summary": "Under okkupasjonen måtte undervisningen flyttes ut. Etter frigjøringen fikk skolebygningen en midlertidig hjelpefunksjon før elevene vendte tilbake."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "utdanning_bjoelsen_skole_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "draft_claim_bjoelsen_skole_01",
+        "draft_claim_bjoelsen_skole_02",
+        "draft_claim_bjoelsen_skole_03",
+        "draft_claim_bjoelsen_skole_04",
+        "draft_claim_bjoelsen_skole_05",
+        "draft_claim_bjoelsen_skole_06",
+        "draft_claim_bjoelsen_skole_07"
+      ]
+    },
+    {
+      "set_id": "utdanning_bjoelsen_skole_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "draft_claim_bjoelsen_skole_08",
+        "draft_claim_bjoelsen_skole_09",
+        "draft_claim_bjoelsen_skole_10",
+        "draft_claim_bjoelsen_skole_11",
+        "draft_claim_bjoelsen_skole_12",
+        "draft_claim_bjoelsen_skole_13",
+        "draft_claim_bjoelsen_skole_14"
+      ]
+    },
+    {
+      "set_id": "utdanning_bjoelsen_skole_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "draft_claim_bjoelsen_skole_15",
+        "draft_claim_bjoelsen_skole_16",
+        "draft_claim_bjoelsen_skole_17",
+        "draft_claim_bjoelsen_skole_18",
+        "draft_claim_bjoelsen_skole_19",
+        "draft_claim_bjoelsen_skole_20",
+        "draft_claim_bjoelsen_skole_21"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

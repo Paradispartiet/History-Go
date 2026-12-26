@@ -10,6 +10,7 @@ type PlaceSheetReadingApi = {
 };
 
 type PlaceSheetReadingRuntime = Window & typeof globalThis & {
+  HG_I18N?: { localizeReading?: (item: ReadingLike) => ReadingLike; t?: (key: string, fallback: string) => string };
   HGPlaceOpen?: {
     get?: (placeId: string) => { lesespor?: ReadingLike[] } | null;
   };
@@ -87,13 +88,18 @@ export function filterReadingForPlace(items: ReadingLike[], placeId: string): Re
   ))).sort((a, b) => sortYear(b) - sortYear(a));
 }
 
+function readingLabel(key: string, fallback: string): string {
+  return runtime.HG_I18N?.t?.(key, fallback) || fallback;
+}
+
 function readingCards(rows: ReadingLike[]): string {
-  return `<div class="hg-place-reading-list pc-sheet-reading-list">${rows.map(item => {
+  return `<div class="hg-place-reading-list pc-sheet-reading-list">${rows.map(source => {
+    const item = runtime.HG_I18N?.localizeReading?.(source) || source;
     const url = safeHttpsUrl(item?.url);
     const meta = [item?.author, item?.publication, item?.year || item?.date, item?.type]
       .map(text).filter(Boolean).join(" · ");
     const relevance = text(item?.relevance);
-    return `<article class="hg-place-reading-card pc-sheet-reading-card"><strong>${escapeHtml(item?.title || "Uten tittel")}</strong>${meta ? `<span>${escapeHtml(meta)}</span>` : ""}${relevance ? `<p>${escapeHtml(relevance)}</p>` : ""}${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Les teksten ↗</a>` : ""}</article>`;
+    return `<article class="hg-place-reading-card pc-sheet-reading-card"><strong>${escapeHtml(item?.title || readingLabel("ui.reading.untitled", "Uten tittel"))}</strong>${meta ? `<span>${escapeHtml(meta)}</span>` : ""}${relevance ? `<p>${escapeHtml(relevance)}</p>` : ""}${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(readingLabel("ui.reading.openText", "Les teksten ↗"))}</a>` : ""}</article>`;
   }).join("")}</div>`;
 }
 
@@ -107,7 +113,7 @@ export function renderCanonicalReadingHtml(items: ReadingLike[], placeId: string
   if (!content) return "";
   return `
     <section class="hg-section hg-place-reading-section pc-sheet-canonical-reading" data-hg-place-sheet-owner="reading">
-      <h3>Lesespor</h3>
+      <h3>${escapeHtml(readingLabel("ui.nav.readingTracks", "Lesespor"))}</h3>
       ${content}
     </section>
   `;
@@ -216,6 +222,12 @@ function onUnifiedReady(event: Event): void {
 
 ensureStylesheet();
 runtime.addEventListener("hg:place-unified-ready", onUnifiedReady);
+runtime.addEventListener("hg:langchange", () => {
+  const shell = document.querySelector<HTMLElement>('#placeCard [data-hg-place-sheet-shell="1"]');
+  const slot = shell?.querySelector<HTMLElement>("[data-hg-place-sheet-reading]");
+  const id = text(shell?.dataset.placeId);
+  if (id && slot?.dataset.placeId === id && !slot.hidden) void hydrateUnifiedReading(id);
+});
 
 const readingApi: PlaceSheetReadingApi = {
   filterForPlace: filterReadingForPlace,

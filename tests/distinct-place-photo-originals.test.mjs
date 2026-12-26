@@ -79,3 +79,35 @@ test('diagnostic: compute SHA256 for two independently licensed Politihuset sour
     }
   }
 });
+
+const cathedralArt = () => JSON.parse(fs.readFileSync('data/places/by/america/brazil/criciuma/places_criciuma_01/criciuma_catedral_sao_jose.json','utf8'));
+const stadiumArt = () => JSON.parse(fs.readFileSync('data/places/by/america/brazil/criciuma/places_criciuma_02/criciuma_estadio_heriberto_hulse.json','utf8'));
+test('original raster illustration with exact local WebP and declared original hash is not a source photograph', () => {
+  assert.deepEqual(validateDistinctPhotoPair(cathedralArt(),{requireBoth:true}),[]);
+  assert.deepEqual(validateDistinctPhotoPair(stadiumArt(),{requireBoth:true}),[]);
+});
+test('raster illustration requires matching local asset digest, declared original digest and explicit disclosure', () => {
+  const p=cathedralArt();
+  p.imageMeta.assetSha256='f'.repeat(64);
+  p.imageMeta.originalSha256='';
+  p.imageMeta.disclosure='';
+  const issues=validateDistinctPhotoPair(p).join(' ');
+  assert.match(issues,/asset SHA256/);
+  assert.match(issues,/original SHA256/);
+  assert.match(issues,/disclosure/);
+});
+test('raster pair cannot share the same original illustration or photo hash', () => {
+  const p=cathedralArt(), s=stadiumArt();
+  p.frontImage=s.frontImage; p.frontImageMeta={...s.frontImageMeta,originalSha256:p.imageMeta.originalSha256};
+  assert.match(validateDistinctPhotoPair(p).join(' '),/same original illustration/);
+  const q=cathedralArt();
+  q.imageMeta.originalSha256=q.frontImageMeta.sourceSha256;
+  assert.match(validateDistinctPhotoPair(q).join(' '),/same original/);
+});
+test('raster illustration rejects missing or out-of-scope assets and photographic source claims', () => {
+  const p=cathedralArt();
+  p.image='bilder/steder/criciuma/missing.webp';p.imageMeta.sourceSha256='a'.repeat(64);
+  const issues=validateDistinctPhotoPair(p).join(' ');
+  assert.match(issues,/missing from the repository/);
+  assert.match(issues,/photograph source hash/);
+});

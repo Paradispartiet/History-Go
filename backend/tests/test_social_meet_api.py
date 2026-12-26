@@ -24,6 +24,7 @@ class StubSocialMeetService:
         self.profile_id = uuid4()
         self.raise_error: SocialMeetDomainError | None = None
         self.last_profile: ProfileUpsertRequest | None = None
+        self.last_name_update: tuple[UUID, object] | None = None
 
     def get_current_state(self, auth_user_id: UUID) -> CurrentSocialMeetState:
         self._raise_if_configured()
@@ -44,6 +45,19 @@ class StubSocialMeetService:
         self._raise_if_configured()
         self.last_profile = profile
         return _public_profile(self.profile_id)
+
+    def update_display_name(self, auth_user_id: UUID, update: object) -> CurrentSocialMeetState:
+        self._raise_if_configured()
+        self.last_name_update = (auth_user_id, update)
+        return CurrentSocialMeetState(
+            user_id=uuid4(),
+            profile_id=self.profile_id,
+            profile_visibility=ProfileVisibility.DISCOVERABLE,
+            consent_version="social_meet_identity_v1",
+            consented_at=datetime(2026, 7, 20, 10, 0, tzinfo=UTC),
+            can_publish_profile=True,
+            display_name="Valgt navn",
+        )
 
     def get_public_profile(
         self,
@@ -201,3 +215,94 @@ def _public_profile(profile_id: UUID) -> PublicSocialMeetProfile:
         profile_visibility=ProfileVisibility.DISCOVERABLE,
         profile_updated_at=datetime(2026, 7, 20, 12, 0, tzinfo=UTC),
     )
+
+
+def test_database_connection_failure_is_safe_retryable_response(caplog) -> None:
+    from sqlalchemy.exc import OperationalError
+
+    app = create_app(
+        Settings(environment="test", cors_allowed_origins="https://paradispartiet.github.io")
+    )
+    principal = AuthPrincipal(user_id=uuid4())
+    app.dependency_overrides[get_current_user] = lambda: principal
+
+    # The actual API dependency encounters the same connection failure seen in Render.
+    def unavailable_service():
+        raise OperationalError(
+            "select confidential",
+            {"test": "sensitive-value"},
+            OSError("(ECIRCUITBREAKER) too many authentication failures secret-marker"),
+        )
+
+    app.dependency_overrides[get_social_meet_identity_service] = unavailable_service
+    client = TestClient(app, raise_server_exceptions=False)
+    response = client.get(
+        "/api/v1/social-meet/me", headers={"Origin": "https://paradispartiet.github.io"}
+    )
+
+    assert response.status_code == 503
+    assert response.json()["detail"]["code"] == "database_unavailable"
+    assert response.headers["access-control-allow-origin"] == "https://paradispartiet.github.io"
+    assert response.headers["X-Request-ID"]
+    for sensitive in ("secret-marker", "sensitive-value", "select confidential"):
+        assert sensitive not in response.text
+        assert sensitive not in caplog.text
+    assert "database_connection_blocked" in caplog.text
+
+
+def test_own_display_name_update_uses_auth_and_narrow_preview_payload() -> None:
+    client, service = _client()
+    response = client.put(
+        "/api/v1/social-meet/profile/display-name",
+        json={
+            "displayName": "  Valgt navn  ",
+            "expectedDisplayName": "Historieutforsker",
+            "expectedProfileId": str(service.profile_id),
+            "previewConfirmed": True,
+        },
+    )
+    assert response.status_code == 200
+    assert response.json()["displayName"] == "Valgt navn"
+    assert service.last_name_update is not None
+    assert service.last_profile is None
+
+
+def test_display_name_update_rejects_contact_and_arbitrary_fields_before_service() -> None:
+    client, service = _client()
+    base = {
+        "displayName": "Valgt navn",
+        "expectedDisplayName": "Historieutforsker",
+        "expectedProfileId": str(service.profile_id),
+        "previewConfirmed": True,
+    }
+    for invalid in (
+        {"displayName": "someone@example.test"},
+        {"displayName": "https://example.test"},
+        {"displayName": "+47 123 45 678"},
+        {"displayName": "<script>"},
+        {"displayName": "Ada\nOther"},
+        {"displayName": ""},
+        {"displayName": "x" * 41},
+        {"userId": str(uuid4())},
+        {"profileVisibility": "private"},
+        {"gps": True},
+    ):
+        response = client.put("/api/v1/social-meet/profile/display-name", json={**base, **invalid})
+        assert response.status_code == 422
+        assert service.last_name_update is None
+        assert "someone@example.test" not in response.text
+
+
+def test_display_name_endpoint_rejects_anonymous_authentication() -> None:
+    app = create_app(Settings(environment="test"))
+    client = TestClient(app)
+    response = client.put(
+        "/api/v1/social-meet/profile/display-name",
+        json={
+            "displayName": "Valgt navn",
+            "expectedProfileId": str(uuid4()),
+            "expectedDisplayName": "Historieutforsker",
+            "previewConfirmed": True,
+        },
+    )
+    assert response.status_code == 401

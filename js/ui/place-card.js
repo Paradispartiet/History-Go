@@ -149,6 +149,7 @@ function normalizePlaceCardStringList(value) {
 
 
 function normalizePlaceCardForNa(place) {
+  place = localizedDigitalProfilePlace(place, "for_na");
   const data = (place?.for_na && typeof place.for_na === "object") ? place.for_na : null;
   if (!data) return null;
 
@@ -171,7 +172,18 @@ function normalizePlaceCardForNa(place) {
 }
 
 
+// Late round callers can receive a canonical index row. Only an exact
+// source-bound PT profile can replace the display copy; this does not make
+// a hidden task/training round available or change any gameplay fields.
+function localizedDigitalProfilePlace(place, root) {
+  if (window.HG_I18N?.getLang?.() !== "pt" || !/^criciuma_[a-z0-9_]+$/.test(String(place?.id || ""))) return place;
+  const canonical = window.HGPlaceOpen?.getPlace?.(place.id) || place;
+  const view = window.HG_I18N?.localizePlace?.(canonical) || canonical;
+  return view[root] !== canonical[root] ? view : place;
+}
+
 function normalizePlaceCardTasksProfile(place) {
+  place = localizedDigitalProfilePlace(place, "tasks_profile");
   const data = (place?.tasks_profile && typeof place.tasks_profile === "object") ? place.tasks_profile : null;
   if (!data) return null;
 
@@ -199,6 +211,7 @@ function normalizePlaceCardTasksProfile(place) {
 }
 
 function normalizePlaceCardTrainingProfile(place) {
+  place = localizedDigitalProfilePlace(place, "training_profile");
   const data = (place?.training_profile && typeof place.training_profile === "object") ? place.training_profile : null;
   if (!data) return null;
 
@@ -586,6 +599,13 @@ function resolvePlaceCardNameById(placeId) {
 }
 
 function normalizePlaceCardNatureProfile(place) {
+  // The late Nature-map bridge may pass the unlocalized index row after
+  // openPlaceCard has rendered. Re-bind only the existing PT display profile.
+  if (window.HG_I18N?.getLang?.() === "pt" && /^criciuma_[a-z0-9_]+$/.test(String(place?.id || ""))) {
+    const canonical = window.HGPlaceOpen?.getPlace?.(place.id) || place;
+    const localized = window.HG_I18N?.localizePlace?.(canonical) || canonical;
+    if (localized.nature_profile !== canonical.nature_profile) place = localized;
+  }
   const raw = place?.nature_profile && typeof place.nature_profile === "object"
     ? place.nature_profile
     : null;
@@ -1925,7 +1945,8 @@ if (peopleEl) {
     .map(p => {
       // Rundingen er en kort inngang til personprofilen. Den fulle popupDesc-en
       // eies av personpopupen og skal ikke brukes som teaser her.
-      const personDesc = String(p.desc || "").trim();
+      const personView = window.HG_I18N?.localizePerson?.(p) || p;
+      const personDesc = String(personView.desc || "").trim();
       const personImage = String(p.cardImage || p.imageCard || p.image || "").trim();
       const isIllustration = Boolean(personImage) && (p?.imageMeta?.assetKind === "illustration" || p?.imageKind === "illustration" || p?.imageMeta?.mediaType === "editorial_illustration" || p?.imageMeta?.source === "history_go_editorial_illustration");
       const imageAlt = isIllustration ? `Illustrasjon av ${p.name || "person"}` : (p.name || "");

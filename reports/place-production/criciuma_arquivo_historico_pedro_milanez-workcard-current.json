@@ -8,12 +8,12 @@
     "status": "PASS",
     "place_id": "criciuma_arquivo_historico_pedro_milanez",
     "category": "historie",
-    "recorded_at": "2026-12-17T06:10:09.595Z",
+    "recorded_at": "2026-12-25T05:42:26.077Z",
     "rule": "Files must be read in full before this evidence is recorded; hashes prove freshness, not comprehension.",
     "files": [
       {
         "path": "docs/PLACE_PRODUCTION_CHECKLIST.md",
-        "sha256": "9c2bb88aff71de21cfa366094dbaceb4976e0aeadbae78c8b4408665e4df67a2"
+        "sha256": "e3439d29b9a387e622c5840f69e3caac1377b1304d48206cbeb57a5112b27fe7"
       },
       {
         "path": "docs/PLACE_PRODUCTION_CHECKLIST_REFERENCE_V1.md",
@@ -71,6 +71,49 @@
         "confirmed_production_profile",
         "final_content_plan"
       ]
+    }
+  },
+  "objects_materialization_v737": {
+    "objectsMainFunction": "Arkivet bevarer fysiske historiske dokumenter. Aviseksemplarene viser to ulike historiske tider og skiller papirets dokumentform fra digital tilgang.",
+    "acceptedNew": 2,
+    "preservedExisting": 3,
+    "holdbacks": "Ingen eksakt fysisk lagringstilstand, dimensjoner, besøksadgang eller uavklart bildebruk. Tidligere tre fotografier beholdes. Ingen ny person eller historisk hendelse avledet fra avisartikler.",
+    "rights": "Kun kildehenvisning til stabile kommunale katalogvisninger. Ingen skjermbilder/avisfotografier/mastetopp/artikkeltekst kopiert til repo. To originale tydelig merkede symbolillustrasjoner.",
+    "ownerControl": "Object er det identifiserte fysiske eksemplaret; Hemeroteca som digital tjeneste er ikke objektet.",
+    "sources": {
+      "folha": {
+        "stablePublicUrl": "https://viva.criciuma.sc.gov.br/hemeroteca/visualizar/c8987d73-e0a7-4cb3-9d26-d862a3b3c0f8",
+        "page": 1,
+        "pdfPagesVisible": 12,
+        "masthead": "Folha do Povo",
+        "issue": 2,
+        "date": "1951-01-08",
+        "observed": "Live official embedded PDF viewer; 175% masthead readable, issue 2, Criciúma, 8 de Janeiro 1951. Irregular missing/white area along left lower edge of scan. Exact physical cause and dimensions not known."
+      },
+      "tribuna": {
+        "stablePublicUrl": "https://viva.criciuma.sc.gov.br/hemeroteca/visualizar/485a7f7e-6203-4bb0-ae0b-b1e8ba187bfa",
+        "page": 1,
+        "pdfPagesVisible": 12,
+        "masthead": "Tribuna Criciumense",
+        "issue": 2776,
+        "date": "2000-01-10",
+        "observed": "Live official embedded PDF viewer; at 150% masthead reads segunda-feira, 10 de Janeiro de 2000, ano XLV, nº 2776. Front page of printed local newspaper scanned; no direct reuse of printed image or masthead design."
+      }
+    },
+    "status": "PASS local source, runtime, actual guest mobile/tablet views and visual inspection; production gates pending",
+    "actualQA": {
+      "widths": [
+        390,
+        820
+      ],
+      "objectRows": 10,
+      "newObjectZooms": 4,
+      "quizQuestions": 20,
+      "pageErrors": 0,
+      "visits": 0,
+      "GPS_targets": 0,
+      "physicalApproval": false,
+      "actualPhysicalIPad": false
     }
   }
 }

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
@@ -126,6 +127,21 @@ class DiscoveryFeatureGate:
     enabled: bool
     rollout_percent: int
     allowed_profile_ids: frozenset[UUID]
+
+
+def discovery_gate_allows(gate: DiscoveryFeatureGate, profile_id: UUID) -> bool:
+    """Use the same governed rollout decision for discovery and new invitations."""
+    if not gate.enabled:
+        return False
+    if profile_id in gate.allowed_profile_ids:
+        return True
+    if gate.rollout_percent <= 0:
+        return False
+    if gate.rollout_percent >= 100:
+        return True
+    digest = hashlib.sha256(b"history-go-spotmeeting-discovery-v1" + profile_id.bytes).digest()
+    bucket = int.from_bytes(digest[:8], "big") % 100
+    return bucket < gate.rollout_percent
 
 
 @dataclass(frozen=True, slots=True)

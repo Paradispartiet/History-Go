@@ -179,10 +179,37 @@
     return `<div class="pc-onsite-surface" ${SURFACE_ATTR}="${esc(placeId)}" ${POLICY_ATTR}="${esc(policyVersion)}"><div class="pc-onsite-actions" role="group" aria-label="Stedsfunksjoner">${buttons.join("")}</div></div>`;
   }
 
+  function unifiedPortalButton() {
+    return typeof global.HGAreaPortal?.open === "function" ? document.getElementById("hgAreaPortalButton") : null;
+  }
+
+  function syncUnifiedEventCount(place) {
+    const portal = unifiedPortalButton();
+    if (!portal) return;
+    const activeCard = document.getElementById("placeCard");
+    const active = place && activeCard?.getAttribute("aria-hidden") !== "true";
+    const count = active ? (global.HGAreaPortal.countForPlace?.(place.id) ?? eventsForPlace(place.id).length) : 0;
+    let badge = portal.querySelector("[data-hg-area-event-count]");
+    if (!badge && count > 0) {
+      badge = document.createElement("span");
+      badge.setAttribute("data-hg-area-event-count", "1");
+      badge.setAttribute("aria-hidden", "true");
+      portal.append(badge);
+    }
+    if (badge) {
+      badge.textContent = count ? String(count) : "";
+      badge.hidden = !count;
+    }
+    portal.setAttribute("aria-label", count ? "Her og nå · " + count + " kommende arrangementer ved " + text(place.name || place.id) : "Her og nå");
+  }
+
   function syncFooterActions(place, force = false) {
     const footer = document.getElementById("pcOnSiteFooter");
     if (!footer) return;
     const placeId = text(place?.id);
+    const unified = Boolean(unifiedPortalButton());
+    syncUnifiedEventCount(place);
+    footer.setAttribute("aria-label", unified ? "Møtes" : "Events og Møtes");
     footer.hidden = !placeId;
     if (!placeId) {
       footer.replaceChildren();
@@ -190,10 +217,10 @@
     }
     const existing = footer.querySelector(`[${SURFACE_ATTR}]`);
     if (!force && existing?.getAttribute(SURFACE_ATTR) === placeId
-      && existing?.getAttribute(POLICY_ATTR) === policyVersion) return;
+      && existing?.getAttribute(POLICY_ATTR) === policyVersion && existing?.dataset.hgUnifiedEvents === String(unified)) return;
     const count = eventsForPlace(placeId).length;
-    const buttons = CORE_SHORTCUTS.map(actionId => button(actionId, placeId, actionId === "events" ? count : 0));
-    footer.innerHTML = `<div class="pc-onsite-surface" ${SURFACE_ATTR}="${esc(placeId)}" ${POLICY_ATTR}="${esc(policyVersion)}">${buttons.join("")}</div>`;
+    const buttons = CORE_SHORTCUTS.filter(action => !unified || action !== "events").map(actionId => button(actionId, placeId, actionId === "events" ? count : 0));
+    footer.innerHTML = `<div class="pc-onsite-surface" ${SURFACE_ATTR}="${esc(placeId)}" ${POLICY_ATTR}="${esc(policyVersion)}" data-hg-unified-events="${unified}">${buttons.join("")}</div>`;
   }
 
   function ensureBelowCollections() {
@@ -321,7 +348,7 @@
     observer = new MutationObserver(() => decorate());
     observer.observe(card, {
       attributes: true,
-      attributeFilter: ["data-current-place-id"],
+      attributeFilter: ["data-current-place-id", "aria-hidden"],
       childList: true,
       subtree: true
     });

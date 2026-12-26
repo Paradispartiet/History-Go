@@ -20,11 +20,12 @@ async function run() {
   const win = dom.window;
   let published = false;
   let publishCalls = 0;
+  const discoveryModes = [];
   win.HG_Spotmeeting = {};
   win.HG_SocialMeetBackend = {
     backendMode: () => 'fastapi',
     getMyProfile: async () => ({ ok: true, profile: { profileVisibility: published ? 'discoverable' : 'draft' } }),
-    discoverCandidates: async () => ({ ok: false, reason: 'backend_not_enabled', suggestions: [] })
+    discoverCandidates: async (_context, options) => { discoveryModes.push(options.mode); return { ok: false, reason: 'backend_not_enabled', suggestions: [] }; }
   };
   win.HG_SocialMeetProfileBridge = {
     publish: async () => {
@@ -54,6 +55,11 @@ async function run() {
   await tick(win);
   assert.equal(publishCalls, 1, 'Only a deliberate click publishes the profile');
   assert(sheet.querySelector('[data-hg-place-status-set]'), 'After publication a separate, voluntary place-status action becomes available');
+  assert.match(sheet.textContent, /Midlertidig stedsstatus er ikke aktivert på serveren ennå/);
+  assert.equal(discoveryModes.at(-1), 'place_status');
+  sheet.querySelector('[data-hg-spotmeeting-action="match"]').click();
+  await tick(win);
+  assert.equal(discoveryModes.at(-1), 'match');
   assert.match(sheet.textContent, /Personmatching er ikke aktivert på serveren ennå/);
   assert.equal(win.document.querySelector('input[type="text"]'), null, 'No free-text person search or GPS fields');
   dom.window.close();
@@ -82,3 +88,4 @@ async function run() {
 }
 
 run().catch(error => { console.error(error); process.exitCode = 1; });
+

@@ -270,6 +270,15 @@ test("Contextual People: curated groups, neutral year fallback, canonical action
     img.dispatchEvent(new window.Event("error"));
     assert.equal(person.querySelector("img"), null);
     assert.equal(person.querySelector(".pc-people-context-portrait span").hidden, false);
+    // Late image metadata hydration updates the live group without detaching
+    // the reading surface or losing the player's open state.
+    list.querySelector('[data-person="p1"] img').setAttribute("src","/anna-reviewed.webp");
+    await flush();
+    assert.equal(groupHost("learning").querySelector("details"),group,"same group survives image hydration");
+    assert.equal(group.isConnected,true);
+    assert.equal(group.open,true);
+    assert.equal(group.querySelector("summary img").getAttribute("src"),"/anna-reviewed.webp");
+    assert.equal(group.querySelector('[data-pc-people-context-person="p1"] img').getAttribute("src"),"/anna-reviewed.webp");
     // Late-hydrated editorial section moves only its curated group.
     const stories = document.createElement("section");
     stories.dataset.hgPlaceSheetSection = "stories";
@@ -303,3 +312,4 @@ test("Contextual People: curated groups, neutral year fallback, canonical action
     window.close();
   }
 });
+

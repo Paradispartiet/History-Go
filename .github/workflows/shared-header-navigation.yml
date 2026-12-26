@@ -11,6 +11,11 @@ on:
       - "css/universal-header-nav.css"
       - "scripts/check-universal-header-navigation.mjs"
       - "tests/shared-header-navigation-browser.test.mjs"
+      - "tests/profile-card-contract.test.mjs"
+      - "js/ui/profile-card.js"
+      - "js/ui/mini-profile.js"
+      - "css/profile-card.css"
+      - "js/ui/personal-collection-v1.js"
       - ".github/workflows/shared-header-navigation.yml"
       - "index.html"
       - "profile.html"
@@ -39,6 +44,8 @@ jobs:
         run: node scripts/check-universal-header-navigation.mjs
       - name: Verify Lesespor popup navigation and async isolation
         run: node --test tests/lesespor-contextual-navigation.test.mjs
+      - name: Verify profile card controller contract
+        run: node --test tests/profile-card-contract.test.mjs
 
   browser-navigation:
     runs-on: ubuntu-latest
@@ -50,6 +57,7 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
-      - name: Check back link on 390px mobile and 1440px desktop
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Check shared headers and ProfileCard on phone, tablet and desktop
         run: node tests/shared-header-navigation-browser.test.mjs
+

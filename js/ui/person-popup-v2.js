@@ -52,6 +52,14 @@
     return out;
   }
 
+  function profileLabel(key, fallback) {
+    return global.HG_I18N?.t?.("ui.person.profile." + key, fallback) ?? fallback;
+  }
+
+  function profileTag(value) {
+    return profileLabel("tag." + text(value).toLowerCase(), humanize(value));
+  }
+
   function humanize(value) {
     const cleaned = text(value).replaceAll("_", " ").replace(/\s+/g, " ");
     if (!cleaned) return "";
@@ -162,8 +170,8 @@
     const born = birthLabel(person);
     const died = deathLabel(person);
     if (born && died) return `${born} – ${died}`;
-    if (born) return `Født ${born}`;
-    if (died) return `Død ${died}`;
+    if (born) return `${profileLabel("born", "Født")} ${born}`;
+    if (died) return `${profileLabel("dead", "Død")} ${died}`;
     return "";
   }
 
@@ -171,14 +179,14 @@
     const kind = firstText(person?.kindLabel, person?.occupation, person?.profession, person?.role);
     if (kind) return humanize(kind);
     const legacy = firstText(person?.kind);
-    if (legacy === "ikon") return "Ikon";
-    if (legacy === "institusjonsbærer") return "Institusjonsbærer";
-    if (legacy === "kontekst") return "Kontekstperson";
+    if (legacy === "ikon") return profileLabel("icon", "Ikon");
+    if (legacy === "institusjonsbærer") return profileLabel("institution", "Institusjonsbærer");
+    if (legacy === "kontekst") return profileLabel("context", "Kontekstperson");
     return humanize(legacy);
   }
 
   function categoryLabel(person) {
-    return humanize(firstText(person?.category, person?.categoryId, list(person?.tags)[0]));
+    return profileTag(firstText(person?.category, person?.categoryId, list(person?.tags)[0]));
   }
 
   function personWorks(person) {
@@ -270,7 +278,7 @@
     if (!works.length) return "";
     return `
       <section class="hg-section hg-person-section hg-person-works-section">
-        <h3>Verk og bidrag</h3>
+        <h3>${escapeHtml(profileLabel("works", "Verk og bidrag"))}</h3>
         <div class="hg-person-work-grid">
           ${works.map(work => `
             <article class="hg-person-work-card">
@@ -284,14 +292,14 @@
     `;
   }
 
-  function renderProfileBlock(title, values) {
+  function renderProfileBlock(title, values, renderValue = humanize) {
     const items = uniqueStrings(values);
     if (!items.length) return "";
     return `
       <section class="hg-section hg-person-section hg-person-profile-block">
         <h3>${escapeHtml(title)}</h3>
         <div class="hg-person-chip-list">
-          ${items.map(item => `<span class="hg-person-chip">${escapeHtml(humanize(item))}</span>`).join("")}
+          ${items.map(item => `<span class="hg-person-chip">${escapeHtml(renderValue(item))}</span>`).join("")}
         </div>
       </section>
     `;
@@ -301,7 +309,7 @@
     if (!places.length) return "";
     return `
       <section class="hg-section hg-person-section hg-person-places-section">
-        <h3>Steder</h3>
+        <h3>${escapeHtml(profileLabel("places", "Steder"))}</h3>
         <div class="hg-person-place-grid">
           ${places.map(place => {
             const name = firstText(place?.name, place?.title, place?.id);
@@ -329,7 +337,7 @@
     if (!relations.length || !renderRow) return "";
     return `
       <section class="hg-section hg-person-section hg-person-relations-section">
-        <h3>Tilknytninger</h3>
+        <h3>${escapeHtml(profileLabel("relations", "Tilknytninger"))}</h3>
         <ul class="hg-rel-list hg-person-relations-list">
           ${relations.map(relation => renderRow(relation)).join("")}
         </ul>
@@ -412,7 +420,7 @@
     if (!sources.length) return "";
     return `
       <section class="hg-section hg-person-section hg-person-sources-section">
-        <h3>Kilder og videre lesning</h3>
+        <h3>${escapeHtml(profileLabel("sources", "Kilder og videre lesning"))}</h3>
         <div class="hg-person-source-list">
           ${sources.map((source, index) => {
             const url = safeHttpUrl(source.url);
@@ -453,11 +461,11 @@
 
     return `
       <section class="hg-section hg-person-section hg-person-knowledge-section">
-        <h3>Kunnskap</h3>
+        <h3>${escapeHtml(profileLabel("knowledge", "Kunnskap"))}</h3>
         ${groups}
         ${trivia.length ? `
           <div class="hg-person-knowledge-group">
-            <h4>Funfacts</h4>
+            <h4>${escapeHtml(profileLabel("funfacts", "Funfacts"))}</h4>
             <ul>${trivia.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
           </div>
         ` : ""}
@@ -471,7 +479,7 @@
     if (!renderList) return "";
     return `
       <section class="hg-section hg-person-section hg-person-observations-section">
-        <h3>Observasjoner</h3>
+        <h3>${escapeHtml(profileLabel("observations", "Observasjoner"))}</h3>
         ${renderList(observations)}
       </section>
     `;
@@ -564,13 +572,13 @@
     const portraitAlt = editorialIllustration ? `Illustrasjon av ${name}` : name;
 
     const facts = [
-      renderFact("Rolle", role),
-      renderFact("Liv", lifeLabel(person)),
-      renderFact("Fødested", birthplace),
-      renderFact("Virkested", activePlace),
-      renderFact("Nøkkelår", anchorYear),
-      renderFact("Verk", works.length ? String(works.length) : ""),
-      renderFact("Steder", places.length ? String(places.length) : "")
+      renderFact(profileLabel("role", "Rolle"), role),
+      renderFact(profileLabel("life", "Liv"), lifeLabel(person)),
+      renderFact(profileLabel("birthplace", "Fødested"), birthplace),
+      renderFact(profileLabel("activePlace", "Virkested"), activePlace),
+      renderFact(profileLabel("anchorYear", "Nøkkelår"), anchorYear),
+      renderFact(profileLabel("worksCount", "Verk"), works.length ? String(works.length) : ""),
+      renderFact(profileLabel("places", "Steder"), places.length ? String(places.length) : "")
     ].filter(Boolean).join("");
 
     const renderStories = helper("renderStoriesSection");
@@ -578,7 +586,7 @@
       <article class="hg-modal hg-person-popup-v2">
         <header class="hg-modal-header hg-person-popup-header">
           <div class="hg-person-popup-heading">
-            <p class="hg-person-popup-eyebrow">${escapeHtml(category || "Person")}</p>
+            <p class="hg-person-popup-eyebrow">${escapeHtml(category || profileLabel("person", "Person"))}</p>
             <h2 class="hg-popup-name hg-modal-title">${escapeHtml(name)}</h2>
             ${role ? `<p class="hg-modal-meta">${escapeHtml(role)}</p>` : ""}
           </div>
@@ -588,28 +596,28 @@
           <section class="hg-person-hero">
             <div class="hg-person-hero-media is-missing" data-person-hero-media>
               <img class="hg-person-hero-image" data-person-hero-image alt="${escapeAttr(portraitAlt)}" hidden>
-              ${editorialIllustration ? `<small class="hg-person-portrait-kind">Illustrasjon</small>` : ""}
+              ${editorialIllustration ? `<small class="hg-person-portrait-kind">${escapeHtml(profileLabel("illustration", "Illustrasjon"))}</small>` : ""}
               <div class="hg-person-hero-placeholder">
                 <strong>${escapeHtml(initials)}</strong>
                 <span>${escapeHtml(name)}</span>
-                <small>Portrett ikke registrert</small>
+                <small>${escapeHtml(profileLabel("portraitMissing", "Portrett ikke registrert"))}</small>
               </div>
             </div>
 
             <div class="hg-person-overview">
               ${showLead ? `<p class="hg-person-lead">${escapeHtml(shortDesc)}</p>` : ""}
               ${facts ? `<div class="hg-person-facts">${facts}</div>` : ""}
-              <div class="hg-person-actions" aria-label="Personhandlinger">
-                <button type="button" class="hg-quiz-btn hg-person-quiz-btn" data-quiz="${escapeAttr(person?.id)}" data-person-quiz hidden>Quiz</button>
-                <button type="button" class="hg-person-action-btn" data-chat-person="${escapeAttr(person?.id)}">💬 Samtale</button>
-                <button type="button" class="hg-person-action-btn" data-note-person="${escapeAttr(person?.id)}">📝 Notat</button>
+              <div class="hg-person-actions" aria-label="${escapeAttr(profileLabel("actions", "Personhandlinger"))}">
+                <button type="button" class="hg-quiz-btn hg-person-quiz-btn" data-quiz="${escapeAttr(person?.id)}" data-person-quiz hidden>${escapeHtml(profileLabel("quiz", "Quiz"))}</button>
+                <button type="button" class="hg-person-action-btn" data-chat-person="${escapeAttr(person?.id)}">💬 ${escapeHtml(profileLabel("conversation", "Samtale"))}</button>
+                <button type="button" class="hg-person-action-btn" data-note-person="${escapeAttr(person?.id)}">📝 ${escapeHtml(profileLabel("note", "Notat"))}</button>
               </div>
             </div>
           </section>
 
           ${fullText ? `
             <section class="hg-section hg-person-section hg-person-about-section">
-              <h3>Om personen</h3>
+              <h3>${escapeHtml(profileLabel("about", "Om personen"))}</h3>
               <div class="hg-person-longread">${renderParagraphs(fullText)}</div>
             </section>
           ` : ""}
@@ -617,9 +625,9 @@
           ${renderWorks(works)}
 
           <div class="hg-person-profile-grid">
-            ${renderProfileBlock("Utdanning", education)}
-            ${renderProfileBlock("Materialer", materials)}
-            ${renderProfileBlock("Temaer", themes)}
+            ${renderProfileBlock(profileLabel("education", "Utdanning"), education)}
+            ${renderProfileBlock(profileLabel("materials", "Materialer"), materials)}
+            ${renderProfileBlock(profileLabel("themes", "Temaer"), themes, profileTag)}
           </div>
 
           ${renderPlaces(places)}

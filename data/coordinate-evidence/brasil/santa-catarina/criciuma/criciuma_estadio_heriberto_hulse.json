@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_estadio_heriberto_hulse",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_02/criciuma_estadio_heriberto_hulse.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.684355000000004,
+    "lon": -49.36766599999997,
+    "r": 165,
+    "coordStatus": "verified_geometry",
+    "coordSource": "Klubbens eget stadionkartpunkt, bekreftet inne i navngitt OpenStreetMap way 109084498 v23",
+    "coordType": "sports_stadium_area_anchor",
+    "coordNote": "Klubbens offisielle markør mapEstadio ligger inne i den navngitte stadionflaten. Eldre punkt er 6,13 m fra dette punktet. Klubb og kommune oppgir Rua Treze de Maio 1947, mens OSM oppgir nummer 3522; offisiell adresse beholdes som identitet, ikke som inngang. Arealpunkt for digital visning, ikke ganginngang, besøksmål eller GPS. Fysisk besøk fortsatt sperret og radius uendret."
+  },
+  "previousCoordinate": {
+    "lat": -28.6843,
+    "lon": -49.36767,
+    "r": 165,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_foundation_candidate:openstreetmap_way_109084498",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Det arvede punktet ligger inne på spillebanen. Det brukes ikke som kart- eller besøksanker. Klubbens kontaktadresse og porter omtalt på kampdag dokumenterer ikke ordinær ganginngang."
+  },
+  "scope": "Digital area anchor for existing roster entry only; no physical visit or access",
+  "identity": {
+    "currentName": "Estádio Heriberto Hülse",
+    "resolvedIdentity": "Estádio Heriberto Hülse operated by Criciúma Esporte Clube in Comerciário; not the training centre.",
+    "identityStatus": "resolved",
+    "locatorTypeCandidate": "poi",
+    "requiresSplit": false
+  },
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/109084498",
+      "version": 23,
+      "timestamp": "2024-06-02T08:21:00Z",
+      "role": "Named closed stadium area, independent supporting geometry only",
+      "sha256": "9cbaa6dc6f615d10fa441a2287e622fff9af2a3bf673d82d37588808fda52cdb",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://www.criciumaec.com.br/estrutura/heriberto-hulse/",
+      "role": "Club official stadium identity and contact address, not an entrance",
+      "sha256": "47e3283d1449f74302b69ca872e2a436df93632c4914ca87fbdf54e798d1fa0d"
+    },
+    {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/4",
+      "role": "Municipal tourism identity and official street number, not entrance",
+      "sha256": "801c21784bc2a4938e350954e6f27feb31a135bbd22e1f15087d0b88e77a16bb"
+    },
+    {
+      "url": "https://www.criciuma.com.br/wp-content/themes/criciuma26/assets/js/legacy-structure-map.js",
+      "role": "Official mapEstadio area-point from club site map script, independently within named OSM stadium outline",
+      "sha256": "7d1aefcc6d6cacf529c9cf3809b7cb84c9ee98c09d39b3da2dc395866d1f9ed1"
+    }
+  ],
+  "sourceResponseSha256": "9cbaa6dc6f615d10fa441a2287e622fff9af2a3bf673d82d37588808fda52cdb",
+  "geoEvidence": {
+    "polygon": [
+      [
+        -49.3676296,
+        -28.6835281
+      ],
+      [
+        -49.3685846,
+        -28.6842957
+      ],
+      [
+        -49.3686211,
+        -28.6845929
+      ],
+      [
+        -49.3685047,
+        -28.6846901
+      ],
+      [
+        -49.3680693,
+        -28.6850771
+      ],
+      [
+        -49.3676969,
+        -28.6850802
+      ],
+      [
+        -49.3667561,
+        -28.6843508
+      ],
+      [
+        -49.3667273,
+        -28.6840794
+      ],
+      [
+        -49.3672922,
+        -28.6835407
+      ],
+      [
+        -49.3676296,
+        -28.6835281
+      ]
+    ],
+    "oldPointInside": true,
+    "officialPointInside": true,
+    "addressConflict": "OSM way addr:housenumber 3522; both club and municipal primary sources 1947. Do not use OSM address as entrance. Independent official map point lies inside named stadium area, no entrance or GPS."
+  },
+  "oldToAnchorM": 6.13,
+  "physicalVisitDisabled": true,
+  "coordRole": "area_anchor",
+  "limits": [
+    "No current public pedestrian entrance verified",
+    "No change to GPS, physical approval, digital opt-in, shared rules or existing radius.",
+    "Club and municipal pages link-only; no photographs reused."
+  ],
+  "previousOwnerBlob": "9d3164f02875f9be64fd2c6f208c1d6879687922"
+}

@@ -1,0 +1,601 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "sport",
+  "targetId": "criciuma_ginasio_walmir_orsi",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1340,
+    "selection_sha256": "c8a1e3b55694cf268650f55d7cffcaabac49f1a1e7e53c4892c1d769814851a1",
+    "category_id": "sport",
+    "target_id": "criciuma_ginasio_walmir_orsi"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/sport/sportpensum_canonical_v4_5.json",
+      "bytes": 34160,
+      "sha256": "54f6ccc00771f61509782dba0ff8d0e98a09c57ac9b6d0309197b7d9221e4dc6",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/sport/emner_sport_canonical_v4_5.json",
+      "bytes": 1053138,
+      "sha256": "7522a2b5a04ada6df95563caf0999b2e6d0c3f2b234ccb371f2d802932eebead",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/sport/fagkart_sport_canonical_v4_5.json",
+      "bytes": 318876,
+      "sha256": "b6223eb1633df526c469cf7b8537fa67209d7ecac050b53665fcdaaa8b4f2bde",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/sport/methods_sport_canonical_v4_5.json",
+      "bytes": 349825,
+      "sha256": "901d00153fbaeb0d2d8eec7fac83c86af21ba70c567bc9ce83add8ac9dc532c0",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/sport/supersetQUIZMAL_sport.json",
+      "bytes": 17126,
+      "sha256": "b6a2c6e2445c9ebc85e2f880e27df561e6a14984465e9791b5cb8ce927550cd9",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/sport/criciuma_ginasio_walmir_orsi.json",
+      "bytes": 13950,
+      "sha256": "7e135deddcef6eb8a6c35b6da2e54307f6d12e19f89aa49a8b31b39b8e8ff165"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_criciuma_ginasio_walmir_orsi.json",
+        "matches": 1,
+        "selection_bytes": 2834,
+        "selection_sha256": "6d3dc2920391b55c3d1aa349cda82788fa8919597d34373aef22835c380ee1d3"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/sport/criciuma_ginasio_walmir_orsi_sets.json",
+  "source_registry": {
+    "l": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2298-26-08-2019.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kommunelov 7.512 om bruk av enkelte offentlige arenaer"
+    },
+    "e": {
+      "url": "https://criciuma.sc.gov.br/noticia/ginasio-municipal-de-criciuma-recebe-os-primeiros-equipamentos-para-o-amistoso-internacional-de-volei/18968",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kommunen om underlaget til volleyballkampen i 2025"
+    },
+    "v": {
+      "url": "https://criciuma.sc.gov.br/noticia/selecao-brasileira-de-novos-vence-a-coreia-do-sul-em-amistoso-internacional-de-volei-em-criciuma/18972",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kommunen om kampen mot Sør-Korea"
+    },
+    "k": {
+      "url": "https://criciuma.sc.gov.br/noticia/open-de-karate-reune-mais-de-250-competidores-no-ginasio-municipal-de-criciuma/20051",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kommunen om det gjennomførte Open Cândido de Karatê"
+    },
+    "b": {
+      "url": "https://www.criciuma.sc.gov.br/noticia/criciuma-estreia-neste-domingo-no-campeonato-catarinense-de-basquete-em-cadeira-de-rodas/19681",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kommunens program for rullestolbasket i 2026"
+    },
+    "n": {
+      "url": "https://www.criciuma.sc.gov.br/noticia/educacao-de-criciuma-homenageia-625-estudantes-da-rede-municipal-em-noite-das-estrelas/20139",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kommunens oppsummering av Noite das Estrelas i 2026"
+    },
+    "l01": {
+      "url": "https://criciuma.sc.gov.br/noticia/selecao-brasileira-de-novos-vence-a-coreia-do-sul-em-amistoso-internacional-de-volei-em-criciuma/18972",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 01"
+    },
+    "l02": {
+      "url": "https://criciuma.sc.gov.br/noticia/ginasio-municipal-de-criciuma-recebe-os-primeiros-equipamentos-para-o-amistoso-internacional-de-volei/18968",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 02"
+    },
+    "l03": {
+      "url": "https://criciuma.sc.gov.br/noticia/ginasio-municipal-de-criciuma-recebe-os-primeiros-equipamentos-para-o-amistoso-internacional-de-volei/18968",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 03"
+    },
+    "l04": {
+      "url": "https://criciuma.sc.gov.br/noticia/ginasio-municipal-de-criciuma-recebe-os-primeiros-equipamentos-para-o-amistoso-internacional-de-volei/18968",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 04"
+    },
+    "l05": {
+      "url": "https://criciuma.sc.gov.br/noticia/ginasio-municipal-de-criciuma-recebe-os-primeiros-equipamentos-para-o-amistoso-internacional-de-volei/18968",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 05"
+    },
+    "l06": {
+      "url": "https://criciuma.sc.gov.br/noticia/selecao-brasileira-de-novos-vence-a-coreia-do-sul-em-amistoso-internacional-de-volei-em-criciuma/18972",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 06"
+    },
+    "l07": {
+      "url": "https://criciuma.sc.gov.br/noticia/selecao-brasileira-de-novos-vence-a-coreia-do-sul-em-amistoso-internacional-de-volei-em-criciuma/18972",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 07"
+    },
+    "l08": {
+      "url": "https://criciuma.sc.gov.br/noticia/open-de-karate-reune-mais-de-250-competidores-no-ginasio-municipal-de-criciuma/20051",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 08"
+    },
+    "l09": {
+      "url": "https://criciuma.sc.gov.br/noticia/open-de-karate-reune-mais-de-250-competidores-no-ginasio-municipal-de-criciuma/20051",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 09"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/sport/",
+      "data/quizcards/sport/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Resultat og kildebeskrivelse holdes adskilt fra hallkapasitet og adgang. Ingen fasit gjelder dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett skiller anleggets funksjon, kildebelagt bruk og tolkning."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Ubekreftede år og adresser",
+    "Detaljert verneomfang uten originalvedtak"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 6,
+      "emner": 118,
+      "topic_hooks": 60,
+      "methods": 109
+    },
+    "candidate_emner": [
+      {
+        "id": "em_sport_idrettsarena_sted",
+        "title": "Idrettsarena Sted",
+        "score": 100
+      },
+      {
+        "id": "em_sport_inkludering_idrett",
+        "title": "Inkludering Idrett",
+        "score": 100
+      },
+      {
+        "id": "em_sport_regelhandheving",
+        "title": "Regelhandheving",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "dommer_og_autoritet",
+        "title": "Dommer og autoritet",
+        "category_id": "regler_spill_konkurranse",
+        "score": 10
+      },
+      {
+        "id": "inkludering",
+        "title": "Inkludering",
+        "category_id": "inkludering_helse_lek_samfunn",
+        "score": 10
+      },
+      {
+        "id": "stadion_som_minne",
+        "title": "Stadion som minne",
+        "category_id": "arenaer_steder_groundhopper",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "arenaer_steder_groundhopper",
+      "regler_spill_konkurranse",
+      "inkludering_helse_lek_samfunn"
+    ],
+    "emne_ids": [
+      "em_sport_idrettsarena_sted",
+      "em_sport_inkludering_idrett",
+      "em_sport_regelhandheving"
+    ],
+    "topic_hook_ids": [
+      "stadion_som_minne"
+    ],
+    "method_ids": [
+      "met_sport_hallanalyse",
+      "met_sport_arenaanalyse"
+    ],
+    "thinker_ids": [
+      "john_bale"
+    ],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Vennskapskampen mot Sør-Korea ble spilt i den kommunale hallen.",
+      "source_ids": [
+        "l01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_idrettsarena_sted"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Hallen hadde tregulv som underlag for volleyballbanen.",
+      "source_ids": [
+        "l02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_idrettsarena_sted"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunen mottok gummibelegg til kampgulvet.",
+      "source_ids": [
+        "l03"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_idrettsarena_sted"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunen oppgir at beleggtypen brukes i det brasilianske volleyballforbundets offisielle konkurranser.",
+      "source_ids": [
+        "l04"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_idrettsarena_sted"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Belegget ble omtalt som oransje og grønt før kampen.",
+      "source_ids": [
+        "l05"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_idrettsarena_sted"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Brasils utviklingslandslag slo Sør-Korea 3–1 i sett.",
+      "source_ids": [
+        "l06"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_regelhandheving"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_floor",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Forhåndsomtalen beskriver et kampbelegg over det faste gulvet, ikke et permanent gulvskifte.",
+      "source_ids": [
+        "e"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_idrettsarena_sted"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_07",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kampen innledet en serie på fire oppgjør mellom lagene i delstaten.",
+      "source_ids": [
+        "l07"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_regelhandheving"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_08",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Open Cândido de Karatê samlet mer enn 250 deltakere i hallen i 2026.",
+      "source_ids": [
+        "l08"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_inkludering_idrett"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_09",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Turneringen markerte 45 års virke for trener João Batista Cândido.",
+      "source_ids": [
+        "l09"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_inkludering_idrett"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_discipline",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunens turneringsreferat skiller mellom kata og kumite.",
+      "source_ids": [
+        "k"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_regelhandheving"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_status",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Forhåndssaken beskriver planlegging og utstyr, mens kampreferatet bekrefter at kampen ble gjennomført og oppgir resultatet.",
+      "source_ids": [
+        "e",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_regelhandheving"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_award",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Turneringsreferatet opplyser at de tre fremste i hver kategori fikk premier.",
+      "source_ids": [
+        "k"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_regelhandheving"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_cap",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "concept_theory",
+      "statement": "Deltakerantall og godkjent publikumskapasitet gjelder forskjellige grupper og kan ikke byttes om.",
+      "source_ids": [
+        "k"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_inkludering_idrett"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_basket",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Tilgang som er annonsert for én kamp, fastsetter ikke vilkårene for andre arrangementer.",
+      "source_ids": [
+        "b"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_inkludering_idrett"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_record",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "I kampreferatet er 3–1 settresultatet i hele kampen og ikke poengstillingen i et enkelt sett.",
+      "source_ids": [
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_regelhandheving"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_school",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "fact",
+      "statement": "Kommunens oppsummering forteller at hallen ble brukt til å hedre elever ved skoleårets slutt.",
+      "source_ids": [
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_inkludering_idrett"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_sharing",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Regelverket viser vilkårene for bruk, mens arrangementsreferatet viser en gjennomført bruk.",
+      "source_ids": [
+        "l",
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_idrettsarena_sted"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_tatami",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En sammenligning av riggen krever opplysninger om oppsettet for begge arrangementene, ikke bare om bygget.",
+      "source_ids": [
+        "k",
+        "e"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_idrettsarena_sted"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_school-count",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kommunen oppga 625 hedrede elever, ikke det totale antallet tilstedeværende.",
+      "source_ids": [
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_inkludering_idrett"
+    },
+    {
+      "claim_id": "claim_criciuma_ginasio_walmir_orsi_quiz_door",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Arrangementskilder etablerer ikke i seg selv nøyaktig hvor det finnes en trygg offentlig inngang i dag.",
+      "source_ids": [
+        "b",
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_sport_inkludering_idrett"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_criciuma_ginasio_walmir_orsi_samme_gulv_nye_regler",
+      "source_file": "data/stories/stories_criciuma_ginasio_walmir_orsi.json",
+      "summary": "Volleyball, skolefutsal og bordtennis viser hvordan én hall skifter funksjon."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "sport_criciuma_ginasio_walmir_orsi_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_ginasio_walmir_orsi_01",
+        "claim_criciuma_ginasio_walmir_orsi_02",
+        "claim_criciuma_ginasio_walmir_orsi_03",
+        "claim_criciuma_ginasio_walmir_orsi_04",
+        "claim_criciuma_ginasio_walmir_orsi_05",
+        "claim_criciuma_ginasio_walmir_orsi_06",
+        "claim_criciuma_ginasio_walmir_orsi_quiz_floor"
+      ]
+    },
+    {
+      "set_id": "sport_criciuma_ginasio_walmir_orsi_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_ginasio_walmir_orsi_07",
+        "claim_criciuma_ginasio_walmir_orsi_08",
+        "claim_criciuma_ginasio_walmir_orsi_09",
+        "claim_criciuma_ginasio_walmir_orsi_quiz_discipline",
+        "claim_criciuma_ginasio_walmir_orsi_quiz_status",
+        "claim_criciuma_ginasio_walmir_orsi_quiz_award",
+        "claim_criciuma_ginasio_walmir_orsi_quiz_cap"
+      ]
+    },
+    {
+      "set_id": "sport_criciuma_ginasio_walmir_orsi_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_ginasio_walmir_orsi_quiz_basket",
+        "claim_criciuma_ginasio_walmir_orsi_quiz_record",
+        "claim_criciuma_ginasio_walmir_orsi_quiz_school",
+        "claim_criciuma_ginasio_walmir_orsi_quiz_sharing",
+        "claim_criciuma_ginasio_walmir_orsi_quiz_tatami",
+        "claim_criciuma_ginasio_walmir_orsi_quiz_school-count",
+        "claim_criciuma_ginasio_walmir_orsi_quiz_door"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

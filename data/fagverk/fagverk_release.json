@@ -11,7 +11,7 @@
     "schema": "history_go_fagverk_registry_v1",
     "version": "3.17.15",
     "updated_at": "2026-10-28",
-    "content_sha256": "edb32467c1dcab704435566609c5f01c8cec294f603957dfef926ad21afc2c98"
+    "content_sha256": "7f84fd502705df2e41eb1a9252ba617d584ab4b21e3f9195e30e18fe8488a8b6"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "4825bff5d23c3bc14535dd7223226695e6a55db25cb60f6de03f3712ff1df13e"
+    "content_sha256": "8b2fcde29d322411706c43fa54abac941075a7b65659fc87057de82446be7dd3"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 588,
+    "package_file_count": 609,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1452,
+    "referenced_file_count": 1473,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -76,9 +76,9 @@
         "supersetQuizMal"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 129,
+      "package_file_count": 144,
       "required_package_file_count": 4,
-      "optional_package_file_count": 125,
+      "optional_package_file_count": 140,
       "package_files": [
         {
           "path": "data/fag/by/emner_by.json",
@@ -165,6 +165,18 @@
           "content_sha256": "78b0357d888e5781d01b662d427f8d462742218b01e406461f072cbd626953ae"
         },
         {
+          "path": "data/quiz/by/bentsebrua_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.bentsebrua.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "1886961e51764165d4706bfbe5ce7326c8aa65e8fb08fb0e0764d2c72e61c7b8"
+        },
+        {
           "path": "data/quiz/by/birkelunden_sets.json",
           "required": false,
           "fields": [
@@ -187,6 +199,18 @@
           ],
           "exists": true,
           "content_sha256": "aa0c70bf8b2b3a7b02bdd96ae27a8463fd816fc67020d938579349650cababda"
+        },
+        {
+          "path": "data/quiz/by/criciuma_avenida_centenario_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_avenida_centenario.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "13e0d50ad4dfe4c16267bc5d9688b66cf63cda4ae331607dd3a401296944bd6a"
         },
         {
           "path": "data/quiz/by/criciuma_parque_das_nacoes_sets.json",
@@ -271,6 +295,18 @@
           ],
           "exists": true,
           "content_sha256": "66c39736c7abeee60d5b051e70a2e64e9fbb7403710b2da0342389521522c859"
+        },
+        {
+          "path": "data/quiz/by/grunerbrua_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.grunerbrua.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "0b1be0e09923a5ae6b8c3a44d55f7369905f18fa894e7a73b7a77fcdcb7d4e09"
         },
         {
           "path": "data/quiz/by/hammersborg_torg_sets.json",
@@ -391,6 +427,18 @@
           ],
           "exists": true,
           "content_sha256": "eeafc7e8db4a5c195fd00c40c3ab11233f57de91c0cd77e85382731a0a75a96c"
+        },
+        {
+          "path": "data/quiz/by/sagene_brannstasjon_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.sagene_brannstasjon.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "c50bfe99f3189300c807f62e07741feced63a53966bef1194a221269d7f514b9"
         },
         {
           "path": "data/quiz/by/schiollgarden_prinsens_gate_26_sets.json",
@@ -585,6 +633,18 @@
           "content_sha256": "99036c780d1e0d472703e40beeaa3b3e0d63659cb6ef10d6d554b2407dac5a7a"
         },
         {
+          "path": "data/quiz/by/voyenbrua_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.voyenbrua.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "6d9a933122adffda80c055187c457f9b9d73da67731ec8f5ae3be6ccd256cbdc"
+        },
+        {
           "path": "data/quiz/by/vaalerenga_sets.json",
           "required": false,
           "fields": [
@@ -633,6 +693,18 @@
           "content_sha256": "eb525a508a9ae73521c8d5d2ec7023f80a2b91afce42d6ccab825995934ca96a"
         },
         {
+          "path": "data/quiz/production_briefs/by/bentsebrua.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.bentsebrua.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "47c40c19cf409c3143bd530862ac1bfeef19f7b418bcdff605491a911dba7279"
+        },
+        {
           "path": "data/quiz/production_briefs/by/birkelunden.json",
           "required": false,
           "fields": [
@@ -655,6 +727,18 @@
           ],
           "exists": true,
           "content_sha256": "4c097ffd4900a1567e2cc920fdbba70bb941ee90a9a3de2a869c8ee95f9ba5ab"
+        },
+        {
+          "path": "data/quiz/production_briefs/by/criciuma_avenida_centenario.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_avenida_centenario.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "002c6310b9144fe5895237bb69c61bbfc918594c0f175e16afc5d9e330d87e4f"
         },
         {
           "path": "data/quiz/production_briefs/by/criciuma_parque_das_nacoes.json",
@@ -739,6 +823,18 @@
           ],
           "exists": true,
           "content_sha256": "25b32950f4d04fe22fedb115805df02e2687030cf2e7b75c5466dcc11f5cf995"
+        },
+        {
+          "path": "data/quiz/production_briefs/by/grunerbrua.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.grunerbrua.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "98cd02f9c0dedb29cc1980052a5a6ab29b4391d7aeba196948191acd6441fae1"
         },
         {
           "path": "data/quiz/production_briefs/by/hammersborg_torg.json",
@@ -859,6 +955,18 @@
           ],
           "exists": true,
           "content_sha256": "a21927fa3cb16ed0197bc09d6817f45cb8124fa3e5c1ae408ef412664b6664e0"
+        },
+        {
+          "path": "data/quiz/production_briefs/by/sagene_brannstasjon.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.sagene_brannstasjon.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "b94ba426e3ff5194afbd4383cf15d0321c7bd07df0d74edc56d977c9a4c9fa00"
         },
         {
           "path": "data/quiz/production_briefs/by/schiollgarden_prinsens_gate_26.json",
@@ -1065,6 +1173,18 @@
           "content_sha256": "83dcb4688dcb9262af79ddf53939a0285d79d5a1f4d7b502f9c32c609907da03"
         },
         {
+          "path": "data/quiz/production_briefs/by/voyenbrua.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.voyenbrua.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "3dc991e8b8834c1cdeb2d033fc92e8358e2d16e2b4b4734d240dc2f95d6e2514"
+        },
+        {
           "path": "data/quiz/production_briefs/by/vaalerenga.json",
           "required": false,
           "fields": [
@@ -1113,6 +1233,18 @@
           "content_sha256": "6f37f3ac47d73a3b21a7ede877209c06f03743b3c9982e7857ae57bacf90b964"
         },
         {
+          "path": "data/quiz/production_context/by/bentsebrua.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.bentsebrua.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "1fde9c1f5ade2a92a90c959ad2242d71e461e7a6ed184faa7259ace52372cb80"
+        },
+        {
           "path": "data/quiz/production_context/by/birkelunden.json",
           "required": false,
           "fields": [
@@ -1137,6 +1269,18 @@
           "content_sha256": "20b7549d4bff610b612c0a607df8fc8d85818ff88a69e776feeb8b9eec061017"
         },
         {
+          "path": "data/quiz/production_context/by/criciuma_avenida_centenario.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_avenida_centenario.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "352a5da6f58493512515048b3127d64e1ced04a01e0c563bf2a9e14d0f1de689"
+        },
+        {
           "path": "data/quiz/production_context/by/criciuma_parque_das_nacoes.json",
           "required": false,
           "fields": [
@@ -1146,7 +1290,7 @@
             "quizProduction.targets.criciuma_parque_das_nacoes.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "43b0e440d5000a2095103a777ba7491e62779d61a227f34e6647891f7264d6ac"
+          "content_sha256": "02746c81eaa3a09ef29be33a3344e5d461d0954b8a3da2711c85af5429ae9f0e"
         },
         {
           "path": "data/quiz/production_context/by/criciuma_praca_do_congresso.json",
@@ -1158,7 +1302,7 @@
             "quizProduction.targets.criciuma_praca_do_congresso.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "1a52cffc0f3a29e8e28bde74d75b9abf8e9963659215ee237c47caa6243839dd"
+          "content_sha256": "70bf744ddcb25b5d0436fbe5280e0a27355ba824ac844e9bba3e5797b70c7b6a"
         },
         {
           "path": "data/quiz/production_context/by/deichman_bjorvika.json",
@@ -1219,6 +1363,18 @@
           ],
           "exists": true,
           "content_sha256": "9791b9884506fee226d6876e6fdf500f07507a8ebc67525dd01ce4e079be0b2b"
+        },
+        {
+          "path": "data/quiz/production_context/by/grunerbrua.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.grunerbrua.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "ff8320e690562257fab2acf0b06bff960d1695a0e231e637f87ed08d72e2f1ee"
         },
         {
           "path": "data/quiz/production_context/by/hammersborg_torg.json",
@@ -1339,6 +1495,18 @@
           ],
           "exists": true,
           "content_sha256": "0ab8da403395fb813f64108b0e958c7cd0b297adb7da8f9afdd3f0ae0c591291"
+        },
+        {
+          "path": "data/quiz/production_context/by/sagene_brannstasjon.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.sagene_brannstasjon.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "9a96fc6f964f7892b74e3ee1296f4625215771cb192dcb2240a6119fb558ed3a"
         },
         {
           "path": "data/quiz/production_context/by/schiollgarden_prinsens_gate_26.json",
@@ -1545,6 +1713,18 @@
           "content_sha256": "f21c4ce511f04082d202265ed08dc425d88a0fd8d44083bb22bccf37f1eef428"
         },
         {
+          "path": "data/quiz/production_context/by/voyenbrua.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.voyenbrua.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "e76e5b19f58d3bffd14f1ecd0f4670908e1e5fe9b1d98d0c95d5bc4db596624d"
+        },
+        {
           "path": "data/quiz/production_context/by/vaalerenga.json",
           "required": false,
           "fields": [
@@ -1629,20 +1809,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "ba37f990a7b347f6f7502676623778729dcf0fd76df97e4add5302bf4af6e00a",
+      "package_content_sha256": "c341de12b7340c6532647b45baa2f488e4e3eb5f4ad838d81d2128935eac2bb7",
       "chapter_count": 17,
       "module_file_count": 51,
       "brief_file_count": 17,
       "claims_file_count": 17,
       "chapter_referenced_file_count": 102,
       "chapter_content_sha256": "38e5be5259e0aa3d733f4ddeeb46df87769c935ad9dd76cd175f8bb645ee79fa",
-      "referenced_file_count": 231,
+      "referenced_file_count": 246,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "805317c9a4ab6fede4abba048f708ff85dd631f19121e55bca3baaafe97e1d80",
-      "content_sha256": "3605badfc10b984018f53c7e28f80d7277a61cebff5f9a3d3545bc5c3f164271",
+      "structure_sha256": "b4baf6845a655e4c561af7499cce594877471eba4256a76c34d52990f3642651",
+      "content_sha256": "dbed931897cd8ebe52023d28438f6c37d08cea8161b53b108a870dfee2e4bf88",
       "chapters": [
         {
           "chapter_id": "byliv-offentlige-rom",
@@ -2956,9 +3136,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 182,
+      "package_file_count": 185,
       "required_package_file_count": 4,
-      "optional_package_file_count": 178,
+      "optional_package_file_count": 181,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3645,6 +3825,18 @@
           "content_sha256": "d7c5988286a38aec9f5a7e3432f31ce018b29e00511bd45995bd67f4e6d0d9a9"
         },
         {
+          "path": "data/quiz/historie/sagene_folkebad_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.sagene_folkebad.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "6bd52c5bcc4042058a76d85705162420a0a4bcc6555b75a84a750d690581f3ee"
+        },
+        {
           "path": "data/quiz/historie/sagene_skole_sets.json",
           "required": false,
           "fields": [
@@ -4305,6 +4497,18 @@
           "content_sha256": "7d552df173bedb3a2a62e49efa066448f32849933a7063b2434098f0b910c18b"
         },
         {
+          "path": "data/quiz/production_briefs/historie/sagene_folkebad.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.sagene_folkebad.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "b1c5408fb69f078a40993c24ae27d16001464bf0109ac59010f2ac9e13849b34"
+        },
+        {
           "path": "data/quiz/production_briefs/historie/sagene_skole.json",
           "required": false,
           "fields": [
@@ -4530,7 +4734,7 @@
             "quizProduction.targets.criciuma_casa_do_vo_justi.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "e2368660632ed1b8eb4e40cf96fbb10ce0f3dc1c850fd5a88ff898852227694a"
+          "content_sha256": "90b7fcf1a9a291be04a6387bbaab4d690dd67ea3a9397be72c6614a8f301f7e8"
         },
         {
           "path": "data/quiz/production_context/historie/criciuma_catedral_sao_jose.json",
@@ -4542,7 +4746,7 @@
             "quizProduction.targets.criciuma_catedral_sao_jose.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "0018d020f4b74de01ff2bda56612ac902b1d8854adb4d1fbba6e46935dee4b8f"
+          "content_sha256": "5c037412c2b272951e963601812adb5ed48d5db86473e32c1c2ca7b0ab5467d9"
         },
         {
           "path": "data/quiz/production_context/historie/criciuma_cedoc_unesc.json",
@@ -4578,7 +4782,7 @@
             "quizProduction.targets.criciuma_gruta_lourdes.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "ea8b3fc63dd4b2a017492957e112a48ef10ea77002b4cb982a0b17f6ae0085f7"
+          "content_sha256": "5b77e0c22fe64011b7341bd26734f31fb1fa3ba1ae26ed8cb5599e787c7ee279"
         },
         {
           "path": "data/quiz/production_context/historie/criciuma_igreja_nossa_senhora_salete.json",
@@ -4602,7 +4806,7 @@
             "quizProduction.targets.criciuma_memorial_agente_ferroviario_mario_ghisi.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "9a4ef781157dd58104594ee8723a710fa5e5b6eea42ab72f56181561c5d12cdc"
+          "content_sha256": "af2bf9c00178fe1a196aef6f7db104f768c5b8d995fc94eb5ec1f9e2a2337b38"
         },
         {
           "path": "data/quiz/production_context/historie/criciuma_monumento_ao_mineiro.json",
@@ -4614,7 +4818,7 @@
             "quizProduction.targets.criciuma_monumento_ao_mineiro.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "1454f587078d59ae832c27ba56e401b5de7d01979ddd7b3c7df7bf5d9c62fef0"
+          "content_sha256": "e8e3d0402baf151db3cdf0ca7de3f2fa8489c41296569123eaf420bf11c4380e"
         },
         {
           "path": "data/quiz/production_context/historie/criciuma_monumento_as_etnias.json",
@@ -4626,7 +4830,7 @@
             "quizProduction.targets.criciuma_monumento_as_etnias.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "1f432eae72b745ccef956ec4c71090e46eeea5c5756c51c92e59ed990b4ccf60"
+          "content_sha256": "0bc7f2aa192c3215235a0524d464804a19eedf9667c231bf730e5b657f5bf022"
         },
         {
           "path": "data/quiz/production_context/historie/den_gamle_krigsskolen.json",
@@ -4965,6 +5169,18 @@
           "content_sha256": "e3f6845e0435eb0f0ce97f2bde2d3d340632c66f53dd515c9dcdf6a9aec675af"
         },
         {
+          "path": "data/quiz/production_context/historie/sagene_folkebad.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.sagene_folkebad.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "779ca3ee0e080e4f1fe25edff522aa619f91b9a7426e06dcbd8d38522d8ab2f8"
+        },
+        {
           "path": "data/quiz/production_context/historie/sagene_skole.json",
           "required": false,
           "fields": [
@@ -5145,20 +5361,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "e4149c034ae812193796793bcf7d1b63d8892e974946a0cea4a43bf91168d607",
+      "package_content_sha256": "32d6e5652342bfafbcba3d1ad6a3a0c65cf20a76240b90b64887f29d8b759153",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "referenced_file_count": 274,
+      "referenced_file_count": 277,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "c0a9651db5650fdf5402a586612785467b3dacd285f42976766255bb82919938",
-      "content_sha256": "5ab411b5f22df79415a4294f0e532daf226d22dc7bd500d391852d1aa516063c",
+      "structure_sha256": "9bc40698a1fbc61a748a51ee28e51ab52bd9798d6ac7084899060001aab7bb5f",
+      "content_sha256": "f42610a33f127a077f3f2b646ca6674a7b64a52f877e896d13cb9cd2300830c3",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -6272,9 +6488,9 @@
         "universityFramework"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 76,
+      "package_file_count": 79,
       "required_package_file_count": 4,
-      "optional_package_file_count": 72,
+      "optional_package_file_count": 75,
       "package_files": [
         {
           "path": "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
@@ -6491,6 +6707,18 @@
           ],
           "exists": true,
           "content_sha256": "48f1fed60b290c9314d161110714def395607a960a0845cd031bb855f97e63df"
+        },
+        {
+          "path": "data/quiz/naeringsliv/criciuma_casa_londres_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_casa_londres.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "4af31f84112dbd41f132e44cdaf65b0db4318eea2066465929d7a4b8896cbece"
         },
         {
           "path": "data/quiz/naeringsliv/criciuma_locomovel_praca_da_chamine_sets.json",
@@ -6721,6 +6949,18 @@
           "content_sha256": "fe3aa5b33f5c947bdd4b2351efe784cfce02b5e15d89dec4338895ec7979b4e6"
         },
         {
+          "path": "data/quiz/production_briefs/naeringsliv/criciuma_casa_londres.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_casa_londres.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "a45e878b59a7af04fe90a0542d0dd26ca25d82daef98bdbe0ef1fffc1fe3f5a4"
+        },
+        {
           "path": "data/quiz/production_briefs/naeringsliv/criciuma_locomovel_praca_da_chamine.json",
           "required": false,
           "fields": [
@@ -6947,6 +7187,18 @@
           ],
           "exists": true,
           "content_sha256": "354962c2b409b2bb6dc57c898e2848c1ebd8e27b86bb88b716f6beabdd05e011"
+        },
+        {
+          "path": "data/quiz/production_context/naeringsliv/criciuma_casa_londres.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_casa_londres.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "3da3d1c8089440c889970ec76981723b9c84877fb9333fcec3672b39d0eaf77f"
         },
         {
           "path": "data/quiz/production_context/naeringsliv/criciuma_locomovel_praca_da_chamine.json",
@@ -7189,20 +7441,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "f8ca099819a596934fa7e0ad8ff19deafe2de12c4cd81e3ac990a602f5953365",
+      "package_content_sha256": "6a9807885abb1ec83f2b5f3d2db0e107849ddc1f99ddbdce6ac449309a86e84c",
       "chapter_count": 12,
       "module_file_count": 36,
       "brief_file_count": 12,
       "claims_file_count": 12,
       "chapter_referenced_file_count": 72,
       "chapter_content_sha256": "06d3f52d2c3e2ff12545cbbc2fc0c1a783071c46a79f1e46ae368e44562143d1",
-      "referenced_file_count": 148,
+      "referenced_file_count": 151,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "d926013921a37a0740d2313966a3c817414c68cb8af797aca2116352a1ea2b2b",
-      "content_sha256": "437f16c1629ae9a746a5fb7800a0288b4bc6393b311967efbbc1a02e1d0b4cfb",
+      "structure_sha256": "06a35fdc4dc2dded274bfe7870eb105e86699b25970c8e0d104e82a69b9b69bc",
+      "content_sha256": "b5738fb3f664cef1d8c45437dcb895a4a8d559a58ef3e70eab7ed1547a3bc167",
       "chapters": [
         {
           "chapter_id": "arbeid-produksjon-verdiskaping",
@@ -7393,7 +7645,7 @@
             "supersetQuizMal"
           ],
           "exists": true,
-          "content_sha256": "3fab8c2f939fdd2927b81d11c34c380ae092f8902eb85e0c9ba1145c3eaa6615"
+          "content_sha256": "488c865a76fc6f08939dca711138fb0b018b7a5dbd3e61ed2c840bfecaed86ba"
         },
         {
           "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
@@ -7420,7 +7672,7 @@
           "content_sha256": "f16c375238d416b175a744c9f0e36b621cd3b0a92686f30a111a15b72c836c46"
         }
       ],
-      "package_content_sha256": "62009c9b4873b5f79c46526ba81a8e4aa4cd06ea82a87cf3031111c57d7d85e3",
+      "package_content_sha256": "b038fc0df5a5fe03b2419d15d6fc8225eec5ac9779983343e42a438ad5b636b4",
       "chapter_count": 12,
       "module_file_count": 0,
       "brief_file_count": 0,
@@ -7433,7 +7685,7 @@
       "missing_chapter_files": [],
       "missing_files": [],
       "structure_sha256": "cd5dcaa333ccf3deecdd9dd3acd19415aad65ddac774b81a4506e7fc1f1e2ecf",
-      "content_sha256": "e30bf3fdc3212c8c68c067d7028e0a920c5dce759a373bb33a523345dca9cac1",
+      "content_sha256": "97c3c06bf5cf1f04407c8716dd544cbcdafc1ec6879e8333ecd0f886c4227ee3",
       "chapters": [
         {
           "chapter_id": "okosystem_mangfold_habitat",
@@ -9119,7 +9371,7 @@
             "fagkart"
           ],
           "exists": true,
-          "content_sha256": "3751da533dc7c9edc2c474487be39cdfe1e099f19a49115bfcab8acf1ca016e9"
+          "content_sha256": "77a253296c2807b4da429d2f0d7c3fba46d7ebf401ddadf4a0516f2cfd906545"
         },
         {
           "path": "data/fag/utdanning/higher_education_source_claim_brief_v1.json",
@@ -9239,7 +9491,7 @@
             "supersetQuizMal"
           ],
           "exists": true,
-          "content_sha256": "ac7b16cf9e2b3f98bdd244e14073a1a5ff7c67a793b63839e78ca9c350734273"
+          "content_sha256": "4f21c31a0e384064b240ed2e531b464a853524f2bb4a13184c2006bc84b0faaf"
         },
         {
           "path": "data/fag/utdanning/technology_media_learning_source_claim_brief_v1.json",
@@ -9470,7 +9722,7 @@
           "content_sha256": "f16c375238d416b175a744c9f0e36b621cd3b0a92686f30a111a15b72c836c46"
         }
       ],
-      "package_content_sha256": "680364cd0f59643ffd53da2bf3e2484c5c8063baf0f830a1f72b25239b080b54",
+      "package_content_sha256": "dc8e9fbd57af5aa3b182ad1818786816377d3af36c5ae93ab7e367b31340e458",
       "chapter_count": 14,
       "module_file_count": 56,
       "brief_file_count": 14,
@@ -9483,7 +9735,7 @@
       "missing_chapter_files": [],
       "missing_files": [],
       "structure_sha256": "1c8b4cacc236e0540ea536d09ea8b8bad016220515bddbada97d730f1220fbf6",
-      "content_sha256": "d00f56195af9d33871c3033ee96e1f8ce2498f8e2146cfec2220a78c4f41246e",
+      "content_sha256": "4924be6b7dfe4bea18273ac53e8dcf5c964cc788cd8a0c243c30ea8073565c43",
       "chapters": [
         {
           "chapter_id": "pedagogikk-laeringsteori-laering-kunnskap-motivasjon-og-selvregulering",
@@ -9777,5 +10029,5 @@
       ]
     }
   },
-  "release_sha256": "4ca8844aa095ae4d8c99d225a80ad3129cd10323b4e2686e2ff85e759713794c"
+  "release_sha256": "adf101a995e19eebe450a012b63aef91c649db1d2b4511fd28c03c89bf888d48"
 }

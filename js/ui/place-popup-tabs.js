@@ -6,6 +6,11 @@
 
   const INSTALL_FLAG = "__HG_PLACE_POPUP_TABS_INSTALLED__";
   const DECORATED_ATTR = "data-hg-place-tabs";
+  const readingByPopup = new WeakMap();
+  const chronologyByPopup = new WeakMap();
+  const leksikonByPopup = new WeakMap();
+  const sourcesByPopup = new WeakMap();
+  const comparisonsByPopup = new WeakMap();
   const TAB_DEFS = Object.freeze([
     ["about", "Om"],
     ["history", "Historie"],
@@ -172,7 +177,7 @@
     return "history";
   }
 
-  function renderAbout(article, currentPopupText) {
+  function renderAbout(article, currentPopupText, localized = false) {
     if (!article) return "";
     const current = text(currentPopupText).replace(/\s+/g, " ");
     const wiki = (Array.isArray(article?.wikiText) ? article.wikiText : [article?.wikiText])
@@ -180,23 +185,24 @@
     const facts = list(article?.facts);
     const built = article?.built_environment && typeof article.built_environment === "object" ? article.built_environment : {};
     const builtRows = [
-      built.original_function ? `<p><strong>Opprinnelig funksjon:</strong> ${esc(built.original_function)}</p>` : "",
-      built.current_function ? `<p><strong>Funksjon i dag:</strong> ${esc(built.current_function)}</p>` : "",
-      ...list(built.changes).map(change => `<p><strong>${esc(change?.label || change?.year || "Endring")}:</strong> ${esc(change?.desc || "")}</p>`)
+      built.original_function ? `<p><strong>${localized ? "Função original:" : "Opprinnelig funksjon:"}</strong> ${esc(built.original_function)}</p>` : "",
+      built.current_function ? `<p><strong>${localized ? "Função atual:" : "Funksjon i dag:"}</strong> ${esc(built.current_function)}</p>` : "",
+      ...list(built.changes).map(change => localized && typeof change === "string" ? `<p>${esc(change)}</p>` : `<p><strong>${esc(change?.label || change?.year || "Endring")}:</strong> ${esc(change?.desc || "")}</p>`)
     ].filter(Boolean).join("");
     const factHtml = facts.length ? `<div class="hg-place-tab-facts">${facts.map(fact => `<div><strong>${esc(fact?.label || fact?.id || "Fakta")}</strong><p>${esc(fact?.desc || "")}</p></div>`).join("")}</div>` : "";
     return [
-      wiki.length ? section("Leksikonartikkel", wiki.map(value => `<p>${esc(value)}</p>`).join("")) : "",
-      factHtml ? section("Fakta", factHtml) : "",
-      builtRows ? section("Bygd miljø og funksjon", builtRows) : ""
+      wiki.length ? section(localized ? "Artigo do léxico" : "Leksikonartikkel", wiki.map(value => `<p>${esc(value)}</p>`).join("")) : "",
+      factHtml ? section(localized ? "Fatos" : "Fakta", factHtml) : "",
+      builtRows ? section(localized ? "Ambiente construído e função" : "Bygd miljø og funksjon", builtRows) : ""
     ].join("");
   }
 
-  function renderTimeline(rows) {
+  function renderTimeline(rows, placeId) {
     const normalized = uniqueBy(list(rows).filter(Boolean), row => [row?.date, row?.year, row?.period, row?.desc].map(text).join("|"))
       .sort((a, b) => (Number(a?.year || String(a?.date || "").slice(0, 4)) || 0) - (Number(b?.year || String(b?.date || "").slice(0, 4)) || 0));
     if (!normalized.length) return "";
-    return `<div class="hg-place-tab-timeline">${normalized.map(row => {
+    return `<div class="hg-place-tab-timeline">${normalized.map(source => {
+      const row = global.HG_I18N?.localizeChronology?.(source, placeId) || source;
       const when = text(row?.date || row?.year || row?.period || "Tidslag");
       const title = text(row?.title || row?.label || (row?.period !== when ? row?.period : ""));
       const desc = text(row?.desc || row?.summary || row?.description);
@@ -204,11 +210,27 @@
     }).join("")}</div>`;
   }
 
-  function renderStories(stories, legacyStories) {
+  function chronologyLocalized(rows, placeId) {
+    return rows.some(row => row && global.HG_I18N?.localizeChronology && global.HG_I18N.localizeChronology(row, placeId) !== row);
+  }
+
+  function renderTimelineSection(rows, placeId) {
+    const title = chronologyLocalized(rows, placeId) ? global.HG_I18N?.t?.("ui.place.timeline", "Tidslinje") || "Tidslinje" : "Tidslinje";
+    return section(title, renderTimeline(rows, placeId));
+  }
+
+  function renderStories(stories, legacyStories, translatedLegacy = null) {
     const canonical = list(stories);
     const canonicalTitles = new Set(canonical.map(story => text(story?.title || story?.name).toLowerCase()).filter(Boolean));
-    const legacy = list(legacyStories).filter(story => !canonicalTitles.has(text(story?.title || story?.name).toLowerCase()));
-    const canonicalHtml = canonical.length ? `<div class="hg-place-story-list">${canonical.map(story => {
+    // Deduplicate on canonical titles, then apply the display view. Localization
+    // must not make an already-present legacy story appear a second time.
+    const legacy = list(legacyStories).flatMap((story, index) => {
+      if (canonicalTitles.has(text(story?.title || story?.name).toLowerCase())) return [];
+      const view = translatedLegacy?.[index];
+      return [view && view !== story ? {...view, summary: view.summary || {one_liner: view.one_liner}} : story];
+    });
+    const canonicalHtml = canonical.length ? `<div class="hg-place-story-list">${canonical.map(source => {
+      const story = global.HG_I18N?.localizeStory?.(source) || source;
       const meta = [story?.type, story?.year].map(text).filter(Boolean).join(" · ");
       const summary = text(story?.summary || story?.story);
       return `<article class="hg-place-story-card"><strong>${esc(story?.title || story?.name || story?.id || "Fortelling")}</strong>${meta ? `<span>${esc(meta)}</span>` : ""}${summary ? `<p>${esc(summary)}</p>` : ""}</article>`;
@@ -218,6 +240,7 @@
   }
 
   function renderBeforeAfter(place) {
+    place = global.HG_I18N?.localizePlace?.(place) || place;
     const shared = global.HGPlaceSheetSections?.beforeAfter?.renderContentHtml;
     if (typeof shared === "function") {
       try {
@@ -289,12 +312,13 @@
       const access = [item?.access, item?.access_note, item?.note].map(value => text(value).toLowerCase()).join(" ");
       return !["paywall", "subscription", "subscriber", "abonnement", "betalingsmur", "krever abonnement"].some(term => access.includes(term));
     }), item => text(item?.id) || [item?.title, item?.author, item?.publication, item?.year || item?.date].map(text).join("|"));
-    if (!rows.length) return `<div class="hg-place-tab-empty">Ingen åpne Lesespor for dette stedet ennå.</div>`;
+    if (!rows.length) return `<div class="hg-place-tab-empty">${esc(global.HG_I18N?.t?.("ui.reading.empty", "Ingen åpne Lesespor for dette stedet ennå.") || "Ingen åpne Lesespor for dette stedet ennå.")}</div>`;
     rows.sort((a, b) => (Number(b?.year || String(b?.date || "").slice(0, 4)) || 0) - (Number(a?.year || String(a?.date || "").slice(0, 4)) || 0));
-    return `<div class="hg-place-reading-list">${rows.map(item => {
+    return `<div class="hg-place-reading-list">${rows.map(source => {
+      const item = global.HG_I18N?.localizeReading?.(source) || source;
       const url = safeHttpsUrl(item?.url);
       const meta = [item?.author, item?.publication, item?.year || item?.date, item?.type].map(text).filter(Boolean).join(" · ");
-      return `<article class="hg-place-reading-card"><strong>${esc(item?.title || "Uten tittel")}</strong>${meta ? `<span>${esc(meta)}</span>` : ""}${item?.relevance ? `<p>${esc(item.relevance)}</p>` : ""}${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Les teksten ↗</a>` : ""}</article>`;
+      return `<article class="hg-place-reading-card"><strong>${esc(item?.title || global.HG_I18N?.t?.("ui.reading.untitled", "Uten tittel") || "Uten tittel")}</strong>${meta ? `<span>${esc(meta)}</span>` : ""}${item?.relevance ? `<p>${esc(item.relevance)}</p>` : ""}${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(global.HG_I18N?.t?.("ui.reading.openText", "Les teksten ↗") || "Les teksten ↗")}</a>` : ""}</article>`;
     }).join("")}</div>`;
   }
 
@@ -306,6 +330,8 @@
       const meta = place?.[field + "Meta"];
       const license = /^CC BY-SA (3\.0|4\.0)$/.exec(text(meta?.license));
       const transformation = text(meta?.transformation || meta?.localCopyNote || meta?.note);
+      const displayTransformation = text(global.HG_I18N?.localizeMediaLabel?.(place, field, "transformation")) || transformation;
+      const displayCredit = text(global.HG_I18N?.localizeMediaLabel?.(place, field, "credit")) || text(meta?.credit);
       if (!/^bilder\/places\/[a-z0-9_/-]+\.(webp|png|jpe?g)$/i.test(path) || path.includes("..") ||
           !license || !text(meta?.creator || meta?.author) || !text(meta?.credit) || !transformation) return "";
       let source;
@@ -320,12 +346,13 @@
       const disclosure = illustration ? " · Illustrasjon – ikke fotografi" : "";
       const sourceLabel = illustration ? "Fotoreferanse" : "Originalfoto";
       const licenseUrl = `https://creativecommons.org/licenses/by-sa/${license[1]}/`;
-      return `<li class="hg-active-photo-credit"><strong>${esc(label)}:</strong> ${esc(meta.credit)}${disclosure} · <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a> · <a href="${licenseUrl}" target="_blank" rel="noopener noreferrer">${esc(meta.license)}</a><p>${esc(transformation)}</p></li>`;
+      return `<li class="hg-active-photo-credit"><strong>${esc(label)}:</strong> ${esc(displayCredit)}${disclosure} · <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a> · <a href="${licenseUrl}" target="_blank" rel="noopener noreferrer">${esc(meta.license)}</a><p>${esc(displayTransformation)}</p></li>`;
     }).filter(Boolean);
     return rows.join("");
   }
 
   function renderSources(place, articles, includeProfileLabels = true) {
+    place = global.HG_I18N?.localizePlace?.(place) || place;
     const sourceProfile = place?.source_summary && typeof place.source_summary === "object" ? place.source_summary : (place?.sourceSummary || {});
     const labels = includeProfileLabels ? uniqueBy(strings(sourceProfile?.safe_sources || sourceProfile?.sources), value => value) : [];
     const configuredLinks = [place, ...list(articles)].flatMap(value => list(value?.externalLinks)).map(link => ({
@@ -373,10 +400,12 @@
     }).join("")}</div>`;
   }
 
-  function renderMore(article, objectArticles, languageArticle) {
+  function renderMore(article, objectArticles, languageArticle, localized = false) {
     const interpretation = article?.interpretation && typeof article.interpretation === "object" ? article.interpretation : {};
     const artifacts = [...list(article?.artifacts), ...list(article?.objects), ...list(objectArticles)];
     const languageEntries = list(languageArticle?.entries);
+    // The legacy direct-tabs router classifies these three headings verbatim.
+    // Keep its canonical routing keys while the article body is localized.
     return [
       artifacts.length ? section("Spor og objekter", cards(artifacts, true)) : "",
       strings(interpretation.what_to_notice).length ? section("Legg merke til", `<ul>${strings(interpretation.what_to_notice).map(value => `<li>${esc(value)}</li>`).join("")}</ul>`) : "",
@@ -506,19 +535,29 @@
       (buckets[key] || buckets.history).push(article);
     });
 
-    append(tabs.panels.about, renderAbout(main, place?.popupDesc || place?.description || place?.desc), "leksikon-about");
-    const timeline = renderTimeline([...list(main?.chronology), ...extras.flatMap(article => list(article?.chronology))]);
-    if (timeline) append(tabs.panels.history, section("Tidslinje", timeline), "chronology");
+    // Classification and progression use the canonical rows. Only their rendered
+    // article prose is localized, never the stored article or bucket selection.
+    const mainView = global.HG_I18N?.localizeLeksikon?.(main, placeId) || main;
+    const localizedMain = mainView !== main;
+    append(tabs.panels.about, renderAbout(mainView, place?.popupDesc || place?.description || place?.desc, localizedMain), "leksikon-about");
+    const chronologyRows = [...list(main?.chronology), ...extras.flatMap(article => list(article?.chronology))];
+    const timeline = renderTimelineSection(chronologyRows, placeId);
+    if (timeline) {
+      append(tabs.panels.history, timeline, "chronology");
+      chronologyByPopup.set(popup, { panel: tabs.panels.history, rows: chronologyRows, placeId, localized: chronologyLocalized(chronologyRows, placeId) });
+    }
     if (buckets.history.length) append(tabs.panels.history, section("Historie og bruksspor", cards(buckets.history)), "history-articles");
     const events = [...list(main?.events?.politics_society), ...buckets.events];
     if (events.length) append(tabs.panels.history, section("Hendelser og samfunn", cards(events)), "events");
 
     const existingStories = tabs.panels.stories.querySelector(".hg-section-stories");
     const legacyStories = list(main?.stories);
-    if (!existingStories || legacyStories.length) append(tabs.panels.stories, renderStories(existingStories ? [] : stories, legacyStories), "stories");
+    if (!existingStories || legacyStories.length) append(tabs.panels.stories, renderStories(existingStories ? [] : stories, legacyStories, localizedMain ? list(mainView?.stories) : null), "stories");
     if (!tabs.panels.stories.children.length) append(tabs.panels.stories, renderStories(stories, legacyStories), "stories-empty");
 
     append(tabs.panels["before-after"], renderBeforeAfter(place), "before-after");
+    const comparisonView = global.HG_I18N?.localizePlace?.(place) || place;
+    comparisonsByPopup.set(popup, { panel: tabs.panels["before-after"], place, localized: comparisonView.for_na !== place.for_na });
     const unifiedNewsTarget = popup.closest("#pcUnifiedKnowledgeHost")
       ? document.querySelector('#placeCard [data-hg-place-sheet-section="news"]')
       : null;
@@ -534,9 +573,17 @@
       append(tabs.panels.news, renderNews(buckets.historical_news, buckets.news_notes), "news");
     }
     append(tabs.panels.reading, renderLesespor(lesespor, placeId), "reading");
+    readingByPopup.set(popup, { panel: tabs.panels.reading, items: lesespor, placeId });
     const hasExistingSourceProfile = Boolean(tabs.panels.sources.querySelector(".hg-place-sources-section"));
+    const sourceView = global.HG_I18N?.localizePlace?.(place) || place;
     append(tabs.panels.sources, renderSources(place, visibleArticles, !hasExistingSourceProfile), "sources");
-    append(tabs.panels.more, renderMore(main, buckets.objects, language), "more");
+    sourcesByPopup.set(popup, {
+      panel: tabs.panels.sources, place, articles: visibleArticles,
+      includeProfileLabels: !hasExistingSourceProfile,
+      localized: sourceView.externalLinks !== place.externalLinks || global.HG_I18N?.hasMediaLabels?.(place) === true
+    });
+    append(tabs.panels.more, renderMore(mainView, buckets.objects, language, localizedMain), "more");
+    leksikonByPopup.set(popup, { tabs, main, place, placeId, objects: buckets.objects, language, stories: existingStories ? [] : stories, localized: localizedMain });
 
     if (visibleArticles.length && typeof global.HGLeksikon?.leksikonReadRecordsForPlace === "function") {
       try {
@@ -597,6 +644,52 @@
     global[INSTALL_FLAG] = true;
     return true;
   }
+
+  global.addEventListener?.("hg:langchange", () => {
+    for (const popup of document.querySelectorAll(".hg-popup.place-popup-v2")) {
+      const article = leksikonByPopup.get(popup);
+      if (article?.main) {
+        const view = global.HG_I18N?.localizeLeksikon?.(article.main, article.placeId) || article.main;
+        const localized = view !== article.main;
+        if (localized || article.localized) {
+          const place = global.HG_I18N?.localizePlace?.(article.place) || article.place;
+          const about = article.tabs.panels.about.querySelector('[data-generated="leksikon-about"]');
+          const more = article.tabs.panels.more.querySelector('[data-generated="more"]');
+          if (about?.isConnected) about.innerHTML = renderAbout(view, place?.popupDesc || place?.description || place?.desc, localized);
+          if (more?.isConnected) more.innerHTML = renderMore(view, article.objects, article.language, localized);
+          const legacy = article.tabs.panels.stories.querySelector('[data-generated="stories"]');
+          if (legacy?.isConnected && list(article.main.stories).length) legacy.innerHTML = renderStories(article.stories, article.main.stories, localized ? list(view.stories) : null);
+        }
+        article.localized = localized;
+      }
+      const sources = sourcesByPopup.get(popup);
+      const sourcesHolder = sources?.panel?.querySelector('[data-generated="sources"]');
+      if (sourcesHolder?.isConnected) {
+        const view = global.HG_I18N?.localizePlace?.(sources.place) || sources.place;
+        const localized = view.externalLinks !== sources.place.externalLinks || global.HG_I18N?.hasMediaLabels?.(sources.place) === true;
+        if (localized || sources.localized) sourcesHolder.innerHTML = renderSources(sources.place, sources.articles, sources.includeProfileLabels);
+        sources.localized = localized;
+      }
+      const comparison = comparisonsByPopup.get(popup);
+      const comparisonHolder = comparison?.panel?.querySelector('[data-generated="before-after"]');
+      if (comparisonHolder?.isConnected) {
+        const view = global.HG_I18N?.localizePlace?.(comparison.place) || comparison.place;
+        const localized = view.for_na !== comparison.place.for_na;
+        if (localized || comparison.localized) comparisonHolder.innerHTML = renderBeforeAfter(comparison.place);
+        comparison.localized = localized;
+      }
+      const chronology = chronologyByPopup.get(popup);
+      const timelineHolder = chronology?.panel?.querySelector('[data-generated="chronology"]');
+      if (timelineHolder?.isConnected) {
+        const localized = chronologyLocalized(chronology.rows, chronology.placeId);
+        if (localized || chronology.localized) timelineHolder.innerHTML = renderTimelineSection(chronology.rows, chronology.placeId);
+        chronology.localized = localized;
+      }
+      const reading = readingByPopup.get(popup);
+      const holder = reading?.panel?.querySelector('[data-generated="reading"]');
+      if (holder?.isConnected) holder.innerHTML = renderLesespor(reading.items, reading.placeId);
+    }
+  });
 
   if (!install()) {
     let attempts = 0;

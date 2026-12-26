@@ -12,12 +12,22 @@ type PlaceSheetSourcesApi = {
 type PlaceSheetSourcesRuntime = Window & typeof globalThis & {
   PLACES?: PlaceLike[];
   HGPlaceOpen?: { getPlace?: (place: unknown) => PlaceLike | null };
+  HG_I18N?: {
+    localizePlace?: (place: PlaceLike) => PlaceLike | null | undefined;
+    localizeMediaLabel?: (place: PlaceLike, asset: string, field: string) => unknown;
+    hasMediaLabels?: (place: PlaceLike) => boolean;
+  };
   HGPlaceSheetSections?: Record<string, unknown> & { sources?: PlaceSheetSourcesApi };
 };
 
 const runtime = window as PlaceSheetSourcesRuntime;
 let hydrationGeneration = 0;
 let sourceCardObserver: MutationObserver | null = null;
+const sourcesBySlot = new WeakMap<HTMLElement, { place: PlaceLike; articles: SourceLike[]; localized: boolean }>();
+
+function sourcePresentation(place: PlaceLike): PlaceLike {
+  try { return runtime.HG_I18N?.localizePlace?.(place) || place; } catch { return place; }
+}
 
 function text(value: unknown): string {
   return String(value == null ? "" : value).trim();
@@ -77,17 +87,23 @@ function humanize(value: unknown): string {
 
 function renderPlaceImageCredits(place: PlaceLike): string {
   // Keep each asset's attribution separate: the portrait may be a different work.
+  const showEditorialNotes = /^criciuma_[a-z0-9_]+$/.test(text(place?.id));
+  const pt = showEditorialNotes && runtime.HG_I18N?.hasMediaLabels?.(place) === true;
+  const label = (nb: string, portuguese: string) => pt ? portuguese : nb;
   const assets = [
-    { label: "Hovedbilde", image: place?.image, meta: place?.imageMeta, flat: true },
-    { label: "Portrettbilde", image: place?.frontImage, meta: place?.frontImageMeta, flat: false }
+    { label: label("Hovedbilde", "Imagem principal"), image: place?.image, meta: place?.imageMeta, flat: true, field: "image" },
+    { label: label("Portrettbilde", "Imagem vertical"), image: place?.frontImage, meta: place?.frontImageMeta, flat: false, field: "frontImage" }
   ];
   const credits = assets.flatMap(asset => {
     if (!text(asset.image)) return [];
     const meta = asset.meta && typeof asset.meta === "object" ? asset.meta : {};
-    const credit = text(meta.credit || meta.creator || (asset.flat ? place.imageCredit : ""));
+    const mediaText = (field: string) => text(runtime.HG_I18N?.localizeMediaLabel?.(place, asset.field, field) ?? meta[field]);
+    const credit = mediaText("credit") || text(meta.creator || (asset.flat ? place.imageCredit : ""));
     const license = text(meta.license || (asset.flat ? place.imageLicense : ""));
     const sourceUrl = safeHttpsUrl(meta.sourcePage || (asset.flat ? place.imageSourceUrl : ""));
-    const transformation = text(meta.transformation);
+    const transformation = mediaText("transformation");
+    const disclosure = showEditorialNotes ? mediaText("disclosure") : "";
+    const representation = showEditorialNotes ? mediaText("representationScope") : "";
     if (!credit && !license && !sourceUrl && !transformation) return [];
     // Only exact, versioned labels can supply a missing license URL.
     const cc = /^CC (BY(?:-SA)?) (\d\.\d)(?: (no))?$/.exec(license);
@@ -98,15 +114,21 @@ function renderPlaceImageCredits(place: PlaceLike): string {
     return [`<article class="hg-place-image-credit" data-image-credit="${asset.flat ? "image" : "frontImage"}">
       <h5>${asset.label}</h5>
       ${credit ? `<p>${escapeHtml(credit)}</p>` : ""}
-      ${license ? `<p>Lisens: ${licenseUrl ? `<a href="${escapeHtml(licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(license)}</a>` : escapeHtml(license)}${versionMissing ? " (versjon ikke oppgitt i kilden)" : ""}</p>` : ""}
-      ${sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Åpne originalkilde ↗</a>` : ""}
-      ${transformation ? `<p>Bearbeiding: ${escapeHtml(transformation)}</p>` : ""}
+      ${license ? `<p>${label("Lisens:", "Licença:")} ${licenseUrl ? `<a href="${escapeHtml(licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(license)}</a>` : escapeHtml(license)}${versionMissing ? label(" (versjon ikke oppgitt i kilden)", " (versão não informada na fonte)") : ""}</p>` : ""}
+      ${sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${label("Åpne originalkilde ↗", "Abrir fonte original ↗")}</a>` : ""}
+      ${transformation ? `<p>${label("Bearbeiding:", "Edição:")} ${escapeHtml(transformation)}</p>` : ""}
+      ${disclosure && disclosure !== transformation ? `<p class="hg-place-image-disclosure">${escapeHtml(disclosure)}</p>` : ""}
+      ${representation && representation !== transformation && representation !== disclosure ? `<p class="hg-place-image-representation">${escapeHtml(representation)}</p>` : ""}
     </article>`];
   });
-  return credits.length ? `<section class="hg-place-image-credits"><h4>Bildekreditering</h4>${credits.join("")}</section>` : "";
+  return credits.length ? `<section class="hg-place-image-credits"><h4>${label("Bildekreditering", "Créditos das imagens")}</h4>${credits.join("")}</section>` : "";
 }
 
 export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLike[] = []): string {
+  return renderSourceView(sourcePresentation(place), articles);
+}
+
+function renderSourceView(place: PlaceLike, articles: SourceLike[] = []): string {
   const imageCredits = renderPlaceImageCredits(place);
   const sourceProfile = place?.source_summary && typeof place.source_summary === "object"
     ? place.source_summary
@@ -221,6 +243,7 @@ function placeFor(placeId: string): PlaceLike | null {
 
 function invalidate(slot: HTMLElement): void {
   if (slot instanceof HTMLDialogElement && slot.open) slot.close("sources-invalidated");
+  sourcesBySlot.delete(slot);
   slot.replaceChildren();
   slot.hidden = true;
   delete slot.dataset.placeId;
@@ -237,7 +260,9 @@ async function hydrate(placeId: string): Promise<void> {
   if (generation !== hydrationGeneration || !slot.isConnected) return;
   const shellId = text(shell()?.dataset.placeId);
   if (shellId && shellId !== id) return;
-  slot.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk ×</button>` + renderCanonicalSourcesHtml(place, context.visibleArticles);
+  const view = sourcePresentation(place);
+  slot.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk ×</button>` + renderSourceView(view, context.visibleArticles);
+  sourcesBySlot.set(slot, { place, articles: context.visibleArticles, localized: view.externalLinks !== place.externalLinks || runtime.HG_I18N?.hasMediaLabels?.(place) === true });
   slot.dataset.placeId = id;
   slot.hidden = false;
 }
@@ -257,8 +282,21 @@ function onUnifiedReady(event: Event): void {
   if (id) adoptCanonicalSources(id);
 }
 
+function onLanguageChange(): void {
+  const slot = document.querySelector<HTMLElement>('#placeCard > [data-hg-place-sheet-sources="1"]');
+  const owner = slot?.querySelector<HTMLElement>('[data-hg-place-sheet-owner="sources"]');
+  const state = slot && sourcesBySlot.get(slot);
+  if (!state || !slot || !owner || slot.hidden || text(slot.dataset.placeId) !== text(state.place.id)) return;
+  const view = sourcePresentation(state.place);
+  const localized = view.externalLinks !== state.place.externalLinks || runtime.HG_I18N?.hasMediaLabels?.(state.place) === true;
+  // Change only the display subtree; never invalidate or close the dialog.
+  if (localized || state.localized) owner.outerHTML = renderSourceView(view, state.articles);
+  state.localized = localized;
+}
+
 ensureStylesheet();
 runtime.addEventListener("hg:place-unified-ready", onUnifiedReady);
+runtime.addEventListener("hg:langchange", onLanguageChange);
 
 runtime.HGPlaceSheetSections = {
   ...(runtime.HGPlaceSheetSections || {}),

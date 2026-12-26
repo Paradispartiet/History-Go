@@ -56,7 +56,8 @@ test("kartet har separate område- og detaljlag med gradvis detaljövergang", ()
   assert.match(source, /PLACE_AREA_LABEL_MIN_ZOOM\s*=\s*15\.0/);
   assert.match(source, /PLACE_DETAIL_BADGE_MIN_ZOOM\s*=\s*15\.8/);
   assert.match(source, /getPlaceDetailVisibility/);
-  assert.match(source, /PLACE_DETAIL_FULL_ZOOM, 1\.0/);
+  assert.match(source, /function getPlaceDetailVisibility\(opacity\?: number \| unknown\[\]\)/);
+  assert.match(source, /PLACE_DETAIL_FULL_ZOOM, opacity === undefined \? 1\.0 : opacity/);
   assert.match(source, /filter: PLACE_AREA_LOD_FILTER/);
   assert.match(source, /PLACE_DETAIL_LOD_FILTER/);
   assert.match(source, /id: L_GLOW,[\s\S]*?minzoom: PLACE_DETAIL_MIN_ZOOM,[\s\S]*?filter: PLACE_DETAIL_LOD_FILTER/);
@@ -201,7 +202,7 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
   const context = {
     console,
     document,
-    localStorage: { getItem: () => null, setItem() {} },
+    localStorage: { getItem: key => key === "hg_map_marker_mode" ? "badges" : null, setItem() {} },
     maplibregl: { Map: FakeMap, Marker: FakeMarker, NavigationControl: class {} },
     setTimeout,
     clearTimeout
@@ -311,7 +312,7 @@ test("Badge-markører vises på alle zoom, og gamle prikker er reversible", () =
 });
 
 
-test("Ordinære badges bruker én kontinuerlig og begrenset 5–12 px kurve", () => {
+test("Ordinære badges bruker én kontinuerlig og begrenset 8–64 px kurve", () => {
   for (const [name, code] of [["TypeScript", source], ["legacy", legacy], ["web", dist]]) {
     const functionCode = code.match(/function mapBadgeDiameter\(zoom\) \{[\s\S]*?\n\s*\}/)?.[0];
     const nativeCode = code.match(/function nativeDetailBadgeDiameter\(zoom\) \{[\s\S]*?\n\s*\}/)?.[0];
@@ -319,15 +320,15 @@ test("Ordinære badges bruker én kontinuerlig og begrenset 5–12 px kurve", ()
     assert.ok(nativeCode, name + ": missing native Badge sizing function");
     const size = vm.runInNewContext("(" + functionCode + ")");
     const nativeSize = vm.runInNewContext("(" + nativeCode + ")", { mapBadgeDiameter: size });
-    let previous = 5;
+    let previous = 8;
     for (let zoom = -8; zoom <= 30; zoom += 0.125) {
       const diameter = size(zoom);
-      assert.ok(Number.isFinite(diameter) && diameter >= 5 && diameter <= 12, name + ": bounds at " + zoom);
+      assert.ok(Number.isFinite(diameter) && diameter >= 8 && diameter <= 64, name + ": bounds at " + zoom);
       assert.ok(diameter >= previous, name + ": monotone at " + zoom);
       assert.equal(nativeSize(zoom), diameter, name + ": identical native curve at " + zoom);
       previous = diameter;
     }
-    for (const [zoom, expected] of [[0, 5], [5, 5], [8, 5], [10, 6], [12, 7], [15, 8.5], [18, 10], [22, 12], [24, 12], [100, 12], [NaN, 5]]) {
+    for (const [zoom, expected] of [[0, 8], [5, 8], [8, 8], [10, 16], [12, 24], [15, 36], [18, 48], [22, 64], [24, 64], [100, 64], [NaN, 8]]) {
       assert.equal(size(zoom), expected, name + ": expected diameter at " + zoom);
       assert.equal(nativeSize(zoom), expected, name + ": expected native diameter at " + zoom);
     }
@@ -452,6 +453,7 @@ test("forsidekartet filtrerer til favoritter og gjenoppretter alle steder", () =
   vm.createContext(context);
   vm.runInContext(legacy, context, { filename: "js/map.js" });
   context.HGMap.initMap();
+  assert.equal(context.HGMap.getMarkerMode(), "dots", "new and legacy sessions default to dots");
   context.HGMap.setPlaces([
     { id: "fav-a", name: "A", category: "historie", lat: 59.914, lon: 10.752, r: 50 },
     { id: "other-b", name: "B", category: "historie", lat: 59.915, lon: 10.753, r: 50 }
@@ -556,5 +558,86 @@ test("KART-09 native and canvas clicks share the same gesture and duplicate guar
     f=fixture();f.down();f.up(99);f.nativeClick();assert.equal(f.opened.length,0,name+" unrelated release cannot clear active touch");
     f=fixture();f.down();f.up(1,900,900);f.advance();f.down();f.up();f.mapClick();assert.deepEqual(f.opened,["a"],name+" release outside map permits subsequent tap");
     assert.match(code,/handlePlaceClick\(\{ originalEvent: event, nativeId: id \}\)/);
+  }
+});
+
+import "./map-glow-expression.test.mjs";
+
+
+test("glow opacity keeps zoom at the top-level MapLibre expression", () => {
+  for (const [name, code] of [["source", source], ["legacy", legacy], ["dist", dist]]) {
+    const grab = (fn) => {
+      const start=code.indexOf("function "+fn+"(");
+      assert.ok(start>=0,name+": missing "+fn);
+      const next=code.indexOf("\n"+(name==="source"?"  ":"    ")+"function ",start+1);
+      assert.ok(next>start,name+": function end "+fn);
+      return code.slice(start,next).replace("opacity?: number | unknown[]","opacity");
+    };
+    const program=grab("getPlaceDetailVisibility")+"\n"+grab("getPlaceGlowPaint")+"\n({paint:getPlaceGlowPaint,fade:getPlaceDetailVisibility})";
+    for (const standard of [true,false]) {
+      const {paint:get,fade}=vm.runInNewContext(program,{PLACE_DETAIL_MIN_ZOOM:9.8,PLACE_DETAIL_FULL_ZOOM:12.7,isStandardMapStyle:()=>standard});
+      assert.deepEqual(JSON.parse(JSON.stringify(fade())),["interpolate",["linear"],["zoom"],9.8,0,12.7,1]);
+      const expression=JSON.parse(JSON.stringify(get(false)["circle-opacity"]));
+      assert.deepEqual(expression.slice(0,5),["interpolate",["linear"],["zoom"],9.8,0]);
+      assert.equal(expression[5],12.7);
+      assert.equal(expression[6][0],"*");
+      assert.equal(JSON.stringify(expression[6]).includes('"zoom"'),false);
+      assert.deepEqual(expression[6][1],standard?["case",["in",["get","coordinateTrust"],["literal",["review","unknown"]]],0.12,0.24]:0.45);
+      assert.deepEqual(expression[6][2],["case",["boolean",["feature-state","illustrated"],false],0,1]);
+      assert.deepEqual(JSON.parse(JSON.stringify(get(true)["circle-opacity"])),expression[6]);
+    }
+  }
+});
+
+import "./map-marker-image-frame.test.mjs";
+
+
+test("new dot defaults survive the old saved badge mode and high zoom cannot force badges", () => {
+  for (const [name, code] of [["TypeScript", source], ["legacy", legacy], ["web", dist]]) {
+    assert.match(code, /MARKER_MODE_STORAGE_KEY = "hg_map_marker_mode_v2"/, name);
+    assert.match(code, /let markerMode = "dots"/, name);
+    assert.doesNotMatch(code, /isBadgeMarkerMode\(\) \|\| zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM/, name+": no forced high-zoom badges");
+    assert.match(code, /!favoriteViewOnly && markerMode === "badges"/, name);
+    assert.match(code, /!showLogo && !showStandard && !favoriteSymbolMode\(\) && isBadgeMarkerMode\(\)/, name);
+    assert.match(code, /const badgeSrc = .*isBadgeMarkerMode\(\)/, name);
+  }
+  const picker=read("js/ui/home-favorite-map-picker.js");
+  assert.match(picker, /\["dots", "●", "Prikker"\]/);
+  assert.doesNotMatch(picker, /\["badges",/);
+  assert.match(source, /let favoriteMarkerStyle = "dots"/);
+  assert.match(source, /favoriteMarkerStyle = FAVORITE_SYMBOLS\[storedStyle\] \? storedStyle : "dots"/);
+});
+
+test("actual shipped area/detail marker sizing prefers loaded art, then standards, then native dots at all zooms", () => {
+  for (const code of [legacy, dist]) {
+    const area = code.slice(code.indexOf('function updatePlaceAreaDomMarkerSizes()'),code.indexOf('function mapLogoVisible('));
+    const detail = code.slice(code.indexOf('function updateNativeDetailDotSizes()'),code.indexOf('function syncPlaceDetailDomMarkers('));
+    const standard = code.slice(code.indexOf('function mapStandardIconSize('), code.indexOf('function mapLogoFallbackSide('));
+    let zoom=8, mode='dots', favorites=false, native=true;
+    const mk=(standard=false,gold=false)=>{
+      const classes=new Set();return {gold,visited:false,badgeImage:{complete:true,naturalWidth:64,dataset:{}},standardImage:standard?{complete:true,naturalWidth:64}:null,element:{classList:{toggle(k,on){if(on)classes.add(k);else classes.delete(k)}},style:{}},classes};
+    };
+    const dot=mk(),std=mk(true),gold=mk(true,true),entries=new Map([['dot',dot],['standard',std],['gold',gold]]);
+    const ctx={MAP:{getZoom:()=>zoom},START:{zoom:13},placeAreaMarkers:entries,placeDetailMarkers:entries,lastPlaceMarkerFeatures:[],PLACE_MAP_LOGO_MIN_ZOOM:11.5,
+      get favoriteViewOnly(){return favorites;},isBadgeMarkerMode:()=>mode==='badges'&&!favorites,favoriteSymbolMode:()=>false,
+      selectMapLogoEntries:(arr,_,z)=>new Map(arr.filter(e=>e.gold&&z>=11.5&&!favorites).map(e=>[e,70])),
+      mapBadgeDiameter:()=>38,nativeDetailBadgeDiameter:()=>38,nativeDetailDotDiameter:()=>10,interpolatePlaceAreaMarkerSide:()=>9, syncMapLogoFeatureState(){},useNativeTouchDetailMarkers:()=>native,scheduleNativeDetailLabelLayout(){}};
+    const f=vm.runInNewContext(area+standard+detail+'\n({area:updatePlaceAreaDomMarkerSizes,detail:updateNativeDetailDotSizes})',ctx);
+    for (const z of [8,11.4,11.5,15.8,18]) {
+      zoom=z; mode='dots'; favorites=false;
+      for(const update of [f.area,f.detail]) {
+        update(); assert.equal(dot.classes.has('has-category-badge'),false,'fallback stays dot at '+z);
+        assert.equal(dot.classes.has('has-standard-map-icon'),false);
+        assert.equal(dot.classes.has('has-place-illustration'),false);
+        assert.equal(std.classes.has('has-category-badge'),false);
+        assert.equal(std.classes.has('has-standard-map-icon'),z>=11.5);
+        assert.equal(gold.classes.has('has-place-illustration'),z>=11.5);
+        assert.equal(gold.classes.has('has-category-badge'),false);
+        assert.equal(gold.classes.has('has-standard-map-icon'),false);
+      }
+    }
+    favorites=true;f.area();f.detail();assert.ok([...entries.values()].every(e=>!e.classes.has('has-category-badge')&&!e.classes.has('has-place-illustration')&&!e.classes.has('has-standard-map-icon')));
+    // Dormant explicit legacy mode remains reversible; only a deliberate opt-in can show badges.
+    favorites=false;mode='badges';f.area();f.detail();assert.ok(dot.classes.has('has-category-badge'));mode='dots';f.area();f.detail();assert.ok(!dot.classes.has('has-category-badge'));
   }
 });

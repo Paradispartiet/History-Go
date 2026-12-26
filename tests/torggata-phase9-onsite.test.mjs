@@ -17,7 +17,7 @@ test("Torggata fase 9 migrerer legacy tasks_profile og bruker canonical by-polic
   assert.deepEqual(onsite.categoryPolicy.by, {
     play: "never"
   });
-  assert.equal(onsite.movedSurfaces.events, "PlaceCard → Utforsk → Events");
+  assert.equal(onsite.movedSurfaces.events, "Her og nå → Hva skjer → Dette stedet / Hele byen / Nærområdet");
   assert.match(onsite.movedSurfaces["social-meet"], /PlaceCard → Utforsk → Møtes/);
   assert.match(onsite.movedSurfaces["knowledge-meet"], /PlaceCard → Utforsk → Møtes/);
   for (const field of ["events", "tasks_profile", "training_profile", "play_profile"]) {

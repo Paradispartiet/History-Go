@@ -72,7 +72,9 @@
       // Start alle unike quizpayloads med en gang. QuizEngine sin eksisterende
       // ensureLoaded() kan fortsatt gå sekvensielt, men leser da fra disse allerede
       // pågående/minnebufrede promisene i stedet for å starte én nettverksrunde av gangen.
-      quizPayloadPromises.set(url, fetchQuizPayload(url));
+      const pending = fetchQuizPayload(url);
+      void pending.catch(() => {});
+      quizPayloadPromises.set(url, pending);
     }
   }
 
@@ -83,7 +85,6 @@
     quizManifestPayloadPromise = fetchQuizPayload(manifestUrl)
       .then((payload) => {
         const manifest = JSON.parse(payload.body);
-        primeQuizPayloads(manifest);
         return { payload, manifest };
       })
       .catch((err) => {
@@ -118,17 +119,23 @@
     const previousFetch = window.fetch.bind(window);
     const manifestUrl = quizAbsoluteUrl(QUIZ_MANIFEST_PATH);
 
-    // Start manifest + alle unike payloads parallelt før QuizEngine begynner sin
-    // eksisterende manifestgjennomgang. Vi endrer ikke QuizEngine-kontrakten eller
-    // progresjonslogikken; vi akselererer bare datatilgangen under kaldstart.
-    prewarmQuizData();
+    // Only an explicitly opened legacy quiz needs the global accelerator.
+    // Passive PlaceCard prewarm must not saturate the network with unrelated
+    // set files while the player is using the map, favourites or navigation.
+    const legacyPayloadsReady = ensureQuizManifestPayload().then(result => {
+      primeQuizPayloads(result.manifest);
+      return result;
+    });
+    // The bridge below handles failed manifest/network requests via the
+    // previous fetch; attach a rejection handler even if the engine exits early.
+    void legacyPayloadsReady.catch(() => {});
 
     const bridgeFetch = async (input, init) => {
       const url = requestUrl(input);
 
       if (url === manifestUrl) {
         try {
-          const { payload } = await ensureQuizManifestPayload();
+          const { payload } = await legacyPayloadsReady;
           return responseFromQuizPayload(payload);
         } catch {
           return previousFetch(input, init);

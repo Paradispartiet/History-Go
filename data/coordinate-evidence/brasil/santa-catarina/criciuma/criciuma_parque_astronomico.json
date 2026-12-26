@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_parque_astronomico",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_02/criciuma_parque_astronomico.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.6603269,
+    "lon": -49.368452,
+    "r": 25,
+    "coordStatus": "verified",
+    "coordSource": "OpenStreetMap node 4381041534 v2; way 1433779828 footway; official Viva Criciúma #33",
+    "coordType": "mapped_pedestrian_entrance",
+    "coordNote": "Kartlagt fotgjengerport på parkgrensen, direkte forbundet med Avenida Aristides Bolan via gangsti 1433779828. Kommunens turistregister #33 oppgir 64 og ordinær offentlig adgang; kommunen annonserte offentlig observasjon 23.12.2026. Kildeverifisert kartanker, ikke fysisk feltkontroll eller godkjent GPS-innsjekk. Portens faktiske åpne/låste tilstand er ikke målt; fysisk besøk sperret. Radius 25 m er kartkandidat, ikke aktiv innsjekk."
+  },
+  "previousCoordinate": {
+    "lat": -28.66035,
+    "lon": -49.369,
+    "r": 125,
+    "coordStatus": "needs_source",
+    "coordSource": "criciuma_official_address_candidate:rua_aristides_bolan_64_mina_brasil",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Official address resolved. Exact astronomy-park or planetarium geometry is still required before verification."
+  },
+  "identity": {
+    "currentName": "Parque Astronômico Albert Einstein E=mc²",
+    "identityStatus": "resolved",
+    "officialAddress": "Rua Aristides Bolan, 64, Mina Brasil",
+    "locatorTypeCandidate": "entrance"
+  },
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/node/4381041534",
+      "objectId": "node/4381041534",
+      "version": 2,
+      "timestamp": "2025-09-28T15:42:55Z",
+      "role": "barrier=gate, boundary of named park way 440383678, footway 1433779828"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1433779828",
+      "objectId": "way/1433779828",
+      "version": 1,
+      "role": "highway=footway connects gate directly to Avenida Aristides Bolan way 220543445 via node 4919569515"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/440383678",
+      "objectId": "way/440383678",
+      "version": 4,
+      "role": "named park, address 64; boundary node membership"
+    },
+    {
+      "url": "https://viva.criciuma.sc.gov.br/pages/pontoturistico/33",
+      "role": "official site identity, access and address"
+    },
+    {
+      "url": "https://site2.criciuma.sc.gov.br/noticia/em-criciuma-parque-astronomico-tera-observacao-da-superlua-nesta-quarta-feira/20189",
+      "role": "22 December 2026 announcement of free public access without reservation 23 December; not specific gate or completed visit"
+    }
+  ],
+  "distancesM": {
+    "oldToMappedGate": 53.53,
+    "streetNodeToGate": 7.01,
+    "southGateToSelected": 50.07,
+    "towerToSelected": 114.52
+  },
+  "sourceAttribution": "© OpenStreetMap contributors, ODbL; municipality link-only",
+  "osmResponseSha256": "32737b351b3f3ed6b3e638f4c22f74c31b02487d1e0fedd7ad483559bbfa6088",
+  "baselineOwnerBlob": "8df413c190e1dc675c666949aa89fb7faef43ea5",
+  "main": "f3a553afd44e3978dd0bf2f6aeb4d72cbe68dca7",
+  "limitations": [
+    "No field measurement, no verification of specific gate opening on the day, no physical checklist approval",
+    "No GPS or unlock action; physicalVisitDisabled true",
+    "Independent municipality source confirms site and advertised ordinary public access, not exact coordinates; OSM supplies specific mapped geometry",
+    "No digital opt-in or shared gate change."
+  ]
+}

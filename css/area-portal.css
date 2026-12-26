@@ -18,3 +18,7 @@ body.hg-app .app-footer #hgAreaPortalButton{flex:0 0 auto;min-height:44px;displa
 .hg-area-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
 .hg-area-nav button{color:#f6c800;padding:8px 4px;font-weight:700}
 .hg-area-event a{font-size:18px;font-weight:700}
+
+#hgAreaPortalButton [data-hg-area-event-count]{color:#101010;background:#f6c800;border-radius:10px;font:700 11px/1 system-ui;min-width:18px;padding:4px;box-sizing:border-box;text-align:center}
+#hgAreaPortalButton [data-hg-area-event-count][hidden],.hg-area-toolbar button[hidden]{display:none}
+.hg-area-toolbar button:disabled{opacity:.5;cursor:default}

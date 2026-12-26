@@ -134,8 +134,8 @@ try {
         assert.equal(localized.popupDesc, expected.popupDesc, tag+'/'+lang+' full article');
         assert.equal(await page.locator('#pcTitle').textContent(), 'Akerselva');
       }
-      // The production People round must be visible and populated by the actual
-      // source registry, not by a stubbed People fixture.
+      // The original round owns the actual registry and popup. Direct Place
+      // Sheet exposes its visible action in the editorial reading surface.
       await page.waitForFunction(() => {
         const el = document.getElementById('pcPeopleIcon');
         return el && el.hidden === false &&
@@ -158,7 +158,16 @@ try {
           return original?.(payload);
         };
       });
-      await page.locator('#pcPeopleIcon').click();
+      const peopleAction = page.locator('#placeCard [data-hg-place-sheet-shell="1"] [data-pc-editorial-round="pcPeopleIcon"] button.pc-editorial-round-button');
+      await peopleAction.waitFor({state:'visible',timeout:20000});
+      await page.waitForFunction(()=>{
+        const source=document.getElementById('pcPeopleIcon');
+        const slots=document.querySelectorAll('#placeCard [data-pc-editorial-round="pcPeopleIcon"]');
+        const button=slots[0]?.querySelector('button.pc-editorial-round-button');
+        return slots.length===1 && source?.dataset.pcEditorialSource==='1'
+          && getComputedStyle(source).display==='none' && button?.getBoundingClientRect().width>0;
+      },null,{timeout:20000});
+      await peopleAction.click();
       await page.waitForFunction(() => window.__akerselvaPeoplePopup?.kind === 'people',
         null, {timeout:15000});
       assert.ok(await page.locator('#pcPeopleList [data-person]').count() >= expectedPeople.length,
@@ -183,7 +192,7 @@ try {
       assert.ok(portraitSources.some(src => src.includes('halvor_schou.webp')),
         tag + ': canonical Halvor Schou portrait absent from actual browser');
       // Curated PlaceCard v2: People is the sole qualifying collection,
-      // shown beside the heading; no empty Objects/Brands/Structures placeholders.
+      // source-owned, with one visible editorial action and no empty Objects/Brands/Structures placeholders.
       await page.waitForFunction(() => {
         const card = document.getElementById('placeCard');
         return card?.dataset.collectionProfileSource === 'place_card_profile_v2_curated' &&
@@ -191,12 +200,16 @@ try {
           card.dataset.collectionCount === '1' &&
           card.dataset.collectionGridCount === '0';
       }, null, {timeout:20000});
-      assert.equal(await page.locator('#pcPeopleIcon').isVisible(), true,
-        tag + ': curated People collection must be visible');
+      assert.equal(await peopleAction.isVisible(), true,
+        tag + ': curated People editorial action must be visible');
+      assert.equal(await page.locator('#pcPeopleIcon').isVisible(), false,
+        tag + ': original People source is hidden in direct editorial layout');
       for (const id of ['pcObjectsIcon','pcBrandsIcon','pcCategoryCollectionIcon']) {
         const icon = page.locator('#' + id);
         if (await icon.count()) assert.equal(await icon.isVisible(), false,
           tag + ': unqualified collection displayed: ' + id);
+        assert.equal(await page.locator('[data-pc-editorial-round="'+id+'"] button.pc-editorial-round-button').count(),0,
+          tag + ': unqualified editorial action displayed: '+id);
       }
       await page.screenshot({path:path.join(output,tag+'-akerselva-people.png')});
 

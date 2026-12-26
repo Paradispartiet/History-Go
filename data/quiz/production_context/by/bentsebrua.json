@@ -1,0 +1,775 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "by",
+  "targetId": "bentsebrua",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1158,
+    "selection_sha256": "64b807e13b30a03ff87882d75d5c0597d0013cd415a20ca38db0df74a3c88849",
+    "category_id": "by",
+    "target_id": "bentsebrua"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/by/pensum_by.json",
+      "bytes": 16713,
+      "sha256": "8de40f1af13426445083f0f3339cb4892f4833921c3614747c29656d165a0b2b",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/by/emner_by.json",
+      "bytes": 594396,
+      "sha256": "7019313fc4b9efa3aa5393a0dd3180b12abba00b0672cb65b44efd0e5c27e8c6",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/by/fagkart_by.json",
+      "bytes": 374396,
+      "sha256": "88d4d9a5e23f60e88da6542d55d84cae5ae4516fb2130163e6de013f88c50127",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/by/methods_by.json",
+      "bytes": 44201,
+      "sha256": "14f3c0fd567a4a43c4d151867bb3d01bdb73da8c95ce6f3e3128fee0964dfd76",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/by/supersetQUIZMAL_by.json",
+      "bytes": 6860,
+      "sha256": "a42443c293a254519c489a705662c46ae8593f348b329c34c3f4f3eda129945a",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/by/bentsebrua.json",
+      "bytes": 20530,
+      "sha256": "500b827fe4dd7cc91d7ed5894e0d4f6a7645dd9de5cc019c459b8f833dc3e18a"
+    },
+    "target": {
+      "path": "data/places/by/oslo/bentsebrua/bentsebrua.json",
+      "bytes": 11808,
+      "sha256": "112713adbf2b39baa6b285e504bdbb20905b3cfbd94d6bc9f1b6d55757777d84"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 979,
+      "selection_sha256": "b0c0864655d11805408571a508c00fd02f36d3ebebea8114e4876cb39a8f2df9"
+    },
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_bentsebrua.json",
+        "matches": 1,
+        "selection_bytes": 1657,
+        "selection_sha256": "711b282d88dc0f7e41c98e9cfcc2c639b4e321a6e70bb5efe611a9f2a5ca7538"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/by/bentsebrua_sets.json",
+  "source_registry": {
+    "src_bentsebrua_01": {
+      "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; opening, name, span types, granite, western path, historic photographs and municipal listing checked. Distinguish 1896 foundation photograph from 1898–1901 construction interval.",
+      "source_type": "local_history_reference"
+    },
+    "src_bentsebrua_02": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tram_Bentsebrugata.jpg",
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; Oslo Museum OB.Z01007, Inger Munch, dated 1920s; confirms tram subject, not continuity or passenger counts.",
+      "source_type": "museum_archive_photograph_metadata"
+    },
+    "src_bentsebrua_03": {
+      "url": "https://oslobyleksikon.no/side/Bentsebrua",
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; cross-river connection, former Sagene Ring line and Bentsebakken documented.",
+      "source_type": "local_reference"
+    },
+    "src_bentsebrua_04": {
+      "url": "https://mitpress.mit.edu/9780262561495/studies-in-tectonic-culture/",
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; publisher describes Frampton's emphasis on structure and construction as architectural expression. Applying this framework to the bridge is editorial interpretation, not a historical attribution.",
+      "source_type": "academic_publisher_book_description"
+    }
+  },
+  "source_review_status": "partial",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/by/bentsebrua_sets.json",
+      "data/quiz/production_context/by/bentsebrua.json"
+    ],
+    "active_before": {
+      "sets": 0,
+      "questions": 0
+    },
+    "decisions": [],
+    "knowledge_migration": {
+      "status": "checked_new_target_preserve_existing_registry"
+    }
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Avgrenset stedsquiz med tre sett om dokumenterte fakta, lokale sammenhenger og faglig perspektiv. 21 læringspunkter fra de registrerte kildene."
+  },
+  "held_back_candidates": [
+    {
+      "reason": "No additional independent set plan established; final profile not locked."
+    }
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 7,
+      "emner": 82,
+      "topic_hooks": 81,
+      "methods": 14
+    },
+    "candidate_emner": [
+      {
+        "id": "em_by_barrierer_forbindelser",
+        "title": "Barrierer og forbindelser",
+        "score": 100
+      },
+      {
+        "id": "em_by_infrastruktur_mobilitet",
+        "title": "Infrastruktur og mobilitet",
+        "score": 100
+      },
+      {
+        "id": "em_by_materialitet_og_sanseerfaring",
+        "title": "Materialitet og sanseerfaring",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "arb_industri_havn",
+        "title": "Industri og havn",
+        "category_id": "arbeid_og_naering",
+        "score": 10
+      },
+      {
+        "id": "arb_logistikk",
+        "title": "Logistikk og varelevering",
+        "category_id": "arbeid_og_naering",
+        "score": 10
+      },
+      {
+        "id": "ark_estetikk_funksjon",
+        "title": "Estetikk vs funksjon",
+        "category_id": "arkitektur",
+        "score": 10
+      },
+      {
+        "id": "ark_materialbruk",
+        "title": "Materialbruk",
+        "category_id": "arkitektur",
+        "score": 10
+      },
+      {
+        "id": "byliv_stemning_sansning",
+        "title": "Stemning, lyd og sansning",
+        "category_id": "byliv",
+        "score": 10
+      },
+      {
+        "id": "his_tid_materialer",
+        "title": "Tid i materialer",
+        "category_id": "historiske_lag",
+        "score": 10
+      },
+      {
+        "id": "urb_bil_vs_menneske",
+        "title": "Bilby vs menneskeby",
+        "category_id": "urbanisme",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "kur_by_03_infrastruktur_og_bevegelse"
+    ],
+    "emne_ids": [
+      "em_by_materialitet_og_sanseerfaring",
+      "em_by_barrierer_forbindelser",
+      "em_by_infrastruktur_mobilitet"
+    ],
+    "topic_hook_ids": [
+      "ark_materialbruk"
+    ],
+    "method_ids": [
+      "met_feltobservasjon",
+      "met_arkiv_minne_spor"
+    ],
+    "thinker_ids": [
+      "kenneth_frampton"
+    ],
+    "works": [
+      "Studies in Tectonic Culture"
+    ]
+  },
+  "claim_bank": [
+    {
+      "claim_id": "draft_claim_bentsebrua_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Bentsebrua går over Akerselva i Bentsebrugata.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_barrierer_forbindelser",
+      "evidence": [
+        {
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "claim": "Bentsebrua går over Akerselva i Bentsebrugata.",
+          "location": "Innledningsavsnitt",
+          "reviewedAt": "2026-12-12"
+        }
+      ],
+      "previousCandidateId": "bentsebrua-draft-01"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Broen har navn etter Bentse Brug.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_barrierer_forbindelser",
+      "evidence": [
+        {
+          "claimId": "claim_bentsebrua_v13_04",
+          "claim": "Broen har navn etter Bentse Brug.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "Innledningen og konstruksjonsavsnittet"
+        }
+      ],
+      "previousCandidateId": "bentsebrua-draft-02"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Bentsebrua forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_barrierer_forbindelser",
+      "evidence": [
+        {
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "claim": "Bentsebrua forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden.",
+          "location": "Innledningsavsnitt",
+          "reviewedAt": "2026-12-12"
+        }
+      ],
+      "previousCandidateId": "bentsebrua-draft-03"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Jernkonstruksjonen har to spenn og store granittfundamenter.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_materialitet_og_sanseerfaring",
+      "evidence": [
+        {
+          "claimId": "claim_bentsebrua_v13_06",
+          "claim": "Jernkonstruksjonen har to spenn og store granittfundamenter.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "Innledningen og konstruksjonsavsnittet"
+        }
+      ],
+      "previousCandidateId": "bentsebrua-draft-04"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Jernkonstruksjonen har to spenn og store granittfundamenter.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_materialitet_og_sanseerfaring",
+      "evidence": [
+        {
+          "claimId": "claim_bentsebrua_v13_06",
+          "claim": "Jernkonstruksjonen har to spenn og store granittfundamenter.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "Innledningen og konstruksjonsavsnittet"
+        }
+      ],
+      "previousCandidateId": "bentsebrua-draft-05"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Inger Munch fotograferte trikk på Bentsebrua på 1920-tallet.",
+      "source_ids": [
+        "src_bentsebrua_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_infrastruktur_mobilitet",
+      "evidence": [
+        {
+          "claimId": "claim_bentsebrua_v13_09",
+          "claim": "Inger Munch fotograferte trikk på Bentsebrua på 1920-tallet.",
+          "url": "https://commons.wikimedia.org/wiki/File:Tram_Bentsebrugata.jpg",
+          "location": "Summary, Oslo Museum OB.Z01007, Inger Munch, 1920s; arkivfoto gjengitt på Commons"
+        }
+      ],
+      "previousCandidateId": "bentsebrua-draft-06"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Det mindre spennet over gang- og sykkelveien vest for elva bæres av jernbjelker.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_barrierer_forbindelser",
+      "evidence": [
+        {
+          "claimId": "claim_bentsebrua_v13_07",
+          "claim": "Det mindre spennet over gang- og sykkelveien vest for elva bæres av jernbjelker.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "Innledningen og konstruksjonsavsnittet"
+        }
+      ],
+      "previousCandidateId": "bentsebrua-draft-07"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Trikkelinjen Sagene Ring gikk tidligere over broen.",
+      "source_ids": [
+        "src_bentsebrua_03"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_infrastruktur_mobilitet",
+      "evidence": [
+        {
+          "claimId": "claim_bentsebrua_v13_08",
+          "claim": "Trikkelinjen Sagene Ring gikk tidligere over broen.",
+          "url": "https://oslobyleksikon.no/side/Bentsebrua",
+          "location": "Innledningen og avsnitt om Bentsebakken"
+        }
+      ],
+      "previousCandidateId": "bentsebrua-draft-08"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Industriområdet sør for broen på vestbredden het Bentsebakken.",
+      "source_ids": [
+        "src_bentsebrua_03"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_barrierer_forbindelser",
+      "evidence": [
+        {
+          "claimId": "claim_bentsebrua_v13_12",
+          "claim": "Industriområdet sør for broen på vestbredden het Bentsebakken.",
+          "url": "https://oslobyleksikon.no/side/Bentsebrua",
+          "location": "Innledningen og avsnitt om Bentsebakken"
+        }
+      ],
+      "previousCandidateId": "bentsebrua-draft-09"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Broen åpnet i 1901, og Bentsebrugata fikk navn etter broen samme år.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_barrierer_forbindelser",
+      "evidence": [
+        {
+          "claimId": "claim_bentsebrua_v13_03",
+          "claim": "Broen åpnet i 1901, og Bentsebrugata fikk navn etter broen samme år.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "Innledningen og konstruksjonsavsnittet"
+        }
+      ],
+      "previousCandidateId": "bentsebrua-draft-10"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_11",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Hovedspennet har et fagverk av jern.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_materialitet_og_sanseerfaring",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bentsebrua_v22_01",
+          "claim": "Hovedspennet har et fagverk av jern.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "Avsnitt om brokonstruksjonen",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bentsebrua_v22_01"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_12",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunal listeføring for bevaring er dokumentert fra 2013; det er ikke det samme som statlig fredning.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_materialitet_og_sanseerfaring",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bentsebrua_v22_03",
+          "claim": "Kommunal listeføring for bevaring er dokumentert fra 2013; det er ikke det samme som statlig fredning.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "Avsnitt om bevaring",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bentsebrua_v22_03"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_13",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Bildet fra 1896 viser fundamentarbeid før den vanlig oppgitte byggeperioden 1898–1901.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_materialitet_og_sanseerfaring",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bentsebrua_v22_04",
+          "claim": "Bildet fra 1896 viser fundamentarbeid før den vanlig oppgitte byggeperioden 1898–1901.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "Bildetekst fra byggingen",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bentsebrua_v22_04"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_14",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Gaten fikk navn etter broen i 1901.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_barrierer_forbindelser",
+      "evidence": [
+        {
+          "claimId": "candidate_claim_bentsebrua_v22_05",
+          "claim": "Gaten fikk navn etter broen i 1901.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "Avsnitt om navn",
+          "reviewedAt": "2026-12-12",
+          "status": "source_read_candidate_not_production_claim"
+        }
+      ],
+      "previousCandidateId": "bentsebrua_v22_05"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_15",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Hovedspennet har jernfagverk, mens det mindre vestspennet har jernbjelker.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_materialitet_og_sanseerfaring",
+      "evidence": [
+        {
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "claim": "Hovedspennet har jernfagverk, mens det mindre vestspennet har jernbjelker.",
+          "location": "Konstruksjonsavsnitt; previously reviewed source, V27 synthesis"
+        }
+      ],
+      "previousCandidateId": "bentsebrua_v22_02",
+      "method_id": "met_feltobservasjon"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_16",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Hovedspennet går over elva, mens jernbjelkene i det mindre spennet gir passasje langs vestbredden. Forskjellen viser hvordan broen er tilpasset to ulike passasjer.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_barrierer_forbindelser",
+      "evidence": [
+        {
+          "claim": "Hovedspennet går over elva, mens jernbjelkene i det mindre spennet gir passasje langs vestbredden. Forskjellen viser hvordan broen er tilpasset to ulike passasjer.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "V24 source review",
+          "status": "candidate"
+        }
+      ],
+      "previousCandidateId": "bentsebrua_v24_01"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_17",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Fotoet fra 1896 dokumenterer tidlig fundamentarbeid, mens vanlig oppgitt byggeperiode er 1898–1901. Byggefasene må undersøkes før en presis startdato fastsettes.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_materialitet_og_sanseerfaring",
+      "evidence": [
+        {
+          "claim": "Fotoet fra 1896 dokumenterer tidlig fundamentarbeid, mens vanlig oppgitt byggeperiode er 1898–1901. Byggefasene må undersøkes før en presis startdato fastsettes.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "V24 source review",
+          "status": "candidate"
+        }
+      ],
+      "previousCandidateId": "bentsebrua_v24_02",
+      "method_id": "met_arkiv_minne_spor"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_18",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Inger Munchs fotografi dokumenterer en bestemt brukssituasjon. Det dokumenterer ikke hele rutens driftshistorie eller fabrikkens virksomhet.",
+      "source_ids": [
+        "src_bentsebrua_02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_infrastruktur_mobilitet",
+      "evidence": [
+        {
+          "claim": "Inger Munchs fotografi dokumenterer en bestemt brukssituasjon. Det dokumenterer ikke hele rutens driftshistorie eller fabrikkens virksomhet.",
+          "url": "https://commons.wikimedia.org/wiki/File:Tram_Bentsebrugata.jpg",
+          "location": "V24 source review",
+          "status": "candidate"
+        }
+      ],
+      "previousCandidateId": "bentsebrua_v24_03"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_19",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Det mindre vestlige spennet går over gang- og sykkelveien.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_barrierer_forbindelser",
+      "method_id": "met_feltobservasjon",
+      "evidence": [
+        {
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "claim": "Det mindre vestlige spennet går over gang- og sykkelveien.",
+          "location": "Avsnitt om konstruksjon",
+          "reviewedAt": "2026-12-12"
+        }
+      ],
+      "previousCandidateId": "bentsebrua_v24_04"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_20",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Lokalhistoriewiki dokumenterer kommunal listeføring fra 2013. Den opplysningen alene fastslår ikke en statlig fredning.",
+      "source_ids": [
+        "src_bentsebrua_01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_materialitet_og_sanseerfaring",
+      "evidence": [
+        {
+          "claim": "Lokalhistoriewiki dokumenterer kommunal listeføring fra 2013. Den opplysningen alene fastslår ikke en statlig fredning.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "V24 source review",
+          "status": "candidate"
+        }
+      ],
+      "previousCandidateId": "bentsebrua_v24_05"
+    },
+    {
+      "claim_id": "draft_claim_bentsebrua_21",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Frampton undersøker hvordan byggemåte og materialkarakter kan forme arkitektonisk uttrykk. Jernfagverket gir en konkret inngang til dette perspektivet, uten at broen tilskrives Frampton. Faglig perspektiv: Knytter broens synlige jernstruktur til sammenhengen mellom konstruksjon og arkitektonisk uttrykk.",
+      "source_ids": [
+        "src_bentsebrua_01",
+        "src_bentsebrua_04"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_by_materialitet_og_sanseerfaring",
+      "topic_hook_id": "ark_materialbruk",
+      "thinker_id": "kenneth_frampton",
+      "work": "Studies in Tectonic Culture",
+      "evidence": [
+        {
+          "claim": "Frampton undersøker hvordan byggemåte og materialkarakter kan forme arkitektonisk uttrykk. Jernfagverket gir en konkret inngang til dette perspektivet, uten at broen tilskrives Frampton.",
+          "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+          "location": "V24 source review",
+          "status": "candidate"
+        },
+        {
+          "url": "https://mitpress.mit.edu/9780262561495/studies-in-tectonic-culture/",
+          "claim": "Faglig perspektiv: Knytter broens synlige jernstruktur til sammenhengen mellom konstruksjon og arkitektonisk uttrykk.",
+          "location": "Theory source"
+        }
+      ],
+      "previousCandidateId": "bentsebrua_v24_06"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_bentsebrua_fra_papirbruk_til_trikkebro",
+      "source_file": "data/stories/stories_bentsebrua.json",
+      "summary": "Navnet Bentsebrua bevarer minnet om papirbruket, mens et senere trikkefotografi viser broens rolle som ferdselsåre."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "by_bentsebrua_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "draft_claim_bentsebrua_01",
+        "draft_claim_bentsebrua_02",
+        "draft_claim_bentsebrua_03",
+        "draft_claim_bentsebrua_04",
+        "draft_claim_bentsebrua_05",
+        "draft_claim_bentsebrua_06",
+        "draft_claim_bentsebrua_07"
+      ]
+    },
+    {
+      "set_id": "by_bentsebrua_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "draft_claim_bentsebrua_08",
+        "draft_claim_bentsebrua_09",
+        "draft_claim_bentsebrua_10",
+        "draft_claim_bentsebrua_11",
+        "draft_claim_bentsebrua_12",
+        "draft_claim_bentsebrua_13",
+        "draft_claim_bentsebrua_14"
+      ]
+    },
+    {
+      "set_id": "by_bentsebrua_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "draft_claim_bentsebrua_15",
+        "draft_claim_bentsebrua_16",
+        "draft_claim_bentsebrua_17",
+        "draft_claim_bentsebrua_18",
+        "draft_claim_bentsebrua_19",
+        "draft_claim_bentsebrua_20",
+        "draft_claim_bentsebrua_21"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

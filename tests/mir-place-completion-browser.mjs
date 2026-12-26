@@ -41,8 +41,11 @@ try{
    assert.match(await page.locator('#pcQuizCardContent').innerText(),/MIR/);
    await flip.click();assert.equal(await flip.evaluate(e=>e.classList.contains('is-flipped')),false);
    const icon=page.locator('#pcObjectsIcon');assert.equal(await icon.getAttribute('data-collection-id'),'objects');assert.equal(Number(await icon.getAttribute('data-collection-item-count')),2);
+   // The current PlaceCard renders a visible editorial control; the
+   // canonical source icon remains hidden and owns its collection data.
+   const inline=page.locator('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button');
    const gallery=page.locator('[data-pc-round-gallery-item="pcObjectsIcon"]');
-   await (await gallery.isVisible().catch(()=>false)?gallery:icon).click({timeout:20000});
+   await inline.or(gallery).or(icon).filter({visible:true}).first().click({timeout:20000});
    const popup=page.locator('.hg-popup.placecard-round-popup.visible');await popup.waitFor({state:'visible',timeout:20000});
    const body=await popup.innerText();assert.match(body,/Nord Stage 3/);assert.match(body,/Technics/);assert.match(body,/Illustrasjon/);
    await page.waitForFunction(paths=>{const imgs=[...document.querySelectorAll('.hg-popup.placecard-round-popup.visible img')];return paths.every(p=>imgs.some(i=>(i.currentSrc||i.src).includes(p)&&i.complete&&i.naturalWidth>0));},place.objects.map(x=>x.image),{timeout:30000});

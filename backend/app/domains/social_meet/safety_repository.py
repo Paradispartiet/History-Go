@@ -69,6 +69,10 @@ class SocialMeetSafetyRepository(Protocol):
         self, reporter_profile_id: UUID, report_id: UUID
     ) -> SubmittedReportView | None: ...
 
+    def invite_matches_participants(
+        self, invite_id: UUID, first_profile_id: UUID, second_profile_id: UUID
+    ) -> bool: ...
+
     def list_participant_invites(self, auth_user_id: UUID) -> list[ExportedInvite]: ...
 
     def get_deleted_at(self, auth_user_id: UUID) -> datetime | None: ...
@@ -298,6 +302,40 @@ class PostgresSocialMeetSafetyRepository:
                 .one_or_none()
             )
         return _map_report(row) if row is not None else None
+
+    def invite_matches_participants(
+        self, invite_id: UUID, first_profile_id: UUID, second_profile_id: UUID
+    ) -> bool:
+        with self._database.engine.connect() as connection:
+            value: bool = connection.execute(
+                text(
+                    """
+                    select exists (
+                        select 1
+                        from public.hg_spotmeeting_invites i
+                        join public.hg_profiles sender on sender.user_id = i.created_by
+                        join public.hg_profiles recipient on recipient.user_id = i.target_user_id
+                        where i.id = :invite_id
+                          and (
+                            (
+                              sender.profile_id = :first_profile_id
+                              and recipient.profile_id = :second_profile_id
+                            )
+                            or (
+                              sender.profile_id = :second_profile_id
+                              and recipient.profile_id = :first_profile_id
+                            )
+                          )
+                    )
+                    """
+                ),
+                {
+                    "invite_id": invite_id,
+                    "first_profile_id": first_profile_id,
+                    "second_profile_id": second_profile_id,
+                },
+            ).scalar_one()
+        return bool(value)
 
     def list_participant_invites(self, auth_user_id: UUID) -> list[ExportedInvite]:
         with self._database.engine.connect() as connection:

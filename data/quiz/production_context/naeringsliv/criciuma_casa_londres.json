@@ -1,0 +1,631 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "naeringsliv",
+  "targetId": "criciuma_casa_londres",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1986,
+    "selection_sha256": "5d5c5ab5ed1eeb23c631b4f4b1e0b4be35d8945b9e9b5217043472b9697108fb",
+    "category_id": "naeringsliv",
+    "target_id": "criciuma_casa_londres"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/naeringsliv/naeringslivpensum_canonical_v4_5.json",
+      "bytes": 33041,
+      "sha256": "d9ceba9645ed472e0448e274cac37ff09bb2de84c54abe44d99d59c7a260f2fd",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
+      "bytes": 383560,
+      "sha256": "6c7c48150ebdb77d07177d015bbfe104d0eb5d206c6a9104f4bc52a7e0ee0bbe",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/naeringsliv/fagkart_naeringsliv_canonical_v4_5.json",
+      "bytes": 305981,
+      "sha256": "40a00fa3910248b779763d7746760140509741410aa046d4f694c367e7c6e345",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+      "bytes": 89971,
+      "sha256": "a109a5e6eaab0f96fdb0b14aa8139a35714b67473efa860a3f1a8448a204cad3",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/naeringsliv/supersetQUIZMAL_naeringsliv.json",
+      "bytes": 17470,
+      "sha256": "f6c4a94ebfa99cff3042ae3398ab92d633150d8fc6f4bd16d7b71679540c9585",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/naeringsliv/criciuma_casa_londres.json",
+      "bytes": 10448,
+      "sha256": "b0ee27f7a38a94d51ff2b35d035bf85b86290b9dd127a2539e90669b6efb0cf5"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_criciuma_casa_londres.json",
+        "matches": 1,
+        "selection_bytes": 3112,
+        "selection_sha256": "37dc1ac5feabff88c60c0e73c5e280fbbbdd0c21653b94ac000326ceea8eb493"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/naeringsliv/criciuma_casa_londres_sets.json",
+  "source_registry": {
+    "viva": {
+      "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/14",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: kommunal kulturminneomtale av Casa Londres"
+    },
+    "council": {
+      "url": "https://comccri.blogspot.com/2017/11/?m=0",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kulturrådets oversikt for 2017, rad 4: dekret og registrert eierform"
+    },
+    "article": {
+      "url": "https://revistades.jur.puc-rio.br/index.php/revistades/article/download/2098/764/9695#page=14",
+      "source_type": "secondary",
+      "review_status": "reviewed",
+      "review_note": "Forskningsartikkel, figur 6 på trykt s. 361: arkivfoto; bruksrett ikke bekreftet"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/naeringsliv/",
+      "data/quizcards/naeringsliv/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Ni eksisterende kildepåstander beholdes. Figur 6 er avgrenset til synlige trekk, tidsrom og arkivkreditering."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett dekker blandet bruk, byromshistorie og tolkning av dokumentasjon."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Presist verneomfang uten originalvedtak",
+    "Eksakt byggeår eller antatt salgsvirkning"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 6,
+      "emner": 38,
+      "topic_hooks": 60,
+      "methods": 27
+    },
+    "candidate_emner": [
+      {
+        "id": "em_naering_arbeid_verdiskaping",
+        "title": "Arbeid og verdiskaping",
+        "score": 100
+      },
+      {
+        "id": "em_naering_eiendom_kapital_byutvikling",
+        "title": "Eiendom, kapital og byutvikling",
+        "score": 100
+      },
+      {
+        "id": "em_naering_forbruk_marked",
+        "title": "Forbruk og marked",
+        "score": 100
+      },
+      {
+        "id": "em_naering_handel_butikk_byrom",
+        "title": "Handel, butikk og byrom",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "arbeid_som_verdiskaping",
+        "title": "Arbeid som verdiskaping",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "automatisering_arbeid",
+        "title": "Automatisering og arbeid",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "byrom_som_marked",
+        "title": "Byrom som marked",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "finansdistrikt",
+        "title": "Finansdistrikt og symbolsk økonomi",
+        "category_id": "kapital_eierskap_finans",
+        "score": 10
+      },
+      {
+        "id": "forbrukeradferd",
+        "title": "Forbrukeradferd",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "handel_som_bystruktur",
+        "title": "Handel som bystruktur",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "handelens_arbeid",
+        "title": "Handelens arbeid",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "investering_eiendom",
+        "title": "Investering og eiendom",
+        "category_id": "kapital_eierskap_finans",
+        "score": 10
+      },
+      {
+        "id": "lager_og_distribusjon",
+        "title": "Lager og distribusjon",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "lokalhandel_og_kjeder",
+        "title": "Lokalhandel og kjeder",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "marked_og_ulikhet",
+        "title": "Marked og ulikhet",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "merkevare_status",
+        "title": "Merkevare og status",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      },
+      {
+        "id": "omstilling_av_naeringsrom",
+        "title": "Omstilling av næringsrom",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "plattformokonomi",
+        "title": "Plattformøkonomi",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "profesjon_kompetanse",
+        "title": "Profesjon og kompetanse",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "tjenester_og_servicearbeid",
+        "title": "Tjenester og servicearbeid",
+        "category_id": "arbeid_produksjon_verdiskaping",
+        "score": 10
+      },
+      {
+        "id": "transport_og_arbeid",
+        "title": "Transport og arbeid",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "ulikhet_og_ekskludering",
+        "title": "Ulikhet og ekskludering",
+        "category_id": "makt_regulering_baerekraft",
+        "score": 10
+      },
+      {
+        "id": "varehus_og_kjopesenter",
+        "title": "Varehus og kjøpesenter",
+        "category_id": "handel_forbruk_marked",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "arbeid_produksjon_verdiskaping",
+      "kapital_eierskap_finans",
+      "handel_forbruk_marked"
+    ],
+    "emne_ids": [
+      "em_naering_arbeid_verdiskaping",
+      "em_naering_eiendom_kapital_byutvikling",
+      "em_naering_forbruk_marked",
+      "em_naering_handel_butikk_byrom"
+    ],
+    "topic_hook_ids": [
+      "omstilling_av_naeringsrom",
+      "handel_som_bystruktur"
+    ],
+    "method_ids": [
+      "met_naering_byhistorisk_naeringsanalyse",
+      "met_naering_markedsanalyse"
+    ],
+    "thinker_ids": [
+      "henri_lefebvre",
+      "georg_simmel"
+    ],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_casa_londres_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Casa Londres ligger ved Praça Nereu Ramos i Criciúma.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_handel_butikk_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Bygningen er fra 1920-tallet ifølge kommunen.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Bygningen har to etasjer.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Eierfamiliene bodde ovenpå.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_06",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Gateplanet har huset forskjellige handelsvirksomheter.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_handel_butikk_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_sign",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Navnet CASA LONDRES kan leses på fasaden i figur 6 i studien.",
+      "source_ids": [
+        "article"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_handel_butikk_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_mixed",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Kommunen beskriver en vertikal inndeling med handel ved gaten og eierfamilienes bolig i øvre etasje.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_05",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Den øvre etasjen var bolig for eierfamiliene fram til 1980-årene.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_07",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Bygningen ble oppgradert i 1986.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_08",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Bygningen ble vernet ved kommunalt dekret i 2003.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_09",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kulturrådets liste fører bygningen som privateid ved registreringen.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_paving",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Figur 6 viser arbeidere ved gatedekket foran katedralen i perioden 1977–78.",
+      "source_ids": [
+        "article"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_archive",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Studien krediterer kommunearkivet Pedro Milanez som kilde til fotografiet.",
+      "source_ids": [
+        "article"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_order",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kommunens kulturminneomtale skiller bygningsarbeidet i 1986 fra vernevedtaket i 2003.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_photo_limits",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Bildet dokumenterer det synlige skiltet i perioden 1977–78, men ikke butikkens åpningstidspunkt eller omsetning.",
+      "source_ids": [
+        "article"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_handel_butikk_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_dated_register",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Vernelisten dokumenterer registrert eierform i 2017, ikke senere salg eller besøksvilkår.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_two_changes",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Studien viser arbeid i byrommet mens kommunens bygningsomtale fører opp en senere oppgradering av selve Casa Londres.",
+      "source_ids": [
+        "viva",
+        "article"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_handel_butikk_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_mixed_use",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Blandet bruk handler her om at bolig og forretning deler én bygning, ikke om antall butikker eller vareslag.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_access",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Dagens adgang og inngang må dokumenteres separat fra historisk eierskap og vern.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eiendom_kapital_byutvikling"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_sales",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Et arkivfoto dokumenterer byromsendring, men for å undersøke salgsvirkning trengs omsetningstall og et grunnlag for å skille mellom mulige forklaringer.",
+      "source_ids": [
+        "article"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_forbruk_marked"
+    },
+    {
+      "claim_id": "claim_criciuma_casa_londres_quiz_frontage",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "For en analyse av kontakt med forbipasserende er forholdet mellom gateplanets butikkfront og ferdselen i byrommet den relevante observasjonen.",
+      "source_ids": [
+        "viva",
+        "article"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_handel_butikk_byrom"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_criciuma_casa_londres_saksa_paa_loftet",
+      "source_file": "data/stories/stories_criciuma_casa_londres.json",
+      "summary": "Jubileet viste fram skredderverktøy. Hva kan redskapene fortelle om arbeid og butikk?"
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "naeringsliv_criciuma_casa_londres_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casa_londres_01",
+        "claim_criciuma_casa_londres_02",
+        "claim_criciuma_casa_londres_03",
+        "claim_criciuma_casa_londres_04",
+        "claim_criciuma_casa_londres_06",
+        "claim_criciuma_casa_londres_quiz_sign",
+        "claim_criciuma_casa_londres_quiz_mixed"
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_casa_londres_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casa_londres_05",
+        "claim_criciuma_casa_londres_07",
+        "claim_criciuma_casa_londres_08",
+        "claim_criciuma_casa_londres_09",
+        "claim_criciuma_casa_londres_quiz_paving",
+        "claim_criciuma_casa_londres_quiz_archive",
+        "claim_criciuma_casa_londres_quiz_order"
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_casa_londres_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_casa_londres_quiz_photo_limits",
+        "claim_criciuma_casa_londres_quiz_dated_register",
+        "claim_criciuma_casa_londres_quiz_two_changes",
+        "claim_criciuma_casa_londres_quiz_mixed_use",
+        "claim_criciuma_casa_londres_quiz_access",
+        "claim_criciuma_casa_londres_quiz_sales",
+        "claim_criciuma_casa_londres_quiz_frontage"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

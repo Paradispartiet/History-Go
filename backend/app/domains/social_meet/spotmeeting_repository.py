@@ -12,6 +12,8 @@ from sqlalchemy.exc import DBAPIError, IntegrityError
 from app.core.database import Database
 from app.domains.social_meet.abuse_models import evaluate_invite_abuse_snapshot
 from app.domains.social_meet.abuse_repository import PostgresSocialMeetAbuseRepository
+from app.domains.social_meet.discovery_models import discovery_gate_allows
+from app.domains.social_meet.discovery_repository import read_discovery_feature_gate
 from app.domains.social_meet.spotmeeting_models import (
     DEFAULT_INVITE_TTL,
     CreateSpotmeetingInviteRequest,
@@ -53,8 +55,9 @@ class InviteCreateResult:
 
 
 class PostgresSpotmeetingInviteRepository:
-    def __init__(self, database: Database) -> None:
+    def __init__(self, database: Database, *, require_discovery_pilot: bool = True) -> None:
         self._database = database
+        self._require_discovery_pilot = require_discovery_pilot
         self._abuse_repository = PostgresSocialMeetAbuseRepository(database)
 
     def find_by_idempotency_key(
@@ -133,6 +136,19 @@ class PostgresSpotmeetingInviteRepository:
                     evaluation = evaluate_invite_abuse_snapshot(snapshot, now)
                     if evaluation.failure_code is not None:
                         return InviteCreateResult(None, evaluation.failure_code)
+
+                    # The global write switch is independent of the discovery pilot.
+                    # Check both participants against the live private rollout in this
+                    # same serializable transaction before creating any new invitation.
+                    # A missing/disabled flag and an excluded recipient are deliberately
+                    # indistinguishable to callers; existing invite replay is unaffected.
+                    if self._require_discovery_pilot:
+                        gate = read_discovery_feature_gate(connection)
+                        if not (
+                            discovery_gate_allows(gate, sender_profile_id)
+                            and discovery_gate_allows(gate, recipient_profile_id)
+                        ):
+                            return InviteCreateResult(None, "recipient_unavailable")
 
                     expires_at = now + DEFAULT_INVITE_TTL
                     row = (

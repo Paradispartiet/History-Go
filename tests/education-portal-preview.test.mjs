@@ -108,7 +108,20 @@ test('assessment preview exposes registered counts and blockers without granting
   const grid = node('fagverkPortalGrid').innerHTML;
   assert.match(grid, /Teknologi \(spesialisering\): 12 fagforløp · 60 flervalg · Statusport bestått; oppstart ikke nettleserverifisert/);
   assert.match(grid, /12 fagforløp · 60 flervalg · Statusport bestått; oppstart ikke nettleserverifisert/);
-  assert.equal((grid.match(/Andre tester kan finnes/g) || []).length, 14);
+  const assessedRoots = new Set(json(assessmentPath).assessment.packages.map(row => row.institutionId));
+  const cards = [...grid.matchAll(/<article id="fag-([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, registry.institutions.length);
+  const genericRoots = cards.filter(([, , body]) => body.includes('Andre tester kan finnes')).map(([, id]) => id);
+  // Psykoakademiet owns a separate, explicitly local reference route rather
+  // than an external-result integration or an absent-assessment placeholder.
+  assert.deepEqual(sorted(genericRoots), sorted(registry.institutions.filter(root => !assessedRoots.has(root.id) && root.id !== 'psykologi').map(root => root.id)));
+  const psych = cards.find(([, id]) => id === 'psykologi')[2];
+  assert.match(psych, /selvstendig faglig vurderingsprogram; ingen resultatoverføring/);
+  assert.match(psych, /psykoReference=1#educationPsykoReference/);
+  for (const subject of ['helse','utdanning']) {
+    const body = cards.find(([, id]) => id === subject)[2];
+    assert.match(body, /chapterPractice=1#educationChapterPractice/);
+  }
   assert.doesNotMatch(grid, /Start eksamen|Utsted sertifikat/);
 });
 

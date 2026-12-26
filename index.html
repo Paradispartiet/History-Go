@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="nb" dir="ltr">
 <head>
+  <!-- History Go browser and home-screen identity; derived from the existing logo. -->
+  <link rel="icon" type="image/png" sizes="32x32" href="bilder/historygo-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="bilder/historygo-favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="bilder/historygo-apple-touch-icon.png">
   <!-- Protected app: never render content before the AHA session is verified. -->
   <style>html:not(.hg-auth-verified) body{visibility:hidden!important}</style>
   <script src="js/aha.js" onload="this.dataset.hgLoaded='1'"></script>
@@ -18,7 +22,7 @@
     }
   </script>
 
-  <script src="js/config.js?v=20261125-fysen-map1"></script>
+  <script src="js/config.js?v=20261125-fysen-map1-criciuma-leksikon-pt1-details-pt2-media-pt1-remount1"></script>
 
   <!-- MapLibre GL JS: MÅ lastes før js/map.js brukes (pinned versjon, ikke "latest"). -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" />
@@ -55,6 +59,7 @@
   <link rel="stylesheet" href="css/themed-collections.css">
   <link rel="stylesheet" href="css/miniProfile.css">
   <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/profile-card.css?v=20261225-1">
   <link rel="stylesheet" href="css/merits.css">
   <link rel="stylesheet" href="css/civi.css">
   <link rel="stylesheet" href="css/quiz.css">
@@ -68,7 +73,7 @@
   <link rel="stylesheet" href="css/place-onsite-surface.css?v=20261027-about-image-inset1">
   <link rel="stylesheet" href="css/wonderkammer.css">
   <link rel="stylesheet" href="css/footer.css?v=20261208-discovery-nav2">
-  <link rel="stylesheet" href="css/area-portal.css?v=3">
+  <link rel="stylesheet" href="css/area-portal.css?v=4">
   <link rel="stylesheet" href="css/sheets.css">
   <link rel="stylesheet" href="css/historical-routes.css">
   <link rel="stylesheet" href="css/caravan.css">
@@ -80,11 +85,11 @@
   <link rel="stylesheet" href="css/place-popup-v2.css?v=20261111-overview-fit1">
   <link rel="stylesheet" href="css/place-popup-tabs.css">
   <link rel="stylesheet" href="css/place-card-round-gallery.css?v=20261201-aerial-pilot1">
-  <link rel="stylesheet" href="css/place-map-logos.css?v=20261218-kart05">
+  <link rel="stylesheet" href="css/place-map-logos.css?v=20261225-corner-map-v912r2">
   <link rel="stylesheet" href="css/place-card-editorial-polish.css?v=20261103-editorial1-20261214-editorial-v8">
   <link rel="stylesheet" href="css/person-popup-v2.css?v=20261113-people-illustration-label1">
   <link rel="stylesheet" href="css/place-image-framing.css?v=20261207-compact-landscape1">
-  <link rel="stylesheet" href="css/place-card-magazine.css?v=20261217-inline1">
+  <link rel="stylesheet" href="css/place-card-magazine.css?v=20261218-subtle-expand1">
 
   <!-- Console CSS -->
   <link rel="stylesheet" href="js/console/console.css">
@@ -99,7 +104,7 @@
       .pc-heading-hero.has-photo-source .pc-heading-content{
       display:grid!important;
       grid-template-columns:minmax(0,1fr)!important;
-      grid-template-rows:minmax(68px,1fr) auto auto auto!important;
+      grid-template-rows:minmax(var(--pc-corner-headroom,68px),1fr) auto auto auto!important;
     }
     body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1
       .pc-heading-hero.has-photo-source .pc-heading-content .pc-title-row{
@@ -177,7 +182,7 @@
       <span class="nearby-explore-label" data-i18n="ui.static.explore">Utforsk</span>
     </button>
 
-    <a id="miniProfile" class="miniProfileTop" href="profile.html" aria-label="Profil" data-hg-i18n-aria-label="ui.attr.profile">
+    <a id="miniProfile" class="miniProfileTop" href="profile.html" aria-haspopup="dialog" aria-controls="hgProfileCard" aria-expanded="false" aria-label="Profil" data-hg-i18n-aria-label="ui.attr.profile">
       <span id="miniName" class="mpt-name">Logg inn</span>
       <small id="historygoCloudSaveStatus" style="font-size:10px;white-space:nowrap" role="status" aria-live="polite" title="Skysporing">Kun lokalt</small>
 
@@ -479,7 +484,7 @@
     window.addEventListener("hg:appReady", () => {
       const scripts = [
         "js/debug/HGTestMode.js",
-        "js/i18n.js",
+        "js/i18n.js?v=20261225-criciuma-leksikon-pt1-details-pt1-media1",
         "dist/web/knowledge.js",
         "dist/web/hgInsights.js",
         "dist/web/knowledgeV2.js",
@@ -504,14 +509,25 @@
     }, { once: true });
   </script>
 
-  <script defer src="js/ui/place-card-sticky-header.js?v=20261116-continuous-scroll1"></script>
-  <script defer src="js/ui/place-card-round-gallery.js?v=20261202-aerial-local1-20261216-people-context-v2-inline2"></script>
-  <script defer src="js/ui/place-card-image-viewer.js?v=20261217-2"></script>
-  <script defer src="js/ui/place-map-logos.js?v=20261218-city-art2-kart05"></script>
+  <dialog id="hgProfileCard" class="hg-profile-card" aria-labelledby="hgProfileCardTitle">
+    <div class="hg-profile-card-bar">
+      <h2 id="hgProfileCardTitle">Min profil</h2>
+      <div class="hg-profile-card-actions">
+        <a href="profile.html" class="hg-profile-card-full">Åpne egen side ↗</a>
+        <button type="button" id="hgProfileCardClose" aria-label="Lukk profilen">✕</button>
+      </div>
+    </div>
+    <div id="hgProfileCardContent" class="hg-profile-card-content"></div>
+  </dialog>
+  <script defer src="js/ui/profile-card.js?v=20261225-1"></script>
+  <script defer src="js/ui/place-card-sticky-header.js?v=20261225-corner-map-v912r2"></script>
+  <script defer src="js/ui/place-card-round-gallery.js?v=20261202-aerial-local1-20261216-people-context-v2-inline4"></script>
+  <script defer src="js/ui/place-card-image-viewer.js?v=20261225-corner-map-v912r2-media-pt1"></script>
+  <script defer src="js/ui/place-map-logos.js?v=20261225-corner-map-v912r2"></script>
   <script defer src="js/ui/nearby-explore-guide.js?v=20261208-discovery-v5"></script>
   <script defer src="js/ui/personal-collection-v1.js"></script>
-  <script defer src="js/ui/area-portal.js?v=13"></script>
+  <script defer src="js/ui/area-portal.js?v=14"></script>
   <script defer src="dist/web/fysen-map-layer.js?v=20261218-kart08-labels"></script>
-  <script type="module" src="./js/app.js?v=20261114-badge-rim-class1-20261214-placecard-v8-quiz-target1-events-v24-overview2-city-art2-source-stable1-kart04-badges-kart05-art-kart06-spacing-kart08-labels-kart09-hit-kart10-source-favtouch-style-stable"></script>
+  <script type="module" src="./js/app.js?v=20261114-badge-rim-class1-20261214-placecard-v8-quiz-target1-events-v24-overview2-city-art2-source-stable1-kart04-badges-kart05-art-kart06-spacing-kart08-labels-kart09-hit-kart10-source-favtouch-style-stable-20261225-unified-area-v15-mapglow-singlebridge-favsequence2-tier2-router-ready-glow-valid-marker-image-frame1-criciuma-leksikon-pt2-dismiss-race1-details-pt3-motes-recovery1-authoritative-inbox2-media-pt1-remount1-safety-v887-sendctx-v893-motes-alias1"></script>
 </body>
 </html>

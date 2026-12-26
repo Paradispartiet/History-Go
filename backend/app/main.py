@@ -6,6 +6,8 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError
 
 from app.api.routes.fagverk_editorial import router as fagverk_editorial_router
 from app.api.routes.health import router as health_router
@@ -17,7 +19,7 @@ from app.api.routes.social_meet_safety import router as social_meet_safety_route
 from app.api.routes.social_meet_spotmeeting import router as social_meet_spotmeeting_router
 from app.auth.supabase import SupabaseTokenVerifier
 from app.core.config import Settings, get_settings
-from app.core.database import Database
+from app.core.database import Database, log_database_failure
 
 
 @asynccontextmanager
@@ -65,6 +67,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response = await call_next(request)
         response.headers["X-Request-ID"] = request_id
         return response
+
+    @app.exception_handler(OperationalError)
+    async def database_unavailable(_request: Request, exc: OperationalError) -> JSONResponse:
+        log_database_failure(exc)
+        return JSONResponse(
+            status_code=503,
+            content={
+                "detail": {
+                    "code": "database_unavailable",
+                    "message": "Database connection is temporarily unavailable",
+                }
+            },
+        )
 
     app.include_router(fagverk_editorial_router, prefix=runtime_settings.api_prefix)
     app.include_router(health_router, prefix=runtime_settings.api_prefix)

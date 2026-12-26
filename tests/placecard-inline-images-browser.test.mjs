@@ -96,6 +96,43 @@ try {
         await page.keyboard.press("Escape");
         await viewer.waitFor({state:"hidden"});
       }
+      if (width === 390) {
+        const state = async hidden => page.evaluate(hidden => {
+          const card=document.getElementById("placeCard");
+          card.classList.toggle("is-hidden",hidden);
+          card.classList.toggle("is-open",!hidden);
+          card.setAttribute("aria-hidden",String(hidden));
+        },hidden);
+        const openPhoto=async()=> {
+          await page.locator("#pcHeaderHero > .pc-photo-expand").tap();
+          await viewer.waitFor({state:"visible"});
+        };
+        await openPhoto();
+        await page.evaluate(async()=>{
+          const card=document.getElementById("placeCard"),dialog=document.getElementById("pcImageViewer");
+          const same=card.dataset.currentPlaceId;
+          card.classList.remove("is-open");card.classList.add("is-hidden");card.setAttribute("aria-hidden","true");
+          // Simulate exactly the temporary same-place hide seen in the live
+          // trace; cross at least one sync frame before restoring the sheet.
+          await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+          const stillOpen=dialog.open&&dialog.matches(":modal");
+          card.classList.remove("is-hidden");card.classList.add("is-open");card.setAttribute("aria-hidden","false");
+          if(!stillOpen||card.dataset.currentPlaceId!==same)throw new Error("same-place repaint closed the live photo");
+        });
+        await viewer.getByText("Lukk").tap();
+        await viewer.waitFor({state:"hidden"});
+        await openPhoto();
+        await state(true);
+        await viewer.waitFor({state:"hidden"});
+        await state(false);
+        await openPhoto();
+        await page.evaluate(()=>{
+          const card=document.getElementById("placeCard");
+          card.dataset.userCollapsedPlaceId=card.dataset.currentPlaceId;
+        });
+        await viewer.waitFor({state:"hidden"});
+        await page.evaluate(()=>delete document.getElementById("placeCard").dataset.userCollapsedPlaceId);
+      }
       await page.evaluate(picture=>{
         const icon=document.getElementById("pcObjectsIcon");
         const img=new Image();

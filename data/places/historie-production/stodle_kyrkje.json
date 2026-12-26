@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "stodle_kyrkje",
+  "placeFile": "data/places/historie/vestland/etne/stodle_kyrkje.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Stødle kyrkje er ei langkyrkje i Etne med ein romansk steindel og seinare vestlege tilbygg.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Den eldre steindelen er framleis del av kyrkja på Stødleterrassen; det same gjeld det seinare skipet i tre og vesttårnet.",
+    "temporalScope": {
+      "start": "1100",
+      "end": "1879",
+      "precision": "period",
+      "rationale": "1100-talet er ei periodedatering, ikkje eitt byggjeår. 1879 avgrensar kasuset om det nye tårnet, ikkje seinare bruk og vern."
+    },
+    "sourceIds": [
+      "source_parish",
+      "source_hoff"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kirke_kloster_middelalder",
+      "siteSpecificRationale": "Steinskipet blei kor då kyrkjerommet etter kvart voks vestover.",
+      "caseIds": [
+        "case_stodle_mur_tre_og_tarn"
+      ]
+    },
+    {
+      "emneId": "em_his_kongemakt_kirke_konflikt",
+      "siteSpecificRationale": "Ein mektig lokal ætt knyter staden til norsk mellomalderpolitikk; kjeldene stadfestar ikkje ein namngjeven stormann som byggherre.",
+      "caseIds": [
+        "case_stodle_mur_tre_og_tarn"
+      ]
+    },
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Kalkpussa mur, bordkleding og den innskorne dateringa 1615 gir ulike bygningsspor.",
+      "caseIds": [
+        "case_stodle_mur_tre_og_tarn"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Steinkyrkja er bevart som kor i ei større kyrkje, og vesttårnet kan samanliknast i to dokumentarfoto.",
+      "caseIds": [
+        "case_stodle_mur_tre_og_tarn"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_parish",
+      "url": "https://www.etne.kyrkja.no/Artikler/Artikkeldetaljer/ArticleId/124/Stodle-kyrkje",
+      "sourceLocation": "Innleiing og §§ 2, 4, 5 og 6, særleg avsnitta om presteskatten, tømmerskipet og vesttårnet.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "current",
+      "provenance": "Atle Aas, Etne kyrkjelege fellesråd, med referansar til rekneskap, Diplomatarium Norvegicum og Norges Kirker.",
+      "limitations": "Nyare samanstilling. Tradisjonen om Erling Skakke er ikkje ein samtidsprotokoll, og soknestart er ikkje tidfesta."
+    },
+    {
+      "id": "source_hoff",
+      "url": "https://norgeskirker.no/wiki/St%C3%B8dle_kyrkje",
+      "sourceLocation": "Bakgrunn og Bygningen: kyrkjerekneskap frå 1656, tømmerinnskrifta, nytt skip og tårn.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "mixed",
+      "provenance": "Anne Marta Hoff, Norges Kirker (2000), med arkivreferansar og bygningsundersøking.",
+      "limitations": "Første treutviding skjedde før 1656. Tømmerstokken frå 1615 kan vere gjenbrukt og avgjer ikkje dateringa."
+    },
+    {
+      "id": "source_nb",
+      "url": "https://www.nb.no/items/URN:NBN:no-nb_digifoto_20210319_00162_NB_RA_M1_A250_0009_D",
+      "sourceLocation": "Opplysninger → Metadata: datering 1920 til 1970, Riksantikvaren, Etne, varig URN og fri bruk.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "retrospective",
+      "provenance": "Riksantikvaren sitt fotografi i Nasjonalbiblioteket med fri bruk; ikkje namngjeven personfotograf.",
+      "limitations": "Fotografiet viser vesttårnet, ikkje byggjeåret, innsamlinga eller eit sikkert opptaksår."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_stodle_mur_tre_og_tarn",
+      "claim": "Bruken av den romanske steindelen endra seg ved utvidinga mot vest; nytt skip og seinare vesttårn har kvar sine byggjefasar.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1100",
+          "end": "1879",
+          "precision": "period",
+          "rationale": "1100-talet er ei periodedatering, ikkje eitt byggjeår. 1879 avgrensar kasuset om det nye tårnet, ikkje seinare bruk og vern."
+        },
+        "startPoint": "Ei lita kyrkje av stein stod på Stødle i mellomalderen.",
+        "endPoint": "Det noverande vesttårnet blei bygt i 1879 og er synleg på det seinare arkivfotoet.",
+        "breaks": [
+          "Før 1656 fanst ei vestleg treutviding.",
+          "I 1690-åra blei tømmerdelen bygd på nytt.",
+          "I 1879 fekk kyrkja det noverande tårnet."
+        ],
+        "continuities": [
+          "Kyrkjestaden er den same.",
+          "Det gamle steinskipet står att som kor i det utvida kyrkjerommet."
+        ],
+        "sourceIds": [
+          "source_parish",
+          "source_hoff",
+          "source_nb"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Askild Tepstad og Erik Eide",
+          "roleOrInterest": "Bygningsmenn for det nye tømmerskipet på Stødle.",
+          "powerPosition": "Utførte byggjearbeidet med innkjøpt tømmer, ikkje byggherrar for steinkyrkja.",
+          "sourceIds": [
+            "source_hoff"
+          ]
+        },
+        {
+          "name": "Kvinneforeininga",
+          "roleOrInterest": "Samla inn pengar til vesttårnet.",
+          "powerPosition": "Mobiliserte midlar til det nye tårnet i 1879; kjelda namngir ikkje medlemmene.",
+          "sourceIds": [
+            "source_parish"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Etter eldre bygningsproblem blei det bygt nytt skip i 1690-åra. Kyrkja og stiftsskrivaren delte utgiftene. Kjeldegrunnlaget viser eit samarbeid, ikkje at det var strid om kostnadsdelinga.",
+        "sourceIds": [
+          "source_parish",
+          "source_hoff"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_parish",
+          "source_hoff",
+          "source_nb"
+        ],
+        "comparison": "Bygningsgjennomgangen les mur, tømmer og rekneskap; fellesrådet omtalar betalaren, medan arkivfotoet viser korleis tårnet framstår etter bygginga.",
+        "contradictionsOrSilences": "Datoen 1615 står på ein stokk som kan ha vore brukt om att. Arkivfotoet har berre eit opptaksintervall.",
+        "conclusionLimits": "Ingen av dei to spora åleine kan datere første vestutviding eller dokumentere kven som samla inn pengar."
+      },
+      "comparativeScale": {
+        "localFinding": "Materialskiftet er eit konkret spor etter endra kyrkjerom.",
+        "widerContext": "Norges Kirker plasserer Tepstad og Eide i eit byggjemiljø som arbeidde ved fleire kyrkjer i stiftet. Fellesrådet peikar på romansk byggjeskikk også andre stader i Hordaland.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_parish",
+          "source_hoff"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Nybygginga i 1690-åra er knytt til forfallet i den tidlegare vestdelen, ikkje til bygginga av den eldre steinkyrkja.",
+        "alternativeExplanations": [
+          "1615 kan datere gjenbrukstømmer snarare enn det første vestskipet."
+        ],
+        "uncertainty": "Det er ikkje oppgitt sikkert byggjeår for mellomalderdelen eller for første vestutviding.",
+        "sourceIds": [
+          "source_parish",
+          "source_hoff"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Skiftet mellom det kalkpussa murverket og den bordkledde tredelen kan sjåast utanfrå.",
+    "originalSiteRelationship": "Ei utvida kyrkje på den opphavlege staden, med steinskipet bevart i ei ny romleg rolle.",
+    "sourceIds": [
+      "source_parish",
+      "source_hoff",
+      "source_nb"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Eksisterande quiz og fasit er uendra. Dei åtte kjeldekontrollspørsmåla er ei tekstkontroll, ikkje ei quizutgiving."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Les Leksikon-tidslinja og Storyen om steinkyrkja og tømmeret. 1160 er omtrentlig; 1690-åra er eit nybygg, ikkje den første trekyrkja. Utanfor leveransen."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity",
+        "presentTrace"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics",
+        "caseRealizations.case_stodle_mur_tre_og_tarn"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_stodle_mur_tre_og_tarn.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_stodle_mur_tre_og_tarn.actors",
+        "caseRealizations.case_stodle_mur_tre_og_tarn.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources",
+        "caseRealizations.case_stodle_mur_tre_og_tarn.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_stodle_mur_tre_og_tarn.comparativeScale",
+        "caseRealizations.case_stodle_mur_tre_og_tarn.causationAndUncertainty"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny quizopning inngår."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterande tidslinje og Story er kontrollert, men ikkje endra."
+    }
+  },
+  "review": {
+    "reviewer": "ChatGPT, historisk gjennomgang",
+    "reviewedAt": "2026-12-23",
+    "notes": "Skriftlege kjelder og arkivfoto er haldne frå kvarandre. Det er ikkje eit sikkert portrett av ein byggherre, eit foto frå eit fast år eller ei datering av soknestart. AI-gjennomgang, ikkje ei attest frå kyrkja."
+  }
+}

@@ -194,6 +194,27 @@ def test_report_receipt_omits_reporter_and_reported_profile_identity() -> None:
     assert service.last_report_request.reported_profile_id == target_id
 
 
+def test_safety_related_invite_rejection_is_non_enumerating() -> None:
+    client, service = _client()
+    service.raise_error = SocialMeetDomainError(
+        code="invalid_related_invite", detail="The related meeting invitation is unavailable"
+    )
+    response = client.post(
+        "/api/v1/social-meet/reports",
+        json={
+            "reportedProfileId": str(uuid4()),
+            "relatedInviteId": str(uuid4()),
+            "reasonCode": "spam",
+        },
+    )
+    assert response.status_code == 422
+    assert response.json()["detail"] == {
+        "code": "invalid_related_invite",
+        "message": "The related meeting invitation is unavailable",
+    }
+    assert service.last_report_request is None
+
+
 def test_report_rejects_non_allowlisted_structured_detail() -> None:
     client, service = _client()
 

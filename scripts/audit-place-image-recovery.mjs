@@ -105,6 +105,109 @@ function historicalLoss(old,now){
   };
 }
 
+
+const imageAssetRoots=['bilder/places/','bilder/steder/','bilder/illustrasjoner/places/','bilder/kort/places/','bilder/QuizCards/','assets/places/'];
+const imageExtension=/\.(?:jpg|jpeg|png|webp|svg|avif|gif)$/i;
+const nameKey=s=>s.normalize('NFC').toLowerCase().replace(/[\s-]+/g,'_');
+const roleSuffixes=[
+  ['front_portrait','front'],['frontimage','front'],['front_image','front'],['portrait','front'],
+  ['front','front'],['cardimage','card'],['card_image','card'],['quizcard','card'],['card','card'],
+  ['hero','hero'],['landscape','hero'],['image','hero'],['photo','hero'],['img','hero'],['scene','illustration']
+];
+function localPath(value){
+  if(!value||/^https?:\/\//i.test(value))return null;
+  try{return decodeURIComponent(value.split(/[?#]/)[0].replace(/^\.?\//,''));}
+  catch{return null;}
+}
+function inspectUnlinkedAssetCandidates(now,paths,readJson=()=>null){
+  // cardImage is an obsolete legacy field. QuizCards are flip support only,
+  // never Place hero/front images. Preserve and classify other references.
+  const canonicalFields=['image','frontImage'];
+  const allAssetFields=[...fields,'imageCard','quizCardImage'];
+  const hasCanonical=p=>canonicalFields.some(k=>value(p,k));
+  const ids=new Map(),indexed=new Set(),references=new Map(),unfilled=[];
+  function register(p,id,layer){
+    if(!p||p.id!==id)return;
+    for(const k of allAssetFields){
+      const path=localPath(value(p,k));
+      if(!path)continue;
+      if(layer==='index')indexed.add(path);
+      if(!references.has(path))references.set(path,[]);
+      references.get(path).push({id,layer,field:k});
+    }
+  }
+  for(const p of now){
+    const key=nameKey(p.id);
+    if(!ids.has(key))ids.set(key,[]);
+    ids.get(key).push(p);
+    register(p,p.id,'index');
+    const source=typeof p.sourceFile==='string'?p.sourceFile.replace(/^data\//,''):'';
+    if(source.startsWith('places/')&&!source.split('/').includes('..')){
+      const raw=readJson('data/'+source);
+      const rows=Array.isArray(raw)?raw:Array.isArray(raw?.places)?raw.places:raw?[raw]:[];
+      register(rows.find(row=>row?.id===p.id),p.id,'canonical');
+    }
+    if(typeof p.id==='string'&&!/[\/\\]/.test(p.id)&&p.id!=='.'&&p.id!=='..'){
+      register(readJson('data/runtime/place-open/'+p.id+'.json')?.place,p.id,'runtime');
+    }
+    if(!hasCanonical(p))unfilled.push(p.id);
+  }
+  const candidates=[],existingRoleReferences=[],legacyOrQuizReview=[];
+  let considered=0,ambiguous=0;
+  for(const path of [...paths].sort()){
+    if(!imageAssetRoots.some(root=>path.startsWith(root))||!imageExtension.test(path))continue;
+    considered++;
+    if(indexed.has(path))continue;
+    const parts=path.split('/');
+    const stem=nameKey(parts.at(-1).replace(imageExtension,''));
+    const parent=nameKey(parts.at(-2));
+    const matches=new Map();
+    const pathRole=path.startsWith('bilder/QuizCards/')?'quiz_card':path.startsWith('bilder/kort/places/')?'legacy_card':path.startsWith('bilder/illustrasjoner/places/')?'illustration':'unspecified';
+    function add(key,role,match){
+      for(const p of ids.get(key)||[]){
+        if(!matches.has(p.id))matches.set(p.id,{p,role:pathRole==='quiz_card'||pathRole==='legacy_card'?pathRole:role,match});
+      }
+    }
+    add(stem,pathRole,'exact_filename_place_id');
+    for(const [suffix,role] of roleSuffixes){
+      if(stem.endsWith('_'+suffix))add(stem.slice(0,-suffix.length-1),role,'filename_place_id_plus_role');
+      if(stem===suffix)add(parent,role,'exact_parent_place_id_and_role_filename');
+    }
+    if(matches.size>1){ambiguous++;continue;}
+    if(matches.size===0)continue;
+    const {p,role,match}=[...matches.values()][0];
+    const refs=references.get(path)||[];
+    const missing=canonicalFields.filter(k=>!value(p,k));
+    const reviewFlags=[];
+    if(parts.some(part=>/^(?:candidates?|drafts?|archive[d]?|previews?|rejected|inactive)$/i.test(part)))reviewFlags.push('candidate_or_archive_folder');
+    if(role==='illustration'||/\.svg$/i.test(path))reviewFlags.push('illustration_or_svg_requires_review');
+    const record={id:p.id,name:p.name,path,role,match,missingFields:missing,allFieldsEmpty:!hasCanonical(p),reviewFlags};
+    if(refs.length){existingRoleReferences.push({...record,references:refs});continue;}
+    if(['quiz_card','legacy_card','card'].includes(role)){
+      legacyOrQuizReview.push({...record,reason:'Not a canonical hero/front image; check separate QuizCard binding or legacy archive if needed'});continue;
+    }
+    if(missing.length===0)continue;
+    if(hasCanonical(p)&&!((role==='front'&&missing.includes('frontImage'))||(role==='hero'&&missing.includes('image'))))continue;
+    candidates.push(record);
+  }
+  const order=(a,b)=>a.id.localeCompare(b.id)||a.path.localeCompare(b.path);
+  candidates.sort(order);existingRoleReferences.sort(order);legacyOrQuizReview.sort(order);
+  return {
+    scope:'Tracked image paths and role-aware exact matches. Canonical image/frontImage only; legacy cardImage is not a missing field. Canonical/Runtime imageCard and quizCardImage references are not unlinked. QuizCards and legacy card assets never become hero/front candidates. No automatic activation, image decoding, visual identity, license or non-Place reference proof.',
+    trackedImagePathsConsidered:considered,
+    placesWithoutCanonicalIndexImageFields:unfilled.length,
+    ambiguousPathMatchesExcluded:ambiguous,
+    existingNonIndexRoleReferencePaths:existingRoleReferences.length,
+    existingRoleReferences,
+    legacyOrQuizPathsForSeparateReview:legacyOrQuizReview.length,
+    legacyOrQuizReview,
+    candidatePaths:candidates.length,
+    candidatePlaces:new Set(candidates.map(c=>c.id)).size,
+    candidatePlacesWithAllFieldsEmpty:new Set(candidates.filter(c=>c.allFieldsEmpty).map(c=>c.id)).size,
+    candidates
+  };
+}
+
 function selfTest(){
   const old=[{id:'a',image:'bilder/a.webp',cardImage:'bilder/old.webp'},{id:'b',image:'bilder/b.webp'},{id:'gone',image:'bilder/gone.webp'}];
   const now=[{id:'a',image:'bilder/new.webp'},{id:'b'},{id:'c',image:'https://upload.wikimedia.org/wikipedia/commons/7/70/2019-08-23_Oslo_09_-_Youngstorget.jpg'}];
@@ -125,6 +228,27 @@ function selfTest(){
   assert.equal(layer.differences.filter(x=>x.layer==='expected_to_runtime').length,0);
   assert.equal(layer.sameOriginalCandidates.length,1);
   assert.equal(historicalLoss(old,now).activeWithAllImagesLost.length,1);
+  const unlinked=inspectUnlinkedAssetCandidates(
+    [{id:'test_site',name:'Site'},{id:'occupied',image:'bilder/places/occupied.webp'},{id:'shared',image:'bilder/places/test_site.webp'},{id:'town',image:'bilder/places/town.webp'},{id:'spare',image:'bilder/places/spare.webp'},{id:'collision'},{id:'collision_hero'}],
+    new Set(['bilder/places/test_site.webp','bilder/places/draft/test-site_hero.JPG','bilder/places/test_site/front_portrait.webp','bilder/kort/places/test_site.PNG','bilder/badges/test_site.webp','bilder/places/test_site_nearby.webp','bilder/places/occupied.webp','bilder/places/town_front_portrait.webp','bilder/places/spare_unrelated.webp','bilder/places/collision_hero.webp'])
+  );
+  assert.equal(unlinked.candidates.filter(x=>x.id==='test_site').length,2);
+  assert.equal(unlinked.candidates.filter(x=>x.id==='town'&&x.role==='front').length,1);
+  assert.equal(unlinked.candidates.find(x=>x.path.includes('/draft/')).reviewFlags[0],'candidate_or_archive_folder');
+  assert.equal(unlinked.ambiguousPathMatchesExcluded,1);
+  assert.equal(unlinked.candidatePaths,3);
+  assert.equal(unlinked.legacyOrQuizPathsForSeparateReview,1);
+  assert.equal(unlinked.candidatePlacesWithAllFieldsEmpty,1);
+  const roleAware=inspectUnlinkedAssetCandidates([
+    {id:'a',sourceFile:'places/a.json',image:'bilder/places/a.webp'},
+    {id:'b',sourceFile:'places/b.json',image:'bilder/places/b.webp'},
+    {id:'c',image:'bilder/places/c.webp'}
+  ],new Set(['bilder/kort/places/a.webp','bilder/QuizCards/b.webp','bilder/QuizCards/c.webp','bilder/places/c_front_portrait.webp']),
+  p=>p==='data/places/a.json'?{id:'a',imageCard:'bilder/kort/places/a.webp'}:p==='data/runtime/place-open/b.json'?{place:{id:'b',quizCardImage:'bilder/QuizCards/b.webp'}}:null);
+  assert.equal(roleAware.existingNonIndexRoleReferencePaths,2);
+  assert.equal(roleAware.legacyOrQuizPathsForSeparateReview,1);
+  assert.equal(roleAware.candidatePaths,1);
+  assert.equal(roleAware.candidates[0].role,'front');
 }
 selfTest();
 if(process.argv.includes('--self-test')){console.log('Image recovery audit self-test passed');process.exit(0);}
@@ -135,14 +259,18 @@ const head=git('rev-parse','--verify',opt('--head','HEAD')+'^{commit}').trim();
 const old=JSON.parse(git('show',base+':'+index));
 const now=JSON.parse(git('show',head+':'+index));
 const paths=new Set(git('ls-tree','-r','--name-only','-z',head).split('\0'));
-const readHeadJson=file=>paths.has(file)?JSON.parse(git('show',head+':'+file)):null;
+const jsonCache=new Map();
+const readHeadJson=file=>{
+  if(!jsonCache.has(file))jsonCache.set(file,paths.has(file)?JSON.parse(git('show',head+':'+file)):null);
+  return jsonCache.get(file);
+};
 const snapshots=[];
 for(const until of ['2026-06-30T23:59:59Z','2026-07-31T23:59:59Z','2026-08-31T23:59:59Z','2026-09-30T23:59:59Z']){
   const sha=git('log','-1','--format=%H','--before='+until,head,'--',index).trim();
   if(!sha){snapshots.push({until,status:'no historical index commit'});continue;}
   snapshots.push({until,sha,...historicalLoss(JSON.parse(git('show',sha+':'+index)),now)});
 }
-const report={schema:3,base,head,scope:'Static place index, canonical and runtime field parity, Git tree existence and historical index snapshots. Differences may be intentional fallback or editorial changes, not proof of missing images or automatic restoration candidates. No HTTP or browser rendering in this report.',...compare(old,now,paths),layers:inspectLayers(now,readHeadJson),snapshots};
+const report={schema:5,base,head,scope:'Static place index, canonical and runtime field parity, Git tree existence and historical index snapshots. Differences may be intentional fallback or editorial changes, not proof of missing images or automatic restoration candidates. No HTTP or browser rendering in this report.',...compare(old,now,paths),layers:inspectLayers(now,readHeadJson),snapshots,unlinkedAssetCandidates:inspectUnlinkedAssetCandidates(now,paths,readHeadJson)};
 const json=JSON.stringify(report,null,2)+'\n';
 const output=opt('--output',null);
 if(output)writeFileSync(output,json);

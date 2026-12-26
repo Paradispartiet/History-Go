@@ -35,7 +35,37 @@ export const normalizedOrigin = value => {
 const isOriginalEditorialIllustration = meta =>
   meta?.mediaType === 'editorial_illustration'
   && meta?.source === 'history_go_original_editorial_illustration'
-  && meta?.rightsBasis === 'original_editorial_vector_art_no_third_party_photo';
+  && ['original_editorial_vector_art_no_third_party_photo', 'original_editorial_ai_assisted_art_no_third_party_photo'].includes(meta?.rightsBasis);
+
+const validDigest = value => /^[a-f0-9]{64}$/iu.test(String(value ?? ''));
+const isOriginalRaster = meta => meta?.rightsBasis === 'original_editorial_ai_assisted_art_no_third_party_photo';
+
+function originalRasterHash(name, meta, imagePath, problems) {
+  // Preserve the same-origin rule for genuinely independent new raster art.
+  // Unlike SVG, the visible in-app disclosure is supplied by media metadata.
+  if (!/^bilder\/steder\/[a-z0-9_-]+\/[a-z0-9_-]+\.webp$/iu.test(imagePath)) {
+    problems.push(name + ' must use a clearly identified local original WebP illustration');
+    return '';
+  }
+  if (!validDigest(meta.originalSha256)) problems.push(name + ' needs a declared original SHA256');
+  if (meta.sourceSha256) problems.push(name + ' must not claim a photograph source hash');
+  if (meta.creator !== 'History Go' || meta.imageKind !== 'illustration' || !/^https:\/\//iu.test(String(meta.sourcePage ?? '')))
+    problems.push(name + ' needs an original creator, illustration kind and documented reference URL');
+  if (!/illustrasjon[^.]*ikke fotografi/iu.test(String(meta.disclosure ?? '')) || !/originalillustrasjon[^.]*ikke foto/iu.test(String(meta.credit ?? '')))
+    problems.push(name + ' original raster illustration lacks a visible illustration disclosure');
+  const full = path.resolve(root, imagePath);
+  if (!full.startsWith(root + path.sep) || !fs.existsSync(full)) {
+    problems.push(name + ' original illustration is missing from the repository');
+    return '';
+  }
+  const bytes = fs.readFileSync(full);
+  if (bytes.length < 16 || bytes.toString('ascii',0,4) !== 'RIFF' || bytes.toString('ascii',8,12) !== 'WEBP')
+    problems.push(name + ' original illustration is not a WebP file');
+  const digest = createHash('sha256').update(bytes).digest('hex');
+  if (!validDigest(meta.assetSha256) || digest !== String(meta.assetSha256).toLowerCase())
+    problems.push(name + ' original illustration asset SHA256 does not match local bytes');
+  return digest;
+}
 
 function originalIllustrationHash(name, imagePath, problems) {
   // An original, in-repository illustration is the source itself. It must not
@@ -75,7 +105,7 @@ export function validateDistinctPhotoPair(place, { requireBoth = false } = {}) {
     ['frontImage', fm, frontArt, front]
   ]) {
     if (illustrated) {
-      hashes[name] = originalIllustrationHash(name, imagePath, problems);
+      hashes[name] = isOriginalRaster(meta) ? originalRasterHash(name, meta, imagePath, problems) : originalIllustrationHash(name, imagePath, problems);
       continue;
     }
     if (!/^[a-f0-9]{64}$/iu.test(String(meta.sourceSha256 ?? ''))) {
@@ -88,6 +118,13 @@ export function validateDistinctPhotoPair(place, { requireBoth = false } = {}) {
   if (heroArt && frontArt && hashes.image && hashes.frontImage && hashes.image === hashes.frontImage) {
     problems.push('image and frontImage share the same original illustration bytes');
   }
+  // Compare declared original identities for raster outputs even when
+  // encodings differ; also reject declaring an existing photo as new artwork.
+  const heroOrigin = isOriginalRaster(hm) ? hm.originalSha256 : heroArt ? hashes.image : hm.sourceSha256;
+  const frontOrigin = isOriginalRaster(fm) ? fm.originalSha256 : frontArt ? hashes.frontImage : fm.sourceSha256;
+  if ((isOriginalRaster(hm) || isOriginalRaster(fm)) && validDigest(heroOrigin) && validDigest(frontOrigin)
+      && String(heroOrigin).toLowerCase() === String(frontOrigin).toLowerCase())
+    problems.push('image and frontImage share the same original illustration or photograph');
   // Only photographic pairs need distinct external photo origins; artwork
   // can cite the same historical fact sources while being visually original.
   if (!heroArt && !frontArt) {
