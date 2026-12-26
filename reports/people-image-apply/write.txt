@@ -1,6 +1,6 @@
 
 > history-go@0.0.0 people:images:apply:write
-> npm run build:tools && node dist/tools/people-image-pipeline.mjs apply --write --review-payload={"version":2,"selections":[{"personId":"bjarne_andersen","candidateId":"bjarne_andersen__sceneweb_102879_tango_1966_bjarne_andersen_crop","approvalMode":"normal"},{"personId":"lasse_kolstad","candidateId":"lasse_kolstad__sceneweb_102879_tango_1966_lasse_kolstad_crop","approvalMode":"normal"}]}
+> npm run build:tools && node dist/tools/people-image-pipeline.mjs apply --write --review-payload={"version":2,"selections":[{"personId":"maren_lundby","candidateId":"maren_lundby__maren_lundby_nor_2019_jpg","approvalMode":"normal"},{"personId":"matti_nykanen","candidateId":"matti_nykanen__matti_nyk_nen_2014_01_30_001_cropped_jpg","approvalMode":"normal"},{"personId":"johannes_thingnes_bo","candidateId":"johannes_thingnes_bo__2023_02_19_bmw_ibu_world_championships_biathlon_oberhof_2023_johannes_thingnes_b_by_sandro_halank_001_jpg","approvalMode":"normal"},{"personId":"ole_einar_bjorndalen","candidateId":"ole_einar_bjorndalen__bjoerndalen_cutout_jpg","approvalMode":"normal"},{"personId":"petter_northug","candidateId":"petter_northug__petter_northug_2013_10_11_003_jpg","approvalMode":"normal"},{"personId":"anette_sagen","candidateId":"anette_sagen__anette_sagen_hinterzarten2012_cropped_jpg","approvalMode":"normal"}]}
 
 
 > history-go@0.0.0 build:tools
@@ -10,16 +10,40 @@
   "mode": "write",
   "selected": [
     {
-      "personId": "bjarne_andersen",
-      "personName": "Bjarne Andersen",
-      "sourceFile": "data/people/musikk/oslo/det_norske_teatret/bjarne_andersen.json",
-      "imageFile": "bilder/kort/people/bjarne_andersen"
+      "personId": "maren_lundby",
+      "personName": "Maren Lundby",
+      "sourceFile": "data/people/sport/oslo/holmenkollen_nasjonalanlegg/maren_lundby.json",
+      "imageFile": "bilder/kort/people/maren_lundby"
     },
     {
-      "personId": "lasse_kolstad",
-      "personName": "Lasse Kolstad",
-      "sourceFile": "data/people/musikk/oslo/det_norske_teatret/lasse_kolstad.json",
-      "imageFile": "bilder/kort/people/lasse_kolstad"
+      "personId": "matti_nykanen",
+      "personName": "Matti Nykänen",
+      "sourceFile": "data/people/sport/oslo/holmenkollen_nasjonalanlegg/matti_nykanen.json",
+      "imageFile": "bilder/kort/people/matti_nykanen"
+    },
+    {
+      "personId": "johannes_thingnes_bo",
+      "personName": "Johannes Thingnes Bø",
+      "sourceFile": "data/people/sport/oslo/holmenkollen_nasjonalanlegg/johannes_thingnes_bo.json",
+      "imageFile": "bilder/kort/people/johannes_thingnes_bo"
+    },
+    {
+      "personId": "ole_einar_bjorndalen",
+      "personName": "Ole Einar Bjørndalen",
+      "sourceFile": "data/people/sport/oslo/holmenkollen_nasjonalanlegg/ole_einar_bjorndalen.json",
+      "imageFile": "bilder/kort/people/ole_einar_bjorndalen"
+    },
+    {
+      "personId": "petter_northug",
+      "personName": "Petter Northug",
+      "sourceFile": "data/people/sport/oslo/holmenkollen_nasjonalanlegg/petter_northug.json",
+      "imageFile": "bilder/kort/people/petter_northug"
+    },
+    {
+      "personId": "anette_sagen",
+      "personName": "Anette Sagen",
+      "sourceFile": "data/people/sport/oslo/holmenkollen_nasjonalanlegg/anette_sagen.json",
+      "imageFile": "bilder/kort/people/anette_sagen"
     }
   ]
 }
