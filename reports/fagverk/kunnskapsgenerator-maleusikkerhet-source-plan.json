@@ -1,0 +1,101 @@
+{
+  "schema": "hg-fagverk-source-anchor-plan-v1",
+  "candidate": "reports/fagverk/kunnskapsgenerator-maleusikkerhet-candidate.json",
+  "sources": [
+    {
+      "id": "nist-tn1297-2",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-2-classification-components-uncertainty"
+    },
+    {
+      "id": "nist-tn1297-4",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-4-type-b-evaluation-standard-uncertainty"
+    },
+    {
+      "id": "nist-tn1297-6",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-6-expanded-uncertainty"
+    },
+    {
+      "id": "nist-tn1297-d1",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology"
+    },
+    {
+      "id": "nist-tn1297-7",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-7-reporting-uncertainty"
+    }
+  ],
+  "anchors": [
+    {
+      "sourceId": "nist-tn1297-2",
+      "locator": "2.5–2.6",
+      "anchor": "statistical analysis of series of observations",
+      "claimIds": [
+        "mu-1"
+      ]
+    },
+    {
+      "sourceId": "nist-tn1297-2",
+      "locator": "2.2",
+      "anchor": "method used to estimate",
+      "claimIds": [
+        "mu-3"
+      ]
+    },
+    {
+      "sourceId": "nist-tn1297-4",
+      "locator": "4.1",
+      "anchor": "scientific judgment",
+      "claimIds": [
+        "mu-1"
+      ]
+    },
+    {
+      "sourceId": "nist-tn1297-4",
+      "locator": "4.1",
+      "anchor": "data provided in calibration and other reports",
+      "claimIds": [
+        "mu-2"
+      ]
+    },
+    {
+      "sourceId": "nist-tn1297-d1",
+      "locator": "D.1.3",
+      "anchor": "\"A\" and \"B\" have nothing to do",
+      "claimIds": [
+        "mu-3"
+      ]
+    },
+    {
+      "sourceId": "nist-tn1297-6",
+      "locator": "6.1",
+      "anchor": "by a coverage factor",
+      "claimIds": [
+        "mu-4"
+      ]
+    },
+    {
+      "sourceId": "nist-tn1297-6",
+      "locator": "6.2–6.3",
+      "anchor": "desired level of confidence",
+      "claimIds": [
+        "mu-5"
+      ]
+    },
+    {
+      "sourceId": "nist-tn1297-7",
+      "locator": "7.1",
+      "anchor": "how each component of standard uncertainty was evaluated",
+      "claimIds": [
+        "mu-2"
+      ]
+    },
+    {
+      "sourceId": "nist-tn1297-7",
+      "locator": "7.1",
+      "anchor": "basis for such a statement must be given",
+      "claimIds": [
+        "mu-5"
+      ]
+    }
+  ],
+  "publicationAllowed": false
+}
