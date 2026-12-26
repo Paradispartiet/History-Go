@@ -436,6 +436,10 @@
     let merged = { ...data };
     const modules = await Promise.all(list(data?.moduleFiles).map(fetchJson));
     for (const module of modules) merged = mergeChapterPayload(merged, module);
+    // Modules contribute content, not the canonical identity or heading of their parent.
+    for (const key of ['id', 'chapter_id', 'title', 'subtitle']) {
+      if (data?.[key] != null) merged[key] = data[key];
+    }
 
     const claimsFile = firstText(data?.claimsFile, chapter?.claimsFile);
     if (claimsFile) {

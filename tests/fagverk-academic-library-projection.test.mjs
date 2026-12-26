@@ -94,3 +94,46 @@ test('the historical religion gate verifies current complete reading activation 
   assert.throws(()=>auditReligionReadingActivation(temp),/ukjent runtimeintegrasjon/);
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });
+
+test('legacy chapter hydration retains parent identity and heading while merging module content', async()=>{
+ const context={}; context.globalThis=context; vm.createContext(context);
+ vm.runInContext(fs.readFileSync(path.join(root,'js/fagverk-subject-core.js'),'utf8'),context);
+ const core=context.HGFagverkSubjectCore;
+ const inputs={
+  'chapter.json':{id:'parent',chapter_id:'parent-id',title:'Parent title',subtitle:'Parent subtitle',moduleFiles:['first.json','last.json'],claimsFile:'claims.json',sections:[{id:'parent-section'}]},
+  'first.json':{id:'first',chapter_id:'first-id',title:'First module',subtitle:'First subtitle',sections:[{id:'first-section'}],concepts:[{id:'a',term:'A'}]},
+  'last.json':{id:'last',chapter_id:'last-id',title:'Last module',subtitle:'Last subtitle',sections:[{id:'last-section'}],concepts:[{id:'b',term:'B'}]},
+  'claims.json':{claims:[{id:'claim-a'}],sources:[{id:'source-a'}]}
+ };
+ const read=async p=>JSON.parse(JSON.stringify(inputs[p]));
+ const chapter=await core.hydrateChapter({file:'chapter.json'}, read);
+ assert.equal(chapter.id,'parent'); assert.equal(chapter.chapter_id,'parent-id');
+ assert.equal(chapter.title,'Parent title'); assert.equal(chapter.subtitle,'Parent subtitle');
+ assert.deepEqual(Array.from(chapter.sections,s=>s.id),['parent-section','first-section','last-section']);
+ assert.deepEqual(Array.from(chapter.concepts,c=>c.id),['a','b']);
+ assert.deepEqual(Array.from(chapter.claims,c=>c.id),['claim-a']);
+ assert.deepEqual(Array.from(chapter.sources,s=>s.id),['source-a']);
+ // Monolithic chapters and legacy data missing root title keep their prior fallback behavior.
+ inputs['plain.json']={id:'plain',title:'Plain title',sections:[{id:'plain-section'}]};
+ const plain=await core.hydrateChapter({file:'plain.json'},read);
+ assert.equal(plain.title,'Plain title'); assert.equal(plain.id,'plain');
+ inputs['fallback.json']={id:'fallback',moduleFiles:['first.json']};
+ const fallback=await core.hydrateChapter({file:'fallback.json'},read);
+ assert.equal(fallback.id,'fallback'); assert.equal(fallback.title,'First module');
+});
+
+test('legacy chapter hydration preserves actual Film & TV chapter heading and source links',async()=>{
+ const context={}; context.globalThis=context; vm.createContext(context);
+ vm.runInContext(fs.readFileSync(path.join(root,'js/fagverk-subject-core.js'),'utf8'),context);
+ const core=context.HGFagverkSubjectCore;
+ const file='data/fagverk/film_tv/fortelling-synsvinkel-og-sjanger.json';
+ const read=async p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+ const parent=await read(file);
+ const modules=await Promise.all(parent.moduleFiles.map(read));
+ const claims=await read(parent.claimsFile);
+ const hydrated=await core.hydrateChapter({file},read);
+ for(const key of ['id','chapter_id','title','subtitle'])assert.equal(hydrated[key],parent[key]);
+ assert.deepEqual(Array.from(hydrated.sections,s=>s.id),[...(parent.sections||[]),...modules.flatMap(m=>m.sections||[])].map(s=>s.id));
+ assert.deepEqual(Array.from(hydrated.claims,c=>c.id),claims.claims.map(c=>c.id));
+ assert.deepEqual(Array.from(hydrated.sources,s=>s.id),claims.sources.map(s=>s.id));
+});
