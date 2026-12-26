@@ -1,0 +1,875 @@
+{
+  "schema": "history_go_society_university_inventory_v1",
+  "institutionId": "politikk",
+  "status": "draft_inventory",
+  "activation": "none",
+  "source": {
+    "repository": "Paradispartiet/History-Go",
+    "ref": "7f0712eb2489c0684bba4100e35c86890e2a10b5",
+    "paths": {
+      "registry": "data/fagverk/fagverk_registry.json",
+      "topics": "data/fag/politikk/emner_politikk_canonical_v4_5.json",
+      "methods": "data/fag/politikk/methods_politikk_canonical_v4_5.json",
+      "curriculum": "data/fag/politikk/curriculum_architecture_politikk_v1.json",
+      "concepts": "data/fag/politikk/concepts_politikk_canonical_v1.json",
+      "quiz": "data/quiz/politikk/politikk_subject_pathways_v1.json",
+      "runtime": "data/fag/politikk/politikk_runtime_manifest.json",
+      "manifest": "data/quiz/manifest.json",
+      "fag": "data/fag/fag_manifest.json"
+    }
+  },
+  "fagverk": {
+    "chapters": [
+      {
+        "id": "forvaltning",
+        "title": "Offentlig forvaltning",
+        "subtitle": "Hvordan myndighet, ressurser, dokumenter og skjønn blir til konkrete borgerutfall",
+        "file": "data/fagverk/politikk/forvaltning.json",
+        "primary_domain_id": "styring_institusjoner_forvaltning",
+        "emne_ids": [
+          "em_pol_administrativ_makt",
+          "em_pol_budsjett_prioritering",
+          "em_pol_byrakrati_forvaltning",
+          "em_pol_forvaltning_ressursfordeling",
+          "em_pol_institusjoner_styring",
+          "em_pol_kommune_byraadsmodell",
+          "em_pol_legitimitet_tillit",
+          "em_pol_lokaldemokrati",
+          "em_pol_lov_dokument_arkiv",
+          "em_pol_maktens_geografi",
+          "em_pol_regulering_planlegging",
+          "em_pol_rettslig_styring",
+          "em_pol_stat_kommune_relaster",
+          "em_pol_teknokrati_ekspertise",
+          "em_pol_makt_institusjoner"
+        ]
+      },
+      {
+        "id": "parlamentarisme",
+        "title": "Parlamentarisme, representasjon og offentlighet",
+        "subtitle": "Hvordan stemmer, organisering, debatt og kontroll blir til demokratisk myndighet",
+        "file": "data/fagverk/politikk/parlamentarisme.json",
+        "primary_domain_id": "demokrati_representasjon_offentlighet",
+        "emne_ids": [
+          "em_pol_demokrati_representasjon",
+          "em_pol_offentlighet_debatt",
+          "em_pol_parlamentarisme_maktbalanse",
+          "em_pol_partier_bevegelser",
+          "em_pol_sivilsamfunn_organisering",
+          "em_pol_symbolsk_makt",
+          "em_pol_valg_deltakelse",
+          "em_pol_ytringsfrihet",
+          "em_pol_teorifordypning_republikanisme_ikke_dominans",
+          "em_pol_teorifordypning_populisme_folkebegrepet",
+          "em_pol_teorifordypning_frihet_likhet_autoritet_legitimitet",
+          "em_pol_teorifordypning_demokrati_normativt_ideal",
+          "em_pol_teorifordypning_sivil_ulydighet_politisk_forpliktelse",
+          "em_pol_mediert_offentlighet"
+        ]
+      },
+      {
+        "id": "regimer-og-institusjoner",
+        "title": "Regimer og institusjoner",
+        "subtitle": "Hvordan statsapparat, maktfordeling og konstitusjonelle regler former politiske utfall",
+        "file": "data/fagverk/politikk/regimer-og-institusjoner.json",
+        "primary_domain_id": "komparativ_politikk_regimer_institusjoner",
+        "emne_ids": [
+          "em_pol_statsdannelse_statskapasitet",
+          "em_pol_regimer_demokratisering",
+          "em_pol_institusjonelle_systemer",
+          "em_pol_desentralisering_flerniva",
+          "em_pol_institusjonell_endring",
+          "em_pol_institusjonsfordypning_parlamentarisme_presidentstyre",
+          "em_pol_institusjonsfordypning_flertalls_konsensusdemokrati",
+          "em_pol_institusjonsfordypning_enhetsstat_foderalisme",
+          "em_pol_institusjonsfordypning_ett_tokammersystem",
+          "em_pol_institusjonsfordypning_koalisjoner_mindretallsregjeringer",
+          "em_pol_institusjonsfordypning_mistillit_opplosningsrett",
+          "em_pol_institusjonsfordypning_vetospillere_beslutningskapasitet",
+          "em_pol_institusjonsfordypning_domstolskontroll_konstitusjonsdomstoler",
+          "em_pol_institusjonsfordypning_utovende_lovgivende_makt",
+          "em_pol_institusjonsfordypning_demokratisk_tilbakegang"
+        ]
+      },
+      {
+        "id": "valg-partier-velgeratferd",
+        "title": "Valg, partier og velgeratferd",
+        "subtitle": "Hvordan stemmer blir til mandater, regjeringer og politisk ansvar",
+        "file": "data/fagverk/politikk/valg-partier-velgeratferd.json",
+        "primary_domain_id": "valg_partier_velgeratferd",
+        "emne_ids": [
+          "em_pol_valgsystemer",
+          "em_pol_partisystemer",
+          "em_pol_regjeringsdannelse",
+          "em_pol_velgeratferd",
+          "em_pol_kampanje_deltakelse_ansvar"
+        ]
+      },
+      {
+        "id": "offentlig-politikk-beslutning-implementering",
+        "title": "Offentlig politikk, beslutning og implementering",
+        "subtitle": "Hvordan problemer blir dagsorden, tiltak blir valgt, vedtak blir praksis og resultater blir vurdert",
+        "file": "data/fagverk/politikk/offentlig-politikk-beslutning-implementering.json",
+        "primary_domain_id": "offentlig_politikk_beslutning_implementering",
+        "emne_ids": [
+          "em_pol_policyprosess_dagsorden",
+          "em_pol_policy_design_virkemidler",
+          "em_pol_implementering_bakkebyrakrati",
+          "em_pol_evaluering_policyfeedback",
+          "em_pol_krisestyring_samordning"
+        ]
+      },
+      {
+        "id": "internasjonal-politikk-sikkerhet-samarbeid",
+        "title": "Internasjonal politikk, sikkerhet og samarbeid",
+        "subtitle": "Hvordan stater håndterer usikkerhet, allianser, institusjoner, utenrikspolitiske bindinger og grenseoverskridende problemer",
+        "file": "data/fagverk/politikk/internasjonal-politikk-sikkerhet-samarbeid.json",
+        "primary_domain_id": "internasjonal_politikk_sikkerhet_samarbeid",
+        "emne_ids": [
+          "em_pol_internasjonalt_system",
+          "em_pol_allianser_avskrekking",
+          "em_pol_internasjonale_institusjoner",
+          "em_pol_utenrikspolitikk_smastat",
+          "em_pol_globale_utfordringer"
+        ]
+      },
+      {
+        "id": "politisk-okonomi-stat-marked",
+        "title": "Politisk økonomi, stat og marked",
+        "subtitle": "Hvordan institusjoner, interesser og virkemidler former markeder, fordeling, stabilitet og grønn omstilling",
+        "file": "data/fagverk/politikk/politisk-okonomi-stat-marked.json",
+        "primary_domain_id": "politisk_okonomi_stat_marked",
+        "emne_ids": [
+          "em_pol_stat_marked_institusjoner",
+          "em_pol_skatt_omfordeling_preferanser",
+          "em_pol_makrookonomi_politisk_styring",
+          "em_pol_regulering_markedssvikt",
+          "em_pol_globalisering_gronn_omstilling"
+        ]
+      },
+      {
+        "id": "statsvitenskapelig-metode-og-sammenligning",
+        "title": "Statsvitenskapelig metode og sammenligning",
+        "subtitle": "Hvordan begreper, data, case og forskningsdesign blir til etterprøvbare politiske slutninger",
+        "file": "data/fagverk/politikk/statsvitenskapelig-metode-og-sammenligning.json",
+        "primary_domain_id": "statsvitenskapelig_metode_og_sammenligning",
+        "emne_ids": [
+          "em_pol_begreper_operasjonalisering",
+          "em_pol_kausalitet_forskningsdesign",
+          "em_pol_komparativ_metode_caseutvalg",
+          "em_pol_kvantitativ_inferens_maling",
+          "em_pol_kvalitativ_prosessporing_etikk"
+        ]
+      },
+      {
+        "id": "norsk-politikk-eos-eu-flernivastyring",
+        "title": "Norsk politikk, EØS/EU og flernivåstyring",
+        "subtitle": "Hvordan ansvar, penger, dokumenter og beslutninger beveger seg mellom norske, samiske, lokale og europeiske nivåer",
+        "file": "data/fagverk/politikk/norsk-politikk-eos-eu-flernivastyring.json",
+        "primary_domain_id": "norsk_politikk_eos_flernivastyring",
+        "emne_ids": [
+          "em_pol_norsk_politikk_styringsorganer_maktkjede",
+          "em_pol_norsk_politikk_mindretallsparlamentarisme_kontroll",
+          "em_pol_norsk_politikk_partisystem_skillelinjer",
+          "em_pol_norsk_politikk_kommuner_fylker_lokaldemokrati",
+          "em_pol_norsk_politikk_stat_kommune_flernivastyring",
+          "em_pol_norsk_politikk_sametinget_urfolk_konsultasjon",
+          "em_pol_norsk_politikk_eos_eu_integrasjon",
+          "em_pol_norsk_politikk_europeiske_regler_gjennomforing",
+          "em_pol_norsk_politikk_utenriks_sikkerhetspolitikk",
+          "em_pol_norsk_politikk_korporatisme_trepart_interesser",
+          "em_pol_norsk_politikk_utredning_horing_lovprosess",
+          "em_pol_norsk_politikk_statsbudsjett_kommunefinansiering"
+        ]
+      },
+      {
+        "id": "rett-lov-rettssikkerhet",
+        "title": "Rett, lov og rettssikkerhet",
+        "subtitle": "Hvordan regler, prosessuelle garantier og kontrollordninger autoriserer og begrenser offentlig makt",
+        "file": "data/fagverk/politikk/rett-lov-rettssikkerhet.json",
+        "primary_domain_id": "rett_lov_rettssikkerhet",
+        "emne_ids": [
+          "em_pol_domstoler_rettspraksis",
+          "em_pol_likeverd_rettssikkerhet",
+          "em_pol_maktbegrensning",
+          "em_pol_politi_sikkerhet_makt",
+          "em_pol_politisk_historie",
+          "em_pol_reformer_lovendringer",
+          "em_pol_rettigheter_plikter",
+          "em_pol_rettsstat_rettssikkerhet",
+          "em_pol_stat_borger_relaster",
+          "em_pol_straff_kontroll",
+          "em_pol_strukturell_vold"
+        ]
+      },
+      {
+        "id": "fordeling-velferd-ulikhet",
+        "title": "Fordeling, velferd og ulikhet",
+        "subtitle": "Hvordan regler, budsjetter, tjenester og institusjoner fordeler ressurser, risiko og livssjanser",
+        "file": "data/fagverk/politikk/fordeling-velferd-ulikhet.json",
+        "primary_domain_id": "fordeling_velferd_ulikhet",
+        "emne_ids": [
+          "em_pol_boligpolitikk_byutvikling",
+          "em_pol_fordeling_ressurser",
+          "em_pol_helsepolitikk_omsorg",
+          "em_pol_klasse_ulikhet",
+          "em_pol_levekar_demografi",
+          "em_pol_representasjon_ulikhet",
+          "em_pol_sosialpolitikk",
+          "em_pol_utdanning_mobilitet",
+          "em_pol_velferdsstat_tjenester"
+        ]
+      },
+      {
+        "id": "konflikt-makt-sivilsamfunn",
+        "title": "Konflikt, makt og sivilsamfunn",
+        "subtitle": "Hvordan krav, ressurser, organisering, ideologi og kontroll over arenaer former politisk strid og demokratisk respons",
+        "file": "data/fagverk/politikk/konflikt-makt-sivilsamfunn.json",
+        "primary_domain_id": "konflikt_makt_sivilsamfunn",
+        "emne_ids": [
+          "em_pol_arbeidsliv_kollektiv_kamp",
+          "em_pol_demonstrasjoner_protest",
+          "em_pol_ideologi_konfliktlinjer",
+          "em_pol_interessegrupper_organisasjoner",
+          "em_pol_makt_interesser",
+          "em_pol_miljopolitikk_samfunn",
+          "em_pol_minnesteder_politisk_kamp",
+          "em_pol_polarisering_tillit",
+          "em_pol_teorifordypning_ideologiske_hovedtradisjoner",
+          "em_pol_teorifordypning_sosialdemokrati_demokratisk_sosialisme",
+          "em_pol_teorifordypning_feminisme_politisk_likhet",
+          "em_pol_teorifordypning_gronn_politisk_teori",
+          "em_pol_teorifordypning_nasjonalisme_statsborgerskap"
+        ]
+      },
+      {
+        "id": "normer-identitet-hverdagsliv",
+        "title": "Normer, identitet og hverdagsliv",
+        "subtitle": "Hvordan regler, kategorier, tjenester og sosiale forventninger former adgang, tilhørighet, omsorg og likeverd",
+        "file": "data/fagverk/politikk/normer-identitet-hverdagsliv.json",
+        "primary_domain_id": "normer_identitet_hverdagsliv",
+        "emne_ids": [
+          "em_pol_familie_stat_omsorg",
+          "em_pol_hverdagslivets_regler",
+          "em_pol_inkludering_ekskludering",
+          "em_pol_integrering_migrasjon",
+          "em_pol_kjonn_familie_likestilling",
+          "em_pol_majoritet_minoritet",
+          "em_pol_normer_doxa",
+          "em_pol_normer_normalitet",
+          "em_pol_sosial_kontroll"
+        ]
+      }
+    ],
+    "methodIds": [
+      "met_pol_bolig_og_byutviklingsanalyse",
+      "met_pol_budsjett_og_fordelingsanalyse",
+      "met_pol_demokratianalyse",
+      "met_pol_diskursanalyse",
+      "met_pol_dokumentanalyse",
+      "met_pol_fordelingsanalyse",
+      "met_pol_forvaltningsanalyse",
+      "met_pol_ideologianalyse",
+      "met_pol_institusjonsanalyse",
+      "met_pol_integreringsanalyse",
+      "met_pol_konfliktanalyse",
+      "met_pol_kontroll_og_sanksjonsanalyse",
+      "met_pol_kritisk_rettsanalyse",
+      "met_pol_legitimitetsanalyse",
+      "met_pol_levekarsanalyse",
+      "met_pol_likestillingsanalyse",
+      "met_pol_lokalpolitisk_analyse",
+      "met_pol_makt_og_interesseanalyse",
+      "met_pol_makt_og_ulikhetsanalyse",
+      "met_pol_maktbalanseanalyse",
+      "met_pol_minoritet_og_representasjonsanalyse",
+      "met_pol_normanalyse",
+      "met_pol_offentlighetsanalyse",
+      "met_pol_parti_og_bevegelsesanalyse",
+      "met_pol_plan_og_reguleringsanalyse",
+      "met_pol_politisk_historisk_analyse",
+      "met_pol_praksisanalyse",
+      "met_pol_protest_og_bevegelsesanalyse",
+      "met_pol_representasjonsanalyse",
+      "met_pol_rettighetsanalyse",
+      "met_pol_rettslig_analyse",
+      "met_pol_romlig_maktanalyse",
+      "met_pol_sivilsamfunnsanalyse",
+      "met_pol_statistikk_og_fordelingsanalyse",
+      "met_pol_symbolanalyse",
+      "met_pol_teknokrati_og_ekspertanalyse",
+      "met_pol_valg_og_deltakelsesanalyse",
+      "met_pol_velferdsstatlig_analyse",
+      "met_pol_komparativ_institusjonsanalyse",
+      "met_pol_regime_og_demokratiseringsanalyse",
+      "met_pol_valgsystemanalyse",
+      "met_pol_partisystemanalyse",
+      "met_pol_velgeratferdsanalyse",
+      "met_pol_regjerings_og_koalisjonsanalyse",
+      "met_pol_policyprosessanalyse",
+      "met_pol_policy_design_og_virkemiddelanalyse",
+      "met_pol_implementeringsanalyse",
+      "met_pol_policy_evaluering",
+      "met_pol_internasjonal_politisk_analyse",
+      "met_pol_utenrikspolitisk_analyse",
+      "met_pol_politisk_okonomianalyse",
+      "met_pol_kausalt_forskningsdesign",
+      "met_pol_komparativt_forskningsdesign",
+      "met_pol_prosessporing",
+      "met_pol_survey_og_valgdataanalyse",
+      "met_pol_parlamentarisk_ansvarlighetsanalyse",
+      "met_pol_vetospilleranalyse",
+      "met_pol_foderalisme_og_flernivaanalyse",
+      "met_pol_konstitusjonell_domstolsanalyse",
+      "met_pol_institusjonell_tilbakegangsanalyse",
+      "met_pol_lovgivningsstruktur_analyse",
+      "met_pol_normativ_argumentasjonsanalyse",
+      "met_pol_ideologisk_sammenligningsanalyse",
+      "met_pol_politisk_begrepsanalyse",
+      "met_pol_normativ_institusjonsvurdering",
+      "met_pol_norsk_institusjonskjedeanalyse",
+      "met_pol_parlamentarisk_kontrollanalyse_norge",
+      "met_pol_norsk_parti_skillelinjeanalyse",
+      "met_pol_flerniva_kommunestyringsanalyse",
+      "met_pol_eos_eu_implementeringsanalyse",
+      "met_pol_korporativ_interesseanalyse_norge"
+    ],
+    "conceptSummary": {
+      "concept_count": 962,
+      "direct_editorial_or_canonical_definition_count": 143,
+      "editorial_seed_definition_count": 273,
+      "explicit_editorial_review_count": 546,
+      "semantic_rule_definition_count": 0,
+      "contextual_definition_count": 0,
+      "emne_coverage_count": 123,
+      "domain_coverage_count": 13
+    },
+    "curriculumSections": [
+      {
+        "id": "progression",
+        "parts": [
+          {
+            "id": "innforing_begrep_pastand_belegg",
+            "label": "Innføring: begrep, påstand og belegg"
+          },
+          {
+            "id": "grunnkurs_makt_demokrati_stat",
+            "label": "Grunnkurs I: makt, stat og demokrati"
+          },
+          {
+            "id": "grunnkurs_institusjoner_prosesser",
+            "label": "Grunnkurs II: institusjoner og politiske prosesser"
+          },
+          {
+            "id": "fordypning_fagfelt_og_skala",
+            "label": "Fordypning: fagfelt, problemområder og styringsnivåer"
+          },
+          {
+            "id": "selvstendig_analyse",
+            "label": "Selvstendig analyse: forskningsdesign og politisk utredning"
+          }
+        ]
+      },
+      {
+        "id": "foundations",
+        "parts": [
+          {
+            "id": "makt_autoritet",
+            "label": "Makt, autoritet og dominans"
+          },
+          {
+            "id": "stat_institusjon_kapasitet",
+            "label": "Stat, institusjoner og kapasitet"
+          },
+          {
+            "id": "demokrati_representasjon",
+            "label": "Demokrati, representasjon og offentlighet"
+          },
+          {
+            "id": "frihet_likhet_rettferdighet",
+            "label": "Frihet, likhet og rettferdighet"
+          },
+          {
+            "id": "legitimitet_tillit_kollektiv_handling",
+            "label": "Legitimitet, tillit og kollektiv handling"
+          }
+        ]
+      },
+      {
+        "id": "disciplinary_fields",
+        "parts": [
+          {
+            "id": "politisk_teori",
+            "label": "Politisk teori"
+          },
+          {
+            "id": "komparativ_politikk",
+            "label": "Komparativ politikk"
+          },
+          {
+            "id": "politisk_atferd",
+            "label": "Politisk atferd, valg og organisering"
+          },
+          {
+            "id": "offentlig_administrasjon",
+            "label": "Offentlig administrasjon og styring"
+          },
+          {
+            "id": "offentlig_politikk",
+            "label": "Offentlig politikk og evaluering"
+          },
+          {
+            "id": "internasjonal_politikk",
+            "label": "Internasjonal politikk"
+          },
+          {
+            "id": "politisk_okonomi_sosiologi",
+            "label": "Politisk økonomi og politisk sosiologi"
+          }
+        ]
+      },
+      {
+        "id": "policy_cycle",
+        "parts": [
+          {
+            "id": "problem_dagsorden",
+            "label": "Problemdefinisjon og dagsorden"
+          },
+          {
+            "id": "mobilisering_representasjon",
+            "label": "Mobilisering og representasjon"
+          },
+          {
+            "id": "valg_forhandling_beslutning",
+            "label": "Valg, forhandling og beslutning"
+          },
+          {
+            "id": "design_virkemidler",
+            "label": "Politikkutforming og virkemidler"
+          },
+          {
+            "id": "implementering_forvaltning",
+            "label": "Implementering og forvaltning"
+          },
+          {
+            "id": "evaluering_tilbakekobling",
+            "label": "Evaluering, læring og tilbakekobling"
+          }
+        ]
+      },
+      {
+        "id": "method_foundation",
+        "parts": [
+          {
+            "id": "begrep_maling",
+            "label": "Begreper, operasjonalisering og måling"
+          },
+          {
+            "id": "sammenligning_caseutvalg",
+            "label": "Sammenligning og caseutvalg"
+          },
+          {
+            "id": "kausalitet_design",
+            "label": "Kausalitet og forskningsdesign"
+          },
+          {
+            "id": "kvalitativ_prosess_kilde",
+            "label": "Kvalitativ analyse, dokumenter og prosessporing"
+          },
+          {
+            "id": "kvantitativ_inferens",
+            "label": "Kvantitativ analyse og statistisk inferens"
+          },
+          {
+            "id": "normativ_institusjonell_analyse",
+            "label": "Normativ og institusjonell analyse"
+          }
+        ]
+      },
+      {
+        "id": "governance_scales",
+        "parts": [
+          {
+            "id": "lokal_kommune",
+            "label": "Lokalt nivå: sted, kommune og bydel"
+          },
+          {
+            "id": "nasjonal_stat",
+            "label": "Nasjonalt nivå: stat, parlament og regjering"
+          },
+          {
+            "id": "samisk_urfolk_flerniva",
+            "label": "Samisk politikk, urfolksrett og flernivåstyring"
+          },
+          {
+            "id": "europeisk_eos_eu",
+            "label": "Europeisk nivå: EØS, EU og integrasjon"
+          },
+          {
+            "id": "internasjonal_global",
+            "label": "Internasjonalt og globalt nivå"
+          }
+        ]
+      },
+      {
+        "id": "applied_tracks",
+        "parts": [
+          {
+            "id": "okonomi_regulering",
+            "label": "Økonomi, skatt og regulering"
+          },
+          {
+            "id": "velferd_ulikhet",
+            "label": "Velferd, tjenester og ulikhet"
+          },
+          {
+            "id": "rett_sikkerhet",
+            "label": "Rett, kontroll og sikkerhet"
+          },
+          {
+            "id": "klima_miljo",
+            "label": "Klima, miljø og naturstyring"
+          },
+          {
+            "id": "migrasjon_inkludering",
+            "label": "Migrasjon, minoritet og inkludering"
+          },
+          {
+            "id": "helse_omsorg_utdanning",
+            "label": "Helse, omsorg og utdanning"
+          },
+          {
+            "id": "bolig_by_sted",
+            "label": "Bolig, by og sted"
+          }
+        ]
+      }
+    ],
+    "canonicalInventory": {
+      "domain_count": 13,
+      "emne_count": 123,
+      "method_count": 71,
+      "hook_count": 152,
+      "chapter_count": 13,
+      "concept_count": 962
+    }
+  },
+  "assessment": {
+    "packageStatus": "pilot_active",
+    "sets": [
+      {
+        "id": "pathway_politikk_demokratisk_tilbakegang_polen_2023",
+        "title": "Demokratisk tilbakegang – analyser Polens valg i 2023",
+        "topic": "em_pol_institusjonsfordypning_demokratisk_tilbakegang",
+        "questionIds": [
+          "quiz_politikk_pl2023_pathway_q1",
+          "quiz_politikk_pl2023_pathway_q2",
+          "quiz_politikk_pl2023_pathway_q3",
+          "quiz_politikk_pl2023_pathway_q4",
+          "quiz_politikk_pl2023_pathway_q5"
+        ],
+        "completionRule": {
+          "minimum_correct": 4,
+          "explanation_required_for_stages": [
+            "evaluate_evidence",
+            "diagnose_failure",
+            "decide_and_justify"
+          ],
+          "source_trace_required_for_mastery": true
+        }
+      },
+      {
+        "id": "pathway_politikk_valgintegritet_ungarn_2022_polen_2023",
+        "title": "Valgintegritet – sammenlign Ungarn 2022 og Polen 2023",
+        "topic": "em_pol_institusjonsfordypning_demokratisk_tilbakegang",
+        "questionIds": [
+          "quiz_politikk_hupl_wave9_pathway_q1",
+          "quiz_politikk_hupl_wave9_pathway_q2",
+          "quiz_politikk_hupl_wave9_pathway_q3",
+          "quiz_politikk_hupl_wave9_pathway_q4",
+          "quiz_politikk_hupl_wave9_pathway_q5"
+        ],
+        "completionRule": {
+          "minimum_correct": 4,
+          "explanation_required_for_stages": [
+            "evaluate_evidence",
+            "diagnose_failure",
+            "decide_and_justify"
+          ],
+          "source_trace_required_for_mastery": true
+        }
+      }
+    ],
+    "questionCount": 10,
+    "coveredTopicIds": [
+      "em_pol_institusjonsfordypning_demokratisk_tilbakegang"
+    ],
+    "uncoveredTopicIds": [
+      "em_pol_administrativ_makt",
+      "em_pol_arbeidsliv_kollektiv_kamp",
+      "em_pol_boligpolitikk_byutvikling",
+      "em_pol_budsjett_prioritering",
+      "em_pol_byrakrati_forvaltning",
+      "em_pol_demokrati_representasjon",
+      "em_pol_demonstrasjoner_protest",
+      "em_pol_domstoler_rettspraksis",
+      "em_pol_familie_stat_omsorg",
+      "em_pol_fordeling_ressurser",
+      "em_pol_forvaltning_ressursfordeling",
+      "em_pol_helsepolitikk_omsorg",
+      "em_pol_hverdagslivets_regler",
+      "em_pol_ideologi_konfliktlinjer",
+      "em_pol_inkludering_ekskludering",
+      "em_pol_institusjoner_styring",
+      "em_pol_integrering_migrasjon",
+      "em_pol_interessegrupper_organisasjoner",
+      "em_pol_kjonn_familie_likestilling",
+      "em_pol_klasse_ulikhet",
+      "em_pol_kommune_byraadsmodell",
+      "em_pol_legitimitet_tillit",
+      "em_pol_levekar_demografi",
+      "em_pol_likeverd_rettssikkerhet",
+      "em_pol_lokaldemokrati",
+      "em_pol_lov_dokument_arkiv",
+      "em_pol_majoritet_minoritet",
+      "em_pol_makt_interesser",
+      "em_pol_maktbegrensning",
+      "em_pol_makt_institusjoner",
+      "em_pol_maktens_geografi",
+      "em_pol_miljopolitikk_samfunn",
+      "em_pol_minnesteder_politisk_kamp",
+      "em_pol_normer_doxa",
+      "em_pol_normer_normalitet",
+      "em_pol_offentlighet_debatt",
+      "em_pol_mediert_offentlighet",
+      "em_pol_parlamentarisme_maktbalanse",
+      "em_pol_partier_bevegelser",
+      "em_pol_polarisering_tillit",
+      "em_pol_politi_sikkerhet_makt",
+      "em_pol_politisk_historie",
+      "em_pol_reformer_lovendringer",
+      "em_pol_regulering_planlegging",
+      "em_pol_representasjon_ulikhet",
+      "em_pol_rettigheter_plikter",
+      "em_pol_rettslig_styring",
+      "em_pol_rettsstat_rettssikkerhet",
+      "em_pol_sivilsamfunn_organisering",
+      "em_pol_sosial_kontroll",
+      "em_pol_sosialpolitikk",
+      "em_pol_stat_borger_relaster",
+      "em_pol_stat_kommune_relaster",
+      "em_pol_straff_kontroll",
+      "em_pol_strukturell_vold",
+      "em_pol_symbolsk_makt",
+      "em_pol_teknokrati_ekspertise",
+      "em_pol_utdanning_mobilitet",
+      "em_pol_valg_deltakelse",
+      "em_pol_velferdsstat_tjenester",
+      "em_pol_ytringsfrihet",
+      "em_pol_statsdannelse_statskapasitet",
+      "em_pol_regimer_demokratisering",
+      "em_pol_institusjonelle_systemer",
+      "em_pol_desentralisering_flerniva",
+      "em_pol_institusjonell_endring",
+      "em_pol_valgsystemer",
+      "em_pol_partisystemer",
+      "em_pol_regjeringsdannelse",
+      "em_pol_velgeratferd",
+      "em_pol_kampanje_deltakelse_ansvar",
+      "em_pol_policyprosess_dagsorden",
+      "em_pol_policy_design_virkemidler",
+      "em_pol_implementering_bakkebyrakrati",
+      "em_pol_evaluering_policyfeedback",
+      "em_pol_krisestyring_samordning",
+      "em_pol_internasjonalt_system",
+      "em_pol_allianser_avskrekking",
+      "em_pol_internasjonale_institusjoner",
+      "em_pol_utenrikspolitikk_smastat",
+      "em_pol_globale_utfordringer",
+      "em_pol_stat_marked_institusjoner",
+      "em_pol_skatt_omfordeling_preferanser",
+      "em_pol_makrookonomi_politisk_styring",
+      "em_pol_regulering_markedssvikt",
+      "em_pol_globalisering_gronn_omstilling",
+      "em_pol_begreper_operasjonalisering",
+      "em_pol_kausalitet_forskningsdesign",
+      "em_pol_komparativ_metode_caseutvalg",
+      "em_pol_kvantitativ_inferens_maling",
+      "em_pol_kvalitativ_prosessporing_etikk",
+      "em_pol_institusjonsfordypning_parlamentarisme_presidentstyre",
+      "em_pol_institusjonsfordypning_flertalls_konsensusdemokrati",
+      "em_pol_institusjonsfordypning_enhetsstat_foderalisme",
+      "em_pol_institusjonsfordypning_ett_tokammersystem",
+      "em_pol_institusjonsfordypning_koalisjoner_mindretallsregjeringer",
+      "em_pol_institusjonsfordypning_mistillit_opplosningsrett",
+      "em_pol_institusjonsfordypning_vetospillere_beslutningskapasitet",
+      "em_pol_institusjonsfordypning_domstolskontroll_konstitusjonsdomstoler",
+      "em_pol_institusjonsfordypning_utovende_lovgivende_makt",
+      "em_pol_teorifordypning_ideologiske_hovedtradisjoner",
+      "em_pol_teorifordypning_sosialdemokrati_demokratisk_sosialisme",
+      "em_pol_teorifordypning_republikanisme_ikke_dominans",
+      "em_pol_teorifordypning_feminisme_politisk_likhet",
+      "em_pol_teorifordypning_gronn_politisk_teori",
+      "em_pol_teorifordypning_nasjonalisme_statsborgerskap",
+      "em_pol_teorifordypning_populisme_folkebegrepet",
+      "em_pol_teorifordypning_frihet_likhet_autoritet_legitimitet",
+      "em_pol_teorifordypning_demokrati_normativt_ideal",
+      "em_pol_teorifordypning_sivil_ulydighet_politisk_forpliktelse",
+      "em_pol_norsk_politikk_styringsorganer_maktkjede",
+      "em_pol_norsk_politikk_mindretallsparlamentarisme_kontroll",
+      "em_pol_norsk_politikk_partisystem_skillelinjer",
+      "em_pol_norsk_politikk_kommuner_fylker_lokaldemokrati",
+      "em_pol_norsk_politikk_stat_kommune_flernivastyring",
+      "em_pol_norsk_politikk_sametinget_urfolk_konsultasjon",
+      "em_pol_norsk_politikk_eos_eu_integrasjon",
+      "em_pol_norsk_politikk_europeiske_regler_gjennomforing",
+      "em_pol_norsk_politikk_utenriks_sikkerhetspolitikk",
+      "em_pol_norsk_politikk_korporatisme_trepart_interesser",
+      "em_pol_norsk_politikk_utredning_horing_lovprosess",
+      "em_pol_norsk_politikk_statsbudsjett_kommunefinansiering"
+    ],
+    "answerPositions": {
+      "0": 2,
+      "1": 3,
+      "2": 3,
+      "3": 2
+    },
+    "sourceCount": 8,
+    "placeQuizProductionTargets": [
+      {
+        "id": "tinghuset",
+        "file": "data/quiz/politikk/tinghuset_sets.json"
+      },
+      {
+        "id": "regjeringskvartalet",
+        "file": "data/quiz/politikk/regjeringskvartalet_sets.json"
+      },
+      {
+        "id": "youngstorget",
+        "file": "data/quiz/politikk/youngstorget_sets.json"
+      },
+      {
+        "id": "oslo_radhus",
+        "file": "data/quiz/politikk/oslo_radhus_sets.json"
+      },
+      {
+        "id": "stortinget",
+        "file": "data/quiz/politikk/stortinget_sets.json"
+      },
+      {
+        "id": "slottet",
+        "file": "data/quiz/politikk/slottet_sets.json"
+      },
+      {
+        "id": "slottsplassen",
+        "file": "data/quiz/politikk/slottsplassen_sets.json"
+      },
+      {
+        "id": "eidsvolls_plass",
+        "file": "data/quiz/politikk/eidsvolls_plass_sets.json"
+      },
+      {
+        "id": "22_juli_senteret",
+        "file": "data/quiz/politikk/22_juli_senteret_sets.json"
+      },
+      {
+        "id": "hoyesteretts_hus",
+        "file": "data/quiz/politikk/hoyesteretts_hus_sets.json"
+      },
+      {
+        "id": "folkets_hus_oslo",
+        "file": "data/quiz/politikk/folkets_hus_oslo_sets.json"
+      },
+      {
+        "id": "hoyres_hus",
+        "file": "data/quiz/politikk/hoyres_hus_sets.json"
+      },
+      {
+        "id": "hoyblokka",
+        "file": "data/quiz/politikk/hoyblokka_sets.json"
+      },
+      {
+        "id": "victoria_terrasse",
+        "file": "data/quiz/politikk/victoria_terrasse_sets.json"
+      },
+      {
+        "id": "y_blokka",
+        "file": "data/quiz/politikk/y_blokka_sets.json"
+      },
+      {
+        "id": "arbeidersamfunnets_plass",
+        "file": "data/quiz/politikk/arbeidersamfunnets_plass_sets.json"
+      },
+      {
+        "id": "politihuset_gronland",
+        "file": "data/quiz/politikk/politihuset_gronland_sets.json"
+      },
+      {
+        "id": "statsministerboligen",
+        "file": "data/quiz/politikk/statsministerboligen_sets.json"
+      }
+    ],
+    "placeQuizManifestPaths": [
+      "data/quiz/politikk/oslo_radhus_sets.json",
+      "data/quiz/politikk/stortinget_sets.json",
+      "data/quiz/politikk/slottet_sets.json",
+      "data/quiz/politikk/slottsplassen_sets.json",
+      "data/quiz/politikk/eidsvolls_plass_sets.json",
+      "data/quiz/politikk/22_juli_senteret_sets.json",
+      "data/quiz/politikk/hoyesteretts_hus_sets.json",
+      "data/quiz/politikk/folkets_hus_oslo_sets.json",
+      "data/quiz/politikk/hoyres_hus_sets.json",
+      "data/quiz/politikk/hoyblokka_sets.json",
+      "data/quiz/politikk/victoria_terrasse_sets.json",
+      "data/quiz/politikk/y_blokka_sets.json"
+    ],
+    "scope": "active subject pathway only; not entire assessment bank"
+  },
+  "integration": {
+    "curriculumOwner": "existing_fagverk",
+    "proposedResources": [
+      {
+        "name": "Dikotomiatlaset",
+        "role": "conceptual comparison and sociological distinctions",
+        "status": "candidate_unlocated_source"
+      },
+      {
+        "name": "Civication",
+        "role": "simulated social mechanisms and institutions",
+        "status": "candidate_unlocated_source"
+      }
+    ],
+    "rules": [
+      "No new parallel curriculum",
+      "Political viewpoints must not determine scores; distinguish empirical evidence and normative argument",
+      "Simulation results are not evidence of real-world causal relationships",
+      "Require separately reviewed multiple-choice tests for internal certification",
+      "Preserve place visit and badge rules",
+      "No private data or cross-app storage transfer"
+    ]
+  },
+  "checks": {
+    "chapterCount": true,
+    "topicUnique": true,
+    "chapterOwnership": true,
+    "runtimeOwnership": true,
+    "methodUnique": true,
+    "conceptUnique": true,
+    "conceptProvenanceCounts": true,
+    "curriculumParts": true,
+    "partIdsUnique": true,
+    "quizManifest": true,
+    "quizSetIds": true,
+    "quizQuestionIds": true,
+    "quizAnswerParity": true,
+    "quizTopicMethod": true,
+    "quizStageParity": true,
+    "quizKnowledgeMetadata": true,
+    "quizCompletion": true
+  },
+  "limitations": [
+    "External projects not found by scoped repository search; do not infer absence.",
+    "No semantic validation of individual concepts or quiz claims; external political science review remains open.",
+    "No global Knowledge resolution, runtime tests, CI or activation."
+  ]
+}

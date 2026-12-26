@@ -1,0 +1,58 @@
+{
+  "schema": "history_go_psykoakademiet_cross_chapter_audit_v1",
+  "status": "reference_audit_only",
+  "source": {
+    "repository": "AHA-EchoNet/Psyko",
+    "ref": "c73edf325552b7cf14da3ef62fa9feff06fcc764",
+    "program": "data/psychology/psykoakademiet.json",
+    "theories": "data/psychology/psychology_theories.json",
+    "privacy": "README.md"
+  },
+  "inventory": "data/education/psykoakademiet_inventory_v1.json",
+  "advancedStudyCount": 12,
+  "referenceCount": 44,
+  "resolvedCount": 44,
+  "sameChapterCount": 38,
+  "crossChapterReferences": [
+    {
+      "studyId": "daily_explanations",
+      "homeChapter": "kognisjon-folelser-og-atferd",
+      "moduleId": "fordypning_emosjoner",
+      "moduleChapter": "fagtradisjoner-teori-og-sinnet"
+    },
+    {
+      "studyId": "development_paths",
+      "homeChapter": "utvikling-oppvekst-og-laring",
+      "moduleId": "fordypning_grupper",
+      "moduleChapter": "sosialpsykologi-normalitet-og-stigma"
+    },
+    {
+      "studyId": "group_dynamics",
+      "homeChapter": "sosialpsykologi-normalitet-og-stigma",
+      "moduleId": "fordypning_trekk",
+      "moduleChapter": "fagtradisjoner-teori-og-sinnet"
+    },
+    {
+      "studyId": "access_belonging",
+      "homeChapter": "sosialpsykologi-normalitet-og-stigma",
+      "moduleId": "fordypning_medvirkning",
+      "moduleChapter": "psykisk-helse-institusjoner-og-behandling"
+    },
+    {
+      "studyId": "safety_evidence",
+      "homeChapter": "traume-krise-resiliens-og-omsorg",
+      "moduleId": "fordypning_stress",
+      "moduleChapter": "kognisjon-folelser-og-atferd"
+    },
+    {
+      "studyId": "therapy_evidence",
+      "homeChapter": "psykisk-helse-institusjoner-og-behandling",
+      "moduleId": "fordypning_psykoanalyse",
+      "moduleChapter": "fagtradisjoner-teori-og-sinnet"
+    }
+  ],
+  "rule": "A study's home chapter is organizational. Valid cross-chapter module IDs are retained; pedagogical relevance requires review. No missing module references may be accepted.",
+  "priorStrictSameChapterCheck": "FAIL: six cross-chapter references; restrictive assumption is not a documented source rule",
+  "revisedIdentityCheck": "PASS",
+  "activation": "none"
+}

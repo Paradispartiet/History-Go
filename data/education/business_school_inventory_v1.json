@@ -1,0 +1,1692 @@
+{
+  "schema": "history_go_business_school_inventory_v1",
+  "institutionId": "naeringsliv",
+  "status": "draft_inventory",
+  "activation": "none",
+  "source": {
+    "repository": "Paradispartiet/History-Go",
+    "ref": "59bf56beee38fd06b136f51eaddba3bd36d1273b",
+    "manifest": "data/fag/fag_manifest.json",
+    "registry": "data/fagverk/fagverk_registry.json",
+    "runtime": "data/fag/naeringsliv/naeringsliv_runtime_manifest.json",
+    "professionalFiles": {
+      "framework": "naeringsliv/handelshogskoleramme_okonomi_og_naeringsliv_v1.json",
+      "tracks": "naeringsliv/handelshogskolespor_okonomi_og_naeringsliv_v1.json",
+      "modules": "naeringsliv/handelshogskolemoduler_okonomi_og_naeringsliv_v1.json",
+      "theories": "naeringsliv/handelshogskoleteori_okonomi_og_naeringsliv_v1.json",
+      "methods": "naeringsliv/handelshogskolemetoder_okonomi_og_naeringsliv_v1.json",
+      "models": "naeringsliv/handelshogskolemodeller_okonomi_og_naeringsliv_v1.json",
+      "measures": "naeringsliv/handelshogskolemal_okonomi_og_naeringsliv_v1.json",
+      "datasets": "naeringsliv/handelshogskolekilder_okonomi_og_naeringsliv_v1.json",
+      "assessment": "naeringsliv/handelshogskolevurdering_okonomi_og_naeringsliv_v1.json",
+      "status": "canonical_professional_extension"
+    },
+    "depthManifest": "data/fag/naeringsliv/handelshogskolefordypning_manifest_v1.json",
+    "depthFiles": [
+      {
+        "track_id": "regnskap_revisjon_okonomistyring",
+        "file": "handelshogskolefordypning_regnskap_v1.json",
+        "profile_count": 5
+      },
+      {
+        "track_id": "markedsforing_og_strategi",
+        "file": "handelshogskolefordypning_markedsstrategi_v1.json",
+        "profile_count": 5
+      },
+      {
+        "track_id": "kvantitative_metoder_business_analytics",
+        "file": "handelshogskolefordypning_analyse_v1.json",
+        "profile_count": 5
+      },
+      {
+        "track_id": "forretningsjus_skatt_regulering",
+        "file": "handelshogskolefordypning_jus_v1.json",
+        "profile_count": 5
+      },
+      {
+        "track_id": "internasjonal_virksomhet_operations_prosjekt",
+        "file": "handelshogskolefordypning_internasjonal_operations_v1.json",
+        "profile_count": 5
+      }
+    ],
+    "quizManifest": "data/quiz/manifest.json"
+  },
+  "curriculum": {
+    "chapters": [
+      {
+        "id": "arbeid-produksjon-verdiskaping",
+        "title": "Arbeid, produksjon og verdiskaping",
+        "file": "data/fagverk/naeringsliv/arbeid-produksjon-verdiskaping.json",
+        "primary_domain_id": "arbeid_produksjon_verdiskaping",
+        "emne_ids": [
+          "em_naering_arbeid_verdiskaping",
+          "em_naering_arbeidsliv_organisering",
+          "em_naering_automatisering_og_arbeid",
+          "em_naering_effektivitet_optimalisering",
+          "em_naering_industri_og_mekanisering",
+          "em_naering_omstilling_kriser_skift",
+          "em_naering_produksjon_produktivitet",
+          "em_naering_profesjoner_kompetanse",
+          "em_naering_usynlig_arbeid"
+        ],
+        "method_ids": [
+          "met_naering_arbeidslivsanalyse",
+          "met_naering_verdiskapingsanalyse",
+          "met_naering_profesjonsanalyse",
+          "met_naering_forbruker_og_atferdsanalyse",
+          "met_naering_automatiseringsanalyse",
+          "met_naering_infrastrukturanalyse",
+          "met_naering_ledelses_og_kontrollanalyse",
+          "met_naering_fagforenings_og_interesseanalyse",
+          "met_naering_organisasjonsanalyse",
+          "met_naering_industrihistorisk_analyse",
+          "met_naering_omstilling_og_endringsanalyse",
+          "met_naering_statistikk_og_indikatoranalyse",
+          "met_naering_arbeidsprosessanalyse",
+          "met_naering_byhistorisk_naeringsanalyse",
+          "met_naering_baerekraft_og_eksternalitetsanalyse",
+          "met_naering_innovasjonsanalyse",
+          "met_naering_investering_og_eiendomsanalyse",
+          "met_naering_logistikk_og_verdikjedeanalyse",
+          "met_naering_makt_og_ulikhetsanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/arbeid-produksjon-verdiskaping/01-grunnlag.json",
+          "data/fagverk/naeringsliv/arbeid-produksjon-verdiskaping/02-fordypning.json",
+          "data/fagverk/naeringsliv/arbeid-produksjon-verdiskaping/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/arbeid-produksjon-verdiskaping/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/arbeid-produksjon-verdiskaping/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      },
+      {
+        "id": "kapital-eierskap-finans",
+        "title": "Kapital, eierskap og finans",
+        "file": "data/fagverk/naeringsliv/kapital-eierskap-finans.json",
+        "primary_domain_id": "kapital_eierskap_finans",
+        "emne_ids": [
+          "em_naering_bank_bors_forsikring",
+          "em_naering_eiendom_kapital_byutvikling",
+          "em_naering_eierskap_styring",
+          "em_naering_finansdistrikt_kontorby",
+          "em_naering_kapital_finans",
+          "em_naering_kriser_boomer_omstilling",
+          "em_naering_organisasjoner_ledelse",
+          "em_naering_risiko_regulering",
+          "em_naering_verdsetting_pris_regnskap"
+        ],
+        "method_ids": [
+          "met_naering_kapital_og_finansanalyse",
+          "met_naering_romlig_okonomisk_analyse",
+          "met_naering_risiko_og_kriseanalyse",
+          "met_naering_markedsanalyse",
+          "met_naering_omstilling_og_endringsanalyse",
+          "met_naering_investering_og_eiendomsanalyse",
+          "met_naering_eierskaps_og_styringsanalyse",
+          "met_naering_organisasjonsanalyse",
+          "met_naering_makt_og_ulikhetsanalyse",
+          "met_naering_baerekraft_og_eksternalitetsanalyse",
+          "met_naering_innovasjonsanalyse",
+          "met_naering_statistikk_og_indikatoranalyse",
+          "met_naering_verdiskapingsanalyse",
+          "met_naering_okonomisk_modellering"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/kapital-eierskap-finans/01-grunnlag.json",
+          "data/fagverk/naeringsliv/kapital-eierskap-finans/02-fordypning.json",
+          "data/fagverk/naeringsliv/kapital-eierskap-finans/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/kapital-eierskap-finans/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/kapital-eierskap-finans/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      },
+      {
+        "id": "handel-forbruk-marked",
+        "title": "Handel, forbruk og marked",
+        "file": "data/fagverk/naeringsliv/handel-forbruk-marked.json",
+        "primary_domain_id": "handel_forbruk_marked",
+        "emne_ids": [
+          "em_naering_forbruk_marked",
+          "em_naering_handel_butikk_byrom",
+          "em_naering_marked_konkurranse_pris",
+          "em_naering_merkevare_og_status",
+          "em_naering_tjenesteyting_og_service"
+        ],
+        "method_ids": [
+          "met_naering_arbeidslivsanalyse",
+          "met_naering_forbruker_og_atferdsanalyse",
+          "met_naering_romlig_okonomisk_analyse",
+          "met_naering_markedsanalyse",
+          "met_naering_merkevare_og_posisjoneringsanalyse",
+          "met_naering_makt_og_ulikhetsanalyse",
+          "met_naering_teknologi_og_plattformanalyse",
+          "met_naering_organisasjonsanalyse",
+          "met_naering_logistikk_og_verdikjedeanalyse",
+          "met_naering_kapital_og_finansanalyse",
+          "met_naering_okonomisk_modellering"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/handel-forbruk-marked/01-grunnlag.json",
+          "data/fagverk/naeringsliv/handel-forbruk-marked/02-fordypning.json",
+          "data/fagverk/naeringsliv/handel-forbruk-marked/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/handel-forbruk-marked/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/handel-forbruk-marked/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      },
+      {
+        "id": "teknologi-innovasjon-plattformer",
+        "title": "Teknologi, innovasjon og plattformer",
+        "file": "data/fagverk/naeringsliv/teknologi-innovasjon-plattformer.json",
+        "primary_domain_id": "teknologi_innovasjon_plattform",
+        "emne_ids": [
+          "em_naering_data_algoritmer_verdiskaping",
+          "em_naering_digitalisering_plattformokonomi",
+          "em_naering_doxa_vekst_effektivitet",
+          "em_naering_innovasjon_teknologisk_skift",
+          "em_naering_ledelse_kontrollsystemer",
+          "em_naering_startup_grunder_innovasjon",
+          "em_naering_teknologi_infrastruktur"
+        ],
+        "method_ids": [
+          "met_naering_teknologi_og_plattformanalyse",
+          "met_naering_verdiskapingsanalyse",
+          "met_naering_ledelses_og_kontrollanalyse",
+          "met_naering_infrastrukturanalyse",
+          "met_naering_markedsanalyse",
+          "met_naering_innovasjonsanalyse",
+          "met_naering_omstilling_og_endringsanalyse",
+          "met_naering_organisasjonsanalyse",
+          "met_naering_kapital_og_finansanalyse",
+          "met_naering_makt_og_ulikhetsanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/teknologi-innovasjon-plattformer/01-grunnlag.json",
+          "data/fagverk/naeringsliv/teknologi-innovasjon-plattformer/02-fordypning.json",
+          "data/fagverk/naeringsliv/teknologi-innovasjon-plattformer/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/teknologi-innovasjon-plattformer/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/teknologi-innovasjon-plattformer/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      },
+      {
+        "id": "logistikk-infrastruktur-okonomisk-rom",
+        "title": "Logistikk, infrastruktur og økonomisk rom",
+        "subtitle": "Hvordan varestrømmer, terminaler, transportnett, lager og byareal organiserer økonomien romlig",
+        "file": "data/fagverk/naeringsliv/logistikk-infrastruktur-okonomisk-rom.json",
+        "primary_domain_id": "logistikk_infrastruktur_rom",
+        "emne_ids": [
+          "em_naering_byens_okonomiske_rom",
+          "em_naering_havn_transport",
+          "em_naering_logistikk_verdikjeder"
+        ],
+        "method_ids": [
+          "met_naering_industrihistorisk_analyse",
+          "met_naering_byhistorisk_naeringsanalyse",
+          "met_naering_romlig_okonomisk_analyse",
+          "met_naering_markedsanalyse",
+          "met_naering_logistikk_og_verdikjedeanalyse",
+          "met_naering_infrastrukturanalyse",
+          "met_naering_arbeidslivsanalyse",
+          "met_naering_verdiskapingsanalyse",
+          "met_naering_baerekraft_og_eksternalitetsanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/logistikk-infrastruktur-okonomisk-rom/01-grunnlag.json",
+          "data/fagverk/naeringsliv/logistikk-infrastruktur-okonomisk-rom/02-fordypning.json",
+          "data/fagverk/naeringsliv/logistikk-infrastruktur-okonomisk-rom/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/logistikk-infrastruktur-okonomisk-rom/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/logistikk-infrastruktur-okonomisk-rom/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      },
+      {
+        "id": "makt-regulering-baerekraft",
+        "title": "Makt, regulering og bærekraft",
+        "subtitle": "Hvordan markedsmakt, arbeidslivsinstitusjoner, regulering, miljøkostnader og omstilling fordeler ansvar og risiko",
+        "file": "data/fagverk/naeringsliv/makt-regulering-baerekraft.json",
+        "primary_domain_id": "makt_regulering_baerekraft",
+        "emne_ids": [
+          "em_naering_baerekraft_eksternaliteter",
+          "em_naering_fagforeninger_og_interesser",
+          "em_naering_makt_ulikhet_arbeidsliv"
+        ],
+        "method_ids": [
+          "met_naering_baerekraft_og_eksternalitetsanalyse",
+          "met_naering_makt_og_ulikhetsanalyse",
+          "met_naering_risiko_og_kriseanalyse",
+          "met_naering_industrihistorisk_analyse",
+          "met_naering_eierskaps_og_styringsanalyse",
+          "met_naering_logistikk_og_verdikjedeanalyse",
+          "met_naering_fagforenings_og_interesseanalyse",
+          "met_naering_arbeidslivsanalyse",
+          "met_naering_markedsanalyse",
+          "met_naering_forbruker_og_atferdsanalyse",
+          "met_naering_infrastrukturanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/makt-regulering-baerekraft/01-grunnlag.json",
+          "data/fagverk/naeringsliv/makt-regulering-baerekraft/02-fordypning.json",
+          "data/fagverk/naeringsliv/makt-regulering-baerekraft/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/makt-regulering-baerekraft/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/makt-regulering-baerekraft/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      },
+      {
+        "id": "makrookonomi-konjunkturer-okonomisk-politikk",
+        "title": "Makroøkonomi, konjunkturer og økonomisk politikk",
+        "subtitle": "Fra nasjonalregnskap og inflasjon til arbeidsmarked, renter, finanspolitikk og utenriksbalanse",
+        "file": "data/fagverk/naeringsliv/makrookonomi-konjunkturer-okonomisk-politikk.json",
+        "chapter_role": "specialization",
+        "primary_domain_id": "arbeid_produksjon_verdiskaping",
+        "emne_ids": [
+          "em_naering_effektivitet_optimalisering",
+          "em_naering_omstilling_kriser_skift",
+          "em_naering_produksjon_produktivitet",
+          "em_naering_kriser_boomer_omstilling",
+          "em_naering_kapital_finans",
+          "em_naering_risiko_regulering",
+          "em_naering_marked_konkurranse_pris"
+        ],
+        "method_ids": [
+          "met_naering_okonomisk_modellering",
+          "met_naering_statistikk_og_indikatoranalyse",
+          "met_naering_risiko_og_kriseanalyse",
+          "met_naering_kapital_og_finansanalyse",
+          "met_naering_omstilling_og_endringsanalyse",
+          "met_naering_makt_og_ulikhetsanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/makrookonomi-konjunkturer-okonomisk-politikk/01-grunnlag.json",
+          "data/fagverk/naeringsliv/makrookonomi-konjunkturer-okonomisk-politikk/02-fordypning.json",
+          "data/fagverk/naeringsliv/makrookonomi-konjunkturer-okonomisk-politikk/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/makrookonomi-konjunkturer-okonomisk-politikk/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/makrookonomi-konjunkturer-okonomisk-politikk/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      },
+      {
+        "id": "regnskap-revisjon-okonomistyring",
+        "title": "Regnskap, revisjon og økonomistyring",
+        "subtitle": "Fra bilag og periodisering til årsregnskap, kontantstrøm, budsjett, internkontroll og revisjonsbevis",
+        "file": "data/fagverk/naeringsliv/regnskap-revisjon-okonomistyring.json",
+        "chapter_role": "specialization",
+        "primary_domain_id": "kapital_eierskap_finans",
+        "emne_ids": [
+          "em_naering_verdsetting_pris_regnskap",
+          "em_naering_eierskap_styring",
+          "em_naering_kapital_finans",
+          "em_naering_effektivitet_optimalisering",
+          "em_naering_produksjon_produktivitet",
+          "em_naering_ledelse_kontrollsystemer",
+          "em_naering_risiko_regulering"
+        ],
+        "method_ids": [
+          "met_naering_kapital_og_finansanalyse",
+          "met_naering_eierskaps_og_styringsanalyse",
+          "met_naering_ledelses_og_kontrollanalyse",
+          "met_naering_statistikk_og_indikatoranalyse",
+          "met_naering_verdiskapingsanalyse",
+          "met_naering_risiko_og_kriseanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/regnskap-revisjon-okonomistyring/01-grunnlag.json",
+          "data/fagverk/naeringsliv/regnskap-revisjon-okonomistyring/02-fordypning.json",
+          "data/fagverk/naeringsliv/regnskap-revisjon-okonomistyring/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/regnskap-revisjon-okonomistyring/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/regnskap-revisjon-okonomistyring/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      },
+      {
+        "id": "markedsforing-strategi-kunder",
+        "title": "Markedsføring, strategi og kunder",
+        "subtitle": "Fra markedsinnsikt og segmentering til pris, kanaler, merkevare, konkurransefortrinn og ansvarlig påvirkning",
+        "file": "data/fagverk/naeringsliv/markedsforing-strategi-kunder.json",
+        "chapter_role": "specialization",
+        "primary_domain_id": "handel_forbruk_marked",
+        "emne_ids": [
+          "em_naering_forbruk_marked",
+          "em_naering_handel_butikk_byrom",
+          "em_naering_marked_konkurranse_pris",
+          "em_naering_merkevare_og_status",
+          "em_naering_tjenesteyting_og_service",
+          "em_naering_organisasjoner_ledelse",
+          "em_naering_eierskap_styring"
+        ],
+        "method_ids": [
+          "met_naering_markedsanalyse",
+          "met_naering_forbruker_og_atferdsanalyse",
+          "met_naering_merkevare_og_posisjoneringsanalyse",
+          "met_naering_romlig_okonomisk_analyse",
+          "met_naering_organisasjonsanalyse",
+          "met_naering_makt_og_ulikhetsanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/markedsforing-strategi-kunder/01-grunnlag.json",
+          "data/fagverk/naeringsliv/markedsforing-strategi-kunder/02-fordypning.json",
+          "data/fagverk/naeringsliv/markedsforing-strategi-kunder/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/markedsforing-strategi-kunder/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/markedsforing-strategi-kunder/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      },
+      {
+        "id": "kvantitative-metoder-business-analytics",
+        "title": "Kvantitative metoder og business analytics",
+        "subtitle": "Fra datadefinisjon og sannsynlighet til regresjon, kausalitet, prognoser, optimering og ansvarlige beslutninger",
+        "file": "data/fagverk/naeringsliv/kvantitative-metoder-business-analytics.json",
+        "chapter_role": "specialization",
+        "primary_domain_id": "teknologi_innovasjon_plattform",
+        "emne_ids": [
+          "em_naering_data_algoritmer_verdiskaping",
+          "em_naering_digitalisering_plattformokonomi",
+          "em_naering_doxa_vekst_effektivitet",
+          "em_naering_effektivitet_optimalisering",
+          "em_naering_kapital_finans",
+          "em_naering_risiko_regulering",
+          "em_naering_logistikk_verdikjeder"
+        ],
+        "method_ids": [
+          "met_naering_statistikk_og_indikatoranalyse",
+          "met_naering_okonomisk_modellering",
+          "met_naering_teknologi_og_plattformanalyse",
+          "met_naering_risiko_og_kriseanalyse",
+          "met_naering_logistikk_og_verdikjedeanalyse",
+          "met_naering_forbruker_og_atferdsanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/kvantitative-metoder-business-analytics/01-grunnlag.json",
+          "data/fagverk/naeringsliv/kvantitative-metoder-business-analytics/02-fordypning.json",
+          "data/fagverk/naeringsliv/kvantitative-metoder-business-analytics/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/kvantitative-metoder-business-analytics/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/kvantitative-metoder-business-analytics/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      },
+      {
+        "id": "forretningsjus-skatt-compliance",
+        "title": "Forretningsjus, skatt og compliance",
+        "subtitle": "Fra avtale og selskapsstyring til arbeidsrett, personvern, skatt, konkurranse og dokumentert etterlevelse",
+        "file": "data/fagverk/naeringsliv/forretningsjus-skatt-compliance.json",
+        "chapter_role": "specialization",
+        "primary_domain_id": "makt_regulering_baerekraft",
+        "emne_ids": [
+          "em_naering_risiko_regulering",
+          "em_naering_logistikk_verdikjeder",
+          "em_naering_eierskap_styring",
+          "em_naering_kapital_finans",
+          "em_naering_arbeidsliv_organisering",
+          "em_naering_ledelse_kontrollsystemer",
+          "em_naering_verdsetting_pris_regnskap",
+          "em_naering_marked_konkurranse_pris",
+          "em_naering_baerekraft_eksternaliteter"
+        ],
+        "method_ids": [
+          "met_naering_eierskaps_og_styringsanalyse",
+          "met_naering_organisasjonsanalyse",
+          "met_naering_risiko_og_kriseanalyse",
+          "met_naering_makt_og_ulikhetsanalyse",
+          "met_naering_markedsanalyse",
+          "met_naering_baerekraft_og_eksternalitetsanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/forretningsjus-skatt-compliance/01-grunnlag.json",
+          "data/fagverk/naeringsliv/forretningsjus-skatt-compliance/02-fordypning.json",
+          "data/fagverk/naeringsliv/forretningsjus-skatt-compliance/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/forretningsjus-skatt-compliance/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/forretningsjus-skatt-compliance/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      },
+      {
+        "id": "internasjonal-okonomi-operations-prosjekt",
+        "title": "Internasjonal økonomi, operations og prosjekt",
+        "subtitle": "Fra handel, valuta og globale verdikjeder til kapasitet, innkjøp, forsyningsrisiko og prosjektøkonomi",
+        "file": "data/fagverk/naeringsliv/internasjonal-okonomi-operations-prosjekt.json",
+        "chapter_role": "specialization",
+        "primary_domain_id": "logistikk_infrastruktur_rom",
+        "emne_ids": [
+          "em_naering_havn_transport",
+          "em_naering_marked_konkurranse_pris",
+          "em_naering_logistikk_verdikjeder",
+          "em_naering_eierskap_styring",
+          "em_naering_produksjon_produktivitet",
+          "em_naering_tjenesteyting_og_service",
+          "em_naering_risiko_regulering",
+          "em_naering_startup_grunder_innovasjon",
+          "em_naering_omstilling_kriser_skift"
+        ],
+        "method_ids": [
+          "met_naering_logistikk_og_verdikjedeanalyse",
+          "met_naering_kapital_og_finansanalyse",
+          "met_naering_risiko_og_kriseanalyse",
+          "met_naering_infrastrukturanalyse",
+          "met_naering_verdiskapingsanalyse",
+          "met_naering_omstilling_og_endringsanalyse"
+        ],
+        "moduleFiles": [
+          "data/fagverk/naeringsliv/internasjonal-okonomi-operations-prosjekt/01-grunnlag.json",
+          "data/fagverk/naeringsliv/internasjonal-okonomi-operations-prosjekt/02-fordypning.json",
+          "data/fagverk/naeringsliv/internasjonal-okonomi-operations-prosjekt/03-anvendelse.json"
+        ],
+        "briefFile": "data/fagverk/naeringsliv/internasjonal-okonomi-operations-prosjekt/brief.json",
+        "claimsFile": "data/fagverk/naeringsliv/internasjonal-okonomi-operations-prosjekt/claims.json",
+        "editorialStatus": "chapter_ready",
+        "claimTraceRequired": true
+      }
+    ],
+    "coreTopicIds": [
+      "em_naering_arbeid_verdiskaping",
+      "em_naering_arbeidsliv_organisering",
+      "em_naering_automatisering_og_arbeid",
+      "em_naering_effektivitet_optimalisering",
+      "em_naering_industri_og_mekanisering",
+      "em_naering_omstilling_kriser_skift",
+      "em_naering_produksjon_produktivitet",
+      "em_naering_profesjoner_kompetanse",
+      "em_naering_usynlig_arbeid",
+      "em_naering_bank_bors_forsikring",
+      "em_naering_eiendom_kapital_byutvikling",
+      "em_naering_eierskap_styring",
+      "em_naering_finansdistrikt_kontorby",
+      "em_naering_kapital_finans",
+      "em_naering_kriser_boomer_omstilling",
+      "em_naering_organisasjoner_ledelse",
+      "em_naering_risiko_regulering",
+      "em_naering_verdsetting_pris_regnskap",
+      "em_naering_forbruk_marked",
+      "em_naering_handel_butikk_byrom",
+      "em_naering_marked_konkurranse_pris",
+      "em_naering_merkevare_og_status",
+      "em_naering_tjenesteyting_og_service",
+      "em_naering_data_algoritmer_verdiskaping",
+      "em_naering_digitalisering_plattformokonomi",
+      "em_naering_doxa_vekst_effektivitet",
+      "em_naering_innovasjon_teknologisk_skift",
+      "em_naering_ledelse_kontrollsystemer",
+      "em_naering_startup_grunder_innovasjon",
+      "em_naering_teknologi_infrastruktur",
+      "em_naering_byens_okonomiske_rom",
+      "em_naering_havn_transport",
+      "em_naering_logistikk_verdikjeder",
+      "em_naering_baerekraft_eksternaliteter",
+      "em_naering_fagforeninger_og_interesser",
+      "em_naering_makt_ulikhet_arbeidsliv"
+    ],
+    "fieldTopicIds": [
+      "em_naering_felt_arbeid_verdiskaping",
+      "em_naering_geografi_infrastruktur"
+    ],
+    "advancedChapterTopicReferences": [
+      "em_naering_effektivitet_optimalisering",
+      "em_naering_omstilling_kriser_skift",
+      "em_naering_produksjon_produktivitet",
+      "em_naering_kriser_boomer_omstilling",
+      "em_naering_kapital_finans",
+      "em_naering_risiko_regulering",
+      "em_naering_marked_konkurranse_pris",
+      "em_naering_verdsetting_pris_regnskap",
+      "em_naering_eierskap_styring",
+      "em_naering_kapital_finans",
+      "em_naering_effektivitet_optimalisering",
+      "em_naering_produksjon_produktivitet",
+      "em_naering_ledelse_kontrollsystemer",
+      "em_naering_risiko_regulering",
+      "em_naering_forbruk_marked",
+      "em_naering_handel_butikk_byrom",
+      "em_naering_marked_konkurranse_pris",
+      "em_naering_merkevare_og_status",
+      "em_naering_tjenesteyting_og_service",
+      "em_naering_organisasjoner_ledelse",
+      "em_naering_eierskap_styring",
+      "em_naering_data_algoritmer_verdiskaping",
+      "em_naering_digitalisering_plattformokonomi",
+      "em_naering_doxa_vekst_effektivitet",
+      "em_naering_effektivitet_optimalisering",
+      "em_naering_kapital_finans",
+      "em_naering_risiko_regulering",
+      "em_naering_logistikk_verdikjeder",
+      "em_naering_risiko_regulering",
+      "em_naering_logistikk_verdikjeder",
+      "em_naering_eierskap_styring",
+      "em_naering_kapital_finans",
+      "em_naering_arbeidsliv_organisering",
+      "em_naering_ledelse_kontrollsystemer",
+      "em_naering_verdsetting_pris_regnskap",
+      "em_naering_marked_konkurranse_pris",
+      "em_naering_baerekraft_eksternaliteter",
+      "em_naering_havn_transport",
+      "em_naering_marked_konkurranse_pris",
+      "em_naering_logistikk_verdikjeder",
+      "em_naering_eierskap_styring",
+      "em_naering_produksjon_produktivitet",
+      "em_naering_tjenesteyting_og_service",
+      "em_naering_risiko_regulering",
+      "em_naering_startup_grunder_innovasjon",
+      "em_naering_omstilling_kriser_skift"
+    ],
+    "note": "Advanced chapter references counted separately, not added to 61 learning units.",
+    "runtimeCounts": {
+      "domainCount": 6,
+      "emneCount": 38,
+      "coreEmneCount": 36,
+      "fieldModuleCount": 2,
+      "methodCount": 27,
+      "mappingCount": 36,
+      "hookCount": 60,
+      "academicTrackCount": 6,
+      "professionalTrackCount": 5,
+      "professionalModuleCount": 25,
+      "totalLearningUnits": 61
+    },
+    "modules": [
+      {
+        "id": "mod_naering_bokforing_regnskapskretslop",
+        "title": "Bokføring og regnskapskretsløp",
+        "track": "regnskap_revisjon_okonomistyring",
+        "prerequisites": [
+          "em_naering_verdsetting_pris_regnskap"
+        ]
+      },
+      {
+        "id": "mod_naering_finansregnskap_rapportering",
+        "title": "Finansregnskap og ekstern rapportering",
+        "track": "regnskap_revisjon_okonomistyring",
+        "prerequisites": [
+          "em_naering_verdsetting_pris_regnskap",
+          "em_naering_eierskap_styring"
+        ]
+      },
+      {
+        "id": "mod_naering_regnskapsanalyse_verdsettelse",
+        "title": "Regnskapsanalyse og verdsettelse",
+        "track": "regnskap_revisjon_okonomistyring",
+        "prerequisites": [
+          "em_naering_verdsetting_pris_regnskap",
+          "em_naering_kapital_finans"
+        ]
+      },
+      {
+        "id": "mod_naering_kostnad_kalkulasjon_budsjett",
+        "title": "Kostnadsanalyse, kalkulasjon og budsjettering",
+        "track": "regnskap_revisjon_okonomistyring",
+        "prerequisites": [
+          "em_naering_effektivitet_optimalisering",
+          "em_naering_produksjon_produktivitet"
+        ]
+      },
+      {
+        "id": "mod_naering_internkontroll_revisjon_prestasjon",
+        "title": "Internkontroll, revisjon og prestasjonsstyring",
+        "track": "regnskap_revisjon_okonomistyring",
+        "prerequisites": [
+          "em_naering_ledelse_kontrollsystemer",
+          "em_naering_risiko_regulering"
+        ]
+      },
+      {
+        "id": "mod_naering_markedsinnsikt_segmentering",
+        "title": "Markedsinnsikt og segmentering",
+        "track": "markedsforing_og_strategi",
+        "prerequisites": [
+          "em_naering_forbruk_marked",
+          "em_naering_marked_konkurranse_pris"
+        ]
+      },
+      {
+        "id": "mod_naering_markedsmiks_kanaler",
+        "title": "Produkt, pris, distribusjon og kommunikasjon",
+        "track": "markedsforing_og_strategi",
+        "prerequisites": [
+          "em_naering_forbruk_marked",
+          "em_naering_merkevare_og_status"
+        ]
+      },
+      {
+        "id": "mod_naering_merkevare_kunderelasjon",
+        "title": "Merkevare og kunderelasjoner",
+        "track": "markedsforing_og_strategi",
+        "prerequisites": [
+          "em_naering_merkevare_og_status",
+          "em_naering_tjenesteyting_og_service"
+        ]
+      },
+      {
+        "id": "mod_naering_konkurransestrategi_ressurser",
+        "title": "Konkurransestrategi og ressursanalyse",
+        "track": "markedsforing_og_strategi",
+        "prerequisites": [
+          "em_naering_marked_konkurranse_pris",
+          "em_naering_organisasjoner_ledelse"
+        ]
+      },
+      {
+        "id": "mod_naering_konsernstrategi_implementering",
+        "title": "Konsernstrategi, implementering og strategisk endring",
+        "track": "markedsforing_og_strategi",
+        "prerequisites": [
+          "em_naering_eierskap_styring",
+          "em_naering_omstilling_kriser_skift"
+        ]
+      },
+      {
+        "id": "mod_naering_matematikk_for_okonomi",
+        "title": "Matematikk for økonomi",
+        "track": "kvantitative_metoder_business_analytics",
+        "prerequisites": [
+          "em_naering_effektivitet_optimalisering",
+          "em_naering_kapital_finans"
+        ]
+      },
+      {
+        "id": "mod_naering_sannsynlighet_inferens",
+        "title": "Sannsynlighet og statistisk inferens",
+        "track": "kvantitative_metoder_business_analytics",
+        "prerequisites": [
+          "em_naering_forbruk_marked",
+          "em_naering_risiko_regulering"
+        ]
+      },
+      {
+        "id": "mod_naering_regresjon_kausalitet",
+        "title": "Regresjon og kausal identifikasjon",
+        "track": "kvantitative_metoder_business_analytics",
+        "prerequisites": [
+          "em_naering_data_algoritmer_verdiskaping",
+          "em_naering_doxa_vekst_effektivitet"
+        ]
+      },
+      {
+        "id": "mod_naering_programmering_databehandling",
+        "title": "Programmering, databehandling og visualisering",
+        "track": "kvantitative_metoder_business_analytics",
+        "prerequisites": [
+          "em_naering_data_algoritmer_verdiskaping",
+          "em_naering_digitalisering_plattformokonomi"
+        ]
+      },
+      {
+        "id": "mod_naering_prognose_optimering_beslutning",
+        "title": "Prognoser, optimering og beslutningsanalyse",
+        "track": "kvantitative_metoder_business_analytics",
+        "prerequisites": [
+          "em_naering_effektivitet_optimalisering",
+          "em_naering_logistikk_verdikjeder"
+        ]
+      },
+      {
+        "id": "mod_naering_avtalerett_kjopsrett",
+        "title": "Avtalerett og kjøpsrett",
+        "track": "forretningsjus_skatt_regulering",
+        "prerequisites": [
+          "em_naering_risiko_regulering",
+          "em_naering_logistikk_verdikjeder"
+        ]
+      },
+      {
+        "id": "mod_naering_selskapsrett_eieransvar",
+        "title": "Selskapsrett og eieransvar",
+        "track": "forretningsjus_skatt_regulering",
+        "prerequisites": [
+          "em_naering_eierskap_styring",
+          "em_naering_kapital_finans"
+        ]
+      },
+      {
+        "id": "mod_naering_arbeidsrett_personvern",
+        "title": "Arbeidsrett og personvern",
+        "track": "forretningsjus_skatt_regulering",
+        "prerequisites": [
+          "em_naering_arbeidsliv_organisering",
+          "em_naering_ledelse_kontrollsystemer"
+        ]
+      },
+      {
+        "id": "mod_naering_skatt_avgift",
+        "title": "Skatterett og avgiftsforståelse",
+        "track": "forretningsjus_skatt_regulering",
+        "prerequisites": [
+          "em_naering_verdsetting_pris_regnskap",
+          "em_naering_risiko_regulering"
+        ]
+      },
+      {
+        "id": "mod_naering_konkurranserett_compliance_baerekraft",
+        "title": "Konkurranserett, compliance og bærekraftsrapportering",
+        "track": "forretningsjus_skatt_regulering",
+        "prerequisites": [
+          "em_naering_marked_konkurranse_pris",
+          "em_naering_baerekraft_eksternaliteter"
+        ]
+      },
+      {
+        "id": "mod_naering_internasjonal_handel_valuta",
+        "title": "Internasjonal handel og valuta",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "prerequisites": [
+          "em_naering_havn_transport",
+          "em_naering_marked_konkurranse_pris"
+        ]
+      },
+      {
+        "id": "mod_naering_multinasjonale_globale_verdikjeder",
+        "title": "Multinasjonale selskaper og globale verdikjeder",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "prerequisites": [
+          "em_naering_logistikk_verdikjeder",
+          "em_naering_eierskap_styring"
+        ]
+      },
+      {
+        "id": "mod_naering_operations_kapasitet",
+        "title": "Operations og kapasitetsstyring",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "prerequisites": [
+          "em_naering_produksjon_produktivitet",
+          "em_naering_tjenesteyting_og_service"
+        ]
+      },
+      {
+        "id": "mod_naering_innkjop_kvalitet_forsyningsrisiko",
+        "title": "Innkjøp, kvalitet og forsyningsrisiko",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "prerequisites": [
+          "em_naering_logistikk_verdikjeder",
+          "em_naering_risiko_regulering"
+        ]
+      },
+      {
+        "id": "mod_naering_prosjektledelse_prosjektokonomi",
+        "title": "Prosjektledelse og prosjektøkonomi",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "prerequisites": [
+          "em_naering_startup_grunder_innovasjon",
+          "em_naering_omstilling_kriser_skift"
+        ]
+      }
+    ],
+    "reportedRegistryCounts": {
+      "theories": 50,
+      "professionalMethods": 50,
+      "models": 50,
+      "measures": 100,
+      "datasetDefinitions": 35
+    },
+    "depthProfiles": [
+      {
+        "id": "mod_naering_bokforing_regnskapskretslop",
+        "track": "regnskap_revisjon_okonomistyring",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_finansregnskap_rapportering",
+        "track": "regnskap_revisjon_okonomistyring",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_regnskapsanalyse_verdsettelse",
+        "track": "regnskap_revisjon_okonomistyring",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_kostnad_kalkulasjon_budsjett",
+        "track": "regnskap_revisjon_okonomistyring",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_internkontroll_revisjon_prestasjon",
+        "track": "regnskap_revisjon_okonomistyring",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_markedsinnsikt_segmentering",
+        "track": "markedsforing_og_strategi",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_markedsmiks_kanaler",
+        "track": "markedsforing_og_strategi",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_merkevare_kunderelasjon",
+        "track": "markedsforing_og_strategi",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_konkurransestrategi_ressurser",
+        "track": "markedsforing_og_strategi",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_konsernstrategi_implementering",
+        "track": "markedsforing_og_strategi",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_matematikk_for_okonomi",
+        "track": "kvantitative_metoder_business_analytics",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_sannsynlighet_inferens",
+        "track": "kvantitative_metoder_business_analytics",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_regresjon_kausalitet",
+        "track": "kvantitative_metoder_business_analytics",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_programmering_databehandling",
+        "track": "kvantitative_metoder_business_analytics",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_prognose_optimering_beslutning",
+        "track": "kvantitative_metoder_business_analytics",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_avtalerett_kjopsrett",
+        "track": "forretningsjus_skatt_regulering",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_selskapsrett_eieransvar",
+        "track": "forretningsjus_skatt_regulering",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_arbeidsrett_personvern",
+        "track": "forretningsjus_skatt_regulering",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_skatt_avgift",
+        "track": "forretningsjus_skatt_regulering",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_konkurranserett_compliance_baerekraft",
+        "track": "forretningsjus_skatt_regulering",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_internasjonal_handel_valuta",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_multinasjonale_globale_verdikjeder",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_operations_kapasitet",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_innkjop_kvalitet_forsyningsrisiko",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      },
+      {
+        "id": "mod_naering_prosjektledelse_prosjektokonomi",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "works": 4,
+        "hasWorkedCase": true,
+        "levels": [
+          "introductory",
+          "intermediate",
+          "advanced"
+        ]
+      }
+    ]
+  },
+  "assessment": {
+    "profiles": [
+      {
+        "id": "regnskap_revisjon_okonomistyring_introductory",
+        "track": "regnskap_revisjon_okonomistyring",
+        "level": "introductory",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "regnskap_revisjon_okonomistyring_intermediate",
+        "track": "regnskap_revisjon_okonomistyring",
+        "level": "intermediate",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "regnskap_revisjon_okonomistyring_advanced",
+        "track": "regnskap_revisjon_okonomistyring",
+        "level": "advanced",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "markedsforing_og_strategi_introductory",
+        "track": "markedsforing_og_strategi",
+        "level": "introductory",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "markedsforing_og_strategi_intermediate",
+        "track": "markedsforing_og_strategi",
+        "level": "intermediate",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "markedsforing_og_strategi_advanced",
+        "track": "markedsforing_og_strategi",
+        "level": "advanced",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "kvantitative_metoder_business_analytics_introductory",
+        "track": "kvantitative_metoder_business_analytics",
+        "level": "introductory",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "kvantitative_metoder_business_analytics_intermediate",
+        "track": "kvantitative_metoder_business_analytics",
+        "level": "intermediate",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "kvantitative_metoder_business_analytics_advanced",
+        "track": "kvantitative_metoder_business_analytics",
+        "level": "advanced",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "forretningsjus_skatt_regulering_introductory",
+        "track": "forretningsjus_skatt_regulering",
+        "level": "introductory",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "forretningsjus_skatt_regulering_intermediate",
+        "track": "forretningsjus_skatt_regulering",
+        "level": "intermediate",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "forretningsjus_skatt_regulering_advanced",
+        "track": "forretningsjus_skatt_regulering",
+        "level": "advanced",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "internasjonal_virksomhet_operations_prosjekt_introductory",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "level": "introductory",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "internasjonal_virksomhet_operations_prosjekt_intermediate",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "level": "intermediate",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      },
+      {
+        "id": "internasjonal_virksomhet_operations_prosjekt_advanced",
+        "track": "internasjonal_virksomhet_operations_prosjekt",
+        "level": "advanced",
+        "rubric": [
+          {
+            "dimension": "faglig presisjon",
+            "weight": 20
+          },
+          {
+            "dimension": "datagrunnlag og kildekritikk",
+            "weight": 20
+          },
+          {
+            "dimension": "beregning, metode eller rettsanvendelse",
+            "weight": 20
+          },
+          {
+            "dimension": "alternativer og usikkerhet",
+            "weight": 15
+          },
+          {
+            "dimension": "beslutningsrelevans og profesjonsetikk",
+            "weight": 15
+          },
+          {
+            "dimension": "kommunikasjon og etterprøvbarhet",
+            "weight": 10
+          }
+        ]
+      }
+    ],
+    "auditedPlacePacks": [
+      {
+        "path": "data/quiz/naeringsliv/grand_hotel_sets.json",
+        "target": "grand_hotel",
+        "questionIds": [
+          "grand_hotel_reviewed_01",
+          "grand_hotel_reviewed_02",
+          "grand_hotel_reviewed_03",
+          "grand_hotel_reviewed_04",
+          "grand_hotel_reviewed_05",
+          "grand_hotel_reviewed_06",
+          "grand_hotel_reviewed_07",
+          "grand_hotel_reviewed_08",
+          "grand_hotel_reviewed_09",
+          "grand_hotel_reviewed_10",
+          "grand_hotel_reviewed_11",
+          "grand_hotel_reviewed_12",
+          "grand_hotel_reviewed_13",
+          "grand_hotel_reviewed_14",
+          "grand_hotel_reviewed_15",
+          "grand_hotel_reviewed_16",
+          "grand_hotel_reviewed_17",
+          "grand_hotel_reviewed_18",
+          "grand_hotel_reviewed_19",
+          "grand_hotel_reviewed_20",
+          "grand_hotel_reviewed_21"
+        ]
+      },
+      {
+        "path": "data/quiz/naeringsliv/kristiania_teglverk_bryn_sets.json",
+        "target": "kristiania_teglverk_bryn",
+        "questionIds": [
+          "kristiania_teglverk_bryn_review_quiz_01",
+          "kristiania_teglverk_bryn_review_quiz_02",
+          "kristiania_teglverk_bryn_review_quiz_03",
+          "kristiania_teglverk_bryn_review_quiz_04",
+          "kristiania_teglverk_bryn_review_quiz_05",
+          "kristiania_teglverk_bryn_review_quiz_06",
+          "kristiania_teglverk_bryn_review_quiz_07",
+          "kristiania_teglverk_bryn_review_quiz_08",
+          "kristiania_teglverk_bryn_review_quiz_09",
+          "kristiania_teglverk_bryn_review_quiz_10",
+          "kristiania_teglverk_bryn_review_quiz_11",
+          "kristiania_teglverk_bryn_review_quiz_12",
+          "kristiania_teglverk_bryn_review_quiz_13",
+          "kristiania_teglverk_bryn_review_quiz_14",
+          "kristiania_teglverk_bryn_review_quiz_15",
+          "kristiania_teglverk_bryn_review_quiz_16",
+          "kristiania_teglverk_bryn_review_quiz_17",
+          "kristiania_teglverk_bryn_review_quiz_18",
+          "kristiania_teglverk_bryn_review_quiz_19",
+          "kristiania_teglverk_bryn_review_quiz_20",
+          "kristiania_teglverk_bryn_review_quiz_21"
+        ]
+      }
+    ],
+    "questionCount": 42,
+    "productionTargets": [
+      "telegrafbygningen",
+      "oslo_posthus",
+      "havnelageret",
+      "freia_fabrikken",
+      "schous_bryggeri",
+      "ringnes_bryggeri",
+      "myrens_verksted",
+      "alunverket",
+      "lilleborg_fabrikker",
+      "ovre_foss",
+      "borsen_oslo",
+      "tollpakkhuset",
+      "tollboden_oslo",
+      "norges_bank_bankplassen_4",
+      "hotel_du_nord",
+      "cafe_engebret",
+      "treschowgarden",
+      "grand_hotel"
+    ],
+    "activeSubjectPathway": false
+  },
+  "integration": {
+    "curriculumOwner": "existing Fagverk and professional registers",
+    "civication": {
+      "status": "candidate_unverified_source",
+      "candidatePractice": [
+        "ledger reconciliation",
+        "production and inventory",
+        "supply-chain economics",
+        "pricing and demand",
+        "cash flow and liquidity"
+      ],
+      "boundary": "Simulation not proof of empirical economics or professional authorization; no private data transfer."
+    },
+    "certification": "internal only; separately reviewed multiple-choice and practical tasks; preserve existing rubric and visit rules"
+  },
+  "checks": {
+    "chapters": true,
+    "coreOwnership": true,
+    "runtimeOwnership": true,
+    "topicRegistry": true,
+    "modules": true,
+    "trackDistribution": true,
+    "prerequisites": true,
+    "depthCoverage": true,
+    "depthTrackParity": true,
+    "depthWorks": true,
+    "depthCases": true,
+    "depthProgression": true,
+    "assessmentProfiles": true,
+    "quizIds": true,
+    "quizAnswers": true,
+    "quizTopics": true
+  },
+  "limitations": [
+    "No new quizzes, activation, runtime or CI.",
+    "No independent revalidation of laws, rates, standards or external sources.",
+    "Civication source not verified.",
+    "Professional registry reference parity and advanced chapter semantic parity not checked in this batch."
+  ]
+}

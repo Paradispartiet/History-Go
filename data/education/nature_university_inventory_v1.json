@@ -1,0 +1,529 @@
+{
+  "schema": "history_go_nature_university_inventory_v1",
+  "status": "draft_inventory",
+  "activation": "none",
+  "institutionId": "natur",
+  "sources": {
+    "repository": "Paradispartiet/History-Go",
+    "ref": "aafec62a7ada1cac653c653f5536ba01538425c4",
+    "registry": "data/fagverk/fagverk_registry.json",
+    "completion": "data/fag/natur/natur_final_phase_canonical_v1.json",
+    "runtimeManifest": "data/runtime/nature-all.json",
+    "sourceManifests": {
+      "fauna": "data/natur/fauna/manifest.json",
+      "flora": "data/natur/flora/manifest.json"
+    }
+  },
+  "fagverk": {
+    "completion": {
+      "canonical_domain_count": 12,
+      "materialized_domain_count": 12,
+      "partial_domain_count": 0,
+      "required_gap_domain_count": 0,
+      "emne_count": 77,
+      "method_count": 51,
+      "mapping_count": 77,
+      "hook_count": 136,
+      "chapter_count": 12,
+      "assessmentStatus": "audited",
+      "editorialStatus": "complete",
+      "nextGate": "complete"
+    },
+    "chapters": [
+      {
+        "id": "okosystem_mangfold_habitat",
+        "file": "data/fagverk/natur/okosystem_mangfold_habitat.json",
+        "emneIds": [
+          "em_natur_arter_habitat_mangfold",
+          "em_natur_biodiversitet_resiliens",
+          "em_natur_fremmede_arter_forstyrrelse",
+          "em_natur_jord_sediment_mikroliv",
+          "em_natur_kretslop_materie",
+          "em_natur_natur_som_aktor",
+          "em_natur_okosystem_nettverk",
+          "em_natur_okosystemtjenester",
+          "em_natur_skog_vegetasjon_suksesjon",
+          "em_natur_vatmark_vannspeil_habitat",
+          "em_natur_kyst_okosystemer"
+        ]
+      },
+      {
+        "id": "artskunnskap_systematikk",
+        "file": "data/fagverk/natur/artskunnskap_systematikk.json",
+        "emneIds": [
+          "em_natur_taksonomi_nomenklatur",
+          "em_natur_artsbegreper_avgrensning",
+          "em_natur_fylogeni_slektskap",
+          "em_natur_homologi_analogi_karakterer",
+          "em_natur_bestemmelsesnokler_morfologi",
+          "em_natur_dna_strekkoding_integrativ_taksonomi"
+        ]
+      },
+      {
+        "id": "evolusjon_biologisk_mangfold",
+        "file": "data/fagverk/natur/evolusjon_biologisk_mangfold.json",
+        "emneIds": [
+          "em_natur_genetisk_variasjon_mutasjon_rekombinasjon",
+          "em_natur_populasjonsgenetikk_drift_genflyt",
+          "em_natur_naturlig_seksuell_seleksjon_tilpasning",
+          "em_natur_artsdannelse_reproduktiv_isolasjon",
+          "em_natur_koevolusjon_utdoing_makroevolusjon",
+          "em_natur_biogeografi_historisk_utbredelse_mangfold"
+        ]
+      },
+      {
+        "id": "botanikk_vegetasjon",
+        "file": "data/fagverk/natur/botanikk_vegetasjon.json",
+        "emneIds": [
+          "em_natur_plantecelle_vev_organer",
+          "em_natur_rot_stengel_blad_transport",
+          "em_natur_fotosyntese_respirasjon",
+          "em_natur_vekst_hormoner_responser",
+          "em_natur_livssykluser_formering_spredning",
+          "em_natur_plantegrupper_vegetasjonstyper_bestemmelse"
+        ]
+      },
+      {
+        "id": "zoologi_dyreliv",
+        "file": "data/fagverk/natur/zoologi_dyreliv.json",
+        "emneIds": [
+          "em_natur_dyrerikets_kroppsplaner",
+          "em_natur_virvellose_dyr_mangfold",
+          "em_natur_leddyr_insekter_livssykluser",
+          "em_natur_fisk_amfibier_reptiler",
+          "em_natur_fugler_pattedyr",
+          "em_natur_dyreatferd_formering_tilpasning"
+        ]
+      },
+      {
+        "id": "sopp_lav_mikroorganismer",
+        "file": "data/fagverk/natur/sopp_lav_mikroorganismer.json",
+        "emneIds": [
+          "em_natur_sopp_hyfer_mycel_fruktlegemer",
+          "em_natur_sopp_formering_livssykluser",
+          "em_natur_lav_symbiose_og_indikasjon",
+          "em_natur_bakterier_arkeer_cellestruktur",
+          "em_natur_mikrobiell_metabolisme_og_kretslop",
+          "em_natur_mikrobiell_okologi_nedbrytning_sykdom"
+        ]
+      },
+      {
+        "id": "organismebiologi_fysiologi",
+        "file": "data/fagverk/natur/organismebiologi_fysiologi.json",
+        "emneIds": [
+          "em_natur_energiomsetning_celleanding",
+          "em_natur_gassutveksling_sirkulasjon_transport",
+          "em_natur_osmoregulering_temperaturregulering",
+          "em_natur_sanser_nervesystem_bevegelse",
+          "em_natur_ernaering_fordoyelse_hormoner",
+          "em_natur_reproduksjon_homeostase_toleranse"
+        ]
+      },
+      {
+        "id": "vann_hydrologi_kretslop",
+        "file": "data/fagverk/natur/vann_hydrologi_kretslop.json",
+        "emneIds": [
+          "em_natur_bekkeapning_overvann",
+          "em_natur_elver_bekker_vassdrag",
+          "em_natur_kjemiske_balanser",
+          "em_natur_vannkvalitet_forurensning"
+        ]
+      },
+      {
+        "id": "klima_energi_resiliens",
+        "file": "data/fagverk/natur/klima_energi_resiliens.json",
+        "emneIds": [
+          "em_natur_karbon_energi_klima",
+          "em_natur_klimatilpasning_risiko",
+          "em_natur_urban_varme_klima",
+          "em_natur_vippepunkt_sarbarhet"
+        ]
+      },
+      {
+        "id": "geologi_landskap_tid",
+        "file": "data/fagverk/natur/geologi_naturhistorie_v5_3.json",
+        "emneIds": [
+          "em_natur_dalforer_vannskiller_topografi",
+          "em_natur_geologi_landskapsform",
+          "em_natur_kyst_fjord_og_strand",
+          "em_natur_lang_tid_klima_historie",
+          "em_natur_mineraler_bergarter_bergartskretslop",
+          "em_natur_jordas_indre_seismiske_bolger",
+          "em_natur_platetektonikk_plategrenser",
+          "em_natur_vulkanisme_jordskjelv_forkastninger",
+          "em_natur_stratigrafi_geologisk_tid_datering",
+          "em_natur_fossiler_livets_jordas_historie"
+        ]
+      },
+      {
+        "id": "urban_okologi_gronnstruktur",
+        "file": "data/fagverk/natur/urban_okologi_gronnstruktur.json",
+        "emneIds": [
+          "em_natur_gronnstruktur_korridorer",
+          "em_natur_marka_skog_bygrense",
+          "em_natur_naturopplevelse_folkehelse",
+          "em_natur_sosial_naturforvaltning",
+          "em_natur_urban_okologi_byrom",
+          "em_natur_friluftsliv_helse"
+        ]
+      },
+      {
+        "id": "miljopavirkning_forvaltning_regenerasjon",
+        "file": "data/fagverk/natur/miljopavirkning_forvaltning_regenerasjon.json",
+        "emneIds": [
+          "em_natur_byutvikling_naturkonflikt",
+          "em_natur_forstyrrelse_regenerasjon",
+          "em_natur_mikroplast_miljogifter",
+          "em_natur_miljodata_overvaking",
+          "em_natur_miljorettferdighet",
+          "em_natur_vern_forvaltning_politikk"
+        ]
+      }
+    ],
+    "subdomains": [
+      {
+        "id": "biologi",
+        "registry": "data/fag/natur/biologi/production_registry_v1.json",
+        "status": "strict_completion_proven",
+        "domains": [
+          {
+            "id": "cellebiologi_membraner_organeller_transport",
+            "chapter": "data/fagverk/natur/biologi/cellebiologi-membraner-organeller-transport.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          },
+          {
+            "id": "molekylaer_biologi_dna_rna_protein_genregulering",
+            "chapter": "data/fagverk/natur/biologi/molekylaer-biologi-dna-rna-protein-genregulering.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          },
+          {
+            "id": "genetikk_genomikk_arv_variation",
+            "chapter": "data/fagverk/natur/biologi/genetikk-genomikk-arv-variation.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          },
+          {
+            "id": "utviklingsbiologi_reproduksjon_livssykluser",
+            "chapter": "data/fagverk/natur/biologi/utviklingsbiologi-reproduksjon-livssykluser.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          },
+          {
+            "id": "evolusjon_populasjoner_artsdannelse",
+            "chapter": "data/fagverk/natur/biologi/evolusjon-populasjoner-artsdannelse.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          },
+          {
+            "id": "systematikk_fylogeni_biodiversitet",
+            "chapter": "data/fagverk/natur/biologi/systematikk-fylogeni-biodiversitet.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          },
+          {
+            "id": "mikrobiologi_virus_sopp_protister_mikrobiomer",
+            "chapter": "data/fagverk/natur/biologi/mikrobiologi-virus-sopp-protister-mikrobiomer.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          },
+          {
+            "id": "botanikk_plantefysiologi_utvikling",
+            "chapter": "data/fagverk/natur/biologi/botanikk-plantefysiologi-utvikling.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          },
+          {
+            "id": "zoologi_komparativ_anatomi_atferd",
+            "chapter": "data/fagverk/natur/biologi/zoologi-komparativ-anatomi-atferd.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          },
+          {
+            "id": "fysiologi_homeostase_energi_signalering",
+            "chapter": "data/fagverk/natur/biologi/fysiologi-homeostase-energi-signalering.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          },
+          {
+            "id": "okologi_populasjon_samfunn_okosystem",
+            "chapter": "data/fagverk/natur/biologi/okologi-populasjon-samfunn-okosystem.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          },
+          {
+            "id": "eksperimentell_biologi_feltmetoder_bioinformatikk_reproduserbarhet",
+            "chapter": "data/fagverk/natur/biologi/eksperimentell-biologi-feltmetoder-bioinformatikk-reproduserbarhet.json",
+            "assessment": null,
+            "audit": "reports/fagverk/biologi-strict-v1-audit.json"
+          }
+        ]
+      },
+      {
+        "id": "geografi",
+        "registry": "data/fag/natur/geografi/production_registry_v1.json",
+        "status": "strict_completion_proven",
+        "domains": [
+          {
+            "id": "geografisk_tenkning_sted_rom_skala_region",
+            "chapter": "data/fagverk/natur/geografi/geografisk-tenkning-sted-rom-skala-og-region.json",
+            "assessment": "data/fagverk/natur/geografi/geografisk-tenkning-sted-rom-skala-og-region/assessment.json",
+            "audit": "reports/fagverk/geografi-geographic-thinking-fulltext-v1-audit.json"
+          },
+          {
+            "id": "kartografi_gis_geodata_fjernmaling",
+            "chapter": "data/fagverk/natur/geografi/kartografi-gis-geodata-og-fjernmaling.json",
+            "assessment": "data/fagverk/natur/geografi/kartografi-gis-geodata-og-fjernmaling/assessment.json",
+            "audit": "reports/fagverk/geografi-cartography-gis-geodata-remote-sensing-fulltext-v1-audit.json"
+          },
+          {
+            "id": "geomorfologi_landskap_jordsystemer",
+            "chapter": "data/fagverk/natur/geografi/geomorfologi-landskap-og-jordsystemer.json",
+            "assessment": "data/fagverk/natur/geografi/geomorfologi-landskap-og-jordsystemer/assessment.json",
+            "audit": "reports/fagverk/geografi-geomorphology-landscape-earth-systems-fulltext-v1-audit.json"
+          },
+          {
+            "id": "klima_vaer_klimasoner_endring",
+            "chapter": "data/fagverk/natur/geografi/klima-vaer-klimasoner-og-endring.json",
+            "assessment": "data/fagverk/natur/geografi/klima-vaer-klimasoner-og-endring/assessment.json",
+            "audit": "reports/fagverk/geografi-climate-weather-zones-change-fulltext-v1-audit.json"
+          },
+          {
+            "id": "hydrologi_hav_kryosfaere_vassdrag",
+            "chapter": "data/fagverk/natur/geografi/hydrologi-hav-kryosfaere-og-vassdrag.json",
+            "assessment": "data/fagverk/natur/geografi/hydrologi-hav-kryosfaere-og-vassdrag/assessment.json",
+            "audit": "reports/fagverk/geografi-hydrology-ocean-cryosphere-rivers-fulltext-v1-audit.json"
+          },
+          {
+            "id": "biogeografi_jord_arealdekke_okosystem",
+            "chapter": "data/fagverk/natur/geografi/biogeografi-jord-arealdekke-og-okosystem.json",
+            "assessment": "data/fagverk/natur/geografi/biogeografi-jord-arealdekke-og-okosystem/assessment.json",
+            "audit": "reports/fagverk/geografi-biogeography-soils-land-cover-ecosystems-fulltext-v1-audit.json"
+          },
+          {
+            "id": "befolkning_demografi_migrasjon_mobilitet",
+            "chapter": "data/fagverk/natur/geografi/befolkning-demografi-migrasjon-og-mobilitet.json",
+            "assessment": "data/fagverk/natur/geografi/befolkning-demografi-migrasjon-og-mobilitet/assessment.json",
+            "audit": "reports/fagverk/geografi-population-demography-migration-mobility-fulltext-v1-audit.json"
+          },
+          {
+            "id": "bosetting_by_land_urbanisering",
+            "chapter": "data/fagverk/natur/geografi/bosetting-by-land-og-urbanisering.json",
+            "assessment": "data/fagverk/natur/geografi/bosetting-by-land-og-urbanisering/assessment.json",
+            "audit": "reports/fagverk/geografi-settlement-urban-rural-urbanisation-fulltext-v1-audit.json"
+          },
+          {
+            "id": "okonomisk_geografi_ressurser_transport_verdikjeder",
+            "chapter": "data/fagverk/natur/geografi/okonomisk-geografi-ressurser-transport-og-verdikjeder.json",
+            "assessment": "data/fagverk/natur/geografi/okonomisk-geografi-ressurser-transport-og-verdikjeder/assessment.json",
+            "audit": "reports/fagverk/geografi-economic-geography-resources-transport-value-chains-fulltext-v1-audit.json"
+          },
+          {
+            "id": "politisk_geografi_grenser_territorium_geopolitikk",
+            "chapter": "data/fagverk/natur/geografi/politisk-geografi-grenser-territorium-og-geopolitikk.json",
+            "assessment": "data/fagverk/natur/geografi/politisk-geografi-grenser-territorium-og-geopolitikk/assessment.json",
+            "audit": "reports/fagverk/geografi-political-geography-borders-territory-geopolitics-fulltext-v1-audit.json"
+          },
+          {
+            "id": "utviklingsgeografi_ulikhet_baerekraft",
+            "chapter": "data/fagverk/natur/geografi/utviklingsgeografi-ulikhet-og-baerekraft.json",
+            "assessment": "data/fagverk/natur/geografi/utviklingsgeografi-ulikhet-og-baerekraft/assessment.json",
+            "audit": "reports/fagverk/geografi-development-geography-inequality-sustainability-fulltext-v1-audit.json"
+          },
+          {
+            "id": "naturfare_risiko_saarbarhet_planlegging_tilpasning",
+            "chapter": "data/fagverk/natur/geografi/naturfare-risiko-saarbarhet-planlegging-og-tilpasning.json",
+            "assessment": "data/fagverk/natur/geografi/naturfare-risiko-saarbarhet-planlegging-og-tilpasning/assessment.json",
+            "audit": "reports/fagverk/geografi-natural-hazard-risk-vulnerability-planning-adaptation-fulltext-v1-audit.json"
+          }
+        ]
+      },
+      {
+        "id": "geologi_jordvitenskap",
+        "registry": "data/fag/natur/geologi_jordvitenskap/production_registry_v1.json",
+        "status": "strict_completion_proven",
+        "domains": [
+          {
+            "id": "mineralogi_krystallografi_materialegenskaper",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/mineralogi-krystallografi-materialegenskaper.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          },
+          {
+            "id": "petrologi_magmatisk_metamorf_sedimentaer",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/petrologi-magmatisk-metamorf-sedimentaer.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          },
+          {
+            "id": "jordas_indre_seismologi_geofysikk",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/jordas-indre-seismologi-geofysikk.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          },
+          {
+            "id": "platetektonikk_deformasjon_strukturgeologi",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/platetektonikk-deformasjon-strukturgeologi.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          },
+          {
+            "id": "vulkanisme_magmatisme_geotermiske_systemer",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/vulkanisme-magmatisme-geotermiske-systemer.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          },
+          {
+            "id": "jordskjelv_forkastninger_seismisk_fare",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/jordskjelv-forkastninger-seismisk-fare.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          },
+          {
+            "id": "sedimentologi_bassenger_avsetningsmiljo",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/sedimentologi-bassenger-avsetningsmiljo.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          },
+          {
+            "id": "stratigrafi_geokronologi_dyp_tid",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/stratigrafi-geokronologi-dyp-tid.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          },
+          {
+            "id": "paleontologi_fossiler_biostratigrafi",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/paleontologi-fossiler-biostratigrafi.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          },
+          {
+            "id": "geokjemi_isotoper_jordmaterialer",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/geokjemi-isotoper-jordmaterialer.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          },
+          {
+            "id": "ressursgeologi_malmer_mineraler_grunnvann",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/ressursgeologi-malmer-mineraler-grunnvann.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          },
+          {
+            "id": "feltgeologi_kartlegging_provetaking_geodata_usikkerhet",
+            "chapter": "data/fagverk/natur/geologi_jordvitenskap/feltgeologi-kartlegging-provetaking-geodata-usikkerhet.json",
+            "assessment": null,
+            "audit": "reports/fagverk/geologi-jordvitenskap-strict-v1-audit.json"
+          }
+        ]
+      }
+    ]
+  },
+  "atlases": [
+    {
+      "kind": "fauna",
+      "name": "Finn Fauna",
+      "entry": "finn-fauna.html",
+      "role": "existing practical learning resource",
+      "shards": [
+        {
+          "path": "data/runtime/nature-all/fauna-001.json",
+          "records": 156
+        },
+        {
+          "path": "data/runtime/nature-all/fauna-002.json",
+          "records": 144
+        },
+        {
+          "path": "data/runtime/nature-all/fauna-003.json",
+          "records": 72
+        }
+      ],
+      "recordCount": 372,
+      "uniqueRecordIds": 372,
+      "recordsWithQuizIds": 124,
+      "sourceFileCount": 28,
+      "scope": "pinned runtime snapshot; includes aggregate taxa; not complete species census or latest candidate branch inventory",
+      "fagverkChapterCandidates": [
+        "artskunnskap_systematikk",
+        "okosystem_mangfold_habitat",
+        "zoologi_dyreliv"
+      ],
+      "mappingStatus": "proposed_not_semantically_audited"
+    },
+    {
+      "kind": "flora",
+      "name": "Finn Flora",
+      "entry": "finn-flora.html",
+      "role": "existing practical learning resource",
+      "shards": [
+        {
+          "path": "data/runtime/nature-all/flora-001.json",
+          "records": 184
+        }
+      ],
+      "recordCount": 184,
+      "uniqueRecordIds": 184,
+      "recordsWithQuizIds": 170,
+      "sourceFileCount": 9,
+      "scope": "pinned runtime snapshot; includes aggregate taxa; not complete species census or latest candidate branch inventory",
+      "fagverkChapterCandidates": [
+        "artskunnskap_systematikk",
+        "okosystem_mangfold_habitat",
+        "botanikk_vegetasjon"
+      ],
+      "mappingStatus": "proposed_not_semantically_audited"
+    }
+  ],
+  "proposedLearningTracks": [
+    {
+      "id": "biology",
+      "subcategoryId": "biologi",
+      "practice": [
+        "fauna",
+        "flora"
+      ]
+    },
+    {
+      "id": "geography",
+      "subcategoryId": "geografi",
+      "practice": []
+    },
+    {
+      "id": "earth_science",
+      "subcategoryId": "geologi_jordvitenskap",
+      "practice": []
+    }
+  ],
+  "policy": {
+    "noNewSpeciesProduction": true,
+    "noDuplicateCurriculum": true,
+    "noAutomaticCollection": true,
+    "academicAssessmentSeparateFromCollection": true,
+    "illustrationsMustNotSubstituteForReliableIdentification": true,
+    "noRiskyFieldSampling": true,
+    "externalCredentials": false
+  },
+  "checks": {
+    "root": true,
+    "baseChapters": true,
+    "baseTopics": true,
+    "baseFiles": true,
+    "subcategoryCount": true,
+    "subdomainCount": true,
+    "subdomainFiles": true,
+    "subcategoryOwnership": true,
+    "runtimeShards": true,
+    "runtimeRows": true,
+    "runtimeUniqueIds": true,
+    "sourceManifestPaths": true,
+    "entryPoints": true
+  },
+  "next": [
+    "Resolve active parallel species-production branches before refreshing inventory; do not overwrite candidate work.",
+    "Map species cards and existing quizzes to Fagverk topic IDs, compare synonyms and aggregate taxa, and audit coverage without claiming all species have quizzes.",
+    "Reuse canonical subcategory assessments and review existing site quizzes before authoring new items.",
+    "Define optional safe field observations and evidence criteria; never infer confirmed species from illustration or quiz completion."
+  ]
+}

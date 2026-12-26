@@ -1,0 +1,1761 @@
+{
+  "schema": "history_go_language_literature_university_inventory_v1",
+  "status": "draft_inventory",
+  "activation": "none",
+  "institutionId": "litteratur",
+  "academyChildId": "skrivekunstakademiet",
+  "sources": {
+    "historyGo": {
+      "repository": "Paradispartiet/History-Go",
+      "ref": "235cbaa1db0c4e94c06cbf807185f38f368c34fd",
+      "literatureIndex": "data/fag/litteratur/litteraturvitenskap_canonical_v1/index.json",
+      "linguisticsRegistry": "data/fag/litteratur/sprak_lingvistikk/production_registry_v1.json",
+      "literatureAssessment": "data/quiz/litteratur/litteratur_subject_pathways_v1.json",
+      "atlas": "data/leksikon/sprak/norge_atlas_v1.json",
+      "atlasContract": "docs/SPRAKATLAS_COLLECTION_V4.md",
+      "transition": "docs/AHA_FAGKILDE_OVERGANG.md"
+    },
+    "academy": {
+      "repository": "EchoNetAHA/AHA-EchoNet",
+      "ref": "d2820883a4a3b73e5914ca84d2e829bb07b8db64",
+      "entry": "skrivekunstakademiet.html",
+      "studyPlans": "akademi/skrivekunst/studielop.js",
+      "tests": "akademi/skrivekunst/kurstester.js",
+      "exams": "akademi/skrivekunst/eksamensbank.js",
+      "advanced": "akademi/skrivekunst/fordypningskurs.js",
+      "progression": "akademi/skrivekunst/studier.js",
+      "importManifest": "akademi/skrivekunst/AHA_IMPORT_MANIFEST.json",
+      "importedSourceCommit": "2e3e7d7a6206a0bb3a803ab947df9101579dd5e1",
+      "importStatus": "unreviewed-source-snapshot",
+      "legacyRepository": "Paradispartiet/Skrivekunstakademiet",
+      "legacyRef": "bcf7c4c969777e1794909ae584f064acb493fa57"
+    }
+  },
+  "academy": {
+    "counts": {
+      "chapters": 77,
+      "stages": 15,
+      "stageQuestions": 377,
+      "examQuestions": 45,
+      "deepQuestions": 946
+    },
+    "studyPlans": [
+      {
+        "id": "skrivekunst",
+        "stages": [
+          {
+            "title": "Språk og leser",
+            "from": 1,
+            "to": 4,
+            "taskIds": [
+              "s01"
+            ],
+            "testId": "skrivekunst-1",
+            "bankCount": 24,
+            "attemptSize": 5,
+            "examQuestionIds": [
+              "eksamen-skrivekunst-1-1",
+              "eksamen-skrivekunst-1-2",
+              "eksamen-skrivekunst-1-3"
+            ]
+          },
+          {
+            "title": "Fortelling og perspektiv",
+            "from": 5,
+            "to": 8,
+            "taskIds": [
+              "s02"
+            ],
+            "testId": "skrivekunst-2",
+            "bankCount": 24,
+            "attemptSize": 5,
+            "examQuestionIds": [
+              "eksamen-skrivekunst-2-1",
+              "eksamen-skrivekunst-2-2",
+              "eksamen-skrivekunst-2-3"
+            ]
+          },
+          {
+            "title": "Komposisjon og revisjon",
+            "from": 9,
+            "to": 12,
+            "taskIds": [],
+            "testId": "skrivekunst-3",
+            "bankCount": 24,
+            "attemptSize": 5,
+            "examQuestionIds": [
+              "eksamen-skrivekunst-3-1",
+              "eksamen-skrivekunst-3-2",
+              "eksamen-skrivekunst-3-3"
+            ]
+          }
+        ],
+        "projectTitle": "Novelle eller litterær sakprosa",
+        "secondarySubjectIds": []
+      },
+      {
+        "id": "retorikk",
+        "stages": [
+          {
+            "title": "Situasjon og overbevisning",
+            "from": 1,
+            "to": 4,
+            "taskIds": [
+              "r01"
+            ],
+            "testId": "retorikk-1",
+            "bankCount": 24,
+            "attemptSize": 5,
+            "examQuestionIds": [
+              "eksamen-retorikk-1-1",
+              "eksamen-retorikk-1-2",
+              "eksamen-retorikk-1-3"
+            ]
+          },
+          {
+            "title": "Argumentets holdbarhet",
+            "from": 5,
+            "to": 10,
+            "taskIds": [
+              "r02"
+            ],
+            "testId": "retorikk-2",
+            "bankCount": 26,
+            "attemptSize": 6,
+            "examQuestionIds": [
+              "eksamen-retorikk-2-1",
+              "eksamen-retorikk-2-2",
+              "eksamen-retorikk-2-3"
+            ]
+          },
+          {
+            "title": "Form og fremføring",
+            "from": 11,
+            "to": 14,
+            "taskIds": [],
+            "testId": "retorikk-3",
+            "bankCount": 24,
+            "attemptSize": 5,
+            "examQuestionIds": [
+              "eksamen-retorikk-3-1",
+              "eksamen-retorikk-3-2",
+              "eksamen-retorikk-3-3"
+            ]
+          }
+        ],
+        "projectTitle": "Argumenterende tekst eller tale",
+        "secondarySubjectIds": [
+          "filosofi",
+          "politikk"
+        ]
+      },
+      {
+        "id": "journalistikk",
+        "stages": [
+          {
+            "title": "Nyhet og kildearbeid",
+            "from": 1,
+            "to": 6,
+            "taskIds": [
+              "j01"
+            ],
+            "testId": "journalistikk-1",
+            "bankCount": 26,
+            "attemptSize": 6,
+            "examQuestionIds": [
+              "eksamen-journalistikk-1-1",
+              "eksamen-journalistikk-1-2",
+              "eksamen-journalistikk-1-3"
+            ]
+          },
+          {
+            "title": "Undersøkelse og forklaring",
+            "from": 7,
+            "to": 12,
+            "taskIds": [
+              "j02"
+            ],
+            "testId": "journalistikk-2",
+            "bankCount": 26,
+            "attemptSize": 6,
+            "examQuestionIds": [
+              "eksamen-journalistikk-2-1",
+              "eksamen-journalistikk-2-2",
+              "eksamen-journalistikk-2-3"
+            ]
+          },
+          {
+            "title": "Sjanger og redaksjonelt ansvar",
+            "from": 13,
+            "to": 16,
+            "taskIds": [],
+            "testId": "journalistikk-3",
+            "bankCount": 24,
+            "attemptSize": 5,
+            "examQuestionIds": [
+              "eksamen-journalistikk-3-1",
+              "eksamen-journalistikk-3-2",
+              "eksamen-journalistikk-3-3"
+            ]
+          }
+        ],
+        "projectTitle": "Redaksjonell artikkelmappe",
+        "secondarySubjectIds": [
+          "media"
+        ]
+      },
+      {
+        "id": "historieskriving",
+        "stages": [
+          {
+            "title": "Historisk metode",
+            "from": 1,
+            "to": 6,
+            "taskIds": [
+              "h01",
+              "h02"
+            ],
+            "testId": "historieskriving-1",
+            "bankCount": 26,
+            "attemptSize": 6,
+            "examQuestionIds": [
+              "eksamen-historieskriving-1-1",
+              "eksamen-historieskriving-1-2",
+              "eksamen-historieskriving-1-3"
+            ]
+          },
+          {
+            "title": "Fortelling og historiske sjangre",
+            "from": 7,
+            "to": 12,
+            "taskIds": [],
+            "testId": "historieskriving-2",
+            "bankCount": 26,
+            "attemptSize": 6,
+            "examQuestionIds": [
+              "eksamen-historieskriving-2-1",
+              "eksamen-historieskriving-2-2",
+              "eksamen-historieskriving-2-3"
+            ]
+          },
+          {
+            "title": "Historiefaglig integritet og revisjon",
+            "from": 13,
+            "to": 16,
+            "taskIds": [],
+            "testId": "historieskriving-3",
+            "bankCount": 24,
+            "attemptSize": 5,
+            "examQuestionIds": [
+              "eksamen-historieskriving-3-1",
+              "eksamen-historieskriving-3-2",
+              "eksamen-historieskriving-3-3"
+            ]
+          }
+        ],
+        "projectTitle": "Historisk artikkel",
+        "secondarySubjectIds": [
+          "historie"
+        ]
+      },
+      {
+        "id": "avistegning",
+        "stages": [
+          {
+            "title": "Visuell retorikk og tradisjon",
+            "from": 1,
+            "to": 6,
+            "taskIds": [
+              "a01"
+            ],
+            "testId": "avistegning-1",
+            "bankCount": 26,
+            "attemptSize": 6,
+            "examQuestionIds": [
+              "eksamen-avistegning-1-1",
+              "eksamen-avistegning-1-2",
+              "eksamen-avistegning-1-3"
+            ]
+          },
+          {
+            "title": "Virkemidler, materialer og komposisjon",
+            "from": 7,
+            "to": 14,
+            "taskIds": [],
+            "testId": "avistegning-2",
+            "bankCount": 28,
+            "attemptSize": 8,
+            "examQuestionIds": [
+              "eksamen-avistegning-2-1",
+              "eksamen-avistegning-2-2",
+              "eksamen-avistegning-2-3"
+            ]
+          },
+          {
+            "title": "Originalitet, undertekst og kritikk",
+            "from": 15,
+            "to": 19,
+            "taskIds": [
+              "a02"
+            ],
+            "testId": "avistegning-3",
+            "bankCount": 25,
+            "attemptSize": 5,
+            "examQuestionIds": [
+              "eksamen-avistegning-3-1",
+              "eksamen-avistegning-3-2",
+              "eksamen-avistegning-3-3"
+            ]
+          }
+        ],
+        "projectTitle": "Tre visuelle ytringer",
+        "secondarySubjectIds": [
+          "kunst",
+          "media"
+        ]
+      }
+    ],
+    "deepTracks": [
+      {
+        "id": "fortellerkunst",
+        "title": "Litterær komposisjon og fortellerkunst",
+        "studyIds": [
+          "A01",
+          "A02",
+          "A07",
+          "A08",
+          "A14",
+          "A15"
+        ]
+      },
+      {
+        "id": "essay-retorikk",
+        "title": "Essay, språkrevisjon og retorikk",
+        "studyIds": [
+          "A04",
+          "A09",
+          "A10"
+        ]
+      },
+      {
+        "id": "historisk-metode",
+        "title": "Historisk kildekritikk og årsaksanalyse",
+        "studyIds": [
+          "A03",
+          "A11",
+          "A16"
+        ]
+      },
+      {
+        "id": "visuell-komposisjon",
+        "title": "Visuell fortelling og komposisjon",
+        "studyIds": [
+          "A05",
+          "A17"
+        ]
+      },
+      {
+        "id": "presseetikk",
+        "title": "Avansert redaksjonell integritet",
+        "studyIds": [
+          "A06",
+          "A12",
+          "A13",
+          "A18",
+          "A19"
+        ]
+      },
+      {
+        "id": "verk-kildeanalyse",
+        "title": "Avansert verk- og kildeanalyse",
+        "studyIds": [
+          "A20",
+          "A21",
+          "A22",
+          "A23",
+          "A24"
+        ]
+      },
+      {
+        "id": "psykologisk-fortellerkunst",
+        "title": "Psykologisk fortellerkunst og historisk forankring",
+        "studyIds": [
+          "A25",
+          "A26",
+          "A27",
+          "A28",
+          "A29"
+        ]
+      },
+      {
+        "id": "novellekunst",
+        "title": "Avansert novellekunst og fortellerøkonomi",
+        "studyIds": [
+          "A30",
+          "A31",
+          "A32",
+          "A33",
+          "A34"
+        ]
+      },
+      {
+        "id": "litteraer-sakprosa",
+        "title": "Litterær sakprosa og avansert essaykunst",
+        "studyIds": [
+          "A35",
+          "A36",
+          "A37",
+          "A38",
+          "A39"
+        ]
+      },
+      {
+        "id": "historiografi",
+        "title": "Historieskrivingens fagtradisjoner",
+        "studyIds": [
+          "A40",
+          "A41",
+          "A42",
+          "A43",
+          "A44"
+        ]
+      },
+      {
+        "id": "moderne-historiografi",
+        "title": "Moderne historiografi og historisk narratologi",
+        "studyIds": [
+          "A45",
+          "A46",
+          "A47",
+          "A48",
+          "A49"
+        ]
+      },
+      {
+        "id": "avansert-retorikk",
+        "title": "Avansert retorikk og argumentasjon",
+        "studyIds": [
+          "A50",
+          "A51",
+          "A52",
+          "A53",
+          "A54"
+        ]
+      },
+      {
+        "id": "argumentasjonskritikk",
+        "title": "Argumentasjonskritikk og intellektuell redelighet",
+        "studyIds": [
+          "A55",
+          "A56",
+          "A57",
+          "A58",
+          "A59"
+        ]
+      },
+      {
+        "id": "vitenskapelig-metode",
+        "title": "Vitenskapelig metode og kunnskapskontroll",
+        "studyIds": [
+          "A60",
+          "A61",
+          "A62",
+          "A63",
+          "A64"
+        ]
+      },
+      {
+        "id": "redaksjonell-dokumentasjon",
+        "title": "Redaksjonell dokumentasjon og etterprøvbarhet",
+        "studyIds": [
+          "A65",
+          "A66",
+          "A67",
+          "A68",
+          "A69"
+        ]
+      },
+      {
+        "id": "spesialist-stedshistorie",
+        "title": "Spesialistkurs i historisk stedsskriving",
+        "studyIds": [
+          "A70",
+          "A71",
+          "A72",
+          "A73"
+        ]
+      },
+      {
+        "id": "spesialist-gastronomi",
+        "title": "Spesialistkurs i gastronomisk sakprosa",
+        "studyIds": [
+          "A74",
+          "A75",
+          "A76",
+          "A77"
+        ]
+      },
+      {
+        "id": "spesialist-nyhetsjournalistikk",
+        "title": "Spesialistkurs i nyhetsjournalistikk",
+        "studyIds": [
+          "A78",
+          "A79",
+          "A80",
+          "A81"
+        ]
+      },
+      {
+        "id": "spesialist-litteraturkritikk",
+        "title": "Spesialistkurs i litteraturkritikk",
+        "studyIds": [
+          "A82",
+          "A83",
+          "A84",
+          "A85"
+        ]
+      },
+      {
+        "id": "spesialist-avistegning",
+        "title": "Spesialistkurs i avistegning og visuell kommentar",
+        "studyIds": [
+          "A86",
+          "A87",
+          "A88",
+          "A89"
+        ]
+      },
+      {
+        "id": "spesialist-redaktor",
+        "title": "Redaktørutdanning",
+        "studyIds": [
+          "A90",
+          "A91",
+          "A92",
+          "A93",
+          "A94",
+          "A95",
+          "A96"
+        ]
+      },
+      {
+        "id": "spesialist-forfatter",
+        "title": "Avansert forfatterutdanning",
+        "studyIds": [
+          "A97",
+          "A98",
+          "A99",
+          "A100",
+          "A101",
+          "A102",
+          "A103"
+        ]
+      },
+      {
+        "id": "spesialist-lyrikk",
+        "title": "Lyrikk og poetisk skrivekunst",
+        "studyIds": [
+          "A104",
+          "A105",
+          "A106",
+          "A107",
+          "A108",
+          "A109",
+          "A110"
+        ]
+      },
+      {
+        "id": "spesialist-essay",
+        "title": "Essayistikk og litterær sakprosa",
+        "studyIds": [
+          "A111",
+          "A112",
+          "A113",
+          "A114",
+          "A115",
+          "A116",
+          "A117"
+        ]
+      },
+      {
+        "id": "spesialist-manus",
+        "title": "Manusforfatterskap for film og TV",
+        "studyIds": [
+          "A118",
+          "A119",
+          "A120",
+          "A121",
+          "A122",
+          "A123",
+          "A124"
+        ]
+      },
+      {
+        "id": "spesialist-biografi",
+        "title": "Biografisk og selvbiografisk skrivekunst",
+        "studyIds": [
+          "A125",
+          "A126",
+          "A127",
+          "A128",
+          "A129",
+          "A130",
+          "A131"
+        ]
+      },
+      {
+        "id": "spesialist-barn-ungdom",
+        "title": "Barne- og ungdomslitteratur",
+        "studyIds": [
+          "A132",
+          "A133",
+          "A134",
+          "A135",
+          "A136",
+          "A137",
+          "A138"
+        ]
+      },
+      {
+        "id": "spesialist-dramatikk",
+        "title": "Dramatikk og teaterkunst",
+        "studyIds": [
+          "A139",
+          "A140",
+          "A141",
+          "A142",
+          "A143",
+          "A144",
+          "A145"
+        ]
+      },
+      {
+        "id": "spesialist-oversettelse",
+        "title": "Litterær oversettelseskunst",
+        "studyIds": [
+          "A146",
+          "A147",
+          "A148",
+          "A149",
+          "A150",
+          "A151",
+          "A152"
+        ]
+      }
+    ],
+    "deepStudies": [
+      {
+        "id": "A01",
+        "testId": "fordypning-A01",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A02",
+        "testId": "fordypning-A02",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A03",
+        "testId": "fordypning-A03",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A04",
+        "testId": "fordypning-A04",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A05",
+        "testId": "fordypning-A05",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A06",
+        "testId": "fordypning-A06",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A07",
+        "testId": "fordypning-A07",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A08",
+        "testId": "fordypning-A08",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A09",
+        "testId": "fordypning-A09",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A10",
+        "testId": "fordypning-A10",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A11",
+        "testId": "fordypning-A11",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A12",
+        "testId": "fordypning-A12",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A13",
+        "testId": "fordypning-A13",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A14",
+        "testId": "fordypning-A14",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A15",
+        "testId": "fordypning-A15",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A16",
+        "testId": "fordypning-A16",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A17",
+        "testId": "fordypning-A17",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A18",
+        "testId": "fordypning-A18",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A19",
+        "testId": "fordypning-A19",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A20",
+        "testId": "fordypning-A20",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A21",
+        "testId": "fordypning-A21",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A22",
+        "testId": "fordypning-A22",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A23",
+        "testId": "fordypning-A23",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A24",
+        "testId": "fordypning-A24",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A25",
+        "testId": "fordypning-A25",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A26",
+        "testId": "fordypning-A26",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A27",
+        "testId": "fordypning-A27",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A28",
+        "testId": "fordypning-A28",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A29",
+        "testId": "fordypning-A29",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A30",
+        "testId": "fordypning-A30",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A31",
+        "testId": "fordypning-A31",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A32",
+        "testId": "fordypning-A32",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A33",
+        "testId": "fordypning-A33",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A34",
+        "testId": "fordypning-A34",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A35",
+        "testId": "fordypning-A35",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A36",
+        "testId": "fordypning-A36",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A37",
+        "testId": "fordypning-A37",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A38",
+        "testId": "fordypning-A38",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A39",
+        "testId": "fordypning-A39",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A40",
+        "testId": "fordypning-A40",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A41",
+        "testId": "fordypning-A41",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A42",
+        "testId": "fordypning-A42",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A43",
+        "testId": "fordypning-A43",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A44",
+        "testId": "fordypning-A44",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A45",
+        "testId": "fordypning-A45",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A46",
+        "testId": "fordypning-A46",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A47",
+        "testId": "fordypning-A47",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A48",
+        "testId": "fordypning-A48",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A49",
+        "testId": "fordypning-A49",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A50",
+        "testId": "fordypning-A50",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A51",
+        "testId": "fordypning-A51",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A52",
+        "testId": "fordypning-A52",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A53",
+        "testId": "fordypning-A53",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A54",
+        "testId": "fordypning-A54",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A55",
+        "testId": "fordypning-A55",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A56",
+        "testId": "fordypning-A56",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A57",
+        "testId": "fordypning-A57",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A58",
+        "testId": "fordypning-A58",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A59",
+        "testId": "fordypning-A59",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A60",
+        "testId": "fordypning-A60",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A61",
+        "testId": "fordypning-A61",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A62",
+        "testId": "fordypning-A62",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A63",
+        "testId": "fordypning-A63",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A64",
+        "testId": "fordypning-A64",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A65",
+        "testId": "fordypning-A65",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A66",
+        "testId": "fordypning-A66",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A67",
+        "testId": "fordypning-A67",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A68",
+        "testId": "fordypning-A68",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A69",
+        "testId": "fordypning-A69",
+        "questionCount": 4,
+        "attemptSize": 3
+      },
+      {
+        "id": "A70",
+        "testId": "fordypning-A70",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A71",
+        "testId": "fordypning-A71",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A72",
+        "testId": "fordypning-A72",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A73",
+        "testId": "fordypning-A73",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A74",
+        "testId": "fordypning-A74",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A75",
+        "testId": "fordypning-A75",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A76",
+        "testId": "fordypning-A76",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A77",
+        "testId": "fordypning-A77",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A78",
+        "testId": "fordypning-A78",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A79",
+        "testId": "fordypning-A79",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A80",
+        "testId": "fordypning-A80",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A81",
+        "testId": "fordypning-A81",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A82",
+        "testId": "fordypning-A82",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A83",
+        "testId": "fordypning-A83",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A84",
+        "testId": "fordypning-A84",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A85",
+        "testId": "fordypning-A85",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A86",
+        "testId": "fordypning-A86",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A87",
+        "testId": "fordypning-A87",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A88",
+        "testId": "fordypning-A88",
+        "questionCount": 6,
+        "attemptSize": 3
+      },
+      {
+        "id": "A89",
+        "testId": "fordypning-A89",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A90",
+        "testId": "fordypning-A90",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A91",
+        "testId": "fordypning-A91",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A92",
+        "testId": "fordypning-A92",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A93",
+        "testId": "fordypning-A93",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A94",
+        "testId": "fordypning-A94",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A95",
+        "testId": "fordypning-A95",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A96",
+        "testId": "fordypning-A96",
+        "questionCount": 12,
+        "attemptSize": 10
+      },
+      {
+        "id": "A97",
+        "testId": "fordypning-A97",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A98",
+        "testId": "fordypning-A98",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A99",
+        "testId": "fordypning-A99",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A100",
+        "testId": "fordypning-A100",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A101",
+        "testId": "fordypning-A101",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A102",
+        "testId": "fordypning-A102",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A103",
+        "testId": "fordypning-A103",
+        "questionCount": 12,
+        "attemptSize": 10
+      },
+      {
+        "id": "A104",
+        "testId": "fordypning-A104",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A105",
+        "testId": "fordypning-A105",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A106",
+        "testId": "fordypning-A106",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A107",
+        "testId": "fordypning-A107",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A108",
+        "testId": "fordypning-A108",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A109",
+        "testId": "fordypning-A109",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A110",
+        "testId": "fordypning-A110",
+        "questionCount": 12,
+        "attemptSize": 10
+      },
+      {
+        "id": "A111",
+        "testId": "fordypning-A111",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A112",
+        "testId": "fordypning-A112",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A113",
+        "testId": "fordypning-A113",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A114",
+        "testId": "fordypning-A114",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A115",
+        "testId": "fordypning-A115",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A116",
+        "testId": "fordypning-A116",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A117",
+        "testId": "fordypning-A117",
+        "questionCount": 12,
+        "attemptSize": 10
+      },
+      {
+        "id": "A118",
+        "testId": "fordypning-A118",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A119",
+        "testId": "fordypning-A119",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A120",
+        "testId": "fordypning-A120",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A121",
+        "testId": "fordypning-A121",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A122",
+        "testId": "fordypning-A122",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A123",
+        "testId": "fordypning-A123",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A124",
+        "testId": "fordypning-A124",
+        "questionCount": 12,
+        "attemptSize": 10
+      },
+      {
+        "id": "A125",
+        "testId": "fordypning-A125",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A126",
+        "testId": "fordypning-A126",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A127",
+        "testId": "fordypning-A127",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A128",
+        "testId": "fordypning-A128",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A129",
+        "testId": "fordypning-A129",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A130",
+        "testId": "fordypning-A130",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A131",
+        "testId": "fordypning-A131",
+        "questionCount": 12,
+        "attemptSize": 10
+      },
+      {
+        "id": "A132",
+        "testId": "fordypning-A132",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A133",
+        "testId": "fordypning-A133",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A134",
+        "testId": "fordypning-A134",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A135",
+        "testId": "fordypning-A135",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A136",
+        "testId": "fordypning-A136",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A137",
+        "testId": "fordypning-A137",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A138",
+        "testId": "fordypning-A138",
+        "questionCount": 12,
+        "attemptSize": 10
+      },
+      {
+        "id": "A139",
+        "testId": "fordypning-A139",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A140",
+        "testId": "fordypning-A140",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A141",
+        "testId": "fordypning-A141",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A142",
+        "testId": "fordypning-A142",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A143",
+        "testId": "fordypning-A143",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A144",
+        "testId": "fordypning-A144",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A145",
+        "testId": "fordypning-A145",
+        "questionCount": 12,
+        "attemptSize": 10
+      },
+      {
+        "id": "A146",
+        "testId": "fordypning-A146",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A147",
+        "testId": "fordypning-A147",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A148",
+        "testId": "fordypning-A148",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A149",
+        "testId": "fordypning-A149",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A150",
+        "testId": "fordypning-A150",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A151",
+        "testId": "fordypning-A151",
+        "questionCount": 8,
+        "attemptSize": 5
+      },
+      {
+        "id": "A152",
+        "testId": "fordypning-A152",
+        "questionCount": 12,
+        "attemptSize": 10
+      }
+    ],
+    "passPolicy": "Preserve existing 80 percent stage threshold, versioned attempts, prerequisite stages and project requirements; review specialist and exam rules separately.",
+    "status": "existing_faglig_preview_not_independent_accreditation"
+  },
+  "fagverk": {
+    "literature": {
+      "foundationChapters": [
+        "foundation_texts/faggrunnlag_metode_forskningspraksis.json",
+        "foundation_texts/formalisme_nykritikk_strukturalisme_semiotikk.json",
+        "foundation_texts/hermeneutikk_fortolkning_teori.json",
+        "foundation_texts/poststrukturalisme_dekonstruksjon_diskurs.json",
+        "foundation_texts/psykoanalyse_fenomenologi_eksistens.json",
+        "foundation_texts/minne_traume_vitnesbyrd_livsskriving.json",
+        "foundation_texts/poetikk_estetikk_litteraritet.json",
+        "foundation_texts/sprak_stil_retorikk.json",
+        "foundation_texts/narratologi_prosa.json",
+        "foundation_texts/lyrikk_poetiske_former.json",
+        "foundation_texts/drama_teatertekst_framforing.json",
+        "foundation_texts/sjanger_modus_form.json",
+        "foundation_texts/leser_resepsjon_affekt.json",
+        "foundation_texts/forfatterskap_intertekstualitet.json",
+        "foundation_texts/tekstkritikk_bokhistorie_arkiv.json",
+        "foundation_texts/medier_intermedialitet_adapsjon.json",
+        "foundation_texts/litteratursosiologi_institusjoner_offentlighet.json",
+        "foundation_texts/kjonn_feminisme_queer.json",
+        "foundation_texts/okokritikk_dyr_miljo.json",
+        "foundation_texts/postkolonial_dekolonial_rase_migrasjon.json",
+        "foundation_texts/klasse_marxisme_okonomi_arbeid.json",
+        "foundation_texts/kognitiv_empirisk_digital_litteraturvitenskap.json",
+        "foundation_texts/komparativ_verdenslitteratur_oversettelse.json",
+        "foundation_texts/norsk_nordisk_samisk_minoritetslitteratur.json",
+        "foundation_texts/muntlighet_folklore_urfolkskunnskap.json",
+        "foundation_texts/barne_ungdoms_didaktisk_litteratur.json",
+        "foundation_texts/eldre_litteratur_antik_middelalder_tidligmoderne.json",
+        "foundation_texts/moderne_og_samtidig_litteraturhistorie.json"
+      ],
+      "assessmentSetIds": [
+        "pathway_lit_faggrunnlag_metode_forskningspraksis",
+        "pathway_lit_poetikk_estetikk_litteraritet",
+        "pathway_lit_sprak_stil_retorikk",
+        "pathway_lit_narratologi_prosa",
+        "pathway_lit_lyrikk_poetiske_former",
+        "pathway_lit_drama_teatertekst_framforing",
+        "pathway_lit_sjanger_modus_form",
+        "pathway_lit_formalisme_nykritikk_strukturalisme_semiotikk",
+        "pathway_lit_poststrukturalisme_dekonstruksjon_diskurs",
+        "pathway_lit_hermeneutikk_fortolkning_teori",
+        "pathway_lit_psykoanalyse_fenomenologi_eksistens",
+        "pathway_lit_minne_traume_vitnesbyrd_livsskriving",
+        "pathway_lit_leser_resepsjon_affekt",
+        "pathway_lit_forfatterskap_intertekstualitet",
+        "pathway_lit_tekstkritikk_bokhistorie_arkiv",
+        "pathway_lit_medier_intermedialitet_adapsjon",
+        "pathway_lit_litteratursosiologi_institusjoner_offentlighet",
+        "pathway_lit_kjonn_feminisme_queer",
+        "pathway_lit_klasse_marxisme_okonomi_arbeid",
+        "pathway_lit_postkolonial_dekolonial_rase_migrasjon",
+        "pathway_lit_okokritikk_dyr_miljo",
+        "pathway_lit_kognitiv_empirisk_digital_litteraturvitenskap",
+        "pathway_lit_komparativ_verdenslitteratur_oversettelse",
+        "pathway_lit_norsk_nordisk_samisk_minoritetslitteratur",
+        "pathway_lit_muntlighet_folklore_urfolkskunnskap",
+        "pathway_lit_barne_ungdoms_didaktisk_litteratur",
+        "pathway_lit_eldre_litteratur_antik_middelalder_tidligmoderne",
+        "pathway_lit_moderne_og_samtidig_litteraturhistorie"
+      ],
+      "assessmentQuestionCount": 140,
+      "reportedStatusCounts": {
+        "areas": 28,
+        "articles": 168,
+        "concepts": 804,
+        "sources": 384,
+        "claimTraces": 1344
+      }
+    },
+    "linguistics": {
+      "subcategoryId": "sprak_lingvistikk",
+      "domains": [
+        {
+          "id": "lingvistisk_tenkning_sprak_data_analyse_evidens",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/lingvistisk-tenkning-sprak-data-analyse-og-evidens.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/lingvistisk-tenkning-sprak-data-analyse-og-evidens/assessment.json"
+        },
+        {
+          "id": "fonetikk_taleproduksjon_akustikk_persepsjon",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/fonetikk-taleproduksjon-akustikk-og-persepsjon.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/fonetikk-taleproduksjon-akustikk-og-persepsjon/assessment.json"
+        },
+        {
+          "id": "fonologi_lydsystem_prosodi",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/fonologi-lydsystem-og-prosodi.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/fonologi-lydsystem-og-prosodi/assessment.json"
+        },
+        {
+          "id": "morfologi_ordstruktur_boyning_avledning",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/morfologi-ordstruktur-boyning-og-avledning.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/morfologi-ordstruktur-boyning-og-avledning/assessment.json"
+        },
+        {
+          "id": "syntaks_setningsstruktur_grammatikk",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/syntaks-setningsstruktur-og-grammatikk.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/syntaks-setningsstruktur-og-grammatikk/assessment.json"
+        },
+        {
+          "id": "semantikk_betydning_referanse_komposisjonalitet",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/semantikk-betydning-referanse-og-komposisjonalitet.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/semantikk-betydning-referanse-og-komposisjonalitet/assessment.json"
+        },
+        {
+          "id": "pragmatikk_diskurs_samtale_kontekst",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/pragmatikk-diskurs-samtale-og-kontekst.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/pragmatikk-diskurs-samtale-og-kontekst/assessment.json"
+        },
+        {
+          "id": "sosiolingvistikk_variasjon_flerspraklighet_sprakmakt",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/sosiolingvistikk-variasjon-flerspraklighet-og-sprakmakt.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/sosiolingvistikk-variasjon-flerspraklighet-og-sprakmakt/assessment.json"
+        },
+        {
+          "id": "historisk_lingvistikk_sprakendring_slektskap_kontakt",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/historisk-lingvistikk-sprakendring-slektskap-og-kontakt.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/historisk-lingvistikk-sprakendring-slektskap-og-kontakt/assessment.json"
+        },
+        {
+          "id": "spraktypologi_universaler_mangfold",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/spraktypologi-universaler-og-sprakmangfold.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/spraktypologi-universaler-og-sprakmangfold/assessment.json"
+        },
+        {
+          "id": "psykolingvistikk_spraktilegnelse_prosessering",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/psykolingvistikk-spraktilegnelse-og-prosessering.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/psykolingvistikk-spraktilegnelse-og-prosessering/assessment.json"
+        },
+        {
+          "id": "korpuslingvistikk_feltdokumentasjon_sprakressurser_reproduserbarhet",
+          "chapter": "data/fagverk/litteratur/sprak_lingvistikk/korpuslingvistikk-feltdokumentasjon-sprakressurser-og-reproduserbarhet.json",
+          "assessment": "data/fagverk/litteratur/sprak_lingvistikk/korpuslingvistikk-feltdokumentasjon-sprakressurser-og-reproduserbarhet/assessment.json"
+        }
+      ],
+      "status": "strict_completion_proven"
+    },
+    "languageAtlas": {
+      "scope": "Norge",
+      "macroRegions": 4,
+      "dialectRegions": 41,
+      "localProfiles": 46,
+      "profileStatusCounts": {
+        "evidence_materialized": 15,
+        "local_research_required": 24,
+        "documented_seed": 7
+      },
+      "role": "field evidence and existing Knowledge collection, not automatic course completion"
+    }
+  },
+  "crossDisciplinaryResources": [
+    {
+      "id": "dikotomiatlas",
+      "entry": "dikotomiatlas.html",
+      "owner": "EchoNetAHA/AHA-EchoNet",
+      "scope": "general atlas; cross-disciplinary not all language content",
+      "transfer": "active_general_atlas_routing_per_history_go_transition",
+      "documentedBaseline": {
+        "version": "V17",
+        "articles": 1434,
+        "questions": 1299
+      },
+      "baselineNotLatestCount": true
+    },
+    {
+      "id": "sprakbibliotek",
+      "entry": "sprakbibliotek.html",
+      "owner": "EchoNetAHA/AHA-EchoNet"
+    },
+    {
+      "id": "klisjebibliotek",
+      "entry": "klisjebibliotek.html",
+      "owner": "EchoNetAHA/AHA-EchoNet"
+    },
+    {
+      "id": "sprakverksteder",
+      "entry": "akademi-sprakverksteder.html",
+      "owner": "EchoNetAHA/AHA-EchoNet"
+    }
+  ],
+  "policy": {
+    "noDuplicateContent": true,
+    "localWritingPrivateByDefault": true,
+    "noAutomaticSync": true,
+    "noStorageMigration": true,
+    "existingFagverkOwner": "History-Go",
+    "newGeneralAcademyWork": "AHA",
+    "finalAcademySourceOwnership": "not_confirmed_by_transition_document",
+    "generalDichotomyAtlasOwner": "AHA",
+    "placeBoundLanguageOwner": "History-Go",
+    "credentials": "internal_only"
+  },
+  "next": [
+    "Resolve remaining source ownership gates for general academy material; do not reimport legacy sources automatically.",
+    "Map academy outcomes to exact literature and linguistics resources after semantic audit; separate descriptive linguistics from writing craft.",
+    "Review existing assessments and preserve stable IDs and attempt versions.",
+    "Use existing progress adapters and consent boundaries before cross-app display."
+  ]
+}

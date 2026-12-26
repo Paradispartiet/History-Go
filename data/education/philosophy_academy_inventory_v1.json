@@ -1,0 +1,2393 @@
+{
+  "schema": "history_go_philosophy_academy_inventory_v1",
+  "institutionId": "filosofi",
+  "status": "draft_inventory",
+  "activation": "none",
+  "source": {
+    "repository": "Paradispartiet/History-Go",
+    "ref": "d03d2941c0e4f74c6d553d9418aa26bac7b6fdb6",
+    "paths": {
+      "registry": "data/fagverk/fagverk_registry.json",
+      "topics": "data/fag/filosofi/emner_filosofi_canonical_v1.json",
+      "methods": "data/fag/filosofi/methods_filosofi_canonical_v1.json",
+      "coverage": "data/fagverk/filosofi/filosofi_field_coverage_v1.json",
+      "articles": "data/fagverk/filosofi/filosofi_article_registry_v1.json",
+      "pensum": "data/fag/filosofi/filosofipensum_canonical_v1.json",
+      "quiz": "data/quiz/manifest.json",
+      "sources": "data/fagverk/filosofi/filosofi_sources_v1.json"
+    }
+  },
+  "curriculum": {
+    "chapters": [
+      {
+        "id": "filosofi-argumentasjon-logikk",
+        "title": "Argumentasjon og logikk",
+        "file": "data/fagverk/filosofi/chapters/filosofi-argumentasjon-logikk.json",
+        "primary_domain_id": "argumentasjon_logikk",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_argument_premiss_konklusjon",
+          "em_filosofi_gyldighet_holdbarhet",
+          "em_filosofi_uformell_logikk_feilslutninger",
+          "em_filosofi_dialog_uenighet"
+        ],
+        "article_ids": [
+          "em_filosofi_argument_premiss_konklusjon",
+          "em_filosofi_gyldighet_holdbarhet",
+          "em_filosofi_uformell_logikk_feilslutninger",
+          "em_filosofi_dialog_uenighet"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-erkjennelse-sannhet",
+        "title": "Erkjennelse, sannhet og kunnskapsmakt",
+        "file": "data/fagverk/filosofi/chapters/filosofi-erkjennelse-sannhet.json",
+        "primary_domain_id": "erkjennelse_sannhet",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_kunnskap_begrunnelse_sannhet",
+          "em_filosofi_skepsis_feilbarlighet",
+          "em_filosofi_vitnesbyrd_ekspertise_tillit",
+          "em_filosofi_epistemisk_urettferdighet_standpunkt"
+        ],
+        "article_ids": [
+          "em_filosofi_kunnskap_begrunnelse_sannhet",
+          "em_filosofi_skepsis_feilbarlighet",
+          "em_filosofi_vitnesbyrd_ekspertise_tillit",
+          "em_filosofi_epistemisk_urettferdighet_standpunkt"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-metafysikk-virkelighet",
+        "title": "Metafysikk, virkelighet og tid",
+        "file": "data/fagverk/filosofi/chapters/filosofi-metafysikk-virkelighet.json",
+        "primary_domain_id": "metafysikk_virkelighet",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_ontologi_substans_relajson",
+          "em_filosofi_arsak_nodvendighet_mulighet",
+          "em_filosofi_tid_endring_prosess",
+          "em_filosofi_realisme_antirealisme"
+        ],
+        "article_ids": [
+          "em_filosofi_ontologi_substans_relajson",
+          "em_filosofi_arsak_nodvendighet_mulighet",
+          "em_filosofi_tid_endring_prosess",
+          "em_filosofi_realisme_antirealisme"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-sinn-bevissthet-identitet",
+        "title": "Sinn, bevissthet og personlig identitet",
+        "file": "data/fagverk/filosofi/chapters/filosofi-sinn-bevissthet-identitet.json",
+        "primary_domain_id": "sinn_bevissthet_identitet",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_kropp_sinn_bevissthet",
+          "em_filosofi_intentionalitet_representasjon",
+          "em_filosofi_personlig_identitet_selv",
+          "em_filosofi_fri_vilje_ansvar"
+        ],
+        "article_ids": [
+          "em_filosofi_kropp_sinn_bevissthet",
+          "em_filosofi_intentionalitet_representasjon",
+          "em_filosofi_personlig_identitet_selv",
+          "em_filosofi_fri_vilje_ansvar"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-etikk-moralpsykologi",
+        "title": "Etikk, dyd og moralsk ansvar",
+        "file": "data/fagverk/filosofi/chapters/filosofi-etikk-moralpsykologi.json",
+        "primary_domain_id": "etikk_moralpsykologi",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_normativ_etikk",
+          "em_filosofi_metaetikk_moralsk_sannhet",
+          "em_filosofi_omsorg_relasjon_sarbarhet",
+          "em_filosofi_anvendt_etikk_ansvar"
+        ],
+        "article_ids": [
+          "em_filosofi_normativ_etikk",
+          "em_filosofi_metaetikk_moralsk_sannhet",
+          "em_filosofi_omsorg_relasjon_sarbarhet",
+          "em_filosofi_anvendt_etikk_ansvar"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-politisk-filosofi-rettferdighet",
+        "title": "Politisk filosofi, frihet og rettferdighet",
+        "file": "data/fagverk/filosofi/chapters/filosofi-politisk-filosofi-rettferdighet.json",
+        "primary_domain_id": "politisk_filosofi_rettferdighet",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_stat_samfunnskontrakt_legitimitet",
+          "em_filosofi_frihet_rettigheter_tvang",
+          "em_filosofi_rettferdighet_likhet_fordeling",
+          "em_filosofi_demokrati_offentlig_fornuft"
+        ],
+        "article_ids": [
+          "em_filosofi_stat_samfunnskontrakt_legitimitet",
+          "em_filosofi_frihet_rettigheter_tvang",
+          "em_filosofi_rettferdighet_likhet_fordeling",
+          "em_filosofi_demokrati_offentlig_fornuft"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-sosial-filosofi-makt",
+        "title": "Sosial filosofi, makt og frigjøring",
+        "file": "data/fagverk/filosofi/chapters/filosofi-sosial-filosofi-makt.json",
+        "primary_domain_id": "sosial_filosofi_makt",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_makt_disiplin_hegemoni",
+          "em_filosofi_rase_kolonialitet_dekolonisering",
+          "em_filosofi_kjonn_performativitet_feminisme",
+          "em_filosofi_anerkjennelse_fremmedgjoring_frigjoring"
+        ],
+        "article_ids": [
+          "em_filosofi_makt_disiplin_hegemoni",
+          "em_filosofi_rase_kolonialitet_dekolonisering",
+          "em_filosofi_kjonn_performativitet_feminisme",
+          "em_filosofi_anerkjennelse_fremmedgjoring_frigjoring"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-estetikk-fortolkning",
+        "title": "Estetikk, kunst og fortolkning",
+        "file": "data/fagverk/filosofi/chapters/filosofi-estetikk-fortolkning.json",
+        "primary_domain_id": "estetikk_fortolkning",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_skjonnhet_smak_dom",
+          "em_filosofi_kunstverk_kunststatus_institusjon",
+          "em_filosofi_hermeneutikk_fortolkning",
+          "em_filosofi_kunst_politikk_offentlighet"
+        ],
+        "article_ids": [
+          "em_filosofi_skjonnhet_smak_dom",
+          "em_filosofi_kunstverk_kunststatus_institusjon",
+          "em_filosofi_hermeneutikk_fortolkning",
+          "em_filosofi_kunst_politikk_offentlighet"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-vitenskapsfilosofi",
+        "title": "Vitenskapsfilosofi og forklaring",
+        "file": "data/fagverk/filosofi/chapters/filosofi-vitenskapsfilosofi.json",
+        "primary_domain_id": "vitenskapsfilosofi",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_demarkasjon_falsifikasjon",
+          "em_filosofi_paradigmer_forskningsprogrammer",
+          "em_filosofi_evidens_forklaring_modell",
+          "em_filosofi_verdier_objektivitet_vitenskap"
+        ],
+        "article_ids": [
+          "em_filosofi_demarkasjon_falsifikasjon",
+          "em_filosofi_paradigmer_forskningsprogrammer",
+          "em_filosofi_evidens_forklaring_modell",
+          "em_filosofi_verdier_objektivitet_vitenskap"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-teknologi-ai",
+        "title": "Teknologi, digitalitet og kunstig intelligens",
+        "file": "data/fagverk/filosofi/chapters/filosofi-teknologi-ai.json",
+        "primary_domain_id": "teknologi_ai",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_teknologi_makt_infrastruktur",
+          "em_filosofi_ai_intelligens_personskap",
+          "em_filosofi_algoritmisk_rettferdighet_ansvar",
+          "em_filosofi_data_personvern_overvaking"
+        ],
+        "article_ids": [
+          "em_filosofi_teknologi_makt_infrastruktur",
+          "em_filosofi_ai_intelligens_personskap",
+          "em_filosofi_algoritmisk_rettferdighet_ansvar",
+          "em_filosofi_data_personvern_overvaking"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-eksistens-fenomenologi",
+        "title": "Eksistens, fenomenologi og livstolkning",
+        "file": "data/fagverk/filosofi/chapters/filosofi-eksistens-fenomenologi.json",
+        "primary_domain_id": "eksistens_fenomenologi",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_eksistens_mening_autentisitet",
+          "em_filosofi_angst_absurditet_dodelighet",
+          "em_filosofi_fenomenologi_livsverden_kropp",
+          "em_filosofi_den_andre_ansikt_ansvar"
+        ],
+        "article_ids": [
+          "em_filosofi_eksistens_mening_autentisitet",
+          "em_filosofi_angst_absurditet_dodelighet",
+          "em_filosofi_fenomenologi_livsverden_kropp",
+          "em_filosofi_den_andre_ansikt_ansvar"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-miljo-dyr-klima",
+        "title": "Miljø-, dyre- og klimafilosofi",
+        "file": "data/fagverk/filosofi/chapters/filosofi-miljo-dyr-klima.json",
+        "primary_domain_id": "miljo_dyr_klima",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_natur_egenverdi_dypokologi",
+          "em_filosofi_dyr_moralsk_status",
+          "em_filosofi_klimarettferdighet_generasjoner",
+          "em_filosofi_okofeminisme_urfolkskunnskap"
+        ],
+        "article_ids": [
+          "em_filosofi_natur_egenverdi_dypokologi",
+          "em_filosofi_dyr_moralsk_status",
+          "em_filosofi_klimarettferdighet_generasjoner",
+          "em_filosofi_okofeminisme_urfolkskunnskap"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-globale-tradisjoner",
+        "title": "Globale tradisjoner og filosofihistorie",
+        "file": "data/fagverk/filosofi/chapters/filosofi-globale-tradisjoner.json",
+        "primary_domain_id": "globale_tradisjoner",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_antikk_middelalder_modernitet",
+          "em_filosofi_kinesisk_filosofi",
+          "em_filosofi_indisk_buddhistisk_filosofi",
+          "em_filosofi_islamsk_jodisk_filosofi",
+          "em_filosofi_afrikansk_filosofi_ubuntu",
+          "em_filosofi_latinamerikansk_dekolonial_filosofi"
+        ],
+        "article_ids": [
+          "em_filosofi_antikk_middelalder_modernitet",
+          "em_filosofi_kinesisk_filosofi",
+          "em_filosofi_indisk_buddhistisk_filosofi",
+          "em_filosofi_islamsk_jodisk_filosofi",
+          "em_filosofi_afrikansk_filosofi_ubuntu",
+          "em_filosofi_latinamerikansk_dekolonial_filosofi"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-sprakfilosofi",
+        "title": "Språkfilosofi, mening og bruk",
+        "file": "data/fagverk/filosofi/chapters/filosofi-sprakfilosofi.json",
+        "primary_domain_id": "sprakfilosofi",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_mening_referanse_sannhetsbetingelser",
+          "em_filosofi_sprakhandling_pragmatikk_regelfolging"
+        ],
+        "article_ids": [
+          "em_filosofi_mening_referanse_sannhetsbetingelser",
+          "em_filosofi_sprakhandling_pragmatikk_regelfolging"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-religionsfilosofi",
+        "title": "Religionsfilosofi, gudsbegrep og tro",
+        "file": "data/fagverk/filosofi/chapters/filosofi-religionsfilosofi.json",
+        "primary_domain_id": "religionsfilosofi",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_gudsargumenter_nodvendighet_forklaring",
+          "em_filosofi_ondskap_skjulthet_religios_epistemologi"
+        ],
+        "article_ids": [
+          "em_filosofi_gudsargumenter_nodvendighet_forklaring",
+          "em_filosofi_ondskap_skjulthet_religios_epistemologi"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-rettsfilosofi",
+        "title": "Rettsfilosofi, autoritet og fortolkning",
+        "file": "data/fagverk/filosofi/chapters/filosofi-rettsfilosofi.json",
+        "primary_domain_id": "rettsfilosofi",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_rettens_natur_positivisme_naturrett",
+          "em_filosofi_rettstolkning_prinsipper_straff"
+        ],
+        "article_ids": [
+          "em_filosofi_rettens_natur_positivisme_naturrett",
+          "em_filosofi_rettstolkning_prinsipper_straff"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-matematikkfilosofi",
+        "title": "Matematikkfilosofi, objekter og bevis",
+        "file": "data/fagverk/filosofi/chapters/filosofi-matematikkfilosofi.json",
+        "primary_domain_id": "matematikkfilosofi",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_matematiske_objekter_platonisme_nominalisme",
+          "em_filosofi_matematisk_bevis_formalisme_intuisjonisme"
+        ],
+        "article_ids": [
+          "em_filosofi_matematiske_objekter_platonisme_nominalisme",
+          "em_filosofi_matematisk_bevis_formalisme_intuisjonisme"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-handlingsfilosofi",
+        "title": "Handlingsfilosofi, intensjon og agency",
+        "file": "data/fagverk/filosofi/chapters/filosofi-handlingsfilosofi.json",
+        "primary_domain_id": "handlingsfilosofi",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_intensjon_grunner_arsaker_handling",
+          "em_filosofi_delt_handling_kollektiv_agency_ansvar"
+        ],
+        "article_ids": [
+          "em_filosofi_intensjon_grunner_arsaker_handling",
+          "em_filosofi_delt_handling_kollektiv_agency_ansvar"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-fysikkfilosofi",
+        "title": "Fysikkfilosofi, romtid og kvanteteori",
+        "file": "data/fagverk/filosofi/chapters/filosofi-fysikkfilosofi.json",
+        "primary_domain_id": "fysikkfilosofi",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_romtid_relativitet_tid",
+          "em_filosofi_kvantemekanikk_maling_realisme"
+        ],
+        "article_ids": [
+          "em_filosofi_romtid_relativitet_tid",
+          "em_filosofi_kvantemekanikk_maling_realisme"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      },
+      {
+        "id": "filosofi-sannsynlighet-beslutning",
+        "title": "Sannsynlighet, risiko og beslutningsteori",
+        "file": "data/fagverk/filosofi/chapters/filosofi-sannsynlighet-beslutning.json",
+        "primary_domain_id": "sannsynlighet_beslutning",
+        "chapter_role": "core",
+        "emne_ids": [
+          "em_filosofi_sannsynlighet_frekvens_bayes",
+          "em_filosofi_beslutning_forventet_nytte_risiko"
+        ],
+        "article_ids": [
+          "em_filosofi_sannsynlighet_frekvens_bayes",
+          "em_filosofi_beslutning_forventet_nytte_risiko"
+        ],
+        "claimsFile": "data/fagverk/filosofi/filosofi_article_registry_v1.json"
+      }
+    ],
+    "articles": [
+      {
+        "id": "em_filosofi_argument_premiss_konklusjon",
+        "title": "Premiss, konklusjon og argument",
+        "domain_id": "argumentasjon_logikk",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_argument_premiss_konklusjon.json",
+        "word_count": 1234,
+        "concept_ids": [
+          "argument",
+          "premiss",
+          "konklusjon"
+        ],
+        "source_ids": [
+          "sep-classical-logic",
+          "sep-informal-logic",
+          "sep-logical-consequence"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_gyldighet_holdbarhet",
+        "title": "Gyldighet, holdbarhet og slutningsform",
+        "domain_id": "argumentasjon_logikk",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_gyldighet_holdbarhet.json",
+        "word_count": 1293,
+        "concept_ids": [
+          "gyldighet",
+          "holdbarhet",
+          "logisk_folge"
+        ],
+        "source_ids": [
+          "sep-classical-logic",
+          "sep-informal-logic",
+          "sep-logical-consequence"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_uformell_logikk_feilslutninger",
+        "title": "Uformell logikk og feilslutninger",
+        "domain_id": "argumentasjon_logikk",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_uformell_logikk_feilslutninger.json",
+        "word_count": 1274,
+        "concept_ids": [
+          "feilslutning",
+          "stramann",
+          "sirkelargument"
+        ],
+        "source_ids": [
+          "sep-classical-logic",
+          "sep-informal-logic",
+          "sep-fallacies"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_dialog_uenighet",
+        "title": "Dialog, uenighet og intellektuell redelighet",
+        "domain_id": "argumentasjon_logikk",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_dialog_uenighet.json",
+        "word_count": 1297,
+        "concept_ids": [
+          "velvillig_fortolkning",
+          "uenighetskompetanse",
+          "intellektuell_ydmykhet"
+        ],
+        "source_ids": [
+          "sep-classical-logic",
+          "sep-informal-logic",
+          "sep-disagreement"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_kunnskap_begrunnelse_sannhet",
+        "title": "Kunnskap, begrunnelse og sannhet",
+        "domain_id": "erkjennelse_sannhet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_kunnskap_begrunnelse_sannhet.json",
+        "word_count": 1295,
+        "concept_ids": [
+          "kunnskap",
+          "begrunnelse",
+          "sannhet"
+        ],
+        "source_ids": [
+          "sep-epistemology",
+          "sep-skepticism",
+          "sep-testimony"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_skepsis_feilbarlighet",
+        "title": "Skepsis, tvil og feilbarlighet",
+        "domain_id": "erkjennelse_sannhet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_skepsis_feilbarlighet.json",
+        "word_count": 1358,
+        "concept_ids": [
+          "skepsis",
+          "feilbarlighet",
+          "metodisk_tvil"
+        ],
+        "source_ids": [
+          "sep-epistemology",
+          "sep-skepticism",
+          "sep-testimony"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_vitnesbyrd_ekspertise_tillit",
+        "title": "Vitnesbyrd, ekspertise og tillit",
+        "domain_id": "erkjennelse_sannhet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_vitnesbyrd_ekspertise_tillit.json",
+        "word_count": 1544,
+        "concept_ids": [
+          "vitnesbyrd",
+          "ekspertise",
+          "epistemisk_tillit"
+        ],
+        "source_ids": [
+          "sep-epistemology",
+          "sep-skepticism",
+          "sep-testimony"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_epistemisk_urettferdighet_standpunkt",
+        "title": "Epistemisk urettferdighet og situert kunnskap",
+        "domain_id": "erkjennelse_sannhet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_epistemisk_urettferdighet_standpunkt.json",
+        "word_count": 1661,
+        "concept_ids": [
+          "epistemisk_urettferdighet",
+          "standpunktsteori",
+          "situert_kunnskap"
+        ],
+        "source_ids": [
+          "sep-social-epistemology",
+          "sep-feminist-epistemology",
+          "sep-testimony"
+        ],
+        "claim_count": 8,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_ontologi_substans_relajson",
+        "title": "Ontologi, substans og relasjon",
+        "domain_id": "metafysikk_virkelighet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_ontologi_substans_relajson.json",
+        "word_count": 1268,
+        "concept_ids": [
+          "ontologi",
+          "substans",
+          "relasjonell_ontologi"
+        ],
+        "source_ids": [
+          "sep-metaphysics",
+          "sep-realism",
+          "sep-properties"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_arsak_nodvendighet_mulighet",
+        "title": "Årsak, nødvendighet og mulighet",
+        "domain_id": "metafysikk_virkelighet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_arsak_nodvendighet_mulighet.json",
+        "word_count": 1383,
+        "concept_ids": [
+          "arsak",
+          "nodvendighet",
+          "mulig_verden"
+        ],
+        "source_ids": [
+          "sep-metaphysics",
+          "sep-realism",
+          "sep-possible-worlds"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_tid_endring_prosess",
+        "title": "Tid, endring og prosess",
+        "domain_id": "metafysikk_virkelighet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_tid_endring_prosess.json",
+        "word_count": 1282,
+        "concept_ids": [
+          "tid",
+          "endring",
+          "prosessontologi"
+        ],
+        "source_ids": [
+          "sep-metaphysics",
+          "sep-realism",
+          "sep-time"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_realisme_antirealisme",
+        "title": "Realisme og antirealisme",
+        "domain_id": "metafysikk_virkelighet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_realisme_antirealisme.json",
+        "word_count": 1343,
+        "concept_ids": [
+          "realisme",
+          "antirealisme",
+          "begrepsskjema"
+        ],
+        "source_ids": [
+          "sep-metaphysics",
+          "sep-realism",
+          "sep-truth"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_kropp_sinn_bevissthet",
+        "title": "Kropp, sinn og bevissthet",
+        "domain_id": "sinn_bevissthet_identitet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_kropp_sinn_bevissthet.json",
+        "word_count": 1301,
+        "concept_ids": [
+          "bevissthet",
+          "dualisme",
+          "fysikalisme"
+        ],
+        "source_ids": [
+          "sep-consciousness",
+          "sep-personal-identity",
+          "sep-free-will"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_intentionalitet_representasjon",
+        "title": "Intentionalitet og mental representasjon",
+        "domain_id": "sinn_bevissthet_identitet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_intentionalitet_representasjon.json",
+        "word_count": 1549,
+        "concept_ids": [
+          "intentionalitet",
+          "mental_representasjon",
+          "funksjonalisme"
+        ],
+        "source_ids": [
+          "sep-consciousness",
+          "sep-personal-identity",
+          "sep-free-will"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_personlig_identitet_selv",
+        "title": "Personlig identitet og selv",
+        "domain_id": "sinn_bevissthet_identitet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_personlig_identitet_selv.json",
+        "word_count": 1367,
+        "concept_ids": [
+          "personlig_identitet",
+          "selv",
+          "psykologisk_kontinuitet"
+        ],
+        "source_ids": [
+          "sep-consciousness",
+          "sep-personal-identity",
+          "sep-free-will"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_fri_vilje_ansvar",
+        "title": "Fri vilje, determinisme og ansvar",
+        "domain_id": "sinn_bevissthet_identitet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_fri_vilje_ansvar.json",
+        "word_count": 1301,
+        "concept_ids": [
+          "fri_vilje",
+          "determinisme",
+          "kompatibilisme"
+        ],
+        "source_ids": [
+          "sep-consciousness",
+          "sep-personal-identity",
+          "sep-free-will"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_normativ_etikk",
+        "title": "Normativ etikk",
+        "domain_id": "etikk_moralpsykologi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_normativ_etikk.json",
+        "word_count": 1608,
+        "concept_ids": [
+          "konsekvensetikk",
+          "pliktetikk",
+          "dydsetikk"
+        ],
+        "source_ids": [
+          "sep-consequentialism",
+          "sep-deontology",
+          "sep-virtue-ethics"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_metaetikk_moralsk_sannhet",
+        "title": "Metaetikk og moralsk sannhet",
+        "domain_id": "etikk_moralpsykologi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_metaetikk_moralsk_sannhet.json",
+        "word_count": 1324,
+        "concept_ids": [
+          "moralsk_realisme",
+          "ekspressivisme",
+          "moralsk_relativisme"
+        ],
+        "source_ids": [
+          "sep-deontology",
+          "sep-metaethics",
+          "sep-moral-responsibility"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_omsorg_relasjon_sarbarhet",
+        "title": "Omsorg, relasjon og sårbarhet",
+        "domain_id": "etikk_moralpsykologi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_omsorg_relasjon_sarbarhet.json",
+        "word_count": 1437,
+        "concept_ids": [
+          "omsorgsetikk",
+          "sarbarhet",
+          "relasjonell_autonomi"
+        ],
+        "source_ids": [
+          "sep-deontology",
+          "sep-metaethics",
+          "sep-moral-responsibility"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_anvendt_etikk_ansvar",
+        "title": "Anvendt etikk og ansvar",
+        "domain_id": "etikk_moralpsykologi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_anvendt_etikk_ansvar.json",
+        "word_count": 1347,
+        "concept_ids": [
+          "samtykke",
+          "skadeprinsipp",
+          "moralsk_ansvar"
+        ],
+        "source_ids": [
+          "sep-deontology",
+          "sep-metaethics",
+          "sep-moral-responsibility"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_stat_samfunnskontrakt_legitimitet",
+        "title": "Stat, samfunnskontrakt og legitimitet",
+        "domain_id": "politisk_filosofi_rettferdighet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_stat_samfunnskontrakt_legitimitet.json",
+        "word_count": 1292,
+        "concept_ids": [
+          "samfunnskontrakt",
+          "politisk_legitimitet",
+          "suverenitet"
+        ],
+        "source_ids": [
+          "sep-political-legitimacy",
+          "sep-public-reason",
+          "sep-democracy"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_frihet_rettigheter_tvang",
+        "title": "Frihet, rettigheter og tvang",
+        "domain_id": "politisk_filosofi_rettferdighet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_frihet_rettigheter_tvang.json",
+        "word_count": 1289,
+        "concept_ids": [
+          "negativ_frihet",
+          "positiv_frihet",
+          "rettighet"
+        ],
+        "source_ids": [
+          "sep-political-legitimacy",
+          "sep-public-reason",
+          "sep-democracy"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_rettferdighet_likhet_fordeling",
+        "title": "Rettferdighet, likhet og fordeling",
+        "domain_id": "politisk_filosofi_rettferdighet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_rettferdighet_likhet_fordeling.json",
+        "word_count": 1359,
+        "concept_ids": [
+          "fordelingsrettferdighet",
+          "likhet",
+          "kapabilitet"
+        ],
+        "source_ids": [
+          "sep-political-legitimacy",
+          "sep-public-reason",
+          "sep-democracy"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_demokrati_offentlig_fornuft",
+        "title": "Demokrati og offentlig fornuft",
+        "domain_id": "politisk_filosofi_rettferdighet",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_demokrati_offentlig_fornuft.json",
+        "word_count": 1421,
+        "concept_ids": [
+          "deliberativt_demokrati",
+          "offentlig_fornuft",
+          "politisk_pluralisme"
+        ],
+        "source_ids": [
+          "sep-political-legitimacy",
+          "sep-public-reason",
+          "sep-democracy"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_makt_disiplin_hegemoni",
+        "title": "Makt, disiplin og hegemoni",
+        "domain_id": "sosial_filosofi_makt",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_makt_disiplin_hegemoni.json",
+        "word_count": 1325,
+        "concept_ids": [
+          "makt",
+          "disiplin",
+          "hegemoni"
+        ],
+        "source_ids": [
+          "sep-feminist-power",
+          "sep-critical-theory",
+          "sep-colonialism"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_rase_kolonialitet_dekolonisering",
+        "title": "Rase, kolonialitet og dekolonisering",
+        "domain_id": "sosial_filosofi_makt",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_rase_kolonialitet_dekolonisering.json",
+        "word_count": 1549,
+        "concept_ids": [
+          "kolonialitet",
+          "rasialisering",
+          "dekolonisering"
+        ],
+        "source_ids": [
+          "sep-colonialism",
+          "sep-frantz-fanon",
+          "sep-latin-american",
+          "sep-critical-theory"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_kjonn_performativitet_feminisme",
+        "title": "Kjønn, performativitet og feminisme",
+        "domain_id": "sosial_filosofi_makt",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_kjonn_performativitet_feminisme.json",
+        "word_count": 1361,
+        "concept_ids": [
+          "kjonn",
+          "performativitet",
+          "interseksjonalitet"
+        ],
+        "source_ids": [
+          "sep-feminist-power",
+          "sep-critical-theory",
+          "sep-colonialism"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_anerkjennelse_fremmedgjoring_frigjoring",
+        "title": "Anerkjennelse, fremmedgjøring og frigjøring",
+        "domain_id": "sosial_filosofi_makt",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_anerkjennelse_fremmedgjoring_frigjoring.json",
+        "word_count": 1287,
+        "concept_ids": [
+          "anerkjennelse",
+          "fremmedgjoring",
+          "frigjoring"
+        ],
+        "source_ids": [
+          "sep-feminist-power",
+          "sep-critical-theory",
+          "sep-colonialism"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_skjonnhet_smak_dom",
+        "title": "Skjønnhet, smak og estetisk dom",
+        "domain_id": "estetikk_fortolkning",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_skjonnhet_smak_dom.json",
+        "word_count": 1434,
+        "concept_ids": [
+          "skjonnhet",
+          "smak",
+          "estetisk_dom"
+        ],
+        "source_ids": [
+          "sep-aesthetic-judgment",
+          "sep-art-definition",
+          "sep-gadamer-aesthetics"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_kunstverk_kunststatus_institusjon",
+        "title": "Kunstverk, kunststatus og institusjon",
+        "domain_id": "estetikk_fortolkning",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_kunstverk_kunststatus_institusjon.json",
+        "word_count": 1431,
+        "concept_ids": [
+          "kunstverk",
+          "kunststatus",
+          "kunstinstitusjon"
+        ],
+        "source_ids": [
+          "sep-aesthetic-judgment",
+          "sep-art-definition",
+          "sep-gadamer-aesthetics",
+          "sep-conceptual-art",
+          "iep-aesthetics-art-definition"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_hermeneutikk_fortolkning",
+        "title": "Hermeneutikk og fortolkning",
+        "domain_id": "estetikk_fortolkning",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_hermeneutikk_fortolkning.json",
+        "word_count": 1392,
+        "concept_ids": [
+          "hermeneutikk",
+          "forforstaelse",
+          "hermeneutisk_sirkel"
+        ],
+        "source_ids": [
+          "sep-aesthetic-judgment",
+          "sep-art-definition",
+          "sep-gadamer-aesthetics"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_kunst_politikk_offentlighet",
+        "title": "Kunst, politikk og offentlighet",
+        "domain_id": "estetikk_fortolkning",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_kunst_politikk_offentlighet.json",
+        "word_count": 1443,
+        "concept_ids": [
+          "estetisk_regime",
+          "aura",
+          "kritisk_kunst"
+        ],
+        "source_ids": [
+          "sep-aesthetic-judgment",
+          "sep-art-definition",
+          "sep-gadamer-aesthetics"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_demarkasjon_falsifikasjon",
+        "title": "Demarkasjon og falsifikasjon",
+        "domain_id": "vitenskapsfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_demarkasjon_falsifikasjon.json",
+        "word_count": 1383,
+        "concept_ids": [
+          "demarkasjon",
+          "falsifiserbarhet",
+          "pseudovitenskap"
+        ],
+        "source_ids": [
+          "sep-scientific-realism",
+          "sep-models-science",
+          "sep-scientific-representation"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_paradigmer_forskningsprogrammer",
+        "title": "Paradigmer og forskningsprogrammer",
+        "domain_id": "vitenskapsfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_paradigmer_forskningsprogrammer.json",
+        "word_count": 1392,
+        "concept_ids": [
+          "paradigme",
+          "normalvitenskap",
+          "forskningsprogram"
+        ],
+        "source_ids": [
+          "sep-scientific-realism",
+          "sep-models-science",
+          "sep-scientific-representation"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_evidens_forklaring_modell",
+        "title": "Evidens, forklaring og modell",
+        "domain_id": "vitenskapsfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_evidens_forklaring_modell.json",
+        "word_count": 1420,
+        "concept_ids": [
+          "evidens",
+          "vitenskapelig_forklaring",
+          "modell"
+        ],
+        "source_ids": [
+          "sep-scientific-realism",
+          "sep-models-science",
+          "sep-scientific-representation"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_verdier_objektivitet_vitenskap",
+        "title": "Verdier, objektivitet og vitenskap",
+        "domain_id": "vitenskapsfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_verdier_objektivitet_vitenskap.json",
+        "word_count": 1438,
+        "concept_ids": [
+          "objektivitet",
+          "verdiladet_vitenskap",
+          "underdeterminering"
+        ],
+        "source_ids": [
+          "sep-scientific-realism",
+          "sep-models-science",
+          "sep-scientific-representation"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_teknologi_makt_infrastruktur",
+        "title": "Teknologi, makt og infrastruktur",
+        "domain_id": "teknologi_ai",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_teknologi_makt_infrastruktur.json",
+        "word_count": 1472,
+        "concept_ids": [
+          "teknologisk_determinisme",
+          "infrastruktur",
+          "teknologisk_makt"
+        ],
+        "source_ids": [
+          "sep-technology",
+          "sep-ai-ethics",
+          "sep-privacy"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_ai_intelligens_personskap",
+        "title": "Kunstig intelligens, intelligens og personskap",
+        "domain_id": "teknologi_ai",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_ai_intelligens_personskap.json",
+        "word_count": 1670,
+        "concept_ids": [
+          "kunstig_intelligens",
+          "forstaelse",
+          "personskap"
+        ],
+        "source_ids": [
+          "sep-artificial-intelligence",
+          "sep-turing-test",
+          "sep-chinese-room",
+          "sep-consciousness"
+        ],
+        "claim_count": 8,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_algoritmisk_rettferdighet_ansvar",
+        "title": "Algoritmisk rettferdighet og ansvar",
+        "domain_id": "teknologi_ai",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_algoritmisk_rettferdighet_ansvar.json",
+        "word_count": 1424,
+        "concept_ids": [
+          "algoritmisk_skjevhet",
+          "forklarbarhet",
+          "ansvarsgap"
+        ],
+        "source_ids": [
+          "sep-technology",
+          "sep-ai-ethics",
+          "sep-privacy"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_data_personvern_overvaking",
+        "title": "Data, personvern og overvåking",
+        "domain_id": "teknologi_ai",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_data_personvern_overvaking.json",
+        "word_count": 1391,
+        "concept_ids": [
+          "personvern",
+          "overvaking",
+          "informasjonsautonomi"
+        ],
+        "source_ids": [
+          "sep-technology",
+          "sep-ai-ethics",
+          "sep-privacy"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_eksistens_mening_autentisitet",
+        "title": "Eksistens, mening og autentisitet",
+        "domain_id": "eksistens_fenomenologi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_eksistens_mening_autentisitet.json",
+        "word_count": 1353,
+        "concept_ids": [
+          "eksistens",
+          "mening",
+          "autentisitet"
+        ],
+        "source_ids": [
+          "sep-phenomenology",
+          "sep-existentialism",
+          "sep-authenticity"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_angst_absurditet_dodelighet",
+        "title": "Angst, absurditet og dødelighet",
+        "domain_id": "eksistens_fenomenologi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_angst_absurditet_dodelighet.json",
+        "word_count": 1306,
+        "concept_ids": [
+          "angst",
+          "absurditet",
+          "dodelighet"
+        ],
+        "source_ids": [
+          "sep-phenomenology",
+          "sep-existentialism",
+          "sep-authenticity"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_fenomenologi_livsverden_kropp",
+        "title": "Fenomenologi, livsverden og kropp",
+        "domain_id": "eksistens_fenomenologi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_fenomenologi_livsverden_kropp.json",
+        "word_count": 1371,
+        "concept_ids": [
+          "fenomenologi",
+          "livsverden",
+          "levd_kropp"
+        ],
+        "source_ids": [
+          "sep-phenomenology",
+          "sep-existentialism",
+          "sep-authenticity"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_den_andre_ansikt_ansvar",
+        "title": "Den andre, ansiktet og ansvar",
+        "domain_id": "eksistens_fenomenologi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_den_andre_ansikt_ansvar.json",
+        "word_count": 1386,
+        "concept_ids": [
+          "den_andre",
+          "ansikt",
+          "uendelig_ansvar"
+        ],
+        "source_ids": [
+          "sep-phenomenology",
+          "sep-existentialism",
+          "sep-authenticity"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_natur_egenverdi_dypokologi",
+        "title": "Naturens egenverdi og dypøkologi",
+        "domain_id": "miljo_dyr_klima",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_natur_egenverdi_dypokologi.json",
+        "word_count": 1363,
+        "concept_ids": [
+          "egenverdi",
+          "dypokologi",
+          "okologisk_selv"
+        ],
+        "source_ids": [
+          "sep-environmental-ethics",
+          "sep-moral-animal",
+          "sep-climate-justice"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_dyr_moralsk_status",
+        "title": "Dyrs moralske status",
+        "domain_id": "miljo_dyr_klima",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_dyr_moralsk_status.json",
+        "word_count": 1354,
+        "concept_ids": [
+          "moralsk_status",
+          "sentiens",
+          "artsdiskriminering"
+        ],
+        "source_ids": [
+          "sep-environmental-ethics",
+          "sep-moral-animal",
+          "sep-climate-justice"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_klimarettferdighet_generasjoner",
+        "title": "Klimarettferdighet og generasjoner",
+        "domain_id": "miljo_dyr_klima",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_klimarettferdighet_generasjoner.json",
+        "word_count": 1555,
+        "concept_ids": [
+          "klimarettferdighet",
+          "generasjonsrettferdighet",
+          "historisk_ansvar"
+        ],
+        "source_ids": [
+          "sep-environmental-ethics",
+          "sep-moral-animal",
+          "sep-climate-justice"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_okofeminisme_urfolkskunnskap",
+        "title": "Økofeminisme og urfolkskunnskap",
+        "domain_id": "miljo_dyr_klima",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_okofeminisme_urfolkskunnskap.json",
+        "word_count": 1449,
+        "concept_ids": [
+          "okofeminisme",
+          "urfolkskunnskap",
+          "gjensidighet"
+        ],
+        "source_ids": [
+          "sep-environmental-ethics",
+          "sep-moral-animal",
+          "sep-climate-justice"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_antikk_middelalder_modernitet",
+        "title": "Antikk, middelalder og modernitet",
+        "domain_id": "globale_tradisjoner",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_antikk_middelalder_modernitet.json",
+        "word_count": 1345,
+        "concept_ids": [
+          "filosofisk_kanon",
+          "resepsjon",
+          "modernitet"
+        ],
+        "source_ids": [
+          "sep-socrates",
+          "sep-medieval-philosophy",
+          "sep-early-modern-rationalism"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_kinesisk_filosofi",
+        "title": "Kinesisk filosofi",
+        "domain_id": "globale_tradisjoner",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_kinesisk_filosofi.json",
+        "word_count": 1285,
+        "concept_ids": [
+          "ren",
+          "li",
+          "dao"
+        ],
+        "source_ids": [
+          "sep-chinese-ethics",
+          "sep-chinese-epistemology",
+          "sep-zhuangzi"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_indisk_buddhistisk_filosofi",
+        "title": "Indisk og buddhistisk filosofi",
+        "domain_id": "globale_tradisjoner",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_indisk_buddhistisk_filosofi.json",
+        "word_count": 1294,
+        "concept_ids": [
+          "anatman",
+          "sunyata",
+          "pramana"
+        ],
+        "source_ids": [
+          "sep-indian-epistemology",
+          "sep-nagarjuna",
+          "iep-nagarjuna"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_islamsk_jodisk_filosofi",
+        "title": "Islamsk og jødisk filosofi",
+        "domain_id": "globale_tradisjoner",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_islamsk_jodisk_filosofi.json",
+        "word_count": 1385,
+        "concept_ids": [
+          "fornuft_apenbaring",
+          "nodvendig_vaerende",
+          "dobbel_sannhet"
+        ],
+        "source_ids": [
+          "sep-islamic-metaphysics",
+          "sep-medieval-philosophy",
+          "sep-maimonides"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_afrikansk_filosofi_ubuntu",
+        "title": "Afrikansk filosofi og ubuntu",
+        "domain_id": "globale_tradisjoner",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_afrikansk_filosofi_ubuntu.json",
+        "word_count": 1403,
+        "concept_ids": [
+          "ubuntu",
+          "person_gjennom_fellesskap",
+          "konseptuell_avkolonisering"
+        ],
+        "source_ids": [
+          "sep-africana",
+          "sep-african-sage",
+          "sep-akan-person"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_latinamerikansk_dekolonial_filosofi",
+        "title": "Latinamerikansk frigjørings- og dekolonial filosofi",
+        "domain_id": "globale_tradisjoner",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_latinamerikansk_dekolonial_filosofi.json",
+        "word_count": 1430,
+        "concept_ids": [
+          "frigjoringsfilosofi",
+          "maktens_kolonialitet",
+          "transmodernitet"
+        ],
+        "source_ids": [
+          "sep-latin-american",
+          "sep-latin-american-history",
+          "sep-latin-american-philosophy",
+          "sep-philosophy-liberation"
+        ],
+        "claim_count": 6,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_mening_referanse_sannhetsbetingelser",
+        "title": "Mening, referanse og sannhetsbetingelser",
+        "domain_id": "sprakfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_mening_referanse_sannhetsbetingelser.json",
+        "word_count": 1326,
+        "concept_ids": [
+          "spraklig_mening",
+          "semantisk_referanse",
+          "sannhetsbetingelse"
+        ],
+        "source_ids": [
+          "sep-meaning",
+          "sep-reference",
+          "sep-word-meaning"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_sprakhandling_pragmatikk_regelfolging",
+        "title": "Språkhandling, pragmatikk og regelfølging",
+        "domain_id": "sprakfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_sprakhandling_pragmatikk_regelfolging.json",
+        "word_count": 1372,
+        "concept_ids": [
+          "illokusjon",
+          "konversasjonell_implikatur",
+          "spraklig_regelfolging"
+        ],
+        "source_ids": [
+          "sep-speech-acts",
+          "sep-implicature",
+          "sep-wittgenstein"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_gudsargumenter_nodvendighet_forklaring",
+        "title": "Gudsargumenter, kontingens og forklaring",
+        "domain_id": "religionsfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_gudsargumenter_nodvendighet_forklaring.json",
+        "word_count": 1334,
+        "concept_ids": [
+          "kosmologisk_argument",
+          "tilstrekkelig_grunn",
+          "kontingensargument"
+        ],
+        "source_ids": [
+          "sep-cosmological-argument",
+          "sep-natural-theology",
+          "sep-philosophy-religion"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_ondskap_skjulthet_religios_epistemologi",
+        "title": "Ondskap, guddommelig skjulthet og religiøs epistemologi",
+        "domain_id": "religionsfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_ondskap_skjulthet_religios_epistemologi.json",
+        "word_count": 1426,
+        "concept_ids": [
+          "ondskapens_problem",
+          "guddommelig_skjulthet",
+          "religios_epistemologi"
+        ],
+        "source_ids": [
+          "sep-problem-evil",
+          "sep-divine-hiddenness",
+          "sep-religion-epistemology"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_rettens_natur_positivisme_naturrett",
+        "title": "Rettens natur: positivisme, naturrett og autoritet",
+        "domain_id": "rettsfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_rettens_natur_positivisme_naturrett.json",
+        "word_count": 1375,
+        "concept_ids": [
+          "rettspositivisme",
+          "naturrettsteori",
+          "anerkjennelsesregel"
+        ],
+        "source_ids": [
+          "sep-legal-positivism",
+          "sep-natural-law-theories",
+          "sep-nature-law"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_rettstolkning_prinsipper_straff",
+        "title": "Rettstolkning, prinsipper og straffens begrunnelse",
+        "domain_id": "rettsfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_rettstolkning_prinsipper_straff.json",
+        "word_count": 1355,
+        "concept_ids": [
+          "rettslig_fortolkning",
+          "rettslig_prinsipp",
+          "straffebegrunnelse"
+        ],
+        "source_ids": [
+          "sep-law-interpretivist",
+          "sep-legal-reasoning",
+          "sep-legal-punishment"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_matematiske_objekter_platonisme_nominalisme",
+        "title": "Matematiske objekter: platonisme, nominalisme og uunnværlighet",
+        "domain_id": "matematikkfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_matematiske_objekter_platonisme_nominalisme.json",
+        "word_count": 1317,
+        "concept_ids": [
+          "matematisk_platonisme",
+          "matematisk_nominalisme",
+          "uunngaelighetsargument"
+        ],
+        "source_ids": [
+          "sep-philosophy-mathematics",
+          "sep-platonism-mathematics",
+          "sep-nominalism-mathematics"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_matematisk_bevis_formalisme_intuisjonisme",
+        "title": "Matematisk bevis: logicisme, formalisme og intuisjonisme",
+        "domain_id": "matematikkfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_matematisk_bevis_formalisme_intuisjonisme.json",
+        "word_count": 1270,
+        "concept_ids": [
+          "logicisme",
+          "matematisk_formalisme",
+          "matematisk_intuisjonisme"
+        ],
+        "source_ids": [
+          "sep-philosophy-mathematics",
+          "sep-formalism-mathematics",
+          "sep-intuitionism"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_intensjon_grunner_arsaker_handling",
+        "title": "Intensjon, grunner og årsaker i handling",
+        "domain_id": "handlingsfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_intensjon_grunner_arsaker_handling.json",
+        "word_count": 1351,
+        "concept_ids": [
+          "handlingsintensjon",
+          "motiverende_grunn",
+          "handlingsarsak"
+        ],
+        "source_ids": [
+          "sep-action",
+          "sep-intention",
+          "sep-reasons-action"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_delt_handling_kollektiv_agency_ansvar",
+        "title": "Delt handling, kollektiv agency og ansvar",
+        "domain_id": "handlingsfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_delt_handling_kollektiv_agency_ansvar.json",
+        "word_count": 1313,
+        "concept_ids": [
+          "delt_intensjon",
+          "kollektiv_agency",
+          "kollektivt_ansvar"
+        ],
+        "source_ids": [
+          "sep-shared-agency",
+          "sep-collective-intentionality",
+          "sep-collective-responsibility"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_romtid_relativitet_tid",
+        "title": "Romtid, relativitet og tidens ontologi",
+        "domain_id": "fysikkfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_romtid_relativitet_tid.json",
+        "word_count": 1268,
+        "concept_ids": [
+          "romtid",
+          "relativitet_av_samtidighet",
+          "relativistisk_tidsontologi"
+        ],
+        "source_ids": [
+          "sep-spacetime-bebecome",
+          "sep-spacetime-theories",
+          "sep-time"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_kvantemekanikk_maling_realisme",
+        "title": "Kvantemekanikk, måleproblem og realisme",
+        "domain_id": "fysikkfilosofi",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_kvantemekanikk_maling_realisme.json",
+        "word_count": 1286,
+        "concept_ids": [
+          "malingsproblem",
+          "kvantetilstand",
+          "kvantrealisme"
+        ],
+        "source_ids": [
+          "sep-qt-issues",
+          "sep-quantum-mechanics",
+          "sep-bell-theorem"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_sannsynlighet_frekvens_bayes",
+        "title": "Sannsynlighet: frekvens, grad av tro og Bayes",
+        "domain_id": "sannsynlighet_beslutning",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_sannsynlighet_frekvens_bayes.json",
+        "word_count": 1259,
+        "concept_ids": [
+          "frekventisme",
+          "subjektiv_sannsynlighet",
+          "bayesiansk_oppdatering"
+        ],
+        "source_ids": [
+          "sep-probability-interpret",
+          "sep-confirmation",
+          "sep-bayes-theorem"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      },
+      {
+        "id": "em_filosofi_beslutning_forventet_nytte_risiko",
+        "title": "Beslutningsteori: forventet nytte, risiko og usikkerhet",
+        "domain_id": "sannsynlighet_beslutning",
+        "file": "data/fagverk/filosofi/articles/em_filosofi_beslutning_forventet_nytte_risiko.json",
+        "word_count": 1296,
+        "concept_ids": [
+          "forventet_nytte",
+          "preferanseorden",
+          "usikkerhetsaversjon"
+        ],
+        "source_ids": [
+          "sep-decision-theory",
+          "sep-causal-decision",
+          "sep-risk"
+        ],
+        "claim_count": 7,
+        "editorial_quality": "university_depth_reviewed"
+      }
+    ],
+    "methodIds": [
+      "met_filosofi_argumentrekonstruksjon",
+      "met_filosofi_begrepsanalyse",
+      "met_filosofi_distinksjon_definisjon",
+      "met_filosofi_moteksempel",
+      "met_filosofi_tankeeksperiment",
+      "met_filosofi_premissproving",
+      "met_filosofi_velvillig_fortolkning",
+      "met_filosofi_deduktiv_analyse",
+      "met_filosofi_abduktiv_vurdering",
+      "met_filosofi_konseptuell_ingeniorkunst",
+      "met_filosofi_normativ_sammenligning",
+      "met_filosofi_reflektiv_likevekt",
+      "met_filosofi_casebasert_etikk",
+      "met_filosofi_genealogi_idehistorie",
+      "met_filosofi_hermeneutisk_lesning",
+      "met_filosofi_fenomenologisk_beskrivelse",
+      "met_filosofi_kritisk_teori",
+      "met_filosofi_diskursanalyse",
+      "met_filosofi_standpunktanalyse",
+      "met_filosofi_dekolonial_lesning",
+      "met_filosofi_komparativ_filosofi",
+      "met_filosofi_vitenskapsfilosofisk_case",
+      "met_filosofi_teknologisk_medisiering",
+      "met_filosofi_algoritmisk_audit",
+      "met_filosofi_stedsanalyse_dialog",
+      "met_filosofi_dilemmavariasjon",
+      "met_filosofi_kildekritisk_verklesning",
+      "met_filosofi_semantisk_pragmatisk_analyse",
+      "met_filosofi_religionsfilosofisk_evidensvurdering",
+      "met_filosofi_juridisk_fortolkningsanalyse",
+      "met_filosofi_matematisk_fundamentanalyse",
+      "met_filosofi_handlingsforklaring",
+      "met_filosofi_fysikkfortolkning",
+      "met_filosofi_beslutningsteoretisk_analyse"
+    ],
+    "conceptIds": [
+      "argument",
+      "premiss",
+      "konklusjon",
+      "gyldighet",
+      "holdbarhet",
+      "logisk_folge",
+      "feilslutning",
+      "stramann",
+      "sirkelargument",
+      "velvillig_fortolkning",
+      "uenighetskompetanse",
+      "intellektuell_ydmykhet",
+      "kunnskap",
+      "begrunnelse",
+      "sannhet",
+      "skepsis",
+      "feilbarlighet",
+      "metodisk_tvil",
+      "vitnesbyrd",
+      "ekspertise",
+      "epistemisk_tillit",
+      "epistemisk_urettferdighet",
+      "standpunktsteori",
+      "situert_kunnskap",
+      "ontologi",
+      "substans",
+      "relasjonell_ontologi",
+      "arsak",
+      "nodvendighet",
+      "mulig_verden",
+      "tid",
+      "endring",
+      "prosessontologi",
+      "realisme",
+      "antirealisme",
+      "begrepsskjema",
+      "bevissthet",
+      "dualisme",
+      "fysikalisme",
+      "intentionalitet",
+      "mental_representasjon",
+      "funksjonalisme",
+      "personlig_identitet",
+      "selv",
+      "psykologisk_kontinuitet",
+      "fri_vilje",
+      "determinisme",
+      "kompatibilisme",
+      "konsekvensetikk",
+      "pliktetikk",
+      "dydsetikk",
+      "moralsk_realisme",
+      "ekspressivisme",
+      "moralsk_relativisme",
+      "omsorgsetikk",
+      "sarbarhet",
+      "relasjonell_autonomi",
+      "samtykke",
+      "skadeprinsipp",
+      "moralsk_ansvar",
+      "samfunnskontrakt",
+      "politisk_legitimitet",
+      "suverenitet",
+      "negativ_frihet",
+      "positiv_frihet",
+      "rettighet",
+      "fordelingsrettferdighet",
+      "likhet",
+      "kapabilitet",
+      "deliberativt_demokrati",
+      "offentlig_fornuft",
+      "politisk_pluralisme",
+      "makt",
+      "disiplin",
+      "hegemoni",
+      "kolonialitet",
+      "rasialisering",
+      "dekolonisering",
+      "kjonn",
+      "performativitet",
+      "interseksjonalitet",
+      "anerkjennelse",
+      "fremmedgjoring",
+      "frigjoring",
+      "skjonnhet",
+      "smak",
+      "estetisk_dom",
+      "kunstverk",
+      "kunststatus",
+      "kunstinstitusjon",
+      "hermeneutikk",
+      "forforstaelse",
+      "hermeneutisk_sirkel",
+      "estetisk_regime",
+      "aura",
+      "kritisk_kunst",
+      "demarkasjon",
+      "falsifiserbarhet",
+      "pseudovitenskap",
+      "paradigme",
+      "normalvitenskap",
+      "forskningsprogram",
+      "evidens",
+      "vitenskapelig_forklaring",
+      "modell",
+      "objektivitet",
+      "verdiladet_vitenskap",
+      "underdeterminering",
+      "teknologisk_determinisme",
+      "infrastruktur",
+      "teknologisk_makt",
+      "kunstig_intelligens",
+      "forstaelse",
+      "personskap",
+      "algoritmisk_skjevhet",
+      "forklarbarhet",
+      "ansvarsgap",
+      "personvern",
+      "overvaking",
+      "informasjonsautonomi",
+      "eksistens",
+      "mening",
+      "autentisitet",
+      "angst",
+      "absurditet",
+      "dodelighet",
+      "fenomenologi",
+      "livsverden",
+      "levd_kropp",
+      "den_andre",
+      "ansikt",
+      "uendelig_ansvar",
+      "egenverdi",
+      "dypokologi",
+      "okologisk_selv",
+      "moralsk_status",
+      "sentiens",
+      "artsdiskriminering",
+      "klimarettferdighet",
+      "generasjonsrettferdighet",
+      "historisk_ansvar",
+      "okofeminisme",
+      "urfolkskunnskap",
+      "gjensidighet",
+      "filosofisk_kanon",
+      "resepsjon",
+      "modernitet",
+      "ren",
+      "li",
+      "dao",
+      "anatman",
+      "sunyata",
+      "pramana",
+      "fornuft_apenbaring",
+      "nodvendig_vaerende",
+      "dobbel_sannhet",
+      "ubuntu",
+      "person_gjennom_fellesskap",
+      "konseptuell_avkolonisering",
+      "frigjoringsfilosofi",
+      "maktens_kolonialitet",
+      "transmodernitet",
+      "spraklig_mening",
+      "semantisk_referanse",
+      "sannhetsbetingelse",
+      "illokusjon",
+      "konversasjonell_implikatur",
+      "spraklig_regelfolging",
+      "kosmologisk_argument",
+      "tilstrekkelig_grunn",
+      "kontingensargument",
+      "ondskapens_problem",
+      "guddommelig_skjulthet",
+      "religios_epistemologi",
+      "rettspositivisme",
+      "naturrettsteori",
+      "anerkjennelsesregel",
+      "rettslig_fortolkning",
+      "rettslig_prinsipp",
+      "straffebegrunnelse",
+      "matematisk_platonisme",
+      "matematisk_nominalisme",
+      "uunngaelighetsargument",
+      "logicisme",
+      "matematisk_formalisme",
+      "matematisk_intuisjonisme",
+      "handlingsintensjon",
+      "motiverende_grunn",
+      "handlingsarsak",
+      "delt_intensjon",
+      "kollektiv_agency",
+      "kollektivt_ansvar",
+      "romtid",
+      "relativitet_av_samtidighet",
+      "relativistisk_tidsontologi",
+      "malingsproblem",
+      "kvantetilstand",
+      "kvantrealisme",
+      "frekventisme",
+      "subjektiv_sannsynlighet",
+      "bayesiansk_oppdatering",
+      "forventet_nytte",
+      "preferanseorden",
+      "usikkerhetsaversjon"
+    ],
+    "modules": [
+      {
+        "id": "kur_filosofi_01_argumentasjon_logikk",
+        "title": "Argumentasjon og logikk",
+        "topicIds": [
+          "em_filosofi_argument_premiss_konklusjon",
+          "em_filosofi_gyldighet_holdbarhet",
+          "em_filosofi_uformell_logikk_feilslutninger",
+          "em_filosofi_dialog_uenighet"
+        ]
+      },
+      {
+        "id": "kur_filosofi_02_erkjennelse_sannhet",
+        "title": "Erkjennelse, sannhet og kunnskapsmakt",
+        "topicIds": [
+          "em_filosofi_kunnskap_begrunnelse_sannhet",
+          "em_filosofi_skepsis_feilbarlighet",
+          "em_filosofi_vitnesbyrd_ekspertise_tillit",
+          "em_filosofi_epistemisk_urettferdighet_standpunkt"
+        ]
+      },
+      {
+        "id": "kur_filosofi_03_metafysikk_virkelighet",
+        "title": "Metafysikk, virkelighet og tid",
+        "topicIds": [
+          "em_filosofi_ontologi_substans_relajson",
+          "em_filosofi_arsak_nodvendighet_mulighet",
+          "em_filosofi_tid_endring_prosess",
+          "em_filosofi_realisme_antirealisme"
+        ]
+      },
+      {
+        "id": "kur_filosofi_04_sinn_bevissthet_identitet",
+        "title": "Sinn, bevissthet og personlig identitet",
+        "topicIds": [
+          "em_filosofi_kropp_sinn_bevissthet",
+          "em_filosofi_intentionalitet_representasjon",
+          "em_filosofi_personlig_identitet_selv",
+          "em_filosofi_fri_vilje_ansvar"
+        ]
+      },
+      {
+        "id": "kur_filosofi_05_etikk_moralpsykologi",
+        "title": "Etikk, dyd og moralsk ansvar",
+        "topicIds": [
+          "em_filosofi_normativ_etikk",
+          "em_filosofi_metaetikk_moralsk_sannhet",
+          "em_filosofi_omsorg_relasjon_sarbarhet",
+          "em_filosofi_anvendt_etikk_ansvar"
+        ]
+      },
+      {
+        "id": "kur_filosofi_06_politisk_filosofi_rettferdighet",
+        "title": "Politisk filosofi, frihet og rettferdighet",
+        "topicIds": [
+          "em_filosofi_stat_samfunnskontrakt_legitimitet",
+          "em_filosofi_frihet_rettigheter_tvang",
+          "em_filosofi_rettferdighet_likhet_fordeling",
+          "em_filosofi_demokrati_offentlig_fornuft"
+        ]
+      },
+      {
+        "id": "kur_filosofi_07_sosial_filosofi_makt",
+        "title": "Sosial filosofi, makt og frigjøring",
+        "topicIds": [
+          "em_filosofi_makt_disiplin_hegemoni",
+          "em_filosofi_rase_kolonialitet_dekolonisering",
+          "em_filosofi_kjonn_performativitet_feminisme",
+          "em_filosofi_anerkjennelse_fremmedgjoring_frigjoring"
+        ]
+      },
+      {
+        "id": "kur_filosofi_08_estetikk_fortolkning",
+        "title": "Estetikk, kunst og fortolkning",
+        "topicIds": [
+          "em_filosofi_skjonnhet_smak_dom",
+          "em_filosofi_kunstverk_kunststatus_institusjon",
+          "em_filosofi_hermeneutikk_fortolkning",
+          "em_filosofi_kunst_politikk_offentlighet"
+        ]
+      },
+      {
+        "id": "kur_filosofi_09_vitenskapsfilosofi",
+        "title": "Vitenskapsfilosofi og forklaring",
+        "topicIds": [
+          "em_filosofi_demarkasjon_falsifikasjon",
+          "em_filosofi_paradigmer_forskningsprogrammer",
+          "em_filosofi_evidens_forklaring_modell",
+          "em_filosofi_verdier_objektivitet_vitenskap"
+        ]
+      },
+      {
+        "id": "kur_filosofi_10_teknologi_ai",
+        "title": "Teknologi, digitalitet og kunstig intelligens",
+        "topicIds": [
+          "em_filosofi_teknologi_makt_infrastruktur",
+          "em_filosofi_ai_intelligens_personskap",
+          "em_filosofi_algoritmisk_rettferdighet_ansvar",
+          "em_filosofi_data_personvern_overvaking"
+        ]
+      },
+      {
+        "id": "kur_filosofi_11_eksistens_fenomenologi",
+        "title": "Eksistens, fenomenologi og livstolkning",
+        "topicIds": [
+          "em_filosofi_eksistens_mening_autentisitet",
+          "em_filosofi_angst_absurditet_dodelighet",
+          "em_filosofi_fenomenologi_livsverden_kropp",
+          "em_filosofi_den_andre_ansikt_ansvar"
+        ]
+      },
+      {
+        "id": "kur_filosofi_12_miljo_dyr_klima",
+        "title": "Miljø-, dyre- og klimafilosofi",
+        "topicIds": [
+          "em_filosofi_natur_egenverdi_dypokologi",
+          "em_filosofi_dyr_moralsk_status",
+          "em_filosofi_klimarettferdighet_generasjoner",
+          "em_filosofi_okofeminisme_urfolkskunnskap"
+        ]
+      },
+      {
+        "id": "kur_filosofi_13_globale_tradisjoner",
+        "title": "Globale tradisjoner og filosofihistorie",
+        "topicIds": [
+          "em_filosofi_antikk_middelalder_modernitet",
+          "em_filosofi_kinesisk_filosofi",
+          "em_filosofi_indisk_buddhistisk_filosofi",
+          "em_filosofi_islamsk_jodisk_filosofi",
+          "em_filosofi_afrikansk_filosofi_ubuntu",
+          "em_filosofi_latinamerikansk_dekolonial_filosofi"
+        ]
+      },
+      {
+        "id": "kur_filosofi_14_sprakfilosofi",
+        "title": "Språkfilosofi, mening og bruk",
+        "topicIds": [
+          "em_filosofi_mening_referanse_sannhetsbetingelser",
+          "em_filosofi_sprakhandling_pragmatikk_regelfolging"
+        ]
+      },
+      {
+        "id": "kur_filosofi_15_religionsfilosofi",
+        "title": "Religionsfilosofi, gudsbegrep og tro",
+        "topicIds": [
+          "em_filosofi_gudsargumenter_nodvendighet_forklaring",
+          "em_filosofi_ondskap_skjulthet_religios_epistemologi"
+        ]
+      },
+      {
+        "id": "kur_filosofi_16_rettsfilosofi",
+        "title": "Rettsfilosofi, autoritet og fortolkning",
+        "topicIds": [
+          "em_filosofi_rettens_natur_positivisme_naturrett",
+          "em_filosofi_rettstolkning_prinsipper_straff"
+        ]
+      },
+      {
+        "id": "kur_filosofi_17_matematikkfilosofi",
+        "title": "Matematikkfilosofi, objekter og bevis",
+        "topicIds": [
+          "em_filosofi_matematiske_objekter_platonisme_nominalisme",
+          "em_filosofi_matematisk_bevis_formalisme_intuisjonisme"
+        ]
+      },
+      {
+        "id": "kur_filosofi_18_handlingsfilosofi",
+        "title": "Handlingsfilosofi, intensjon og agency",
+        "topicIds": [
+          "em_filosofi_intensjon_grunner_arsaker_handling",
+          "em_filosofi_delt_handling_kollektiv_agency_ansvar"
+        ]
+      },
+      {
+        "id": "kur_filosofi_19_fysikkfilosofi",
+        "title": "Fysikkfilosofi, romtid og kvanteteori",
+        "topicIds": [
+          "em_filosofi_romtid_relativitet_tid",
+          "em_filosofi_kvantemekanikk_maling_realisme"
+        ]
+      },
+      {
+        "id": "kur_filosofi_20_sannsynlighet_beslutning",
+        "title": "Sannsynlighet, risiko og beslutningsteori",
+        "topicIds": [
+          "em_filosofi_sannsynlighet_frekvens_bayes",
+          "em_filosofi_beslutning_forventet_nytte_risiko"
+        ]
+      }
+    ],
+    "benchmark": {
+      "primary": {
+        "institution": "University of Oxford, Faculty of Philosophy",
+        "program": "BPhil in Philosophy",
+        "url": "https://www.philosophy.ox.ac.uk/bphil-in-philosophy",
+        "role": "Typical subject list across theoretical philosophy, practical philosophy and history of philosophy."
+      },
+      "cross_check": {
+        "institution": "Stanford University",
+        "program": "Philosophy",
+        "url": "https://philosophy.stanford.edu/",
+        "role": "Cross-check that core analytic and practical areas remain recognizable as major research and teaching fields."
+      },
+      "checked_at": "2026-08-14"
+    },
+    "benchmarkFields": [
+      {
+        "field_id": "epistemology",
+        "label": "Epistemology",
+        "coverage": "covered",
+        "domain_ids": [
+          "erkjennelse_sannhet"
+        ]
+      },
+      {
+        "field_id": "logic",
+        "label": "Logic and Philosophy of Logic",
+        "coverage": "covered",
+        "domain_ids": [
+          "argumentasjon_logikk"
+        ]
+      },
+      {
+        "field_id": "metaphysics",
+        "label": "Metaphysics",
+        "coverage": "covered",
+        "domain_ids": [
+          "metafysikk_virkelighet"
+        ]
+      },
+      {
+        "field_id": "action",
+        "label": "Philosophy of Action",
+        "coverage": "covered",
+        "domain_ids": [
+          "handlingsfilosofi"
+        ]
+      },
+      {
+        "field_id": "language",
+        "label": "Philosophy of Language",
+        "coverage": "covered",
+        "domain_ids": [
+          "sprakfilosofi"
+        ]
+      },
+      {
+        "field_id": "mathematics",
+        "label": "Philosophy of Mathematics",
+        "coverage": "covered",
+        "domain_ids": [
+          "matematikkfilosofi"
+        ]
+      },
+      {
+        "field_id": "mind",
+        "label": "Philosophy of Mind",
+        "coverage": "covered",
+        "domain_ids": [
+          "sinn_bevissthet_identitet"
+        ]
+      },
+      {
+        "field_id": "physics",
+        "label": "Philosophy of Physics",
+        "coverage": "covered",
+        "domain_ids": [
+          "fysikkfilosofi"
+        ]
+      },
+      {
+        "field_id": "probability_decision",
+        "label": "Philosophy of Probability and Decision Theory",
+        "coverage": "covered",
+        "domain_ids": [
+          "sannsynlighet_beslutning"
+        ]
+      },
+      {
+        "field_id": "psychology_cognitive",
+        "label": "Philosophy of Psychology and Cognitive Science",
+        "coverage": "covered",
+        "domain_ids": [
+          "sinn_bevissthet_identitet",
+          "teknologi_ai"
+        ]
+      },
+      {
+        "field_id": "religion",
+        "label": "Philosophy of Religion",
+        "coverage": "covered",
+        "domain_ids": [
+          "religionsfilosofi"
+        ]
+      },
+      {
+        "field_id": "science",
+        "label": "Philosophy of Science",
+        "coverage": "covered",
+        "domain_ids": [
+          "vitenskapsfilosofi"
+        ]
+      },
+      {
+        "field_id": "aesthetics",
+        "label": "Aesthetics",
+        "coverage": "covered",
+        "domain_ids": [
+          "estetikk_fortolkning"
+        ]
+      },
+      {
+        "field_id": "feminist",
+        "label": "Feminist Philosophy",
+        "coverage": "covered",
+        "domain_ids": [
+          "sosial_filosofi_makt"
+        ]
+      },
+      {
+        "field_id": "metaethics",
+        "label": "Meta-Ethics",
+        "coverage": "covered",
+        "domain_ids": [
+          "etikk_moralpsykologi"
+        ]
+      },
+      {
+        "field_id": "normative_applied_ethics",
+        "label": "Normative and Applied Ethics",
+        "coverage": "covered",
+        "domain_ids": [
+          "etikk_moralpsykologi",
+          "miljo_dyr_klima"
+        ]
+      },
+      {
+        "field_id": "law",
+        "label": "Philosophy of Law",
+        "coverage": "covered",
+        "domain_ids": [
+          "rettsfilosofi"
+        ]
+      },
+      {
+        "field_id": "political",
+        "label": "Political Philosophy",
+        "coverage": "covered",
+        "domain_ids": [
+          "politisk_filosofi_rettferdighet"
+        ]
+      },
+      {
+        "field_id": "ancient",
+        "label": "Ancient Philosophy",
+        "coverage": "covered",
+        "domain_ids": [
+          "globale_tradisjoner"
+        ]
+      },
+      {
+        "field_id": "medieval",
+        "label": "Medieval Philosophy",
+        "coverage": "covered",
+        "domain_ids": [
+          "globale_tradisjoner"
+        ]
+      },
+      {
+        "field_id": "early_modern",
+        "label": "Early Modern Philosophy",
+        "coverage": "covered",
+        "domain_ids": [
+          "globale_tradisjoner"
+        ]
+      },
+      {
+        "field_id": "history_since_1800",
+        "label": "History of Philosophy from 1800",
+        "coverage": "covered",
+        "domain_ids": [
+          "globale_tradisjoner",
+          "eksistens_fenomenologi",
+          "sosial_filosofi_makt"
+        ]
+      }
+    ],
+    "reportedCounts": {
+      "domains": 20,
+      "canonical_emners": 68,
+      "standalone_articles": 68,
+      "canonical_concepts": 204,
+      "integrated_concepts": 204,
+      "methods": 34,
+      "thinkers": 193,
+      "chapters": 20,
+      "total_words": 93466,
+      "total_claims": 428,
+      "source_registrations": 110,
+      "minimum_words_per_article": 1234,
+      "minimum_sources_per_article": 3,
+      "total_paragraphs": 1534,
+      "weak_canonical_definitions_contextually_rewritten": 126,
+      "university_depth_reviewed_articles": 68,
+      "remaining_university_review_articles": 0
+    }
+  },
+  "assessment": {
+    "activeSubjectPathway": false,
+    "scope": "quiz manifest only; article-level assessment not audited",
+    "next": "inspect article-level assessment content and build reviewed multiple-choice progression without duplicating existing resources"
+  },
+  "integration": {
+    "curriculumOwner": "existing Fagverk",
+    "practice": [
+      "argument reconstruction",
+      "conceptual distinctions",
+      "theory comparison",
+      "counterexample analysis",
+      "source-based independent argument"
+    ],
+    "candidateResources": [
+      {
+        "name": "Dikotomiatlaset",
+        "status": "candidate source not verified",
+        "role": "conceptual comparison; preserve existing disciplinary boundaries"
+      }
+    ],
+    "certification": "internal only; assessed reasoning not agreement with philosophical position; multiple-choice and separate practical reasoning evidence"
+  },
+  "checks": {
+    "topicCount": true,
+    "chapterCount": true,
+    "chapterOwnership": true,
+    "articleOwnership": true,
+    "chapterArticleParity": true,
+    "articleDomainParity": true,
+    "articleReview": true,
+    "methodCount": true,
+    "topicMethods": true,
+    "conceptCount": true,
+    "benchmarkFields": true,
+    "pensumCount": true,
+    "pensumOwnership": true,
+    "wordCount": true,
+    "claimCount": true,
+    "articleSourceReferences": true,
+    "noActiveSubjectPathway": true
+  },
+  "limitations": [
+    "Article registry metadata and source IDs verified, not article prose or independent source validity.",
+    "No assessment package activated, no runtime, CI or merge."
+  ]
+}

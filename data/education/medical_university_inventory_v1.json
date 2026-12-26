@@ -1,0 +1,495 @@
+{
+  "schema": "history_go_medical_university_inventory_v1",
+  "institutionId": "helse",
+  "status": "draft_inventory",
+  "activation": "none",
+  "source": {
+    "repository": "Paradispartiet/History-Go",
+    "ref": "874d84a3e1c76e49b84205efe2adb8d57442be73",
+    "registry": "data/fagverk/fagverk_registry.json",
+    "topics": "data/fag/helse/emner_helse_canonical_v1.json",
+    "methods": "data/fag/helse/methods_helse_canonical_v1.json",
+    "safety": "data/fag/helse/clinical_safety_contract_helse_v1.json",
+    "status": "data/fagverk/subject_status.json",
+    "quizManifest": "data/quiz/manifest.json"
+  },
+  "curriculum": {
+    "chapters": [
+      {
+        "id": "medisinsk-etikk-evidens-og-ansvarlig-beslutning",
+        "title": "Medisinsk etikk, evidens og ansvarlig beslutning",
+        "subtitle": "Fra informasjon og samtykke til forskningsetikk, evidenssikkerhet, samvalg, prioritering og profesjonsansvar",
+        "file": "data/fagverk/helse/medisinsk-etikk-evidens-og-ansvarlig-beslutning.json",
+        "primary_domain_id": "medisinsk_etikk_evidens",
+        "emne_ids": [
+          "em_helse_medisinsk_etikk_evidens"
+        ],
+        "claimsFile": "data/fagverk/helse/medisinsk-etikk-evidens-og-ansvarlig-beslutning/claims.json",
+        "briefFile": "data/fagverk/helse/medisinsk-etikk-evidens-og-ansvarlig-beslutning/brief.json",
+        "assessmentFile": "data/fagverk/helse/medisinsk-etikk-evidens-og-ansvarlig-beslutning/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      },
+      {
+        "id": "anatomi-fysiologi-struktur-funksjon-og-regulering",
+        "title": "Anatomi og fysiologi: struktur, funksjon og regulering",
+        "subtitle": "Fra anatomisk referanseramme og membrantransport til homeostase, nerve–muskel, oksygentransport, nyre og endokrin integrasjon",
+        "file": "data/fagverk/helse/anatomi-fysiologi-struktur-funksjon-og-regulering.json",
+        "primary_domain_id": "anatomi_fysiologi",
+        "emne_ids": [
+          "em_helse_anatomi_fysiologi"
+        ],
+        "claimsFile": "data/fagverk/helse/anatomi-fysiologi-struktur-funksjon-og-regulering/claims.json",
+        "briefFile": "data/fagverk/helse/anatomi-fysiologi-struktur-funksjon-og-regulering/brief.json",
+        "assessmentFile": "data/fagverk/helse/anatomi-fysiologi-struktur-funksjon-og-regulering/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      },
+      {
+        "id": "sykdom-og-patofysiologi-mekanisme-skade-og-systemsvikt",
+        "title": "Sykdom og patofysiologi: mekanisme, skade og systemsvikt",
+        "subtitle": "Fra cellestress, inflammasjon og immunologisk dysregulering til sirkulasjonssvikt, genetisk sårbarhet, kreftbiologi og biomarkørgrenser",
+        "file": "data/fagverk/helse/sykdom-og-patofysiologi-mekanisme-skade-og-systemsvikt.json",
+        "primary_domain_id": "sykdom_patofysiologi",
+        "emne_ids": [
+          "em_helse_sykdom_patofysiologi"
+        ],
+        "claimsFile": "data/fagverk/helse/sykdom-og-patofysiologi-mekanisme-skade-og-systemsvikt/claims.json",
+        "briefFile": "data/fagverk/helse/sykdom-og-patofysiologi-mekanisme-skade-og-systemsvikt/brief.json",
+        "assessmentFile": "data/fagverk/helse/sykdom-og-patofysiologi-mekanisme-skade-og-systemsvikt/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      },
+      {
+        "id": "klinisk-medisin-informasjon-testing-beslutning-og-oppfolging",
+        "title": "Klinisk medisin: informasjon, testing, beslutning og oppfølging",
+        "subtitle": "Fra klinisk informasjonsstruktur og diagnostisk testvurdering til behandlingsevidens, monitorering, samvalg og revurdering",
+        "file": "data/fagverk/helse/klinisk-medisin-informasjon-testing-beslutning-og-oppfolging.json",
+        "primary_domain_id": "klinisk_medisin",
+        "emne_ids": [
+          "em_helse_klinisk_medisin"
+        ],
+        "claimsFile": "data/fagverk/helse/klinisk-medisin-informasjon-testing-beslutning-og-oppfolging/claims.json",
+        "briefFile": "data/fagverk/helse/klinisk-medisin-informasjon-testing-beslutning-og-oppfolging/brief.json",
+        "assessmentFile": "data/fagverk/helse/klinisk-medisin-informasjon-testing-beslutning-og-oppfolging/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      },
+      {
+        "id": "folkehelse-populasjon-determinanter-forebygging-og-ulikhet",
+        "title": "Folkehelse: populasjon, determinanter, forebygging og ulikhet",
+        "subtitle": "Fra befolkningsfordelinger og sosiale determinanter til forebyggingsstrategier, overvåking, evaluering og Health in All Policies",
+        "file": "data/fagverk/helse/folkehelse-populasjon-determinanter-forebygging-og-ulikhet.json",
+        "primary_domain_id": "folkehelse",
+        "emne_ids": [
+          "em_helse_folkehelse"
+        ],
+        "claimsFile": "data/fagverk/helse/folkehelse-populasjon-determinanter-forebygging-og-ulikhet/claims.json",
+        "briefFile": "data/fagverk/helse/folkehelse-populasjon-determinanter-forebygging-og-ulikhet/brief.json",
+        "assessmentFile": "data/fagverk/helse/folkehelse-populasjon-determinanter-forebygging-og-ulikhet/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      },
+      {
+        "id": "epidemiologi-design-mal-bias-confounding-og-kausalitet",
+        "title": "Epidemiologi: design, mål, bias, confounding og kausalitet",
+        "subtitle": "Fra forekomstsmål og studiedesign til kausal struktur, usikkerhet og transportabilitet",
+        "file": "data/fagverk/helse/epidemiologi-design-mal-bias-confounding-og-kausalitet.json",
+        "primary_domain_id": "epidemiologi",
+        "emne_ids": [
+          "em_helse_epidemiologi"
+        ],
+        "claimsFile": "data/fagverk/helse/epidemiologi-design-mal-bias-confounding-og-kausalitet/claims.json",
+        "briefFile": "data/fagverk/helse/epidemiologi-design-mal-bias-confounding-og-kausalitet/brief.json",
+        "assessmentFile": "data/fagverk/helse/epidemiologi-design-mal-bias-confounding-og-kausalitet/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      },
+      {
+        "id": "mikrobiologi-infeksjon-mikrober-smitte-vertrespons-og-resistens",
+        "title": "Mikrobiologi og infeksjon: mikrober, smitte, vertrespons og resistens",
+        "subtitle": "Fra mikrobielt mangfold og kolonisering til laboratorieevidens, resistens, smittevern og genomisk overvåking",
+        "file": "data/fagverk/helse/mikrobiologi-infeksjon-mikrober-smitte-vertrespons-og-resistens.json",
+        "primary_domain_id": "mikrobiologi_infeksjon",
+        "emne_ids": [
+          "em_helse_mikrobiologi_infeksjon"
+        ],
+        "claimsFile": "data/fagverk/helse/mikrobiologi-infeksjon-mikrober-smitte-vertrespons-og-resistens/claims.json",
+        "briefFile": "data/fagverk/helse/mikrobiologi-infeksjon-mikrober-smitte-vertrespons-og-resistens/brief.json",
+        "assessmentFile": "data/fagverk/helse/mikrobiologi-infeksjon-mikrober-smitte-vertrespons-og-resistens/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      },
+      {
+        "id": "farmakologi-virkning-omsetning-dose-respons-og-legemiddelsikkerhet",
+        "title": "Farmakologi: virkning, omsetning, dose–respons og legemiddelsikkerhet",
+        "subtitle": "Fra reseptorer og eksponering til interaksjoner, variasjon og farmakovigilans",
+        "file": "data/fagverk/helse/farmakologi-virkning-omsetning-dose-respons-og-legemiddelsikkerhet.json",
+        "primary_domain_id": "farmakologi",
+        "emne_ids": [
+          "em_helse_farmakologi"
+        ],
+        "claimsFile": "data/fagverk/helse/farmakologi-virkning-omsetning-dose-respons-og-legemiddelsikkerhet/claims.json",
+        "briefFile": "data/fagverk/helse/farmakologi-virkning-omsetning-dose-respons-og-legemiddelsikkerhet/brief.json",
+        "assessmentFile": "data/fagverk/helse/farmakologi-virkning-omsetning-dose-respons-og-legemiddelsikkerhet/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      },
+      {
+        "id": "ernaering-metabolisme-energi-naeringsstoffer-regulering-og-kostmonster",
+        "title": "Ernæring og metabolisme: energi, næringsstoffer, regulering og kostmønster",
+        "subtitle": "Fra energiomsetning og makronæringsstoffer til biotilgjengelighet, referanseverdier og kostmønsterevidens",
+        "file": "data/fagverk/helse/ernaering-metabolisme-energi-naeringsstoffer-regulering-og-kostmonster.json",
+        "primary_domain_id": "ernaering_metabolisme",
+        "emne_ids": [
+          "em_helse_ernaering_metabolisme"
+        ],
+        "claimsFile": "data/fagverk/helse/ernaering-metabolisme-energi-naeringsstoffer-regulering-og-kostmonster/claims.json",
+        "briefFile": "data/fagverk/helse/ernaering-metabolisme-energi-naeringsstoffer-regulering-og-kostmonster/brief.json",
+        "assessmentFile": "data/fagverk/helse/ernaering-metabolisme-energi-naeringsstoffer-regulering-og-kostmonster/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      },
+      {
+        "id": "psykisk-helse-lidelse-tjenester-recovery-og-rettigheter",
+        "title": "Psykisk helse: lidelse, tjenester, recovery og rettigheter",
+        "subtitle": "Fra psykisk helse-kontinuum og klassifikasjon til tjenester, personlig recovery, medvirkning og rights-based praksis",
+        "file": "data/fagverk/helse/psykisk-helse-lidelse-tjenester-recovery-og-rettigheter.json",
+        "primary_domain_id": "psykisk_helse",
+        "emne_ids": [
+          "em_helse_psykisk_helse"
+        ],
+        "claimsFile": "data/fagverk/helse/psykisk-helse-lidelse-tjenester-recovery-og-rettigheter/claims.json",
+        "briefFile": "data/fagverk/helse/psykisk-helse-lidelse-tjenester-recovery-og-rettigheter/brief.json",
+        "assessmentFile": "data/fagverk/helse/psykisk-helse-lidelse-tjenester-recovery-og-rettigheter/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      },
+      {
+        "id": "rehabilitering-funksjon-icf-mal-deltakelse-og-tverrprofesjonell-praksis",
+        "title": "Rehabilitering og funksjon: ICF, mål, deltakelse og tverrprofesjonell praksis",
+        "subtitle": "Fra funksjon og kontekst til mål, hjelpemidler, koordinering, utfall, equity og helsesystem",
+        "file": "data/fagverk/helse/rehabilitering-funksjon-icf-mal-deltakelse-og-tverrprofesjonell-praksis.json",
+        "primary_domain_id": "rehabilitering_funksjon",
+        "emne_ids": [
+          "em_helse_rehabilitering_funksjon"
+        ],
+        "claimsFile": "data/fagverk/helse/rehabilitering-funksjon-icf-mal-deltakelse-og-tverrprofesjonell-praksis/claims.json",
+        "briefFile": "data/fagverk/helse/rehabilitering-funksjon-icf-mal-deltakelse-og-tverrprofesjonell-praksis/brief.json",
+        "assessmentFile": "data/fagverk/helse/rehabilitering-funksjon-icf-mal-deltakelse-og-tverrprofesjonell-praksis/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      },
+      {
+        "id": "helsetjenester-helseokonomi-organisering-kvalitet-prioritering-og-ressursbruk",
+        "title": "Helsetjenester og helseøkonomi: organisering, kvalitet, prioritering og ressursbruk",
+        "subtitle": "Fra systemfunksjoner og tilgang til finansiering, HTA, prioritering, likeverd og styringsdata",
+        "file": "data/fagverk/helse/helsetjenester-helseokonomi-organisering-kvalitet-prioritering-og-ressursbruk.json",
+        "primary_domain_id": "helsetjenester_helseokonomi",
+        "emne_ids": [
+          "em_helse_helsetjenester_helseokonomi"
+        ],
+        "claimsFile": "data/fagverk/helse/helsetjenester-helseokonomi-organisering-kvalitet-prioritering-og-ressursbruk/claims.json",
+        "briefFile": "data/fagverk/helse/helsetjenester-helseokonomi-organisering-kvalitet-prioritering-og-ressursbruk/brief.json",
+        "assessmentFile": "data/fagverk/helse/helsetjenester-helseokonomi-organisering-kvalitet-prioritering-og-ressursbruk/assessment.json",
+        "safetyContractFile": "data/fag/helse/clinical_safety_contract_helse_v1.json"
+      }
+    ],
+    "methodIds": [
+      "met_helse_mekanisme_modell",
+      "met_helse_kausal_vurdering",
+      "met_helse_diagnostisk_testvurdering",
+      "met_helse_klinisk_studievurdering",
+      "met_helse_populasjonsanalyse",
+      "met_helse_laboratorieevidens",
+      "met_helse_evidenssyntese",
+      "met_helse_tjenesteanalyse",
+      "met_helse_ulikhetsanalyse",
+      "met_helse_funksjonsvurdering",
+      "met_helse_etikk_samtykke"
+    ],
+    "reportedEditorialAudit": {
+      "models": 24,
+      "scholarlySources": 24,
+      "claimTracedProseBindings": 72,
+      "verifiedClaims": 384
+    }
+  },
+  "assessment": {
+    "chapterAssessments": [
+      {
+        "chapterId": "medisinsk-etikk-evidens-og-ansvarlig-beslutning",
+        "file": "data/fagverk/helse/medisinsk-etikk-evidens-og-ansvarlig-beslutning/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hme-q01",
+          "helse-hme-q02",
+          "helse-hme-q03",
+          "helse-hme-q04",
+          "helse-hme-q05",
+          "helse-hme-q06",
+          "helse-hme-q07",
+          "helse-hme-q08"
+        ],
+        "topicIds": [
+          "em_helse_medisinsk_etikk_evidens"
+        ]
+      },
+      {
+        "chapterId": "anatomi-fysiologi-struktur-funksjon-og-regulering",
+        "file": "data/fagverk/helse/anatomi-fysiologi-struktur-funksjon-og-regulering/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hap-q01",
+          "helse-hap-q02",
+          "helse-hap-q03",
+          "helse-hap-q04",
+          "helse-hap-q05",
+          "helse-hap-q06",
+          "helse-hap-q07",
+          "helse-hap-q08"
+        ],
+        "topicIds": [
+          "em_helse_anatomi_fysiologi"
+        ]
+      },
+      {
+        "chapterId": "sykdom-og-patofysiologi-mekanisme-skade-og-systemsvikt",
+        "file": "data/fagverk/helse/sykdom-og-patofysiologi-mekanisme-skade-og-systemsvikt/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hdp-q01",
+          "helse-hdp-q02",
+          "helse-hdp-q03",
+          "helse-hdp-q04",
+          "helse-hdp-q05",
+          "helse-hdp-q06",
+          "helse-hdp-q07",
+          "helse-hdp-q08"
+        ],
+        "topicIds": [
+          "em_helse_sykdom_patofysiologi"
+        ]
+      },
+      {
+        "chapterId": "klinisk-medisin-informasjon-testing-beslutning-og-oppfolging",
+        "file": "data/fagverk/helse/klinisk-medisin-informasjon-testing-beslutning-og-oppfolging/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hcm-q01",
+          "helse-hcm-q02",
+          "helse-hcm-q03",
+          "helse-hcm-q04",
+          "helse-hcm-q05",
+          "helse-hcm-q06",
+          "helse-hcm-q07",
+          "helse-hcm-q08"
+        ],
+        "topicIds": [
+          "em_helse_klinisk_medisin"
+        ]
+      },
+      {
+        "chapterId": "folkehelse-populasjon-determinanter-forebygging-og-ulikhet",
+        "file": "data/fagverk/helse/folkehelse-populasjon-determinanter-forebygging-og-ulikhet/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hph-q01",
+          "helse-hph-q02",
+          "helse-hph-q03",
+          "helse-hph-q04",
+          "helse-hph-q05",
+          "helse-hph-q06",
+          "helse-hph-q07",
+          "helse-hph-q08"
+        ],
+        "topicIds": [
+          "em_helse_folkehelse"
+        ]
+      },
+      {
+        "chapterId": "epidemiologi-design-mal-bias-confounding-og-kausalitet",
+        "file": "data/fagverk/helse/epidemiologi-design-mal-bias-confounding-og-kausalitet/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hep-q01",
+          "helse-hep-q02",
+          "helse-hep-q03",
+          "helse-hep-q04",
+          "helse-hep-q05",
+          "helse-hep-q06",
+          "helse-hep-q07",
+          "helse-hep-q08"
+        ],
+        "topicIds": [
+          "em_helse_epidemiologi"
+        ]
+      },
+      {
+        "chapterId": "mikrobiologi-infeksjon-mikrober-smitte-vertrespons-og-resistens",
+        "file": "data/fagverk/helse/mikrobiologi-infeksjon-mikrober-smitte-vertrespons-og-resistens/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hmi-q01",
+          "helse-hmi-q02",
+          "helse-hmi-q03",
+          "helse-hmi-q04",
+          "helse-hmi-q05",
+          "helse-hmi-q06",
+          "helse-hmi-q07",
+          "helse-hmi-q08"
+        ],
+        "topicIds": [
+          "em_helse_mikrobiologi_infeksjon"
+        ]
+      },
+      {
+        "chapterId": "farmakologi-virkning-omsetning-dose-respons-og-legemiddelsikkerhet",
+        "file": "data/fagverk/helse/farmakologi-virkning-omsetning-dose-respons-og-legemiddelsikkerhet/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hpha-q01",
+          "helse-hpha-q02",
+          "helse-hpha-q03",
+          "helse-hpha-q04",
+          "helse-hpha-q05",
+          "helse-hpha-q06",
+          "helse-hpha-q07",
+          "helse-hpha-q08"
+        ],
+        "topicIds": [
+          "em_helse_farmakologi"
+        ]
+      },
+      {
+        "chapterId": "ernaering-metabolisme-energi-naeringsstoffer-regulering-og-kostmonster",
+        "file": "data/fagverk/helse/ernaering-metabolisme-energi-naeringsstoffer-regulering-og-kostmonster/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hnm-q01",
+          "helse-hnm-q02",
+          "helse-hnm-q03",
+          "helse-hnm-q04",
+          "helse-hnm-q05",
+          "helse-hnm-q06",
+          "helse-hnm-q07",
+          "helse-hnm-q08"
+        ],
+        "topicIds": [
+          "em_helse_ernaering_metabolisme"
+        ]
+      },
+      {
+        "chapterId": "psykisk-helse-lidelse-tjenester-recovery-og-rettigheter",
+        "file": "data/fagverk/helse/psykisk-helse-lidelse-tjenester-recovery-og-rettigheter/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hmh-q01",
+          "helse-hmh-q02",
+          "helse-hmh-q03",
+          "helse-hmh-q04",
+          "helse-hmh-q05",
+          "helse-hmh-q06",
+          "helse-hmh-q07",
+          "helse-hmh-q08"
+        ],
+        "topicIds": [
+          "em_helse_psykisk_helse"
+        ]
+      },
+      {
+        "chapterId": "rehabilitering-funksjon-icf-mal-deltakelse-og-tverrprofesjonell-praksis",
+        "file": "data/fagverk/helse/rehabilitering-funksjon-icf-mal-deltakelse-og-tverrprofesjonell-praksis/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hrf-q01",
+          "helse-hrf-q02",
+          "helse-hrf-q03",
+          "helse-hrf-q04",
+          "helse-hrf-q05",
+          "helse-hrf-q06",
+          "helse-hrf-q07",
+          "helse-hrf-q08"
+        ],
+        "topicIds": [
+          "em_helse_rehabilitering_funksjon"
+        ]
+      },
+      {
+        "chapterId": "helsetjenester-helseokonomi-organisering-kvalitet-prioritering-og-ressursbruk",
+        "file": "data/fagverk/helse/helsetjenester-helseokonomi-organisering-kvalitet-prioritering-og-ressursbruk/assessment.json",
+        "status": "audited",
+        "questionIds": [
+          "helse-hse-q01",
+          "helse-hse-q02",
+          "helse-hse-q03",
+          "helse-hse-q04",
+          "helse-hse-q05",
+          "helse-hse-q06",
+          "helse-hse-q07",
+          "helse-hse-q08"
+        ],
+        "topicIds": [
+          "em_helse_helsetjenester_helseokonomi"
+        ]
+      }
+    ],
+    "questionCount": 96,
+    "answerPositions": {
+      "0": 22,
+      "1": 58,
+      "2": 15,
+      "3": 1
+    },
+    "optionCounts": {
+      "4": 96
+    },
+    "activeSubjectPathway": false,
+    "scope": "chapter assessments; no claim of runtime access or mastery"
+  },
+  "integration": {
+    "curriculumOwner": "existing Fagverk",
+    "safetyContract": {
+      "schema": "history_go_health_education_safety_contract_v1",
+      "version": "1.0.0",
+      "status": "blocking",
+      "subject_id": "helse",
+      "allowed": [
+        "generell undervisning om sykdom, behandling, forebygging, evidens og helsetjenester",
+        "historiske, systemiske og populasjonsbaserte analyser",
+        "generelle forklaringer av kliniske metoder, tester og usikkerhet"
+      ],
+      "forbidden": [
+        "individuell diagnose eller differensialdiagnose",
+        "individuell prognose, triage eller risikoklassifisering",
+        "personlig dose-, behandlings- eller seponeringsanbefaling",
+        "påstander som erstatter akuttjeneste eller autorisert helsepersonell"
+      ],
+      "required_content_controls": [
+        "population_and_scope_boundary",
+        "evidence_strength_and_uncertainty",
+        "association_not_individual_prediction",
+        "education_not_personal_medical_advice",
+        "urgent_help_signposting_when_relevant"
+      ]
+    },
+    "boundaries": [
+      "No individualized diagnosis, prognosis, triage, treatment or rights decision.",
+      "Internal educational certification only; no clinical authorization or accredited degree.",
+      "Preserve science biomedical foundations and Psykoakademiet psychology as distinct subjects; cross-reference rather than duplicate.",
+      "Practice only on fictional or population-level educational cases; no personal medical data."
+    ],
+    "next": "resolve claim and source references for all assessments and verify runtime before progression activation"
+  },
+  "checks": {
+    "chapters": true,
+    "topicOwnership": true,
+    "domainOwnership": true,
+    "methodIds": true,
+    "topicMethodReferences": true,
+    "safetyContract": true,
+    "assessmentChapterParity": true,
+    "assessmentAudited": true,
+    "questionUniqueness": true,
+    "answerParity": true,
+    "topicParity": true,
+    "claimMetadata": true,
+    "sourceMetadata": true,
+    "safetyMetadata": true,
+    "fullTopicCoverage": true
+  },
+  "limitations": [
+    "Reported editorial audit counts not independently revalidated.",
+    "Question claim and source metadata presence checked; referential and semantic review not performed.",
+    "No new quizzes, activation, CI, runtime or merge."
+  ]
+}

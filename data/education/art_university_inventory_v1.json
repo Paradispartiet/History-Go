@@ -1,0 +1,519 @@
+{
+  "schema": "history_go_art_university_inventory_v1",
+  "status": "draft_inventory",
+  "activation": "none",
+  "institutionId": "kunst",
+  "sources": {
+    "fagverk": {
+      "repository": "Paradispartiet/History-Go",
+      "ref": "e5a1c310758a7ea0419e80fd1eec5f8c4f89220d",
+      "registry": "data/fagverk/fagverk_registry.json",
+      "status": "data/fagverk/subject_status.json"
+    },
+    "artSchool": {
+      "repository": "Paradispartiet/History-Go",
+      "ref": "e5a1c310758a7ea0419e80fd1eec5f8c4f89220d",
+      "readme": "games/art-school/README.md",
+      "manifest": "games/art-school/data/manifest.json",
+      "seeds": [
+        "games/art-school/data/seed/artists.json",
+        "games/art-school/data/seed/art-places.json",
+        "games/art-school/data/seed/artworks.json",
+        "games/art-school/data/seed/eras.json",
+        "games/art-school/data/seed/techniques.json",
+        "games/art-school/data/seed/tasks.json"
+      ]
+    },
+    "jewelry": {
+      "repository": "Paradispartiet/Kunstakademiet",
+      "ref": "240561b7429a6b825f0da7cf979a377829180b66",
+      "readme": "README.md",
+      "entry": "smykkeverksted/index.html",
+      "curriculum": "smykkeverksted/curriculum.js",
+      "academy": "smykkeverksted/academy.js",
+      "claimAudit": "smykkeverksted/quality/v3-claim-audit.json",
+      "sourceAudit": "smykkeverksted/quality/v3-source-audit.json"
+    }
+  },
+  "fagverk": {
+    "chapters": [
+      {
+        "id": "felt-og-institusjon",
+        "file": "data/fagverk/kunst/felt-og-institusjon.json",
+        "emneIds": [
+          "em_kunst_institusjoner_kanon",
+          "em_kunst_okonomi_og_finansiering",
+          "em_kunst_utdanning_og_rekruttering",
+          "em_kunst_distribusjon_og_plattformisering"
+        ]
+      },
+      {
+        "id": "produksjon-og-praksis",
+        "file": "data/fagverk/kunst/produksjon-og-praksis.json",
+        "emneIds": [
+          "em_kunst_undergrunn_selvorganisert",
+          "em_kunst_arbeidsformer_og_prosess",
+          "em_kunst_teknologi_og_materialitet",
+          "em_kunst_materialitet_teknikk_handverk",
+          "em_kunst_kunstnerokonomi_og_prekaritet"
+        ]
+      },
+      {
+        "id": "estetisk-sprak-og-form",
+        "file": "data/fagverk/kunst/estetisk-sprak-og-form.json",
+        "emneIds": [
+          "em_kunst_representasjon_og_abstraksjon",
+          "em_kunst_sjanger_stil_og_posisjonering",
+          "em_kunst_konseptkunst_og_formalisme",
+          "em_kunst_originalitet_og_referanse"
+        ]
+      },
+      {
+        "id": "makt-og-legitimitet",
+        "file": "data/fagverk/kunst/makt-og-legitimitet.json",
+        "emneIds": [
+          "em_kunst_politisk_kunst_aktivisme",
+          "em_kunst_kvalitet_kritikk_og_symbolsk_kapital",
+          "em_kunst_institusjonskritikk_og_representasjon"
+        ]
+      },
+      {
+        "id": "publikum-og-offentlighet",
+        "file": "data/fagverk/kunst/publikum-og-offentlighet.json",
+        "emneIds": [
+          "em_kunst_offentlig_kunst_monumenter",
+          "em_kunst_publikum_klasse_og_kapital",
+          "em_kunst_digital_offentlighet_og_resepsjon"
+        ]
+      },
+      {
+        "id": "tid-og-transformasjon",
+        "file": "data/fagverk/kunst/tid-og-transformasjon.json",
+        "emneIds": [
+          "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "em_kunst_hverdagsestetikk"
+        ]
+      }
+    ],
+    "documentedCounts": {
+      "chapters": 6,
+      "topics": 21,
+      "modules": 18,
+      "paragraphs": 162,
+      "claims": 140,
+      "sourceRecords": 100,
+      "methods": 21
+    }
+  },
+  "artSchool": {
+    "institutionChildId": "kunstakademiet",
+    "status": "planning_seed_not_runtime",
+    "seedCounts": {
+      "artists": 3,
+      "art-places": 3,
+      "artworks": 3,
+      "eras": 3,
+      "techniques": 5,
+      "tasks": 3
+    },
+    "taskLinks": [
+      {
+        "id": "task-observe-munch-lines",
+        "type": "observation",
+        "chapterCandidates": [
+          "estetisk-sprak-og-form"
+        ],
+        "review": "pending"
+      },
+      {
+        "id": "task-sketch-vigeland-form",
+        "type": "sketch",
+        "chapterCandidates": [
+          "produksjon-og-praksis",
+          "estetisk-sprak-og-form"
+        ],
+        "review": "pending"
+      },
+      {
+        "id": "task-analyse-backer-light",
+        "type": "analysis",
+        "chapterCandidates": [
+          "estetisk-sprak-og-form"
+        ],
+        "review": "pending"
+      }
+    ],
+    "unresolvedManifestPaths": [
+      "games/art-school/data/source_index.json",
+      "games/art-school/data/tracks.json",
+      "games/art-school/data/assignments.json",
+      "games/art-school/data/progression_rules.json"
+    ],
+    "next": "Use existing canonical artwork/place/person identities before publication; build assessment and portfolio evidence without copying collections."
+  },
+  "jewelry": {
+    "institutionChildId": "smykkeverkstedet",
+    "actualRepoOwner": "Paradispartiet/Kunstakademiet",
+    "relationship": "school under proposed Kunstuniversitetet; source repository unchanged",
+    "reportedPublishedCounts": {
+      "books": 29,
+      "v3Chapters": 290,
+      "v3Cases": 290,
+      "ordinaryQuestions": 1338,
+      "v3Questions": 870,
+      "totalQuestions": 2208
+    },
+    "claimAuditCounts": {
+      "chapters": 290,
+      "quizItems": 870,
+      "chaptersWithSourceOrTextCorrection": 32,
+      "chaptersWithSelectedChecks": 4,
+      "chaptersFullyClaimReviewed": 190,
+      "quizItemsFullyReviewed": 570,
+      "chaptersPartiallyClaimReviewed": 0,
+      "chaptersWithParagraphReview": 190,
+      "paragraphsReviewed": 760
+    },
+    "sourceAuditCounts": {
+      "chapters": 290,
+      "uniqueUrls": 121,
+      "referencePlacements": 580,
+      "openedAndScopeReviewed": 116,
+      "referencePlacementsCovered": 560,
+      "chaptersWithAtLeastOneReviewedSource": 290,
+      "claimLevelReviewComplete": 0
+    },
+    "bookGroupIds": [
+      "atelier",
+      "business",
+      "calculation",
+      "composition",
+      "construction",
+      "final",
+      "foundation-beads",
+      "foundation-bench",
+      "foundation-brand",
+      "foundation-casting",
+      "foundation-chains",
+      "foundation-design",
+      "foundation-economy",
+      "foundation-enamel",
+      "foundation-engraving",
+      "foundation-filigree",
+      "foundation-forming",
+      "foundation-foundationExams",
+      "foundation-gemology",
+      "foundation-lapidary",
+      "foundation-lexicon",
+      "foundation-necklace",
+      "foundation-photo",
+      "foundation-school",
+      "foundation-sets",
+      "foundation-styles",
+      "operations",
+      "ornaments",
+      "production"
+    ],
+    "existingCurriculumModules": [
+      {
+        "key": "school",
+        "label": "Grunnkurs",
+        "target": 18,
+        "route": "school",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "lexicon",
+        "label": "Smykkeleksikon",
+        "target": 38,
+        "route": "lexicon",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "design",
+        "label": "Designoppdrag",
+        "target": 4,
+        "route": "practice",
+        "fagverkChapterCandidate": "estetisk-sprak-og-form",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "bench",
+        "label": "Gullsmedbenken – arbeidstrinn",
+        "target": 46,
+        "route": "bench",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "styles",
+        "label": "Stilhistorie",
+        "target": 9,
+        "route": "styles",
+        "fagverkChapterCandidate": "tid-og-transformasjon",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "economy",
+        "label": "Materialøkonomi",
+        "target": 6,
+        "route": "economy",
+        "fagverkChapterCandidate": "felt-og-institusjon",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "foundationExams",
+        "label": "Grunnkompetanse – prøveoppgaver",
+        "target": 12,
+        "route": "academy",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "brand",
+        "label": "Merkevare",
+        "target": 6,
+        "route": "brand",
+        "fagverkChapterCandidate": "felt-og-institusjon",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "photo",
+        "label": "Fotostudio",
+        "target": 4,
+        "route": "photo",
+        "fagverkChapterCandidate": "estetisk-sprak-og-form",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "beads",
+        "label": "Perleverksted",
+        "target": 6,
+        "route": "beads",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "gemology",
+        "label": "Edelstensakademiet",
+        "target": 27,
+        "route": "gemology",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "lapidary",
+        "label": "Edelstensliperi",
+        "target": 11,
+        "route": "lapidary",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "enamel",
+        "label": "Emaljeverksted",
+        "target": 11,
+        "route": "enamel",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "engraving",
+        "label": "Gravering og relieff",
+        "target": 11,
+        "route": "engraving",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "filigree",
+        "label": "Filigran og granulasjon",
+        "target": 11,
+        "route": "filigree",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "forming",
+        "label": "Metallforming",
+        "target": 11,
+        "route": "forming",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "casting",
+        "label": "Støpeverksted",
+        "target": 11,
+        "route": "casting",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "chains",
+        "label": "Kjede og lenker",
+        "target": 11,
+        "route": "chains",
+        "fagverkChapterCandidate": "produksjon-og-praksis",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "necklace",
+        "label": "Halskjedestudio",
+        "target": 9,
+        "route": "necklace",
+        "fagverkChapterCandidate": "estetisk-sprak-og-form",
+        "mappingStatus": "proposed_not_semantically_audited"
+      },
+      {
+        "key": "sets",
+        "label": "Kolleksjonsverksted",
+        "target": 9,
+        "route": "collection-set",
+        "fagverkChapterCandidate": "estetisk-sprak-og-form",
+        "mappingStatus": "proposed_not_semantically_audited"
+      }
+    ],
+    "existingFoundationLevels": [
+      {
+        "id": "grunnkurs",
+        "title": "Smykkeelev",
+        "requirements": {
+          "school": 6,
+          "lexicon": 8
+        },
+        "questionCount": 3
+      },
+      {
+        "id": "design",
+        "title": "Digital smykkedesigner",
+        "requirements": {
+          "school": 12,
+          "lexicon": 16,
+          "design": 4,
+          "styles": 3
+        },
+        "questionCount": 3
+      },
+      {
+        "id": "handverk",
+        "title": "Håndverksstudent",
+        "requirements": {
+          "school": 18,
+          "lexicon": 30,
+          "design": 4,
+          "bench": 5,
+          "styles": 6
+        },
+        "questionCount": 3
+      },
+      {
+        "id": "kolleksjon",
+        "title": "Kolleksjonsdesigner",
+        "requirements": {
+          "school": 18,
+          "lexicon": 38,
+          "design": 4,
+          "bench": 5,
+          "styles": 9,
+          "economy": 6,
+          "portfolio": 3
+        },
+        "questionCount": 3
+      }
+    ],
+    "existingSpecializations": [
+      {
+        "id": "gem",
+        "title": "Edelstein og slip",
+        "moduleKeys": [
+          "gemology",
+          "lapidary"
+        ],
+        "questionCount": 4
+      },
+      {
+        "id": "metal",
+        "title": "Metallkunst og gullsmedteknikk",
+        "moduleKeys": [
+          "bench",
+          "enamel",
+          "engraving",
+          "filigree",
+          "forming",
+          "casting"
+        ],
+        "questionCount": 4
+      },
+      {
+        "id": "composition",
+        "title": "Lenker, perler og kolleksjonsdesign",
+        "moduleKeys": [
+          "design",
+          "styles",
+          "beads",
+          "chains",
+          "necklace",
+          "sets"
+        ],
+        "questionCount": 4
+      },
+      {
+        "id": "business",
+        "title": "Smykkeøkonomi og presentasjon",
+        "moduleKeys": [
+          "economy",
+          "brand",
+          "photo"
+        ],
+        "questionCount": 4
+      }
+    ],
+    "existingFinalExam": {
+      "id": "final",
+      "title": "Helhetlig smykkedesign – avsluttende prøve",
+      "moduleKeys": [
+        "school",
+        "lexicon",
+        "design",
+        "bench",
+        "styles",
+        "economy",
+        "foundationExams",
+        "brand",
+        "photo",
+        "beads",
+        "gemology",
+        "lapidary",
+        "enamel",
+        "engraving",
+        "filigree",
+        "forming",
+        "casting",
+        "chains",
+        "necklace",
+        "sets"
+      ],
+      "questionCount": 6
+    },
+    "assessmentRule": "preserve existing 100 percent pass and prerequisite rules; do not apply Football School draft threshold",
+    "limitations": "Digital learning only; not proof of practical jewelry competence, safe independent workshop operation, production CAD, or accredited qualification."
+  },
+  "policy": {
+    "curriculumOwner": "existing_fagverk",
+    "noDuplicateContent": true,
+    "noStorageMigration": true,
+    "localPortfolioPrivateByDefault": true,
+    "academicProgressOnly": true,
+    "externalCredentials": false,
+    "activation": "none"
+  },
+  "next": [
+    "Confirm organizational names and distinguish Kunstakademiet repository from planned Kunstskolen game and existing Smykkeverkstedet.",
+    "Semantically review chapter candidates and cross-link economy to naeringsliv where appropriate; retain kunst as primary home.",
+    "Map V3 book IDs and existing certificates to educational outcomes, using existing source audits; do not duplicate questions.",
+    "Review missing Art School manifest paths and existing quiz/Knowledge contracts before creating any active learning packages."
+  ]
+}

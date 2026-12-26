@@ -1,0 +1,275 @@
+{
+  "schema": "history_go_education_institutions_v1",
+  "version": "0.1.0",
+  "status": "proposal",
+  "sourceContracts": {
+    "categories": "data/categories/category_contract.json",
+    "badges": "data/badges/index.json",
+    "subjectManifest": "data/fag/fag_manifest.json",
+    "fagverkPortal": "data/fagverk/fagverk_portal.json",
+    "fagverkRegistry": "data/fagverk/fagverk_registry.json",
+    "subjectStatus": "data/fagverk/subject_status.json"
+  },
+  "policy": {
+    "oneRootPerCanonicalSubject": true,
+    "rootMayBeUniversityAcademyOrSchool": true,
+    "childrenOptional": true,
+    "curriculumOwner": "existing_fagverk",
+    "activation": "none",
+    "credentials": "internal_learning_only",
+    "externalProjectsRequireInventoryBeforeActivation": true
+  },
+  "institutions": [
+    {
+      "id": "by",
+      "subjectId": "by",
+      "name": "Arkitekturuniversitetet",
+      "type": "university",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "historie",
+      "subjectId": "historie",
+      "name": "Historieuniversitetet",
+      "type": "university",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "kunst",
+      "subjectId": "kunst",
+      "name": "Kunstuniversitetet",
+      "type": "university",
+      "nameStatus": "proposed",
+      "children": [
+        {
+          "id": "kunstakademiet",
+          "name": "Kunstakademiet",
+          "type": "academy",
+          "inventoryStatus": "existing_project"
+        },
+        {
+          "id": "smykkeverkstedet",
+          "name": "Smykkeverkstedet",
+          "type": "school",
+          "inventoryStatus": "existing_project"
+        }
+      ]
+    },
+    {
+      "id": "litteratur",
+      "subjectId": "litteratur",
+      "name": "Språk- og litteraturuniversitetet",
+      "type": "university",
+      "nameStatus": "proposed",
+      "children": [
+        {
+          "id": "skrivekunstakademiet",
+          "name": "Skrivekunstakademiet",
+          "type": "academy",
+          "inventoryStatus": "existing_project"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "subjectId": "media",
+      "name": "Medieakademiet",
+      "type": "academy",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "musikk",
+      "subjectId": "musikk",
+      "name": "Musikkuniversitetet",
+      "type": "university",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "naeringsliv",
+      "subjectId": "naeringsliv",
+      "name": "Handelshøyskolen",
+      "type": "school",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "natur",
+      "subjectId": "natur",
+      "name": "Naturuniversitetet",
+      "type": "university",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "politikk",
+      "subjectId": "politikk",
+      "name": "Samfunnsuniversitetet",
+      "type": "university",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "psykologi",
+      "subjectId": "psykologi",
+      "name": "Psykoakademiet",
+      "type": "academy",
+      "nameStatus": "existing_project",
+      "children": []
+    },
+    {
+      "id": "helse",
+      "subjectId": "helse",
+      "name": "Medisinuniversitetet",
+      "type": "university",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "utdanning",
+      "subjectId": "utdanning",
+      "name": "Pedagogikkakademiet",
+      "type": "academy",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "religion",
+      "subjectId": "religion",
+      "name": "Religionsakademiet",
+      "type": "academy",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "scenekunst",
+      "subjectId": "scenekunst",
+      "name": "Scenekunstakademiet",
+      "type": "academy",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "sport",
+      "subjectId": "sport",
+      "name": "Idrettsuniversitetet",
+      "type": "university",
+      "nameStatus": "proposed",
+      "children": [
+        {
+          "id": "fotballskolen",
+          "name": "Fotballskolen",
+          "type": "school",
+          "inventoryStatus": "proposed_umbrella"
+        }
+      ]
+    },
+    {
+      "id": "subkultur",
+      "subjectId": "subkultur",
+      "name": "Subkulturakademiet",
+      "type": "academy",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "vitenskap",
+      "subjectId": "vitenskap",
+      "name": "Vitenskapsuniversitetet",
+      "type": "university",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "filosofi",
+      "subjectId": "filosofi",
+      "name": "Filosofiakademiet",
+      "type": "academy",
+      "nameStatus": "proposed",
+      "children": []
+    },
+    {
+      "id": "film_tv",
+      "subjectId": "film_tv",
+      "name": "Filmakademiet",
+      "type": "academy",
+      "nameStatus": "proposed",
+      "children": []
+    }
+  ],
+  "resourceCandidates": [
+    {
+      "institutionId": "sport",
+      "schoolId": "fotballskolen",
+      "resources": [
+        "Fotballteori",
+        "Fotballboken",
+        "Football Manager"
+      ],
+      "status": "inventory_pending"
+    },
+    {
+      "institutionId": "psykologi",
+      "resources": [
+        "Psykoakademiets eksisterende undervisning og spørsmålsbank"
+      ],
+      "status": "inventory_pending"
+    },
+    {
+      "institutionId": "kunst",
+      "schoolId": "kunstakademiet",
+      "resources": [
+        "Kunstakademiets undervisning"
+      ],
+      "status": "inventory_pending"
+    },
+    {
+      "institutionId": "kunst",
+      "schoolId": "smykkeverkstedet",
+      "resources": [
+        "Smykkeverkstedets fagbøker og tester"
+      ],
+      "status": "inventory_pending"
+    },
+    {
+      "institutionId": "litteratur",
+      "schoolId": "skrivekunstakademiet",
+      "resources": [
+        "Skrivekunstakademiets utdanninger"
+      ],
+      "status": "inventory_pending"
+    },
+    {
+      "institutionId": "litteratur",
+      "resources": [
+        "Språkatlaset"
+      ],
+      "status": "inventory_pending"
+    },
+    {
+      "institutionId": "film_tv",
+      "resources": [
+        "Film Producer"
+      ],
+      "status": "inventory_pending"
+    },
+    {
+      "institutionId": "religion",
+      "resources": [
+        "Religionsatlaset"
+      ],
+      "status": "inventory_pending"
+    },
+    {
+      "institutionId": "natur",
+      "resources": [
+        "Finn Fauna",
+        "Finn Flora"
+      ],
+      "status": "inventory_pending"
+    }
+  ]
+}

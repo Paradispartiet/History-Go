@@ -1,0 +1,987 @@
+{
+  "schema": "history_go_film_academy_knowledge_identity_review_phase36_v1",
+  "status": "editorial_review_not_canonical_registration",
+  "activation": "none",
+  "sourceRef": "8ae5be29dce7a1f2cd4d13996df783715695bf4e",
+  "source": "data/education/film_academy_knowledge_identity_preflight_v1.json",
+  "counts": {
+    "questions": 14,
+    "reviewedLinks": 52,
+    "related_distinct": 22,
+    "lexical_only": 29,
+    "reuse_candidate": 1,
+    "distinctNewCandidates": 13,
+    "reuseCandidates": 1,
+    "permanentNewIds": 0
+  },
+  "scope": {
+    "registries": [
+      {
+        "path": "data/knowledge/knowledge_units.generated.json",
+        "count": 11793
+      },
+      {
+        "path": "data/knowledge/subjects/by/knowledge_units.generated.json",
+        "count": 28
+      },
+      {
+        "path": "data/knowledge/subjects/historie/knowledge_units.generated.json",
+        "count": 30
+      },
+      {
+        "path": "data/knowledge/subjects/litteratur/knowledge_units.generated.json",
+        "count": 654
+      },
+      {
+        "path": "data/knowledge/subjects/scenekunst/knowledge_units.generated.json",
+        "count": 28
+      },
+      {
+        "path": "data/knowledge/subjects/subkultur/knowledge_units.generated.json",
+        "count": 180
+      }
+    ],
+    "uniqueUnits": 12713,
+    "comparisons": 177982,
+    "method": "Reproduce all phase-35 keyword hits without the previous 15-hit output cap, then editorially adjudicate each hit. This is not an exhaustive semantic search of all claims."
+  },
+  "reuseContract": {
+    "existingUnitId": "ku_litteratur_fortelleren_er_den_tekst_025e0ab87f",
+    "existingSubjectId": "litteratur",
+    "existingClaim": "Fortelleren er den tekstlige instansen som presenterer fortellingen, mens fokalisering beskriver hvordan informasjon filtreres gjennom et perspektiv.",
+    "existingEmneIds": [
+      "em_lit_poetikk_bevissthetsfremstilling_polyfoni"
+    ],
+    "existingFocalizationConceptId": "co_litteratur_fokalisering_2a4abf70d1",
+    "existingFocalizationTermId": "term_litteratur_fokalisering_2a4abf70d1",
+    "proposedFilmEmneId": "em_film_tv_fokalisering_synsvinkel_og_kunnskapsfordeling",
+    "issue": "Existing generator merges emne_ids into the first unit owner if explicit ID and normalized claim match; a changed canonical claim with reused ID throws an ID collision. Cross-subject reference-only binding must preserve original canonical claim, subject and registry ownership. Need test that Fagverk film emne links and Knowledge runtime do not reclassify the original or generate a competing ID.",
+    "productionAllowed": false
+  },
+  "nextGate": {
+    "newCandidates": "Use the existing generator with an explicitly validated Knowledge-only subject staging input; current allowlist is for 3-set place candidates and requires stable IDs and reviewed sources. Do not bypass it or activate manifest. Existing generator and registry untouched.",
+    "remainingQuestionReview": "Eleven questions outside initial batch remain outside scope.",
+    "ci": "not_run",
+    "registryWrites": 0
+  },
+  "rows": [
+    {
+      "questionId": "fa_draft_form_bilde_1",
+      "emneId": "em_film_tv_animasjon_bevegelse_design_og_tidsdannelse",
+      "claimId": "ftv-af-pc-01",
+      "proposedAtomicClaim": "Bildehastighet og bilde-for-bilde-konstruksjon kan endre den framstilte bevegelsens tempo og varighet.",
+      "title": "Bildehastighet og animert bevegelse",
+      "unitType": "method",
+      "termDefinitionCandidates": [
+        {
+          "label": "Bildehastighet",
+          "definition": "Antall bilder som registreres eller vises per tidsenhet."
+        },
+        {
+          "label": "Stop-motion",
+          "definition": "Animasjon ved å fotografere motivet bilde for bilde mellom fysiske endringer."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Rate",
+          "basis": "Opptaksfrekvens og bilde-for-bilde-endringer påvirker hvordan bevegelsen avspilles.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [
+        {
+          "existingKnowledgeUnitId": "ku_kunst_kunstnerne_arbeider_blan_efa647d2a3",
+          "existingSubject": "kunst",
+          "existingClaim": "Kunstnerne arbeider blant annet med foto, video, animasjon og performance.",
+          "matchedKeywords": [
+            "animasjon"
+          ],
+          "classification": "related_distinct",
+          "reason": "Arts practice names animation as one medium; no frame-rate or duration mechanism."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_scenekunst_teater_manu_26",
+          "existingSubject": "scenekunst",
+          "existingClaim": "Oppsetningen var dokumentert som et samspill mellom levende utøvere og animasjon; konkrete scenevalg krever bilde eller opptak for nærmere analyse.",
+          "matchedKeywords": [
+            "animasjon"
+          ],
+          "classification": "related_distinct",
+          "reason": "Stage performance combines live performers and animation; no account of frame timing."
+        }
+      ],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_form_bilde_2",
+      "emneId": "em_film_tv_mise_en_scene_og_bildekomposisjon",
+      "claimId": "ftv-af-pc-13",
+      "proposedAtomicClaim": "Mise-en-scène omfatter organiseringen av dekor, lys og figurplassering i det framstilte rommet.",
+      "title": "Mise-en-scène",
+      "unitType": "definition",
+      "termDefinitionCandidates": [
+        {
+          "label": "Mise-en-scène",
+          "definition": "Organisering av de sceniske elementene som framstilles foran kameraet."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+          "locator": "Mise-en-scene; Decor; Lighting",
+          "basis": "Kilden forklarer romlige relasjoner, lys og dekor som virkemidler.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [
+        {
+          "existingKnowledgeUnitId": "ku_by_hallen_ble_dekorert_med__ee46f8daf9",
+          "existingSubject": "by",
+          "existingClaim": "Hallen ble dekorert med nazistiske bannere under besøket i november 1940.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Historical station decoration, not composition within a film shot."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_by_kritikken_mot_gr_nland_b_870d1bd767",
+          "existingSubject": "by",
+          "existingClaim": "Kritikken mot Grønland Basar gikk nettopp ut på at stedet forsøkte å selge et ferdig, trygt og dekorativt bilde av Grønlands flerkulturelle liv.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Metaphorical decorative representation of urban diversity."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_by_odd_tandbergs_relieffer__3b5a1e793f",
+          "existingSubject": "by",
+          "existingClaim": "Odd Tandbergs relieffer og senere glassdekorasjoner viser at også et hardt overgangssted kan bære et eget kunstlag.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Public artwork in a transport setting, not film staging."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_de_tre_l_ene_viste_til_d_c029564af6",
+          "existingSubject": "historie",
+          "existingClaim": "De tre L-ene viste til dronning Louise og to andre kvinnelige gjester i kongefamilien som også het Louise.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Monogram iconography on a historical building."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_emanuel_vigeland_dekorer_3183717848",
+          "existingSubject": "historie",
+          "existingClaim": "Emanuel Vigeland dekorerte Gamle kapell med fresker i 1923.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Authorship and date of chapel frescoes."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_forsvarsbygg_beskriver_e_32e80f6e49",
+          "existingSubject": "historie",
+          "existingClaim": "Forsvarsbygg beskriver en sprengstoffaksjon under okkupasjonen som gjorde stor skade på dekorative stukktak.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Historical damage to ornamental ceilings."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_hugo_lous_mohr_malte_tak_59d9acbefd",
+          "existingSubject": "historie",
+          "existingClaim": "Hugo Lous Mohr malte takdekoren i 1936–1950; motivene bygger på trosbekjennelsen, men maleriene er moderne, ikke originale barokkmalerier.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Authorship, dating and theology of cathedral decoration."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_paulus_kirke_15",
+          "existingSubject": "historie",
+          "existingClaim": "Rehabiliteringen gjenskapte eldre veggdekor fra arbeidene i 1917–1918.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Reconstruction of historical wall ornament."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_restaureringene_under_an_e0fc9248d9",
+          "existingSubject": "historie",
+          "existingClaim": "Restaureringene under antikvarisk tilsyn tok utgangspunkt i spor etter eldre farger, veggdekor og tapeter.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Restoration method for period interiors."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_musikk_oslo_byleksikon_daterer__493441658a",
+          "existingSubject": "musikk",
+          "existingClaim": "Oslo byleksikon daterer Inger Sitters veggdekorasjon i Sentrum kinos vestibyle til 1956.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Artwork dated in cinema foyer, not screen composition."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_naeringsliv_alf_rolfsen_dekorerte_ek_a609df8d26",
+          "existingSubject": "naeringsliv",
+          "existingClaim": "Alf Rolfsen dekorerte ekspedisjonshallen i 1922.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Historical authorship of hall decoration."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_naeringsliv_dekoren_er_et_konkret_ve_c83f5d5ffb",
+          "existingSubject": "naeringsliv",
+          "existingClaim": "Dekoren er et konkret verne- og identitetselement som må håndteres i vedlikehold, rehabilitering og kommunikasjon av stedet.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Conservation and maintenance of facade ornament."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_naeringsliv_targetet_b_r_leses_som_e_7448ea3877",
+          "existingSubject": "naeringsliv",
+          "existingClaim": "Targetet bør leses som en kildekorrigert bryggeri-/mineralvannslinje, ikke som 1843-østkanttarget slik place-filen antyder.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Historic brewery identity; decoration keyword not the claim."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_politikk_slottet_20",
+          "existingSubject": "politikk",
+          "existingClaim": "Dekorerte spisesalene",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Historical decorator of palace dining rooms."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_politikk_slottet_21",
+          "existingSubject": "politikk",
+          "existingClaim": "Dekorerte Fugleværelset",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Historical decorator of palace room."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_sport_oscar_mathisens_premier__daadf0c9b1",
+          "existingSubject": "sport",
+          "existingClaim": "Oscar Mathisens premier er ikke bare dekorasjoner.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Sports trophies as memorabilia, not film form."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_vitenskap_den_gamle_festsalen_ligg_c2f31f324c",
+          "existingSubject": "vitenskap",
+          "existingClaim": "Den gamle festsalen ligger i Domus Academica og har et halvrundt, dekorert auditorium.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Architectural description of university auditorium."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_dette_er_en_interi_rstil_f12a98439e",
+          "existingSubject": "historie",
+          "existingClaim": "Dette er en interiørstil, ikke husets ytre dragestil.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Distinguishes interior and exterior architecture styles."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_holm_munthe_var_arkitekt_623ebee549",
+          "existingSubject": "historie",
+          "existingClaim": "Holm Munthe var arkitekten for hovedrestaurantens opprinnelige bygg, ikke kunstneren bak denne romdekorasjonen.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Historical attribution of room decoration."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_peisestua_i_andre_etasje_01ee9cb328",
+          "existingSubject": "historie",
+          "existingClaim": "Peisestua i andre etasje er beskrevet som dekorert med romansk ornamentikk og viser et annet estetisk lag enn eksteriørets dragestil.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Architectural ornament and style layers."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_rommets_dekorative_maler_76ec60d812",
+          "existingSubject": "historie",
+          "existingClaim": "Rommets dekorative malerier ble utført av Ulrik Hendriksen.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Attribution of room murals."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_styrerommet_fikk_if_lge__0bd4b3f661",
+          "existingSubject": "historie",
+          "existingClaim": "Styrerommet fikk ifølge restaurantens historikk dekorasjon i norsk bonderokokko, med malte visdomsord og ornamenter.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Historical interior design and decoration."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_historie_ulrik_hendriksen_malte_s_5f9d6c630a",
+          "existingSubject": "historie",
+          "existingClaim": "Ulrik Hendriksen malte Styrerommet.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Attribution of restaurant room painting."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_litteratur_camilla_collett_statuen__59320d2b8d",
+          "existingSubject": "litteratur",
+          "existingClaim": "Camilla Collett-statuen skal leses som litterært minne og offentlig kvinnesakshistorie, ikke bare som parkdekor.",
+          "matchedKeywords": [
+            "dekor"
+          ],
+          "classification": "lexical_only",
+          "reason": "Literary monument as public memory rather than park ornament."
+        }
+      ],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_form_bilde_3",
+      "emneId": "em_film_tv_digitale_bilder_vfx_og_syntetisk_realisme",
+      "claimId": "ftv-af-pc-09",
+      "proposedAtomicClaim": "Gravity kombinerer fotograferte skuespillere og animasjon i sammenhengende framstilte rom.",
+      "title": "Syntetisk og fotografert bilde i Gravity",
+      "unitType": "fact",
+      "termDefinitionCandidates": [
+        {
+          "label": "Visuelle effekter",
+          "definition": "Teknikker som endrer eller skaper bildeelementer utover det direkte fotograferte motivet."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.oscars.org/events/deconstructing-gravity",
+          "locator": "Event report, paragraphs on live action, animation and lighting matching",
+          "basis": "Produksjonsrapporten dokumenterer kombinasjon av fotograferte skuespillere, animasjon og dataskapt rom.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_form_bilde_4",
+      "emneId": "em_film_tv_utsnitt_linse_kamerabevegelse_og_blokkering",
+      "claimId": "ftv-af-pc-19",
+      "proposedAtomicClaim": "Kamerabevegelse, figurbevegelse og optiske valg er analytisk forskjellige variabler.",
+      "title": "Kamera, figur og optikk",
+      "unitType": "comparison",
+      "termDefinitionCandidates": [
+        {
+          "label": "Blokkering",
+          "definition": "Planlagt plassering og bevegelse av figurer i scenens rom."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Quality: Telephoto shot and Zoom shot; Framing: Following shot",
+          "basis": "Optisk endring og kameraforflytning kan skilles fra motivets bevegelse.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [
+        {
+          "existingKnowledgeUnitId": "ku_by_bedre_optikk_og_skjermin_20c93e2d02",
+          "existingSubject": "by",
+          "existingClaim": "Bedre optikk og skjerming av lyssektorer hjalp sjøfarende med å forstå trygg og utrygg seilingsretning.",
+          "matchedKeywords": [
+            "optikk"
+          ],
+          "classification": "lexical_only",
+          "reason": "Optics in lighthouse navigation, not variables of motion-picture image construction."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_by_hos_cullen_er_ikke_utsyn_243a356297",
+          "existingSubject": "by",
+          "existingClaim": "Hos Cullen er ikke utsyn bare optikk; de er del av byens dramatiske oppbygning.",
+          "matchedKeywords": [
+            "optikk"
+          ],
+          "classification": "related_distinct",
+          "reason": "Urban visual analysis of views; no distinction between camera motion, actor blocking and optical choices."
+        }
+      ],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_form_bilde_5",
+      "emneId": "em_film_tv_bildeformat_skjermflate_og_audiovisuell_materialitet",
+      "claimId": "ftv-af-pc-07",
+      "proposedAtomicClaim": "Beskjæring kan endre hvilke elementer og romlige relasjoner som er synlige i bildet.",
+      "title": "Beskjæring og komposisjon",
+      "unitType": "cause_effect",
+      "termDefinitionCandidates": [
+        {
+          "label": "Beskjæring",
+          "definition": "Fjerning av deler av bildeflaten ved valg av et mindre utsnitt."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Section 2: Framing; Aspect ratio",
+          "basis": "Sammenligning av to bildeutsnitt dokumenterer hvordan beskjæring påvirker synlig komposisjon.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [
+        {
+          "existingKnowledgeUnitId": "ku_by_bildene_er_tatt_fra_ulik_f02c72ddea",
+          "existingSubject": "by",
+          "existingClaim": "Bildene er tatt fra ulike ståsteder og utsnitt.",
+          "matchedKeywords": [
+            "utsnitt"
+          ],
+          "classification": "related_distinct",
+          "reason": "Photographs from differing vantage points and framing; not the controlled cropping of a fixed image."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_by_fotografiets_utsnitt_og__9648c40ea3",
+          "existingSubject": "by",
+          "existingClaim": "Fotografiets utsnitt og tidspunkt begrenser konklusjonene.",
+          "matchedKeywords": [
+            "utsnitt"
+          ],
+          "classification": "related_distinct",
+          "reason": "Photographic framing limits historical inference; distinct from compositional change due to cropping."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_by_med_tydelig_caveat_om_ul_2dcd79e002",
+          "existingSubject": "by",
+          "existingClaim": "Med tydelig caveat om ulikt ståsted, utsnitt og datering.",
+          "matchedKeywords": [
+            "utsnitt"
+          ],
+          "classification": "related_distinct",
+          "reason": "Caveats about viewpoint and dating; not a claim about visible relations under cropping."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_by_stedet_fungerer_som_et_l_74f514a95c",
+          "existingSubject": "by",
+          "existingClaim": "Stedet fungerer som et lite komprimert utsnitt av Grønlands historie: marked, kontroll, hverdagsliv og nyere kommersialisering i én og samme byblokk.",
+          "matchedKeywords": [
+            "utsnitt"
+          ],
+          "classification": "lexical_only",
+          "reason": "Metaphorical slice of urban history."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_media_fotografienes_utsnitt_se_da5f069600",
+          "existingSubject": "media",
+          "existingClaim": "Fotografienes utsnitt setter en grense for hva de dokumenterer.",
+          "matchedKeywords": [
+            "utsnitt"
+          ],
+          "classification": "related_distinct",
+          "reason": "Limits of photographic documentary evidence; compositional effects of cropping are separate."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_musikk_artikkelen_st_tter_klass_89a7d8c951",
+          "existingSubject": "musikk",
+          "existingClaim": "Artikkelen støtter klassifikasjonsresultatet, TinySOL-dokumentasjonen verifiserer datasettidentitet og rights, og C4 pp/ff-filene gjør et matched utsnitt inspeksjonsbart uten å være en replikasjon.",
+          "matchedKeywords": [
+            "utsnitt"
+          ],
+          "classification": "lexical_only",
+          "reason": "Excerpt of an audio dataset; no visual framing."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_politikk_eidsvolls_plass_31",
+          "existingSubject": "politikk",
+          "existingClaim": "Hvor mange som var synlige i et dokumentert utsnitt",
+          "matchedKeywords": [
+            "utsnitt"
+          ],
+          "classification": "related_distinct",
+          "reason": "Count of visible people within documentary framing; not comparative cropping analysis."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_politikk_eidsvolls_plass_42",
+          "existingSubject": "politikk",
+          "existingClaim": "Kamerastandpunkt og utsnitt er ulike",
+          "matchedKeywords": [
+            "utsnitt"
+          ],
+          "classification": "related_distinct",
+          "reason": "Distinguishes camera viewpoint from framing; does not claim effect of changing crop."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_sub_brugata_storgata_24",
+          "existingSubject": "subkultur",
+          "existingClaim": "Brugata-aksen kan sammenlignes uten å hevde identisk utsnitt.",
+          "matchedKeywords": [
+            "utsnitt"
+          ],
+          "classification": "related_distinct",
+          "reason": "Historical comparison across differing visual frames; no controlled cropping claim."
+        }
+      ],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_form_lyd_2",
+      "emneId": "em_film_tv_lydform_dialog_musikk_effekt_og_stillhet",
+      "claimId": "ftv-af-pc-11",
+      "proposedAtomicClaim": "Diegetisk lyd tilhører fortellingsverdenen, mens samtidig lyd fra en kilde i scenens rom utenfor bildet er offscreen-lyd.",
+      "title": "Diegetisk lyd utenfor bildet",
+      "unitType": "definition",
+      "termDefinitionCandidates": [
+        {
+          "label": "Diegetisk lyd",
+          "definition": "Lyd som tilhører fortellingens verden."
+        },
+        {
+          "label": "Offscreen-lyd",
+          "definition": "Samtidig lyd fra en kilde i scenens rom utenfor det synlige bildefeltet."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://filmanalysis.yale.edu/sound/",
+          "locator": "Offscreen sound; Nonsimultaneous sound",
+          "basis": "Offscreen-lyd i snever betydning er samtidig lyd fra en antatt kilde i scenens rom utenfor bildet.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_narrative_1",
+      "emneId": "em_film_tv_fiksjon_realisme_og_verdensbygging",
+      "claimId": "ftv-nvg-pc-02",
+      "proposedAtomicClaim": "Fargekontraster kan brukes til å skille framstilte fiksjonsverdener.",
+      "title": "Visuelle kontraster mellom fiksjonsverdener",
+      "unitType": "method",
+      "termDefinitionCandidates": [
+        {
+          "label": "Fiksjonsverden",
+          "definition": "Verdenen med steder, figurer og forhold som etableres gjennom et fiksjonsverk."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bfi.org.uk/lists/10-great-films-about-dreaming",
+          "locator": "The Wizard of Oz (1939)",
+          "basis": "Artikkelen beskriver kontrasten mellom sepia i Kansas og Technicolor i Oz.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_narrative_2",
+      "emneId": "em_film_tv_fokalisering_synsvinkel_og_kunnskapsfordeling",
+      "claimId": "ftv-nvg-pc-05",
+      "proposedAtomicClaim": "Fokalisering gjelder reguleringen av tilgang til fortellingens informasjon.",
+      "title": "Fokalisering og informasjon",
+      "unitType": "definition",
+      "termDefinitionCandidates": [
+        {
+          "label": "Fokalisering",
+          "definition": "Regulering av hvilken fortellingsinformasjon som formidles i forhold til en fortellers eller figurs kunnskap og erfaring."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/18.html",
+          "locator": "Definition, Niederhoff",
+          "basis": "Definisjonen gjelder utvalg og begrensning av narrativ informasjon.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [
+        {
+          "existingKnowledgeUnitId": "ku_litteratur_fortelleren_er_den_tekst_025e0ab87f",
+          "existingSubject": "litteratur",
+          "existingClaim": "Fortelleren er den tekstlige instansen som presenterer fortellingen, mens fokalisering beskriver hvordan informasjon filtreres gjennom et perspektiv.",
+          "matchedKeywords": [
+            "fokalisering",
+            "informasjon filtreres"
+          ],
+          "classification": "reuse_candidate",
+          "reason": "Existing narratology unit explicitly defines focalization in contrast to narrator; proposed film question tests the same informational selection concept. Reference existing ID without redefining its canonical claim or changing owner."
+        }
+      ],
+      "disposition": "reuse_pending_cross_subject_binding",
+      "proposedExistingKnowledgeUnitId": "ku_litteratur_fortelleren_er_den_tekst_025e0ab87f",
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_narrative_3",
+      "emneId": "em_film_tv_fortellingstid_rekkefolge_varighet_og_frekvens",
+      "claimId": "ftv-nvg-pc-07",
+      "proposedAtomicClaim": "Fortellingens tidsrekkefølge og informasjonstilgang er forskjellige, men samvirkende analysenivåer.",
+      "title": "Narrativ tidsrekkefølge og kunnskap",
+      "unitType": "comparison",
+      "termDefinitionCandidates": [
+        {
+          "label": "Narrativ rekkefølge",
+          "definition": "Rekkefølgen hendelser presenteres i, sett i forhold til deres kronologi i fortellingsverdenen."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bfi.org.uk/lists/10-great-puzzle-films",
+          "locator": "Introduction, paragraph on Memento",
+          "basis": "Memento eksemplifiserer samspill mellom to tidsrekker og begrenset minnetilgang.",
+          "checkedOn": "2026-12-17"
+        },
+        {
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/106.html",
+          "locator": "Definition",
+          "basis": "Narrative time as analytical category distinct from narrated time",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [
+        {
+          "existingKnowledgeUnitId": "ku_by_hausmannsbrua_26_hausmanns_navnelag_1892_broe",
+          "existingSubject": "by",
+          "existingClaim": "Stedet må leses som separate historiske lag i riktig rekkefølge.",
+          "matchedKeywords": [
+            "tidsrekkefølge"
+          ],
+          "classification": "lexical_only",
+          "reason": "Chronological reading of urban historical layers, not narrative presentation."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_kunst_rekkef_lgen_viser_at_dag_010579a691",
+          "existingSubject": "kunst",
+          "existingClaim": "Rekkefølgen viser at dagens kunstpark bygger videre på et eldre parklandskap.",
+          "matchedKeywords": [
+            "tidsrekkefølge"
+          ],
+          "classification": "lexical_only",
+          "reason": "Physical art park chronology, not narrative temporal ordering."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_naeringsliv_borsen_oslo_28",
+          "existingSubject": "naeringsliv",
+          "existingClaim": "Markedshistorie må skille tidsrekkefølge og plausible mekanismer fra sikker kausalitet.",
+          "matchedKeywords": [
+            "tidsrekkefølge"
+          ],
+          "classification": "related_distinct",
+          "reason": "Distinguishes chronological succession from causation in economic history, not narrative knowledge distribution."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_litteratur_fortelleren_er_den_tekst_025e0ab87f",
+          "existingSubject": "litteratur",
+          "existingClaim": "Fortelleren er den tekstlige instansen som presenterer fortellingen, mens fokalisering beskriver hvordan informasjon filtreres gjennom et perspektiv.",
+          "matchedKeywords": [
+            "fokalisering"
+          ],
+          "classification": "related_distinct",
+          "reason": "Existing focalization definition is a useful prerequisite, but does not distinguish narrative order from information distribution."
+        }
+      ],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_narrative_5",
+      "emneId": "em_film_tv_sjanger_konvensjon_og_kontrakt",
+      "claimId": "ftv-nvg-pc-12",
+      "proposedAtomicClaim": "Sjangerkonvensjoner kan opprettholdes og omformes i nye historiske sammenhenger.",
+      "title": "Historisk sjangerrevisjon",
+      "unitType": "relation",
+      "termDefinitionCandidates": [
+        {
+          "label": "Sjangerkonvensjon",
+          "definition": "Gjenkjennelig mønster i form, innhold eller forventninger knyttet til en sjanger."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bfi.org.uk/features/where-begin-neo-noir",
+          "locator": "Why this might not seem so easy; The Long Goodbye",
+          "basis": "Nyere noir bearbeider eldre kriminalfilms konvensjoner i en endret samfunnskontekst.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [
+        {
+          "existingKnowledgeUnitId": "ku_litteratur_en_intertekstlogg_for_fr_2f1d8fffb2",
+          "existingSubject": "litteratur",
+          "existingClaim": "En intertekstlogg for Frankenstein kan skille eksplisitt sitat, navngitt verk, sjangerkonvensjon og foreslått kulturell resonans.",
+          "matchedKeywords": [
+            "sjangerkonvensjon"
+          ],
+          "classification": "related_distinct",
+          "reason": "Intertextual log differentiates convention from citation and resonance, not historical transformation of genre."
+        }
+      ],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_serial_forms_3",
+      "emneId": "em_film_tv_direkte_underholdning_konkurranse_og_formatlogikk",
+      "claimId": "ftv-sfa-pc-08",
+      "proposedAtomicClaim": "Et repeterbart TV-format kan ha stabil struktur selv om deltakere, spørsmål og utfall varierer.",
+      "title": "Stabil struktur i TV-format",
+      "unitType": "definition",
+      "termDefinitionCandidates": [
+        {
+          "label": "TV-format",
+          "definition": "Repeterbar struktur og regelsett som kan fylles med varierende innhold."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.televisionacademy.com/features/news/online-originals/jeopardy-60th-anniversary-game-show-trivia",
+          "locator": "Introduction, paragraph on enduring format",
+          "basis": "Jeopardy! beholder hovedtrekkene i konkurransestrukturen med skiftende deltakere.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_2",
+      "emneId": "em_film_tv_adaptasjon_remake_og_intermedialitet",
+      "claimId": "ftv-sfa-pc-03",
+      "proposedAtomicClaim": "Samme dramatiske konflikt kan bearbeides gjennom forskjellige mediers framstillingsmuligheter.",
+      "title": "Intermedial adaptasjon",
+      "unitType": "comparison",
+      "termDefinitionCandidates": [
+        {
+          "label": "Adaptasjon",
+          "definition": "Bearbeiding av et eksisterende verk til en ny versjon eller et annet medium."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.criterion.com/films/27871-12-angry-men",
+          "locator": "Film description and 1954 television version in supplements",
+          "basis": "Filmatisering av TV-drama; sceneversjon dokumentert separat i WorldCat.",
+          "checkedOn": "2026-12-17"
+        },
+        {
+          "url": "https://search.worldcat.org/title/959285491",
+          "locator": "Title and print edition dated 1955",
+          "basis": "Stage version adapted from original TV show",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [
+        {
+          "existingKnowledgeUnitId": "ku_litteratur_en_faglig_analyse_av_kre_4ba3672944",
+          "existingSubject": "litteratur",
+          "existingClaim": "En faglig analyse av kreativ skriving og praksisforskning må skille og dokumentere oversettelse, adaptasjon og omskriving som forskning.",
+          "matchedKeywords": [
+            "adaptasjon",
+            "omskriving"
+          ],
+          "classification": "related_distinct",
+          "reason": "Distinguishes translation, adaptation and rewriting as research practice, not medium-specific handling of the same dramatic conflict."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_scenekunst_dramatikkens_hus_27",
+          "existingSubject": "scenekunst",
+          "existingClaim": "Scenetekst-, adaptasjons- og devisinganalyse kan brukes til å sammenligne tekstversjoner med dokumenterte endringer i verkstedprosessen.",
+          "matchedKeywords": [
+            "adaptasjon"
+          ],
+          "classification": "related_distinct",
+          "reason": "Stage workshop method documents changes between text versions; not cross-medium treatment of jury drama."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_litteratur_utvalg_er_adaptasjonens__cdc0ec23ce",
+          "existingSubject": "litteratur",
+          "existingClaim": "Utvalg er adaptasjonens grunnoperasjon fordi ingen ny realisering overfører alle trekk på samme måte.",
+          "matchedKeywords": [
+            "adaptasjon"
+          ],
+          "classification": "related_distinct",
+          "reason": "Selection as general adaptation principle is prerequisite; new question concerns how medium-specific expressive affordances reorganize a conflict."
+        }
+      ],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_3",
+      "emneId": "em_film_tv_franchise_univers_og_transmedial_fortelling",
+      "claimId": "ftv-sfa-pc-14",
+      "proposedAtomicClaim": "Transmedial fortelling fordeler ulike bidrag til fortellingsverdenen på flere medier.",
+      "title": "Transmedial fortelling",
+      "unitType": "definition",
+      "termDefinitionCandidates": [
+        {
+          "label": "Transmedial fortelling",
+          "definition": "Fortelling der flere medier bidrar med eget innhold til en sammenhengende fortellingsverden."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://henryjenkins.org/blog/2007/03/transmedia_storytelling_101.html",
+          "locator": "Numbered paragraph 1 and Matrix example",
+          "basis": "Fortellingsinnhold fordeles mellom medier som kan gi særskilte bidrag.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [
+        {
+          "existingKnowledgeUnitId": "ku_litteratur_en_faglig_analyse_av_var_07a5612c41",
+          "existingSubject": "litteratur",
+          "existingClaim": "En faglig analyse av vareform og kulturindustri må skille og dokumentere serie, franchise, merkevare og transmedial utnyttelse.",
+          "matchedKeywords": [
+            "transmedial",
+            "transmedia",
+            "franchise"
+          ],
+          "classification": "related_distinct",
+          "reason": "Cultural industry differentiates franchise, brand and transmedia exploitation; not narrative content contributions across media."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_litteratur_en_faglig_analyse_av_sam_874a76fbb6",
+          "existingSubject": "litteratur",
+          "existingClaim": "En faglig analyse av samarbeid, pseudonym og kollektivt forfatterskap må skille og dokumentere verksted, franchise og institusjonell tekstproduksjon.",
+          "matchedKeywords": [
+            "franchise"
+          ],
+          "classification": "related_distinct",
+          "reason": "Collective authorship and institutional production including franchise; not distribution of narrative content."
+        }
+      ],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_5",
+      "emneId": "em_film_tv_sjangerhistorie_hybridisering_og_revisjon",
+      "claimId": "ftv-sfa-pc-27",
+      "proposedAtomicClaim": "Sjangerrevisjon kan undersøkes ved å sammenligne kontinuitet og forskjeller mellom versjoner av samme fortellingsgrunnlag.",
+      "title": "Komparativ analyse av sjangerrevisjon",
+      "unitType": "method",
+      "termDefinitionCandidates": [
+        {
+          "label": "Remake",
+          "definition": "Ny filmversjon av et tidligere filmverk eller et nært beslektet fortellingsgrunnlag."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bfi.org.uk/features/pod-people-legacy-invasion-body-snatchers",
+          "locator": "Introduction and version sections",
+          "basis": "Fire filmversjoner sammenlignes etter historisk kontekst, sted og trusselform.",
+          "checkedOn": "2026-12-17"
+        }
+      ],
+      "verdicts": [
+        {
+          "existingKnowledgeUnitId": "ku_scenekunst_dramatikkens_hus_27",
+          "existingSubject": "scenekunst",
+          "existingClaim": "Scenetekst-, adaptasjons- og devisinganalyse kan brukes til å sammenligne tekstversjoner med dokumenterte endringer i verkstedprosessen.",
+          "matchedKeywords": [
+            "adaptasjon"
+          ],
+          "classification": "related_distinct",
+          "reason": "Workshop comparison of script versions, not historical genre revision across film versions."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_litteratur_en_faglig_analyse_av_kre_4ba3672944",
+          "existingSubject": "litteratur",
+          "existingClaim": "En faglig analyse av kreativ skriving og praksisforskning må skille og dokumentere oversettelse, adaptasjon og omskriving som forskning.",
+          "matchedKeywords": [
+            "adaptasjon"
+          ],
+          "classification": "related_distinct",
+          "reason": "Adaptation and rewriting as research categories, not comparative horror/science-fiction genre revision."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_litteratur_en_intertekstlogg_for_fr_2f1d8fffb2",
+          "existingSubject": "litteratur",
+          "existingClaim": "En intertekstlogg for Frankenstein kan skille eksplisitt sitat, navngitt verk, sjangerkonvensjon og foreslått kulturell resonans.",
+          "matchedKeywords": [
+            "sjangerkonvensjon"
+          ],
+          "classification": "related_distinct",
+          "reason": "Intertextual categories in Frankenstein, not genre transformation over successive film versions."
+        },
+        {
+          "existingKnowledgeUnitId": "ku_litteratur_utvalg_er_adaptasjonens__cdc0ec23ce",
+          "existingSubject": "litteratur",
+          "existingClaim": "Utvalg er adaptasjonens grunnoperasjon fordi ingen ny realisering overfører alle trekk på samme måte.",
+          "matchedKeywords": [
+            "adaptasjon"
+          ],
+          "classification": "related_distinct",
+          "reason": "General selection principle in adaptation, not method for comparing genre continuity and revision."
+        }
+      ],
+      "disposition": "distinct_candidate_after_scoped_review",
+      "proposedExistingKnowledgeUnitId": null,
+      "permanentNewKnowledgeUnitId": null
+    }
+  ]
+}
