@@ -26,7 +26,7 @@ test('den universelle porten kontrollerer 68/68 artikler og hele registrerte bas
 test('strict proof er claim-, kilde-, fulltekst- og person→verk-bundet',()=>{
   const report=auditFilosofiTheoryIntegrity();
   assert.equal(report.summary.claims,428);
-  assert.equal(report.summary.exactProseBoundClaims,396);
+  assert.equal(report.summary.exactProseBoundClaims,400);
   assert.equal(report.summary.claimSourceBindings,1317);
   assert.equal(report.summary.scholarlySourceRecords,110);
   assert.equal(report.summary.usedScholarlySources,109);
@@ -41,4 +41,12 @@ test('proof-reconciliation omskriver ikke Filosofi-corpuset eller completion-sta
   assert.equal(report.completion_status_read_only,true);
   assert.equal(report.content_rewrite_required,false);
   assert.equal(report.summary.substantiveContentGapsProven,0);
+});
+
+
+test('sannsynlighet og beslutningsteori har alle syv claims bundet til nåværende prosa',()=>{
+  const report=auditFilosofiTheoryIntegrity();
+  for(const article of report.universalArticleGate.articles.filter(a=>a.domainId==='sannsynlighet_beslutning')){
+    assert.equal(article.exactProseBoundClaims,7,article.articleId);
+  }
 });
