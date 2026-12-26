@@ -200,7 +200,13 @@
       badge.textContent = count ? String(count) : "";
       badge.hidden = !count;
     }
-    portal.setAttribute("aria-label", count ? "Her og nå · " + count + " kommende arrangementer ved " + text(place.name || place.id) : "Her og nå");
+    const translate = (key, fallback) => {
+      try { return global.HG_I18N?.t?.(key, fallback) || fallback; } catch { return fallback; }
+    };
+    const label = translate("ui.area.hereNow", "Her og nå");
+    const countLabel = translate("ui.events.upcomingAt", "{count} kommende arrangementer ved {place}");
+    portal.setAttribute("aria-label", count ? label + " · " + countLabel.replace(/\{(count|place)\}/g, (_match, name) =>
+      name === "count" ? String(count) : text(place.name || place.id)) : label);
   }
 
   function syncFooterActions(place, force = false) {
@@ -382,7 +388,7 @@
     init();
   }
 
-  ["hg:appReady", "hg:place-selected", "hg:placesUpdated"].forEach(name => {
+  ["hg:appReady", "hg:place-selected", "hg:placesUpdated", "hg:langchange"].forEach(name => {
     global.addEventListener?.(name, () => {
       decorate();
       if (name === "hg:placesUpdated") ensureEventsReady();

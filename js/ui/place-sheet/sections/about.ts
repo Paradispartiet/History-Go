@@ -1,3 +1,5 @@
+import { placeSheetLabel } from "../translated-label";
+
 type PlaceLike = Record<string, any>;
 
 type AboutRenderOptions = {
@@ -68,7 +70,7 @@ export function renderCanonicalAboutHtml(inputPlace: PlaceLike, options: AboutRe
 
   return `
     <section class="hg-section hg-place-section hg-place-about-section" data-hg-place-sheet-owner="about">
-      <h3>Om stedet</h3>
+      <h3>${escapeHtml(placeSheetLabel("ui.placeSheet.aboutHeading", "Om stedet"))}</h3>
       <div class="hg-place-longread">${renderParagraphs(fullText)}</div>
     </section>
   `;

@@ -1,3 +1,4 @@
+import { placeSheetLabel } from "./translated-label";
 import { mountCanonicalAbout } from "./sections/about";
 import { mountCanonicalHistory } from "./sections/history";
 import { mountCanonicalChronology } from "./sections/chronology";
@@ -92,6 +93,11 @@ function ensureSectionNav(shell: HTMLElement, place: PlaceSheetPlace): HTMLEleme
   // The section bar belongs at the bottom of the actual PlaceCard frame,
   // outside its scrolling .pc-body. It remains one live node across reopens.
   if (host && nav.parentElement !== host) host.appendChild(nav);
+  nav.setAttribute("aria-label", placeSheetLabel("ui.placeSheet.navLabel", "Hopp til del av stedet"));
+  for (const [id, label] of NAV_ITEMS) {
+    const button = nav.querySelector<HTMLElement>(`[data-hg-place-sheet-jump="${id}"]`);
+    if (button) button.textContent = placeSheetLabel("ui.placeSheet.nav." + id, label);
+  }
   nav.dataset.placeId = text(place.id);
   return nav;
 }
@@ -287,7 +293,7 @@ export function mountPlaceSheetPhase1(place: PlaceSheetPlace): HTMLElement | nul
       aboutOwner.className = "hg-section hg-place-section hg-place-about-section";
       aboutOwner.setAttribute("data-hg-place-sheet-owner", "about");
       const heading = document.createElement("h3");
-      heading.textContent = "Om stedet";
+      heading.textContent = placeSheetLabel("ui.placeSheet.aboutHeading", "Om stedet");
       aboutOwner.appendChild(heading);
       aboutSlot.replaceChildren(aboutOwner);
     }

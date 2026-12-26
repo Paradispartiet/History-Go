@@ -1713,8 +1713,8 @@ if (!card) return;
       if (index === 0) {
         row.className = "pc-category-meta";
         row.setAttribute("type", "button");
-        row.setAttribute("aria-label", `Åpne fagområde og epoke for ${String(place.name || "stedet")}`);
-        row.title = "Åpne fagområde og epoke";
+        row.setAttribute("aria-label", tfUI("ui.place.openSubjectEpoch", "Åpne fagområde og epoke for {place}", { place: String(place.name || tUI("ui.place.fallbackPlace", "stedet")) }));
+        row.title = tUI("ui.place.openSubjectEpochShort", "Åpne fagområde og epoke");
         row.onclick = (event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -1728,7 +1728,7 @@ if (!card) return;
       const qaRow = document.createElement("div");
       qaRow.className = "pc-coordinate-trust-note";
       qaRow.dataset.coordinateTrust = coordinateTrust;
-      qaRow.textContent = "Koordinat trenger kontroll";
+      qaRow.textContent = tUI("ui.place.coordinateReview", "Koordinat trenger kontroll");
       lineNodes.push(qaRow);
     }
     metaEl.replaceChildren(...lineNodes);
