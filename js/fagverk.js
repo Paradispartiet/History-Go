@@ -509,7 +509,7 @@
   }
 
   function academicEntryCard(model, placeId) {
-    const url=MODEL.academicLibraryUrl(model.subject.id,placeId);
+    const url=MODEL.academicLibraryUrl?.(model.subject.id,placeId);
     if(!url)return '';
     const title=model.subject.id==='vitenskap'?'Fordypning: Teknologi':'Fagbibliotek';
     return '<section><h3>'+escapeHtml(title)+'</h3><p class="fagverk-section-intro">Les eksisterende fagartikler og fagområder i den vitenskapelige pakken.</p><a class="fagverk-general-domain-card" href="'+escapeHtml(url)+'"><strong>Åpne fagbiblioteket</strong><small>Faglig fordypning →</small></a></section>';

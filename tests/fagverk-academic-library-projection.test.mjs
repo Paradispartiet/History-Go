@@ -3,14 +3,17 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import {auditReligionReadingActivation} from '../scripts/lib/religion-reading-activation.mjs';
 import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-function runtime(){
+function runtime(overrides={}){
  const calls=[];
  const c={URL,URLSearchParams,console,location:{href:'https://fixture.invalid/fagverk.html'},document:{currentScript:null},HTMLScriptElement:class{},fetch:async url=>{
   const p=new URL(url).pathname.slice(1);calls.push(p);const f=path.resolve(root,p);
   assert.ok(f.startsWith(root+path.sep),'fetch escapes project');
+  if(Object.hasOwn(overrides,p))return {ok:true,status:200,json:async()=>overrides[p]};
   if(!fs.existsSync(f))return {ok:false,status:404,json:async()=>null};
   return {ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(f,'utf8'))};
  }};
@@ -52,4 +55,42 @@ test('technology reads nested canonical specialization, rejects unrelated subjec
  assert.equal(controls.manifest.vitenskap.specializations.teknologi.routeStatus,'planned');
  assert.equal((await model.load('vitenskap')).emners.length,117);
  await assert.rejects(model.loadAcademicLibrary('litteratur',{specialization:'teknologi'}),/Ukjent faglig spesialisering/);
+});
+
+
+test('religion reader fails closed before completion and on an incomplete source ledger',async()=>{
+ const completionPath='data/fag/religion/religion_university_completion_v1.json';
+ const registryPath='data/fag/religion/kilder_religion_canonical_v1.json';
+ const completion=JSON.parse(fs.readFileSync(path.join(root,completionPath),'utf8'));
+ const registry=JSON.parse(fs.readFileSync(path.join(root,registryPath),'utf8'));
+ await assert.rejects(runtime({[completionPath]:{...completion,complete_ready:false}}).model.loadAcademicLibrary('religion'),/sluttporten/);
+ await assert.rejects(runtime({[registryPath]:{...registry,source_documents:registry.source_documents.slice(1)}}).model.loadAcademicLibrary('religion'),/Mangler religionsområdets ledger/);
+});
+
+test('the historical religion gate verifies current complete reading activation and rejects invalid evidence',()=>{
+ const proof=auditReligionReadingActivation(root);
+ assert.deepEqual(proof.references,['js/fagverk-subject-model.js']);
+ assert.equal(proof.articles,72);assert.equal(proof.claims,432);
+ assert.equal(proof.sourceRows,235);assert.equal(proof.methods,18);assert.equal(proof.conceptLinks,72);
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'religion-reader-'));
+ try{
+  for(const rel of ['data/fag/religion','data/fagverk/religion','js/fagverk-subject-model.js']){
+   const dest=path.join(temp,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.cpSync(path.join(root,rel),dest,{recursive:true});
+  }
+  assert.equal(auditReligionReadingActivation(temp).complete,true);
+  function rejectChange(rel,update,error){
+   const file=path.join(temp,rel),original=fs.readFileSync(file);
+   fs.writeFileSync(file,JSON.stringify(update(JSON.parse(original))));
+   try{assert.throws(()=>auditReligionReadingActivation(temp),error);}
+   finally{fs.writeFileSync(file,original);}
+  }
+  rejectChange('data/fag/religion/religion_university_completion_v1.json',d=>({...d,complete_ready:false}),/sluttporten/);
+  const readiness=JSON.parse(fs.readFileSync(path.join(temp,'data/fag/religion/religion_university_readiness_v1.json')));
+  const article='data/fagverk/religion/emneartikler/'+readiness.production_progress.materialized_topic_ids[0]+'.json';
+  rejectChange(article,a=>({...a,source_ids:['unresolved']}),/artikkelkilder/);
+  rejectChange(article,a=>({...a,claim_ids:['unresolved']}),/claim/);
+  rejectChange(article,a=>({...a,methods_and_limitations:[{method_id:'unresolved'}]}),/metodereferanse/);
+  fs.writeFileSync(path.join(temp,'js/unapproved-reader.js'),'const directory="data/fagverk/religion/emneartikler";');
+  assert.throws(()=>auditReligionReadingActivation(temp),/ukjent runtimeintegrasjon/);
+ }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });

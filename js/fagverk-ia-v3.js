@@ -111,7 +111,7 @@
         <article><strong>${average}%</strong><span>din emnedekning</span></article>
       </div>
       <div class="fagverk-ia-start-grid">
-        ${MODEL.academicLibraryUrl(model.subject.id,placeId) ? `<a href="${escapeHtml(MODEL.academicLibraryUrl(model.subject.id,placeId))}"><span class="fagverk-kicker">Fagbibliotek</span><strong>Les vitenskapelig fordypning</strong><small>Eksisterende fagartikler og lærebøker, med sine opprinnelige kilder.</small></a>` : ''}
+        ${MODEL.academicLibraryUrl?.(model.subject.id,placeId) ? `<a href="${escapeHtml(MODEL.academicLibraryUrl?.(model.subject.id,placeId))}"><span class="fagverk-kicker">Fagbibliotek</span><strong>Les vitenskapelig fordypning</strong><small>Eksisterende fagartikler og lærebøker, med sine opprinnelige kilder.</small></a>` : ''}
         <a href="#fagverkIaEmner"><span class="fagverk-kicker">Finn kunnskapen</span><strong>Se alle emner</strong><small>Alle canonicale emner er synlige, også før du har tatt quiz.</small></a>
         <a href="#fagverkIaLaerestoff"><span class="fagverk-kicker">Les og lær</span><strong>Åpne lærestoffet</strong><small>${model.chapters.length ? `${model.chapters.length} redigerte kapitler` : 'Fagstruktur og tilgjengelig lærestoff'}.</small></a>
         <a href="#fagverkIaUtforsk"><span class="fagverk-kicker">Koble til verden</span><strong>Utforsk steder</strong><small>${model.places.length} canonicale stedskoblinger i dette faget.</small></a>
@@ -194,7 +194,7 @@
 
     const methodDetails = model.methods.map((method) => `<details><summary>${escapeHtml(method.title)}</summary>${method.description ? `<p>${escapeHtml(method.description)}</p>` : ''}${method.limitations.length ? `<p><strong>Begrensninger:</strong> ${escapeHtml(method.limitations.join(' · '))}</p>` : ''}</details>`).join('');
 
-    const academicUrl=MODEL.academicLibraryUrl(model.subject.id,placeId);
+    const academicUrl=MODEL.academicLibraryUrl?.(model.subject.id,placeId);
     const academicCard=academicUrl ? `<a class="fagverk-ia-chapter" href="${escapeHtml(academicUrl)}"><span class="fagverk-kicker">Eksisterende fagbibliotek</span><strong>Les vitenskapelig fordypning</strong><small>Åpne fagartikler, lærebøker og eksisterende fagområder →</small></a>` : '';
     host.innerHTML = `
       ${academicCard}
@@ -300,7 +300,8 @@
     const chapterId = text(params.get('chapter'));
     const placeId = text(params.get('place'));
 
-    if (!subjectId || domainId || emneId || chapterId || params.has('academic') || params.has('specialization')) return;
+    if (!subjectId || domainId || emneId || chapterId) return;
+    if (params.has('academic') || params.has('specialization')) return;
 
     try {
       await waitForBaseRender();

@@ -499,9 +499,21 @@
       const m = controls.manifest[subjectId];
       if (!m) throw new Error('Ukjent fag');
       if (specialization && !(subjectId === 'vitenskap' && specialization === 'teknologi')) throw new Error('Ukjent faglig spesialisering');
-      if (subjectId === 'religion' && !specialization && m.academicLibrary?.kind === 'religion_university') {
+      if (subjectId === 'religion' && !specialization) {
         const prefix = 'data/fag/religion/';
-        const completion = await fetchJson(academicPath(m.academicLibrary.completion, prefix));
+        // These pre-existing completion and source registries own the book collection.
+        // Do not change the quiz-production manifest or repeat claim paths.
+        const [completion, sourceRegistry] = await Promise.all([
+          fetchJson(prefix + 'religion_university_completion_v1.json'),
+          fetchJson(prefix + 'kilder_religion_canonical_v1.json')
+        ]);
+        const status = controls.statusById.get(subjectId);
+        if (completion.schema !== 'history_go_religion_university_completion_v1' ||
+            completion.status !== 'complete' || completion.complete_ready !== true ||
+            status?.editorialStatus !== 'complete' || status?.navigationStatus !== 'materialized' ||
+            status?.assessmentStatus !== 'audited' ||
+            sourceRegistry.schema !== 'history_go_religion_source_registry_v1' ||
+            sourceRegistry.subject_id !== subjectId) throw new Error('Religionsbiblioteket har ikke bestått sluttporten');
         const readiness = await fetchJson(academicPath(completion.readiness_matrix, prefix));
         if (completion.subject_id !== subjectId || readiness.subject_id !== subjectId) throw new Error('Blandet faglig eierskap');
         const contract = readiness.topic_article_contract;
@@ -509,7 +521,19 @@
         const matrix = CORE.list(readiness.university_core_matrix);
         const announced = new Set(CORE.list(readiness.production_progress?.materialized_topic_ids));
         const requests = matrix.flatMap(area => CORE.list(readiness.required_topics_by_area[area.area_id]).map(id => ({id,area})));
-        if (requests.length !== completion.standalone_article_count || matrix.length !== completion.university_area_count || requests.some(x => !announced.has(x.id))) throw new Error('Uavklart omfang for religionsbiblioteket');
+        if (requests.length !== 72 || completion.standalone_article_count !== 72 || matrix.length !== 12 || completion.university_area_count !== 12 || new Set(requests.map(x=>x.id)).size !== 72 || announced.size !== 72 || requests.some(x => !announced.has(x.id))) throw new Error('Uavklart omfang for religionsbiblioteket');
+        const claimsByArea = Object.create(null);
+        const packets = await Promise.all(CORE.list(sourceRegistry.source_documents).map(async pointer => {
+          const sourcePath = academicPath(pointer,'data/fagverk/religion/');
+          if (!/^data\/fagverk\/religion\/[a-z0-9-]+\/claims\.json$/.test(sourcePath)) throw new Error('Ugyldig religionskildesti');
+          return {sourcePath,pack:await fetchJson(sourcePath)};
+        }));
+        for (const {sourcePath,pack} of packets) {
+          if (pack.schema !== 'history_go_religion_topic_claims_v1' || pack.subject_id !== subjectId ||
+              !matrix.some(area=>area.area_id===pack.area_id) || claimsByArea[pack.area_id]) throw new Error('Ugyldig eller duplisert områdeledger');
+          claimsByArea[pack.area_id]=sourcePath;
+        }
+        if (Object.keys(claimsByArea).length !== matrix.length) throw new Error('Mangler religionsområdets ledger');
         const entries = [];
         for (let i = 0; i < requests.length; i += 8) {
           entries.push(...await Promise.all(requests.slice(i,i+8).map(async ({id,area}) => {
@@ -519,7 +543,7 @@
             return {id,title:article.title,group:area.label,area_id:area.area_id,article};
           })));
         }
-        return {kind:'religion',title:'Religionsvitenskap – fagartikler',entries:uniqueEntries(entries),scope:'Artiklene er eksisterende fagstoff. Læringsprogresjonen i grunnfaget endres ikke.',claimsByArea:m.academicLibrary.claims_by_area};
+        return {kind:'religion',title:'Religionsvitenskap – fagartikler',entries:uniqueEntries(entries),scope:'Artiklene er eksisterende fagstoff. Læringsprogresjonen i grunnfaget endres ikke.',claimsByArea};
       }
       if (subjectId === 'litteratur' && !specialization) {
         const prefix = 'data/fag/litteratur/litteraturvitenskap_canonical_v1/';
