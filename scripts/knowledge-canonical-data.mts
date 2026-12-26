@@ -555,35 +555,15 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
     mergePreservedKnowledgeUnits({ units, concepts, terms, stories }, snapshot);
   }
 
-  const filmSource = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_source_v1.json'));
-  const subjectRegistries = await subjectCanonicalRegistries();
-  const externalConcepts = new Map<string, JsonObject>();
-  const externalTerms = new Map<string, JsonObject>();
-  for (const config of Object.values(subjectRegistries)) {
-    const conceptFile = await readJson<JsonObject>(path.join(KNOWLEDGE_ROOT, clean(config.concepts)));
-    const termFile = await readJson<JsonObject>(path.join(KNOWLEDGE_ROOT, clean(config.terms)));
-    for (const concept of conceptFile.concepts) {
-      if (!concepts.has(concept.concept_id)) externalConcepts.set(concept.concept_id, concept);
-    }
-    for (const term of termFile.terms) {
-      if (!terms.has(term.term_id)) externalTerms.set(term.term_id, term);
-    }
-  }
-  const film = mergeFilmRegistration(
-    {units: [...units.values()], concepts: [...concepts.values()], terms: [...terms.values()]},
-    {units: [], concepts: [...externalConcepts.values()], terms: [...externalTerms.values()]},
-    filmSource,
-    normalize,
-  ).registries;
-  for (const unit of film.units) units.set(unit.knowledge_unit_id, unit);
-  for (const concept of film.concepts) concepts.set(concept.concept_id, concept);
-  for (const term of film.terms) terms.set(term.term_id, term);
-
+  // Film registration is a review-only candidate with activation "none".
+  // The explicit preview/trial command below may compare registries, but the
+  // normal canonical build must not silently materialize pending source rows.
   for (const [relative, data] of fileData) await writeOrCheck(path.resolve(ROOT, relative), data, changedFiles);
   const unitList = [...units.values()].sort((a, b) => a.knowledge_unit_id.localeCompare(b.knowledge_unit_id, 'en'));
   const conceptList = [...concepts.values()].sort((a, b) => a.concept_id.localeCompare(b.concept_id, 'en'));
   const termList = [...terms.values()].sort((a, b) => a.term_id.localeCompare(b.term_id, 'en'));
   const storyList = [...stories.values()].sort((a, b) => a.story_id.localeCompare(b.story_id, 'en'));
+  const subjectRegistries = await subjectCanonicalRegistries();
   const fullSubjectRegistries = new Set(Object.entries(subjectRegistries)
     .filter(([, config]) => !Array.isArray(config.knowledge_unit_ids))
     .map(([subject]) => subject));

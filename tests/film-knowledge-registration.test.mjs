@@ -47,3 +47,77 @@ test('rejects a candidate that introduces quiz delivery or unresolved references
   altered.units[0].term_ids = ['term_unresolved'];
   assert.throws(() => mergeFilmRegistration(makeRows(), makeRows(), altered, normalize), /delivery or reference/);
 });
+
+test('normal canonical write/check never activates pending Film candidates', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const path = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const { spawnSync } = await import('node:child_process');
+  const root = mkdtempSync(path.join(tmpdir(), 'hg-film-nonactivation-'));
+  const put = (file, data) => {
+    const destination = path.join(root, file);
+    mkdirSync(path.dirname(destination), {recursive: true});
+    writeFileSync(destination, JSON.stringify(data) + '\n');
+  };
+  const read = file => readFileSync(path.join(root, file));
+  const generator = fileURLToPath(new URL('../dist/scripts/knowledge-canonical-data.mjs', import.meta.url));
+  const run = mode => {
+    const result = spawnSync(process.execPath, [generator, mode], {cwd: root, encoding:'utf8'});
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    return result.stdout;
+  };
+  try {
+    const active = 'data/quiz/historie/minneparken_gamlebyen_sets.json';
+    put('data/quiz/manifest.json', {files:[active]});
+    put(active, {questions:[]});
+    put('data/fag/fag_manifest.json', {});
+    put('data/knowledge/knowledge_manifest.json', {});
+    put('data/knowledge/preserved_quiz_sources/grini_fangeleir_legacy_1x3.json', {
+      status:'preserved_legacy_knowledge_only_not_playable', source_quiz_file:'fixture', questions:[]
+    });
+    const preserved = {
+      schema:'history_go_knowledge_unit_v1', version:1, subject_id:'historie',
+      knowledge_unit_id:'ku_existing_fixture', canonical_claim:'Existing preserved fixture claim',
+      title:'Existing fixture', summary:'Existing fixture explanation', emne_ids:[], concept_ids:[],
+      term_ids:[], quiz_refs:['q_fixture'], sources:[{
+        source_id:'fixture_source', source_type:'fixture', title:'Fixture source', claim_basis:'Fixture claim'
+      }], delivery_surfaces:['knowledge_page']
+    };
+    put('data/knowledge/preserved_units/tigeren_legacy_v1.json', {
+      schema:'history_go_preserved_knowledge_units_v1', version:1,
+      status:'preserved_legacy_knowledge_only_not_playable', subject_id:'historie',
+      target_id:'fixture', source_commit:'0'.repeat(40), source_registry:'fixture',
+      source_quiz_file:'fixture', source_quiz_ids:['q_fixture'], units:[preserved],
+      concepts:[], terms:[], stories:[]
+    });
+    const sourcePath = 'data/education/film_academy_knowledge_source_v1.json';
+    put(sourcePath, {...candidate, canonicalWriteAllowed:false});
+    const originalCandidate = read(sourcePath);
+    const originalManifest = read('data/quiz/manifest.json');
+    assert.match(run('--write'), /0 questions, 1 units/);
+    const paths = [
+      'data/knowledge/knowledge_units.generated.json', 'data/knowledge/concepts.generated.json',
+      'data/knowledge/terms.generated.json', 'data/knowledge/stories.generated.json',
+      'reports/knowledge-id-backfill.json'
+    ];
+    const before = paths.map(read);
+    assert.deepEqual(JSON.parse(before[0]).units, [preserved]);
+    assert.deepEqual(JSON.parse(before[1]).concepts, []);
+    assert.deepEqual(JSON.parse(before[2]).terms, []);
+    assert.equal(JSON.parse(before[4]).canonical_units, 1);
+    assert.deepEqual(read(sourcePath), originalCandidate);
+    assert.deepEqual(read('data/quiz/manifest.json'), originalManifest);
+    assert.match(run('--check'), /0 questions, 1 units/);
+    paths.forEach((file,i) => assert.deepEqual(read(file),before[i]));
+    // Pending editorial input may be absent or invalid. Neither case can
+    // break unrelated canonical generation or mutate the active registry.
+    rmSync(path.join(root,sourcePath));
+    run('--check');
+    put(sourcePath, {schema:'unreviewed_fixture',activation:'none'});
+    run('--check');
+    paths.forEach((file,i) => assert.deepEqual(read(file),before[i]));
+  } finally {
+    rmSync(root,{recursive:true,force:true});
+  }
+});
