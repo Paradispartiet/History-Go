@@ -121,7 +121,8 @@
 
     const hasCommonsLicense =
       (meta.license === "CC BY-SA 4.0" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/4.0/") ||
-      (meta.license === "CC BY-SA 3.0 NO" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en");
+      (meta.license === "CC BY-SA 3.0 NO" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en") ||
+      (meta.license === "Public domain" && meta.licenseUrl === "https://creativecommons.org/publicdomain/mark/1.0/");
     if (meta.source === "wikimedia_commons" && hasCommonsLicense &&
         typeof meta.creator === "string" && meta.creator.trim() && meta.credit.includes(meta.creator) &&
         typeof meta.transformation === "string" && meta.transformation.trim()) {
