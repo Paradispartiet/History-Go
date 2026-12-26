@@ -34,8 +34,8 @@ try{
    await page.goto(base+'/index.html?hgTest=1#/place/toyen_trafo',{waitUntil:'domcontentloaded',timeout:90000});
    await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true&&document.querySelector('#placeCard')?.dataset.currentPlaceId==='toyen_trafo',null,{timeout:90000});
    // The direct Place Sheet hides legacy collection buttons once it renders
-   // accessible gallery tiles. Require their decoded preview data, then assert
-   // visibility and clickability on the actual gallery button below.
+   // accessible editorial collection controls. Require their decoded preview data, then assert
+   // visibility and clickability on the actual current inline control below.
    await page.waitForFunction(()=>['pcPeopleIcon','pcObjectsIcon'].every(id=>{
     const el=document.getElementById(id); const img=el?.querySelector('img.pc-person-img');
     return el?.dataset.collectionItemCount==='2' && img instanceof HTMLImageElement && img.complete && img.naturalWidth>0;
@@ -50,16 +50,38 @@ try{
    assert.ok(state[0].src.includes('toyen_trafo_'),label+' people image is local');
    assert.ok(state[1].src.includes('toyen_trafo_'),label+' objects image is local');
    // The unified Place Sheet promotes the canonical Object preview to a
-   // real, visible gallery button. Clicking the hidden legacy icon is not QA.
-   const gallery=page.locator('button[data-pc-round-gallery-item="pcObjectsIcon"]');
+   // real, visible inline editorial button. Clicking the hidden legacy icon is not QA.
+   const gallery=page.locator('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button');
    await gallery.waitFor({state:'visible',timeout:25000});
    const galleryImage=gallery.locator('img').first();
    await page.waitForFunction(expected=>{
-     const img=document.querySelector('button[data-pc-round-gallery-item="pcObjectsIcon"] img');
+     const img=document.querySelector('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button img');
      return img?.getAttribute('src')===expected && img.complete && img.naturalWidth===900 && img.naturalHeight===520;
    },expectedObjects[0].image,{timeout:30000});
    assert.match(await galleryImage.getAttribute('alt')||'',/Illustrasjon/);
-   await gallery.screenshot({path:'artifacts/toyen-trafo-objects/'+label+'-preview.png'});
+   // The inline control can move during same-owner PlaceCard hydration.
+   // Require a stable, hit-testable real pointer target before the actual click.
+   let editorialStable=false, editorialPrevious="", editorialSince=0;
+   const editorialDeadline=Date.now()+25000;
+   while(Date.now()<editorialDeadline){
+     const state=await page.evaluate(()=>{
+       const el=document.querySelector('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button');
+       if(!el)return null;
+       const rect=el.getBoundingClientRect();
+       if(!rect.width||!rect.height)return null;
+       if(rect.top<90||rect.bottom>innerHeight-120){
+         el.scrollIntoView({block:"center",behavior:"instant"});return {ready:false};
+       }
+       const hit=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+       return {ready:!!hit&&el.contains(hit),x:Math.round(rect.left),y:Math.round(rect.top),w:Math.round(rect.width),h:Math.round(rect.height)};
+     });
+     const key=JSON.stringify(state);
+     if(key!==editorialPrevious){editorialPrevious=key;editorialSince=Date.now();}
+     if(state?.ready&&Date.now()-editorialSince>1000){editorialStable=true;break;}
+     await page.waitForTimeout(180);
+   }
+   assert.ok(editorialStable,"the actual inline Objects pointer target did not stabilize");
+   await page.screenshot({path:'artifacts/toyen-trafo-objects/'+label+'-preview.png'});
    await gallery.click({timeout:20000});
    const popup=page.locator('.hg-popup.placecard-round-popup.visible');
    await popup.waitFor({state:'visible',timeout:20000});
@@ -117,9 +139,10 @@ try{
          hidden:el?.hidden,display:el?getComputedStyle(el).display:null,
          preview:img?.getAttribute('src'),decoded:img?.naturalWidth||0}];
      }));
-     const gallery=document.querySelector('button[data-pc-round-gallery-item="pcObjectsIcon"]');
+     const gallery=document.querySelector('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button');
      return {placeId:document.querySelector('#placeCard')?.dataset.currentPlaceId,
        legacy,galleryFound:!!gallery,
+       retiredGalleryFound:!!document.querySelector('button[data-pc-round-gallery-item="pcObjectsIcon"]'),
        galleryDisplay:gallery?getComputedStyle(gallery).display:null,
        galleryImage:gallery?.querySelector('img')?.getAttribute('src'),
        popupObjectRows:document.querySelectorAll('#pcObjectsList .pc-object-member').length};

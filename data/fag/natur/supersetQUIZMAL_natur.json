@@ -8,8 +8,10 @@
     "production_standard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
     "question_schema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
     "template_registry": "data/quiz/regler/QUIZ_TEMPLATE_REGISTRY_V2.json",
-    "authority": "category_content_only",
-    "may_override_global_rules": false
+    "authority": "category_content_and_orchestration",
+    "may_override_global_rules": false,
+    "package_schema": "data/quiz/regler/QUIZ_PACKAGE_SCHEMA_V1.json",
+    "subject_manifest": "data/fag/fag_manifest.json"
   },
   "required_emne_prefix": "em_natur_",
   "content_priorities": [
@@ -83,5 +85,46 @@
       "forklaring bygget bare fra emnenavn",
       "teoretiker som erstatning for faktagrunnlag"
     ]
+  },
+  "adaptive_profiles": {
+    "narrow": {
+      "sets": 3,
+      "questions_per_set": 7,
+      "use_when": "Avgrenset Natur-sted, kildedokumentert naturmiljø og nøyaktig 21 separate påstander."
+    }
+  },
+  "relative_progression": {
+    "phase_sequences": {
+      "3": [
+        "opening",
+        "bridge",
+        "final"
+      ]
+    },
+    "phase_requirements": {
+      "opening": {
+        "focus": [
+          "sted",
+          "konkrete dokumenterte fakta"
+        ],
+        "minimum_fact_share": 0.5
+      },
+      "bridge": {
+        "focus": [
+          "konkret sammenheng",
+          "kilder"
+        ],
+        "requires_method_or_context": true
+      },
+      "final": {
+        "focus": [
+          "naturprosess",
+          "kildebunden metode og teori"
+        ],
+        "requires_theory_binding": true
+      }
+    },
+    "short_quiz_rule": "Kun de avgrensede foreslåtte målene; første 14 normale; metode/teori først i sluttlaget.",
+    "absolute_theory_set_numbers_forbidden": true
   }
 }

@@ -2,9 +2,13 @@
 
 Status: **canonical produksjonsarbeidsflyt**  
 Eier: `place_by_place_production_workflow`  
-Sist kontrollert: **2026-09-16**
+Sist kontrollert: **2026-12-23**
 
 Denne sjekklisten eier arbeidsrekkefølge, Badge-gate, produksjonsprofil, review-checkpoints og mergekadens for ordinær sted-for-sted-produksjon.
+
+## Aktiv produksjonskadens fra 2026-12-15
+
+Følg [`PRODUCTION_AND_TESTING_WORKFLOW.md`](PRODUCTION_AND_TESTING_WORKFLOW.md). Legg inn alt avtalt innhold for stedet før samlet teknisk sluttkontroll. Bevar kildearbeid og redaksjonell vurdering underveis. Lagre versjonerte backuper på Google Drive etter vesentlige innholdsbolker; ikke kjør nye tekniske test-/nettleser-/CI-runder ved hvert checkpoint. Samle alle generatorer og avhengige filer før sluttkontrollen. Etter feilretting kjøres bare feilede og faktisk berørte kontroller på nytt, i tillegg til obligatoriske gates. Denne kadensen overstyrer eldre formuleringer om test, push eller merge mellom delproduksjoner; canonical innholdskrav og sluttevidens består.
 
 Detaljkravene fra tidligere full checklist består gjennom:
 
@@ -112,6 +116,7 @@ For `major`, `standard` og `focused` kan følgende aldri settes profil-N/A:
 - riktig Hovedbadge/category og korrekte/relevante `underbadge_ids`;
 - relevante emner og fungerende stedsspesifikk Fagverk-side;
 - bildeproveniens for publiserte bilder;
+- egen stedsspesifikk **kartillustrasjon/kartikon**, kontrollert mot canonical Place-ID, med original og transparent kartvariant; se kartikon-checkpoint nedenfor;
 - `frontImage` er en egen PlaceCard-bildeflate og er **alltid stående** når feltet finnes: en faktisk fil/variant med `height > width`, aldri en liggende fil som bare maskeres eller beskjæres til stående av CSS;
 - `frontImage` skal aldri genereres fra, kopiere eller automatisk falle tilbake til `image`; `image` og `frontImage` har separate roller;
 - `cardImage` er legacy og er ikke del av den canonicale Place-bildekontrakten; feltet skal ikke opprettes, materialiseres, videreføres eller gjeninnføres i ny eller revidert Place-produksjon;
@@ -124,6 +129,15 @@ For `major`, `standard` og `focused` kan følgende aldri settes profil-N/A:
 - manuell slutt-QA.
 
 Teknisk PASS er aldri synonymt med redaksjonell ferdigstatus.
+
+### Kartikon — obligatorisk sted-for-sted-checkpoint
+
+- [ ] Sjekk først om et godkjent stedsspesifikt kartikon allerede finnes. Gjenbruk fungerende variant; ikke bruk et generisk Badge eller PlaceCard-bilde som erstatning.
+- [ ] Lag eller gjenbruk en original, tydelig gjenkjennelig eller kildebelagt symbolsk miniatyr for riktig Place-ID. Kontroller motiv, historisk tidspunkt og referanse, dokumenter opphav, bruksrettigheter og eventuell kreditering.
+- [ ] Bevar originalen og lag en transparent WebP-variant (normalt 512 px på lengste side); kontroller ekte alfakanal, dimensjoner, lesbarhet ved eksisterende kartstørrelser og eksakt hash/Git-blob. Registrer varianten i `data/places/map-logos.json` etter [kartillustrasjonenes eksisterende arkiv-/aktiveringskontrakt](PLACE_MAP_LOGOS_INTEGRATION.md).
+- [ ] Arkiver gjerne en ferdig illustrasjon mens stedets geometri eller motivgodkjenning avventer: varianten skal være inaktiv og ikke stå i `approved`. Et ferdig arkivert bilde er ikke en aktiv kartmarkør eller godkjent besøksposisjon.
+- [ ] Etter at eksisterende identitets-, geometri- og visuelle porter er bestått, kontroller godkjent ikon i vanlig kartmodus ved relevante zoomnivåer, fallback ved utzoom/bildefeil og separat i PlaceCard; kontroller mobil/iPad-bredde og desktop der relevant. Kartikon skal aldri endre eller godkjenne koordinat, radius, fysisk inngang eller GPS.
+- [ ] Registrer separat hva som er arkivert, godkjent og faktisk aktivt/verifisert. Et sted uten ferdig kartikon eller med uavklart aktivering er ikke fullført på dette checkpointet. Behold alle gjeldende prosjektporter.
 
 ### Historisk ingress og `popupDesc` — redaksjonell sluttport
 
@@ -197,10 +211,9 @@ For nye og fullproduserte ordinære Places gjelder:
 - hver valgt samling har et validert, lastbart previewbilde av et medlem;
 - en samling med en kvalifisert kandidat, men manglende nødvendig evidens eller asset, er `BLOCKED`; en samling uten kvalifiserte kandidater etter reell audit er `BEGRUNNET N/A` og skal ikke vises som tom flate;
 - **ingen tomme PlaceCard-kort er tillatt ved closeout**;
-- PlaceCard bruker en sammenhengende redaksjonell innholdsflate i full bredde. Samlingsrundingene plasseres **enkeltvis** i relevante avsnitt eller seksjoner, fordelt gjennom kortet; ingen separat høyrekolonne, vertikal skillelinje, samlet samlingsrad eller erstatningspanel. Dette overstyrer eldre grid-/sidekolonneregler for den ordinære Place Sheet-visningen.
-- Behold de eksisterende samlingsikonene, tellerne, popupfunksjonene og tastatur-/touch-tilgangen. Bruk faglig relevant plassering, med vekslende venstre/høyre flyt der det er plass, og trygg enkeltvis plassering på smale skjermer. Ingen duplikater eller tomme reservefelter.
-- Visuelle sluttporter skal kontrollere faktiske 1–4 samlinger, at hver synlig samling er individuelt integrert, at teksten bruker tilgjengelig bredde, og at popupene virker etter stedsbytte på mobil, nettbrett og desktop.
-- Et bilde er ikke godkjent bare fordi URL-feltet er utfylt. Kontroller korrekt kilde-URL, faktisk lastet bilde (HTTP/dekoding og naturalWidth/naturalHeight > 0 i nettleseren), kilde/lisens og samsvar i canonical data og genererte payloads. En tom bildeflate gjenåpner en tidligere godkjent produksjon; gjenbruk originalbildet når det kan repareres.
+- Plasser hver samlingsrunding og bildeboks ved avsnittet eller seksjonen den belyser. Bruk hele lesebredden. Ingen egen samlingskolonne, skillelinje, samlet rad eller tomme reservefelt, heller ikke på nettbrett og desktop. Behold stedets kategorimerke på toppbildet.
+- Hvert bilde i PlaceCard skal kunne forstørres med en egen knapp. Vis hele bildet ubeskåret, med liten bildetekst og eventuell kreditering under. Bruk eksisterende opplysninger. Behold merking av illustrasjoner. Zoom skal ikke utløse samlingspopup, quizvending eller lenken under bildet.
+- Prøv 1–4 samlinger, korte og lange tekster og bytte av sted på mobil, nettbrett og desktop. Kontroller bildevisning, lukking, leseposisjon, tastatur, berøring og at hvert antall bare vises én gang.
 - People/Flora/Fauna beholder sirkelform; øvrige samlinger er avrundede rektangler;
 - `frontImage` er den stående hovedflaten og er **alltid** en faktisk stående fil/variant (`height > width`) når feltet finnes, aldri bare en liggende fil beskåret eller maskert av CSS; dette gjelder også legacy-steder når bildefeltet berøres;
 - hvert nytt eller fullproduserte ordinært Place skal ha et dedikert QuizCard som PlaceCard-bakside og kunne flippe fra `frontImage` til quizkortet gjennom den canonicale PlaceCard-runtimeflyten;
@@ -208,12 +221,16 @@ For nye og fullproduserte ordinære Places gjelder:
 - `bilder/QuizCards/**` er kun QuizCard/flip-support og skal aldri brukes som `image` eller `frontImage`; quizkortet skal være en separat visuell flate, og det utgåtte `cardImage`-feltet skal aldri brukes som alias eller reserve;
 - manglende QuizCard, manglende runtime-binding eller en flip som ikke virker med faktisk input er BLOCKED for ordinær fullproduksjon;
 - hvert samlingspreview er et faktisk bilde av ett canonical medlem, aldri `frontImage` brukt som falskt samlingspreview;
-- Når dokumentarisk foto med avklarte bruksrettigheter ikke kan skaffes, er en naturtro, selvstendig, kildebasert redaksjonell illustrasjon et godkjent alternativ for gjenstander. Den må vise det identifiserte medlemmet, ikke en generisk erstatning. Dokumenter kildegrunnlag, opphav, visuell kontroll og relevante rettigheter til motivet; generering er ikke i seg selv en rettighetsklarering av et eksisterende kunstverk.
-- Kontroller form, materiale, proporsjoner, karakteristiske detaljer og eventuelt dokumentert kontekst mot pålitelige visuelle kilder. Avvis oppdiktede eller misvisende detaljer. Hvis eksakt utseende ikke kan dokumenteres, hold medlemmet BLOCKED eller bruk en uttrykkelig skjematisk fagillustrasjon bare der subsystemkontrakten tillater det.
-- Registrer `imageMeta.imageKind: "illustration"`, redaksjonell opphavskreditering, kildeadresse og tydelig disclosure. «Illustrasjon» skal være synlig på preview og medlemskort; ikke presenter syntetiske motiver som fotografisk dokumentasjon eller originale arkivbilder. Behold verifisert dokumentarfoto når det finnes.
 - ikon-/statusvisning er bare runtime-fallback ved lastingsfeil og kan aldri lukke produksjonsgaten;
 - gamle Places kan beholde kompatibilitetsvisningen til de faktisk fullproduseres/revideres; ny/full produksjon migrerer til den stedsavhengige samlingskontrakten;
 - ved enhver endring av Place-bilder skal source og genererte avledninger (`places_index`, `place-open` og andre relevante runtime-payloads) regenereres og kontrolleres slik at `cardImage` ikke overlever som stale generated data, og slik at `frontImage` aldri syntetiseres fra `image`.
+
+### Kilder — felles visningsregel (obligatorisk)
+
+- PlaceCard skal være en ryddig opplevelsesflate, ikke en dokumentasjonsside. Kilder skal bare presenteres med en diskret «Kilder»-tekstlenke som åpner en separat popup; ingen synlig kildeliste nederst i kortet.
+- Gjenbruk den canonicale kilde-rendereren og behold alle fagkilder, eksterne lenker, kildefotografier, krediteringer og lisensdata. Skjul inngangen dersom ingen brukerrettede kilder finnes.
+- Popupen skal kunne lukkes med en tydelig lukkeknapp og Escape uten å flytte leseposisjonen. Stedsbytte og lukking av PlaceCard skal aldri etterlate en gammel kildepopup.
+- Slutt-QA på mobil, iPad-format og desktop: kontroller at kilder ikke vises før åpning, at lenker og bildeproveniens er intakte, at popupen kan lukkes og at kildeinnhold følger riktig sted. Kontroller også et sted uten kilder og et sted med bare bildekreditering.
 
 Slutt-QA skal eksplisitt vurdere at kortet ser **pent, tilsiktet, balansert og komplett for akkurat denne typen sted og dens Badges** ut på mobil og desktop.
 
@@ -708,6 +725,7 @@ Minimum:
 - kontroller Før/etter, Nyheter og Lesespor når de er valgt i innholdsplanen;
 - kontroller Quiz og Stories mot sine egne kontrakter;
 - kontroller `frontImage` som ekte stående fil;
+- kontroller separat kartikon-checkpoint: riktig motiv og Place-ID, transparent variant og proveniens, godkjent register-/visningsstatus i kart og PlaceCard; verifiser uendret besøkskoordinat/GPS og dokumenter eventuell blokkert aktivering;
 - kontroller at stedet har dedikert QuizCard, at eksisterende kort er gjenbrukt der det finnes, og at quizkortet ikke brukes som `image`, `cardImage` eller `frontImage`;
 - flip PlaceCard fra `frontImage` til QuizCard og tilbake på faktisk PR-head; kontroller mus/touch og relevant tastaturinput, at riktig stedskort vises, og at flippen ikke åpner feil sted eller skjuler quiztilgangen;
 - kontroller hver valgt PlaceCard-samling og dens popup;
@@ -738,7 +756,7 @@ Grønn CI kan aldri overstyre et dokumentert stygt, kunstig eller ufullstendig P
 11. hvert ordinært fullprodusert Place har et eget operativt QuizCard som flip-bakside til `frontImage`; eksisterende QuizCards auditeres og gjenbrukes før ny produksjon, og `bilder/QuizCards/**` brukes aldri som ordinært Place-bilde.
 12. selve quizsettene produseres og forbedres i separat quizløp; stedschecklisten beholder quizstatus, identitets-/koblingskontroll og fullført brukeropplevelse som closeout-gate.
 
-Ved konflikt med eldre formulering om fast firefelts-fullness, universell Brands/People/Objects-/kategoriuttrykk-plikt, separat senere Fagverk-produksjon eller obligatorisk materialisering av et irrelevant subsystem gjelder denne v2.6-sjekklisten.
+Ved konflikt med eldre formulering om fast firefelts-fullness, universell Brands/People/Objects-/kategoriuttrykk-plikt, separat senere Fagverk-produksjon eller obligatorisk materialisering av et irrelevant subsystem gjelder denne v2.7-sjekklisten.
 
 ---
 

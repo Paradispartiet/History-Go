@@ -4,7 +4,7 @@
   if (window.HGHomeFavoriteMapPicker) return;
 
   const symbols = [
-    ["badges", "🏅", "Badges"],
+    ["dots", "●", "Prikker"],
     ["star", "⭐", "Stjerne"],
     ["heart", "❤️", "Hjerte"],
     ["pin", "📍", "Kartnål"],
@@ -17,6 +17,53 @@
   let button = null;
   let panel = null;
   let selectedPlaceId = "";
+
+  // Touch activation is local to the controls; scrolling remains native.
+  function bindTapSurface(surface, selector, activate) {
+    let pending = null;
+    let suppressClick = null;
+    const targetFor = event => {
+      const target = event.target instanceof Element ? event.target.closest(selector) : null;
+      return target && surface.contains(target) ? target : null;
+    };
+    surface.addEventListener("pointerdown", event => {
+      // A new physical pointer sequence supersedes the prior compatibility
+      // click. Elapsed wall time is not a gesture boundary: a busy browser
+      // can deliver the same tap's click more than 500ms after pointerup.
+      suppressClick = null;
+      if (pending || event.isPrimary === false) { pending = null; return; }
+      if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+      const target = targetFor(event);
+      if (target) pending = { id: event.pointerId, x: event.clientX, y: event.clientY, target };
+    });
+    surface.addEventListener("pointermove", event => {
+      if (pending && (pending.id !== event.pointerId || Math.hypot(event.clientX - pending.x, event.clientY - pending.y) > 8)) pending = null;
+    });
+    surface.addEventListener("pointercancel", () => { pending = null; });
+    surface.addEventListener("pointerleave", () => { pending = null; });
+    surface.addEventListener("pointerup", event => {
+      const start = pending;
+      pending = null;
+      const target = targetFor(event);
+      if (!start || start.id !== event.pointerId || start.target !== target || event.isPrimary === false ||
+          Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = { target };
+      activate(target);
+    });
+    surface.addEventListener("click", event => {
+      const target = targetFor(event);
+      if (!target) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const duplicate = suppressClick && suppressClick.target === target && event.detail !== 0;
+      // Keyboard activation is independent and must remain available. Keep
+      // a pending compatibility click until it arrives or a new pointerdown.
+      if (event.detail !== 0) suppressClick = null;
+      if (!duplicate) activate(target);
+    });
+  }
 
   function close() {
     if (!panel) return;
@@ -56,7 +103,7 @@
     if (!panel) return;
     const map = window.HGMap;
     const favoritesOnly = !!map?.getFavoriteViewOnly?.();
-    const style = map?.getFavoriteMarkerStyle?.() || "badges";
+    const style = map?.getFavoriteMarkerStyle?.() || "dots";
     const count = window.HGFavoritePlaces?.count?.() || 0;
     const countLabel = panel.querySelector("[data-favorite-count]");
     if (countLabel) countLabel.textContent = count === 1 ? "1 favorittsted" : `${count} favorittsteder`;
@@ -75,7 +122,7 @@
     const select = /** @type {HTMLSelectElement|null} */ (panel.querySelector("[data-favorite-place]"));
     const iconSelect = /** @type {HTMLSelectElement|null} */ (panel.querySelector("[data-favorite-place-icon]"));
     const customSection = panel.querySelector("[data-favorite-custom]");
-    if (customSection) customSection.hidden = style === "badges" || !places.length;
+    if (customSection) customSection.hidden = style === "dots" || !places.length;
     if (select) {
       select.replaceChildren();
       for (const place of places) select.appendChild(new Option(place.name, place.id));
@@ -103,7 +150,7 @@
     const dock = document.querySelector(".map-controls");
     const badgeFilter = dock?.querySelector(".hg-map-category-filter");
     if (!(dock instanceof HTMLElement) || !(badgeFilter instanceof HTMLElement)) return false;
-    if (panel && button?.isConnected && button.closest(".map-controls") === dock) return true;
+    if (panel?.isConnected && button?.isConnected && button.closest(".map-controls") === dock && panel.parentElement === button.parentElement) return true;
 
     let host = dock.querySelector(".hg-map-favorite-filter");
     if (!(host instanceof HTMLElement)) {
@@ -113,8 +160,8 @@
     }
 
     const existing = document.getElementById("hgMapFavoriteTrigger");
-    button = existing instanceof HTMLButtonElement ? existing : document.createElement("button");
-    if (!existing) {
+    button = existing instanceof HTMLButtonElement ? existing : button || document.createElement("button");
+    if (!button.id) {
       button.id = "hgMapFavoriteTrigger";
       button.type = "button";
       button.className = "hg-map-favorite-trigger";
@@ -126,13 +173,9 @@
     button.setAttribute("aria-controls", "hgHomeFavoriteMapPicker");
     if (button.dataset.hgFavoritePickerBound !== "1") {
       button.dataset.hgFavoritePickerBound = "1";
-      button.addEventListener("click", (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        toggle();
-      });
+      bindTapSurface(button, "button", toggle);
     }
-    panel = document.getElementById("hgHomeFavoriteMapPicker");
+    panel = document.getElementById("hgHomeFavoriteMapPicker") || panel;
     if (!panel) {
       panel = document.createElement("section");
       panel.id = "hgHomeFavoriteMapPicker";
@@ -171,16 +214,14 @@
       const iconSelect = panel.querySelector("[data-favorite-place-icon]");
       iconSelect.appendChild(new Option("Bruk valgt standardikon", "default"));
       for (const [id, emoji, label] of symbols) {
-        if (id !== "badges") iconSelect.appendChild(new Option(`${emoji} ${label}`, id));
+        if (id !== "dots") iconSelect.appendChild(new Option(`${emoji} ${label}`, id));
       }
       host.appendChild(panel);
-      panel.addEventListener("click", (event) => {
-        event.stopPropagation();
-        const target2 = event.target instanceof Element ? event.target : null;
-        if (target2?.closest("[data-favorite-close]")) { close(); return; }
-        const view = target2?.closest("[data-favorite-view]")?.getAttribute("data-favorite-view");
+      bindTapSurface(panel, "[data-favorite-close], [data-favorite-view], [data-favorite-style]", (target) => {
+        if (target.hasAttribute("data-favorite-close")) { close(); return; }
+        const view = target.getAttribute("data-favorite-view");
         if (view) { updateMapView(view === "favorites"); return; }
-        const style = target2?.closest("[data-favorite-style]")?.getAttribute("data-favorite-style");
+        const style = target.getAttribute("data-favorite-style");
         if (style) {
           window.HGMap?.setFavoriteMarkerStyle?.(style);
           // A styling choice should immediately show the personalized map.
@@ -203,6 +244,8 @@
       });
       window.addEventListener("hg:favorites-changed", render);
     }
+    if (panel.parentElement !== host) host.appendChild(panel);
+    button.setAttribute("aria-expanded", String(!panel.hidden));
     render();
     return true;
   }
@@ -210,23 +253,17 @@
   // Do not depend on opening Utforsk, and do not create a second map.
   let dockObserver = null;
   function ensureVisible() {
-    if (init()) {
-      dockObserver?.disconnect();
-      dockObserver = null;
-      return true;
-    }
+    const mounted = init();
+    // A route may replace the map dock; retain the same interactive controls.
     if (!dockObserver && document.body && typeof MutationObserver === "function") {
       dockObserver = new MutationObserver(() => {
-        if (document.querySelector(".map-controls .hg-map-category-filter")) {
-          if (init()) {
-            dockObserver.disconnect();
-            dockObserver = null;
-          }
-        }
+        if (!button?.isConnected || !panel?.isConnected || button.parentElement !== panel.parentElement) init();
       });
       dockObserver.observe(document.body, { childList: true, subtree: true });
+      window.addEventListener("hg:appReady", init);
+      window.addEventListener("hashchange", init);
     }
-    return false;
+    return mounted;
   }
   window.HGHomeFavoriteMapPicker = { init: ensureVisible, render, toggle, close };
 })();

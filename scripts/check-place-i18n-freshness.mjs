@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { publicCityPlaceFiles } from './city-public-place-manifest.cjs';
 
 const DEFAULT_REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -59,6 +60,11 @@ export function findCanonicalPlace(placeId, repoRoot = DEFAULT_REPO_ROOT) {
     }
   }
 
+  if (matches.length === 0) {
+    for (const row of publicCityPlaceFiles(repoRoot)) {
+      if (row.id === placeId) matches.push({ place: readJson(path.join(repoRoot, row.file)), sourceFile: row.file });
+    }
+  }
   if (matches.length !== 1) {
     throw new Error(`Expected exactly one canonical Place for ${placeId}; found ${matches.length}`);
   }

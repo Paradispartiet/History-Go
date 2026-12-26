@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_satc",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_06/criciuma_satc.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.7036769,
+    "lon": -49.4066088,
+    "r": 180,
+    "coordStatus": "verified_geometry",
+    "coordSource": "OpenStreetMap relation 11807313 v1; named full campus outer ring; verified institutional address",
+    "coordType": "campus_area_anchor",
+    "coordNote": "Arealanker beregnet fra den navngitte campusens lukkede ytre OSM-ring og kontrollert innenfor egen flate, utenfor nabocampus. Det gamle punktet lå innenfor campus, ikke påvist feil institusjon; reproduserbart flatesentrum brukes som områdeanker. Institusjonen oppgir besøksavtale for teknologisenteret. Ingen inngang, besøksrute eller aktiv GPS-innsjekk. Fysisk besøk er eksplisitt sperret; opprinnelig radius beholdt som områdevisning, ikke fysisk innsjekk. OSM-grensen er kartlagt flate, ikke offentlig rettslig oppmåling."
+  },
+  "previousCoordinate": {
+    "lat": -28.7032,
+    "lon": -49.4071,
+    "r": 180,
+    "coordStatus": "needs_source",
+    "coordSource": "criciuma_official_address_candidate:rua_pascoal_meller_73_bairro_universitario",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Official main address resolved at Rua Pascoal Meller 73, Bairro Universitário. The campus has multiple access points, so an exact campus polygon or documented principal entrance is still required before verification."
+  },
+  "identity": {
+    "name": "SATC",
+    "mappedRelation": "11807313",
+    "version": "1",
+    "outerWayIds": [
+      "864960791",
+      "864960792"
+    ],
+    "ringNodeCount": 36,
+    "sourceResponseSha256": "b502b43f0dba36d264760020d46d3c5a241a2f7392f5b1de1c33ee9927e79e7c"
+  },
+  "scope": "institutional area anchor only, no public entrance",
+  "oldInsideMappedArea": true,
+  "oldToAnchorM": 71.46,
+  "physicalVisitDisabled": true,
+  "previousOwnerBlob": "9defbaa6a2caac1fedd25845206051a4e7563b93",
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/relation/11807313",
+      "attribution": "© OpenStreetMap contributors, ODbL",
+      "role": "named institution, full closed outer ring"
+    },
+    {
+      "url": "https://unisatc.com.br/fale-conosco/",
+      "sha256": "b6ba445715a3dfce06aad263831af55adcdfd31deb4e2ea94b79997352a2dd86",
+      "role": "Official address"
+    },
+    {
+      "url": "https://inovacao.unisatc.com.br/contato/",
+      "sha256": "8b5255cad1f38e49e9875326be16203dee2c84b2af0b5271a6850b38864fcd15",
+      "role": "Official visitor appointment for technology centre; not open campus entrance"
+    }
+  ],
+  "limitations": [
+    "Mapped geometry, not cadastral legal boundary or visitor entrance.",
+    "No field approval, digital opt-in, GPS or shared gate change."
+  ]
+}

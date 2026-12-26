@@ -12,6 +12,9 @@
   const FLAG_KEY = "hg_onboarding_shown_v1";
   const MODAL_ID = "hgOnboardingModal";
   const MODAL_Z_INDEX = "2147483646";
+  let autoWelcomeTimer = null;
+  let automaticWelcomeDismissed = false;
+  let automaticWelcomeScheduled = false;
 
   function bindDismissControl(control) {
     if (!control) return;
@@ -165,11 +168,19 @@
   }
 
   function close() {
+    // Closing is an explicit dismissal even if the welcome has not been
+    // constructed yet. A pending first-visit timer must not reopen it later.
+    automaticWelcomeDismissed = true;
+    if (autoWelcomeTimer !== null) {
+      clearTimeout(autoWelcomeTimer);
+      autoWelcomeTimer = null;
+    }
     const m = document.getElementById(MODAL_ID);
-    if (!m) return;
-    m.style.display = "none";
-    m.setAttribute("aria-hidden", "true");
-    document.removeEventListener("keydown", onKey);
+    if (m) {
+      m.style.display = "none";
+      m.setAttribute("aria-hidden", "true");
+      document.removeEventListener("keydown", onKey);
+    }
     try { localStorage.setItem(FLAG_KEY, "1"); } catch {}
     window.dispatchEvent(new Event("hg:onboardingClosed"));
   }
@@ -214,6 +225,7 @@
   }
 
   function maybeShowOnFirstVisit() {
+    if (automaticWelcomeDismissed || automaticWelcomeScheduled) return;
     try {
       if (localStorage.getItem(FLAG_KEY) === "1") return;
       // A Civication deep link carries a live mission. Show that mission first;
@@ -222,8 +234,15 @@
       if (mission && mission.active === true) return;
     } catch { return; }
 
+    automaticWelcomeScheduled = true;
     whenFullyInteractive(() => {
-      setTimeout(open, 250);
+      if (automaticWelcomeDismissed) return;
+      autoWelcomeTimer = setTimeout(() => {
+        autoWelcomeTimer = null;
+        if (automaticWelcomeDismissed) return;
+        try { if (localStorage.getItem(FLAG_KEY) === "1") return; } catch { return; }
+        open();
+      }, 250);
     });
   }
 

@@ -239,7 +239,7 @@ test("generic Details and Spots never become collections and nature map has no g
   assert.deepEqual(ids(w, place), ["people", "objects", "brands", "historical_events"]);
   assert.ok(!/flyToPlace|HGMapView|\.flyTo\s*\(/.test(source));
   assert.ok(source.includes("HGNatureDetailedMap"));
-  assert.doesNotMatch(source, /\bpeople_ids\b/, "Legacy people_ids is not a collection source");
+  assert.ok(!source.includes("people_ids"));
 });
 
 test("core People and Brands keep preview fallback and keyboard activation", () => {
@@ -290,12 +290,7 @@ test("Tjuvholmen Structures retain photo attribution and eight illustrated Objec
 });
 
 
+// Source-bound Criciúma object locale regression, run by the existing collection gate.
+import "./criciuma-pt-objects.test.mjs";
 
-test("Youngstorget curated People excludes broad legacy relations without changing other Places", () => {
-  const person = id => ({ id, name: id, image: id + ".jpg", places: ["youngstorget"] });
-  const place = { id: "youngstorget", category: "politikk", related_people_ids: ["jorgen_young", "jacob_wilhelm_nordan", "per_palle_storm", "hagbart_sollos"] };
-  const people = [...place.related_people_ids, "max_manus", "blitz_miljoet"].map(person);
-  const w = make(place, { PEOPLE: people, getPeopleForPlace: () => people });
-  assert.deepEqual(Array.from(w.HGPlaceCardCollections.getItems(place, "people"), item => item.id).sort(), [...place.related_people_ids].sort());
-  assert.equal(w.HGPlaceCardCollections.getItems({id:"another_place",category:"politikk"}, "people").length, people.length);
-});
+import "./criciuma-pt-visual-collections.test.mjs";

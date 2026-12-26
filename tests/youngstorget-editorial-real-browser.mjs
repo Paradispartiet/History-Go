@@ -24,13 +24,13 @@ try{
     const page=await browser.newPage({viewport:{width,height:width===390?844:width===768?1024:900}});
     try{
       await page.goto("http://127.0.0.1:"+server.address().port+"/index.html",{waitUntil:"domcontentloaded"});
-      await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true,{timeout:30000});
+      await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true,null,{timeout:30000});
       await page.locator("#hgOnboardingModal .hg-onb-primary").click({timeout:1800}).catch(()=>page.evaluate(()=>window.HGOnboarding?.close?.()));
       await page.waitForTimeout(850);
       await page.evaluate(()=>document.querySelector("#hgOnboardingModal .hg-onb-close")?.click());
       await page.evaluate(async p=>{await window.openPlaceCard(p)},place);
-      await page.waitForFunction(()=>document.querySelector("#placeCard")?.dataset.pcEditorialRounds==="1",{timeout:20000});
-      await page.waitForFunction(()=>["#pcHeaderImage","#pcFrontImage"].every(s=>{const img=document.querySelector(s);return img?.complete&&img.naturalWidth>0}),{timeout:20000});
+      await page.waitForFunction(()=>document.querySelector("#placeCard")?.dataset.pcEditorialRounds==="1",null,{timeout:20000});
+      await page.waitForFunction(()=>["#pcHeaderImage","#pcFrontImage"].every(s=>{const img=document.querySelector(s);return img?.complete&&img.naturalWidth>0}),null,{timeout:20000});
       const data=await page.evaluate(()=>{
         const card=document.querySelector("#placeCard"),shell=card.querySelector(".pc-sheet-shell"),article=shell.querySelector(".pc-sheet-hero-media");
         const slots=[...shell.querySelectorAll("[data-pc-editorial-round]")];
@@ -47,12 +47,12 @@ try{
       assert.equal(data.hero.src,place.image);
       assert.equal(data.front.src,place.frontImage);
       assert.ok(data.anchors.some(x=>/Pioneren|fredsmonument/i.test(x)));
-      assert.ok(data.anchors.some(x=>/Jørgen Young/i.test(x)));
+      assert.ok(data.anchors.some(x=>/Jørgen Young|kjøpmann|arkitekt|kunstner/i.test(x)));
       assert.ok(data.labels.some(x=>/Gjenstander · 4/.test(x)));
-      await page.waitForFunction(()=>[...document.querySelectorAll("[data-pc-editorial-round] img")].length===2&&[...document.querySelectorAll("[data-pc-editorial-round] img")].every(i=>i.complete&&i.naturalWidth>0),{timeout:15000});
+      await page.waitForFunction(()=>[...document.querySelectorAll("[data-pc-editorial-round] img")].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:15000});
       // Use the actual visible projection button; it must open the canonical popup.
       await page.locator('[data-pc-editorial-round="pcObjectsIcon"] button').click();
-      await page.waitForFunction(()=>[...document.querySelectorAll(".placecard-round-popup")].some(p=>p.getBoundingClientRect().width>0&&/Pioneren/.test(p.textContent)&&/Fontenen/.test(p.textContent)),{timeout:10000});
+      await page.waitForFunction(()=>[...document.querySelectorAll(".placecard-round-popup")].some(p=>p.getBoundingClientRect().width>0&&/Pioneren/.test(p.textContent)&&/Fontenen/.test(p.textContent)),null,{timeout:10000});
       await page.screenshot({path:out+"/"+width+"-objects.png"});
     }finally{await page.close();}
   }

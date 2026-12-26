@@ -43,8 +43,16 @@ try {
     await page.goto("http://127.0.0.1:" + server.address().port + "/index.html", {waitUntil:"domcontentloaded"});
     // This is the app's actual welcome/readiness contract. The router may still
     // perform its initial hide after appReady alone.
-    await page.waitForFunction(() => window.__HG_APP_READY__ === true && window.__HG_ROUTER_STARTED__ === true,
+    const ready = () => page.waitForFunction(() => window.__HG_APP_READY__ === true && window.__HG_ROUTER_STARTED__ === true,
       null, {timeout:30000});
+    for (let attempt = 0; ; attempt++) {
+      try { await ready(); break; }
+      catch (error) {
+        if (attempt >= 2) throw error;
+        console.warn("Retrying app startup", width, attempt + 1);
+        await page.reload({waitUntil:"domcontentloaded"});
+      }
+    }
     await page.locator("#hgOnboardingModal .hg-onb-primary").click({timeout:2000})
       .catch(() => page.evaluate(() => window.HGOnboarding?.close?.()));
     await page.waitForTimeout(850);

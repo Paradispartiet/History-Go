@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_catedral_sao_jose",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_01/criciuma_catedral_sao_jose.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.67736,
+    "lon": -49.3698232,
+    "r": 100,
+    "coordStatus": "verified",
+    "coordSource": "OSM way1221408502 v2 Paróquia São José + Viva Criciúma #10 og bispedømmets menighetsprofil, digitalt bygningsanker.",
+    "coordType": "mapped_building_center",
+    "coordNote": "Senter i navngitt lukket kirkebygning for Paróquia São José/Catedral São José. Kommunen knytter katedralen til Praça Nereu Ramos, bispedømmet bekrefter menighetsidentitet. Kommunens lenkede Google POI ligger 8,51 m utenfor polygonet og er ikke brukt som inngang. Eldre punkt 138,13 m fra senteret. Dette er bygningsvisning, ikke fysisk inngang, adkomst eller GPS. Fysisk besøk sperret."
+  },
+  "previousCoordinate": {
+    "lat": -28.6782,
+    "lon": -49.36878,
+    "r": 100,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_foundation_candidate:official_address_candidate",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Kandidatpunktet er ikke en bekreftet fotgjengerinngang. Ingen fysisk innsjekk."
+  },
+  "identity": {
+    "currentName": "Catedral São José",
+    "resolvedIdentity": "Catedral São José, kirken i den navngitte Paróquia São José i sentrum, ikke en kontoradresse eller et separat menighetsbygg.",
+    "identityStatus": "resolved",
+    "locatorTypeCandidate": "building",
+    "requiresSplit": false
+  },
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/1221408502",
+      "role": "Lukket kartlagt bygningspolygon; digitalt arealtyngdepunkt, ikke dør.",
+      "objectId": "way:1221408502",
+      "version": 2,
+      "timestamp": "2024-04-29T15:53:08Z",
+      "sha256": "80c4441111e698f0b720178d62bbda042033960ce8a3b826be8fe223f305c3cb",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://www.viva.criciuma.sc.gov.br/pontoturistico/10",
+      "role": "Kommunen navngir Catedral São José ved Praça Nereu Ramos. Kommunalt lenket Google POI ligger nær den navngitte kirken, men utenfor polygonet (ikke inngang).",
+      "sha256": "1bd1023940b82d6f8b008162693e10f8bbbe37ccb362487ae5e38ab6cb87ca52"
+    },
+    {
+      "url": "https://www.diocesecriciuma.com.br/paroquia/paroquia-sao-jose-criciuma-sc-centro",
+      "role": "Bispedømmet navngir Paróquia São José, Rua Santo Antônio 22, og katedralen i samme menighetsprofil. Adresse er menighetsadresse, ikke inngang.",
+      "sha256": "048bb13a8fbedd162b16a5092da97faf66b76935c577060fe80da6763d4e0890"
+    }
+  ],
+  "coordinateCandidates": [
+    {
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm:way:1221408502",
+      "lat": -28.67736,
+      "lon": -49.3698232,
+      "coordRole": "building_center",
+      "canApplyToPlace": true,
+      "applied": true
+    }
+  ],
+  "osmResponseSha256": "80c4441111e698f0b720178d62bbda042033960ce8a3b826be8fe223f305c3cb",
+  "sourceAttribution": "© OpenStreetMap contributors, ODbL; official sources link-only",
+  "distancesM": {
+    "oldToBuildingCenter": 138.13,
+    "officialMapPOIToCenter": 26.85,
+    "officialMapPOIToMappedBoundary": 8.51
+  },
+  "geoEvidence": {
+    "directApi": "https://api.openstreetmap.org/api/0.6/way/1221408502/full",
+    "polygonAreaApproxM2": 990.67,
+    "centroidInside": true,
+    "officialPoiWithinMappedPolygon": false
+  },
+  "decision": {
+    "canBecomeVerified": true,
+    "blockedReason": "",
+    "nextAction": "Behold digital visning og fysisk sperre; ikke ganginngang eller GPS."
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "scope": "Avgrenset privat kandidat, digitalt visningsanker for allerede publisert sted. Ikke ny fysisk tillatelse.",
+  "limitations": [
+    "Ingen bekreftet offentlig ganginngang, fysisk checklist-godkjenning, fysisk feltkontroll eller aktiv GPS-radius.",
+    "Bygningsgeometri og POI-kartlenker dokumenterer identitet, ikke nåværende offentlig adgang."
+  ],
+  "notes": [
+    "Kildebevis og tidligere koordinater beholdt; kartpunktet gjelder digital visning."
+  ],
+  "baselineOwnerBlob": "dc7b79c7eb8e16c0b8e911a3dd62a260f0f87a60"
+}

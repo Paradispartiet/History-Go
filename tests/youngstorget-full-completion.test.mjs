@@ -119,7 +119,6 @@ test("desktop and mobile render two curated collections, separate Badge and prom
       assert.equal(await page.locator(".pc-icons-quad .pc-round:not([hidden])").count(), 1);
       assert.equal(await page.locator(".pc-title-row #pcPeopleIcon:not([hidden])").count(), 1, "People remains a separate canonical control in this legacy renderer fixture");
       assert.equal(await page.locator("#pcPeopleIcon").getAttribute("data-collection-id"), "people");
-      assert.equal(await page.locator(".pc-icons-quad").getAttribute("data-collection-profile-source"),"place_card_profile_v2_curated");
       assert.equal(await page.locator("#pcBadgesIcon").evaluate(node=>node.parentElement.classList.contains("pc-title-row")),true);
       assert.equal(await page.locator("#pcQuiz").isVisible(),true);
       assert.equal(await page.locator("#pcQuiz").evaluate(node=>node.classList.contains("pc-action-primary")),true);

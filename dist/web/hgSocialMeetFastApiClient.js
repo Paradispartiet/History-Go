@@ -164,6 +164,7 @@
     request,
     getMe: () => request("/social-meet/me"),
     upsertProfile: (payload) => request("/social-meet/profile", { method: "PUT", ...jsonBody(payload) }),
+    updateDisplayName: (payload) => request("/social-meet/profile/display-name", { method: "PUT", ...jsonBody(payload) }),
     getPublicProfile: (profileId) => request(`/social-meet/profiles/${encodeURIComponent(profileId)}`),
     unpublishProfile: () => request("/social-meet/profile/unpublish", { method: "POST" }),
     listPresets: () => request("/social-meet/spotmeeting/presets"),

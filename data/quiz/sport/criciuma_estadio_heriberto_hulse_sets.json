@@ -1,0 +1,1088 @@
+{
+  "targetId": "criciuma_estadio_heriberto_hulse",
+  "categoryId": "sport",
+  "sources": {
+    "open": "https://www.criciuma.com.br/noticias/o-clube/majestoso-completa-58-anos",
+    "arena": "https://www.criciuma.com.br/estrutura/heriberto-hulse",
+    "cbf": "https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil-masculino/a/criciuma-o-campeao-da-copa-do-brasil-de-1991",
+    "fcf23": "https://fcf.com.br/finalizada-a-primeira-rodada-do-catarinense-fort-atacadista-2023/",
+    "photo": "https://commons.wikimedia.org/w/index.php?title=File:Est%C3%A1dio_Heriberto_H%C3%BClse.jpg&oldid=1294918860",
+    "fcf25": "https://fcf.com.br/criciuma-e-o-campeao-da-recopa-catarinense-2025/",
+    "gate": "https://www.criciuma.com.br/m/noticias/servico-de-jogo-criciuma-x-fortaleza",
+    "tour": "https://viva.criciuma.sc.gov.br/pontoturistico/4",
+    "club": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse"
+  },
+  "production_context": {
+    "manifest_category": "sport",
+    "source_brief": "data/quiz/production_briefs/sport/criciuma_estadio_heriberto_hulse.json",
+    "context_artifact": "data/quiz/production_context/sport/criciuma_estadio_heriberto_hulse.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/sport/sportpensum_canonical_v4_5.json",
+      "emner": "data/fag/sport/emner_sport_canonical_v4_5.json",
+      "fagkart": "data/fag/sport/fagkart_sport_canonical_v4_5.json",
+      "methods": "data/fag/sport/methods_sport_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/sport/supersetQUIZMAL_sport.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "arenaer_steder_groundhopper",
+      "regler_spill_konkurranse",
+      "inkludering_helse_lek_samfunn"
+    ],
+    "emne_ids": [
+      "em_sport_arena_samling",
+      "em_sport_arenaendring_byutvikling",
+      "em_sport_tilgang_anlegg",
+      "em_sport_turnering_format"
+    ],
+    "topic_hook_ids": [
+      "turnering_og_format"
+    ],
+    "method_ids": [
+      "met_sport_formatanalyse",
+      "met_sport_idrettshistorisk_analyse",
+      "met_sport_arenaanalyse",
+      "met_sport_tilgangsanalyse"
+    ],
+    "thinker_ids": [
+      "bernard_suits"
+    ],
+    "works": [],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/sport/",
+        "data/quizcards/sport/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. V84s Fagverk og kronologi er uendret; alle 11 V18-påstander og deres kilde-URL er bevart."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett om bane, turneringsformat og kildebelegg."
+    },
+    "held_back_candidates": [
+      "Eksakt offentlig ståpunkt og faktisk tilgjengelighet",
+      "Dagens rutetabell",
+      "Nåværende stadionkapasitet uten datert primærbelegg"
+    ]
+  },
+  "sets": [
+    {
+      "set_id": "sport_criciuma_estadio_heriberto_hulse_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Banen og de første kampene",
+      "questions": [
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_01",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_1_q1",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva kalles Estádio Heriberto Hülse til daglig?",
+          "options": [
+            "Maracanã",
+            "Mineirão",
+            "Majestoso",
+            "Beira-Rio"
+          ],
+          "answer": "Majestoso",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Estádio Heriberto Hülse omtales som Majestoso.",
+          "difficulty": 1,
+          "emne_id": "em_sport_arena_samling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_01",
+          "claim_basis": "Estádio Heriberto Hülse omtales som Majestoso.",
+          "source": [
+            "tour"
+          ],
+          "sources": [
+            {
+              "source_id": "tour",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/4",
+              "title": "Viva Criciúma: Majestoso i Comerciário"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_3a7ae4085049",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_3a7ae4085049"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_02",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_1_q2",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvilken bydel ligger stadionet i?",
+          "options": [
+            "Comerciário",
+            "Pinheirinho",
+            "Próspera",
+            "Sangão"
+          ],
+          "answer": "Comerciário",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Stadionet ligger i Comerciário.",
+          "difficulty": 1,
+          "emne_id": "em_sport_arena_samling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_02",
+          "claim_basis": "Stadionet ligger i Comerciário.",
+          "source": [
+            "tour"
+          ],
+          "sources": [
+            {
+              "source_id": "tour",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/4",
+              "title": "Viva Criciúma: Majestoso i Comerciário"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_aa43920013c2",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_aa43920013c2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_03",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_1_q3",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvilket år ble Majestoso åpnet for fotball?",
+          "options": [
+            "1947",
+            "1964",
+            "1979",
+            "1955"
+          ],
+          "answer": "1955",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Stadionet åpnet 16. oktober 1955.",
+          "difficulty": 1,
+          "emne_id": "em_sport_arena_samling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_03",
+          "claim_basis": "Stadionet åpnet 16. oktober 1955.",
+          "source": [
+            "club",
+            "open"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse",
+              "title": "Tidligere URL til klubbens stadionhistorikk; se også arena og open"
+            },
+            {
+              "source_id": "open",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/majestoso-completa-58-anos",
+              "title": "Klubbens jubileumshistorikk: 16. oktober 1955"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_5c2e3f686d05",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_5c2e3f686d05"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_04",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_1_q4",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvilke lag møttes i åpningskampen?",
+          "options": [
+            "Criciúma og Grêmio",
+            "Comerciário og Imbituba",
+            "Criciúma og Concórdia",
+            "Comerciário og Chapecoense"
+          ],
+          "answer": "Comerciário og Imbituba",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Åpningskampen stod mellom Comerciário og Imbituba.",
+          "difficulty": 1,
+          "emne_id": "em_sport_arena_samling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_04",
+          "claim_basis": "Åpningskampen stod mellom Comerciário og Imbituba.",
+          "source": [
+            "club",
+            "open"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse",
+              "title": "Tidligere URL til klubbens stadionhistorikk; se også arena og open"
+            },
+            {
+              "source_id": "open",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/majestoso-completa-58-anos",
+              "title": "Klubbens jubileumshistorikk: 16. oktober 1955"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_2c365b6da02f",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_2c365b6da02f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_05",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_1_q5",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvem vant åpningskampen?",
+          "options": [
+            "Comerciário",
+            "Imbituba",
+            "Grêmio",
+            "Concórdia"
+          ],
+          "answer": "Imbituba",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Bortelaget Imbituba vant åpningskampen 1–0.",
+          "difficulty": 1,
+          "emne_id": "em_sport_arena_samling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_05",
+          "claim_basis": "Bortelaget Imbituba vant åpningskampen 1–0.",
+          "source": [
+            "club",
+            "open"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse",
+              "title": "Tidligere URL til klubbens stadionhistorikk; se også arena og open"
+            },
+            {
+              "source_id": "open",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/majestoso-completa-58-anos",
+              "title": "Klubbens jubileumshistorikk: 16. oktober 1955"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_f5b03818a867",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_f5b03818a867"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_06",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_1_q6",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva var annerledes på den opprinnelige baneplanen, ifølge klubben?",
+          "options": [
+            "Banen hadde motsatt orientering",
+            "Tribunene lå bare langs kortsidene",
+            "Banen ble tegnet som en løpebane",
+            "Hovedporten skulle ligge under banen"
+          ],
+          "answer": "Banen hadde motsatt orientering",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Klubbens historikk beskriver at banen først ble tegnet i motsatt retning av dagens.",
+          "difficulty": 1,
+          "emne_id": "em_sport_arenaendring_byutvikling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_06",
+          "claim_basis": "Klubbens historikk beskriver at banen først ble tegnet i motsatt retning av dagens.",
+          "source": [
+            "club",
+            "arena"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse",
+              "title": "Tidligere URL til klubbens stadionhistorikk; se også arena og open"
+            },
+            {
+              "source_id": "arena",
+              "url": "https://www.criciuma.com.br/estrutura/heriberto-hulse",
+              "title": "Klubbens stadionhistorikk: spillebanen og ombyggingen i 1992"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_2b9ae47be97f",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_2b9ae47be97f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_07",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_1_q7",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvem tok opp banens retning med klubbledelsen?",
+          "options": [
+            "Treneren Luiz Felipe Scolari",
+            "Spilleren Roberto Cavalo",
+            "Spilleren Paulo Baier",
+            "Målvakten Mário"
+          ],
+          "answer": "Målvakten Mário",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Målvakten Mário varslet styret om banens retning.",
+          "difficulty": 1,
+          "emne_id": "em_sport_arenaendring_byutvikling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_07",
+          "claim_basis": "Målvakten Mário varslet styret om banens retning.",
+          "source": [
+            "club",
+            "open"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse",
+              "title": "Tidligere URL til klubbens stadionhistorikk; se også arena og open"
+            },
+            {
+              "source_id": "open",
+              "url": "https://www.criciuma.com.br/noticias/o-clube/majestoso-completa-58-anos",
+              "title": "Klubbens jubileumshistorikk: 16. oktober 1955"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_9051073670ec",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_9051073670ec"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "sport_criciuma_estadio_heriberto_hulse_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Fra stadionrekord til cupfinale",
+      "questions": [
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_08",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_2_q1",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvilket praktisk problem tok Mário opp?",
+          "options": [
+            "Det var for lite lys ved avspark",
+            "Regnvann nådde bare sitteplassene",
+            "Sola kunne plage keeper og forsvar",
+            "Banedekket ble for varmt om kvelden"
+          ],
+          "answer": "Sola kunne plage keeper og forsvar",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Ifølge klubben var innvendingen at sola ville plage målvakt og forsvarere.",
+          "difficulty": 2,
+          "emne_id": "em_sport_arenaendring_byutvikling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_08",
+          "claim_basis": "Ifølge klubben var innvendingen at sola ville plage målvakt og forsvarere.",
+          "source": [
+            "club",
+            "arena"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse",
+              "title": "Tidligere URL til klubbens stadionhistorikk; se også arena og open"
+            },
+            {
+              "source_id": "arena",
+              "url": "https://www.criciuma.com.br/estrutura/heriberto-hulse",
+              "title": "Klubbens stadionhistorikk: spillebanen og ombyggingen i 1992"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_50e45eb61ce4",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_50e45eb61ce4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_09",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_2_q2",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva ble stadion tilpasset for i 1992?",
+          "options": [
+            "Copa Libertadores",
+            "Den første Copa do Brasil",
+            "En nasjonal friidrettsfinale",
+            "Et verdensmesterskap for klubblag"
+          ],
+          "answer": "Copa Libertadores",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Stadionet ble tilpasset Copa Libertadores i 1992.",
+          "difficulty": 2,
+          "emne_id": "em_sport_arenaendring_byutvikling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_09",
+          "claim_basis": "Stadionet ble tilpasset Copa Libertadores i 1992.",
+          "source": [
+            "club",
+            "arena"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse",
+              "title": "Tidligere URL til klubbens stadionhistorikk; se også arena og open"
+            },
+            {
+              "source_id": "arena",
+              "url": "https://www.criciuma.com.br/estrutura/heriberto-hulse",
+              "title": "Klubbens stadionhistorikk: spillebanen og ombyggingen i 1992"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_16491400670b",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_16491400670b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_11",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_2_q3",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvem var motstander i kampen klubben knytter til publikumsrekorden i 1995?",
+          "options": [
+            "Concórdia",
+            "Grêmio",
+            "Chapecoense",
+            "Imbituba"
+          ],
+          "answer": "Chapecoense",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Publikumsrekorden ble satt mot Chapecoense, en kamp Criciúma vant 1–0.",
+          "difficulty": 2,
+          "emne_id": "em_sport_arena_samling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_11",
+          "claim_basis": "Publikumsrekorden ble satt mot Chapecoense, en kamp Criciúma vant 1–0.",
+          "source": [
+            "club",
+            "arena"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse",
+              "title": "Tidligere URL til klubbens stadionhistorikk; se også arena og open"
+            },
+            {
+              "source_id": "arena",
+              "url": "https://www.criciuma.com.br/estrutura/heriberto-hulse",
+              "title": "Klubbens stadionhistorikk: spillebanen og ombyggingen i 1992"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_3f6249833731",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_3f6249833731"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_10",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_2_q4",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvor mange tilskuere oppgir klubben for rekordkampen i august 1995?",
+          "options": [
+            "19 225",
+            "31 123",
+            "24 350",
+            "27 540"
+          ],
+          "answer": "31 123",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Klubben oppgir 31 123 tilskuere som rekord fra 6. august 1995.",
+          "difficulty": 2,
+          "emne_id": "em_sport_arena_samling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_10",
+          "claim_basis": "Klubben oppgir 31 123 tilskuere som rekord fra 6. august 1995.",
+          "source": [
+            "club",
+            "arena"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse",
+              "title": "Tidligere URL til klubbens stadionhistorikk; se også arena og open"
+            },
+            {
+              "source_id": "arena",
+              "url": "https://www.criciuma.com.br/estrutura/heriberto-hulse",
+              "title": "Klubbens stadionhistorikk: spillebanen og ombyggingen i 1992"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_53f3816f0a23",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_53f3816f0a23"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_fcf",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_2_q5",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva ble resultatet mellom Criciúma og Concórdia på fotoets kampdag i 2023?",
+          "options": [
+            "1–0",
+            "1–1",
+            "2–0",
+            "0–0"
+          ],
+          "answer": "0–0",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "FCFs rapport daterer den målløse kampen mot Concórdia til første runde i januar 2023.",
+          "difficulty": 2,
+          "emne_id": "em_sport_turnering_format",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_quiz_fcf",
+          "claim_basis": "FCFs rapport daterer den målløse kampen mot Concórdia til første runde i januar 2023.",
+          "source": [
+            "fcf23"
+          ],
+          "sources": [
+            {
+              "source_id": "fcf23",
+              "url": "https://fcf.com.br/finalizada-a-primeira-rodada-do-catarinense-fort-atacadista-2023/",
+              "title": "FCF: første runde i delstatsserien 2023"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_d429555dd66a",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_d429555dd66a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_turi",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_2_q6",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvordan endte den første finalekampen mot Grêmio i 1991 sammenlignet med returen?",
+          "options": [
+            "0–0 borte, deretter 1–1 hjemme",
+            "0–1 borte, deretter 2–0 hjemme",
+            "1–1 borte, deretter 0–0 hjemme",
+            "2–2 borte, deretter 1–0 hjemme"
+          ],
+          "answer": "1–1 borte, deretter 0–0 hjemme",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "CBFs finaleliste skiller bortekampen i Porto Alegre fra returen i Criciúma.",
+          "difficulty": 2,
+          "emne_id": "em_sport_turnering_format",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_quiz_turi",
+          "claim_basis": "CBFs finaleliste skiller bortekampen i Porto Alegre fra returen i Criciúma.",
+          "source": [
+            "cbf"
+          ],
+          "sources": [
+            {
+              "source_id": "cbf",
+              "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil-masculino/a/criciuma-o-campeao-da-copa-do-brasil-de-1991",
+              "title": "CBF: begge finalekampene i 1991"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_520038bea916",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_520038bea916"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_rep",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_2_q7",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva skiller de to Concórdia-oppgjørene FCF dokumenterer i 2023 og 2025?",
+          "options": [
+            "2–0 i delstatsserien og 0–0 i Recopa",
+            "0–0 i delstatsserien og 2–0 i Recopa",
+            "0–0 i begge oppgjørene",
+            "2–0 i begge oppgjørene"
+          ],
+          "answer": "0–0 i delstatsserien og 2–0 i Recopa",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "2023 var delstatsserien og 2025 var Recopa. Samme lag og stadion, men ulike konkurranser.",
+          "difficulty": 2,
+          "emne_id": "em_sport_turnering_format",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_quiz_rep",
+          "claim_basis": "2023 var delstatsserien og 2025 var Recopa. Samme lag og stadion, men ulike konkurranser.",
+          "source": [
+            "fcf23",
+            "fcf25"
+          ],
+          "sources": [
+            {
+              "source_id": "fcf23",
+              "url": "https://fcf.com.br/finalizada-a-primeira-rodada-do-catarinense-fort-atacadista-2023/",
+              "title": "FCF: første runde i delstatsserien 2023"
+            },
+            {
+              "source_id": "fcf25",
+              "url": "https://fcf.com.br/criciuma-e-o-campeao-da-recopa-catarinense-2025/",
+              "title": "FCF: Recopa-finalen 2025"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_ac2790f285f8",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_ac2790f285f8",
+            "ku_sport_samme_lag_og_stadion_men_e5182b5a23"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "sport_criciuma_estadio_heriberto_hulse_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hva beviser resultat og foto?",
+      "questions": [
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_gate",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_3_q1",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva oppga klubben om port 5 i kampinformasjonen i november 2026?",
+          "options": [
+            "Den hadde rampe for tilskuere som trengte tilrettelagt adgang",
+            "Det var inngangen til klubbmuseet uten billett",
+            "Porten var bare åpen for bortelagets spillere",
+            "Porten ledet direkte til klubbens treningsbane"
+          ],
+          "answer": "Den hadde rampe for tilskuere som trengte tilrettelagt adgang",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Kampveiledningen dokumenterer en tilrettelagt inngang for arrangementet, ikke vanlig adgang uten kamp.",
+          "difficulty": 3,
+          "emne_id": "em_sport_tilgang_anlegg",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_quiz_gate",
+          "claim_basis": "Kampveiledningen dokumenterer en tilrettelagt inngang for arrangementet, ikke vanlig adgang uten kamp.",
+          "source": [
+            "gate"
+          ],
+          "sources": [
+            {
+              "source_id": "gate",
+              "url": "https://www.criciuma.com.br/m/noticias/servico-de-jogo-criciuma-x-fortaleza",
+              "title": "Klubbens kampinformasjon, november 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_fcc689a86b6b",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_fcc689a86b6b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_borte",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_3_q2",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvordan kunne 0–0 på Majestoso være nok til å vinne cupen i 1991?",
+          "options": [
+            "Returkampen ga dobbelt poeng for uavgjort",
+            "Grêmio hadde tapt første kamp med to mål",
+            "Finalen ble avgjort på ligaplassering",
+            "Criciúma hadde scoret bortemålet i første kamp"
+          ],
+          "answer": "Criciúma hadde scoret bortemålet i første kamp",
+          "answerIndex": 3,
+          "question_type": "concept_theory",
+          "knowledge": "Sammenlagt ble det 1–1; Criciúmas mål på bortebane skilte lagene.",
+          "difficulty": 3,
+          "emne_id": "em_sport_turnering_format",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_quiz_borte",
+          "claim_basis": "Sammenlagt ble det 1–1; Criciúmas mål på bortebane skilte lagene.",
+          "source": [
+            "cbf"
+          ],
+          "sources": [
+            {
+              "source_id": "cbf",
+              "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil-masculino/a/criciuma-o-campeao-da-copa-do-brasil-de-1991",
+              "title": "CBF: begge finalekampene i 1991"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_b3949910f117",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_b3949910f117"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_sport_formatanalyse",
+          "guidance_basis": [
+            "data/fag/sport/methods_sport_canonical_v4_5.json",
+            "data/fag/sport/fagkart_sport_canonical_v4_5.json"
+          ],
+          "topic_hook_id": "turnering_og_format",
+          "thinker_id": "bernard_suits",
+          "thinker_name": "Bernard Suits",
+          "theory_ref": {
+            "topic_hook_id": "turnering_og_format",
+            "thinker_id": "bernard_suits",
+            "why_it_helps": "Suits skiller det fysiske utfallet fra reglene som definerer hva det betyr i spillet. Det hjelper å skille 0–0 på banen fra hvem som vant dobbeltfinalen under den daværende bortemålsregelen."
+          }
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_photo",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_3_q3",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva må du bruke kampreferatet til når du undersøker fotografiet fra 2023?",
+          "options": [
+            "Å lese fargene på tribunen og draktene",
+            "Å se hvor flomlysene står i bildet",
+            "Å kontrollere motstander, kampdato og sluttresultat",
+            "Å måle hvor mye av banen som er synlig"
+          ],
+          "answer": "Å kontrollere motstander, kampdato og sluttresultat",
+          "answerIndex": 2,
+          "question_type": "concept_theory",
+          "knowledge": "Motstander og resultat belegges av FCF, ikke av utsnittet alene.",
+          "difficulty": 3,
+          "emne_id": "em_sport_arena_samling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_quiz_photo",
+          "claim_basis": "Motstander og resultat belegges av FCF, ikke av utsnittet alene.",
+          "source": [
+            "photo",
+            "fcf23"
+          ],
+          "sources": [
+            {
+              "source_id": "photo",
+              "url": "https://commons.wikimedia.org/w/index.php?title=File:Est%C3%A1dio_Heriberto_H%C3%BClse.jpg&oldid=1294918860",
+              "title": "Vinícius Barbosa Vieira, kampfoto 15. januar 2023 · CC BY 2.0"
+            },
+            {
+              "source_id": "fcf23",
+              "url": "https://fcf.com.br/finalizada-a-primeira-rodada-do-catarinense-fort-atacadista-2023/",
+              "title": "FCF: første runde i delstatsserien 2023"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_0d85dc9ad785",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_0d85dc9ad785"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_sport_idrettshistorisk_analyse",
+          "guidance_basis": [
+            "data/fag/sport/methods_sport_canonical_v4_5.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_solar",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_3_q4",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hvordan brukte klubben innsikt fra en spiller under planleggingen?",
+          "options": [
+            "Den tok bort overbygget over tribunen",
+            "Den endret banens retning før åpningen",
+            "Den flyttet hovedporten etter første kamp",
+            "Den erstattet gresset med grus før finalen"
+          ],
+          "answer": "Den endret banens retning før åpningen",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Klubbens historikk knytter banens orientering til keeperens erfaring med sol i øynene.",
+          "difficulty": 3,
+          "emne_id": "em_sport_arenaendring_byutvikling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_quiz_solar",
+          "claim_basis": "Klubbens historikk knytter banens orientering til keeperens erfaring med sol i øynene.",
+          "source": [
+            "club",
+            "arena"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse",
+              "title": "Tidligere URL til klubbens stadionhistorikk; se også arena og open"
+            },
+            {
+              "source_id": "arena",
+              "url": "https://www.criciuma.com.br/estrutura/heriberto-hulse",
+              "title": "Klubbens stadionhistorikk: spillebanen og ombyggingen i 1992"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_9ea6c1e27b52",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_9ea6c1e27b52"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_record",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_3_q5",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Kan tilskuertallet for rekordkampen i 1995 brukes som dagens godkjente kapasitet?",
+          "options": [
+            "Nei, tallet gjelder publikum på én kamp",
+            "Ja, en rekord er den offisielle kapasiteten",
+            "Ja, så lenge klubben bruker samme hjemmebane",
+            "Nei, tallet gjelder bare stadionets første kamp"
+          ],
+          "answer": "Nei, tallet gjelder publikum på én kamp",
+          "answerIndex": 0,
+          "question_type": "concept_theory",
+          "knowledge": "Et historisk tilskuertall og en nyere godkjent kapasitet svarer på forskjellige spørsmål.",
+          "difficulty": 3,
+          "emne_id": "em_sport_arena_samling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_quiz_record",
+          "claim_basis": "Et historisk tilskuertall og en nyere godkjent kapasitet svarer på forskjellige spørsmål.",
+          "source": [
+            "club",
+            "arena"
+          ],
+          "sources": [
+            {
+              "source_id": "club",
+              "url": "https://www.criciumaesporteclube.com.br/estrutura/heriberto-hulse",
+              "title": "Tidligere URL til klubbens stadionhistorikk; se også arena og open"
+            },
+            {
+              "source_id": "arena",
+              "url": "https://www.criciuma.com.br/estrutura/heriberto-hulse",
+              "title": "Klubbens stadionhistorikk: spillebanen og ombyggingen i 1992"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_283964819eb8",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_283964819eb8"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_sport_arenaanalyse",
+          "guidance_basis": [
+            "data/fag/sport/methods_sport_canonical_v4_5.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_threshold",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_3_q6",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva må sjekkes før rampen kan beskrives som del av en tilgjengelig rute på en bestemt kampdag?",
+          "options": [
+            "At begge lag spiller i samme divisjon",
+            "At publikumsrekorden er oppgitt i billettsalget",
+            "At klubbens gamle stadionfotografier er datert",
+            "At hele veien fra fortau til publikumsplass er farbar"
+          ],
+          "answer": "At hele veien fra fortau til publikumsplass er farbar",
+          "answerIndex": 3,
+          "question_type": "concept_theory",
+          "knowledge": "Selv en omtalt rampe sier ikke om tilkomsten før og etter rampen er trinnfri.",
+          "difficulty": 3,
+          "emne_id": "em_sport_tilgang_anlegg",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_quiz_threshold",
+          "claim_basis": "Selv en omtalt rampe sier ikke om tilkomsten før og etter rampen er trinnfri.",
+          "source": [
+            "gate"
+          ],
+          "sources": [
+            {
+              "source_id": "gate",
+              "url": "https://www.criciuma.com.br/m/noticias/servico-de-jogo-criciuma-x-fortaleza",
+              "title": "Klubbens kampinformasjon, november 2026"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_1cd31a504ef2",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_1cd31a504ef2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_sport_tilgangsanalyse",
+          "guidance_basis": [
+            "data/fag/sport/methods_sport_canonical_v4_5.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_estadio_heriberto_hulse_witness",
+          "quiz_id": "sport_criciuma_estadio_heriberto_hulse_set_3_q7",
+          "targetId": "criciuma_estadio_heriberto_hulse",
+          "placeId": "criciuma_estadio_heriberto_hulse",
+          "categoryId": "sport",
+          "question_scope": "place",
+          "question": "Hva viser kampfotoet som kampresultatet ikke forteller?",
+          "options": [
+            "Hvor mange poeng hvert lag fikk for uavgjort",
+            "Hvordan flomlys, tribuner og spillebane så ut fra kameraet",
+            "Hvilken dato forbundet registrerte i serien",
+            "Hvilke lag som fikk hjemme- og bortestatus"
+          ],
+          "answer": "Hvordan flomlys, tribuner og spillebane så ut fra kameraet",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Fotoet gir et synlig utsnitt av arenaen, mens kampreferatet dokumenterer turneringen og resultatet.",
+          "difficulty": 3,
+          "emne_id": "em_sport_arena_samling",
+          "claim_id": "claim_criciuma_estadio_heriberto_hulse_quiz_witness",
+          "claim_basis": "Fotoet gir et synlig utsnitt av arenaen, mens kampreferatet dokumenterer turneringen og resultatet.",
+          "source": [
+            "photo",
+            "fcf23"
+          ],
+          "sources": [
+            {
+              "source_id": "photo",
+              "url": "https://commons.wikimedia.org/w/index.php?title=File:Est%C3%A1dio_Heriberto_H%C3%BClse.jpg&oldid=1294918860",
+              "title": "Vinícius Barbosa Vieira, kampfoto 15. januar 2023 · CC BY 2.0"
+            },
+            {
+              "source_id": "fcf23",
+              "url": "https://fcf.com.br/finalizada-a-primeira-rodada-do-catarinense-fort-atacadista-2023/",
+              "title": "FCF: første runde i delstatsserien 2023"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_sport_criciuma_estadio_heriberto_hulse_f719ca0aed0f",
+          "knowledge_unit_ids": [
+            "ku_sport_criciuma_estadio_heriberto_hulse_f719ca0aed0f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { isDigitalCityPlaceAdmissible } from './lib/digital-city-places.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -200,7 +201,39 @@ function changedPaths(root, base, head) {
 
 function manifestPlacePaths(root) {
   const manifest = readJson(root, MANIFEST_PATH);
-  return new Set((manifest.files ?? []).map((entry) => repoPath(path.posix.join('data', entry))));
+  const paths = new Set((manifest.files ?? []).map((entry) => repoPath(path.posix.join('data', entry))));
+
+  // City packages opt in to the same content audit without joining the global map index.
+  const cityRegistry = 'data/cities/manifest.json';
+  if (!fs.existsSync(path.join(root, cityRegistry))) return paths;
+  for (const entry of readJson(root, cityRegistry).cities ?? []) {
+    const cityId = String(entry?.cityId ?? '');
+    if (!/^[a-z0-9][a-z0-9_-]*$/u.test(cityId)) continue;
+    const relativeManifest = `${cityId}/manifest.json`;
+    if (![relativeManifest, `data/cities/${relativeManifest}`].includes(entry.manifest)) continue;
+    const city = readJson(root, `data/cities/${relativeManifest}`);
+    if (city.cityId !== cityId) continue;
+    const ids = new Set((city.runtimeIntegration?.digitalPlaceIds ?? []).map(String));
+    if (!ids.size) continue;
+    for (const file of city.places?.files ?? []) {
+      const canonicalPath = repoPath(String(file));
+      if (canonicalPath.split('/').some(part => !part || part === '.' || part === '..')) continue;
+      if (!canonicalPath.startsWith('data/places/') || !canonicalPath.split('/').includes(cityId)
+          || !canonicalPath.endsWith('.json') || !fs.existsSync(path.join(root, canonicalPath))) continue;
+      const id = path.posix.basename(canonicalPath, '.json');
+      if (!ids.has(id)) continue;
+      const rows = asPlaces(readJson(root, canonicalPath));
+      if (rows.length === 1 && rows[0].id === id && rows[0].cityId === cityId
+          && isDigitalCityPlaceAdmissible({
+            item: rows[0], cityId, manifest: city, file: canonicalPath,
+            exists: file => fs.existsSync(path.join(root, file)),
+            readJson: file => readJson(root, file)
+          })) {
+        paths.add(canonicalPath);
+      }
+    }
+  }
+  return paths;
 }
 
 function canonicalNaeringslivEmneIds(root) {

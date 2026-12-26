@@ -1,0 +1,531 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "historie",
+  "targetId": "criciuma_capela_sao_bras",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1821,
+    "selection_sha256": "eb85288cf701bb042dd42268aea58a76a19d169d77df92a4434fc2b1305202a2",
+    "category_id": "historie",
+    "target_id": "criciuma_capela_sao_bras"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "bytes": 93945,
+      "sha256": "37abfe99b9f3f1db23bb0cb307b2076407076a405c15868b0524ef5b9e31c72d",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "bytes": 2142053,
+      "sha256": "bcb20665e0a013c4f57e17719b610224874552b942b9bcd7421a7239463931ec",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "bytes": 1127330,
+      "sha256": "6db315c9b911fc04b99dd7609e493e744f919448668cf35fe3c72d3dabff59b1",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "bytes": 252328,
+      "sha256": "9462f9fc4a07c9c08593abaa75e4ee1bddd6af9e45a87304b52df66bcdb654be",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "bytes": 6935,
+      "sha256": "162f166d3c5be89d77b7529ba9186a552b791e9dbd04a590a01fdaad28944098",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18213,
+      "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/historie/criciuma_capela_sao_bras.json",
+      "bytes": 9659,
+      "sha256": "43ad63f94476f2367033d6698d0ac289c7aa970e001585bb2537be307940284a"
+    },
+    "target": {
+      "path": "data/places/by/america/brazil/criciuma/places_criciuma_05/criciuma_capela_sao_bras.json",
+      "bytes": 2963,
+      "sha256": "823d465e7e456f6fac4d18a2a02f788478be213cc23cdd771a2c82ffa46c85c5"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 155,
+      "selection_sha256": "0856030fe70fb2635e76d20f8c6398f7a3b1124492f0aa9d629b1923032f98a7"
+    },
+    "relations": [],
+    "stories": []
+  },
+  "planned_quiz_file": "data/quiz/historie/criciuma_capela_sao_bras_sets.json",
+  "source_registry": {
+    "viva": {
+      "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/10",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: historikk for Capela de São Brás"
+    },
+    "council": {
+      "url": "https://comccri.blogspot.com/2017/11/?m=0",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kulturrådet: eget verneregister med dato og historisk eierform"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/historie/",
+      "data/quizcards/historie/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Ti tidligere kildepåstander beholdes. Verneregisteret brukes til separate eieroppføringer og ikke som kilde til dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett skiller bygning og lokalmiljø, kulturminnevern og anvendt kildekritikk."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Ubekreftede år og adresser",
+    "Detaljert verneomfang uten originalvedtak"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 23,
+      "emner": 230,
+      "topic_hooks": 230,
+      "methods": 105
+    },
+    "candidate_emner": [
+      {
+        "id": "em_his_kildekritikk_arkiv_spor",
+        "title": "Kildekritikk, arkiv og spor",
+        "score": 100
+      },
+      {
+        "id": "em_his_kulturminner_bevaring",
+        "title": "Kulturminner, utvelgelse og bevaring",
+        "score": 100
+      },
+      {
+        "id": "em_his_sosialhistorie_hverdagsliv",
+        "title": "Sosialhistorie og hverdagsliv",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "his_arbeiderbolig_hushold_livsvilkar",
+        "title": "Arbeiderbolig, hushold og livsvilkår",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_arbeidstid_lonn_ferdighet",
+        "title": "Arbeidstid, lønn og ferdighet",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_kildekritikk",
+        "title": "Kildekritikk, opphav og formål",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      },
+      {
+        "id": "his_kjonn_arbeidsdeling_lonn",
+        "title": "Kjønn, arbeidsdeling og lønn",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_kulturminneutvelgelse_verdi",
+        "title": "Kulturminneutvelgelse og verdi",
+        "category_id": "his_minne_kulturarv_historiebruk",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_industri_arbeid_sosialhistorie",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kulturminner_bevaring",
+      "em_his_sosialhistorie_hverdagsliv"
+    ],
+    "topic_hook_ids": [
+      "his_arbeiderbolig_hushold_livsvilkar",
+      "his_arbeidstid_lonn_ferdighet",
+      "his_kildekritikk",
+      "his_kjonn_arbeidsdeling_lonn"
+    ],
+    "method_ids": [
+      "met_livsvilkarsanalyse",
+      "met_mikrohistorisk_analyse",
+      "met_seriell_kildeanalyse",
+      "met_arbeidsmiljohistorisk_analyse"
+    ],
+    "thinker_ids": [],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunens historikk plasserer São Brás-kapellet i 3ª Linha/Sangão.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kapellet ble bygd tidlig på 1900-tallet.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Det ble brukt louro- og perobatre.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "João Benedet var ansvarlig tømrer.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Antônio Benedet hjalp til med byggingen.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_08",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Familiene møttes på gårdsplassen etter arbeidsuka.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_quiz_insideoutside",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Kilden beskriver religiøse motiver inne og familienes sammenkomster ute.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_06",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Alteret har en framstilling av São Brás ifølge kulturminneomtalen.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_07",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "De to andre helgenmotivene kommunen oppgir er Nossa Senhora das Graças og Santa Terezinha.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_09",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kapellet ble utbedret i 1960 og 1994.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_10",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kapellet ble vernet ved dekret 239/SA/2004 ifølge kommunen.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_quiz_registered",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kulturrådets liste fører kapellet med privat eierform på tidspunktet for oversikten.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_quiz_registerprecise",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kulturrådet plasserer dekretet for São Brás på 26. mars i 2004.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_quiz_differentroles",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kilden skiller mellom den ansvarlige tømreren og personen som hjalp til med oppføringen.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_quiz_woodlimit",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Materiallisten er overordnet og knytter ikke hvert treslag til bestemte deler av kapellet.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_quiz_sequence",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kommunen daterer arbeidene til 1960 og 1994 mens vernet er registrert i 2004.",
+      "source_ids": [
+        "viva",
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_quiz_yearlimit",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Tidlig på 1900-tallet kan ikke brukes som en bekreftet datering til ett år.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_quiz_repair",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "For å identifisere inngrep i en bygning trengs dokumentasjon av arbeidet eller sammenlignbare bygningsspor.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_quiz_chronology",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Et kulturminnevedtak gir et senere juridisk tidspunkt og daterer ikke opprinnelsen til bygget.",
+      "source_ids": [
+        "viva",
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_quiz_access",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Besøksvilkår må bekreftes for dagens situasjon og kan ikke utledes av vernelisten.",
+      "source_ids": [
+        "council"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_capela_sao_bras_quiz_context",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En sosial praksis kan belyses gjennom kilder til hvem som møttes, når det skjedde og hvordan plassen ble brukt.",
+      "source_ids": [
+        "viva"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    }
+  ],
+  "story_units": [],
+  "set_plan": [
+    {
+      "set_id": "historie_criciuma_capela_sao_bras_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_capela_sao_bras_01",
+        "claim_criciuma_capela_sao_bras_02",
+        "claim_criciuma_capela_sao_bras_03",
+        "claim_criciuma_capela_sao_bras_04",
+        "claim_criciuma_capela_sao_bras_05",
+        "claim_criciuma_capela_sao_bras_08",
+        "claim_criciuma_capela_sao_bras_quiz_insideoutside"
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_capela_sao_bras_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_capela_sao_bras_06",
+        "claim_criciuma_capela_sao_bras_07",
+        "claim_criciuma_capela_sao_bras_09",
+        "claim_criciuma_capela_sao_bras_10",
+        "claim_criciuma_capela_sao_bras_quiz_registered",
+        "claim_criciuma_capela_sao_bras_quiz_registerprecise",
+        "claim_criciuma_capela_sao_bras_quiz_differentroles"
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_capela_sao_bras_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_capela_sao_bras_quiz_woodlimit",
+        "claim_criciuma_capela_sao_bras_quiz_sequence",
+        "claim_criciuma_capela_sao_bras_quiz_yearlimit",
+        "claim_criciuma_capela_sao_bras_quiz_repair",
+        "claim_criciuma_capela_sao_bras_quiz_chronology",
+        "claim_criciuma_capela_sao_bras_quiz_access",
+        "claim_criciuma_capela_sao_bras_quiz_context"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

@@ -4,13 +4,17 @@ on:
   pull_request:
     paths:
       - "js/ui/place-card-round-gallery.js"
+      - "js/ui/place-card-image-viewer.js"
+      - "css/place-card-magazine.css"
+      - "tests/placecard-inline-images-browser.test.mjs"
+      - "tests/place-sheet-explore-under-frontimage.test.mjs"
       - "css/place-card-round-gallery.css"
       - "css/place-card-editorial-polish.css"
+      - "data/places/politikk/oslo/places_politikk/youngstorget.json"
+      - "data/runtime/place-open/youngstorget.json"
+      - "tests/youngstorget-*.mjs"
       - "index.html"
       - "tests/place-card-round-gallery.test.mjs"
-      - "tests/youngstorget-editorial-real-browser.mjs"
-      - "css/place-card-magazine.css"
-      - "data/places/politikk/oslo/places_politikk/youngstorget.json"
       - "tests/place-card-aerial-photo.test.mjs"
       - "bilder/places/aerial/**"
       - ".github/workflows/place-card-round-gallery.yml"
@@ -36,13 +40,18 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Verify full images, Brands placement and popup forwarding
         run: node --test tests/place-card-round-gallery.test.mjs tests/place-card-aerial-photo.test.mjs
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Audit Youngstorget in the real app at four screen widths
-        run: node tests/youngstorget-editorial-real-browser.mjs
-      - name: Upload Youngstorget browser evidence
+      - name: Verify Place Sheet layout and inline image controls
+        run: |
+          node --test tests/place-sheet-explore-under-frontimage.test.mjs
+          npx playwright install --with-deps chromium
+          node tests/placecard-inline-images-browser.test.mjs
+
+      - name: Verify Youngstorget actual app and canonical collections
+        run: |
+          node --test tests/youngstorget-full-completion.test.mjs
+          node tests/youngstorget-editorial-real-browser.mjs
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: youngstorget-editorial-browser
           path: .tmp/youngstorget-editorial-browser/

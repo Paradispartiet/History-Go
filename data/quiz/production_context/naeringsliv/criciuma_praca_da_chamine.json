@@ -1,0 +1,647 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "naeringsliv",
+  "targetId": "criciuma_praca_da_chamine",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 2002,
+    "selection_sha256": "c6fe95b131bf100b2b00b41a3a5358af21ae3f7e19b27842e373b620067babfd",
+    "category_id": "naeringsliv",
+    "target_id": "criciuma_praca_da_chamine"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/naeringsliv/naeringslivpensum_canonical_v4_5.json",
+      "bytes": 33041,
+      "sha256": "d9ceba9645ed472e0448e274cac37ff09bb2de84c54abe44d99d59c7a260f2fd",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
+      "bytes": 383560,
+      "sha256": "6c7c48150ebdb77d07177d015bbfe104d0eb5d206c6a9104f4bc52a7e0ee0bbe",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/naeringsliv/fagkart_naeringsliv_canonical_v4_5.json",
+      "bytes": 305981,
+      "sha256": "40a00fa3910248b779763d7746760140509741410aa046d4f694c367e7c6e345",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+      "bytes": 89971,
+      "sha256": "a109a5e6eaab0f96fdb0b14aa8139a35714b67473efa860a3f1a8448a204cad3",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/naeringsliv/supersetQUIZMAL_naeringsliv.json",
+      "bytes": 17470,
+      "sha256": "f6c4a94ebfa99cff3042ae3398ab92d633150d8fc6f4bd16d7b71679540c9585",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18213,
+      "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/naeringsliv/criciuma_praca_da_chamine.json",
+      "bytes": 14246,
+      "sha256": "4f8b1d63debe189661bc552c280ce588dcb5cbbfbbcb3c0859d126761d9047c2"
+    },
+    "target": {
+      "path": "data/places/by/america/brazil/criciuma/places_criciuma_07/criciuma_praca_da_chamine.json",
+      "bytes": 3001,
+      "sha256": "17528df76f825ab2cb7957b6b88f88cc7c526ad8fb9e39a1901abb6409cf2645"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 160,
+      "selection_sha256": "5c681bab13cc755556c7e5f5180c14ef04c5f3405ba10cb1a696f301e54e77b1"
+    },
+    "relations": [],
+    "stories": []
+  },
+  "planned_quiz_file": "data/quiz/naeringsliv/criciuma_praca_da_chamine_sets.json",
+  "source_registry": {
+    "v": {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/13",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Viva Criciúma: rekreasjonsplassen og sporene etter kraftverket"
+    },
+    "p": {
+      "url": "https://criciuma.sc.gov.br/noticia/praca-da-chamine-monumentos-recebem-revitalizacao-em-mais-uma-etapa-do-programa-criciuma-quem-ama-cuida/18778",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Criciúma kommune: navnet, kullkraften og tiltaksvarselet fra april 2025"
+    },
+    "r": {
+      "url": "https://comccri.blogspot.com/2017/11/?m=0",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kulturrådets kulturminneliste, rad 18"
+    },
+    "d": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/680bf56f2f28c25042025.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kommunens lovtidende nr. 3708, side 51: forvaltningsavtalen"
+    },
+    "n": {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kulturstiftelsen: status for plassen, pipen og den separate maskinen per februar 2026"
+    },
+    "l01": {
+      "url": "https://criciuma.sc.gov.br/noticia/praca-da-chamine-monumentos-recebem-revitalizacao-em-mais-uma-etapa-do-programa-criciuma-quem-ama-cuida/18778",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 01"
+    },
+    "l02": {
+      "url": "https://criciuma.sc.gov.br/noticia/praca-da-chamine-monumentos-recebem-revitalizacao-em-mais-uma-etapa-do-programa-criciuma-quem-ama-cuida/18778",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 02"
+    },
+    "l03": {
+      "url": "https://criciuma.sc.gov.br/noticia/praca-da-chamine-monumentos-recebem-revitalizacao-em-mais-uma-etapa-do-programa-criciuma-quem-ama-cuida/18778",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 03"
+    },
+    "l04": {
+      "url": "https://criciuma.sc.gov.br/noticia/praca-da-chamine-monumentos-recebem-revitalizacao-em-mais-uma-etapa-do-programa-criciuma-quem-ama-cuida/18778",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 04"
+    },
+    "l05": {
+      "url": "https://criciuma.sc.gov.br/noticia/praca-da-chamine-monumentos-recebem-revitalizacao-em-mais-uma-etapa-do-programa-criciuma-quem-ama-cuida/18778",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 05"
+    },
+    "l06": {
+      "url": "https://criciuma.sc.gov.br/noticia/praca-da-chamine-monumentos-recebem-revitalizacao-em-mais-uma-etapa-do-programa-criciuma-quem-ama-cuida/18778",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 06"
+    },
+    "l07": {
+      "url": "https://criciuma.sc.gov.br/noticia/praca-da-chamine-monumentos-recebem-revitalizacao-em-mais-uma-etapa-do-programa-criciuma-quem-ama-cuida/18778",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 07"
+    },
+    "l08": {
+      "url": "https://criciuma.sc.gov.br/noticia/praca-da-chamine-monumentos-recebem-revitalizacao-em-mais-uma-etapa-do-programa-criciuma-quem-ama-cuida/18778",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 08"
+    },
+    "l09": {
+      "url": "https://criciuma.sc.gov.br/noticia/praca-da-chamine-monumentos-recebem-revitalizacao-em-mais-uma-etapa-do-programa-criciuma-quem-ama-cuida/18778",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 09"
+    },
+    "l10": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 10"
+    },
+    "l11": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Patrimonio-industrial-locomovel-centenario-e-restaurado-e-preserva-a-historia-de-Criciuma/19457",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 11"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/naeringsliv/",
+      "data/quizcards/naeringsliv/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Campus, arkiv og tidligere undervisningslokaler holdes adskilt. Ingen fasit gjelder dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett skiller anleggets funksjon, kildebelagt bruk og tolkning."
+  },
+  "held_back_candidates": [
+    "Dagens trygge adkomstpunkt",
+    "Eksakt verneområde for plassen uten originalvedtak",
+    "Avtalens fulle bindende vilkår uten selve avtaledokumentet"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 6,
+      "emner": 38,
+      "topic_hooks": 60,
+      "methods": 27
+    },
+    "candidate_emner": [
+      {
+        "id": "em_naering_byens_okonomiske_rom",
+        "title": "Byens økonomiske rom",
+        "score": 100
+      },
+      {
+        "id": "em_naering_eierskap_styring",
+        "title": "Eierskap og styring",
+        "score": 100
+      },
+      {
+        "id": "em_naering_teknologi_infrastruktur",
+        "title": "Teknologi og infrastruktur",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "ansvarlig_naeringsliv",
+        "title": "Ansvarlig næringsliv",
+        "category_id": "makt_regulering_baerekraft",
+        "score": 10
+      },
+      {
+        "id": "byrom_som_marked",
+        "title": "Byrom som marked",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "datasentre_kabler",
+        "title": "Datasentre, kabler og usynlig infrastruktur",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "digitalisering",
+        "title": "Digitalisering",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      },
+      {
+        "id": "eierskap_og_styring",
+        "title": "Eierskap og styring",
+        "category_id": "kapital_eierskap_finans",
+        "score": 10
+      },
+      {
+        "id": "industriell_bystruktur",
+        "title": "Industriell bystruktur",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "infrastrukturmakt",
+        "title": "Infrastrukturmakt",
+        "category_id": "logistikk_infrastruktur_rom",
+        "score": 10
+      },
+      {
+        "id": "kapitalmakt",
+        "title": "Kapitalmakt",
+        "category_id": "kapital_eierskap_finans",
+        "score": 10
+      },
+      {
+        "id": "programvare_som_infrastruktur",
+        "title": "Programvare som infrastruktur",
+        "category_id": "teknologi_innovasjon_plattform",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "kapital_eierskap_finans",
+      "teknologi_innovasjon_plattform",
+      "logistikk_infrastruktur_rom"
+    ],
+    "emne_ids": [
+      "em_naering_byens_okonomiske_rom",
+      "em_naering_eierskap_styring",
+      "em_naering_teknologi_infrastruktur"
+    ],
+    "topic_hook_ids": [
+      "ansvarlig_naeringsliv",
+      "byrom_som_marked",
+      "datasentre_kabler",
+      "digitalisering"
+    ],
+    "method_ids": [
+      "met_naering_baerekraft_og_eksternalitetsanalyse",
+      "met_naering_eierskaps_og_styringsanalyse",
+      "met_naering_romlig_okonomisk_analyse",
+      "met_naering_markedsanalyse"
+    ],
+    "thinker_ids": [],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunen bruker både det formelle navnet og Praça da Chaminé om plassen.",
+      "source_ids": [
+        "l01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_byens_okonomiske_rom"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "En innsjø lå her i 1930-årene før området ble fylt igjen.",
+      "source_ids": [
+        "l02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Arealet ble fylt ut for et kraftverk tilhørende Sociedade Carbonífera Próspera.",
+      "source_ids": [
+        "l03"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kraftverket brente kull for å produsere strøm.",
+      "source_ids": [
+        "l04"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Pipen førte røyk fra kullforbrenningen bort.",
+      "source_ids": [
+        "l05"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Plassen ble innviet som offentlig plass i 1984.",
+      "source_ids": [
+        "l06",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_byens_okonomiske_rom"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_quiz_shared_water",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Turistportalen omtaler tjernet både i forbindelse med kraftverket og med vask og fiske i nabolaget.",
+      "source_ids": [
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_07",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Det formelle plassnavnet hedrer gruveselskapets tidligere finansdirektør.",
+      "source_ids": [
+        "l07"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_08",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Vern av skorsteinen er dokumentert i kommunens omtale.",
+      "source_ids": [
+        "l08",
+        "r"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_09",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Planen i april 2025 beskrev maling, tiltak mot fukt gjennom skorsteinen og restaurering av locomóvel.",
+      "source_ids": [
+        "l09"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_10",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "I februar 2026 oppga kommunen at locomóvel var restaurert og hadde kommet tilbake.",
+      "source_ids": [
+        "l10",
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_byens_okonomiske_rom"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_quiz_permit_beds",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Lovtidende oppgir at tillatelsen omfatter plassen og tre bed foran den.",
+      "source_ids": [
+        "d"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_11",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Locomóvel er en dampdrevet strømgenerator, ikke et lokomotiv.",
+      "source_ids": [
+        "l11",
+        "p"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_quiz_naming",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kildene skiller rekreasjonsplassens innvielse i 1984 fra navnevedtaket kommunen omtaler for 1988.",
+      "source_ids": [
+        "p",
+        "v"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_byens_okonomiske_rom"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_quiz_scope",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Utdraget beskriver tillatelse til stell og reklame ved et offentlig byrom, ikke overføring av eiendom.",
+      "source_ids": [
+        "d"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_quiz_stages",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kommunen varslet tiltak i april 2025, mens kulturstiftelsen omtalte plassen og pipen som restaurert i februar 2026.",
+      "source_ids": [
+        "p",
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_quiz_enclosure",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Et punkt i verneoversikten identifiserer objektet, men grensen må kontrolleres mot vedtakets dokumentasjon.",
+      "source_ids": [
+        "r",
+        "d"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_quiz_timeline",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En lokal tidslinje kan bruke separate hendelser for arealbruk og beskyttelse av et objekt.",
+      "source_ids": [
+        "v",
+        "r"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_byens_okonomiske_rom"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_quiz_flow",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Tegninger og driftsopplysninger kan prøve den historiske beskrivelsen av vann- og brenselsbruk.",
+      "source_ids": [
+        "v",
+        "p"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_teknologi_infrastruktur"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_quiz_maintenance",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Effekten av en vedlikeholdsavtale må vurderes med konkrete vilkår og bevis for utført arbeid.",
+      "source_ids": [
+        "d",
+        "n"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_criciuma_praca_da_chamine_quiz_date_notice",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "fact",
+      "statement": "Avtalen er datert i mars, mens utdraget sto i lovtidende 25. april 2025.",
+      "source_ids": [
+        "d"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    }
+  ],
+  "story_units": [],
+  "set_plan": [
+    {
+      "set_id": "naeringsliv_criciuma_praca_da_chamine_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_praca_da_chamine_01",
+        "claim_criciuma_praca_da_chamine_02",
+        "claim_criciuma_praca_da_chamine_03",
+        "claim_criciuma_praca_da_chamine_04",
+        "claim_criciuma_praca_da_chamine_05",
+        "claim_criciuma_praca_da_chamine_06",
+        "claim_criciuma_praca_da_chamine_quiz_shared_water"
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_praca_da_chamine_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_praca_da_chamine_07",
+        "claim_criciuma_praca_da_chamine_08",
+        "claim_criciuma_praca_da_chamine_09",
+        "claim_criciuma_praca_da_chamine_10",
+        "claim_criciuma_praca_da_chamine_quiz_permit_beds",
+        "claim_criciuma_praca_da_chamine_11",
+        "claim_criciuma_praca_da_chamine_quiz_naming"
+      ]
+    },
+    {
+      "set_id": "naeringsliv_criciuma_praca_da_chamine_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_praca_da_chamine_quiz_scope",
+        "claim_criciuma_praca_da_chamine_quiz_stages",
+        "claim_criciuma_praca_da_chamine_quiz_enclosure",
+        "claim_criciuma_praca_da_chamine_quiz_timeline",
+        "claim_criciuma_praca_da_chamine_quiz_flow",
+        "claim_criciuma_praca_da_chamine_quiz_maintenance",
+        "claim_criciuma_praca_da_chamine_quiz_date_notice"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

@@ -60,7 +60,11 @@ try{
     page.on("console",msg=>{if(msg.type()==="error")errors.push(msg.text().slice(0,300));});
     try {
       await page.goto(base+"/index.html?hgTest=1#/",{waitUntil:"domcontentloaded",timeout:70000});
-      await page.waitForFunction(()=>window.__HG_APP_READY__===true,null,{timeout:90000});
+      // App-ready intentionally precedes the initial route transition.
+      // Do not measure native Explore/map clicks while a late initial route
+      // can close the drawer. Require both readiness signals within the
+      // original startup deadline; keep all click assertions/timeouts.
+      await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true,null,{timeout:90000,polling:100});
       await page.waitForTimeout(1200);
       const initialMapHit=await page.evaluate(()=>{
         const x=innerWidth*.38,y=innerHeight*.44;

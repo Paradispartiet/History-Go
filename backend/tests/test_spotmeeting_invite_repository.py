@@ -43,7 +43,7 @@ def test_atomic_creation_rechecks_abuse_and_inserts_in_serializable_transaction(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     database, connection = _database_with_connect_results([_mapped_result(_insert_row())])
-    repository = PostgresSpotmeetingInviteRepository(database)
+    repository = PostgresSpotmeetingInviteRepository(database, require_discovery_pilot=False)
     sender_auth = uuid4()
     recipient_auth = uuid4()
     sender_profile = uuid4()
@@ -470,3 +470,77 @@ def _snapshot(*, duplicate_active_invite: bool = False) -> InviteAbuseSnapshot:
         last_pair_block_at=None,
         unresolved_reports_against_sender=0,
     )
+
+
+@pytest.mark.parametrize(
+    ("enabled", "members", "expected_code"),
+    [
+        (None, "none", "recipient_unavailable"),
+        (False, "both", "recipient_unavailable"),
+        (True, "sender", "recipient_unavailable"),
+        (True, "recipient", "recipient_unavailable"),
+        (True, "both", None),
+    ],
+)
+def test_production_invite_pilot_requires_both_profiles_in_live_gate(
+    monkeypatch: pytest.MonkeyPatch,
+    enabled: bool | None,
+    members: str,
+    expected_code: str | None,
+) -> None:
+    sender, recipient = uuid4(), uuid4()
+    member_ids = {
+        "none": [],
+        "sender": [sender],
+        "recipient": [recipient],
+        "both": [sender, recipient],
+    }[members]
+    gate = (
+        None
+        if enabled is None
+        else {
+            "enabled": enabled,
+            "rollout_percent": 0,
+            "allowed_profile_ids": member_ids,
+        }
+    )
+    database, connection = _database_with_connect_results([])
+
+    def respond(statement: object, params: object) -> MagicMock:
+        sql = str(statement)
+        if "hg_social_meet_feature_flags" in sql:
+            return _mapped_result(gate)
+        if "insert into public.hg_spotmeeting_invites" in sql:
+            return _mapped_result(_insert_row())
+        raise AssertionError(f"Unexpected SQL: {sql}")
+
+    connection.execute.side_effect = respond
+    repository = PostgresSpotmeetingInviteRepository(database)
+    monkeypatch.setattr(repository, "_lock_profiles", lambda *args, **kwargs: [])
+    monkeypatch.setattr(repository_module, "_profiles_are_eligible", lambda *args, **kwargs: True)
+    monkeypatch.setattr(
+        repository, "_find_by_idempotency_key_on_connection", lambda *args, **kwargs: None
+    )
+    monkeypatch.setattr(repository, "_active_block_exists", lambda *args, **kwargs: False)
+    repository._abuse_repository.get_invite_creation_snapshot_on_connection = MagicMock(  # type: ignore[method-assign]
+        return_value=_snapshot()
+    )
+
+    result = repository.create_invite_atomic(
+        sender_auth_user_id=uuid4(),
+        sender_profile_id=sender,
+        recipient_auth_user_id=uuid4(),
+        recipient_profile_id=recipient,
+        request=_request(recipient),
+        supported_consent_version="social_meet_identity_v1",
+        now=NOW,
+    )
+    assert result.failure_code == expected_code
+    statements = [str(call.args[0]) for call in connection.execute.call_args_list]
+    assert any("hg_social_meet_feature_flags" in statement for statement in statements)
+    if expected_code:
+        assert result.record is None
+        assert not any("insert into public.hg_spotmeeting_invites" in s for s in statements)
+    else:
+        assert result.record is not None
+        assert any("insert into public.hg_spotmeeting_invites" in s for s in statements)

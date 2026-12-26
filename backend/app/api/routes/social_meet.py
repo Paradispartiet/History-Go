@@ -10,6 +10,7 @@ from app.api.dependencies import get_current_user, get_social_meet_identity_serv
 from app.auth.supabase import AuthPrincipal
 from app.domains.social_meet.models import (
     CurrentSocialMeetState,
+    DisplayNameUpdateRequest,
     ProfileUpsertRequest,
     PublicSocialMeetProfile,
 )
@@ -69,6 +70,31 @@ def put_social_meet_profile(
 
     try:
         return service.upsert_profile(current_user.user_id, profile)
+    except SocialMeetDomainError as exc:
+        raise _domain_http_error(exc) from exc
+
+
+@router.put("/profile/display-name", response_model=CurrentSocialMeetState)
+def put_social_meet_display_name(
+    payload: dict[str, Any] = Body(...),
+    current_user: AuthPrincipal = Depends(get_current_user),
+    service: SocialMeetIdentityService = Depends(get_social_meet_identity_service),
+) -> CurrentSocialMeetState:
+    if find_forbidden_fields(payload):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "forbidden_profile_field"},
+        )
+    try:
+        update = DisplayNameUpdateRequest.model_validate(payload)
+    except ValidationError as exc:
+        # Do not echo the submitted name/contact details in validation errors.
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"code": "invalid_display_name"},
+        ) from exc
+    try:
+        return service.update_display_name(current_user.user_id, update)
     except SocialMeetDomainError as exc:
         raise _domain_http_error(exc) from exc
 

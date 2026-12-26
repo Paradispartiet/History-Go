@@ -46,6 +46,8 @@ class FakeSafetyRepository:
         self.blocks: list[BlockView] = []
         self.reports: list[SubmittedReportView] = []
         self.invites: list[ExportedInvite] = []
+        self.invite_pairs: dict[UUID, frozenset[UUID]] = {}
+        self.invite_checks: list[tuple[UUID, UUID, UUID]] = []
         self.blocked = False
         self.deleted_at: datetime | None = None
         self.deleted_profile_id: UUID | None = None
@@ -86,6 +88,12 @@ class FakeSafetyRepository:
         self, reporter_profile_id: UUID, report_id: UUID
     ) -> SubmittedReportView | None:
         return next((report for report in self.reports if report.report_id == report_id), None)
+
+    def invite_matches_participants(
+        self, invite_id: UUID, first_profile_id: UUID, second_profile_id: UUID
+    ) -> bool:
+        self.invite_checks.append((invite_id, first_profile_id, second_profile_id))
+        return self.invite_pairs.get(invite_id) == frozenset([first_profile_id, second_profile_id])
 
     def list_participant_invites(self, auth_user_id: UUID) -> list[ExportedInvite]:
         return self.invites
@@ -228,6 +236,81 @@ def test_missing_submitted_report_is_not_enumerated() -> None:
         service.get_submitted_report(actor.auth_user_id, uuid4())
 
     assert error.value.code == "report_not_found"
+
+
+@pytest.mark.parametrize("action", ["block", "report"])
+def test_unrelated_invite_is_not_accepted_as_safety_evidence(action: str) -> None:
+    actor = _record()
+    target = _record()
+    other = _record()
+    assert actor.profile_id is not None and target.profile_id is not None
+    assert other.profile_id is not None
+    safety = FakeSafetyRepository()
+    unrelated = uuid4()
+    safety.invite_pairs[unrelated] = frozenset([actor.profile_id, other.profile_id])
+    service = SocialMeetSafetyService(
+        FakeIdentityRepository(actor, {target.profile_id: target}),
+        safety,
+    )
+
+    with pytest.raises(SocialMeetDomainError) as error:
+        if action == "block":
+            service.create_block(
+                actor.auth_user_id,
+                CreateBlockRequest(
+                    blocked_profile_id=target.profile_id, related_invite_id=unrelated
+                ),
+            )
+        else:
+            service.create_report(
+                actor.auth_user_id,
+                CreateReportRequest(
+                    reported_profile_id=target.profile_id,
+                    related_invite_id=unrelated,
+                    reason_code=ReportReasonCode.SPAM,
+                ),
+            )
+
+    assert error.value.code == "invalid_related_invite"
+    assert safety.blocks == []
+    assert safety.reports == []
+    assert safety.invite_checks == [(unrelated, actor.profile_id, target.profile_id)]
+
+
+def test_valid_related_invite_passes_and_unlinked_safety_control_stays_available() -> None:
+    actor = _record()
+    target = _record()
+    assert actor.profile_id is not None and target.profile_id is not None
+    safety = FakeSafetyRepository()
+    invite_id = uuid4()
+    safety.invite_pairs[invite_id] = frozenset([actor.profile_id, target.profile_id])
+    service = SocialMeetSafetyService(
+        FakeIdentityRepository(actor, {target.profile_id: target}),
+        safety,
+    )
+
+    block = service.create_block(
+        actor.auth_user_id,
+        CreateBlockRequest(blocked_profile_id=target.profile_id, related_invite_id=invite_id),
+    )
+    receipt = service.create_report(
+        actor.auth_user_id,
+        CreateReportRequest(
+            reported_profile_id=target.profile_id,
+            related_invite_id=invite_id,
+            reason_code=ReportReasonCode.SPAM,
+        ),
+    )
+    service.create_report(
+        actor.auth_user_id,
+        CreateReportRequest(
+            reported_profile_id=target.profile_id, reason_code=ReportReasonCode.UNSAFE_BEHAVIOR
+        ),
+    )
+    assert block.status is BlockStatus.ACTIVE
+    assert receipt.status is ReportStatus.SUBMITTED
+    assert safety.invite_checks == [(invite_id, actor.profile_id, target.profile_id)] * 2
+    assert len(safety.reports) == 2
 
 
 def test_export_contains_safe_social_identity_and_participant_records() -> None:

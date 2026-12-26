@@ -1368,20 +1368,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     btnOpenAHA?.addEventListener("click", (event) => {
+      if (event.defaultPrevented) return;
       event.preventDefault();
       event.stopPropagation();
-
-      if (typeof window.HGUserProfile?.openLoginPopup === "function") {
-        window.HGUserProfile.openLoginPopup();
-        return;
-      }
 
       if (typeof window.HistoryGoAHAAuth?.openAhaLogin === "function") {
         window.HistoryGoAHAAuth.openAhaLogin();
         return;
       }
 
-      window.location.href = "https://paradispartiet.github.io/AHA-EchoNet/?auth=login&source=historygo";
+      // Fallback when the bridge script has not loaded.
+      const login = new URL("login.html", window.location.href);
+      login.searchParams.set("next", window.location.pathname + window.location.search + window.location.hash);
+      window.location.href = login.href;
     });
     refreshBtnOpenAHA();
     window.addEventListener("aha:auth-ready", (/** @type {CustomEvent} */ event) => {

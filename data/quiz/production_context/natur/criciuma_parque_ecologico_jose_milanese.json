@@ -1,0 +1,669 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "natur",
+  "targetId": "criciuma_parque_ecologico_jose_milanese",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1124,
+    "selection_sha256": "0c1fcb15641f3990faee794562299bd7fc2c69d4f988419532317831480ae1d6",
+    "category_id": "natur",
+    "target_id": "criciuma_parque_ecologico_jose_milanese"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/natur/naturpensum_canonical_v4_5.json",
+      "bytes": 29229,
+      "sha256": "eb1e224f78de1a889439c88ccd9824ec2770fd15f15422c3caee916b43314d56",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/natur/emner_natur_canonical_v4_5.json",
+      "bytes": 595574,
+      "sha256": "26dc0f780eb949f8c7700cd3f2a9cffe9d08637c5cf12efaadbb7a09f122ef4d",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/natur/fagkart_natur_canonical_v4_5.json",
+      "bytes": 600077,
+      "sha256": "7a694c051ffab71c4a32e0da73ee0d20a5deb432a4b87a44b0bd6fbbf040c1c7",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/natur/methods_natur_canonical_v4_5.json",
+      "bytes": 148057,
+      "sha256": "56611c81effa8c6e451440ff8465b33e5f126ab030ef88a9f65c074a35fb53b7",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/natur/supersetQUIZMAL_natur.json",
+      "bytes": 4875,
+      "sha256": "716623a249dd3a6cd2911594d74106fcb9f889482745d99bf978e488e68ffb76",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/natur/criciuma_parque_ecologico_jose_milanese.json",
+      "bytes": 14697,
+      "sha256": "f8808fb53829f51f6f650605100ce1931f22e796b5c6b9b98404b82b75db9d78"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_criciuma_natur_completion_batch1.json",
+        "matches": 1,
+        "selection_bytes": 3761,
+        "selection_sha256": "d36b83b87fff90ef72668dfb1f5a6e91a9b76d7391c0724871232e6dc27cb5fc"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/natur/criciuma_parque_ecologico_jose_milanese_sets.json",
+  "source_registry": {
+    "l": {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-1305-28-07-2015.html",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Criciúmas lovtidende 1305, lov 6610 om nabotomten"
+    },
+    "s": {
+      "url": "https://periodicos.ufsm.br/cienciaflorestal/article/view/35335",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Ciência Florestal: feltstudien av byskogfragmentet, publisert 2018"
+    },
+    "d": {
+      "url": "https://transparencia.criciuma.sc.gov.br/outros/678560f603fca-relatorio-de-atividades-meio-ambiente.pdf#page=13",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Miljødirektoratets aktivitetsrapport for 2024, s. 13"
+    },
+    "p": {
+      "url": "https://portal.doe.sea.sc.gov.br/repositorio/2026/20260424/Jornal/22740.pdf#page=54",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Santa Catarinas lovtidende 22740, konkurransegrunnlag for parkutbedring"
+    },
+    "w": {
+      "url": "https://www.criciuma.sc.gov.br/noticia/prefeitura-de-criciuma-autoriza-obras-para-ampliar-atendimentos-em-saude-e-revitalizar-horto-municipal/19701",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Kommunens arbeidsordre for parkutbedring, mai 2026"
+    },
+    "l01": {
+      "url": "https://criciuma.sc.gov.br/noticia/prefeitura-de-criciuma-autoriza-obras-para-ampliar-atendimentos-em-saude-e-revitalizar-horto-municipal/19701",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 01"
+    },
+    "l02": {
+      "url": "https://periodicos.ufsm.br/cienciaflorestal/article/view/35335",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 02"
+    },
+    "l03": {
+      "url": "https://periodicos.ufsm.br/cienciaflorestal/article/view/35335",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 03"
+    },
+    "l04": {
+      "url": "https://periodicos.ufsm.br/cienciaflorestal/article/view/35335",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 04"
+    },
+    "l05": {
+      "url": "https://periodicos.ufsm.br/cienciaflorestal/article/view/35335",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 05"
+    },
+    "l06": {
+      "url": "https://periodicos.ufsm.br/cienciaflorestal/article/view/35335",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 06"
+    },
+    "l07": {
+      "url": "https://periodicos.ufsm.br/cienciaflorestal/article/view/35335",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 07"
+    },
+    "l08": {
+      "url": "https://periodicos.ufsm.br/cienciaflorestal/article/view/35335",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 08"
+    },
+    "l09": {
+      "url": "https://criciuma.sc.gov.br/noticia/prefeitura-de-criciuma-autoriza-obras-para-ampliar-atendimentos-em-saude-e-revitalizar-horto-municipal/19701",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 09"
+    },
+    "l10": {
+      "url": "https://criciuma.sc.gov.br/noticia/prefeitura-de-criciuma-autoriza-obras-para-ampliar-atendimentos-em-saude-e-revitalizar-horto-municipal/19701",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 10"
+    },
+    "horto_wilson_1988_species": {
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK219273/",
+      "source_type": "scientific_primary",
+      "review_status": "reviewed",
+      "review_note": "Original rapporttabell og teoretikerens publiserte egen tekst kontrollert; skille mellom lokalt funn og teori."
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/natur/",
+      "data/quizcards/natur/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Tidligere private 21+10 beholdt; Rio alternativ én ny kildebelagt økologisk spørsmål i stedet for private spørsmål om veistenging. Opprinnelig kjøresett/claim arkivert, Horto alle spørsmål/fasit uendret. Ingen dagens vannkvalitet, adgang eller GPS."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre kildeledede sett om stedets identitet, historiske funn og anvendt faglig kildekritikk. Første 14 normale, eksplisitt metode og teori bare i finalen. Avgrenset digital produksjon, GPS av; godkjent 23.12.2026."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Ubekreftede år og adresser",
+    "Detaljert verneomfang uten originalvedtak"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 12,
+      "emner": 65,
+      "topic_hooks": 110,
+      "methods": 45
+    },
+    "candidate_emner": [
+      {
+        "id": "em_natur_arter_habitat_mangfold",
+        "title": "Arter, habitat og mangfold",
+        "score": 100
+      },
+      {
+        "id": "em_natur_gronnstruktur_korridorer",
+        "title": "Grønnstruktur og korridorer",
+        "score": 100
+      },
+      {
+        "id": "em_natur_vern_forvaltning_politikk",
+        "title": "Vern, forvaltning og politikk",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "arter_og_habitat",
+        "title": "Arter og habitat",
+        "category_id": "okosystem_mangfold_habitat",
+        "score": 10
+      },
+      {
+        "id": "bydyr",
+        "title": "Bydyr",
+        "category_id": "urban_okologi_gronnstruktur",
+        "score": 10
+      },
+      {
+        "id": "bynatur",
+        "title": "Bynatur",
+        "category_id": "urban_okologi_gronnstruktur",
+        "score": 10
+      },
+      {
+        "id": "elvekant_korridor",
+        "title": "Elvekant som korridor",
+        "category_id": "urban_okologi_gronnstruktur",
+        "score": 10
+      },
+      {
+        "id": "forvaltning_data",
+        "title": "Forvaltning og data",
+        "category_id": "miljopavirkning_forvaltning_regenerasjon",
+        "score": 10
+      },
+      {
+        "id": "gronne_korridorer",
+        "title": "Grønne korridorer",
+        "category_id": "urban_okologi_gronnstruktur",
+        "score": 10
+      },
+      {
+        "id": "kantsoner",
+        "title": "Kantsoner",
+        "category_id": "okosystem_mangfold_habitat",
+        "score": 10
+      },
+      {
+        "id": "marka_bygrense",
+        "title": "Marka og bygrense",
+        "category_id": "urban_okologi_gronnstruktur",
+        "score": 10
+      },
+      {
+        "id": "miljoaktivisme",
+        "title": "Miljøaktivisme",
+        "category_id": "miljopavirkning_forvaltning_regenerasjon",
+        "score": 10
+      },
+      {
+        "id": "oy_okologi",
+        "title": "Øyøkologi",
+        "category_id": "geologi_landskap_tid",
+        "score": 10
+      },
+      {
+        "id": "pollinering_samspill",
+        "title": "Pollinering og samspill",
+        "category_id": "okosystem_mangfold_habitat",
+        "score": 10
+      },
+      {
+        "id": "skogstruktur",
+        "title": "Skogstruktur",
+        "category_id": "okosystem_mangfold_habitat",
+        "score": 10
+      },
+      {
+        "id": "vern",
+        "title": "Vern",
+        "category_id": "miljopavirkning_forvaltning_regenerasjon",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "okosystem_mangfold_habitat",
+      "urban_okologi_gronnstruktur",
+      "miljopavirkning_forvaltning_regenerasjon"
+    ],
+    "emne_ids": [
+      "em_natur_vern_forvaltning_politikk",
+      "em_natur_arter_habitat_mangfold",
+      "em_natur_gronnstruktur_korridorer"
+    ],
+    "topic_hook_ids": [
+      "arter_og_habitat"
+    ],
+    "method_ids": [
+      "met_natur_vegetasjonsanalyse"
+    ],
+    "thinker_ids": [
+      "e_o_wilson"
+    ],
+    "works": []
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kommunen plasserer Parque Ecológico Municipal José Milanese, omtalt som Horto Municipal, i Mina União.",
+      "source_ids": [
+        "l01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_vern_forvaltning_politikk"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Feltstudien undersøkte et urbant skogfragment i José Milanese-parken.",
+      "source_ids": [
+        "l02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_arter_habitat_mangfold"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Forskerne brukte hundre sammenhengende prøveflater på ti ganger ti meter.",
+      "source_ids": [
+        "l03"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_arter_habitat_mangfold"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Trestammer ble registrert fra fem centimeter i brysthøydediameter.",
+      "source_ids": [
+        "l04"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_arter_habitat_mangfold"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Studien registrerte 137 arter innenfor avgrensede prøveflater og terskel.",
+      "source_ids": [
+        "l05"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_arter_habitat_mangfold"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Myrtefamilien hadde flest arter i undersøkelsen.",
+      "source_ids": [
+        "l06"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_arter_habitat_mangfold"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_quiz_small",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Diametergrensen avgjør hvilke stammer som er med i registreringen, ikke hvilke arter som kan finnes utenfor utvalget.",
+      "source_ids": [
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_arter_habitat_mangfold"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_07",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Cryptocarya moschata fikk høyest viktighetsverdi især på grunn av de grove stammene.",
+      "source_ids": [
+        "l07"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_arter_habitat_mangfold"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_08",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Forskerne pekte på et mulig bruksområde i restaurering av andre regionale skogfragmenter.",
+      "source_ids": [
+        "l08"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_gronnstruktur_korridorer"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_09",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunen autoriserte utbedring og inngjerding i 2026, uten å melde at arbeidet var ferdig.",
+      "source_ids": [
+        "l09"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_vern_forvaltning_politikk"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_10",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Oppdraget omfatter inngangsportal og natursti.",
+      "source_ids": [
+        "l10"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_vern_forvaltning_politikk"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_quiz_nearby",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Loven fra 2015 oppgir arealet til en konkret nabotomt som grenser til parken.",
+      "source_ids": [
+        "l"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_vern_forvaltning_politikk"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_quiz_sample",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "De hundre rutene dekker et avgrenset utvalg av fragmentet og er ikke en full telling i parken.",
+      "source_ids": [
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_arter_habitat_mangfold"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_quiz_bees",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Miljørapporten nevner et anlegg for broddløse bier i Horto i forbindelse med miljøundervisning.",
+      "source_ids": [
+        "d"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_vern_forvaltning_politikk"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_quiz_wood",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Forskerne peker på at resultatene kan informere restaurering, men en annen lokalitet har sitt eget vekstgrunnlag.",
+      "source_ids": [
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_gronnstruktur_korridorer"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_quiz_crosswalk",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Forskningsfiguren viser hvor det ble samlet data, mens lovteksten beskriver hvor nabotomten grenser mot parken.",
+      "source_ids": [
+        "s",
+        "l"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_gronnstruktur_korridorer"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_quiz_evidence",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "De to kildene gjelder ulike perioder og dokumenterer forskjellige stadier av parkens vedlikehold.",
+      "source_ids": [
+        "d",
+        "w"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_vern_forvaltning_politikk"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_quiz_relative",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Antall arter og antall individer er ulike mål selv når de beregnes fra samme prøveflater. Wilson (1988), kapittel 1, skiller beskrevne arter som taksonomisk telleenhet fra individer i artsbegrepet.",
+      "source_ids": [
+        "s",
+        "horto_wilson_1988_species"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_arter_habitat_mangfold",
+      "topic_hook_id": "arter_og_habitat",
+      "thinker_id": "e_o_wilson"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_quiz_confirm",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "En arbeidsordre kan ikke erstatte en aktuell bekreftelse på at inngangen faktisk kan brukes.",
+      "source_ids": [
+        "p",
+        "w"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_vern_forvaltning_politikk"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_quiz_size",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "fact",
+      "statement": "Metodekapitlet beskriver et skogfragment på 5,2 hektar inne i parkens samlede 7,7 hektar.",
+      "source_ids": [
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_gronnstruktur_korridorer"
+    },
+    {
+      "claim_id": "claim_criciuma_parque_ecologico_jose_milanese_quiz_coincide",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Når prøveareal og minstediameter endres, må resultatene sammenliknes med hensyn til metode før tallforskjellen tolkes som naturendring.",
+      "source_ids": [
+        "s"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_natur_arter_habitat_mangfold",
+      "method_id": "met_natur_vegetasjonsanalyse"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_criciuma_milanese_fra_hogst_til_137_treslag",
+      "source_file": "data/stories/stories_criciuma_natur_completion_batch1.json",
+      "summary": "Forskere målte trær i ruter og lette etter bromeliaer over bakken. Senere brukte kommunen parken til undervisning om broddløse bier."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "natur_criciuma_parque_ecologico_jose_milanese_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_parque_ecologico_jose_milanese_01",
+        "claim_criciuma_parque_ecologico_jose_milanese_02",
+        "claim_criciuma_parque_ecologico_jose_milanese_03",
+        "claim_criciuma_parque_ecologico_jose_milanese_04",
+        "claim_criciuma_parque_ecologico_jose_milanese_05",
+        "claim_criciuma_parque_ecologico_jose_milanese_06",
+        "claim_criciuma_parque_ecologico_jose_milanese_quiz_small"
+      ]
+    },
+    {
+      "set_id": "natur_criciuma_parque_ecologico_jose_milanese_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_parque_ecologico_jose_milanese_07",
+        "claim_criciuma_parque_ecologico_jose_milanese_08",
+        "claim_criciuma_parque_ecologico_jose_milanese_09",
+        "claim_criciuma_parque_ecologico_jose_milanese_10",
+        "claim_criciuma_parque_ecologico_jose_milanese_quiz_nearby",
+        "claim_criciuma_parque_ecologico_jose_milanese_quiz_sample",
+        "claim_criciuma_parque_ecologico_jose_milanese_quiz_bees"
+      ]
+    },
+    {
+      "set_id": "natur_criciuma_parque_ecologico_jose_milanese_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_parque_ecologico_jose_milanese_quiz_wood",
+        "claim_criciuma_parque_ecologico_jose_milanese_quiz_crosswalk",
+        "claim_criciuma_parque_ecologico_jose_milanese_quiz_evidence",
+        "claim_criciuma_parque_ecologico_jose_milanese_quiz_relative",
+        "claim_criciuma_parque_ecologico_jose_milanese_quiz_confirm",
+        "claim_criciuma_parque_ecologico_jose_milanese_quiz_size",
+        "claim_criciuma_parque_ecologico_jose_milanese_quiz_coincide"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 7,
+      "concept_theory": 2
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.333,
+      "concept_theory": 0.095
+    }
+  }
+}

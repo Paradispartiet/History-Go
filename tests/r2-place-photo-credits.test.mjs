@@ -62,3 +62,15 @@ test("Escape attribution text and preserve existing source rows",()=>{
   assert.ok(nodes.fagverkPlaceSources.innerHTML.includes("Eksisterende kilde"));
   assert.ok(nodes.fagverkPlaceSources.innerHTML.includes("&lt;script&gt;bad&lt;/script&gt;"));
 });
+
+const mir=JSON.parse(read("data/places/subkultur/oslo/places_subkultur/mir_grunerlokka_lufthavn.json"));
+test("MIR exposes the actual 3.0 photograph and marked 4.0-derived illustration credits",()=>{
+ const html=popup(mir,[]);fagverk({curated:true,fagverk:mir.fagverk},mir);
+ for(const output of [html,nodes.fagverkPlaceSources.innerHTML]){
+  assert.ok(output.includes("Roy Olsen"));assert.ok(output.includes("Jan-Tore Egge"));
+  assert.ok(output.includes("https://creativecommons.org/licenses/by-sa/3.0/"));
+  assert.ok(output.includes("https://creativecommons.org/licenses/by-sa/4.0/"));
+  assert.ok(output.includes("Illustrasjon – ikke fotografi"));
+  assert.ok(output.includes("Fotoreferanse"));
+ }
+});

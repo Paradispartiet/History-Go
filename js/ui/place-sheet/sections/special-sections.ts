@@ -8,6 +8,7 @@ type PlaceSheetSpecialApi = {
 type PlaceSheetSpecialRuntime = Window & typeof globalThis & {
   PLACES?: SpecialPlace[];
   HGPlaceOpen?: { getPlace?: (place: unknown) => SpecialPlace | null };
+  HG_I18N?: { localizePlace?: (place: SpecialPlace) => SpecialPlace | null | undefined };
   HGPlacePopupSportTraining?: {
     render?: (place: SpecialPlace) => string;
     isSportsPlace?: (place: SpecialPlace) => boolean;
@@ -51,6 +52,10 @@ function chips(values: unknown, maxItems = 18): string {
   const items = unique(list(values)).slice(0, maxItems);
   if (!items.length) return "";
   return `<div class="hg-place-chip-list">${items.map(item => `<span class="hg-place-chip">${escapeHtml(humanize(item))}</span>`).join("")}</div>`;
+}
+
+function naturePresentation(place: SpecialPlace): SpecialPlace {
+  try { return runtime.HG_I18N?.localizePlace?.(place) || place; } catch { return place; }
 }
 
 function renderNature(place: SpecialPlace): string {
@@ -153,7 +158,10 @@ export function adoptCanonicalSpecialSections(placeId: string): HTMLElement | nu
   const place = placeFor(id);
   const slot = ensureSlot(id);
   if (!id || !place || !(slot instanceof HTMLElement)) return null;
-  const html = [renderNature(place), renderTraining(place)].filter(Boolean).join("");
+  const view = naturePresentation(place);
+  // Nature presentation is independent from the existing sports-only gate.
+  const html = [renderNature(view), renderTraining(place)].filter(Boolean).join("");
+  slot.dataset.hgLocalizedNature = view.nature_profile !== place.nature_profile ? "1" : "0";
   slot.innerHTML = html;
   slot.hidden = !html;
   return html ? slot : null;
@@ -164,8 +172,19 @@ function onUnifiedReady(event: Event): void {
   if (id && specialSectionsApply(id)) adoptCanonicalSpecialSections(id);
 }
 
+function onLanguageChange(): void {
+  const slot = shell()?.querySelector<HTMLElement>('[data-hg-place-sheet-special="1"]');
+  const id = text(slot?.dataset.placeId);
+  if (!slot || !id || text(shell()?.dataset.placeId) !== id) return;
+  const place = placeFor(id);
+  if (!place) return;
+  const view = naturePresentation(place);
+  if (view.nature_profile !== place.nature_profile || slot.dataset.hgLocalizedNature === "1") adoptCanonicalSpecialSections(id);
+}
+
 ensureStylesheet();
 runtime.addEventListener("hg:place-unified-ready", onUnifiedReady);
+runtime.addEventListener("hg:langchange", onLanguageChange);
 
 runtime.HGPlaceSheetSections = {
   ...(runtime.HGPlaceSheetSections || {}),

@@ -37,7 +37,9 @@ test('Natur legacy-audit leser byte-bevart arkiv og beholder 5/5 canonical dekni
   assert.equal(report.canonical.manifestGraphFileCount, 7);
   assert.equal(report.canonical.registryChapterCount, 12);
   assert.equal(report.canonical.registryGraphFileCount, 12);
-  assert.equal(report.canonical.corpusCharacterCount, 1208632);
+  // Rio/Horto: the approved narrow Natur quiz template adds exactly 375 normalized characters.
+  // Preserve the exact snapshot and the independent 5/5 coverage and route assertions below.
+  assert.equal(report.canonical.corpusCharacterCount, 1209007);
   assert.equal(report.canonical.badgeTierCount, 16);
   assert.equal(report.canonical.underbadgeCount, 88);
   assert.equal(report.canonical.categoryContractHasNatur, true);

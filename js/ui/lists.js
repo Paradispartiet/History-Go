@@ -144,6 +144,14 @@ async function probeImage(url) {
 
 window.resolveNatureImage = function (obj, kind) {
   if (!obj) return "";
+  // Source-backed historical records carry their own reviewed local image.
+  // Do not replace it with a guessed Oslo legacy PNG, including on a cached lookup.
+  const scope = obj.occurrenceEvidence?.status;
+  const documented = scope === "documented_at_inventory" ||
+    scope === "documented_in_historical_inventory" ||
+    obj.siteEvidence?.notCurrentSurvey === true || obj.siteEvidence?.notCurrentInventory === true;
+  const image = String(obj.image || "").trim();
+  if (documented && obj.imageMeta && /^bilder\/[a-z0-9_\-/]+\.(?:webp|png|jpe?g|svg)$/i.test(image)) return image;
   const cached = _natureImageCache.get(obj.id);
   if (cached !== undefined) return cached;
   const cands = natureImageCandidates(obj, kind || obj._kind);

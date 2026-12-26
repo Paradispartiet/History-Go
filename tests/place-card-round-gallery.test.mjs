@@ -91,7 +91,7 @@ test("PlaceCard keeps People and Badges in the right-hand collection grid while 
   assert.equal(people.querySelector("img").getAttribute("src"), "/people-portrait.jpg");
   assert.match(htmlEntry, /css\/place-card-editorial-polish\.css\?v=20261103-editorial1/,
     "The editorial stylesheet loads in the entrypoint");
-  assert.match(htmlEntry, /js\/ui\/place-card-round-gallery\.js\?v=20261216-editorial-rounds-pilot1/,
+  assert.match(htmlEntry, /js\/ui\/place-card-round-gallery\.js\?v=20261202-aerial-local1/,
     "The gallery script is cache-busted for updated captions");
   assert.doesNotMatch(editorialStylesheet, /#pcPeopleIcon|#pcBadgesIcon|\.pc-side-stack|\.pc-icons-quad/,
     "Editorial polish does not change the original People and Badges layout");
@@ -188,73 +188,128 @@ test("PlaceCard keeps People and Badges in the right-hand collection grid while 
   dom.window.close();
 });
 
-
-test("Youngstorget pilot embeds individual collection controls, forwards popups and resets on place change", async () => {
-  const dom = new JSDOM(`<!doctype html><body class="hg-app">
-    <div id="placeCard" class="is-unified-place is-place-sheet-direct" data-current-place-id="youngstorget">
-      <div class="pc-title-row"><div id="pcPeopleIcon" aria-label="Personer"><img src="/person.jpg" alt="Jørgen Young"></div><div id="pcBadgesIcon">Merker</div></div>
-      <section class="pc-sheet-shell" data-hg-place-sheet-shell="1" data-place-id="youngstorget">
-        <div class="pc-sheet-hero-media"><section class="pc-sheet-canonical-about" data-hg-place-sheet-owner="about">
-          <h3>Om stedet</h3><div class="hg-place-longread"><p>Jørgen Young eide området.</p><p>Marked og politisk historie.</p><p>Fysiske elementer som Pioneren og fontenen.</p></div>
-        </section></div>
-        <div class="pc-sheet-explore-grid"><div class="pc-side-stack"><div class="pc-icons-quad">
-          <div id="pcObjectsIcon" class="pc-round pc-collection" data-collection-id="objects" data-collection-item-count="4" aria-label="Gjenstander"><img src="/fontene.jpg" alt="Fontenen"></div>
-          <div id="pcBrandsIcon" class="pc-round" hidden></div>
-        </div></div></div>
-      </section>
-    </div></body>`, { url:"https://historygo.test/", runScripts:"outside-only", pretendToBeVisual:true });
-  const { window } = dom;
-  const { document } = window;
+test("Contextual People: curated groups, neutral year fallback, canonical actions and place reuse", async () => {
+  const dom = new JSDOM(`<!doctype html><div id="placeCard" class="is-unified-place is-place-sheet-direct" data-current-place-id="a">
+    <div data-hg-place-sheet-shell="1" data-place-id="a">
+      <div class="pc-sheet-explore-grid"></div>
+      <section data-hg-place-sheet-section="history"></section>
+      <section data-hg-place-sheet-section="learning"></section>
+    </div>
+    <div id="pcPeopleIcon"><img src="/original.webp"></div>
+    <div id="pcPeopleList"></div>
+  </div>`, {url:"https://historygo.test/",runScripts:"outside-only",pretendToBeVisual:true});
+  const {window} = dom;
+  const {document} = window;
   const card = document.getElementById("placeCard");
-  const shell = document.querySelector(".pc-sheet-shell");
-  const people = document.getElementById("pcPeopleIcon");
-  const objects = document.getElementById("pcObjectsIcon");
-  let clicks = 0;
-  objects.addEventListener("click", () => clicks++);
-  window.eval(script);
-  const flush = async () => {
-    await new Promise(resolve => window.requestAnimationFrame(resolve));
-    await new Promise(resolve => window.requestAnimationFrame(resolve));
+  const shell = card.querySelector("[data-hg-place-sheet-shell]");
+  const list = document.getElementById("pcPeopleList");
+  const calls = [];
+  const makeRow = (id, name, year, image, illustration = false) => {
+    const row = document.createElement("button");
+    row.dataset.person = id;
+    const title = document.createElement("span");
+    title.className = "pc-person-name";
+    title.textContent = name;
+    const date = document.createElement("span");
+    date.className = "pc-person-year";
+    date.textContent = year;
+    row.append(title, date);
+    if (image) {
+      const img = document.createElement("img");
+      img.src = image;
+      img.alt = name;
+      row.append(img);
+    }
+    if (illustration) {
+      const label = document.createElement("span");
+      label.className = "pc-person-image-kind";
+      label.textContent = "Illustrasjon";
+      row.append(label);
+    }
+    row.onclick = () => calls.push(id);
+    return row;
   };
-  await flush();
-  const p = document.querySelector('[data-pc-editorial-round="pcPeopleIcon"]');
-  const o = document.querySelector('[data-pc-editorial-round="pcObjectsIcon"]');
-  assert.equal(card.dataset.pcEditorialRounds, "1");
-  assert.equal(document.querySelectorAll("[data-pc-editorial-round]").length, 2);
-  assert.match(p.nextElementSibling.textContent, /Jørgen Young/);
-  assert.match(o.nextElementSibling.textContent, /Pioneren/);
-  assert.notEqual(p.dataset.side, o.dataset.side);
-  assert.equal(people.dataset.pcEditorialSource, "1");
-  assert.equal(objects.dataset.pcEditorialSource, "1");
-  assert.equal(document.getElementById("pcBadgesIcon").hasAttribute("data-pc-editorial-source"), false);
-  assert.match(o.textContent, /Gjenstander · 4/);
-  o.querySelector("button").click();
-  assert.equal(clicks, 1);
-  objects.hidden = true;
-  await flush();
-  assert.equal(document.querySelector('[data-pc-editorial-round="pcObjectsIcon"]'), null);
-  card.dataset.currentPlaceId = "another-place";
-  shell.dataset.placeId = "another-place";
-  await flush();
-  assert.equal(card.hasAttribute("data-pc-editorial-rounds"), false);
-  assert.equal(document.querySelectorAll("[data-pc-editorial-round]").length, 0);
-  assert.equal(people.hasAttribute("data-pc-editorial-source"), false);
-  window.close();
+  const flush = async () => {
+    for (let i = 0; i < 4; i++) await new Promise(resolve => window.requestAnimationFrame(resolve));
+  };
+  const groupHost = section => shell.querySelector('[data-pc-people-context-section="' + section + '"]');
+  const members = host => Array.from(host.querySelectorAll("[data-pc-people-context-person]"), node => node.dataset.pcPeopleContextPerson);
+  const allMembers = () => members(shell);
+  try {
+    window.PLACES = [{id:"a"}, {id:"b"}];
+    window.HGPlaceOpen = {getPlace: id => id === "a" ? {id:"a",people_groups:[
+      {title:"Kunstnerisk miljø",section:"learning",person_ids:["p1","p2","p2","unknown"]},
+      {title:"Fortelling",section:"stories",person_ids:["p3","p1"]}
+    ]} : null};
+    list.append(makeRow("p1","Anna Kunstner","1880–1950","/anna.webp",true),
+      makeRow("p2","Bjørn Kunstner","1890","/bjorn.webp"),
+      makeRow("p3","Cecilie Historiker","1901",""),
+      makeRow("p4","Dag Forsker","1920","/dag.webp"),
+      makeRow("p5","Eva Udatert","",""),
+      makeRow("p1","Duplicate","1801","/duplicate.webp"));
+    window.eval(script);
+    await flush();
+    assert.deepEqual(members(groupHost("learning")), ["p1","p2"]);
+    assert.match(groupHost("learning").textContent, /Kunstnerisk miljø/);
+    assert.match(groupHost("learning").textContent, /Illustrasjon/);
+    assert.deepEqual(members(groupHost("about")), ["p3"]);
+    assert.deepEqual(members(groupHost("history")), ["p4","p5"]);
+    assert.match(groupHost("history").textContent, /Registrerte årstall: 1900–1999/);
+    assert.match(groupHost("history").textContent, /Andre personer/);
+    assert.equal(new Set(allMembers()).size, 5);
+    assert.equal(allMembers().length, 5);
+    assert.equal(document.querySelectorAll("#pcPeopleIcon").length, 1);
+    assert.equal(groupHost("learning").querySelector("summary img").getAttribute("src"), "/anna.webp");
+    assert.equal(groupHost("about").querySelector("summary img"), null);
+    const group = groupHost("learning").querySelector("details");
+    group.open = true;
+    const person = group.querySelector('[data-pc-people-context-person="p1"]');
+    person.click();
+    assert.deepEqual(calls, ["p1"]);
+    const img = person.querySelector("img");
+    img.dispatchEvent(new window.Event("error"));
+    assert.equal(person.querySelector("img"), null);
+    assert.equal(person.querySelector(".pc-people-context-portrait span").hidden, false);
+    // Late image metadata hydration updates the live group without detaching
+    // the reading surface or losing the player's open state.
+    list.querySelector('[data-person="p1"] img').setAttribute("src","/anna-reviewed.webp");
+    await flush();
+    assert.equal(groupHost("learning").querySelector("details"),group,"same group survives image hydration");
+    assert.equal(group.isConnected,true);
+    assert.equal(group.open,true);
+    assert.equal(group.querySelector("summary img").getAttribute("src"),"/anna-reviewed.webp");
+    assert.equal(group.querySelector('[data-pc-people-context-person="p1"] img').getAttribute("src"),"/anna-reviewed.webp");
+    // Late-hydrated editorial section moves only its curated group.
+    const stories = document.createElement("section");
+    stories.dataset.hgPlaceSheetSection = "stories";
+    shell.append(stories);
+    await flush();
+    assert.equal(groupHost("about"), null);
+    assert.deepEqual(members(groupHost("stories")), ["p3"]);
+    assert.equal(groupHost("learning").querySelector("details"), group);
+    assert.equal(group.open, true);
+    // During a place switch the old group must disappear before the new
+    // shell is ready, and detached buttons cannot activate old profiles.
+    card.dataset.currentPlaceId = "b";
+    await flush();
+    assert.equal(allMembers().length, 0);
+    person.click();
+    assert.deepEqual(calls, ["p1"]);
+    shell.dataset.placeId = "b";
+    list.replaceChildren(makeRow("b1","Ny Person","1800","/b1.webp"),
+      makeRow("b2","Nyere Person","2000","/b2.webp"));
+    await flush();
+    assert.deepEqual(members(groupHost("about")), ["b1"]);
+    assert.deepEqual(members(groupHost("history")), ["b2"]);
+    assert.equal(allMembers().length, 2);
+    list.replaceChildren(makeRow("b1","Ny Person","1800","/b1.webp"));
+    await flush();
+    assert.equal(allMembers().length, 0, "single person keeps the canonical round only");
+    list.replaceChildren();
+    await flush();
+    assert.equal(allMembers().length, 0, "empty place has no contextual group");
+  } finally {
+    window.close();
+  }
 });
 
-test("Youngstorget image references are consistent across canonical place, index and open payload", () => {
-  const place = JSON.parse(fs.readFileSync("data/places/politikk/oslo/places_politikk/youngstorget.json", "utf8"));
-  const index = JSON.parse(fs.readFileSync("data/places/places_index.json", "utf8")).find(row => row.id === "youngstorget");
-  const runtime = JSON.parse(fs.readFileSync("data/runtime/place-open/youngstorget.json", "utf8")).place;
-  for (const row of [place, index, runtime]) {
-    assert.equal(row.image, place.image);
-    assert.equal(row.frontImage, place.frontImage);
-    assert.notEqual(row.frontImage, row.image);
-    assert.equal(Object.hasOwn(row, "cardImage"), false);
-    assert.match(row.image, /commons\/2\/28\//);
-    assert.match(row.frontImage, /Anders_Svarstad/);
-  }
-  assert.equal(place.frontImageLicense, "CC BY 4.0");
-  assert.equal(place.objects.find(item => item.id === "youngstorget_fontenen").imageMeta.license, "CC BY-SA 4.0");
-  assert.deepEqual(runtime.objects, place.objects);
-});

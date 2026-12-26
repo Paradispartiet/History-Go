@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_museu_augusto_casagrande",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_02/criciuma_museu_augusto_casagrande.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.682999,
+    "lon": -49.3648588,
+    "r": 70,
+    "coordStatus": "verified",
+    "coordSource": "Criciúma/PROSUL PNCP 82916818000113-1-000102/2026, volum 3, TOP 01/01 (sept. 2025), kontrollert mot OSM node 8637984391 v1 og kommunalt eiendomsregister.",
+    "coordType": "mapped_building_center",
+    "coordNote": "Digitalt bygningsanker beregnet fra museets navngitte eksisterende bygningsomriss i kommunens topografiske oppmåling (TOP 01/01, SIRGAS2000 UTM 22S). Det navngitte OSM-museumspunktet ligger inne i omrisset, 2,58 m fra tyngdepunktet. Tidligere punkt ligger ca. 155,12 m unna. Kommunens cadastro 710133 identifiserer samme vernede museumsbygning; gateadressens nummer 417/422 varierer mellom kildene. Restaurering er dokumentert, men gjenåpning er ikke verifisert. Dette er ikke en dokumentert publikumsinngang, åpningstid eller besøkstillatelse. Fysisk besøk og GPS forblir sperret."
+  },
+  "previousCoordinate": {
+    "lat": -28.6817,
+    "lon": -49.36545,
+    "r": 70,
+    "coordStatus": "invalid",
+    "coordSource": "rejected_unverified_museum_reception_hg_v273",
+    "coordType": "retained_invalid_visitor_anchor",
+    "coordNote": "Tidligere punkt er 155,02 meter fra navngitt kartobjekt; Ibram viser et annet punkt. Ingen av dem dokumenterer en vanlig offentlig inngang. Ingen ny koordinat: dette er et digitalt sted uten fysisk innsjekk."
+  },
+  "identity": {
+    "currentName": "Museu Histórico e Geográfico Augusto Casagrande",
+    "identityStatus": "resolved",
+    "resolvedIdentity": "Det vernede Casarão som tilhører Criciúma kommune, inne på Praça Abelle Colle i Comerciário; cadastro 710133, CIB CP06D34P og administrativt element 8682647. Ikke Casarão da Atafona, Casa do Vô Justi eller en annen boligbygning.",
+    "locatorTypeCandidate": "building"
+  },
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/node/8637984391",
+      "objectId": "node/8637984391",
+      "version": 1,
+      "timestamp": "2021-04-17T14:01:13Z",
+      "sha256": "f3a4e45bc92a13023c2455aebbf215f4c62201b9eae5d6e6c94c1b44e34d9cdc",
+      "role": "Navngitt museumsobjekt ligger 1,45m innenfor oppmålt bygningsomriss. Ikke bygningspolygon og ikke ganginngang.",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/82916818000113/compras/2026/102/arquivos/8",
+      "sha256": "9c0ec0b1c5fe89a426390a74abd807a6974985ab2233aef3b6fbdaddefd0c01c",
+      "archiveSha256": "7e2ff70255c758551fc660f33d410419ee18acc6f9594b2ea5cc13639182e30b",
+      "role": "Kommunens PROSUL-oppmåling volum 3 (PDF-signaturen dekker hele dokumentet, 16.03.2026; signatur gyldig, sertifikatet har utløpt) TOP 01/01, PDF p4, sept2025, 1:200, eksplisitt SIRGAS2000 UTM MC51W. Vektoromriss navngir museets bygning; utledet tyngdepunkt, ikke dør. Offentlig anbudsvedlegg link-only; ikke gjengi selve plantegningen."
+    },
+    {
+      "url": "https://apoio.criciuma.sc.gov.br/files/2026-04-15-1776284336-15-04-2026.html",
+      "sha256": "a73593cb83c6d4838c6dfb548cfcb7b1b53846196beb5c688c40da524c34c9d4",
+      "role": "CDM Resolução640, 9.04.2026, offisiell avis 15.04.2026 identifiserer kommunal cadastro710133 som vernede museumsbygning, Rua Cecília Darós Casagrande422."
+    },
+    {
+      "url": "https://criciuma.portal.geo360.com.br/icad/map/-49.362016178320765,-28.742628461090945,12/items/8682647",
+      "role": "Offentlig eiendomssøk via kommunens aktuelle Geo360-lenke, direkte UI 25.12.2026: cadastro710133, CIB CP06D34P, inscrição 0.021.009.0600.02B.1, Rua Cecília Darós Casagrande417, MUSEU AUGUSTO CASAGRANDE (IMÓVEL TOMBADO) - PRAÇA ABELLE COLLE, área162,81m². Kartflaten var blank og PDF krevde CAPTCHA; ingen rapport generert. Ikke tolk oppgitt areal som målt fotavtrykk."
+    },
+    {
+      "url": "https://www.criciuma.sc.gov.br/noticia/museu-augusto-casagrande-passara-por-restruturacao-para-a-preservacao-do-patrimonio-historico/19732",
+      "sha256": "2069f6a38ea1a4e73cb92f3cf49569ca48c432b05d08ea78e9451aee3ad9fddf",
+      "role": "Kommunens 9.06.2026 omtale knytter restauro til det konkrete museumsbygget og anbud053/PMC/2026; oppgitt plan for arbeid, ikke bevis på ferdigstilling eller dagens adgang."
+    },
+    {
+      "url": "https://apoio.criciuma.sc.gov.br/files/2026-07-21-1784666599-21-07-2026.html",
+      "sha256": "d9b6b7cbd2263111f979d54225bf89eca4ab68a4234b4d5e6a3c654f8415f7e8",
+      "role": "Kontrakt064/PMC/2026, underskrevet 02.07.2026, restaurering av samme vernede museumsbygg. Dokumenterer kontrakt, ikke ferdigstilt inngang eller besøksadgang."
+    }
+  ],
+  "osmResponseSha256": "f3a4e45bc92a13023c2455aebbf215f4c62201b9eae5d6e6c94c1b44e34d9cdc",
+  "sourceAttribution": "© OpenStreetMap contributors, ODbL (named node); municipal PROSUL survey link-only, independent geometry derivation; no survey artwork distributed.",
+  "distancesM": {
+    "oldToBuildingCenter": 155.12,
+    "namedOSMNodeToCentroid": 2.58,
+    "namedOSMNodeClearance": 1.45
+  },
+  "geometryEvidence": {
+    "sourceCRS": "SIRGAS 2000 / UTM zone 22S (EPSG:31982; central meridian 51W)",
+    "sheet": "TOP 01/01, PDF p4, scale1:200 September2025",
+    "buildingAreaM2": 80.57,
+    "buildingCentroidUTM": [
+      659757.913884946,
+      6826040.215821285
+    ],
+    "buildingCentroidWGS84LonLat": [
+      -49.3648587647283,
+      -28.6829990425336
+    ],
+    "gridFit": {
+      "e0": 659708.3214737336,
+      "es": 0.06173652477544888,
+      "n0": 6826087.834867704,
+      "ns": -0.06173492765345381,
+      "maxEResidualM": 0.0024210020201280713,
+      "maxNResidualM": 0.0022930363193154335
+    },
+    "controlChecks": [
+      {
+        "marker": "PA X",
+        "tableUTM": [
+          659729.673,
+          6826042.039
+        ],
+        "markerVectorCentroid": [
+          659729.9457409517,
+          6826042.059650985
+        ],
+        "residualM": 0.27352164434558646
+      },
+      {
+        "marker": "PA Z",
+        "tableUTM": [
+          659762.589,
+          6826025.234
+        ],
+        "markerVectorCentroid": [
+          659762.7031212777,
+          6826025.3397747455
+        ],
+        "residualM": 0.15560193693121332
+      }
+    ],
+    "derivation": "Vector quadrilateral path2031 from original PDF page4. Seven labeled easting grid lines and six northing lines fit with <0.003m PDF-plan internal residual. Independent PA X/PA Z marker-centroid check 0.27/0.16m. This is a survey-derived digital centre, not centimetre accuracy claim in real world; retain modest precision field and lock."
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "scope": "Kun digitalt, kildeverifisert bygningsanker. Ikke besøkspunkt, GPS, radius-økning, fysisk godkjenning, kartikon-aktivering eller systemendring.",
+  "limitations": [
+    "Datert oppmåling før restaureringen; ingen nåværende besøkstilgang eller inngang validert.",
+    "Adresse 417 i cadastral portal, 422 i offisiell storingsplan; behold begge som historisk konflikt, identitet forankret i samme unike cadastro.",
+    "OSM node navngir museet, men OSM har ikke museets bygningspolygon. Bygningssenter kommer fra topografisk plan, ikke fra OSM node."
+  ],
+  "decision": {
+    "canBecomeVerified": true,
+    "reason": "Distinct surveyed building + independent named OSM POI inside + public unique municipal cadastral ID. Digital only."
+  }
+}

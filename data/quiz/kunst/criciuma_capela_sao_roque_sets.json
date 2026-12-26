@@ -1,0 +1,981 @@
+{
+  "targetId": "criciuma_capela_sao_roque",
+  "categoryId": "kunst",
+  "sources": {
+    "viva": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+    "council": "https://comccri.blogspot.com/2017/11/?m=0"
+  },
+  "production_context": {
+    "manifest_category": "kunst",
+    "source_brief": "data/quiz/production_briefs/kunst/criciuma_capela_sao_roque.json",
+    "context_artifact": "data/quiz/production_context/kunst/criciuma_capela_sao_roque.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/kunst/kunstpensum_canonical_v4_5.json",
+      "emner": "data/fag/kunst/emner_kunst_canonical_v4_5.json",
+      "fagkart": "data/fag/kunst/fagkart_kunst_canonical_v4_5.json",
+      "methods": "data/fag/kunst/methods_kunst_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/kunst/supersetQUIZMAL_kunst.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/kunst/",
+        "data/quizcards/kunst/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. Ni tidligere kildepåstander beholdes. Verneregisteret brukes til separate eieroppføringer og ikke som kilde til dagens adgang."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett skiller bygning og lokalmiljø, kulturminnevern og anvendt kildekritikk."
+    },
+    "held_back_candidates": [
+      "Dagens inngang og eierform",
+      "Ubekreftede år og adresser",
+      "Detaljert verneomfang uten originalvedtak"
+    ],
+    "pensum_module_ids": [
+      "felt_institusjon",
+      "produksjon_praksis",
+      "estetisk_sprak_form",
+      "tid_transformasjon"
+    ],
+    "emne_ids": [
+      "em_kunst_arbeidsformer_og_prosess",
+      "em_kunst_epoker_og_kunsthistorisk_narrativ",
+      "em_kunst_institusjoner_kanon",
+      "em_kunst_materialitet_teknikk_handverk",
+      "em_kunst_originalitet_og_referanse",
+      "em_kunst_representasjon_og_abstraksjon"
+    ],
+    "topic_hook_ids": [
+      "arbeidsvilkar_og_prekaritet",
+      "arkiv_og_minne",
+      "atelierlogikk_og_arbeidsformer",
+      "autonomi_vs_avhengighet"
+    ],
+    "method_ids": [
+      "met_kunst_praksis_og_prosessanalyse",
+      "met_kunst_materialitetsanalyse",
+      "met_kunst_atelier_og_arbeidsanalyse",
+      "met_kunst_kanon_og_arkivanalyse"
+    ],
+    "thinker_ids": [],
+    "works": []
+  },
+  "sets": [
+    {
+      "set_id": "kunst_criciuma_capela_sao_roque_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Bygget og utsmykningen",
+      "questions": [
+        {
+          "id": "quiz_criciuma_capela_sao_roque_01",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_1_q1",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "I hvilken bydel ligger kapellet med Cechets interiørmalerier?",
+          "options": [
+            "Morro Albino",
+            "3ª Linha/Sangão",
+            "São Roque",
+            "Comerciário"
+          ],
+          "answer": "São Roque",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Kapellet ligger i São Roque-bydelen.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_capela_sao_roque_01",
+          "claim_basis": "Kapellet ligger i São Roque-bydelen.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_14a1fc0d51e6",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_14a1fc0d51e6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_02",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_1_q2",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvilket år daterer kommunen det tidligere kapellet til?",
+          "options": [
+            "1914",
+            "1904",
+            "1924",
+            "1934"
+          ],
+          "answer": "1914",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Kommunen daterer et tidligere kapell til 1914.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_capela_sao_roque_02",
+          "claim_basis": "Kommunen daterer et tidligere kapell til 1914.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_eb7f71c6d9fa",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_eb7f71c6d9fa"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_03",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_1_q3",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvem bidro til å reise det tidlige kapellet i São Roque?",
+          "options": [
+            "Tømmerhandlere fra Buenos Aires",
+            "Elever fra museets kunstskole",
+            "En nasjonal antikvarkommisjon",
+            "Lokale beboere"
+          ],
+          "answer": "Lokale beboere",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Det tidligere kapellet ble reist med hjelp fra lokale beboere.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_arbeidsformer_og_prosess",
+          "claim_id": "claim_criciuma_capela_sao_roque_03",
+          "claim_basis": "Det tidligere kapellet ble reist med hjelp fra lokale beboere.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_f183080d0188",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_f183080d0188"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_04",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_1_q4",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Når ble dagens kapell innviet ifølge kommunen?",
+          "options": [
+            "1939",
+            "1949",
+            "1959",
+            "1969"
+          ],
+          "answer": "1949",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kommunens kulturminneomtale daterer innvielsen av dagens kapell til 1949.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_capela_sao_roque_04",
+          "claim_basis": "Kommunens kulturminneomtale daterer innvielsen av dagens kapell til 1949.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_4707c40e2ea4",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_4707c40e2ea4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_05",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_1_q5",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvor befinner de omtalte maleriene seg i forhold til kapellbygget?",
+          "options": [
+            "Utenpå klokketårnet",
+            "Inne i kapellet",
+            "På en mur ved inngangen",
+            "I et eget galleri i parken"
+          ],
+          "answer": "Inne i kapellet",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kapellet har innvendige malerier.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_materialitet_teknikk_handverk",
+          "claim_id": "claim_criciuma_capela_sao_roque_05",
+          "claim_basis": "Kapellet har innvendige malerier.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_c3c2d1869bdc",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_c3c2d1869bdc"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_06",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_1_q6",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvem tilskriver kommunens omtale interiørmaleriene fra 1951?",
+          "options": [
+            "Pedro Cechet",
+            "João Benedet",
+            "Antônio Benedet",
+            "Luiz Mariano"
+          ],
+          "answer": "Pedro Cechet",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Pedro Cechet utførte interiørmaleriene i 1951.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_arbeidsformer_og_prosess",
+          "claim_id": "claim_criciuma_capela_sao_roque_06",
+          "claim_basis": "Pedro Cechet utførte interiørmaleriene i 1951.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_a1d58065bd1f",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_a1d58065bd1f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_phases",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_1_q7",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva kom sist i kommunens tidslinje: innvielsen av dagens bygning eller Cechets malerier?",
+          "options": [
+            "Maleriene er fra før det tidlige kapellet",
+            "Innvielsen skjedde etter at maleriene ble ferdige",
+            "Kommunen plasserer begge hendelsene i 1914",
+            "Maleriene er fra etter innvielsen"
+          ],
+          "answer": "Maleriene er fra etter innvielsen",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Kommunens historikk skiller innvielsen i 1949 fra interiørmaleriene i 1951.",
+          "difficulty": 1,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_phases",
+          "claim_basis": "Kommunens historikk skiller innvielsen i 1949 fra interiørmaleriene i 1951.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_c0a2eb25a8f2",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_c0a2eb25a8f2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "kunst_criciuma_capela_sao_roque_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Kunstner og kulturminne",
+      "questions": [
+        {
+          "id": "quiz_criciuma_capela_sao_roque_07",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_2_q1",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvilke helgener nevner omtalen blant framstillingene?",
+          "options": [
+            "São Brás og Santa Terezinha",
+            "São Sebastião og Nossa Senhora Aparecida",
+            "São Roque og São Francisco",
+            "São José og Santa Bárbara"
+          ],
+          "answer": "São Roque og São Francisco",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Blant helgenframstillingene i kapellet er São Roque og São Francisco.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_representasjon_og_abstraksjon",
+          "claim_id": "claim_criciuma_capela_sao_roque_07",
+          "claim_basis": "Blant helgenframstillingene i kapellet er São Roque og São Francisco.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_a230eb66d6b7",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_a230eb66d6b7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_08",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_2_q2",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva slags formell status fikk kapellbygget i 2004?",
+          "options": [
+            "Kommunalt kulturminnevern",
+            "Status som kommunalt museum",
+            "Godkjenning for kunstutdanning",
+            "Status som regional katedral"
+          ],
+          "answer": "Kommunalt kulturminnevern",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Kapellbygget ble vernet i 2004.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_institusjoner_kanon",
+          "claim_id": "claim_criciuma_capela_sao_roque_08",
+          "claim_basis": "Kapellbygget ble vernet i 2004.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_6672dde8894d",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_6672dde8894d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_09",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_2_q3",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvilken dato oppgir kulturrådet for vernedekretet?",
+          "options": [
+            "7. august 2003",
+            "15. mai 2006",
+            "26. mars 2004",
+            "22. februar 2008"
+          ],
+          "answer": "26. mars 2004",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Det kommunale kulturrådet daterer vernevedtaket til 26. mars 2004.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_institusjoner_kanon",
+          "claim_id": "claim_criciuma_capela_sao_roque_09",
+          "claim_basis": "Det kommunale kulturrådet daterer vernevedtaket til 26. mars 2004.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_f90beaa09a0c",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_f90beaa09a0c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_decree",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_2_q4",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvilket dekret tilhører akkurat São Roque i kulturrådets oversikt?",
+          "options": [
+            "238/SA/2004",
+            "237/SA/2004",
+            "239/SA/2004",
+            "240/SA/2004"
+          ],
+          "answer": "237/SA/2004",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "I kulturrådets liste føres vernet av São Roque under dekret 237/SA/2004.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_institusjoner_kanon",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_decree",
+          "claim_basis": "I kulturrådets liste føres vernet av São Roque under dekret 237/SA/2004.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_8904c543f9e8",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_8904c543f9e8"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_registered",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_2_q5",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvilken eierform oppga oversikten fra 2017 for São Roque-kapellet?",
+          "options": [
+            "Kommunal",
+            "Delstatlig",
+            "Føderal",
+            "Privat"
+          ],
+          "answer": "Privat",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Registeret fra 2017 fører São Roque som privat på dette tidspunktet.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_institusjoner_kanon",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_registered",
+          "claim_basis": "Registeret fra 2017 fører São Roque som privat på dette tidspunktet.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_ea2d3bd2b495",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_ea2d3bd2b495"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_state",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_2_q6",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvordan beskrev kulturrådets oversikt fra 2017 kapellets tilstand?",
+          "options": [
+            "Som under restaurering",
+            "Som tatt ut av bruk",
+            "Som bevart",
+            "Som sterkt skadet"
+          ],
+          "answer": "Som bevart",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Oversikten beskriver São Roque som bevart på registreringstidspunktet, uten å datere tilstanden i dag.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_materialitet_teknikk_handverk",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_state",
+          "claim_basis": "Oversikten beskriver São Roque som bevart på registreringstidspunktet, uten å datere tilstanden i dag.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_a541d13e8015",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_a541d13e8015"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_identity",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_2_q7",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvorfor bør et bilde av dagens kapell ikke automatisk merkes bygget i 1914?",
+          "options": [
+            "Året gjelder det kommunale vernet",
+            "Året gjelder et tidligere kapell",
+            "Året gjelder de bevarte maleriene",
+            "Året gjelder en senere ombygging av interiøret"
+          ],
+          "answer": "Året gjelder et tidligere kapell",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Dateringen 1914 gjelder den tidligere bygningen, og kommunen oppgir en egen innvielse for det nåværende kapellet.",
+          "difficulty": 2,
+          "emne_id": "em_kunst_epoker_og_kunsthistorisk_narrativ",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_identity",
+          "claim_basis": "Dateringen 1914 gjelder den tidligere bygningen, og kommunen oppgir en egen innvielse for det nåværende kapellet.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_80184f8e6d75",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_80184f8e6d75"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "kunst_criciuma_capela_sao_roque_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Hva kildene kan fortelle",
+      "questions": [
+        {
+          "id": "quiz_criciuma_capela_sao_roque_images",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_3_q1",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva er usikkert selv om kommunen navngir flere helgenframstillinger?",
+          "options": [
+            "Hvem som laget hver enkelt framstilling",
+            "Om helgenmotiver nevnes i kilden",
+            "Om São Francisco er blant navnene",
+            "Hvilken bydel omtalen knytter til kapellet"
+          ],
+          "answer": "Hvem som laget hver enkelt framstilling",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Kilden navngir motiver uten å oppgi opphav for hver gjenstand.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_representasjon_og_abstraksjon",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_images",
+          "claim_basis": "Kilden navngir motiver uten å oppgi opphav for hver gjenstand.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_9e05ce6a6d96",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_9e05ce6a6d96"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_vern",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_3_q2",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva dokumenterer rådets oversikt best om São Roque?",
+          "options": [
+            "At alle enkeltverk har egne vernevedtak",
+            "At kapellet er åpent for besøk hver dag",
+            "At hele interiøret ser ut som i 1951",
+            "At bygningen har en egen verneoppføring"
+          ],
+          "answer": "At bygningen har en egen verneoppføring",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Registeret gir en selvstendig oppføring for kapellets vern, ikke en inventarliste eller besøksordning.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_institusjoner_kanon",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_vern",
+          "claim_basis": "Registeret gir en selvstendig oppføring for kapellets vern, ikke en inventarliste eller besøksordning.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_a7549ad8cf45",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_a7549ad8cf45"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_materials",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_3_q3",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hvorfor kan vi ikke si at alle maleriene er fresker ut fra kommunens omtale?",
+          "options": [
+            "Kilden oppgir bare at veggene er av metall",
+            "Maleriene ble ifølge kilden laget i et annet kapell",
+            "Kilden sier ikke hvilken maleteknikk som er brukt",
+            "Årstallet 1951 viser til moderne trykk i registeret"
+          ],
+          "answer": "Kilden sier ikke hvilken maleteknikk som er brukt",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "At kunsten befinner seg inne, forteller ikke hvordan fargen ble lagt på underlaget.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_materialitet_teknikk_handverk",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_materials",
+          "claim_basis": "At kunsten befinner seg inne, forteller ikke hvordan fargen ble lagt på underlaget.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_69a5019af8f9",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_69a5019af8f9"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_attribution",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_3_q4",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva ville best støtte en attribusjon av en bestemt helgenfigur til Cechet?",
+          "options": [
+            "At figuren står i et rom han har malt",
+            "En signatur eller en verkspesifikk samtidig kilde",
+            "At kapellet senere fikk vern som bygning",
+            "At motivet også finnes i nabokapellet"
+          ],
+          "answer": "En signatur eller en verkspesifikk samtidig kilde",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Å knytte en kunstner til en enkelt gjenstand krever belegg for nettopp den gjenstanden.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_originalitet_og_referanse",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_attribution",
+          "claim_basis": "Å knytte en kunstner til en enkelt gjenstand krever belegg for nettopp den gjenstanden.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_ed946c7a8f0d",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_ed946c7a8f0d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_condition",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_3_q5",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva kan best vise om et av veggmaleriene har blitt endret siden 1951?",
+          "options": [
+            "Sammenlignbare daterte foto og en tilstandsrapport",
+            "Vernelisten og de nåværende gatenavnene",
+            "Kommunens kart og datoen for kapellfesten",
+            "Bilder av helgenfigurer fra et annet kapell"
+          ],
+          "answer": "Sammenlignbare daterte foto og en tilstandsrapport",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "Daterte bilder og undersøkelse av materiallag kan skille opprinnelige trekk fra senere arbeid.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_materialitet_teknikk_handverk",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_condition",
+          "claim_basis": "Daterte bilder og undersøkelse av materiallag kan skille opprinnelige trekk fra senere arbeid.",
+          "source": [
+            "viva",
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            },
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_9c43a099ed66",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_9c43a099ed66"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_form",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_3_q6",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva undersøker du når du studerer den kunstneriske formen i et av maleriene?",
+          "options": [
+            "Hvor mange år kapellet har vært vernet",
+            "Hvem som står oppført som byggets eier",
+            "Hva gaten ved inngangen er oppkalt etter",
+            "Hvordan linjer, farger og figurer er ordnet"
+          ],
+          "answer": "Hvordan linjer, farger og figurer er ordnet",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Formanalyse undersøker hvordan de synlige elementene er organisert, ikke bare hvilket motiv de forestiller.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_representasjon_og_abstraksjon",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_form",
+          "claim_basis": "Formanalyse undersøker hvordan de synlige elementene er organisert, ikke bare hvilket motiv de forestiller.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/historia/patrimonio-historico/11",
+              "title": "Viva Criciúma: historikk for Capela de São Roque"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_28f9e23e0512",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_28f9e23e0512"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_capela_sao_roque_verify",
+          "quiz_id": "kunst_criciuma_capela_sao_roque_set_3_q7",
+          "targetId": "criciuma_capela_sao_roque",
+          "placeId": "criciuma_capela_sao_roque",
+          "categoryId": "kunst",
+          "question_scope": "place",
+          "question": "Hva bør en konservator undersøke for å fastslå om et bestemt verk omfattes av vernet?",
+          "options": [
+            "Oppføringsåret for det første kapellet",
+            "Selve vedtaket med eventuelle vedlegg om verneomfang",
+            "Turistportalens opplysninger om veien dit",
+            "Kulturrådets vurdering av nabolagets grenser"
+          ],
+          "answer": "Selve vedtaket med eventuelle vedlegg om verneomfang",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "En kort registeroppføring om bygningen erstatter ikke selve vedtaket med avgrensning og eventuelle vedlegg.",
+          "difficulty": 3,
+          "emne_id": "em_kunst_institusjoner_kanon",
+          "claim_id": "claim_criciuma_capela_sao_roque_quiz_verify",
+          "claim_basis": "En kort registeroppføring om bygningen erstatter ikke selve vedtaket med avgrensning og eventuelle vedlegg.",
+          "source": [
+            "council"
+          ],
+          "sources": [
+            {
+              "source_id": "council",
+              "url": "https://comccri.blogspot.com/2017/11/?m=0",
+              "title": "Kulturrådet: eget verneregister med dato og historisk eierform"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_kunst_criciuma_capela_sao_roque_6e901cc813b9",
+          "knowledge_unit_ids": [
+            "ku_kunst_criciuma_capela_sao_roque_6e901cc813b9"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

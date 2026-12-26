@@ -3,15 +3,15 @@
   "placeId": "criciuma_rio_criciuma",
   "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_10/criciuma_rio_criciuma.json",
   "evidenceStatus": "applied_to_place",
-  "coordinateDecision": "do_not_change_coordinates_yet",
+  "coordinateDecision": "candidate_ready_for_production",
   "currentCoordinate": {
     "lat": -28.679172,
     "lon": -49.376008,
     "r": 180,
     "coordStatus": "verified_geometry",
-    "coordSource": "OpenStreetMap-vannveinettverk via WaterwayMap, Rio Criciúma 001265531584; offentlig displayanker dokumentert av Wikimedia ved Rua Henrique Lage",
+    "coordSource": "OpenStreetMap-vannveinettverk via WaterwayMap, Rio Criciúma 001265531584; offentlig displayanker dokumentert av Wikimedia ved Rua Henrique Lage; OSM way 422111682 v1 bekrefter navngitt åpen elvestrekning ved det eksisterende displayankeret.",
     "coordType": "documented_public_observation_anchor",
-    "coordNote": "Kanonisk lat/lon er det offentlige, fotograferte observasjonspunktet ved Rua Henrique Lage. Linear identitet verifiseres av det sammenhengende navngitte OSM-nettverket på omtrent seks kilometer og sammenløpet med Rio Sangão ved node 1265531584; punktet er ikke elvens sentrum."
+    "coordNote": "Kanonisk lat/lon er det offentlige, fotograferte observasjonspunktet ved Rua Henrique Lage. Linear identitet verifiseres av det sammenhengende navngitte OSM-nettverket på omtrent seks kilometer og sammenløpet med Rio Sangão ved node 1265531584; punktet er ikke elvens sentrum. OSM-v1-geometrien er ca. 0,125 m fra ankeret. Kun digitalt displayanker; fysisk innsjekk og besøksrute sperret."
   },
   "identity": {
     "currentName": "Rio Criciúma",
@@ -99,11 +99,11 @@
   "anchors": [
     {
       "id": "rio_criciuma_rua_henrique_lage",
-      "name": "Rio Criciúma – offentlig observasjonsanker ved Rua Henrique Lage",
+      "name": "Rio Criciúma – digitalt observasjonsanker ved Rua Henrique Lage (GPS av)",
       "lat": -28.679172,
       "lon": -49.376008,
       "r": 180,
-      "type": "unlock_anchor",
+      "type": "documented_public_observation_anchor",
       "sourceProvider": "manual_research",
       "sourceObjectId": "wikimedia:RIO_CRICIUMA_RUA_HENRIQUE_LAGE",
       "canApplyToPlace": true
@@ -117,7 +117,7 @@
       "type": "line_end_anchor",
       "sourceProvider": "osm",
       "sourceObjectId": "osm-node:1265531584",
-      "canApplyToPlace": true
+      "canApplyToPlace": false
     }
   ],
   "coordinateCandidates": [
@@ -134,11 +134,40 @@
   "decision": {
     "canBecomeVerified": true,
     "blockedReason": "",
-    "nextAction": "Applied to canonical place as a multi-anchor linear-area model with public display anchor and documented confluence."
+    "nextAction": "Behold fysisk sperre; digital visning innen godkjent to-stedsscope, ingen fysisk innsjekk."
   },
   "notes": [
-    "The canonical lat/lon is an observation and unlock anchor, not a geometric midpoint.",
+    "The canonical lat/lon is an observation and digital display anchor, not a geometric midpoint.",
     "The six-kilometre OSM network supplies linear identity; the confluence node supplies a verified downstream endpoint.",
     "Natural, open-channel, piped and culverted reaches remain one canonical river."
-  ]
+  ],
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/422111682",
+      "objectId": "way/422111682",
+      "version": 1,
+      "timestamp": "2016-06-01T00:15:40Z",
+      "role": "Eksakt navngitt river-segment (7 noder); minsteadstand 0,125 m til eksisterende fotograferte displayanker. Ikke adgangsbevis.",
+      "sha256": "3483b748f50e8e654e3e27d88c67006a0831c6bca52accf3a743b8be7d7859c2",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://planodiretor.criciuma.sc.gov.br/arquivos/1640030097-L8026.21%20PE%20107.21.pdf",
+      "role": "Kommunens lov 8.026/2021 art. 1, navngir Rio Criciúma og skiller åpne og lukkede kanalstrekninger; ingen adgangs- eller vannkvalitetsbekreftelse.",
+      "sha256": "0c844f2763fca8dda70156c678e4d7a53526293532ea37fc62f5ac736526617e"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:RIO_CRICIUMA_-_RUA_HENRIQUE_LAGE.jpg",
+      "role": "DT.Stein, 2024-06-09: faktisk fotograferte åpne elveløp ved Rua Henrique Lage, publisert kameraposisjon -28.679172,-49.376008; ikke inngang."
+    }
+  ],
+  "osmResponseSha256": "3483b748f50e8e654e3e27d88c67006a0831c6bca52accf3a743b8be7d7859c2",
+  "physicalVisitDisabled": true,
+  "coordRole": "line_anchor",
+  "scope": "Digital produksjon godkjent 23.12.2026; kun kildeverifisert displayanker. Ingen GPS, fysisk adgang eller besøksrute.",
+  "limitations": [
+    "Tidligere kilder bruker ordet unlock_anchor historisk; her er ankeret kun digitalt display, ikke innsjekk.",
+    "Et punkt ved Rua Henrique Lage er ikke en besøksrute eller hele elven, og kartdata er ikke nåtidsmåling av vannkvalitet."
+  ],
+  "baselineOwnerBlob": "e7de5628a142fbe1665b3aaaa5b128f829c92d24"
 }

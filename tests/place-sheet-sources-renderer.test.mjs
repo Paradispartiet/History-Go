@@ -35,7 +35,7 @@ test("Place Sheet Kilder renders from canonical Place/Leksikon context without p
   assert.match(learningSource, /import "\.\/sources"/);
 });
 
-test("generated runtime renders direct Kilder after Fagverk with canonical links and escaping", async () => {
+test("generated runtime renders closed Kilder dialog outside the reading pane with canonical links and escaping", async () => {
   const dom = new JSDOM(`<!doctype html><html><head></head><body>
     <div id="placeCard" class="is-unified-place is-place-sheet-phase1">
       <div class="pc-body">
@@ -78,7 +78,10 @@ test("generated runtime renders direct Kilder after Fagverk with canonical links
   assert.ok(sourceSlot.querySelector('a[href="https://example.com/article"]'));
   assert.ok(sourceSlot.querySelector('a[href="https://example.com/compare"]'));
   assert.equal(window.document.querySelector('#pcUnifiedKnowledgeHost'), null);
-  assert.equal(learningSlot.nextElementSibling, sourceSlot, "Kilder must follow Fagverk in the canonical stream");
+  assert.equal(sourceSlot.tagName, "DIALOG");
+  assert.equal(sourceSlot.hasAttribute("open"), false, "sources must remain closed until requested");
+  assert.equal(sourceSlot.parentElement, window.document.getElementById("placeCard"));
+  assert.equal(learningSlot.parentElement.contains(sourceSlot), false, "sources must not occupy the canonical reading stream");
   dom.window.close();
 });
 

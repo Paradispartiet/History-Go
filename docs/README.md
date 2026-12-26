@@ -20,6 +20,11 @@ Markdown-filer blir ikke automatisk runtime-data. Produksjonsinnhold styres av s
 
 ## Leserekkefølge
 
+### Produksjon, backup og testing
+
+1. [`PRODUCTION_AND_TESTING_WORKFLOW.md`](PRODUCTION_AND_TESTING_WORKFLOW.md) — hele innholdsenheten først, Drive-backup underveis, samlet sluttkontroll etterpå.
+2. [`COMMON_CONTROL_STANDARD_V1.md`](COMMON_CONTROL_STANDARD_V1.md) — K0–K4 og nødvendig kontrollomfang før publisering.
+
 ### Etikk, ansvarlig næringsliv og aktsomhet
 
 1. [`ETHICAL_GUIDELINES_V1.md`](./ETHICAL_GUIDELINES_V1.md) — canonical etiske retningslinjer for personvern, kildebruk/opphavsrett, AI, ikke-diskriminering, antikorrupsjon, leverandører, barn/unge, tilgjengelighet og ansvarlig innholdsproduksjon

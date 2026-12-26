@@ -6,7 +6,10 @@ on:
       - 'data/lesespor/**'
       - 'data/badges/**'
       - 'data/places/places_index.json'
+      - 'data/cities/**'
+      - 'scripts/lib/digital-city-places.mjs'
       - 'tools/validate_lesespor.mts'
+      - 'tests/lesespor-digital-city.test.mjs'
       - 'tsconfig.tools*.json'
       - 'package.json'
       - 'package-lock.json'
@@ -39,6 +42,9 @@ jobs:
 
       - name: Build tools
         run: npm run build:tools
+
+      - name: Check digital-only place admission
+        run: node --test tests/lesespor-digital-city.test.mjs
 
       - name: Validate active Lesespor manifest
         shell: bash

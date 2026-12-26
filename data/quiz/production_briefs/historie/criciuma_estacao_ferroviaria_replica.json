@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "historie",
+  "targetId": "criciuma_estacao_ferroviaria_replica",
+  "reviewed_at": "2026-12-13",
+  "sources": {
+    "early": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-150-dias/7113",
+      "source_type": "official_place_information",
+      "review_status": "reviewed",
+      "review_note": "FCC 2012: Cresciúma-kopien, originalstasjonen og parkens første driftsmåneder"
+    },
+    "tracks": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-das-Nacoes-Cincinato-Naspolini-completa-11-anos-de-inauguracao/17290",
+      "source_type": "official_place_information",
+      "review_status": "reviewed",
+      "review_note": "FCC 2022: Avenida Centenário og sporenes tidligere trasé"
+    },
+    "demo": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Replica-de-locomotiva-e-apresentada-no-Parque-das-Nacoes/6291",
+      "source_type": "official_place_information",
+      "review_status": "reviewed",
+      "review_note": "FCC 2011: prøvekjøring for pressen før åpningen"
+    },
+    "route": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Uma-volta-ao-passado-Criciuma-recebe-primeiro-passeio-de-Maria-Fumaca-neste-mes/18423",
+      "source_type": "official_place_information",
+      "review_status": "reviewed",
+      "review_note": "FCC april 2024: parkbanen og den annonserte avgangen fra Pinheirinho"
+    },
+    "later": {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Uma-volta-ao-passado-Criciuma-contara-com-novos-passeios-de-Maria-Fumaca/18456",
+      "source_type": "official_place_information",
+      "review_status": "reviewed",
+      "review_note": "FCCs senere april 2024-melding: oppfølging av regionale turer uten gjentatt avgangsadressen"
+    }
+  },
+  "selected_curriculum": {
+    "emne_ids": [
+      "em_his_historiske_lag_i_byrom",
+      "em_his_spor_materialitet",
+      "em_his_kulturminner_bevaring"
+    ],
+    "method_ids": [
+      "met_kildekritikk",
+      "met_hendelsesforlop_analyse",
+      "met_arkivlesning",
+      "met_sporlesning"
+    ],
+    "thinker_ids": [
+      "carlo_ginzburg"
+    ]
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/historie/",
+      "data/quizcards/historie/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Eksisterende 11 kildepåstander og lesestoff gjenbrukes. Ingen aktiv stedsquiz funnet."
+    ],
+    "knowledge_migration": [
+      "Stabile ID-er for nye spørsmål; eksisterende steds- og tekst-claim-ID-er beholdt."
+    ]
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Originalstasjon, parkkopi og kildemetoder gir tre sett som ikke trenger gjentakelser."
+  },
+  "held_back_candidates": [],
+  "claims": [
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Cresciúma i parken er en kopi og oppgis som parkbanens startsted.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Originalstasjonen hørte til Estrada de Ferro Dona Tereza Cristina.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "FCC daterer innvielsen av originalstasjonen til 1919.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_05",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Originalbygningen ble revet etter nedleggelsen.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_06",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "FCC skriver at Avenida Centenário kom der de gamle sporene gikk.",
+      "source_ids": [
+        "tracks"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_08",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Parklokomotivet bygger på et tysk lokomotiv fra 1920-årene.",
+      "source_ids": [
+        "route"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_09",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Jernbanemuseet i Tubarão oppførte kopilokomotivet i samarbeid med kommune og jernbane.",
+      "source_ids": [
+        "route"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_10",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "I april 2024 oppga FCC jernbanens anlegg i Pinheirinho som planlagt avgangssted til Siderópolis, ikke parkstasjonen.",
+      "source_ids": [
+        "route"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_11",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "FCC omtalte en kafé i Cresciúma-kopien i 2012.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_04",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Originalen ble tatt ut av bruk rundt 1975.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_07",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kommunen viste parkens lokomotiv på en prøvekjøring for pressen før åpningen i september 2011.",
+      "source_ids": [
+        "demo"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_park",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kulturstiftelsens 150-dagersomtale plasserer Parque das Nações i bydelen Próspera.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_replica",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Den tidlige FCC-omtalen skiller den revne originalstasjonen fra stasjonskopien som ble bygget i parken.",
+      "source_ids": [
+        "early",
+        "tracks"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_rides",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "FCC beskriver en kort parkbane og annonserer regionturen til Siderópolis separat.",
+      "source_ids": [
+        "route"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_visual",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "FCC identifiserer huset med Cresciúma-skiltet som en rekonstruksjon av originalstasjonen, ikke den bevarte originalbygningen.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_land",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Da den gamle jernbanen langs traséen forsvant, ble det plass til Avenida Centenário ifølge FCCs tilbakeblikk.",
+      "source_ids": [
+        "tracks"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_demoLimit",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Pressevisningen ble holdt før den planlagte parkåpningen og beviser ikke ordinære avganger den dagen.",
+      "source_ids": [
+        "demo"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_length",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kildene oppgir ulike lengder til ulike tider. Forskjellen alene dokumenterer ikke at traseen ble bygd om.",
+      "source_ids": [
+        "demo",
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "method_id": "met_kildekritikk"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_announcement",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Programmet dokumenterer den planlagte avgangen i Pinheirinho, ikke avgangsstedet for den gjennomførte turen.",
+      "source_ids": [
+        "route",
+        "later"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "method_id": "met_hendelsesforlop_analyse"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_cafe",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Den daterte rapporten dokumenterer kafeen i 2012, ikke virksomhetens drift eller åpningstider i dag.",
+      "source_ids": [
+        "early"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "method_id": "met_arkivlesning"
+    },
+    {
+      "claim_id": "claim_criciuma_estacao_ferroviaria_replica_quiz_model",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Det tyske forbildet fra 1920-årene og den senere kopien er to forskjellige gjenstander.",
+      "source_ids": [
+        "route"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "method_id": "met_sporlesning"
+    }
+  ]
+}

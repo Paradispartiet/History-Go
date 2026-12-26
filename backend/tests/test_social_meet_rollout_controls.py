@@ -100,3 +100,23 @@ def test_production_write_kill_switch_does_not_block_participant_inbox_reads() -
 
     assert response.status_code == 200
     assert response.json() == {"invites": [], "cursor": 0, "hasMore": False}
+
+
+def test_production_service_requires_pilot_independently_of_write_switch() -> None:
+    from unittest.mock import MagicMock
+
+    from app.core.database import Database
+
+    database = MagicMock(spec=Database)
+    database.configured = True
+    for writes_enabled in (False, True):
+        settings = Settings(
+            environment="production",
+            spotmeeting_invite_writes_enabled=writes_enabled,
+        )
+        service = get_spotmeeting_invite_service(database=database, settings=settings)
+        assert service._invite_repository._require_discovery_pilot is True
+    staging = get_spotmeeting_invite_service(
+        database=database, settings=Settings(environment="staging")
+    )
+    assert staging._invite_repository._require_discovery_pilot is False

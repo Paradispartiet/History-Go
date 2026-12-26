@@ -1,0 +1,310 @@
+/* Zoom is a sibling action. Never wrap an existing button, link or QuizCard
+   flip target in another button or replace the original photo node. */
+(function () {
+  "use strict";
+  const card = document.getElementById("placeCard");
+  if (!card) return;
+  const popup = ".placecard-round-popup";
+  const controls = new Map();
+  const viewer = document.createElement("dialog");
+  viewer.id = "pcImageViewer";
+  viewer.setAttribute("aria-label", "Forstørret bilde");
+  viewer.setAttribute("aria-describedby", "pcImageCaption");
+  viewer.innerHTML = '<header><button type="button" aria-pressed="false">100 %</button>' +
+    '<button type="button" autofocus>Lukk</button></header>' +
+    '<div class="pc-photo-stage" tabindex="0"><img alt=""></div><p id="pcImageCaption"></p>';
+  document.body.append(viewer);
+  const [scale, close] = viewer.querySelectorAll("button");
+  const full = viewer.querySelector("img");
+  const stage = viewer.querySelector(".pc-photo-stage");
+  const caption = viewer.querySelector("p");
+  let active = null;
+  let pending = false;
+  let hiddenCloseTimer;
+  const cancelHiddenClose = () => { clearTimeout(hiddenCloseTimer); hiddenCloseTimer = undefined; };
+
+  // Keep the caption directly beneath landscape photos even on tall screens.
+  function fitCaption() {
+    const ratio = full.naturalWidth / full.naturalHeight;
+    const space = !ratio || viewer.classList.contains("is-native") ? 0 :
+      Math.max(0, (stage.clientHeight - stage.clientWidth / ratio) / 2);
+    caption.style.transform = "translateY(-" + Math.floor(space) + "px)";
+  }
+  const stageResize = new ResizeObserver(fitCaption);
+  stageResize.observe(stage);
+  full.onload = fitCaption;
+
+  function setScale(native) {
+    viewer.classList.toggle("is-native", native);
+    scale.textContent = native ? "Vis hele" : "100 %";
+    scale.setAttribute("aria-pressed", String(native));
+    stage.scrollTop = stage.scrollLeft = 0;
+    fitCaption();
+  }
+  scale.onclick = full.onclick = () => setScale(!viewer.classList.contains("is-native"));
+  close.addEventListener("click", () => viewer.close());
+  stage.addEventListener("click", event => { if (event.target === stage) viewer.close(); });
+  viewer.addEventListener("keydown", event => event.stopPropagation());
+  viewer.addEventListener("close", () => {
+    if (viewer.open) return;
+    cancelHiddenClose();
+    if (active && active.placeId === card.dataset.currentPlaceId) active.button.focus({ preventScroll:true });
+    active = null;
+    full.removeAttribute("src");
+  });
+  full.onerror = () => {
+    if (!active) return;
+    if (full.src !== active.preview) full.src = active.preview;
+    else {
+      active.failed = true;
+      caption.textContent = "Bildet kunne ikke lastes.";
+    }
+  };
+
+  function describe(image) {
+    const figure = image.closest("figure")?.querySelector("figcaption");
+    const aerial = image.closest(".pc-aerial-photo");
+    const owner = image.closest(".pc-editorial-round-slot, .pc-structure-member, .pc-object-member, .pc-person, .pc-round-gallery-item, .pc-heading-hero");
+    const detail = owner?.querySelector(".pc-photo-caption, .pc-round-gallery-caption, .pc-person-name")?.textContent;
+    const credit = image.dataset.credit || image.dataset.imageCredit || owner?.querySelector(".pc-round-gallery-credit, .pc-object-credit, .pc-structure-credit")?.textContent;
+    const place = window.HGPlaceUnifiedSurface?.currentPlace?.();
+    const asset = image.id === "pcHeaderImage" ? "image" : image.id === "pcFrontImage" ? "frontImage" : "";
+    let exactAsset = false;
+    if (asset && place?.id === card.dataset.currentPlaceId && place[asset]) {
+      try { exactAsset = new URL(place[asset], document.baseURI).href === (image.currentSrc || image.src); }
+      catch { /* Leave unrelated and stale images unchanged. */ }
+    }
+    const canonicalCredit = exactAsset ? place[asset + "Meta"]?.credit : "";
+    const mediaCredit = canonicalCredit && window.HG_I18N?.localizeMediaLabel?.(place, asset, "credit");
+    const displayCredit = value => canonicalCredit && value === canonicalCredit ? (mediaCredit || value) : value;
+    const parts = [];
+    if (aerial && figure) {
+      parts.push(figure.textContent.split(" · ")[0].trim());
+    } else if (figure) {
+      for (const node of figure.childNodes) {
+        if (node.nodeName === "A") continue;
+        const text = node.textContent.trim().replace(/^[· ]+|[· ]+$/g, "");
+        if (text && !text.startsWith("Nedskalert")) parts.push(text);
+      }
+    }
+    if (!parts.length) {
+      const hero = image.id === "pcHeaderImage" && place?.id === card.dataset.currentPlaceId;
+      parts.push(image.dataset.caption || detail || (hero && (place.imageMeta?.caption || place.imageCaption)) ||
+        (image.id === "pcFrontImage" && (place?.frontImageMeta?.caption || place?.frontImageCaption)) ||
+        image.alt || card.querySelector("#pcTitle")?.textContent || "Stedsbilde");
+      if (hero) parts.push(place.imageCredit || place.imageMeta?.credit, place.imageLicense || place.imageMeta?.license);
+      if (image.id === "pcFrontImage") parts.push(place?.frontImageCredit || place?.frontImageMeta?.credit, place?.frontImageMeta?.license);
+    }
+    if (image.closest("summary, .pc-people-context-person")?.textContent.includes("Illustrasjon") ||
+        owner?.querySelector(".pc-object-disclosure") || owner?.querySelector(".pc-editorial-round-button")?.textContent.includes("Illustrasjon")) {
+      parts.push("Illustrasjon");
+    }
+    if (credit) parts.push(credit);
+    return [...new Set(parts.filter(Boolean).map(displayCredit))].join(" · ");
+  }
+
+  function originalCredit(image) {
+    const field = image.id === "pcHeaderImage" ? "image" : image.id === "pcFrontImage" ? "frontImage" : "";
+    const place = window.HGPlaceUnifiedSurface?.currentPlace?.();
+    if (!field || !place || place.id !== card.dataset.currentPlaceId || !place[field]) return null;
+    const meta = place[field + "Meta"];
+    if (meta?.assetType !== "documentary_photo" || !meta?.credit) return null;
+    try {
+      if (new URL(place[field], document.baseURI).href !== (image.currentSrc || image.src)) return null;
+    } catch { return null; }
+
+    if (meta.source === "nasjonalbiblioteket" && meta.license === "Public domain") {
+      const source = /^https:\/\/www\.nb\.no\/items\/([a-f0-9]{32}|URN:NBN:no-nb_digifoto_[0-9]{8}_[0-9]{5}_NB_RA_M[0-9]+_A[0-9]+_[0-9]{4}_[A-Z])$/.exec(meta.sourcePage || "");
+      if (!source || meta.licenseUrl !== "https://api.nb.no/catalog/v1/items/" + source[1]) return null;
+      return { source: source[0] };
+    }
+
+    const hasCommonsLicense =
+      (meta.license === "CC BY-SA 4.0" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/4.0/") ||
+      (meta.license === "CC BY-SA 3.0 NO" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en");
+    if (meta.source === "wikimedia_commons" && hasCommonsLicense &&
+        typeof meta.creator === "string" && meta.creator.trim() && meta.credit.includes(meta.creator) &&
+        typeof meta.transformation === "string" && meta.transformation.trim()) {
+      try {
+        const url = new URL(meta.sourcePage);
+        if (url.origin === "https://commons.wikimedia.org" && !url.username && !url.password &&
+            !url.search && !url.hash && /^\/wiki\/File:[^/]+\.(?:jpe?g|png|tiff?|webp)$/i.test(decodeURIComponent(url.pathname))) {
+          return { source: url.href, license: meta.license, licenseUrl: meta.licenseUrl, transformation: meta.transformation };
+        }
+      } catch { return null; }
+    }
+    return null;
+  }
+
+  function updateCaption(image) {
+    const description = describe(image);
+    const credit = originalCredit(image);
+    const label = " · Originalfoto";
+    const terms = credit?.license ? " · " + credit.license + " · " + credit.transformation : "";
+    if (caption.textContent === description + (credit ? label : "") + terms &&
+        (caption.querySelector("a")?.getAttribute("href") || "") === (credit?.source || "")) return;
+    caption.textContent = description;
+    if (!credit) return;
+    const addLink = (href, text) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = text;
+      caption.append(" · ", link);
+    };
+    addLink(credit.source, "Originalfoto");
+    if (credit.license) {
+      addLink(credit.licenseUrl, credit.license);
+      caption.append(" · " + credit.transformation);
+    }
+  }
+
+  function open(image, button) {
+    cancelHiddenClose();
+    const preview = image.currentSrc || image.src;
+    const larger = image.dataset.fullSrc || image.dataset.fullImage ||
+      image.closest(".pc-aerial-photo a")?.href || preview;
+    const round = image.closest("[data-pc-editorial-round]")?.getAttribute("data-pc-editorial-round");
+    active = { image, button, preview, round, placeId:card.dataset.currentPlaceId };
+    setScale(false);
+    full.alt = image.alt;
+    updateCaption(image);
+    full.src = larger;
+    viewer.showModal();
+  }
+
+  function create(image, host) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pc-photo-expand";
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-controls", viewer.id);
+    button.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>';
+    button.onclick = event => {
+      event.preventDefault();
+      event.stopPropagation();
+      open(image, button);
+    };
+    if (getComputedStyle(host).position === "static") host.dataset.pcZoomHost = "1";
+    host.append(button);
+    controls.set(image, button);
+    resize.observe(image);
+    return button;
+  }
+
+  function currentRoots() {
+    return card.matches(".is-unified-place.is-place-sheet-direct") && card.getAttribute("aria-hidden") !== "true"
+      ? [...card.querySelectorAll(".pc-sheet-shell, dialog[open]"), ...document.querySelectorAll(popup)] : [];
+  }
+
+  function sync() {
+    pending = false;
+    const wanted = new Set();
+    const roots = currentRoots();
+    if (viewer.open && active) {
+      if (active.placeId !== card.dataset.currentPlaceId ||
+          card.dataset.userCollapsedPlaceId === active.placeId) {
+        cancelHiddenClose();
+        viewer.close();
+      } else if (!roots.length) {
+        // Background hydration temporarily hides and reopens the same sheet.
+        // Match the sources modal's grace period; never delay explicit
+        // navigation/collapse and never keep a permanently hidden card's photo.
+        if (hiddenCloseTimer === undefined) hiddenCloseTimer = setTimeout(() => {
+          hiddenCloseTimer = undefined;
+          if (viewer.open && active && !currentRoots().length) viewer.close();
+          schedule();
+        }, 250);
+        return;
+      } else {
+        cancelHiddenClose();
+      }
+    }
+    for (const root of roots) for (const image of root.querySelectorAll("img")) {
+      // Badge and map artwork are identity marks, not expandable photographs.
+      if (image.closest("#pcBadgesIcon, .pc-badge-round-img, .pc-underbadge-thumb")) continue;
+      if (image.closest(".pc-map-logo")) continue;
+      // The QuizCard back already has its own expansion and reading controls.
+      if (!image.naturalWidth || image.closest("[hidden], .pc-side-stack, .pc-card-face-back, .is-flipped .pc-card-face-front, [data-pc-editorial-source]")) continue;
+      const box = image.getBoundingClientRect();
+      if (!box.width || !box.height || getComputedStyle(image).visibility !== "visible") continue;
+      const action = image.closest('button,a,summary,[role="button"],.pc-frontcard,.pc-round');
+      const host = action?.matches("summary") ? action.closest(".pc-people-context-host") :
+        (action || image.closest("picture") || image).parentElement;
+      if (!host || !root.contains(host)) continue;
+      const previous = controls.get(image);
+      if (previous && previous.parentElement !== host) {
+        previous.remove();
+        controls.delete(image);
+      }
+      const button = controls.get(image) || create(image, host);
+      wanted.add(image);
+      const parent = host.getBoundingClientRect();
+      const small = Math.min(box.width, box.height) < 105;
+      const size = small ? 28 : 40;
+      const gap = small ? 0 : 6;
+      // The home logo extends into the upper left corner on tablets.
+      // Reserve the badge's corner and put the cover action just before it.
+      const cover = image.id === "pcHeaderImage";
+      const left = Math.max(box.left, box.right - size - (cover ? 98 : gap));
+      const top = cover ? box.top + 14 : small ? Math.max(box.top, box.bottom - size) : box.top + gap;
+      button.classList.toggle("is-small", small);
+      button.style.left = Math.round(left - parent.left + host.scrollLeft - host.clientLeft) + "px";
+      button.style.top = Math.round(top - parent.top + host.scrollTop - host.clientTop) + "px";
+      const kind = cover ? "toppbilde" : image.id === "pcFrontImage" ? "frontbilde" : "bilde";
+      const label = "Forstørr " + kind + " – " + (image.alt || card.querySelector("#pcTitle")?.textContent || "stedet");
+      if (button.getAttribute("aria-label") !== label) button.setAttribute("aria-label", label);
+    }
+    for (const [image, button] of controls) {
+      if (wanted.has(image)) continue;
+      resize.unobserve(image);
+      button.remove();
+      controls.delete(image);
+    }
+    if (!viewer.open || !active) return;
+    if (!roots.length || active.placeId !== card.dataset.currentPlaceId) return viewer.close();
+    // A collection may rebuild its controls while a photo is open. Reattach
+    // only to the same photo in the same collection, without reloading it.
+    if (active.round && !wanted.has(active.image)) {
+      const replacement = [...wanted].find(img =>
+        img.closest("[data-pc-editorial-round]")?.getAttribute("data-pc-editorial-round") === active.round &&
+        (img.currentSrc || img.src) === active.preview);
+      if (!replacement) return;
+      active.image = replacement;
+    }
+    const image = active.image;
+    if (!wanted.has(image) || active.preview !== (image.currentSrc || image.src)) return viewer.close();
+    active.button = controls.get(image);
+    if (!active.failed) {
+      full.alt = image.alt;
+      updateCaption(image);
+    }
+  }
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(sync);
+  }
+  window.addEventListener("hg:langchange", schedule);
+  const resize = new ResizeObserver(schedule);
+  resize.observe(card);
+  const observer = new MutationObserver(records => {
+    if (records.some(record => record.target instanceof Element &&
+      (card.contains(record.target) || record.target.closest(popup) ||
+       [...record.addedNodes, ...record.removedNodes].some(node => node instanceof Element &&
+         (node.matches(popup) || node.querySelector(popup)))))) schedule();
+  });
+  observer.observe(document.body, {subtree:true, childList:true, attributes:true,
+    attributeFilter:["open","src","srcset","alt","data-caption","data-credit","data-image-credit",
+      "hidden","aria-hidden","class","data-current-place-id","data-user-collapsed-place-id"]});
+  document.addEventListener("load", event => {
+    if (event.target instanceof HTMLImageElement && (card.contains(event.target) || event.target.closest(popup))) schedule();
+  }, true);
+  document.addEventListener("error", event => {
+    if (controls.has(event.target)) schedule();
+  }, true);
+  window.addEventListener("resize", schedule);
+  schedule();
+})();

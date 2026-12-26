@@ -1,0 +1,1041 @@
+{
+  "targetId": "criciuma_monumento_as_etnias",
+  "categoryId": "historie",
+  "sources": {
+    "vern": "https://fcc.criciuma.sc.gov.br/noticia/Valorizacao-da-historia-Prefeitura-de-Criciuma-realiza-tombamento-de-tres-novos-bens/19273",
+    "viva": "https://viva.criciuma.sc.gov.br/pontoturistico/16",
+    "arch": "https://mcacoelho.com.br/portfolio-item/cidade-de-criciuma-%E2%80%A2-monumento-centenario/",
+    "fcc": "https://fcc.criciuma.sc.gov.br/noticia/Licitacao-para-uso-do-Memorial-Dino-Gorini-aceita-propostas-ate-terca-feira/17115",
+    "doe": "https://apoio.criciuma.sc.gov.br/files/doe-3315-21-09-2023.html",
+    "roll": "https://fcc.criciuma.sc.gov.br/unidades"
+  },
+  "production_context": {
+    "manifest_category": "historie",
+    "source_brief": "data/quiz/production_briefs/historie/criciuma_monumento_as_etnias.json",
+    "context_artifact": "data/quiz/production_context/historie/criciuma_monumento_as_etnias.json",
+    "standard_version": "3.4",
+    "profile": "narrow_3x7",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/historie/",
+        "data/quizcards/historie/"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle elleve eksisterende kildepåstander beholdes; kontraktsutdraget gir et eget grunnlag for signering og publisering."
+      ],
+      "knowledge_migration": []
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Tre sett om minnesmerket, keramikk og bruksrett, og forskjellen mellom minnebruk, vern og faktisk publikumsadgang."
+    },
+    "held_back_candidates": [
+      "Dagens inngang og åpning",
+      "Eventuell forlengelse av bruksavtalen",
+      "Fullstendig demografisk framstilling fra jubileumsomtalen"
+    ],
+    "pensum_module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_migrasjon_minoritet_tilhorighet",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_migrasjon_mangfold",
+      "em_his_minnesteder_historiebruk"
+    ],
+    "topic_hook_ids": [
+      "his_ankomst_bosetting_bolig",
+      "his_arbeid_nettverk_naring",
+      "his_familie_transnasjonale_band",
+      "his_kildekritikk"
+    ],
+    "method_ids": [
+      "met_bosettings_og_nettverksanalyse",
+      "met_seriell_kildeanalyse",
+      "met_arkivlesning",
+      "met_rettighetsstatusanalyse",
+      "met_historiebruksanalyse",
+      "met_kildekritikk"
+    ],
+    "thinker_ids": [
+      "marc_bloch"
+    ],
+    "works": [
+      "The Historian's Craft"
+    ]
+  },
+  "sets": [
+    {
+      "set_id": "historie_criciuma_monumento_as_etnias_set_1",
+      "order": 1,
+      "level": 1,
+      "phase": "opening",
+      "title": "Monumentet og hånden",
+      "questions": [
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_01",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_1_q1",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "I hvilket område i Santa Bárbara står Monumento às Etnias?",
+          "options": [
+            "Parque das Nações",
+            "Parque dos Imigrantes",
+            "Parque da Prefeitura",
+            "Parque Astronômico"
+          ],
+          "answer": "Parque da Prefeitura",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Monumentet ligger i Parque da Prefeitura i bydelen Santa Bárbara.",
+          "difficulty": 1,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "claim_criciuma_monumento_as_etnias_01",
+          "claim_basis": "Monumentet ligger i Parque da Prefeitura i bydelen Santa Bárbara.",
+          "source": [
+            "vern"
+          ],
+          "sources": [
+            {
+              "source_id": "vern",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Valorizacao-da-historia-Prefeitura-de-Criciuma-realiza-tombamento-de-tres-novos-bens/19273",
+              "title": "FCC, vernekunngjøring: innledning, Monumento das Etnias, og begrunnelse, linjer 21–27, 34–37."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_a6e743617573",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_a6e743617573"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_02",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_1_q2",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilket år oppgir turistportalen for åpningen av monumentet?",
+          "options": [
+            "1981",
+            "1957",
+            "1970",
+            "1995"
+          ],
+          "answer": "1981",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Åpningsåret for monumentet oppgis til 1981.",
+          "difficulty": 1,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "claim_criciuma_monumento_as_etnias_02",
+          "claim_basis": "Åpningsåret for monumentet oppgis til 1981.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/16",
+              "title": "Viva Criciúma, Om monumentet og adresse, linjer 49–62."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_3818ccade9ca",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_3818ccade9ca"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_03",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_1_q3",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva markerte jubileet som kommunen knytter til innvielsen?",
+          "options": [
+            "Hundre år siden en ny flyplass åpnet",
+            "Hundre år siden byens første rådhus",
+            "Hundre år siden første keramikkutstilling",
+            "Hundre år siden de første innvandrerne kom"
+          ],
+          "answer": "Hundre år siden de første innvandrerne kom",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Kommunen knytter innvielsen til hundreårsmarkeringen for innvandringen.",
+          "difficulty": 1,
+          "emne_id": "em_his_migrasjon_mangfold",
+          "claim_id": "claim_criciuma_monumento_as_etnias_03",
+          "claim_basis": "Kommunen knytter innvielsen til hundreårsmarkeringen for innvandringen.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/16",
+              "title": "Viva Criciúma, Om monumentet og adresse, linjer 49–62."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_0e58953a065d",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_0e58953a065d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_04",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_1_q4",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvor mange betongplater beskriver arkitektkontoret som del av formen?",
+          "options": [
+            "Fire plater",
+            "Fem plater",
+            "Seks plater",
+            "Åtte plater"
+          ],
+          "answer": "Fem plater",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Arkitektens prosjektbeskrivelse oppgir fem betongplater.",
+          "difficulty": 1,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "claim_criciuma_monumento_as_etnias_04",
+          "claim_basis": "Arkitektens prosjektbeskrivelse oppgir fem betongplater.",
+          "source": [
+            "arch"
+          ],
+          "sources": [
+            {
+              "source_id": "arch",
+              "url": "https://mcacoelho.com.br/portfolio-item/cidade-de-criciuma-%E2%80%A2-monumento-centenario/",
+              "title": "Manoel Coelho, egen prosjektbeskrivelse av monumentets konstruksjon og idé."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_faf892ce3ede",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_faf892ce3ede"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_05",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_1_q5",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken kroppsdel brukte arkitekten som motiv for betongformen?",
+          "options": [
+            "En fot med tær",
+            "En hånd med fingre",
+            "En arm med albue",
+            "Et ansikt i profil"
+          ],
+          "answer": "En hånd med fingre",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Coelho beskriver formen som en menneskehånd med fem fingre.",
+          "difficulty": 1,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "claim_criciuma_monumento_as_etnias_05",
+          "claim_basis": "Coelho beskriver formen som en menneskehånd med fem fingre.",
+          "source": [
+            "arch"
+          ],
+          "sources": [
+            {
+              "source_id": "arch",
+              "url": "https://mcacoelho.com.br/portfolio-item/cidade-de-criciuma-%E2%80%A2-monumento-centenario/",
+              "title": "Manoel Coelho, egen prosjektbeskrivelse av monumentets konstruksjon og idé."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_e3315afe2750",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_e3315afe2750"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_06",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_1_q6",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilke to råstoffer knytter arkitektkontoret til motivet?",
+          "options": [
+            "Kull og keramikkleire",
+            "Marmor og granitt",
+            "Jernmalm og kalkstein",
+            "Kobber og kvarts"
+          ],
+          "answer": "Kull og keramikkleire",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Arkitektens prosjektbeskrivelse knytter håndmotivet til kull og keramikkleire.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_monumento_as_etnias_06",
+          "claim_basis": "Arkitektens prosjektbeskrivelse knytter håndmotivet til kull og keramikkleire.",
+          "source": [
+            "arch"
+          ],
+          "sources": [
+            {
+              "source_id": "arch",
+              "url": "https://mcacoelho.com.br/portfolio-item/cidade-de-criciuma-%E2%80%A2-monumento-centenario/",
+              "title": "Manoel Coelho, egen prosjektbeskrivelse av monumentets konstruksjon og idé."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_d88c1c8ec867",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_d88c1c8ec867"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_07",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_1_q7",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva representerer hver av spissene i kulturstiftelsens fortolkning?",
+          "options": [
+            "En kommunal bydel",
+            "En tidligere gruve",
+            "En historisk skole",
+            "En folkegruppe"
+          ],
+          "answer": "En folkegruppe",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "I kommunens fortolkning symboliserer hver spiss en folkegruppe.",
+          "difficulty": 1,
+          "emne_id": "em_his_migrasjon_mangfold",
+          "claim_id": "claim_criciuma_monumento_as_etnias_07",
+          "claim_basis": "I kommunens fortolkning symboliserer hver spiss en folkegruppe.",
+          "source": [
+            "vern"
+          ],
+          "sources": [
+            {
+              "source_id": "vern",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Valorizacao-da-historia-Prefeitura-de-Criciuma-realiza-tombamento-de-tres-novos-bens/19273",
+              "title": "FCC, vernekunngjøring: innledning, Monumento das Etnias, og begrunnelse, linjer 21–27, 34–37."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_c0592cbb6173",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_c0592cbb6173"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_monumento_as_etnias_set_2",
+      "order": 2,
+      "level": 2,
+      "phase": "bridge",
+      "title": "Minnesalen og avtalene",
+      "questions": [
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_08",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_2_q1",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvor ligger Memorial Dino Gorini i forhold til betongmonumentet?",
+          "options": [
+            "I en sidefløy av rådhuset",
+            "Over monumentets betongplater",
+            "I rommet under monumentet",
+            "I et eget bygg utenfor parken"
+          ],
+          "answer": "I rommet under monumentet",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Minnesalen Memorial Dino Gorini ligger under monumentet.",
+          "difficulty": 2,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "claim_criciuma_monumento_as_etnias_08",
+          "claim_basis": "Minnesalen Memorial Dino Gorini ligger under monumentet.",
+          "source": [
+            "fcc"
+          ],
+          "sources": [
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Licitacao-para-uso-do-Memorial-Dino-Gorini-aceita-propostas-ate-terca-feira/17115",
+              "title": "FCC 22. juli 2022, hva utlysningen gjaldt og historikk for minnesalen, linjer 21–29."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_6319e979661d",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_6319e979661d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_09",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_2_q2",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva slags kunst fikk minnerommet i 1995?",
+          "options": [
+            "Keramiske paneler",
+            "Støpte bronsefigurer",
+            "Vevde billedtepper",
+            "Malte glassvinduer"
+          ],
+          "answer": "Keramiske paneler",
+          "answerIndex": 0,
+          "question_type": "fact",
+          "knowledge": "Minnesalen fikk keramiske kunstpaneler i 1995.",
+          "difficulty": 2,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "claim_criciuma_monumento_as_etnias_09",
+          "claim_basis": "Minnesalen fikk keramiske kunstpaneler i 1995.",
+          "source": [
+            "fcc"
+          ],
+          "sources": [
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Licitacao-para-uso-do-Memorial-Dino-Gorini-aceita-propostas-ate-terca-feira/17115",
+              "title": "FCC 22. juli 2022, hva utlysningen gjaldt og historikk for minnesalen, linjer 21–29."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_82cb9d3d4fee",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_82cb9d3d4fee"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_10",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_2_q3",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva lyste kommunen ut for minnerommet i 2022?",
+          "options": [
+            "En konkurranse om å tegne nytt rådhus",
+            "En bestilling av nye keramikkpaneler",
+            "En ordning om bruksrett til salen",
+            "En auksjon av kommunale kunstverk"
+          ],
+          "answer": "En ordning om bruksrett til salen",
+          "answerIndex": 2,
+          "question_type": "fact",
+          "knowledge": "Kommunen lyste i 2022 ut en ordning med sikte på besøksbruk av salen.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_monumento_as_etnias_10",
+          "claim_basis": "Kommunen lyste i 2022 ut en ordning med sikte på besøksbruk av salen.",
+          "source": [
+            "fcc"
+          ],
+          "sources": [
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Licitacao-para-uso-do-Memorial-Dino-Gorini-aceita-propostas-ate-terca-feira/17115",
+              "title": "FCC 22. juli 2022, hva utlysningen gjaldt og historikk for minnesalen, linjer 21–29."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_6d3a2490acbe",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_6d3a2490acbe"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_11",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_2_q4",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken status kunngjorde kulturstiftelsen for monumentet i 2025?",
+          "options": [
+            "Nasjonalparkstatus",
+            "Kommunalt kulturminnevern",
+            "Ny status som rådhus",
+            "Ny bruk som kunstskole"
+          ],
+          "answer": "Kommunalt kulturminnevern",
+          "answerIndex": 1,
+          "question_type": "fact",
+          "knowledge": "Kommunen kunngjorde at monumentet var tatt under kulturminnevern.",
+          "difficulty": 2,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "claim_criciuma_monumento_as_etnias_11",
+          "claim_basis": "Kommunen kunngjorde at monumentet var tatt under kulturminnevern.",
+          "source": [
+            "vern"
+          ],
+          "sources": [
+            {
+              "source_id": "vern",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Valorizacao-da-historia-Prefeitura-de-Criciuma-realiza-tombamento-de-tres-novos-bens/19273",
+              "title": "FCC, vernekunngjøring: innledning, Monumento das Etnias, og begrunnelse, linjer 21–27, 34–37."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_c9d6b68abf83",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_c9d6b68abf83"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_contract_party",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_2_q5",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvem er oppført som kommunens avtalepart for minnerommet?",
+          "options": [
+            "En nasjonal museumsforening",
+            "En lokal keramikkfabrikk",
+            "Idrettsstiftelsen FME",
+            "IABs lokallag i Criciúma"
+          ],
+          "answer": "IABs lokallag i Criciúma",
+          "answerIndex": 3,
+          "question_type": "fact",
+          "knowledge": "Kontraktsutdraget for Memorial Dino Gorini oppgir IAB Núcleo de Criciúma som avtalepart.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_monumento_as_etnias_quiz_contract_party",
+          "claim_basis": "Kontraktsutdraget for Memorial Dino Gorini oppgir IAB Núcleo de Criciúma som avtalepart.",
+          "source": [
+            "doe"
+          ],
+          "sources": [
+            {
+              "source_id": "doe",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-3315-21-09-2023.html",
+              "title": "Diário Oficial 3315, s. 30, kontrakt 003/FCC/2022"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_77d3f2d4ebb1",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_77d3f2d4ebb1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_contract_term",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_2_q6",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva betyr de fire årene i kontraktsutdraget?",
+          "options": [
+            "Ventetiden før salen fikk paneler",
+            "Tiden fra utlysning til signering",
+            "Avtalens oppgitte varighet",
+            "Antallet år med bekreftet publikumsdrift"
+          ],
+          "answer": "Avtalens oppgitte varighet",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Fire år er avtalens oppgitte varighet, ikke dokumentasjon på fire år med besøk.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_monumento_as_etnias_quiz_contract_term",
+          "claim_basis": "Fire år er avtalens oppgitte varighet, ikke dokumentasjon på fire år med besøk.",
+          "source": [
+            "doe"
+          ],
+          "sources": [
+            {
+              "source_id": "doe",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-3315-21-09-2023.html",
+              "title": "Diário Oficial 3315, s. 30, kontrakt 003/FCC/2022"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_5ed5ef1d7b0d",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_5ed5ef1d7b0d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_location_split",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_2_q7",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan skiller kildene mellom platene og panelene ved monumentet?",
+          "options": [
+            "Panelene er ute, platene i minnerommet",
+            "Platene er ute, panelene i minnerommet",
+            "Begge hører til utsiden av monumentet",
+            "Begge hører til innsiden av rådhuset"
+          ],
+          "answer": "Platene er ute, panelene i minnerommet",
+          "answerIndex": 1,
+          "question_type": "context",
+          "knowledge": "Arkitektens betongplater og minnerommets keramiske paneler er to ulike deler av anlegget.",
+          "difficulty": 2,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "claim_criciuma_monumento_as_etnias_quiz_location_split",
+          "claim_basis": "Arkitektens betongplater og minnerommets keramiske paneler er to ulike deler av anlegget.",
+          "source": [
+            "fcc",
+            "arch"
+          ],
+          "sources": [
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Licitacao-para-uso-do-Memorial-Dino-Gorini-aceita-propostas-ate-terca-feira/17115",
+              "title": "FCC 22. juli 2022, hva utlysningen gjaldt og historikk for minnesalen, linjer 21–29."
+            },
+            {
+              "source_id": "arch",
+              "url": "https://mcacoelho.com.br/portfolio-item/cidade-de-criciuma-%E2%80%A2-monumento-centenario/",
+              "title": "Manoel Coelho, egen prosjektbeskrivelse av monumentets konstruksjon og idé."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_242b98f8e87c",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_242b98f8e87c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_monumento_as_etnias_set_3",
+      "order": 3,
+      "level": 3,
+      "phase": "final",
+      "title": "Spor, kilde og tolkning",
+      "questions": [
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_signature_not_issue",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_3_q1",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvorfor har bruksavtalen både et 2022-årstall og et 2023-årstall?",
+          "options": [
+            "Avtalen ble signert før utdraget ble publisert",
+            "Avtalen ble publisert før den ble signert",
+            "Avtalen ble sagt opp ved årsskiftet",
+            "Avtalen ble forlenget før den ble signert"
+          ],
+          "answer": "Avtalen ble signert før utdraget ble publisert",
+          "answerIndex": 0,
+          "question_type": "context",
+          "knowledge": "Lovtidende oppgir signering i august 2022, mens selve kontraktsutdraget ble publisert i september 2023.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_monumento_as_etnias_quiz_signature_not_issue",
+          "claim_basis": "Lovtidende oppgir signering i august 2022, mens selve kontraktsutdraget ble publisert i september 2023.",
+          "source": [
+            "doe"
+          ],
+          "sources": [
+            {
+              "source_id": "doe",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-3315-21-09-2023.html",
+              "title": "Diário Oficial 3315, s. 30, kontrakt 003/FCC/2022"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_ee2db31d7d7f",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_ee2db31d7d7f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_use_not_title",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_3_q2",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken konklusjon er dekket av kontraktsutdraget?",
+          "options": [
+            "Partene gjennomførte alle planlagte besøk",
+            "Kommunen solgte monumentet til IAB",
+            "Kommunen forlenget avtalen etter utløpet",
+            "Partene inngikk avtale om bruk av rommet"
+          ],
+          "answer": "Partene inngikk avtale om bruk av rommet",
+          "answerIndex": 3,
+          "question_type": "context",
+          "knowledge": "Kontraktsutdraget dokumenterer avtalt bruksrett, ikke eierskifte, faktisk bruk eller forlengelse.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_monumento_as_etnias_quiz_use_not_title",
+          "claim_basis": "Kontraktsutdraget dokumenterer avtalt bruksrett, ikke eierskifte, faktisk bruk eller forlengelse.",
+          "source": [
+            "doe"
+          ],
+          "sources": [
+            {
+              "source_id": "doe",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-3315-21-09-2023.html",
+              "title": "Diário Oficial 3315, s. 30, kontrakt 003/FCC/2022"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_0071995b20e6",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_0071995b20e6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_design_vs_commemoration",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_3_q3",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvordan kan arkitektens hånd og kommunens fem grupper være to riktige lesninger?",
+          "options": [
+            "Håndformen avgjør hvor store gruppene var",
+            "Gruppefortolkningen beskriver bare keramikkpanelene",
+            "Formen og minnebudskapet beskriver ulike ting",
+            "Arkitekten og kommunen omtaler ulike monumenter"
+          ],
+          "answer": "Formen og minnebudskapet beskriver ulike ting",
+          "answerIndex": 2,
+          "question_type": "context",
+          "knowledge": "Håndmotivet beskriver formen, mens kulturstiftelsen tolker spissene som symboler for gruppene som hedres.",
+          "difficulty": 3,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "claim_criciuma_monumento_as_etnias_quiz_design_vs_commemoration",
+          "claim_basis": "Håndmotivet beskriver formen, mens kulturstiftelsen tolker spissene som symboler for gruppene som hedres.",
+          "source": [
+            "arch",
+            "vern"
+          ],
+          "sources": [
+            {
+              "source_id": "arch",
+              "url": "https://mcacoelho.com.br/portfolio-item/cidade-de-criciuma-%E2%80%A2-monumento-centenario/",
+              "title": "Manoel Coelho, egen prosjektbeskrivelse av monumentets konstruksjon og idé."
+            },
+            {
+              "source_id": "vern",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Valorizacao-da-historia-Prefeitura-de-Criciuma-realiza-tombamento-de-tres-novos-bens/19273",
+              "title": "FCC, vernekunngjøring: innledning, Monumento das Etnias, og begrunnelse, linjer 21–27, 34–37."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_ab8fd47973d4",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_ab8fd47973d4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_commemoration_vs_population",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_3_q4",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hva kan fem navngitte grupper på et jubileumsmonument brukes til som historisk kilde?",
+          "options": [
+            "Å beregne gruppenes andel av folketallet",
+            "Å undersøke hvem markeringen valgte å hedre",
+            "Å følge hver gruppes første ankomstdato",
+            "Å telle alle innflyttere i byens første hundreår"
+          ],
+          "answer": "Å undersøke hvem markeringen valgte å hedre",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Et monument er belegg for utvalget i en markering, men erstatter ikke befolkningsdata eller innvandringsregistre.",
+          "difficulty": 3,
+          "emne_id": "em_his_migrasjon_mangfold",
+          "claim_id": "claim_criciuma_monumento_as_etnias_quiz_commemoration_vs_population",
+          "claim_basis": "Et monument er belegg for utvalget i en markering, men erstatter ikke befolkningsdata eller innvandringsregistre.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/16",
+              "title": "Viva Criciúma, Om monumentet og adresse, linjer 49–62."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_9299cc1b5edc",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_9299cc1b5edc"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_historiebruksanalyse",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_archival_strength",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_3_q5",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Når spørsmålet er om bruksavtalen faktisk ble inngått, hvilket bevis veier tyngst?",
+          "options": [
+            "Kontraktsutdrag som oppgir parter og signering",
+            "Utlysningen som ber om nye brukere",
+            "En beskrivelse av keramikkpanelets motiv",
+            "Et kart som viser parkens gateadresse"
+          ],
+          "answer": "Kontraktsutdrag som oppgir parter og signering",
+          "answerIndex": 0,
+          "question_type": "theory",
+          "knowledge": "En utlysning dokumenterer en invitasjon, mens et kontraktsutdrag med signeringsdato dokumenterer at en avtale ble inngått.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_monumento_as_etnias_quiz_archival_strength",
+          "claim_basis": "En utlysning dokumenterer en invitasjon, mens et kontraktsutdrag med signeringsdato dokumenterer at en avtale ble inngått.",
+          "source": [
+            "doe",
+            "fcc"
+          ],
+          "sources": [
+            {
+              "source_id": "doe",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-3315-21-09-2023.html",
+              "title": "Diário Oficial 3315, s. 30, kontrakt 003/FCC/2022"
+            },
+            {
+              "source_id": "fcc",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Licitacao-para-uso-do-Memorial-Dino-Gorini-aceita-propostas-ate-terca-feira/17115",
+              "title": "FCC 22. juli 2022, hva utlysningen gjaldt og historikk for minnesalen, linjer 21–29."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_7d1247b7cdaf",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_7d1247b7cdaf"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_arkivlesning",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json",
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json"
+          ],
+          "topic_hook_id": "his_kildekritikk",
+          "thinker_id": "marc_bloch",
+          "work": "The Historian's Craft",
+          "theory_ref": {
+            "topic_hook_id": "his_kildekritikk",
+            "thinker_id": "marc_bloch",
+            "work": "The Historian's Craft",
+            "why_it_helps": "Kildekritikk vurderer dokumentet mot det konkrete spørsmålet. Et kontraktsutdrag som navngir partene og oppgir dato for signering, gir bedre belegg for at det ble inngått en avtale enn en tidligere utlysning."
+          }
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_commemorative_silence",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_3_q6",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Et samfunn nevnes ikke i jubileumsomtalen. Hva kan historikeren slutte av det alene?",
+          "options": [
+            "Samfunnet bodde i byen, men var svært lite",
+            "Samfunnet kom først etter avdukingen",
+            "Samfunnet bodde sikkert utenfor bygrensa",
+            "Omtalen sier ikke om samfunnet bodde i byen"
+          ],
+          "answer": "Omtalen sier ikke om samfunnet bodde i byen",
+          "answerIndex": 3,
+          "question_type": "theory",
+          "knowledge": "Fravær i én minnefortelling er ikke bevis på historisk fravær; påstanden må undersøkes i andre kilder.",
+          "difficulty": 3,
+          "emne_id": "em_his_migrasjon_mangfold",
+          "claim_id": "claim_criciuma_monumento_as_etnias_quiz_commemorative_silence",
+          "claim_basis": "Fravær i én minnefortelling er ikke bevis på historisk fravær; påstanden må undersøkes i andre kilder.",
+          "source": [
+            "viva"
+          ],
+          "sources": [
+            {
+              "source_id": "viva",
+              "url": "https://viva.criciuma.sc.gov.br/pontoturistico/16",
+              "title": "Viva Criciúma, Om monumentet og adresse, linjer 49–62."
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_fb387d2fa740",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_fb387d2fa740"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "id": "quiz_criciuma_monumento_as_etnias_status_four",
+          "quiz_id": "historie_criciuma_monumento_as_etnias_set_3_q7",
+          "targetId": "criciuma_monumento_as_etnias",
+          "placeId": "criciuma_monumento_as_etnias",
+          "categoryId": "historie",
+          "question_scope": "place",
+          "question": "Hvilken opplysning trengs i tillegg for å planlegge et fysisk besøk inne i minnerommet?",
+          "options": [
+            "Datoen for kommunens vedtak om vern",
+            "Bekreftet åpen publikumsinngang for besøket",
+            "Navnet på arkitekten bak betongplatene",
+            "Datoen for den opprinnelige bruksavtalen"
+          ],
+          "answer": "Bekreftet åpen publikumsinngang for besøket",
+          "answerIndex": 1,
+          "question_type": "theory",
+          "knowledge": "Vern og avtalt bruk er ikke bevis på praktisk tilgang; en faktisk publikumsinngang må bekreftes særskilt.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "claim_criciuma_monumento_as_etnias_quiz_status_four",
+          "claim_basis": "Vern og avtalt bruk er ikke bevis på praktisk tilgang; en faktisk publikumsinngang må bekreftes særskilt.",
+          "source": [
+            "vern",
+            "roll",
+            "doe"
+          ],
+          "sources": [
+            {
+              "source_id": "vern",
+              "url": "https://fcc.criciuma.sc.gov.br/noticia/Valorizacao-da-historia-Prefeitura-de-Criciuma-realiza-tombamento-de-tres-novos-bens/19273",
+              "title": "FCC, vernekunngjøring: innledning, Monumento das Etnias, og begrunnelse, linjer 21–27, 34–37."
+            },
+            {
+              "source_id": "roll",
+              "url": "https://fcc.criciuma.sc.gov.br/unidades",
+              "title": "Fundação Cultural de Criciúma: oppføring for monumentet og Memorial Dino Gorini"
+            },
+            {
+              "source_id": "doe",
+              "url": "https://apoio.criciuma.sc.gov.br/files/doe-3315-21-09-2023.html",
+              "title": "Diário Oficial 3315, s. 30, kontrakt 003/FCC/2022"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_criciuma_monumento_as_etnias_27f329fb8c3f",
+          "knowledge_unit_ids": [
+            "ku_historie_criciuma_monumento_as_etnias_27f329fb8c3f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -116,6 +116,10 @@
   }
 
   async function showNavRouteToPlace(place, opts = {}) {
+    if (place?.physicalVisitDisabled === true) {
+      window.showToast?.(tUI("ui.routes.digitalOnly", "Dette stedet har ikke besøksrute."));
+      return;
+    }
     const map = getMap();
     if (!map) {
       window.showToast?.(tUI("ui.routes.mapNotReady", "Kart ikke klart ennå."));

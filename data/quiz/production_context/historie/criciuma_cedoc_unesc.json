@@ -1,0 +1,656 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "historie",
+  "targetId": "criciuma_cedoc_unesc",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1805,
+    "selection_sha256": "7320fea6252b4df42ec3ecc2003b10cdaded32230354faab2bbafff934ce442b",
+    "category_id": "historie",
+    "target_id": "criciuma_cedoc_unesc"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "bytes": 93945,
+      "sha256": "37abfe99b9f3f1db23bb0cb307b2076407076a405c15868b0524ef5b9e31c72d",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "bytes": 2142053,
+      "sha256": "bcb20665e0a013c4f57e17719b610224874552b942b9bcd7421a7239463931ec",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "bytes": 1127330,
+      "sha256": "6db315c9b911fc04b99dd7609e493e744f919448668cf35fe3c72d3dabff59b1",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "bytes": 252328,
+      "sha256": "9462f9fc4a07c9c08593abaa75e4ee1bddd6af9e45a87304b52df66bcdb654be",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "bytes": 6935,
+      "sha256": "162f166d3c5be89d77b7529ba9186a552b791e9dbd04a590a01fdaad28944098",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/historie/criciuma_cedoc_unesc.json",
+      "bytes": 13399,
+      "sha256": "9819f904fe0f366e8a34a729304f01cd45a8fc80197c452cad35c1c20e8dca62"
+    },
+    "target": null,
+    "target_index": null,
+    "relations": [],
+    "stories": [
+      {
+        "path": "data/stories/stories_criciuma_cedoc_unesc.json",
+        "matches": 1,
+        "selection_bytes": 2829,
+        "selection_sha256": "6ce72f0e6088c09b0b33fbd471a4f17d49d5413214c13367ff6ac8253b2f7bca"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/historie/criciuma_cedoc_unesc_sets.json",
+  "source_registry": {
+    "u": {
+      "url": "https://files.unesc.net/cedoc",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "CEDOCs beskrivelse av laboratorier og samlinger"
+    },
+    "c": {
+      "url": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "CONARQs oppføring for CEDOC"
+    },
+    "d": {
+      "url": "https://uffs.edu.br/uffs/conteudo/editora/2884-Profissao_historiadora_digital.pdf#page=131",
+      "source_type": "secondary",
+      "review_status": "reviewed",
+      "review_note": "Faghistorisk kapittel om arkivets opphav og arbeidsmåter"
+    },
+    "x": {
+      "url": "https://periodicoscientificos.ufmt.br/outrasfronteiras/index.php/outrasfronteiras/article/download/291/pdf#page=2",
+      "source_type": "secondary",
+      "review_status": "reviewed",
+      "review_note": "Fagstudie av Bortoluzzi-arkivets proveniens"
+    },
+    "s": {
+      "url": "https://unisatc.com.br/criciuma-em-carcere/",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "SATCs dokumentarprosjekt om byens minnesteder"
+    },
+    "l01": {
+      "url": "https://med.unesc.net/noticias/categoria/ensino/abertura-semana-de-estudos-historicos-emociona-e-diverte-academicos-professores-e-colaboradores",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 01"
+    },
+    "l02": {
+      "url": "https://files.unesc.net/cedoc",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 02"
+    },
+    "l03": {
+      "url": "https://files.unesc.net/cedoc",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 03"
+    },
+    "l04": {
+      "url": "https://files.unesc.net/cedoc",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 04"
+    },
+    "l05": {
+      "url": "https://files.unesc.net/cedoc",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 05"
+    },
+    "l06": {
+      "url": "https://files.unesc.net/cedoc",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 06"
+    },
+    "l07": {
+      "url": "https://files.unesc.net/cedoc",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 07"
+    },
+    "l08": {
+      "url": "https://files.unesc.net/cedoc",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 08"
+    },
+    "l09": {
+      "url": "https://files.unesc.net/cedoc",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 09"
+    },
+    "l10": {
+      "url": "https://files.unesc.net/cedoc",
+      "source_type": "official_primary",
+      "review_status": "reviewed",
+      "review_note": "Tidligere godkjent kilde 10"
+    },
+    "portelli": {
+      "url": "https://files.eportfolios.macaulay.cuny.edu/wp-content/uploads/sites/4886/2015/01/16060744/Portelli_2C_What_Makes_Oral_History_Different.pdf",
+      "source_type": "scholarly_primary",
+      "review_status": "reviewed",
+      "review_note": "Forfatterens metodekapittel i The Death of Luigi Trastulli and Other Stories, ikke en kilde om selve CEDOC."
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/historie/",
+      "data/quizcards/historie/"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen tidligere aktiv quiz etter eksakt steds-ID. Alle tidligere kildepåstander beholdes. Campus, arkiv og tidligere undervisningslokaler holdes adskilt. Ingen fasit gjelder dagens adgang."
+    ],
+    "knowledge_migration": []
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sett skiller institusjonens historie, kulturformidling og anvendt kildekritikk."
+  },
+  "held_back_candidates": [
+    "Dagens inngang og eierform",
+    "Ubekreftede år og adresser",
+    "Detaljert verneomfang uten originalvedtak"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 23,
+      "emner": 230,
+      "topic_hooks": 230,
+      "methods": 105
+    },
+    "candidate_emner": [
+      {
+        "id": "em_his_kildekritikk_arkiv_spor",
+        "title": "Kildekritikk, arkiv og spor",
+        "score": 100
+      },
+      {
+        "id": "em_his_kilder_taushet_blindsoner",
+        "title": "Kilder, taushet og blindsoner",
+        "score": 100
+      },
+      {
+        "id": "em_his_kulturminner_bevaring",
+        "title": "Kulturminner, utvelgelse og bevaring",
+        "score": 100
+      },
+      {
+        "id": "em_his_sosialhistorie_hverdagsliv",
+        "title": "Sosialhistorie og hverdagsliv",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "his_arbeiderbolig_hushold_livsvilkar",
+        "title": "Arbeiderbolig, hushold og livsvilkår",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_arbeidstid_lonn_ferdighet",
+        "title": "Arbeidstid, lønn og ferdighet",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_dokument_autentisitet",
+        "title": "Dokumentform og autentisitet",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      },
+      {
+        "id": "his_kildekritikk",
+        "title": "Kildekritikk, opphav og formål",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      },
+      {
+        "id": "his_kjonn_arbeidsdeling_lonn",
+        "title": "Kjønn, arbeidsdeling og lønn",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_kulturminneutvelgelse_verdi",
+        "title": "Kulturminneutvelgelse og verdi",
+        "category_id": "his_minne_kulturarv_historiebruk",
+        "score": 10
+      },
+      {
+        "id": "his_muntlige_kilder",
+        "title": "Muntlige kilder og erindring",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      },
+      {
+        "id": "his_taushet_fravaer",
+        "title": "Taushet, fravær og blindsoner",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_industri_arbeid_sosialhistorie",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kulturminner_bevaring",
+      "em_his_sosialhistorie_hverdagsliv",
+      "em_his_kilder_taushet_blindsoner"
+    ],
+    "topic_hook_ids": [
+      "his_muntlige_kilder"
+    ],
+    "method_ids": [
+      "met_kildekritikk",
+      "met_proveniensanalyse",
+      "met_arkivlesning",
+      "met_muntlig_historie"
+    ],
+    "thinker_ids": [
+      "alessandro_portelli"
+    ],
+    "works": [
+      "The Death of Luigi Trastulli"
+    ]
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "UNESC oppgir at dokumentasjons- og minnesenteret ble opprettet i 2000.",
+      "source_ids": [
+        "l01"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "CEDOC er knyttet til universitetets historiestudium.",
+      "source_ids": [
+        "l02"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Papirdokumenter inngår i samlingene.",
+      "source_ids": [
+        "l03"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Fotografier inngår i samlingene.",
+      "source_ids": [
+        "l04"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Videoer inngår i samlingene.",
+      "source_ids": [
+        "l05"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Senteret er inndelt i tre laboratorier og et memorial.",
+      "source_ids": [
+        "l06"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Dokumentasjonslaboratoriet tar hånd om blant annet ordning, bevaring og restaurering.",
+      "source_ids": [
+        "l07"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Et eget laboratorium arbeider med muntlig historie, lyd og bilder.",
+      "source_ids": [
+        "l08"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Kulturarvlaboratoriet lager prosjekt og undervisningsopplegg med blant annet skoler.",
+      "source_ids": [
+        "l09"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Memorial Unesc bruker midlertidige utstillinger i samarbeid med andre til å formidle universitetets historie.",
+      "source_ids": [
+        "l10"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_quiz_11",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Forskningskapitlet daterer mottaket av de donerte rettspapirene til desember 2001.",
+      "source_ids": [
+        "d"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_quiz_12",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "CONARQ fører dokumenter fra arbeidsretten i Criciúma som en egen samling.",
+      "source_ids": [
+        "c"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_quiz_13",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Opprettelse av senteret og mottak av en samling er ulike hendelser.",
+      "source_ids": [
+        "l01",
+        "d"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_quiz_14",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Bortoluzzi-samlingens overføring daterer ikke opprettelsen av de enkelte dokumentene.",
+      "source_ids": [
+        "x",
+        "c"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_quiz_15",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Rettsdokumenter og bedriftsbøker ble produsert for ulike formål.",
+      "source_ids": [
+        "c"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_quiz_16",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Katalogen beskriver materialet i ettertid og må skilles fra selve kilden.",
+      "source_ids": [
+        "u",
+        "c"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_quiz_17",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Reportasjen knytter arkivet til dokumentasjon av lokale politiske minner uten å love fri tilgang til alt.",
+      "source_ids": [
+        "s",
+        "c"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_quiz_18",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Flere kildetyper kan avdekke forhold som rettssakene ikke fanget opp.",
+      "source_ids": [
+        "c"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "method_id": "met_kildekritikk"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_quiz_19",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Proveniens knytter dokumentet til opphav og overføring.",
+      "source_ids": [
+        "x"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "method_id": "met_proveniensanalyse"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_quiz_20",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Manglende digitale treff kan skyldes registrerings- eller digitaliseringsdekning.",
+      "source_ids": [
+        "d",
+        "c"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "method_id": "met_arkivlesning"
+    },
+    {
+      "claim_id": "claim_criciuma_cedoc_unesc_quiz_21",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Muntlig historie kan bevare en erfaring selv om en detaljdato må kryssjekkes.",
+      "source_ids": [
+        "u",
+        "portelli"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kilder_taushet_blindsoner",
+      "method_id": "met_muntlig_historie",
+      "topic_hook_id": "his_muntlige_kilder",
+      "thinker_id": "alessandro_portelli",
+      "work": "The Death of Luigi Trastulli"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_criciuma_cedoc_da_elevene_fant_elva",
+      "source_file": "data/stories/stories_criciuma_cedoc_unesc.json",
+      "summary": "En rettsmappe fra 1975 hjalp elevene med å finne igjen elva i byen."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "historie_criciuma_cedoc_unesc_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_cedoc_unesc_01",
+        "claim_criciuma_cedoc_unesc_02",
+        "claim_criciuma_cedoc_unesc_03",
+        "claim_criciuma_cedoc_unesc_04",
+        "claim_criciuma_cedoc_unesc_05",
+        "claim_criciuma_cedoc_unesc_06",
+        "claim_criciuma_cedoc_unesc_07"
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_cedoc_unesc_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_cedoc_unesc_08",
+        "claim_criciuma_cedoc_unesc_09",
+        "claim_criciuma_cedoc_unesc_10",
+        "claim_criciuma_cedoc_unesc_quiz_11",
+        "claim_criciuma_cedoc_unesc_quiz_12",
+        "claim_criciuma_cedoc_unesc_quiz_13",
+        "claim_criciuma_cedoc_unesc_quiz_14"
+      ]
+    },
+    {
+      "set_id": "historie_criciuma_cedoc_unesc_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_criciuma_cedoc_unesc_quiz_15",
+        "claim_criciuma_cedoc_unesc_quiz_16",
+        "claim_criciuma_cedoc_unesc_quiz_17",
+        "claim_criciuma_cedoc_unesc_quiz_18",
+        "claim_criciuma_cedoc_unesc_quiz_19",
+        "claim_criciuma_cedoc_unesc_quiz_20",
+        "claim_criciuma_cedoc_unesc_quiz_21"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

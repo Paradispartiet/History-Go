@@ -400,9 +400,9 @@
     `;
   }
 
-  function tagListHtml(values) {
+  function tagListHtml(values, separator = "") {
     if (!Array.isArray(values) || !values.length) return "";
-    return `<div class="pc-leksikon-tags">${values.map(v => `<span>${esc(v)}</span>`).join("")}</div>`;
+    return `<div class="pc-leksikon-tags">${values.map(v => `<span>${esc(v)}</span>`).join(esc(separator))}</div>`;
   }
 
   function section(title, body) {
@@ -835,7 +835,11 @@
   async function renderArticle(article, backTarget = "hub", backLabel = "Leksikon") {
     if (!article) return `<div class="pc-empty">Ingen leksikonartikkel funnet</div>`;
 
-    const summary = article.summary || {};
+    const original = article;
+    article = window.HG_I18N?.localizeLeksikon?.(article, norm(article.place_id)) || article;
+    const localized = article !== original;
+    const label = (nb, pt) => localized ? pt : nb;
+    const summary = localized && typeof article.summary === "string" ? { one_liner: article.summary } : (article.summary || {});
     const built = article.built_environment || {};
     const interpretation = article.interpretation || {};
     const events = article.events || {};
@@ -850,14 +854,15 @@
       </article>
     `);
 
-    const chronologyHtml = listHtml(article.chronology, row => `
-      <article class="pc-leksikon-item">
-        <strong>${esc(row.period || row.year || row.id || "Tidslag")}</strong>
+    const chronologyHtml = listHtml(article.chronology, source => {
+      const row = window.HG_I18N?.localizeChronology?.(source, norm(article.place_id)) || source;
+      return `<article class="pc-leksikon-item">
+        <strong>${esc(row.period || row.year || row.id || label("Tidslag", "Período"))}</strong>
         ${row.desc ? `<p>${esc(row.desc)}</p>` : ""}
-      </article>
-    `);
+      </article>`;
+    });
 
-    const changesHtml = listHtml(built.changes, row => `
+    const changesHtml = listHtml(built.changes, row => localized && typeof row === "string" ? `<p>${esc(row)}</p>` : `
       <article class="pc-leksikon-item">
         <strong>${esc(row.label || row.year || "Endring")}</strong>
         ${row.desc ? `<p>${esc(row.desc)}</p>` : ""}
@@ -891,34 +896,43 @@
     const counterHtml = listHtml(interpretation.counterpoints, v => `<li>${esc(v)}</li>`);
 
     const functionHtml = [
-      built.original_function ? `<p><strong>Opprinnelig:</strong> ${esc(built.original_function)}</p>` : "",
-      built.current_function ? `<p><strong>I dag:</strong> ${esc(built.current_function)}</p>` : "",
+      built.original_function ? `<p><strong>${label("Opprinnelig:", "Originalmente:")}</strong> ${esc(built.original_function)}</p>` : "",
+      built.current_function ? `<p><strong>${label("I dag:", "Atualmente:")}</strong> ${esc(built.current_function)}</p>` : "",
       changesHtml
     ].filter(Boolean).join("");
 
     const interpretationHtml = [
-      noticeHtml ? `<h4>Legg merke til</h4><ul>${noticeHtml}</ul>` : "",
-      whyHtml ? `<h4>Hvorfor det betyr noe</h4><ul>${whyHtml}</ul>` : "",
-      counterHtml ? `<h4>Motpunkter</h4><ul>${counterHtml}</ul>` : ""
+      noticeHtml ? `<h4>${label("Legg merke til", "Observe")}</h4><ul>${noticeHtml}</ul>` : "",
+      whyHtml ? `<h4>${label("Hvorfor det betyr noe", "Por que isso importa")}</h4><ul>${whyHtml}</ul>` : "",
+      counterHtml ? `<h4>${label("Motpunkter", "Contrapontos")}</h4><ul>${counterHtml}</ul>` : ""
     ].filter(Boolean).join("");
+
+    // The article sidecar may translate source titles but never their URLs or
+    // provenance. Show only the canonical links, as links, in the localized article.
+    const articleSources = localized ? listHtml(article.sources, source => {
+      const url = sanitizeExternalUrl(source?.url);
+      if (!url || !norm(source?.title)) return "";
+      return `<a class="pc-leksikon-entry" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span class="pc-leksikon-entry-title">${esc(source.title)}</span></a>`;
+    }) : "";
 
     return `
       <article class="pc-leksikon-article">
-        ${renderBackHeader(backTarget, backLabel)}
-        <div class="pc-leksikon-kicker">Sted</div>
+        ${renderBackHeader(backTarget, localized ? (backLabel === "Leksikon" ? "Léxico" : backLabel === "Til seksjon" ? "Voltar à seção" : backLabel) : backLabel)}
+        <div class="pc-leksikon-kicker">${label("Sted", "Lugar")}</div>
         <h2 class="hg-popup-name">${esc(articleTitle(article))}</h2>
         ${summary.one_liner ? `<p class="pc-leksikon-one-liner">${esc(summary.one_liner)}</p>` : ""}
-        ${tagListHtml(summary.themes)}
+        ${tagListHtml(summary.themes, localized ? " · " : "")}
         ${article.popupDesc ? `<p class="hg-popup-desc">${esc(article.popupDesc)}</p>` : ""}
-        ${section("Artikkel", paragraphBlockHtml(article.wikiText, "pc-leksikon-wiki-text"))}
-        ${section("Fakta", factsHtml)}
-        ${section("Tidslinje", chronologyHtml)}
-        ${section("Bygd miljø og funksjon", functionHtml)}
-        ${section("Hendelser og samfunn", societyEventsHtml)}
-        ${section("Historier", storiesHtml)}
-        ${section("Spor og objekter", artifactsHtml)}
-        ${section("Tolkning", interpretationHtml)}
-        ${section("Klassifikasjon", tagListHtml([...(classification.tags || []), ...(classification.knagger || [])]))}
+        ${section(label("Artikkel", "Artigo"), paragraphBlockHtml(article.wikiText, "pc-leksikon-wiki-text"))}
+        ${section(label("Fakta", "Fatos"), factsHtml)}
+        ${section(label("Tidslinje", "Cronologia"), chronologyHtml)}
+        ${section(label("Bygd miljø og funksjon", "Ambiente construído e função"), functionHtml)}
+        ${section(label("Hendelser og samfunn", "Acontecimentos e sociedade"), societyEventsHtml)}
+        ${section(label("Historier", "Histórias"), storiesHtml)}
+        ${section(label("Spor og objekter", "Vestígios e objetos"), artifactsHtml)}
+        ${section(label("Tolkning", "Interpretação"), interpretationHtml)}
+        ${section(label("Klassifikasjon", "Classificação"), tagListHtml([...(classification.tags || []), ...(classification.knagger || [])], localized ? " · " : ""))}
+        ${section("Fontes", articleSources ? `<div class="pc-leksikon-list">${articleSources}</div>` : "")}
       </article>
     `;
   }

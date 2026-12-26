@@ -292,6 +292,15 @@ function getRelationsForPerson(personId) {
 // RELATIONS → lookup helpers (ID→obj)
 // ============================================================
 
+// People 2.8: reviewed, place-scoped display exceptions for existing curated
+// groups. A missing portrait does not block a documented profile. Contextual
+// groups explicitly describe thematic links, not a claim of direct presence.
+// Preserve unrelated holds (including the three separate Torggata Bad proxies).
+const PEOPLE_GROUP_VISIBILITY_EXCEPTIONS = new Map([
+  ["torggata", new Set(["thoger_binneballe","ludvig_christian_jensen","adelsten_jensen","peter_marinius_jensen","karl_a_jensen","thorvald_jensen","nanna_broch","wulff_becker","martin_heinz_zilsel","alexander_claes","therese_hurwitz","jenny_hurwitz","fredrik_hurwitz","moritz_glott","don_martin","tommy_tee","christopher_nielsen","kjetil_rolness"])],
+  ["youngstorget", new Set(["marcus_thrane","martin_tranmael","haakon_lie","reiulf_steen","einar_gerhardsen","trygve_bratteli","betzy_kjelsberg","fernanda_nissen","sverre_iversen","don_martin","tommy_tee","christopher_nielsen","kjetil_rolness"])]
+]);
+
 function getPeopleForPlace(placeId) {
   const pid = _s(placeId);
   if (!pid) return [];
@@ -343,7 +352,7 @@ function getPeopleForPlace(placeId) {
     const id = _s(person?.id);
     if (!id || seen.has(id)) return;
     const roundHoldbacks = _arr(person?.roundHoldbacks).map(_s).filter(Boolean);
-    if (roundHoldbacks.includes(pid)) return;
+    if (roundHoldbacks.includes(pid) && !PEOPLE_GROUP_VISIBILITY_EXCEPTIONS.get(pid)?.has(id)) return;
     seen.add(id);
     out.push(person);
   };
@@ -728,6 +737,7 @@ function getInlineTriviaFor(categoryId, targetId) {
 // - Live: krever getPos() + distMeters()
 // ============================================================
 function getPlaceUnlockAnchors(place) {
+  if (place?.physicalVisitDisabled === true) return [];
   const placeLat = Number(place?.lat);
   const placeLon = Number(place?.lon);
   const placeRadius = Number(place?.r || 150);
@@ -797,6 +807,7 @@ window.getPlaceDistanceTargets = getPlaceDistanceTargets;
 
 function canUnlockPlaceNow(place) {
   const r = Number(place?.r || 150);
+  if (place?.physicalVisitDisabled === true) return { ok: false, d: null, r, reason: "no_anchor" };
 
   // Testmodus: alltid lov
   if (window.TEST_MODE) {
@@ -883,19 +894,20 @@ function renderObsList(obs) {
 // ============================================================
 window.showFloraPopup = function (flora) {
   if (!flora) return;
+  flora = window.HG_I18N?.localizeNature?.(flora) || flora;
 
   const img =
     flora.imageCard || flora.image || flora.img || "";
 
-  const title = String(flora.name || "").trim() || "Plante";
+  const title = String(flora.title || flora.name || "").trim() || "Plante";
   const desc  = String(flora.desc || flora.description || "").trim();
 
   makePopup(
     `
       <div class="hg-flora-popup">
-        ${img ? `<img src="${img}" class="hg-flora-img">` : ``}
-        <h2 class="hg-popup-name">${title}</h2>
-        ${desc ? `<p class="hg-popup-desc">${desc}</p>` : `<p class="hg-muted">${tUI("ui.popup.noDescriptionYet", "Ingen beskrivelse ennå.")}</p>`}
+        ${img ? `<img src="${hgEscAttr(img)}" class="hg-flora-img" alt="${hgEscAttr(flora.imageAlt || "")}">` : ``}
+        <h2 class="hg-popup-name">${hgEsc(title)}</h2>
+        ${desc ? `<p class="hg-popup-desc">${hgEsc(desc)}</p>` : `<p class="hg-muted">${tUI("ui.popup.noDescriptionYet", "Ingen beskrivelse ennå.")}</p>`}
         <button class="reward-ok" data-close-popup>${hgEsc(tUI("ui.attr.close", "Lukk"))}</button>
       </div>
     `,
@@ -907,7 +919,47 @@ window.showFloraPopup = function (flora) {
 // 2D. Brand-POPUP
 // ============================================================
 
-function renderBrandAssetCredit(brand) {
+let brandPortuguesePromise = null;
+
+function brandSourceEqual(a,b) {
+  if (a===b) return true;
+  if (!a || !b || typeof a!=="object" || typeof b!=="object") return false;
+  if (Array.isArray(a)||Array.isArray(b)) return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>brandSourceEqual(v,b[i]));
+  const keys=Object.keys(a);
+  return keys.length===Object.keys(b).length&&keys.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&brandSourceEqual(a[k],b[k]));
+}
+
+async function localizedCriciumaBrand(brand,place) {
+  const owner=String(place?.id||"").trim();
+  const isPt=()=>/^pt(?:-|$)/i.test(String(window.HG_I18N?.getLang?.()||""));
+  if (!isPt() || !/^criciuma_/.test(owner)) return brand;
+  // The brand loader may normalize a catalog record while the canonical
+  // owning Place payload keeps the exact original record and owner.
+  const raw=window.HGPlaceOpen?.get?.(owner)?.brands?.find(item=>item.id===brand.id) || brand;
+  if (!Array.isArray(raw.place_ids)||!raw.place_ids.includes(owner)) return brand;
+  if (!brandPortuguesePromise) brandPortuguesePromise=(async()=>{
+    try {
+      const r=await fetch("data/i18n/content/brands/pt.json",{cache:"no-cache"});
+      if (!r.ok) return null;
+      const data=await r.json();
+      return data?.version===1&&data.language==="pt"&&data.entries&&typeof data.entries==="object"?data.entries:null;
+    } catch { return null; }
+  })();
+  const entries=await brandPortuguesePromise;
+  if (!isPt()||!entries||!Object.prototype.hasOwnProperty.call(entries,brand.id)) return brand;
+  const row=entries[brand.id],t=row?.translation;
+  const currentOwner=document.getElementById("placeCard")?.dataset.currentPlaceId;
+  if (currentOwner&&currentOwner!==owner) return brand;
+  if (!t||row.owner!==owner||!brandSourceEqual(raw,row.source)) return brand;
+  // Only normalize loader-added empty metadata. Every canonical field that
+  // the display actually consumes must still equal the raw source.
+  if (!Object.keys(row.source).filter(k=>k!=="place_ids").every(k=>brandSourceEqual(brand[k],row.source[k]))) return brand;
+  const keys=["desc","popupdesc","temporalScope","transformation"];
+  if (Object.keys(t).length!==keys.length||!keys.every(k=>typeof t[k]==="string"&&t[k].trim())) return brand;
+  return {...brand,desc:t.desc,popupdesc:t.popupdesc,imageMeta:{...brand.imageMeta,temporalScope:t.temporalScope,transformation:t.transformation}};
+}
+
+function renderBrandAssetCredit(brand, pt = false) {
   const meta = brand?.imageMeta;
   if (!meta || !(brand.logo || brand.image)) return "";
   const safeUrl = value => {
@@ -920,13 +972,14 @@ function renderBrandAssetCredit(brand) {
   const licenseUrl = safeUrl(meta.licenseUrl);
   const license = String(meta.license || "").trim();
   const credit = String(meta.credit || meta.creator || "").trim();
-  return `<section class="hg-section hg-brand-asset-credit" aria-label="Logoens kilde og kreditering">
-    ${credit ? `<p>Logo: ${hgEsc(credit)}</p>` : ""}
+  return `<section class="hg-section hg-brand-asset-credit" aria-label="${pt ? "Fonte e créditos da marca" : "Logoens kilde og kreditering"}">
+    ${credit ? `<p>${pt ? "Marca: " : "Logo: "}${hgEsc(credit)}</p>` : ""}
     ${license ? `<p>${licenseUrl ? `<a class="hg-brand-license" href="${hgEscAttr(licenseUrl)}" target="_blank" rel="noopener noreferrer">${hgEsc(license)}</a>` : hgEsc(license)}</p>` : ""}
-    ${source ? `<p><a class="hg-brand-asset-source" href="${hgEscAttr(source)}" target="_blank" rel="noopener noreferrer">Logoens kilde</a></p>` : ""}
+    ${source ? `<p><a class="hg-brand-asset-source" href="${hgEscAttr(source)}" target="_blank" rel="noopener noreferrer">${pt ? "Fonte da marca" : "Logoens kilde"}</a></p>` : ""}
+    ${pt && meta.temporalScope ? `<p>${hgEsc(meta.temporalScope)}</p>` : ""}
     ${meta.transformation ? `<p>${hgEsc(meta.transformation)}</p>` : ""}
     ${meta.rightsNote ? `<p>${hgEsc(meta.rightsNote)}</p>` : ""}
-    ${meta.noEndorsement === true ? `<p>Vist for identifikasjon. Ingen tilknytning eller godkjenning fra virksomheten er påstått.</p>` : ""}
+    ${meta.noEndorsement === true ? (pt ? `<p>Exibida para identificação. Nenhuma afiliação ou aprovação da empresa é alegada.</p>` : `<p>Vist for identifikasjon. Ingen tilknytning eller godkjenning fra virksomheten er påstått.</p>`) : ""}
   </section>`;
 }
 
@@ -942,12 +995,14 @@ window.showBrandPopup = async function (brandId, place = null) {
     }
   }
 
-  const brand = window.HGBrands?.getById?.(id);
-  if (!brand) {
+  const canonicalBrand = window.HGBrands?.getById?.(id);
+  if (!canonicalBrand) {
     window.showToast?.("Fant ikke brand");
     return;
   }
 
+  const brand = await localizedCriciumaBrand(canonicalBrand,place);
+  const pt = brand !== canonicalBrand;
   const relatedPlaces = window.HGBrands?.getPlacesForBrand?.(id) || [];
   const desc = String(brand.popupdesc || brand.desc || "").trim();
 
@@ -959,13 +1014,14 @@ window.showBrandPopup = async function (brandId, place = null) {
   const tags = Array.isArray(brand.tags) ? brand.tags.filter(Boolean) : [];
 
   const niceState =
-    state === "catalog" ? "Aktiv i appen" :
+    state === "catalog" ? (pt ? "Ativa no aplicativo" : "Aktiv i appen") :
     state === "strong" ? "Sterk kandidat" :
     state === "borderline" ? "Borderline" :
     state === "move_to_places" ? "Flytt til steder" :
     state || "Ukjent";
 
   const niceVerification =
+    pt && verification === "verified_historical_manufacturer" ? "Fabricante histórico verificado" :
     verification === "verified" ? "Verifisert" :
     verification === "verified_legacy" ? "Verifisert historisk" :
     verification === "verified_landmark" ? "Verifisert landemerke" :
@@ -973,7 +1029,7 @@ window.showBrandPopup = async function (brandId, place = null) {
     verification === "verified_unmapped" ? "Verifisert, ikke mappet" :
     verification || "Ikke satt";
 
-  const niceType = type || "brand";
+  const niceType = pt && type === "historic_company" ? "Empresa histórica" : type || "brand";
 
   const logoFallback = (() => {
     const src = logo;
@@ -1025,7 +1081,7 @@ window.showBrandPopup = async function (brandId, place = null) {
   const aliasesHtml = aliases.length
     ? `
       <div class="hg-section">
-        <h3>Alias</h3>
+        <h3>${pt ? "Nomes alternativos" : "Alias"}</h3>
         <div class="hg-brand-inline-list">
           ${aliases.map(a => `<span class="hg-inline-pill">${hgEsc(a)}</span>`).join("")}
         </div>
@@ -1036,7 +1092,7 @@ window.showBrandPopup = async function (brandId, place = null) {
   const tagsHtml = tags.length
     ? `
       <div class="hg-section">
-        <h3>Tags</h3>
+        <h3>${pt ? "Marcadores" : "Tags"}</h3>
         <div class="hg-brand-inline-list">
           ${tags.map(t => `<span class="hg-inline-pill">${hgEsc(t)}</span>`).join("")}
         </div>
@@ -1046,7 +1102,7 @@ window.showBrandPopup = async function (brandId, place = null) {
 
   const placesHtml = `
     <div class="hg-section">
-      <h3>Tilknyttede steder</h3>
+      <h3>${pt ? "Locais associados" : "Tilknyttede steder"}</h3>
       ${
         relatedPlaces.length
           ? `<div class="hg-brand-place-list">
@@ -1094,7 +1150,7 @@ window.showBrandPopup = async function (brandId, place = null) {
         </div>
       </div>
 
-      ${renderBrandAssetCredit(brand)}
+      ${renderBrandAssetCredit(brand,pt)}
       ${aliasesHtml}
       ${tagsHtml}
       ${placesHtml}

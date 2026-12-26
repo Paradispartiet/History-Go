@@ -1,0 +1,1252 @@
+{
+  "targetId": "voyenbrua",
+  "categoryId": "by",
+  "sources": {
+    "src_voyenbrua_01": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+    "src_voyenbrua_02": "https://lokalhistoriewiki.no/index.php?title=Bruer_p%C3%A5_Sagene&oldid=2385614",
+    "src_voyenbrua_03": "https://www.akerselvasvenner.no/wp-content/uploads/2016/09/1997-nr.-1.pdf#page=9",
+    "src_voyenbrua_04": "https://www.akerselvasvenner.no/wp-content/uploads/2016/08/Gangvei-Nybrua-Vaterlandsbrua-09.05.2011.pdf#page=3",
+    "src_voyenbrua_05": "https://www.akerselvasvenner.no/wp-content/uploads/2016/09/1961-4-145-186.pdf#page=14",
+    "src_voyenbrua_06": "https://www.akerselvasvenner.no/wp-content/uploads/2016/10/Forslag-til-kommunedelplan-for-Akerselva-august-1989.pdf#page=57",
+    "src_voyenbrua_07": "https://innsyn.pbe.oslo.kommune.no/saksinnsyn/showfile.asp?fileid=901609002&jno=2026124062#page=110",
+    "src_voyenbrua_08": "https://www.aftenposten.no/oslo/i/5na6/naa-kan-du-sjekke-hvilke-sykkelruter-som-er-mest-brukt",
+    "src_voyenbrua_09": "https://oslobyleksikon.no/side/Ring_2",
+    "src_voyenbrua_10": "https://www.udg.org.uk/publications/udlibrary/life-between-buildings-using-public-space",
+    "src_voyenbrua_11": "https://press.princeton.edu/books/paperback/9781597268271/life-between-buildings"
+  },
+  "production_context": {
+    "manifest_category": "by",
+    "profile": "narrow_3x7",
+    "standard_version": "3.4",
+    "source_brief": "data/quiz/production_briefs/by/voyenbrua.json",
+    "context_artifact": "data/quiz/production_context/by/voyenbrua.json",
+    "resolved_files": {
+      "pensum": "data/fag/by/pensum_by.json",
+      "emner": "data/fag/by/emner_by.json",
+      "fagkart": "data/fag/by/fagkart_by.json",
+      "methods": "data/fag/by/methods_by.json",
+      "supersetQuizMal": "data/fag/by/supersetQUIZMAL_by.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "kur_by_03_infrastruktur_og_bevegelse",
+      "kur_by_04_historiske_lag_og_transformasjon"
+    ],
+    "emne_ids": [
+      "em_by_barrierer_forbindelser",
+      "em_by_infrastruktur_mobilitet",
+      "em_by_historiske_lag_i_hverdagsrom"
+    ],
+    "topic_hook_ids": [
+      "urb_bil_vs_menneske"
+    ],
+    "method_ids": [
+      "met_for_etter"
+    ],
+    "thinker_ids": [
+      "jan_gehl"
+    ],
+    "works": [
+      "Life Between Buildings"
+    ],
+    "source_review_status": "partial",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/manifest.json",
+        "data/quiz/by/voyenbrua_sets.json",
+        "data/quiz/production_context/by/voyenbrua.json"
+      ],
+      "active_before": {
+        "sets": 0,
+        "questions": 0
+      },
+      "decisions": [],
+      "knowledge_migration": {
+        "status": "checked_new_target_preserve_existing_registry"
+      }
+    },
+    "profile_decision": {
+      "profile": "narrow",
+      "set_count": 3,
+      "questions_per_set": 7,
+      "justification": "Avgrenset stedsquiz med tre sett om dokumenterte fakta, lokale sammenhenger og faglig perspektiv. 21 læringspunkter fra de registrerte kildene."
+    },
+    "held_back_candidates": [
+      {
+        "reason": "Partial evidence and final profile review remain open; no activation."
+      }
+    ],
+    "theory_start_phase": "final",
+    "method_start_phase": "final"
+  },
+  "sets": [
+    {
+      "set_id": "by_voyenbrua_set_1",
+      "level": 1,
+      "order": 1,
+      "phase": "opening",
+      "questions": [
+        {
+          "id": "voyenbrua_q_01",
+          "quiz_id": "by_voyenbrua_set_1_q1",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hvilken ringvei går over Vøyenbrua?",
+          "options": [
+            "Ring 1",
+            "Ring 3",
+            "Ring 2",
+            "E18"
+          ],
+          "answer": "Ring 2",
+          "answerIndex": 2,
+          "knowledge": "Vøyenbrua fører Ring 2 over Akerselva mellom Griffenfeldts gate i vest og Marcus Thranes gate i øst.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "source": [
+            "src_voyenbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_01",
+          "claim_basis": "Vøyenbrua fører Ring 2 over Akerselva mellom Griffenfeldts gate i vest og Marcus Thranes gate i øst.",
+          "concepts": [
+            "ringvei",
+            "infrastruktur"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "review_note": "Innledningen",
+              "review_status": "reviewed",
+              "source_type": "reference_work",
+              "source_id": "src_voyenbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_v_yenbrua_f_rer_ring_2_o_be046084bb",
+          "knowledge_unit_ids": [
+            "ku_by_v_yenbrua_f_rer_ring_2_o_be046084bb"
+          ],
+          "concept_ids": [
+            "co_by_ringvei_e592b135c5",
+            "co_by_infrastruktur_c4dd7aa18f"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_02",
+          "quiz_id": "by_voyenbrua_set_1_q2",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hvilke gater bindes sammen av Vøyenbrua?",
+          "options": [
+            "Griffenfeldts gate og Marcus Thranes gate",
+            "Kirkeveien og Vogts gate",
+            "Sandakerveien og Bentsebrugata",
+            "Maridalsveien og Nordre gate"
+          ],
+          "answer": "Griffenfeldts gate og Marcus Thranes gate",
+          "answerIndex": 0,
+          "knowledge": "Vøyenbrua fører Ring 2 over Akerselva mellom Griffenfeldts gate i vest og Marcus Thranes gate i øst.",
+          "difficulty": 1,
+          "question_type": "context",
+          "emne_id": "em_by_barrierer_forbindelser",
+          "source": [
+            "src_voyenbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_02",
+          "claim_basis": "Vøyenbrua fører Ring 2 over Akerselva mellom Griffenfeldts gate i vest og Marcus Thranes gate i øst.",
+          "concepts": [
+            "forbindelse",
+            "gatenett"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "review_note": "Innledningen",
+              "review_status": "reviewed",
+              "source_type": "reference_work",
+              "source_id": "src_voyenbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_v_yenbrua_f_rer_ring_2_o_be046084bb",
+          "knowledge_unit_ids": [
+            "ku_by_v_yenbrua_f_rer_ring_2_o_be046084bb"
+          ],
+          "concept_ids": [
+            "co_by_forbindelse_ad61e13850",
+            "co_by_gatenett_d5655434ed"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_03",
+          "quiz_id": "by_voyenbrua_set_1_q3",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hva har broen fått navn etter?",
+          "options": [
+            "Sagene kirke",
+            "Hjula",
+            "Bentse Brug",
+            "Vøyen"
+          ],
+          "answer": "Vøyen",
+          "answerIndex": 3,
+          "knowledge": "Navnet viser til Vøyen.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_voyenbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_03",
+          "claim_basis": "Navnet viser til Vøyen.",
+          "concepts": [
+            "stedsnavn"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "review_note": "Innledningen",
+              "review_status": "reviewed",
+              "source_type": "reference_work",
+              "source_id": "src_voyenbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_navnet_viser_til_v_yen_6a7c00fa05",
+          "knowledge_unit_ids": [
+            "ku_by_navnet_viser_til_v_yen_6a7c00fa05"
+          ],
+          "concept_ids": [
+            "co_by_stedsnavn_8ebafba3fc"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_04",
+          "quiz_id": "by_voyenbrua_set_1_q4",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "I hvilken periode ble dagens Vøyenbrua oppført?",
+          "options": [
+            "1898–1901",
+            "1949–1950",
+            "1912–1914",
+            "1968–1970"
+          ],
+          "answer": "1949–1950",
+          "answerIndex": 1,
+          "knowledge": "Dagens bro ble oppført i 1949–1950. Kildene spriker om navnevedtakets år; spørsmålet gjelder byggeperioden.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_voyenbrua_01"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_04",
+          "claim_basis": "Dagens bro ble oppført i 1949–1950. Kildene spriker om navnevedtakets år; spørsmålet gjelder byggeperioden.",
+          "concepts": [
+            "bro",
+            "byggeperiode"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "review_note": "Innledningen",
+              "review_status": "reviewed",
+              "source_type": "reference_work",
+              "source_id": "src_voyenbrua_01"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_dagens_bro_ble_oppf_rt_i_1492ef8e3d",
+          "knowledge_unit_ids": [
+            "ku_by_dagens_bro_ble_oppf_rt_i_1492ef8e3d",
+            "ku_by_kildene_spriker_om_navne_50e2effc65"
+          ],
+          "concept_ids": [
+            "co_by_bro_a543491f60",
+            "co_by_byggeperiode_b99aed93d3"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_05",
+          "quiz_id": "by_voyenbrua_set_1_q5",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hva slags forbindelse fantes like ved før dagens Vøyenbrua ble oppført?",
+          "options": [
+            "En jernbanebru",
+            "En eldre gangbru",
+            "En bilferje",
+            "En tunnel under elva"
+          ],
+          "answer": "En eldre gangbru",
+          "answerIndex": 1,
+          "knowledge": "Lokalhistoriewikis bruregister skiller den eldre gangbrua fra dagens veibro.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_by_barrierer_forbindelser",
+          "source": [
+            "src_voyenbrua_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_05",
+          "claim_basis": "Lokalhistoriewikis bruregister skiller den eldre gangbrua fra dagens veibro.",
+          "concepts": [
+            "gangforbindelse"
+          ],
+          "sources": [
+            {
+              "url": "https://lokalhistoriewiki.no/index.php?title=Bruer_p%C3%A5_Sagene&oldid=2385614",
+              "review_note": "Vøyenbrua og Beierbrua",
+              "review_status": "reviewed",
+              "source_type": "reference_work",
+              "source_id": "src_voyenbrua_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_lokalhistoriewikis_brure_057d4e621e",
+          "knowledge_unit_ids": [
+            "ku_by_lokalhistoriewikis_brure_057d4e621e"
+          ],
+          "concept_ids": [
+            "co_by_gangforbindelse_8f3c02f1af"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_06",
+          "quiz_id": "by_voyenbrua_set_1_q6",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hva viser stedsnavnet Vøyen historisk til?",
+          "options": [
+            "Et gammelt ord for trikk",
+            "En type brannvogn",
+            "Et vadested eller det å vade",
+            "Et navn på et svømmebasseng"
+          ],
+          "answer": "Et vadested eller det å vade",
+          "answerIndex": 2,
+          "knowledge": "Navnet forbindes med å vade over elva.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_voyenbrua_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_06",
+          "claim_basis": "Navnet forbindes med å vade over elva.",
+          "concepts": [
+            "stedsnavn",
+            "vadested"
+          ],
+          "sources": [
+            {
+              "url": "https://lokalhistoriewiki.no/index.php?title=Bruer_p%C3%A5_Sagene&oldid=2385614",
+              "review_note": "Vøyenbrua og Beierbrua",
+              "review_status": "reviewed",
+              "source_type": "reference_work",
+              "source_id": "src_voyenbrua_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_navnet_forbindes_med_a_v_7e83cc7ed1",
+          "knowledge_unit_ids": [
+            "ku_by_navnet_forbindes_med_a_v_7e83cc7ed1"
+          ],
+          "concept_ids": [
+            "co_by_stedsnavn_8ebafba3fc",
+            "co_by_vadested_6020d19b91"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_07",
+          "quiz_id": "by_voyenbrua_set_1_q7",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hvordan skulle gangveien langs elva passere Ring 2 i prosjektet fra 1997?",
+          "options": [
+            "En undergang under veibrua",
+            "En gangtunnel gjennom en bygård",
+            "En gangvei på Ring 2s kjørebane",
+            "En trapp opp til en ny jernbanestasjon"
+          ],
+          "answer": "En undergang under veibrua",
+          "answerIndex": 0,
+          "knowledge": "Medlemsbladet fra mars 1997 beskriver en undergang under Vøyenbrua, slik at ferdselen langs elva kunne fortsette under veiforbindelsen.",
+          "difficulty": 1,
+          "question_type": "context",
+          "emne_id": "em_by_barrierer_forbindelser",
+          "source": [
+            "src_voyenbrua_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_07",
+          "claim_basis": "Medlemsbladet fra mars 1997 beskriver en undergang under Vøyenbrua, slik at ferdselen langs elva kunne fortsette under veiforbindelsen.",
+          "concepts": [
+            "undergang",
+            "gangforbindelse"
+          ],
+          "sources": [
+            {
+              "url": "https://www.akerselvasvenner.no/wp-content/uploads/2016/09/1997-nr.-1.pdf#page=9",
+              "review_note": "Elvesidene mars 1997, s. 9, visuelt kontrollert",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_medlemsbladet_fra_mars_1_57744e4ce0",
+          "knowledge_unit_ids": [
+            "ku_by_medlemsbladet_fra_mars_1_57744e4ce0"
+          ],
+          "concept_ids": [
+            "co_by_undergang_5da8823dda",
+            "co_by_gangforbindelse_8f3c02f1af"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Broen og krysningsstedet"
+    },
+    {
+      "set_id": "by_voyenbrua_set_2",
+      "level": 2,
+      "order": 2,
+      "phase": "bridge",
+      "questions": [
+        {
+          "id": "voyenbrua_q_08",
+          "quiz_id": "by_voyenbrua_set_2_q1",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hvem hadde ifølge medlemsbladet startet arbeidet ved Vøyenbrua våren 1997?",
+          "options": [
+            "Oslo Sporveier",
+            "Oslo Museum",
+            "Akerselvas Brugseierforening",
+            "Statens vegvesen Oslo"
+          ],
+          "answer": "Statens vegvesen Oslo",
+          "answerIndex": 3,
+          "knowledge": "Medlemsbladet til Akerselvas venner oppgir Statens vegvesen Oslo som aktøren som hadde startet gangveiarbeidet.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "source": [
+            "src_voyenbrua_03"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_08",
+          "claim_basis": "Medlemsbladet til Akerselvas venner oppgir Statens vegvesen Oslo som aktøren som hadde startet gangveiarbeidet.",
+          "concepts": [
+            "veibygging",
+            "infrastruktur"
+          ],
+          "sources": [
+            {
+              "url": "https://www.akerselvasvenner.no/wp-content/uploads/2016/09/1997-nr.-1.pdf#page=9",
+              "review_note": "Elvesidene mars 1997, s. 9, visuelt kontrollert",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_03"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_medlemsbladet_til_akerse_7c89757624",
+          "knowledge_unit_ids": [
+            "ku_by_medlemsbladet_til_akerse_7c89757624"
+          ],
+          "concept_ids": [
+            "co_by_veibygging_b2e0373916",
+            "co_by_infrastruktur_c4dd7aa18f"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_09",
+          "quiz_id": "by_voyenbrua_set_2_q2",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hvordan var gangveien under Vøyenbrua beskyttet mot oversvømmelse ifølge en høringsuttalelse fra 2011?",
+          "options": [
+            "Med en lav betongmur mot elva",
+            "Med en flytende pontong",
+            "Med et permanent tak over elva",
+            "Med en sluse i selve veibanen"
+          ],
+          "answer": "Med en lav betongmur mot elva",
+          "answerIndex": 0,
+          "knowledge": "Akerselvas venner beskrev i 2011 en lav betongmur mot elva som flomvern ved normalflom; ikke garanti mot enhver flom.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "source": [
+            "src_voyenbrua_04"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_09",
+          "claim_basis": "Akerselvas venner beskrev i 2011 en lav betongmur mot elva som flomvern ved normalflom; ikke garanti mot enhver flom.",
+          "concepts": [
+            "flomvern",
+            "gangforbindelse"
+          ],
+          "sources": [
+            {
+              "url": "https://www.akerselvasvenner.no/wp-content/uploads/2016/08/Gangvei-Nybrua-Vaterlandsbrua-09.05.2011.pdf#page=3",
+              "review_note": "Høringsuttalelse 9.5.2011, s. 3, visuelt kontrollert",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_akerselvas_venner_beskre_291d54f9ae",
+          "knowledge_unit_ids": [
+            "ku_by_akerselvas_venner_beskre_291d54f9ae"
+          ],
+          "concept_ids": [
+            "co_by_flomvern_cab9038fed",
+            "co_by_gangforbindelse_8f3c02f1af"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_10",
+          "quiz_id": "by_voyenbrua_set_2_q3",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hvilken nærliggende bro var mye trafikkert før dagens Vøyenbrua kom?",
+          "options": [
+            "Ankerbrua",
+            "Nybrua",
+            "Beierbrua",
+            "Jerusalem bru"
+          ],
+          "answer": "Beierbrua",
+          "answerIndex": 2,
+          "knowledge": "Lokalhistoriewikis gjennomgang beskriver Beierbrua som en mye brukt forbindelse før Vøyenbrua ble etablert. Dette er sammenlignende brohistorie, ikke en påstand om dagens trafikkmengde.",
+          "difficulty": 2,
+          "question_type": "context",
+          "emne_id": "em_by_barrierer_forbindelser",
+          "source": [
+            "src_voyenbrua_02"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_10",
+          "claim_basis": "Lokalhistoriewikis gjennomgang beskriver Beierbrua som en mye brukt forbindelse før Vøyenbrua ble etablert. Dette er sammenlignende brohistorie, ikke en påstand om dagens trafikkmengde.",
+          "concepts": [
+            "bro",
+            "trafikk"
+          ],
+          "sources": [
+            {
+              "url": "https://lokalhistoriewiki.no/index.php?title=Bruer_p%C3%A5_Sagene&oldid=2385614",
+              "review_note": "Vøyenbrua og Beierbrua",
+              "review_status": "reviewed",
+              "source_type": "reference_work",
+              "source_id": "src_voyenbrua_02"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_lokalhistoriewikis_gjenn_ed5b08b8e2",
+          "knowledge_unit_ids": [
+            "ku_by_lokalhistoriewikis_gjenn_ed5b08b8e2",
+            "ku_by_dette_er_sammenlignende__eee1b44e55"
+          ],
+          "concept_ids": [
+            "co_by_bro_a543491f60",
+            "co_by_trafikk_a150b2b617"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_11",
+          "quiz_id": "by_voyenbrua_set_2_q4",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hva ble ifølge Hallgrim Thoresen store deler av den tidligere vannverkstomten brukt til da Vøyenbrua kom?",
+          "options": [
+            "Skolegård",
+            "Jernbanestasjon",
+            "Kirkegård",
+            "Gateareal"
+          ],
+          "answer": "Gateareal",
+          "answerIndex": 3,
+          "knowledge": "Thoresens byvandring fra 1961 beskriver at veiforbindelsen tok opp det meste av den gamle vannverkstomten.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_voyenbrua_05"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_11",
+          "claim_basis": "Thoresens byvandring fra 1961 beskriver at veiforbindelsen tok opp det meste av den gamle vannverkstomten.",
+          "concepts": [
+            "gateareal",
+            "arealbruk"
+          ],
+          "sources": [
+            {
+              "url": "https://www.akerselvasvenner.no/wp-content/uploads/2016/09/1961-4-145-186.pdf#page=14",
+              "review_note": "2026-12-12: Tekstuttrekk fra dokumentet åpnet og lest: s. 157–158 beskriver tidligere vannverkstomt som gateareal, Myrabrua og trehogst (bildetekst); s. 159 identifiserer Fr. Møllers foto fra 1954. Kontroll av tekst og bildetekster, ikke selve illustrasjonene. PDF-skjermbilde og separat nedlasting mislyktes. Visuell bildesammenligning og eventuell bildebruk ikke godkjent.",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_05"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_thoresens_byvandring_fra_deffba9a79",
+          "knowledge_unit_ids": [
+            "ku_by_thoresens_byvandring_fra_deffba9a79"
+          ],
+          "concept_ids": [
+            "co_by_gateareal_18084d4c04",
+            "co_by_arealbruk_b6bc86c79f"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_12",
+          "quiz_id": "by_voyenbrua_set_2_q5",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hva forteller bildeteksten til Thoresens tegning om noen av trærne ved byggingen av Vøyenbrua?",
+          "options": [
+            "De ble flyttet til brodekket",
+            "De ble felt",
+            "De ble alle bevart uendret",
+            "De ble brukt som rekkverk"
+          ],
+          "answer": "De ble felt",
+          "answerIndex": 1,
+          "knowledge": "Bildeteksten til Thoresens tegning fra 1945 forteller at noen trær måtte vike for byggingen.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_voyenbrua_05"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_12",
+          "claim_basis": "Bildeteksten til Thoresens tegning fra 1945 forteller at noen trær måtte vike for byggingen.",
+          "concepts": [
+            "elvebredd",
+            "arealbruk"
+          ],
+          "sources": [
+            {
+              "url": "https://www.akerselvasvenner.no/wp-content/uploads/2016/09/1961-4-145-186.pdf#page=14",
+              "review_note": "2026-12-12: Tekstuttrekk fra dokumentet åpnet og lest: s. 157–158 beskriver tidligere vannverkstomt som gateareal, Myrabrua og trehogst (bildetekst); s. 159 identifiserer Fr. Møllers foto fra 1954. Kontroll av tekst og bildetekster, ikke selve illustrasjonene. PDF-skjermbilde og separat nedlasting mislyktes. Visuell bildesammenligning og eventuell bildebruk ikke godkjent.",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_05"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_bildeteksten_til_thorese_125badb0d2",
+          "knowledge_unit_ids": [
+            "ku_by_bildeteksten_til_thorese_125badb0d2"
+          ],
+          "concept_ids": [
+            "co_by_elvebredd_d45532d6b9",
+            "co_by_arealbruk_b6bc86c79f"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_13",
+          "quiz_id": "by_voyenbrua_set_2_q6",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hva manglet ved Vøyenbrua i kommunedelplanforslaget fra 1989?",
+          "options": [
+            "Planfri passasje for fotgjengere",
+            "En veibro over elva",
+            "En forbindelse til Ring 2",
+            "Et helt nytt elveløp"
+          ],
+          "answer": "Planfri passasje for fotgjengere",
+          "answerIndex": 0,
+          "knowledge": "Planforslaget beskrev turveien langs elva, men mangel på planfri kryssing ved Vøyenbrua. Det gjelder situasjonen i 1989.",
+          "difficulty": 2,
+          "question_type": "context",
+          "emne_id": "em_by_barrierer_forbindelser",
+          "source": [
+            "src_voyenbrua_06"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_13",
+          "claim_basis": "Planforslaget beskrev turveien langs elva, men mangel på planfri kryssing ved Vøyenbrua. Det gjelder situasjonen i 1989.",
+          "concepts": [
+            "planfri kryssing",
+            "gangforbindelse"
+          ],
+          "sources": [
+            {
+              "url": "https://www.akerselvasvenner.no/wp-content/uploads/2016/10/Forslag-til-kommunedelplan-for-Akerselva-august-1989.pdf#page=57",
+              "review_note": "2026-12-12: Tekstuttrekk fra åpnet planforslag kontrollert. S. 57 beskriver manglende planfri kryssing; s. 59 foreslår planfri fotgjengerkryssing. Ingen påstand om at tiltaket var gjennomført i 1989. PDF-skjermbilde utilgjengelig; kart/illustrasjoner ikke godkjent.",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_06"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_planforslaget_beskrev_tu_79721f6586",
+          "knowledge_unit_ids": [
+            "ku_by_planforslaget_beskrev_tu_79721f6586",
+            "ku_by_det_gjelder_situasjonen__6a0ab9dee4"
+          ],
+          "concept_ids": [
+            "co_by_planfri_kryssing_375e475341",
+            "co_by_gangforbindelse_8f3c02f1af"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_14",
+          "quiz_id": "by_voyenbrua_set_2_q7",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hvordan endret registrert månedsdøgntrafikk ved Vøyenbrua seg fra september 2021 til september 2022?",
+          "options": [
+            "Den doblet seg",
+            "Den var helt uendret",
+            "Den sank noe",
+            "Den økte kraftig"
+          ],
+          "answer": "Den sank noe",
+          "answerIndex": 2,
+          "knowledge": "Rapporten fra 29.09.2026 oppgir 16 000 og 15 400 for de to månedene. Det er ikke dagens trafikktall.",
+          "difficulty": 2,
+          "question_type": "context",
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "source": [
+            "src_voyenbrua_07"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_14",
+          "claim_basis": "Rapporten fra 29.09.2026 oppgir 16 000 og 15 400 for de to månedene. Det er ikke dagens trafikktall.",
+          "concepts": [
+            "trafikktelling"
+          ],
+          "sources": [
+            {
+              "url": "https://innsyn.pbe.oslo.kommune.no/saksinnsyn/showfile.asp?fileid=901609002&jno=2026124062#page=110",
+              "review_note": "2026-12-12: Tekstuttrekk fra åpnet fagrapport kontrollert. Vøyenbrua er kontinuerlig tellepunkt på Ring 2, månedsdøgntrafikk 16 000 i september 2021 og 15 400 i september 2022. Samme tall i 2025-versjon s. 105. Ingen bruk av figurdata eller påstand om nåværende trafikk; PDF-skjermbilde utilgjengelig.",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_07"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_rapporten_fra_29_09_2026_08d791afd5",
+          "knowledge_unit_ids": [
+            "ku_by_rapporten_fra_29_09_2026_08d791afd5",
+            "ku_by_det_er_ikke_dagens_trafi_f4aa2c02d1"
+          ],
+          "concept_ids": [
+            "co_by_trafikktelling_745e15923f"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Veibygging, gangferdsel og bruk"
+    },
+    {
+      "set_id": "by_voyenbrua_set_3",
+      "level": 3,
+      "order": 3,
+      "phase": "final",
+      "questions": [
+        {
+          "id": "voyenbrua_q_15",
+          "quiz_id": "by_voyenbrua_set_3_q1",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hvilket navn brukte Hallgrim Thoresen om den gamle broa ved Vøyenbrua?",
+          "options": [
+            "Lodalsbrua",
+            "Sannerbrua",
+            "Fossbrua",
+            "Myrabrua"
+          ],
+          "answer": "Myrabrua",
+          "answerIndex": 3,
+          "knowledge": "I byvandringen fra 1961 omtaler Thoresen det eldre krysningsstedet som Myrabrua.",
+          "difficulty": 3,
+          "question_type": "fact",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_voyenbrua_05"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_15",
+          "claim_basis": "I byvandringen fra 1961 omtaler Thoresen det eldre krysningsstedet som Myrabrua.",
+          "concepts": [
+            "navnehistorie",
+            "bro"
+          ],
+          "sources": [
+            {
+              "url": "https://www.akerselvasvenner.no/wp-content/uploads/2016/09/1961-4-145-186.pdf#page=14",
+              "review_note": "2026-12-12: Tekstuttrekk fra dokumentet åpnet og lest: s. 157–158 beskriver tidligere vannverkstomt som gateareal, Myrabrua og trehogst (bildetekst); s. 159 identifiserer Fr. Møllers foto fra 1954. Kontroll av tekst og bildetekster, ikke selve illustrasjonene. PDF-skjermbilde og separat nedlasting mislyktes. Visuell bildesammenligning og eventuell bildebruk ikke godkjent.",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_05"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_i_byvandringen_fra_1961__0fd3cbf9f5",
+          "knowledge_unit_ids": [
+            "ku_by_i_byvandringen_fra_1961__0fd3cbf9f5"
+          ],
+          "concept_ids": [
+            "co_by_navnehistorie_093be144d0",
+            "co_by_bro_a543491f60"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_16",
+          "quiz_id": "by_voyenbrua_set_3_q2",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hva må undersøkes før tegningen fra 1945 og fotoet fra 1954, som bildetekstene omtaler, kan sammenlignes?",
+          "options": [
+            "Bare fargen på trykksverten",
+            "Standpunkt, datering og endret terreng",
+            "Bare bildenes fysiske størrelse",
+            "Bare navnet på fotografen"
+          ],
+          "answer": "Standpunkt, datering og endret terreng",
+          "answerIndex": 1,
+          "knowledge": "Bildetekstene på s. 158 og 159 identifiserer to ulike krysningssteder, årstall og bildemedier. En sammenligning må derfor kontrollere standpunkt og terreng før en trekker geometriske slutninger. Selve bildene er ikke visuelt kontrollert.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+          "source": [
+            "src_voyenbrua_05"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_16",
+          "claim_basis": "Bildetekstene identifiserer tegningen fra Myrabrua (1945) og Fr. Møllers foto fra Vøyenbrua (1954). Ulike standpunkt, tidspunkt og bildemedier må vurderes før visuell sammenligning. Ingen egen visuell inspeksjon gjennomført.",
+          "method_id": "met_for_etter",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ],
+          "concepts": [
+            "kildekritikk",
+            "før/etter-analyse"
+          ],
+          "sources": [
+            {
+              "url": "https://www.akerselvasvenner.no/wp-content/uploads/2016/09/1961-4-145-186.pdf#page=14",
+              "review_note": "2026-12-12: Tekstuttrekk fra dokumentet åpnet og lest: s. 157–158 beskriver tidligere vannverkstomt som gateareal, Myrabrua og trehogst (bildetekst); s. 159 identifiserer Fr. Møllers foto fra 1954. Kontroll av tekst og bildetekster, ikke selve illustrasjonene. PDF-skjermbilde og separat nedlasting mislyktes. Visuell bildesammenligning og eventuell bildebruk ikke godkjent.",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_05"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_bildetekstene_pa_s_890e884d80",
+          "knowledge_unit_ids": [
+            "ku_by_bildetekstene_pa_s_890e884d80",
+            "ku_by_158_og_159_identifiserer_80729e55e4",
+            "ku_by_en_sammenligning_ma_derf_6404eb01bf",
+            "ku_by_selve_bildene_er_ikke_vi_b92ae8e70a"
+          ],
+          "concept_ids": [
+            "co_by_kildekritikk_090634950d",
+            "co_by_f_r_etter_analyse_d94dc5b7b1"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_17",
+          "quiz_id": "by_voyenbrua_set_3_q3",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hvilke andre passeringer tok sykkeltelleren ved Vøyenbrua med i 2016?",
+          "options": [
+            "Bare personbiler og lastebiler",
+            "Bare trikker og tog",
+            "Blant annet turgåere og barnevogner",
+            "Bare båter og kajakker"
+          ],
+          "answer": "Blant annet turgåere og barnevogner",
+          "answerIndex": 2,
+          "knowledge": "Aftenposten rapporterte at telleren også registrerte blant annet fotgjengere, hunder og barnevogner. Tallet var ikke et rent sykkeltall.",
+          "difficulty": 3,
+          "question_type": "fact",
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "source": [
+            "src_voyenbrua_08"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_17",
+          "claim_basis": "Aftenposten rapporterte at telleren også registrerte blant annet fotgjengere, hunder og barnevogner. Tallet var ikke et rent sykkeltall.",
+          "concepts": [
+            "trafikktelling",
+            "gangtrafikk"
+          ],
+          "sources": [
+            {
+              "url": "https://www.aftenposten.no/oslo/i/5na6/naa-kan-du-sjekke-hvilke-sykkelruter-som-er-mest-brukt",
+              "review_note": "28.02.2016, Superteller ved Vøyenbrua",
+              "review_status": "reviewed",
+              "source_type": "web_publication",
+              "source_id": "src_voyenbrua_08"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_aftenposten_rapporterte__6cb72e7cbf",
+          "knowledge_unit_ids": [
+            "ku_by_aftenposten_rapporterte__6cb72e7cbf",
+            "ku_by_tallet_var_ikke_et_rent__5f5c7f26b9"
+          ],
+          "concept_ids": [
+            "co_by_trafikktelling_745e15923f",
+            "co_by_gangtrafikk_5b675fabe6"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_18",
+          "quiz_id": "by_voyenbrua_set_3_q4",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hvordan kan Jan Gehls skille mellom nødvendige og valgfrie aktiviteter brukes ved Vøyenbrua?",
+          "options": [
+            "Undersøke både arbeidsreiser og frivillige turer",
+            "Bare telle biler i begge retninger",
+            "Anta at alle passeringer er arbeidsreiser",
+            "Anta at alle fotgjengere har samme formål"
+          ],
+          "answer": "Undersøke både arbeidsreiser og frivillige turer",
+          "answerIndex": 0,
+          "knowledge": "Gehl skiller mellom nødvendige, valgfrie og sosiale aktiviteter. Gangforbindelsen kan undersøkes ut fra ulike formål; kildene dokumenterer ikke de reisendes motiver.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_by_barrierer_forbindelser",
+          "source": [
+            "src_voyenbrua_03",
+            "src_voyenbrua_10",
+            "src_voyenbrua_11"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_18",
+          "claim_basis": "Gehl skiller mellom nødvendige, valgfrie og sosiale aktiviteter. Gangforbindelsen kan undersøkes ut fra ulike formål; kildene dokumenterer ikke de reisendes motiver.",
+          "topic_hook_id": "urb_bil_vs_menneske",
+          "thinker_id": "jan_gehl",
+          "work": "Life Between Buildings",
+          "theory_ref": {
+            "topic_hook_id": "urb_bil_vs_menneske",
+            "thinker_id": "jan_gehl",
+            "work": "Life Between Buildings",
+            "why_it_helps": "Undersøker ulike formål med menneskelig ferdsel, utover rå trafikktall."
+          },
+          "concepts": [
+            "nødvendige aktiviteter",
+            "valgfrie aktiviteter"
+          ],
+          "sources": [
+            {
+              "url": "https://www.akerselvasvenner.no/wp-content/uploads/2016/09/1997-nr.-1.pdf#page=9",
+              "review_note": "Elvesidene mars 1997, s. 9, visuelt kontrollert",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_03"
+            },
+            {
+              "url": "https://www.udg.org.uk/publications/udlibrary/life-between-buildings-using-public-space",
+              "review_note": "Joe Holyoak, fagomtale av nødvendige, valgfrie og sosiale aktiviteter",
+              "review_status": "reviewed",
+              "source_type": "web_publication",
+              "source_id": "src_voyenbrua_10"
+            },
+            {
+              "url": "https://press.princeton.edu/books/paperback/9781597268271/life-between-buildings",
+              "review_note": "Utgiverens bibliografiske opplysninger",
+              "review_status": "reviewed",
+              "source_type": "academic_publication_or_publisher",
+              "source_id": "src_voyenbrua_11"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_gehl_skiller_mellom_n_dv_c6e97bb5c6",
+          "knowledge_unit_ids": [
+            "ku_by_gehl_skiller_mellom_n_dv_c6e97bb5c6",
+            "ku_by_gangforbindelsen_kan_und_e2abf2188c"
+          ],
+          "concept_ids": [
+            "co_by_n_dvendige_aktiviteter_e2fe4e4039",
+            "co_by_valgfrie_aktiviteter_6741cedac0"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_19",
+          "quiz_id": "by_voyenbrua_set_3_q5",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hva kan man fastslå om gangveien under Vøyenbrua ved å sammenholde omtalen fra mars 1997 med uttalelsen fra 2011?",
+          "options": [
+            "Åpningen skjedde sikkert i juni 1997",
+            "Arbeid startet i 1997; gangveien fantes i 2011",
+            "Alle tiltak ble ferdige på samme dato",
+            "Gangveien var bare planlagt i 2011"
+          ],
+          "answer": "Arbeid startet i 1997; gangveien fantes i 2011",
+          "answerIndex": 1,
+          "knowledge": "1997-kilden beskriver påbegynt arbeid og planlagt ferdigstilling; 2011-kilden omtaler gangveien som eksisterende. Dokumentene fastslår ikke alene eksakt åpningsdato.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_by_barrierer_forbindelser",
+          "source": [
+            "src_voyenbrua_03",
+            "src_voyenbrua_04"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_19",
+          "claim_basis": "1997-kilden beskriver påbegynt arbeid og planlagt ferdigstilling; 2011-kilden omtaler gangveien som eksisterende. Dokumentene fastslår ikke alene eksakt åpningsdato.",
+          "method_id": "met_for_etter",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ],
+          "concepts": [
+            "før/etter-analyse",
+            "undergang"
+          ],
+          "sources": [
+            {
+              "url": "https://www.akerselvasvenner.no/wp-content/uploads/2016/09/1997-nr.-1.pdf#page=9",
+              "review_note": "Elvesidene mars 1997, s. 9, visuelt kontrollert",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_03"
+            },
+            {
+              "url": "https://www.akerselvasvenner.no/wp-content/uploads/2016/08/Gangvei-Nybrua-Vaterlandsbrua-09.05.2011.pdf#page=3",
+              "review_note": "Høringsuttalelse 9.5.2011, s. 3, visuelt kontrollert",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_04"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_1997_kilden_beskriver_pa_4a9a33fbf7",
+          "knowledge_unit_ids": [
+            "ku_by_1997_kilden_beskriver_pa_4a9a33fbf7",
+            "ku_by_dokumentene_fastslar_ikk_fb65cfa030"
+          ],
+          "concept_ids": [
+            "co_by_f_r_etter_analyse_d94dc5b7b1",
+            "co_by_undergang_5da8823dda"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_20",
+          "quiz_id": "by_voyenbrua_set_3_q6",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hva må sammenlignes før tellinger ved Vøyenbrua brukes til å måle vekst i sykkeltrafikken?",
+          "options": [
+            "Gatebredde, gatenavn og broens alder",
+            "Byggemateriale og navnevedtak",
+            "Antall hus på begge sider",
+            "Tellepunkt, trafikantgruppe og måleperiode"
+          ],
+          "answer": "Tellepunkt, trafikantgruppe og måleperiode",
+          "answerIndex": 3,
+          "knowledge": "2016-telleren tok med flere trafikantgrupper, mens 2026-rapporten oppgir månedsdøgntrafikk på Ring 2. Måledefinisjonene må avklares før tall sammenlignes.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "source": [
+            "src_voyenbrua_07",
+            "src_voyenbrua_08"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_20",
+          "claim_basis": "2016-telleren tok med flere trafikantgrupper, mens 2026-rapporten oppgir månedsdøgntrafikk på Ring 2. Måledefinisjonene må avklares før tall sammenlignes.",
+          "method_id": "met_for_etter",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ],
+          "concepts": [
+            "trafikktelling",
+            "målemetode"
+          ],
+          "sources": [
+            {
+              "url": "https://innsyn.pbe.oslo.kommune.no/saksinnsyn/showfile.asp?fileid=901609002&jno=2026124062#page=110",
+              "review_note": "2026-12-12: Tekstuttrekk fra åpnet fagrapport kontrollert. Vøyenbrua er kontinuerlig tellepunkt på Ring 2, månedsdøgntrafikk 16 000 i september 2021 og 15 400 i september 2022. Samme tall i 2025-versjon s. 105. Ingen bruk av figurdata eller påstand om nåværende trafikk; PDF-skjermbilde utilgjengelig.",
+              "review_status": "reviewed",
+              "source_type": "archival_or_public_document",
+              "source_id": "src_voyenbrua_07"
+            },
+            {
+              "url": "https://www.aftenposten.no/oslo/i/5na6/naa-kan-du-sjekke-hvilke-sykkelruter-som-er-mest-brukt",
+              "review_note": "28.02.2016, Superteller ved Vøyenbrua",
+              "review_status": "reviewed",
+              "source_type": "web_publication",
+              "source_id": "src_voyenbrua_08"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_2016_telleren_tok_med_fl_33d9d3fc8b",
+          "knowledge_unit_ids": [
+            "ku_by_2016_telleren_tok_med_fl_33d9d3fc8b",
+            "ku_by_maledefinisjonene_ma_avk_4446198b63"
+          ],
+          "concept_ids": [
+            "co_by_trafikktelling_745e15923f",
+            "co_by_malemetode_a11f2aa872"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "voyenbrua_q_21",
+          "quiz_id": "by_voyenbrua_set_3_q7",
+          "categoryId": "by",
+          "targetId": "voyenbrua",
+          "placeId": "voyenbrua",
+          "question_scope": "place",
+          "question": "Hvem overtok ansvaret for Ring 2 som kommunal vei i 2010?",
+          "options": [
+            "Oslo kommune",
+            "Oslo Sporveier",
+            "Bane NOR",
+            "Akerselvas venner"
+          ],
+          "answer": "Oslo kommune",
+          "answerIndex": 0,
+          "knowledge": "Ring 2 var statlig riksvei 161 før 2010 og ble deretter kommunal. Det gjelder veisystemet, ikke et særskilt eiendomsvedtak for brokonstruksjonen.",
+          "difficulty": 3,
+          "question_type": "fact",
+          "emne_id": "em_by_infrastruktur_mobilitet",
+          "source": [
+            "src_voyenbrua_09"
+          ],
+          "source_origin": "external",
+          "claim_id": "draft_claim_voyenbrua_21",
+          "claim_basis": "Ring 2 var statlig riksvei 161 før 2010 og ble deretter kommunal. Det gjelder veisystemet, ikke et særskilt eiendomsvedtak for brokonstruksjonen.",
+          "concepts": [
+            "kommunalt veiansvar"
+          ],
+          "sources": [
+            {
+              "url": "https://oslobyleksikon.no/side/Ring_2",
+              "review_note": "Historikk og trasé",
+              "review_status": "reviewed",
+              "source_type": "reference_work",
+              "source_id": "src_voyenbrua_09"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_by_ring_2_var_statlig_riksv_15ed9b0105",
+          "knowledge_unit_ids": [
+            "ku_by_ring_2_var_statlig_riksv_15ed9b0105",
+            "ku_by_det_gjelder_veisystemet__45af3a2294"
+          ],
+          "concept_ids": [
+            "co_by_kommunalt_veiansvar_af21cd02cb"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ],
+      "title": "Kilder, trafikktelling og byliv"
+    }
+  ]
+}

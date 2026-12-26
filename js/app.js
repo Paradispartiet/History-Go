@@ -32,11 +32,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadHGSocialDemoPanel", () => loadScriptOnce("js/social/HGSocialDemoPanel.js"));
     await safeRun("loadHGSocialMatchGraph", () => loadScriptOnce("js/social/HGSocialMatchGraph.js"));
     await safeRun("loadHGSocialMeetSupabaseClient", () => loadScriptOnce("js/social/HGSocialMeetSupabaseClient.js?v=20260913-social-ready1"));
-    await safeRun("loadHGSocialMeetAdapter", () => loadScriptOnce("js/social/HGSocialMeetAdapter.js?v=20260913-place-status1"));
-    await safeRun("loadHGSocialMeetProfileBridge", () => loadScriptOnce("js/social/HGSocialMeetProfileBridge.js?v=20261028-map-motes-optin1"));
+    await safeRun("loadHGSocialMeetAdapter", () => loadScriptOnce("js/social/HGSocialMeetAdapter.js?v=20260913-place-status1-safety-v887-motes-alias1"));
+    await safeRun("loadHGSocialMeetProfileBridge", () => loadScriptOnce("js/social/HGSocialMeetProfileBridge.js?v=20261028-map-motes-optin1-motes-alias1"));
     await safeRun("loadHGSpotmeeting", () => loadScriptOnce("js/social/HGSpotmeeting.js"));
-    await safeRun("loadHGSpotmeetingUI", () => loadScriptOnce("js/social/HGSpotmeetingUI.js?v=20261028-map-motes-optin1"));
-    await safeRun("loadHGSocialMeetUI", () => loadScriptOnce("js/social/HGSocialMeetUI.js?v=20260912-live-surfaces2"));
+    await safeRun("loadHGSpotmeetingUI", () => loadScriptOnce("js/social/HGSpotmeetingUI.js?v=20261028-map-motes-optin1-db-recovery1-safety-v887-sendctx-v893-send-feedback-v913"));
+    await safeRun("loadHGSocialMeetUI", () => loadScriptOnce("js/social/HGSocialMeetUI.js?v=20260912-live-surfaces2-authoritative-inbox2-safety-v887"));
     await safeRun("loadHGSpotmeetingPlaceCardDemo", () => loadScriptOnce("js/social/HGSpotmeetingPlaceCardDemo.js"));
     await safeRun("loadHGSocialMatchGraphPanel", () => loadScriptOnce("js/social/HGSocialMatchGraphPanel.js"));
     await safeRun("loadHGPublicProfilePreviewPanel", () => loadScriptOnce("js/social/HGPublicProfilePreviewPanel.js"));
@@ -67,17 +67,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadViewportManager", () => loadScriptOnce("js/core/viewportManager.js"));
     await safeRun("loadDom", () => loadScriptOnce("js/ui/dom.js"));
     await safeRun("loadToast", () => loadScriptOnce("js/ui/toast.js"));
-    await safeRun("loadOnboardingWelcome", () => loadScriptOnce("js/ui/onboarding-welcome.js?v=20261027-logo-home1"));
+    await safeRun("loadOnboardingWelcome", () => loadScriptOnce("js/ui/onboarding-welcome.js?v=20261027-logo-home1-dismiss-race1"));
     await safeRun("loadNatureUnlockToast", () => loadScriptOnce("js/ui/nature-unlock-toast.js"));
     await safeRun("loadPersonPlaceUnlockToast", () => loadScriptOnce("js/ui/person-place-unlock-toast.js"));
     await safeRun("loadBadgeUnlockToast", () => loadScriptOnce("js/ui/badge-unlock-toast.js"));
-    await safeRun("loadMap", () => loadScriptOnce("js/map.js?v=20261207-compact-overview-badges1-discovery-v7b-map-logos5-measured-labels3-labeltype1-approved-art2"));
+    await safeRun("loadMap", () => loadScriptOnce("js/map.js?v=20261218-compact-overview-badges1-discovery-v7b-map-logos5-measured-labels3-labeltype1-approved-art2-overview2-city-art2-source-stable1-kart04-badges-kart05-art-kart06-spacing-kart08-labels-kart09-hit-kart10-source-style-stable-tier2-glow-valid-favsequence2-marker-image-frame1-dot-fallback-v3"));
     await safeRun("loadAhaMusicBridge", () => loadScriptOnce("js/integrations/aha-music.js"));
     await safeRun("loadNearbyPlaceSelector", () => loadScriptOnce("dist/web/nearbyPlaceSelector.js"));
     await safeRun("loadNearbyPlacesList", () => loadScriptOnce("dist/web/nearbyPlacesList.js?v=20261127-mobile1"));
     await safeRun("loadNearbyPeopleList", () => loadScriptOnce("dist/web/nearbyPeopleList.js"));
     await safeRun("loadLists", () => loadScriptOnce("js/ui/lists.js"));
-    await safeRun("loadEventsRuntime", () => loadScriptOnce("js/events/events_loader.js?v=20261214-area-v13"));
+    await safeRun("loadEventsRuntime", () => loadScriptOnce("js/events/events_loader.js?v=20261225-unified-area-v14"));
 
     // persistence.js etter lists.js: saveVisited() kaller renderCollection() (lists.js)
     // og bruker state.js-globalene (personDialogs/peopleCollected/merits). Må være
@@ -130,18 +130,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Leksikon-hubben rendrer Wonderkammer-rader med data-wonderkammer-entry;
     // entry-handleren må derfor være lastet før brukeren kan klikke dem.
     await safeRun("loadWonderkammerEntry", () => loadScriptOnce("js/ui/wonderkammer-entry.js"));
-    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1-20261214-badge-identity1"));
+    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1-20261214-badge-identity1-details-pt1-tasks-pt1-place-label-v922"));
     await safeRun("loadPlaceCardReader", () => loadScriptOnce("js/ui/place-card-reader.js?v=20261102-visible-layout6"));
-    await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261027-about-image-inset1"));
+    await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261225-unified-area-v14-place-label-v922"));
     await safeRun("loadMicroPlaceCard", () => loadScriptOnce("js/ui/micro-place-card.js"));
     await safeRun("loadPlacePopupV2", () => loadScriptOnce("js/ui/place-popup-v2.js"));
-    await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js"));
+    await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js?v=20261225-criciuma-details-pt2-media-pt1"));
 
     // Leksikon-runtime: leksikon_loader.js definerer window.HGLeksikon og patcher
     // window.openPlaceCard, så den må lastes etter place-card.js (som definerer
     // window.openPlaceCard), men før brukeren rekker å åpne/bruke PlaceCard – ellers
     // mangler window.HGLeksikon.openPlace når #pcLeksikonIcon klikkes.
-    await safeRun("loadLeksikon", () => loadScriptOnce("js/leksikon/leksikon_loader.js"));
+    await safeRun("loadLeksikon", () => loadScriptOnce("js/leksikon/leksikon_loader.js?v=20261225-criciuma-leksikon-pt1"));
 
     // Debatt-runtime: debates_loader.js definerer window.HGDebatesContent og patcher
     // window.openPlaceCard (Debatter her-knapp). Lastes etter place-card.js, og før
@@ -157,8 +157,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     // window.openPlaceCard, og før brukeren rekker å åpne et sted.
     await safeRun("loadEpokerRuntime", () => loadScriptOnce("js/epoker-runtime.js"));
     await safeRun("loadTimeResolver", () => loadScriptOnce("js/time-resolver.js"));
-    await safeRun("loadPlaceCardEpoke", () => loadScriptOnce("js/ui/place-card-epoke.js"));
-    await safeRun("loadPlaceCardStatusSurface", () => loadScriptOnce("js/ui/place-card-status-surface.js?v=20261102-visible-layout6"));
+    await safeRun("loadPlaceCardEpoke", () => loadScriptOnce("js/ui/place-card-epoke.js?v=20261226-place-label-v922"));
+    await safeRun("loadPlaceCardStatusSurface", () => loadScriptOnce("js/ui/place-card-status-surface.js?v=20261102-visible-layout6-details-pt3-remount1-place-label-v922"));
 
     await safeRun("LayerManager.init", () => window.LayerManager?.init?.());
     await safeRun("bottomSheetController.init", () => window.bottomSheetController?.init?.());
@@ -199,7 +199,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // appReady or interfere with map, header, footer or PlaceCard actions.
     await safeRun("loadHomeFavoriteMapPicker", async () => {
       try {
-        await loadScriptOnce("js/ui/home-favorite-map-picker.js?v=20261111-safe-map1");
+        await loadScriptOnce("js/ui/home-favorite-map-picker.js?v=20261111-safe-map1-kart10-touch-sequence-v2-dot-fallback-v3");
         window.HGHomeFavoriteMapPicker?.init?.();
       } catch (error) {
         console.warn("[HGHomeFavoriteMapPicker] optional control unavailable", error);
@@ -224,7 +224,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     // mini-profile.js – fordi ProfileIdentity eier #miniName/profilnavnet, mens
     // mini-profile.js bare rendrer statistikk. i18n.js finnes allerede fra index.html.
     await safeRun("loadProfileIdentity", () => loadScriptOnce("js/profileIdentity.js"));
-    await safeRun("loadHGSocialMeetProfileBridge", () => loadScriptOnce("js/social/HGSocialMeetProfileBridge.js?v=20260913-place-status1"));
+    // The same bridge was loaded before Spotmeeting UI above. Re-render after
+    // ProfileIdentity is available, but do not download and install a second
+    // copy with an older cache key (it duplicates listeners and can block boot).
+    await safeRun("refreshSocialMeetProfileAfterIdentity", () => {
+      const bridge = window.HG_SocialMeetProfileBridge;
+      bridge?.render?.();
+      if (bridge?.backendConfigured?.()) {
+        void Promise.resolve(bridge.refresh?.()).catch(error => {
+          if (window.DEBUG) console.warn("[SocialMeet] late profile refresh failed", error);
+        });
+      }
+    });
     await safeRun("loadMiniProfile", () => loadScriptOnce("js/ui/mini-profile.js"));
 
     await safeRun("initMiniProfile", window.initMiniProfile);
@@ -237,9 +248,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     const runtimeError = assertCriticalIndexRuntime();
     if (runtimeError) throw runtimeError;
 
-    markAppReady();
-    window.HistoryGoAHAAuth?.startAutosave?.();
-    releaseQueuedToasts();
+    // Keep loading UI until every required first-route runtime is available.
+    // appReady listeners start optional post-ready scripts; firing them here
+    // competes with the remaining critical script loads and permits early taps.
+    window.__HG_BOOT_STAGE__ = "firstRouteDependencies";
 
     // QuizEngine lastes fra app-entry (samme kanal som resten av index-runtime).
     // Må være tilgjengelig før AppRouter kan route til #/quiz, og før bootBackground
@@ -270,7 +282,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadHistoricalRoutesRuntime", () => loadScriptOnce("js/historical-routes.js"));
     await safeRun("loadRoutesRuntime", () => loadScriptOnce("js/routes.js?v=20261017-footer-actions1"));
 
-    await safeRun("HGAppRouter.start", () => window.HGAppRouter?.start?.());
+    // Keep readiness events adjacent: all quiz, NextUp and route APIs have
+    // loaded before consumers or onboarding can observe appReady.
+    if (typeof window.HGAppRouter?.start !== "function") {
+      throw new Error("AppRouter mangler før første navigasjon");
+    }
+    window.__HG_BOOT_STAGE__ = "firstRouteStart";
+    markAppReady();
+    await safeRun("HGAppRouter.start", () => window.HGAppRouter.start());
+    if (window.__HG_ROUTER_STARTED__ !== true) {
+      throw new Error("AppRouter signaliserte ikkje klar navigasjon");
+    }
+    window.__HG_BOOT_STAGE__ = "interactive";
+    window.HistoryGoAHAAuth?.startAutosave?.();
+    releaseQueuedToasts();
 
     // Ikke blokker app-ready på søk/tunge bakgrunnsdata. Ruteruntime må derimot
     // finnes før HGRoutes.init planlegges.

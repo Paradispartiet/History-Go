@@ -1,1 +1,177 @@
-{"schemaVersion":"1.0","placeId":"criciuma_memorial_agente_ferroviario_mario_ghisi","placeFile":"data/places/by/america/brazil/criciuma/places_criciuma_09/criciuma_memorial_agente_ferroviario_mario_ghisi.json","evidenceStatus":"candidate_sources_collected","coordinateDecision":"needs_geometry","currentCoordinate":{"lat":-28.680037,"lon":-49.371003,"r":40,"coordStatus":"needs_source","coordSource":"criciuma_secondary_coordinate_candidate:redespecula_memorial_agente_ferroviario","coordType":"candidate_display_marker","coordNote":"Official identity and Avenida Centenário 8075 address are resolved. The displayed point is a secondary published coordinate candidate; an exact building polygon or documented main entrance is still required before verification."},"identity":{"currentName":"Memorial Casa do Agente Ferroviário Mário Ghisi","resolvedIdentity":"The reconstructed railway-agent house memorial at Avenida Centenário 8075","identityStatus":"resolved","identityProblem":"","locatorTypeCandidate":"memorial_building","requiresSplit":false,"splitReason":"The memorial is a separate preserved building and collection, not the station replica or Terminal Central."},"requiredEvidence":["official visitor address","stable building polygon or documented principal entrance","explicit representation of the reconstructed memorial rather than the former station site"],"evidence":[{"sourceProvider":"official_web","sourceName":"Viva Criciúma – Memorial Casa do Agente Ferroviário Mário Ghisi","sourceUrl":"https://viva.criciuma.sc.gov.br/pontoturistico/12","sourceObjectId":"criciuma-tourism:point:12","sourceQuality":"official_identity_address_and_collection","finding":"The municipality identifies the memorial at Avenida Centenário 8075, describes its 1920s railway context, 1995 demolition, early-2000s reconstruction and collection of tools, documents and photographs.","canVerifyCoordinate":false,"reason":"The page resolves identity and address but does not expose inspectable building geometry."},{"sourceProvider":"official_web","sourceName":"Fundação Cultural de Criciúma – tombamento de 2025","sourceUrl":"https://fcc.criciuma.sc.gov.br/noticia/Valorizacao-da-historia-Prefeitura-de-Criciuma-realiza-tombamento-de-tres-novos-bens/19273","sourceObjectId":"criciuma-fcc:news:19273","sourceQuality":"official_heritage_status_and_scope","finding":"Decree 1975/25 protects the railway-agent house and describes it as the surviving or reconstructed railway-related building associated with the 1970s and 1980s urban transformations.","canVerifyCoordinate":false,"reason":"The article establishes protected identity and scope but publishes no coordinate."},{"sourceProvider":"manual_research","sourceName":"Rede Specula – railway-station inventory","sourceUrl":"https://redespecula.pro.br/estacoes-ferroviarias/","sourceObjectId":"redespecula:criciuma-memorial-agent-house","sourceQuality":"secondary_coordinate_candidate","finding":"The inventory publishes the candidate coordinate -28.680037, -49.371003 and connects the current memorial to the reconstructed railway-agent house.","canVerifyCoordinate":false,"reason":"Secondary coordinate evidence must be cross-checked against an exact building footprint or entrance before verification."}],"addressCandidates":[{"sourceProvider":"municipality","address":{"street":"Avenida Centenário","number":"8075","postcode":"","city":"Criciúma","country":"BR"},"sourceUrl":"https://viva.criciuma.sc.gov.br/pontoturistico/12","canApplyToPlace":true}],"sourceObjectCandidates":[],"geometryCandidates":[],"coordinateCandidates":[{"sourceProvider":"manual_research","sourceObjectId":"redespecula:criciuma-memorial-agent-house","lat":-28.680037,"lon":-49.371003,"coordRole":"building_candidate","canApplyToPlace":false}],"decision":{"canBecomeVerified":false,"blockedReason":"The official address and protected identity are resolved, but no exact building polygon or principal entrance has been captured.","nextAction":"Capture a stable building object or documented entrance and compare it with the secondary coordinate."},"notes":["The memorial is a reconstructed building with heritage value; the record must not be represented as the demolished original fabric.","Terminal Central and the Parque das Nações station replica are separate nearby places."]}
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_memorial_agente_ferroviario_mario_ghisi",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_09/criciuma_memorial_agente_ferroviario_mario_ghisi.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.6800499,
+    "lon": -49.3709871,
+    "r": 40,
+    "coordStatus": "verified",
+    "coordSource": "OSM way458926470 v1 med navngitt museum-node8637987026 v2 inne i samme bygning + Viva Criciúma #12 og FCC, digitalt bygningsanker.",
+    "coordType": "mapped_building_center",
+    "coordNote": "Senter i lukket bygningspolygon som inneholder navngitt OSM museumsnode og kommunens separate lenkede Google POI. Eldre punkt er ca. 2,11 m fra senteret; korrekt digital representasjon av det rekonstruerte memorialhuset, ikke den tapte jernbanestasjonen eller Parque das Nações-replikaen. Dette er ikke påstand om inngang, nåværende adgang eller GPS. Fysisk besøk fortsatt sperret."
+  },
+  "identity": {
+    "currentName": "Memorial Casa do Agente Ferroviário Mário Ghisi",
+    "resolvedIdentity": "Rekonstruert Memorial Casa do Agente Ferroviário Mário Ghisi; selvstendig bygning og samling. Ikke opprinnelig stasjonsbygning eller replika Estação Cresciúma.",
+    "identityStatus": "resolved",
+    "identityProblem": "",
+    "locatorTypeCandidate": "building",
+    "requiresSplit": false,
+    "splitReason": "The memorial is a separate preserved building and collection, not the station replica or Terminal Central."
+  },
+  "requiredEvidence": [
+    "official visitor address",
+    "stable building polygon or documented principal entrance",
+    "explicit representation of the reconstructed memorial rather than the former station site"
+  ],
+  "evidence": [
+    {
+      "sourceProvider": "official_web",
+      "sourceName": "Viva Criciúma – Memorial Casa do Agente Ferroviário Mário Ghisi",
+      "sourceUrl": "https://viva.criciuma.sc.gov.br/pontoturistico/12",
+      "sourceObjectId": "criciuma-tourism:point:12",
+      "sourceQuality": "official_identity_address_and_collection",
+      "finding": "The municipality identifies the memorial at Avenida Centenário 8075, describes its 1920s railway context, 1995 demolition, early-2000s reconstruction and collection of tools, documents and photographs.",
+      "canVerifyCoordinate": false,
+      "reason": "The page resolves identity and address but does not expose inspectable building geometry."
+    },
+    {
+      "sourceProvider": "official_web",
+      "sourceName": "Fundação Cultural de Criciúma – tombamento de 2025",
+      "sourceUrl": "https://fcc.criciuma.sc.gov.br/noticia/Valorizacao-da-historia-Prefeitura-de-Criciuma-realiza-tombamento-de-tres-novos-bens/19273",
+      "sourceObjectId": "criciuma-fcc:news:19273",
+      "sourceQuality": "official_heritage_status_and_scope",
+      "finding": "Decree 1975/25 protects the railway-agent house and describes it as the surviving or reconstructed railway-related building associated with the 1970s and 1980s urban transformations.",
+      "canVerifyCoordinate": false,
+      "reason": "The article establishes protected identity and scope but publishes no coordinate."
+    },
+    {
+      "sourceProvider": "manual_research",
+      "sourceName": "Rede Specula – railway-station inventory",
+      "sourceUrl": "https://redespecula.pro.br/estacoes-ferroviarias/",
+      "sourceObjectId": "redespecula:criciuma-memorial-agent-house",
+      "sourceQuality": "secondary_coordinate_candidate",
+      "finding": "The inventory publishes the candidate coordinate -28.680037, -49.371003 and connects the current memorial to the reconstructed railway-agent house.",
+      "canVerifyCoordinate": false,
+      "reason": "Secondary coordinate evidence must be cross-checked against an exact building footprint or entrance before verification."
+    }
+  ],
+  "addressCandidates": [
+    {
+      "sourceProvider": "municipality",
+      "address": {
+        "street": "Avenida Centenário",
+        "number": "8075",
+        "postcode": "",
+        "city": "Criciúma",
+        "country": "BR"
+      },
+      "sourceUrl": "https://viva.criciuma.sc.gov.br/pontoturistico/12",
+      "canApplyToPlace": true
+    }
+  ],
+  "sourceObjectCandidates": [],
+  "geometryCandidates": [],
+  "coordinateCandidates": [
+    {
+      "sourceProvider": "manual_research",
+      "sourceObjectId": "redespecula:criciuma-memorial-agent-house",
+      "lat": -28.680037,
+      "lon": -49.371003,
+      "coordRole": "building_candidate",
+      "canApplyToPlace": false
+    },
+    {
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm:way:458926470;osm:node:8637987026",
+      "lat": -28.6800499,
+      "lon": -49.3709871,
+      "coordRole": "building_center",
+      "canApplyToPlace": true,
+      "applied": true
+    }
+  ],
+  "decision": {
+    "canBecomeVerified": true,
+    "blockedReason": "",
+    "nextAction": "Behold digital visning og fysisk sperre; ikke ganginngang eller GPS."
+  },
+  "notes": [
+    "The memorial is a reconstructed building with heritage value; the record must not be represented as the demolished original fabric.",
+    "Terminal Central and the Parque das Nações station replica are separate nearby places.",
+    "Kildebevis og tidligere koordinater beholdt; kartpunktet gjelder digital visning."
+  ],
+  "previousCoordinate": {
+    "lat": -28.680037,
+    "lon": -49.371003,
+    "r": 40,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_secondary_coordinate_candidate:redespecula_memorial_agente_ferroviario",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Eldre punkt er ikke et verifisert besøksanker. Den føderale museumskatalogens punkt er om lag 3,60 km fra bygget. GPS-innsjekk er av."
+  },
+  "previousEvidenceRecordedCoordinate": {
+    "lat": -28.680037,
+    "lon": -49.371003,
+    "r": 40,
+    "coordStatus": "needs_source",
+    "coordSource": "criciuma_secondary_coordinate_candidate:redespecula_memorial_agente_ferroviario",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Official identity and Avenida Centenário 8075 address are resolved. The displayed point is a secondary published coordinate candidate; an exact building polygon or documented main entrance is still required before verification."
+  },
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/458926470",
+      "role": "Lukket kartlagt bygningspolygon; digitalt arealtyngdepunkt, ikke dør.",
+      "objectId": "way:458926470",
+      "version": 1,
+      "timestamp": "2016-12-10T21:51:15Z",
+      "sha256": "d41a69baa581c5d0da09eebd9fd7f47c6940e7eb9c8d8dbdf83176a9136c9837",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/12",
+      "role": "Offisiell navngitt museumsplassering, Avenida Centenário 8075; lenket Google POI ligger innenfor samme OSM-bygning som navngitt OSM museum-node.",
+      "sha256": "66895dfc91507a4e56a15b961a6a9d4d001d07566590193f25432cb32d908c9e"
+    },
+    {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Memorial-Casa-do-Agente-Ferroviario-Mario-Ghisi-preserva-parte-da-historia-de-Criciuma/974",
+      "role": "Kommunal kulturkilde bekrefter museet ved Avenida Centenário, nær Terminal Central, jernbaneagentens hus.",
+      "sha256": "90980b5eefd231658a7be81508ae9f7f5dc5b8f30cd2d06c5b41e7c80a78989b"
+    },
+    {
+      "url": "https://fcc.criciuma.sc.gov.br/unidades",
+      "role": "Offisiell enhetsliste identifiserer museet på Avenida Centenário 8075, ikke gamle stasjonsbygget.",
+      "sha256": "531393b55beaa5121d4d610b60306aa08a899f1551bf1b322d84b3e14b739ee8"
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/8637987026",
+      "role": "Navngitt OSM museumsnode inne i samme lukkede bygningspolygon; ikke inngang.",
+      "sha256": "b92561a7e72241a05456861884b13825bfbe50cd673d34d00f62dc5d966b1c3e"
+    }
+  ],
+  "osmResponseSha256": "d41a69baa581c5d0da09eebd9fd7f47c6940e7eb9c8d8dbdf83176a9136c9837",
+  "sourceAttribution": "© OpenStreetMap contributors, ODbL; official sources link-only",
+  "distancesM": {
+    "oldToBuildingCenter": 2.11,
+    "officialMapPOIToCenter": 2.84,
+    "officialMapPOIToMappedBoundary": 2.06
+  },
+  "geoEvidence": {
+    "directApi": "https://api.openstreetmap.org/api/0.6/way/458926470/full",
+    "polygonAreaApproxM2": 108.38,
+    "centroidInside": true,
+    "officialPoiWithinMappedPolygon": true
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "scope": "Avgrenset privat kandidat, digitalt visningsanker for allerede publisert sted. Ikke ny fysisk tillatelse.",
+  "limitations": [
+    "Ingen bekreftet offentlig ganginngang, fysisk checklist-godkjenning, fysisk feltkontroll eller aktiv GPS-radius.",
+    "Bygningsgeometri og POI-kartlenker dokumenterer identitet, ikke nåværende offentlig adgang."
+  ],
+  "baselineOwnerBlob": "a48b5ab6ed74af5b0c89d504a45d29bee92c4bce"
+}

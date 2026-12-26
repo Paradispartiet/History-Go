@@ -96,7 +96,8 @@ class FakeMap {
   emit(name, event = {}) { for (const fn of [...(this.listeners.get(name) || [])]) fn(event); }
   isStyleLoaded() { return this.styleReady && !this.pendingTiles; }
   getStyle() { return { layers: [] }; }
-  queryRenderedFeatures() { return []; }
+  queryRenderedFeatures() { return this.renderedFeatures || []; }
+  project([lon, lat]) { return { x: (lon - 10.75) * 1000 + 3, y: (lat - 59.91) * 1000 + 4 }; }
   getLayer(id) { return this.layers.get(id) || null; }
   addLayer(layer) { this.layers.set(layer.id, layer); }
   removeLayer(id) { this.layers.delete(id); }
@@ -239,15 +240,18 @@ test("touchend plus click cannot open one map marker twice", () => {
   const opened = [];
   win.HGMap.setOnPlaceClick(id => opened.push(id));
   assert.equal((main.listeners.get("touchend") || []).length, 0);
+  const hit = { layer: { id: "hg-places-hit" }, properties: { id: "park", mapLod: "detail", coordinateTrust: "verified" }, geometry: { type: "Point", coordinates: [10.75, 59.91] } };
+  main.renderedFeatures = [hit];
   const event = {
-    features: [{ layer: { id: "hg-places-hit" }, properties: { id: "park" } }],
+    features: [hit],
     point: { x: 3, y: 4 },
     preventDefault() {},
-    originalEvent: { preventDefault() {}, stopPropagation() {} }
+    originalEvent: { pointerType: "touch", clientX: 103, clientY: 124, preventDefault() {}, stopPropagation() {} }
   };
   main.emit("touchend", event);
   main.emit("click", event);
-  assert.deepEqual(opened, ["park"]);
+  main.emit("click", event);
+  assert.deepEqual(opened, ["park"], "touchend and repeated native click open exactly once");
 });
 
 test("restart after Detaljert uses reliable Kart base and still renders dots with late place data", () => {
@@ -424,7 +428,7 @@ test("mobile native detail markers appear on the first view even without WebGL c
   assert.equal(native[0].element.style.opacity, "1");
   const opened = [];
   win.HGMap.setOnPlaceClick(id => opened.push(id));
-  native[0].element.emit("click", { preventDefault() {}, stopPropagation() {} });
+  native[0].element.emit("click", { pointerType: "touch", clientX: 122.5, clientY: 127.5, detail: 1, preventDefault() {}, stopPropagation() {} });
   assert.deepEqual(opened, ["park"], "touching the native marker opens its PlaceCard");
   assert.ok(main.getLayer("hg-places-dots"), "normal vector dot layer also remains available");
 });
