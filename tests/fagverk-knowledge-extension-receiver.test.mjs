@@ -122,3 +122,88 @@ test('portable editorial archive preserves both chains and prevents overwrites o
   assert.equal(restoreRegister(exportRegister(fresh),join(dir,'fresh-copy.sqlite')).counts.pending,1);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+
+import {inspectEditorialCandidate} from '../scripts/inspect-fagverk-editorial-candidate.mjs';
+function generalCandidate(){
+ const path=folder+'04-metoder-maling-modeller.json';
+ return {schema:'hg-fagverk-editorial-candidate-v1',status:'awaiting-independent-review',publicationAllowed:false,runtimeAllowed:false,canonicalWrites:0,base:{commit:'1'.repeat(40),chapter,section:'vit1-metoder-2',path,blob:blobHash(readFileSync(path))},title:'Synthetic general candidate',sources:[{id:'source-1',title:'Synthetic source',url:'https://example.invalid/source',locator:'1',observed:'2026-12-16',observation:'Synthetic observation'}],claims:[{id:'claim-1',text:'Synthetic claim',sourceIds:['source-1']}],article:[{id:'article-1',heading:'Synthetic heading 9fe17',text:'Synthetic text',claimIds:['claim-1']}],terms:[{id:'term-1',term:'Synthetic term 9fe17',definition:'Synthetic definition',claimIds:['claim-1']}],quiz:[{id:'quiz-1',question:'Synthetic question 9fe17?',options:['A','B','C','D'],answerIndex:1,explanation:'Synthetic answer',claimIds:['claim-1']}],scenarios:[{kind:'hypothetical-teaching-scenario',text:'Synthetic exercise',claimIds:['claim-1']}],limitations:['Synthetic only'],summary:{articleSections:1,terms:1,quiz:1,products:3,claims:1,sourcePages:1,quizOptions:4,scenarios:1}};
+}
+const candidateBytes=x=>Buffer.from(JSON.stringify(x));
+test('general candidate preflight supports a different section and non-RFC metadata, deterministic and never import-ready',()=>{
+ const x=generalCandidate(),bytes=candidateBytes(x),r=inspectEditorialCandidate(bytes);
+ assert.equal(r.status,'structural-preflight-passed');assert.equal(r.counts.products,3);assert.equal(r.sourceBytesReacquired,false);assert.equal(r.registerImportAllowed,false);assert.equal(r.publicationAllowed,false);assert.equal(r.canonicalWrites,0);assert.deepEqual(inspectEditorialCandidate(bytes),r);
+ const {receiptSha256,...body}=r;assert.equal(receiptSha256,hash(body));assert.equal(r.candidateSha256,createHash('sha256').update(bytes).digest('hex'));
+});
+test('general candidate fails closed on unsafe paths, permissions, references, accounting and answer errors',()=>{
+ for(const [mutate,pattern] of [
+  [x=>{x.runtimeAllowed=true},/Review-only/],
+  [x=>{x.registerImportAllowed=true},/envelope/],
+  [x=>{x.base.path='../outside.json'},/path/],
+  [x=>{x.base.section='absent-section'},/section/],
+  [x=>{x.sources[0].url='http://example.invalid'},/source metadata/],
+  [x=>{x.sources[0].url='https://user:pw@example.invalid'},/source metadata/],
+  [x=>{x.claims[0].sourceIds=['unknown']},/source reference/],
+  [x=>{x.article[0].claimIds=['unknown']},/claim reference/],
+  [x=>{x.terms[0].id=x.article[0].id},/Duplicate product identity/],
+  [x=>{x.quiz[0].options=['A',' a ','C','D']},/quiz options/],
+  [x=>{x.quiz[0].answerIndex=4},/quiz options/],
+  [x=>{x.summary.products=4},/accounting/],
+  [x=>{x.scenarios[0].kind='documented-case'},/scenario/]
+ ]){const x=generalCandidate();mutate(x);assert.throws(()=>inspectEditorialCandidate(candidateBytes(x)),pattern);}
+});
+test('general candidate distinguishes base drift and exact label matches from success',()=>{
+ const x=generalCandidate();x.base.blob='f'.repeat(40);assert.equal(inspectEditorialCandidate(candidateBytes(x)).status,'base-drift-reconciliation-required');
+ const y=generalCandidate();const module=JSON.parse(readFileSync(y.base.path,'utf8'));y.article[0].heading=module.sections.find(s=>s.id===y.base.section).title;const r=inspectEditorialCandidate(candidateBytes(y));assert.equal(r.status,'label-reconciliation-required');assert.deepEqual(r.exactLabelSubstringMatches,['article-1']);assert.equal(r.registerImportAllowed,false);
+});
+
+import {stageEditorialCandidate,inspectCandidateRegister} from '../scripts/register-fagverk-editorial-candidate.mjs';
+test('general staging preserves candidate bytes, deduplicates replay, appends revision and detects tampering',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hg-candidate-')),database=join(dir,'candidate.sqlite');
+ try{
+  const bytes=candidateBytes(generalCandidate()),a=stageEditorialCandidate(bytes,{database}),b=stageEditorialCandidate(bytes,{database});
+  assert.equal(a.status,'staged-for-editorial-review');assert.equal(b.status,'already-staged');assert.equal(a.head,b.head);assert.equal(b.receiptCount,1);
+  const rev=generalCandidate();rev.article[0].text='Revised synthetic text';const c=stageEditorialCandidate(candidateBytes(rev),{database});
+  assert.equal(c.sequence,2);assert.notEqual(c.head,a.head);
+  const r=inspectCandidateRegister(database);assert.equal(r.receiptCount,2);assert.equal(r.entries[0].candidateSha256,a.candidateSha256);assert.equal(r.productionRegisterImported,false);
+  const db=new DatabaseSync(database);assert.deepEqual(Buffer.from(db.prepare('SELECT candidate_bytes FROM candidate_receipts WHERE seq=1').get().candidate_bytes),bytes);db.exec("UPDATE candidate_receipts SET previous='broken' WHERE seq=2");db.close();
+  assert.throws(()=>inspectCandidateRegister(database),/Broken candidate receipt chain/);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('general staging refuses legacy register, in-repository destination and drift without writes',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hg-candidate-scope-')),legacy=join(dir,'legacy.sqlite'),fresh=join(dir,'fresh.sqlite');
+ try{
+  registerExtension(seal(fixture()),{database:legacy});const before=inspectRegister(legacy);
+  // Existing legacy file may be non-private; force private mode for identity test.
+  chmodSync(legacy,0o600);
+  assert.throws(()=>stageEditorialCandidate(candidateBytes(generalCandidate()),{database:legacy}),/Not a general candidate register/);
+  assert.deepEqual(inspectRegister(legacy),before);
+  assert.throws(()=>stageEditorialCandidate(candidateBytes(generalCandidate()),{database:resolve('candidate-forbidden.sqlite')}),/outside repository/);
+  const drift=generalCandidate();drift.base.blob='f'.repeat(40);
+  assert.throws(()=>stageEditorialCandidate(candidateBytes(drift),{database:fresh}),/requires reconciliation/);
+  assert.throws(()=>inspectCandidateRegister(fresh),/ENOENT/);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+import {chmodSync} from 'node:fs';
+import {resolve} from 'node:path';
+
+import {exportCandidateArchive,restoreCandidateArchive} from '../scripts/register-fagverk-editorial-candidate.mjs';
+test('candidate backup preserves two revisions and external digest, forbids overwrite and rejects resealed corruption',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hg-candidate-backup-')),source=join(dir,'source.sqlite'),dest=join(dir,'restore.sqlite'),bad=join(dir,'bad.sqlite');
+ try{
+  stageEditorialCandidate(candidateBytes(generalCandidate()),{database:source});
+  const rev=generalCandidate();rev.article[0].text='Second synthetic revision';
+  stageEditorialCandidate(candidateBytes(rev),{database:source});
+  const a=exportCandidateArchive(source);
+  assert.equal(a.receiptCount,2);
+  assert.throws(()=>restoreCandidateArchive(a.bytes,{database:dest,expectedSha256:'f'.repeat(64)}),/SHA-256/);
+  const r=restoreCandidateArchive(a.bytes,{database:dest,expectedSha256:a.sha256});
+  assert.equal(r.head,a.head);assert.equal(r.publicationAllowed,false);
+  assert.deepEqual(exportCandidateArchive(dest),a);assert.deepEqual(inspectCandidateRegister(dest),inspectCandidateRegister(source));
+  assert.throws(()=>restoreCandidateArchive(a.bytes,{database:dest,expectedSha256:a.sha256}),/EEXIST/);
+  const altered=JSON.parse(a.bytes.toString('utf8'));altered.rows[1].previous='f'.repeat(64);
+  const corrupted=Buffer.from(JSON.stringify(altered)+'\n');
+  assert.throws(()=>restoreCandidateArchive(corrupted,{database:bad,expectedSha256:createHash('sha256').update(corrupted).digest('hex')}),/Broken candidate receipt chain/);
+  restoreCandidateArchive(a.bytes,{database:bad,expectedSha256:a.sha256});
+  assert.deepEqual(exportCandidateArchive(bad),a);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
