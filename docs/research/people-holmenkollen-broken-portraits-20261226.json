@@ -26,7 +26,8 @@
       "data/runtime/people-all/part-003.json",
       "data/runtime/people-all/part-004.json",
       "data/runtime/people-all/part-005.json"
-    ]
+    ],
+    "civication_projection": "data/Civication/historyPeople_index.json"
   },
   "changes": "Only image and cardImage values pointing to absent assets are cleared. Existing initial placeholders remain. Names, identities, descriptions, years, places and working portraits are preserved.",
   "previous_request": {
@@ -51,7 +52,8 @@
     "unrelated_fields_preserved": "PASS",
     "generator_parity": "NOT_RUN",
     "final_head_ci": "NOT_RUN after shard-boundary correction",
-    "people_shards": "Exact stable serialization and 240000-byte shard algorithm replayed from scripts/build-place-open-payloads.mjs; ordered identities and non-image fields preserved"
+    "people_shards": "Exact stable serialization and 240000-byte shard algorithm replayed from scripts/build-place-open-payloads.mjs; ordered identities and non-image fields preserved",
+    "civication_index": "Exact toLightPerson omission of empty image/cardImage fields; four target rows only; all 1452 identities retained; full CI check pending"
   },
   "next": "Existing candidate workflow discovers lawful alternatives on merge, without approval or application."
 }
