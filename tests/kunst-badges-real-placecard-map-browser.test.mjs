@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Focused acceptance: actual History Go app, Kunst subbadge on PlaceCard,
-// Kunst MAIN badge on map pin; no authentication bypass in production.
+// Kunst MAIN badge fallback and reviewed gallery standard map-only icon;
+// no authentication bypass in production.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -24,6 +25,21 @@ for (const [id, image] of Object.entries(kunst.subBadgeImages)) {
 }
 const expectedCardImage = kunst.subBadgeImages.samtidskunst;
 const expectedMapImage = kunst.image;
+// Oslo Prosjektrom now has a separately reviewed map-only standard icon.
+// The category badge remains the real fallback below the art zoom threshold;
+// it must not be confused with the collectible underbadge on the PlaceCard.
+const iconTiers = read('data/places/map-icon-tiers.json');
+const assignment = iconTiers.assignments.filter(row => row.placeId === place.id);
+assert.equal(assignment.length, 1);
+assert.equal(assignment[0].type, 'art_gallery');
+assert.equal(assignment[0].review.status, 'source_verified');
+const standard = iconTiers.standardIcons.filter(row => row.type === assignment[0].type);
+assert.equal(standard.length, 1);
+assert.equal(standard[0].sourceKind, 'type-original');
+const expectedStandard = standard[0].src;
+assert.equal(expectedStandard, 'bilder/kart/typer/art_gallery-v1.webp');
+assert.ok(fs.statSync(path.join(root, expectedStandard)).size > 1000);
+
 
 const mime = {'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript',
   '.json':'application/json','.css':'text/css','.webp':'image/webp',
@@ -100,31 +116,64 @@ try {
         window.HGMap.setPlaces([p]);
         window.HGMap.refreshMarkers();
       },place);
+      // At close zoom the source-reviewed standard icon wins. The main
+      // badge is still loaded, but deliberately not painted at this zoom.
       await page.waitForFunction(expected => {
-        const img = document.querySelector(
-          '.hg-place-detail-marker[data-place-id="oslo_prosjektrom"] img.hg-place-detail-badge');
-        return img?.getAttribute('src') === expected && img.complete && img.naturalWidth > 0;
-      },expectedMapImage,{timeout:40000});
-      const mapBadge = await page.evaluate(() => {
-        const img=document.querySelector(
-          '.hg-place-detail-marker[data-place-id="oslo_prosjektrom"] img.hg-place-detail-badge');
-        return {src:img?.getAttribute('src'),naturalWidth:img?.naturalWidth,
-          parentId:img?.parentElement?.dataset.placeId};
-      });
-      assert.equal(mapBadge.src,expectedMapImage,viewport.tag + ': map pin must use Kunst MAIN badge');
-      assert.notEqual(mapBadge.src,card.src,viewport.tag + ': map badge must not use subbadge');
-      assert.equal(mapBadge.parentId,place.id);
-      // The card overlays the map on both form factors. Hide only the card
-      // inside this test before capturing pixels, so the screenshot depicts
-      // the actual MapLibre marker and not the overlapping PlaceCard text.
+        const marker = document.querySelector('.hg-place-detail-marker[data-place-id="oslo_prosjektrom"]');
+        const img = marker?.querySelector('img[data-place-map-standard="1"]');
+        const main = marker?.querySelector('img.hg-place-detail-badge');
+        return marker?.classList.contains('has-standard-map-icon') &&
+          img?.getAttribute('src') === expected && img.complete && img.naturalWidth > 0 &&
+          main?.complete && main.naturalWidth > 0 && getComputedStyle(main).display === 'none';
+      },expectedStandard,{timeout:40000});
+      const marker = page.locator('.hg-place-detail-marker[data-place-id="oslo_prosjektrom"]');
+      const standardImage = marker.locator('img[data-place-map-standard="1"]');
+      const markerImage = marker.locator('img.hg-place-detail-badge');
+      assert.equal(await markerImage.getAttribute('src'),expectedMapImage);
+      assert.equal(await page.locator('#placeCard .pc-map-logo[src="' + expectedStandard + '"]').count(),0,
+        viewport.tag + ': standard symbol must not appear as PlaceCard artwork');
+      // Hide only the overlaid card before capturing the actual map pixels.
       await page.evaluate(() => {
         const card = document.getElementById('placeCard');
         if (card) card.style.setProperty('display','none','important');
       });
-      const marker = page.locator('.hg-place-detail-marker[data-place-id="oslo_prosjektrom"]');
-      const markerImage = marker.locator('img.hg-place-detail-badge');
+      await standardImage.waitFor({state:'visible',timeout:40000});
+      assert.equal(await standardImage.isVisible(),true,viewport.tag + ': visible map-only standard icon');
+      assert.equal(await markerImage.isVisible(),false,viewport.tag + ': category badge yields to reviewed icon');
+      await standardImage.screenshot({path:path.join(out,viewport.tag+'-kunst-map-standard.png')});
+      // Below 11.5 the type icon is not painted; badges mode must visibly
+      // restore the actual Kunst MAIN badge instead of the PlaceCard subbadge.
+      await page.evaluate(p => {
+        window.HGMap.getMap().jumpTo({center:[p.lon,p.lat],zoom:11});
+        window.HGMap.refreshMarkers();
+      },place);
+      await page.waitForFunction(expected => {
+        const marker = document.querySelector('.hg-place-detail-marker[data-place-id="oslo_prosjektrom"]');
+        const img = marker?.querySelector('img.hg-place-detail-badge');
+        return marker?.classList.contains('has-category-badge') &&
+          img?.getAttribute('src') === expected && img.complete && img.naturalWidth > 0 &&
+          getComputedStyle(img).display !== 'none' && img.getBoundingClientRect().width > 0;
+      },expectedMapImage,{timeout:40000});
+      const mapBadge = await markerImage.evaluate(img => ({
+        src:img.getAttribute('src'),naturalWidth:img.naturalWidth,
+        parentId:img.parentElement?.dataset.placeId
+      }));
+      assert.equal(mapBadge.src,expectedMapImage,viewport.tag + ': map pin must use Kunst MAIN badge');
+      assert.notEqual(mapBadge.src,card.src,viewport.tag + ': map badge must not use subbadge');
+      assert.equal(mapBadge.parentId,place.id);
+      assert.equal(await markerImage.isVisible(),true);
+      assert.equal(await standardImage.isVisible(),false);
       await markerImage.screenshot({path:path.join(out,viewport.tag+'-kunst-map-pin.png')});
       await page.screenshot({path:path.join(out,viewport.tag+'-kunst-map-view.png')});
+      // Close zoom must restore the same reviewed type symbol, not retain a
+      // stale main badge or create a new PlaceCard icon.
+      await page.evaluate(p => {
+        window.HGMap.getMap().jumpTo({center:[p.lon,p.lat],zoom:16.5});
+        window.HGMap.refreshMarkers();
+      },place);
+      await standardImage.waitFor({state:'visible',timeout:40000});
+      assert.equal(await standardImage.getAttribute('src'),expectedStandard);
+      assert.equal(await markerImage.isVisible(),false);
       console.log(viewport.tag.toUpperCase() + '_KUNST_BADGE_BROWSER_PASS',JSON.stringify({card,mapBadge,pageErrors}));
     } catch (error) {
       const diag = await page.evaluate(() => ({
