@@ -6,6 +6,7 @@ on:
       - 'data/education/film_academy_knowledge_identity_review_phase36_v1.json'
       - 'scripts/film-knowledge-preview.mts'
       - 'data/education/film_academy_knowledge_source_v1.json'
+      - 'data/education/film_academy_knowledge_owner_decisions_phase39b_v1.json'
       - 'scripts/film-knowledge-registration-candidate.mts'
       - 'scripts/film-knowledge-registration.mts'
       - 'tests/film-knowledge-registration.test.mjs'
@@ -113,16 +114,22 @@ jobs:
           git diff --exit-code -- data/knowledge data/quiz data/fag data/education
           test -z "$(git status --porcelain --untracked-files=all -- data/knowledge data/quiz data/fag data/education)"
 
-      - name: Verify the ordinary generator registers the approved Film Knowledge source
+      - name: Verify pending Film candidates match preview and remain inactive
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import { readFileSync } from 'node:fs';
-          const preview = JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/film-registration-first.json','utf8'));
-          const approved = JSON.parse(readFileSync('data/education/film_academy_knowledge_source_v1.json','utf8'));
+          const read = path => JSON.parse(readFileSync(path,'utf8'));
+          const preview = read(process.env.RUNNER_TEMP+'/film-registration-first.json');
+          const candidate = read('data/education/film_academy_knowledge_source_v1.json');
+          const decisions = read('data/education/film_academy_knowledge_owner_decisions_phase39b_v1.json');
+          assert.equal(candidate.activation,'none');
+          assert.equal(preview.canonicalWriteAllowed,false);
+          assert.equal(decisions.activation,'none');
+          assert.equal(decisions.canonicalWriteAllowed,false);
           for (const [key,id] of [['units','knowledge_unit_id'],['concepts','concept_id'],['terms','term_id']]) {
             const sorted = rows => [...rows].sort((a,b)=>a[id].localeCompare(b[id],'en'));
-            assert.deepEqual(sorted(approved[key]),sorted(preview[key]));
+            assert.deepEqual(sorted(candidate[key]),sorted(preview[key]));
           }
           NODE
           node dist/scripts/knowledge-canonical-data.mjs --write
@@ -130,21 +137,15 @@ jobs:
           import assert from 'node:assert/strict';
           import { readFileSync } from 'node:fs';
           const read = path => JSON.parse(readFileSync(path,'utf8'));
-          const approved = read('data/education/film_academy_knowledge_source_v1.json');
+          const root = 'data/knowledge/';
+          const candidate = read('data/education/film_academy_knowledge_source_v1.json');
+          const supplemental = Object.values(read(root+'knowledge_manifest.json').runtime?.subjectCanonicalRegistries ?? {});
           for (const [file,key,id] of [['knowledge_units','units','knowledge_unit_id'],['concepts','concepts','concept_id'],['terms','terms','term_id']]) {
-            const actual = new Map(read('data/knowledge/'+file+'.generated.json')[key].map(row=>[row[id],row]));
-            for (const row of approved[key]) assert.deepEqual(actual.get(row[id]),row);
+            const files = [file+'.generated.json', ...supplemental.map(config=>config[file])];
+            const registered = new Set(files.flatMap(file=>read(root+file)[key].map(row=>row[id])));
+            for (const row of candidate[key]) assert.ok(!registered.has(row[id]),'Pending candidate unexpectedly registered: '+row[id]);
           }
           NODE
-          git diff --exit-code -- data/quiz/manifest.json
+          git diff --exit-code -- data/knowledge data/quiz data/fag data/education reports/knowledge-id-backfill.json
+          test -z "$(git status --porcelain --untracked-files=all -- data/knowledge data/quiz data/fag data/education reports/knowledge-id-backfill.json)"
           node dist/scripts/knowledge-canonical-data.mjs --check
-      - name: Package verified canonical register outputs
-        uses: actions/upload-artifact@v4
-        with:
-          name: film-knowledge-canonical-outputs
-          path: |
-            data/knowledge/knowledge_units.generated.json
-            data/knowledge/concepts.generated.json
-            data/knowledge/terms.generated.json
-            reports/knowledge-id-backfill.json
-          if-no-files-found: error
