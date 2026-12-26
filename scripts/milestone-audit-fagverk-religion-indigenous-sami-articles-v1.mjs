@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { auditReligionMilestoneRuntimeReferences } from './lib/religion-reading-activation.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -30,7 +31,6 @@ const NEW_METHOD_IDS = Object.freeze([
   'met_religion_survey_and_demography',
   'met_religion_cognitive_and_experimental_analysis'
 ]);
-const RUNTIME_ROOTS = Object.freeze(['js', 'data/integrations', 'data/historygo', 'data/religion']);
 const abs = (relative) => path.join(ROOT, relative);
 const read = (relative) => JSON.parse(fs.readFileSync(abs(relative), 'utf8'));
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
@@ -58,16 +58,7 @@ const editorialPayload = (article) => ({
   key_questions: article.key_questions,
   representation_guard: article.representation_guard
 });
-const walk = (relative) => {
-  if (!fs.existsSync(abs(relative))) return [];
-  const files = [];
-  for (const entry of fs.readdirSync(abs(relative), { withFileTypes: true })) {
-    const child = `${relative}/${entry.name}`;
-    if (entry.isDirectory()) files.push(...walk(child));
-    else if (/\.(?:js|mjs|cjs|ts|json|html)$/i.test(entry.name)) files.push(child);
-  }
-  return files;
-};
+
 const projection = (report) => ({
   schema: report.schema,
   version: report.version,
@@ -196,10 +187,9 @@ export function auditReligionIndigenousSamiArticles({ writeReport = false, check
     }
   }
 
-  const runtimeFiles = RUNTIME_ROOTS.flatMap(walk).sort();
-  const activationPattern = /data\/fagverk\/religion\/emneartikler|history_go_religion_topic_article_v1/i;
-  const runtimeReferences = runtimeFiles.filter((file) => activationPattern.test(fs.readFileSync(abs(file), 'utf8')));
-  assert(runtimeReferences.length === 0, `Religion-artiklene er aktivert i runtime før 72/72: ${runtimeReferences.join(', ')}`);
+  // The frozen milestone remains a historical report. Any live reader must
+  // independently pass the current final completion contract.
+  const runtimeReferences = auditReligionMilestoneRuntimeReferences(ROOT);
 
   const totalEditorialWordCount = Object.values(articleWordCounts).reduce((sum, value) => sum + value, 0);
   const qualityScores = Object.fromEntries(QUALITY_DIMENSIONS.map((dimension) => [dimension, Math.min(...articles.map((article) => article.quality_review.scores[dimension]))]));

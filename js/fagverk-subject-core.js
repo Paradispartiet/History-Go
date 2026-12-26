@@ -391,6 +391,21 @@
           ? [text(item.prompt)]
           : []
     }));
+    // Legacy psychology modules call their open-ended learning tasks "examples".
+    // Preserve the original records and expose only the explicit title/task shape
+    // as application tasks, not as worked solutions. Do not duplicate an existing task.
+    const taskKey = (item) => JSON.stringify([text(item?.task), list(item?.prompts).map(text)]);
+    const existingTaskKeys = new Set(normalized.applicationTasks.map(taskKey));
+    for (const example of list(normalized.examples)) {
+      const title = text(example?.title);
+      const task = text(example?.task);
+      if (!title || !task || !list(example?.claimIds).length) continue;
+      const projected = { ...example, task: title, prompts: [task] };
+      const key = taskKey(projected);
+      if (existingTaskKeys.has(key)) continue;
+      existingTaskKeys.add(key);
+      normalized.applicationTasks.push(projected);
+    }
     normalized.causalFramework = unique(list(normalized.causalFramework).map(text));
     normalized.historiographicalDebate = normalized.historiographicalDebate && typeof normalized.historiographicalDebate === 'object'
       ? {
@@ -436,6 +451,10 @@
     let merged = { ...data };
     const modules = await Promise.all(list(data?.moduleFiles).map(fetchJson));
     for (const module of modules) merged = mergeChapterPayload(merged, module);
+    // Modules contribute content, not the canonical identity or heading of their parent.
+    for (const key of ['id', 'chapter_id', 'title', 'subtitle']) {
+      if (data?.[key] != null) merged[key] = data[key];
+    }
 
     const claimsFile = firstText(data?.claimsFile, chapter?.claimsFile);
     if (claimsFile) {

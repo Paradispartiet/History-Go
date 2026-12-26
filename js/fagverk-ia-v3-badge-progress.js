@@ -116,7 +116,7 @@
   async function init() {
     const params = new URLSearchParams(global.location.search);
     const subjectId = text(params.get('subject'));
-    if (!subjectId || params.get('domain') || params.get('emne') || params.get('chapter')) return;
+    if (!subjectId || params.get('domain') || params.get('emne') || params.get('chapter') || params.has('academic') || params.has('specialization')) return;
 
     try {
       const model = await MODEL.load(subjectId);
