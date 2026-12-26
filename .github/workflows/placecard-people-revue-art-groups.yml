@@ -1,0 +1,34 @@
+name: PlaceCard revue art People data QA
+
+on:
+  pull_request:
+    paths:
+      - 'data/places/scenekunst/oslo/places_scenekunst/chat_noir.json'
+      - 'data/places/scenekunst/oslo/places_scenekunst/folketeateret.json'
+      - 'data/places/scenekunst/oslo/places_scenekunst/edderkoppen_scene.json'
+      - 'data/places/kunst/oslo/places_kunst/nasjonalmuseet.json'
+      - 'data/runtime/place-open/chat_noir.json'
+      - 'data/runtime/place-open/folketeateret.json'
+      - 'data/runtime/place-open/edderkoppen_scene.json'
+      - 'data/runtime/place-open/nasjonalmuseet.json'
+      - 'tests/placecard-people-revue-art-groups.test.mjs'
+      - '.github/workflows/placecard-people-revue-art-groups.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: revue-art-people-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/placecard-people-revue-art-groups.test.mjs
