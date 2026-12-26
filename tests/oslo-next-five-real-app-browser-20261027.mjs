@@ -174,7 +174,14 @@ try{
    if(id==='tollpakkhuset'){
     const place=placesById.get(id);
     await page.waitForFunction(src=>{const img=document.querySelector('#fagverkPlaceImage');return img?.complete&&img.naturalWidth===1536&&img.currentSrc.endsWith('/'+src);},place.image,{timeout:20000});
-    const source=page.locator('main a[href="'+place.imageMeta.sourcePage+'"]');assert.ok(await source.count()>0,'Fagverk photo source unavailable');
+    for(const field of ['image','frontImage']){
+     const m=place[field+'Meta'];
+     const credit=page.locator('main .hg-active-photo-credit').filter({has:page.locator('a[href="'+m.sourcePage+'"]')});
+     assert.equal(await credit.count(),1,'exact Fagverk photo source row '+field);
+     assert.ok(await credit.isVisible(),'Fagverk photo source unavailable '+field);
+     assert.ok((await credit.innerText()).includes(m.creator)&& (await credit.innerText()).includes(m.transformation));
+     assert.equal(await credit.getByRole('link',{name:m.license,exact:true}).getAttribute('href'),m.licenseUrl);
+    }
    }
    assert.deepEqual(errors,[],id+'/'+width+' JavaScript errors in app');
    results.push({id,width,status:'passed',question});
