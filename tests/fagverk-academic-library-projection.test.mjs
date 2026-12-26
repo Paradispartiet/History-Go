@@ -137,3 +137,72 @@ test('legacy chapter hydration preserves actual Film & TV chapter heading and so
  assert.deepEqual(Array.from(hydrated.claims,c=>c.id),claims.claims.map(c=>c.id));
  assert.deepEqual(Array.from(hydrated.sources,s=>s.id),claims.sources.map(s=>s.id));
 });
+
+test('legacy examples with explicit learning tasks project once without altering worked examples', async()=>{
+ const context={};context.globalThis=context;vm.createContext(context);
+ vm.runInContext(fs.readFileSync(path.join(root,'js/fagverk-subject-core.js'),'utf8'),context);
+ const core=context.HGFagverkSubjectCore;
+ const sourceExample={title:'Compare cues',task:'Explain alternative hypotheses.',claimIds:['claim-a']};
+ const duplicateExisting={title:'Compare data',task:'Name the source limitation.',claimIds:['claim-b']};
+ const existingTask={task:'Compare data',prompts:['Name the source limitation.'],claimIds:['claim-b']};
+ const worked={title:'Worked analysis',situation:'Defined scenario',analysis:['First step','Second step']};
+ const data={
+  'parent':{id:'parent',title:'Parent',moduleFiles:['m1','m2'],applicationTasks:[existingTask],workedExamples:[worked]},
+  'm1':{examples:[sourceExample,duplicateExisting,{title:'Unrelated sample',scenario:'Not a task'},{title:'No evidence task',task:'Ignore me'}]},
+  'm2':{examples:[sourceExample]}
+ };
+ const before=JSON.stringify(data);
+ const h=await core.hydrateChapter({file:'parent'},async p=>data[p]);
+ assert.equal(JSON.stringify(data),before,'authored payload never mutated');
+ assert.equal(h.examples.length,5);
+ assert.equal(h.applicationTasks.length,2);
+ assert.deepEqual(JSON.parse(JSON.stringify(h.applicationTasks[0])),existingTask);
+ assert.deepEqual(JSON.parse(JSON.stringify(h.applicationTasks[1])),{...sourceExample,task:sourceExample.title,prompts:[sourceExample.task]});
+ assert.deepEqual(JSON.parse(JSON.stringify(h.workedExamples)),[worked]);
+});
+
+test('all six existing psychology chapters expose 30 previously hidden learning tasks without losing authored rows',async()=>{
+ const context={};context.globalThis=context;vm.createContext(context);
+ vm.runInContext(fs.readFileSync(path.join(root,'js/fagverk-subject-core.js'),'utf8'),context);
+ const core=context.HGFagverkSubjectCore;
+ const read=async p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+ const slugs=['psykisk-helse-institusjoner-og-behandling','fagtradisjoner-teori-og-sinnet','utvikling-oppvekst-og-laring','kognisjon-folelser-og-atferd','sosialpsykologi-normalitet-og-stigma','traume-krise-resiliens-og-omsorg'];
+ let count=0;
+ for(const slug of slugs){
+  const file='data/fagverk/psykologi/'+slug+'.json';
+  const parent=await read(file);
+  const modules=await Promise.all(parent.moduleFiles.map(read));
+  const rows=[...parent.examples||[],...modules.flatMap(m=>m.examples||[])];
+  const h=await core.hydrateChapter({file},read);
+  assert.equal(h.id,parent.id);assert.equal(h.title,parent.title);
+  assert.deepEqual(JSON.parse(JSON.stringify(h.examples||[])),rows);
+  assert.equal(h.applicationTasks.length,rows.length,slug);
+  for(let i=0;i<rows.length;i++){
+   assert.equal(h.applicationTasks[i].task,rows[i].title);
+   assert.deepEqual(Array.from(h.applicationTasks[i].prompts),[rows[i].task]);
+   assert.deepEqual(Array.from(h.applicationTasks[i].claimIds),rows[i].claimIds);
+  }
+  assert.equal(h.workedExamples.length,0);
+  count+=rows.length;
+ }
+ assert.equal(count,30);
+});
+
+test('existing Film, Nature and Literature worked examples and application tasks remain unchanged',async()=>{
+ const context={};context.globalThis=context;vm.createContext(context);
+ vm.runInContext(fs.readFileSync(path.join(root,'js/fagverk-subject-core.js'),'utf8'),context);
+ const core=context.HGFagverkSubjectCore;
+ const read=async p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+ const files=['data/fagverk/film_tv/kinoer-visningssteder-og-publikum.json','data/fagverk/natur/okosystem_mangfold_habitat.json','data/fagverk/litteratur/lesekultur_bokdeling_offentlighet.json'];
+ for(const file of files){
+  const parent=await read(file);
+  const modules=await Promise.all((parent.moduleFiles||[]).map(read));
+  const worked=[...(parent.workedExamples||[]),...modules.flatMap(m=>m.workedExamples||[])];
+  const tasks=[...(parent.applicationTasks||[]),...modules.flatMap(m=>m.applicationTasks||[])];
+  const h=await core.hydrateChapter({file},read);
+  assert.equal(h.workedExamples.length,worked.length,file);
+  assert.equal(h.applicationTasks.length,tasks.length,file);
+  assert.deepEqual(Array.from(h.workedExamples,w=>w.title),worked.map(w=>w.title));
+  assert.deepEqual(Array.from(h.applicationTasks,w=>w.task),tasks.map(w=>w.task||w.title));
+ }
+});
