@@ -11,21 +11,24 @@ const IDS=[
  'palehaven_paleet',
  'avisen_tiden_radhusgata_10',
  'egertorget',
- 'mustadgarden_kongens_gate_3'
+ 'mustadgarden_kongens_gate_3',
+ 'tollpakkhuset'
 ];
 const placePaths={
  kontraskjaeret:'data/places/historie/oslo/places_historie_oslo_oppdag_kvadraturen_batch_04/kontraskjaeret.json',
  palehaven_paleet:'data/places/historie/oslo/places_historie_oslo_oppdag_kvadraturen_batch_04/palehaven_paleet.json',
  avisen_tiden_radhusgata_10:'data/places/historie/oslo/places_historie_oslo_oppdag_kvadraturen_hovedstaden_batch_01/avisen_tiden_radhusgata_10.json',
  egertorget:'data/places/by/oslo/places_by_oslo_oppdag_kvadraturen_batch_03/egertorget.json',
- mustadgarden_kongens_gate_3:'data/places/historie/oslo/places_historie_oslo_oppdag_kvadraturen_art_sites_batch_01/mustadgarden_kongens_gate_3.json'
+ mustadgarden_kongens_gate_3:'data/places/historie/oslo/places_historie_oslo_oppdag_kvadraturen_art_sites_batch_01/mustadgarden_kongens_gate_3.json',
+ tollpakkhuset:'data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_04/tollpakkhuset.json'
 };
 const targets=IDS;
 const manifest=JSON.parse(fs.readFileSync('data/quiz/manifest.json','utf8'));
-assert.equal(IDS.length,5);
-assert.equal(new Set(IDS).size,5);
+assert.equal(IDS.length,6);
+assert.equal(new Set(IDS).size,6);
 
 const quizById=new Map();
+const placesById=new Map();
 for(const id of targets){
  const files=[...new Set([...(manifest.sets||[]),...(manifest.targets||[])]
    .filter(entry=>entry.targetId===id && entry.file?.startsWith('data/quiz/'))
@@ -43,6 +46,12 @@ for(const id of targets){
  const live=JSON.parse(fs.readFileSync('data/runtime/place-open/'+id+'.json','utf8')).place;
  assert.equal(place.id,id);
  assert.equal(live.id,id);
+ placesById.set(id,place);
+ if(id==='tollpakkhuset'){
+  for(const k of ['image','imageMeta','frontImage','frontImageMeta','objects','productions']) assert.deepEqual(live[k],place[k],id+' stale runtime '+k);
+  assert.notEqual(place.imageMeta.sourceSha256,place.frontImageMeta.sourceSha256);
+  assert.notEqual(place.imageMeta.sourcePage,place.frontImageMeta.sourcePage);
+ }
  assert.equal(live.image||live.cardImage,place.image||place.cardImage,id+' stale Place-open image');
  assert.ok(place.fagverk?.article?.length>=3,id+' missing Fagverk article');
 }
@@ -69,6 +78,34 @@ const reportDir=path.join(ROOT,'artifacts','oslo-next-five-browser');
 fs.mkdirSync(reportDir,{recursive:true});
 let browser;
 const results=[];
+// New regression coverage for the four independently corrected documentary
+// bindings. This extends the existing real-app suite; no gates are relaxed.
+async function checkTollpakkhusetPhotos(page,place,mobile,width){
+ const expected=[['image','imageMeta','#pcHeaderImage',1536,1024,/^Forstørr toppbilde/],['frontImage','frontImageMeta','#pcFrontImage',1024,1536,/^Forstørr frontbilde/]];
+ for(const [field,metadata,selector,w,h,label] of expected){
+  await page.waitForFunction(({selector,src,w,h})=>{const img=document.querySelector(selector);return img?.complete&&img.naturalWidth===w&&img.naturalHeight===h&&img.currentSrc.endsWith('/'+src);},{selector,src:place[field],w,h},{timeout:20000});
+  await page.getByRole('button',{name:label}).click({timeout:15000});
+  const viewer=page.locator('#pcImageViewer[open]');await viewer.waitFor({state:'visible',timeout:15000});
+  const cap=viewer.locator('#pcImageCaption'), meta=place[metadata];
+  const text=await cap.innerText();assert.ok(text.includes(meta.caption)&&text.includes(meta.creator),field+' caption and author must be visible');
+  const original=cap.getByRole('link',{name:'Originalfoto',exact:true});assert.ok(await original.isVisible());assert.equal(await original.getAttribute('href'),meta.sourcePage);
+  const license=cap.getByRole('link',{name:meta.license,exact:true});assert.ok(await license.isVisible());assert.equal(await license.getAttribute('href'),meta.licenseUrl);
+  assert.ok(text.includes(meta.transformation),field+' crop disclosure unavailable');
+  if(mobile) await viewer.getByRole('button',{name:'Lukk',exact:true}).tap({timeout:10000});else await page.keyboard.press('Escape');
+  await viewer.waitFor({state:'hidden',timeout:15000});
+ }
+ for(const [iconId,kind,item] of [['pcObjectsIcon','objects',place.objects[0]],['pcCategoryCollectionIcon','productions',place.productions[0]]]){
+  const actions=[`#placeCard [data-pc-editorial-round="${iconId}"] button`,`#placeCard [data-pc-round-gallery-item="${iconId}"]`,`#placeCard #${iconId}`];
+  // Both current editorial slots and legacy collection controls represent the
+  // same real interaction. A hidden source node is not considered visible.
+  await page.waitForFunction(selectors=>selectors.some(s=>[...document.querySelectorAll(s)].some(el=>{const r=el.getBoundingClientRect();return !el.hidden&&getComputedStyle(el).visibility==='visible'&&r.width>0&&r.height>0;})),actions,{timeout:30000});
+  const action=page.locator(actions.map(s=>s+':visible').join(',')).first();await action.click({timeout:18000});
+  const popup=page.locator('.hg-popup.placecard-round-popup.visible');await popup.waitFor({state:'visible',timeout:15000});
+  await page.waitForFunction(({src})=>[...document.querySelectorAll('.hg-popup.placecard-round-popup.visible img')].some(img=>img.complete&&img.naturalWidth>0&&img.currentSrc.endsWith('/'+src)),{src:item.image},{timeout:20000});
+  await popup.screenshot({path:path.join(reportDir,'tollpakkhuset-'+width+'-'+kind+'.png')});
+  await popup.locator('[data-close-popup]').click();await popup.waitFor({state:'detached',timeout:15000});
+ }
+}
 try{
  browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  for(const id of targets)for(const [width,height,mobile] of [[390,844,true],[1440,960,false]]){
@@ -99,6 +136,7 @@ try{
      const overflow=await page.locator('#pcTitle').evaluate(el=>el.scrollWidth>el.clientWidth+3);
      assert.ok(!overflow,id+' mobile title overflow');
    }
+   if(id==='tollpakkhuset') await checkTollpakkhusetPhotos(page,placesById.get(id),mobile,width);
    await page.locator('#placeCard').screenshot({path:path.join(reportDir,id+'-'+width+'-placecard.png')});
    const flip=page.locator('#pcFrontCardFlip'),bb=await flip.boundingBox();
    assert.ok(bb,id+'/'+width+' flip control not visible');
@@ -133,6 +171,11 @@ try{
    assert.ok(await page.locator('#fagverkPlaceUnfinished').isHidden(),id+' Fagverk fallback active');
    assert.ok(await page.locator('#fagverkPlaceArticleSection').isVisible(),id+' Fagverk article absent');
    assert.ok(await page.locator('#fagverkPlaceError').isHidden(),id+' Fagverk rendered error');
+   if(id==='tollpakkhuset'){
+    const place=placesById.get(id);
+    await page.waitForFunction(src=>{const img=document.querySelector('#fagverkPlaceImage');return img?.complete&&img.naturalWidth===1536&&img.currentSrc.endsWith('/'+src);},place.image,{timeout:20000});
+    const source=page.locator('main a[href="'+place.imageMeta.sourcePage+'"]');assert.ok(await source.count()>0,'Fagverk photo source unavailable');
+   }
    assert.deepEqual(errors,[],id+'/'+width+' JavaScript errors in app');
    results.push({id,width,status:'passed',question});
    console.log('PASS',id,width,'PlaceCard/photo/QuizCard/fullquiz/Fagverk');
@@ -150,5 +193,5 @@ try{
 }
 const failures=results.filter(x=>x.status==='failed');
 console.log(JSON.stringify({targets:IDS,checks:results.length,passed:results.length-failures.length,failed:failures.length}));
-assert.equal(results.length,10);
+assert.equal(results.length,12);
 assert.equal(failures.length,0,failures.map(x=>x.id+'/'+x.width+': '+x.message).join('\n'));
