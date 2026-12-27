@@ -20,8 +20,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "527231b82ab0c5217fa79f1ad9edde5875558736866242ff0b7208695a1aa9ff",
-    "popupDesc": "2c263176a5b7d367986987fab9cc02687107dc8ae78906181318b364aa0967b8"
+    "desc": "a5f0497aef44aecf3a338d1eaac975ae150fa1eb0c9e93ce73fef1c4a005c37d",
+    "popupDesc": "2916edc22738fd892c37a2019d7bda2fc46f6802673c9037406f1a30250ed750"
   },
   "claims": [
     {
@@ -110,6 +110,42 @@
       "claimKind": "temporal",
       "evidenceMode": "explicit",
       "temporalStatus": "planned"
+    },
+    {
+      "id": "claim_criciuma_biblioteca_donatila_borba_hovedsete2026",
+      "claim": "I reportasjen 29. oktober 2026 beskrives biblioteket ved FCCs hovedsete i Rua Coronel Pedro Benedet siden 2024; FCC-lederen intervjues om biblioteket.",
+      "sourceUrl": "https://engeplus.com.br/noticia/biblioteca-publica-de-criciuma-reune-25-mil-livros-em-acervo-saiba-como-utilizar",
+      "sourceLocation": "29/10/2026, avsnittet om plassering ved FCCs hovedsete",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-27",
+      "status": "verified",
+      "claimKind": "identity",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_criciuma_biblioteca_donatila_borba_fcc_adresse",
+      "claim": "FCCs enhetsliste oppgir Rua Coronel Pedro Benedet 269 for Biblioteca Municipal Donatila Borba.",
+      "sourceUrl": "https://fcc.criciuma.sc.gov.br/unidades",
+      "sourceLocation": "Oppføringen Biblioteca Municipal Donatila Borba",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-27",
+      "status": "verified",
+      "claimKind": "identity",
+      "evidenceMode": "explicit",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_criciuma_biblioteca_donatila_borba_portal_adresse",
+      "claim": "Kommunens åpenhetsportal, side 6, oppgir Rua Visconde de Cairú 1127 for Biblioteca Municipal Donatila Borba.",
+      "sourceUrl": "https://transparencia.criciuma.sc.gov.br/unidades?page=6&url=unidades",
+      "sourceLocation": "Oppføringen Biblioteca Municipal Donatila Borba",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-27",
+      "status": "verified",
+      "claimKind": "identity",
+      "evidenceMode": "explicit",
+      "temporalStatus": "current"
     }
   ],
   "sentenceCoverage": {
@@ -117,19 +153,14 @@
       {
         "sentence": 1,
         "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_borba"
+          "claim_criciuma_biblioteca_donatila_borba_borba",
+          "claim_criciuma_biblioteca_donatila_borba_dikt"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_verk"
-        ]
-      },
-      {
-        "sentence": 3,
-        "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_gjenapning"
+          "claim_criciuma_biblioteca_donatila_borba_samling"
         ]
       }
     ],
@@ -137,32 +168,31 @@
       {
         "sentence": 1,
         "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_dikt"
+          "claim_criciuma_biblioteca_donatila_borba_borba"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_borba"
+          "claim_criciuma_biblioteca_donatila_borba_verk"
         ]
       },
       {
         "sentence": 3,
         "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_verk"
+          "claim_criciuma_biblioteca_donatila_borba_dikt"
         ]
       },
       {
         "sentence": 4,
         "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_dikt"
+          "claim_criciuma_biblioteca_donatila_borba_borba"
         ]
       },
       {
         "sentence": 5,
         "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_samling",
-          "claim_criciuma_biblioteca_donatila_borba_borba"
+          "claim_criciuma_biblioteca_donatila_borba_samling"
         ]
       },
       {
@@ -180,25 +210,32 @@
       {
         "sentence": 8,
         "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_samling"
+          "claim_criciuma_biblioteca_donatila_borba_gjenapning"
         ]
       },
       {
         "sentence": 9,
         "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_gjenapning"
+          "claim_criciuma_biblioteca_donatila_borba_sted"
         ]
       },
       {
         "sentence": 10,
         "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_sted"
+          "claim_criciuma_biblioteca_donatila_borba_plan"
         ]
       },
       {
         "sentence": 11,
         "claimIds": [
-          "claim_criciuma_biblioteca_donatila_borba_plan"
+          "claim_criciuma_biblioteca_donatila_borba_hovedsete2026"
+        ]
+      },
+      {
+        "sentence": 12,
+        "claimIds": [
+          "claim_criciuma_biblioteca_donatila_borba_fcc_adresse",
+          "claim_criciuma_biblioteca_donatila_borba_portal_adresse"
         ]
       }
     ]
@@ -206,16 +243,16 @@
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-17",
+      "reviewedAt": "2026-12-27",
       "reviewer": "Dot",
-      "notes": "Påstandene er avgrenset til navngitte kilder. Rapportert beholdning, historiske hendelser og plan er skilt."
+      "notes": "Påstandene er avgrenset til navngitte kilder. Rapportert beholdning, historiske hendelser og plan er skilt. Redaksjonell revisjon 27.12: verifisert mot eksisterende godkjente claim-tekster og kildeplasseringer; ingen ny ekstern faktadatering eller endrede claims. Setningskoblingene er fornyet. Datert 29.10.2026-intervju og to samtidige offentlige enhetsoppføringer skilt fra hverandre; dokumenterer sprikende adresser, ikke en bekreftet inngang, fysisk adgang eller ny lokasjon."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-17",
+      "reviewedAt": "2026-12-27",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Setningsbelegg gjennomgått; teksten gir ingen veiledning om en ubekreftet publikumsinngang."
+      "notes": "Setningsbelegg gjennomgått; teksten gir ingen veiledning om en ubekreftet publikumsinngang. Revisjon 27.12: Flytter bærende idé fra bokliste til Donatila Borbas egen lesekultur og lokale forfattere; tydelig tidsstatus for samling og flytteplan. Bevarer quiz-readiness, identitet og kildeavgrensninger. Kun redaksjonell bruk av verifisert claim-register; ingen udokumenterte påstander."
     }
   },
   "quizReadiness": {
@@ -297,10 +334,10 @@
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-17",
+    "sourceVerifiedAt": "2026-12-27",
     "claimsVerified": {
-      "verified": 7,
-      "total": 7
+      "verified": 10,
+      "total": 10
     },
     "factualReview": "passed",
     "editorialReview": "passed",

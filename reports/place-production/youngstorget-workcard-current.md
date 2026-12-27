@@ -57,3 +57,7 @@ Merge PR #5316 og verifiser at GitHub viser den som merget og at `main` peker p�
 ## Revisjon 2026-12-26 (pågående)
 
 Main e77d53798f6af9252eec8bcdc5d9579d9e6a22bb; bevar all hovedgrenens generelle PlaceCard-layout, bildehashes, kontekstgrupper og øvrige steder. Kurater People og Objects som ordinære samlinger; Related som navigasjon. Arkiver Per Palle Storm-original og to utsnitt uten aktivering. Tidligere QA er historisk, ikke godkjenning av den nye revisjonen. Preflight-hasher oppdatert. Gjenstående: deterministisk rebuild, visuell QA og manglende medlemsbilder.
+
+## Integreringsrettelse 2026-12-27
+
+K2 (avgrenset data-/visningsregresjon). Chromium 390 px viste 1280×433 header, 500×678 frontImage, to lastede samlingsbilder og ingen sidekolonne/overflow; engelskspråklig runtime viste People ved arbeiderbevegelsens avsnitt. Nettlesertesten skal kontrollere begge språk og riktig samlings-ID. Oppdater quizens kildeproveniens og regelfilbevis mot fresh main. Ikke fullsteds-closeout: tre medlemsbilder og eventuell kartikon-/quizflip-sluttkontroll avventer.

@@ -259,7 +259,9 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
 .pc-object-context,
 .pc-object-credit{display:block;white-space:normal;line-height:1.5;margin:7px 0;font-size:13px;}
 .pc-object-credit{font-size:12px;opacity:.82;}
-.pc-object-source{display:inline-block;margin-top:4px;text-decoration:underline;font-size:13px;}
+.pc-object-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;}
+.pc-object-credit a:focus-visible,.pc-object-source:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
+.pc-object-source{display:inline-block;margin-top:4px;color:inherit;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;font-size:13px;}
 @media (max-width:520px){
   .pc-object-member{grid-template-columns:minmax(65px,90px) minmax(0,1fr);padding:9px;gap:9px;}
   .pc-object-member-media > img.pc-person-img.pc-object-member-image{max-width:100% !important;}

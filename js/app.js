@@ -130,12 +130,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Leksikon-hubben rendrer Wonderkammer-rader med data-wonderkammer-entry;
     // entry-handleren må derfor være lastet før brukeren kan klikke dem.
     await safeRun("loadWonderkammerEntry", () => loadScriptOnce("js/ui/wonderkammer-entry.js"));
-    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1-20261214-badge-identity1-details-pt1-tasks-pt1-place-label-v922"));
+    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1-20261214-badge-identity1-details-pt1-tasks-pt1-place-label-v922-criciuma-header-pt-v1044"));
     await safeRun("loadPlaceCardReader", () => loadScriptOnce("js/ui/place-card-reader.js?v=20261102-visible-layout6"));
     await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261225-unified-area-v14-place-label-v922"));
     await safeRun("loadMicroPlaceCard", () => loadScriptOnce("js/ui/micro-place-card.js"));
     await safeRun("loadPlacePopupV2", () => loadScriptOnce("js/ui/place-popup-v2.js"));
-    await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js?v=20261225-criciuma-details-pt2-media-pt1"));
+    await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js?v=20261225-criciuma-details-pt2-media-pt1-source-figure-v984"));
 
     // Leksikon-runtime: leksikon_loader.js definerer window.HGLeksikon og patcher
     // window.openPlaceCard, så den må lastes etter place-card.js (som definerer
@@ -157,8 +157,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     // window.openPlaceCard, og før brukeren rekker å åpne et sted.
     await safeRun("loadEpokerRuntime", () => loadScriptOnce("js/epoker-runtime.js"));
     await safeRun("loadTimeResolver", () => loadScriptOnce("js/time-resolver.js"));
-    await safeRun("loadPlaceCardEpoke", () => loadScriptOnce("js/ui/place-card-epoke.js?v=20261226-place-label-v922"));
-    await safeRun("loadPlaceCardStatusSurface", () => loadScriptOnce("js/ui/place-card-status-surface.js?v=20261102-visible-layout6-details-pt3-remount1-place-label-v922"));
+    await safeRun("loadPlaceCardEpoke", () => loadScriptOnce("js/ui/place-card-epoke.js?v=20261226-place-label-v922-criciuma-header-pt-v1044"));
+    await safeRun("loadPlaceCardStatusSurface", () => loadScriptOnce("js/ui/place-card-status-surface.js?v=20261102-visible-layout6-details-pt3-remount1-place-label-v922-source-figure-v984-map-credit1"));
 
     await safeRun("LayerManager.init", () => window.LayerManager?.init?.());
     await safeRun("bottomSheetController.init", () => window.bottomSheetController?.init?.());
@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Disse lastes fra app-entry for å slippe å gjøre index.html mer skjør.
     await safeRun("loadBootFast", () => loadScriptOnce("js/boot-fast.js"));
-    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261214-quiz-target1"));
+    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261214-quiz-target1-centered-place-v987"));
     await safeRun("loadAppRouter", () => loadScriptOnce("js/router/AppRouter.js"));
 
     // Critical boot gjør bare index brukbar: kart + places_index + markører.

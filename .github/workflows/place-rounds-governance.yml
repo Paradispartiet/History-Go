@@ -20,6 +20,7 @@ on:
       - "js/ui/place-popup-shortcuts.js"
       - "css/place-popup-shortcuts.css"
       - "tests/place-rounds-visual-collections.test.mjs"
+      - "tests/place-collection-image-credit-browser.test.mjs"
       - "tests/vg-huset-collections-browser-audit.test.mjs"
       - "tests/vg-huset-visual-grid-browser.test.mjs"
       - "tests/vg-huset-quizcard.test.mjs"
@@ -145,6 +146,8 @@ jobs:
           node --check js/ui/place-popup-tabs.js
           node --check js/ui/nature-detailed-map.js
           node --test tests/place-rounds-visual-collections.test.mjs tests/place-rounds-grid-exclusivity.test.mjs tests/place-rounds-fill-layout.test.mjs tests/place-card-profile-schema.test.mjs tests/christiania-torv-placecard-collections-v2.test.mjs tests/bankplassen-place-completion-v1.test.mjs tests/nature-detailed-map.test.mjs
+          node tests/place-collection-image-credit-browser.test.mjs
+          HG_BROWSER_ENGINE=webkit node tests/place-collection-image-credit-browser.test.mjs
           node tests/vg-huset-collections-browser-audit.test.mjs
           node tests/vg-huset-visual-grid-browser.test.mjs
           HG_BROWSER_ENGINE=webkit node tests/vg-huset-collections-browser-audit.test.mjs

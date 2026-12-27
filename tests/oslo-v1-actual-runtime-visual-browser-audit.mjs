@@ -15,6 +15,7 @@ const allIds=["groruddammen","svartdalen","alnaparken","alna_bryn",
  "blaa","rockefeller","john_dee","sentrum_scene"];
 const ids=process.env.HG_VISUAL_PLACES ? process.env.HG_VISUAL_PLACES.split(",") : allIds;
 if (!ids.length || ids.some(id=>!allIds.includes(id))) throw Error("Unknown visual audit Place ID");
+const approvedMapArt=new Map(JSON.parse(fs.readFileSync("data/places/map-logos.json","utf8")).approved.map(entry=>[entry.placeId,entry.src]));
 const places=ids.map(id=>{
  const file="data/runtime/place-open/"+id+".json";
  const item=JSON.parse(fs.readFileSync(file,"utf8")).place;
@@ -136,6 +137,29 @@ try{
         title.left>=hero.left-1 && title.right<=hero.right+1,
        hero:get("#pcHeaderImage"),portrait:get("#pcFrontImage"),quiz:get("#pcQuizCardImage")};
      });
+     // Test the real canonical PlaceCard, not merely the standalone sticky fixture.
+     // Derive the expected artwork independently from the committed approved register.
+     const expectedArt=approvedMapArt.get(place.id)||"";
+     try {
+      await page.waitForFunction(({id,src})=>{
+       const card=document.getElementById("placeCard"),shell=card?.querySelector(".pc-sheet-shell");
+       if(shell?.dataset.placeId!==id)return false;
+       const illustrations=Array.from(card.querySelectorAll(".pc-map-logo"));
+       if(!src)return illustrations.length===0;
+       const art=illustrations[0],row=card.querySelector("#pcHeaderHero .pc-title-row");
+       return illustrations.length===1&&!!row&&art.parentElement===row&&!art.hidden&&art.complete&&art.naturalWidth>0&&art.getAttribute("src")===src;
+      },{id:place.id,src:expectedArt},{timeout:6500});
+      if(expectedArt){
+       const placement=await page.evaluate(()=>{
+        const card=document.getElementById("placeCard"),art=card.querySelector(".pc-map-logo"),badge=card.querySelector("#pcBadgesIcon"),hero=card.querySelector(".pc-sheet-hero");
+        const box=art.getBoundingClientRect(),b=badge.getBoundingClientRect(),h=hero.getBoundingClientRect(),visible=parseFloat(getComputedStyle(card).getPropertyValue("--pc-visible-hero-height"));
+        return {insideHero:hero.contains(art)&&box.top>=h.top-2&&box.bottom<=h.top+(Number.isFinite(visible)?visible:h.height)+2,adjacent:box.right<=b.left+2&&b.left-box.right<=20&&Math.abs(box.top-b.top)<=4,width:box.width,height:box.height};
+       });
+       if(!placement.insideHero||!placement.adjacent||placement.width<30||placement.height<30)
+        problems.push("Map illustration must remain next to Badges in the visible hero: "+JSON.stringify(placement));
+       console.log("MAP_ART_STICKY_CORNER",width,place.id,JSON.stringify(placement));
+      }
+     }catch(e){problems.push("Approved map illustration placement or stale artwork: "+String(e).slice(0,200));}
      magazine=await page.evaluate(()=>{
       const card=document.querySelector("#placeCard"), shell=card?.querySelector(".pc-sheet-shell");
       const hero=shell?.querySelector(".pc-sheet-hero"), article=shell?.querySelector(".pc-sheet-hero-media");

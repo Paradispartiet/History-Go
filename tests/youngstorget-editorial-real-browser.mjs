@@ -35,7 +35,7 @@ try{
         const card=document.querySelector("#placeCard"),shell=card.querySelector(".pc-sheet-shell"),article=shell.querySelector(".pc-sheet-hero-media");
         const slots=[...shell.querySelectorAll("[data-pc-editorial-round]")];
         const img=s=>{const x=document.querySelector(s);return {src:x.getAttribute("src"),w:x.naturalWidth,h:x.naturalHeight}};
-        return {width:innerWidth,ids:slots.map(x=>x.dataset.pcEditorialRound).sort(),anchors:slots.map(x=>x.nextElementSibling?.textContent||""),labels:slots.map(x=>x.textContent),decodedPreviews:slots.map(x=>{const i=x.querySelector("img");return !!i&&i.complete&&i.naturalWidth>0}),sidebar:getComputedStyle(card.querySelector(".pc-side-stack")).display,articleWidth:article.getBoundingClientRect().width,shellWidth:shell.clientWidth,overflow:shell.scrollWidth>shell.clientWidth+2,hero:img("#pcHeaderImage"),front:img("#pcFrontImage")};
+        return {width:innerWidth,ids:slots.map(x=>x.dataset.pcEditorialRound).sort(),anchors:slots.map(x=>({id:x.dataset.pcEditorialRound,text:x.nextElementSibling?.textContent||""})),labels:slots.map(x=>x.textContent),decodedPreviews:slots.map(x=>{const i=x.querySelector("img");return !!i&&i.complete&&i.naturalWidth>0}),sidebar:getComputedStyle(card.querySelector(".pc-side-stack")).display,articleWidth:article.getBoundingClientRect().width,shellWidth:shell.clientWidth,overflow:shell.scrollWidth>shell.clientWidth+2,hero:img("#pcHeaderImage"),front:img("#pcFrontImage")};
       });
       results.push(data);
       await page.screenshot({path:out+"/"+width+"-placecard.png"});
@@ -46,8 +46,8 @@ try{
       assert.ok(data.front.h>data.front.w);
       assert.equal(data.hero.src,place.image);
       assert.equal(data.front.src,place.frontImage);
-      assert.ok(data.anchors.some(x=>/Pioneren|fredsmonument/i.test(x)));
-      assert.ok(data.anchors.some(x=>/Jørgen Young|kjøpmann|arkitekt|kunstner/i.test(x)));
+      assert.ok(data.anchors.some(x=>x.id==='pcObjectsIcon' && /Pioneren|fredsmonument|peace monument/i.test(x.text)));
+      assert.ok(data.anchors.some(x=>x.id==='pcPeopleIcon' && /Jørgen Young|kjøpmann|arkitekt|kunstner|merchant|labour movement|arbeiderbevegelse/i.test(x.text)));
       assert.ok(data.labels.some(x=>/Gjenstander · 4/.test(x)));
       await page.waitForFunction(()=>[...document.querySelectorAll("[data-pc-editorial-round] img")].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:15000});
       // Use the actual visible projection button; it must open the canonical popup.

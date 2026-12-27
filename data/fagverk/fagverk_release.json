@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "8b2fcde29d322411706c43fa54abac941075a7b65659fc87057de82446be7dd3"
+    "content_sha256": "2e11fd9040ce199fc086f400992627751a94899af7835328f0fcb79120f5969a"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 609,
+    "package_file_count": 612,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1473,
+    "referenced_file_count": 1476,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -2100,14 +2100,14 @@
       "brief_file_count": 17,
       "claims_file_count": 17,
       "chapter_referenced_file_count": 114,
-      "chapter_content_sha256": "d1b08b927a2cbc33783c37dc8088a855c45410280da07a32c47de15e8012146a",
+      "chapter_content_sha256": "f9dd6ed316694f7b76e21b398a5a4b20b6a54540384e8a711624ef66ebee93ea",
       "referenced_file_count": 122,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
       "structure_sha256": "fa1aa9d206a68ce075117f929fd25bf8373123ca36246d8aae026e64e6052986",
-      "content_sha256": "69199f839d4e4a360405a8a6c7c6b877a3bc33038d696e0f70e4bee345516b2b",
+      "content_sha256": "32de209c4b2524df0a441118734b97165277acac072603d149cf4cc3dbbc51b3",
       "chapters": [
         {
           "chapter_id": "kinoer-visningssteder-og-publikum",
@@ -2147,7 +2147,7 @@
           "file": "data/fagverk/film_tv/serialitet-format-og-adaptasjon.json",
           "module_file_count": 4,
           "referenced_file_count": 7,
-          "content_sha256": "613618d317b3c9d5ef82399ce9dfd646d33c829ece80db0b92d82db9661a6bf2"
+          "content_sha256": "c105974b5fc1f841559ae8015f270421ad06a5ea29313fe361a728daa6ba29c8"
         },
         {
           "chapter_id": "filmhistorie-bevegelser-og-historiografi",
@@ -3136,9 +3136,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 185,
+      "package_file_count": 188,
       "required_package_file_count": 4,
-      "optional_package_file_count": 181,
+      "optional_package_file_count": 184,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3367,6 +3367,18 @@
           ],
           "exists": true,
           "content_sha256": "032890db095ca6d68bb05afc49e996395a1760efa14faa92f2486187a01ae36c"
+        },
+        {
+          "path": "data/quiz/historie/criciuma_arquivo_historico_pedro_milanez_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_arquivo_historico_pedro_milanez.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "9e49c301a9d9758090b3d867a70cbe7fea2581a79b32ed8951aa69a4a6de9a1e"
         },
         {
           "path": "data/quiz/historie/criciuma_caixa_de_embarque_sets.json",
@@ -4041,6 +4053,18 @@
           "content_sha256": "3796103aa364ec4383b277b9f035e2678b568fb3a5015e2b98d46375c3474bb4"
         },
         {
+          "path": "data/quiz/production_briefs/historie/criciuma_arquivo_historico_pedro_milanez.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_arquivo_historico_pedro_milanez.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "8b370caa6a84e8611eb5fea78dfa6afd7138fe9b129f1ec5c6c10c28f0715f63"
+        },
+        {
           "path": "data/quiz/production_briefs/historie/criciuma_caixa_de_embarque.json",
           "required": false,
           "fields": [
@@ -4713,6 +4737,18 @@
           "content_sha256": "0630cf12fc1ead51870099731af6283cd3df990f2c5a7e31e810f1d2a702fc9a"
         },
         {
+          "path": "data/quiz/production_context/historie/criciuma_arquivo_historico_pedro_milanez.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_arquivo_historico_pedro_milanez.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "0a13bb0256b5d673127174bcf2714458105a764fce6adee0c65af10f29a667a4"
+        },
+        {
           "path": "data/quiz/production_context/historie/criciuma_caixa_de_embarque.json",
           "required": false,
           "fields": [
@@ -4866,7 +4902,7 @@
             "quizProduction.targets.ekebergparken_museum.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "a27402c3fb39850a2950ec434130ba2021b3b6d26c91b7ebdd6249f808c34d91"
+          "content_sha256": "8ce17efbb290a18e0021c4e00c1505df9ccfd4d1e05e4b27cf5aec2c70fbc686"
         },
         {
           "path": "data/quiz/production_context/historie/forsvarsmuseet.json",
@@ -5106,7 +5142,7 @@
             "quizProduction.targets.norges_hjemmefrontmuseum.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "445c68ac4759b89fcb03276ec4ffce0ab0f57ef0b2c79f33bc578e157198f882"
+          "content_sha256": "5722449e40e474dd57a2453461566bd6426a9ee68da12a1faedac4d6adee229f"
         },
         {
           "path": "data/quiz/production_context/historie/oslo_hospital.json",
@@ -5361,20 +5397,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "32d6e5652342bfafbcba3d1ad6a3a0c65cf20a76240b90b64887f29d8b759153",
+      "package_content_sha256": "291366e06f3048340b5e39e52f49dc3d71fbd54050ebdb2637d0a757d35121d7",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "referenced_file_count": 277,
+      "referenced_file_count": 280,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "9bc40698a1fbc61a748a51ee28e51ab52bd9798d6ac7084899060001aab7bb5f",
-      "content_sha256": "f42610a33f127a077f3f2b646ca6674a7b64a52f877e896d13cb9cd2300830c3",
+      "structure_sha256": "eb83e40980cdd1a5e202f38dceff6ea7dc9c71642a95fd32f4b736fa1560773d",
+      "content_sha256": "150862d0482ca08bc6e836dbb82184f0b7ecac906718afe8a528997dc22c9e5f",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -7378,7 +7414,7 @@
             "quizProduction.targets.tollpakkhuset.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "5b0277c350d6c40d9e9b7dcbeaeeddf11e35e6a1a992710b9a813b8206fab324"
+          "content_sha256": "8995e7fe93b77962ee7adc1e5d118e4071d702c4b164f8f6c3001623368224d6"
         },
         {
           "path": "data/quiz/production_context/naeringsliv/treschowgarden.json",
@@ -7441,7 +7477,7 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "6a9807885abb1ec83f2b5f3d2db0e107849ddc1f99ddbdce6ac449309a86e84c",
+      "package_content_sha256": "17443d27a6070cf7faa4ff32c3e0bca23cff27c8f9b4915ad21ffb9a31184135",
       "chapter_count": 12,
       "module_file_count": 36,
       "brief_file_count": 12,
@@ -7454,7 +7490,7 @@
       "missing_chapter_files": [],
       "missing_files": [],
       "structure_sha256": "06a35fdc4dc2dded274bfe7870eb105e86699b25970c8e0d104e82a69b9b69bc",
-      "content_sha256": "b5738fb3f664cef1d8c45437dcb895a4a8d559a58ef3e70eab7ed1547a3bc167",
+      "content_sha256": "7a65683aa76f9511739248e6dcde8f5720964c80bce8938535dab780459cc195",
       "chapters": [
         {
           "chapter_id": "arbeid-produksjon-verdiskaping",
@@ -10029,5 +10065,5 @@
       ]
     }
   },
-  "release_sha256": "7903246f3db483b055bbc19f89b7c7c1fc9fcedcb79fac7a97ca46030dd87f76"
+  "release_sha256": "cc30af79dc3d3601d00ed90a9402b26adab23023ffd53d82cbed674e35425358"
 }

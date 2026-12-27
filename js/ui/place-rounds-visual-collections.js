@@ -245,12 +245,14 @@
       imageAlt:s(item.imageAlt || title),
       imageKind:s(item.imageKind || item.imageMeta?.imageKind || item.imageMeta?.kind),
       imageCredit:s(item.imageMeta?.credit),
+      imageCreator:s(item.imageMeta?.creator),
       imageLicense:s(item.imageMeta?.license),
       imageLicenseUrl:s(item.imageMeta?.licenseUrl),
       imageTransformation:s(item.imageMeta?.transformation),
       // Historical Structures may carry a narrower evidence-bound label than the generic disclosure.
       imageDisclosure:s(item.imageMeta?.disclosure || (sourceKind === "structures" ? item.imageMeta?.editorialLimit : "")),
       imageSource:s(item.imageMeta?.sourceUrl || item.imageMeta?.sourcePage),
+      imageSourcePage:s(item.imageMeta?.sourcePage),
       sourceUrls:arr(item.source_urls).filter(url => /^https:\/\//i.test(s(url))),
       sourceKind
     };
@@ -605,15 +607,29 @@
   // Keep image source, kind and attribution visible without treating
   // interpretive Structures artwork as an archival photograph.
   // Links stay outside the clickable member button.
-  function structureAttributionHtml(item) {
+  function attributionCredit(item) {
     const credit = s(item.imageCredit);
+    const creator = s(item.imageCreator);
+    if (!creator || credit.toLowerCase().includes(creator.toLowerCase())) return credit;
+    return [credit, creator].filter(Boolean).join(" · ");
+  }
+
+  function additionalImageSourceHtml(item, source, className, pt) {
+    const page = s(item.imageSourcePage);
+    return /^https:\/\//i.test(page) && page !== source
+      ? '<a class="' + className + '" href="' + esc(page) + '" target="_blank" rel="noopener noreferrer">' + (pt ? "Página da imagem" : "Bildets kildeside") + '</a>'
+      : "";
+  }
+
+  function structureAttributionHtml(item) {
+    const credit = attributionCredit(item);
     const license = s(item.imageLicense);
     const source = [item.imageSource, ...item.sourceUrls].find(url => /^https:\/\//i.test(url));
     const licenseUrl = s(item.imageLicenseUrl);
     const illustrated = item.imageKind === "illustration";
     const pt = item.locale === "pt";
     const disclosure = (illustrated && !pt ? s(item.imageDisclosure).replace(/^Illustrasjon\s*[–-]\s*ikke fotografi\.\s*/i, "") : s(item.imageDisclosure));
-    if (!item.image || (!credit && !license && !source && !illustrated && !disclosure)) return "";
+    if (!item.image || (!credit && !license && !source && !illustrated && !disclosure && !s(item.imageTransformation))) return "";
     const kindLabel = illustrated && !credit ? '<span class="pc-structure-illustration-label">' + (pt ? 'Ilustração' : 'Illustrasjon') + '</span>' : "";
     const cleanCredit = credit.replace(/^(?:foto|illustrasjon):\s*/i, "");
     const namedCredit = cleanCredit ? '<span>' + (illustrated ? (pt ? "Ilustração: " : "Illustrasjon: ") : "Foto: ") + esc(cleanCredit) + '</span>' : "";
@@ -624,14 +640,17 @@
       ? '<a class="pc-structure-source-link" href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">' + (illustrated ? (pt ? "Fonte histórica" : "Historisk kilde") : (pt ? "Fonte da imagem" : "Bildekilde")) + '</a>'
       : "";
     const context = disclosure ? '<span class="pc-structure-context">' + esc(disclosure) + '</span>' : "";
-    const adapted = /without crop|without cropping/i.test(s(item.imageTransformation))
+    const transformation = s(item.imageTransformation);
+    const adapted = /without crop|without cropping/i.test(transformation)
       ? '<span>' + (pt ? 'Adaptado para WebP sem recorte' : 'Tilpasset WebP uten beskjæring') + '</span>'
-      : "";
-    return '<div class="pc-structure-credit">' + kindLabel + namedCredit + linkedLicense + linkedSource + context + adapted + '</div>';
+      : (transformation ? '<span class="pc-structure-context">' + esc(transformation) + '</span>' : "");
+    const sourcePage = additionalImageSourceHtml(item, source, "pc-structure-source-page", pt);
+    return '<div class="pc-structure-credit">' + kindLabel + namedCredit + linkedLicense + linkedSource + sourcePage + context + adapted + '</div>';
   }
 
-  function visualMemberHtml(item) {
-    return '<div class="pc-structure-member"' + (item.locale === "pt" ? ' data-visual-locale="pt"' : "") + '>' +
+  function visualMemberHtml(item, compact = false) {
+    const memberClass = compact ? "pc-collection-credit-member" : "pc-structure-member";
+    return '<div class="' + memberClass + '"' + (item.locale === "pt" ? ' data-visual-locale="pt"' : "") + '>' +
       '<button type="button" class="pc-person pc-visual-round-item" data-visual-round-item="' + esc(item.id) + '">' +
       (item.image ? '<img src="' + esc(item.image) + '" class="pc-person-img" alt="' + esc(item.imageAlt) + '">' : "") +
       '<span class="pc-person-meta"><span class="pc-person-name">' + esc(item.title) + '</span>' +
@@ -642,7 +661,7 @@
 
   function renderRows(items, def, eagerObjectImages = false) {
     if (def.id === "structures" && items.length) {
-      return items.map(visualMemberHtml).join("");
+      return items.map(item => visualMemberHtml(item)).join("");
     }
     if (def.id === "objects" && items.length) {
       // A verified physical Object owns its story, sources and image disclosure.
@@ -652,20 +671,29 @@
         const pt = item.locale === "pt";
         const context = kind === "illustration" && !pt ? s(item.imageDisclosure).replace(/^Illustrasjon\s*[–-]\s*ikke fotografi[.;,]?\s*/i, "") : s(item.imageDisclosure);
         const source = [item.imageSource, ...item.sourceUrls].find(url => /^https:\/\//i.test(url));
+        const credit = attributionCredit(item);
+        const license = s(item.imageLicense), licenseUrl = s(item.imageLicenseUrl);
+        const linkedLicense = /^https:\/\//i.test(licenseUrl)
+          ? '<a class="pc-object-license" href="' + esc(licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(license || (pt ? "Licença" : "Lisens")) + '</a>'
+          : esc(license);
         return `<article class="pc-visual-round-item pc-object-member" data-visual-round-item="${esc(item.id)}" data-image-kind="${kind}"${pt ? ' data-object-locale="pt"' : ""}>
           ${item.image ? `<div class="pc-object-member-media"><img src="${esc(item.image)}" class="pc-person-img pc-object-member-image" alt="${esc(item.imageAlt)}" loading="${eagerObjectImages ? "eager" : "lazy"}" decoding="async">${kind === "illustration" ? (pt ? '<span class="pc-object-disclosure">Ilustração</span>' : '<span class="pc-object-disclosure">Illustrasjon</span>') : ""}</div>` : ""}
           <div class="pc-person-meta pc-object-member-copy">
             <strong class="pc-person-name">${esc(item.title)}</strong>
             ${item.description ? `<p class="pc-person-desc">${esc(item.description)}</p>` : ""}
             ${context ? `<p class="pc-object-context">${esc(context)}</p>` : ""}
-            ${item.imageCredit ? `<p class="pc-object-credit">${pt ? "Imagem: " : "Bilde: "}${esc(item.imageCredit)}${item.imageLicense ? ` · ${esc(item.imageLicense)}` : ""}</p>` : ""}
+            ${item.image && (credit || license) ? `<p class="pc-object-credit">${credit ? (pt ? "Imagem: " : "Bilde: ") + esc(credit) : ""}${credit && linkedLicense ? " · " : ""}${linkedLicense}</p>` : ""}
+            ${item.image && s(item.imageTransformation) ? `<p class="pc-object-context">${esc(item.imageTransformation)}</p>` : ""}
             ${source ? `<a class="pc-object-source" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${pt ? (kind === "illustration" ? "Fonte histórica do objeto" : "Ver fonte histórica e autoria da imagem") : (kind === "illustration" ? "Historisk kilde for gjenstanden" : "Se historisk kilde og bildeopphav")}</a>` : ""}
+            ${additionalImageSourceHtml(item, source, "pc-object-source", pt)}
           </div>
         </article>`;
       }).join("");
     }
     return items.length
-      ? items.map(item => item.locale === "pt" && PT_VISUAL_KINDS.has(def.id) ? visualMemberHtml(item) : `<button type="button" class="pc-person pc-visual-round-item" data-visual-round-item="${esc(item.id)}">${item.image ? `<img src="${esc(item.image)}" class="pc-person-img" alt="">` : ""}<span class="pc-person-meta"><span class="pc-person-name">${esc(item.title)}</span>${item.description ? `<span class="pc-person-desc">${esc(item.description)}</span>` : ""}</span></button>`).join("")
+      ? items.map(item => item.locale === "pt" && PT_VISUAL_KINDS.has(def.id) ? visualMemberHtml(item) :
+        (["historical_events", "productions"].includes(def.id) && item.image &&
+          (item.imageCredit || item.imageCreator || item.imageLicense || item.imageSource || item.imageTransformation)) ? visualMemberHtml(item, true) : `<button type="button" class="pc-person pc-visual-round-item" data-visual-round-item="${esc(item.id)}">${item.image ? `<img src="${esc(item.image)}" class="pc-person-img" alt="">` : ""}<span class="pc-person-meta"><span class="pc-person-name">${esc(item.title)}</span>${item.description ? `<span class="pc-person-desc">${esc(item.description)}</span>` : ""}</span></button>`).join("")
       : `<div class="pc-empty">Ingen ${esc(def.label.toLowerCase())} registrert ennå</div>`;
   }
 

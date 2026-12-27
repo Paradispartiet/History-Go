@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_teatro_elias_angeloni",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_06/criciuma_teatro_elias_angeloni.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.69150255,
+    "lon": -49.3849541,
+    "r": 85,
+    "coordStatus": "verified",
+    "coordSource": "OpenStreetMap way 229231448 v2; navngitt Teatro Elias Angeloni node 2288522524 v3 og teatrets offisielle kart-POI, kommunens lov 439/2021.",
+    "coordType": "building_center",
+    "coordNote": "Digitalt representasjonspunkt beregnet som arealveid sentrum av OSM-bygningspolygonet. Navngitt OSM-teater og teatrets eget kartpunkt ligger begge inne i bygningen; ni kontrollerte flyfotofliser samsvarer med takets kontur. Eldre ugyldig punkt lå ca. 1,75 km feil. Ikke en inngang, gangrute eller GPS-innsjekk; fysisk besøk fortsatt sperret. Radius uendret."
+  },
+  "previousCoordinate": {
+    "lat": -28.68085,
+    "lon": -49.37175,
+    "r": 85,
+    "coordStatus": "invalid",
+    "coordSource": "coord_rejected_old_foundation_point_osm_named_venue_operator",
+    "coordType": "retained_invalid_candidate_marker",
+    "coordNote": "Det opprinnelige punktet ligger omtrent 1,76 km fra teatret. Publikumsruten og et presist inngangspunkt er ikke bekreftet. GPS-innsjekk er av."
+  },
+  "scope": "Existing digital-only place: exact building-centroid display coordinate only. No new place or manifest opt-in, no physical access, GPS, visit radius, route, content or runtime logic changes.",
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/229231448",
+      "version": "2",
+      "timestamp": "2016-07-14T04:07:34Z",
+      "role": "building outline; contains named theatre node and official POI; actual aerial roof alignment inspected",
+      "sha256": "c6315e927ea499724e257f8bbea76cf4965836f8ba61bbaad927dec90ad2dad5",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/2288522524",
+      "version": "3",
+      "timestamp": "2023-03-08T19:25:26Z",
+      "role": "named theatre semantic identity inside mapped building",
+      "sha256": "b7b827526b01448915648f6ed09b715fe00d9d5c5e18986039222a54ecc996b3",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://teatrocriciuma.com.br/imprensa/",
+      "role": "official operator named venue and outbound map link; exact actual HTML and actual facade photos inspected",
+      "sha256": "35b010017d046c252cdfc4f9a47be649bf8468c7dd1b8f93c4317dc7d7119ff3"
+    },
+    {
+      "url": "https://maps.app.goo.gl/ZrcXv33x2KLH1VBe8",
+      "role": "official venue linked POI resolved to -28.6917407,-49.3848283; not entrance"
+    },
+    {
+      "url": "https://doe.criciuma.sc.gov.br/files/doe-2874-17-12-2021.pdf#page=9",
+      "role": "municipal law 439/2021 art.1 XI confirms Teatro Municipal Elias Angeloni at Parque Centenário Avenida Santos Dumont, São Luiz; primary indexed PDF text checked; direct download returned 503 so no PDF hash claimed"
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "role": "actual 9/9 aerial tiles surrounding correct theatre area visually inspected; OSM building outline overlaid on actual rooftop; not an entrance source",
+      "sha256": "5d2a2f1ad86c1cd564757d274b8989b367c753efd69550d92dd5adc073d21eb0"
+    }
+  ],
+  "sourceResponseSha256": "c6315e927ea499724e257f8bbea76cf4965836f8ba61bbaad927dec90ad2dad5",
+  "previousOwnerBlob": "0043f1af5121257169607f547061042f7ee07795",
+  "oldToAnchorM": 1749.83,
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "geometryEvidence": {
+    "way": 229231448,
+    "version": 2,
+    "timestamp": "2016-07-14T04:07:34Z",
+    "verticesLatLon": [
+      [
+        -28.6912361,
+        -49.3852555
+      ],
+      [
+        -28.691128,
+        -49.384983
+      ],
+      [
+        -28.691769,
+        -49.3846527
+      ],
+      [
+        -28.6918771,
+        -49.3849252
+      ],
+      [
+        -28.6912361,
+        -49.3852555
+      ]
+    ],
+    "areaSqM": 2281.8,
+    "centroidLatLon": [
+      -28.69150255,
+      -49.3849541
+    ],
+    "namedNodeLatLon": [
+      -28.6917054,
+      -49.3848744
+    ],
+    "officialPoiLatLon": [
+      -28.6917407,
+      -49.3848283
+    ],
+    "bothNamedPointsInside": true,
+    "osmBboxResponseSha256": "1b141041fe7fa7df1bc95d2369c48aea2538e2c9e5e8cee44db0e728f8fe7036",
+    "overlaySha256": "6e5b38b117c725e4cf3210d284c34bbfdab8cee3a51d7f7ad22b47d712e8fb92"
+  },
+  "limits": [
+    "Named node and operator map point are identity/location references, not public entry. Actual building outline unnamed but independently located via both points and aerial visual alignment.",
+    "Geometric building centre only; not entrance, travel route, legally surveyed property boundary, physical access approval or GPS. Existing physicalVisitDisabled true and radius unchanged.",
+    "No source imagery copied into repository; hashes document reference captures. Municipal primary PDF inspected via indexed text, direct PDF fetch failed and no original bytes claimed."
+  ]
+}

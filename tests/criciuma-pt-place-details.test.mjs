@@ -194,11 +194,13 @@ test('all runtime loaders share one cache-versioned URL for each changed display
  const extract=(s,path)=>s.match(new RegExp('["\x27]('+path.replaceAll('.','\\.')+'\\?v=[^"\x27]+)["\x27]'))?.[1];
  for(const [first,second,path] of [[app,status,'js/ui/place-popup-tabs.js'],[config,status,'dist/web/place-unified-surface.js'],[html,config,'js/i18n.js']]){
   const a=extract(first,path),b=extract(second,path);
-  assert(a&&a===b&&a.endsWith(path==="js/i18n.js"?"details-pt1-media1":path==="dist/web/place-unified-surface.js"?"details-pt2-media-pt1-remount1-place-label-v922":"details-pt2-media-pt1"),path);
+  assert(a&&a===b&&a.endsWith(path==="js/i18n.js"?"details-pt1-media1":path==="dist/web/place-unified-surface.js"?"details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984-map-credit1":"details-pt2-media-pt1-source-figure-v984"),path);
  }
  assert.match(status,/place-rounds-visual-collections\.js\?v=[^"]*details-pt2/);
- assert.match(app,/place-card\.js\?v=[^"]*details-pt1-tasks-pt1-place-label-v922"/);
- assert.match(html,/js\/config\.js\?v=[^"]*details-pt2-media-pt1-remount1-place-label-v922"/);
+ assert.match(app,/place-card\.js\?v=[^"]*details-pt1-tasks-pt1-place-label-v922-criciuma-header-pt-v1044"/);
+ assert.match(app,/place-card-epoke\.js\?v=[^"]*place-label-v922-criciuma-header-pt-v1044"/);
+ assert.match(html,/js\/app\.js\?v=[^"]*criciuma-header-pt-v1044-map-credit1"/);
+ assert.match(html,/js\/config\.js\?v=[^"]*details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984-map-credit1"/);
  assert.match(html,/place-card-image-viewer\.js\?v=[^"]*media-pt1"/);
 });
 
@@ -224,3 +226,25 @@ test('unified Nature and landscape section uses the PT profile and restores Norw
  }finally{w.close()}
 });
 
+
+test('Rio sampling-method preview resolves to exact five-point original in both display languages', async () => {
+ const crypto = await import('node:crypto');
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const place=JSON.parse(readFileSync(new URL('../data/runtime/place-open/criciuma_rio_criciuma.json',import.meta.url),'utf8')).place;
+ const item=place.externalLinks.find(x=>x.type==='illustration_source'&&x.label.startsWith('Prinsippskisse'));
+ assert.ok(item);
+ assert.equal(item.previewImage,'bilder/steder/criciuma/rio_criciuma_proveramme_v2.webp');
+ assert.equal(item.url,'https://static.even3.com/anais/408173.pdf?v=638976074905000952#page=2');
+ assert.equal(crypto.createHash('sha256').update(readFileSync(new URL('../'+item.previewImage,import.meta.url))).digest('hex'),item.assetSha256);
+ const svg=readFileSync(new URL('../bilder/illustrasjoner/places/rio_criciuma_proveramme_v2.svg',import.meta.url),'utf8');
+ assert.equal((svg.match(/<circle\s/g)||[]).length,5);
+ assert.match(item.previewAlt,/Fem prøvesteder/);
+ const view=localizePlaceDetails(place,'pt',pack);
+ const translated=view.externalLinks.find(x=>x.previewImage===item.previewImage);
+ assert.match(translated.previewAlt,/Cinco pontos de amostragem/);
+ assert.equal(translated.assetSha256,item.assetSha256);
+ assert.equal(translated.url,item.url);
+ assert.equal(place.physicalVisitDisabled,true);
+ assert.equal(view.physicalVisitDisabled,true);
+});

@@ -1,0 +1,1369 @@
+{
+  "schema": "history_go_film_academy_assessment_draft_v1",
+  "status": "all25_bound_registration_candidate",
+  "activation": "none",
+  "institutionId": "film_tv",
+  "sourceSnapshot": {
+    "repository": "Paradispartiet/History-Go",
+    "ref": "a1987072192a09439fdef78f60fb495d388e2dcb",
+    "briefs": [
+      "data/fag/TV_og_Film/film_tv_audiovisual_form_source_claim_brief_v1.json",
+      "data/fag/TV_og_Film/film_tv_narrative_viewpoint_genre_source_claim_brief_v1.json",
+      "data/fag/TV_og_Film/film_tv_seriality_format_adaptation_source_claim_brief_v1.json"
+    ],
+    "contract": "data/quiz/regler/QUIZ_SUBJECT_PATHWAY_PACKAGE_SCHEMA_V1.json",
+    "pathways": "data/education/film_academy_pathways_draft_v1.json"
+  },
+  "sourcePolicy": {
+    "existingSourceClaimResolution": "read from pinned briefs; not newly independently verified",
+    "review": "pending",
+    "canonicalKnowledgeBindings": "14 registered; 11 bound to 9 registration candidates",
+    "deduplicationAgainstExistingBanks": "pending"
+  },
+  "assessmentPolicy": {
+    "proposedPass": "4/5 per set; no compensation across sets",
+    "retry": "equivalent independently reviewed alternate questions required",
+    "credentials": "internal only",
+    "practice": "reviewed separately, no game score or self-marked completion credit"
+  },
+  "progressionProposal": [
+    {
+      "level": "foundation",
+      "title": "Filmfaglig grunnkompetanse",
+      "theory": "anchor and analytic stage reviewed tests",
+      "practice": "five Film School courses and assessed exercises",
+      "gate": "all required sets pass plus practice approved"
+    },
+    {
+      "level": "applied",
+      "title": "Anvendt filmkompetanse",
+      "theory": "history, representation and production stage reviewed tests",
+      "practice": "Director scene plan, 16 fields, minimum three complete shots; independent review of dramatic coherence, continuity, feasible plan, evidence",
+      "gate": "foundation plus all required sets and practical review"
+    },
+    {
+      "level": "advanced",
+      "title": "Fordypet filmkompetanse",
+      "theory": "remaining audience/place/archive stages and all ten domains",
+      "practice": "documented film history analysis, production-case reflection, final project",
+      "gate": "applied plus all remaining reviewed tests and final review"
+    }
+  ],
+  "units": [
+    {
+      "unitId": "form_bilde",
+      "title": "Bilde, rom og bevegelse",
+      "chapterId": "audiovisuell-form-og-sansing",
+      "sourceBrief": "data/fag/TV_og_Film/film_tv_audiovisual_form_source_claim_brief_v1.json",
+      "questions": [
+        {
+          "id": "fa_draft_form_bilde_1",
+          "stage": "observe",
+          "emneId": "em_film_tv_animasjon_bevegelse_design_og_tidsdannelse",
+          "caseId": "case-night-is-short",
+          "work": "The Night Is Short, Walk on Girl",
+          "sourceClaimId": "ftv-af-pc-01",
+          "sourceIds": [
+            "ftvaf02-yale-cinematography",
+            "ftvaf06-academy-gravity",
+            "ftvaf07-bfi-anime"
+          ],
+          "question": "The Night Is Short, Walk on Girl brukes i animasjonsanalysen. Hvilket observasjonsgrunnlag er mest relevant for hvordan animasjonen former tid?",
+          "options": [
+            "Endringer i figurenes bevegelse, posering og tidsintervaller",
+            "Antall stemmeskuespillere i rulleteksten",
+            "Filmens aldersgrense og distribusjonsår",
+            "Antall kinoer som viste filmen"
+          ],
+          "answerIndex": 0,
+          "answer": "Endringer i figurenes bevegelse, posering og tidsintervaller",
+          "feedback": "Animasjonens tidsdannelse må undersøkes gjennom konstruert bevegelse og varighet.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_bildehastighet_og_bilde__b96bfcc4f1",
+          "knowledge_unit_ids": [
+            "ku_film_tv_bildehastighet_og_bilde__b96bfcc4f1"
+          ],
+          "concept_ids": [
+            "co_film_tv_bildehastighet_5ccaf48e85",
+            "co_film_tv_stop_motion_929a97ccea"
+          ],
+          "term_ids": [
+            "term_film_tv_bildehastighet_5ccaf48e85",
+            "term_film_tv_stop_motion_929a97ccea"
+          ],
+          "emne_ids": [
+            "em_film_tv_animasjon_bevegelse_design_og_tidsdannelse"
+          ],
+          "canonical_claim": "Bildehastighet og bilde-for-bilde-konstruksjon kan endre den framstilte bevegelsens tempo og varighet.",
+          "knowledge": "Bildehastighet og bilde-for-bilde-konstruksjon kan endre den framstilte bevegelsens tempo og varighet.",
+          "sources": [
+            {
+              "source_id": "src_6d4ff36c23b27bdb",
+              "source_type": "web",
+              "title": "Rate",
+              "url": "https://filmanalysis.yale.edu/cinematography/",
+              "claim_basis": "Opptaksfrekvens og bilde-for-bilde-endringer påvirker hvordan bevegelsen avspilles."
+            }
+          ]
+        },
+        {
+          "id": "fa_draft_form_bilde_2",
+          "stage": "explain",
+          "emneId": "em_film_tv_mise_en_scene_og_bildekomposisjon",
+          "caseId": "case-citizen-kane",
+          "work": "Citizen Kane",
+          "sourceClaimId": "ftv-af-pc-13",
+          "sourceIds": [
+            "ftvaf01-yale-mise",
+            "ftvaf02-yale-cinematography",
+            "ftvaf05-bfi-citizen-kane"
+          ],
+          "question": "I en analyse av Citizen Kane undersøkes dekor, lys og personenes plassering i dybden. Hvilket begrep samler best disse forholdene?",
+          "options": [
+            "Klippemontasjens overgangstyper",
+            "Narrativ frekvens",
+            "Mise-en-scène",
+            "Distribusjonens visningsvinduer"
+          ],
+          "answerIndex": 2,
+          "answer": "Mise-en-scène",
+          "feedback": "Mise-en-scène omfatter organiseringen av det som framstilles i rommet; kamera og klipp må analyseres særskilt.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_mise_en_scene_omfatter_o_3f8feafb58",
+          "knowledge_unit_ids": [
+            "ku_film_tv_mise_en_scene_omfatter_o_3f8feafb58"
+          ],
+          "concept_ids": [
+            "co_film_tv_mise_en_scene_9dc04f18f5"
+          ],
+          "term_ids": [
+            "term_film_tv_mise_en_scene_9dc04f18f5"
+          ],
+          "emne_ids": [
+            "em_film_tv_mise_en_scene_og_bildekomposisjon"
+          ],
+          "canonical_claim": "Mise-en-scène omfatter organiseringen av dekor, lys og figurplassering i det framstilte rommet.",
+          "knowledge": "Mise-en-scène omfatter organiseringen av dekor, lys og figurplassering i det framstilte rommet.",
+          "sources": [
+            {
+              "source_id": "src_94849fe90d9881dd",
+              "source_type": "web",
+              "title": "Mise-en-scene; Decor; Lighting",
+              "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+              "claim_basis": "Kilden forklarer romlige relasjoner, lys og dekor som virkemidler."
+            }
+          ]
+        },
+        {
+          "id": "fa_draft_form_bilde_3",
+          "stage": "evaluate_evidence",
+          "emneId": "em_film_tv_digitale_bilder_vfx_og_syntetisk_realisme",
+          "caseId": "case-gravity",
+          "work": "Gravity",
+          "sourceClaimId": "ftv-af-pc-09",
+          "sourceIds": [
+            "ftvaf01-yale-mise",
+            "ftvaf06-academy-gravity",
+            "ftvaf08-loc-film-registry"
+          ],
+          "question": "En produksjonsbeskrivelse av Gravity dokumenterer både animasjon og live action. Hva kan denne dokumentasjonen støtte?",
+          "options": [
+            "At alle scenene ble filmet uten digitale effekter",
+            "At syntetiske og fotograferte elementer kan inngå i samme sammenhengende bildeverden",
+            "At en troverdig romopplevelse beviser fysisk opptak i verdensrommet",
+            "At animasjon alene forklarer enhver opplevd virkning"
+          ],
+          "answerIndex": 1,
+          "answer": "At syntetiske og fotograferte elementer kan inngå i samme sammenhengende bildeverden",
+          "feedback": "Produksjonskilder kan dokumentere kombinasjonen av teknikker, men ikke uten videre publikums opplevelse.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_gravity_kombinerer_fotog_92202bf0c6",
+          "knowledge_unit_ids": [
+            "ku_film_tv_gravity_kombinerer_fotog_92202bf0c6"
+          ],
+          "concept_ids": [
+            "co_film_tv_visuelle_effekter_c65fbc91d3"
+          ],
+          "term_ids": [
+            "term_film_tv_visuelle_effekter_c65fbc91d3"
+          ],
+          "emne_ids": [
+            "em_film_tv_digitale_bilder_vfx_og_syntetisk_realisme"
+          ],
+          "canonical_claim": "Gravity kombinerer fotograferte skuespillere og animasjon i sammenhengende framstilte rom.",
+          "knowledge": "Gravity kombinerer fotograferte skuespillere og animasjon i sammenhengende framstilte rom.",
+          "sources": [
+            {
+              "source_id": "src_92a99c46beb857bb",
+              "source_type": "web",
+              "title": "Event report, paragraphs on live action, animation and lighting matching",
+              "url": "https://www.oscars.org/events/deconstructing-gravity",
+              "claim_basis": "Produksjonsrapporten dokumenterer kombinasjon av fotograferte skuespillere, animasjon og dataskapt rom."
+            }
+          ]
+        },
+        {
+          "id": "fa_draft_form_bilde_4",
+          "stage": "diagnose_failure",
+          "emneId": "em_film_tv_utsnitt_linse_kamerabevegelse_og_blokkering",
+          "caseId": "case-matrix",
+          "work": "The Matrix",
+          "sourceClaimId": "ftv-af-pc-19",
+          "sourceIds": [
+            "ftvaf01-yale-mise",
+            "ftvaf02-yale-cinematography",
+            "ftvaf05-bfi-citizen-kane",
+            "ftvaf06-academy-gravity",
+            "ftvaf08-loc-film-registry"
+          ],
+          "question": "En student analyserer The Matrix og bruker kamerabevegelse, figurbevegelse og optikk som om de var samme variabel. Hva er metodefeilen?",
+          "options": [
+            "Analysen mangler en rangering av skuespillerne",
+            "Fortellingens rekkefølge må alltid analyseres først",
+            "Digital bildebehandling utelukker analyse av optikk",
+            "Ulike bildevariabler slås sammen, slik at deres individuelle bidrag blir uklare"
+          ],
+          "answerIndex": 3,
+          "answer": "Ulike bildevariabler slås sammen, slik at deres individuelle bidrag blir uklare",
+          "feedback": "Kamerabane, bevegelse i bildet og optiske valg må skilles før samspillet forklares.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_kamerabevegelse_figurbev_806bb41e39",
+          "knowledge_unit_ids": [
+            "ku_film_tv_kamerabevegelse_figurbev_806bb41e39"
+          ],
+          "concept_ids": [
+            "co_film_tv_blokkering_b4dd2dae9b"
+          ],
+          "term_ids": [
+            "term_film_tv_blokkering_b4dd2dae9b"
+          ],
+          "emne_ids": [
+            "em_film_tv_utsnitt_linse_kamerabevegelse_og_blokkering"
+          ],
+          "canonical_claim": "Kamerabevegelse, figurbevegelse og optiske valg er analytisk forskjellige variabler.",
+          "knowledge": "Kamerabevegelse, figurbevegelse og optiske valg er analytisk forskjellige variabler.",
+          "sources": [
+            {
+              "source_id": "src_42f60ddbcebe29f9",
+              "source_type": "web",
+              "title": "Quality: Telephoto shot and Zoom shot; Framing: Following shot",
+              "url": "https://filmanalysis.yale.edu/cinematography/",
+              "claim_basis": "Optisk endring og kameraforflytning kan skilles fra motivets bevegelse."
+            }
+          ]
+        },
+        {
+          "id": "fa_draft_form_bilde_5",
+          "stage": "decide_and_justify",
+          "emneId": "em_film_tv_bildeformat_skjermflate_og_audiovisuell_materialitet",
+          "caseId": "case-citizen-kane",
+          "work": "Citizen Kane",
+          "sourceClaimId": "ftv-af-pc-07",
+          "sourceIds": [
+            "ftvaf02-yale-cinematography",
+            "ftvaf05-bfi-citizen-kane"
+          ],
+          "question": "Du skal undersøke hvordan en alternativ beskjæring av Citizen Kane påvirker komposisjonen. Hvilken framgangsmåte er best?",
+          "options": [
+            "Sammenlign plassering, dybde og billedkanter i identiske motiver før du tolker endringen",
+            "Sammenlign bare de to versjonenes spilletid",
+            "Bruk den bredeste versjonen som fasit for kunstnerisk kvalitet",
+            "Avgjør ut fra størrelsen på kinosalen alene"
+          ],
+          "answerIndex": 0,
+          "answer": "Sammenlign plassering, dybde og billedkanter i identiske motiver før du tolker endringen",
+          "feedback": "En kontrollert sammenligning av samme motiv viser hva bildeformatet faktisk endrer.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_beskj_ring_kan_endre_hvi_b22dafef75",
+          "knowledge_unit_ids": [
+            "ku_film_tv_beskj_ring_kan_endre_hvi_b22dafef75"
+          ],
+          "concept_ids": [
+            "co_film_tv_beskj_ring_fb608c18fa"
+          ],
+          "term_ids": [
+            "term_film_tv_beskj_ring_fb608c18fa"
+          ],
+          "emne_ids": [
+            "em_film_tv_bildeformat_skjermflate_og_audiovisuell_materialitet"
+          ],
+          "canonical_claim": "Beskjæring kan endre hvilke elementer og romlige relasjoner som er synlige i bildet.",
+          "knowledge": "Beskjæring kan endre hvilke elementer og romlige relasjoner som er synlige i bildet.",
+          "sources": [
+            {
+              "source_id": "src_085fba5c278b1c53",
+              "source_type": "web",
+              "title": "Section 2: Framing; Aspect ratio",
+              "url": "https://filmanalysis.yale.edu/cinematography/",
+              "claim_basis": "Sammenligning av to bildeutsnitt dokumenterer hvordan beskjæring påvirker synlig komposisjon."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "form_lyd",
+      "title": "Lyd, rytme, atmosfære og framføring",
+      "chapterId": "audiovisuell-form-og-sansing",
+      "sourceBrief": "data/fag/TV_og_Film/film_tv_audiovisual_form_source_claim_brief_v1.json",
+      "questions": [
+        {
+          "id": "fa_draft_form_lyd_1",
+          "stage": "observe",
+          "emneId": "em_film_tv_audiovisuell_rytme",
+          "caseId": "film25_fa_draft_form_lyd_1",
+          "work": "Generell analyseøvelse",
+          "sourceClaimId": "film25_ku_film_tv_audiovisuell_rytme_danne_c4a51b8ef6",
+          "sourceIds": [
+            "src_film25_f89b0de48339ea32"
+          ],
+          "question": "Hva må en analyse av audiovisuell rytme kunne sammenholde?",
+          "options": [
+            "Bare antallet klipp",
+            "Lyd, innstillingsforløp og bevegelse",
+            "Bare opptaksformatet",
+            "Filmens markedsføring"
+          ],
+          "answerIndex": 1,
+          "answer": "Lyd, innstillingsforløp og bevegelse",
+          "feedback": "Rytme krever observasjoner på tvers av formområdene.",
+          "reviewStatus": "source_bounded_revision",
+          "knowledgeBinding": "canonical_candidate_pending_registration",
+          "sources": [
+            {
+              "source_id": "src_film25_f89b0de48339ea32",
+              "source_type": "reference",
+              "title": "Rhythm",
+              "url": "https://filmanalysis.yale.edu/editing/",
+              "claim_basis": "Avsnittet definerer rytme og viser samspill mellom flere formområder."
+            }
+          ],
+          "knowledge": "Audiovisuell rytme dannes av samspill mellom lyd, innstillingsforløp og bevegelser i bildet.",
+          "canonical_claim": "Audiovisuell rytme dannes av samspill mellom lyd, innstillingsforløp og bevegelser i bildet.",
+          "emne_ids": [
+            "em_film_tv_audiovisuell_rytme"
+          ],
+          "primary_knowledge_unit_id": "ku_film_tv_audiovisuell_rytme_danne_c4a51b8ef6",
+          "knowledge_unit_ids": [
+            "ku_film_tv_audiovisuell_rytme_danne_c4a51b8ef6"
+          ],
+          "concept_ids": [
+            "co_film_tv_audiovisuell_rytme_099447e6fa"
+          ],
+          "term_ids": [
+            "term_film_tv_audiovisuell_rytme_099447e6fa"
+          ]
+        },
+        {
+          "id": "fa_draft_form_lyd_2",
+          "stage": "explain",
+          "emneId": "em_film_tv_lydform_dialog_musikk_effekt_og_stillhet",
+          "caseId": "case-the-thing",
+          "work": "The Thing",
+          "sourceClaimId": "ftv-af-pc-11",
+          "sourceIds": [
+            "ftvaf04-yale-sound",
+            "ftvaf08-loc-film-registry"
+          ],
+          "question": "Når lyd i en sekvensanalyse av The Thing har en kilde i fortellingsverdenen, men kilden ikke vises, hvilken beskrivelse er mest presis?",
+          "options": [
+            "Ikke-diegetisk lyd fordi kilden er usynlig",
+            "En lydbro uansett om scenen skifter",
+            "Intern monolog uansett hvem som hører lyden",
+            "Diegetisk lyd utenfor bildet"
+          ],
+          "answerIndex": 3,
+          "answer": "Diegetisk lyd utenfor bildet",
+          "feedback": "Lydens plass i fortellingsverdenen er et annet spørsmål enn om kilden vises.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_diegetisk_lyd_tilh_rer_f_6cee37de50",
+          "knowledge_unit_ids": [
+            "ku_film_tv_diegetisk_lyd_tilh_rer_f_6cee37de50"
+          ],
+          "concept_ids": [
+            "co_film_tv_diegetisk_lyd_cdbafd2ac1",
+            "co_film_tv_offscreen_lyd_b34db06204"
+          ],
+          "term_ids": [
+            "term_film_tv_diegetisk_lyd_cdbafd2ac1",
+            "term_film_tv_offscreen_lyd_b34db06204"
+          ],
+          "emne_ids": [
+            "em_film_tv_lydform_dialog_musikk_effekt_og_stillhet"
+          ],
+          "canonical_claim": "Diegetisk lyd tilhører fortellingsverdenen, mens samtidig lyd fra en kilde i scenens rom utenfor bildet er offscreen-lyd.",
+          "knowledge": "Diegetisk lyd tilhører fortellingsverdenen, mens samtidig lyd fra en kilde i scenens rom utenfor bildet er offscreen-lyd.",
+          "sources": [
+            {
+              "source_id": "src_b941f2d209b729a4",
+              "source_type": "web",
+              "title": "Offscreen sound; Nonsimultaneous sound",
+              "url": "https://filmanalysis.yale.edu/sound/",
+              "claim_basis": "Offscreen-lyd i snever betydning er samtidig lyd fra en antatt kilde i scenens rom utenfor bildet."
+            }
+          ]
+        },
+        {
+          "id": "fa_draft_form_lyd_3",
+          "stage": "evaluate_evidence",
+          "emneId": "em_film_tv_audiovisuell_atmosfare",
+          "caseId": "film25_fa_draft_form_lyd_3",
+          "work": "Hypotetisk undervisningsscenario",
+          "sourceClaimId": "film25_ku_film_tv_dekor_lys_og_romlig_orga_4f3e9b98c0",
+          "sourceIds": [
+            "src_film25_94849fe90d9881dd"
+          ],
+          "question": "En hypotetisk scene virker truende. Hva mangler en forklaring som bare viser til musikken?",
+          "options": [
+            "Filmens billettpris",
+            "Antall rulletekster",
+            "Vurdering av dekor, lys og rom",
+            "Premierekinoens kapasitet"
+          ],
+          "answerIndex": 2,
+          "answer": "Vurdering av dekor, lys og rom",
+          "feedback": "Også det framstilte rommet må undersøkes.",
+          "reviewStatus": "source_bounded_revision",
+          "knowledgeBinding": "canonical_candidate_pending_registration",
+          "sources": [
+            {
+              "source_id": "src_film25_94849fe90d9881dd",
+              "source_type": "reference",
+              "title": "Mise-en-scene; Decor; Lighting",
+              "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+              "claim_basis": "Dekor, rom og lys knyttes eksplisitt til stemning."
+            }
+          ],
+          "knowledge": "Dekor, lys og romlig organisering kan bidra til en films atmosfære.",
+          "canonical_claim": "Dekor, lys og romlig organisering kan bidra til en films atmosfære.",
+          "emne_ids": [
+            "em_film_tv_audiovisuell_atmosfare"
+          ],
+          "primary_knowledge_unit_id": "ku_film_tv_dekor_lys_og_romlig_orga_4f3e9b98c0",
+          "knowledge_unit_ids": [
+            "ku_film_tv_dekor_lys_og_romlig_orga_4f3e9b98c0"
+          ],
+          "concept_ids": [
+            "co_film_tv_romlig_atmosf_re_3b92ff3600"
+          ],
+          "term_ids": [
+            "term_film_tv_romlig_atmosf_re_3b92ff3600"
+          ]
+        },
+        {
+          "id": "fa_draft_form_lyd_4",
+          "stage": "diagnose_failure",
+          "emneId": "em_film_tv_skuespillerprestasjon_kropp_stemme_og_blikk",
+          "caseId": "film25_fa_draft_form_lyd_4",
+          "work": "Hypotetisk undervisningsscenario",
+          "sourceClaimId": "film25_ku_film_tv_filmisk_framf_ringsstil__f60746539a",
+          "sourceIds": [
+            "src_film25_94ef72b334341711"
+          ],
+          "question": "En student bruker naturalistisk skuespill som universell kvalitetsmålestokk. Hva overses?",
+          "options": [
+            "Historisk og kulturell stilvariasjon",
+            "Alle filmers identiske uttrykk",
+            "At skuespill bare er ansiktsuttrykk",
+            "At film ikke kan bruke stilisering"
+          ],
+          "answerIndex": 0,
+          "answer": "Historisk og kulturell stilvariasjon",
+          "feedback": "Framføring må vurderes i sin stiltradisjon.",
+          "reviewStatus": "source_bounded_revision",
+          "knowledgeBinding": "canonical_candidate_pending_registration",
+          "sources": [
+            {
+              "source_id": "src_film25_94ef72b334341711",
+              "source_type": "reference",
+              "title": "Section 5 — Acting",
+              "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+              "claim_basis": "Acting beskriver naturalisme og flere alternative framføringstradisjoner."
+            }
+          ],
+          "knowledge": "Filmisk framføringsstil varierer historisk og kulturelt; naturalisme er én av flere tradisjoner.",
+          "canonical_claim": "Filmisk framføringsstil varierer historisk og kulturelt; naturalisme er én av flere tradisjoner.",
+          "emne_ids": [
+            "em_film_tv_skuespillerprestasjon_kropp_stemme_og_blikk"
+          ],
+          "primary_knowledge_unit_id": "ku_film_tv_filmisk_framf_ringsstil__f60746539a",
+          "knowledge_unit_ids": [
+            "ku_film_tv_filmisk_framf_ringsstil__f60746539a"
+          ],
+          "concept_ids": [
+            "co_film_tv_filmisk_framf_ringsstil_05431a98e2"
+          ],
+          "term_ids": [
+            "term_film_tv_filmisk_framf_ringsstil_05431a98e2"
+          ]
+        },
+        {
+          "id": "fa_draft_form_lyd_5",
+          "stage": "decide_and_justify",
+          "emneId": "em_film_tv_suspense_som_audiovisuell_teknikk",
+          "caseId": "film25_fa_draft_form_lyd_5",
+          "work": "Hypotetisk undervisningsscenario",
+          "sourceClaimId": "film25_ku_film_tv_rom_utenfor_bildefeltet__7693fc2c9f",
+          "sourceIds": [
+            "src_film25_a89c150bcd81b0f8"
+          ],
+          "question": "En hypotetisk scene antyder noe utenfor bildet. Hva bør undersøkes i en suspenseanalyse?",
+          "options": [
+            "Bare scenens oppløsning",
+            "Bare rulletekstens lengde",
+            "Filmens distributør",
+            "Hvordan det usette gjøres merkbart"
+          ],
+          "answerIndex": 3,
+          "answer": "Hvordan det usette gjøres merkbart",
+          "feedback": "Analysen må forklare oppmerksomheten mot rommet utenfor bildet.",
+          "reviewStatus": "source_bounded_revision",
+          "knowledgeBinding": "canonical_candidate_pending_registration",
+          "sources": [
+            {
+              "source_id": "src_film25_a89c150bcd81b0f8",
+              "source_type": "reference",
+              "title": "Offscreen Space",
+              "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+              "claim_basis": "Avsnittet knytter usett tilstedeværelse til suspense."
+            }
+          ],
+          "knowledge": "Rom utenfor bildefeltet kan brukes til å skape suspense ved å rette oppmerksomheten mot en usett tilstedeværelse.",
+          "canonical_claim": "Rom utenfor bildefeltet kan brukes til å skape suspense ved å rette oppmerksomheten mot en usett tilstedeværelse.",
+          "emne_ids": [
+            "em_film_tv_suspense_som_audiovisuell_teknikk"
+          ],
+          "primary_knowledge_unit_id": "ku_film_tv_rom_utenfor_bildefeltet__7693fc2c9f",
+          "knowledge_unit_ids": [
+            "ku_film_tv_rom_utenfor_bildefeltet__7693fc2c9f"
+          ],
+          "concept_ids": [
+            "co_film_tv_offscreen_rom_5c5b14b9fb"
+          ],
+          "term_ids": [
+            "term_film_tv_offscreen_rom_5c5b14b9fb"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "narrative",
+      "title": "Fortelling, synsvinkel og sjanger",
+      "chapterId": "fortelling-synsvinkel-og-sjanger",
+      "sourceBrief": "data/fag/TV_og_Film/film_tv_narrative_viewpoint_genre_source_claim_brief_v1.json",
+      "questions": [
+        {
+          "id": "fa_draft_narrative_1",
+          "stage": "observe",
+          "emneId": "em_film_tv_fiksjon_realisme_og_verdensbygging",
+          "caseId": "case-wizard-of-oz",
+          "work": "The Wizard of Oz",
+          "sourceClaimId": "ftv-nvg-pc-02",
+          "sourceIds": [
+            "ftvnvg01-lhn-film-narration",
+            "ftvnvg02-lhn-possible-worlds",
+            "ftvnvg07-bfi-neorealism",
+            "ftvnvg12-bfi-wizard-oz"
+          ],
+          "question": "I The Wizard of Oz analyseres kontrasten mellom Kansas og Oz. Hva bør registreres før en tolkning av de to verdenene?",
+          "options": [
+            "Hvor mange seere som foretrekker Oz",
+            "Skuespillernes private meninger om fantasi",
+            "Forskjeller i farge, rom, figurer og regler som framstillingen etablerer",
+            "Om alle fantasyfilmer bruker samme fargepalett"
+          ],
+          "answerIndex": 2,
+          "answer": "Forskjeller i farge, rom, figurer og regler som framstillingen etablerer",
+          "feedback": "Observerbare kontraster etablerer fiksjonsverdener uten at man må anta samme virkning for alle seere.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_fargekontraster_kan_bruk_9490e37ca2",
+          "knowledge_unit_ids": [
+            "ku_film_tv_fargekontraster_kan_bruk_9490e37ca2"
+          ],
+          "concept_ids": [
+            "co_film_tv_fiksjonsverden_6300426f23"
+          ],
+          "term_ids": [
+            "term_film_tv_fiksjonsverden_6300426f23"
+          ],
+          "emne_ids": [
+            "em_film_tv_fiksjon_realisme_og_verdensbygging"
+          ],
+          "canonical_claim": "Fargekontraster kan brukes til å skille framstilte fiksjonsverdener.",
+          "knowledge": "Fargekontraster kan brukes til å skille framstilte fiksjonsverdener.",
+          "sources": [
+            {
+              "source_id": "src_e72d1cb215d38be4",
+              "source_type": "web",
+              "title": "The Wizard of Oz (1939)",
+              "url": "https://www.bfi.org.uk/lists/10-great-films-about-dreaming",
+              "claim_basis": "Artikkelen beskriver kontrasten mellom sepia i Kansas og Technicolor i Oz."
+            }
+          ]
+        },
+        {
+          "id": "fa_draft_narrative_2",
+          "stage": "explain",
+          "emneId": "em_film_tv_fokalisering_synsvinkel_og_kunnskapsfordeling",
+          "caseId": "case-rashomon",
+          "work": "Rashomon",
+          "sourceClaimId": "ftv-nvg-pc-05",
+          "sourceIds": [
+            "ftvnvg01-lhn-film-narration",
+            "ftvnvg03-lhn-focalization",
+            "ftvnvg08-bfi-rashomon",
+            "ftvnvg09-bfi-memento"
+          ],
+          "question": "Rashomon framstiller uforenlige beretninger om samme hendelse. Hvilket begrep hjelper best med å forklare hvordan tilskueren får tilgang til dem?",
+          "options": [
+            "Fokalisering og kunnskapsfordeling",
+            "Bildeformat alene",
+            "Produksjonens finansieringsmodell",
+            "Skuespillerens stjernepersona"
+          ],
+          "answerIndex": 0,
+          "answer": "Fokalisering og kunnskapsfordeling",
+          "feedback": "Fokalisering gjelder informasjonens organisering, ikke bare kameraets retning.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "existing_owner_reference",
+          "primary_knowledge_unit_id": "ku_litteratur_fortelleren_er_den_tekst_025e0ab87f",
+          "knowledge_unit_ids": [
+            "ku_litteratur_fortelleren_er_den_tekst_025e0ab87f"
+          ],
+          "concept_ids": [
+            "co_litteratur_forteller_00b0dfe23d",
+            "co_litteratur_fokalisering_2a4abf70d1",
+            "co_litteratur_perspektiv_72eb8a1dd4",
+            "co_litteratur_fri_indirekte_diskurs_f2b7f7e9fe"
+          ],
+          "term_ids": [
+            "term_litteratur_forteller_00b0dfe23d",
+            "term_litteratur_fokalisering_2a4abf70d1",
+            "term_litteratur_perspektiv_72eb8a1dd4",
+            "term_litteratur_fri_indirekte_diskurs_f2b7f7e9fe"
+          ],
+          "emne_ids": [
+            "em_film_tv_fokalisering_synsvinkel_og_kunnskapsfordeling"
+          ],
+          "canonical_claim": "Fortelleren er den tekstlige instansen som presenterer fortellingen, mens fokalisering beskriver hvordan informasjon filtreres gjennom et perspektiv.",
+          "knowledge": "Fortelleren er den tekstlige instansen som presenterer fortellingen, mens fokalisering beskriver hvordan informasjon filtreres gjennom et perspektiv.",
+          "sources": [
+            {
+              "source_id": "src_lit_narratologi_prosa_sna01",
+              "source_type": "faglig_eller_primar_kilde",
+              "title": "Narrative Discourse",
+              "url": "https://www.cornellpress.cornell.edu/book/9780801492594/narrative-discourse/",
+              "claim_basis": "Fortelleren er den tekstlige instansen som presenterer fortellingen, mens fokalisering beskriver hvordan informasjon filtreres gjennom et perspektiv."
+            },
+            {
+              "source_id": "src_lit_narratologi_prosa_sna03",
+              "source_type": "faglig_eller_primar_kilde",
+              "title": "The Cambridge Companion to Narrative",
+              "url": "https://www.cambridge.org/core/books/cambridge-companion-to-narrative/45E41A6D74F9CB697D9668AC46D88397",
+              "claim_basis": "Fortelleren er den tekstlige instansen som presenterer fortellingen, mens fokalisering beskriver hvordan informasjon filtreres gjennom et perspektiv."
+            },
+            {
+              "source_id": "src_quiz_5237a3f6c62a54cf",
+              "source_type": "history_go_quiz_source",
+              "title": "data/quiz/litteratur/litteratur_subject_pathways_v1.json · litteratur_narratologi_prosa_pathway_q1",
+              "claim_basis": "Quizleveranse som peker til registrerte kilder."
+            }
+          ]
+        },
+        {
+          "id": "fa_draft_narrative_3",
+          "stage": "evaluate_evidence",
+          "emneId": "em_film_tv_fortellingstid_rekkefolge_varighet_og_frekvens",
+          "caseId": "case-memento",
+          "work": "Memento",
+          "sourceClaimId": "ftv-nvg-pc-07",
+          "sourceIds": [
+            "ftvnvg04-lhn-time",
+            "ftvnvg09-bfi-memento",
+            "ftvnvg11-bfi-i-may-destroy-you"
+          ],
+          "question": "Memento har to tidsrekker og begrenset tilgang til hovedfigurens kunnskap. Hva er best begrunnet?",
+          "options": [
+            "Baklengs rekkefølge forklarer automatisk all synsvinkel",
+            "Hendelsestid og framstillingstid er identiske når filmen slutter",
+            "Publikums rekonstruksjon kan leses direkte av klippenes antall",
+            "Tidsrekkefølge og kunnskapsfordeling bør analyseres som beslektede, men ulike mekanismer"
+          ],
+          "answerIndex": 3,
+          "answer": "Tidsrekkefølge og kunnskapsfordeling bør analyseres som beslektede, men ulike mekanismer",
+          "feedback": "Narrativ rekkefølge regulerer informasjon, men er ikke alene identisk med fokalisering.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_fortellingens_tidsrekkef_36476ab8a3",
+          "knowledge_unit_ids": [
+            "ku_film_tv_fortellingens_tidsrekkef_36476ab8a3"
+          ],
+          "concept_ids": [
+            "co_film_tv_narrativ_rekkef_lge_a0f1cca19c"
+          ],
+          "term_ids": [
+            "term_film_tv_narrativ_rekkef_lge_a0f1cca19c"
+          ],
+          "emne_ids": [
+            "em_film_tv_fortellingstid_rekkefolge_varighet_og_frekvens"
+          ],
+          "canonical_claim": "Fortellingens tidsrekkefølge og informasjonstilgang er forskjellige, men samvirkende analysenivåer.",
+          "knowledge": "Fortellingens tidsrekkefølge og informasjonstilgang er forskjellige, men samvirkende analysenivåer.",
+          "sources": [
+            {
+              "source_id": "src_7b7ff5827d164f5a",
+              "source_type": "web",
+              "title": "Introduction, paragraph on Memento",
+              "url": "https://www.bfi.org.uk/lists/10-great-puzzle-films",
+              "claim_basis": "Memento eksemplifiserer samspill mellom to tidsrekker og begrenset minnetilgang."
+            },
+            {
+              "source_id": "src_86634cb7677872cb",
+              "source_type": "web",
+              "title": "Definition",
+              "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/106.html",
+              "claim_basis": "Narrative time as analytical category distinct from narrated time"
+            }
+          ]
+        },
+        {
+          "id": "fa_draft_narrative_4",
+          "stage": "diagnose_failure",
+          "emneId": "em_film_tv_karakter_rollefigur_og_fortellingsfunksjon",
+          "caseId": "film25_fa_draft_narrative_4",
+          "work": "Hypotetisk undervisningsscenario",
+          "sourceClaimId": "film25_ku_film_tv_en_rollefigur_er_en_delt_7f522e33b3",
+          "sourceIds": [
+            "src_film25_cfd43cdda0904634"
+          ],
+          "question": "En student bruker bare skuespillerens privatliv til å forklare rollefigurens handlinger. Hvilket skille mangler?",
+          "options": [
+            "Mellom to bildeformater",
+            "Mellom rollefigur og virkelig person",
+            "Mellom to visningsvinduer",
+            "Mellom dekor og kostyme"
+          ],
+          "answerIndex": 1,
+          "answer": "Mellom rollefigur og virkelig person",
+          "feedback": "Figurens egenskaper og funksjon må undersøkes i fortellingen.",
+          "reviewStatus": "source_bounded_revision",
+          "knowledgeBinding": "canonical_candidate_pending_registration",
+          "sources": [
+            {
+              "source_id": "src_film25_cfd43cdda0904634",
+              "source_type": "reference",
+              "title": "Definition; Explication",
+              "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/41.html",
+              "claim_basis": "Fotis Jannidis skiller deltakere i storyworlds fra personer i virkeligheten."
+            }
+          ],
+          "knowledge": "En rollefigur er en deltaker i en fortellingsverden og må analytisk skilles fra en virkelig person.",
+          "canonical_claim": "En rollefigur er en deltaker i en fortellingsverden og må analytisk skilles fra en virkelig person.",
+          "emne_ids": [
+            "em_film_tv_karakter_rollefigur_og_fortellingsfunksjon"
+          ],
+          "primary_knowledge_unit_id": "ku_film_tv_en_rollefigur_er_en_delt_7f522e33b3",
+          "knowledge_unit_ids": [
+            "ku_film_tv_en_rollefigur_er_en_delt_7f522e33b3"
+          ],
+          "concept_ids": [
+            "co_film_tv_narrativ_rollefigur_059da52c1f"
+          ],
+          "term_ids": [
+            "term_film_tv_narrativ_rollefigur_059da52c1f"
+          ]
+        },
+        {
+          "id": "fa_draft_narrative_5",
+          "stage": "decide_and_justify",
+          "emneId": "em_film_tv_sjanger_konvensjon_og_kontrakt",
+          "caseId": "case-long-goodbye",
+          "work": "The Long Goodbye",
+          "sourceClaimId": "ftv-nvg-pc-12",
+          "sourceIds": [
+            "ftvnvg06-bfi-genre",
+            "ftvnvg07-bfi-neorealism",
+            "ftvnvg10-bfi-long-goodbye",
+            "ftvnvg11-bfi-i-may-destroy-you"
+          ],
+          "question": "Hvordan kan The Long Goodbye best brukes til å undersøke sjanger som historisk konvensjon?",
+          "options": [
+            "Tell alle våpen og forbrytelser og avgjør sjanger ut fra antallet",
+            "Bruk bare den nåværende katalogetiketten som fasit",
+            "Sammenlign den etablerte detektivmodellen med hvordan filmen endrer forventningene i en senere kontekst",
+            "Anta at enhver sjangerendring betyr at filmen ikke lenger tilhører sjangeren"
+          ],
+          "answerIndex": 2,
+          "answer": "Sammenlign den etablerte detektivmodellen med hvordan filmen endrer forventningene i en senere kontekst",
+          "feedback": "Sjangeranalyse undersøker både gjenkjennelige konvensjoner og deres historiske revisjon.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_sjangerkonvensjoner_kan__e821419b56",
+          "knowledge_unit_ids": [
+            "ku_film_tv_sjangerkonvensjoner_kan__e821419b56"
+          ],
+          "concept_ids": [
+            "co_litteratur_sjangerkonvensjon_eed189e83e"
+          ],
+          "term_ids": [
+            "term_litteratur_sjangerkonvensjon_eed189e83e"
+          ],
+          "emne_ids": [
+            "em_film_tv_sjanger_konvensjon_og_kontrakt"
+          ],
+          "canonical_claim": "Sjangerkonvensjoner kan opprettholdes og omformes i nye historiske sammenhenger.",
+          "knowledge": "Sjangerkonvensjoner kan opprettholdes og omformes i nye historiske sammenhenger.",
+          "sources": [
+            {
+              "source_id": "src_bce1efe280d4a76d",
+              "source_type": "web",
+              "title": "Why this might not seem so easy; The Long Goodbye",
+              "url": "https://www.bfi.org.uk/features/where-begin-neo-noir",
+              "claim_basis": "Nyere noir bearbeider eldre kriminalfilms konvensjoner i en endret samfunnskontekst."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "serial_forms",
+      "title": "Serieformat, episode og underholdning",
+      "chapterId": "serialitet-format-og-adaptasjon",
+      "sourceBrief": "data/fag/TV_og_Film/film_tv_seriality_format_adaptation_source_claim_brief_v1.json",
+      "questions": [
+        {
+          "id": "fa_draft_serial_forms_1",
+          "stage": "observe",
+          "emneId": "em_film_tv_serieformat_og_serialitet",
+          "caseId": "film25_fa_draft_serial_forms_1",
+          "work": "Generelt undervisningsscenario",
+          "sourceClaimId": "film25_ku_film_tv_en_serie_kan_kombinere_l_76c2a72c08",
+          "sourceIds": [
+            "src_film25_73c8b67eb9e466f5"
+          ],
+          "question": "Hva bør en analyse av serialitet skille mellom?",
+          "options": [
+            "Kanalnavn og sendetid",
+            "Lokale forløp og videreførte buer",
+            "Billettpris og budsjett",
+            "Skjermstørrelse og oppløsning"
+          ],
+          "answerIndex": 1,
+          "answer": "Lokale forløp og videreførte buer",
+          "feedback": "Avslutning og videreføring kan forekomme samtidig.",
+          "reviewStatus": "source_bounded_revision",
+          "knowledgeBinding": "canonical_candidate_pending_registration",
+          "sources": [
+            {
+              "source_id": "src_film25_73c8b67eb9e466f5",
+              "source_type": "reference",
+              "title": "Paragraphs 6–7, especially Buffy: Hush",
+              "url": "https://mcpress.media-commons.org/complextelevision/complexity/",
+              "claim_basis": "Mittell beskriver både lokal avslutning og sesongbue i samme episode."
+            }
+          ],
+          "knowledge": "En serie kan kombinere lokale episodeavslutninger med fortellingsbuer som utvikles over flere episoder.",
+          "canonical_claim": "En serie kan kombinere lokale episodeavslutninger med fortellingsbuer som utvikles over flere episoder.",
+          "emne_ids": [
+            "em_film_tv_serieformat_og_serialitet"
+          ],
+          "primary_knowledge_unit_id": "ku_film_tv_en_serie_kan_kombinere_l_76c2a72c08",
+          "knowledge_unit_ids": [
+            "ku_film_tv_en_serie_kan_kombinere_l_76c2a72c08"
+          ],
+          "concept_ids": [
+            "co_film_tv_episodisk_serielt_samspill_cb23fc9087"
+          ],
+          "term_ids": [
+            "term_film_tv_episodisk_serielt_samspill_cb23fc9087"
+          ]
+        },
+        {
+          "id": "fa_draft_serial_forms_2",
+          "stage": "explain",
+          "emneId": "em_film_tv_cliffhanger_og_informasjonsstans",
+          "caseId": "film25_fa_draft_serial_forms_2",
+          "work": "Generelt undervisningsscenario",
+          "sourceClaimId": "film25_ku_film_tv_en_cliffhanger_lar_et_ua_0e77edefb5",
+          "sourceIds": [
+            "src_film25_4fb9d1f1e117e1ff"
+          ],
+          "question": "En episode slutter uavklart. Hva må vurderes før slutten kalles en seriell cliffhanger?",
+          "options": [
+            "Om forløpet inviterer til videreføring",
+            "Om episoden har ettertekst",
+            "Om bildet er digitalt",
+            "Om serien har en distributør"
+          ],
+          "answerIndex": 0,
+          "answer": "Om forløpet inviterer til videreføring",
+          "feedback": "Uavklart slutt alene er ikke nok.",
+          "reviewStatus": "source_bounded_revision",
+          "knowledgeBinding": "canonical_candidate_pending_registration",
+          "sources": [
+            {
+              "source_id": "src_film25_4fb9d1f1e117e1ff",
+              "source_type": "reference",
+              "title": "Paragraph 8: unresolved comedy endings contrasted with serial cliffhangers",
+              "url": "https://mcpress.media-commons.org/complextelevision/complexity/",
+              "claim_basis": "Uavklarte komiske sluttpoenger uten videreføring skilles fra serielle cliffhangere."
+            }
+          ],
+          "knowledge": "En cliffhanger lar et uavklart forløp ved en episodegrense skape forventning om videreføring.",
+          "canonical_claim": "En cliffhanger lar et uavklart forløp ved en episodegrense skape forventning om videreføring.",
+          "emne_ids": [
+            "em_film_tv_cliffhanger_og_informasjonsstans"
+          ],
+          "primary_knowledge_unit_id": "ku_film_tv_en_cliffhanger_lar_et_ua_0e77edefb5",
+          "knowledge_unit_ids": [
+            "ku_film_tv_en_cliffhanger_lar_et_ua_0e77edefb5"
+          ],
+          "concept_ids": [
+            "co_film_tv_cliffhanger_7c230230f7"
+          ],
+          "term_ids": [
+            "term_film_tv_cliffhanger_7c230230f7"
+          ]
+        },
+        {
+          "id": "fa_draft_serial_forms_3",
+          "stage": "evaluate_evidence",
+          "emneId": "em_film_tv_direkte_underholdning_konkurranse_og_formatlogikk",
+          "caseId": "case-jeopardy",
+          "work": "Jeopardy!",
+          "sourceClaimId": "ftv-sfa-pc-08",
+          "sourceIds": [
+            "ftvsfa09-tv-academy-jeopardy",
+            "ftvsfa10-tv-academy-price-is-right",
+            "ftvsfa02-series-maigret"
+          ],
+          "question": "Jeopardy! har stabile runder, men skiftende deltakere og spørsmål. Hva underbygger denne observasjonen?",
+          "options": [
+            "Formatet kan være stabilt selv når det konkrete innholdet varierer",
+            "Programformatet er identisk med hvert enkelt spørsmål",
+            "Nye deltakere betyr at formatet må være nytt",
+            "Variasjon i spørsmål viser at programmet mangler regler"
+          ],
+          "answerIndex": 0,
+          "answer": "Formatet kan være stabilt selv når det konkrete innholdet varierer",
+          "feedback": "Formatet gir en repeterbar struktur for varierende innhold.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_et_repeterbart_tv_format_198636f5ba",
+          "knowledge_unit_ids": [
+            "ku_film_tv_et_repeterbart_tv_format_198636f5ba"
+          ],
+          "concept_ids": [
+            "co_film_tv_tv_format_4e059b436f"
+          ],
+          "term_ids": [
+            "term_film_tv_tv_format_4e059b436f"
+          ],
+          "emne_ids": [
+            "em_film_tv_direkte_underholdning_konkurranse_og_formatlogikk"
+          ],
+          "canonical_claim": "Et repeterbart TV-format kan ha stabil struktur selv om deltakere, spørsmål og utfall varierer.",
+          "knowledge": "Et repeterbart TV-format kan ha stabil struktur selv om deltakere, spørsmål og utfall varierer.",
+          "sources": [
+            {
+              "source_id": "src_c9f21a6351b61a6d",
+              "source_type": "web",
+              "title": "Introduction, paragraph on enduring format",
+              "url": "https://www.televisionacademy.com/features/news/online-originals/jeopardy-60th-anniversary-game-show-trivia",
+              "claim_basis": "Jeopardy! beholder hovedtrekkene i konkurransestrukturen med skiftende deltakere."
+            }
+          ]
+        },
+        {
+          "id": "fa_draft_serial_forms_4",
+          "stage": "diagnose_failure",
+          "emneId": "em_film_tv_episodisk_dramaturgi_og_fremdrift",
+          "caseId": "film25_fa_draft_serial_forms_4",
+          "work": "Generelt undervisningsscenario",
+          "sourceClaimId": "film25_ku_film_tv_en_serie_kan_kombinere_l_76c2a72c08",
+          "sourceIds": [
+            "src_film25_73c8b67eb9e466f5"
+          ],
+          "question": "En episode avslutter sin lokale konflikt. Hva må undersøkes før serien kalles rent episodisk?",
+          "options": [
+            "Om lengre forløp fortsetter",
+            "Om etterteksten er lang",
+            "Om episoden har musikk",
+            "Om tittelen gjentas"
+          ],
+          "answerIndex": 0,
+          "answer": "Om lengre forløp fortsetter",
+          "feedback": "Avslutning og videreføring kan forekomme samtidig.",
+          "reviewStatus": "source_bounded_revision",
+          "knowledgeBinding": "canonical_candidate_pending_registration",
+          "sources": [
+            {
+              "source_id": "src_film25_73c8b67eb9e466f5",
+              "source_type": "reference",
+              "title": "Paragraphs 6–7, especially Buffy: Hush",
+              "url": "https://mcpress.media-commons.org/complextelevision/complexity/",
+              "claim_basis": "Mittell beskriver både lokal avslutning og sesongbue i samme episode."
+            }
+          ],
+          "knowledge": "En serie kan kombinere lokale episodeavslutninger med fortellingsbuer som utvikles over flere episoder.",
+          "canonical_claim": "En serie kan kombinere lokale episodeavslutninger med fortellingsbuer som utvikles over flere episoder.",
+          "emne_ids": [
+            "em_film_tv_episodisk_dramaturgi_og_fremdrift"
+          ],
+          "primary_knowledge_unit_id": "ku_film_tv_en_serie_kan_kombinere_l_76c2a72c08",
+          "knowledge_unit_ids": [
+            "ku_film_tv_en_serie_kan_kombinere_l_76c2a72c08"
+          ],
+          "concept_ids": [
+            "co_film_tv_episodisk_serielt_samspill_cb23fc9087"
+          ],
+          "term_ids": [
+            "term_film_tv_episodisk_serielt_samspill_cb23fc9087"
+          ]
+        },
+        {
+          "id": "fa_draft_serial_forms_5",
+          "stage": "decide_and_justify",
+          "emneId": "em_film_tv_sesongstruktur_og_fortellingsbue",
+          "caseId": "film25_fa_draft_serial_forms_5",
+          "work": "Buffy the Vampire Slayer: Hush",
+          "sourceClaimId": "film25_ku_film_tv_en_serie_kan_kombinere_l_76c2a72c08",
+          "sourceIds": [
+            "src_film25_73c8b67eb9e466f5"
+          ],
+          "question": "I Hush løses episodekonflikten mens Initiative-buen videreføres. Hva viser dette?",
+          "options": [
+            "Bare produksjonsomfang",
+            "Identiske episoder",
+            "Episode og sesong som ulike forløpsnivåer",
+            "Fravær av lokal avslutning"
+          ],
+          "answerIndex": 2,
+          "answer": "Episode og sesong som ulike forløpsnivåer",
+          "feedback": "Avslutning og videreføring kan forekomme samtidig.",
+          "reviewStatus": "source_bounded_revision",
+          "knowledgeBinding": "canonical_candidate_pending_registration",
+          "sources": [
+            {
+              "source_id": "src_film25_73c8b67eb9e466f5",
+              "source_type": "reference",
+              "title": "Paragraphs 6–7, especially Buffy: Hush",
+              "url": "https://mcpress.media-commons.org/complextelevision/complexity/",
+              "claim_basis": "Mittell beskriver både lokal avslutning og sesongbue i samme episode."
+            }
+          ],
+          "knowledge": "En serie kan kombinere lokale episodeavslutninger med fortellingsbuer som utvikles over flere episoder.",
+          "canonical_claim": "En serie kan kombinere lokale episodeavslutninger med fortellingsbuer som utvikles over flere episoder.",
+          "emne_ids": [
+            "em_film_tv_sesongstruktur_og_fortellingsbue"
+          ],
+          "primary_knowledge_unit_id": "ku_film_tv_en_serie_kan_kombinere_l_76c2a72c08",
+          "knowledge_unit_ids": [
+            "ku_film_tv_en_serie_kan_kombinere_l_76c2a72c08"
+          ],
+          "concept_ids": [
+            "co_film_tv_episodisk_serielt_samspill_cb23fc9087"
+          ],
+          "term_ids": [
+            "term_film_tv_episodisk_serielt_samspill_cb23fc9087"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "serial_adaptation",
+      "title": "Adaptasjon, franchise og sjangerutvikling",
+      "chapterId": "serialitet-format-og-adaptasjon",
+      "sourceBrief": "data/fag/TV_og_Film/film_tv_seriality_format_adaptation_source_claim_brief_v1.json",
+      "questions": [
+        {
+          "id": "fa_draft_serial_adaptation_1",
+          "stage": "observe",
+          "emneId": "em_film_tv_sitcom_humor_og_format",
+          "caseId": "film25_fa_draft_serial_adaptation_1",
+          "work": "Generell formatsammenligning",
+          "sourceClaimId": "film25_ku_film_tv_et_antologisk_tv_format__2d322b3204",
+          "sourceIds": [
+            "src_film25_2ef99f5c5449f50a"
+          ],
+          "question": "Hvordan kan et antologisk komedieformat ha kontinuitet selv om historiene varierer?",
+          "options": [
+            "Ved alltid å bruke samme konflikt",
+            "Ved å fjerne alle gjenkjennelige trekk",
+            "Bare gjennom lik spilletid",
+            "Gjennom setting eller tone"
+          ],
+          "answerIndex": 3,
+          "answer": "Gjennom setting eller tone",
+          "feedback": "Kontinuitet krever ikke identisk historie eller ensemble.",
+          "reviewStatus": "source_bounded_revision",
+          "knowledgeBinding": "canonical_candidate_pending_registration",
+          "sources": [
+            {
+              "source_id": "src_film25_2ef99f5c5449f50a",
+              "source_type": "reference",
+              "title": "The Guest Book description; continuity discussion",
+              "url": "https://www.televisionacademy.com/features/news/online-originals/so-many-stories-tell",
+              "claim_basis": "Artikkelen beskriver faste forbindelser mellom skiftende historier."
+            }
+          ],
+          "knowledge": "Et antologisk TV-format kan bevare kontinuitet gjennom setting eller tone samtidig som historiene varierer.",
+          "canonical_claim": "Et antologisk TV-format kan bevare kontinuitet gjennom setting eller tone samtidig som historiene varierer.",
+          "emne_ids": [
+            "em_film_tv_sitcom_humor_og_format"
+          ],
+          "primary_knowledge_unit_id": "ku_film_tv_et_antologisk_tv_format__2d322b3204",
+          "knowledge_unit_ids": [
+            "ku_film_tv_et_antologisk_tv_format__2d322b3204"
+          ],
+          "concept_ids": [
+            "co_film_tv_antologisk_kontinuitet_8b6d7eb93b"
+          ],
+          "term_ids": [
+            "term_film_tv_antologisk_kontinuitet_8b6d7eb93b"
+          ]
+        },
+        {
+          "id": "fa_draft_serial_adaptation_2",
+          "stage": "explain",
+          "emneId": "em_film_tv_adaptasjon_remake_og_intermedialitet",
+          "caseId": "case-twelve-angry-men",
+          "work": "12 Angry Men",
+          "sourceClaimId": "ftv-sfa-pc-03",
+          "sourceIds": [
+            "ftvsfa17-criterion-twelve-angry-men",
+            "ftvsfa18-worldcat-twelve-angry-men"
+          ],
+          "question": "Hvorfor er 12 Angry Men, opprinnelig et TV-drama fra 1954, egnet til å lære om adaptasjon mellom TV, teater og film?",
+          "options": [
+            "En adaptasjon må nødvendigvis endre alle rollefigurene",
+            "En filmversjon er automatisk mer tro mot virkeligheten",
+            "Samme dramatiske konflikt kan organiseres ulikt gjennom medienes rom- og uttrykksmuligheter",
+            "En adaptasjon kan vurderes utelukkende ved å telle nye replikker"
+          ],
+          "answerIndex": 2,
+          "answer": "Samme dramatiske konflikt kan organiseres ulikt gjennom medienes rom- og uttrykksmuligheter",
+          "feedback": "Mediespesifikke formvalg er mer opplysende enn avvikstelling alene.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_samme_dramatiske_konflik_94a77c5042",
+          "knowledge_unit_ids": [
+            "ku_film_tv_samme_dramatiske_konflik_94a77c5042"
+          ],
+          "concept_ids": [
+            "co_litteratur_adaptasjon_01c16b16cd"
+          ],
+          "term_ids": [
+            "term_litteratur_adaptasjon_01c16b16cd"
+          ],
+          "emne_ids": [
+            "em_film_tv_adaptasjon_remake_og_intermedialitet"
+          ],
+          "canonical_claim": "Samme dramatiske konflikt kan bearbeides gjennom forskjellige mediers framstillingsmuligheter.",
+          "knowledge": "Samme dramatiske konflikt kan bearbeides gjennom forskjellige mediers framstillingsmuligheter.",
+          "sources": [
+            {
+              "source_id": "src_504fd0d2cca9bb20",
+              "source_type": "web",
+              "title": "Film description and 1954 television version in supplements",
+              "url": "https://www.criterion.com/films/27871-12-angry-men",
+              "claim_basis": "Filmatisering av TV-drama; sceneversjon dokumentert separat i WorldCat."
+            },
+            {
+              "source_id": "src_717504c7c92596bc",
+              "source_type": "web",
+              "title": "Title and print edition dated 1955",
+              "url": "https://search.worldcat.org/title/959285491",
+              "claim_basis": "Stage version adapted from original TV show"
+            }
+          ]
+        },
+        {
+          "id": "fa_draft_serial_adaptation_3",
+          "stage": "evaluate_evidence",
+          "emneId": "em_film_tv_franchise_univers_og_transmedial_fortelling",
+          "caseId": "case-matrix",
+          "work": "The Matrix franchise",
+          "sourceClaimId": "ftv-sfa-pc-14",
+          "sourceIds": [
+            "ftvsfa04-series-fringe-transmedia",
+            "ftvsfa06-jenkins-transmedia",
+            "ftvsfa14-loc-film-registry",
+            "ftvsfa15-bfi-matrix"
+          ],
+          "question": "Når Matrix-universet fordeler ny fortellingsinformasjon mellom film, animasjon, tegneserier og spill, hva taler dette for?",
+          "options": [
+            "At enhver filmplakat er en selvstendig fortelling",
+            "At alle spill basert på film automatisk utvider fiksjonsverdenen",
+            "At franchise og remake er samme fenomen",
+            "En transmedial utvidelse, dersom mediene faktisk bidrar med forskjellig fortellingsinnhold"
+          ],
+          "answerIndex": 3,
+          "answer": "En transmedial utvidelse, dersom mediene faktisk bidrar med forskjellig fortellingsinnhold",
+          "feedback": "Transmedial fortelling krever bidrag til fortellingsverdenen, ikke bare nye salgskanaler.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_transmedial_fortelling_f_e90f02c9a2",
+          "knowledge_unit_ids": [
+            "ku_film_tv_transmedial_fortelling_f_e90f02c9a2"
+          ],
+          "concept_ids": [
+            "co_film_tv_transmedial_fortelling_884772e14b"
+          ],
+          "term_ids": [
+            "term_film_tv_transmedial_fortelling_884772e14b"
+          ],
+          "emne_ids": [
+            "em_film_tv_franchise_univers_og_transmedial_fortelling"
+          ],
+          "canonical_claim": "Transmedial fortelling fordeler ulike bidrag til fortellingsverdenen på flere medier.",
+          "knowledge": "Transmedial fortelling fordeler ulike bidrag til fortellingsverdenen på flere medier.",
+          "sources": [
+            {
+              "source_id": "src_6ec39eb038086d07",
+              "source_type": "web",
+              "title": "Numbered paragraph 1 and Matrix example",
+              "url": "https://henryjenkins.org/blog/2007/03/transmedia_storytelling_101.html",
+              "claim_basis": "Fortellingsinnhold fordeles mellom medier som kan gi særskilte bidrag."
+            }
+          ]
+        },
+        {
+          "id": "fa_draft_serial_adaptation_4",
+          "stage": "diagnose_failure",
+          "emneId": "em_film_tv_krim_sjanger_og_spenningsstruktur",
+          "caseId": "film25_fa_draft_serial_adaptation_4",
+          "work": "The Wire; The Shield",
+          "sourceClaimId": "film25_ku_film_tv_i_the_wire_og_the_shield_9c4a38d43f",
+          "sourceIds": [
+            "src_film25_04e599cefb77524d"
+          ],
+          "question": "Hva overses når byen i The Wire og The Shield behandles som ren bakgrunn?",
+          "options": [
+            "At begge serier mangler byrom",
+            "At byen inngår i sosiale og moralske konflikter",
+            "At serien bare handler om arkitektur",
+            "At byen bestemmer opptaksformatet"
+          ],
+          "answerIndex": 1,
+          "answer": "At byen inngår i sosiale og moralske konflikter",
+          "feedback": "Byrommet inngår i fortellingens konflikter.",
+          "reviewStatus": "source_bounded_revision",
+          "knowledgeBinding": "canonical_candidate_pending_registration",
+          "sources": [
+            {
+              "source_id": "src_film25_04e599cefb77524d",
+              "source_type": "reference",
+              "title": "Abstract",
+              "url": "https://series.unibo.it/article/view/7144",
+              "claim_basis": "Garcías sammenligning kobler bylandskap til sosiale og moralske spørsmål."
+            }
+          ],
+          "knowledge": "I The Wire og The Shield knyttes bylandskapet til seriens sosiale, politiske og moralske konflikter.",
+          "canonical_claim": "I The Wire og The Shield knyttes bylandskapet til seriens sosiale, politiske og moralske konflikter.",
+          "emne_ids": [
+            "em_film_tv_krim_sjanger_og_spenningsstruktur"
+          ],
+          "primary_knowledge_unit_id": "ku_film_tv_i_the_wire_og_the_shield_9c4a38d43f",
+          "knowledge_unit_ids": [
+            "ku_film_tv_i_the_wire_og_the_shield_9c4a38d43f"
+          ],
+          "concept_ids": [
+            "co_film_tv_bylandskap_i_tv_krim_4c38154ac3"
+          ],
+          "term_ids": [
+            "term_film_tv_bylandskap_i_tv_krim_4c38154ac3"
+          ]
+        },
+        {
+          "id": "fa_draft_serial_adaptation_5",
+          "stage": "decide_and_justify",
+          "emneId": "em_film_tv_sjangerhistorie_hybridisering_og_revisjon",
+          "caseId": "case-body-snatchers",
+          "work": "The Body Snatchers / Invasion of the Body Snatchers versions",
+          "sourceClaimId": "ftv-sfa-pc-27",
+          "sourceIds": [
+            "ftvsfa05-series-crime-revision",
+            "ftvsfa12-tv-academy-anthology",
+            "ftvsfa13-bfi-body-snatchers",
+            "ftvsfa16-bfi-horror-history"
+          ],
+          "question": "Hva er den mest faglig presise måten å sammenligne Body Snatchers-versjonene på?",
+          "options": [
+            "Undersøk endringer i sted, synsvinkel, slutt og samtidens bekymringer innen gjenkjennelige sjangerspor",
+            "Ranger dem utelukkende etter teknisk bildekvalitet",
+            "Behandle alle versjonene som samme verk uten formforskjeller",
+            "Avgjør sjanger utelukkende ut fra dagens strømmetjenestekategorier"
+          ],
+          "answerIndex": 0,
+          "answer": "Undersøk endringer i sted, synsvinkel, slutt og samtidens bekymringer innen gjenkjennelige sjangerspor",
+          "feedback": "Historisk sjangerrevisjon undersøkes gjennom konkrete forskjeller og kontinuitet.",
+          "reviewStatus": "canonical_binding_verified_question_review_required",
+          "knowledgeBinding": "registered_canonical_unit",
+          "primary_knowledge_unit_id": "ku_film_tv_sjangerrevisjon_kan_unde_27fe816cc0",
+          "knowledge_unit_ids": [
+            "ku_film_tv_sjangerrevisjon_kan_unde_27fe816cc0"
+          ],
+          "concept_ids": [
+            "co_film_tv_remake_20c4098b97"
+          ],
+          "term_ids": [
+            "term_film_tv_remake_20c4098b97"
+          ],
+          "emne_ids": [
+            "em_film_tv_sjangerhistorie_hybridisering_og_revisjon"
+          ],
+          "canonical_claim": "Sjangerrevisjon kan undersøkes ved å sammenligne kontinuitet og forskjeller mellom versjoner av samme fortellingsgrunnlag.",
+          "knowledge": "Sjangerrevisjon kan undersøkes ved å sammenligne kontinuitet og forskjeller mellom versjoner av samme fortellingsgrunnlag.",
+          "sources": [
+            {
+              "source_id": "src_2a4ad4447d82b399",
+              "source_type": "web",
+              "title": "Introduction and version sections",
+              "url": "https://www.bfi.org.uk/features/pod-people-legacy-invasion-body-snatchers",
+              "claim_basis": "Fire filmversjoner sammenlignes etter historisk kontekst, sted og trusselform."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "analyticStageTopics": 25,
+    "questionTopics": 25,
+    "remainingCurriculumTopics": 167,
+    "correctPositionDistribution": [
+      7,
+      6,
+      6,
+      6
+    ]
+  },
+  "checks": {
+    "fiveSets": true,
+    "twentyFiveQuestions": true,
+    "uniqueQuestionIds": true,
+    "uniquePrompts": true,
+    "allFourOptions": true,
+    "validAnswer": true,
+    "balancedPosition": true,
+    "canonicalTopics": true,
+    "analyticCoverage": true,
+    "sequence": true,
+    "sourceCaseClaimRelations": true,
+    "feedbackEveryQuestion": true,
+    "noInventedKnowledge": true
+  },
+  "limitations": [
+    "New draft questions grounded in existing registered claim briefs; external sources not re-opened in this phase.",
+    "Draft IDs only, not canonical runtime question or Knowledge IDs.",
+    "No actual certification, runtime tests, CI or merge."
+  ]
+}

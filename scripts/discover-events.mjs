@@ -1,6 +1,7 @@
 // Structured-data discovery only; never changes the canonical Events register.
 import {readFileSync,writeFileSync} from "node:fs";
 import {verifyConcertAdapter,discoverConcerts} from "./events-concert-adapter.mjs";
+import {verifyVenueProgrammeAdapter,discoverVenueProgrammes} from "./events-venue-calendar-adapter.mjs";
 // Venue aliases scoped to the exact organizer and detail-page namespace.
 const munchDetail=url=>typeof url==="string"&&/^https:\/\/www\.munch\.no\/en\/exhibitions\/[a-z0-9]+(?:-+[a-z0-9]+)*\/$/.test(url);
 const munchFloors=new Set(["floor 3","floor 9","floor 10"]);
@@ -90,7 +91,7 @@ const venueHosts = {
   munch_museet:"www.munch.no", operahuset:"www.operaen.no",
   nationaltheatret:"www.nationaltheatret.no", det_norske_teatret:"www.detnorsketeatret.no",
   rockefeller:"www.rockefeller.no", john_dee:"www.rockefeller.no", sentrum_scene:"www.rockefeller.no",
-  litteraturhuset:"www.litteraturhuset.no", kunstnernes_hus:"kunstnerneshus.no", astrup_fearnley:"www.afmuseet.no", nasjonalmuseet:"www.nasjonalmuseet.no", vega_scene:"www.vegascene.no"
+  litteraturhuset:"www.litteraturhuset.no", kunstnernes_hus:"kunstnerneshus.no", astrup_fearnley:"www.afmuseet.no", nasjonalmuseet:"www.nasjonalmuseet.no", vega_scene:"www.vegascene.no", blaa:"www.blaaoslo.no", kulturkirken_jakob_litteratur:"www.jakob.no"
 };
 function validatedUrl(source,places){
   const url=new URL(source.url);
@@ -1038,7 +1039,7 @@ function verifyVegaCalendar(){
  if(checks.some(x=>!x))throw Error("Vega fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
  return checks.length;
 }
-const checks=verifyVegaCalendar()+verifyAstrupDetailProof()+verifyMuseumProgramme()+verifyCulturalDetailAdapter()+verifyCultureAdapter()+verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter()+verifyNationalAdapter()+verifyDntAdapter()+verifyConcertAdapter();
+const checks=verifyVenueProgrammeAdapter()+verifyVegaCalendar()+verifyAstrupDetailProof()+verifyMuseumProgramme()+verifyCulturalDetailAdapter()+verifyCultureAdapter()+verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter()+verifyNationalAdapter()+verifyDntAdapter()+verifyConcertAdapter();
 console.log("Source discovery fixtures passed:",checks);
 if(process.argv.includes("--live")){
  const config=JSON.parse(readFileSync(new URL("../data/events/source-registry.json",import.meta.url),"utf8"));
@@ -1050,6 +1051,7 @@ if(process.argv.includes("--live")){
  for(const source of config.sources){
   try{
    const url=validatedUrl(source,places);
+   if(source.rendered_only===true)continue;
    if(!cache.has(url.href))cache.set(url.href,fetchHtml(url));
    const html=await cache.get(url.href);
    const result=extractCandidates(html,source,existing);
@@ -1157,8 +1159,16 @@ if(process.argv.includes("--live")){
      dntRendered=probe.diagnostics;results.push(...probe.results);
    }catch(error){dntRendered={...dntRendered,error:String(error.message).slice(0,500)};}
  }
+ let venueProgrammes={mode:"not_requested"};
+ if(process.argv.includes("--browser-venues")){
+   try{
+    const checkedSources=config.sources.filter(source=>source.rendered_only===true).filter(source=>{try{validatedUrl(source,places);return true;}catch{return false;}});
+    const probe=await discoverVenueProgrammes(checkedSources,existing,new Date().toISOString());
+    venueProgrammes=probe.diagnostics;results.push(...probe.results);
+   }catch(error){venueProgrammes={mode:"failed",error:String(error.message).slice(0,500)};}
+ }
  const queue=consolidate(results);
- const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,discovered_detail_urls:discovered,cultural_discovered:cultureDiscovered,astrup_detail_review:astrupDetailReview,dnt_discovered:dntDiscovered,dnt_rendered:dntRendered,concert,results,queue};
+ const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,discovered_detail_urls:discovered,cultural_discovered:cultureDiscovered,astrup_detail_review:astrupDetailReview,dnt_discovered:dntDiscovered,dnt_rendered:dntRendered,concert,venue_programmes:venueProgrammes,results,queue};
  writeFileSync("events-source-review.json",JSON.stringify(report,null,2)+"\n");
- console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,opera:results.find(x=>x.place_id==="operahuset")?.calendar_diagnostics||null,nationaltheatret:results.filter(x=>x.place_id==="nationaltheatret").map(x=>({url:x.source_url,...x.calendar_diagnostics})),dnt:{details:dntDiscovered.length,rows:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+(x.calendar_diagnostics?.rows||0),0),accepted:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+x.candidates.length,0)},dnt_rendered:dntRendered,concert,actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
+ console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,opera:results.find(x=>x.place_id==="operahuset")?.calendar_diagnostics||null,nationaltheatret:results.filter(x=>x.place_id==="nationaltheatret").map(x=>({url:x.source_url,...x.calendar_diagnostics})),dnt:{details:dntDiscovered.length,rows:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+(x.calendar_diagnostics?.rows||0),0),accepted:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+x.candidates.length,0)},dnt_rendered:dntRendered,concert,venue_programmes:venueProgrammes,actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
 }

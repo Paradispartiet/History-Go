@@ -1,0 +1,302 @@
+{
+  "schema": "history_go_football_school_inventory_v1",
+  "status": "draft_inventory",
+  "institutionId": "sport",
+  "schoolId": "fotballskolen",
+  "sources": {
+    "fagverk": {
+      "repository": "Paradispartiet/History-Go",
+      "ref": "cc2d7f3daf1edbc988d4fc3673e0cb00bb27c1f8",
+      "completion": "data/fagverk/sport/sport_completion_v1.json",
+      "articleRegistry": "data/fagverk/sport/sport_article_registry_v1.json",
+      "scope": "whole_sport_subject_not_football_only"
+    },
+    "footballManager": {
+      "repository": "Paradispartiet/HistoryGo-FootballManager",
+      "ref": "a2a4eab5354ac525eb4692ba33610069cb36cd5c",
+      "sourceManifest": "data/football_book_source_manifest.json",
+      "bookIndex": "data/football_book_knowledge_principles.json",
+      "bookModules": [
+        "data/footballBook/history_and_systems.json",
+        "data/footballBook/wm_catenaccio.json",
+        "data/footballBook/total_and_technique.json",
+        "data/footballBook/dribbling_and_keeper.json",
+        "data/footballBook/defensive_structure.json",
+        "data/footballBook/attack_and_communication.json",
+        "data/footballBook/training_and_physical.json",
+        "data/footballBook/psychology_and_culture.json"
+      ],
+      "principles": "data/football_knowledge_principles.json",
+      "training": "data/football_training_programs.json",
+      "scenarios": "data/football_scenarios.json",
+      "bookCoverage": "docs/football-book-tactical-coverage.json",
+      "bookPlan": "docs/FOOTBALL_BOOK_V2_PLAN.md",
+      "learningLoop": "docs/MANAGER_FOOTBALL_LEARNING_LOOP_V1.md",
+      "knowledgePolicy": "docs/FOOTBALL_KNOWLEDGE_INTEGRATION.md",
+      "formationManifest": "data/hgFootball/manifest.json",
+      "bookTheory": "src/football-book-theory.js",
+      "bookSchools": "src/football-book-schools.js",
+      "syntheticAssessment": [
+        "docs/FM_AHA_PAIRED_CURRICULUM.md",
+        "docs/FM_AHA_CONTRAST_EXAM.md"
+      ]
+    }
+  },
+  "observedCounts": {
+    "sportArticles": 116,
+    "sportMethods": 109,
+    "sportConcepts": 140,
+    "sportWords": 134923,
+    "importedBookModules": 8,
+    "importedBookPrinciples": 16,
+    "basePrinciples": 28,
+    "trainingPrograms": 30,
+    "scenarios": 6,
+    "bookCoverageEntries": 409,
+    "coverageStatus": {
+      "partial": 119,
+      "explanatory": 127,
+      "unverified": 41,
+      "pending": 122
+    },
+    "bookPlanReportedChapters": 81,
+    "bookCoverageDistinctChapterIds": 68
+  },
+  "policy": {
+    "sourceManuscript": "Fotballboka.pages",
+    "rawBank": "Fotballteori.one",
+    "rawBankStatus": "not_directly_inspected_no_parallel_import",
+    "noCurriculumCopy": true,
+    "noNewGameEngine": true,
+    "assessment": "multiple_choice_and_practical_evidence_required",
+    "credentials": "internal_only",
+    "activation": "none",
+    "mappingStatus": "proposed_not_semantically_audited",
+    "bookCoverage": "inventory_only_not_full_book_coverage",
+    "syntheticAhaTests": "not_student_certification"
+  },
+  "proposedUnits": [
+    {
+      "id": "history",
+      "title": "Fotballhistorie og spillmodeller",
+      "bookPrincipleIds": [
+        "football_history_explains_formations",
+        "wm_requires_clear_marking_and_support",
+        "catenaccio_is_control_not_only_defence",
+        "total_football_needs_role_flexibility"
+      ],
+      "basePrincipleIds": [
+        "role_understanding_over_raw_quality"
+      ],
+      "trainingProgramIds": [],
+      "scenarioIds": [
+        "ajax_1971_73_totalfootball",
+        "muren_catenaccio",
+        "taktikkens_historie"
+      ],
+      "fagverkEmneIds": [
+        "em_sport_spillstruktur",
+        "em_sport_taktikk_system"
+      ],
+      "learningObjective": "Sammenligne historiske spillmodeller som løsninger på ulike taktiske problemer.",
+      "assessmentStatus": "not_authored"
+    },
+    {
+      "id": "technique",
+      "title": "Individuell teknikk og keeperrollen",
+      "bookPrincipleIds": [
+        "technical_skill_must_survive_pressure",
+        "dribbling_needs_purpose_and_cover",
+        "keeper_communication_organizes_the_block"
+      ],
+      "basePrincipleIds": [
+        "scanning_before_receiving_increases_tempo",
+        "first_touch_sets_next_action",
+        "finishing_must_be_contextual",
+        "goalkeeper_as_first_builder",
+        "sweeper_keeper_controls_depth"
+      ],
+      "trainingProgramIds": [
+        "program_first_touch_pressure",
+        "program_passing_quality",
+        "program_finishing",
+        "program_ball_carrying",
+        "program_keeper_distribution",
+        "program_sweeper_keeper",
+        "program_keeper_box_control",
+        "program_keeper_defense_relation"
+      ],
+      "scenarioIds": [],
+      "fagverkEmneIds": [
+        "em_sport_ferdighetsutvikling",
+        "em_sport_spillposisjoner"
+      ],
+      "learningObjective": "Forklare hvordan orientering, førsteberøring og keeperens oppgaver avhenger av situasjon og lagstruktur.",
+      "assessmentStatus": "not_authored"
+    },
+    {
+      "id": "attack",
+      "title": "Angrepsspill og relasjoner",
+      "bookPrincipleIds": [
+        "combination_game_beats_isolated_dribbling",
+        "attacking_patterns_need_timing"
+      ],
+      "basePrincipleIds": [
+        "width_creates_space",
+        "midfield_control_is_support_angles",
+        "depth_threatens_the_space_behind",
+        "build_up_needs_passing_angles",
+        "attack_structure_needs_creator_runner_finisher",
+        "third_man_runs_break_organized_blocks",
+        "switch_of_play_punishes_overload",
+        "fullback_role_defines_width_balance"
+      ],
+      "trainingProgramIds": [
+        "program_build_from_back",
+        "program_attacking_width",
+        "program_attacking_depth",
+        "program_final_delivery",
+        "program_fullback_winger_relation",
+        "program_midfield_triangle",
+        "program_striker_ten_relation"
+      ],
+      "scenarioIds": [
+        "de_uovervinnelige"
+      ],
+      "fagverkEmneIds": [
+        "em_sport_lag_rolle",
+        "em_sport_spillflyt"
+      ],
+      "learningObjective": "Analysere støttevinkler, bredde, dybde og timing og velge et begrunnet angrepsmønster.",
+      "assessmentStatus": "not_authored"
+    },
+    {
+      "id": "defence",
+      "title": "Forsvar, press og sikring",
+      "bookPrincipleIds": [
+        "defending_uses_first_second_third_defender",
+        "defensive_block_must_choose_risk_level"
+      ],
+      "basePrincipleIds": [
+        "pressing_must_be_connected",
+        "first_defender_sets_the_press",
+        "cover_makes_aggression_safe",
+        "compactness_closes_central_space",
+        "shifting_side_to_side_must_be_collective",
+        "holding_midfielder_is_balance_point"
+      ],
+      "trainingProgramIds": [
+        "program_high_press",
+        "program_low_block",
+        "program_centre_back_pair"
+      ],
+      "scenarioIds": [
+        "pressets_tiar"
+      ],
+      "fagverkEmneIds": [
+        "em_sport_taktikk_system"
+      ],
+      "learningObjective": "Vurdere presshøyde, sikring, kompakthet og konsekvensen av brudd i presskjeden.",
+      "assessmentStatus": "not_authored"
+    },
+    {
+      "id": "transitions",
+      "title": "Overganger og dødballer",
+      "bookPrincipleIds": [],
+      "basePrincipleIds": [
+        "rest_defence_protects_the_attack",
+        "counterpress_needs_time_limit",
+        "transition_attack_needs_first_forward_pass",
+        "set_pieces_are_structured_risk"
+      ],
+      "trainingProgramIds": [
+        "program_rest_defense",
+        "program_set_piece_attack",
+        "program_set_piece_defense"
+      ],
+      "scenarioIds": [
+        "kontringens_kunst"
+      ],
+      "fagverkEmneIds": [
+        "em_sport_spillstruktur"
+      ],
+      "learningObjective": "Begrunne valg etter balltap og ballvinning og planlegge ansvar ved dødballer.",
+      "assessmentStatus": "not_authored"
+    },
+    {
+      "id": "training",
+      "title": "Treningsmetodikk og fysisk kapasitet",
+      "bookPrincipleIds": [
+        "guided_discovery_makes_training_stick",
+        "physical_capacity_sets_tactical_ceiling"
+      ],
+      "basePrincipleIds": [
+        "training_must_match_game_model"
+      ],
+      "trainingProgramIds": [
+        "program_team_speed",
+        "program_team_stamina",
+        "program_explosive_actions",
+        "program_duel_strength",
+        "program_load_management"
+      ],
+      "scenarioIds": [],
+      "fagverkEmneIds": [
+        "em_sport_idrettsopplaring",
+        "em_sport_restitusjon",
+        "em_sport_bevegelseskvalitet"
+      ],
+      "learningObjective": "Utforme en spillnær øvelse med mål, rammer, belastning og observasjonskriterier.",
+      "assessmentStatus": "not_authored"
+    },
+    {
+      "id": "psychology",
+      "title": "Kommunikasjon, psykologi og ledelse",
+      "bookPrincipleIds": [
+        "short_commands_create_team_speed",
+        "confidence_is_built_by_clear_tasks",
+        "football_culture_shapes_playing_style"
+      ],
+      "basePrincipleIds": [
+        "communication_must_be_short_and_actionable",
+        "mentality_is_next_action"
+      ],
+      "trainingProgramIds": [
+        "program_match_discipline",
+        "program_pressure_handling",
+        "program_comeback_mentality",
+        "program_training_culture"
+      ],
+      "scenarioIds": [],
+      "fagverkEmneIds": [
+        "em_sport_motivasjon",
+        "em_sport_klubbidentitet",
+        "em_sport_mestring"
+      ],
+      "learningObjective": "Tilpasse kommunikasjon og rolleavklaring til lagets situasjon uten å trekke ubegrunnede psykologiske slutninger.",
+      "assessmentStatus": "not_authored"
+    },
+    {
+      "id": "analysis",
+      "title": "Kampanalyse og trenerpraksis",
+      "bookPrincipleIds": [],
+      "basePrincipleIds": [
+        "match_analysis_starts_with_patterns"
+      ],
+      "trainingProgramIds": [],
+      "scenarioIds": [],
+      "fagverkEmneIds": [
+        "em_sport_prestasjonsdata",
+        "em_sport_idrettsstatistikk"
+      ],
+      "learningObjective": "Skille taktisk intensjon, registrert kampatferd, resultat og usikkerhet i etterkampanalyse.",
+      "assessmentStatus": "not_authored"
+    }
+  ],
+  "next": [
+    "Reconcile original manuscript and V2 book chapter IDs; do not assume 81 chapters and 68 coverage chapter IDs represent the same scope.",
+    "Audit semantic overlap and source quality; inspect complete chapters and articles, not just identifiers.",
+    "Author reviewed multiple-choice tests with feedback and source references; define practical evidence rubrics.",
+    "Resolve existing assessment/progression contracts before runtime wiring."
+  ]
+}
