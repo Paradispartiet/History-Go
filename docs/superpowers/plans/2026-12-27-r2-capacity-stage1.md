@@ -23,3 +23,4 @@
 - [ ] Subsequent stages: rights review of large groups, run existing batch15 exact approved mirror, verify permanent distribution origin and tested fallback, then separately enable only verified exact paths and measure actual build. Do not turn a historic report into authorization.
 
 - [x] Add `scripts/pages-built-capacity-report.py` with archive safety tests and the separate PR-only pinned Jekyll build audit workflow. Measure real tar and local ZIP, never upload full Pages artifact. Only report JSON is retained; no claim of live publication.
+- [x] Prototype exact source/display fallbacks for 319 archival badge candidates and 60 portrait images; 319/319 and 60/60 simulated failures recover in actual Chromium; source art preserved. Compare full generated Pages copy with the verified baseline tar in the read-only audit. Report actual local-equivalent sizes only. No production path or distribution change.

@@ -1,0 +1,112 @@
+import hashlib
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+from PIL import Image
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts/r2-build-only-previews.py"
+
+
+def load():
+    if not SCRIPT.exists():
+        raise AssertionError("build-only R2 candidate packer is missing")
+    spec = importlib.util.spec_from_file_location("previews", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class PreviewTests(unittest.TestCase):
+    def setUp(self):
+        self.m = load()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        base = Path(self.tmp.name)
+        self.root, self.site = base / "repo", base / "r2-preview-site"
+        self.root.mkdir()
+        self.site.mkdir()
+        self.path = "bilder/merker/archive/test.png"
+        self.source = self.root / self.path
+        self.dest = self.site / self.path
+        self.source.parent.mkdir(parents=True)
+        self.dest.parent.mkdir(parents=True)
+        im = Image.new("RGBA", (1200, 800), (0, 0, 0, 0))
+        im.paste((255, 255, 0, 255), (150, 150, 1050, 650))
+        im.save(self.source, compress_level=0)
+        self.original = self.source.read_bytes()
+        self.dest.write_bytes(self.original)
+        self.row = {"path": self.path, "group": "badge_archive", "bytes": len(self.original),
+                    "sha256": hashlib.sha256(self.original).hexdigest(),
+                    "git_blob": hashlib.sha1(f"blob {len(self.original)}\0".encode()+self.original).hexdigest(),
+                    "active_canonical_refs": 0, "direct_runtime_refs": 0,
+                    "approved_for_upload": False, "approved_for_pages_exclusion": False}
+        self.doc = {"schema": "history-go-r2-build-preview-only-v1", "preview_only": True,
+                    "release_authorized": False, "count": 1, "rows": [self.row]}
+
+    def test_generated_site_only_and_original_format(self):
+        report = self.m.apply_preview(self.root, self.site, self.doc)
+        self.assertEqual(self.source.read_bytes(), self.original)
+        self.assertLess(self.dest.stat().st_size, len(self.original))
+        with Image.open(self.dest) as im:
+            self.assertEqual(im.format, "PNG")
+            self.assertEqual(im.size, (768, 512))
+            self.assertEqual(im.getchannel("A").getextrema(), (0, 255))
+        self.assertFalse(report["release_authorized"])
+        self.assertGreater(report["raw_source_reduction"], 0)
+
+    def test_portrait_full_frame_jpeg_fallback(self):
+        path = "bilder/kort/people/example.jpg"
+        source, dest = self.root / path, self.site / path
+        source.parent.mkdir(parents=True)
+        dest.parent.mkdir(parents=True)
+        Image.new("RGB", (2400, 1200), (50, 80, 110)).save(source, quality=97)
+        raw = source.read_bytes()
+        dest.write_bytes(raw)
+        row = {"path": path, "group": "portrait", "bytes": len(raw),
+               "sha256": hashlib.sha256(raw).hexdigest(),
+               "git_blob": hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest(),
+               "approved_for_upload": False, "approved_for_pages_exclusion": False}
+        report = self.m.apply_preview(self.root, self.site, self.doc | {"rows": [row]})
+        self.assertEqual(source.read_bytes(), raw)
+        with Image.open(dest) as im:
+            self.assertEqual(im.format, "JPEG")
+            self.assertEqual(im.size, (1600, 800))
+        self.assertGreater(report["raw_source_reduction"], 0)
+
+    def test_changed_site_or_source_fails_before_write(self):
+        self.dest.write_bytes(b"changed")
+        with self.assertRaises(ValueError):
+            self.m.apply_preview(self.root, self.site, self.doc)
+        self.assertEqual(self.dest.read_bytes(), b"changed")
+        self.dest.write_bytes(self.original)
+        self.source.write_bytes(b"changed source")
+        with self.assertRaises(ValueError):
+            self.m.apply_preview(self.root, self.site, self.doc)
+        self.assertEqual(self.dest.read_bytes(), self.original)
+
+    def test_review_only_scope_and_path_fail_closed(self):
+        for doc in [self.doc | {"release_authorized": True},
+                    self.doc | {"preview_only": False},
+                    self.doc | {"rows": [self.row | {"approved_for_upload": True}]},
+                    self.doc | {"rows": [self.row | {"active_canonical_refs": 1}]},
+                    self.doc | {"rows": [self.row | {"direct_runtime_refs": 1}]},
+                    self.doc | {"rows": [self.row | {"path": "bilder/merker/../x.png"}]},
+                    self.doc | {"rows": [self.row, self.row], "count": 2}]:
+            with self.subTest(doc=doc):
+                with self.assertRaises(ValueError):
+                    self.m.apply_preview(self.root, self.site, doc)
+                self.assertEqual(self.dest.read_bytes(), self.original)
+        with self.assertRaises(ValueError):
+            self.m.apply_preview(self.root, self.root, self.doc)
+
+    def test_symlinked_destination_rejected(self):
+        self.dest.unlink()
+        self.dest.symlink_to(self.source)
+        with self.assertRaises(ValueError):
+            self.m.apply_preview(self.root, self.site, self.doc)
+        self.assertEqual(self.source.read_bytes(), self.original)
+
+
+if __name__ == "__main__":
+    unittest.main()

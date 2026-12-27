@@ -84,3 +84,42 @@ contains 3,722 tracked images / 1,311,102,131 bytes: the two newly merged
 Holmenkollen portraits add 2,319,692 bytes. R2 receipt/approval counts are
 unchanged. The 1,398,683,847-byte measurement remains the prior actual
 service-uploaded archive, not a claim about the descendant's output.
+
+## Private build-only preview comparison (no delivery or exclusion)
+
+The candidate manifest `docs/R2_BUILD_PREVIEW_CANDIDATES_20261227.json` contains
+379 exact paths / 305,899,602 source bytes: 319 archival badge candidates
+(no direct literal in the inspected runtime/entrypoints or active canonical
+badge data; dynamic references, review links and distribution rights remain
+pending), plus 60 individually source-verified portrait JPEGs from the
+separate credit review (one MPO is deliberately excluded).
+
+The original source SHA-256, Git blob, byte count and exact built-source
+bytes must match before any transformation. A separately copied
+`r2-preview-site` is the only write destination; the current repository and
+baseline Jekyll output are unchanged. Badges retain PNG/WebP format,
+full-frame original aspect ratio, 768px display fallback and exact resized
+alpha; portrait JPEGs use 1600px maximum display size, no crop. Lossless
+alpha and both black/white display comparisons are required; if a visual
+threshold fails or no savings are possible the exact original bytes are
+retained. All rows and output remain release-unauthorized. No claim is made
+that an archive path can be excluded, or that a test fallback is an
+independently reachable permanent R2 delivery route.
+
+The PR-only build audit compares the baseline actual Jekyll tar/ZIP
+measurement against this privately generated candidate tar and uploads
+reports only, not either large Pages artifact. Pillow 13.0.0 is pinned to
+the official verified CPython3.12 manylinux x86_64 wheel hash. The
+candidate report states measured local equivalent ZIP bytes, not a
+service-upload receipt. A later release requires verified R2 original
+delivery and exact rights, attribution/disclosure, dynamic reference
+and old direct-link policy, independent fallback and full final CI.
+
+Local separate-copy validation of all 379 exact candidate assets:
+305,899,602 original bytes → 127,754,078 display-preview bytes, reduction
+178,145,524 raw bytes. Of the 319 badge archive candidates, 313 are
+smaller; six retain exact original bytes. The actual Chromium isolated
+delivery test recovered 319/319 simulated remote failures to correctly
+typed badge fallbacks, and 60/60 portrait failures to JPEG fallbacks.
+This is **not** a live R2 transfer or a measured complete Pages artifact.
+The dedicated read-only Jekyll audit is the next complete-package test.

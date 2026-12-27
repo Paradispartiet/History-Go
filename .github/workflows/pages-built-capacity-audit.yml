@@ -5,6 +5,9 @@ on:
       - '.github/workflows/pages-built-capacity-audit.yml'
       - 'scripts/pages-built-capacity-report.py'
       - 'tests/test_pages_built_capacity_report.py'
+      - 'scripts/r2-build-only-previews.py'
+      - 'tests/test_r2_build_only_previews.py'
+      - 'docs/R2_BUILD_PREVIEW_CANDIDATES_20261227.json'
       - 'docs/R2_CAPACITY_RECOVERY_20261227.md'
   workflow_dispatch:
 
@@ -39,9 +42,28 @@ jobs:
           tar --dereference --hard-dereference --directory "_site" -cf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
           python3 scripts/pages-built-capacity-report.py --archive "$RUNNER_TEMP/artifact.tar" --report "$RUNNER_TEMP/pages-built-capacity.json"
           rm "$RUNNER_TEMP/artifact.tar"
-      - name: Upload report only (never a deployable Pages artifact)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce measured archive and portrait previews on a separate build copy
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/r2-preview-venv"
+          printf '%s\n' 'Pillow==13.0.0 --hash=sha256:42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca' > "$RUNNER_TEMP/r2-preview-requirements.txt"
+          "$RUNNER_TEMP/r2-preview-venv/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/r2-preview-requirements.txt"
+          "$RUNNER_TEMP/r2-preview-venv/bin/python" tests/test_r2_build_only_previews.py
+          cp -R _site "$RUNNER_TEMP/r2-preview-site"
+          "$RUNNER_TEMP/r2-preview-venv/bin/python" scripts/r2-build-only-previews.py --root "$GITHUB_WORKSPACE" --site "$RUNNER_TEMP/r2-preview-site" --manifest docs/R2_BUILD_PREVIEW_CANDIDATES_20261227.json --report "$RUNNER_TEMP/r2-build-only-previews.json"
+          tar --dereference --hard-dereference --directory "$RUNNER_TEMP/r2-preview-site" -cf "$RUNNER_TEMP/preview-artifact.tar" --exclude=.git --exclude=.github .
+          python3 scripts/pages-built-capacity-report.py --archive "$RUNNER_TEMP/preview-artifact.tar" --report "$RUNNER_TEMP/pages-preview-capacity.json"
+          git diff --exit-code
+          rm "$RUNNER_TEMP/preview-artifact.tar"
+      - name: Upload reports only (never deployable Pages artifacts)
         uses: actions/upload-artifact@v4
         with:
           name: pages-built-capacity-report
-          path: ${{ runner.temp }}/pages-built-capacity.json
+          path: |
+            ${{ runner.temp }}/pages-built-capacity.json
+            ${{ runner.temp }}/r2-build-only-previews.json
+            ${{ runner.temp }}/pages-preview-capacity.json
           retention-days: 7

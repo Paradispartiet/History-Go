@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Experiment on a generated Pages copy only. No upload or production authority."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import io
+import json
+from pathlib import Path, PurePosixPath
+from PIL import Image, ImageChops, ImageOps, ImageStat, PngImagePlugin
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def dig(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def git_blob(data):
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+
+
+def display_error(a, b, background, max_edge):
+    a = a.convert("RGBA")
+    ratio = min(1, max_edge / max(a.size))
+    size = tuple(max(1, round(v * ratio)) for v in a.size)
+
+    def render(im):
+        resized = im.convert("RGBA").resize(size, Image.Resampling.LANCZOS)
+        return Image.alpha_composite(Image.new("RGBA", size, background + (255,)), resized).convert("RGB")
+
+    return sum(ImageStat.Stat(ImageChops.difference(render(a), render(b))).mean) / 3
+
+
+def encode_preview(raw, group, extension):
+    mode = {".png": "PNG", ".webp": "WEBP", ".jpg": "JPEG"}.get(extension.lower())
+    allowed = {"badge_archive": {"PNG", "WEBP"}, "portrait": {"JPEG"}}
+    require(mode in allowed.get(group, set()), "Unsupported preview format")
+    with Image.open(io.BytesIO(raw)) as source:
+        require(source.format == mode and getattr(source, "n_frames", 1) == 1,
+                "Unsupported or multi-frame source")
+        require(group != "badge_archive" or source.mode == "RGBA", "Badge alpha missing")
+        orig = ImageOps.exif_transpose(source) if mode == "JPEG" else source.copy()
+        edge = 768 if group == "badge_archive" else 1600
+        if mode == "JPEG" and max(orig.size) <= edge:
+            return raw, {"reason": "unchanged_display_size", "format": mode,
+                         "source_dimensions": list(orig.size), "fallback_dimensions": list(orig.size),
+                         "display_mae": [0.0], "alpha_exact_after_resize": None}
+        target = ImageOps.contain(orig, (edge, edge), Image.Resampling.LANCZOS) if max(orig.size) > edge else orig.copy()
+        stream = io.BytesIO()
+        icc = source.info.get("icc_profile")
+        if mode == "PNG":
+            info = PngImagePlugin.PngInfo()
+            for key, value in getattr(source, "text", {}).items():
+                if isinstance(value, str):
+                    info.add_itxt(key, value)
+            options = {"format": mode, "optimize": True, "compress_level": 9, "pnginfo": info}
+            for key in ("icc_profile", "dpi", "exif"):
+                if source.info.get(key):
+                    options[key] = source.info[key]
+        elif mode == "WEBP":
+            options = {"format": mode, "quality": 90, "alpha_quality": 100, "method": 4, "exact": True}
+            for key in ("icc_profile", "exif", "xmp"):
+                if source.info.get(key):
+                    options[key] = source.info[key]
+        else:
+            target = target.convert("RGB")
+            options = {"format": mode, "quality": 88, "optimize": True, "progressive": True}
+            if icc:
+                options["icc_profile"] = icc
+        target.save(stream, **options)
+        candidate = stream.getvalue()
+        accepted = False
+        reason = "unchanged_smaller_or_exact"
+        alpha = None if mode == "JPEG" else True
+        errors = [0.0] if mode == "JPEG" else [0.0, 0.0]
+        if len(candidate) < len(raw):
+            with Image.open(io.BytesIO(candidate)) as decoded:
+                decoded.load()
+                require(decoded.format == mode and decoded.size == target.size, "Preview format/size changed")
+                if group == "badge_archive":
+                    require(decoded.mode == "RGBA", "Preview alpha lost")
+                    alpha = not ImageChops.difference(decoded.getchannel("A"), target.getchannel("A")).getbbox()
+                if alpha is False:
+                    reason = "alpha_difference_hold"
+                else:
+                    backgrounds = [(0, 0, 0)] if mode == "JPEG" else [(0, 0, 0), (255, 255, 255)]
+                    errors = [display_error(orig, decoded, bg, 500 if mode == "JPEG" else 384) for bg in backgrounds]
+                    accepted = max(errors) <= 3.0
+                    reason = "preview_full_frame_proportional" if accepted else "visual_error_threshold_hold"
+        if not accepted:
+            candidate = raw
+            errors = [0.0] if mode == "JPEG" else [0.0, 0.0]
+            alpha = None if mode == "JPEG" else True
+        return candidate, {"reason": reason, "format": mode, "source_dimensions": list(orig.size),
+                           "fallback_dimensions": list(target.size if accepted else orig.size),
+                           "display_mae": errors, "alpha_exact_after_resize": alpha}
+
+
+def validated_paths(root, site, row):
+    value = row.get("path")
+    p = PurePosixPath(value) if isinstance(value, str) else PurePosixPath()
+    require(value and p.as_posix() == value and not p.is_absolute() and ".." not in p.parts
+            and "\\" not in value, "Unsafe preview path")
+    group = row.get("group")
+    if group == "badge_archive":
+        require(p.parts[:2] == ("bilder", "merker") and
+                row.get("active_canonical_refs") == 0 and row.get("direct_runtime_refs") == 0,
+                "Archive preview scope violation")
+    elif group == "portrait":
+        require((p.parts[:3] in {("bilder", "kort", "people"), ("bilder", "people", "criciuma")} and len(p.parts) == 4)
+                or (p.parts[:2] == ("bilder", "people") and len(p.parts) == 3),
+                "Portrait preview scope violation")
+    else:
+        raise ValueError("Unknown preview group")
+    require(row.get("approved_for_upload") is False and row.get("approved_for_pages_exclusion") is False,
+            "Unexpected release authority")
+    source, dest = root / p, site / p
+    require(source.is_file() and dest.is_file() and source.resolve() == source and dest.resolve() == dest,
+            "Missing or symlinked file")
+    require(not source.samefile(dest), "Preview must not hard-link to original")
+    return source, dest, p
+
+
+def apply_preview(root, site, manifest):
+    root, site = Path(root).resolve(), Path(site).resolve()
+    require(root.is_dir() and site.is_dir() and site.name == "r2-preview-site"
+            and root != site and root not in site.parents and site not in root.parents,
+            "Expected a separate generated r2-preview-site directory")
+    require(manifest.get("schema") == "history-go-r2-build-preview-only-v1"
+            and manifest.get("preview_only") is True and manifest.get("release_authorized") is False,
+            "Not an authorized measurement-only manifest")
+    rows = manifest.get("rows", [])
+    require(rows and manifesto_count(manifest, rows), "Invalid preview manifest count")
+    seen = set()
+    prepared = []
+    # Validate every row before modifying any output. No source file writes.
+    for row in rows:
+        source, dest, path = validated_paths(root, site, row)
+        require(path.as_posix() not in seen, "Duplicate preview path")
+        seen.add(path.as_posix())
+        original = source.read_bytes()
+        require(type(row.get("bytes")) is int and len(original) == row["bytes"] and
+                dig(original) == row.get("sha256") and git_blob(original) == row.get("git_blob") and
+                dest.read_bytes() == original, f"Source or generated site mismatch: {path}")
+        prepared.append((row, source, dest, path))
+
+    def compute(item):
+        row, source, dest, path = item
+        # Re-read after validation and before encoding, in case anything moved.
+        data = source.read_bytes()
+        require(dig(data) == row["sha256"], f"Source changed: {path}")
+        fallback, info = encode_preview(data, row["group"], path.suffix)
+        return item, fallback, {**info, "path": path.as_posix(), "group": row["group"],
+                                "original_bytes": len(data), "fallback_bytes": len(fallback),
+                                "original_sha256": row["sha256"], "fallback_sha256": dig(fallback)}
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(compute, prepared))
+    output = []
+    for (row, source, dest, path), fallback, info in results:
+        require(dest.resolve() == dest and not source.samefile(dest)
+                and dig(dest.read_bytes()) == row["sha256"], f"Site changed: {path}")
+        if len(fallback) < row["bytes"]:
+            dest.write_bytes(fallback)
+        require(dig(source.read_bytes()) == row["sha256"] and dig(dest.read_bytes()) == info["fallback_sha256"],
+                f"Post-preview integrity mismatch: {path}")
+        output.append(info)
+    total = sum(x["original_bytes"] for x in output)
+    fallback_bytes = sum(x["fallback_bytes"] for x in output)
+    return {"schema": "history-go-r2-build-preview-report-v1", "release_authorized": False,
+            "pages_exclusion_authorized": False, "count": len(output),
+            "original_bytes": total, "fallback_bytes": fallback_bytes,
+            "raw_source_reduction": total - fallback_bytes, "rows": output}
+
+
+def manifesto_count(manifest, rows):
+    return type(manifest.get("count")) is int and manifest["count"] == len(rows)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", required=True, type=Path)
+    p.add_argument("--site", required=True, type=Path)
+    p.add_argument("--manifest", required=True, type=Path)
+    p.add_argument("--report", required=True, type=Path)
+    args = p.parse_args()
+    report = apply_preview(args.root, args.site, json.loads(args.manifest.read_text(encoding="utf-8")))
+    args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in report.items() if k != "rows"}))
+
+
+if __name__ == "__main__":
+    main()
