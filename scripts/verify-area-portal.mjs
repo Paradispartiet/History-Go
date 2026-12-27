@@ -110,6 +110,17 @@ assert.equal(filterCategory(osloNye59, "stage").length, 41);
 assert.equal(selectEvents(osloNye59, new Date("2026-12-27T00:00:00Z"), ["oslo_nye_teater_hovedscenen"]).length, 43);
 assert.equal(osloNye59.filter(e => e.title === "Treholt" && e.start.startsWith("2027-04-") && e.start.endsWith("+02:00")).length, 11);
 assert.ok(osloNye59.some(e => e.title === "Treholt" && e.start === "2027-02-20T14:00:00+01:00"));
+// V60: Chat Noir, local ticket times. Exclude the three ÅsEnsemblet cancellation notices.
+const chatNoir60 = canonical.filter(e => e.place_id === "chat_noir" && e.verified_at === "2026-12-27");
+assert.equal(chatNoir60.length, 80);
+assert.equal(new Set(chatNoir60.map(e => e.start)).size, 80);
+assert.equal(new Set(chatNoir60.map(e => e.source_url)).size, 80);
+assert.ok(chatNoir60.every(e => e.source_url.startsWith("https://www.ticketmaster.no/event/") && !e.title.includes("ÅsEnsemblet")));
+assert.equal(selectEvents(chatNoir60, new Date("2026-12-27T00:00:00Z"), ["chat_noir"]).length, 80);
+assert.equal(chatNoir60.filter(e => e.start.startsWith("2027-03-06T")).length, 3);
+assert.equal(chatNoir60.filter(e => e.start.endsWith("+02:00")).length, 16);
+assert.ok(chatNoir60.some(e => e.title.startsWith("duoRETRO") && e.start === "2027-01-17T18:00:00+01:00"));
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
