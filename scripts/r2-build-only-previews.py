@@ -35,6 +35,23 @@ def display_error(a, b, background, max_edge):
 
 
 def encode_preview(raw, group, extension):
+    # R10: try a smaller same-format PNG display fallback without relaxing
+    # the existing 750px visual / exact resized-pixel and metadata gates.
+    # A failed or larger candidate must not replace a valid R9 fallback.
+    previous, detail = _encode_preview_at_edge(raw, group, extension)
+    if group != "png_display":
+        return previous, detail
+    tighter, tighter_detail = _encode_preview_at_edge(raw, group, extension, edge_override=900)
+    selected = len(tighter) < len(previous)
+    chosen, info = (tighter, tighter_detail) if selected else (previous, detail)
+    return chosen, info | {
+        "previous_png_fallback_bytes": len(previous),
+        "previous_png_fallback_sha256": dig(previous),
+        "selected_tighter_png": selected
+    }
+
+
+def _encode_preview_at_edge(raw, group, extension, edge_override=None):
     mode = {".png": "PNG", ".webp": "WEBP", ".jpg": "JPEG", ".jpeg": "JPEG"}.get(extension.lower())
     allowed = {"badge_archive": {"PNG", "WEBP"}, "portrait": {"JPEG"}, "nature": {"WEBP"}, "png_display": {"PNG"}, "webp_display": {"WEBP"}, "jpeg_display": {"JPEG"}, "webp_medium": {"WEBP"}, "jpeg_medium": {"JPEG"}, "png_medium": {"PNG"}, "map_display": {"WEBP"}}
     require(mode in allowed.get(group, set()), "Unsupported preview format")
@@ -50,6 +67,9 @@ def encode_preview(raw, group, extension):
             require(source.mode in ({"RGB", "RGBA"} if group in {"webp_display","webp_medium","map_display"} else {"RGB"}), "Display mode hold")
         orig = ImageOps.exif_transpose(source) if mode == "JPEG" else source.copy()
         edge = {"badge_archive": 768, "portrait": 1600, "nature": 1024, "png_display": 1280, "webp_display": 1024, "jpeg_display": 1280, "webp_medium": 900, "jpeg_medium": 900, "png_medium": 900, "map_display": 384}[group]
+        if edge_override is not None:
+            require(group == "png_display" and edge_override == 900, "Unsupported tighter preview policy")
+            edge = edge_override
         if mode == "JPEG" and max(orig.size) <= edge:
             return raw, {"reason": "unchanged_display_size", "format": mode,
                          "source_dimensions": list(orig.size), "fallback_dimensions": list(orig.size),

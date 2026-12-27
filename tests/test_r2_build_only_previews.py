@@ -122,9 +122,27 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(source.read_bytes(),raw)
         with Image.open(dest) as decoded:
             self.assertEqual(decoded.format,"PNG")
-            self.assertEqual(decoded.size,(1280,853))
+            self.assertEqual(decoded.size,(900,600))
             self.assertEqual(decoded.getchannel("A").getextrema(),(145,145))
         self.assertFalse(report["release_authorized"])
+
+    def test_png_tighter_visual_hold_keeps_prior_1280_fallback(self):
+        import io
+        from PIL import ImageDraw
+        image=Image.new("RGB",(1800,1200),"white")
+        draw=ImageDraw.Draw(image)
+        # A repeatable fine contrast pattern passes 1280 at the existing
+        # 750px threshold, but fails the 900px candidate.
+        for x in range(0,1800,22):
+            draw.rectangle((x,0,x+10,1199),fill="black")
+        stream=io.BytesIO();image.save(stream,format="PNG",compress_level=0)
+        raw=stream.getvalue()
+        fallback,detail=self.m.encode_preview(raw,"png_display",".png")
+        self.assertEqual(detail["fallback_dimensions"],[1280,853])
+        self.assertEqual(detail["previous_png_fallback_bytes"],len(fallback))
+        self.assertEqual(detail["previous_png_fallback_sha256"],hashlib.sha256(fallback).hexdigest())
+        self.assertLess(len(fallback),len(raw))
+        self.assertLessEqual(max(detail["display_mae"]),2.0)
 
     def test_review_only_webp_full_frame_alpha(self):
         path = "bilder/places/example.webp"
