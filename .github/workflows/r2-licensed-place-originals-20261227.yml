@@ -1,0 +1,366 @@
+name: R2 – mirror 91 licensed place images
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/r2-licensed-place-originals-20261227.yml'
+      - 'scripts/r2-licensed-place-originals-20261227.py'
+      - 'tests/test_r2_nature_originals_20261227.py'
+      - 'docs/R2_LICENSED_PLACE_ORIGINALS_20261227.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r2-licensed-place-originals-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/r2-licensed-place-originals-20261227.yml
+            /scripts/r2-nature-originals-20261227.py
+            /scripts/r2-licensed-place-originals-20261227.py
+            /tests/test_r2_nature_originals_20261227.py
+            /docs/R2_LICENSED_PLACE_ORIGINALS_20261227.json
+            /bilder/kort/structures/aker_brygge_torrdokken_frontenac_wilse_1929.webp
+            /bilder/kort/structures/aker_brygge_verkstedhallene_bryggegata_2022.webp
+            /bilder/kort/structures/skulpturparken_skjaeret.webp
+            /bilder/places/aho-front.webp
+            /bilder/places/aho-hero.webp
+            /bilder/places/bankall-gard-front.webp
+            /bilder/places/bankall-gard-hero.webp
+            /bilder/places/barnekunstmuseet-front.webp
+            /bilder/places/barnekunstmuseet-hero.webp
+            /bilder/places/bi-nydalen-front.webp
+            /bilder/places/bi-nydalen-hero.webp
+            /bilder/places/botanisk-hage-front.webp
+            /bilder/places/botanisk-hage-hero.webp
+            /bilder/places/chateau-neuf-hero.webp
+            /bilder/places/dfds-bygget-front.webp
+            /bilder/places/dfds-bygget-hero.webp
+            /bilder/places/drobak-kirke-front.webp
+            /bilder/places/drobak-kirke-hero.webp
+            /bilder/places/dronning-sonja-kunststall-front.webp
+            /bilder/places/dronning-sonja-kunststall-hero.webp
+            /bilder/places/edderkoppen-scene-front.webp
+            /bilder/places/edderkoppen-scene-hero.webp
+            /bilder/places/edvard-munchs-atelier-ekely-front.webp
+            /bilder/places/edvard-munchs-atelier-ekely-hero.webp
+            /bilder/places/eidsvoll-verk-andelva-front.webp
+            /bilder/places/eidsvoll-verk-andelva.webp
+            /bilder/places/ekebergparken-museum-lunds-2022_front_portrait.webp
+            /bilder/places/fjaera-kapell-front.webp
+            /bilder/places/fjaere-kirke-front.webp
+            /bilder/places/fjaere-kirke-hero.webp
+            /bilder/places/frogner-hovedgard.webp
+            /bilder/places/frogner-hovedgard_front_portrait.webp
+            /bilder/places/gamle-hvam-museum-front.webp
+            /bilder/places/gamle-hvam-museum.webp
+            /bilder/places/geitmyra-gard-front.webp
+            /bilder/places/geitmyra-gard-hero.webp
+            /bilder/places/gjerde-kyrkje-etne-front.webp
+            /bilder/places/gjerde-kyrkje-etne.webp
+            /bilder/places/holt-kirke-front.webp
+            /bilder/places/holt-kirke-hero.webp
+            /bilder/places/hovedoya-front.webp
+            /bilder/places/hovedoya-hero.webp
+            /bilder/places/hoyesteretts-hus-akersgata-2017_front_portrait.webp
+            /bilder/places/hoyesteretts_hus.webp
+            /bilder/places/kon-tiki-museet-front.webp
+            /bilder/places/kon-tiki-museet-hero.webp
+            /bilder/places/langfoss-front.webp
+            /bilder/places/langfoss-hero.webp
+            /bilder/places/meteorologisk-institutt-front.webp
+            /bilder/places/meteorologisk-institutt-hero.webp
+            /bilder/places/mir_grunerlokka_lufthavn/mir_front_illustrasjon_v1.png
+            /bilder/places/nannestad-bygdemuseum-front.webp
+            /bilder/places/nannestad-bygdemuseum.webp
+            /bilder/places/nasjonalmuseet-2022.webp
+            /bilder/places/nasjonalmuseet-2025_front_portrait.webp
+            /bilder/places/nobelinstituttet-2008_front_portrait.webp
+            /bilder/places/nobelinstituttet-2012.webp
+            /bilder/places/nordre-skoyen-hovedgard-front.webp
+            /bilder/places/nordre-skoyen-hovedgard-hero.webp
+            /bilder/places/norges-hjemmefrontmuseum-side_front_portrait.webp
+            /bilder/places/nrk-marienlyst-front.webp
+            /bilder/places/oslo-lysverker-front.webp
+            /bilder/places/oslo-lysverker-hero.webp
+            /bilder/places/ovre-fossum-gard-front.webp
+            /bilder/places/ovre-fossum-gard-hero.webp
+            /bilder/places/raknehaugen-front.webp
+            /bilder/places/raknehaugen.webp
+            /bilder/places/saebotunet-etne-front.webp
+            /bilder/places/saebotunet-etne.webp
+            /bilder/places/saxegarden-2012.webp
+            /bilder/places/saxegarden-historisk-front.webp
+            /bilder/places/skanevik-kyrkjestad-archive-main.webp
+            /bilder/places/skanevik-kyrkjestad-cemetery-front.webp
+            /bilder/places/slottsfjellet-front.webp
+            /bilder/places/slottsfjellet-hero.webp
+            /bilder/places/steen-og-strom-front.webp
+            /bilder/places/steen-og-strom-hero.webp
+            /bilder/places/stodle-kyrkje-front.webp
+            /bilder/places/stodle-kyrkje.webp
+            /bilder/places/toyen_trafo_front_portrait.webp
+            /bilder/places/tromoy-kirke-hero.webp
+            /bilder/places/ullensaker-kirke-kirkested-front.webp
+            /bilder/places/ullensaker-kirke-kirkested.webp
+            /bilder/places/varne-kloster-arkiv-front.webp
+            /bilder/places/varne-kloster-flyfoto.webp
+            /bilder/places/voienvolden-front.webp
+            /bilder/places/voienvolden-hero.webp
+            /bilder/steder/criciuma/avenida_centenario_2010_oversikt.webp
+            /bilder/steder/criciuma/avenida_centenario_2019_regn_front.webp
+            /bilder/steder/criciuma/criciuma_rio_criciuma_dt_stein_2024_front.webp
+            /bilder/steder/criciuma/memorial_mario_ghisi_2013_oversikt.webp
+            /data/places/by/akershus/drobak_kirke/drobak_kirke.json
+            /data/places/by/america/brazil/criciuma/places_criciuma_07/criciuma_avenida_centenario.json
+            /data/places/by/america/brazil/criciuma/places_criciuma_09/criciuma_memorial_agente_ferroviario_mario_ghisi.json
+            /data/places/by/america/brazil/criciuma/places_criciuma_10/criciuma_rio_criciuma.json
+            /data/places/by/oslo/places/aker_brygge.json
+            /data/places/by/oslo/places/tjuvholmen.json
+            /data/places/historie/agder/holt_kirke_tvedestrand/holt_kirke_tvedestrand.json
+            /data/places/historie/agder/places_historie_agder_batch2/fjaere_kirke_grimstad.json
+            /data/places/historie/agder/tromoy_kirke_arendal/tromoy_kirke_arendal.json
+            /data/places/historie/akershus/places_historie_akershus_batch1/raknehaugen.json
+            /data/places/historie/akershus/places_historie_akershus_batch2/gamle_hvam_museum.json
+            /data/places/historie/akershus/places_historie_akershus_batch5/nannestad_bygdemuseum.json
+            /data/places/historie/akershus/places_historie_akershus_batch5/ullensaker_kirke_kirkested.json
+            /data/places/historie/norge/places_historie_norge_for_1500_batch1/tonsberg_slottsfjell.json
+            /data/places/historie/oslo/places_historie/ekebergparken_museum.json
+            /data/places/historie/oslo/places_historie/frogner_hovedgard.json
+            /data/places/historie/oslo/places_historie_atlas_obscura_bygdoy_batch_05/kon_tiki_museet.json
+            /data/places/historie/oslo/places_historie_atlas_obscura_museum_batch_06/norges_hjemmefrontmuseum.json
+            /data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_04/geitmyra_gard.json
+            /data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_10/nordre_skoyen_hovedgard.json
+            /data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_10/ovre_fossum_gard.json
+            /data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_10/saxegarden.json
+            /data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_13/bankall_gard.json
+            /data/places/historie/ostfold/places_historie_ostfold_batch3/varne_kloster.json
+            /data/places/historie/vestland/etne/fjaera_kapell.json
+            /data/places/historie/vestland/etne/gjerde_kyrkje_etne.json
+            /data/places/historie/vestland/etne/saebotunet_etne.json
+            /data/places/historie/vestland/etne/skanevik_kyrkjestad.json
+            /data/places/historie/vestland/etne/stodle_kyrkje.json
+            /data/places/kunst/oslo/places_kunst/det_internasjonale_barnekunstmuseet.json
+            /data/places/kunst/oslo/places_kunst/dronning_sonja_kunststall.json
+            /data/places/kunst/oslo/places_kunst/edvard_munchs_atelier_ekely.json
+            /data/places/kunst/oslo/places_kunst/nasjonalmuseet.json
+            /data/places/media/oslo/places_oslo_media/nrk_huset_marienlyst.json
+            /data/places/naeringsliv/akershus/eidsvoll_verk_andelva/eidsvoll_verk_andelva.json
+            /data/places/naeringsliv/oslo/places_naeringsliv/oslo_kraftselskap.json
+            /data/places/naeringsliv/oslo/places_naeringsliv_oslo_kultureiendommer_batch_04/toyen_trafo.json
+            /data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_01/steen_og_strom.json
+            /data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_03/dfds_bygget.json
+            /data/places/natur/oslo/places_oslo_natur_akerselvarute/voien_gard_voienvolden.json
+            /data/places/natur/oslo/places_oslo_natur_hovedsteder/hovedoya.json
+            /data/places/natur/vestland/langfoss_etne/langfoss_etne.json
+            /data/places/politikk/oslo/places_politikk/hoyesteretts_hus.json
+            /data/places/scenekunst/oslo/chateau_neuf.json
+            /data/places/scenekunst/oslo/places_scenekunst/edderkoppen_scene.json
+            /data/places/subkultur/oslo/places_subkultur/mir_grunerlokka_lufthavn.json
+            /data/places/vitenskap/oslo/places_vitenskap/arkitektur_og_designhogskolen.json
+            /data/places/vitenskap/oslo/places_vitenskap/bi_nydalen.json
+            /data/places/vitenskap/oslo/places_vitenskap/botanisk_hage.json
+            /data/places/vitenskap/oslo/places_vitenskap/meteorologisk_institutt.json
+            /data/places/vitenskap/oslo/places_vitenskap_historiske_institusjoner/nobelinstituttet.json
+      - name: Fetch pinned source tree without historical image payloads
+        run: git fetch --depth=1 --filter=blob:none origin 565b5d2fd867c02e2676981c6650afcde5720bf1
+      - name: Exact original artwork inventory (no external writes)
+        run: |
+          aws s3api put-object --generate-cli-skeleton input | python3 -c 'import json,sys; assert "IfNoneMatch" in json.load(sys.stdin)'
+          python3 tests/test_r2_nature_originals_20261227.py
+          python3 scripts/r2-licensed-place-originals-20261227.py --report "$RUNNER_TEMP/r2-licensed-place-inventory.json"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-licensed-place-originals-inventory
+          path: ${{ runner.temp }}/r2-licensed-place-inventory.json
+
+  mirror:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment: r2-media
+    concurrency:
+      group: r2-media-mirror-write
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/r2-licensed-place-originals-20261227.yml
+            /scripts/r2-nature-originals-20261227.py
+            /scripts/r2-licensed-place-originals-20261227.py
+            /tests/test_r2_nature_originals_20261227.py
+            /docs/R2_LICENSED_PLACE_ORIGINALS_20261227.json
+            /bilder/kort/structures/aker_brygge_torrdokken_frontenac_wilse_1929.webp
+            /bilder/kort/structures/aker_brygge_verkstedhallene_bryggegata_2022.webp
+            /bilder/kort/structures/skulpturparken_skjaeret.webp
+            /bilder/places/aho-front.webp
+            /bilder/places/aho-hero.webp
+            /bilder/places/bankall-gard-front.webp
+            /bilder/places/bankall-gard-hero.webp
+            /bilder/places/barnekunstmuseet-front.webp
+            /bilder/places/barnekunstmuseet-hero.webp
+            /bilder/places/bi-nydalen-front.webp
+            /bilder/places/bi-nydalen-hero.webp
+            /bilder/places/botanisk-hage-front.webp
+            /bilder/places/botanisk-hage-hero.webp
+            /bilder/places/chateau-neuf-hero.webp
+            /bilder/places/dfds-bygget-front.webp
+            /bilder/places/dfds-bygget-hero.webp
+            /bilder/places/drobak-kirke-front.webp
+            /bilder/places/drobak-kirke-hero.webp
+            /bilder/places/dronning-sonja-kunststall-front.webp
+            /bilder/places/dronning-sonja-kunststall-hero.webp
+            /bilder/places/edderkoppen-scene-front.webp
+            /bilder/places/edderkoppen-scene-hero.webp
+            /bilder/places/edvard-munchs-atelier-ekely-front.webp
+            /bilder/places/edvard-munchs-atelier-ekely-hero.webp
+            /bilder/places/eidsvoll-verk-andelva-front.webp
+            /bilder/places/eidsvoll-verk-andelva.webp
+            /bilder/places/ekebergparken-museum-lunds-2022_front_portrait.webp
+            /bilder/places/fjaera-kapell-front.webp
+            /bilder/places/fjaere-kirke-front.webp
+            /bilder/places/fjaere-kirke-hero.webp
+            /bilder/places/frogner-hovedgard.webp
+            /bilder/places/frogner-hovedgard_front_portrait.webp
+            /bilder/places/gamle-hvam-museum-front.webp
+            /bilder/places/gamle-hvam-museum.webp
+            /bilder/places/geitmyra-gard-front.webp
+            /bilder/places/geitmyra-gard-hero.webp
+            /bilder/places/gjerde-kyrkje-etne-front.webp
+            /bilder/places/gjerde-kyrkje-etne.webp
+            /bilder/places/holt-kirke-front.webp
+            /bilder/places/holt-kirke-hero.webp
+            /bilder/places/hovedoya-front.webp
+            /bilder/places/hovedoya-hero.webp
+            /bilder/places/hoyesteretts-hus-akersgata-2017_front_portrait.webp
+            /bilder/places/hoyesteretts_hus.webp
+            /bilder/places/kon-tiki-museet-front.webp
+            /bilder/places/kon-tiki-museet-hero.webp
+            /bilder/places/langfoss-front.webp
+            /bilder/places/langfoss-hero.webp
+            /bilder/places/meteorologisk-institutt-front.webp
+            /bilder/places/meteorologisk-institutt-hero.webp
+            /bilder/places/mir_grunerlokka_lufthavn/mir_front_illustrasjon_v1.png
+            /bilder/places/nannestad-bygdemuseum-front.webp
+            /bilder/places/nannestad-bygdemuseum.webp
+            /bilder/places/nasjonalmuseet-2022.webp
+            /bilder/places/nasjonalmuseet-2025_front_portrait.webp
+            /bilder/places/nobelinstituttet-2008_front_portrait.webp
+            /bilder/places/nobelinstituttet-2012.webp
+            /bilder/places/nordre-skoyen-hovedgard-front.webp
+            /bilder/places/nordre-skoyen-hovedgard-hero.webp
+            /bilder/places/norges-hjemmefrontmuseum-side_front_portrait.webp
+            /bilder/places/nrk-marienlyst-front.webp
+            /bilder/places/oslo-lysverker-front.webp
+            /bilder/places/oslo-lysverker-hero.webp
+            /bilder/places/ovre-fossum-gard-front.webp
+            /bilder/places/ovre-fossum-gard-hero.webp
+            /bilder/places/raknehaugen-front.webp
+            /bilder/places/raknehaugen.webp
+            /bilder/places/saebotunet-etne-front.webp
+            /bilder/places/saebotunet-etne.webp
+            /bilder/places/saxegarden-2012.webp
+            /bilder/places/saxegarden-historisk-front.webp
+            /bilder/places/skanevik-kyrkjestad-archive-main.webp
+            /bilder/places/skanevik-kyrkjestad-cemetery-front.webp
+            /bilder/places/slottsfjellet-front.webp
+            /bilder/places/slottsfjellet-hero.webp
+            /bilder/places/steen-og-strom-front.webp
+            /bilder/places/steen-og-strom-hero.webp
+            /bilder/places/stodle-kyrkje-front.webp
+            /bilder/places/stodle-kyrkje.webp
+            /bilder/places/toyen_trafo_front_portrait.webp
+            /bilder/places/tromoy-kirke-hero.webp
+            /bilder/places/ullensaker-kirke-kirkested-front.webp
+            /bilder/places/ullensaker-kirke-kirkested.webp
+            /bilder/places/varne-kloster-arkiv-front.webp
+            /bilder/places/varne-kloster-flyfoto.webp
+            /bilder/places/voienvolden-front.webp
+            /bilder/places/voienvolden-hero.webp
+            /bilder/steder/criciuma/avenida_centenario_2010_oversikt.webp
+            /bilder/steder/criciuma/avenida_centenario_2019_regn_front.webp
+            /bilder/steder/criciuma/criciuma_rio_criciuma_dt_stein_2024_front.webp
+            /bilder/steder/criciuma/memorial_mario_ghisi_2013_oversikt.webp
+            /data/places/by/akershus/drobak_kirke/drobak_kirke.json
+            /data/places/by/america/brazil/criciuma/places_criciuma_07/criciuma_avenida_centenario.json
+            /data/places/by/america/brazil/criciuma/places_criciuma_09/criciuma_memorial_agente_ferroviario_mario_ghisi.json
+            /data/places/by/america/brazil/criciuma/places_criciuma_10/criciuma_rio_criciuma.json
+            /data/places/by/oslo/places/aker_brygge.json
+            /data/places/by/oslo/places/tjuvholmen.json
+            /data/places/historie/agder/holt_kirke_tvedestrand/holt_kirke_tvedestrand.json
+            /data/places/historie/agder/places_historie_agder_batch2/fjaere_kirke_grimstad.json
+            /data/places/historie/agder/tromoy_kirke_arendal/tromoy_kirke_arendal.json
+            /data/places/historie/akershus/places_historie_akershus_batch1/raknehaugen.json
+            /data/places/historie/akershus/places_historie_akershus_batch2/gamle_hvam_museum.json
+            /data/places/historie/akershus/places_historie_akershus_batch5/nannestad_bygdemuseum.json
+            /data/places/historie/akershus/places_historie_akershus_batch5/ullensaker_kirke_kirkested.json
+            /data/places/historie/norge/places_historie_norge_for_1500_batch1/tonsberg_slottsfjell.json
+            /data/places/historie/oslo/places_historie/ekebergparken_museum.json
+            /data/places/historie/oslo/places_historie/frogner_hovedgard.json
+            /data/places/historie/oslo/places_historie_atlas_obscura_bygdoy_batch_05/kon_tiki_museet.json
+            /data/places/historie/oslo/places_historie_atlas_obscura_museum_batch_06/norges_hjemmefrontmuseum.json
+            /data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_04/geitmyra_gard.json
+            /data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_10/nordre_skoyen_hovedgard.json
+            /data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_10/ovre_fossum_gard.json
+            /data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_10/saxegarden.json
+            /data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_13/bankall_gard.json
+            /data/places/historie/ostfold/places_historie_ostfold_batch3/varne_kloster.json
+            /data/places/historie/vestland/etne/fjaera_kapell.json
+            /data/places/historie/vestland/etne/gjerde_kyrkje_etne.json
+            /data/places/historie/vestland/etne/saebotunet_etne.json
+            /data/places/historie/vestland/etne/skanevik_kyrkjestad.json
+            /data/places/historie/vestland/etne/stodle_kyrkje.json
+            /data/places/kunst/oslo/places_kunst/det_internasjonale_barnekunstmuseet.json
+            /data/places/kunst/oslo/places_kunst/dronning_sonja_kunststall.json
+            /data/places/kunst/oslo/places_kunst/edvard_munchs_atelier_ekely.json
+            /data/places/kunst/oslo/places_kunst/nasjonalmuseet.json
+            /data/places/media/oslo/places_oslo_media/nrk_huset_marienlyst.json
+            /data/places/naeringsliv/akershus/eidsvoll_verk_andelva/eidsvoll_verk_andelva.json
+            /data/places/naeringsliv/oslo/places_naeringsliv/oslo_kraftselskap.json
+            /data/places/naeringsliv/oslo/places_naeringsliv_oslo_kultureiendommer_batch_04/toyen_trafo.json
+            /data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_01/steen_og_strom.json
+            /data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_03/dfds_bygget.json
+            /data/places/natur/oslo/places_oslo_natur_akerselvarute/voien_gard_voienvolden.json
+            /data/places/natur/oslo/places_oslo_natur_hovedsteder/hovedoya.json
+            /data/places/natur/vestland/langfoss_etne/langfoss_etne.json
+            /data/places/politikk/oslo/places_politikk/hoyesteretts_hus.json
+            /data/places/scenekunst/oslo/chateau_neuf.json
+            /data/places/scenekunst/oslo/places_scenekunst/edderkoppen_scene.json
+            /data/places/subkultur/oslo/places_subkultur/mir_grunerlokka_lufthavn.json
+            /data/places/vitenskap/oslo/places_vitenskap/arkitektur_og_designhogskolen.json
+            /data/places/vitenskap/oslo/places_vitenskap/bi_nydalen.json
+            /data/places/vitenskap/oslo/places_vitenskap/botanisk_hage.json
+            /data/places/vitenskap/oslo/places_vitenskap/meteorologisk_institutt.json
+            /data/places/vitenskap/oslo/places_vitenskap_historiske_institusjoner/nobelinstituttet.json
+      - name: Fetch pinned source tree without historical image payloads
+        run: git fetch --depth=1 --filter=blob:none origin 565b5d2fd867c02e2676981c6650afcde5720bf1
+      - name: Create only missing original objects and verify every public byte
+        env:
+          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_EC2_METADATA_DISABLED: 'true'
+        run: python3 scripts/r2-licensed-place-originals-20261227.py --upload --report "$RUNNER_TEMP/r2-licensed-place-originals-verified.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-licensed-place-originals-verified
+          path: ${{ runner.temp }}/r2-licensed-place-originals-verified.json
