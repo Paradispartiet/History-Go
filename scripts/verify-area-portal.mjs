@@ -100,6 +100,16 @@ assert.ok(folk58.every(e => e.source_url.startsWith("https://www.folketeateret.n
 assert.equal(filterCategory(folk58, "stage").length, 62);
 assert.equal(selectEvents(folk58, new Date("2027-01-01T00:00:00Z"), ["folketeateret"]).length, 62);
 assert.deepEqual(folk58.filter(e => e.start.startsWith("2027-04-17")).map(e => e.start).sort(), ["2027-04-17T14:30:00+02:00", "2027-04-17T19:30:00+02:00"]);
+// V59: Oslo Nye Hovedscenen only, including both Treholt calendar months.
+const osloNye59 = canonical.filter(e => e.place_id === "oslo_nye_teater_hovedscenen" && e.verified_at === "2026-12-27");
+assert.equal(osloNye59.length, 43);
+assert.equal(new Set(osloNye59.map(e => e.start)).size, 43);
+assert.ok(osloNye59.every(e => e.source_url.startsWith("https://oslonye.no/forestillinger/") && e.additional_source_urls.some(url => url.startsWith("https://www.ticketmaster.no/artist/"))));
+assert.equal(filterCategory(osloNye59, "family").length, 2);
+assert.equal(filterCategory(osloNye59, "stage").length, 41);
+assert.equal(selectEvents(osloNye59, new Date("2026-12-27T00:00:00Z"), ["oslo_nye_teater_hovedscenen"]).length, 43);
+assert.equal(osloNye59.filter(e => e.title === "Treholt" && e.start.startsWith("2027-04-") && e.start.endsWith("+02:00")).length, 11);
+assert.ok(osloNye59.some(e => e.title === "Treholt" && e.start === "2027-02-20T14:00:00+01:00"));
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
