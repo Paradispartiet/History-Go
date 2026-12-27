@@ -1,0 +1,844 @@
+{
+  "schema": "history_go_film_academy_knowledge_editorial_preflight_v1",
+  "status": "editorial_candidates_not_canonical",
+  "activation": "none",
+  "sourceRef": "0580830ba002cf726d37c0d651787175a50c630f",
+  "sourceDraft": "data/education/film_academy_assessment_draft_v1.json",
+  "policy": [
+    "docs/KNOWLEDGE_ARCHITECTURE.md",
+    "data/knowledge/knowledge_system_policy_v1.json",
+    "data/knowledge/knowledge_unit_schema_v1.json",
+    "scripts/knowledge-canonical-data.mts"
+  ],
+  "counts": {
+    "questions": 25,
+    "uniqueQuestionIds": 25,
+    "uniqueEmneIds": 25,
+    "directReferences": 47,
+    "contextReferences": 46,
+    "core_supported": 7,
+    "partial_support": 3,
+    "pending_external": 11,
+    "overlap_hold": 2,
+    "revision_hold": 2,
+    "permanentIdsAssigned": 0
+  },
+  "independentEvidence": [
+    {
+      "url": "https://filmanalysis.yale.edu/cinematography/",
+      "locator": "Rate; Framing; Aspect ratio",
+      "purpose": "support for frame rate, distinct optical variables, cropping"
+    },
+    {
+      "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+      "locator": "Introduction; Decor; Acting",
+      "purpose": "mise-en-scène and performance limits"
+    },
+    {
+      "url": "https://filmanalysis.yale.edu/editing/",
+      "locator": "Transitions; Crosscutting",
+      "purpose": "Yi Yi editing and formal analysis"
+    },
+    {
+      "url": "https://filmanalysis.yale.edu/sound/",
+      "locator": "Sound bridge; Offscreen sound",
+      "purpose": "diegesis and sound-source distinction"
+    },
+    {
+      "url": "https://www.oscars.org/events/deconstructing-gravity",
+      "locator": "2014 event report, paragraphs on combined elements, live-action and lighting",
+      "purpose": "direct production evidence"
+    },
+    {
+      "url": "https://henryjenkins.org/blog/2007/03/transmedia_storytelling_101.html",
+      "locator": "Opening definition and Matrix example",
+      "purpose": "transmedia"
+    },
+    {
+      "url": "https://www.loc.gov/static/programs/national-film-preservation-board/documents/12_angry_men.pdf",
+      "locator": "page 1, paragraphs 2–4",
+      "purpose": "original 1954 teleplay and film adaptation; conflicts with registry summary"
+    },
+    {
+      "url": "https://www.criterion.com/films/27871-12-angry-men",
+      "locator": "film description and 1954 TV version",
+      "purpose": "teleplay origin corroboration"
+    },
+    {
+      "url": "https://books.google.com/books/about/Twelve_Angry_Men.html?id=1XmbnQAACAAJ",
+      "locator": "1955 stage-version bibliographic record",
+      "purpose": "stage chronology candidate"
+    },
+    {
+      "url": "https://www.epguides.com/Prisoner/",
+      "locator": "17 episodes",
+      "purpose": "single-series example needs replacement for multi-season contrast"
+    }
+  ],
+  "pipelineFinding": "The existing generator consumes manifest-listed quiz sources, preserved sources and explicitly approved Knowledge-only staging; the latter currently requires reviewed HTTPS evidence and explicit canonical IDs and exactly three sets. Do not insert this five-set draft into the active manifest or bypass validation. Prepare reviewed staging through the canonical contract and explicit identity reuse check.",
+  "limits": [
+    "Core supported refers to narrow proposed claim, not full review of every cited work or source.",
+    "Internal candidate review is not global semantic duplicate clearance; no new IDs, no registry changes, no activation.",
+    "Term labels are proposals, not term IDs.",
+    "No runtime/CI execution."
+  ],
+  "rows": [
+    {
+      "questionId": "fa_draft_form_bilde_1",
+      "emneId": "em_film_tv_animasjon_bevegelse_design_og_tidsdannelse",
+      "claimId": "ftv-af-pc-01",
+      "registeredClaim": "Bildehastighet og bilde-for-bilde-opptak gjør erfart bevegelse og tid til formvariabler; stop-motion registrerer enkeltbilder mellom endringer i motivet.",
+      "proposedAtomicClaim": "Bildehastighet og bilde-for-bilde-konstruksjon kan endre den framstilte bevegelsens tempo og varighet.",
+      "editorialNote": "rate og stop-motion hos Yale; anime-eksemplet er et analyseoppdrag, ikke dokumentasjon av en bestemt teknikk.",
+      "reviewStatus": "core_supported",
+      "proposedTermLabels": [
+        "bildehastighet",
+        "animasjon"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvaf02-yale-cinematography",
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Image quality, rate, framing, aspect ratio, lenses, focus and camera movement"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvaf06-academy-gravity",
+        "ftvaf07-bfi-anime"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_form_bilde_2",
+      "emneId": "em_film_tv_mise_en_scene_og_bildekomposisjon",
+      "claimId": "ftv-af-pc-13",
+      "registeredClaim": "Dekor, lys, dybde, størrelse, avstand og plassering organiserer relasjoner mellom elementer i det diegetiske rommet.",
+      "proposedAtomicClaim": "Mise-en-scène omfatter organiseringen av dekor, lys og figurplassering i det framstilte rommet.",
+      "editorialNote": "Yale mise-en-scène, innledning og dekor; avgrens fra kameraets selvstendige bidrag.",
+      "reviewStatus": "core_supported",
+      "proposedTermLabels": [
+        "mise-en-scène",
+        "romlig komposisjon"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvaf01-yale-mise",
+          "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+          "locator": "Decor, lighting, space, matte shots, offscreen space, costume and acting"
+        },
+        {
+          "id": "ftvaf02-yale-cinematography",
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Image quality, rate, framing, aspect ratio, lenses, focus and camera movement"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_form_bilde_3",
+      "emneId": "em_film_tv_digitale_bilder_vfx_og_syntetisk_realisme",
+      "claimId": "ftv-af-pc-09",
+      "registeredClaim": "Gravity kombinerer live action, animasjon, skjulte klipp og dataskapte omgivelser, med lys på skuespilleren matchet mot lys i det syntetiske rommet.",
+      "proposedAtomicClaim": "Gravity kombinerer fotograferte skuespillere og animasjon i sammenhengende framstilte rom.",
+      "editorialNote": "Academy, avsnittene om live action, previs og lysmatching; ingen påstand om universell publikumsvirkning.",
+      "reviewStatus": "core_supported",
+      "proposedTermLabels": [
+        "visuelle effekter",
+        "syntetisk realisme"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvaf06-academy-gravity",
+          "url": "https://www.oscars.org/events/deconstructing-gravity",
+          "locator": "Previsualization, animation, live action, invisible edits, camera, lighting and synthetic environments"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvaf01-yale-mise",
+        "ftvaf08-loc-film-registry"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_form_bilde_4",
+      "emneId": "em_film_tv_utsnitt_linse_kamerabevegelse_og_blokkering",
+      "claimId": "ftv-af-pc-19",
+      "registeredClaim": "Utsnitt, sideforhold, linse, fokus, bildevinkel, kamerabane og blokkering er forskjellige variabler som kan kombineres i ett shot.",
+      "proposedAtomicClaim": "Kamerabevegelse, figurbevegelse og optiske valg er analytisk forskjellige variabler.",
+      "editorialNote": "Yale cinematography, framing og optikk; The Matrix er hypotetisk analysekontekst.",
+      "reviewStatus": "core_supported",
+      "proposedTermLabels": [
+        "kamerabevegelse",
+        "blokkering",
+        "optikk"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvaf01-yale-mise",
+          "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+          "locator": "Decor, lighting, space, matte shots, offscreen space, costume and acting"
+        },
+        {
+          "id": "ftvaf02-yale-cinematography",
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Image quality, rate, framing, aspect ratio, lenses, focus and camera movement"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane",
+        "ftvaf06-academy-gravity",
+        "ftvaf08-loc-film-registry"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_form_bilde_5",
+      "emneId": "em_film_tv_bildeformat_skjermflate_og_audiovisuell_materialitet",
+      "claimId": "ftv-af-pc-07",
+      "registeredClaim": "Sideforhold og beskjæring endrer hvilke romlige relasjoner og deler av komposisjonen som er synlige i en presentert bildeflate.",
+      "proposedAtomicClaim": "Beskjæring kan endre hvilke elementer og romlige relasjoner som er synlige i bildet.",
+      "editorialNote": "Yale cinematography, aspect ratio; kontrollert sammenligning av samme motiv, ikke generell effekt av alle formatendringer.",
+      "reviewStatus": "core_supported",
+      "proposedTermLabels": [
+        "bildeformat",
+        "beskjæring"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvaf02-yale-cinematography",
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Image quality, rate, framing, aspect ratio, lenses, focus and camera movement"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_form_lyd_1",
+      "emneId": "em_film_tv_audiovisuell_rytme",
+      "claimId": "ftv-af-pc-05",
+      "registeredClaim": "Audiovisuell rytme kan ligge samtidig i shotvarighet, overgang, kamera- og kroppsbevegelse, tale, musikk og stillhet.",
+      "proposedAtomicClaim": "Audiovisuell rytme kan analyseres gjennom innstillingsvarighet, bevegelse, lyd og framføringstempo.",
+      "editorialNote": "Yale editing og sound har konkrete Yi Yi-eksempler; full påstand om alle rytmevariabler trenger mer presis lokator.",
+      "reviewStatus": "partial_support",
+      "proposedTermLabels": [
+        "audiovisuell rytme",
+        "innstillingsvarighet"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvaf03-yale-editing",
+          "url": "https://filmanalysis.yale.edu/editing/",
+          "locator": "Transitions, continuity, montage, duration and relations between shots"
+        },
+        {
+          "id": "ftvaf04-yale-sound",
+          "url": "https://filmanalysis.yale.edu/sound/",
+          "locator": "Sound editing, sound bridges, source, diegesis and offscreen sound"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_form_lyd_2",
+      "emneId": "em_film_tv_lydform_dialog_musikk_effekt_og_stillhet",
+      "claimId": "ftv-af-pc-11",
+      "registeredClaim": "Lydanalyse må skille lyd innenfor og utenfor verkets verden, synlig og usynlig kilde, intern og ekstern lyd samt lydens forhold til klipp og bilde.",
+      "proposedAtomicClaim": "Diegetisk lyd tilhører fortellingsverdenen; lyd fra en kilde i scenen utenfor bildefeltet er offscreen-lyd.",
+      "editorialNote": "Yale sound, offscreen sound; presiser samtidig lyd og scenens rom i spørsmålet dersom snever definisjon brukes.",
+      "reviewStatus": "core_supported",
+      "proposedTermLabels": [
+        "diegetisk lyd",
+        "offscreen-lyd"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvaf04-yale-sound",
+          "url": "https://filmanalysis.yale.edu/sound/",
+          "locator": "Sound editing, sound bridges, source, diegesis and offscreen sound"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvaf08-loc-film-registry"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_form_lyd_3",
+      "emneId": "em_film_tv_audiovisuell_atmosfare",
+      "claimId": "ftv-af-pc-03",
+      "registeredClaim": "Atmosfære må analyseres som en kombinasjon av observerbare lys-, rom-, lyd-, bevegelses- og varighetsforhold før den gis en stemningsetikett.",
+      "proposedAtomicClaim": "Atmosfære kan analyseres gjennom samspillet mellom rom, lys, lyd, bevegelse og varighet.",
+      "editorialNote": "Yale-kildene støtter formvariabler; metodisk syntese, ikke en dokumentert kausal effekt hos alle seere.",
+      "reviewStatus": "partial_support",
+      "proposedTermLabels": [
+        "atmosfære",
+        "formanalyse"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvaf01-yale-mise",
+          "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+          "locator": "Decor, lighting, space, matte shots, offscreen space, costume and acting"
+        },
+        {
+          "id": "ftvaf03-yale-editing",
+          "url": "https://filmanalysis.yale.edu/editing/",
+          "locator": "Transitions, continuity, montage, duration and relations between shots"
+        },
+        {
+          "id": "ftvaf04-yale-sound",
+          "url": "https://filmanalysis.yale.edu/sound/",
+          "locator": "Sound editing, sound bridges, source, diegesis and offscreen sound"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane",
+        "ftvaf07-bfi-anime",
+        "ftvaf08-loc-film-registry"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_form_lyd_4",
+      "emneId": "em_film_tv_skuespillerprestasjon_kropp_stemme_og_blikk",
+      "claimId": "ftv-af-pc-15",
+      "registeredClaim": "Filmisk framføringsstil varierer historisk og kulturelt og må beskrives gjennom kropp, ansikt, blikk, stemme, timing, rom og utsnitt.",
+      "proposedAtomicClaim": "Filmisk framføring kan analyseres gjennom kropp, stemme, timing og samspillet med filmens framstillingsvalg.",
+      "editorialNote": "Yale acting støtter variasjon i framføringsstil; utsnitt og teknisk formidling krever egen eksplisitt kilde.",
+      "reviewStatus": "partial_support",
+      "proposedTermLabels": [
+        "filmisk framføring",
+        "skuespillerprestasjon"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvaf01-yale-mise",
+          "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+          "locator": "Decor, lighting, space, matte shots, offscreen space, costume and acting"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvaf05-bfi-citizen-kane",
+        "ftvaf06-academy-gravity",
+        "ftvaf07-bfi-anime"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_form_lyd_5",
+      "emneId": "em_film_tv_suspense_som_audiovisuell_teknikk",
+      "claimId": "ftv-af-pc-18",
+      "registeredClaim": "The Thing bruker lange forløp, usikker identitet, praktiske effekter og musikk, mens Touch of Evil bruker høy kontrast og low-key-lys til å begrense synlighet; begge kan bygge suspense uten samme formkombinasjon.",
+      "proposedAtomicClaim": "Suspense kan analyseres gjennom synlighet, informasjonsfordeling, lyd og varighet.",
+      "editorialNote": "Krever konkrete sekvenslokatorer for begge filmer; skill metode fra påstand om faktisk virkning.",
+      "reviewStatus": "pending_external",
+      "proposedTermLabels": [
+        "suspense",
+        "informasjonsfordeling"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvaf01-yale-mise",
+          "url": "https://filmanalysis.yale.edu/mise-en-scene/",
+          "locator": "Decor, lighting, space, matte shots, offscreen space, costume and acting"
+        },
+        {
+          "id": "ftvaf02-yale-cinematography",
+          "url": "https://filmanalysis.yale.edu/cinematography/",
+          "locator": "Image quality, rate, framing, aspect ratio, lenses, focus and camera movement"
+        },
+        {
+          "id": "ftvaf08-loc-film-registry",
+          "url": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/descriptions-and-essays/",
+          "locator": "Inspectable case records including The Matrix, The Thing, Tin Toy and Forbidden Planet"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvaf04-yale-sound"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_narrative_1",
+      "emneId": "em_film_tv_fiksjon_realisme_og_verdensbygging",
+      "claimId": "ftv-nvg-pc-02",
+      "registeredClaim": "The Wizard of Oz kontrasterer Kansas og Oz gjennom blant annet visuell overgang, Technicolor, rom og figurtyper; virkningen må analyseres uten å universaliseres.",
+      "proposedAtomicClaim": "Visuelle og romlige kontraster kan skille fiksjonsverdener fra hverandre.",
+      "editorialNote": "Kansas/Oz må avstemmes mot de spesifikke verk- og narratologikildene; ingen universell seerrespons.",
+      "reviewStatus": "pending_external",
+      "proposedTermLabels": [
+        "fiksjonsverden",
+        "visuell kontrast"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvnvg01-lhn-film-narration",
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/64.html",
+          "locator": "Sections 3.1–3.3 on audiovisual narration, visual and verbal instances, camera, editing, sound and ocularization"
+        },
+        {
+          "id": "ftvnvg02-lhn-possible-worlds",
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/54.html",
+          "locator": "Sections on minimal departure, incomplete fictional worlds, disclosure and modal organization"
+        },
+        {
+          "id": "ftvnvg12-bfi-wizard-oz",
+          "url": "https://www.bfi.org.uk/lists/10-great-films-about-dreaming",
+          "locator": "The Wizard of Oz section on the Kansas/Oz contrast, dreamworld construction, Technicolor and tonal instability"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvnvg07-bfi-neorealism"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_narrative_2",
+      "emneId": "em_film_tv_fokalisering_synsvinkel_og_kunnskapsfordeling",
+      "claimId": "ftv-nvg-pc-05",
+      "registeredClaim": "Rashomon organiserer konkurrerende framstillinger, mens Memento kombinerer to tidsrekker med begrenset minnetilgang; figurutsagn, framstilling og tilskuerkunnskap må holdes adskilt.",
+      "proposedAtomicClaim": "Fokalisering gjelder reguleringen av tilgang til fortellingens informasjon.",
+      "editorialNote": "Skille fokalisering fra forteller, synsvinkel og konkurrerende figurutsagn; vurder overlapp med neste oppgave.",
+      "reviewStatus": "pending_external",
+      "proposedTermLabels": [
+        "fokalisering",
+        "kunnskapsfordeling"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvnvg03-lhn-focalization",
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/18.html",
+          "locator": "Definition and explication of information selection, knowledge restriction, point of view and focalization"
+        },
+        {
+          "id": "ftvnvg08-bfi-rashomon",
+          "url": "https://www.bfi.org.uk/lists/10-great-films-based-short-stories",
+          "locator": "Rashomon section on split perspective, incompatible accounts, adaptation source and historical context"
+        },
+        {
+          "id": "ftvnvg09-bfi-memento",
+          "url": "https://www.bfi.org.uk/lists/10-great-puzzle-films",
+          "locator": "Introduction on Memento’s interlocking timeframes and restricted access through Leonard’s short-term memory"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvnvg01-lhn-film-narration"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_narrative_3",
+      "emneId": "em_film_tv_fortellingstid_rekkefolge_varighet_og_frekvens",
+      "claimId": "ftv-nvg-pc-07",
+      "registeredClaim": "Mementos to tidsrekker regulerer rekonstruksjon sammen med Leonards begrensede minnetilgang; omvendt orden forklarer derfor ikke alene kunnskapsfordelingen.",
+      "proposedAtomicClaim": "Fortellingens tidsrekkefølge og informasjonstilgang er forskjellige, men samvirkende analysenivåer.",
+      "editorialNote": "Avgrens mot fokaliseringsdefinisjon i forrige oppgave og narrativ tidsstruktur i litteraturregisteret.",
+      "reviewStatus": "pending_external",
+      "proposedTermLabels": [
+        "narrativ tid",
+        "kunnskapsfordeling"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvnvg04-lhn-time",
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/106.html",
+          "locator": "Story time and discourse time; order, duration, frequency, analepsis, prolepsis, scene, summary and ellipsis"
+        },
+        {
+          "id": "ftvnvg09-bfi-memento",
+          "url": "https://www.bfi.org.uk/lists/10-great-puzzle-films",
+          "locator": "Introduction on Memento’s interlocking timeframes and restricted access through Leonard’s short-term memory"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvnvg11-bfi-i-may-destroy-you"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_narrative_4",
+      "emneId": "em_film_tv_karakter_rollefigur_og_fortellingsfunksjon",
+      "claimId": "ftv-nvg-pc-10",
+      "registeredClaim": "Marlowe, Arabella og Rashomons vitner får forskjellige fortellingsfunksjoner gjennom sjangerkode, karakterisering og kunnskapstilgang, uten at rollefigur kan likestilles med skuespillerpersona eller publikumsidentifikasjon.",
+      "proposedAtomicClaim": "Rollefigurens fortellingsfunksjon kan ikke uten videre likestilles med skuespillerens stjernepersona.",
+      "editorialNote": "Kontroller narratologisk definisjon og filmspesifikk karakterisering separat.",
+      "reviewStatus": "pending_external",
+      "proposedTermLabels": [
+        "rollefigur",
+        "stjernepersona"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvnvg05-lhn-character",
+          "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/41.html",
+          "locator": "Character as storyworld figure; characterization, action roles, thematic function and historically variable models"
+        },
+        {
+          "id": "ftvnvg08-bfi-rashomon",
+          "url": "https://www.bfi.org.uk/lists/10-great-films-based-short-stories",
+          "locator": "Rashomon section on split perspective, incompatible accounts, adaptation source and historical context"
+        },
+        {
+          "id": "ftvnvg10-bfi-long-goodbye",
+          "url": "https://www.bfi.org.uk/features/where-begin-neo-noir",
+          "locator": "The Long Goodbye section on Marlowe’s inherited detective code, temporal displacement and noir subversion"
+        },
+        {
+          "id": "ftvnvg11-bfi-i-may-destroy-you",
+          "url": "https://www.bfi.org.uk/sight-and-sound/features/i-may-destroy-you-michaela-coel-survivors-take",
+          "locator": "Discussion of the 12-episode series, narrative expectation, unresolved aftermath, character complexity and rape-revenge convention"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvnvg01-lhn-film-narration"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_narrative_5",
+      "emneId": "em_film_tv_sjanger_konvensjon_og_kontrakt",
+      "claimId": "ftv-nvg-pc-12",
+      "registeredClaim": "The Long Goodbye flytter en arvet detektivmodell til en senere historisk situasjon og synliggjør noirforventninger ved å bevare og undergrave dem.",
+      "proposedAtomicClaim": "Sjangerkonvensjoner kan opprettholdes og omformes i nye historiske sammenhenger.",
+      "editorialNote": "Krever direkte belegg for noir-eksemplet; ikke påstå at alle senere filmer reviderer sjangeren.",
+      "reviewStatus": "pending_external",
+      "proposedTermLabels": [
+        "sjangerkonvensjon",
+        "sjangerrevisjon"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvnvg06-bfi-genre",
+          "url": "https://www.bfi.org.uk/features/genres-where-draw-line",
+          "locator": "Genre as historical, industrial and archival classification; ambiguity between genre, style, mood, movement and format"
+        },
+        {
+          "id": "ftvnvg10-bfi-long-goodbye",
+          "url": "https://www.bfi.org.uk/features/where-begin-neo-noir",
+          "locator": "The Long Goodbye section on Marlowe’s inherited detective code, temporal displacement and noir subversion"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvnvg07-bfi-neorealism",
+        "ftvnvg11-bfi-i-may-destroy-you"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_serial_forms_1",
+      "emneId": "em_film_tv_serieformat_og_serialitet",
+      "claimId": "ftv-sfa-pc-19",
+      "registeredClaim": "Serialitet oppstår når avgrensede deler både gjentar et gjenkjennelig mønster og endrer et forløp, en relasjon eller en verden.",
+      "proposedAtomicClaim": "Serialitet kan kombinere gjentakelse av mønstre med videreføring av forløp på tvers av deler.",
+      "editorialNote": "Mulig samme fagpåstand som serial_forms_4; ikke opprett to enheter før avgrensning eller gjenbruk.",
+      "reviewStatus": "overlap_hold",
+      "proposedTermLabels": [
+        "serialitet",
+        "gjentakelse"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvsfa01-series-episodic-serial",
+          "url": "https://series.unibo.it/article/view/10393",
+          "locator": "Abstract and analysis of semi-serial television balancing stand-alone episodes with long-term arcs across seasons"
+        },
+        {
+          "id": "ftvsfa02-series-maigret",
+          "url": "https://series.unibo.it/article/view/19995/19218",
+          "locator": "Discussion of episode narration as repetition of a recognizable formula inside a serial structure"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvsfa03-series-doctor-who",
+        "ftvsfa07-bfi-prisoner",
+        "ftvsfa08-bfi-doctor-who",
+        "ftvsfa14-loc-film-registry"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_serial_forms_2",
+      "emneId": "em_film_tv_cliffhanger_og_informasjonsstans",
+      "claimId": "ftv-sfa-pc-05",
+      "registeredClaim": "En cliffhanger organiserer stans i handling eller informasjon ved en del- eller publiseringsgrense og kan derfor ikke reduseres til rask rytme eller generell spenning.",
+      "proposedAtomicClaim": "En cliffhanger utsetter løsning eller informasjon over en delgrense.",
+      "editorialNote": "Kontroller at Doctor Who-kilden faktisk dokumenterer cliffhanger og ikke bare innspillingssted.",
+      "reviewStatus": "pending_external",
+      "proposedTermLabels": [
+        "cliffhanger",
+        "episodegrense"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvsfa01-series-episodic-serial",
+          "url": "https://series.unibo.it/article/view/10393",
+          "locator": "Abstract and analysis of semi-serial television balancing stand-alone episodes with long-term arcs across seasons"
+        },
+        {
+          "id": "ftvsfa08-bfi-doctor-who",
+          "url": "https://www.bfi.org.uk/features/60-years-doctor-who-locations",
+          "locator": "The Invasion and Spearhead from Space sections, including episode cliffhanger construction and serial continuity"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvsfa07-bfi-prisoner"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_serial_forms_3",
+      "emneId": "em_film_tv_direkte_underholdning_konkurranse_og_formatlogikk",
+      "claimId": "ftv-sfa-pc-08",
+      "registeredClaim": "Jeopardy! skaper variasjon i deltakere, spørsmål og utfall innen en sekvens av tre deltakere, tre runder, tre Daily Doubles og Final Jeopardy som knapt har endret seg siden 1964.",
+      "proposedAtomicClaim": "Et repeterbart TV-format kan ha stabil struktur selv om deltakere, spørsmål og utfall varierer.",
+      "editorialNote": "Kontroller TV Academy; skill generell formatpåstand fra historisk detalj om Jeopardy!s regler.",
+      "reviewStatus": "pending_external",
+      "proposedTermLabels": [
+        "TV-format",
+        "formatstruktur"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvsfa09-tv-academy-jeopardy",
+          "url": "https://www.televisionacademy.com/features/news/online-originals/jeopardy-60th-anniversary-game-show-trivia",
+          "locator": "Three contestants, rounds, Daily Doubles, Final Jeopardy and approximately thirty-minute repeated format since 1964"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvsfa10-tv-academy-price-is-right",
+        "ftvsfa02-series-maigret"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_serial_forms_4",
+      "emneId": "em_film_tv_episodisk_dramaturgi_og_fremdrift",
+      "claimId": "ftv-sfa-pc-10",
+      "registeredClaim": "En episode kan gjenta en kjent formel og samtidig endre rollefigurer eller en langsiktig bue.",
+      "proposedAtomicClaim": "Episodiske lokale forløp kan kombineres med en videreført fortellingsbue.",
+      "editorialNote": "Mulig overlapp med serial_forms_1; konkret episodeavslutning kontra serieutvikling må avgrenses, ellers gjenbruk.",
+      "reviewStatus": "overlap_hold",
+      "proposedTermLabels": [
+        "episodisk dramaturgi",
+        "seriell dramaturgi"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvsfa01-series-episodic-serial",
+          "url": "https://series.unibo.it/article/view/10393",
+          "locator": "Abstract and analysis of semi-serial television balancing stand-alone episodes with long-term arcs across seasons"
+        },
+        {
+          "id": "ftvsfa02-series-maigret",
+          "url": "https://series.unibo.it/article/view/19995/19218",
+          "locator": "Discussion of episode narration as repetition of a recognizable formula inside a serial structure"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvsfa03-series-doctor-who",
+        "ftvsfa07-bfi-prisoner",
+        "ftvsfa08-bfi-doctor-who"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_serial_forms_5",
+      "emneId": "em_film_tv_sesongstruktur_og_fortellingsbue",
+      "claimId": "ftv-sfa-pc-22",
+      "registeredClaim": "Sesongbuen er et mellomnivå som kan samle endringer gjennom flere episoder uten å være identisk med hele serien.",
+      "proposedAtomicClaim": "Episode, sesong og hel serie kan være ulike nivåer for fortellingsorganisering.",
+      "editorialNote": "The Prisoner har ett opprinnelig serieforløp; bruk flersesongseksempel dersom oppgaven skal skille sesong fra hel serie.",
+      "reviewStatus": "revision_hold",
+      "proposedTermLabels": [
+        "sesongbue",
+        "fortellingsnivå"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvsfa01-series-episodic-serial",
+          "url": "https://series.unibo.it/article/view/10393",
+          "locator": "Abstract and analysis of semi-serial television balancing stand-alone episodes with long-term arcs across seasons"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvsfa03-series-doctor-who",
+        "ftvsfa07-bfi-prisoner",
+        "ftvsfa08-bfi-doctor-who"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_1",
+      "emneId": "em_film_tv_sitcom_humor_og_format",
+      "claimId": "ftv-sfa-pc-25",
+      "registeredClaim": "I Love Lucy knytter humor til tilbakevendende ensemble og episodehåndverk, mens The Guest Book kombinerer fast sted med skiftende figurer og antologisk-sjangerhybrid form.",
+      "proposedAtomicClaim": "Sitcom og antologisk hybridformat kan sammenlignes etter hva som gjentas og hva som varierer.",
+      "editorialNote": "Kontroller ensemble, sted og episodeavslutning mot spesifikke kilder for hvert verk.",
+      "reviewStatus": "pending_external",
+      "proposedTermLabels": [
+        "sitcom",
+        "antologi"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvsfa11-tv-academy-comedy",
+          "url": "https://interviews.televisionacademy.com/genres/comedy-series",
+          "locator": "Genre distinctions and indexed I Love Lucy interviews on episode writing, recurring cast, set, production and later hour format"
+        },
+        {
+          "id": "ftvsfa12-tv-academy-anthology",
+          "url": "https://www.televisionacademy.com/features/news/online-originals/so-many-stories-tell",
+          "locator": "The Guest Book and discussion of anthology and hybrid formats across comedy, crime and science fiction"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvsfa01-series-episodic-serial"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_2",
+      "emneId": "em_film_tv_adaptasjon_remake_og_intermedialitet",
+      "claimId": "ftv-sfa-pc-03",
+      "registeredClaim": "12 Angry Men gikk fra scenegrunnlag via direktesendt Studio One-drama til film, slik at samme jurykonflikt kunne organiseres gjennom forskjellige mediale rom og framstillingsvilkår.",
+      "proposedAtomicClaim": "Samme dramatiske konflikt kan bearbeides gjennom forskjellige mediers framstillingsmuligheter.",
+      "editorialNote": "Kildekonflikt: LOC-registeroversikt sier scene først, Joanna E. Rapfs LOC-essay og Criterion angir TV-drama først. Rett claim før bruk; foreslå TV 1954, sceneversjon 1955, film 1957, og dokumenter sceneversjon særskilt.",
+      "reviewStatus": "revision_hold",
+      "proposedTermLabels": [
+        "adaptasjon",
+        "mediespesifisitet"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvsfa14-loc-film-registry",
+          "url": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/descriptions-and-essays/",
+          "locator": "Entries for 12 Angry Men, Flash Gordon Serial, The Godfather, The Godfather Part II and The Matrix"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvsfa13-bfi-body-snatchers",
+        "ftvsfa06-jenkins-transmedia"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_3",
+      "emneId": "em_film_tv_franchise_univers_og_transmedial_fortelling",
+      "claimId": "ftv-sfa-pc-14",
+      "registeredClaim": "Matrix-universet fordeler fortellingsstoff mellom live-action-filmer, The Animatrix, tegneserier og spill, med identifiserbare bidrag i flere medier.",
+      "proposedAtomicClaim": "Transmedial fortelling fordeler ulike bidrag til fortellingsverdenen på flere medier.",
+      "editorialNote": "Jenkins 2007, innledende definisjon og Matrix-eksempel; andre direkte kilde BFI ikke uavhengig kontrollert i denne fasen.",
+      "reviewStatus": "core_supported",
+      "proposedTermLabels": [
+        "transmedial fortelling",
+        "fortellingsverden"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvsfa06-jenkins-transmedia",
+          "url": "https://henryjenkins.org/blog/2007/03/transmedia_storytelling_101.html",
+          "locator": "Points 1–2 defining coordinated distribution across media and the Matrix example; each medium should contribute distinctly"
+        },
+        {
+          "id": "ftvsfa15-bfi-matrix",
+          "url": "https://www.bfi.org.uk/features/matrix-wachowskis-keanu-reeves",
+          "locator": "Trilogy conception, back-to-back sequels and the expansion of the Matrix world and machine city"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvsfa04-series-fringe-transmedia",
+        "ftvsfa14-loc-film-registry"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_4",
+      "emneId": "em_film_tv_krim_sjanger_og_spenningsstruktur",
+      "claimId": "ftv-sfa-pc-18",
+      "registeredClaim": "The Wire og The Shield reviderer politi- og noirtradisjoner gjennom utvidede by-, institusjons- og rollefigurforløp.",
+      "proposedAtomicClaim": "Krimfortelling kan organisere spenning gjennom institusjoner og konsekvenser, ikke bare gjerningspersonens identitet.",
+      "editorialNote": "Krever konkrete belegg for begge serier, og skill analysemodell fra empirisk publikumsrespons.",
+      "reviewStatus": "pending_external",
+      "proposedTermLabels": [
+        "krimdramaturgi",
+        "institusjon"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvsfa05-series-crime-revision",
+          "url": "https://series.unibo.it/article/view/7144",
+          "locator": "Abstract on cop-show, noir, serial expansion, place and genre revision in The Wire and The Shield"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvsfa14-loc-film-registry",
+        "ftvsfa01-series-episodic-serial"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    },
+    {
+      "questionId": "fa_draft_serial_adaptation_5",
+      "emneId": "em_film_tv_sjangerhistorie_hybridisering_og_revisjon",
+      "claimId": "ftv-sfa-pc-27",
+      "registeredClaim": "Body Snatchers-filmene reviderer et science fiction- og horrorgrunnlag gjennom nye steder, figurer, synsvinkler, trusler og samtidshistoriske rammer.",
+      "proposedAtomicClaim": "Sjangerrevisjon kan undersøkes ved å sammenligne kontinuitet og forskjeller mellom versjoner av samme fortellingsgrunnlag.",
+      "editorialNote": "Avgrens fra narrativ_5 (historisk sjangerkonvensjon) ved eksplisitt komparativ adaptasjonsmetode.",
+      "reviewStatus": "pending_external",
+      "proposedTermLabels": [
+        "sjangerrevisjon",
+        "komparativ adaptasjon"
+      ],
+      "directSourceRefs": [
+        {
+          "id": "ftvsfa13-bfi-body-snatchers",
+          "url": "https://www.bfi.org.uk/features/pod-people-legacy-invasion-body-snatchers",
+          "locator": "Serialised novel source and comparison of four screen versions reworking place, ending, viewpoint and contemporary anxiety"
+        },
+        {
+          "id": "ftvsfa16-bfi-horror-history",
+          "url": "https://www.bfi.org.uk/lists/great-horror-film-from-every-year-from-1922-now",
+          "locator": "Historical framing of cycles, censorship, audience shifts, J-horror, zombie, slasher and later category revisions"
+        }
+      ],
+      "contextSourceIds": [
+        "ftvsfa05-series-crime-revision",
+        "ftvsfa12-tv-academy-anthology"
+      ],
+      "knowledgeUnitId": null,
+      "canonicalBinding": "pending"
+    }
+  ]
+}

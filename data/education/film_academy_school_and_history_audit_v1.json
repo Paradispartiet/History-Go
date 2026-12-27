@@ -1,0 +1,335 @@
+{
+  "schema": "history_go_film_academy_school_and_history_audit_v1",
+  "status": "draft_inventory",
+  "activation": "none",
+  "institutionId": "film_tv",
+  "parentAudit": "data/education/film_academy_resource_audit_v1.json",
+  "sources": {
+    "filmwork": {
+      "repository": "Paradispartiet/HG_Film_Producer",
+      "ref": "396914bba8e9da05534118a7b82268aeb369385e"
+    },
+    "fagverk": {
+      "repository": "Paradispartiet/History-Go",
+      "ref": "947056db90f7819fa218dc9eded3bea78d9c7efd",
+      "inventory": "data/education/film_academy_inventory_v1.json",
+      "finalChapterBrief": "data/fagverk/film_tv/kulturarv-kanon-stjerner-og-minne/brief.json"
+    }
+  },
+  "school": {
+    "groundCourse": "src/core/filmSchoolGroundCourse.ts",
+    "courses": [
+      {
+        "source": "src/core/filmSchoolScreenplayCourse.ts",
+        "courseId": "director_screenplay_scene_analysis",
+        "lessons": [
+          {
+            "id": "context_point_of_view",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "objective_obstacle_stakes",
+            "correctIndex": 2,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "beats_turn_reversal",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "subtext_playable_action",
+            "correctIndex": 2,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "setup_payoff_sequence",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          }
+        ]
+      },
+      {
+        "source": "src/core/filmSchoolPerformanceCourse.ts",
+        "courseId": "director_performance_blocking",
+        "lessons": [
+          {
+            "id": "circumstances_intention",
+            "correctIndex": 2,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "playable_action_listening",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "blocking_power_movement",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "eyeline_marks_camera",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "rehearsal_adjustment_continuity",
+            "correctIndex": 2,
+            "optionCount": 4,
+            "practice": true
+          }
+        ]
+      },
+      {
+        "source": "src/core/filmSchoolCameraCourse.ts",
+        "courseId": "director_camera_optics",
+        "lessons": [
+          {
+            "id": "shot_size_composition",
+            "correctIndex": 2,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "camera_position_perspective",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "lenses_depth",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "camera_movement",
+            "correctIndex": 2,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "focus_attention",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          }
+        ]
+      },
+      {
+        "source": "src/core/filmSchoolLightingDesignCourse.ts",
+        "courseId": "director_lighting_design",
+        "lessons": [
+          {
+            "id": "source_direction_quality",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "contrast_exposure",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "temperature_palette",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "world_materials_space",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "continuity_color_pipeline",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          }
+        ]
+      },
+      {
+        "source": "src/core/filmSchoolEditingSoundCourse.ts",
+        "courseId": "director_editing_sound_finishing",
+        "lessons": [
+          {
+            "id": "coverage_performance_rhythm",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "ellipsis_time_structure",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "sound_space_perspective",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "music_spotting_mix",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          },
+          {
+            "id": "lock_grade_delivery",
+            "correctIndex": 1,
+            "optionCount": 4,
+            "practice": true
+          }
+        ]
+      }
+    ],
+    "lessonCount": 25,
+    "quizCount": 25,
+    "practiceCount": 25,
+    "correctOptionDistribution": [
+      0,
+      19,
+      6,
+      0
+    ],
+    "qualityFlag": "Severe answer position concentration; inspect UI randomization before changing content. IDs are lesson-scoped, not canonical History Go question IDs.",
+    "capstone": {
+      "source": "src/core/filmSchoolCapstoneSubmission.ts",
+      "minimumCompleteShots": 3,
+      "briefFieldCount": 16,
+      "evidence": "structural completeness, not semantic quality; distinct from self-marked workshop capstone in parent audit"
+    }
+  },
+  "director": {
+    "source": "src/core/directorAppliedLearning.ts",
+    "guideFields": [
+      "sceneTitle",
+      "sceneContext",
+      "sceneObjective",
+      "audienceEffect",
+      "conflictTurn",
+      "formalStrategy",
+      "blocking",
+      "performanceDirection",
+      "productionDesign",
+      "shotPlan",
+      "cameraMovementLenses",
+      "lightingPalette",
+      "editingRhythm",
+      "soundStrategy",
+      "practicalConstraints",
+      "proofOfIntent",
+      "title",
+      "shotSize",
+      "cameraPosition",
+      "movement",
+      "lens",
+      "subjectAction",
+      "dramaticPurpose",
+      "sound",
+      "estimatedDuration"
+    ],
+    "briefGuides": 16,
+    "shotGuides": 9
+  },
+  "history": {
+    "source": "src/core/filmHistoryBook.ts",
+    "partIds": [
+      "emergence",
+      "silent-systems",
+      "sound-states-studios",
+      "postwar-modern",
+      "late-century",
+      "contemporary"
+    ],
+    "chapterRefs": [
+      "filmHistoryChapterOne",
+      "filmHistoryChapterTwo",
+      "filmHistoryChapterThree",
+      "filmHistoryChapterFour",
+      "filmHistoryChapterFive",
+      "filmHistoryChapterSix",
+      "filmHistoryChapterSeven",
+      "filmHistoryChapterEight",
+      "filmHistoryChapterNine",
+      "filmHistoryChapterTen",
+      "filmHistoryChapterEleven",
+      "filmHistoryChapterTwelve",
+      "filmHistoryChapterThirteen",
+      "filmHistoryChapterFourteen",
+      "filmHistoryChapterFifteen",
+      "filmHistoryChapterSixteen",
+      "filmHistoryChapterSeventeen",
+      "filmHistoryChapterEighteen",
+      "filmHistoryChapterNineteen",
+      "filmHistoryChapterTwenty",
+      "filmHistoryChapterTwentyOne",
+      "filmHistoryChapterTwentyTwo",
+      "filmHistoryChapterTwentyThree",
+      "filmHistoryChapterTwentyFour",
+      "filmHistoryChapterTwentyFive",
+      "filmHistoryChapterTwentySix",
+      "filmHistoryChapterTwentySeven",
+      "filmHistoryChapterTwentyEight",
+      "filmHistoryChapterTwentyNine",
+      "filmHistoryChapterThirty"
+    ],
+    "registeredChapterCount": 30,
+    "contentStatus": "registration verified; individual status and fulltext not independently reviewed; parent audit's 19 chapter audit commands are a separate measure"
+  },
+  "fagverk": {
+    "finalChapterBriefParity": true,
+    "emneIds": [
+      "em_film_tv_familiefilm_lokale_samlinger_og_motarkiv",
+      "em_film_tv_festivalminne_programhistorie_og_erindring",
+      "em_film_tv_filmarv_kanon_og_verdivalg",
+      "em_film_tv_filmstjerne_persona_rolle_og_myte",
+      "em_film_tv_kanonisering_prosesser_og_makt",
+      "em_film_tv_kollektiv_audiovisuell_referanse",
+      "em_film_tv_kultstatus_og_kulturarv",
+      "em_film_tv_nostalgi_og_historiebruk",
+      "em_film_tv_reprise_ombruk_og_kulturell_varighet",
+      "em_film_tv_rollefigur_sitat_og_sirkulasjon",
+      "em_film_tv_stjerneproduksjon_og_industrielt_apparat",
+      "em_film_tv_tv_minne_og_mediert_erindring"
+    ]
+  },
+  "checks": {
+    "fiveCourses": true,
+    "twentyFiveLessons": true,
+    "uniqueLessonIds": true,
+    "quizIndicesValid": true,
+    "allFourOptions": true,
+    "practiceCoverage": true,
+    "sixBookParts": true,
+    "thirtyChapterRefs": true,
+    "guideCount": true,
+    "capstoneMinimum": true,
+    "finalChapterBriefParity": true,
+    "existingAuditSource": true,
+    "existingAuditInactive": true
+  },
+  "limitations": [
+    "No runtime execution or new CI.",
+    "No content changes or external repo modifications.",
+    "No academic certification activation or subject pathway registration.",
+    "Film History chapter completion and workshop question bank not individually verified."
+  ]
+}

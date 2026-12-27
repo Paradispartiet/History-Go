@@ -1,0 +1,767 @@
+{
+  "schema": "history_go_film_academy_assessment_draft_v1",
+  "status": "editorial_draft_not_runtime_quiz",
+  "activation": "none",
+  "institutionId": "film_tv",
+  "sourceSnapshot": {
+    "repository": "Paradispartiet/History-Go",
+    "ref": "a1987072192a09439fdef78f60fb495d388e2dcb",
+    "briefs": [
+      "data/fag/TV_og_Film/film_tv_audiovisual_form_source_claim_brief_v1.json",
+      "data/fag/TV_og_Film/film_tv_narrative_viewpoint_genre_source_claim_brief_v1.json",
+      "data/fag/TV_og_Film/film_tv_seriality_format_adaptation_source_claim_brief_v1.json"
+    ],
+    "contract": "data/quiz/regler/QUIZ_SUBJECT_PATHWAY_PACKAGE_SCHEMA_V1.json",
+    "pathways": "data/education/film_academy_pathways_draft_v1.json"
+  },
+  "sourcePolicy": {
+    "existingSourceClaimResolution": "read from pinned briefs; not newly independently verified",
+    "review": "pending",
+    "canonicalKnowledgeBindings": "pending",
+    "deduplicationAgainstExistingBanks": "pending"
+  },
+  "assessmentPolicy": {
+    "proposedPass": "4/5 per set; no compensation across sets",
+    "retry": "equivalent independently reviewed alternate questions required",
+    "credentials": "internal only",
+    "practice": "reviewed separately, no game score or self-marked completion credit"
+  },
+  "progressionProposal": [
+    {
+      "level": "foundation",
+      "title": "Filmfaglig grunnkompetanse",
+      "theory": "anchor and analytic stage reviewed tests",
+      "practice": "five Film School courses and assessed exercises",
+      "gate": "all required sets pass plus practice approved"
+    },
+    {
+      "level": "applied",
+      "title": "Anvendt filmkompetanse",
+      "theory": "history, representation and production stage reviewed tests",
+      "practice": "Director scene plan, 16 fields, minimum three complete shots; independent review of dramatic coherence, continuity, feasible plan, evidence",
+      "gate": "foundation plus all required sets and practical review"
+    },
+    {
+      "level": "advanced",
+      "title": "Fordypet filmkompetanse",
+      "theory": "remaining audience/place/archive stages and all ten domains",
+      "practice": "documented film history analysis, production-case reflection, final project",
+      "gate": "applied plus all remaining reviewed tests and final review"
+    }
+  ],
+  "units": [
+    {
+      "unitId": "form_bilde",
+      "title": "Bilde, rom og bevegelse",
+      "chapterId": "audiovisuell-form-og-sansing",
+      "sourceBrief": "data/fag/TV_og_Film/film_tv_audiovisual_form_source_claim_brief_v1.json",
+      "questions": [
+        {
+          "id": "fa_draft_form_bilde_1",
+          "stage": "observe",
+          "emneId": "em_film_tv_animasjon_bevegelse_design_og_tidsdannelse",
+          "caseId": "case-night-is-short",
+          "work": "The Night Is Short, Walk on Girl",
+          "sourceClaimId": "ftv-af-pc-01",
+          "sourceIds": [
+            "ftvaf02-yale-cinematography",
+            "ftvaf06-academy-gravity",
+            "ftvaf07-bfi-anime"
+          ],
+          "question": "The Night Is Short, Walk on Girl brukes i animasjonsanalysen. Hvilket observasjonsgrunnlag er mest relevant for hvordan animasjonen former tid?",
+          "options": [
+            "Endringer i figurenes bevegelse, posering og tidsintervaller",
+            "Antall stemmeskuespillere i rulleteksten",
+            "Filmens aldersgrense og distribusjonsår",
+            "Antall kinoer som viste filmen"
+          ],
+          "answerIndex": 0,
+          "answer": "Endringer i figurenes bevegelse, posering og tidsintervaller",
+          "feedback": "Animasjonens tidsdannelse må undersøkes gjennom konstruert bevegelse og varighet.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_form_bilde_2",
+          "stage": "explain",
+          "emneId": "em_film_tv_mise_en_scene_og_bildekomposisjon",
+          "caseId": "case-citizen-kane",
+          "work": "Citizen Kane",
+          "sourceClaimId": "ftv-af-pc-13",
+          "sourceIds": [
+            "ftvaf01-yale-mise",
+            "ftvaf02-yale-cinematography",
+            "ftvaf05-bfi-citizen-kane"
+          ],
+          "question": "I en analyse av Citizen Kane undersøkes dekor, lys og personenes plassering i dybden. Hvilket begrep samler best disse forholdene?",
+          "options": [
+            "Klippemontasjens overgangstyper",
+            "Narrativ frekvens",
+            "Mise-en-scène",
+            "Distribusjonens visningsvinduer"
+          ],
+          "answerIndex": 2,
+          "answer": "Mise-en-scène",
+          "feedback": "Mise-en-scène omfatter organiseringen av det som framstilles i rommet; kamera og klipp må analyseres særskilt.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_form_bilde_3",
+          "stage": "evaluate_evidence",
+          "emneId": "em_film_tv_digitale_bilder_vfx_og_syntetisk_realisme",
+          "caseId": "case-gravity",
+          "work": "Gravity",
+          "sourceClaimId": "ftv-af-pc-09",
+          "sourceIds": [
+            "ftvaf01-yale-mise",
+            "ftvaf06-academy-gravity",
+            "ftvaf08-loc-film-registry"
+          ],
+          "question": "En produksjonsbeskrivelse av Gravity dokumenterer både animasjon og live action. Hva kan denne dokumentasjonen støtte?",
+          "options": [
+            "At alle scenene ble filmet uten digitale effekter",
+            "At syntetiske og fotograferte elementer kan inngå i samme sammenhengende bildeverden",
+            "At en troverdig romopplevelse beviser fysisk opptak i verdensrommet",
+            "At animasjon alene forklarer enhver opplevd virkning"
+          ],
+          "answerIndex": 1,
+          "answer": "At syntetiske og fotograferte elementer kan inngå i samme sammenhengende bildeverden",
+          "feedback": "Produksjonskilder kan dokumentere kombinasjonen av teknikker, men ikke uten videre publikums opplevelse.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_form_bilde_4",
+          "stage": "diagnose_failure",
+          "emneId": "em_film_tv_utsnitt_linse_kamerabevegelse_og_blokkering",
+          "caseId": "case-matrix",
+          "work": "The Matrix",
+          "sourceClaimId": "ftv-af-pc-19",
+          "sourceIds": [
+            "ftvaf01-yale-mise",
+            "ftvaf02-yale-cinematography",
+            "ftvaf05-bfi-citizen-kane",
+            "ftvaf06-academy-gravity",
+            "ftvaf08-loc-film-registry"
+          ],
+          "question": "En student analyserer The Matrix og bruker kamerabevegelse, figurbevegelse og optikk som om de var samme variabel. Hva er metodefeilen?",
+          "options": [
+            "Analysen mangler en rangering av skuespillerne",
+            "Fortellingens rekkefølge må alltid analyseres først",
+            "Digital bildebehandling utelukker analyse av optikk",
+            "Ulike bildevariabler slås sammen, slik at deres individuelle bidrag blir uklare"
+          ],
+          "answerIndex": 3,
+          "answer": "Ulike bildevariabler slås sammen, slik at deres individuelle bidrag blir uklare",
+          "feedback": "Kamerabane, bevegelse i bildet og optiske valg må skilles før samspillet forklares.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_form_bilde_5",
+          "stage": "decide_and_justify",
+          "emneId": "em_film_tv_bildeformat_skjermflate_og_audiovisuell_materialitet",
+          "caseId": "case-citizen-kane",
+          "work": "Citizen Kane",
+          "sourceClaimId": "ftv-af-pc-07",
+          "sourceIds": [
+            "ftvaf02-yale-cinematography",
+            "ftvaf05-bfi-citizen-kane"
+          ],
+          "question": "Du skal undersøke hvordan en alternativ beskjæring av Citizen Kane påvirker komposisjonen. Hvilken framgangsmåte er best?",
+          "options": [
+            "Sammenlign plassering, dybde og billedkanter i identiske motiver før du tolker endringen",
+            "Sammenlign bare de to versjonenes spilletid",
+            "Bruk den bredeste versjonen som fasit for kunstnerisk kvalitet",
+            "Avgjør ut fra størrelsen på kinosalen alene"
+          ],
+          "answerIndex": 0,
+          "answer": "Sammenlign plassering, dybde og billedkanter i identiske motiver før du tolker endringen",
+          "feedback": "En kontrollert sammenligning av samme motiv viser hva bildeformatet faktisk endrer.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        }
+      ]
+    },
+    {
+      "unitId": "form_lyd",
+      "title": "Lyd, rytme, atmosfære og framføring",
+      "chapterId": "audiovisuell-form-og-sansing",
+      "sourceBrief": "data/fag/TV_og_Film/film_tv_audiovisual_form_source_claim_brief_v1.json",
+      "questions": [
+        {
+          "id": "fa_draft_form_lyd_1",
+          "stage": "observe",
+          "emneId": "em_film_tv_audiovisuell_rytme",
+          "caseId": "case-yi-yi",
+          "work": "Yi Yi",
+          "sourceClaimId": "ftv-af-pc-05",
+          "sourceIds": [
+            "ftvaf03-yale-editing",
+            "ftvaf04-yale-sound",
+            "ftvaf05-bfi-citizen-kane"
+          ],
+          "question": "I en nærlesning av Yi Yi skal du registrere audiovisuell rytme. Hvilket sett av observasjoner er mest dekkende?",
+          "options": [
+            "Bare antallet klipp per minutt",
+            "Innstillingslengder, bevegelse, lydoverganger og framføringstempo",
+            "Bare dialogens ordmengde",
+            "Filmens totale spilletid og utgivelsesår"
+          ],
+          "answerIndex": 1,
+          "answer": "Innstillingslengder, bevegelse, lydoverganger og framføringstempo",
+          "feedback": "Rytme kan oppstå samtidig i klipp, lyd, kamera og framføring.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_form_lyd_2",
+          "stage": "explain",
+          "emneId": "em_film_tv_lydform_dialog_musikk_effekt_og_stillhet",
+          "caseId": "case-the-thing",
+          "work": "The Thing",
+          "sourceClaimId": "ftv-af-pc-11",
+          "sourceIds": [
+            "ftvaf04-yale-sound",
+            "ftvaf08-loc-film-registry"
+          ],
+          "question": "Når lyd i en sekvensanalyse av The Thing har en kilde i fortellingsverdenen, men kilden ikke vises, hvilken beskrivelse er mest presis?",
+          "options": [
+            "Ikke-diegetisk lyd fordi kilden er usynlig",
+            "En lydbro uansett om scenen skifter",
+            "Intern monolog uansett hvem som hører lyden",
+            "Diegetisk lyd utenfor bildet"
+          ],
+          "answerIndex": 3,
+          "answer": "Diegetisk lyd utenfor bildet",
+          "feedback": "Lydens plass i fortellingsverdenen er et annet spørsmål enn om kilden vises.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_form_lyd_3",
+          "stage": "evaluate_evidence",
+          "emneId": "em_film_tv_audiovisuell_atmosfare",
+          "caseId": "case-the-thing",
+          "work": "The Thing",
+          "sourceClaimId": "ftv-af-pc-03",
+          "sourceIds": [
+            "ftvaf01-yale-mise",
+            "ftvaf03-yale-editing",
+            "ftvaf04-yale-sound",
+            "ftvaf05-bfi-citizen-kane",
+            "ftvaf07-bfi-anime",
+            "ftvaf08-loc-film-registry"
+          ],
+          "question": "En student opplever en scene i The Thing som truende og tilskriver det bare musikken. Hvilken evidens ville styrke forklaringen?",
+          "options": [
+            "En liste over filmens priser",
+            "En generell karakteristikk av regissøren",
+            "En sekvensanalyse som sammenholder musikk, romlyd, lys, rom og varighet",
+            "Én måling av lydnivå uten bildeanalyse"
+          ],
+          "answerIndex": 2,
+          "answer": "En sekvensanalyse som sammenholder musikk, romlyd, lys, rom og varighet",
+          "feedback": "Atmosfære bør forklares med konkrete samvirkende formvalg, ikke bare en stemningsetikett.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_form_lyd_4",
+          "stage": "diagnose_failure",
+          "emneId": "em_film_tv_skuespillerprestasjon_kropp_stemme_og_blikk",
+          "caseId": "case-gravity",
+          "work": "Gravity",
+          "sourceClaimId": "ftv-af-pc-15",
+          "sourceIds": [
+            "ftvaf01-yale-mise",
+            "ftvaf05-bfi-citizen-kane",
+            "ftvaf06-academy-gravity",
+            "ftvaf07-bfi-anime"
+          ],
+          "question": "En analyse av Gravity vurderer framføring bare etter ansiktsuttrykk. Hva er den sentrale begrensningen?",
+          "options": [
+            "Kroppsbevegelse, rom, utsnitt og teknisk formidling av prestasjonen blir oversett",
+            "Ansiktsuttrykk kan aldri inngå i filmanalyse",
+            "Framføring kan bare analyseres med manus som kilde",
+            "Et digitalt bilde har per definisjon ingen framføring"
+          ],
+          "answerIndex": 0,
+          "answer": "Kroppsbevegelse, rom, utsnitt og teknisk formidling av prestasjonen blir oversett",
+          "feedback": "Framføringen må undersøkes i sammenheng med hvordan kropp, rom og kamera former den.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_form_lyd_5",
+          "stage": "decide_and_justify",
+          "emneId": "em_film_tv_suspense_som_audiovisuell_teknikk",
+          "caseId": "case-touch-of-evil",
+          "work": "Touch of Evil",
+          "sourceClaimId": "ftv-af-pc-18",
+          "sourceIds": [
+            "ftvaf01-yale-mise",
+            "ftvaf02-yale-cinematography",
+            "ftvaf04-yale-sound",
+            "ftvaf08-loc-film-registry"
+          ],
+          "question": "Hvordan bør du sammenligne suspense i Touch of Evil med The Thing?",
+          "options": [
+            "Sammenlign bare filmenes sjangeretiketter",
+            "Kartlegg synlighet, lyd, varighet og hva figur og tilskuer får vite, i avgrensede sekvenser",
+            "Bruk gjennomsnittlig klipplengde som eneste mål",
+            "Avgjør hvilken film som har høyest publikumsrangering"
+          ],
+          "answerIndex": 1,
+          "answer": "Kartlegg synlighet, lyd, varighet og hva figur og tilskuer får vite, i avgrensede sekvenser",
+          "feedback": "Suspense kan bygges med forskjellige audiovisuelle kombinasjoner; det krever analyse av konkrete sekvenser.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        }
+      ]
+    },
+    {
+      "unitId": "narrative",
+      "title": "Fortelling, synsvinkel og sjanger",
+      "chapterId": "fortelling-synsvinkel-og-sjanger",
+      "sourceBrief": "data/fag/TV_og_Film/film_tv_narrative_viewpoint_genre_source_claim_brief_v1.json",
+      "questions": [
+        {
+          "id": "fa_draft_narrative_1",
+          "stage": "observe",
+          "emneId": "em_film_tv_fiksjon_realisme_og_verdensbygging",
+          "caseId": "case-wizard-of-oz",
+          "work": "The Wizard of Oz",
+          "sourceClaimId": "ftv-nvg-pc-02",
+          "sourceIds": [
+            "ftvnvg01-lhn-film-narration",
+            "ftvnvg02-lhn-possible-worlds",
+            "ftvnvg07-bfi-neorealism",
+            "ftvnvg12-bfi-wizard-oz"
+          ],
+          "question": "I The Wizard of Oz analyseres kontrasten mellom Kansas og Oz. Hva bør registreres før en tolkning av de to verdenene?",
+          "options": [
+            "Hvor mange seere som foretrekker Oz",
+            "Skuespillernes private meninger om fantasi",
+            "Forskjeller i farge, rom, figurer og regler som framstillingen etablerer",
+            "Om alle fantasyfilmer bruker samme fargepalett"
+          ],
+          "answerIndex": 2,
+          "answer": "Forskjeller i farge, rom, figurer og regler som framstillingen etablerer",
+          "feedback": "Observerbare kontraster etablerer fiksjonsverdener uten at man må anta samme virkning for alle seere.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_narrative_2",
+          "stage": "explain",
+          "emneId": "em_film_tv_fokalisering_synsvinkel_og_kunnskapsfordeling",
+          "caseId": "case-rashomon",
+          "work": "Rashomon",
+          "sourceClaimId": "ftv-nvg-pc-05",
+          "sourceIds": [
+            "ftvnvg01-lhn-film-narration",
+            "ftvnvg03-lhn-focalization",
+            "ftvnvg08-bfi-rashomon",
+            "ftvnvg09-bfi-memento"
+          ],
+          "question": "Rashomon framstiller uforenlige beretninger om samme hendelse. Hvilket begrep hjelper best med å forklare hvordan tilskueren får tilgang til dem?",
+          "options": [
+            "Fokalisering og kunnskapsfordeling",
+            "Bildeformat alene",
+            "Produksjonens finansieringsmodell",
+            "Skuespillerens stjernepersona"
+          ],
+          "answerIndex": 0,
+          "answer": "Fokalisering og kunnskapsfordeling",
+          "feedback": "Fokalisering gjelder informasjonens organisering, ikke bare kameraets retning.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_narrative_3",
+          "stage": "evaluate_evidence",
+          "emneId": "em_film_tv_fortellingstid_rekkefolge_varighet_og_frekvens",
+          "caseId": "case-memento",
+          "work": "Memento",
+          "sourceClaimId": "ftv-nvg-pc-07",
+          "sourceIds": [
+            "ftvnvg04-lhn-time",
+            "ftvnvg09-bfi-memento",
+            "ftvnvg11-bfi-i-may-destroy-you"
+          ],
+          "question": "Memento har to tidsrekker og begrenset tilgang til hovedfigurens kunnskap. Hva er best begrunnet?",
+          "options": [
+            "Baklengs rekkefølge forklarer automatisk all synsvinkel",
+            "Hendelsestid og framstillingstid er identiske når filmen slutter",
+            "Publikums rekonstruksjon kan leses direkte av klippenes antall",
+            "Tidsrekkefølge og kunnskapsfordeling bør analyseres som beslektede, men ulike mekanismer"
+          ],
+          "answerIndex": 3,
+          "answer": "Tidsrekkefølge og kunnskapsfordeling bør analyseres som beslektede, men ulike mekanismer",
+          "feedback": "Narrativ rekkefølge regulerer informasjon, men er ikke alene identisk med fokalisering.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_narrative_4",
+          "stage": "diagnose_failure",
+          "emneId": "em_film_tv_karakter_rollefigur_og_fortellingsfunksjon",
+          "caseId": "case-long-goodbye",
+          "work": "The Long Goodbye",
+          "sourceClaimId": "ftv-nvg-pc-10",
+          "sourceIds": [
+            "ftvnvg01-lhn-film-narration",
+            "ftvnvg05-lhn-character",
+            "ftvnvg08-bfi-rashomon",
+            "ftvnvg10-bfi-long-goodbye",
+            "ftvnvg11-bfi-i-may-destroy-you"
+          ],
+          "question": "En student forklarer Marlowes fortellingsfunksjon i The Long Goodbye utelukkende gjennom skuespillerens berømmelse. Hva er feil?",
+          "options": [
+            "Stjernepersona må alltid utelukkes fra filmforskning",
+            "Rollefigurens handling, karakterisering og sjangerfunksjon er erstattet med en påstand om stjernepersona",
+            "Karakteranalyse må utelukkende bruke dialog",
+            "En detektivfigur kan ikke bære et tematisk argument"
+          ],
+          "answerIndex": 1,
+          "answer": "Rollefigurens handling, karakterisering og sjangerfunksjon er erstattet med en påstand om stjernepersona",
+          "feedback": "Figur, handlingsfunksjon og persona er forskjellige analysenivåer.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_narrative_5",
+          "stage": "decide_and_justify",
+          "emneId": "em_film_tv_sjanger_konvensjon_og_kontrakt",
+          "caseId": "case-long-goodbye",
+          "work": "The Long Goodbye",
+          "sourceClaimId": "ftv-nvg-pc-12",
+          "sourceIds": [
+            "ftvnvg06-bfi-genre",
+            "ftvnvg07-bfi-neorealism",
+            "ftvnvg10-bfi-long-goodbye",
+            "ftvnvg11-bfi-i-may-destroy-you"
+          ],
+          "question": "Hvordan kan The Long Goodbye best brukes til å undersøke sjanger som historisk konvensjon?",
+          "options": [
+            "Tell alle våpen og forbrytelser og avgjør sjanger ut fra antallet",
+            "Bruk bare den nåværende katalogetiketten som fasit",
+            "Sammenlign den etablerte detektivmodellen med hvordan filmen endrer forventningene i en senere kontekst",
+            "Anta at enhver sjangerendring betyr at filmen ikke lenger tilhører sjangeren"
+          ],
+          "answerIndex": 2,
+          "answer": "Sammenlign den etablerte detektivmodellen med hvordan filmen endrer forventningene i en senere kontekst",
+          "feedback": "Sjangeranalyse undersøker både gjenkjennelige konvensjoner og deres historiske revisjon.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        }
+      ]
+    },
+    {
+      "unitId": "serial_forms",
+      "title": "Serieformat, episode og underholdning",
+      "chapterId": "serialitet-format-og-adaptasjon",
+      "sourceBrief": "data/fag/TV_og_Film/film_tv_seriality_format_adaptation_source_claim_brief_v1.json",
+      "questions": [
+        {
+          "id": "fa_draft_serial_forms_1",
+          "stage": "observe",
+          "emneId": "em_film_tv_serieformat_og_serialitet",
+          "caseId": "case-flash-gordon",
+          "work": "Flash Gordon Serial",
+          "sourceClaimId": "ftv-sfa-pc-19",
+          "sourceIds": [
+            "ftvsfa01-series-episodic-serial",
+            "ftvsfa02-series-maigret",
+            "ftvsfa03-series-doctor-who",
+            "ftvsfa07-bfi-prisoner",
+            "ftvsfa08-bfi-doctor-who",
+            "ftvsfa14-loc-film-registry"
+          ],
+          "question": "Hva bør registreres i Flash Gordon Serial for å undersøke serialitet?",
+          "options": [
+            "Bare total spilletid for alle delene",
+            "Bare antall skuespillere som deltar",
+            "Bare om fortellingen er basert på en tegneserie",
+            "Gjennomgående mønstre og utviklingen som føres videre mellom delene"
+          ],
+          "answerIndex": 3,
+          "answer": "Gjennomgående mønstre og utviklingen som føres videre mellom delene",
+          "feedback": "Serialitet består av gjentakelse og videreføring, ikke bare et stort antall deler.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_serial_forms_2",
+          "stage": "explain",
+          "emneId": "em_film_tv_cliffhanger_og_informasjonsstans",
+          "caseId": "case-doctor-who-invasion",
+          "work": "Doctor Who: The Invasion",
+          "sourceClaimId": "ftv-sfa-pc-05",
+          "sourceIds": [
+            "ftvsfa01-series-episodic-serial",
+            "ftvsfa07-bfi-prisoner",
+            "ftvsfa08-bfi-doctor-who"
+          ],
+          "question": "Hva skiller en cliffhanger i Doctor Who: The Invasion fra et raskt klippet spenningsforløp?",
+          "options": [
+            "Den krever at hvert bilde varer under ett sekund",
+            "Den stanser handling eller informasjon ved en episodegrense og utsetter svaret",
+            "Den betyr at hele serieuniverset får en endelig avslutning",
+            "Den er enhver scene med sterk musikk"
+          ],
+          "answerIndex": 1,
+          "answer": "Den stanser handling eller informasjon ved en episodegrense og utsetter svaret",
+          "feedback": "Cliffhanger er knyttet til en publiseringsgrense og uavklart informasjon.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_serial_forms_3",
+          "stage": "evaluate_evidence",
+          "emneId": "em_film_tv_direkte_underholdning_konkurranse_og_formatlogikk",
+          "caseId": "case-jeopardy",
+          "work": "Jeopardy!",
+          "sourceClaimId": "ftv-sfa-pc-08",
+          "sourceIds": [
+            "ftvsfa09-tv-academy-jeopardy",
+            "ftvsfa10-tv-academy-price-is-right",
+            "ftvsfa02-series-maigret"
+          ],
+          "question": "Jeopardy! har stabile runder, men skiftende deltakere og spørsmål. Hva underbygger denne observasjonen?",
+          "options": [
+            "Formatet kan være stabilt selv når det konkrete innholdet varierer",
+            "Programformatet er identisk med hvert enkelt spørsmål",
+            "Nye deltakere betyr at formatet må være nytt",
+            "Variasjon i spørsmål viser at programmet mangler regler"
+          ],
+          "answerIndex": 0,
+          "answer": "Formatet kan være stabilt selv når det konkrete innholdet varierer",
+          "feedback": "Formatet gir en repeterbar struktur for varierende innhold.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_serial_forms_4",
+          "stage": "diagnose_failure",
+          "emneId": "em_film_tv_episodisk_dramaturgi_og_fremdrift",
+          "caseId": "case-prisoner",
+          "work": "The Prisoner",
+          "sourceClaimId": "ftv-sfa-pc-10",
+          "sourceIds": [
+            "ftvsfa01-series-episodic-serial",
+            "ftvsfa02-series-maigret",
+            "ftvsfa03-series-doctor-who",
+            "ftvsfa07-bfi-prisoner",
+            "ftvsfa08-bfi-doctor-who"
+          ],
+          "question": "En student klassifiserer The Prisoner som enten helt episodisk eller helt seriell uten å undersøke forløpet. Hva mangler?",
+          "options": [
+            "En sammenligning av kun første og siste episodes lengde",
+            "En oversikt over alle visningsplattformer",
+            "Analyse av både lokale episodeoppgaver og endringer som føres videre",
+            "En rangering av episodebudsjett"
+          ],
+          "answerIndex": 2,
+          "answer": "Analyse av både lokale episodeoppgaver og endringer som føres videre",
+          "feedback": "Episodisk og seriell dramaturgi kan kombineres.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_serial_forms_5",
+          "stage": "decide_and_justify",
+          "emneId": "em_film_tv_sesongstruktur_og_fortellingsbue",
+          "caseId": "case-prisoner",
+          "work": "The Prisoner",
+          "sourceClaimId": "ftv-sfa-pc-22",
+          "sourceIds": [
+            "ftvsfa01-series-episodic-serial",
+            "ftvsfa03-series-doctor-who",
+            "ftvsfa07-bfi-prisoner",
+            "ftvsfa08-bfi-doctor-who"
+          ],
+          "question": "Hvordan bør sesongstrukturen i The Prisoner undersøkes?",
+          "options": [
+            "Bruk det planlagte episodeantallet alene som narrativ modell",
+            "Anta at sesongens form er identisk med hver enkelt episode",
+            "Avgjør buen ut fra hvor mange sjangre som er representert",
+            "Kartlegg episodeoppgaver, gjennomgående premiss og avslutning på sesongnivå, og skill dette fra produksjonsomfang"
+          ],
+          "answerIndex": 3,
+          "answer": "Kartlegg episodeoppgaver, gjennomgående premiss og avslutning på sesongnivå, og skill dette fra produksjonsomfang",
+          "feedback": "Sesongen er et eget organisasjonsnivå mellom episode og hele serien.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        }
+      ]
+    },
+    {
+      "unitId": "serial_adaptation",
+      "title": "Adaptasjon, franchise og sjangerutvikling",
+      "chapterId": "serialitet-format-og-adaptasjon",
+      "sourceBrief": "data/fag/TV_og_Film/film_tv_seriality_format_adaptation_source_claim_brief_v1.json",
+      "questions": [
+        {
+          "id": "fa_draft_serial_adaptation_1",
+          "stage": "observe",
+          "emneId": "em_film_tv_sitcom_humor_og_format",
+          "caseId": "case-i-love-lucy",
+          "work": "I Love Lucy",
+          "sourceClaimId": "ftv-sfa-pc-25",
+          "sourceIds": [
+            "ftvsfa11-tv-academy-comedy",
+            "ftvsfa12-tv-academy-anthology",
+            "ftvsfa01-series-episodic-serial"
+          ],
+          "question": "Hvilke observasjoner passer best ved sammenligning av I Love Lucy med The Guest Book?",
+          "options": [
+            "Gjentakelse av ensemble, sted, komiske situasjoner og lokal episodeavslutning",
+            "Bare årstallene for første sending",
+            "Bare om programmene har like mange seere",
+            "Bare om episodene varer like lenge"
+          ],
+          "answerIndex": 0,
+          "answer": "Gjentakelse av ensemble, sted, komiske situasjoner og lokal episodeavslutning",
+          "feedback": "Sitcom og hybridformater kan sammenlignes gjennom hva som gjentas og hva som varierer.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_serial_adaptation_2",
+          "stage": "explain",
+          "emneId": "em_film_tv_adaptasjon_remake_og_intermedialitet",
+          "caseId": "case-twelve-angry-men",
+          "work": "12 Angry Men",
+          "sourceClaimId": "ftv-sfa-pc-03",
+          "sourceIds": [
+            "ftvsfa17-criterion-twelve-angry-men",
+            "ftvsfa18-worldcat-twelve-angry-men"
+          ],
+          "question": "Hvorfor er 12 Angry Men, opprinnelig et TV-drama fra 1954, egnet til å lære om adaptasjon mellom TV, teater og film?",
+          "options": [
+            "En adaptasjon må nødvendigvis endre alle rollefigurene",
+            "En filmversjon er automatisk mer tro mot virkeligheten",
+            "Samme dramatiske konflikt kan organiseres ulikt gjennom medienes rom- og uttrykksmuligheter",
+            "En adaptasjon kan vurderes utelukkende ved å telle nye replikker"
+          ],
+          "answerIndex": 2,
+          "answer": "Samme dramatiske konflikt kan organiseres ulikt gjennom medienes rom- og uttrykksmuligheter",
+          "feedback": "Mediespesifikke formvalg er mer opplysende enn avvikstelling alene.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_serial_adaptation_3",
+          "stage": "evaluate_evidence",
+          "emneId": "em_film_tv_franchise_univers_og_transmedial_fortelling",
+          "caseId": "case-matrix",
+          "work": "The Matrix franchise",
+          "sourceClaimId": "ftv-sfa-pc-14",
+          "sourceIds": [
+            "ftvsfa04-series-fringe-transmedia",
+            "ftvsfa06-jenkins-transmedia",
+            "ftvsfa14-loc-film-registry",
+            "ftvsfa15-bfi-matrix"
+          ],
+          "question": "Når Matrix-universet fordeler ny fortellingsinformasjon mellom film, animasjon, tegneserier og spill, hva taler dette for?",
+          "options": [
+            "At enhver filmplakat er en selvstendig fortelling",
+            "At alle spill basert på film automatisk utvider fiksjonsverdenen",
+            "At franchise og remake er samme fenomen",
+            "En transmedial utvidelse, dersom mediene faktisk bidrar med forskjellig fortellingsinnhold"
+          ],
+          "answerIndex": 3,
+          "answer": "En transmedial utvidelse, dersom mediene faktisk bidrar med forskjellig fortellingsinnhold",
+          "feedback": "Transmedial fortelling krever bidrag til fortellingsverdenen, ikke bare nye salgskanaler.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_serial_adaptation_4",
+          "stage": "diagnose_failure",
+          "emneId": "em_film_tv_krim_sjanger_og_spenningsstruktur",
+          "caseId": "case-wire-shield",
+          "work": "The Wire and The Shield",
+          "sourceClaimId": "ftv-sfa-pc-18",
+          "sourceIds": [
+            "ftvsfa05-series-crime-revision",
+            "ftvsfa14-loc-film-registry",
+            "ftvsfa01-series-episodic-serial"
+          ],
+          "question": "En analyse av The Wire og The Shield behandler krimspenning som bare spørsmålet om hvem gjerningspersonen er. Hva overses?",
+          "options": [
+            "Krimfortellinger har aldri gåter",
+            "Institusjoner, bystruktur, kjente aktører og konsekvenser kan også organisere spenning",
+            "Serialitet gjør enhver politifortelling til en komedie",
+            "En krimserie må skjule alle gjerningspersoner"
+          ],
+          "answerIndex": 1,
+          "answer": "Institusjoner, bystruktur, kjente aktører og konsekvenser kan også organisere spenning",
+          "feedback": "Krimspenning har flere organiseringsmåter enn en enkelt gåte.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        },
+        {
+          "id": "fa_draft_serial_adaptation_5",
+          "stage": "decide_and_justify",
+          "emneId": "em_film_tv_sjangerhistorie_hybridisering_og_revisjon",
+          "caseId": "case-body-snatchers",
+          "work": "The Body Snatchers / Invasion of the Body Snatchers versions",
+          "sourceClaimId": "ftv-sfa-pc-27",
+          "sourceIds": [
+            "ftvsfa05-series-crime-revision",
+            "ftvsfa12-tv-academy-anthology",
+            "ftvsfa13-bfi-body-snatchers",
+            "ftvsfa16-bfi-horror-history"
+          ],
+          "question": "Hva er den mest faglig presise måten å sammenligne Body Snatchers-versjonene på?",
+          "options": [
+            "Undersøk endringer i sted, synsvinkel, slutt og samtidens bekymringer innen gjenkjennelige sjangerspor",
+            "Ranger dem utelukkende etter teknisk bildekvalitet",
+            "Behandle alle versjonene som samme verk uten formforskjeller",
+            "Avgjør sjanger utelukkende ut fra dagens strømmetjenestekategorier"
+          ],
+          "answerIndex": 0,
+          "answer": "Undersøk endringer i sted, synsvinkel, slutt og samtidens bekymringer innen gjenkjennelige sjangerspor",
+          "feedback": "Historisk sjangerrevisjon undersøkes gjennom konkrete forskjeller og kontinuitet.",
+          "reviewStatus": "pending",
+          "knowledgeBinding": "pending_real_id"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "analyticStageTopics": 25,
+    "questionTopics": 25,
+    "remainingCurriculumTopics": 167,
+    "correctPositionDistribution": [
+      7,
+      6,
+      6,
+      6
+    ]
+  },
+  "checks": {
+    "fiveSets": true,
+    "twentyFiveQuestions": true,
+    "uniqueQuestionIds": true,
+    "uniquePrompts": true,
+    "allFourOptions": true,
+    "validAnswer": true,
+    "balancedPosition": true,
+    "canonicalTopics": true,
+    "analyticCoverage": true,
+    "sequence": true,
+    "sourceCaseClaimRelations": true,
+    "feedbackEveryQuestion": true,
+    "noInventedKnowledge": true
+  },
+  "limitations": [
+    "New draft questions grounded in existing registered claim briefs; external sources not re-opened in this phase.",
+    "Draft IDs only, not canonical runtime question or Knowledge IDs.",
+    "No actual certification, runtime tests, CI or merge."
+  ]
+}

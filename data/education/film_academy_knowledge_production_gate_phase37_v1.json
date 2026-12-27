@@ -1,0 +1,36 @@
+{
+  "schema": "history_go_film_knowledge_phase37_production_gate_v1",
+  "status": "preview_implementation_pending_ci",
+  "activation": "none",
+  "sourceRef": "e8d3c514661a547e38b3f59658125ee8f8f89c7b",
+  "scope": "Read-only generator integration; no canonical registration or manifest changes",
+  "files": [
+    "scripts/film-knowledge-preview.mts",
+    "scripts/knowledge-canonical-data.mts",
+    "tests/film-knowledge-preview.test.mjs"
+  ],
+  "checks": {
+    "method": "Executed same preflight function body using GitHub-loaded real phase-36 inputs and a mock stable-ID callback in the connector execution environment; TypeScript build, canonical hashing and CLI integration not executed.",
+    "results": {
+      "realInput": true,
+      "readOnly": true,
+      "rejectActivation": true,
+      "rejectUnknownEmne": true,
+      "rejectMissingSource": true,
+      "rejectStaleLink": true,
+      "rejectOwnerDrift": true,
+      "rejectPlayableInput": true,
+      "rejectIdCollision": true,
+      "rejectExactClaim": true
+    }
+  },
+  "nextGate": {
+    "commands": [
+      "npm run build:scripts",
+      "node dist/scripts/knowledge-canonical-data.mjs --film-knowledge-preview",
+      "node --test tests/film-knowledge-preview.test.mjs"
+    ],
+    "canonicalWriteAllowed": false,
+    "remaining": "Run CI and review actual deterministic preview IDs; design approved write path and reference-only runtime binding without changing existing owner."
+  }
+}

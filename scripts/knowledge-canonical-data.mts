@@ -4,6 +4,10 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { mergePreservedKnowledgeUnits } from './preserved-knowledge-units.mts';
+import { buildFilmPreview } from './film-knowledge-preview.mts';
+import { buildFilmRegistrationCandidate } from './film-knowledge-registration-candidate.mts';
+import { mergeFilmRegistration } from './film-knowledge-registration.mts';
+import { isDeepStrictEqual } from 'node:util';
 
 type JsonObject = Record<string, any>;
 type QuestionRow = {
@@ -551,12 +555,34 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
     mergePreservedKnowledgeUnits({ units, concepts, terms, stories }, snapshot);
   }
 
+  // An explicit manifest scope is required to read the approved Film source.
+  // Pending (or absent) editorial input remains completely inert.
+  const subjectRegistries = await subjectCanonicalRegistries();
+  const filmScope = subjectRegistries.film_tv;
+  if (filmScope) {
+    const filmSource = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_source_v1.json'));
+    if (filmSource.registration_status !== 'approved_knowledge_only' || filmSource.activation !== 'none'
+      || !Array.isArray(filmScope.knowledge_unit_ids)
+      || !Array.isArray(filmSource.units)
+      || !isDeepStrictEqual([...filmScope.knowledge_unit_ids].sort(), filmSource.units.map((row: JsonObject) => row.knowledge_unit_id).sort())) {
+      throw new Error('Film Knowledge registration is not approved for the exact Knowledge-only scope');
+    }
+    const film = mergeFilmRegistration(
+      {units: [...units.values()], concepts: [...concepts.values()], terms: [...terms.values()]},
+      {units: [], concepts: [], terms: []},
+      filmSource, normalize,
+    ).registries;
+    for (const unit of film.units) units.set(unit.knowledge_unit_id, unit);
+    for (const concept of film.concepts) concepts.set(concept.concept_id, concept);
+    for (const term of film.terms) terms.set(term.term_id, term);
+  }
+
   for (const [relative, data] of fileData) await writeOrCheck(path.resolve(ROOT, relative), data, changedFiles);
   const unitList = [...units.values()].sort((a, b) => a.knowledge_unit_id.localeCompare(b.knowledge_unit_id, 'en'));
   const conceptList = [...concepts.values()].sort((a, b) => a.concept_id.localeCompare(b.concept_id, 'en'));
   const termList = [...terms.values()].sort((a, b) => a.term_id.localeCompare(b.term_id, 'en'));
   const storyList = [...stories.values()].sort((a, b) => a.story_id.localeCompare(b.story_id, 'en'));
-  const subjectRegistries = await subjectCanonicalRegistries();
+
   const fullSubjectRegistries = new Set(Object.entries(subjectRegistries)
     .filter(([, config]) => !Array.isArray(config.knowledge_unit_ids))
     .map(([subject]) => subject));
@@ -734,7 +760,105 @@ async function runLegacyReaderAudit(): Promise<JsonObject> {
   return report;
 }
 
+async function runFilmKnowledgePreview(): Promise<void> {
+  if (WRITE || CHECK || AUDIT_ONLY || LEGACY_ONLY) throw new Error('Film Knowledge preview cannot be combined with registry modes.');
+  const review = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_identity_review_phase36_v1.json'));
+  const manifest = await readJson<JsonObject>(QUIZ_MANIFEST);
+  const fag = await readJson<JsonObject>(FAG_MANIFEST);
+  const catalog = await readJson<JsonObject[]>(path.join(ROOT, 'data/fag', fag.film_tv.emner));
+  const supplemental = await subjectCanonicalRegistries();
+  const scope = Object.values(supplemental);
+  const load = (file: string) => readJson<JsonObject>(file);
+  const unitRegistries = await Promise.all([UNIT_REGISTRY_PATH, ...scope.map(config => path.join(KNOWLEDGE_ROOT, clean(config.knowledge_units)))].map(load));
+  // Rehearse from the pre-registration view, but only remove exact approved
+  // records. Changed, missing or multiply-owned identities fail the audit.
+  const approved = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_source_v1.json'));
+  const removeApproved = (files: JsonObject[], kind: 'units' | 'concepts' | 'terms', id: string): JsonObject[] => {
+    if (approved.registration_status !== 'approved_knowledge_only') return files;
+    const expected = new Map<string, JsonObject>(approved[kind].map((row: JsonObject) => [row[id], row]));
+    const seen = new Set<string>();
+    const result = files.map(file => ({...file, [kind]: file[kind].filter((row: JsonObject) => {
+      const key = row[id];
+      if (!expected.has(key)) return true;
+      if (seen.has(key) || !isDeepStrictEqual(expected.get(key), row)) throw new Error('Registered Film identity drift: ' + key);
+      seen.add(key);
+      return false;
+    })}));
+    if (seen.size !== expected.size) throw new Error('Missing approved Film ' + kind);
+    return result;
+  };
+  const baseUnitRegistries = removeApproved(unitRegistries, 'units', 'knowledge_unit_id');
+  const units = baseUnitRegistries.flatMap(registry => registry.units);
+  const preview = buildFilmPreview({review, units, emner: catalog, manifestFiles: manifestFiles(manifest)}, stableId, normalize);
+  const trial = process.argv.includes('--film-knowledge-registration-trial');
+  if (!trial && !process.argv.includes('--film-knowledge-registration-preview')) {
+    console.log(JSON.stringify(preview, null, 2));
+    return;
+  }
+
+  const terminology = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_terminology_review_phase39_v1.json'));
+  const plan = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_registration_plan_phase38_v1.json'));
+  const conceptRegistries = await Promise.all([CONCEPT_REGISTRY_PATH, ...scope.map(config => path.join(KNOWLEDGE_ROOT, clean(config.concepts)))].map(load));
+  const termRegistries = await Promise.all([TERM_REGISTRY_PATH, ...scope.map(config => path.join(KNOWLEDGE_ROOT, clean(config.terms)))].map(load));
+  const baseConceptRegistries = removeApproved(conceptRegistries, 'concepts', 'concept_id');
+  const baseTermRegistries = removeApproved(termRegistries, 'terms', 'term_id');
+  const concepts = baseConceptRegistries.flatMap(registry => registry.concepts);
+  const terms = baseTermRegistries.flatMap(registry => registry.terms);
+  const candidate = buildFilmRegistrationCandidate({preview, terminology, plan, concepts, terms}, stableId, normalize, digest);
+  if (!trial) {
+    console.log(JSON.stringify(candidate, null, 2));
+    return;
+  }
+
+  const [baseUnitFile, ...unitSupplements] = baseUnitRegistries;
+  const [baseConceptFile, ...conceptSupplements] = baseConceptRegistries;
+  const [baseTermFile, ...termSupplements] = baseTermRegistries;
+  const base = {units: baseUnitFile.units, concepts: baseConceptFile.concepts, terms: baseTermFile.terms};
+  const supplementalRows = {
+    units: unitSupplements.flatMap(file => file.units),
+    concepts: conceptSupplements.flatMap(file => file.concepts),
+    terms: termSupplements.flatMap(file => file.terms),
+  };
+  const original = structuredClone({base, supplementalRows});
+  const first = mergeFilmRegistration(base, supplementalRows, candidate, normalize);
+  const second = mergeFilmRegistration(first.registries, supplementalRows, candidate, normalize);
+  if (!isDeepStrictEqual({base, supplementalRows}, original)
+    || !isDeepStrictEqual(first.registries, second.registries)) {
+    throw new Error('Film Knowledge registration must preserve existing records and be idempotent');
+  }
+  const identities = {units: 'knowledge_unit_id', concepts: 'concept_id', terms: 'term_id'} as const;
+  for (const kind of ['units', 'concepts', 'terms'] as const) {
+    const identity = identities[kind];
+    const registered = new Map(first.registries[kind].map(row => [row[identity], row]));
+    if (base[kind].some((row: JsonObject) => !isDeepStrictEqual(registered.get(row[identity]), row))) {
+      throw new Error(`Film Knowledge trial changed a pre-existing ${kind} record`);
+    }
+  }
+
+  const output = process.argv.find(arg => arg.startsWith('--film-trial-output='));
+  if (output) {
+    const directory = path.resolve(output.slice('--film-trial-output='.length));
+    await fs.mkdir(directory); // Require a fresh directory, including when rerun.
+    await Promise.all([
+      fs.writeFile(path.join(directory, path.basename(UNIT_REGISTRY_PATH)), JSON.stringify({...baseUnitFile, units: first.registries.units}) + '\n', {flag: 'wx'}),
+      fs.writeFile(path.join(directory, path.basename(CONCEPT_REGISTRY_PATH)), jsonText({...baseConceptFile, concepts: first.registries.concepts}), {flag: 'wx'}),
+      fs.writeFile(path.join(directory, path.basename(TERM_REGISTRY_PATH)), jsonText({...baseTermFile, terms: first.registries.terms}), {flag: 'wx'}),
+    ]);
+  }
+  const existingCounts = {units: units.length, concepts: concepts.length, terms: terms.length};
+  console.log(JSON.stringify({
+    status: 'trial_complete', existingCounts, firstPass: first.registrations,
+    secondPass: second.registrations, activation: candidate.activation, registryWrites: 0,
+    focalizationOwner: candidate.referenceOnly.existingKnowledgeUnitId,
+  }, null, 2));
+}
+
 async function main(): Promise<void> {
+  if (process.argv.includes('--film-knowledge-preview') || process.argv.includes('--film-knowledge-registration-preview')
+    || process.argv.includes('--film-knowledge-registration-trial')) {
+    await runFilmKnowledgePreview();
+    return;
+  }
   if (LEGACY_ONLY) {
     const legacy = await runLegacyReaderAudit();
     console.log(`Legacy Knowledge audit: ${legacy.active.length} active reference(s).`);
