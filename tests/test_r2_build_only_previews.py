@@ -191,6 +191,27 @@ class PreviewTests(unittest.TestCase):
             self.assertEqual(im.format,"WEBP")
             self.assertEqual(im.size,(900,600))
 
+    def test_medium_png_keeps_same_format_and_alpha(self):
+        path = "bilder/merker/example.PNG"
+        source, dest = self.root / path, self.site / path
+        source.parent.mkdir(parents=True,exist_ok=True)
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        im = Image.new("RGBA", (1200, 800), (30,120,150,160))
+        im.save(source, compress_level=0)
+        raw = source.read_bytes()
+        dest.write_bytes(raw)
+        row = {"path": path, "group": "png_medium", "bytes": len(raw),
+               "sha256": hashlib.sha256(raw).hexdigest(),
+               "git_blob": hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest(),
+               "same_format_candidate_only": True,
+               "approved_for_upload": False, "approved_for_pages_exclusion": False}
+        self.m.apply_preview(self.root,self.site,self.doc | {"rows":[row]})
+        self.assertEqual(source.read_bytes(),raw)
+        with Image.open(dest) as decoded:
+            self.assertEqual(decoded.format,"PNG")
+            self.assertEqual(decoded.size,(900,600))
+            self.assertEqual(decoded.getchannel("A").getextrema(),(160,160))
+
     def test_changed_site_or_source_fails_before_write(self):
         self.dest.write_bytes(b"changed")
         with self.assertRaises(ValueError):
