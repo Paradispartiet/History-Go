@@ -6,7 +6,7 @@ const read=id=>JSON.parse(fs.readFileSync(new URL('../data/runtime/place-open/'+
 const modulePath='../js/i18n/place-media-labels.mjs';
 async function load(){try{return await import(modulePath)}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e}}
 
-test('all 313 reviewed labels match the 42 current canonical media records without renderer mutation',async()=>{
+test('all 315 reviewed labels match the 42 current canonical media records without renderer mutation',async()=>{
  const {mediaLabel,hasMediaLabels}=await load();assert.equal(typeof mediaLabel,'function','shared display-only helper exists');
  let n=0;
  for(const [id,assets] of Object.entries(pack.entries)){
@@ -28,8 +28,8 @@ test('all 313 reviewed labels match the 42 current canonical media records witho
    assert.deepEqual(source,before,id+' never mutate data');
    assert.equal(hasMediaLabels(source,'nb',pack),false);
  }
- assert.equal(n,313);
- for(const id of ['criciuma_ginasio_walmir_orsi','criciuma_pavilhao_jose_ijair_conti']){
+ assert.equal(n,315);
+ for(const id of ['criciuma_ginasio_walmir_orsi','criciuma_pavilhao_jose_ijair_conti','criciuma_ct_antenor_angeloni']){
    for(const asset of ['image','frontImage']) assert.deepEqual(Object.keys(pack.entries[id][asset].fields).sort(),['credit','disclosure','representationScope','transformation']);
  }
 });
