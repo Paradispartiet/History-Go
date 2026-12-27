@@ -1,0 +1,84 @@
+name: R2 – mirror 91 original nature images
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/r2-nature-originals-20261227.yml'
+      - 'scripts/r2-nature-originals-20261227.py'
+      - 'tests/test_r2_nature_originals_20261227.py'
+      - 'docs/R2_NATURE_ORIGINALS_20261227.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r2-nature-originals-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/r2-nature-originals-20261227.yml
+            /scripts/r2-nature-originals-20261227.py
+            /tests/test_r2_nature_originals_20261227.py
+            /docs/R2_NATURE_ORIGINALS_20261227.json
+            /data/natur/
+            /bilder/natur/
+      - name: Fetch pinned source tree without historical image payloads
+        run: git fetch --depth=1 --filter=blob:none origin 565b5d2fd867c02e2676981c6650afcde5720bf1
+      - name: Exact original artwork inventory (no external writes)
+        run: |
+          aws s3api put-object --generate-cli-skeleton input | python3 -c 'import json,sys; assert "IfNoneMatch" in json.load(sys.stdin)'
+          python3 tests/test_r2_nature_originals_20261227.py
+          python3 scripts/r2-nature-originals-20261227.py --report "$RUNNER_TEMP/r2-nature-inventory.json"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-nature-originals-inventory
+          path: ${{ runner.temp }}/r2-nature-inventory.json
+
+  mirror:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment: r2-media
+    concurrency:
+      group: r2-media-mirror-write
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/r2-nature-originals-20261227.yml
+            /scripts/r2-nature-originals-20261227.py
+            /tests/test_r2_nature_originals_20261227.py
+            /docs/R2_NATURE_ORIGINALS_20261227.json
+            /data/natur/
+            /bilder/natur/
+      - name: Fetch pinned source tree without historical image payloads
+        run: git fetch --depth=1 --filter=blob:none origin 565b5d2fd867c02e2676981c6650afcde5720bf1
+      - name: Create only missing original objects and verify every public byte
+        env:
+          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_EC2_METADATA_DISABLED: 'true'
+        run: python3 scripts/r2-nature-originals-20261227.py --upload --report "$RUNNER_TEMP/r2-nature-originals-verified.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-nature-originals-verified
+          path: ${{ runner.temp }}/r2-nature-originals-verified.json
