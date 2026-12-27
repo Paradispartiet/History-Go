@@ -55,12 +55,11 @@
         || !card.classList.contains("is-unified-place")
         || !card.classList.contains("is-place-sheet-direct")
         || !shell || shell.dataset.placeId !== id || !hero || !shell.contains(hero)) return null;
-    // The illustration belongs AFTER the canonical About text, in its
-    // existing section. Never fall back to the sticky hero or title cluster.
-    const about = shell.querySelector("[data-hg-place-sheet-about]");
-    const anchor = about?.querySelector('[data-hg-place-sheet-owner="about"]');
-    if (!about || about.hasAttribute("hidden") || !anchor || anchor.hasAttribute("hidden") || !about.contains(anchor)) return null;
-    return { id, anchor };
+    // Reuse the existing top-right title cluster, beside the live Badges control.
+    // No duplicated heading or below-About fallback; CSS offsets the sticky crop.
+    const row = hero.querySelector(".pc-title-row");
+    if (!row || !shell.contains(row)) return null;
+    return { id, row };
   }
   function sync() {
     const place = current();
@@ -69,24 +68,24 @@
     if (!entry) { clear(); failedKey = ""; return; }
     const key = place.id + "\n" + entry.src;
     if (failedKey === key) { clear(); return; }
-    if (activeKey === key && image && image.previousElementSibling === place.anchor) return;
+    if (activeKey === key && image && image.parentElement === place.row) return;
     clear();
     failedKey = "";
     activeKey = key;
     const node = document.createElement("img");
     node.className = "pc-map-logo";
-    node.alt = ""; // Decorative: the existing About text identifies the place.
+    node.alt = ""; // Decorative: the adjacent heading identifies the place.
     node.hidden = true;
     node.decoding = "async";
     node.draggable = false;
     node.addEventListener("load", () => {
-      if (image === node && current()?.id === place.id && current()?.anchor === place.anchor && activeKey === key) node.hidden = false;
+      if (image === node && current()?.id === place.id && current()?.row === place.row && activeKey === key) node.hidden = false;
     }, { once: true });
     node.addEventListener("error", () => {
       if (image === node && activeKey === key) { failedKey = key; clear(); }
     }, { once: true });
     image = node;
-    place.anchor.after(node);
+    place.row.append(node);
     node.src = entry.src;
   }
   function schedule() {
