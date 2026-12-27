@@ -1042,6 +1042,13 @@
     return /^bilder\/objects\/[a-z0-9_/-]+\.webp$/i.test(src) && !src.includes("..") ? src : "";
   }
   var sourcePhotoLicenses = /* @__PURE__ */ new Set(["CC BY-SA 4.0", "CC BY-SA 3.0", "CC BY 4.0", "CC0 1.0"]);
+  function safeLocalSourceIllustration(value) {
+    const src = text10(value);
+    return /^bilder\/(?:illustrasjoner\/places|steder\/criciuma)\/[a-z0-9_-]+\.webp$/i.test(src) ? src : "";
+  }
+  function editorialSource(link) {
+    return link.type === "illustration_source" && !!link.previewImage && !!link.credit && link.license === "project_asset" && link.rightsBasis === "original_editorial_vector_art_no_third_party_photo" && /^[a-f0-9]{64}$/i.test(link.assetSha256 || "");
+  }
   function uniqueBy2(values, key) {
     const seen = /* @__PURE__ */ new Set();
     return values.filter((value) => {
@@ -1097,7 +1104,7 @@
     return renderSourceView(sourcePresentation(place), articles);
   }
   function renderSourceView(place, articles = []) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u;
     const imageCredits = renderPlaceImageCredits(place);
     const sourceProfile = (place == null ? void 0 : place.source_summary) && typeof place.source_summary === "object" ? place.source_summary : (place == null ? void 0 : place.sourceSummary) || {};
     const comparisonSources = strings3(((_a = place == null ? void 0 : place.for_na) == null ? void 0 : _a.sources) || ((_b = place == null ? void 0 : place.for_na) == null ? void 0 : _b.kilder) || ((_c = place == null ? void 0 : place.for_na) == null ? void 0 : _c.source));
@@ -1106,10 +1113,12 @@
       type: text10((link == null ? void 0 : link.type) || "source"),
       label: text10((link == null ? void 0 : link.label) || (link == null ? void 0 : link.title)),
       url: safeHttpsUrl4(link == null ? void 0 : link.url),
-      previewImage: safeLocalSourcePhoto(link == null ? void 0 : link.previewImage),
+      previewImage: text10(link == null ? void 0 : link.type) === "illustration_source" ? safeLocalSourceIllustration(link == null ? void 0 : link.previewImage) : safeLocalSourcePhoto(link == null ? void 0 : link.previewImage),
       previewAlt: text10(link == null ? void 0 : link.previewAlt),
       credit: text10(link == null ? void 0 : link.credit),
-      license: text10(link == null ? void 0 : link.license)
+      license: text10(link == null ? void 0 : link.license),
+      rightsBasis: text10(link == null ? void 0 : link.rightsBasis),
+      assetSha256: text10(link == null ? void 0 : link.assetSha256)
     }));
     const beforeAfterLinks = [
       ...comparisonSources.filter((value) => /^https:\/\//i.test(value)),
@@ -1118,6 +1127,9 @@
     ].map((url) => ({ type: "image_source", label: "Bilde- og sammenligningskilde", url: safeHttpsUrl4(url) }));
     const links = uniqueBy2([...configuredLinks, ...beforeAfterLinks].filter((link) => link.url), (link) => link.url);
     const photos = links.filter((link) => link.type === "image_source" && link.previewImage && link.credit && sourcePhotoLicenses.has(link.license));
+    const illustrations = links.filter(editorialSource);
+    const portuguese = ((_u = (_t = runtime10.HG_I18N) == null ? void 0 : _t.getLang) == null ? void 0 : _u.call(_t)) === "pt";
+    const figureLabel = (nb, pt) => portuguese ? pt : nb;
     return `
     <section class="hg-section hg-place-sources-section pc-sheet-canonical-sources" data-hg-place-sheet-owner="sources">
       <h3>Kilder</h3>
@@ -1133,6 +1145,15 @@
               <span>${escapeHtml8(photo.credit)} \xB7 ${escapeHtml8(photo.license)}</span>
               <a href="${escapeHtml8(photo.url)}" target="_blank" rel="noopener noreferrer">\xC5pne originalkilde \u2197</a>
             </figcaption>
+          </figure>`).join("")}</div>
+      </section>` : ""}
+      ${illustrations.length ? `<section class="hg-section hg-place-section hg-place-tab-section pc-sheet-editorial-illustrations">
+        <h4>${figureLabel("Fagillustrasjoner", "Ilustra\xE7\xF5es explicativas")}</h4>
+        <p class="hg-place-source-photo-note">${figureLabel("Original fagillustrasjon \u2013 ikke fotografi eller kart.", "Ilustra\xE7\xE3o explicativa original \u2013 n\xE3o \xE9 fotografia nem mapa.")}</p>
+        <div class="hg-place-source-photo-grid">${illustrations.map((figure) => `
+          <figure class="hg-place-source-photo">
+            <img src="${escapeHtml8(figure.previewImage)}" alt="${escapeHtml8(figure.previewAlt || figure.label)}" loading="lazy" decoding="async">
+            <figcaption><strong>${escapeHtml8(figure.label)}</strong><span>${escapeHtml8(figure.credit)}</span><a href="${escapeHtml8(figure.url)}" target="_blank" rel="noopener noreferrer">${figureLabel("\xC5pne fagkilden", "Abrir a fonte cient\xEDfica")} \u2197</a></figcaption>
           </figure>`).join("")}</div>
       </section>` : ""}
       ${labels.length ? `<section class="hg-section hg-place-section hg-place-tab-section"><h4>Kilder i stedprofilen</h4><ul class="hg-place-source-list">${labels.map((label) => `<li>${escapeHtml8(label)}</li>`).join("")}</ul></section>` : ""}
