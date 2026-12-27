@@ -1,11 +1,11 @@
 # Criciúma – kartikon per sted (27.12.2026, oppdatert)
 
-Øyeblikksbilde av GitHub-main `3292be2ce8793776ab19c9ae4c0466437c8ea4a1`. Denne rapporten er **ikke en produksjons- eller besøksgodkjenning**. Gjeldende data kan kontrolleres på nytt med `node scripts/audit-criciuma-map-icon-checklist.mjs`.
+Øyeblikksbilde av registerpakken basert på GitHub-main `e95d739a7b92c4b5f0bad7f3a72b453217b303c3`. Denne rapporten er **ikke en produksjons- eller besøksgodkjenning**. Gjeldende data kan kontrolleres på nytt med `node scripts/audit-criciuma-map-icon-checklist.mjs`.
 
 - 50 stedseiere, 42 i digitalt scope, 8 utenfor.
-- 42 stedsworkcards. 15 digitale steder har godkjent individuelt kartikonregister og samsvarende SHA-256/Git-blob.
-- 27 digitalt åpne steder har bare inaktive arkivmotiver; alle 27 har minst én variant v2 eller nyere. **Inaktivt betyr ikke synlig eller aktivert i kartet.**
-- 112 registervarianter totalt for de 50 eierne. Siden forrige øyeblikksbilde er 35 varianter lagt til: 34 er inaktive, én (Museu Augusto Casagrande v3) er godkjent i registeret.
+- 42 stedsworkcards. 17 digitale steder har godkjent individuelt kartikonregister og samsvarende SHA-256/Git-blob.
+- 25 digitalt åpne steder har bare inaktive arkivmotiver; alle 25 har minst én variant v2 eller nyere. **Inaktivt betyr ikke synlig eller aktivert i kartet.**
+- 112 registervarianter totalt for de 50 eierne. Siden forrige øyeblikksbilde er to eksisterende v3-varianter (Castelo Britânico og Capela São Sebastião) godkjent i registeret etter kildekontrollert digitalt bygningsanker. Ingen nye binærfiler.
 - Korset i São Paulo Apóstolo har et nytt **symbolsk materialmotiv**, ikke en gjengivelse av Jussara Guimarães’ kunstverk. En nøyaktig kunstverkillustrasjon avventer avklarte rettigheter.
 - Tre stengte vitenskapssteder har nye illustrasjoner klargjort privat; de er ikke del av det offentlige registeret. Alle åtte stengte steder har fortsatt uendret digitalt scope.
 - Fysisk adgang: ingen ny godkjenning. Alle digitalt åpne eiere har fysisk sperre. Denne rapporten utfører ikke nettlesertest, opprinnelig bildeinspeksjon, GPS- eller adgangstest.
@@ -22,12 +22,12 @@
 | Caixa de Embarque | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 2 | Ugyldig koordinat; kartmarkør ikke aktiv |
 | Capela de São Brás | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 3 | Ugyldig koordinat; kartmarkør ikke aktiv |
 | Capela de São Roque | Ja | Finnes – ready_v4_2 | verified | Godkjent register, blob samsvarer (gold) | 3 | Nettleser-/publiseringsbevis separat |
-| Capela São Sebastião | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 3 | Ugyldig koordinat; kartmarkør ikke aktiv |
+| Capela São Sebastião | Ja | Finnes – ready_v4_2 | verified | Godkjent register, blob samsvarer (gold) | 3 | Nettleser-/publiseringsbevis separat; GPS sperret |
 | Casa da Cultura Neusa Nunes Vieira | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 2 | Ugyldig koordinat; kartmarkør ikke aktiv |
 | Casa do Vô Justi | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 2 | Ugyldig koordinat; kartmarkør ikke aktiv |
 | Prédio da Casa Londres | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 2 | Ugyldig koordinat; kartmarkør ikke aktiv |
 | Casarão e atafona do Parque dos Imigrantes | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 3 | Ugyldig koordinat; kartmarkør ikke aktiv |
-| Castelo Britânico | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 3 | Ugyldig koordinat; kartmarkør ikke aktiv |
+| Castelo Britânico | Ja | Finnes – ready_v4_2 | verified | Godkjent register, blob samsvarer (gold) | 3 | Nettleser-/publiseringsbevis separat; GPS sperret |
 | Catedral São José | Ja | Finnes – ready_v4_2 | verified | Godkjent register, blob samsvarer (gold) | 4 | Nettleser-/publiseringsbevis separat |
 | Centro de Memória e Documentação da Unesc (CEDOC) | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 2 | Ugyldig koordinat; kartmarkør ikke aktiv |
 | Centro Cultural Jorge Zanatta | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 4 | Ugyldig koordinat; kartmarkør ikke aktiv |
