@@ -197,7 +197,9 @@ test('all runtime loaders share one cache-versioned URL for each changed display
   assert(a&&a===b&&a.endsWith(path==="js/i18n.js"?"details-pt1-media1":path==="dist/web/place-unified-surface.js"?"details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984":"details-pt2-media-pt1-source-figure-v984"),path);
  }
  assert.match(status,/place-rounds-visual-collections\.js\?v=[^"]*details-pt2/);
- assert.match(app,/place-card\.js\?v=[^"]*details-pt1-tasks-pt1-place-label-v922"/);
+ assert.match(app,/place-card\.js\?v=[^"]*details-pt1-tasks-pt1-place-label-v922-criciuma-header-pt-v1044"/);
+ assert.match(app,/place-card-epoke\.js\?v=[^"]*place-label-v922-criciuma-header-pt-v1044"/);
+ assert.match(html,/js\/app\.js\?v=[^"]*criciuma-header-pt-v1044"/);
  assert.match(html,/js\/config\.js\?v=[^"]*details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984"/);
  assert.match(html,/place-card-image-viewer\.js\?v=[^"]*media-pt1"/);
 });

@@ -32,7 +32,7 @@ test('added PT task pack rejects forged safety and progression fields and stale 
 });
 
 test('raw place input to existing task and comparison renderers uses PT display fields, preserves source IDs and digital-only training text',async()=>{
- const {JSDOM}=await import('/workspace/scratch/d6898f9bf1c0/browser-tools/node_modules/jsdom/lib/api.js');
+ const {JSDOM}=await import('jsdom');
  const rawCard=fs.readFileSync(new URL('../js/ui/place-card.js',import.meta.url),'utf8');
  const from=rawCard.indexOf('function normalizePlaceCardForNa(place)');
  const to=rawCard.indexOf('function placeCardPerfMark(',from);
