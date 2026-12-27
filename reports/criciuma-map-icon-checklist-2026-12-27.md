@@ -1,11 +1,11 @@
 # Criciúma – kartikon per sted (27.12.2026, oppdatert)
 
-Øyeblikksbilde av registerpakken basert på GitHub-main `b6391e0e8c5ff3d5a85768dde9647db3acff7282`. Denne rapporten er **ikke en produksjons- eller besøksgodkjenning**. Gjeldende data kan kontrolleres på nytt med `node scripts/audit-criciuma-map-icon-checklist.mjs`.
+Øyeblikksbilde av registerpakken basert på GitHub-main `f5cf0002647ba130cc9d265cf0a05a3c2a4329ff`. Denne rapporten er **ikke en produksjons- eller besøksgodkjenning**. Gjeldende data kan kontrolleres på nytt med `node scripts/audit-criciuma-map-icon-checklist.mjs`.
 
 - 50 stedseiere, 42 i digitalt scope, 8 utenfor.
-- 42 stedsworkcards. 18 digitale steder har godkjent individuelt kartikonregister og samsvarende SHA-256/Git-blob.
-- 24 digitalt åpne steder har bare inaktive arkivmotiver; alle 24 har minst én variant v2 eller nyere. **Inaktivt betyr ikke synlig eller aktivert i kartet.**
-- 112 registervarianter totalt for de 50 eierne. Siden forrige øyeblikksbilde er én eksisterende variant (Paço Municipal v4) godkjent i registeret etter kildekontrollert digitalt bygningsanker. Ingen nye binærfiler.
+- 42 stedsworkcards. 19 digitale steder har godkjent individuelt kartikonregister og samsvarende SHA-256/Git-blob.
+- 23 digitalt åpne steder har bare inaktive arkivmotiver; alle 23 har minst én variant v2 eller nyere. **Inaktivt betyr ikke synlig eller aktivert i kartet.**
+- 112 registervarianter totalt for de 50 eierne. Siden forrige øyeblikksbilde er én eksisterende variant (Centro Cultural Jorge Zanatta v3) godkjent i registeret etter kildekontrollert digitalt bygningsanker. Ingen nye binærfiler.
 - Korset i São Paulo Apóstolo har et nytt **symbolsk materialmotiv**, ikke en gjengivelse av Jussara Guimarães’ kunstverk. En nøyaktig kunstverkillustrasjon avventer avklarte rettigheter.
 - Tre stengte vitenskapssteder har nye illustrasjoner klargjort privat; de er ikke del av det offentlige registeret. Alle åtte stengte steder har fortsatt uendret digitalt scope.
 - Fysisk adgang: ingen ny godkjenning. Alle digitalt åpne eiere har fysisk sperre. Denne rapporten utfører ikke nettlesertest, opprinnelig bildeinspeksjon, GPS- eller adgangstest.
@@ -30,7 +30,7 @@
 | Castelo Britânico | Ja | Finnes – ready_v4_2 | verified | Godkjent register, blob samsvarer (gold) | 3 | Nettleser-/publiseringsbevis separat; GPS sperret |
 | Catedral São José | Ja | Finnes – ready_v4_2 | verified | Godkjent register, blob samsvarer (gold) | 4 | Nettleser-/publiseringsbevis separat |
 | Centro de Memória e Documentação da Unesc (CEDOC) | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 2 | Ugyldig koordinat; kartmarkør ikke aktiv |
-| Centro Cultural Jorge Zanatta | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 4 | Ugyldig koordinat; kartmarkør ikke aktiv |
+| Centro Cultural Jorge Zanatta | Ja | Finnes – ready_v4_2 | verified | Godkjent register, blob samsvarer (gold) | 4 | Nettleser-/publiseringsbevis separat; GPS sperret |
 | Cruz da Igreja Católica São Paulo Apóstolo | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv: symbolsk materialmotiv | 2 | Ikke gjengivelse av verket; rettigheter uavklart, kartmarkør ikke aktiv |
 | Centro de Treinamento Antenor Angeloni | Ja | Finnes – ready_v4_2 | verified_geometry | Godkjent register, blob samsvarer (gold) | 2 | Nettleser-/publiseringsbevis separat |
 | Réplica da primeira Estação Ferroviária | Ja | Finnes – ready_v4_2 | verified | Godkjent register, blob samsvarer (gold) | 3 | Nettleser-/publiseringsbevis separat |
