@@ -67,11 +67,10 @@ try{
    for(const [iconId,expected,labelSuffix] of [
       ['pcPeopleIcon',/Claus Tullin|Bjørnstjerne Bjørnson/i,'people']
    ]){
-    const icon=page.locator(iconId==='pcPeopleIcon' ? '#pcPeopleIcon' : '[data-pc-round-gallery-item="'+iconId+'"]');
+    // People now opens from the visible editorial round after About; the legacy title-row icon remains hidden.
+    const icon=page.locator('[data-pc-editorial-round="pcPeopleIcon"] .pc-editorial-round-button');
     await icon.waitFor({state:'visible',timeout:30000});
-    // The title-row People round has a continuously animated transform; a normal Playwright click waits for stability forever.
-    // A forced pointer click still exercises the actual event handler after the element is confirmed visible.
-    await icon.click({force:iconId==='pcPeopleIcon',timeout:15000});
+    await icon.click({timeout:15000});
     const popup=page.locator('.hg-popup.placecard-round-popup.visible');
     await popup.waitFor({state:'visible',timeout:20000});
     const t=await popup.innerText();
@@ -94,3 +93,4 @@ try{
   }finally{await context.close();}
  }
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+

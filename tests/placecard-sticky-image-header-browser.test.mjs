@@ -123,25 +123,18 @@ try {
         const wrapper=r(".pc-sheet-hero"), visible=parseFloat(getComputedStyle(document.querySelector("#placeCard")).getPropertyValue("--pc-visible-hero-height"));
         const badge=r("#pcBadgesIcon"), people=r("#pcPeopleIcon"), logo=r(".pc-map-logo");
         const hit=document.elementFromPoint((badge.left+badge.right)/2,(badge.top+badge.bottom)/2);
-        const art=document.querySelector(".pc-map-logo"),hero=document.querySelector(".pc-sheet-hero"),about=document.querySelector('[data-hg-place-sheet-owner="about"]');
-        return {wrapper,visible,badge,people,logo,title:r("#pcTitle"),hit:Boolean(hit?.closest("#pcBadgesIcon")),number:document.querySelectorAll(".pc-map-logo").length,
-          outside:!hero.contains(art)&&hero.parentElement===art.closest(".pc-sheet-shell")&&art.closest(".pc-sheet-hero-media")?.parentElement===hero.parentElement,adjacent:about.nextElementSibling===art,afterAbout:logo.top>=r('[data-hg-place-sheet-owner="about"]').bottom-1,
-          inFlow:getComputedStyle(art).position==="relative",
-          artWithinCard:logo.left>=r("#placeCard").left-1&&logo.right<=r("#placeCard").right+1};
+        return {wrapper,visible,badge,people,logo,title:r("#pcTitle"),hit:Boolean(hit?.closest("#pcBadgesIcon")),number:document.querySelectorAll(".pc-map-logo").length};
       });
       const context=stage+" at "+width+"px: "+JSON.stringify(geometry);
       const {wrapper,visible,badge,logo,people,title}=geometry;
       assert.equal(geometry.number,1,"Exactly one approved map art: "+context);
-      for(const [name,icon] of [["badge",badge],["people",people]]){
+      for(const [name,icon] of [["badge",badge],["people",people],["map art",logo]]){
         assert.ok(icon.width>=30&&icon.height>=30&&icon.top>=wrapper.top-1&&icon.bottom<=wrapper.top+visible+1&&icon.right<=wrapper.right+1&&icon.left>=wrapper.left-1,name+" remains entirely inside visible crop: "+context);
         const overlaps=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
         assert.ok(!overlaps(icon,title),name+" must not overlap title: "+context);
       }
-      assert.ok(geometry.outside&&geometry.adjacent&&geometry.afterAbout&&geometry.inFlow&&geometry.artWithinCard,
-        "Illustration is immediately after the About text, in normal flow: "+context);
-      assert.ok(logo.width>=140&&logo.height>=88,"Illustration is a readable motif, not a tiny badge: "+context);
-      
-      assert.ok(people.right<=badge.left+1,"People and badges stay separate: "+context);
+      assert.ok(logo.right<=badge.left+1&&badge.left-logo.right<=18&&Math.abs(logo.top-badge.top)<=3,"Illustration adjacent to badge at top right: "+context);
+      assert.ok(people.right<=logo.left+1,"People stays separate: "+context);
       assert.ok(geometry.hit,"Badge remains clickable: "+context);
       return geometry;
     };
@@ -360,13 +353,7 @@ try {
     assert.equal(await page.evaluate(()=>window.__audioClicks),1,"Original About reader remains genuinely clickable");
     await page.locator('[data-hg-place-sheet-jump="about"]').click();
     assert.equal(await page.evaluate(()=>window.__navClicks),1,"Bottom section navigation remains genuinely clickable");
-    await page.locator(".pc-map-logo").evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
-    await page.waitForFunction(()=>{
-      const card=document.getElementById("placeCard"),hero=card.querySelector(".pc-sheet-hero").getBoundingClientRect(),art=card.querySelector(".pc-map-logo").getBoundingClientRect(),body=card.querySelector(".pc-body").getBoundingClientRect();
-      const visible=parseFloat(card.style.getPropertyValue("--pc-visible-hero-height"));
-      return art.height>=88&&art.top>=hero.top+visible-1&&art.bottom<=body.bottom+1;
-    });
-    await verifyIcons("art scrolled into reading area");
+    await verifyIcons("after reader and section navigation clicks");
 
     // Do not click the status while clipped: it is intentionally part of the
     // expanded photo, not the permanently visible compact header.
