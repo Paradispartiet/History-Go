@@ -8,6 +8,7 @@ on:
       - 'dist/web/map.js'
       - 'dist/web/map.js.map'
       - 'tests/map-place-area-lod.test.mjs'
+      - 'tests/map-native-artwork-selection.test.mjs'
       - 'tests/mobile-map-dots-browser.test.mjs'
       - 'data/places/**'
       - '.github/workflows/map-place-area-lod-checks.yml'
@@ -35,7 +36,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Verify area-place LOD contract
-        run: node --test tests/map-place-area-lod.test.mjs
+        run: node --test tests/map-place-area-lod.test.mjs tests/map-native-artwork-selection.test.mjs
 
       - name: Typecheck web runtime
         run: npm run typecheck:web
