@@ -39,6 +39,20 @@ def encode_preview(raw, group, extension):
     # the existing 750px visual / exact resized-pixel and metadata gates.
     # A failed or larger candidate must not replace a valid R9 fallback.
     previous, detail = _encode_preview_at_edge(raw, group, extension)
+    if group == "badge_archive":
+        for edge in (512, 640):
+            candidate, candidate_detail = _encode_preview_at_edge(raw, group, extension, edge_override=edge)
+            if len(candidate) < len(previous) and _badge_tighter_valid(raw, candidate, edge):
+                return candidate, candidate_detail | {
+                    "previous_badge_fallback_bytes": len(previous),
+                    "previous_badge_fallback_sha256": dig(previous),
+                    "selected_badge_edge": edge
+                }
+        return previous, detail | {
+            "previous_badge_fallback_bytes": len(previous),
+            "previous_badge_fallback_sha256": dig(previous),
+            "selected_badge_edge": None
+        }
     if group != "png_display":
         return previous, detail
     tighter, tighter_detail = _encode_preview_at_edge(raw, group, extension, edge_override=900)
@@ -49,6 +63,21 @@ def encode_preview(raw, group, extension):
         "previous_png_fallback_sha256": dig(previous),
         "selected_tighter_png": selected
     }
+
+
+def _badge_tighter_valid(raw, candidate, edge):
+    # Additional requirements for R11 only. A previous accepted fallback
+    # remains untouched if the tighter image does not preserve the metadata,
+    # full frame, alpha, and (for lossless PNG) every resized pixel.
+    with Image.open(io.BytesIO(raw)) as source, Image.open(io.BytesIO(candidate)) as decoded:
+        source.load()
+        decoded.load()
+        if source.format != decoded.format or source.mode != decoded.mode or source.info != decoded.info:
+            return False
+        target = ImageOps.contain(source, (edge, edge), Image.Resampling.LANCZOS)
+        if decoded.size != target.size or decoded.getchannel("A").tobytes() != target.getchannel("A").tobytes():
+            return False
+        return source.format != "PNG" or decoded.tobytes() == target.tobytes()
 
 
 def _encode_preview_at_edge(raw, group, extension, edge_override=None):
@@ -68,7 +97,7 @@ def _encode_preview_at_edge(raw, group, extension, edge_override=None):
         orig = ImageOps.exif_transpose(source) if mode == "JPEG" else source.copy()
         edge = {"badge_archive": 768, "portrait": 1600, "nature": 1024, "png_display": 1280, "webp_display": 1024, "jpeg_display": 1280, "webp_medium": 900, "jpeg_medium": 900, "png_medium": 900, "map_display": 384}[group]
         if edge_override is not None:
-            require(group == "png_display" and edge_override == 900, "Unsupported tighter preview policy")
+            require((group == "png_display" and edge_override == 900) or (group == "badge_archive" and edge_override in {512, 640}), "Unsupported tighter preview policy")
             edge = edge_override
         if mode == "JPEG" and max(orig.size) <= edge:
             return raw, {"reason": "unchanged_display_size", "format": mode,

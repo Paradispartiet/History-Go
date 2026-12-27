@@ -50,10 +50,50 @@ class PreviewTests(unittest.TestCase):
         self.assertLess(self.dest.stat().st_size, len(self.original))
         with Image.open(self.dest) as im:
             self.assertEqual(im.format, "PNG")
-            self.assertEqual(im.size, (768, 512))
+            self.assertEqual(im.size, (512, 341))
             self.assertEqual(im.getchannel("A").getextrema(), (0, 255))
         self.assertFalse(report["release_authorized"])
         self.assertGreater(report["raw_source_reduction"], 0)
+
+    def test_badge_tighter_fallback_has_exact_metadata_and_pixels(self):
+        import io
+        from PIL import ImageOps, PngImagePlugin
+        image = Image.new("RGBA", (1254, 1254), (12, 34, 56, 144))
+        tags = PngImagePlugin.PngInfo()
+        tags.add_itxt("Author", "Original test author")
+        stream = io.BytesIO()
+        image.save(stream, format="PNG", compress_level=0, pnginfo=tags, dpi=(96,96))
+        raw = stream.getvalue()
+        candidate, detail = self.m.encode_preview(raw, "badge_archive", ".png")
+        self.assertEqual(detail["fallback_dimensions"], [512,512])
+        self.assertLess(len(candidate), detail["previous_badge_fallback_bytes"])
+        self.assertEqual(detail["selected_badge_edge"], 512)
+        with Image.open(io.BytesIO(raw)) as original, Image.open(io.BytesIO(candidate)) as decoded:
+            self.assertEqual(decoded.text, original.text)
+            self.assertEqual(decoded.info.get("dpi"), original.info.get("dpi"))
+            self.assertEqual(decoded.tobytes(), ImageOps.contain(original, (512,512), Image.Resampling.LANCZOS).tobytes())
+
+    def test_badge_fine_detail_uses_640_or_retains_prior_768(self):
+        import io
+        from PIL import ImageDraw
+        for period, expected in ((11,768),(13,640)):
+            image = Image.new("RGBA", (1254,1254), "white")
+            draw = ImageDraw.Draw(image)
+            for x in range(0,1254,period):
+                draw.rectangle((x,0,x+period//2,1253),fill="black")
+            stream=io.BytesIO();image.save(stream,format="PNG",compress_level=0)
+            raw=stream.getvalue()
+            candidate,detail=self.m.encode_preview(raw,"badge_archive",".png")
+            previous,old=self.m._encode_preview_at_edge(raw,"badge_archive",".png")
+            self.assertEqual(detail["fallback_dimensions"],[expected,expected])
+            self.assertEqual(detail["previous_badge_fallback_sha256"],hashlib.sha256(previous).hexdigest())
+            self.assertLessEqual(max(detail["display_mae"]),3.0)
+            if expected==768:
+                self.assertEqual(previous,candidate)
+                self.assertIsNone(detail["selected_badge_edge"])
+            else:
+                self.assertEqual(detail["selected_badge_edge"],640)
+                self.assertLess(len(candidate),len(previous))
 
     def test_portrait_full_frame_jpeg_fallback(self):
         path = "bilder/kort/people/example.jpg"
