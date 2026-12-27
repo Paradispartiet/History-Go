@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_capela_sao_sebastiao",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_05/criciuma_capela_sao_sebastiao.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.78663121,
+    "lon": -49.38977533,
+    "r": 45,
+    "coordStatus": "verified",
+    "coordSource": "Overture Maps 2026-12-16.0 building 98f7e8d1-0968-41ee-9974-9edcb08b5d13 (Google Open Buildings, ODbL); navngitt OSM node 8562276288 v1; kommunal stedskilde og visuelt kontrollert flyfoto.",
+    "coordType": "building_center",
+    "coordNote": "Digitalt byggsentrum beregnet i SIRGAS 2000 / UTM 22S fra kildens modellerte bygningspolygon/roofprint. Kommunal bildeidentitet med gult kapell, tegl-/gavltak, klokketårn og sideanneks; Esri viser taket og Overture-polygonet omslutter den navngitte OSM-kirken. IBGE-oppføringen for den andre São Sebastião-kirken er avvist; den generiske katolske kirken i Morro Albino ligger 44 m unna, ikke bygningssentrum. Tidligere punkt lå ca. 9593 m feil. Ikke oppmålt eiendomsgrense, inngang, gangrute, veivisning eller GPS-innsjekk; fysisk besøk fortsatt sperret. Radius uendret."
+  },
+  "previousCoordinate": {
+    "lat": -28.7001,
+    "lon": -49.3922,
+    "r": 45,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_official_locality_candidate:morro_albino",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Det gamle punktet ligger om lag 9,62 km fra den navngitte kirken i Morro Albino i OpenStreetMap. Kartpunktet fra arrangementsomtalen ligger nær samme kirkepunkt, men ingen av dem dokumenterer dagens offentlige inngang. Turistportalens museumsadresse tilhører et annet sted. Behold de gamle tallene kun for sporbarhet, ikke navigasjon eller GPS."
+  },
+  "previousOwnerBlob": "2ac63dc0cbae47274ebebce89ae064e1ed006ef6",
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "identity": {
+    "identityStatus": "resolved",
+    "name": "Capela São Sebastião",
+    "sourceAddressOrLocality": "Morro Albino, Criciúma"
+  },
+  "decision": {
+    "canBecomeVerified": true,
+    "reason": "Digital building-centroid only: named OSM anchor inside independently sourced reviewed roofprint, municipal identity and visual aerial alignment; no physical visit or GPS."
+  },
+  "scope": "Existing digital-only place; verified source-specific building centre as display point, no new manifest enrolment, no GPS, visit access, radius, route, content or runtime policy change.",
+  "sourceResponseSha256": "5fea3107ecd9e8f3b400bdcced50d1f933b6386a7fcd776eff59e08a5e66e605",
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/node/8562276288",
+      "role": "named OSM identity anchor inside selected building footprint, not entrance",
+      "version": "1",
+      "sha256": "5fea3107ecd9e8f3b400bdcced50d1f933b6386a7fcd776eff59e08a5e66e605",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00072-75bf52b0-4870-5669-94c7-13ec11674428-c000.zstd.parquet",
+      "role": "Overture release GeoParquet; target footprint filtered by exact named OSM anchor from source rowgroup using public HTTP byte ranges; hash is selected single-feature JSON, not whole parquet",
+      "sha256": "74dd5acdf2e6e9cd8cfde308b3d55f3a189bd3c155e0a9d757e84c8716964812",
+      "attribution": "© Overture Maps Foundation contributors; Google Open Buildings, ODbL-1.0; GERS ID 98f7e8d1-0968-41ee-9974-9edcb08b5d13"
+    },
+    {
+      "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/12",
+      "role": "official municipal named place identity and locality; indexed primary page and referenced facade viewed, not survey or visitor entrance"
+    },
+    {
+      "url": "https://www.criciuma.sc.gov.br/noticia/criciuma-realiza-reencenacao-do-primeiro-tiro-da-feb-na-segunda-guerra-mundial/20118",
+      "role": "independent current operator/municipal source corroborates named institution and locality, not entrance coordinate"
+    },
+    {
+      "url": "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/42_SC/4204608_CRICIUMA.zip",
+      "role": "official Census 2022 recorded address candidate; supports site vicinity only, not footprint center or current access; data SHA256 is full published municipal ZIP, only target row retained",
+      "sha256": "f223f390bab1ab4868315cf81753b7764b77dabbb9fad553edcc5acfcc733fef"
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "role": "actual 9/9 imagery tiles at z18; footprint and named anchor overlay visually inspected, no imagery copied into repo; hash selected analytical image",
+      "sha256": "20fdd7e8ee82d199f378f4140a6efd9eb26d6d23669f19a09c12e4260dfe6569"
+    },
+    {
+      "url": "https://www.viva.criciuma.sc.gov.br/img/1773920363-sao-seba.jpg",
+      "role": "municipal facade photograph viewed through indexed image; direct request HTTP503, no original file hash claimed; confirms historic chapel form, no entrance position"
+    }
+  ],
+  "geometryEvidence": {
+    "overtureId": "98f7e8d1-0968-41ee-9974-9edcb08b5d13",
+    "release": "2026-12-16.0",
+    "sourceDataset": "Google Open Buildings",
+    "providerVersion": "2024-04-16",
+    "providerConfidence": 0.8132,
+    "license": "ODbL-1.0",
+    "attribution": "Overture Maps Foundation / Google Open Buildings, ODbL-1.0; © OpenStreetMap contributors (named point)",
+    "sourceRowGroup": 121,
+    "sourceUrl": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00072-75bf52b0-4870-5669-94c7-13ec11674428-c000.zstd.parquet",
+    "captureSha256": "74dd5acdf2e6e9cd8cfde308b3d55f3a189bd3c155e0a9d757e84c8716964812",
+    "verticesLonLat": [
+      [
+        -49.3898711,
+        -28.7866874
+      ],
+      [
+        -49.3896787,
+        -28.7866735
+      ],
+      [
+        -49.389689,
+        -28.7865626
+      ],
+      [
+        -49.3897466,
+        -28.7865667
+      ],
+      [
+        -49.3897448,
+        -28.7865866
+      ],
+      [
+        -49.3898796,
+        -28.7865963
+      ],
+      [
+        -49.3898711,
+        -28.7866874
+      ]
+    ],
+    "projection": "EPSG:31982",
+    "areaSqM": 203.35,
+    "centroidLatLon": [
+      -28.78663121,
+      -49.38977533
+    ],
+    "centroidInside": true,
+    "namedOsmInside": true,
+    "namedOsmLatLon": [
+      -28.7866166,
+      -49.3898154
+    ],
+    "namedNodeDistanceM": 4.23,
+    "ibgeDistanceM": 44.42,
+    "ibgeInside": false,
+    "overlaySha256": "20fdd7e8ee82d199f378f4140a6efd9eb26d6d23669f19a09c12e4260dfe6569"
+  },
+  "oldToAnchorM": 9593.31,
+  "limits": [
+    "Overture geometry is a modeled roofprint, not cadastral survey; actual aerial matching plus independently named OSM anchor and official municipal identity supports only a digital building display center.",
+    "IBGE observation is not an entrance and not the chosen centroid.",
+    "GPS/check-in, physical entry and route remain blocked; original radius unchanged. No reference photo or satellite pixels published."
+  ],
+  "addressCandidate": {
+    "source": "IBGE CNEFE 2022 code 69725623",
+    "address": "Estrada Rota dos Imigrantes, sem número, Morro Albino",
+    "lat": -28.786889,
+    "lon": -49.389427,
+    "accuracyLevel": 1,
+    "role": "generic Catholic church vicinity, not chosen centroid; similarly named church in Vila São Sebastião rejected"
+  }
+}

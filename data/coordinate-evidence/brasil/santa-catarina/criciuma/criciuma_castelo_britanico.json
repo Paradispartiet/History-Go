@@ -2,19 +2,10 @@
   "schemaVersion": "1.0",
   "placeId": "criciuma_castelo_britanico",
   "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_08/criciuma_castelo_britanico.json",
-  "evidenceStatus": "rejected",
-  "coordinateDecision": "needs_geometry",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
   "mainOwnerBlob": "83132b372e290aa915149440b46f5d275c9e3378",
   "previousCoordinate": {
-    "lat": -28.64038,
-    "lon": -49.37595,
-    "r": 90,
-    "coordStatus": "needs_source",
-    "coordSource": "criciuma_official_address_candidate:rua_antonio_pavan_mina_do_toco",
-    "coordType": "candidate_display_marker",
-    "coordNote": "Official street and district resolved. Exact building polygon or entrance object is still required."
-  },
-  "currentCoordinate": {
     "lat": -28.64038,
     "lon": -49.37595,
     "r": 90,
@@ -23,10 +14,19 @@
     "coordType": "invalid_legacy_marker_no_replacement",
     "coordNote": "Det arvede punktet med radius 90 m ligger omtrent 601–628 meter fra tre uavhengige navngitte kartreferanser til Castelo Britânico Persevere ved Rua Antônio Pavan, Mina do Toco. Referansene har forskjellig presisjon og ingen bekreftet besøksinngang. Det arvede punktet avvises; ingen ny koordinat, dør, adgang eller GPS-innsjekk er godkjent."
   },
+  "currentCoordinate": {
+    "lat": -28.63630517,
+    "lon": -49.37177522,
+    "r": 90,
+    "coordStatus": "verified",
+    "coordSource": "Overture Maps 2026-12-16.0 building 1ce22c84-7d51-4e0d-9967-fe2dc3be8a2d (Microsoft ML Buildings, ODbL); navngitt OSM node 9008715120 v1; kommunal stedskilde og visuelt kontrollert flyfoto.",
+    "coordType": "building_center",
+    "coordNote": "Digitalt byggsentrum beregnet i SIRGAS 2000 / UTM 22S fra kildens modellerte bygningspolygon/roofprint. Operatørens egne skråflyfoto viser det karakteristiske slottet ved dammen i skogen; Esri-taket, den navngitte OSM-noden og Overture-polygonet stemmer overens. IBGE-punktet 83 m unna er ikke bygningens sentrum. Tidligere punkt lå ca. 609 m feil. Ikke oppmålt eiendomsgrense, inngang, gangrute, veivisning eller GPS-innsjekk; fysisk besøk fortsatt sperret. Radius uendret."
+  },
   "physicalVisitDisabled": true,
   "decision": {
-    "canBecomeVerified": false,
-    "reason": "The three named venue references identify a different area more than 600 m from the inherited 90 m marker; none is a pedestrian entrance."
+    "canBecomeVerified": true,
+    "reason": "Digital building-centroid only: named OSM anchor inside independently sourced reviewed roofprint, municipal identity and visual aerial alignment; no physical visit or GPS."
   },
   "comparisonEvidence": {
     "placeId": "criciuma_castelo_britanico",
@@ -104,9 +104,122 @@
     }
   ],
   "limits": [
-    "Coordinates kept unchanged and invalid, no replacement geometry.",
-    "Named OSM node is not physical access.",
-    "Operator group directions are not a validated pedestrian entrance or unrestricted public access.",
-    "No GPS and no digital opt-in. No third-party media copied."
-  ]
+    "Overture geometry is a modeled roofprint, not cadastral survey; actual aerial matching plus independently named OSM anchor and official municipal identity supports only a digital building display center.",
+    "IBGE observation is not an entrance and not the chosen centroid.",
+    "GPS/check-in, physical entry and route remain blocked; original radius unchanged. No reference photo or satellite pixels published."
+  ],
+  "previousOwnerBlob": "6e9f0998f594a70a5066bb448621b1bf66a99963",
+  "coordRole": "building_center",
+  "identity": {
+    "identityStatus": "resolved",
+    "name": "Castelo Britânico",
+    "sourceAddressOrLocality": "Rua Antônio Pavan, Mina do Toco, Criciúma"
+  },
+  "scope": "Existing digital-only place; verified source-specific building centre as display point, no new manifest enrolment, no GPS, visit access, radius, route, content or runtime policy change.",
+  "sourceResponseSha256": "fb4aec602a1efb1c1ea0a95d54ec9bb3f60dad9c05c23cbfc27eb5b6635dc913",
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/node/9008715120",
+      "role": "named OSM identity anchor inside selected building footprint, not entrance",
+      "version": "1",
+      "sha256": "fb4aec602a1efb1c1ea0a95d54ec9bb3f60dad9c05c23cbfc27eb5b6635dc913",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00072-75bf52b0-4870-5669-94c7-13ec11674428-c000.zstd.parquet",
+      "role": "Overture release GeoParquet; target footprint filtered by exact named OSM anchor from source rowgroup using public HTTP byte ranges; hash is selected single-feature JSON, not whole parquet",
+      "sha256": "89f90211eaae59c25433bb6e9c7704cfb4e60b2f3197c5aab82247aa9e14bee6",
+      "attribution": "© Overture Maps Foundation contributors; Microsoft ML Buildings, ODbL-1.0; GERS ID 1ce22c84-7d51-4e0d-9967-fe2dc3be8a2d"
+    },
+    {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/37",
+      "role": "official municipal named place identity and locality; indexed primary page and referenced facade viewed, not survey or visitor entrance"
+    },
+    {
+      "url": "https://www.castelobritanico.com.br/",
+      "role": "independent current operator/municipal source corroborates named institution and locality, not entrance coordinate"
+    },
+    {
+      "url": "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/42_SC/4204608_CRICIUMA.zip",
+      "role": "official Census 2022 recorded address candidate; supports site vicinity only, not footprint center or current access; data SHA256 is full published municipal ZIP, only target row retained",
+      "sha256": "f223f390bab1ab4868315cf81753b7764b77dabbb9fad553edcc5acfcc733fef"
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "role": "actual 9/9 imagery tiles at z18; footprint and named anchor overlay visually inspected, no imagery copied into repo; hash selected analytical image",
+      "sha256": "9479a8e616be5a130a0ed21e285ead5d593832408a2e04b9254351185ad45919"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/53e43a_ba9cd0ef21bc4a578aebbe33a7bf88e9~mv2.jpg",
+      "role": "operator aerial image actually viewed; castle roof, garden and lake allow subject confirmation; not copied",
+      "sha256": "c2f8d73d9e89e73bc9653a193dfc56e5548f285c894add2f9f1dceed1c8aa25d"
+    }
+  ],
+  "geometryEvidence": {
+    "overtureId": "1ce22c84-7d51-4e0d-9967-fe2dc3be8a2d",
+    "release": "2026-12-16.0",
+    "sourceDataset": "Microsoft ML Buildings",
+    "providerVersion": "2026-12-04",
+    "providerConfidence": 0.98580002784729,
+    "license": "ODbL-1.0",
+    "attribution": "Overture Maps Foundation / Microsoft ML Buildings, ODbL-1.0; © OpenStreetMap contributors (named point)",
+    "sourceRowGroup": 123,
+    "sourceUrl": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00072-75bf52b0-4870-5669-94c7-13ec11674428-c000.zstd.parquet",
+    "captureSha256": "89f90211eaae59c25433bb6e9c7704cfb4e60b2f3197c5aab82247aa9e14bee6",
+    "verticesLonLat": [
+      [
+        -49.3718845,
+        -28.6362136
+      ],
+      [
+        -49.3719069,
+        -28.6363665
+      ],
+      [
+        -49.3716523,
+        -28.6363951
+      ],
+      [
+        -49.3716443,
+        -28.6363404
+      ],
+      [
+        -49.3716654,
+        -28.636338
+      ],
+      [
+        -49.3716511,
+        -28.6362399
+      ],
+      [
+        -49.3718845,
+        -28.6362136
+      ]
+    ],
+    "projection": "EPSG:31982",
+    "areaSqM": 405.74,
+    "centroidLatLon": [
+      -28.63630517,
+      -49.37177522
+    ],
+    "centroidInside": true,
+    "namedOsmInside": true,
+    "namedOsmLatLon": [
+      -28.6363228,
+      -49.3717271
+    ],
+    "namedNodeDistanceM": 5.09,
+    "ibgeDistanceM": 83.29,
+    "ibgeInside": false,
+    "overlaySha256": "9479a8e616be5a130a0ed21e285ead5d593832408a2e04b9254351185ad45919"
+  },
+  "oldToAnchorM": 608.75,
+  "addressCandidate": {
+    "source": "IBGE CNEFE 2022 code 69779214",
+    "address": "Rua Antônio Pavan 1535, Mina do Toco",
+    "lat": -28.636825,
+    "lon": -49.37116,
+    "accuracyLevel": 1,
+    "role": "census place address, outside roofprint; not entrance or chosen centroid"
+  }
 }

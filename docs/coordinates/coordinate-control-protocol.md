@@ -970,3 +970,14 @@ Batch 195 (2026-07-24) løser `frognerstranda` som et lineært kystområde fra i
 | `bygdoy_roykenvika` | Aktiv place-markør avviklet; identiteten kunne ikke dokumenteres | `reports/oslo-coordinate-bygdoy-roykenvika-identity-research-post-195/summary.json` | Ingen; innhold og koblinger er fjernet fremfor å flyttes til et annet fysisk sted |
 | `bygdoy_kongsgard_salamanderdam` | Separat kartmarkør avviklet; naturkunnskapen er flyttet til `bygdoy_kongsgard` | `reports/oslo-coordinate-bygdoy-kongsgard-salamander-model-audit-post-195/summary.json` | Verifisert offentlig Kongsgård-anker brukes til formidling; presis habitatposisjon publiseres ikke |
 | `ostensjovannet_sivbelte` | Separat kartmarkør avviklet; sivbelteinnholdet ligger i `ostensjovannet` | `reports/oslo-coordinate-ostensjovannet-sivbelte-model-audit-post-195/summary.json` | Verifisert reservatanker og konkrete kildebelagte delankre beholdes; vilkårlig sivbelte-midpunkt publiseres ikke |
+
+## Criciúma — adresse-først og fysisk objektkontroll, 2026-12-27 (V1047)
+
+To eksisterende, eksplisitt digitalt åpne steder har kildedokumentert byggsentrum som display-anker. IBGE CNEFE 2022 ga uavhengige navngitte adresse-/lokalitetskandidater, men punktene lå utenfor selve takomrissene; de brukes ikke som automatisk fasit. Overture release 2026-12-16.0 gir modellerte bygningspolygoner (ODbL), og de utvalgte polygonene inneholder de navngitte OSM-punktene. Oppslag, polygon-ID, avstand, projeksjon, originalkilde og visuell kontroll er dokumentert i stedets evidensfil. Verken modellert roofprint eller digitalt byggsentrum er et oppmålt inngangspunkt.
+
+| Sted | Status i pakken | Stabil identitet + bygningsgeometri | Radius | Besøk |
+|---|---|---|---:|---|
+| `criciuma_castelo_britanico` | verified building_center | OSM node 9008715120; Overture 1ce22c84-7d51-4e0d-9967-fe2dc3be8a2d | 90 m, uendret | fysisk sperret |
+| `criciuma_capela_sao_sebastiao` | verified building_center | OSM node 8562276288; Overture 98f7e8d1-0968-41ee-9974-9edcb08b5d13 | 45 m, uendret | fysisk sperret |
+
+Krysskontroll av den andre navnelike São Sebastião-kirken i Vila São Sebastião avviste feil identitet. Gruta, Mina, Paço og Casa da Cultura beholdes uendret fordi adresse-/sensuspunktene ikke dokumenterer riktig nåværende fysisk anker. Ingen GPS-innsjekk, rute, ny digital opptaksliste eller kartillustrasjon er endret i denne pakken.
