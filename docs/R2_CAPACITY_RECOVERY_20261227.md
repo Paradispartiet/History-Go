@@ -123,3 +123,7 @@ delivery test recovered 319/319 simulated remote failures to correctly
 typed badge fallbacks, and 60/60 portrait failures to JPEG fallbacks.
 This is **not** a live R2 transfer or a measured complete Pages artifact.
 The dedicated read-only Jekyll audit is the next complete-package test.
+
+### Nature build-copy measurement, R4
+
+Separate private WebP display previews for 108 exact active project-art candidates and nine byte-identical archive aliases (117 paths; 65,331,860 source bytes). No rights approval is inferred from an original-art evidence match. Full-frame proportional maximum 1024 pixels, source format and RGB/RGBA mode preserved, exact resized alpha and ICC/EXIF/XMP metadata, black/white 500px display MAE <= 2.5/255 or original retained. No original Git blobs or public routes are touched. Actual private prototype: 21,693,616 bytes, 43,638,244 raw bytes saved; 117/117 browser simulated fallback loads passed and 3/3 simulated full originals loaded. Worst eight visually compared (maximum MAE 1.258). The new complete build-copy measurement is required before reporting an additional compressed archive saving. Explicit rights/credit review, verified original R2 delivery, independent fallback and actual public test remain mandatory before production. This workflow has no deployment rights.

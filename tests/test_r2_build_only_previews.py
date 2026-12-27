@@ -74,6 +74,33 @@ class PreviewTests(unittest.TestCase):
             self.assertEqual(im.size, (1600, 800))
         self.assertGreater(report["raw_source_reduction"], 0)
 
+    def test_nature_full_frame_webp_and_scope(self):
+        path = "bilder/natur/fauna/godkjent/example.webp"
+        source, dest = self.root / path, self.site / path
+        source.parent.mkdir(parents=True)
+        dest.parent.mkdir(parents=True)
+        im = Image.effect_noise((1536, 1024), 14).convert("RGBA")
+        im.putalpha(Image.new("L", im.size, 180))
+        im.save(source, format="WEBP", lossless=True)
+        raw = source.read_bytes()
+        dest.write_bytes(raw)
+        row = {"path": path, "group": "nature", "bytes": len(raw),
+               "sha256": hashlib.sha256(raw).hexdigest(),
+               "git_blob": hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest(),
+               "exact_original_art_evidence": True,
+               "approved_for_upload": False, "approved_for_pages_exclusion": False}
+        for bad in [row | {"exact_original_art_evidence": False},
+                    row | {"path": "bilder/kort/people/example.webp"}]:
+            with self.assertRaises(ValueError):
+                self.m.apply_preview(self.root, self.site, self.doc | {"rows": [bad]})
+        report = self.m.apply_preview(self.root, self.site, self.doc | {"rows": [row]})
+        self.assertEqual(source.read_bytes(), raw)
+        with Image.open(dest) as im:
+            self.assertEqual(im.format, "WEBP")
+            self.assertEqual(im.size, (1024, 683))
+            self.assertEqual(im.getchannel("A").getextrema(), (180, 180))
+        self.assertFalse(report["release_authorized"])
+
     def test_changed_site_or_source_fails_before_write(self):
         self.dest.write_bytes(b"changed")
         with self.assertRaises(ValueError):

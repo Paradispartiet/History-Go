@@ -36,14 +36,15 @@ def display_error(a, b, background, max_edge):
 
 def encode_preview(raw, group, extension):
     mode = {".png": "PNG", ".webp": "WEBP", ".jpg": "JPEG"}.get(extension.lower())
-    allowed = {"badge_archive": {"PNG", "WEBP"}, "portrait": {"JPEG"}}
+    allowed = {"badge_archive": {"PNG", "WEBP"}, "portrait": {"JPEG"}, "nature": {"WEBP"}}
     require(mode in allowed.get(group, set()), "Unsupported preview format")
     with Image.open(io.BytesIO(raw)) as source:
         require(source.format == mode and getattr(source, "n_frames", 1) == 1,
                 "Unsupported or multi-frame source")
         require(group != "badge_archive" or source.mode == "RGBA", "Badge alpha missing")
+        require(group != "nature" or source.mode in {"RGB", "RGBA"}, "Nature image mode invalid")
         orig = ImageOps.exif_transpose(source) if mode == "JPEG" else source.copy()
-        edge = 768 if group == "badge_archive" else 1600
+        edge = {"badge_archive": 768, "portrait": 1600, "nature": 1024}[group]
         if mode == "JPEG" and max(orig.size) <= edge:
             return raw, {"reason": "unchanged_display_size", "format": mode,
                          "source_dimensions": list(orig.size), "fallback_dimensions": list(orig.size),
@@ -61,7 +62,7 @@ def encode_preview(raw, group, extension):
                 if source.info.get(key):
                     options[key] = source.info[key]
         elif mode == "WEBP":
-            options = {"format": mode, "quality": 90, "alpha_quality": 100, "method": 4, "exact": True}
+            options = {"format": mode, "quality": 92 if group == "nature" else 90, "alpha_quality": 100, "method": 5 if group == "nature" else 4, "exact": True}
             for key in ("icc_profile", "exif", "xmp"):
                 if source.info.get(key):
                     options[key] = source.info[key]
@@ -83,12 +84,17 @@ def encode_preview(raw, group, extension):
                 if group == "badge_archive":
                     require(decoded.mode == "RGBA", "Preview alpha lost")
                     alpha = not ImageChops.difference(decoded.getchannel("A"), target.getchannel("A")).getbbox()
+                if group == "nature":
+                    require(decoded.mode == source.mode, "Nature image mode changed")
+                    alpha = not ImageChops.difference(decoded.convert("RGBA").getchannel("A"), target.convert("RGBA").getchannel("A")).getbbox()
+                    require(all(decoded.info.get(k) == source.info.get(k) for k in ("icc_profile", "exif", "xmp")),
+                            "Nature image metadata changed")
                 if alpha is False:
                     reason = "alpha_difference_hold"
                 else:
                     backgrounds = [(0, 0, 0)] if mode == "JPEG" else [(0, 0, 0), (255, 255, 255)]
-                    errors = [display_error(orig, decoded, bg, 500 if mode == "JPEG" else 384) for bg in backgrounds]
-                    accepted = max(errors) <= 3.0
+                    errors = [display_error(orig, decoded, bg, 500 if mode == "JPEG" or group == "nature" else 384) for bg in backgrounds]
+                    accepted = max(errors) <= (2.5 if group == "nature" else 3.0)
                     reason = "preview_full_frame_proportional" if accepted else "visual_error_threshold_hold"
         if not accepted:
             candidate = raw
@@ -113,6 +119,10 @@ def validated_paths(root, site, row):
         require((p.parts[:3] in {("bilder", "kort", "people"), ("bilder", "people", "criciuma")} and len(p.parts) == 4)
                 or (p.parts[:2] == ("bilder", "people") and len(p.parts) == 3),
                 "Portrait preview scope violation")
+    elif group == "nature":
+        require(p.parts[:3] in {("bilder", "natur", "fauna"), ("bilder", "natur", "flora"), ("bilder", "natur", "insekter")}
+                and p.suffix.lower() == ".webp" and row.get("exact_original_art_evidence") is True,
+                "Nature preview scope violation")
     else:
         raise ValueError("Unknown preview group")
     require(row.get("approved_for_upload") is False and row.get("approved_for_pages_exclusion") is False,
