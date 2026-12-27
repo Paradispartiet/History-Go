@@ -35,8 +35,8 @@ def display_error(a, b, background, max_edge):
 
 
 def encode_preview(raw, group, extension):
-    mode = {".png": "PNG", ".webp": "WEBP", ".jpg": "JPEG"}.get(extension.lower())
-    allowed = {"badge_archive": {"PNG", "WEBP"}, "portrait": {"JPEG"}, "nature": {"WEBP"}, "png_display": {"PNG"}}
+    mode = {".png": "PNG", ".webp": "WEBP", ".jpg": "JPEG", ".jpeg": "JPEG"}.get(extension.lower())
+    allowed = {"badge_archive": {"PNG", "WEBP"}, "portrait": {"JPEG"}, "nature": {"WEBP"}, "png_display": {"PNG"}, "webp_display": {"WEBP"}, "jpeg_display": {"JPEG"}}
     require(mode in allowed.get(group, set()), "Unsupported preview format")
     with Image.open(io.BytesIO(raw)) as source:
         require(source.format == mode and getattr(source, "n_frames", 1) == 1,
@@ -44,8 +44,12 @@ def encode_preview(raw, group, extension):
         require(group != "badge_archive" or source.mode == "RGBA", "Badge alpha missing")
         require(group != "nature" or source.mode in {"RGB", "RGBA"}, "Nature image mode invalid")
         require(group != "png_display" or (source.mode in {"RGB", "RGBA"} and not getattr(source, "text", {})), "PNG mode/metadata hold")
+        if group in {"webp_display", "jpeg_display"}:
+            require(not ({"exif", "xmp", "photoshop"} & source.info.keys()),
+                    "EXIF/XMP/Photoshop metadata review hold")
+            require(source.mode in ({"RGB", "RGBA"} if group == "webp_display" else {"RGB"}), "Display mode hold")
         orig = ImageOps.exif_transpose(source) if mode == "JPEG" else source.copy()
-        edge = {"badge_archive": 768, "portrait": 1600, "nature": 1024, "png_display": 1280}[group]
+        edge = {"badge_archive": 768, "portrait": 1600, "nature": 1024, "png_display": 1280, "webp_display": 1024, "jpeg_display": 1280}[group]
         if mode == "JPEG" and max(orig.size) <= edge:
             return raw, {"reason": "unchanged_display_size", "format": mode,
                          "source_dimensions": list(orig.size), "fallback_dimensions": list(orig.size),
@@ -69,9 +73,11 @@ def encode_preview(raw, group, extension):
                     options[key] = source.info[key]
         else:
             target = target.convert("RGB")
-            options = {"format": mode, "quality": 88, "optimize": True, "progressive": True}
+            options = {"format": mode, "quality": 90 if group == "jpeg_display" else 88, "optimize": True, "progressive": True}
             if icc:
                 options["icc_profile"] = icc
+            if group == "jpeg_display" and "dpi" in source.info:
+                options["dpi"] = source.info["dpi"]
         target.save(stream, **options)
         candidate = stream.getvalue()
         accepted = False
@@ -94,12 +100,21 @@ def encode_preview(raw, group, extension):
                     alpha = (decoded.mode == target.mode and decoded.tobytes() == target.tobytes()
                              and all(decoded.info.get(k) == source.info.get(k)
                                      for k in ("icc_profile", "dpi", "exif", "transparency")))
-                if alpha is False:
+                metadata_ok = True
+                if group == "webp_display":
+                    alpha = (decoded.mode == source.mode and not ImageChops.difference(
+                        decoded.convert("RGBA").getchannel("A"), target.convert("RGBA").getchannel("A")).getbbox())
+                    metadata_ok = all(decoded.info.get(k) == source.info.get(k) for k in ("icc_profile", "background", "loop"))
+                if group == "jpeg_display":
+                    metadata_ok = all(decoded.info.get(k) == source.info.get(k) for k in ("icc_profile", "dpi"))
+                if not metadata_ok:
+                    reason = "metadata_preservation_hold"
+                elif alpha is False:
                     reason = "alpha_difference_hold"
                 else:
                     backgrounds = [(0, 0, 0)] if mode == "JPEG" else [(0, 0, 0), (255, 255, 255)]
-                    errors = [display_error(orig, decoded, bg, 750 if group == "png_display" else 500 if mode == "JPEG" or group == "nature" else 384) for bg in backgrounds]
-                    accepted = max(errors) <= (2.0 if group == "png_display" else 2.5 if group == "nature" else 3.0)
+                    errors = [display_error(orig, decoded, bg, 750 if group == "png_display" else 600 if group in {"webp_display", "jpeg_display"} else 500 if mode == "JPEG" or group == "nature" else 384) for bg in backgrounds]
+                    accepted = max(errors) <= (2.0 if group == "png_display" else 2.5 if group in {"nature", "webp_display", "jpeg_display"} else 3.0)
                     reason = "preview_full_frame_proportional" if accepted else "visual_error_threshold_hold"
         if not accepted:
             candidate = raw
@@ -132,6 +147,12 @@ def validated_paths(root, site, row):
         require(p.parts[:2] in {("bilder", "kort"), ("bilder", "places"), ("bilder", "QuizCards"), ("bilder", "merker"), ("bilder", "natur")}
                 and p.suffix.lower() == ".png" and row.get("same_format_candidate_only") is True,
                 "PNG display preview scope violation")
+    elif group in {"webp_display", "jpeg_display"}:
+        expected = {".webp"} if group == "webp_display" else {".jpg", ".jpeg"}
+        allowed = p.parts[:2] in {("bilder", "places"), ("bilder", "natur"), ("bilder", "merker")} or p.parts[:3] == ("bilder", "kort", "people")
+        require(allowed and p.suffix.lower() in expected and row.get("same_format_candidate_only") is True
+                and not any(x in {"source", "original", "master"} for x in map(str.lower, p.parts[:-1]))
+                and "_original." not in p.name.lower(), "Review-only display scope violation")
     else:
         raise ValueError("Unknown preview group")
     require(row.get("approved_for_upload") is False and row.get("approved_for_pages_exclusion") is False,

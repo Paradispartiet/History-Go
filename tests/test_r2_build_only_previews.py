@@ -126,6 +126,48 @@ class PreviewTests(unittest.TestCase):
             self.assertEqual(decoded.getchannel("A").getextrema(),(145,145))
         self.assertFalse(report["release_authorized"])
 
+    def test_review_only_webp_full_frame_alpha(self):
+        path = "bilder/places/example.webp"
+        source, dest = self.root / path, self.site / path
+        source.parent.mkdir(parents=True)
+        dest.parent.mkdir(parents=True)
+        im = Image.effect_noise((1536, 1024), 10).convert("RGBA")
+        im.putalpha(Image.new("L", im.size, 143))
+        im.save(source, format="WEBP", lossless=True)
+        raw = source.read_bytes()
+        dest.write_bytes(raw)
+        row = {"path": path, "group": "webp_display", "bytes": len(raw),
+               "sha256": hashlib.sha256(raw).hexdigest(),
+               "git_blob": hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest(),
+               "same_format_candidate_only": True,
+               "approved_for_upload": False, "approved_for_pages_exclusion": False}
+        report = self.m.apply_preview(self.root, self.site, self.doc | {"rows": [row]})
+        self.assertEqual(source.read_bytes(), raw)
+        with Image.open(dest) as im:
+            self.assertEqual(im.format, "WEBP")
+            self.assertEqual(im.size, (1024, 683))
+            self.assertEqual(im.getchannel("A").getextrema(), (143, 143))
+        self.assertFalse(report["release_authorized"])
+
+    def test_review_only_jpeg_metadata_hold(self):
+        import io
+        im = Image.new("RGB", (1800, 1200), (40, 80, 140))
+        stream = io.BytesIO()
+        im.save(stream, format="JPEG", quality=99, dpi=(300, 300))
+        raw = stream.getvalue()
+        preview, detail = self.m.encode_preview(raw, "jpeg_display", ".jpeg")
+        self.assertLess(len(preview), len(raw))
+        with Image.open(io.BytesIO(preview)) as decoded:
+            self.assertEqual(decoded.format, "JPEG")
+            self.assertEqual(decoded.size, (1280, 853))
+            self.assertEqual(decoded.info.get("dpi"), (300, 300))
+        exif = Image.Exif()
+        exif[274] = 6
+        stream = io.BytesIO()
+        im.save(stream, format="JPEG", exif=exif)
+        with self.assertRaises(ValueError):
+            self.m.encode_preview(stream.getvalue(), "jpeg_display", ".jpg")
+
     def test_changed_site_or_source_fails_before_write(self):
         self.dest.write_bytes(b"changed")
         with self.assertRaises(ValueError):
