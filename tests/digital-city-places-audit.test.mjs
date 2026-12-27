@@ -56,6 +56,8 @@ const approvedIds = [
   'criciuma_rio_criciuma',
   'criciuma_parque_ecologico_jose_milanese',
   'criciuma_teatro_elias_angeloni',
+  'criciuma_castelo_britanico',
+  'criciuma_capela_sao_sebastiao',
 ];
 const ownerFile = id => cityManifest.places.files.find(p => p.endsWith('/' + id + '.json'));
 const evidenceFile = id => evidenceDirectory + '/' + id + '.json';
@@ -68,7 +70,7 @@ function readCriciuma(ids, edits = new Map()) {
   });
 }
 
-test('all ten source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
+test('all twelve source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
   assert.equal(readCriciuma([]).places.length, 0);
   const actual = readCriciuma(approvedIds).places;
   assert.deepEqual(actual.map(x => x.id).sort(), [...approvedIds].sort());
@@ -100,6 +102,34 @@ test('Teatro has the reviewed building-centre anchor only with exact evidence an
   }
   for (const bad of [null, {...evidence, sourceEvidence:[]}, {...evidence, currentCoordinate:{...evidence.currentCoordinate,lon:0}}]) {
     assert.throws(()=>readCriciuma([id],new Map([[evidenceFile(id),bad]])), /Cannot expose digital city place/);
+  }
+});
+
+test('the two Overture-backed existing digital building anchors match their own named source and remain hard locked', () => {
+  const expected = [
+    ['criciuma_castelo_britanico','osm:node:9008715120', '1ce22c84-7d51-4e0d-9967-fe2dc3be8a2d', -28.63630517,-49.37177522,90],
+    ['criciuma_capela_sao_sebastiao','osm:node:8562276288', '98f7e8d1-0968-41ee-9974-9edcb08b5d13', -28.78663121,-49.38977533,45]
+  ];
+  for(const [id,osm,footprint,lat,lon,r] of expected){
+    const owner=readActual(ownerFile(id));
+    assert.equal(owner.coordStatus,'verified');
+    assert.equal(owner.coordRole,'building_center');
+    assert.equal(owner.locatorType,'building');
+    assert.equal(owner.geocodeAccuracy,'building');
+    assert.equal(owner.sourceProvider,'manual_research');
+    assert.equal(owner.sourceObjectId,osm+';overture:'+footprint);
+    assert.deepEqual([owner.lat,owner.lon,owner.r],[lat,lon,r]);
+    assert.equal(owner.physicalVisitDisabled,true);
+    const evidence=readActual(evidenceFile(id));
+    assert.equal(evidence.geometryEvidence.overtureId,footprint);
+    assert.equal(evidence.geometryEvidence.centroidInside,true);
+    assert.equal(evidence.geometryEvidence.namedOsmInside,true);
+    assert.deepEqual(evidence.geometryEvidence.centroidLatLon,[lat,lon]);
+    assert.equal(readCriciuma([id]).places[0].id,id);
+    assert.equal(readCriciuma([]).places.length,0);
+    for(const bad of [{...owner,physicalVisitDisabled:false},{...owner,coordRole:'unlock_point'},{...owner,lat:lat+0.0001},{...owner,sourceObjectId:'osm:node:99999'}]){
+      assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),bad]])),/Cannot expose digital city place/);
+    }
   }
 });
 
@@ -195,7 +225,7 @@ test('admitted verified coordinates do not become GPS targets even at the exact 
   }
 });
 
-test('actual compiled physical visit service rejects supplied owners and id-only records for all ten admitted places', () => {
+test('actual compiled physical visit service rejects supplied owners and id-only records for all twelve admitted places', () => {
   const places = readCriciuma(approvedIds).places;
   const visited = {};
   let writes = 0;
