@@ -50,8 +50,7 @@ html,body{margin:0;background:#111;color:white;font-family:system-ui;}
 </div></div></div></div>
 <nav class="pc-sheet-section-nav"><button type="button">Om</button><button type="button">Fortellinger</button></nav>
 <div class="pc-sheet-intro"><p id="pcDesc">Historisk beskrivelse</p></div>
-<div class="pc-sheet-hero-media" data-hg-place-sheet-media></div>
-<section class="pc-sheet-canonical-about"><h3><span>Om stedet</span><button id="pcReaderToggle" class="pc-reader-toggle" type="button">Lyd</button></h3><p>Langt historisk innhold</p></section>
+<div class="pc-sheet-hero-media" data-hg-place-sheet-media><section class="pc-sheet-about" data-hg-place-sheet-about="1"><section class="pc-sheet-canonical-about" data-hg-place-sheet-owner="about"><h3><span>Om stedet</span><button id="pcReaderToggle" class="pc-reader-toggle" type="button">Lyd</button></h3><p>Langt historisk innhold</p></section></section></div>
 </section></div></div>
 <script defer src="/js/ui/place-card-sticky-header.js"></script>
 <script defer src="/js/ui/place-map-logos.js"></script>
@@ -122,18 +121,25 @@ try {
         const wrapper=r(".pc-sheet-hero"), visible=parseFloat(getComputedStyle(document.querySelector("#placeCard")).getPropertyValue("--pc-visible-hero-height"));
         const badge=r("#pcBadgesIcon"), people=r("#pcPeopleIcon"), logo=r(".pc-map-logo");
         const hit=document.elementFromPoint((badge.left+badge.right)/2,(badge.top+badge.bottom)/2);
-        return {wrapper,visible,badge,people,logo,title:r("#pcTitle"),hit:Boolean(hit?.closest("#pcBadgesIcon")),number:document.querySelectorAll(".pc-map-logo").length};
+        const art=document.querySelector(".pc-map-logo"),hero=document.querySelector(".pc-sheet-hero"),about=document.querySelector('[data-hg-place-sheet-owner="about"]');
+        return {wrapper,visible,badge,people,logo,title:r("#pcTitle"),hit:Boolean(hit?.closest("#pcBadgesIcon")),number:document.querySelectorAll(".pc-map-logo").length,
+          outside:!hero.contains(art),adjacent:about.nextElementSibling===art,afterAbout:logo.top>=r('[data-hg-place-sheet-owner="about"]').bottom-1,
+          inFlow:getComputedStyle(art).position==="relative",
+          artWithinCard:logo.left>=r("#placeCard").left-1&&logo.right<=r("#placeCard").right+1};
       });
       const context=stage+" at "+width+"px: "+JSON.stringify(geometry);
       const {wrapper,visible,badge,logo,people,title}=geometry;
       assert.equal(geometry.number,1,"Exactly one approved map art: "+context);
-      for(const [name,icon] of [["badge",badge],["people",people],["map art",logo]]){
+      for(const [name,icon] of [["badge",badge],["people",people]]){
         assert.ok(icon.width>=30&&icon.height>=30&&icon.top>=wrapper.top-1&&icon.bottom<=wrapper.top+visible+1&&icon.right<=wrapper.right+1&&icon.left>=wrapper.left-1,name+" remains entirely inside visible crop: "+context);
         const overlaps=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
         assert.ok(!overlaps(icon,title),name+" must not overlap title: "+context);
       }
-      assert.ok(logo.right<=badge.left+1&&badge.left-logo.right<=18&&Math.abs(logo.top-badge.top)<=3,"Illustration adjacent to badge at top right: "+context);
-      assert.ok(people.right<=logo.left+1,"People stays separate: "+context);
+      assert.ok(geometry.outside&&geometry.adjacent&&geometry.afterAbout&&geometry.inFlow&&geometry.artWithinCard,
+        "Illustration is immediately after the About text, in normal flow: "+context);
+      assert.ok(logo.width>=140&&logo.height>=88,"Illustration is a readable motif, not a tiny badge: "+context);
+      
+      assert.ok(people.right<=badge.left+1,"People and badges stay separate: "+context);
       assert.ok(geometry.hit,"Badge remains clickable: "+context);
       return geometry;
     };
