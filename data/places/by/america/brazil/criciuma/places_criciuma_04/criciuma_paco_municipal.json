@@ -4,8 +4,8 @@
   "visual": {
     "designCode": "civic_building_miniature"
   },
-  "lat": -28.69278,
-  "lon": -49.3641,
+  "lat": -28.68970566,
+  "lon": -49.38065623,
   "r": 105,
   "category": "politikk",
   "year": 1980,
@@ -44,8 +44,8 @@
       "hvorfor Paço Municipal Marcos Rovaris hører hjemme i Criciúmas samlede byfortelling"
     ]
   },
-  "coordStatus": "invalid",
-  "coordSource": "criciuma_official_address_candidate:rua_domenico_sonego_542_santa_barbara",
+  "coordStatus": "verified",
+  "coordSource": "OpenStreetMap relation 6563711 v7, navngitt civic multipolygon med ytre og indre ring; municipal Viva Criciúma, Observatório Social 2016 figur 01–02 og Esri visuell kontroll.",
   "source_urls": [
     "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
     "https://www.viva.criciuma.sc.gov.br/pontoturistico/11",
@@ -78,8 +78,8 @@
   "cityId": "criciuma",
   "country": "BR",
   "region": "Santa Catarina",
-  "coordType": "candidate_display_marker",
-  "coordNote": "Arvet visningspunkt ligger ca. 1 600 m fra yttergrensen til den kartlagte rådhusbygningen og ca. 1 545 m fra målet i kommunens kartlenke. Punktet er avvist for fysisk innsjekk. Salão Ouro Negro ligger i rådhuset, men dagens publikumsdør er ikke verifisert.",
+  "coordType": "building_center",
+  "coordNote": "Digitalt arealveid geometrisk byggsentrum i SIRGAS 2000 / UTM 22S. Bygningen omslutter et åpent gårdsrom, og centroiden faller i dette gårdsrommet, ikke på tak eller i en inngang. Kommunens tegning og historiske kartfoto (2016), navngitt OSM-relation og ni Esri-fliser bekrefter identitet og bygningsform. Overture gjengir samme OSM-relation, ikke uavhengig geometri. IBGE-adressepunktet ligger ca. 127 m unna på parkeringen og er forkastet som byggsentrum. Tidligere punkt lå ca. 1653 m feil. Ikke adgang, gangrute, inngang, veivisning eller GPS-innsjekk. Fysisk sperre og radius uendret.",
   "fagverk": {
     "schema": "history_go_place_fagverk_v2",
     "level": "full",
@@ -453,10 +453,10 @@
     }
   },
   "locatorType": "building",
-  "sourceProvider": "manual_research",
-  "sourceObjectId": "osm:relation/6563711",
-  "coordRole": "display_marker",
-  "geocodeAccuracy": "unknown",
+  "sourceProvider": "osm",
+  "sourceObjectId": "osm:relation:6563711",
+  "coordRole": "building_center",
+  "geocodeAccuracy": "building",
   "address": {
     "street": "Rua Domênico Sônego",
     "number": "542",
@@ -617,5 +617,6 @@
         "rightsBasis": "original_editorial_vector_art_no_third_party_photo"
       }
     }
-  }
+  },
+  "coordVerifiedAt": "2026-12-27"
 }
