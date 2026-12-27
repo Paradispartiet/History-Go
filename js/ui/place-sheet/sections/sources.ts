@@ -9,7 +9,13 @@ type PlaceSheetSourcesApi = {
   adopt: (placeId: string) => HTMLElement | null;
 };
 
+type MapIllustrationCredit = {
+  src: string; creator: string; license: string; licenseUrl: string | null;
+  references: readonly string[]; reviewNote: string;
+};
+
 type PlaceSheetSourcesRuntime = Window & typeof globalThis & {
+  HGPlaceMapLogos?: { load?: () => Promise<void>; getCredit?: (id: string) => MapIllustrationCredit | null };
   PLACES?: PlaceLike[];
   HGPlaceOpen?: { getPlace?: (place: unknown) => PlaceLike | null };
   HG_I18N?: {
@@ -98,6 +104,27 @@ function humanize(value: unknown): string {
   return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "";
 }
 
+function renderMapIllustrationCredit(place: PlaceLike): string {
+  const credit = runtime.HGPlaceMapLogos?.getCredit?.(text(place?.id));
+  if (!credit) return "";
+  const pt = runtime.HG_I18N?.getLang?.() === "pt";
+  const label = (nb: string, portuguese: string) => pt ? portuguese : nb;
+  const projectAsset = credit.license === "project_asset";
+  const licence = projectAsset
+    ? label("Prosjektillustrasjon (ingen åpen lisens oppgitt).", "Ilustração do projeto (sem licença aberta indicada).")
+    : `${label("Registrert lisens:", "Licença registrada:")} <a href="${escapeHtml(credit.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(credit.license)}</a>`;
+  return `<article class="hg-place-image-credit" data-image-credit="mapIllustration">
+    <h5>${label("Kartillustrasjon", "Ilustração do mapa")}</h5>
+    <p>${escapeHtml(credit.creator)}</p>
+    <p>${licence}</p>
+    <p class="hg-place-image-disclosure">${label("Illustrasjon – ikke fotografi.", "Ilustração – não é fotografia.")}</p>
+    <details class="hg-map-credit-references"><summary>${projectAsset ? label("Referansekilder", "Referências") : label("Opphav, bearbeiding og referanser", "Autoria, adaptação e referências")} (${credit.references.length})</summary>
+      ${projectAsset ? "" : `<p>${label("Motivgrunnlag og bearbeiding:", "Referências e adaptação (nota original):")} ${escapeHtml(credit.reviewNote)}</p>`}
+      <ul>${credit.references.map((url, index) => `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label("Åpne referansekilde", "Abrir referência")} ${index + 1} ↗</a></li>`).join("")}</ul>
+    </details>
+  </article>`;
+}
+
 function renderPlaceImageCredits(place: PlaceLike): string {
   // Keep each asset's attribution separate: the portrait may be a different work.
   const showEditorialNotes = /^criciuma_[a-z0-9_]+$/.test(text(place?.id));
@@ -134,7 +161,9 @@ function renderPlaceImageCredits(place: PlaceLike): string {
       ${representation && representation !== transformation && representation !== disclosure ? `<p class="hg-place-image-representation">${escapeHtml(representation)}</p>` : ""}
     </article>`];
   });
-  return credits.length ? `<section class="hg-place-image-credits"><h4>${label("Bildekreditering", "Créditos das imagens")}</h4>${credits.join("")}</section>` : "";
+  const mapCredit = renderMapIllustrationCredit(place);
+  if (mapCredit) credits.push(mapCredit);
+  return credits.length ? `<section class="hg-place-image-credits"><h4>${mapCredit && runtime.HG_I18N?.getLang?.() === "pt" ? "Créditos das imagens" : label("Bildekreditering", "Créditos das imagens")}</h4>${credits.join("")}</section>` : "";
 }
 
 export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLike[] = []): string {
@@ -293,6 +322,29 @@ async function hydrate(placeId: string): Promise<void> {
   sourcesBySlot.set(slot, { place, articles: context.visibleArticles, localized: view.externalLinks !== place.externalLinks || runtime.HG_I18N?.hasMediaLabels?.(place) === true });
   slot.dataset.placeId = id;
   slot.hidden = false;
+  // The registry is already loaded by the map resolver; do not block Kilder
+  // while it is in flight. Refresh only the still-current source subtree.
+  const mapLogos = runtime.HGPlaceMapLogos;
+  if (!mapLogos?.getCredit?.(id)) void mapLogos?.load?.().then(() => {
+    if (!mapLogos.getCredit?.(id) || generation !== hydrationGeneration || !slot.isConnected
+        || slot.hidden || text(slot.dataset.placeId) !== id || text(shell()?.dataset.placeId) !== id) return;
+    const state = sourcesBySlot.get(slot);
+    const owner = slot.querySelector<HTMLElement>('[data-hg-place-sheet-owner="sources"]');
+    if (!state || !owner || owner.querySelector('[data-image-credit="mapIllustration"]')) return;
+    const creditHtml = renderMapIllustrationCredit(sourcePresentation(state.place));
+    if (!creditHtml) return;
+    const existing = owner.querySelector(".hg-place-image-credits");
+    if (existing) existing.insertAdjacentHTML("beforeend", creditHtml);
+    else {
+      const heading = runtime.HG_I18N?.getLang?.() === "pt" ? "Créditos das imagens" : "Bildekreditering";
+      const section = `<section class="hg-place-image-credits"><h4>${heading}</h4>${creditHtml}</section>`;
+      const title = owner.querySelector("h3");
+      if (title) title.insertAdjacentHTML("afterend", section);
+      else owner.insertAdjacentHTML("afterbegin", section);
+    }
+    // A late registry response must not replace existing links, focus or dialog.
+    owner.querySelector(".hg-place-tab-empty")?.remove();
+  }).catch(() => {});
 }
 
 export function adoptCanonicalSources(placeId: string): HTMLElement | null {
@@ -318,7 +370,7 @@ function onLanguageChange(): void {
   const view = sourcePresentation(state.place);
   const localized = view.externalLinks !== state.place.externalLinks || runtime.HG_I18N?.hasMediaLabels?.(state.place) === true;
   // Change only the display subtree; never invalidate or close the dialog.
-  if (localized || state.localized) owner.outerHTML = renderSourceView(view, state.articles);
+  if (localized || state.localized || runtime.HGPlaceMapLogos?.getCredit?.(text(state.place.id))) owner.outerHTML = renderSourceView(view, state.articles);
   state.localized = localized;
 }
 
