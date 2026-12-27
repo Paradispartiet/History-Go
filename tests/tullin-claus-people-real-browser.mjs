@@ -68,7 +68,7 @@ try{
       ['pcPeopleIcon',/Claus Tullin|Bjørnstjerne Bjørnson/i,'people']
    ]){
     // People now opens from the visible editorial round after About; the legacy title-row icon remains hidden.
-    const icon=page.getByRole('button',{name:'Åpne People · 2',exact:true});
+    const icon=page.locator('[data-pc-editorial-round="pcPeopleIcon"] .pc-editorial-round-button');
     await icon.waitFor({state:'visible',timeout:30000});
     await icon.click({timeout:15000});
     const popup=page.locator('.hg-popup.placecard-round-popup.visible');
