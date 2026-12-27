@@ -8,10 +8,11 @@ export function mergeFilmRegistration(
   supplemental: RegistryRows,
   candidate: Row,
   normalize: (value: unknown) => string,
+  expectedCounts = {units: 13, concepts: 13, terms: 13},
 ) {
   if (candidate.schema !== 'history_go_film_knowledge_registration_candidate_v1'
     || candidate.activation !== 'none'
-    || candidate.units.length !== 13 || candidate.concepts.length !== 13 || candidate.terms.length !== 13) {
+    || candidate.units.length !== expectedCounts.units || candidate.concepts.length !== expectedCounts.concepts || candidate.terms.length !== expectedCounts.terms) {
     throw new Error('Invalid Film Knowledge registration candidate');
   }
 
