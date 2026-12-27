@@ -146,18 +146,18 @@ try{
        if(shell?.dataset.placeId!==id)return false;
        const illustrations=Array.from(card.querySelectorAll(".pc-map-logo"));
        if(!src)return illustrations.length===0;
-       const art=illustrations[0],owner=shell.querySelector('[data-hg-place-sheet-owner="about"]');
-       return illustrations.length===1&&!!owner&&owner.nextElementSibling===art&&!art.hidden&&art.complete&&art.naturalWidth>0&&art.getAttribute("src")===src;
+       const art=illustrations[0],row=card.querySelector("#pcHeaderHero .pc-title-row");
+       return illustrations.length===1&&!!row&&art.parentElement===row&&!art.hidden&&art.complete&&art.naturalWidth>0&&art.getAttribute("src")===src;
       },{id:place.id,src:expectedArt},{timeout:6500});
       if(expectedArt){
        const placement=await page.evaluate(()=>{
-        const card=document.getElementById("placeCard"),art=card.querySelector(".pc-map-logo"),owner=card.querySelector('[data-hg-place-sheet-owner="about"]');
-        const box=art.getBoundingClientRect(),text=owner.getBoundingClientRect(),hero=card.querySelector(".pc-sheet-hero"),boundary=card.getBoundingClientRect();
-        return {outsideHero:!hero.contains(art),afterText:box.top>=text.bottom-1,withinCard:box.left>=boundary.left-1&&box.right<=boundary.right+1,width:box.width,height:box.height};
+        const card=document.getElementById("placeCard"),art=card.querySelector(".pc-map-logo"),badge=card.querySelector("#pcBadgesIcon"),hero=card.querySelector(".pc-sheet-hero");
+        const box=art.getBoundingClientRect(),b=badge.getBoundingClientRect(),h=hero.getBoundingClientRect(),visible=parseFloat(getComputedStyle(card).getPropertyValue("--pc-visible-hero-height"));
+        return {insideHero:hero.contains(art)&&box.top>=h.top-2&&box.bottom<=h.top+(Number.isFinite(visible)?visible:h.height)+2,adjacent:box.right<=b.left+2&&b.left-box.right<=20&&Math.abs(box.top-b.top)<=4,width:box.width,height:box.height};
        });
-       if(!placement.outsideHero||!placement.afterText||!placement.withinCard||placement.width<140||placement.height<88)
-        problems.push("Map illustration must be readable after Om stedet: "+JSON.stringify(placement));
-       console.log("MAP_ART_AFTER_ABOUT",width,place.id,JSON.stringify(placement));
+       if(!placement.insideHero||!placement.adjacent||placement.width<30||placement.height<30)
+        problems.push("Map illustration must remain next to Badges in the visible hero: "+JSON.stringify(placement));
+       console.log("MAP_ART_STICKY_CORNER",width,place.id,JSON.stringify(placement));
       }
      }catch(e){problems.push("Approved map illustration placement or stale artwork: "+String(e).slice(0,200));}
      magazine=await page.evaluate(()=>{
