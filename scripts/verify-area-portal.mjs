@@ -204,7 +204,7 @@ assert.equal(window.HGEvents.isCurrent({...localDay,status:"cancelled"},localClo
 const areaLanguagePacks = Object.fromEntries(["nb","pt","en","es"].map(lang=>[lang,readJson("data/i18n/ui/"+lang+".json")]));
 const areaKeys = Object.keys(areaLanguagePacks.nb).filter(k=>k.startsWith("ui.area."));
 assert.ok(areaKeys.length >= 49, "complete Here now scope and control labels");
-const requiredAreaKeys = ["hereNow","close","thisPlace","wholeCity","nearby","locate","whatsOn","news","discover","when","upcoming","today","week","category","category.all","category.music","category.stage","category.art","category.film","category.sport","category.market","category.family","category.other","placeEvents","nearbyEvents","cityEvents","loadingEvents","noLocation","noEvents","timeUnconfirmed","organizer","moreAtSource","eventsUnavailable","loadingNews","noNewsIndex","newsPilot","newsUnavailable","noNews","positionUnavailable","positionFailed","positionNearby","localNews","osloNewsIntro","localNewsIntro","discoverCity","discoverArea","discoverDescription","openExplore","openNewspaper"];
+const requiredAreaKeys = ["hereNow","close","thisPlace","wholeCity","nearby","locate","whatsOn","news","discover","when","upcoming","today","week","category","category.all","category.music","category.stage","category.art","category.film","category.sport","category.market","category.family","category.other","placeEvents","nearbyEvents","cityEvents","loadingEvents","noLocation","noEvents","timeUnconfirmed","organizer","placeImage","readMore","showLess","moreAtSource","eventsUnavailable","loadingNews","noNewsIndex","newsPilot","newsUnavailable","noNews","positionUnavailable","positionFailed","positionNearby","localNews","osloNewsIntro","localNewsIntro","discoverCity","discoverArea","discoverDescription","openExplore","openNewspaper"];
 const placeholders = value => Array.from(value.matchAll(/\{(\w+)\}/g),m=>m[1]).sort();
 for(const name of requiredAreaKeys){
  const key="ui.area."+name,nb=areaLanguagePacks.nb[key];
@@ -219,6 +219,6 @@ assert.equal(areaLanguagePacks.nb["ui.area.hereNow"],"Her og nå");
 assert.equal(areaLanguagePacks.pt["ui.area.hereNow"],"Aqui agora");
 const areaEntry=readFileSync(new URL("../index.html",import.meta.url),"utf8");
 assert.match(areaEntry,/<span data-i18n="ui\.area\.hereNow">Her og nå<\/span>/);
-assert.match(areaEntry,/js\/ui\/area-portal\.js\?v=14-pt-area-v921/);
-assert.match(areaEntry,/css\/area-portal\.css\?v=4-pt-area-v921/);
-console.log("Here now: 49 shared labels in four languages, placeholders, footer and cache contract passed");
+assert.match(areaEntry,/js\/ui\/area-portal\.js\?v=15-editorial-cards/);
+assert.match(areaEntry,/css\/area-portal\.css\?v=5-editorial-cards/);
+console.log("Here now: 52 shared labels in four languages, placeholders, footer and cache contract passed");
