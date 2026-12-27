@@ -15,6 +15,7 @@ const allIds=["groruddammen","svartdalen","alnaparken","alna_bryn",
  "blaa","rockefeller","john_dee","sentrum_scene"];
 const ids=process.env.HG_VISUAL_PLACES ? process.env.HG_VISUAL_PLACES.split(",") : allIds;
 if (!ids.length || ids.some(id=>!allIds.includes(id))) throw Error("Unknown visual audit Place ID");
+const approvedMapArt=new Map(JSON.parse(fs.readFileSync("data/places/map-logos.json","utf8")).approved.map(entry=>[entry.placeId,entry.src]));
 const places=ids.map(id=>{
  const file="data/runtime/place-open/"+id+".json";
  const item=JSON.parse(fs.readFileSync(file,"utf8")).place;
@@ -136,6 +137,29 @@ try{
         title.left>=hero.left-1 && title.right<=hero.right+1,
        hero:get("#pcHeaderImage"),portrait:get("#pcFrontImage"),quiz:get("#pcQuizCardImage")};
      });
+     // Test the real canonical PlaceCard, not merely the standalone sticky fixture.
+     // Derive the expected artwork independently from the committed approved register.
+     const expectedArt=approvedMapArt.get(place.id)||"";
+     try {
+      await page.waitForFunction(({id,src})=>{
+       const card=document.getElementById("placeCard"),shell=card?.querySelector(".pc-sheet-shell");
+       if(shell?.dataset.placeId!==id)return false;
+       const illustrations=Array.from(card.querySelectorAll(".pc-map-logo"));
+       if(!src)return illustrations.length===0;
+       const art=illustrations[0],owner=shell.querySelector('[data-hg-place-sheet-owner="about"]');
+       return illustrations.length===1&&!!owner&&owner.nextElementSibling===art&&!art.hidden&&art.complete&&art.naturalWidth>0&&art.getAttribute("src")===src;
+      },{id:place.id,src:expectedArt},{timeout:6500});
+      if(expectedArt){
+       const placement=await page.evaluate(()=>{
+        const card=document.getElementById("placeCard"),art=card.querySelector(".pc-map-logo"),owner=card.querySelector('[data-hg-place-sheet-owner="about"]');
+        const box=art.getBoundingClientRect(),text=owner.getBoundingClientRect(),hero=card.querySelector(".pc-sheet-hero"),boundary=card.getBoundingClientRect();
+        return {outsideHero:!hero.contains(art),afterText:box.top>=text.bottom-1,withinCard:box.left>=boundary.left-1&&box.right<=boundary.right+1,width:box.width,height:box.height};
+       });
+       if(!placement.outsideHero||!placement.afterText||!placement.withinCard||placement.width<140||placement.height<88)
+        problems.push("Map illustration must be readable after Om stedet: "+JSON.stringify(placement));
+       console.log("MAP_ART_AFTER_ABOUT",width,place.id,JSON.stringify(placement));
+      }
+     }catch(e){problems.push("Approved map illustration placement or stale artwork: "+String(e).slice(0,200));}
      magazine=await page.evaluate(()=>{
       const card=document.querySelector("#placeCard"), shell=card?.querySelector(".pc-sheet-shell");
       const hero=shell?.querySelector(".pc-sheet-hero"), article=shell?.querySelector(".pc-sheet-hero-media");
