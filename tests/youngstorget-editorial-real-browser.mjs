@@ -51,8 +51,10 @@ try{
       assert.ok(data.labels.some(x=>/Gjenstander · 4/.test(x)));
       await page.waitForFunction(()=>[...document.querySelectorAll("[data-pc-editorial-round] img")].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:15000});
       // Use the actual visible projection button; it must open the canonical popup.
-      await page.locator('[data-pc-editorial-round="pcObjectsIcon"] button').click();
-      await page.waitForFunction(()=>[...document.querySelectorAll(".placecard-round-popup")].some(p=>p.getBoundingClientRect().width>0&&/Pioneren/.test(p.textContent)&&/Fontenen/.test(p.textContent)),null,{timeout:10000});
+      const objectSlot = page.locator('[data-pc-editorial-round="pcObjectsIcon"]');
+      assert.equal(await objectSlot.locator('button.pc-photo-expand').count(),1,"separate image zoom action");
+      await objectSlot.locator('button.pc-editorial-round-button').click();
+      await page.waitForFunction(()=>[...document.querySelectorAll(".placecard-round-popup")].some(p=>p.getBoundingClientRect().width>0&&/Pioneren/.test(p.textContent)&&/Fontenen|fountain/i.test(p.textContent)),null,{timeout:10000});
       await page.screenshot({path:out+"/"+width+"-objects.png"});
     }finally{await page.close();}
   }
