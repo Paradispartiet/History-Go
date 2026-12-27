@@ -68,8 +68,8 @@
   "source_files": {
     "brief": {
       "path": "data/quiz/production_briefs/historie/criciuma_arquivo_historico_pedro_milanez.json",
-      "bytes": 13332,
-      "sha256": "c87971623389baff48fba562b8984c56f2924e82a3dc2707ea73fbabb5f7f137"
+      "bytes": 13687,
+      "sha256": "6e570d18e73666bc9f8142b93944edb682d716aab9bb0b11ba57c675b710e37a"
     },
     "target": null,
     "target_index": null,
@@ -249,8 +249,12 @@
       "met_seriell_kildeanalyse",
       "met_kildekritikk"
     ],
-    "thinker_ids": [],
-    "works": []
+    "thinker_ids": [
+      "marc_bloch"
+    ],
+    "works": [
+      "The Historian's Craft"
+    ]
   },
   "claim_bank": [
     {
@@ -434,7 +438,8 @@
         "press_catalog"
       ],
       "source_origin": "external",
-      "emne_id": "em_his_kilder_taushet_blindsoner"
+      "emne_id": "em_his_kilder_taushet_blindsoner",
+      "method_id": "met_digital_kildekritikk"
     },
     {
       "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_tall",
@@ -458,7 +463,8 @@
         "press_catalog"
       ],
       "source_origin": "external",
-      "emne_id": "em_his_kilder_taushet_blindsoner"
+      "emne_id": "em_his_kilder_taushet_blindsoner",
+      "method_id": "met_seriell_kildeanalyse"
     },
     {
       "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_foto1945",
@@ -483,7 +489,8 @@
         "photo_open"
       ],
       "source_origin": "external",
-      "emne_id": "em_his_kildekritikk_arkiv_spor"
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "method_id": "met_digital_kildekritikk"
     },
     {
       "claim_id": "claim_criciuma_arquivo_historico_pedro_milanez_quiz_sted",
@@ -510,7 +517,11 @@
         "press_catalog"
       ],
       "source_origin": "external",
-      "emne_id": "em_his_kildekritikk_arkiv_spor"
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "method_id": "met_kildekritikk",
+      "topic_hook_id": "his_kildekritikk",
+      "thinker_id": "marc_bloch",
+      "work": "The Historian's Craft"
     }
   ],
   "story_units": [
