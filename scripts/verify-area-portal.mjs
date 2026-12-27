@@ -65,6 +65,15 @@ for (const file of manifest.files) {
   const payload = readJson("data/runtime/place-open/" + file.entity_id + ".json");
   assert.deepEqual(stable(payload.events),stable(canonical.filter(e=>e.place_id===file.entity_id)), "place payload parity: "+file.entity_id);
 }
+// V55: reviewed Dansens Hus in-house performances.
+const v55 = canonical.filter(e => e.place_id === "dansens_hus_oslo");
+assert.equal(v55.length,54);
+assert.equal(new Set(v55.map(e => e.title)).size,15);
+assert.ok(v55.every(e => e.category === "dans" && e.end === "" && /^https:\/\/www\.dansenshus\.com\/forestillinger\//.test(e.source_url) && /^(Hovedscenen|Studioscenen), Vulkan 1\./.test(e.description)));
+assert.ok(v55.every(e => e.start.slice(5,10) < "03-28" ? e.start.endsWith("+01:00") : e.start.endsWith("+02:00")));
+assert.equal(v55.filter(e => e.title === "Wonder").length,5);
+assert.equal(v55.filter(e => e.title === "BLITZ KIDZ").length,7);
+assert.equal(filterCategory(v55,"stage").length,54);
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
