@@ -294,3 +294,66 @@ test("Tjuvholmen Structures retain photo attribution and eight illustrated Objec
 import "./criciuma-pt-objects.test.mjs";
 
 import "./criciuma-pt-visual-collections.test.mjs";
+
+test("collection photographs expose existing author, license, source and modification for all four visual kinds", async () => {
+  const meta = {
+    creator: "Eksempel-Fotograf",
+    credit: "Eksempelarkivet",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    sourcePage: "https://commons.wikimedia.org/wiki/File:Example.jpg",
+    transformation: "Proporsjonalt utsnitt og WebP-normalisering."
+  };
+  const cases = [
+    {kind:"objects", category:"by", listId:"pcObjectsList"},
+    {kind:"structures", category:"by", listId:"pcCategoryCollectionList"},
+    {kind:"productions", category:"kunst", listId:"pcCategoryCollectionList"},
+    {kind:"historical_events", category:"historie", listId:"pcCategoryCollectionList"}
+  ];
+  for (const {kind, category, listId} of cases) {
+    const item={id:"credit_item", title:"Dokumentert medlem", image:"bilder/example.webp",
+      imageMeta:{...meta}, description:"Kildebasert medlem."};
+    if(kind==="objects") item.objectType="historisk gjenstand";
+    const place={id:"credit_"+kind, category, [kind]:[item]};
+    if(kind==="structures") place.place_card_profile={schema:"history_go_place_card_profile_v2",
+      collection_ids:["people","objects","brands","structures"],reason:"Test av kildebelagt struktur.",verifiedAt:"2026-12-27"};
+    const before=JSON.stringify(place);
+    const w=make(place);await w.HGPlaceCardCollections.apply(place);
+    const list=w.document.getElementById(listId);
+    const row=list.querySelector('[data-visual-round-item="credit_item"]');
+    assert.ok(row,kind);
+    const container=kind==="objects"?row:row.parentElement;
+    assert.ok(container.textContent.includes(meta.credit),kind+" credit");
+    assert.ok(container.textContent.includes(meta.creator),kind+" author");
+    assert.ok(container.textContent.indexOf(meta.credit)<container.textContent.indexOf(meta.creator),kind+" existing credit leads supplemental creator");
+    assert.ok(container.textContent.includes(meta.transformation),kind+" modification");
+    const anchors=Array.from(container.querySelectorAll("a"));
+    const source=anchors.find(a=>a.getAttribute("href")===meta.sourcePage);
+    const license=anchors.find(a=>a.getAttribute("href")===meta.licenseUrl);
+    assert.ok(source,kind+" source link");
+    assert.ok(license,kind+" license link");
+    assert.ok(license.textContent.includes(meta.license));
+    for(const link of [source,license]){
+      assert.equal(link.closest("button"),null,kind+" attribution link must not be inside member button");
+      assert.equal(link.rel,"noopener noreferrer");
+    }
+    assert.equal(JSON.stringify(place),before,kind+" canonical record unchanged");
+  }
+});
+
+test("collection credits do not invent author or unsafe links and metadata-free previews stay unchanged",async()=>{
+  const place={id:"unsafe_credit",category:"historie",historical_events:[
+    {id:"unsafe",title:"Kilde",image:"bilder/unsafe.webp",imageMeta:{credit:"<Kilde>",license:"CC BY 4.0",licenseUrl:"javascript:alert(1)",sourcePage:"javascript:alert(2)",transformation:"Utsnitt <test>"}},
+    {id:"bare",title:"Uten metadata",image:"bilder/bare.webp"}
+  ]};
+  const w=make(place);await w.HGPlaceCardCollections.apply(place);
+  const list=w.document.getElementById("pcCategoryCollectionList");
+  const unsafe=list.querySelector('[data-visual-round-item="unsafe"]').parentElement;
+  assert.ok(unsafe.textContent.includes("<Kilde>"));
+  assert.ok(unsafe.textContent.includes("Utsnitt <test>"));
+  assert.equal(unsafe.querySelector('a[href^="javascript:"]'),null);
+  assert.equal(unsafe.querySelector('test'),null);
+  const bare=list.querySelector('[data-visual-round-item="bare"]');
+  assert.equal(bare.parentElement,list);
+  assert.equal(bare.querySelector(".pc-structure-credit"),null);
+});
