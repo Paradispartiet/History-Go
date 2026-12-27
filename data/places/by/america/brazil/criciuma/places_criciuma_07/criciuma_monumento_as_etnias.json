@@ -4,8 +4,8 @@
   "visual": {
     "designCode": "heritage_miniature"
   },
-  "lat": -28.68055,
-  "lon": -49.3509,
+  "lat": -28.69077921,
+  "lon": -49.38328399,
   "r": 55,
   "category": "historie",
   "year": 1981,
@@ -41,8 +41,8 @@
       "hvorfor Monumento às Etnias hører hjemme i Criciúmas samlede byfortelling"
     ]
   },
-  "coordStatus": "invalid",
-  "coordSource": "criciuma_known_wrong_candidate:official_source_places_monument_in_parque_da_prefeitura",
+  "coordStatus": "verified_geometry",
+  "coordSource": "OSM way 165642089 v3 (ODbL), navngitt monumentpolygon; uavhengige kommunale identitetskilder, fagartikkel og visuelt kontrollert Esri-flyfoto. Innvendig digitalt arealanker i SIRGAS 2000 / UTM 22S.",
   "source_urls": [
     "https://viva.criciuma.sc.gov.br/pontoturistico/16",
     "https://www.openstreetmap.org/way/165642089",
@@ -61,8 +61,8 @@
   "cityId": "criciuma",
   "country": "BR",
   "region": "Santa Catarina",
-  "coordType": "rejected_original_coordinate",
-  "coordNote": "Det gamle kartpunktet ved Parque das Nações er avvist. Åpent kartgrunnlag navngir monumentets bygningsflate i Santa Bárbara og dokumenterer en ganglinje fra Rua Visconde de Cairu via en kartlagt port til det utvendige gangområdet. Portens nåværende åpning og fysisk adgang til Memorial Dino Gorini er ikke bekreftet.",
+  "coordType": "mapped_monument_interior_anchor",
+  "coordNote": "Fem betongplater i et vifteformet kartpolygon ved Parque da Prefeitura. Det geometriske tyngdepunktet ligger utenfor den konkave flaten; i stedet er et deterministisk innvendig anker (polylabel, toleranse 0,01 m) brukt. Det gamle punktet ved Parque das Nações er 3361,9 m unna. Kartpunkt for utendørsmonumentet; Memorial Dino Gorini under bakken er oppført som ute av drift. Ikke oppmålt grense, besøksinngang, gangrute, veivisning eller GPS-innsjekk. Fysisk besøk fortsatt sperret, radius uendret.",
   "fagverk": {
     "schema": "history_go_place_fagverk_v2",
     "level": "full",
@@ -332,7 +332,7 @@
     }
   },
   "locatorType": "poi",
-  "sourceProvider": "legacy_unknown",
+  "sourceProvider": "osm",
   "historical_events": [
     {
       "id": "criciuma_monumento_as_etnias_paneler",
@@ -437,5 +437,9 @@
         "rightsBasis": "original_editorial_vector_art_no_third_party_photo"
       }
     }
-  }
+  },
+  "sourceObjectId": "osm:way:165642089",
+  "geocodeAccuracy": "semantic_anchor",
+  "coordRole": "area_anchor",
+  "coordVerifiedAt": "2026-12-27"
 }
