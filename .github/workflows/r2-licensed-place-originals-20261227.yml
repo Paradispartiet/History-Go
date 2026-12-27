@@ -5,7 +5,7 @@ on:
     paths:
       - '.github/workflows/r2-licensed-place-originals-20261227.yml'
       - 'scripts/r2-licensed-place-originals-20261227.py'
-      - 'tests/test_r2_nature_originals_20261227.py'
+      - 'tests/test_r2_licensed_place_originals_20261227.py'
       - 'docs/R2_LICENSED_PLACE_ORIGINALS_20261227.json'
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
             /.github/workflows/r2-licensed-place-originals-20261227.yml
             /scripts/r2-nature-originals-20261227.py
             /scripts/r2-licensed-place-originals-20261227.py
-            /tests/test_r2_nature_originals_20261227.py
+            /tests/test_r2_licensed_place_originals_20261227.py
             /docs/R2_LICENSED_PLACE_ORIGINALS_20261227.json
             /bilder/kort/structures/aker_brygge_torrdokken_frontenac_wilse_1929.webp
             /bilder/kort/structures/aker_brygge_verkstedhallene_bryggegata_2022.webp
@@ -178,7 +178,7 @@ jobs:
       - name: Exact original artwork inventory (no external writes)
         run: |
           aws s3api put-object --generate-cli-skeleton input | python3 -c 'import json,sys; assert "IfNoneMatch" in json.load(sys.stdin)'
-          python3 tests/test_r2_nature_originals_20261227.py
+          python3 tests/test_r2_licensed_place_originals_20261227.py
           python3 scripts/r2-licensed-place-originals-20261227.py --report "$RUNNER_TEMP/r2-licensed-place-inventory.json"
           git diff --exit-code
       - uses: actions/upload-artifact@v4
@@ -205,7 +205,7 @@ jobs:
             /.github/workflows/r2-licensed-place-originals-20261227.yml
             /scripts/r2-nature-originals-20261227.py
             /scripts/r2-licensed-place-originals-20261227.py
-            /tests/test_r2_nature_originals_20261227.py
+            /tests/test_r2_licensed_place_originals_20261227.py
             /docs/R2_LICENSED_PLACE_ORIGINALS_20261227.json
             /bilder/kort/structures/aker_brygge_torrdokken_frontenac_wilse_1929.webp
             /bilder/kort/structures/aker_brygge_verkstedhallene_bryggegata_2022.webp

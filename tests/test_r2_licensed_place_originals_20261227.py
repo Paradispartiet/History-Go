@@ -44,5 +44,9 @@ class LicensedPlaceMirrorTests(unittest.TestCase):
         self.assertNotIn('  push:',wf)
         self.assertIn('/scripts/r2-nature-originals-20261227.py',wf)
         self.assertIn('IfNoneMatch',wf)
+        self.assertIn('python3 tests/test_r2_licensed_place_originals_20261227.py',wf)
+        self.assertEqual(wf.count('/tests/test_r2_licensed_place_originals_20261227.py'), 2)
+        self.assertIn("'tests/test_r2_licensed_place_originals_20261227.py'", wf)
+        self.assertNotIn('test_r2_nature_originals_20261227.py',wf)
 
 if __name__=='__main__':unittest.main()
