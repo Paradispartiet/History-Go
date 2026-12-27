@@ -88,3 +88,21 @@ test("legacy language keeps explicit root scoping while Phase 6 standard Places 
   assert.match(unifiedSource, /mountPlaceSheetPhase1\(place\)/);
   assert.match(unifiedSource, /dispatchDirectReady\(place, generation\)/);
 });
+
+test("legacy popup renders exact original source diagram separately without accepting remote or unlicensed photos", async () => {
+ const dom = new JSDOM(`<!doctype html><body>${popupMarkup("a")}</body>`, {url:"https://history-go.test/",runScripts:"outside-only",pretendToBeVisual:true});
+ const w=dom.window;
+ const figure={type:"illustration_source",label:"Método",url:"https://example.com/source",previewImage:"bilder/steder/criciuma/sample_v2.webp",previewAlt:"Cinco pontos",credit:"History Go",license:"project_asset",rightsBasis:"original_editorial_vector_art_no_third_party_photo",assetSha256:"a".repeat(64)};
+ const bad={...figure,url:"https://example.com/bad",previewImage:"https://example.com/remote.webp"};
+ const p={id:"criciuma_example",name:"Lugar",externalLinks:[figure,bad]};
+ try {
+  w.showPlacePopup=()=>null;w.showPlacePopup.__hgPlacePopupV2=true;
+  w.LEKSIKON_BY_PLACE={[p.id]:[]};w.HGStories={byPlace:{[p.id]:[]}};w.LESESPOR=[];w.HG_PLACE_OPEN_LANGUAGE={[p.id]:null};w.HG_I18N={getLang:()=>"pt",localizePlace:x=>x};
+  w.eval(tabsSource);w.HGPlacePopupTabs.decoratePopup(p,w.document.getElementById("a"));
+  await new Promise(resolve=>w.setTimeout(resolve,40));
+  const fig=w.document.querySelector(".pc-sheet-editorial-illustrations");assert.ok(fig);
+  assert.match(fig.textContent,/Ilustrações explicativas/);assert.match(fig.textContent,/não é fotografia/);
+  assert.equal(fig.querySelectorAll("img").length,1);assert.equal(fig.querySelector("img").getAttribute("src"),figure.previewImage);
+  assert.equal(fig.querySelector("img").getAttribute("alt"),figure.previewAlt);
+ } finally {w.close();}
+});
