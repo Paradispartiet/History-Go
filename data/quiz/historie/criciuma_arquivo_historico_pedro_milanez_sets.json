@@ -56,8 +56,12 @@
       "met_seriell_kildeanalyse",
       "met_kildekritikk"
     ],
-    "thinker_ids": [],
-    "works": [],
+    "thinker_ids": [
+      "marc_bloch"
+    ],
+    "works": [
+      "The Historian's Craft"
+    ],
     "source_review_status": "reviewed",
     "existing_quiz_audit": {
       "searched_paths": [
@@ -711,7 +715,7 @@
           ],
           "answer": "Prøv stavemåter og sjekk skannede sider der det er mulig",
           "answerIndex": 0,
-          "question_type": "theory",
+          "question_type": "analysis",
           "knowledge": "OCR kan feiltolke skrift; et tomt søk avkrefter ikke omtale.",
           "difficulty": 3,
           "emne_id": "em_his_kilder_taushet_blindsoner",
@@ -740,7 +744,12 @@
           "concept_ids": [],
           "term_ids": [],
           "knowledge_contract_version": 1,
-          "knowledge_link_status": "linked"
+          "knowledge_link_status": "linked",
+          "method_id": "met_digital_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json"
+          ]
         },
         {
           "id": "quiz_criciuma_arquivo_historico_pedro_milanez_tall",
@@ -799,7 +808,7 @@
           ],
           "answer": "Sjekk datolinjene og sidene i aprilpakken",
           "answerIndex": 2,
-          "question_type": "theory",
+          "question_type": "analysis",
           "knowledge": "Månedspakken er en katalogenhet og sier ikke hvem som utga hva hver kalenderdag.",
           "difficulty": 3,
           "emne_id": "em_his_kilder_taushet_blindsoner",
@@ -822,7 +831,12 @@
           "concept_ids": [],
           "term_ids": [],
           "knowledge_contract_version": 1,
-          "knowledge_link_status": "linked"
+          "knowledge_link_status": "linked",
+          "method_id": "met_seriell_kildeanalyse",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json"
+          ]
         },
         {
           "id": "quiz_criciuma_arquivo_historico_pedro_milanez_foto1945",
@@ -881,7 +895,7 @@
           ],
           "answer": "Rettighetene og krediteringskravene for det bestemte bildet",
           "answerIndex": 0,
-          "question_type": "theory",
+          "question_type": "analysis",
           "knowledge": "Nettvisning alene er ikke en lisens for videre spredning.",
           "difficulty": 3,
           "emne_id": "em_his_kildekritikk_arkiv_spor",
@@ -910,7 +924,12 @@
           "concept_ids": [],
           "term_ids": [],
           "knowledge_contract_version": 1,
-          "knowledge_link_status": "linked"
+          "knowledge_link_status": "linked",
+          "method_id": "met_digital_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json"
+          ]
         },
         {
           "id": "quiz_criciuma_arquivo_historico_pedro_milanez_sted",
@@ -981,7 +1000,7 @@
           ],
           "answer": "Henvis til den aktuelle avisutgaven og siden, ikke søketreffet alene",
           "answerIndex": 1,
-          "question_type": "theory",
+          "question_type": "analysis",
           "knowledge": "OCR kan hjelpe deg til riktig side, men avissiden er belegget for innholdet.",
           "difficulty": 3,
           "emne_id": "em_his_kildekritikk_arkiv_spor",
@@ -1010,7 +1029,22 @@
           "concept_ids": [],
           "term_ids": [],
           "knowledge_contract_version": 1,
-          "knowledge_link_status": "linked"
+          "knowledge_link_status": "linked",
+          "method_id": "met_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json"
+          ],
+          "topic_hook_id": "his_kildekritikk",
+          "thinker_id": "marc_bloch",
+          "thinker_name": "Marc Bloch",
+          "work": "The Historian's Craft",
+          "theory_ref": {
+            "topic_hook_id": "his_kildekritikk",
+            "thinker_id": "marc_bloch",
+            "work": "The Historian's Craft",
+            "why_it_helps": "Blochs arbeid med historiske spor og kildekritikk gir et faglig grunnlag for å skille et søketreff fra selve kilden: OCR leder til avissiden, mens dokumentert utgave og side gjør påstanden etterprøvbar."
+          }
         }
       ]
     }
