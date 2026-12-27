@@ -92,6 +92,14 @@ assert.equal(visible57.length, 41);
 for (const start of ["2027-03-05T20:00:00+01:00", "2027-04-24T20:00:00+02:00"]) {
   assert.equal(new Set(visible57.filter(e => e.start === start).map(e => e.title)).size, 2);
 }
+// V58: Folketeateret's individually scheduled musicals.
+const folk58 = canonical.filter(e => e.place_id === "folketeateret" && e.verified_at === "2026-12-27");
+assert.equal(folk58.length, 62);
+assert.equal(new Set(folk58.map(e => e.start)).size, 62);
+assert.ok(folk58.every(e => e.source_url.startsWith("https://www.folketeateret.no/forestilling/") && e.start.endsWith(e.start.slice(0,10) < "2027-03-28" || e.start.slice(0,10) >= "2027-10-31" ? "+01:00" : "+02:00")));
+assert.equal(filterCategory(folk58, "stage").length, 62);
+assert.equal(selectEvents(folk58, new Date("2027-01-01T00:00:00Z"), ["folketeateret"]).length, 62);
+assert.deepEqual(folk58.filter(e => e.start.startsWith("2027-04-17")).map(e => e.start).sort(), ["2027-04-17T14:30:00+02:00", "2027-04-17T19:30:00+02:00"]);
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
