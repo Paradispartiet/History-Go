@@ -1,0 +1,47 @@
+name: Pages built capacity audit (read only)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pages-built-capacity-audit.yml'
+      - 'scripts/pages-built-capacity-report.py'
+      - 'tests/test_pages_built_capacity_report.py'
+      - 'docs/R2_CAPACITY_RECOVERY_20261227.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      # Same checkout and Jekyll action revisions observed in the actual
+      # failed Pages build 52103822571. No Pages deployment permissions.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Unit test measurement and archive safety
+        run: python3 tests/test_pages_built_capacity_report.py
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697
+        with:
+          source: .
+          destination: ./_site
+          future: false
+          verbose: false
+      - name: Produce the exact Pages-format tar and measure local ZIP
+        run: |
+          set -euo pipefail
+          tar --dereference --hard-dereference --directory "_site" -cf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
+          python3 scripts/pages-built-capacity-report.py --archive "$RUNNER_TEMP/artifact.tar" --report "$RUNNER_TEMP/pages-built-capacity.json"
+          rm "$RUNNER_TEMP/artifact.tar"
+      - name: Upload report only (never a deployable Pages artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-built-capacity-report
+          path: ${{ runner.temp }}/pages-built-capacity.json
+          retention-days: 7

@@ -17,7 +17,9 @@
 - Existing exact-batch upload guard remains untouched.
 
 ## Tasks
-- [ ] Implement `scripts/r2-capacity-preflight.py` and `tests/test_r2_capacity_preflight.py`: inventory current tracked images under bilder, verify blob and SHA-256, reconcile exact historic/approved paths, reject malformed/overlapping/stale evidence, report bytes by state and group and ranked review queue. Report measured budget and fail with exit code 2 on `--require-capacity` if above target.
-- [ ] Add PR-only read-only capacity CI; test independent of credentials or external requests. Record current actual head, exact count and measured budget in PR. No deployment on merge until artifact has a valid capacity remedy.
-- [ ] Run existing upload authorization regression tests plus new tests; review counts and exact diffs.
+- [x] Implement `scripts/r2-capacity-preflight.py` and `tests/test_r2_capacity_preflight.py`: inventory current tracked images under bilder, verify blob and SHA-256, reconcile exact historic/approved paths, reject malformed/overlapping/stale evidence, report bytes by state and group and ranked review queue. Report measured budget and fail with exit code 2 on `--require-capacity` if above target.
+- [x] Add PR-only read-only capacity CI; test independent of credentials or external requests. Record current actual head, exact count and measured budget in PR. No deployment on merge until artifact has a valid capacity remedy.
+- [x] Run existing upload authorization regression tests plus new tests; review counts and exact diffs.
 - [ ] Subsequent stages: rights review of large groups, run existing batch15 exact approved mirror, verify permanent distribution origin and tested fallback, then separately enable only verified exact paths and measure actual build. Do not turn a historic report into authorization.
+
+- [x] Add `scripts/pages-built-capacity-report.py` with archive safety tests and the separate PR-only pinned Jekyll build audit workflow. Measure real tar and local ZIP, never upload full Pages artifact. Only report JSON is retained; no claim of live publication.

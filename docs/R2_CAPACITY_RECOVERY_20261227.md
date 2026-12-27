@@ -59,3 +59,28 @@ because a literal search does not find them.
 
 **State:** no new R2 writes, no Pages exclusions, no runtime activation,
 app address or plan changes. No physical iPad acceptance is asserted.
+
+## Actual build-package audit (read only)
+The earlier Pages build log for run 52103822571 records the exact
+`jekyll-build-pages@v1` revision 44a6e6beabd48582f863aeeb6cb2151cc1716697,
+followed by `upload-pages-artifact@v3` creating a single uncompressed tar
+(`--dereference --hard-dereference --exclude=.git --exclude=.github`),
+and the artifact uploader applying ZIP DEFLATE level 6. Its service-uploaded
+archive measured 1,398,683,847 bytes.
+
+`.github/workflows/pages-built-capacity-audit.yml` uses that actual pinned
+Jekyll builder on the PR checkout, creates a real tar from its generated
+site (not a Git tree estimate), measures an equivalent local ZIP at level 6,
+and uploads only the small JSON report listing each actual archive member,
+byte size, groups and largest files. This measures the build byte count
+without another huge service upload, and deliberately distinguishes local
+equivalent compression from actual service-uploaded bytes. It never
+calls deploy-pages, modifies repository settings, changes checking
+permissions, buys capacity or excludes files. A capacity fail is a result
+of the audit, **not** approval to publish or alter the quality gates.
+
+Fresh source audit on descendant main `ba3107be794d7fda919064fba6159d50f6311948`
+contains 3,722 tracked images / 1,311,102,131 bytes: the two newly merged
+Holmenkollen portraits add 2,319,692 bytes. R2 receipt/approval counts are
+unchanged. The 1,398,683,847-byte measurement remains the prior actual
+service-uploaded archive, not a claim about the descendant's output.
