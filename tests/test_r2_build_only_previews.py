@@ -212,6 +212,28 @@ class PreviewTests(unittest.TestCase):
             self.assertEqual(decoded.size,(900,600))
             self.assertEqual(decoded.getchannel("A").getextrema(),(160,160))
 
+    def test_map_preview_keeps_transparency_and_full_frame(self):
+        path = "bilder/kart/steder/example.webp"
+        source, dest = self.root / path, self.site / path
+        source.parent.mkdir(parents=True)
+        dest.parent.mkdir(parents=True)
+        im = Image.effect_noise((512, 320), 8).convert("RGBA")
+        im.putalpha(Image.new("L", im.size, 170))
+        im.save(source,format="WEBP",lossless=True)
+        raw = source.read_bytes()
+        dest.write_bytes(raw)
+        row = {"path": path, "group": "map_display", "bytes": len(raw),
+               "sha256": hashlib.sha256(raw).hexdigest(),
+               "git_blob": hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest(),
+               "same_format_candidate_only": True,
+               "approved_for_upload": False, "approved_for_pages_exclusion": False}
+        self.m.apply_preview(self.root,self.site,self.doc | {"rows":[row]})
+        self.assertEqual(source.read_bytes(),raw)
+        with Image.open(dest) as decoded:
+            self.assertEqual(decoded.format,"WEBP")
+            self.assertEqual(decoded.size,(384,240))
+            self.assertEqual(decoded.getchannel("A").getextrema(),(170,170))
+
     def test_changed_site_or_source_fails_before_write(self):
         self.dest.write_bytes(b"changed")
         with self.assertRaises(ValueError):
