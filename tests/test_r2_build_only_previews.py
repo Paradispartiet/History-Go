@@ -168,6 +168,29 @@ class PreviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.m.encode_preview(stream.getvalue(), "jpeg_display", ".jpg")
 
+    def test_medium_webp_display_is_candidate_only(self):
+        path = "bilder/steder/example.webp"
+        source, dest = self.root / path, self.site / path
+        source.parent.mkdir(parents=True)
+        dest.parent.mkdir(parents=True)
+        im = Image.effect_noise((1200, 800), 8).convert("RGB")
+        im.save(source, format="WEBP", lossless=True)
+        raw = source.read_bytes()
+        dest.write_bytes(raw)
+        row = {"path": path, "group": "webp_medium", "bytes": len(raw),
+               "sha256": hashlib.sha256(raw).hexdigest(),
+               "git_blob": hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest(),
+               "same_format_candidate_only": True,
+               "approved_for_upload": False, "approved_for_pages_exclusion": False}
+        for bad in [row | {"same_format_candidate_only":False}, row | {"path":"bilder/kart/test.webp"}]:
+            with self.assertRaises(ValueError):
+                self.m.apply_preview(self.root, self.site, self.doc | {"rows":[bad]})
+        self.m.apply_preview(self.root,self.site,self.doc | {"rows":[row]})
+        self.assertEqual(source.read_bytes(),raw)
+        with Image.open(dest) as im:
+            self.assertEqual(im.format,"WEBP")
+            self.assertEqual(im.size,(900,600))
+
     def test_changed_site_or_source_fails_before_write(self):
         self.dest.write_bytes(b"changed")
         with self.assertRaises(ValueError):
