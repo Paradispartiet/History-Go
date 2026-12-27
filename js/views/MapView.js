@@ -273,6 +273,24 @@
       return true;
     }
 
+    // An already settled camera at the exact target and sufficient zoom has
+    // completed its navigation. A no-op flyTo may not emit a usable moveend
+    // (observed when tapping a centered place marker). Keep the event-driven
+    // wait for every real move, including a lower zoom or moving camera.
+    const center = map.getCenter?.();
+    const centerLon = Number(center?.lng ?? center?.lon);
+    const centerLat = Number(center?.lat);
+    const zoom = Number(map.getZoom?.());
+    const exactCenter = Number.isFinite(centerLon) && Number.isFinite(centerLat)
+      && Math.abs(centerLon - place.lon) <= 0.000001
+      && Math.abs(centerLat - place.lat) <= 0.000001;
+    if (exactCenter && Number.isFinite(zoom) && zoom >= 16 && map.isMoving?.() === false) {
+      cancelPendingPlaceNavigation();
+      if (typeof window.openPlaceCard !== "function") return false;
+      void window.openPlaceCard(place);
+      return true;
+    }
+
     hidePlaceCardForMap();
 
     const pending = { place, id: String(place.id || "") };
