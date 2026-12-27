@@ -149,3 +149,22 @@ test("image credits reject unsafe links, escape text and never reuse main attrib
   assert.doesNotMatch(dom.window.document.body.textContent, /Ingen brukerrettede kilder/);
   dom.window.close();
 });
+
+test("original explanatory figures have a separate, safely gated source-gallery lane, never labelled documentary photographs", () => {
+ const dom=new JSDOM('<!doctype html><head></head><body></body>',{url:"https://history-go.test/",runScripts:"outside-only"});
+ try {
+ dom.window.eval(runtimeSource);
+ const figure={type:"illustration_source",label:"Five-point sampling diagram",url:"https://example.com/research",previewImage:"bilder/steder/criciuma/sampling_v2.webp",previewAlt:"Five sample sites, not a map",credit:"History Go · original diagram",license:"project_asset",rightsBasis:"original_editorial_vector_art_no_third_party_photo",assetSha256:"a".repeat(64)};
+ const photo={type:"image_source",label:"Documentary photo",url:"https://example.com/photo",previewImage:"bilder/objects/example/photo.webp",previewAlt:"Photo",credit:"Photographer",license:"CC BY 4.0"};
+ const unsafe=[{...figure,url:"https://example.com/unsafe",previewImage:"https://example.com/remote.webp"},{...figure,url:"https://example.com/missing-rights",rightsBasis:"unknown"},{...figure,url:"https://example.com/missing-hash",assetSha256:""},{...photo,url:"https://example.com/unlicensed",license:"project_asset"}];
+ dom.window.document.body.innerHTML=dom.window.HGPlaceSheetSections.sources.renderHtml({id:"criciuma_example",externalLinks:[figure,photo,...unsafe]});
+ const root=dom.window.document.querySelector(".pc-sheet-editorial-illustrations");assert.ok(root);
+ assert.match(root.textContent,/ikke fotografi/i);
+ assert.equal(root.querySelectorAll("img").length,1);
+ assert.equal(root.querySelector("img").getAttribute("src"),figure.previewImage);
+ assert.equal(root.querySelector("img").getAttribute("alt"),figure.previewAlt);
+ const doc=dom.window.document.querySelector(".pc-sheet-documentary-photos");assert.equal(doc.querySelectorAll("img").length,1);
+ assert.equal(doc.querySelector("img").getAttribute("src"),photo.previewImage);
+ assert.equal(dom.window.document.querySelectorAll("img").length,2);
+ } finally {dom.window.close();}
+});

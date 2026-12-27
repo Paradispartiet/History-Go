@@ -67,6 +67,17 @@
     return /^bilder\/objects\/[a-z0-9_/-]+\.webp$/i.test(src) && !src.includes("..") ? src : "";
   }
 
+  // A separately typed, original local explanatory figure is not a documentary photograph.
+  function safeLocalSourceIllustration(value) {
+    const src = text(value);
+    return /^bilder\/(?:illustrasjoner\/places|steder\/criciuma)\/[a-z0-9_-]+\.webp$/i.test(src) ? src : "";
+  }
+  function editorialSource(link) {
+    return link.type === "illustration_source" && !!link.previewImage && !!link.credit
+      && link.license === "project_asset" && link.rightsBasis === "original_editorial_vector_art_no_third_party_photo"
+      && /^[a-f0-9]{64}$/i.test(link.assetSha256 || "");
+  }
+
   function section(title, body, extraClass = "") {
     if (!text(body)) return "";
     return `<section class="hg-section hg-place-section hg-place-tab-section ${esc(extraClass)}"><h3>${esc(title)}</h3>${body}</section>`;
@@ -359,10 +370,12 @@
       type: text(link?.type || "source"),
       label: text(link?.label || link?.title),
       url: safeHttpsUrl(link?.url),
-      previewImage: safeLocalSourcePhoto(link?.previewImage),
+      previewImage: text(link?.type) === "illustration_source" ? safeLocalSourceIllustration(link?.previewImage) : safeLocalSourcePhoto(link?.previewImage),
       previewAlt: text(link?.previewAlt),
       credit: text(link?.credit),
-      license: text(link?.license)
+      license: text(link?.license),
+      rightsBasis: text(link?.rightsBasis),
+      assetSha256: text(link?.assetSha256)
     }));
     const beforeAfterLinks = [
       ...strings(place?.for_na?.sources || place?.for_na?.kilder || place?.for_na?.source),
@@ -378,9 +391,16 @@
       `<p class="hg-place-source-photo-note">Dokumenterte fotografier – ikke en ferdig Objects-samling.</p><div class="hg-place-source-photo-grid">${localPhotos.map(link => `
         <figure class="hg-place-source-photo"><img src="${esc(link.previewImage)}" alt="${esc(link.previewAlt || link.label)}" loading="lazy" decoding="async">
         <figcaption><strong>${esc(link.label)}</strong><span>${esc(link.credit)} · ${esc(link.license)}</span><a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">Åpne originalkilde ↗</a></figcaption></figure>`).join("")}</div>`, "hg-place-source-photo-section") : "";
+    const figures = links.filter(editorialSource);
+    const pt = global.HG_I18N?.getLang?.() === "pt";
+    const localLabel = (nb, portuguese) => pt ? portuguese : nb;
+    const illustrationHtml = figures.length ? section(localLabel("Fagillustrasjoner", "Ilustrações explicativas"),
+      `<p class="hg-place-source-photo-note">${localLabel("Original fagillustrasjon – ikke fotografi eller kart.", "Ilustração explicativa original – não é fotografia nem mapa.")}</p><div class="hg-place-source-photo-grid">${figures.map(figure => `
+        <figure class="hg-place-source-photo"><img src="${esc(figure.previewImage)}" alt="${esc(figure.previewAlt || figure.label)}" loading="lazy" decoding="async">
+        <figcaption><strong>${esc(figure.label)}</strong><span>${esc(figure.credit)}</span><a href="${esc(figure.url)}" target="_blank" rel="noopener noreferrer">${localLabel("Åpne fagkilden", "Abrir a fonte científica")} ↗</a></figcaption></figure>`).join("")}</div>`, "pc-sheet-editorial-illustrations") : "";
     const activePhotoCredits = renderActivePhotoCredits(place);
     const activePhotoHtml = activePhotoCredits ? section("Bildekreditering", `<ul>${activePhotoCredits}</ul>`) : "";
-    return activePhotoHtml + photoHtml + (labels.length ? section("Kilder i stedprofilen", `<ul>${labels.map(label => `<li>${esc(label)}</li>`).join("")}</ul>`) : "")
+    return activePhotoHtml + photoHtml + illustrationHtml + (labels.length ? section("Kilder i stedprofilen", `<ul>${labels.map(label => `<li>${esc(label)}</li>`).join("")}</ul>`) : "")
       + (links.length ? section("Kilder og eksterne oppslag", `<div class="hg-place-source-link-list">${links.map(link => `<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(link.label || link.url)}</strong><span>${esc(humanize(link.type))} ↗</span></a>`).join("")}</div>`) : "")
       || `<div class="hg-place-tab-empty">Ingen brukerrettede kilder er registrert for dette stedet ennå.</div>`;
   }

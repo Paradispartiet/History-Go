@@ -63,7 +63,7 @@ test('new bundle is reproducible and fallback loaders share the same cache versi
  const files=buildSync({entryPoints:[path.resolve(root,'js/ui/place-unified-surface.ts')],outdir:path.resolve(root,'dist/web'),bundle:true,write:false,format:'iife',target:['es2019'],platform:'browser',sourcemap:true,minify:false,logLevel:'silent'}).outputFiles;
  for(const file of files){assert.deepEqual(Buffer.from(file.contents),fs.readFileSync(file.path),'generated '+path.basename(file.path));}
  const config=read('js/config.js'),status=read('js/ui/place-card-status-surface.js'),app=read('js/app.js'),index=read('index.html');
- const bundle='dist/web/place-unified-surface.js?v=20261216-sources-popup2-details-pt2-media-pt1-remount1-place-label-v922';
+ const bundle='dist/web/place-unified-surface.js?v=20261216-sources-popup2-details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984';
  const onsite='js/ui/place-onsite-surface.js?v=20261225-unified-area-v14-place-label-v922';
  assert.ok(config.includes(bundle)&&status.includes(bundle));assert.ok(app.includes(onsite)&&status.includes(onsite));
  assert.match(index,/js\/config\.js\?v=[^"]*media-pt1[^"]*place-label-v922/);assert.match(index,/js\/app\.js\?v=[^"]*media-pt1[^"]*motes-alias1[^"]*place-label-v922/);

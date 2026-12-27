@@ -2,7 +2,7 @@ import { resolvePlaceKnowledgeContext } from "../place-section-context";
 
 type SourceLike = Record<string, any>;
 type PlaceLike = Record<string, any>;
-type SourceLink = { type: string; label: string; url: string; previewImage?: string; previewAlt?: string; credit?: string; license?: string };
+type SourceLink = { type: string; label: string; url: string; previewImage?: string; previewAlt?: string; credit?: string; license?: string; rightsBasis?: string; assetSha256?: string };
 
 type PlaceSheetSourcesApi = {
   renderHtml: (place: PlaceLike, articles?: SourceLike[]) => string;
@@ -13,6 +13,7 @@ type PlaceSheetSourcesRuntime = Window & typeof globalThis & {
   PLACES?: PlaceLike[];
   HGPlaceOpen?: { getPlace?: (place: unknown) => PlaceLike | null };
   HG_I18N?: {
+    getLang?: () => string;
     localizePlace?: (place: PlaceLike) => PlaceLike | null | undefined;
     localizeMediaLabel?: (place: PlaceLike, asset: string, field: string) => unknown;
     hasMediaLabels?: (place: PlaceLike) => boolean;
@@ -69,6 +70,18 @@ function safeLocalSourcePhoto(value: unknown): string {
 }
 
 const sourcePhotoLicenses = new Set(["CC BY-SA 4.0", "CC BY-SA 3.0", "CC BY 4.0", "CC0 1.0"]);
+// Original explanatory graphics are distinct from openly licensed documentary photos.
+// Never use this lane to fetch or relabel an external photograph.
+function safeLocalSourceIllustration(value: unknown): string {
+  const src = text(value);
+  return /^bilder\/(?:illustrasjoner\/places|steder\/criciuma)\/[a-z0-9_-]+\.webp$/i.test(src) ? src : "";
+}
+function editorialSource(link: SourceLink): boolean {
+  return link.type === "illustration_source" && !!link.previewImage && !!link.credit
+    && link.license === "project_asset" && link.rightsBasis === "original_editorial_vector_art_no_third_party_photo"
+    && /^[a-f0-9]{64}$/i.test(link.assetSha256 || "");
+}
+
 
 function uniqueBy<T>(values: T[], key: (value: T) => string): T[] {
   const seen = new Set<string>();
@@ -139,10 +152,12 @@ function renderSourceView(place: PlaceLike, articles: SourceLike[] = []): string
     type: text(link?.type || "source"),
     label: text(link?.label || link?.title),
     url: safeHttpsUrl(link?.url),
-    previewImage: safeLocalSourcePhoto(link?.previewImage),
+    previewImage: text(link?.type) === "illustration_source" ? safeLocalSourceIllustration(link?.previewImage) : safeLocalSourcePhoto(link?.previewImage),
     previewAlt: text(link?.previewAlt),
     credit: text(link?.credit),
-    license: text(link?.license)
+    license: text(link?.license),
+    rightsBasis: text(link?.rightsBasis),
+    assetSha256: text(link?.assetSha256)
   }));
   const beforeAfterLinks: SourceLink[] = [
     ...comparisonSources.filter(value => /^https:\/\//i.test(value)),
@@ -152,6 +167,10 @@ function renderSourceView(place: PlaceLike, articles: SourceLike[] = []): string
   const links: SourceLink[] = uniqueBy([...configuredLinks, ...beforeAfterLinks].filter(link => link.url), link => link.url);
   const photos = links.filter(link =>
     link.type === "image_source" && link.previewImage && link.credit && sourcePhotoLicenses.has(link.license));
+  const illustrations = links.filter(editorialSource);
+  const portuguese = runtime.HG_I18N?.getLang?.() === "pt";
+  const figureLabel = (nb: string, pt: string) => portuguese ? pt : nb;
+
 
   return `
     <section class="hg-section hg-place-sources-section pc-sheet-canonical-sources" data-hg-place-sheet-owner="sources">
@@ -168,6 +187,15 @@ function renderSourceView(place: PlaceLike, articles: SourceLike[] = []): string
               <span>${escapeHtml(photo.credit)} · ${escapeHtml(photo.license)}</span>
               <a href="${escapeHtml(photo.url)}" target="_blank" rel="noopener noreferrer">Åpne originalkilde ↗</a>
             </figcaption>
+          </figure>`).join("")}</div>
+      </section>` : ""}
+      ${illustrations.length ? `<section class="hg-section hg-place-section hg-place-tab-section pc-sheet-editorial-illustrations">
+        <h4>${figureLabel("Fagillustrasjoner", "Ilustrações explicativas")}</h4>
+        <p class="hg-place-source-photo-note">${figureLabel("Original fagillustrasjon – ikke fotografi eller kart.", "Ilustração explicativa original – não é fotografia nem mapa.")}</p>
+        <div class="hg-place-source-photo-grid">${illustrations.map(figure => `
+          <figure class="hg-place-source-photo">
+            <img src="${escapeHtml(figure.previewImage)}" alt="${escapeHtml(figure.previewAlt || figure.label)}" loading="lazy" decoding="async">
+            <figcaption><strong>${escapeHtml(figure.label)}</strong><span>${escapeHtml(figure.credit)}</span><a href="${escapeHtml(figure.url)}" target="_blank" rel="noopener noreferrer">${figureLabel("Åpne fagkilden", "Abrir a fonte científica")} ↗</a></figcaption>
           </figure>`).join("")}</div>
       </section>` : ""}
       ${labels.length ? `<section class="hg-section hg-place-section hg-place-tab-section"><h4>Kilder i stedprofilen</h4><ul class="hg-place-source-list">${labels.map(label => `<li>${escapeHtml(label)}</li>`).join("")}</ul></section>` : ""}
