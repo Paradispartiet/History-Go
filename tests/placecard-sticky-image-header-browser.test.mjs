@@ -47,7 +47,7 @@ html,body{margin:0;background:#111;color:white;font-family:system-ui;}
 <div id="pcMeta" class="pc-meta"><button class="pc-category-meta" type="button">MEDIER · 1980–1999</button>
 <button class="pc-epoke" type="button">Epoke: Kommersialisering, kabel og konkurranse</button></div>
 <div id="pcStatusBar" class="pc-status-bar"><button class="pc-progress-status-line" type="button">Ta quiz</button></div>
-</div></div></div></div>
+</div></div></div></div></div>
 <nav class="pc-sheet-section-nav"><button type="button">Om</button><button type="button">Fortellinger</button></nav>
 <div class="pc-sheet-intro"><p id="pcDesc">Historisk beskrivelse</p></div>
 <div class="pc-sheet-hero-media" data-hg-place-sheet-media><section class="pc-sheet-about" data-hg-place-sheet-about="1"><section class="pc-sheet-canonical-about" data-hg-place-sheet-owner="about"><h3><span>Om stedet</span><button id="pcReaderToggle" class="pc-reader-toggle" type="button">Lyd</button></h3><p>Langt historisk innhold</p></section></section></div>
@@ -123,7 +123,7 @@ try {
         const hit=document.elementFromPoint((badge.left+badge.right)/2,(badge.top+badge.bottom)/2);
         const art=document.querySelector(".pc-map-logo"),hero=document.querySelector(".pc-sheet-hero"),about=document.querySelector('[data-hg-place-sheet-owner="about"]');
         return {wrapper,visible,badge,people,logo,title:r("#pcTitle"),hit:Boolean(hit?.closest("#pcBadgesIcon")),number:document.querySelectorAll(".pc-map-logo").length,
-          outside:!hero.contains(art),adjacent:about.nextElementSibling===art,afterAbout:logo.top>=r('[data-hg-place-sheet-owner="about"]').bottom-1,
+          outside:!hero.contains(art)&&hero.parentElement===art.closest(".pc-sheet-shell")&&art.closest(".pc-sheet-hero-media")?.parentElement===hero.parentElement,adjacent:about.nextElementSibling===art,afterAbout:logo.top>=r('[data-hg-place-sheet-owner="about"]').bottom-1,
           inFlow:getComputedStyle(art).position==="relative",
           artWithinCard:logo.left>=r("#placeCard").left-1&&logo.right<=r("#placeCard").right+1};
       });

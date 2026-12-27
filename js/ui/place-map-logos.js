@@ -59,7 +59,7 @@
     // existing section. Never fall back to the sticky hero or title cluster.
     const about = shell.querySelector("[data-hg-place-sheet-about]");
     const anchor = about?.querySelector('[data-hg-place-sheet-owner="about"]');
-    if (!about || about.hidden || !anchor || anchor.hidden || !about.contains(anchor)) return null;
+    if (!about || about.hasAttribute("hidden") || !anchor || anchor.hasAttribute("hidden") || !about.contains(anchor)) return null;
     return { id, anchor };
   }
   function sync() {
