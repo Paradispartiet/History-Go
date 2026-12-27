@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Disse lastes fra app-entry for å slippe å gjøre index.html mer skjør.
     await safeRun("loadBootFast", () => loadScriptOnce("js/boot-fast.js"));
-    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261214-quiz-target1"));
+    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261214-quiz-target1-centered-place-v987"));
     await safeRun("loadAppRouter", () => loadScriptOnce("js/router/AppRouter.js"));
 
     // Critical boot gjør bare index brukbar: kart + places_index + markører.
