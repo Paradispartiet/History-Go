@@ -321,10 +321,51 @@ function registrySourceStatus(sources: JsonObject[]): 'draft' | 'reviewed' | 'ca
   return sources.some((source) => source.source_type !== 'history_go_quiz_source') ? 'reviewed' : 'draft';
 }
 
+
+const FILM_REFERENCE_DELIVERY = 'data/quiz/film_tv/film_tv_subject_pathways_v1.json';
+async function approvedFilmReferenceDelivery(manifest: JsonObject): Promise<Map<string, JsonObject> | null> {
+  const entries = Array.isArray(manifest.subjectPackages) ? manifest.subjectPackages : [];
+  const entry = entries.find((row: JsonObject) => row.file === FILM_REFERENCE_DELIVERY);
+  if (!entry) return null;
+  if (entry.status !== 'active' || entry.subjectId !== 'film_tv' || entry.packageKind !== 'subject_pathway') {
+    throw new Error('Invalid Film reference delivery manifest authorization');
+  }
+  const delivery = await readJson<JsonObject>(path.join(ROOT, FILM_REFERENCE_DELIVERY));
+  if (delivery.status !== 'canonical' || delivery.subject_id !== 'film_tv'
+      || delivery.production_context?.canonical_reference_delivery !== true) throw new Error('Invalid Film reference delivery package');
+  const bindings = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_assessment_completion25_candidate_v1.json'));
+  const expected = new Map<string, JsonObject>(bindings.units.flatMap((unit: JsonObject) => unit.questions).map((q: JsonObject) => [q.id,q]));
+  const scope = Object.values(await subjectCanonicalRegistries());
+  const registries = await Promise.all([UNIT_REGISTRY_PATH,...scope.map(config => path.join(KNOWLEDGE_ROOT,clean(config.knowledge_units)))].map(file => readJson<JsonObject>(file)));
+  const owners = new Map<string, JsonObject>();
+  for (const unit of registries.flatMap(registry => registry.units)) {
+    if (owners.has(unit.knowledge_unit_id)) throw new Error('Duplicate Film reference owner');
+    owners.set(unit.knowledge_unit_id, unit);
+  }
+  const questions = collectQuestions(delivery, FILM_REFERENCE_DELIVERY);
+  if (expected.size !== 25 || questions.length !== 25 || new Set(questions.map(row=>row.question.id)).size !== 25) throw new Error('Invalid Film delivery count');
+  for (const {question: q} of questions) {
+    const bound = expected.get(q.id), owner = owners.get(q.primary_knowledge_unit_id);
+    if (!bound || !owner || q.primary_knowledge_unit_id !== bound.primary_knowledge_unit_id
+        || q.subject_id !== owner.subject_id || q.categoryId !== 'film_tv'
+        || !Array.isArray(q.source) || !q.source.some((source: JsonObject) => /^https:\/\//.test(clean(source.url)) && clean(source.claim_basis))
+        || knowledgeText(q) !== owner.canonical_claim || q.question !== bound.question
+        || q.answer !== bound.answer || q.emne_id !== bound.emneId
+        || !isDeepStrictEqual(q.knowledge_unit_ids,bound.knowledge_unit_ids)
+        || !isDeepStrictEqual(q.concept_ids,bound.concept_ids) || !isDeepStrictEqual(q.term_ids,bound.term_ids)
+        || !Array.isArray(q.options) || q.options[q.answerIndex] !== q.answer
+        || (owner.subject_id !== 'film_tv' && owner.knowledge_unit_id !== 'ku_litteratur_fortelleren_er_den_tekst_025e0ab87f')) {
+      throw new Error('Film reference delivery owner or claim drift: '+q.id);
+    }
+  }
+  return owners;
+}
+
 async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report: JsonObject }> {
   const changedFiles: string[] = [];
   const quizManifest = await readJson<JsonObject>(QUIZ_MANIFEST);
   const files = manifestFiles(quizManifest);
+  const filmReferenceOwners = files.includes(FILM_REFERENCE_DELIVERY) ? await approvedFilmReferenceDelivery(quizManifest) : null;
   const fileData = new Map<string, JsonObject | JsonObject[]>();
   const rows: QuestionRow[] = [];
   for (const relative of files) {
@@ -504,6 +545,13 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
 
     effectiveClaims.forEach((claim, index) => {
       const id = kuIds[index];
+      // This explicitly authorized package delivers registered claims. It is
+      // not a source of new or rewritten units, including the literature owner.
+      if (row.file === FILM_REFERENCE_DELIVERY) {
+        const owner = filmReferenceOwners?.get(id);
+        if (!owner || owner.canonical_claim !== claim) throw new Error('Film delivery claim drift: '+id);
+        return;
+      }
       const sources = normalizeSources(row, claim);
       const status = eids.length ? registrySourceStatus(sources) : 'draft';
       const incoming: JsonObject = {
@@ -811,7 +859,10 @@ async function runFilmKnowledgePreview(): Promise<void> {
   };
   const baseUnitRegistries = removeApproved(unitRegistries, 'units', 'knowledge_unit_id');
   const units = baseUnitRegistries.flatMap(registry => registry.units);
-  const preview = buildFilmPreview({review, units, emner: catalog, manifestFiles: manifestFiles(manifest)}, stableId, normalize);
+  const filmDelivery = manifestFiles(manifest).includes(FILM_REFERENCE_DELIVERY)
+    ? await approvedFilmReferenceDelivery(manifest) : null;
+  const previewFiles = manifestFiles(manifest).filter(file => !filmDelivery || file !== FILM_REFERENCE_DELIVERY);
+  const preview = buildFilmPreview({review, units, emner: catalog, manifestFiles: previewFiles}, stableId, normalize);
   const trial = process.argv.includes('--film-knowledge-registration-trial');
   if (!trial && !process.argv.includes('--film-knowledge-registration-preview')) {
     console.log(JSON.stringify(preview, null, 2));

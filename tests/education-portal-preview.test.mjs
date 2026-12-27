@@ -102,8 +102,8 @@ test('invalid or unavailable preview fails closed with ordinary portal fallback 
 test('assessment preview exposes registered counts and blockers without granting credentials', async () => {
   const { node, hero, requested } = await render('?education=1');
   assert.ok(requested.includes(assessmentPath));
-  assert.match(hero.children[1].innerHTML, /62 registrerte sett · 310 flervalgsoppgaver/);
-  assert.match(hero.children[1].innerHTML, /62 sett passerer statusporten; 0 er blokkert/);
+  assert.match(hero.children[1].innerHTML, /67 registrerte sett · 335 flervalgsoppgaver/);
+  assert.match(hero.children[1].innerHTML, /67 sett passerer statusporten; 0 er blokkert/);
   assert.match(hero.children[1].innerHTML, /Grunnkompetanse → Anvendt kompetanse → Avansert kompetanse/);
   const grid = node('fagverkPortalGrid').innerHTML;
   assert.match(grid, /Teknologi \(spesialisering\): 12 fagforløp · 60 flervalg · Statusport bestått; oppstart ikke nettleserverifisert/);

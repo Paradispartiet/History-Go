@@ -41,10 +41,10 @@ async function render(search, options={}) {
 test('student profile aggregates verified attempts across all institutions, without counting repeats as new pathways',async()=>{
   const x=await render('?education=1');
   assert.equal(x.grid.children.length,19);
-  assert.equal(x.status.textContent,'5 av 62 fagforløp øvd · 5 faktadeler bestått · 10 lagrede forsøk');
-  assert.equal(x.history.children.length,10);
-  assert.equal(x.grid.children.filter(c=>c.children[1].textContent.includes('Ingen felles')).length,14);
-  assert.equal(x.grid.children.filter(c=>c.children[2].href.includes('educationPractice')).length,5);
+  assert.equal(x.status.textContent,'6 av 67 fagforløp øvd · 6 faktadeler bestått · 12 lagrede forsøk');
+  assert.equal(x.history.children.length,12);
+  assert.equal(x.grid.children.filter(c=>c.children[1].textContent.includes('Ingen felles')).length,13);
+  assert.equal(x.grid.children.filter(c=>c.children[2].href.includes('educationPractice')).length,6);
   const science=x.grid.children.find(c=>c.children[2].href.includes('subject=vitenskap'));
   assert.match(science.children[1].textContent,/^1\/12/);
   x.handlers.storage({key:'aha_profile_id'});
