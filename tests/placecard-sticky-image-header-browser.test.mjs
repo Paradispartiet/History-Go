@@ -47,12 +47,10 @@ html,body{margin:0;background:#111;color:white;font-family:system-ui;}
 <div id="pcMeta" class="pc-meta"><button class="pc-category-meta" type="button">MEDIER · 1980–1999</button>
 <button class="pc-epoke" type="button">Epoke: Kommersialisering, kabel og konkurranse</button></div>
 <div id="pcStatusBar" class="pc-status-bar"><button class="pc-progress-status-line" type="button">Ta quiz</button></div>
-</div></div></div></div>
-<nav class="pc-sheet-section-nav"><button type="button">Om</button><button type="button">Fortellinger</button></nav>
-<div class="pc-sheet-intro"><p id="pcDesc">Historisk beskrivelse</p></div>
-<div class="pc-sheet-hero-media" data-hg-place-sheet-media></div>
-<section class="pc-sheet-canonical-about"><h3><span>Om stedet</span><button id="pcReaderToggle" class="pc-reader-toggle" type="button">Lyd</button></h3><p>Langt historisk innhold</p></section>
-</section></div></div>
+</div></div></div></div></div>
+<div class="pc-sheet-intro" data-hg-place-sheet-intro></div>
+<div class="pc-sheet-hero-media" data-hg-place-sheet-media><section class="pc-sheet-about" data-hg-place-sheet-about="1" data-hg-place-sheet-section="about"><section class="pc-sheet-canonical-about" data-hg-place-sheet-owner="about"><h3><span>Om stedet</span><button id="pcReaderToggle" class="pc-reader-toggle" type="button">Lyd</button></h3><p id="pcDesc">Historisk beskrivelse</p><p>Langt historisk innhold</p></section></section></div>
+</section></div><nav class="pc-sheet-section-nav" data-hg-place-sheet-nav="1"><button type="button" data-hg-place-sheet-jump="about">Om</button><button type="button" data-hg-place-sheet-jump="stories">Fortellinger</button></nav></div>
 <script defer src="/js/ui/place-card-sticky-header.js"></script>
 <script defer src="/js/ui/place-map-logos.js"></script>
 </body></html>`;
@@ -100,6 +98,9 @@ try {
       window.__initialPeople = document.getElementById("pcPeopleIcon");
       window.__initialBadges = document.getElementById("pcBadgesIcon");
       window.__clicks=0;
+      window.__audioClicks=0;window.__navClicks=0;
+      document.getElementById("pcReaderToggle").addEventListener("click",()=>window.__audioClicks++);
+      document.querySelector('[data-hg-place-sheet-jump="about"]').addEventListener("click",()=>window.__navClicks++);
       document.getElementById("pcStatusBar").querySelector("button")
         .addEventListener("click",()=>window.__clicks++);
       const canvas=document.createElement("canvas");
@@ -122,18 +123,25 @@ try {
         const wrapper=r(".pc-sheet-hero"), visible=parseFloat(getComputedStyle(document.querySelector("#placeCard")).getPropertyValue("--pc-visible-hero-height"));
         const badge=r("#pcBadgesIcon"), people=r("#pcPeopleIcon"), logo=r(".pc-map-logo");
         const hit=document.elementFromPoint((badge.left+badge.right)/2,(badge.top+badge.bottom)/2);
-        return {wrapper,visible,badge,people,logo,title:r("#pcTitle"),hit:Boolean(hit?.closest("#pcBadgesIcon")),number:document.querySelectorAll(".pc-map-logo").length};
+        const art=document.querySelector(".pc-map-logo"),hero=document.querySelector(".pc-sheet-hero"),about=document.querySelector('[data-hg-place-sheet-owner="about"]');
+        return {wrapper,visible,badge,people,logo,title:r("#pcTitle"),hit:Boolean(hit?.closest("#pcBadgesIcon")),number:document.querySelectorAll(".pc-map-logo").length,
+          outside:!hero.contains(art)&&hero.parentElement===art.closest(".pc-sheet-shell")&&art.closest(".pc-sheet-hero-media")?.parentElement===hero.parentElement,adjacent:about.nextElementSibling===art,afterAbout:logo.top>=r('[data-hg-place-sheet-owner="about"]').bottom-1,
+          inFlow:getComputedStyle(art).position==="relative",
+          artWithinCard:logo.left>=r("#placeCard").left-1&&logo.right<=r("#placeCard").right+1};
       });
       const context=stage+" at "+width+"px: "+JSON.stringify(geometry);
       const {wrapper,visible,badge,logo,people,title}=geometry;
       assert.equal(geometry.number,1,"Exactly one approved map art: "+context);
-      for(const [name,icon] of [["badge",badge],["people",people],["map art",logo]]){
+      for(const [name,icon] of [["badge",badge],["people",people]]){
         assert.ok(icon.width>=30&&icon.height>=30&&icon.top>=wrapper.top-1&&icon.bottom<=wrapper.top+visible+1&&icon.right<=wrapper.right+1&&icon.left>=wrapper.left-1,name+" remains entirely inside visible crop: "+context);
         const overlaps=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
         assert.ok(!overlaps(icon,title),name+" must not overlap title: "+context);
       }
-      assert.ok(logo.right<=badge.left+1&&badge.left-logo.right<=18&&Math.abs(logo.top-badge.top)<=3,"Illustration adjacent to badge at top right: "+context);
-      assert.ok(people.right<=logo.left+1,"People stays separate: "+context);
+      assert.ok(geometry.outside&&geometry.adjacent&&geometry.afterAbout&&geometry.inFlow&&geometry.artWithinCard,
+        "Illustration is immediately after the About text, in normal flow: "+context);
+      assert.ok(logo.width>=140&&logo.height>=88,"Illustration is a readable motif, not a tiny badge: "+context);
+      
+      assert.ok(people.right<=badge.left+1,"People and badges stay separate: "+context);
       assert.ok(geometry.hit,"Badge remains clickable: "+context);
       return geometry;
     };
@@ -158,7 +166,7 @@ try {
         wrapper:rect(".pc-sheet-hero"),
         nav:rect(".pc-sheet-section-nav"),
         media:rect(".pc-sheet-hero-media"),
-        intro:rect(".pc-sheet-intro"),
+        intro:rect("#pcDesc"),
         shellPadding:getComputedStyle(document.querySelector(".pc-sheet-shell")).paddingLeft,
         gutter:getComputedStyle(document.querySelector(".pc-body")).scrollbarGutter,
         heroRadius:getComputedStyle(document.querySelector(".pc-sheet-hero")).borderTopLeftRadius,
@@ -292,7 +300,7 @@ try {
         duplicate:document.querySelectorAll(".pc-sticky-image-header").length,
         hero:r("#pcHeaderHero"), visible:r(".pc-sheet-hero"),
         title:r("#pcTitle"), category:r("#pcMeta > .pc-category-meta"),
-        epoch:r("#pcMeta > .pc-epoke"), audio:r("#pcReaderToggle"), favorite:r("#pcFavorite"),
+        epoch:r("#pcMeta > .pc-epoke"), audio:r("#pcReaderToggle"), audioInAbout:!!document.getElementById("pcReaderToggle").closest('[data-hg-place-sheet-owner="about"]')&&!hero.contains(document.getElementById("pcReaderToggle")), navOutsideBody:document.querySelector(".pc-sheet-section-nav").parentElement===document.getElementById("placeCard"), favorite:r("#pcFavorite"),
         badge:r("#pcBadgesIcon"), people:r("#pcPeopleIcon"),
         status:r("#pcStatusBar > .pc-progress-status-line"), meta:r("#pcMeta"), nav:r(".pc-sheet-section-nav"),
         scroller:r(".pc-body"), scrollTop:document.querySelector(".pc-body").scrollTop,
@@ -334,9 +342,31 @@ try {
     assert.ok(scrolled.epoch.bottom<=clippedBottom+1
       && scrolled.status.bottom<=clippedBottom+1,
       "Epoch and quiz action remain inside the visible photograph: "+JSON.stringify(scrolled));
-    assert.ok(scrolled.audio.top>scrolled.visible.bottom,
-      "Audio remains in the editorial About section");
-    assert.ok(scrolled.nav.top>=scrolled.visible.bottom-1,"Navigation follows pinned image");
+    // The About heading scrolls in normal flow behind the sticky, clipped photograph.
+    // Verify ownership, then prove real scroll reachability and pointer interaction;
+    // do not compare a scrolling paragraph to the wrapper's non-visible layout slot.
+    assert.ok(scrolled.audioInAbout,"Audio remains in the canonical About owner outside photo: "+JSON.stringify(scrolled));
+    assert.ok(scrolled.navOutsideBody&&scrolled.nav.top>=clippedBottom-1,
+      "Navigation remains at the card bottom outside its scroll body: "+JSON.stringify(scrolled));
+    const reader=page.locator("#pcReaderToggle");
+    await reader.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+    await page.waitForFunction(()=>{
+      const el=document.getElementById("pcReaderToggle"),b=el.getBoundingClientRect();
+      const card=document.getElementById("placeCard"),photo=card.querySelector(".pc-sheet-hero").getBoundingClientRect();
+      const visible=parseFloat(card.style.getPropertyValue("--pc-visible-hero-height"));
+      return b.top>=photo.top+visible-1&&document.elementFromPoint(b.left+b.width/2,b.top+b.height/2)?.closest("#pcReaderToggle")===el;
+    });
+    await reader.click();
+    assert.equal(await page.evaluate(()=>window.__audioClicks),1,"Original About reader remains genuinely clickable");
+    await page.locator('[data-hg-place-sheet-jump="about"]').click();
+    assert.equal(await page.evaluate(()=>window.__navClicks),1,"Bottom section navigation remains genuinely clickable");
+    await page.locator(".pc-map-logo").evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+    await page.waitForFunction(()=>{
+      const card=document.getElementById("placeCard"),hero=card.querySelector(".pc-sheet-hero").getBoundingClientRect(),art=card.querySelector(".pc-map-logo").getBoundingClientRect(),body=card.querySelector(".pc-body").getBoundingClientRect();
+      const visible=parseFloat(card.style.getPropertyValue("--pc-visible-hero-height"));
+      return art.height>=88&&art.top>=hero.top+visible-1&&art.bottom<=body.bottom+1;
+    });
+    await verifyIcons("art scrolled into reading area");
 
     // Do not click the status while clipped: it is intentionally part of the
     // expanded photo, not the permanently visible compact header.
