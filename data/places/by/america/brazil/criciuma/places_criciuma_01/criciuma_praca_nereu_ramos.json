@@ -4,8 +4,8 @@
   "visual": {
     "designCode": "city_landmark_miniature"
   },
-  "lat": -28.67796,
-  "lon": -49.36931,
+  "lat": -28.67795681,
+  "lon": -49.36930665,
   "r": 130,
   "category": "by",
   "year": 1917,
@@ -42,8 +42,8 @@
       "Sammenlign torghagen fra 1945 med figur 179 fra 2023. Hva viser bildene om hvor folk kan gå eller samles, og hva kan de ikke fortelle om dagens adkomst?"
     ]
   },
-  "coordStatus": "invalid",
-  "coordSource": "criciuma_foundation_candidate:openstreetmap",
+  "coordStatus": "verified_geometry",
+  "coordSource": "OSM way 165773276 v5 (ODbL), navngitt områdepolygon; uavhengige kommunale identitetskilder og visuelt kontrollert Esri-flyfoto. Digitalt arealanker i SIRGAS 2000 / UTM 22S.",
   "source_urls": [
     "https://viva.criciuma.sc.gov.br/pontoturistico/6",
     "https://ihgsc.org/acervo-fotografico/igreja-matriz-de-sao-jose-e-praca-nereu-ramos-em-criciuma/",
@@ -69,8 +69,8 @@
   "cityId": "criciuma",
   "country": "BR",
   "region": "Santa Catarina",
-  "coordType": "candidate_display_marker",
-  "coordNote": "Punktet beskriver torgflaten, ikke et godkjent besøksanker. Ingen GPS-innsjekk før en offentlig gangadkomst er bekreftet.",
+  "coordType": "mapped_public_area_centroid",
+  "coordNote": "Navngitt torgpolygon med tett tredekke og omgivende bykvartaler, visuelt kontrollert. OSM-veiene Avenida Getúlio Vargas og Avenida Rui Barbosa ligger henholdsvis 5,3 og 14,7 m fra polygonets ytre grense; kommunens 2024-kunngjøring beskriver samme torg mellom disse avenyene. Ikke punkt for Monumento ao Mineiro, Catedral, Casa da Cultura eller et besøksmål. Digitalt arealtyngdepunkt i navngitt kartpolygon; gammelt punkt 0.5 m unna. Ikke oppmålt eiendomsgrense, besøksinngang, gangrute, veivisning eller GPS-innsjekk. Fysisk besøk fortsatt sperret, radius uendret.",
   "fagverk": {
     "schema": "history_go_place_fagverk_v2",
     "level": "full",
@@ -574,5 +574,11 @@
         "rightsBasis": "original_editorial_vector_art_no_third_party_photo"
       }
     }
-  }
+  },
+  "locatorType": "poi",
+  "sourceProvider": "osm",
+  "sourceObjectId": "osm:way:165773276",
+  "geocodeAccuracy": "semantic_anchor",
+  "coordRole": "area_anchor",
+  "coordVerifiedAt": "2026-12-27"
 }
