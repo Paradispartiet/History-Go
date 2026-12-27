@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "8b2fcde29d322411706c43fa54abac941075a7b65659fc87057de82446be7dd3"
+    "content_sha256": "2e11fd9040ce199fc086f400992627751a94899af7835328f0fcb79120f5969a"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 609,
+    "package_file_count": 612,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1473,
+    "referenced_file_count": 1476,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -3136,9 +3136,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 185,
+      "package_file_count": 188,
       "required_package_file_count": 4,
-      "optional_package_file_count": 181,
+      "optional_package_file_count": 184,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3367,6 +3367,18 @@
           ],
           "exists": true,
           "content_sha256": "032890db095ca6d68bb05afc49e996395a1760efa14faa92f2486187a01ae36c"
+        },
+        {
+          "path": "data/quiz/historie/criciuma_arquivo_historico_pedro_milanez_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_arquivo_historico_pedro_milanez.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "9e49c301a9d9758090b3d867a70cbe7fea2581a79b32ed8951aa69a4a6de9a1e"
         },
         {
           "path": "data/quiz/historie/criciuma_caixa_de_embarque_sets.json",
@@ -4041,6 +4053,18 @@
           "content_sha256": "3796103aa364ec4383b277b9f035e2678b568fb3a5015e2b98d46375c3474bb4"
         },
         {
+          "path": "data/quiz/production_briefs/historie/criciuma_arquivo_historico_pedro_milanez.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_arquivo_historico_pedro_milanez.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "8b370caa6a84e8611eb5fea78dfa6afd7138fe9b129f1ec5c6c10c28f0715f63"
+        },
+        {
           "path": "data/quiz/production_briefs/historie/criciuma_caixa_de_embarque.json",
           "required": false,
           "fields": [
@@ -4713,6 +4737,18 @@
           "content_sha256": "0630cf12fc1ead51870099731af6283cd3df990f2c5a7e31e810f1d2a702fc9a"
         },
         {
+          "path": "data/quiz/production_context/historie/criciuma_arquivo_historico_pedro_milanez.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.criciuma_arquivo_historico_pedro_milanez.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "0a13bb0256b5d673127174bcf2714458105a764fce6adee0c65af10f29a667a4"
+        },
+        {
           "path": "data/quiz/production_context/historie/criciuma_caixa_de_embarque.json",
           "required": false,
           "fields": [
@@ -5361,20 +5397,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "32d6e5652342bfafbcba3d1ad6a3a0c65cf20a76240b90b64887f29d8b759153",
+      "package_content_sha256": "966e8820543420ff370c08803cd50a13eca1b199485cace9c99a13df12d9561c",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "referenced_file_count": 277,
+      "referenced_file_count": 280,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "9bc40698a1fbc61a748a51ee28e51ab52bd9798d6ac7084899060001aab7bb5f",
-      "content_sha256": "f42610a33f127a077f3f2b646ca6674a7b64a52f877e896d13cb9cd2300830c3",
+      "structure_sha256": "eb83e40980cdd1a5e202f38dceff6ea7dc9c71642a95fd32f4b736fa1560773d",
+      "content_sha256": "ae1bfac6e25cd270c93620c1cd351b6e34f75811addc1ad95dbbe881910eec10",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -10029,5 +10065,5 @@
       ]
     }
   },
-  "release_sha256": "e34056a3cd771fdd8b9d0877898d29ac25e155ded434567f0ddc7fe5db1cb8bf"
+  "release_sha256": "896a970a6cf912715627262e2e4830c9e3dc6e31e6719f1d74192d1955c9f530"
 }
