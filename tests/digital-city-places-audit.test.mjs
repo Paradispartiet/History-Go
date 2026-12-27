@@ -59,6 +59,7 @@ const approvedIds = [
   'criciuma_castelo_britanico',
   'criciuma_capela_sao_sebastiao',
   'criciuma_paco_municipal',
+  'criciuma_centro_cultural_jorge_zanatta',
 ];
 const ownerFile = id => cityManifest.places.files.find(p => p.endsWith('/' + id + '.json'));
 const evidenceFile = id => evidenceDirectory + '/' + id + '.json';
@@ -71,7 +72,7 @@ function readCriciuma(ids, edits = new Map()) {
   });
 }
 
-test('all thirteen source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
+test('all fourteen source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
   assert.equal(readCriciuma([]).places.length, 0);
   const actual = readCriciuma(approvedIds).places;
   assert.deepEqual(actual.map(x => x.id).sort(), [...approvedIds].sort());
@@ -226,7 +227,7 @@ test('admitted verified coordinates do not become GPS targets even at the exact 
   }
 });
 
-test('actual compiled physical visit service rejects supplied owners and id-only records for all thirteen admitted places', () => {
+test('actual compiled physical visit service rejects supplied owners and id-only records for all fourteen admitted places', () => {
   const places = readCriciuma(approvedIds).places;
   const visited = {};
   let writes = 0;
@@ -266,5 +267,18 @@ test('Paço Municipal has its exact area-weighted geometric building center in t
  assert.equal(e.geometryEvidence.centroidInOuter,true);assert.deepEqual(e.geometryEvidence.centroidLatLon,[owner.lat,owner.lon]);
  assert.equal(e.geometryEvidence.overtureDerivedFrom,'r6563711@7');
  assert.match(owner.coordNote,/gårdsrom/);assert.equal(readCriciuma([id]).places[0].id,id);
+ assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),{...owner,physicalVisitDisabled:false}]])),/Cannot expose digital city place/);
+});
+
+test('Jorge Zanatta uses the independently identified H-shaped main building, not the FCC park center or rear rectangle',()=>{
+ const id='criciuma_centro_cultural_jorge_zanatta', owner=readActual(ownerFile(id)),e=readActual(evidenceFile(id));
+ assert.equal(owner.coordStatus,'verified');assert.equal(owner.coordRole,'building_center');
+ assert.equal(owner.sourceObjectId,'osm:way:1219028623;overture:838f0888-0838-497f-91cb-7d2d2bb23a59');
+ assert.equal(owner.sourceProvider,'manual_research');assert.deepEqual([owner.lat,owner.lon],[-28.6759165,-49.36697093]);
+ assert.equal(owner.physicalVisitDisabled,true);assert.equal(e.geometryEvidence.centroidInside,true);
+ assert.equal(e.geometryEvidence.footprintInsideNamedInstitution,true);
+ assert.equal(e.geometryEvidence.osmFeatureType,'institutional park boundary, not building');
+ assert.equal(e.geometryEvidence.rejectedRearBuilding,'96a1f2e4-45db-4d21-8d16-faa51d42784a');
+ assert.equal(readCriciuma([id]).places[0].id,id);
  assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),{...owner,physicalVisitDisabled:false}]])),/Cannot expose digital city place/);
 });
