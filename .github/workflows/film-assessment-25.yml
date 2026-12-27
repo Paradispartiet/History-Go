@@ -1,0 +1,37 @@
+name: Film Academy 25 Knowledge bindings
+on:
+  pull_request:
+    paths:
+      - 'data/education/film_academy_assessment_completion25_candidate_v1.json'
+      - 'data/education/film_academy_knowledge_completion25_source_v1.json'
+      - 'data/education/film_academy_completion25_review_v1.json'
+      - 'scripts/audit-film-assessment-25.mjs'
+      - 'scripts/film-knowledge-registration.mts'
+      - 'scripts/knowledge-canonical-data.mts'
+      - 'data/knowledge/**'
+      - '.github/workflows/film-assessment-25.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:scripts
+      - run: node --test tests/film-knowledge-registration.test.mjs
+      - run: node scripts/audit-film-assessment-25.mjs
+      - name: Verify ordinary generator and exact repeat without changing quiz
+        run: |
+          node dist/scripts/knowledge-canonical-data.mjs --write
+          node scripts/audit-film-assessment-25.mjs
+          node dist/scripts/knowledge-canonical-data.mjs --check
+          git diff --exit-code -- data/knowledge data/quiz data/education reports/knowledge-id-backfill.json

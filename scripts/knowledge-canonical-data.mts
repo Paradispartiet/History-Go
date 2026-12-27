@@ -561,10 +561,22 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
   const filmScope = subjectRegistries.film_tv;
   if (filmScope) {
     const filmSource = await readJson<JsonObject>(path.join(ROOT, 'data/education/film_academy_knowledge_source_v1.json'));
+    const completionSource = clean(filmScope.completionSource);
+    if (completionSource && completionSource !== 'data/education/film_academy_knowledge_completion25_source_v1.json') throw new Error('Unexpected Film completion source');
+    const completion = completionSource ? await readJson<JsonObject>(path.join(ROOT, completionSource)) : null;
+    if (completion && (completion.registration_status !== 'approved_knowledge_only' || completion.activation !== 'none'
+      || completion.units.length !== 9 || completion.concepts.length !== 9 || completion.terms.length !== 9)) {
+      throw new Error('Invalid Film completion approval');
+    }
+    if (completion) for (const [key, id, prefix, field] of [
+      ['units','knowledge_unit_id','ku','canonical_claim'], ['concepts','concept_id','co','label'], ['terms','term_id','term','label']
+    ] as const) for (const row of completion[key]) {
+      if (row[id] !== stableId(prefix, 'film_tv', row[field])) throw new Error('Noncanonical Film completion ID');
+    }
     if (filmSource.registration_status !== 'approved_knowledge_only' || filmSource.activation !== 'none'
       || !Array.isArray(filmScope.knowledge_unit_ids)
       || !Array.isArray(filmSource.units)
-      || !isDeepStrictEqual([...filmScope.knowledge_unit_ids].sort(), filmSource.units.map((row: JsonObject) => row.knowledge_unit_id).sort())) {
+      || !isDeepStrictEqual([...filmScope.knowledge_unit_ids].sort(), [...filmSource.units, ...(completion?.units || [])].map((row: JsonObject) => row.knowledge_unit_id).sort())) {
       throw new Error('Film Knowledge registration is not approved for the exact Knowledge-only scope');
     }
     const film = mergeFilmRegistration(
@@ -575,6 +587,16 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
     for (const unit of film.units) units.set(unit.knowledge_unit_id, unit);
     for (const concept of film.concepts) concepts.set(concept.concept_id, concept);
     for (const term of film.terms) terms.set(term.term_id, term);
+    if (completion) {
+      const merged = mergeFilmRegistration(
+        {units: [...units.values()], concepts: [...concepts.values()], terms: [...terms.values()]},
+        {units: [], concepts: [], terms: []},
+        completion, normalize, {units:9,concepts:9,terms:9},
+      ).registries;
+      for (const unit of merged.units) units.set(unit.knowledge_unit_id, unit);
+      for (const concept of merged.concepts) concepts.set(concept.concept_id, concept);
+      for (const term of merged.terms) terms.set(term.term_id, term);
+    }
   }
 
   for (const [relative, data] of fileData) await writeOrCheck(path.resolve(ROOT, relative), data, changedFiles);
