@@ -1,0 +1,42 @@
+{
+  "schema": "history_go_film_knowledge_owner_decisions_phase39b_v1",
+  "status": "reference_candidates_not_registered",
+  "activation": "none",
+  "canonicalWriteAllowed": false,
+  "review": "data/education/film_academy_knowledge_terminology_review_phase39_v1.json",
+  "decisions": [
+    {
+      "label": "Sjangerkonvensjon",
+      "questionId": "fa_draft_narrative_5",
+      "ownerSubject": "litteratur",
+      "termId": "term_litteratur_sjangerkonvensjon_eed189e83e",
+      "conceptId": "co_litteratur_sjangerkonvensjon_eed189e83e",
+      "rationale": "Sjangerkonvensjoner knytter gjenkjennelige trekk og forventninger til en sjanger uavhengig av medium. Filmens anvendelse er egen påstand, men krever ikke en ny identitet for det generelle begrepet.",
+      "ownerDefinitionStatus": "blank_requires_owner_review",
+      "ownerWriteAllowed": false
+    },
+    {
+      "label": "Adaptasjon",
+      "questionId": "fa_draft_serial_adaptation_2",
+      "ownerSubject": "litteratur",
+      "termId": "term_litteratur_adaptasjon_01c16b16cd",
+      "conceptId": "co_litteratur_adaptasjon_01c16b16cd",
+      "preserveSeparateExistingConceptId": "co_popkultur_adaptasjon_bb8b0820f1",
+      "rationale": "Litteraturens adaptasjonsbegrep om utvalg og transformasjon mellom realiseringer rommer filmens overføring fra eksisterende verk. Eksisterende scenekunstidentitet bevares separat, ikke slås sammen eller overskrives.",
+      "ownerDefinitionStatus": "blank_requires_owner_review",
+      "ownerWriteAllowed": false
+    },
+    {
+      "label": "Fokalisering",
+      "questionId": "fa_draft_narrative_2",
+      "ownerSubject": "litteratur",
+      "termId": "term_litteratur_fokalisering_2a4abf70d1",
+      "conceptId": "co_litteratur_fokalisering_2a4abf70d1",
+      "knowledgeUnitId": "ku_litteratur_fortelleren_er_den_tekst_025e0ab87f",
+      "rationale": "Perspektiv og informasjonsfordeling kan brukes på tvers av medier. Referansen skal ikke endre litteraturens eksisterende påstand, emnekobling eller eierskap.",
+      "ownerDefinitionStatus": "blank_requires_owner_review",
+      "ownerWriteAllowed": false
+    }
+  ],
+  "nextGate": "Verify complete payload against actual registries in CI and establish additive, idempotent registration and owner-definition/runtime-reference contract before permanent materialization."
+}

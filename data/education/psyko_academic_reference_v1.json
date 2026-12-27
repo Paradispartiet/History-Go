@@ -1,0 +1,158 @@
+{
+  "schema": "history_go_psyko_academic_reference_v1",
+  "status": "reference_preview_only",
+  "institutionId": "psykologi",
+  "source": {
+    "repository": "AHA-EchoNet/Psyko",
+    "ref": "c73edf325552b7cf14da3ef62fa9feff06fcc764",
+    "program": "data/psychology/psykoakademiet.json",
+    "privacy": "README.md",
+    "documentedAppUrl": "https://aha-echonet.github.io/Psyko/"
+  },
+  "policy": {
+    "externalLaunchEnabled": false,
+    "automaticDataTransfer": false,
+    "privateReflectionIncluded": false,
+    "persistenceEnabled": false,
+    "certificationEnabled": false,
+    "clinicalAuthorization": false
+  },
+  "editorialStatus": "draft_not_independently_reviewed",
+  "counts": {
+    "modules": 35,
+    "exams": 6,
+    "advancedStudies": 12,
+    "academicAssessmentOccurrences": 520,
+    "excludedReflectionChoices": 6,
+    "byType": {
+      "questions": 99,
+      "transfer_questions": 70,
+      "critical_questions": 105,
+      "comparison_questions": 105,
+      "practice": 70,
+      "exams": 35,
+      "advanced": 36
+    }
+  },
+  "chapters": [
+    {
+      "id": "fagtradisjoner-teori-og-sinnet",
+      "title": "Fagtradisjoner, teori og forståelsen av sinnet",
+      "moduleIds": [
+        "metode",
+        "fordypning_klassifikasjon",
+        "fordypning_psykoanalyse",
+        "fordypning_atferd",
+        "fordypning_kognisjon",
+        "fordypning_humanisme",
+        "fordypning_trekk",
+        "fordypning_bevissthet",
+        "fordypning_emosjoner"
+      ],
+      "examId": "exam_fagtradisjoner-teori-og-sinnet",
+      "examQuestionCount": 9,
+      "advancedStudyIds": [
+        "measurement",
+        "mind_models"
+      ]
+    },
+    {
+      "id": "kognisjon-folelser-og-atferd",
+      "title": "Kognisjon, følelser og atferd",
+      "moduleIds": [
+        "kognisjon",
+        "fordypning_arbeidsminne",
+        "fordypning_persepsjon",
+        "fordypning_attribusjon",
+        "fordypning_stress"
+      ],
+      "examId": "exam_kognisjon-folelser-og-atferd",
+      "examQuestionCount": 5,
+      "advancedStudyIds": [
+        "decision_lab",
+        "daily_explanations"
+      ]
+    },
+    {
+      "id": "utvikling-oppvekst-og-laring",
+      "title": "Utvikling, oppvekst og læring",
+      "moduleIds": [
+        "laring",
+        "fordypning_sosial_laring",
+        "fordypning_motivasjon",
+        "fordypning_tilknytning",
+        "fordypning_identitet"
+      ],
+      "examId": "exam_utvikling-oppvekst-og-laring",
+      "examQuestionCount": 5,
+      "advancedStudyIds": [
+        "learning_design",
+        "development_paths"
+      ]
+    },
+    {
+      "id": "sosialpsykologi-normalitet-og-stigma",
+      "title": "Sosialpsykologi, normalitet og stigma",
+      "moduleIds": [
+        "sosial",
+        "fordypning_grupper",
+        "fordypning_ensomhet",
+        "fordypning_stigma"
+      ],
+      "examId": "exam_sosialpsykologi-normalitet-og-stigma",
+      "examQuestionCount": 4,
+      "advancedStudyIds": [
+        "group_dynamics",
+        "access_belonging"
+      ]
+    },
+    {
+      "id": "traume-krise-resiliens-og-omsorg",
+      "title": "Traume, krise, resiliens og omsorg",
+      "moduleIds": [
+        "krise",
+        "fordypning_sorg",
+        "fordypning_kollektiv_krise",
+        "fordypning_krisetrygghet",
+        "fordypning_tvangskontroll"
+      ],
+      "examId": "exam_traume-krise-resiliens-og-omsorg",
+      "examQuestionCount": 5,
+      "advancedStudyIds": [
+        "recovery_study",
+        "safety_evidence"
+      ]
+    },
+    {
+      "id": "psykisk-helse-institusjoner-og-behandling",
+      "title": "Psykisk helse, institusjoner og behandling",
+      "moduleIds": [
+        "helse",
+        "fordypning_institusjoner",
+        "fordypning_kognitiv_terapi",
+        "fordypning_allianse",
+        "fordypning_medvirkning",
+        "fordypning_omsorg",
+        "fordypning_kriseintervensjon"
+      ],
+      "examId": "exam_psykisk-helse-institusjoner-og-behandling",
+      "examQuestionCount": 7,
+      "advancedStudyIds": [
+        "therapy_evidence",
+        "services_history"
+      ]
+    }
+  ],
+  "checks": {
+    "allSourceAssessmentShapes": true,
+    "uniqueModuleIds": true,
+    "examModuleReferences": true,
+    "academicCount": true,
+    "chapterCount": true
+  },
+  "limitations": [
+    "Counts are occurrences, not independent validated questions or mastery.",
+    "No question text, user scores, reflection responses or self-test data copied.",
+    "External navigation remains disabled by the institution preview policy. Source URL is documented, not runtime-verified in this phase."
+  ]
+}

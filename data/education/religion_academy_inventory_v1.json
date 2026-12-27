@@ -1,0 +1,324 @@
+{
+  "schema": "history_go_religion_academy_inventory_v1",
+  "status": "draft_inventory",
+  "activation": "none",
+  "institutionId": "religion",
+  "proposedName": "Religionsakademiet",
+  "policy": {
+    "curriculumOwner": "existing_fagverk",
+    "noAdditionalUniversityLevel": true,
+    "noDuplicateContent": true,
+    "comparativeMotifsDoNotEstablishHistoricalTransmission": true,
+    "representationalSafety": "Respect internal diversity; distinguish historical claims, source interpretation, practitioner perspectives and comparative analogies.",
+    "certification": "internal_learning_only",
+    "assessment": "reuse existing canonical subject pathway and Knowledge contracts; no new active assessment in this inventory"
+  },
+  "sources": {
+    "repository": "Paradispartiet/History-Go",
+    "ref": "ad062cd42d294d1f0afd8e386de3b071ea7d67b9",
+    "completion": "data/fag/religion/religion_university_completion_v1.json",
+    "readiness": "data/fag/religion/religion_university_readiness_v1.json",
+    "articleDirectory": "data/fagverk/religion/emneartikler",
+    "quizManifest": "data/quiz/manifest.json"
+  },
+  "counts": {
+    "areas": 12,
+    "topics": 72,
+    "articles": 72,
+    "methods": 18,
+    "claims": 432,
+    "sourceRecords": 235
+  },
+  "areas": [
+    {
+      "id": "theory_method",
+      "label": "Religionsteori, fagforståelse og metode",
+      "topicIds": [
+        "religion_as_analytical_category",
+        "insider_outsider_emic_etic",
+        "definitions_substantive_functional_family_resemblance",
+        "comparison_typology_and_translation",
+        "theory_explanation_and_interpretation",
+        "research_ethics_reflexivity_and_positionality"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/religion_as_analytical_category.json",
+        "data/fagverk/religion/emneartikler/insider_outsider_emic_etic.json",
+        "data/fagverk/religion/emneartikler/definitions_substantive_functional_family_resemblance.json",
+        "data/fagverk/religion/emneartikler/comparison_typology_and_translation.json",
+        "data/fagverk/religion/emneartikler/theory_explanation_and_interpretation.json",
+        "data/fagverk/religion/emneartikler/research_ethics_reflexivity_and_positionality.json"
+      ]
+    },
+    {
+      "id": "history_comparison",
+      "label": "Religionshistorie og sammenligning",
+      "topicIds": [
+        "prehistoric_ritual_and_archaeological_inference",
+        "ancient_mesopotamian_and_egyptian_religions",
+        "greek_roman_religions_and_cult",
+        "norse_religion_and_christianization",
+        "religious_change_syncretism_and_conversion",
+        "historiography_sources_and_colonial_categories"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/prehistoric_ritual_and_archaeological_inference.json",
+        "data/fagverk/religion/emneartikler/ancient_mesopotamian_and_egyptian_religions.json",
+        "data/fagverk/religion/emneartikler/greek_roman_religions_and_cult.json",
+        "data/fagverk/religion/emneartikler/norse_religion_and_christianization.json",
+        "data/fagverk/religion/emneartikler/religious_change_syncretism_and_conversion.json",
+        "data/fagverk/religion/emneartikler/historiography_sources_and_colonial_categories.json"
+      ]
+    },
+    {
+      "id": "west_asian_abrahamic",
+      "label": "Jødedom, kristendom og islam",
+      "topicIds": [
+        "judaism_text_practice_and_history",
+        "judaism_diaspora_memory_and_diversity",
+        "christianity_origins_texts_and_creeds",
+        "christianity_churches_reformation_and_global_diversity",
+        "islam_origins_quran_hadith_and_law",
+        "islam_practice_institutions_and_internal_diversity"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/judaism_text_practice_and_history.json",
+        "data/fagverk/religion/emneartikler/judaism_diaspora_memory_and_diversity.json",
+        "data/fagverk/religion/emneartikler/christianity_origins_texts_and_creeds.json",
+        "data/fagverk/religion/emneartikler/christianity_churches_reformation_and_global_diversity.json",
+        "data/fagverk/religion/emneartikler/islam_origins_quran_hadith_and_law.json",
+        "data/fagverk/religion/emneartikler/islam_practice_institutions_and_internal_diversity.json"
+      ]
+    },
+    {
+      "id": "south_asian_religions",
+      "label": "Sør-Asias religioner",
+      "topicIds": [
+        "hindu_traditions_texts_deities_and_practice",
+        "caste_varna_jati_and_social_change",
+        "buddhist_traditions_doctrine_and_practice",
+        "jainism_ahimsa_and_asceticism",
+        "sikhism_guru_granth_and_panth",
+        "south_asian_religions_diaspora_and_globalization"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/hindu_traditions_texts_deities_and_practice.json",
+        "data/fagverk/religion/emneartikler/caste_varna_jati_and_social_change.json",
+        "data/fagverk/religion/emneartikler/buddhist_traditions_doctrine_and_practice.json",
+        "data/fagverk/religion/emneartikler/jainism_ahimsa_and_asceticism.json",
+        "data/fagverk/religion/emneartikler/sikhism_guru_granth_and_panth.json",
+        "data/fagverk/religion/emneartikler/south_asian_religions_diaspora_and_globalization.json"
+      ]
+    },
+    {
+      "id": "east_asian_religions",
+      "label": "Øst-Asias religioner",
+      "topicIds": [
+        "chinese_religions_confucianism_daoism_and_popular_practice",
+        "buddhism_in_east_asia",
+        "shinto_kami_ritual_and_modernity",
+        "korean_religious_traditions",
+        "new_religions_in_east_asia",
+        "state_nationalism_and_religion_in_east_asia"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/chinese_religions_confucianism_daoism_and_popular_practice.json",
+        "data/fagverk/religion/emneartikler/buddhism_in_east_asia.json",
+        "data/fagverk/religion/emneartikler/shinto_kami_ritual_and_modernity.json",
+        "data/fagverk/religion/emneartikler/korean_religious_traditions.json",
+        "data/fagverk/religion/emneartikler/new_religions_in_east_asia.json",
+        "data/fagverk/religion/emneartikler/state_nationalism_and_religion_in_east_asia.json"
+      ]
+    },
+    {
+      "id": "indigenous_sami",
+      "label": "Samiske og andre urfolksreligioner",
+      "topicIds": [
+        "sami_religion_cosmology_practice_and_history",
+        "christianization_mission_and_indigenous_responses",
+        "indigenous_religions_land_kinship_and_knowledge",
+        "colonialism_sources_and_representation",
+        "revitalization_repatriation_and_cultural_rights",
+        "indigenous_methodology_and_research_ethics"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/sami_religion_cosmology_practice_and_history.json",
+        "data/fagverk/religion/emneartikler/christianization_mission_and_indigenous_responses.json",
+        "data/fagverk/religion/emneartikler/indigenous_religions_land_kinship_and_knowledge.json",
+        "data/fagverk/religion/emneartikler/colonialism_sources_and_representation.json",
+        "data/fagverk/religion/emneartikler/revitalization_repatriation_and_cultural_rights.json",
+        "data/fagverk/religion/emneartikler/indigenous_methodology_and_research_ethics.json"
+      ]
+    },
+    {
+      "id": "ritual_materiality_space",
+      "label": "Ritual, materialitet og hellige rom",
+      "topicIds": [
+        "ritual_theory_performance_and_efficacy",
+        "rites_of_passage_and_lifecycle",
+        "festivals_calendars_and_collective_memory",
+        "pilgrimage_mobility_and_sacred_landscape",
+        "sacred_space_architecture_and_orientation",
+        "objects_images_senses_and_material_religion"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/ritual_theory_performance_and_efficacy.json",
+        "data/fagverk/religion/emneartikler/rites_of_passage_and_lifecycle.json",
+        "data/fagverk/religion/emneartikler/festivals_calendars_and_collective_memory.json",
+        "data/fagverk/religion/emneartikler/pilgrimage_mobility_and_sacred_landscape.json",
+        "data/fagverk/religion/emneartikler/sacred_space_architecture_and_orientation.json",
+        "data/fagverk/religion/emneartikler/objects_images_senses_and_material_religion.json"
+      ]
+    },
+    {
+      "id": "texts_myths_authority",
+      "label": "Tekster, myter og autoritet",
+      "topicIds": [
+        "myth_narrative_and_worldmaking",
+        "scripture_canon_and_interpretation",
+        "oral_tradition_memory_and_transmission",
+        "authority_specialists_and_institutions",
+        "law_ethics_and_normative_traditions",
+        "translation_media_and_textual_circulation"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/myth_narrative_and_worldmaking.json",
+        "data/fagverk/religion/emneartikler/scripture_canon_and_interpretation.json",
+        "data/fagverk/religion/emneartikler/oral_tradition_memory_and_transmission.json",
+        "data/fagverk/religion/emneartikler/authority_specialists_and_institutions.json",
+        "data/fagverk/religion/emneartikler/law_ethics_and_normative_traditions.json",
+        "data/fagverk/religion/emneartikler/translation_media_and_textual_circulation.json"
+      ]
+    },
+    {
+      "id": "society_politics_law",
+      "label": "Religion, samfunn, politikk og rett",
+      "topicIds": [
+        "religion_state_and_governance",
+        "religious_freedom_law_and_human_rights",
+        "secularization_secularity_and_postsecularity",
+        "religion_politics_nationalism_and_violence",
+        "religion_economy_welfare_and_organizations",
+        "religion_education_school_and_public_sphere"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/religion_state_and_governance.json",
+        "data/fagverk/religion/emneartikler/religious_freedom_law_and_human_rights.json",
+        "data/fagverk/religion/emneartikler/secularization_secularity_and_postsecularity.json",
+        "data/fagverk/religion/emneartikler/religion_politics_nationalism_and_violence.json",
+        "data/fagverk/religion/emneartikler/religion_economy_welfare_and_organizations.json",
+        "data/fagverk/religion/emneartikler/religion_education_school_and_public_sphere.json"
+      ]
+    },
+    {
+      "id": "lived_identity_migration",
+      "label": "Levd religion, identitet og migrasjon",
+      "topicIds": [
+        "lived_religion_and_everyday_practice",
+        "identity_belonging_and_boundary_work",
+        "gender_sexuality_body_and_authority",
+        "migration_diaspora_and_transnational_religion",
+        "majority_minority_power_and_discrimination",
+        "religious_mobility_conversion_and_deconversion"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/lived_religion_and_everyday_practice.json",
+        "data/fagverk/religion/emneartikler/identity_belonging_and_boundary_work.json",
+        "data/fagverk/religion/emneartikler/gender_sexuality_body_and_authority.json",
+        "data/fagverk/religion/emneartikler/migration_diaspora_and_transnational_religion.json",
+        "data/fagverk/religion/emneartikler/majority_minority_power_and_discrimination.json",
+        "data/fagverk/religion/emneartikler/religious_mobility_conversion_and_deconversion.json"
+      ]
+    },
+    {
+      "id": "secular_new_media",
+      "label": "Ikke-religion, nye religioner og medier",
+      "topicIds": [
+        "humanism_atheism_agnosticism_and_nonreligion",
+        "new_religious_movements_and_alternative_spiritualities",
+        "esotericism_occulture_and_wellness",
+        "conspiracy_culture_extremism_and_religious_language",
+        "religion_media_popular_culture_and_celebrities",
+        "digital_religion_platforms_and_online_communities"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/humanism_atheism_agnosticism_and_nonreligion.json",
+        "data/fagverk/religion/emneartikler/new_religious_movements_and_alternative_spiritualities.json",
+        "data/fagverk/religion/emneartikler/esotericism_occulture_and_wellness.json",
+        "data/fagverk/religion/emneartikler/conspiracy_culture_extremism_and_religious_language.json",
+        "data/fagverk/religion/emneartikler/religion_media_popular_culture_and_celebrities.json",
+        "data/fagverk/religion/emneartikler/digital_religion_platforms_and_online_communities.json"
+      ]
+    },
+    {
+      "id": "nature_science_ethics",
+      "label": "Religion, natur, vitenskap og etikk",
+      "topicIds": [
+        "religion_nature_and_environmental_ethics",
+        "religion_climate_change_and_activism",
+        "science_religion_conflict_independence_and_dialogue",
+        "cognitive_and_evolutionary_approaches_to_religion",
+        "bioethics_health_illness_and_care",
+        "animals_food_consumption_and_religious_ethics"
+      ],
+      "articles": [
+        "data/fagverk/religion/emneartikler/religion_nature_and_environmental_ethics.json",
+        "data/fagverk/religion/emneartikler/religion_climate_change_and_activism.json",
+        "data/fagverk/religion/emneartikler/science_religion_conflict_independence_and_dialogue.json",
+        "data/fagverk/religion/emneartikler/cognitive_and_evolutionary_approaches_to_religion.json",
+        "data/fagverk/religion/emneartikler/bioethics_health_illness_and_care.json",
+        "data/fagverk/religion/emneartikler/animals_food_consumption_and_religious_ethics.json"
+      ]
+    }
+  ],
+  "methodIds": [
+    "met_religion_historical_source_criticism",
+    "met_religion_comparative_analysis",
+    "met_religion_ethnographic_observation",
+    "met_religion_qualitative_interview",
+    "met_religion_survey_and_demography",
+    "met_religion_textual_and_philological_analysis",
+    "met_religion_discourse_and_content_analysis",
+    "met_religion_ritual_and_performance_analysis",
+    "met_religion_material_visual_and_architectural_analysis",
+    "met_religion_spatial_route_and_landscape_analysis",
+    "met_religion_digital_ethnography_and_media_analysis",
+    "met_religion_sociological_institutional_analysis",
+    "met_religion_anthropological_contextual_analysis",
+    "met_religion_cognitive_and_experimental_analysis",
+    "met_religion_concept_history_and_genealogy",
+    "met_religion_case_comparison_and_process_tracing",
+    "met_religion_reflexivity_and_positionality",
+    "met_religion_research_ethics_privacy_and_representation"
+  ],
+  "atlas": {
+    "name": "Religionsatlaset",
+    "status": "existing_project_source_identity_unresolved",
+    "integrationRole": "Comparative mythology, motif families, encyclopedia and multiple choice assessment",
+    "noNewProduction": true,
+    "verifiedRepositoryPath": null,
+    "verifiedRelease": null,
+    "activation": "blocked_pending_source_identity"
+  },
+  "assessmentInventory": {
+    "religionSubjectPackageCount": 0,
+    "scope": "manifest subjectPackages only; not all quizzes",
+    "next": "Audit existing place quizzes and other assessment assets before adding subject pathways."
+  },
+  "statusNotes": [
+    "Completion record declares complete; readiness matrix retains older in-progress top-level status and complete_ready=false. Completion record and article identities support inventory, not a new quality approval.",
+    "Atlas not located in searched History Go and AHA trees; no asserted atlas version, file path or counts."
+  ],
+  "checks": {
+    "root": true,
+    "areaCount": true,
+    "topicCount": true,
+    "uniqueTopics": true,
+    "articleParity": true,
+    "materializedParity": true,
+    "methodParity": true,
+    "methodCount": true,
+    "completion": true,
+    "areaStatus": true
+  }
+}

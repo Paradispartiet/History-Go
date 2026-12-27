@@ -1,0 +1,856 @@
+{
+  "schema": "history_go_football_school_assessment_draft_v1",
+  "status": "editorial_draft_not_runtime_quiz",
+  "activation": "none",
+  "inventory": "data/education/football_school_inventory_v1.json",
+  "sourcePolicy": {
+    "kind": "hypothetical_exercises_based_on_existing_internal_teaching_material",
+    "externalSourceReview": "pending",
+    "canonicalKnowledgeBindings": "pending",
+    "note": "Ikke registrert i quizmanifestet. Før aktivering kreves eksisterende canonical subject_pathway-kontrakt, ekstern kildekontroll der faktapåstander brukes, dublettkontroll, reelle Knowledge-ID-er og faglig review. Ingen nye Knowledge-ID-er er oppdiktet."
+  },
+  "assessmentPolicy": {
+    "proposedPass": "4 of 5 in each unit plus all three practical criteria met",
+    "retry": "new equivalent reviewed questions required for consequential certification",
+    "practiceEvidence": "manual_review_proposal_only_no_automatic_match_result_credit",
+    "credentials": "internal_only",
+    "progressionSource": "existing_read_model_adapter_first"
+  },
+  "units": [
+    {
+      "unitId": "history",
+      "learningObjective": "Sammenligne historiske spillmodeller som løsninger på ulike taktiske problemer.",
+      "questions": [
+        {
+          "id": "fs_draft_history_1",
+          "stage": "observe",
+          "principleId": "football_history_explains_formations",
+          "scenarioType": "hypothetical",
+          "question": "To lag har samme 4–3–3 på tavlen. Hvilken observasjon skiller spillmodellene best?",
+          "options": [
+            "Hvordan spillerne fordeler rom og ansvar i kamp",
+            "Hvilket lag har høyest draktnummer",
+            "Hvem som vant myntkastet",
+            "Hvilket lag bruker flest reserver"
+          ],
+          "answerIndex": 0,
+          "answer": "Hvordan spillerne fordeler rom og ansvar i kamp",
+          "feedback": "Tallrekken alene beskriver ikke hvordan oppgavene løses.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_history_2",
+          "stage": "explain",
+          "principleId": "wm_requires_clear_marking_and_support",
+          "scenarioType": "hypothetical",
+          "question": "I et WM-inspirert øvingslag følger to forsvarere samme spiller. Hva er det viktigste problemet?",
+          "options": [
+            "Laget har for mange angrepsspillere per definisjon",
+            "Keeperen må alltid stå på målstreken",
+            "Pasningene må alltid gå langs bakken",
+            "Markeringsansvaret overlapper og et annet rom kan bli ubeskyttet"
+          ],
+          "answerIndex": 3,
+          "answer": "Markeringsansvaret overlapper og et annet rom kan bli ubeskyttet",
+          "feedback": "Modellens rollefordeling må gi både markering og støtte.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_history_3",
+          "stage": "evaluate_evidence",
+          "principleId": "catenaccio_is_control_not_only_defence",
+          "scenarioType": "hypothetical",
+          "question": "Et lag i lav blokk slipper få sentrale gjennombrudd, men skaper heller ingen kontringer. Hva støtter observasjonene?",
+          "options": [
+            "Hele modellen er bevist optimal",
+            "Alle forsvarsspillere må byttes",
+            "Romkontroll fungerer delvis; kontringsberedskap må undersøkes",
+            "Lav blokk er umulig å bruke"
+          ],
+          "answerIndex": 2,
+          "answer": "Romkontroll fungerer delvis; kontringsberedskap må undersøkes",
+          "feedback": "Defensiv kontroll og overgangstrussel er ulike prestasjoner.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_history_4",
+          "stage": "diagnose_failure",
+          "principleId": "total_football_needs_role_flexibility",
+          "scenarioType": "hypothetical",
+          "question": "To spillere roterer samtidig bort fra samme side, og motstanderen angriper der. Hva sviktet?",
+          "options": [
+            "Det ble for få posisjonsbytter",
+            "Ingen overtok romansvaret ved rotasjonen",
+            "Spissens draktnummer var feil",
+            "Laget manglet en fast historisk formasjon"
+          ],
+          "answerIndex": 1,
+          "answer": "Ingen overtok romansvaret ved rotasjonen",
+          "feedback": "Rotasjon forutsetter at laget omorganiserer ansvar.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_history_5",
+          "stage": "decide_and_justify",
+          "principleId": "role_understanding_over_raw_quality",
+          "scenarioType": "hypothetical",
+          "question": "To aktuelle spillere har ulik erfaring; den mindre erfarne løser oppgaven som sikringsspiller best i øvingen. Hvilket valg er best begrunnet?",
+          "options": [
+            "Velg etter rollekrav og observerbar oppgaveløsning",
+            "Velg alltid den mest erfarne",
+            "Velg bare etter tidligere mål",
+            "Velg den som løper lengst totalt"
+          ],
+          "answerIndex": 0,
+          "answer": "Velg etter rollekrav og observerbar oppgaveløsning",
+          "feedback": "Rollepassform vurderes ut fra oppgaven, ikke generell rangering.",
+          "reviewStatus": "pending"
+        }
+      ],
+      "practice": {
+        "task": "Velg to eksisterende historiske spillmodeller og dokumenter oppstilling, roller og ett observert kompromiss.",
+        "criteria": [
+          "Navngi modellene og beskriv forskjellig romansvar",
+          "Vis minst én konkret observasjon fra hver modell",
+          "Begrunn ett taktisk valg og en begrensning"
+        ],
+        "reviewStatus": "pending",
+        "runtimeEvidenceBinding": "not_implemented"
+      }
+    },
+    {
+      "unitId": "technique",
+      "learningObjective": "Forklare hvordan orientering, førsteberøring og keeperens oppgaver avhenger av situasjon og lagstruktur.",
+      "questions": [
+        {
+          "id": "fs_draft_technique_1",
+          "stage": "observe",
+          "principleId": "scanning_before_receiving_increases_tempo",
+          "scenarioType": "hypothetical",
+          "question": "Hva kan du observere før en midtbanespiller mottar en pasning?",
+          "options": [
+            "Om pasningen allerede er registrert som målgivende",
+            "Om spilleren orienterer seg mot rom og motspillere",
+            "Om dommeren har lagt til tid",
+            "Om ballen senere havner i mål"
+          ],
+          "answerIndex": 1,
+          "answer": "Om spilleren orienterer seg mot rom og motspillere",
+          "feedback": "Orientering må observeres før mottaket.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_technique_2",
+          "stage": "explain",
+          "principleId": "first_touch_sets_next_action",
+          "scenarioType": "hypothetical",
+          "question": "En mottaker tar ballen mot ledig rom fremfor mot nærmeste motspiller. Hva er hensikten?",
+          "options": [
+            "Å åpne neste handling uten unødvendig press",
+            "Å gjøre pasningens lengde større i statistikken",
+            "Å utelukke alle støttepasninger",
+            "Å tvinge laget til å avslutte umiddelbart"
+          ],
+          "answerIndex": 0,
+          "answer": "Å åpne neste handling uten unødvendig press",
+          "feedback": "Førsteberøringen bør passe til neste handling.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_technique_3",
+          "stage": "evaluate_evidence",
+          "principleId": "technical_skill_must_survive_pressure",
+          "scenarioType": "hypothetical",
+          "question": "En spiller lykkes uten motstand, men mister ballen i en trang spilløvelse. Hva kan du konkludere?",
+          "options": [
+            "Spilleren mangler all teknisk ferdighet",
+            "Isolert trening er alltid ubrukelig",
+            "Resultatet beviser svak motivasjon",
+            "Ferdigheten må også vurderes under relevant press"
+          ],
+          "answerIndex": 3,
+          "answer": "Ferdigheten må også vurderes under relevant press",
+          "feedback": "Forskjellen viser at øvingsbetingelsene har betydning.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_technique_4",
+          "stage": "diagnose_failure",
+          "principleId": "dribbling_needs_purpose_and_cover",
+          "scenarioType": "hypothetical",
+          "question": "En kant dribler inn i en tett sone uten støtte og laget blir kontret. Hva bør analyseres først?",
+          "options": [
+            "Om driblingen var visuelt imponerende",
+            "Om alle andre spillere burde stå høyere",
+            "Valgt rom, støttealternativer og sikring ved balltap",
+            "Om laget bør forby enhver dribling"
+          ],
+          "answerIndex": 2,
+          "answer": "Valgt rom, støttealternativer og sikring ved balltap",
+          "feedback": "Driblingens verdi avhenger av hensikt og kollektiv risiko.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_technique_5",
+          "stage": "decide_and_justify",
+          "principleId": "sweeper_keeper_controls_depth",
+          "scenarioType": "hypothetical",
+          "question": "Laget står høyt, og motstanderen søker bakrom. Hvilken keeperoppgave bør trenes?",
+          "options": [
+            "Stå alltid nærmest mulig midtbanen",
+            "Avstemme utgangsposisjon og timing med forsvarslinjen",
+            "Ignorere bakrom og bare trene skuddredning",
+            "Alltid slå første pasning langt"
+          ],
+          "answerIndex": 1,
+          "answer": "Avstemme utgangsposisjon og timing med forsvarslinjen",
+          "feedback": "Keeperens romkontroll må avpasses etter ball, linje og motstander.",
+          "reviewStatus": "pending"
+        }
+      ],
+      "practice": {
+        "task": "Velg en eksisterende teknikk- eller keeperøvelse og beskriv hvordan den svarer på et konkret kampbehov.",
+        "criteria": [
+          "Knytt øvelse til observert problem",
+          "Beskriv mottak, press eller keeperens romansvar",
+          "Angi hvordan neste kamp kan gi relevant observasjon"
+        ],
+        "reviewStatus": "pending",
+        "runtimeEvidenceBinding": "not_implemented"
+      }
+    },
+    {
+      "unitId": "attack",
+      "learningObjective": "Analysere støttevinkler, bredde, dybde og timing og velge et begrunnet angrepsmønster.",
+      "questions": [
+        {
+          "id": "fs_draft_attack_1",
+          "stage": "observe",
+          "principleId": "width_creates_space",
+          "scenarioType": "hypothetical",
+          "question": "Mot en smal blokk, hva viser at laget faktisk tilbyr bredde?",
+          "options": [
+            "Alle spillere står på samme sentrale linje",
+            "Begge backene løper bak egen keeper",
+            "Spillere er tilgjengelige i ytre korridorer med realistiske pasningslinjer",
+            "Laget har mange pasninger uten sideskifte"
+          ],
+          "answerIndex": 2,
+          "answer": "Spillere er tilgjengelige i ytre korridorer med realistiske pasningslinjer",
+          "feedback": "Bredde må være spillbar, ikke bare en instruks.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_attack_2",
+          "stage": "explain",
+          "principleId": "midfield_control_is_support_angles",
+          "scenarioType": "hypothetical",
+          "question": "Hvorfor kan to støttealternativer i forskjellige vinkler hjelpe en presset ballfører?",
+          "options": [
+            "De sikrer automatisk scoring",
+            "De gir ulike utveier når én pasningslinje stenges",
+            "De fjerner behovet for orientering",
+            "De gjør at mottakerne kan stå bak samme motspiller"
+          ],
+          "answerIndex": 1,
+          "answer": "De gir ulike utveier når én pasningslinje stenges",
+          "feedback": "Ulike vinkler kan redusere avhengigheten av én pasningslinje.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_attack_3",
+          "stage": "evaluate_evidence",
+          "principleId": "switch_of_play_punishes_overload",
+          "scenarioType": "hypothetical",
+          "question": "Motstanderen flytter mange spillere mot ballsiden. Hvilken observasjon taler for en spillvending?",
+          "options": [
+            "Motsatt side har en tilgjengelig mottaker og åpen pasningsvei",
+            "Ballfører har ingen kontroll og alle veier er stengt",
+            "Motsatt side er like tett markert",
+            "Laget har allerede brukt alle byttene"
+          ],
+          "answerIndex": 0,
+          "answer": "Motsatt side har en tilgjengelig mottaker og åpen pasningsvei",
+          "feedback": "Rom på motsatt side må kunne nås før det kan utnyttes.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_attack_4",
+          "stage": "diagnose_failure",
+          "principleId": "attacking_patterns_need_timing",
+          "scenarioType": "hypothetical",
+          "question": "En dybdeløper starter før pasningsspilleren har kontroll og blir stengt ute. Hva bør treneren undersøke?",
+          "options": [
+            "Om laget alltid bør bytte formasjon",
+            "Om alle løp bør starte tidligere",
+            "Om løperen bør stå stille hele kampen",
+            "Samordning mellom ballførerens spillemulighet og løpets start"
+          ],
+          "answerIndex": 3,
+          "answer": "Samordning mellom ballførerens spillemulighet og løpets start",
+          "feedback": "Et løps nytte avhenger av tidspunkt og tilgjengelig pasning.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_attack_5",
+          "stage": "decide_and_justify",
+          "principleId": "third_man_runs_break_organized_blocks",
+          "scenarioType": "hypothetical",
+          "question": "A kan spille til B, men ikke direkte til C bak presset. B kan nå C. Hva er en begrunnet løsning?",
+          "options": [
+            "La C løpe uten å se ballen",
+            "Tving A til å spille gjennom den stengte linjen",
+            "Bruk B som mellomledd og samordne Cs løp",
+            "La B og C fylle samme rom uten bevegelse"
+          ],
+          "answerIndex": 2,
+          "answer": "Bruk B som mellomledd og samordne Cs løp",
+          "feedback": "Tredjemannskombinasjonen kan omgå den stengte direkte linjen.",
+          "reviewStatus": "pending"
+        }
+      ],
+      "practice": {
+        "task": "Velg én eksisterende angrepsstruktur og dokumenter en pasningsrelasjon fra kamp eller øvelse.",
+        "criteria": [
+          "Beskriv bredde, støtte eller dybde i situasjonen",
+          "Forklar konkret valg og alternativ",
+          "Dokumenter risiko ved balltap"
+        ],
+        "reviewStatus": "pending",
+        "runtimeEvidenceBinding": "not_implemented"
+      }
+    },
+    {
+      "unitId": "defence",
+      "learningObjective": "Vurdere presshøyde, sikring, kompakthet og konsekvensen av brudd i presskjeden.",
+      "questions": [
+        {
+          "id": "fs_draft_defence_1",
+          "stage": "observe",
+          "principleId": "first_defender_sets_the_press",
+          "scenarioType": "hypothetical",
+          "question": "Hva bør du observere hos førsteforsvareren når laget vil styre ballen ut mot sidelinjen?",
+          "options": [
+            "Antall tidligere scoringer",
+            "Hvor lenge laget har eid ballen",
+            "Om pressløpet er raskest uansett retning",
+            "Pressløpets vinkel og hvilken pasningsretning det åpner"
+          ],
+          "answerIndex": 3,
+          "answer": "Pressløpets vinkel og hvilken pasningsretning det åpner",
+          "feedback": "Pressretningen må ses i sammenheng med lagets plan.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_defence_2",
+          "stage": "explain",
+          "principleId": "defending_uses_first_second_third_defender",
+          "scenarioType": "hypothetical",
+          "question": "Hvorfor står andreforsvareren i en sikringsposisjon?",
+          "options": [
+            "For å markere samme fot som førsteforsvareren",
+            "For å erstatte alle andre forsvarere",
+            "For å kunne håndtere en passering av førsteforsvareren",
+            "For å hindre at egen keeper kommuniserer"
+          ],
+          "answerIndex": 2,
+          "answer": "For å kunne håndtere en passering av førsteforsvareren",
+          "feedback": "Sikringen gir laget et neste forsvarslag.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_defence_3",
+          "stage": "evaluate_evidence",
+          "principleId": "compactness_closes_central_space",
+          "scenarioType": "hypothetical",
+          "question": "Motstanderen spiller gjentatte ganger fritt mellom våre ledd. Hvilken observasjon er mest relevant?",
+          "options": [
+            "Antall innlegg fra egen kant",
+            "Avstander mellom ledd og om spilleren kan motta uten press",
+            "Hvor mange tilskuere som er til stede",
+            "Om keeperen har byttet hansker"
+          ],
+          "answerIndex": 1,
+          "answer": "Avstander mellom ledd og om spilleren kan motta uten press",
+          "feedback": "Mellomrom må undersøkes direkte før en diagnose.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_defence_4",
+          "stage": "diagnose_failure",
+          "principleId": "pressing_must_be_connected",
+          "scenarioType": "hypothetical",
+          "question": "Spissen presser, men midtbanen blir stående dypt. Hva svikter?",
+          "options": [
+            "Samordning av pressutløser og avstander",
+            "Spissen burde alltid presse alene enda raskere",
+            "Laget har for få offensive dødballvarianter",
+            "Alle forsvarere må følge samme motspiller"
+          ],
+          "answerIndex": 0,
+          "answer": "Samordning av pressutløser og avstander",
+          "feedback": "Et isolert pressløp kan åpne rom bak første ledd.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_defence_5",
+          "stage": "decide_and_justify",
+          "principleId": "defensive_block_must_choose_risk_level",
+          "scenarioType": "hypothetical",
+          "question": "Laget har vanskelig for å kontrollere bakrom ved høyt press. Hva er et begrunnet motgrep?",
+          "options": [
+            "Hev linjen uten å justere andre oppgaver",
+            "Be alle jage ballen uavhengig av posisjon",
+            "Fjern sikringsspilleren for å øke antall pressløp",
+            "Vurder lavere presshøyde og ny sikringsfordeling"
+          ],
+          "answerIndex": 3,
+          "answer": "Vurder lavere presshøyde og ny sikringsfordeling",
+          "feedback": "Presshøyde er et risikovalg som må passe lagets kapasitet.",
+          "reviewStatus": "pending"
+        }
+      ],
+      "practice": {
+        "task": "Analyser en registrert presshendelse og foreslå justering av press og sikring.",
+        "criteria": [
+          "Skill første-, andre- og neste forsvarsansvar",
+          "Begrunn valgt presshøyde eller justering",
+          "Vis hva som fortsatt er usikkert"
+        ],
+        "reviewStatus": "pending",
+        "runtimeEvidenceBinding": "not_implemented"
+      }
+    },
+    {
+      "unitId": "transitions",
+      "learningObjective": "Begrunne valg etter balltap og ballvinning og planlegge ansvar ved dødballer.",
+      "questions": [
+        {
+          "id": "fs_draft_transitions_1",
+          "stage": "observe",
+          "principleId": "rest_defence_protects_the_attack",
+          "scenarioType": "hypothetical",
+          "question": "Hva ser du etter hos laget mens det angriper?",
+          "options": [
+            "Hvem som beskytter sentrale rom ved et mulig balltap",
+            "Bare antall spillere inne i motstanderens boks",
+            "Bare ballførerens skuddstatistikk",
+            "Om alle spillere har passert ballen"
+          ],
+          "answerIndex": 0,
+          "answer": "Hvem som beskytter sentrale rom ved et mulig balltap",
+          "feedback": "Restforsvar er organiseringen for et mulig balltap.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_transitions_2",
+          "stage": "explain",
+          "principleId": "counterpress_needs_time_limit",
+          "scenarioType": "hypothetical",
+          "question": "Hvorfor trenger gjenvinningspress et avbruddskriterium?",
+          "options": [
+            "For å unngå enhver gjenvinning",
+            "For å sikre at alle balltap gir frispark",
+            "For å beholde samme press uansett kampbilde",
+            "For å kunne falle tilbake hvis motstanderen har spilt seg fri"
+          ],
+          "answerIndex": 3,
+          "answer": "For å kunne falle tilbake hvis motstanderen har spilt seg fri",
+          "feedback": "Gjenvinning må avveies mot risikoen ved å fortsette jakten.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_transitions_3",
+          "stage": "evaluate_evidence",
+          "principleId": "transition_attack_needs_first_forward_pass",
+          "scenarioType": "hypothetical",
+          "question": "Etter ballvinning finnes en ledig medspiller fremover, men pasningslinjen kan stenges. Hva må vurderes?",
+          "options": [
+            "Om enhver fremoverpasning er riktig",
+            "Om ballen alltid må tilbake til keeper",
+            "Om pasningen kan gjennomføres kontrollert før rommet lukkes",
+            "Om motstanderen har flest tidligere seire"
+          ],
+          "answerIndex": 2,
+          "answer": "Om pasningen kan gjennomføres kontrollert før rommet lukkes",
+          "feedback": "Fremovermuligheten må være både aktuell og gjennomførbar.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_transitions_4",
+          "stage": "diagnose_failure",
+          "principleId": "set_pieces_are_structured_risk",
+          "scenarioType": "hypothetical",
+          "question": "Et lag sender alle utespillere frem på corner og slipper til kontring. Hva var planens svakhet?",
+          "options": [
+            "For få spillere i motstanderens boks",
+            "Ingen tydelig sikring for andreball og balltap",
+            "For mange defensive rollebeskrivelser",
+            "Corneren ble tatt fra feil side per definisjon"
+          ],
+          "answerIndex": 1,
+          "answer": "Ingen tydelig sikring for andreball og balltap",
+          "feedback": "Dødballplanen må balansere måltrussel og overgangsrisiko.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_transitions_5",
+          "stage": "decide_and_justify",
+          "principleId": "counterpress_needs_time_limit",
+          "scenarioType": "hypothetical",
+          "question": "Motstanderen har brutt det første gjenvinningspresset og spiller kontrollert fremover. Hva gjør laget?",
+          "options": [
+            "Avslutt den mislykkede jakten og gjenopprett forsvarsstruktur",
+            "Fortsett identisk press uansett avstand",
+            "Send keeperen frem som første presser",
+            "Be alle følge ballfører uten sikring"
+          ],
+          "answerIndex": 0,
+          "answer": "Avslutt den mislykkede jakten og gjenopprett forsvarsstruktur",
+          "feedback": "Når gjenvinningsvinduet er lukket, må laget håndtere neste fase.",
+          "reviewStatus": "pending"
+        }
+      ],
+      "practice": {
+        "task": "Velg en overgang eller dødball og planlegg sikring ved mulig balltap.",
+        "criteria": [
+          "Vis oppgaver foran og bak ballen",
+          "Angi når press eller kontring skal avbrytes",
+          "Knytt vurderingen til faktisk registrert situasjon"
+        ],
+        "reviewStatus": "pending",
+        "runtimeEvidenceBinding": "not_implemented"
+      }
+    },
+    {
+      "unitId": "training",
+      "learningObjective": "Utforme en spillnær øvelse med mål, rammer, belastning og observasjonskriterier.",
+      "questions": [
+        {
+          "id": "fs_draft_training_1",
+          "stage": "observe",
+          "principleId": "training_must_match_game_model",
+          "scenarioType": "hypothetical",
+          "question": "Laget vil spille seg ut under press. Hvilken øvingsdetalj er mest relevant?",
+          "options": [
+            "Spillerne teller bare pasninger uten motstand",
+            "Mottakere må velge pasning med aktive pressmotstandere",
+            "Spillerne avslutter bare fra straffemerket",
+            "Øvelsen må alltid bruke hele banen"
+          ],
+          "answerIndex": 1,
+          "answer": "Mottakere må velge pasning med aktive pressmotstandere",
+          "feedback": "Oppgaven bør representere beslutningene i kampmodellen.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_training_2",
+          "stage": "explain",
+          "principleId": "guided_discovery_makes_training_stick",
+          "scenarioType": "hypothetical",
+          "question": "Hva kjennetegner en veiledet oppdagelsesøvelse?",
+          "options": [
+            "Treneren former oppgaven og stiller spørsmål om løsningene",
+            "Treneren nekter spillerne å prøve ulike løsninger",
+            "Treneren velger vinner før øvelsen",
+            "Treneren fjerner alle relevante spillproblemer"
+          ],
+          "answerIndex": 0,
+          "answer": "Treneren former oppgaven og stiller spørsmål om løsningene",
+          "feedback": "Oppgavens rammer skal gjøre det ønskede problemet mulig å erfare.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_training_3",
+          "stage": "evaluate_evidence",
+          "principleId": "physical_capacity_sets_tactical_ceiling",
+          "scenarioType": "hypothetical",
+          "question": "Spillerne holder planlagt pressstruktur tidlig, men avstandene øker mot slutten. Hva kan treneren slutte?",
+          "options": [
+            "Spillerne har en bestemt diagnose",
+            "Utholdenhet er bevist eneste årsak",
+            "Høyere treningsbelastning er automatisk riktig",
+            "Belastning er en mulig forklaring som må undersøkes sammen med taktiske forhold"
+          ],
+          "answerIndex": 3,
+          "answer": "Belastning er en mulig forklaring som må undersøkes sammen med taktiske forhold",
+          "feedback": "En observasjon alene etablerer ikke årsak eller medisinsk tilstand.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_training_4",
+          "stage": "diagnose_failure",
+          "principleId": "training_must_match_game_model",
+          "scenarioType": "hypothetical",
+          "question": "Øvelsen gir god pasningsflyt uten motstand, men kampoppbyggingen er fortsatt svak. Hva bør vurderes?",
+          "options": [
+            "Om alle pasninger bør erstattes av skudd",
+            "Om øvelsens varighet alene forklarer alt",
+            "Om øvelsen faktisk trener kampens press- og valgsituasjoner",
+            "Om laget bør fjerne oppbygging fra pensum"
+          ],
+          "answerIndex": 2,
+          "answer": "Om øvelsen faktisk trener kampens press- og valgsituasjoner",
+          "feedback": "Overføring krever at relevante kampkrav er representert.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_training_5",
+          "stage": "decide_and_justify",
+          "principleId": "guided_discovery_makes_training_stick",
+          "scenarioType": "hypothetical",
+          "question": "Du vil trene spillvending mot et sideorientert press. Hvilken oppgave er mest målrettet?",
+          "options": [
+            "Gi poeng bare for å løpe lengst",
+            "Gi poeng for kontrollert vending til ledig motsatt sone med aktiv motstand",
+            "Krev alltid samme pasning uavhengig av press",
+            "Fjern motspillere og tell bare ballberøringer"
+          ],
+          "answerIndex": 1,
+          "answer": "Gi poeng for kontrollert vending til ledig motsatt sone med aktiv motstand",
+          "feedback": "Begrensningen bør belønne en hensiktsmessig løsning, ikke mekanisk gjentakelse.",
+          "reviewStatus": "pending"
+        }
+      ],
+      "practice": {
+        "task": "Utform en øvelseshypotese i eksisterende øvelsesverksted.",
+        "criteria": [
+          "Definer ett læringsmål og relevante rammer",
+          "Angi et observerbart kriterium og forsvarlig belastning",
+          "Skill planlagt effekt fra rapportert effekt"
+        ],
+        "reviewStatus": "pending",
+        "runtimeEvidenceBinding": "not_implemented"
+      }
+    },
+    {
+      "unitId": "psychology",
+      "learningObjective": "Tilpasse kommunikasjon og rolleavklaring til lagets situasjon uten å trekke ubegrunnede psykologiske slutninger.",
+      "questions": [
+        {
+          "id": "fs_draft_psychology_1",
+          "stage": "observe",
+          "principleId": "short_commands_create_team_speed",
+          "scenarioType": "hypothetical",
+          "question": "Hvilket signal gir en feilvendt mottaker mest konkret hjelp når presset kommer bakfra?",
+          "options": [
+            "Spill vakrere!",
+            "Husk hele kampplanen!",
+            "Rygg!",
+            "Vis mer karakter!"
+          ],
+          "answerIndex": 2,
+          "answer": "Rygg!",
+          "feedback": "Korte signaler kan gjøre neste situasjonsvalg tydelig.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_psychology_2",
+          "stage": "explain",
+          "principleId": "confidence_is_built_by_clear_tasks",
+          "scenarioType": "hypothetical",
+          "question": "En usikker spiller ber om å forstå rollen. Hvorfor gi én konkret oppgave?",
+          "options": [
+            "Den beviser at spilleren ikke har talent",
+            "Den gjør forventningen mulig å forstå og øve på",
+            "Den fjerner trenerens ansvar for tilbakemelding",
+            "Den garanterer at spilleren aldri gjør feil"
+          ],
+          "answerIndex": 1,
+          "answer": "Den gjør forventningen mulig å forstå og øve på",
+          "feedback": "Oppgaveklarhet kan støtte fokus, men garanterer ikke prestasjon.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_psychology_3",
+          "stage": "evaluate_evidence",
+          "principleId": "football_culture_shapes_playing_style",
+          "scenarioType": "hypothetical",
+          "question": "En klubb beskriver seg som offensiv, men spiller ofte med lav blokk. Hva er best dokumentasjon av faktisk spillestil?",
+          "options": [
+            "Gjentatte observerte kampvalg og rolleoppgaver",
+            "Klubbens slagord alene",
+            "En enkelt tilskuers forventning",
+            "Antallet trofeer alene"
+          ],
+          "answerIndex": 0,
+          "answer": "Gjentatte observerte kampvalg og rolleoppgaver",
+          "feedback": "Identitet og gjennomført praksis må kunne skilles.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_psychology_4",
+          "stage": "diagnose_failure",
+          "principleId": "communication_must_be_short_and_actionable",
+          "scenarioType": "hypothetical",
+          "question": "Treneren gir tre lange instruksjoner mens laget må reagere på balltap. Hva bør endres?",
+          "options": [
+            "Gi enda flere detaljer samtidig",
+            "Unngå enhver kommunikasjon",
+            "Gi bare beskjed om sluttresultatet",
+            "Bruk avtalte signaler med én tydelig neste handling"
+          ],
+          "answerIndex": 3,
+          "answer": "Bruk avtalte signaler med én tydelig neste handling",
+          "feedback": "I raske situasjoner er konkrete avtalte signaler mer anvendelige.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_psychology_5",
+          "stage": "decide_and_justify",
+          "principleId": "mentality_is_next_action",
+          "scenarioType": "hypothetical",
+          "question": "En spiller gjør feil og stopper opp. Hva er en hensiktsmessig beskjed i situasjonen?",
+          "options": [
+            "Fortsett å tenke på feilen til kampen er over",
+            "Ta ansvaret for hele lagets resultat alene",
+            "Finn nærmeste sikringsoppgave og bli med i neste fase",
+            "Ignorer lagets struktur og jag ballen"
+          ],
+          "answerIndex": 2,
+          "answer": "Finn nærmeste sikringsoppgave og bli med i neste fase",
+          "feedback": "Treneren kan rette oppmerksomheten mot en gjennomførbar neste handling.",
+          "reviewStatus": "pending"
+        }
+      ],
+      "practice": {
+        "task": "Velg en dokumentert situasjon i managerløkken og formuler en konkret rollebeskjed.",
+        "criteria": [
+          "Gjengi relevant situasjon uten å gjette mental tilstand",
+          "Gi en kort og handlingsrettet beskjed",
+          "Beskriv hvordan oppgaveløsningen kan følges opp"
+        ],
+        "reviewStatus": "pending",
+        "runtimeEvidenceBinding": "not_implemented"
+      }
+    },
+    {
+      "unitId": "analysis",
+      "learningObjective": "Skille taktisk intensjon, registrert kampatferd, resultat og usikkerhet i etterkampanalyse.",
+      "questions": [
+        {
+          "id": "fs_draft_analysis_1",
+          "stage": "observe",
+          "principleId": "match_analysis_starts_with_patterns",
+          "scenarioType": "hypothetical",
+          "question": "Hvilken registrering er mest nyttig for å analysere gjentatte balltap?",
+          "options": [
+            "Bare den endelige stillingen",
+            "Bare navnet på lagets kaptein",
+            "Bare kampens dato",
+            "Fase, sted, press og tilgjengelige pasningsalternativer ved hvert tap"
+          ],
+          "answerIndex": 3,
+          "answer": "Fase, sted, press og tilgjengelige pasningsalternativer ved hvert tap",
+          "feedback": "Kontekst gjør det mulig å sammenligne relevante hendelser.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_analysis_2",
+          "stage": "explain",
+          "principleId": "match_analysis_starts_with_patterns",
+          "scenarioType": "hypothetical",
+          "question": "Hvorfor bør samme type balltap sammenlignes over flere hendelser?",
+          "options": [
+            "For å gjøre enkeltfeil umulige",
+            "For å bevise at ett mønster alltid er årsaken",
+            "For å undersøke om en gjentakende strukturfeil kan forklare problemet",
+            "For å kunne utelate alle motstandervalg"
+          ],
+          "answerIndex": 2,
+          "answer": "For å undersøke om en gjentakende strukturfeil kan forklare problemet",
+          "feedback": "Mønstre kan støtte hypoteser, men er ikke alene årsaksbevis.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_analysis_3",
+          "stage": "evaluate_evidence",
+          "principleId": "match_analysis_starts_with_patterns",
+          "scenarioType": "hypothetical",
+          "question": "Laget vinner 3–0, men rapporten viser mange farlige balltap. Hva støtter dataene?",
+          "options": [
+            "Seieren beviser at alle taktiske valg var optimale",
+            "Resultatet er godt, men oppbyggingsrisiko bør undersøkes",
+            "Balltapene har ingen betydning fordi laget vant",
+            "Treningsplanen har bevist kausal effekt"
+          ],
+          "answerIndex": 1,
+          "answer": "Resultatet er godt, men oppbyggingsrisiko bør undersøkes",
+          "feedback": "Resultat og prosess er ulike vurderingsgrunnlag.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_analysis_4",
+          "stage": "diagnose_failure",
+          "principleId": "match_analysis_starts_with_patterns",
+          "scenarioType": "hypothetical",
+          "question": "Treneren endret to roller samtidig og laget slapp til færre sjanser. Hva er analysefeilen ved å kreditere én rolle alene?",
+          "options": [
+            "Flere endringer og kampforhold kan ha bidratt",
+            "Roller kan aldri påvirke kampen",
+            "En seier opphever behovet for data",
+            "Alle endringer må være uten effekt"
+          ],
+          "answerIndex": 0,
+          "answer": "Flere endringer og kampforhold kan ha bidratt",
+          "feedback": "Uten en sammenligning som isolerer endringen kan årsaken ikke fastslås.",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "fs_draft_analysis_5",
+          "stage": "decide_and_justify",
+          "principleId": "match_analysis_starts_with_patterns",
+          "scenarioType": "hypothetical",
+          "question": "Tre rapporter viser balltap ved oppspill mot samme type press. Hvilket neste steg er best?",
+          "options": [
+            "Bytt hele laget uten å analysere tapene",
+            "Velg formasjon basert på siste målscorer",
+            "Registrer automatisk en bevist forbedring før neste kamp",
+            "Lag en avgrenset hypotese, juster ett relevant valg og sammenlign nye observasjoner"
+          ],
+          "answerIndex": 3,
+          "answer": "Lag en avgrenset hypotese, juster ett relevant valg og sammenlign nye observasjoner",
+          "feedback": "Et målrettet valg bør følges av ny, konkret observasjon.",
+          "reviewStatus": "pending"
+        }
+      ],
+      "practice": {
+        "task": "Sammenlign to eller flere registrerte kampobservasjoner og utform én justerbar hypotese.",
+        "criteria": [
+          "Skill kampresultat fra taktiske observasjoner",
+          "Begrunn mønster og minst én alternativ forklaring",
+          "Definer neste observasjon og ikke påstå årsak uten bevis"
+        ],
+        "reviewStatus": "pending",
+        "runtimeEvidenceBinding": "not_implemented"
+      }
+    }
+  ],
+  "credentialStages": [
+    {
+      "id": "football_foundation",
+      "requires": [
+        "history",
+        "technique"
+      ]
+    },
+    {
+      "id": "football_tactics",
+      "requires": [
+        "attack",
+        "defence",
+        "transitions"
+      ],
+      "prerequisite": "football_foundation"
+    },
+    {
+      "id": "football_coach_practice",
+      "requires": [
+        "training",
+        "psychology",
+        "analysis"
+      ],
+      "prerequisite": "football_tactics"
+    }
+  ]
+}

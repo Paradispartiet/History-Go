@@ -1,0 +1,559 @@
+{
+  "schema": "history_go_psykoakademiet_inventory_v1",
+  "status": "draft_inventory",
+  "activation": "none",
+  "institutionId": "psykologi",
+  "institutionType": "academy",
+  "sources": {
+    "academy": {
+      "repository": "AHA-EchoNet/Psyko",
+      "ref": "c73edf325552b7cf14da3ef62fa9feff06fcc764",
+      "program": "data/psychology/psykoakademiet.json",
+      "theories": "data/psychology/psychology_theories.json",
+      "privacy": "README.md"
+    },
+    "fagverk": {
+      "repository": "Paradispartiet/History-Go",
+      "ref": "53813a696f6edef44c177c13390a6d065bd08f69",
+      "registry": "data/fagverk/fagverk_registry.json",
+      "readiness": "data/fag/psykologi/psykologi_university_readiness_v1.json",
+      "subjectStatus": "data/fagverk/subject_status.json",
+      "theories": "data/psychology/psychology_theories.json"
+    }
+  },
+  "observed": {
+    "modules": 35,
+    "chapterExams": 6,
+    "advancedStudies": 12,
+    "studyProgramId": "psyko_study_12",
+    "theoryCards": 35,
+    "assessmentCounts": {
+      "questions": 99,
+      "transfer_questions": 70,
+      "critical_questions": 105,
+      "comparison_questions": 105,
+      "practiceStages": 70,
+      "examQuestions": 35,
+      "studyReflectionChoices": 6,
+      "advancedTasks": 36
+    },
+    "assessmentItemsTotal": 526,
+    "fagverkChapters": 6,
+    "fagverkTopics": 58,
+    "fagverkConcepts": 136,
+    "coreAreas": 7,
+    "appliedAreas": 6,
+    "theoryPayloadEqualAtPinnedRefs": true
+  },
+  "chapterLinks": [
+    {
+      "chapterId": "fagtradisjoner-teori-og-sinnet",
+      "order": 1,
+      "studyModuleIds": [
+        "metode",
+        "fordypning_klassifikasjon",
+        "fordypning_psykoanalyse",
+        "fordypning_atferd",
+        "fordypning_kognisjon",
+        "fordypning_humanisme",
+        "fordypning_trekk",
+        "fordypning_bevissthet",
+        "fordypning_emosjoner"
+      ],
+      "examId": "exam_fagtradisjoner-teori-og-sinnet",
+      "advancedStudyIds": [
+        "measurement",
+        "mind_models"
+      ],
+      "fagverkChapterFile": "data/fagverk/psykologi/fagtradisjoner-teori-og-sinnet.json",
+      "fagverkEmneIds": [
+        "em_psy_atferd_laring",
+        "em_psy_betinging_vaner",
+        "em_psy_bevissthet_opplevelse",
+        "em_psy_diagnose_klassifikasjon",
+        "em_psy_folelser_affekt",
+        "em_psy_forskning_metode",
+        "em_psy_hjerne_kognisjon",
+        "em_psy_motivasjon_behov",
+        "em_psy_nevroaffekt_regulering",
+        "em_psy_personlighet_individ",
+        "em_psy_psykoanalyse",
+        "em_psy_psykometri_maling",
+        "em_psy_selv_utvikling_mening",
+        "em_psy_ubevisste_prosesser"
+      ],
+      "modules": [
+        {
+          "id": "metode",
+          "theoryId": "psykometri_validitet",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_atferd",
+          "theoryId": "behaviorisme",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_klassifikasjon",
+          "theoryId": "diagnostisk_klassifikasjon_historie",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_psykoanalyse",
+          "theoryId": "psykoanalyse",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_trekk",
+          "theoryId": "femfaktormodellen",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_bevissthet",
+          "theoryId": "globalt_arbeidsrom_bevissthet",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_kognisjon",
+          "theoryId": "kognitiv_psykologi",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_humanisme",
+          "theoryId": "humanistisk_psykologi",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_emosjoner",
+          "theoryId": "emosjonsregulering",
+          "editorialStatus": "draft_not_independently_reviewed"
+        }
+      ],
+      "mappingStatus": "chapter_identity_matched_module_to_topic_semantic_review_pending"
+    },
+    {
+      "chapterId": "kognisjon-folelser-og-atferd",
+      "order": 2,
+      "studyModuleIds": [
+        "kognisjon",
+        "fordypning_arbeidsminne",
+        "fordypning_persepsjon",
+        "fordypning_attribusjon",
+        "fordypning_stress"
+      ],
+      "examId": "exam_kognisjon-folelser-og-atferd",
+      "advancedStudyIds": [
+        "decision_lab",
+        "daily_explanations"
+      ],
+      "fagverkChapterFile": "data/fagverk/psykologi/kognisjon-folelser-og-atferd.json",
+      "fagverkEmneIds": [
+        "em_psy_affektregulering",
+        "em_psy_beslutning_valg",
+        "em_psy_hverdagspsykologi",
+        "em_psy_kognisjon_tenkning",
+        "em_psy_kognitive_bias",
+        "em_psy_oppmerksomhet_fokus",
+        "em_psy_persepsjon_sansing",
+        "em_psy_stress_belastning"
+      ],
+      "modules": [
+        {
+          "id": "kognisjon",
+          "theoryId": "heuristikker",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_arbeidsminne",
+          "theoryId": "arbeidsminne_flerkomponent",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_persepsjon",
+          "theoryId": "persepsjon_prediktiv_prosessering",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_attribusjon",
+          "theoryId": "hverdagsattribusjon_og_vaner",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_stress",
+          "theoryId": "stressvurdering",
+          "editorialStatus": "draft_not_independently_reviewed"
+        }
+      ],
+      "mappingStatus": "chapter_identity_matched_module_to_topic_semantic_review_pending"
+    },
+    {
+      "chapterId": "utvikling-oppvekst-og-laring",
+      "order": 3,
+      "studyModuleIds": [
+        "laring",
+        "fordypning_sosial_laring",
+        "fordypning_motivasjon",
+        "fordypning_tilknytning",
+        "fordypning_identitet"
+      ],
+      "examId": "exam_utvikling-oppvekst-og-laring",
+      "advancedStudyIds": [
+        "learning_design",
+        "development_paths"
+      ],
+      "fagverkChapterFile": "data/fagverk/psykologi/utvikling-oppvekst-og-laring.json",
+      "fagverkEmneIds": [
+        "em_psy_barn_ungdom",
+        "em_psy_familie_samspill",
+        "em_psy_identitet_selv",
+        "em_psy_laring_hukommelse",
+        "em_psy_livslop_overganger",
+        "em_psy_oppvekst_miljo",
+        "em_psy_skole_motivasjon",
+        "em_psy_sosial_utvikling",
+        "em_psy_tilknytning_relasjon"
+      ],
+      "modules": [
+        {
+          "id": "laring",
+          "theoryId": "hukommelse_gjenhenting",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_motivasjon",
+          "theoryId": "selvbestemmelsesteori",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_tilknytning",
+          "theoryId": "tilknytning",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_sosial_laring",
+          "theoryId": "sosial_laring",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_identitet",
+          "theoryId": "identitetsutvikling_erikson_marcia",
+          "editorialStatus": "draft_not_independently_reviewed"
+        }
+      ],
+      "mappingStatus": "chapter_identity_matched_module_to_topic_semantic_review_pending"
+    },
+    {
+      "chapterId": "sosialpsykologi-normalitet-og-stigma",
+      "order": 4,
+      "studyModuleIds": [
+        "sosial",
+        "fordypning_grupper",
+        "fordypning_ensomhet",
+        "fordypning_stigma"
+      ],
+      "examId": "exam_sosialpsykologi-normalitet-og-stigma",
+      "advancedStudyIds": [
+        "group_dynamics",
+        "access_belonging"
+      ],
+      "fagverkChapterFile": "data/fagverk/psykologi/sosialpsykologi-normalitet-og-stigma.json",
+      "fagverkEmneIds": [
+        "em_psy_diagnose_hverdagsliv",
+        "em_psy_ensomhet_tilhorighet",
+        "em_psy_fordommer_kategorisering",
+        "em_psy_grupper_roller",
+        "em_psy_normalitet_avvik",
+        "em_psy_sosial_kontroll",
+        "em_psy_sosial_pavirkning",
+        "em_psy_stigma_offentlighet"
+      ],
+      "modules": [
+        {
+          "id": "sosial",
+          "theoryId": "konformitet",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_grupper",
+          "theoryId": "sosial_identitet",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_ensomhet",
+          "theoryId": "ensomhet_sosial_tilhorighet",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_stigma",
+          "theoryId": "stigma_sosial_merking",
+          "editorialStatus": "draft_not_independently_reviewed"
+        }
+      ],
+      "mappingStatus": "chapter_identity_matched_module_to_topic_semantic_review_pending"
+    },
+    {
+      "chapterId": "traume-krise-resiliens-og-omsorg",
+      "order": 5,
+      "studyModuleIds": [
+        "krise",
+        "fordypning_sorg",
+        "fordypning_kollektiv_krise",
+        "fordypning_krisetrygghet",
+        "fordypning_tvangskontroll"
+      ],
+      "examId": "exam_traume-krise-resiliens-og-omsorg",
+      "advancedStudyIds": [
+        "recovery_study",
+        "safety_evidence"
+      ],
+      "fagverkChapterFile": "data/fagverk/psykologi/traume-krise-resiliens-og-omsorg.json",
+      "fagverkEmneIds": [
+        "em_psy_kollektiv_krise",
+        "em_psy_resiliens_mestring",
+        "em_psy_risiko_beskyttelse",
+        "em_psy_sorg_tap",
+        "em_psy_traume_regulering",
+        "em_psy_trygghet_tillit",
+        "em_psy_vold_belastning"
+      ],
+      "modules": [
+        {
+          "id": "krise",
+          "theoryId": "resiliens",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_sorg",
+          "theoryId": "sorg_dobbelprosessmodell",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_krisetrygghet",
+          "theoryId": "trygghet_tillit_krisehjelp",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_kollektiv_krise",
+          "theoryId": "kollektiv_krise_flerniva",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_tvangskontroll",
+          "theoryId": "vold_belastning_tvangskontroll",
+          "editorialStatus": "draft_not_independently_reviewed"
+        }
+      ],
+      "mappingStatus": "chapter_identity_matched_module_to_topic_semantic_review_pending"
+    },
+    {
+      "chapterId": "psykisk-helse-institusjoner-og-behandling",
+      "order": 6,
+      "studyModuleIds": [
+        "helse",
+        "fordypning_institusjoner",
+        "fordypning_kognitiv_terapi",
+        "fordypning_allianse",
+        "fordypning_medvirkning",
+        "fordypning_omsorg",
+        "fordypning_kriseintervensjon"
+      ],
+      "examId": "exam_psykisk-helse-institusjoner-og-behandling",
+      "advancedStudyIds": [
+        "therapy_evidence",
+        "services_history"
+      ],
+      "fagverkChapterFile": "data/fagverk/psykologi/psykisk-helse-institusjoner-og-behandling.json",
+      "fagverkEmneIds": [
+        "em_psy_behandling_omsorg",
+        "em_psy_behandlingsformer",
+        "em_psy_byrom_psykisk_helse",
+        "em_psy_institusjoner_psykiatri",
+        "em_psy_krise_intervensjon",
+        "em_psy_makt_omsorg",
+        "em_psy_omsorg_system",
+        "em_psy_pasientrolle_erfaring",
+        "em_psy_psykisk_helse",
+        "em_psy_terapi_praksis",
+        "em_psy_terapirom_relasyon",
+        "em_psy_velferd_psykisk_helse"
+      ],
+      "modules": [
+        {
+          "id": "helse",
+          "theoryId": "biopsykososial_modell",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_allianse",
+          "theoryId": "terapeutisk_allianse_og_terapirom",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_medvirkning",
+          "theoryId": "pasientrolle_medvirkning_historie",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_kognitiv_terapi",
+          "theoryId": "kognitiv_terapi",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_institusjoner",
+          "theoryId": "psykiatri_institusjonshistorie",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_omsorg",
+          "theoryId": "behandling_omsorg_relationshistorie",
+          "editorialStatus": "draft_not_independently_reviewed"
+        },
+        {
+          "id": "fordypning_kriseintervensjon",
+          "theoryId": "kriseintervensjon_historie",
+          "editorialStatus": "draft_not_independently_reviewed"
+        }
+      ],
+      "mappingStatus": "chapter_identity_matched_module_to_topic_semantic_review_pending"
+    }
+  ],
+  "coreAreas": [
+    {
+      "id": "biological_psychology",
+      "label": "Biologisk psykologi",
+      "artifact": "data/fag/psykologi/biologisk_psykologi_university_v1.json",
+      "anchors": [
+        "em_psy_hjerne_kognisjon",
+        "em_psy_nevroaffekt_regulering"
+      ],
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    },
+    {
+      "id": "cognitive_psychology",
+      "label": "Kognitiv psykologi",
+      "artifact": "data/fag/psykologi/kognitiv_psykologi_university_v1.json",
+      "anchors": [
+        "kognisjon_folelser_atferd",
+        "em_psy_laring_hukommelse"
+      ],
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    },
+    {
+      "id": "developmental_psychology",
+      "label": "Utviklingspsykologi",
+      "artifact": "data/fag/psykologi/utviklingspsykologi_university_v1.json",
+      "anchors": [
+        "utvikling_oppvekst_laring"
+      ],
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    },
+    {
+      "id": "social_psychology",
+      "label": "Sosialpsykologi",
+      "artifact": "data/fag/psykologi/sosialpsykologi_university_v1.json",
+      "anchors": [
+        "sosialpsykologi_normalitet_stigma"
+      ],
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    },
+    {
+      "id": "personality_psychology",
+      "label": "Personlighetspsykologi",
+      "artifact": "data/fag/psykologi/personlighetspsykologi_university_v1.json",
+      "anchors": [
+        "em_psy_personlighet_individ",
+        "em_psy_psykometri_maling"
+      ],
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    },
+    {
+      "id": "history_science_theory",
+      "label": "Psykologiens historie og vitenskapsteori",
+      "artifact": "data/fag/psykologi/psykologiens_historie_vitenskapsteori_university_v1.json",
+      "anchors": [
+        "fagtradisjoner_teori_sinnet"
+      ],
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    },
+    {
+      "id": "research_methods_statistics",
+      "label": "Forskningsmetode og statistikk",
+      "artifact": "data/fag/psykologi/metode_statistikk_psykologi_university_v1.json",
+      "anchors": [
+        "em_psy_forskning_metode",
+        "em_psy_psykometri_maling"
+      ],
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    }
+  ],
+  "appliedAreas": [
+    {
+      "id": "clinical_health",
+      "label": "Klinisk psykologi og helsepsykologi",
+      "artifact": "data/fag/psykologi/anvendte_fagfelt_psykologi_university_v1.json",
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    },
+    {
+      "id": "work_organizational",
+      "label": "Arbeids- og organisasjonspsykologi",
+      "artifact": "data/fag/psykologi/anvendte_fagfelt_psykologi_university_v1.json",
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    },
+    {
+      "id": "educational_school",
+      "label": "Pedagogisk og skolepsykologi",
+      "artifact": "data/fag/psykologi/anvendte_fagfelt_psykologi_university_v1.json",
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    },
+    {
+      "id": "culture",
+      "label": "Kulturpsykologi",
+      "artifact": "data/fag/psykologi/anvendte_fagfelt_psykologi_university_v1.json",
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    },
+    {
+      "id": "environment_community",
+      "label": "Miljø- og communitypsykologi",
+      "artifact": "data/fag/psykologi/anvendte_fagfelt_psykologi_university_v1.json",
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    },
+    {
+      "id": "quantitative_psychometrics",
+      "label": "Kvantitativ psykologi og psykometri",
+      "artifact": "data/fag/psykologi/anvendte_fagfelt_psykologi_university_v1.json",
+      "fagverkStatus": "complete",
+      "academyCoverage": "not_yet_audited"
+    }
+  ],
+  "policy": {
+    "curriculumOwner": "existing_fagverk",
+    "academyOwner": "AHA-EchoNet/Psyko",
+    "noDuplicateContent": true,
+    "privateReflectionAndSelfTestsExcluded": true,
+    "studentEvidence": "academic_assessments_only",
+    "noAutomaticDataTransfer": true,
+    "noNewStorageKey": true,
+    "clinicalAuthorization": false,
+    "credentialActivation": "pending",
+    "editorialStatus": "existing_academy_drafts_not_independently_reviewed"
+  },
+  "next": [
+    "Map each existing module and assessment item to canonical emne, concept and knowledge IDs; chapter matching is not topic-level coverage.",
+    "Audit existing assessment wording, duplication, feedback and evidence before writing additional questions.",
+    "Review actual coverage of seven core and six applied areas and use existing Fagverk where academy modules are missing.",
+    "Resolve current competency profile and progression ownership; no private reflection, symptom or self-test data in cross-app student profile.",
+    "Confirm source owner and integration contract for equal theory payloads; do not resync automatically."
+  ]
+}
