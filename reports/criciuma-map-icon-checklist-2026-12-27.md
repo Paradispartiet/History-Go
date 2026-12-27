@@ -1,11 +1,11 @@
 # Criciúma – kartikon per sted (27.12.2026, oppdatert)
 
-Øyeblikksbilde av registerpakken basert på GitHub-main `e95d739a7b92c4b5f0bad7f3a72b453217b303c3`. Denne rapporten er **ikke en produksjons- eller besøksgodkjenning**. Gjeldende data kan kontrolleres på nytt med `node scripts/audit-criciuma-map-icon-checklist.mjs`.
+Øyeblikksbilde av registerpakken basert på GitHub-main `b6391e0e8c5ff3d5a85768dde9647db3acff7282`. Denne rapporten er **ikke en produksjons- eller besøksgodkjenning**. Gjeldende data kan kontrolleres på nytt med `node scripts/audit-criciuma-map-icon-checklist.mjs`.
 
 - 50 stedseiere, 42 i digitalt scope, 8 utenfor.
-- 42 stedsworkcards. 17 digitale steder har godkjent individuelt kartikonregister og samsvarende SHA-256/Git-blob.
-- 25 digitalt åpne steder har bare inaktive arkivmotiver; alle 25 har minst én variant v2 eller nyere. **Inaktivt betyr ikke synlig eller aktivert i kartet.**
-- 112 registervarianter totalt for de 50 eierne. Siden forrige øyeblikksbilde er to eksisterende v3-varianter (Castelo Britânico og Capela São Sebastião) godkjent i registeret etter kildekontrollert digitalt bygningsanker. Ingen nye binærfiler.
+- 42 stedsworkcards. 18 digitale steder har godkjent individuelt kartikonregister og samsvarende SHA-256/Git-blob.
+- 24 digitalt åpne steder har bare inaktive arkivmotiver; alle 24 har minst én variant v2 eller nyere. **Inaktivt betyr ikke synlig eller aktivert i kartet.**
+- 112 registervarianter totalt for de 50 eierne. Siden forrige øyeblikksbilde er én eksisterende variant (Paço Municipal v4) godkjent i registeret etter kildekontrollert digitalt bygningsanker. Ingen nye binærfiler.
 - Korset i São Paulo Apóstolo har et nytt **symbolsk materialmotiv**, ikke en gjengivelse av Jussara Guimarães’ kunstverk. En nøyaktig kunstverkillustrasjon avventer avklarte rettigheter.
 - Tre stengte vitenskapssteder har nye illustrasjoner klargjort privat; de er ikke del av det offentlige registeret. Alle åtte stengte steder har fortsatt uendret digitalt scope.
 - Fysisk adgang: ingen ny godkjenning. Alle digitalt åpne eiere har fysisk sperre. Denne rapporten utfører ikke nettlesertest, opprinnelig bildeinspeksjon, GPS- eller adgangstest.
@@ -49,7 +49,7 @@
 | APA Morro Cechinel | Nei | Mangler | needs_source | Ikke digitalt åpnet | 1 | Avventer særskilt digital godkjenning |
 | Museu Histórico e Geográfico Augusto Casagrande | Ja | Finnes – ready_v4_2 | verified | Godkjent register, blob samsvarer (gold) | 3 | Nettleser-/publiseringsbevis separat |
 | Museu de Zoologia Profª Morgana Cirimbelli Gaidzinski (flerstedlig institusjon) | Nei | Mangler | needs_source | Ikke digitalt åpnet | 1 | Avventer særskilt digital godkjenning |
-| Paço Municipal Marcos Rovaris | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 4 | Ugyldig koordinat; kartmarkør ikke aktiv |
+| Paço Municipal Marcos Rovaris | Ja | Finnes – ready_v4_2 | verified | Godkjent register, blob samsvarer (gold) | 4 | Nettleser-/publiseringsbevis separat; GPS sperret |
 | Parque Astronômico Albert Einstein E=mc² | Nei | Mangler | verified | Ikke digitalt åpnet (standard) | 1 | Avventer særskilt digital godkjenning |
 | Parque da Prefeitura | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 2 | Ugyldig koordinat; kartmarkør ikke aktiv |
 | Parque das Nações | Ja | Finnes – ready_v4_2 | invalid | Inaktivt arkiv (v2+) | 2 | Ugyldig koordinat; kartmarkør ikke aktiv |
