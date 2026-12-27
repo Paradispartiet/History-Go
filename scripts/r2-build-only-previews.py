@@ -36,15 +36,16 @@ def display_error(a, b, background, max_edge):
 
 def encode_preview(raw, group, extension):
     mode = {".png": "PNG", ".webp": "WEBP", ".jpg": "JPEG"}.get(extension.lower())
-    allowed = {"badge_archive": {"PNG", "WEBP"}, "portrait": {"JPEG"}, "nature": {"WEBP"}}
+    allowed = {"badge_archive": {"PNG", "WEBP"}, "portrait": {"JPEG"}, "nature": {"WEBP"}, "png_display": {"PNG"}}
     require(mode in allowed.get(group, set()), "Unsupported preview format")
     with Image.open(io.BytesIO(raw)) as source:
         require(source.format == mode and getattr(source, "n_frames", 1) == 1,
                 "Unsupported or multi-frame source")
         require(group != "badge_archive" or source.mode == "RGBA", "Badge alpha missing")
         require(group != "nature" or source.mode in {"RGB", "RGBA"}, "Nature image mode invalid")
+        require(group != "png_display" or (source.mode in {"RGB", "RGBA"} and not getattr(source, "text", {})), "PNG mode/metadata hold")
         orig = ImageOps.exif_transpose(source) if mode == "JPEG" else source.copy()
-        edge = {"badge_archive": 768, "portrait": 1600, "nature": 1024}[group]
+        edge = {"badge_archive": 768, "portrait": 1600, "nature": 1024, "png_display": 1280}[group]
         if mode == "JPEG" and max(orig.size) <= edge:
             return raw, {"reason": "unchanged_display_size", "format": mode,
                          "source_dimensions": list(orig.size), "fallback_dimensions": list(orig.size),
@@ -58,8 +59,8 @@ def encode_preview(raw, group, extension):
                 if isinstance(value, str):
                     info.add_itxt(key, value)
             options = {"format": mode, "optimize": True, "compress_level": 9, "pnginfo": info}
-            for key in ("icc_profile", "dpi", "exif"):
-                if source.info.get(key):
+            for key in ("icc_profile", "dpi", "exif", "transparency"):
+                if key in source.info:
                     options[key] = source.info[key]
         elif mode == "WEBP":
             options = {"format": mode, "quality": 92 if group == "nature" else 90, "alpha_quality": 100, "method": 5 if group == "nature" else 4, "exact": True}
@@ -89,12 +90,16 @@ def encode_preview(raw, group, extension):
                     alpha = not ImageChops.difference(decoded.convert("RGBA").getchannel("A"), target.convert("RGBA").getchannel("A")).getbbox()
                     require(all(decoded.info.get(k) == source.info.get(k) for k in ("icc_profile", "exif", "xmp")),
                             "Nature image metadata changed")
+                if group == "png_display":
+                    alpha = (decoded.mode == target.mode and decoded.tobytes() == target.tobytes()
+                             and all(decoded.info.get(k) == source.info.get(k)
+                                     for k in ("icc_profile", "dpi", "exif", "transparency")))
                 if alpha is False:
                     reason = "alpha_difference_hold"
                 else:
                     backgrounds = [(0, 0, 0)] if mode == "JPEG" else [(0, 0, 0), (255, 255, 255)]
-                    errors = [display_error(orig, decoded, bg, 500 if mode == "JPEG" or group == "nature" else 384) for bg in backgrounds]
-                    accepted = max(errors) <= (2.5 if group == "nature" else 3.0)
+                    errors = [display_error(orig, decoded, bg, 750 if group == "png_display" else 500 if mode == "JPEG" or group == "nature" else 384) for bg in backgrounds]
+                    accepted = max(errors) <= (2.0 if group == "png_display" else 2.5 if group == "nature" else 3.0)
                     reason = "preview_full_frame_proportional" if accepted else "visual_error_threshold_hold"
         if not accepted:
             candidate = raw
@@ -123,6 +128,10 @@ def validated_paths(root, site, row):
         require(p.parts[:3] in {("bilder", "natur", "fauna"), ("bilder", "natur", "flora"), ("bilder", "natur", "insekter")}
                 and p.suffix.lower() == ".webp" and row.get("exact_original_art_evidence") is True,
                 "Nature preview scope violation")
+    elif group == "png_display":
+        require(p.parts[:2] in {("bilder", "kort"), ("bilder", "places"), ("bilder", "QuizCards"), ("bilder", "merker"), ("bilder", "natur")}
+                and p.suffix.lower() == ".png" and row.get("same_format_candidate_only") is True,
+                "PNG display preview scope violation")
     else:
         raise ValueError("Unknown preview group")
     require(row.get("approved_for_upload") is False and row.get("approved_for_pages_exclusion") is False,

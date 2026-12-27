@@ -101,6 +101,31 @@ class PreviewTests(unittest.TestCase):
             self.assertEqual(im.getchannel("A").getextrema(), (180, 180))
         self.assertFalse(report["release_authorized"])
 
+    def test_same_format_png_display_and_metadata_hold(self):
+        path = "bilder/kort/places/example.png"
+        source, dest = self.root / path, self.site / path
+        source.parent.mkdir(parents=True)
+        dest.parent.mkdir(parents=True)
+        im = Image.new("RGBA", (1536, 1024), (150, 120, 30, 145))
+        im.save(source, compress_level=0)
+        raw = source.read_bytes()
+        dest.write_bytes(raw)
+        row = {"path": path, "group": "png_display", "bytes": len(raw),
+               "sha256": hashlib.sha256(raw).hexdigest(),
+               "git_blob": hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest(),
+               "same_format_candidate_only": True,
+               "approved_for_upload": False, "approved_for_pages_exclusion": False}
+        for bad in [row | {"same_format_candidate_only":False}, row | {"path":"bilder/logo_historygo.PNG"}]:
+            with self.assertRaises(ValueError):
+                self.m.apply_preview(self.root, self.site, self.doc | {"rows":[bad]})
+        report=self.m.apply_preview(self.root,self.site,self.doc | {"rows":[row]})
+        self.assertEqual(source.read_bytes(),raw)
+        with Image.open(dest) as decoded:
+            self.assertEqual(decoded.format,"PNG")
+            self.assertEqual(decoded.size,(1280,853))
+            self.assertEqual(decoded.getchannel("A").getextrema(),(145,145))
+        self.assertFalse(report["release_authorized"])
+
     def test_changed_site_or_source_fails_before_write(self):
         self.dest.write_bytes(b"changed")
         with self.assertRaises(ValueError):
