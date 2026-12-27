@@ -125,7 +125,12 @@
 
     const res = resolvePlaceTime(place);
     const resolvedLabel = txt(res?.epokeLabel);
-    const label = resolvedLabel || epochLabel("ui.place.epochUnknown", "Ikke registrert");
+    // Preserve the source resolution and translate only its visible label in Criciúma PT.
+    const displayLabel = resolvedLabel && res?.epokeId && window.HG_I18N?.getLang?.() === "pt" &&
+      /^criciuma_[a-z0-9_]+$/.test(txt(place?.id))
+      ? epochLabel("ui.criciuma.place.header.epoch." + res.epokeId, resolvedLabel)
+      : resolvedLabel;
+    const label = displayLabel || epochLabel("ui.place.epochUnknown", "Ikke registrert");
     const domain = txt(res?.domain);
     const epoke = res?.epokeId && window.EPOKER_INDEX?.byDomain?.[domain]?.byId?.[res.epokeId]
       ? window.EPOKER_INDEX.byDomain[domain].byId[res.epokeId]
