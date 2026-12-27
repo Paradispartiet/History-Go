@@ -75,13 +75,23 @@ assert.equal(v55.filter(e => e.title === "Wonder").length,5);
 assert.equal(v55.filter(e => e.title === "BLITZ KIDZ").length,7);
 assert.equal(filterCategory(v55,"stage").length,54);
 // V56: Schous Kulturbryggeri, January and February 2027.
-const riksscena = canonical.filter(e => e.id.startsWith("evt_auto_riksscenen_") && e.verified_at === "2026-12-27");
+const riksscena = canonical.filter(e => e.id.startsWith("evt_auto_riksscenen_") && e.verified_at === "2026-12-27" && /^2027-0[12]-/.test(e.start));
 assert.equal(riksscena.length, 32);
 assert.ok(riksscena.every(e => e.place_id === "riksscenen" && e.source_url.startsWith("https://riksscena.no/arrangementer/") && e.start.endsWith("+01:00")));
 assert.equal(new Set(riksscena.map(e => e.start)).size, 32);
 assert.deepEqual(riksscena.filter(e => e.title.startsWith("ROM for alle")).map(e => e.start).sort(), ["2027-02-05T18:00:00+01:00", "2027-02-05T20:30:00+01:00"]);
 assert.deepEqual(riksscena.filter(e => e.title.startsWith("Kantelesymposium")).map(e => e.start).sort(), ["2027-01-21T13:00:00+01:00", "2027-01-22T09:30:00+01:00"]);
 assert.equal(selectEvents(riksscena, new Date("2027-01-01T00:00:00Z"), ["riksscenen"]).length, 32);
+// V57: distinct programmes can share a venue and start time.
+const spring57 = canonical.filter(e => e.place_id === "riksscenen" && /^2027-0[3-6]-/.test(e.start) && e.verified_at === "2026-12-27");
+assert.equal(spring57.length, 41);
+assert.equal(new Set(spring57.map(e => e.source_url)).size, 41);
+assert.ok(spring57.every(e => e.source_url.startsWith("https://riksscena.no/arrangementer/") && e.start.endsWith(e.start.slice(0,10) < "2027-03-28" ? "+01:00" : "+02:00")));
+const visible57 = selectEvents(spring57, new Date("2027-03-01T00:00:00Z"), ["riksscenen"]);
+assert.equal(visible57.length, 41);
+for (const start of ["2027-03-05T20:00:00+01:00", "2027-04-24T20:00:00+02:00"]) {
+  assert.equal(new Set(visible57.filter(e => e.start === start).map(e => e.title)).size, 2);
+}
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
