@@ -66,6 +66,7 @@ const approvedIds = [
   'criciuma_praca_nereu_ramos',
   'criciuma_praca_do_congresso',
   'criciuma_parque_dos_imigrantes',
+  'criciuma_monumento_as_etnias',
 ];
 const ownerFile = id => cityManifest.places.files.find(p => p.endsWith('/' + id + '.json'));
 const evidenceFile = id => evidenceDirectory + '/' + id + '.json';
@@ -78,7 +79,7 @@ function readCriciuma(ids, edits = new Map()) {
   });
 }
 
-test('all twenty source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
+test('all twenty-one source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
   assert.equal(readCriciuma([]).places.length, 0);
   const actual = readCriciuma(approvedIds).places;
   assert.deepEqual(actual.map(x => x.id).sort(), [...approvedIds].sort());
@@ -233,7 +234,7 @@ test('admitted verified coordinates do not become GPS targets even at the exact 
   }
 });
 
-test('actual compiled physical visit service rejects supplied owners and id-only records for all twenty admitted places', () => {
+test('actual compiled physical visit service rejects supplied owners and id-only records for all twenty-one admitted places', () => {
   const places = readCriciuma(approvedIds).places;
   const visited = {};
   let writes = 0;
@@ -325,4 +326,39 @@ test('Three named central square and Rio Maina park polygons use exact digital a
     assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),bad]])),/Cannot expose digital city place/);
  }
  assert.equal(new Set(targets.map(t=>t[1])).size,3);
+});
+
+
+function etniasContains(ring,x,y) {
+  let inside=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const [a,b]=ring[i], [u,v]=ring[j];
+    if((b>y)!==(v>y) && x<(u-a)*(y-b)/(v-b)+a) inside=!inside;
+  }
+  return inside;
+}
+
+test('Monumento às Etnias uses an exact concave polygon interior anchor, not exterior centroid or neighboring park',()=>{
+  const id='criciuma_monumento_as_etnias',p=readActual(ownerFile(id));
+  assert.equal(p.coordStatus,'verified_geometry');
+  assert.deepEqual([p.lat,p.lon,p.r],[-28.69077921,-49.38328399,55]);
+  assert.equal(p.physicalVisitDisabled,true);
+  assert.equal(p.coordRole,'area_anchor');assert.equal(p.locatorType,'poi');
+  assert.equal(p.geocodeAccuracy,'semantic_anchor');assert.equal(p.sourceObjectId,'osm:way:165642089');
+  const e=readActual(evidenceFile(id)),g=e.geometryEvidence;
+  assert.deepEqual(g.pointOnSurfaceLatLon,[p.lat,p.lon]);
+  assert.equal(g.centroidInside,false);assert.equal(g.pointOnSurfaceInside,true);
+  assert.equal(g.polygonInsideMappedPark,true);
+  assert.equal(etniasContains(g.verticesLonLat,p.lon,p.lat),true);
+  assert.equal(etniasContains(g.verticesLonLat,g.centroidLatLon[1],g.centroidLatLon[0]),false);
+  assert.equal(g.landSurveyClaim,false);assert.match(p.coordNote,/ikke.*besøksinngang/i);
+  assert.equal(readCriciuma([id]).places[0].id,id);
+});
+
+test('Etnias digital anchor fails closed on alternative source, changed coordinate or removed physical lock',()=>{
+  const id='criciuma_monumento_as_etnias',p=readActual(ownerFile(id)),e=readActual(evidenceFile(id));
+  for(const bad of [{...p,lat:p.lat+.0001},{...p,physicalVisitDisabled:false},{...p,coordRole:'unlock_point'},{...p,sourceObjectId:'osm:way:165736583'}])
+    assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),bad]])),/Cannot expose digital city place/);
+  for(const bad of [null,{...e,currentCoordinate:{...e.currentCoordinate,lat:0}},{...e,sourceEvidence:e.sourceEvidence.filter(s=>!s.url.includes('criciuma.sc.gov.br')&&!s.url.includes('unesc.net'))}])
+    assert.throws(()=>readCriciuma([id],new Map([[evidenceFile(id),bad]])),/Cannot expose digital city place/);
 });
