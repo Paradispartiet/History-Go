@@ -35,7 +35,7 @@ jobs:
             /tests/r2-combined-121-credit.cjs
       - name: Fetch exact pinned source tree and reviewed file paths
         run: |
-          git fetch --depth=1 --filter=blob:none origin 6df1e23be7dd46f5a87c8e06706ba3a0d8bb83df
+          git fetch --depth=1 --filter=blob:none origin 546ac7a44986749798e54d9b46fc59ff4d9ac1a5
           python3 scripts/r2-combined-121-originals-20261227.py --sparse-paths > "$RUNNER_TEMP/r2-original-paths.txt"
           git sparse-checkout add --stdin < "$RUNNER_TEMP/r2-original-paths.txt"
       - name: Read-only exact combined originals validation
@@ -72,7 +72,7 @@ jobs:
             /docs/R2_COMBINED_121_ORIGINALS_20261227.json
       - name: Fetch exact pinned source tree and reviewed file paths
         run: |
-          git fetch --depth=1 --filter=blob:none origin 6df1e23be7dd46f5a87c8e06706ba3a0d8bb83df
+          git fetch --depth=1 --filter=blob:none origin 546ac7a44986749798e54d9b46fc59ff4d9ac1a5
           python3 scripts/r2-combined-121-originals-20261227.py --sparse-paths > "$RUNNER_TEMP/r2-original-paths.txt"
           git sparse-checkout add --stdin < "$RUNNER_TEMP/r2-original-paths.txt"
       - name: Create only missing originals and verify all 121 public objects
