@@ -13,10 +13,10 @@ async function create(pack=dict) {
  w.fetch=async url=>{let p=String(url);try{return {ok:true,json:async()=>p==='data/i18n/content/nature/pt.json'?pack:read(p)}}catch{return {ok:false,status:404}}};
  w.localStorage.setItem('hg_lang','nb');w.eval(code);await delay(30);await w.HG_I18N.setLang('pt');return d;
 }
-test('all 16 verified species use only reviewed description and alt, preserving scientific names and occurrence/portrait evidence',async()=>{
+test('all 19 reviewed species references use only reviewed description and alt, preserving scientific names and occurrence/portrait evidence',async()=>{
  const d=await create(),w=d.window;
  try {
-  assert.equal(rows.length,16);
+  assert.equal(rows.length,19);
   for (const {id,placeId,kind,source,translation} of rows) {
    const canonical=read('data/runtime/place-open/'+placeId+'.json')[kind].find(x=>x.id===id);
    assert.deepEqual(canonical,source);const before=JSON.stringify(canonical);
@@ -87,4 +87,31 @@ test('documented species retain their actual linked place as textual evidence ev
   assert.equal(slot.querySelectorAll('button,a').length,0,'documentary label is not a GPS/visit route');
   assert.equal(w.document.querySelector('#natureCard .nature-card-inner').dataset.documentedScope,'1');
  }finally{d.window.close()}
+});
+
+test('native visual collection rounds render exact reviewed PT nature copy and alt without altering canonical source; NB and stale source remain original',async()=>{
+ const d=await create(),w=d.window;
+ try{
+  const id='criciuma_museu_zoologia_parque_das_nacoes';
+  const payload=read('data/runtime/place-open/'+id+'.json'),p=payload.place;
+  w.document.body.innerHTML='<div id="placeCard" data-current-place-id="'+id+'"><div class="pc-body"><div class="pc-title-row"><h2 id="pcTitle"></h2></div><div class="pc-icons-quad"><div id="pcPeopleIcon" class="pc-round" hidden></div><div id="pcBadgesIcon" class="pc-round" hidden></div></div><div id="pcPeopleList"></div><div id="pcBadgesList"></div><div id="pcBrandsList"></div><div id="pcWorksList"></div><div id="pcCivicationStoreList"></div></div></div><button id="pcQuiz">Ta quiz</button>';
+  w.PLACES=[p];w.openPlaceCard=()=>{};
+  let source=payload.flora;
+  w.HGNaturePlaceMap={getForPlace:async()=>({floraItems:source,faunaItems:payload.fauna})};
+  w.eval(fs.readFileSync('js/ui/place-rounds-visual-collections.js','utf8'));
+  const snapshot=JSON.stringify(payload);
+  for(const lang of ['pt','nb','pt']){
+   await w.HG_I18N.setLang(lang);await w.HGPlaceCardCollections.apply(p);
+   for(const kind of ['flora','fauna'])for(const row of payload[kind]){
+    const view=lang==='pt'?w.HG_I18N.localizeNature(row):row;
+    const el=w.document.querySelector('[data-visual-round-item="'+row.id+'"]');
+    assert.ok(el,row.id);assert.equal(el.querySelector('.pc-person-desc').textContent,view.desc||view.description);
+    assert.equal(el.querySelector('img').getAttribute('alt'),view.imageAlt);
+   }
+   assert.equal(JSON.stringify(payload),snapshot);
+  }
+  source=[{...payload.flora[0],description:payload.flora[0].description+' !'},...payload.flora.slice(1)];
+  await w.HGPlaceCardCollections.apply(p);
+  assert.equal(w.document.querySelector('[data-visual-round-item="'+source[0].id+'"] .pc-person-desc').textContent,source[0].description);
+ }finally{d.window.close();}
 });

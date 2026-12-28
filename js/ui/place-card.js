@@ -1900,8 +1900,9 @@ if (peopleEl) {
     const label = [r?.label, r?.title, r?.name].map(readableValue).find(Boolean) || "";
     const placeName = readableValue(place?.name) || "";
     const title = label || ((aName && bName) ? `${aName} ↔ ${bName}` : ((placeName && bName) ? `${placeName} ↔ ${bName}` : ""));
-    const meta = relationMetaValue(r);
-    const chip = relationChipValue(r);
+    const localizedRelation = window.HG_I18N?.personRelationDisplay?.(r);
+    const meta = localizedRelation?.why || relationMetaValue(r);
+    const chip = localizedRelation?.typeLabel || relationChipValue(r);
 
     const key = String(r?.id || "").trim() || [
       String(r?.fromId || r?.from_id || r?.sourceId || r?.source_id || "").trim(),

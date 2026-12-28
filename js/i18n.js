@@ -412,6 +412,17 @@
     return view;
   }
 
+  // Relation localization is a view, never a change to canonical edges.
+  function personRelationDisplay(row) {
+    if (!row || currentPersonDict?.language !== currentLang || typeof row.id !== "string" ||
+        !Object.prototype.hasOwnProperty.call(currentPersonDict.relations || {}, row.id)) return null;
+    const entry = currentPersonDict.relations[row.id], t = entry?.translation;
+    if (!entry?.source || !sameStoryValue(row, entry.source) || !t ||
+        !sameStoryValue(Object.keys(t).sort(), ["typeLabel", "why"]) ||
+        ![t.why, t.typeLabel].every(v => typeof v === "string" && v.trim())) return null;
+    return {why: t.why, typeLabel: t.typeLabel};
+  }
+
   function localizeStory(story) {
     if (!story || currentStoryDict?.language !== currentLang) return story;
     const id = story.id;
@@ -1012,6 +1023,7 @@
     localizeChronology,
     localizeLeksikon,
     localizePerson,
+    personRelationDisplay,
     localizeNature,
     supportedLangs: HG_SUPPORTED_LANGS,
     languageLabels: HG_LANGUAGE_LABELS

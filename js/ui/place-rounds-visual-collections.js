@@ -693,16 +693,20 @@
     return items.length
       ? items.map(item => item.locale === "pt" && PT_VISUAL_KINDS.has(def.id) ? visualMemberHtml(item) :
         (["historical_events", "productions"].includes(def.id) && item.image &&
-          (item.imageCredit || item.imageCreator || item.imageLicense || item.imageSource || item.imageTransformation)) ? visualMemberHtml(item, true) : `<button type="button" class="pc-person pc-visual-round-item" data-visual-round-item="${esc(item.id)}">${item.image ? `<img src="${esc(item.image)}" class="pc-person-img" alt="">` : ""}<span class="pc-person-meta"><span class="pc-person-name">${esc(item.title)}</span>${item.description ? `<span class="pc-person-desc">${esc(item.description)}</span>` : ""}</span></button>`).join("")
+          (item.imageCredit || item.imageCreator || item.imageLicense || item.imageSource || item.imageTransformation)) ? visualMemberHtml(item, true) : `<button type="button" class="pc-person pc-visual-round-item" data-visual-round-item="${esc(item.id)}">${item.image ? `<img src="${esc(item.image)}" class="pc-person-img" alt="${["flora", "fauna"].includes(def.id) ? esc(item.imageAlt) : ""}">` : ""}<span class="pc-person-meta"><span class="pc-person-name">${esc(item.title)}</span>${item.description ? `<span class="pc-person-desc">${esc(item.description)}</span>` : ""}</span></button>`).join("")
       : `<div class="pc-empty">Ingen ${esc(def.label.toLowerCase())} registrert ennå</div>`;
   }
 
   async function natureItems(place, kind) {
     const fromBridge = await global.HGNaturePlaceMap?.getForPlace?.(place).catch?.(() => null) || null;
     const bridged = kind === "flora" ? fromBridge?.floraItems : fromBridge?.faunaItems;
-    if (arr(bridged).length) return arr(bridged).map((item, index) => normalizeItem(item, index, kind)).filter(Boolean);
+    // Display only: preserve the bridge/registry source and use the same
+    // exact-source reviewed localization as the detailed nature card.
+    const normalizeNature = (item, index) => normalizeItem(
+      global.HG_I18N?.localizeNature?.(item) || item, index, kind);
+    if (arr(bridged).length) return arr(bridged).map(normalizeNature).filter(Boolean);
     const registry = kind === "flora" ? arr(global.FLORA) : arr(global.FAUNA);
-    return arr(place?.[kind]).map((id, index) => normalizeItem(registry.find(row => s(row?.id) === s(id)) || id, index, kind)).filter(Boolean);
+    return arr(place?.[kind]).map((id, index) => normalizeNature(registry.find(row => s(row?.id) === s(id)) || id, index)).filter(Boolean);
   }
 
   function fallbackCollectionHtml(def, count) {

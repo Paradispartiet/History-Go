@@ -197,6 +197,11 @@ const code=fs.readFileSync('js/i18n.js','utf8'),pack=read('data/i18n/content/qui
     "card": "data/quizcards/natur/criciuma_rio_criciuma_quizcard_v1.json"
   },
   {
+    "target": "criciuma_museu_zoologia_parque_das_nacoes",
+    "source": "data/quiz/natur/criciuma_museu_zoologia_parque_das_nacoes_sets.json",
+    "card": "data/quizcards/natur/criciuma_museu_zoologia_parque_das_nacoes_quizcard_v1.json"
+  },
+  {
     "target": "criciuma_paco_municipal",
     "source": "data/quiz/politikk/criciuma_paco_municipal_sets.json",
     "card": "data/quizcards/politikk/criciuma_paco_municipal_quizcard_v1.json"
@@ -223,5 +228,5 @@ for(const q of set.questions){const e=t.entries[q.quiz_id];for(const order of pe
 const translated=api.localizeQuizCard(card);assert.equal(translated.subtitle,t.cards[card.card_id].subtitle,'Legacy sourceQuestionId/sourceQuizId card should localize without changing its canonical data');for(const [i,q] of translated.questions.entries()){const orig=card.questions[i],e=t.entries[orig.sourceQuizId];assert.equal(q.question,e.question);assert.equal(JSON.stringify(q.options),JSON.stringify(e.options));assert.equal(q.answerIndex,orig.answerIndex);assert.equal(q.answer,e.options[orig.answerIndex]);assert.equal(translated.answerKey[i].answer,q.answer);cards++}
 let stale={...card,questions:card.questions.map((q,i)=>i?q:{...q,question:q.question+'!'})};assert.equal(api.localizeQuizCard(stale),stale);let wrong={...card,questions:card.questions.map((q,i)=>i?q:{...q,sourceQuestionId:q.sourceQuestionId+'x'})};assert.equal(api.localizeQuizCard(wrong),wrong);fallbacks+=2;for(const q of card.questions.filter(q=>t.cards[card.card_id].cardSources?.[q.sourceQuizId])){const staleLinks={...card,questions:card.questions.map(x=>x.sourceQuizId===q.sourceQuizId?{...x,knowledge_unit_ids:[...(x.knowledge_unit_ids||[]),"stale_unit"]}:x)};assert.equal(api.localizeQuizCard(staleLinks),staleLinks);assert.equal(JSON.stringify(translated.questions.find(x=>x.sourceQuizId===q.sourceQuizId).knowledge_unit_ids),JSON.stringify(q.knowledge_unit_ids));assert.equal(translated.questions.find(x=>x.sourceQuizId===q.sourceQuizId).primary_knowledge_unit_id,q.primary_knowledge_unit_id);const orig=src.sets.flatMap(x=>x.questions).find(x=>x.quiz_id===q.sourceQuizId);const cardMetadata={...orig,primary_knowledge_unit_id:q.primary_knowledge_unit_id,knowledge_unit_ids:q.knowledge_unit_ids};assert.equal(api.localizeQuizQuestion(cardMetadata,{options:orig.options,answerIndex:orig.answerIndex},row.target).question,orig.question);fallbacks+=2;}assert.equal(JSON.stringify([src,card]),snapshot)}
 await api.setLang('nb');for(const row of proof){const card=read(r+'/'+row.card).cards.find(x=>x.targetId===row.target);assert.equal(api.localizeQuizCard(card),card)}
-assert.equal(proof.length,42);assert.equal(questions,882);assert.equal(perms,21168);assert.equal(cards,420);assert.equal(fallbacks,990);
+assert.equal(proof.length,43);assert.equal(questions,903);assert.equal(perms,21672);assert.equal(cards,430);assert.equal(fallbacks,1013);
 console.log(JSON.stringify({questions,permutations:perms,cardQuestions:cards,fallbacks,canonicalUnchanged:true}));

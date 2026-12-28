@@ -51,13 +51,25 @@ try{
  for(const width of [390,820,1440]){
   const context=await browser.newContext({viewport:{width,height:1000},isMobile:width===390,hasTouch:width<1440,locale:'nb-NO'});
   await context.addInitScript(()=>{localStorage.setItem('hg_onboarding_shown_v1','1');localStorage.setItem('HG_TEST_MODE','1');});
+  // The app must boot with the real, pinned MapLibre build. In CI serve the
+  // integrity-checked npm distribution of the exact CDN version to eliminate
+  // CDN availability as an unrelated failure of this reading-navigation test.
+  const maplibreCache=process.env.HG_MAPLIBRE_CACHE_DIR;
+  if(maplibreCache){
+   for(const [name,mime] of [['maplibre-gl.js','text/javascript'],['maplibre-gl.css','text/css']]){
+    const file=path.join(maplibreCache,name);
+    assert.ok(fs.statSync(file).isFile(),'Pinned MapLibre asset missing: '+name);
+    await context.route('https://unpkg.com/maplibre-gl@3.6.2/dist/'+name,route=>route.fulfill({path:file,contentType:mime}));
+   }
+  }
   // Sources were read independently. Intercept only outbound article responses
   // so this app navigation test does not depend on external server uptime.
   for(const item of source.items)await context.route(item.url,route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>External navigation probe</title>'}));
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   try{
    await page.goto(`http://127.0.0.1:${server.address().port}/index.html?hgTest=1#/place/${id}`,{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(id=>window.__HG_APP_READY__===true&&document.querySelector('#placeCard')?.dataset.currentPlaceId===id&&window.HGPlaceUnifiedSurface?.directStandardPlaces===true&&document.querySelector('#placeCard [data-hg-place-sheet-shell="1"]')?.dataset.placeId===id,id,{timeout:90000,polling:100});
+   await page.waitForFunction(id=>!!window.__HG_APP_LOAD_ERROR__||(window.__HG_APP_READY__===true&&document.querySelector('#placeCard')?.dataset.currentPlaceId===id&&window.HGPlaceUnifiedSurface?.directStandardPlaces===true&&document.querySelector('#placeCard [data-hg-place-sheet-shell="1"]')?.dataset.placeId===id),id,{timeout:90000,polling:100});
+   assert.equal(await page.evaluate(()=>window.__HG_APP_LOAD_ERROR__?.message??null),null,'App startup must succeed');
    if(width===1440)await desktopReadingJump(page);
    else await page.locator('#placeCard [data-hg-place-sheet-jump="reading"]').click();
    const panel=page.locator('#placeCard [data-hg-place-sheet-owner="reading"]');await panel.waitFor({state:'visible'});
