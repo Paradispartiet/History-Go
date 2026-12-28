@@ -77,13 +77,13 @@ test("all explicit CC and project map credits on main are tied to actual exact b
   assert.ok(count>=86);
 });
 async function waitFor(f){for(let i=0;i<150;i++){if(f())return;await new Promise(r=>setTimeout(r,10));}throw Error("timeout");}
-function scene(lang="nb"){
-  const dom=new JSDOM('<!doctype html><html><head></head><body><div id="placeCard" class="is-open"><section data-hg-place-sheet-shell="1" data-place-id="a"></section></div></body></html>',{url:"https://history-go.test/",runScripts:"outside-only",pretendToBeVisual:true});
+function scene(lang="nb",data=register(),id="a"){
+  const dom=new JSDOM('<!doctype html><html><head></head><body><div id="placeCard" class="is-open"><section data-hg-place-sheet-shell="1" data-place-id="'+id+'"></section></div></body></html>',{url:"https://history-go.test/",runScripts:"outside-only",pretendToBeVisual:true});
   const w=dom.window;
-  w.PLACES=[{id:"a",name:"Sted",source_summary:{safe_sources:["Kilde A"]}}];
-  w.LEKSIKON_BY_PLACE={a:[]};w.HG_I18N={getLang:()=>lang};
+  w.PLACES=[{id,name:"Sted",source_summary:{safe_sources:["Kilde A"]}}];
+  w.LEKSIKON_BY_PLACE={[id]:[]};w.HG_I18N={getLang:()=>lang};
   let resolve;
-  w.fetch=()=>new Promise(r=>resolve=()=>r({ok:true,json:async()=>register()}));
+  w.fetch=()=>new Promise(r=>resolve=()=>r({ok:true,json:async()=>data}));
   w.eval(code);w.eval(runtime);
   return {dom,w,resolve:()=>resolve()};
 }
@@ -122,4 +122,50 @@ test("actual Kilder owner updates delayed map credit without closing dialog or r
     assert.equal(slot.querySelector('[data-hg-place-sheet-owner="sources"]'),existingOwner);
     assert.equal(slot.querySelectorAll('[data-image-credit="mapIllustration"]').length,1);
   }finally{dom.window.close();}
+});
+
+test("a reviewed symbolic map asset shows its localized limitation outside the collapsed references",async()=>{
+  const symbolicDisclosure={nb:"Symbolsk materialillustrasjon, ikke en gjengivelse av kunstverket.",pt:"Ilustração simbólica dos materiais, não uma reprodução da obra de arte."};
+  const own={...good,creator:"History Go",license:"project_asset",licenseUrl:null,originalSha256:"c".repeat(64),symbolicDisclosure};
+  for(const lang of ["nb","pt"]){
+    const {dom,w,resolve}=scene(lang,register([own]));
+    try{
+      w.HGPlaceSheetSections.sources.adopt("a");
+      resolve();
+      await waitFor(()=>w.document.querySelector('[data-image-credit="mapIllustration"]'));
+      const card=w.document.querySelector('[data-image-credit="mapIllustration"]');
+      const note=card.querySelector('[data-map-symbolic-disclosure]');
+      assert.equal(note?.textContent.trim(),symbolicDisclosure[lang]);
+      assert.equal(note.closest("details"),null);
+      assert.equal(w.HGPlaceMapLogos.getCredit("a").symbolicDisclosure[lang],symbolicDisclosure[lang]);
+      assert.ok(Object.isFrozen(w.HGPlaceMapLogos.getCredit("a").symbolicDisclosure));
+    }finally{dom.window.close();}
+  }
+});
+test("malformed symbolic disclosure cannot admit a credit or artwork without both languages",async()=>{
+  for(const symbolicDisclosure of [{nb:"Symbolsk",pt:""},null,{nb:7,pt:"texto"},{nb:" ",pt:"texto"}]){
+    const api=resolver(register([{...good,symbolicDisclosure}]));
+    await api.load();
+    assert.equal(api.getCredit("a"),null);
+    assert.equal(api.get("a"),null);
+  }
+});
+
+test("only the three reviewed Criciúma symbolic place motifs carry the exact bilingual visible disclosure",async()=>{
+  const ids=["criciuma_monumento_as_etnias","criciuma_monumento_ao_mineiro","criciuma_cruz_sao_paulo_apostolo"];
+  const variants=registry.intakeVariants.filter(x=>x.approved&&x.symbolicDisclosure);
+  assert.deepEqual(variants.map(x=>x.placeId).sort(),ids.sort());
+  for(const variant of variants) for(const lang of ["nb","pt"]){
+    const {dom,w,resolve}=scene(lang,registry,variant.placeId);
+    try {
+      w.HGPlaceSheetSections.sources.adopt(variant.placeId);
+      resolve();
+      await waitFor(()=>w.document.querySelector('[data-map-symbolic-disclosure]'));
+      const note=w.document.querySelector('[data-map-symbolic-disclosure]');
+      assert.equal(note.textContent.trim(),variant.symbolicDisclosure[lang]);
+      assert.equal(note.closest("details"),null);
+      assert.equal(w.HGPlaceMapLogos.get(variant.placeId).src,variant.src);
+      assert.equal(w.HGPlaceMapLogos.getCredit(variant.placeId).license,"project_asset");
+    }finally{dom.window.close();}
+  }
 });

@@ -1075,6 +1075,7 @@
     <p>${escapeHtml8(credit.creator)}</p>
     <p>${licence}</p>
     <p class="hg-place-image-disclosure">${label("Illustrasjon \u2013 ikke fotografi.", "Ilustra\xE7\xE3o \u2013 n\xE3o \xE9 fotografia.")}</p>
+    ${credit.symbolicDisclosure ? `<p class="hg-place-image-disclosure" data-map-symbolic-disclosure>${escapeHtml8(pt ? credit.symbolicDisclosure.pt : credit.symbolicDisclosure.nb)}</p>` : ""}
     <details class="hg-map-credit-references"><summary>${projectAsset ? label("Referansekilder", "Refer\xEAncias") : label("Opphav, bearbeiding og referanser", "Autoria, adapta\xE7\xE3o e refer\xEAncias")} (${credit.references.length})</summary>
       ${projectAsset ? "" : `<p>${label("Motivgrunnlag og bearbeiding:", "Refer\xEAncias e adapta\xE7\xE3o (nota original):")} ${escapeHtml8(credit.reviewNote)}</p>`}
       <ul>${credit.references.map((url, index) => `<li><a href="${escapeHtml8(url)}" target="_blank" rel="noopener noreferrer">${label("\xC5pne referansekilde", "Abrir refer\xEAncia")} ${index + 1} \u2197</a></li>`).join("")}</ul>
