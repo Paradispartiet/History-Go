@@ -83,9 +83,25 @@ try {
 
    await page.keyboard.press('Escape');
    assert.equal(await expanded.evaluate(el=>el.hidden),true);
-   const people=page.locator('#pcPeopleIcon');
+   const peopleSource=page.locator('#pcPeopleIcon');
+   // The current magazine layout keeps the canonical owner hidden and exposes
+   // a genuine inline control at the relevant paragraph. Test the public
+   // control, not the hidden backing element, on the exact active layout.
+   await page.waitForFunction(()=>{
+     const card=document.getElementById('placeCard');
+     const source=document.getElementById('pcPeopleIcon');
+     if(!source||source.hidden||source.getAttribute('aria-hidden')==='true'||source.dataset.collectionItemCount!=='3')return false;
+     const inline=card?.querySelector('[data-pc-editorial-round="pcPeopleIcon"] button');
+     if(card?.classList.contains('is-place-sheet-direct')&&card.classList.contains('is-unified-place')){
+       const img=inline?.querySelector('img');const rect=inline?.getBoundingClientRect();
+       return inline instanceof HTMLButtonElement&&rect?.width>0&&rect?.height>0&&img instanceof HTMLImageElement&&img.complete&&img.naturalWidth>0;
+     }
+     const rect=source.getBoundingClientRect();return rect.width>0&&rect.height>0;
+   },null,{timeout:25000});
+   assert.equal(await peopleSource.getAttribute('aria-hidden'),'false');
+   const editorial=await page.locator('#placeCard').evaluate(card=>card.classList.contains('is-place-sheet-direct')&&card.classList.contains('is-unified-place'));
+   const people=editorial?page.locator('[data-pc-editorial-round="pcPeopleIcon"] button'):peopleSource;
    await people.waitFor({state:'visible',timeout:15000});
-   assert.equal(await people.getAttribute('aria-hidden'),'false');
    await people.click({timeout:15000});
    const popup=page.locator('.hg-popup.placecard-round-popup.visible');
    await popup.waitFor({state:'visible',timeout:15000});
