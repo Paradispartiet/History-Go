@@ -12,7 +12,7 @@ import unicodedata
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE='06f138dae0df9f85764f213456551aa4f83e2113'
 MANIFEST='docs/R2_COLLECTION_MAP_ORIGINALS_20261227.json'
-MANIFEST_SHA='a5e35845553095778d89876d1700e91fc9cf01d6614a657242028c054a78b3c5'
+MANIFEST_SHA='ecc86426eb07abbfe1dd621e4faa73cf388216c648bbd767ea676cd8dfb2e090'
 REGISTRY='data/places/map-logos.json'
 _spec=importlib.util.spec_from_file_location('original_mirror',ROOT/'scripts/r2-nature-originals-20261227.py')
 mirror=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(mirror)
