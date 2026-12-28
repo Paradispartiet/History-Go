@@ -8,11 +8,14 @@ Kontrollgrunnlag: GitHub-main `546ac7a44986749798e54d9b46fc59ff4d9ac1a5`, [PR #8
 - MuZoo er delt i to eiere: Estação Mata Atlântica (park) har eget kartmotiv og digitalt bygningsmidtpunkt. UNESC-campus beholder opprinnelig ID og er stengt. Parkkoordinatet dokumenterer ikke en besøksinngang.
 - MuZoo-utgivelsen besto 67/67 CI-kontroller; 74/74 endrede offentlige filer og tre ordinære innloggingsruter ble separat verifisert. Dette er ikke fysisk GPS- eller adgangstest.
 
+
+**Arkivoppdatering 28. desember:** Alle 51 stedsoppføringer har nå et individuelt motivforslag. 43 digitalt åpne beholder sine godkjente motiver. De åtte stengte stedene har nye, inaktive arkivkandidater etter [#8654](https://github.com/Paradispartiet/History-Go/pull/8654), [#8655](https://github.com/Paradispartiet/History-Go/pull/8655) og [#8658](https://github.com/Paradispartiet/History-Go/pull/8658), med separat SHA-256/Git-blob-kontroll for samtlige 51 valgte bildefiler. Arkivkandidatene dokumenterer ikke gjeldende APA-grense, fysisk inngang, GPS eller digital åpning. Status og miniatyrer for de 43 åpne stedene er uendret.
+
 | Sted | Digitalt scope | Tekstpakke | Kartikon | Koordinat | Fysisk |
 |---|---|---|---|---|---|
-| APA Morro Albino e Estevão | Nei | Videre kildearbeid | Ikke digitalt åpnet | Ikke ferdig kontrollert | Sperret |
-| APA Morro Cechinel | Nei | Videre kildearbeid | Ikke digitalt åpnet | Ikke ferdig kontrollert | Sperret |
-| APA Municipal Bosque do Repouso | Nei | Videre kildearbeid | Ikke digitalt åpnet | Ikke ferdig kontrollert | Sperret |
+| APA Morro Albino e Estevão | Nei | Videre kildearbeid | Inaktivt arkivforslag V2 · ikke aktivert | Ikke ferdig kontrollert | Sperret |
+| APA Morro Cechinel | Nei | Videre kildearbeid | Inaktivt arkivforslag V2 · ikke aktivert | Ikke ferdig kontrollert | Sperret |
+| APA Municipal Bosque do Repouso | Nei | Videre kildearbeid | Inaktivt arkivforslag V2 · ikke aktivert | Ikke ferdig kontrollert | Sperret |
 | [Arquivo Histórico Municipal Pedro Milanez](../index.html#/place/criciuma_arquivo_historico_pedro_milanez) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_arquivo_historico_pedro_milanez-v2.webp" alt="Individuelt motiv: Arquivo Histórico Municipal Pedro Milanez" width="64" loading="lazy"> Individuelt motiv · eksakt | Ugyldig; ingen aktiv markør | Sperret |
 | [Avenida Centenário](../index.html#/place/criciuma_avenida_centenario) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_avenida_centenario-v2.webp" alt="Individuelt motiv: Avenida Centenário" width="64" loading="lazy"> Individuelt motiv · eksakt | Digitalt anker | Sperret |
 | [Biblioteca Pública Municipal Donatila Borba](../index.html#/place/criciuma_biblioteca_donatila_borba) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_biblioteca_donatila_borba-v2.webp" alt="Individuelt motiv: Biblioteca Pública Municipal Donatila Borba" width="64" loading="lazy"> Individuelt motiv · eksakt | Ugyldig; ingen aktiv markør | Sperret |
@@ -42,10 +45,10 @@ Kontrollgrunnlag: GitHub-main `546ac7a44986749798e54d9b46fc59ff4d9ac1a5`, [PR #8
 | [Mirante Realdo Santos Guglielmi](../index.html#/place/criciuma_mirante_realdo_guglielmi) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_mirante_realdo_guglielmi-v3.webp" alt="Individuelt motiv: Mirante Realdo Santos Guglielmi" width="64" loading="lazy"> Individuelt motiv · eksakt | Ugyldig; ingen aktiv markør | Sperret |
 | [Monumento ao Mineiro](../index.html#/place/criciuma_monumento_ao_mineiro) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_monumento_ao_mineiro-v4.webp" alt="Symbolmotiv: Monumento ao Mineiro" width="64" loading="lazy"> Symbolmotiv · eksakt | Ugyldig; ingen aktiv markør | Sperret |
 | [Monumento às Etnias](../index.html#/place/criciuma_monumento_as_etnias) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_monumento_as_etnias-v4.webp" alt="Symbolmotiv: Monumento às Etnias" width="64" loading="lazy"> Symbolmotiv · eksakt | Digitalt anker | Sperret |
-| Morro Casagrande – antigo Morro do Céu | Nei | Videre kildearbeid | Ikke digitalt åpnet | Ikke ferdig kontrollert | Sperret |
-| Museu de Zoologia Profª Morgana Cirimbelli Gaidzinski – Campus UNESC | Nei | Videre kildearbeid | Ikke digitalt åpnet | Ikke ferdig kontrollert | Sperret |
+| Morro Casagrande – antigo Morro do Céu | Nei | Videre kildearbeid | Inaktivt arkivforslag V2 · ikke aktivert | Ikke ferdig kontrollert | Sperret |
+| Museu de Zoologia Profª Morgana Cirimbelli Gaidzinski – Campus UNESC | Nei | Videre kildearbeid | Inaktivt arkivforslag V2 · ikke aktivert | Ikke ferdig kontrollert | Sperret |
 | [Museu Histórico e Geográfico Augusto Casagrande](../index.html#/place/criciuma_museu_augusto_casagrande) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_museu_augusto_casagrande-v3.webp" alt="Individuelt motiv: Museu Histórico e Geográfico Augusto Casagrande" width="64" loading="lazy"> Individuelt motiv · eksakt | Digitalt anker | Sperret |
-| Parque Astronômico Albert Einstein E=mc² | Nei | Videre kildearbeid | Ikke digitalt åpnet | Ikke ferdig kontrollert | Sperret |
+| Parque Astronômico Albert Einstein E=mc² | Nei | Videre kildearbeid | Inaktivt arkivforslag V3 · ikke aktivert | Ikke ferdig kontrollert | Sperret |
 | [Parque da Prefeitura](../index.html#/place/criciuma_parque_da_prefeitura) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_parque_da_prefeitura-v2.webp" alt="Individuelt motiv: Parque da Prefeitura" width="64" loading="lazy"> Individuelt motiv · eksakt | Digitalt anker | Sperret |
 | [Parque das Nações](../index.html#/place/criciuma_parque_das_nacoes) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_parque_das_nacoes-v2.webp" alt="Individuelt motiv: Parque das Nações" width="64" loading="lazy"> Individuelt motiv · eksakt | Digitalt anker | Sperret |
 | [Parque dos Imigrantes](../index.html#/place/criciuma_parque_dos_imigrantes) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_parque_dos_imigrantes-v3.webp" alt="Individuelt motiv: Parque dos Imigrantes" width="64" loading="lazy"> Individuelt motiv · eksakt | Digitalt anker | Sperret |
@@ -57,9 +60,9 @@ Kontrollgrunnlag: GitHub-main `546ac7a44986749798e54d9b46fc59ff4d9ac1a5`, [PR #8
 | [Prédio da Casa Londres](../index.html#/place/criciuma_casa_londres) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_casa_londres-v2.webp" alt="Individuelt motiv: Prédio da Casa Londres" width="64" loading="lazy"> Individuelt motiv · eksakt | Ugyldig; ingen aktiv markør | Sperret |
 | [Rio Criciúma](../index.html#/place/criciuma_rio_criciuma) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_rio_criciuma-v2.webp" alt="Individuelt motiv: Rio Criciúma" width="64" loading="lazy"> Individuelt motiv · eksakt | Digitalt anker | Sperret |
 | [Réplica da primeira Estação Ferroviária](../index.html#/place/criciuma_estacao_ferroviaria_replica) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_estacao_ferroviaria_replica-v3.webp" alt="Individuelt motiv: Réplica da primeira Estação Ferroviária" width="64" loading="lazy"> Individuelt motiv · eksakt | Digitalt anker | Sperret |
-| SATC | Nei | Videre kildearbeid | Ikke digitalt åpnet | Ikke ferdig kontrollert | Sperret |
+| SATC | Nei | Videre kildearbeid | Inaktivt arkivforslag V3 · ikke aktivert | Ikke ferdig kontrollert | Sperret |
 | [Teatro Municipal Elias Angeloni](../index.html#/place/criciuma_teatro_elias_angeloni) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_teatro_elias_angeloni-v3.webp" alt="Individuelt motiv: Teatro Municipal Elias Angeloni" width="64" loading="lazy"> Individuelt motiv · eksakt | Digitalt anker | Sperret |
 | [Terminal Central de Criciúma](../index.html#/place/criciuma_terminal_central) | Ja | Kildebelagt | <img src="../bilder/kart/steder/criciuma_terminal_central-v2.webp" alt="Individuelt motiv: Terminal Central de Criciúma" width="64" loading="lazy"> Individuelt motiv · eksakt | Digitalt anker | Sperret |
-| Universidade do Extremo Sul Catarinense (Unesc) | Nei | Videre kildearbeid | Ikke digitalt åpnet | Ikke ferdig kontrollert | Sperret |
+| Universidade do Extremo Sul Catarinense (Unesc) | Nei | Videre kildearbeid | Inaktivt arkivforslag V2 · ikke aktivert | Ikke ferdig kontrollert | Sperret |
 
 Kilde: `node scripts/audit-criciuma-map-icon-checklist.mjs`. Den [historiske oversikten 27. desember](criciuma-map-icon-checklist-2026-12-27.html) er beholdt.
