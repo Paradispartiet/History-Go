@@ -67,6 +67,7 @@ const approvedIds = [
   'criciuma_praca_do_congresso',
   'criciuma_parque_dos_imigrantes',
   'criciuma_monumento_as_etnias',
+  'criciuma_casarao_atafona',
 ];
 const ownerFile = id => cityManifest.places.files.find(p => p.endsWith('/' + id + '.json'));
 const evidenceFile = id => evidenceDirectory + '/' + id + '.json';
@@ -79,7 +80,7 @@ function readCriciuma(ids, edits = new Map()) {
   });
 }
 
-test('all twenty-one source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
+test('all twenty-two source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
   assert.equal(readCriciuma([]).places.length, 0);
   const actual = readCriciuma(approvedIds).places;
   assert.deepEqual(actual.map(x => x.id).sort(), [...approvedIds].sort());
@@ -234,7 +235,7 @@ test('admitted verified coordinates do not become GPS targets even at the exact 
   }
 });
 
-test('actual compiled physical visit service rejects supplied owners and id-only records for all twenty-one admitted places', () => {
+test('actual compiled physical visit service rejects supplied owners and id-only records for all twenty-two admitted places', () => {
   const places = readCriciuma(approvedIds).places;
   const visited = {};
   let writes = 0;
@@ -360,5 +361,33 @@ test('Etnias digital anchor fails closed on alternative source, changed coordina
   for(const bad of [{...p,lat:p.lat+.0001},{...p,physicalVisitDisabled:false},{...p,coordRole:'unlock_point'},{...p,sourceObjectId:'osm:way:165736583'}])
     assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),bad]])),/Cannot expose digital city place/);
   for(const bad of [null,{...e,currentCoordinate:{...e.currentCoordinate,lat:0}},{...e,sourceEvidence:e.sourceEvidence.filter(s=>!s.url.includes('criciuma.sc.gov.br')&&!s.url.includes('unesc.net'))}])
+    assert.throws(()=>readCriciuma([id],new Map([[evidenceFile(id),bad]])),/Cannot expose digital city place/);
+});
+
+
+test('Casarão da Atafona uses its own digitally verified roof centroid, not the surrounding park or event stage',()=>{
+  const id='criciuma_casarao_atafona',p=readActual(ownerFile(id));
+  assert.equal(p.coordStatus,'verified');
+  assert.deepEqual([p.lat,p.lon,p.r],[-28.67074440,-49.41543351,60]);
+  assert.equal(p.physicalVisitDisabled,true);
+  assert.equal(p.coordRole,'building_center');assert.equal(p.locatorType,'building');
+  assert.equal(p.geocodeAccuracy,'building');assert.equal(p.sourceProvider,'manual_research');
+  assert.equal(p.sourceObjectId,'osm:way:974121610;overture:8149eebb-1fa4-44e6-967e-e71634ad81e9');
+  const e=readActual(evidenceFile(id)),g=e.geometryEvidence;
+  assert.deepEqual(g.centroidLatLon,[p.lat,p.lon]);
+  assert.equal(g.centroidInside,true);assert.equal(g.polygonInsideMappedPark,true);
+  assert.equal(g.overtureDerivedFrom,'w974121610@1');assert.equal(g.overtureSymmetricDifferenceSqM,0);
+  assert.equal(etniasContains(g.verticesLonLat,p.lon,p.lat),true);
+  const park=readActual(ownerFile('criciuma_parque_dos_imigrantes'));
+  assert.notDeepEqual([p.lat,p.lon],[park.lat,park.lon]);
+  assert.notEqual(p.sourceObjectId,park.sourceObjectId);
+  assert.equal(g.stageWayId,974121630);assert.equal(g.landSurveyClaim,false);
+  const runtime=readActual('data/runtime/place-open/'+id+'.json').place;
+  for(const key of ['lat','lon','r','coordStatus','coordRole','coordSource','coordType','coordNote','sourceObjectId','physicalVisitDisabled'])
+    assert.equal(runtime[key],p[key]);
+  assert.equal(readCriciuma([id]).places[0].id,id);
+  for(const bad of [{...p,physicalVisitDisabled:false},{...p,lat:p.lat+.0001},{...p,coordRole:'unlock_point'},{...p,sourceObjectId:'osm:way:682195063'},{...p,sourceObjectId:'osm:way:974121630'}])
+    assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),bad]])),/Cannot expose digital city place/);
+  for(const bad of [null,{...e,currentCoordinate:{...e.currentCoordinate,lat:0}},{...e,sourceEvidence:e.sourceEvidence.filter(s=>!s.url.includes('criciuma.sc.gov.br'))}])
     assert.throws(()=>readCriciuma([id],new Map([[evidenceFile(id),bad]])),/Cannot expose digital city place/);
 });
