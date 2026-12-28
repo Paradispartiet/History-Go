@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
+      - name: Install locked test dependencies
+        run: npm ci --no-audit --no-fund
       - name: Verify all eleven canonical By quiz sets and card bindings
         run: node --test tests/by-v1-twenty-fullquiz-contract.test.mjs
 

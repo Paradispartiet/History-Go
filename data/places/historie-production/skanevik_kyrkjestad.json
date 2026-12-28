@@ -1,0 +1,420 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "skanevik_kyrkjestad",
+  "placeFile": "data/places/historie/vestland/etne/skanevik_kyrkjestad.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Skånevik kyrkjestad omfattar den eldre gravplassen og historia til dei eldre kyrkjebygga. Den kvite kyrkja frå 1900 er eit yngre, nærliggande bygg.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Riksantikvaren har registrert den eldre kyrkjegarden som enkeltminne 85489-4; Norges Kirker plasserer det tidlegare kyrkjebygget på den gamle kyrkjegarden.",
+    "temporalScope": {
+      "start": "1340",
+      "end": "1900–1901",
+      "precision": "period",
+      "rationale": "1340 er skriftleg omtale av soknet, ikkje byggjeår; den eldre tømmerkyrkja stod ei tid etter vigslinga av den nye i 1900. Sluttdatoen er ikkje presis."
+    },
+    "sourceIds": [
+      "source_hoff",
+      "source_ra"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Steingarden, gravminne og bevarte gjenstandar viser ulike spor etter den eldre kyrkjestaden. Adressa frå 1814 dokumenterer dessutan den eldre kyrkja som valstad.",
+      "caseIds": [
+        "case_skanevik_byggjeskifte_og_kontinuitet",
+        "case_skanevik_valet_1814"
+      ]
+    },
+    {
+      "emneId": "em_his_kirke_kloster_middelalder",
+      "siteSpecificRationale": "Soknet er omtalt i 1340, medan vedlikehaldsrekneskapar gir spor etter den seinare stavkyrkja.",
+      "caseIds": [
+        "case_skanevik_byggjeskifte_og_kontinuitet"
+      ]
+    },
+    {
+      "emneId": "em_his_brudd_kontinuitet",
+      "siteSpecificRationale": "Stavkyrkja vart erstatta av tømmerkyrkja, og deretter ei ny kyrkje i 1900; den eldre gravplassen og inventar knyter fasane saman. Adressa frå 1814 dokumenterer dessutan den eldre kyrkja som valstad.",
+      "caseIds": [
+        "case_skanevik_byggjeskifte_og_kontinuitet",
+        "case_skanevik_valet_1814"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Norges Kirker dokumenterer gjenbruk av korskiljestolpar som siderammer til ei altartavle.",
+      "caseIds": [
+        "case_skanevik_byggjeskifte_og_kontinuitet"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_hoff",
+      "url": "https://norgeskirker.no/wiki/Sk%C3%A5nevik_kyrkje",
+      "sourceLocation": "Bakgrunn; Mellomalderkyrkja; Tømmerkyrkja frå 1682–83; Kyrkja frå 1900; Kyrkjegard og gravminne.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "mixed",
+      "provenance": "Anne Marta Hoff, Norges Kirker (2000), bygningsundersøking og attgjeving av historiske rekneskapar og synfaringar.",
+      "limitations": "Byggjetidspunktet for stavkyrkja er ikkje oppgitt. Opplysningar om interiøret dokumenterer undersøkinga, ikkje dagens besøkstilgang."
+    },
+    {
+      "id": "source_ra",
+      "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/enkeltminner/items/85489-4?f=json",
+      "sourceLocation": "OGC Feature 85489-4, Skånevik middelalderske kirkegård, tidlegare kontrollert polygon.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "current",
+      "provenance": "Riksantikvarens offisielle OGC Feature 85489-4 (Vestland fylkeskommune), kontrollert 23. desember 2026; koordinaten ligg inne i polygonet.",
+      "limitations": "Registreringa omtalar tilstanden i 2009, og polygonet fastslår ikkje stavkyrkja sin grunnplan eller presis plassering."
+    },
+    {
+      "id": "source_gjerde",
+      "url": "https://norgeskirker.no/wiki/Gjerde_kyrkje",
+      "sourceLocation": "Tømmerkyrkja frå 1676, kontrakt april 1676; Vegger, nummererte tømmerstokkar.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "mixed",
+      "provenance": "Norges Kirker, skildring av dokumentert flyttekontrakt og materielle spor i Gjerde kyrkje.",
+      "limitations": "Same byggjarnamn i dei historiske rekneskapane er ikkje bevis for at kyrkjene hadde same byggjeplan; alderen til Gjerde-tømmerkyrkja er usikker."
+    },
+    {
+      "id": "source_egge",
+      "url": "https://commons.wikimedia.org/wiki/File:Sk%C3%A5nevik_kirke.jpg",
+      "sourceLocation": "Filskildring og dokumentarfoto 7. mai 2018.",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "retrospective",
+      "provenance": "Jan-Tore Egge, autentisk dokumentarfoto, CC BY-SA 4.0.",
+      "limitations": "Fotoet viser kyrkja frå 1900 og omgivnadene, ikkje det tidlegare kyrkjebygget."
+    },
+    {
+      "id": "source_grimelid",
+      "url": "https://commons.wikimedia.org/wiki/File:Sk%C3%A5nevik_kirke_fra_RA_20170628-210620-jpg.jpg",
+      "sourceLocation": "Filskildring; Roger Grimelid/Riksantikvaren, fotografidato ukjend.",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-23",
+      "temporalCoverage": "retrospective",
+      "provenance": "Roger Grimelid/Riksantikvaren, dokumentarfoto via Commons, CC BY-SA 4.0.",
+      "limitations": "Datoen i filnamnet er ikkje verifisert som fotograferingsdato."
+    },
+    {
+      "id": "source_valet_1814",
+      "url": "https://www.nb.no/items/26587641ed42652c6b8145f08b844ecd?page=99",
+      "sourceLocation": "Trykt s. 85–86, adressa og fullmakta med dato 18. mars 1814.",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-25",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Riksforsamlingens forhandlinger, del 2, red. Olafsen og Birch-Reichenwald (1914), attgjeving av 1814-dokumentet; dei to originalskanna i V15.",
+      "limitations": "Trykt kjeldeutgåve frå 1914, ikkje originalhandskrift; dokumentet gjev ikkje resultatet av det seinare amtsvalet."
+    },
+    {
+      "id": "source_nasjonalarkivet_valg",
+      "url": "https://www.nasjonalarkivet.no/innbyggere-nearingsliv/norges-dokumentarv/adresser-og-fullmakter-til-riksforsamlingen-pa-eidsvoll-1814/",
+      "sourceLocation": "Adresser og fullmakter til Riksforsamlingen på Eidsvoll 1814; omtalen av valprosessen.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-25",
+      "temporalCoverage": "retrospective",
+      "provenance": "Nasjonalarkivets forklaring av den nasjonale valprosessen i 1814.",
+      "limitations": "Gjev nasjonal kontekst, ikkje eigne nye opplysningar om Skånevik-versjonen av adressa."
+    },
+    {
+      "id": "source_oldchurch_photo",
+      "url": "https://lokalhistoriewiki.no/wiki/Fil:Sk%C3%A5nevik_gamle_kirke.jpg",
+      "sourceLocation": "Filskildring og fotografi av den eldre kyrkja, gjengitt i Skånevik prestegjeld (1931), s. 11.",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-25",
+      "temporalCoverage": "retrospective",
+      "provenance": "Ukjend fotograf; fotografifila er fristilt som public domain på Lokalhistoriewiki.",
+      "limitations": "Fotoet er datert før 1900 av katalogen, ikkje presist til eit år. Det må ikkje brukast som rekonstruksjon av stavkyrkja eller som oppmåling av grunnplan."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_skanevik_byggjeskifte_og_kontinuitet",
+      "claim": "Kyrkjestaden vart verande eit lokalt samlingspunkt gjennom skifte av kyrkjebygg, medan den eldre gravplassen og inventaret viser ulike former for vidareføring.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1340",
+          "end": "1900–1901",
+          "precision": "period",
+          "rationale": "1340 er skriftleg omtale av soknet, ikkje byggjeår; den eldre tømmerkyrkja stod ei tid etter vigslinga av den nye i 1900. Sluttdatoen er ikkje presis."
+        },
+        "startPoint": "Soknet er omtalt i ei skriftleg kjelde frå 1340.",
+        "endPoint": "Den nye kyrkja vart vigsla 1900; den eldre tømmerkyrkja stod ei kort tid etter.",
+        "breaks": [
+          "Skadar, rote og utgifter til vøling på 1600-talet.",
+          "Oppføring av ny tømmerkyrkje i 1682–1683.",
+          "Ombygging av tømmerkyrkja i 1857 og ny kyrkje i 1900."
+        ],
+        "continuities": [
+          "Den eldre kyrkjegarden vart verande del av kulturmiljøet.",
+          "Hoff dokumenterer eldre inventar montert i kyrkja frå 1900."
+        ],
+        "sourceIds": [
+          "source_hoff",
+          "source_ra"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Olle Bysemb og Erich Fyllingsnes",
+          "roleOrInterest": "Kyrkjebyggjarar som oppførte tømmerkyrkja i Skånevik.",
+          "powerPosition": "Utførte nybygget, ikkje arkitektarbeidet på kyrkja frå 1900.",
+          "sourceIds": [
+            "source_hoff"
+          ]
+        },
+        {
+          "name": "Herman Garman",
+          "roleOrInterest": "Stiftsskrivar som ifølgje rekneskapane stod for ein vesentleg del av utlegga til nybygget.",
+          "powerPosition": "Forvalta og betalte ut byggjemidlar, mellom anna arbeidsløna til bygningsmennene.",
+          "sourceIds": [
+            "source_hoff"
+          ]
+        },
+        {
+          "name": "H.S. Eckhoff",
+          "roleOrInterest": "Arkitekten bak den seinare kyrkja i Skånevik.",
+          "powerPosition": "Teikna nybygget som vart vigsla i 1900.",
+          "sourceIds": [
+            "source_hoff"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Då vidare reparasjonar ikkje var tilstrekkelege, vart midlar frå ombodsmennene, gåver og stiftsskrivaren nytta til nybygg. Kjelda dokumenterer prioritering og finansiering, ikkje ein personleg konflikt mellom aktørane.",
+        "sourceIds": [
+          "source_hoff"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_hoff",
+          "source_ra",
+          "source_egge",
+          "source_grimelid",
+          "source_oldchurch_photo"
+        ],
+        "comparison": "Hoff les byggjerekneskapar og dokumenterer eldre og yngre kyrkjebygg. Riksantikvaren registrerer den gamle gravplassen. Arkivfotoet på Lokalhistoriewiki viser den eldre tømmerkyrkja, medan Egge og Grimelid sine foto viser kyrkja frå 1900.",
+        "contradictionsOrSilences": "Kartpunktet er ikkje ei oppmåling av stavkyrkja. Arkivfotoet er ikkje nøyaktig datert, dei tre fotografia er frå ulike tidspunkt og posisjonar. Nøyaktig plassering av eldre grunnplan kan ikkje utleiast av fotoa.",
+        "conclusionLimits": "Byggjefasar og gjenbruk av inventar kan skiljast; fotoa er ikkje eit oppmålt før-og-etter-par. Dei dokumenterer ikkje aktuell tilgang til interiøret."
+      },
+      "comparativeScale": {
+        "localFinding": "Skånevik fekk eit nytt tømmerbygg etter den eldre stavkyrkja, finansiert gjennom dei kyrkjelege rekneskapane.",
+        "widerContext": "I Gjerde fremgår det av kontrakten frå 1676 at Olle Bysemb og ein annan byggjar skulle flytte eit eksisterande kyrkjebygg. Same byggjarnamn, men ulike oppdrag: flytting i Gjerde og oppføring i Skånevik.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_hoff",
+          "source_gjerde"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Rekneskapane viser at det eldre bygget fekk store skadar og at midlane vart sette av til nybygg. Dette dokumenterer overgangen frå vøling til nytt bygg, utan å slå fast ei einskild årsak til forfallet.",
+        "alternativeExplanations": [
+          "Rekneskapane gir opplysningar om utgifter og reparasjonar, men avdekkjer ikkje alle økonomiske eller praktiske omsyn bak tidspunktet for nybygget."
+        ],
+        "uncertainty": "Nøyaktig alder og plan for stavkyrkja er ukjend, og ein kan ikkje datere eldre veggar eller gravplassar ut frå seinare foto.",
+        "sourceIds": [
+          "source_hoff",
+          "source_ra"
+        ]
+      }
+    },
+    {
+      "id": "case_skanevik_valet_1814",
+      "claim": "Den 18. mars 1814 vart den eldre tømmerkyrkja i Skånevik brukt til ei lokal valhandling: kyrkjelyden avla eid og valde to valmenn til den vidare valprosessen.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1814-03-18",
+          "end": "1814-03-18",
+          "precision": "day",
+          "rationale": "Dagen står i den trykte adressa frå Skånevik hovudkyrkje."
+        },
+        "startPoint": "Kyrkjelyden samla seg i hovudkyrkja i Skånevik.",
+        "endPoint": "To lokale valmenn vart valde, og adressa og fullmakta dokumenterer handlinga.",
+        "breaks": [
+          "Kyrkjerommet vart nytta til den politiske valprosessen i situasjonen i 1814."
+        ],
+        "continuities": [
+          "Tømmerkyrkja hadde vore eit lokalt kyrkjeleg samlingsrom sidan 1682–1683."
+        ],
+        "sourceIds": [
+          "source_valet_1814",
+          "source_nasjonalarkivet_valg",
+          "source_hoff"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Kyrkjelyden i Skånevik",
+          "roleOrInterest": "Avla eden og valde lokale valmenn slik adressa dokumenterer.",
+          "powerPosition": "Deltok i det lokale leddet i valprosessen, ikkje i den endelege valforsamlinga.",
+          "sourceIds": [
+            "source_valet_1814",
+            "source_nasjonalarkivet_valg"
+          ]
+        },
+        {
+          "name": "Johan Schenning Middelthon",
+          "roleOrInterest": "Sokneprest og vald valmann.",
+          "powerPosition": "Ein av to lokale valmenn; adressa dokumenterer ikkje val til Eidsvoll.",
+          "sourceIds": [
+            "source_valet_1814",
+            "source_nasjonalarkivet_valg"
+          ]
+        },
+        {
+          "name": "Tollev Jochumsen Waldri",
+          "roleOrInterest": "Gardbrukar og forlikskommissær, vald valmann.",
+          "powerPosition": "Ein av to lokale valmenn; dette var ikkje automatisk mandat som Eidsvoll-utsending.",
+          "sourceIds": [
+            "source_valet_1814",
+            "source_nasjonalarkivet_valg"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Den lokale valhandlinga var del av ei nasjonal valordning i eit politisk brotår. Dokumentet stadfestar eid og val, men avslører ikkje kva for usemje eller forhandlingar som eventuelt fann stad i kyrkjerommet.",
+        "sourceIds": [
+          "source_valet_1814",
+          "source_nasjonalarkivet_valg"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_valet_1814",
+          "source_nasjonalarkivet_valg",
+          "source_hoff"
+        ],
+        "comparison": "Det trykte dokumentet attgjev lokale namn, dato og valhandling. Nasjonalarkivet forklarer valordninga. Hoff dokumenterer kva kyrkjebygg som var i bruk på staden i 1814.",
+        "contradictionsOrSilences": "Adressa gjev ikkje ei deltakarforteljing eller resultatet av det seinare amtsvalet; kjeldeutgåva vart trykt i 1914.",
+        "conclusionLimits": "Kyrkjerom, dato, val og to lokale valmenn er belagde. Ein kan ikkje påstå at dei vart Eidsvoll-utsendingar eller lese personlege meiningar ut av underskrifta åleine."
+      },
+      "comparativeScale": {
+        "localFinding": "To valmenn vart valde i Skånevik hovudkyrkje 18. mars 1814.",
+        "widerContext": "Den lokale handlinga var del av valordninga som valde utsendingar til Riksforsamlinga i fleire ledd. Nasjonalarkivet skil mellom vala i sokna og vidare val på amtsnivå.",
+        "scale": "national",
+        "sourceIds": [
+          "source_valet_1814",
+          "source_nasjonalarkivet_valg"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Adressa dokumenterer kva kyrkjelyden gjorde i den nasjonale valprosessen, men ikkje kvifor kvar einskild deltakar røysta som han gjorde.",
+        "alternativeExplanations": [
+          "Dokumentet kan ha fulgt formkrav i valordninga utan å vere ei fullstendig skildring av lokal diskusjon."
+        ],
+        "uncertainty": "Resultatet av seinare val og individuelle stemmer er ikkje fastslått berre ved adressa frå Skånevik.",
+        "sourceIds": [
+          "source_valet_1814",
+          "source_nasjonalarkivet_valg"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "landscape_trace",
+    "statement": "Hoff skildrar den eldre gravplassen med mur og eldre gravminne. Arkivfoto viser den rivne tømmerkyrkja; fotoet frå 2018 dokumenterer den seinare kyrkja og omgivnadene. Eit feltstudium må kontrollere kva som framleis er synleg.",
+    "originalSiteRelationship": "Det eldre kulturminnet er knytt til gravplassen ved kyrkja frå 1900; den nye kyrkja er ikkje sjølve det eldre bygget.",
+    "sourceIds": [
+      "source_hoff",
+      "source_ra",
+      "source_egge",
+      "source_grimelid",
+      "source_oldchurch_photo"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "skanevik_kyrkjestad",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/historie/skanevik_kyrkjestad.json",
+    "productionContext": "data/quiz/production_context/historie/skanevik_kyrkjestad.json",
+    "requiredInputs": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Dei tre tidlegare chronology-ID-ane frå 1340, 1682 og 1900 er bevarte. V15 legg til den kjeldebundne valscena 18. mars 1814; V16 reviderer same Story-ID st_skanevik_tre_kyrkjer_ein_stad og samordnar Leksikon-tittel. Story-episode 1682 og Place-year 1340 er uendra."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity",
+        "presentTrace"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics",
+        "caseRealizations.case_skanevik_byggjeskifte_og_kontinuitet",
+        "caseRealizations.case_skanevik_valet_1814"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_skanevik_byggjeskifte_og_kontinuitet.temporalSequence",
+        "caseRealizations.case_skanevik_valet_1814.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_skanevik_byggjeskifte_og_kontinuitet.actors",
+        "caseRealizations.case_skanevik_byggjeskifte_og_kontinuitet.conflictOrNegotiation",
+        "caseRealizations.case_skanevik_valet_1814.actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources",
+        "caseRealizations.case_skanevik_byggjeskifte_og_kontinuitet.sourceComparison",
+        "caseRealizations.case_skanevik_valet_1814.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_skanevik_byggjeskifte_og_kontinuitet.comparativeScale",
+        "caseRealizations.case_skanevik_byggjeskifte_og_kontinuitet.causationAndUncertainty",
+        "caseRealizations.case_skanevik_valet_1814.comparativeScale"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening",
+        "sources"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot, historisk kjelde- og innhaldskontroll",
+    "reviewedAt": "2026-12-25",
+    "notes": "Historiefagleg rapport kontrollert på lokal fersk main ef2d31ea med V14–V19 kjeldepakker. QuizOpening/G: første 14 spørsmål, generert kontekst, 21 total samt native audit er verifiserte; H: kronologi og same Story-ID/tittel kontrollert i generert runtime/epoke. Ingen fysisk nettlesar-, CI-, kartillustrasjons- eller produksjonspublisering i denne datarevisjonen."
+  }
+}

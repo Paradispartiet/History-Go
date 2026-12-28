@@ -1,0 +1,644 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "historie",
+  "targetId": "skanevik_kyrkjestad",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1801,
+    "selection_sha256": "ad4a3d0d5033f79e9f524580bb9e10e4380d02d16f3b0e7c8b0a44622926c603",
+    "category_id": "historie",
+    "target_id": "skanevik_kyrkjestad"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "bytes": 93945,
+      "sha256": "37abfe99b9f3f1db23bb0cb307b2076407076a405c15868b0524ef5b9e31c72d",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "bytes": 2142053,
+      "sha256": "bcb20665e0a013c4f57e17719b610224874552b942b9bcd7421a7239463931ec",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "bytes": 1127330,
+      "sha256": "6db315c9b911fc04b99dd7609e493e744f919448668cf35fe3c72d3dabff59b1",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "bytes": 252328,
+      "sha256": "9462f9fc4a07c9c08593abaa75e4ee1bddd6af9e45a87304b52df66bcdb654be",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "bytes": 6935,
+      "sha256": "162f166d3c5be89d77b7529ba9186a552b791e9dbd04a590a01fdaad28944098",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/historie/skanevik_kyrkjestad.json",
+      "bytes": 14959,
+      "sha256": "b3b6bbee45cbd95245b70b59591fb27607248ab1d0301ad523577a031a86c996"
+    },
+    "target": {
+      "path": "data/places/historie/vestland/etne/skanevik_kyrkjestad.json",
+      "bytes": 44376,
+      "sha256": "f77614d1ecc6b46980edc8fe26d83399975fda82348dd116ede7ccd30bbdbc23"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 1247,
+      "selection_sha256": "eae9b162418d6e572988253dec2037363643f13245cf52525818b59c604f5852"
+    },
+    "relations": [
+      {
+        "path": "data/relations.json",
+        "matches": 1,
+        "selection_bytes": 338,
+        "selection_sha256": "42aa7e1325939eec615b318c020b5f4537ed81383d12f070f87ec37398c3bdc1"
+      }
+    ],
+    "stories": [
+      {
+        "path": "data/stories/stories_etne_historie_rounds_batch7.json",
+        "matches": 1,
+        "selection_bytes": 2613,
+        "selection_sha256": "c026ae8d4ec6158199e78074734dd72b725dd25f61b4a55fc9a25af5acffb6e4"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/historie/skanevik_kyrkjestad_sets.json",
+  "source_registry": {
+    "norges_kirker_skanevik": {
+      "url": "https://norgeskirker.no/wiki/Sk%C3%A5nevik_kyrkje",
+      "title": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "source_type": "scholarly_church_inventory",
+      "review_status": "reviewed",
+      "review_note": "Historisk dokumentasjon gjennomgått i tidlegare kildearbeid, Q04/20 kontrollert mot Hoff 24. desember; ikkje ein ny fysisk befaring."
+    },
+    "egge_skanevik_2018": {
+      "url": "https://commons.wikimedia.org/wiki/File:Sk%C3%A5nevik_kirke.jpg",
+      "title": "Jan-Tore Egge – Skånevik kirke, 2018",
+      "source_type": "licensed_documentary_photograph",
+      "review_status": "reviewed",
+      "review_note": "Historisk dokumentasjon gjennomgått i tidlegare kildearbeid, Q04/20 kontrollert mot Hoff 24. desember; ikkje ein ny fysisk befaring."
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/historie/",
+      "data/quiz/arkiv/",
+      "data/quizcards/historie/manifest.json",
+      "data/quizcards/historie/",
+      "data/knowledge/knowledge_units.generated.json",
+      "data/knowledge/preserved_units/",
+      "data/knowledge/preserved_quiz_sources/",
+      "data/knowledge/subjects/historie/",
+      "data/places/places_index.json",
+      "data/places/places_nature_aliases.json"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen aktiv quiz eller QuizCard for skanevik_kyrkjestad i dei canonical manifesta. Fire andre Skånevik-quizmål er separate og skal ikkje endrast.",
+      "28 root-/arkivbankar kontrollert utan Skånevik-treff. Fullstendige quiz- og quizcard-filtre utan namngitt kyrkjestadfil.",
+      "Begge steds-ID-ar skanevik_kyrkjestad og skanevik_kyrkje eksisterer separat i stedsindeksen og har ingen oppføring i den undersøkte aliasfila. Historia og ID-ane bevarast."
+    ],
+    "knowledge_migration": [
+      "Heile genererte Knowledge-registry på eksakt main 34a1c72a er kontrollert: 12 887 einingar, 86 Skånevik-treff knytte til fire andre stader, ingen treff for dei to kyrkje-ID-ane eller kyrkjenamnet. Git-blob 38266b90f915c5e6d05f273b49a61a34db179a20 verifisert byte for byte.",
+      "Bevar identitet og quiz_refs for alle eksisterande einingar. Nye canonical ID-ar skal genererast av den eksisterande Knowledge-pipelinen, ikkje konstruerast manuelt."
+    ]
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Avgrensa historisk kyrkjestad, ikkje full historie om den moderne kyrkja; tre sett med ulike læringsjobbar: kronologi, vøling/nybygg, spor og kjeldekritikk. Ikkje fyll ut eit fjerde sett med moderne kyrkjeinventar."
+  },
+  "held_back_candidates": [
+    {
+      "track": "Detaljert moderne kyrkjeinventar og aktiv bruk",
+      "reason": "Høyrer primært til det separate målet skanevik_kyrkje; ikkje bruk moderne objekt for kunstig utviding av kyrkjestadquizen."
+    },
+    {
+      "track": "Stavkyrkja sin fullstendige grunnplan og dokumentert byggeår",
+      "reason": "Ikkje tilstrekkeleg dokumentasjon; kjelda frå 1340 nemner soknet."
+    }
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 23,
+      "emner": 230,
+      "topic_hooks": 230,
+      "methods": 105
+    },
+    "candidate_emner": [
+      {
+        "id": "em_his_brudd_kontinuitet",
+        "title": "Brudd og kontinuitet",
+        "score": 100
+      },
+      {
+        "id": "em_his_kildekritikk_arkiv_spor",
+        "title": "Kildekritikk, arkiv og spor",
+        "score": 100
+      },
+      {
+        "id": "em_his_kirke_kloster_middelalder",
+        "title": "Kirke, kloster og middelaldermakt",
+        "score": 100
+      },
+      {
+        "id": "em_his_kulturminner_bevaring",
+        "title": "Kulturminner, utvelgelse og bevaring",
+        "score": 100
+      },
+      {
+        "id": "em_his_spor_materialitet",
+        "title": "Spor og materialitet",
+        "score": 100
+      },
+      {
+        "id": "em_his_tid_periodisering_epoker",
+        "title": "Tid, periodisering og epoker",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "his_brudd_kontinuitet",
+        "title": "Brudd, kontinuitet og omforming",
+        "category_id": "his_tid_periodisering",
+        "score": 10
+      },
+      {
+        "id": "his_kildekritikk",
+        "title": "Kildekritikk, opphav og formål",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      },
+      {
+        "id": "his_kulturminneutvelgelse_verdi",
+        "title": "Kulturminneutvelgelse og verdi",
+        "category_id": "his_minne_kulturarv_historiebruk",
+        "score": 10
+      },
+      {
+        "id": "his_middelalder_by_kirke",
+        "title": "Middelalderbyen og kirkemakten",
+        "category_id": "his_middelalder_kirke_kongemakt",
+        "score": 10
+      },
+      {
+        "id": "his_periodisering_epoker",
+        "title": "Periodisering, epoker og analytiske grenser",
+        "category_id": "his_tid_periodisering",
+        "score": 10
+      },
+      {
+        "id": "his_spor_materialitet",
+        "title": "Materielle spor og sted som kilde",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "his_tid_periodisering",
+      "his_kilder_arkiv_spor",
+      "his_middelalder_kirke_kongemakt",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kirke_kloster_middelalder",
+      "em_his_tid_periodisering_epoker",
+      "em_his_spor_materialitet",
+      "em_his_brudd_kontinuitet",
+      "em_his_kulturminner_bevaring"
+    ],
+    "topic_hook_ids": [
+      "his_kildekritikk"
+    ],
+    "method_ids": [
+      "met_kronologisk_rekonstruksjon",
+      "met_for_etter_historisk",
+      "met_kildekritikk",
+      "met_sporlesning"
+    ],
+    "thinker_ids": [
+      "marc_bloch"
+    ],
+    "works": [
+      "The Historian's Craft"
+    ]
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Skånevik sokn er nemnt i ei skriftleg kjelde frå 1340; det er ikkje ein dokumentert byggjedato.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Den eldste kjende kyrkja i Skånevik var ei stavkyrkje.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Ei ny tømmerkyrkje avløyste stavkyrkja i 1682–1683.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_tid_periodisering_epoker",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Hoff skildrar den eldste gravplassdelen sør for kyrkja. Dette lokaliserer gravplassdelen, ikkje den nøyaktige grunnplanen til eit rive kyrkjebygg.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Kyrkjegard og gravminne – Kyrkjegard",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Dagens kyrkje vart vigsla hausten 1900.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_tid_periodisering_epoker",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "H.S. Eckhoff teikna den noverande kyrkja.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_tid_periodisering_epoker",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Tømmerkyrkja stod att nokre månader etter vigslinga av dagens kyrkje.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Synfaringa kring 1664 dokumenterer roteskadar i treverket i stavkyrkja.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Tårnet på stavkyrkja vart vølt i 1659–1661.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Ein storm i 1674 skadde mellom anna bord, bjelkar og vindauge på stavkyrkja.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_11",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Pengane ombodsmennene skulda kyrkja, vart i 1678–1679 sette av til nybygging av kyrkja.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_12",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Olle Bysemb og Erich Fyllingsnes er oppførte som bygningsmenn for tømmerkyrkja.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_tid_periodisering_epoker",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_13",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Stiftsskrivar Herman Garman utgreidde store delar av byggjesummen i rekneskapen.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_tid_periodisering_epoker",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_14",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "To menn arbeidde med å leggje steinfundamentet før tømmerbygget kom opp.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_15",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "fact",
+      "statement": "Tømmerkyrkja fekk ein takryttar på vestre del av takmønet ved ombygginga i 1857.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_16",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "fact",
+      "statement": "Kyrkjerekneskapen for 1684–1686 omtalar tjørebredde bord på tømmerkyrkja.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_17",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Tjørebredde bord er dokumenterte i 1684–1686; Hoff omtalar kvit måling på fotoet frå 1900.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_18",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "fact",
+      "statement": "Dei eldre korskiljestolpane vart monterte på sidene av altartavla frå 1704.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_19",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Hoff dokumenterer eldre korskiljestolpar monterte på sidene av altartavla frå 1704. Gjenbruk bevarte ein eldre bygningsdel med ein ny funksjon.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Skånevik kyrkje, Norges Kirker",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_20",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Hoff skildrar den eldste gravplassdelen med ein steingard av rullestein. Materialet er eit fysisk spor, men skildringa daterer ikkje oppføringa.",
+      "source_ids": [
+        "norges_kirker_skanevik"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Kyrkjegard og gravminne – Kyrkjegard",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_skanevik_kyrkjestad_21",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Egge sitt dokumentarfoto frå 2018 viser den noverande kyrkja, ikkje dei fjerna eldre bygga. Fotoet kan ikkje åleine dokumentere utsjånaden til stavkyrkja eller rivingsåret for tømmerkyrkja.",
+      "source_ids": [
+        "egge_skanevik_2018"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Jan-Tore Egge – Skånevik kirke, 2018",
+      "review_status": "reviewed"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "relation",
+      "id": "rel_skanevik_kyrkjelyden",
+      "source_file": "data/relations.json",
+      "summary": "Kyrkjestaden vart brukt gjennom mellomalderkyrkja, tømmerkyrkja og dagens kyrkje frå 1900."
+    },
+    {
+      "type": "story",
+      "id": "st_skanevik_tre_kyrkjer_ein_stad",
+      "source_file": "data/stories/stories_etne_historie_rounds_batch7.json",
+      "summary": "Stormen skadde den gamle stavkyrkja i 1674. Nokre år seinare vart pengane til vedlikehald omdisponerte til eit nytt kyrkjebygg."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "historie_skanevik_kyrkjestad_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_skanevik_kyrkjestad_01",
+        "claim_skanevik_kyrkjestad_02",
+        "claim_skanevik_kyrkjestad_03",
+        "claim_skanevik_kyrkjestad_04",
+        "claim_skanevik_kyrkjestad_05",
+        "claim_skanevik_kyrkjestad_06",
+        "claim_skanevik_kyrkjestad_07"
+      ]
+    },
+    {
+      "set_id": "historie_skanevik_kyrkjestad_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_skanevik_kyrkjestad_08",
+        "claim_skanevik_kyrkjestad_09",
+        "claim_skanevik_kyrkjestad_10",
+        "claim_skanevik_kyrkjestad_11",
+        "claim_skanevik_kyrkjestad_12",
+        "claim_skanevik_kyrkjestad_13",
+        "claim_skanevik_kyrkjestad_14"
+      ]
+    },
+    {
+      "set_id": "historie_skanevik_kyrkjestad_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_skanevik_kyrkjestad_15",
+        "claim_skanevik_kyrkjestad_16",
+        "claim_skanevik_kyrkjestad_17",
+        "claim_skanevik_kyrkjestad_18",
+        "claim_skanevik_kyrkjestad_19",
+        "claim_skanevik_kyrkjestad_20",
+        "claim_skanevik_kyrkjestad_21"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

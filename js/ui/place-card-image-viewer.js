@@ -119,6 +119,24 @@
       return { source: source[0] };
     }
 
+    // A separately published Lokalhistoriewiki photo can be public domain
+    // even when the book it was reproduced in is not. Link only the exact
+    // credited image file, never the book or a general wiki article.
+    if (meta.source === "lokalhistoriewiki" && meta.license === "Public domain" &&
+        meta.licenseUrl === meta.sourcePage && typeof meta.creator === "string" &&
+        meta.creator.trim() && typeof meta.credit === "string" && meta.credit.includes(meta.creator) &&
+        typeof meta.transformation === "string" && meta.transformation.trim() &&
+        /^[a-f0-9]{64}$/.test(meta.sourceSha256 || "") &&
+        /^[a-f0-9]{64}$/.test(meta.assetSha256 || "")) {
+      try {
+        const url = new URL(meta.sourcePage);
+        if (url.origin === "https://lokalhistoriewiki.no" && !url.username && !url.password &&
+            !url.search && !url.hash && /^\/wiki\/Fil:[^/\\?#]+\.(?:jpe?g|png|tiff?|webp)$/i.test(decodeURIComponent(url.pathname))) {
+          return { source: url.href };
+        }
+      } catch { return null; }
+    }
+
     const hasCommonsLicense =
       (meta.license === "CC BY-SA 4.0" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/4.0/") ||
       (meta.license === "CC BY-SA 3.0 NO" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en") ||
