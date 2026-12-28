@@ -1,0 +1,653 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "historie",
+  "targetId": "raknehaugen",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1769,
+    "selection_sha256": "a2163699d6df929ad35e46f7b3e0d28971bf32e6cbbb755c6eddbd0245036626",
+    "category_id": "historie",
+    "target_id": "raknehaugen"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "bytes": 93945,
+      "sha256": "37abfe99b9f3f1db23bb0cb307b2076407076a405c15868b0524ef5b9e31c72d",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "bytes": 2142053,
+      "sha256": "bcb20665e0a013c4f57e17719b610224874552b942b9bcd7421a7239463931ec",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "bytes": 1127330,
+      "sha256": "6db315c9b911fc04b99dd7609e493e744f919448668cf35fe3c72d3dabff59b1",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "bytes": 252328,
+      "sha256": "9462f9fc4a07c9c08593abaa75e4ee1bddd6af9e45a87304b52df66bcdb654be",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "bytes": 6935,
+      "sha256": "162f166d3c5be89d77b7529ba9186a552b791e9dbd04a590a01fdaad28944098",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/historie/raknehaugen.json",
+      "bytes": 15408,
+      "sha256": "62cbee6dcef2f066af9f62a21b62f56334a34d6adaf711d534f25d5496f9a111"
+    },
+    "target": {
+      "path": "data/places/historie/akershus/places_historie_akershus_batch1/raknehaugen.json",
+      "bytes": 29984,
+      "sha256": "7ec5861d9b6dfa66410a0628b71152d6f1a1846c0a2c3f0fee362730d1e38fab"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 2105,
+      "selection_sha256": "6db8f6ca5433a36fd71916641b31a663522ace235030036cc3db35fdaa2d7304"
+    },
+    "relations": [],
+    "stories": []
+  },
+  "planned_quiz_file": "data/quiz/historie/raknehaugen_sets.json",
+  "source_registry": {
+    "ra": {
+      "url": "https://kulturminnesok.no/ra/lokalitet/32659",
+      "title": "Riksantikvaren/Kulturminnesøk – Raknehaugen",
+      "source_type": "official_cultural_heritage_record",
+      "review_status": "reviewed",
+      "review_note": "Eksakt lokalitet 32659-1, monumental rundhaug, registrerte mål ca. 90 × 15 m; offisiell OGC-sentergeometri kontrollert."
+    },
+    "kommune": {
+      "url": "https://www.ullensaker.kommune.no/raknehaugen",
+      "title": "Ullensaker kommune – Raknehaugen",
+      "source_type": "municipal_cultural_history",
+      "review_status": "reviewed",
+      "review_note": "Lokalisering ved Ljøgottjernet, folkevandringstid, tømmerkonstruksjon og utgravningshistorie."
+    },
+    "snl": {
+      "url": "https://snl.no/Raknehaugen",
+      "title": "Store norske leksikon – Raknehaugen",
+      "source_type": "scholarly_encyclopedia",
+      "review_status": "reviewed",
+      "review_note": "Raknehaugen; utgravninger, tømmerlag, år og dateringshistorikk; dokumentarfoto av spade og tyngde."
+    },
+    "gustavsen": {
+      "url": "https://www.cambridge.org/core/journals/european-journal-of-archaeology/article/late-iron-age-mound-raknehaugen-in-norway-a-ritual-response-to-the-sixthcentury-crisis/CF6D4D9556F3C1B45C30CA229388F794",
+      "title": "Lars Gustavsen (2026) – The Late Iron Age Mound Raknehaugen in Norway",
+      "source_type": "peer_reviewed_primary_research",
+      "review_status": "reviewed",
+      "review_note": "Lars Gustavsen 2026: utgravningshistorie, usikkerhet om datering og funksjon, eldre bein, mål for dagens haug og hypotese om rituell respons på krise."
+    },
+    "wilse": {
+      "url": "https://www.nb.no/items/664dac72a4141b4d8fc014702db9842a",
+      "title": "Nasjonalbiblioteket – Wilse, utgravning 1939 (NF.WF 12043)",
+      "source_type": "historical_documentary_photograph",
+      "review_status": "reviewed",
+      "review_note": "NB NF.WF 12043, Anders Beer Wilse, 1939; utgravningsarbeid, datert originalkatalog."
+    },
+    "georadar": {
+      "url": "https://www.ullensaker.kommune.no/aktuelt/georadar-skal-lete-etter-nye-spor-ved-raknehaugen",
+      "title": "Ullensaker kommune – georadarundersøkelser, 2026",
+      "source_type": "municipal_research_announcement",
+      "review_status": "reviewed",
+      "review_note": "Kommunal nyhet 25.11.2026 om planlagt georadarsøk 26.11; ikke en rapport om funn."
+    },
+    "spade": {
+      "url": "https://www.unimus.no/api/things/thing/69dcd05a-6679-42de-904f-f0fa89d5e3e6",
+      "title": "Kulturhistorisk museum – C27077a",
+      "source_type": "museum_catalogue_primary",
+      "review_status": "reviewed",
+      "review_note": "Eksakt spade av furu, 53 cm bevart; fra utgravningen 1939–1940. Museets kategorisering beviser ikke funksjonen i monumentet."
+    },
+    "vekt": {
+      "url": "https://www.unimus.no/api/things/thing/61dc94c0-1fc1-49aa-a7c3-0eb26e0db0be",
+      "title": "Kulturhistorisk museum – C27077e",
+      "source_type": "museum_catalogue_primary",
+      "review_status": "reviewed",
+      "review_note": "Eksakt keramisk tyngde, hull, 6,3 cm diameter; SNL omtaler som vevlodd, museet registrerer den som tyngde. Ikke sikkert bruksformål."
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/**",
+      "data/quizcards/**",
+      "data/knowledge/**",
+      "data/stories/**",
+      "git ls-tree -r HEAD"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen forekomst av raknehaugen i de kontrollerte quiz-, QuizCard-, Knowledge- eller Story-kildene på 34a1c72. Før produksjonsføring kontrolleres fersk main og aktivt eierskap."
+    ],
+    "knowledge_migration": [
+      "Nye ID-er i kandidat; ingen eksisterende ID skal slettes eller overskrives. Canonical Knowledge-generator gjenstår."
+    ]
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre avgrensede læringsoppgaver: dokumentert monumentalhaug og utgravningshistorie, naturvitenskap og konkrete museumsfunn, kontekst og kildekritikk. Flere sett ville kreve nye uavhengige påstander."
+  },
+  "held_back_candidates": [
+    {
+      "track": "En bestemt konge er gravlagt her",
+      "reason": "Ikke dokumentert"
+    },
+    {
+      "track": "Eksakt byggeår 552",
+      "reason": "Omtrentlig forskningsdatering; usikre tolkningsledd"
+    },
+    {
+      "track": "Skredet startet byggingen",
+      "reason": "Hypotese, kronologi og årsakssammenheng ikke fastslått"
+    },
+    {
+      "track": "Georadaren påviste en hall",
+      "reason": "Kommunal søkeannonsering, ingen dokumentert resultatrapport"
+    }
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 23,
+      "emner": 230,
+      "topic_hooks": 230,
+      "methods": 105
+    },
+    "candidate_emner": [
+      {
+        "id": "em_his_arkeologisk_datering_kronologi",
+        "title": "Arkeologisk datering, stratigrafi og kronologi",
+        "score": 100
+      },
+      {
+        "id": "em_his_arkeologisk_kontekst_formation",
+        "title": "Arkeologiske kilder, kontekst og formasjonsprosesser",
+        "score": 100
+      },
+      {
+        "id": "em_his_arkeologisk_landskap_miljo",
+        "title": "Arkeologiske landskap, miljø og ressursbruk",
+        "score": 100
+      },
+      {
+        "id": "em_his_jernalder_gard_handverk_makt",
+        "title": "Jernalderens gårder, håndverk og maktlandskap",
+        "score": 100
+      },
+      {
+        "id": "em_his_kildekritikk_arkiv_spor",
+        "title": "Kildekritikk, arkiv og spor",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "his_arkeologisk_datering_kronologi",
+        "title": "Arkeologisk datering, stratigrafi og kronologi",
+        "category_id": "his_forhistorie_arkeologi",
+        "score": 10
+      },
+      {
+        "id": "his_arkeologisk_kontekst_formation",
+        "title": "Arkeologiske kilder, kontekst og formasjonsprosesser",
+        "category_id": "his_forhistorie_arkeologi",
+        "score": 10
+      },
+      {
+        "id": "his_arkeologisk_landskap_miljo",
+        "title": "Arkeologiske landskap, miljø og ressursbruk",
+        "category_id": "his_forhistorie_arkeologi",
+        "score": 10
+      },
+      {
+        "id": "his_jernalder_gard_handverk_makt",
+        "title": "Jernalderens gårder, håndverk og maktlandskap",
+        "category_id": "his_forhistorie_arkeologi",
+        "score": 10
+      },
+      {
+        "id": "his_kildekritikk",
+        "title": "Kildekritikk, opphav og formål",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "his_forhistorie_arkeologi",
+      "his_kilder_arkiv_spor"
+    ],
+    "emne_ids": [
+      "em_his_arkeologisk_datering_kronologi",
+      "em_his_arkeologisk_landskap_miljo",
+      "em_his_arkeologisk_kontekst_formation",
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_jernalder_gard_handverk_makt"
+    ],
+    "topic_hook_ids": [
+      "his_kildekritikk"
+    ],
+    "method_ids": [
+      "met_absolutt_datering",
+      "met_arkeologisk_kontekstanalyse",
+      "met_kildekritikk"
+    ],
+    "thinker_ids": [
+      "marc_bloch"
+    ],
+    "works": [
+      "The Historian's Craft"
+    ]
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_raknehaugen_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Haugen er datert til omkring midten av 500-tallet, i folkevandringstiden.",
+      "source_ids": [
+        "kommune",
+        "gustavsen"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_datering_kronologi",
+      "source_location": "Datering og innledning",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Raknehaugen ligger ved Ljøgottjernet i Ullensaker.",
+      "source_ids": [
+        "kommune",
+        "ra"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_landskap_miljo",
+      "source_location": "Sted og lokalitet",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Utgravningene dokumenterte tre lag med tømmer.",
+      "source_ids": [
+        "snl",
+        "gustavsen"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_kontekst_formation",
+      "source_location": "Konstruksjon; utgravningssnitt",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Anders Lorange undersøkte haugen i 1869 og 1870.",
+      "source_ids": [
+        "snl",
+        "gustavsen"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Utgravningshistorie 1869–70",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Sigurd Grieg ledet den store undersøkelsen i 1939–1940.",
+      "source_ids": [
+        "snl",
+        "gustavsen"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Utgravningshistorie 1939–40",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Senere radiokarbondatering plasserte beinfragmentene i bronsealderen.",
+      "source_ids": [
+        "gustavsen",
+        "snl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_datering_kronologi",
+      "source_location": "Radiokarbondatering av bein",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Riksantikvarens registrering beskriver ca. 90 m diameter og 15 m høyde.",
+      "source_ids": [
+        "ra"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_landskap_miljo",
+      "source_location": "Lokalitet 32659-1, beskrivelse",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Asbjørn Ording undersøkte årringer i tømmer fra utgravningen.",
+      "source_ids": [
+        "gustavsen"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_datering_kronologi",
+      "source_location": "Tømmerdatering og Asbjørn Ording",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Anders Beer Wilse tok fotografiet fra utgravningen i 1939.",
+      "source_ids": [
+        "wilse"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "NB katalog NF.WF 12043",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Museet registrerer spaden C27077a som furu.",
+      "source_ids": [
+        "spade"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_jernalder_gard_handverk_makt",
+      "source_location": "C27077a, materiale",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_11",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "C27077e er en keramisk tyngde med hull.",
+      "source_ids": [
+        "vekt"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_jernalder_gard_handverk_makt",
+      "source_location": "C27077e, materiale og form",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_12",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Et smalt årringmønster er knyttet til kuldeperioden som begynte omkring 536.",
+      "source_ids": [
+        "gustavsen"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_datering_kronologi",
+      "source_location": "Dendrokronologi og 536-hendelsen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_13",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Beinfragmentene er eldre enn jernaldermonumentet; de daterer ikke byggingen.",
+      "source_ids": [
+        "gustavsen",
+        "snl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_kontekst_formation",
+      "source_location": "Sammenligning av beindatering og konstruksjon",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_14",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Den bevarte trespaden viser et redskap, ikke sikker bruk i oppføringen.",
+      "source_ids": [
+        "spade",
+        "snl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_jernalder_gard_handverk_makt",
+      "source_location": "C27077a, funn og begrensning",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_15",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Monumentets størrelse og trelag viser stor ressursinnsats, ikke en bestemt hersker.",
+      "source_ids": [
+        "gustavsen"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_jernalder_gard_handverk_makt",
+      "source_location": "Monument og tolkning av arbeidsinnsats",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_16",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Registrert mål ca. 90 × 15 og moderne LiDAR ca. 95 × 13 har ulike avgrensninger.",
+      "source_ids": [
+        "ra",
+        "gustavsen"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_landskap_miljo",
+      "source_location": "Registrert haugmål og LiDAR-mål",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_17",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Kommunen annonserte georadarsøk, ikke identifisering av en hall.",
+      "source_ids": [
+        "georadar"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Nyhet 25.11.2026, planlagt søk",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_18",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Dendrokronologisk tolkningsledd må knyttes til uavhengig datering og prøvekontekst.",
+      "source_ids": [
+        "gustavsen"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_datering_kronologi",
+      "source_location": "Årringer og usikker kronologi",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_19",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Tidligere avsetning og senere oppføring må skilles før funksjon tolkes.",
+      "source_ids": [
+        "gustavsen"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_kontekst_formation",
+      "source_location": "Eldre bein og funnkontekst",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_20",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Skredets alder og sammenheng med monumentet er uavklart; uavhengig datering trengs.",
+      "source_ids": [
+        "gustavsen"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_arkeologisk_landskap_miljo",
+      "source_location": "Hypotese om skred og rituell respons",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_raknehaugen_21",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Mangel på sikker samtidig grav og usikker alternativ hypotese betyr at funksjonen fortsatt er omstridt.",
+      "source_ids": [
+        "gustavsen",
+        "snl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Forskningshistorie, alternative tolkninger",
+      "review_status": "reviewed"
+    }
+  ],
+  "story_units": [],
+  "set_plan": [
+    {
+      "set_id": "historie_raknehaugen_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_raknehaugen_01",
+        "claim_raknehaugen_02",
+        "claim_raknehaugen_03",
+        "claim_raknehaugen_04",
+        "claim_raknehaugen_05",
+        "claim_raknehaugen_06",
+        "claim_raknehaugen_07"
+      ]
+    },
+    {
+      "set_id": "historie_raknehaugen_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_raknehaugen_08",
+        "claim_raknehaugen_09",
+        "claim_raknehaugen_10",
+        "claim_raknehaugen_11",
+        "claim_raknehaugen_12",
+        "claim_raknehaugen_13",
+        "claim_raknehaugen_14"
+      ]
+    },
+    {
+      "set_id": "historie_raknehaugen_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_raknehaugen_15",
+        "claim_raknehaugen_16",
+        "claim_raknehaugen_17",
+        "claim_raknehaugen_18",
+        "claim_raknehaugen_19",
+        "claim_raknehaugen_20",
+        "claim_raknehaugen_21"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}

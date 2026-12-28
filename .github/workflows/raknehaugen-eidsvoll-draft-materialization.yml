@@ -1,0 +1,83 @@
+name: Raknehaugen and Eidsvoll Verk canonical materialization (staging branch only)
+on:
+  push:
+    branches: [dot/raknehaugen-eidsvoll-full-20261229]
+    paths:
+      - .github/workflows/raknehaugen-eidsvoll-draft-materialization.yml
+permissions:
+  contents: write
+concurrency:
+  group: raknehaugen-eidsvoll-draft-materialization
+  cancel-in-progress: false
+jobs:
+  materialize:
+    if: github.ref == 'refs/heads/dot/raknehaugen-eidsvoll-full-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Verify exact source base and generate native artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 1192a13e326c75f89aa3453af90abd431ee25e75
+          npm run knowledge:canonical:write
+          npm run places:index:build
+          npm run civication:history-people:build
+          node scripts/build-place-open-payloads.mjs
+          node scripts/build-epoke-place-index.mjs
+          node scripts/build-quiz-production-context.mjs --category historie --target raknehaugen --output data/quiz/production_context/historie/raknehaugen.json --check
+          node scripts/build-quiz-production-context.mjs --category naeringsliv --target eidsvoll_verk_andelva --output data/quiz/production_context/naeringsliv/eidsvoll_verk_andelva.json --check
+          node scripts/build-fagverk-release-manifest.mjs
+          node scripts/audit-quiz-manifest-v2.mjs
+          node scripts/audit-historie-place-production.mjs --all
+          node scripts/audit-naeringsliv-place-production.mjs --all
+          npm run knowledge:canonical:check
+          node scripts/build-place-open-payloads.mjs --check
+          node scripts/build-epoke-place-index.mjs --check
+          node scripts/build-fagverk-release-manifest.mjs --check
+      - name: Assert exact generated hashes and commit those paths only
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "reports/knowledge-id-backfill.json: $(git hash-object -- reports/knowledge-id-backfill.json)"
+          test "$(git hash-object -- reports/knowledge-id-backfill.json)" = bae661300ddd10936d4d4e57007ff66b15f6eda5
+          echo "reports/quiz_manifest_v2_audit_report.json: $(git hash-object -- reports/quiz_manifest_v2_audit_report.json)"
+          test "$(git hash-object -- reports/quiz_manifest_v2_audit_report.json)" = 53cfaca3304da0051b8056ebabf5804a14566784
+          echo "data/places/places_index.json: $(git hash-object -- data/places/places_index.json)"
+          test "$(git hash-object -- data/places/places_index.json)" = cd45000d5c4c3ebf206079bbd868c0551ddefa92
+          echo "data/knowledge/knowledge_units.generated.json: $(git hash-object -- data/knowledge/knowledge_units.generated.json)"
+          test "$(git hash-object -- data/knowledge/knowledge_units.generated.json)" = e588236b32acf00eac8f8dce6dc1d4f55a625036
+          echo "data/knowledge/concepts.generated.json: $(git hash-object -- data/knowledge/concepts.generated.json)"
+          test "$(git hash-object -- data/knowledge/concepts.generated.json)" = dcf1a8f74cdbc17b0fcf8fcf798d41e19b51b16e
+          echo "data/epoker/epoke-place-index.json: $(git hash-object -- data/epoker/epoke-place-index.json)"
+          test "$(git hash-object -- data/epoker/epoke-place-index.json)" = 46ffb3b2d5bca161f35d43218e27ff5f185cce4d
+          echo "data/fagverk/fagverk_release.json: $(git hash-object -- data/fagverk/fagverk_release.json)"
+          test "$(git hash-object -- data/fagverk/fagverk_release.json)" = 8e640847dc231ca66f82077f61de291f48235353
+          echo "data/runtime/leksikon-all/part-011.json: $(git hash-object -- data/runtime/leksikon-all/part-011.json)"
+          test "$(git hash-object -- data/runtime/leksikon-all/part-011.json)" = 576ce3b196bf1bb3921cc06f84da3a1ec77c7909
+          echo "data/runtime/people-all/part-001.json: $(git hash-object -- data/runtime/people-all/part-001.json)"
+          test "$(git hash-object -- data/runtime/people-all/part-001.json)" = 35f09ef9719f6049035e78c5eff183f75b301e0c
+          echo "data/runtime/place-open/eidsvollsbygningen.json: $(git hash-object -- data/runtime/place-open/eidsvollsbygningen.json)"
+          test "$(git hash-object -- data/runtime/place-open/eidsvollsbygningen.json)" = a985963fe7181e8aec2cabb86b5740abbbe2c332
+          echo "data/runtime/place-open/eidsvoll_verk_andelva.json: $(git hash-object -- data/runtime/place-open/eidsvoll_verk_andelva.json)"
+          test "$(git hash-object -- data/runtime/place-open/eidsvoll_verk_andelva.json)" = 8e71edd16310b7c05437f3750b215224fb8e992c
+          echo "data/runtime/place-open/raknehaugen.json: $(git hash-object -- data/runtime/place-open/raknehaugen.json)"
+          test "$(git hash-object -- data/runtime/place-open/raknehaugen.json)" = fdd5eec281ae199b171f9cf4eb0c24bdd5e2b0b4
+          echo "data/runtime/place-open/bogstad_gard.json: $(git hash-object -- data/runtime/place-open/bogstad_gard.json)"
+          test "$(git hash-object -- data/runtime/place-open/bogstad_gard.json)" = e20427fac700f941a710ea370e339f67cc9dc31e
+          git add -- reports/knowledge-id-backfill.json reports/quiz_manifest_v2_audit_report.json data/places/places_index.json data/knowledge/knowledge_units.generated.json data/knowledge/concepts.generated.json data/epoker/epoke-place-index.json data/fagverk/fagverk_release.json data/runtime/leksikon-all/part-011.json data/runtime/people-all/part-001.json data/runtime/place-open/eidsvollsbygningen.json data/runtime/place-open/eidsvoll_verk_andelva.json data/runtime/place-open/raknehaugen.json data/runtime/place-open/bogstad_gard.json
+          git diff --cached --name-only
+          test "$(git diff --cached --name-only | wc -l)" -eq 13
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Raknehaugen and Eidsvoll Verk: materialize reviewed place packages"
+          git push origin HEAD:refs/heads/dot/raknehaugen-eidsvoll-full-20261229
