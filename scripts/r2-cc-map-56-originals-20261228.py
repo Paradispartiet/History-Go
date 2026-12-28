@@ -8,9 +8,9 @@ import re
 import subprocess
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE='7edd27f7cf69e1f8007cc1227594199ba6659f2f'
+SOURCE='8ed7161d06016b25e9a860815d465d35c95fe14e'
 MANIFEST='docs/R2_CC_MAP_56_ORIGINALS_20261228.json'
-MANIFEST_SHA='2bc0afbc98abf36510fc81ee809aa6de72307ab880b72aeb021f8c2fbe199d1d'
+MANIFEST_SHA='14e9e58ed9e2c4b31ff82d14dbbbb476978e6f33038727a78a7c07c617c0aa1e'
 HELPER='scripts/r2-nature-originals-20261227.py'
 REGISTRY='data/places/map-logos.json'
 TIERS='data/places/map-icon-tiers.json'
