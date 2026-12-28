@@ -91,7 +91,7 @@ try {
      const card=document.getElementById('placeCard');
      const source=document.getElementById('pcPeopleIcon');
      if(!source||source.hidden||source.getAttribute('aria-hidden')==='true'||source.dataset.collectionItemCount!=='3')return false;
-     const inline=card?.querySelector('[data-pc-editorial-round="pcPeopleIcon"] button');
+     const inline=card?.querySelector('[data-pc-editorial-round="pcPeopleIcon"] button.pc-editorial-round-button');
      if(card?.classList.contains('is-place-sheet-direct')&&card.classList.contains('is-unified-place')){
        const img=inline?.querySelector('img');const rect=inline?.getBoundingClientRect();
        return inline instanceof HTMLButtonElement&&rect?.width>0&&rect?.height>0&&img instanceof HTMLImageElement&&img.complete&&img.naturalWidth>0;
@@ -100,7 +100,7 @@ try {
    },null,{timeout:25000});
    assert.equal(await peopleSource.getAttribute('aria-hidden'),'false');
    const editorial=await page.locator('#placeCard').evaluate(card=>card.classList.contains('is-place-sheet-direct')&&card.classList.contains('is-unified-place'));
-   const people=editorial?page.locator('[data-pc-editorial-round="pcPeopleIcon"] button'):peopleSource;
+   const people=editorial?page.locator('[data-pc-editorial-round="pcPeopleIcon"] button.pc-editorial-round-button'):peopleSource;
    await people.waitFor({state:'visible',timeout:15000});
    await people.click({timeout:15000});
    const popup=page.locator('.hg-popup.placecard-round-popup.visible');
