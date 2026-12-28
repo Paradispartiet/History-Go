@@ -1,0 +1,577 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "historie",
+  "targetId": "gamle_hvam_museum",
+  "reviewed_at": "2026-12-24",
+  "review_note": "Kildebasert privat kandidat. Kilder og påstandsbank gjennomgått. Canonical kontekst, Knowledge og samlet QA gjenstår.",
+  "selected_curriculum": {
+    "module_ids": [
+      "his_okonomi_handel_materielle_systemer",
+      "his_industri_arbeid_sosialhistorie",
+      "his_kilder_arkiv_spor",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_sosialhistorie_hverdagsliv",
+      "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_digital_kulturarv_formidling"
+    ],
+    "topic_hook_ids": [
+      "his_arbeidstid_lonn_ferdighet",
+      "his_kildekritikk",
+      "his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "his_digital_kulturarv_formidling"
+    ],
+    "method_ids": [
+      "met_livsvilkarsanalyse",
+      "met_kildekritikk",
+      "met_proveniensanalyse",
+      "met_regnskapshistorisk_analyse",
+      "met_museums_og_samlingsanalyse",
+      "met_historiebruksanalyse"
+    ],
+    "thinker_ids": [
+      "knut_kjeldstadli",
+      "marc_bloch",
+      "e_h_carr",
+      "fernand_braudel",
+      "sharon_macdonald",
+      "aleida_assmann"
+    ],
+    "works": [
+      "Fortida er ikke hva den en gang var",
+      "The Historian's Craft",
+      "What Is History?",
+      "Civilization and Capitalism",
+      "Memorylands",
+      "Cultural Memory and Western Civilization"
+    ]
+  },
+  "profile_decision": {
+    "profile": "normal",
+    "set_count": 4,
+    "questions_per_set": 7,
+    "justification": "Fire kildebårne arbeidsområder: gårdsanlegg og lager; bygg, beboere og museumsdannelse; matforsyning, bevaring og gjenstanders evidens; kildekritisk faglig syntese. Flere selvstendige sett er ikke planlagt før individuelle landbruksobjekter, ytterligere arbeidslivs- og eierhistoriske kilder er gjennomgått."
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/**",
+      "data/quizcards/**",
+      "data/knowledge/**",
+      "data/stories/**",
+      "git ls-tree -r HEAD"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen treff for mål-ID eller eksakt stedsnavn i quiz, QuizCard, Knowledge eller Stories på effc6bf. Ingen tidligere quiz-ID endres."
+    ],
+    "knowledge_migration": [
+      "Nye canonical ID-er planlegges; Knowledge-generator og fersk main-kontroll gjenstår."
+    ]
+  },
+  "held_back_candidates": [
+    {
+      "track": "Eksakt fredningsdag eller hele landskapet fredet",
+      "reason": "Fylkets oversikt gir år og fem angitte bygninger, ikke hele museumsområdet."
+    },
+    {
+      "track": "Strikkeren av Holters pengepung",
+      "reason": "Tradisjon, ikke sikker identitet."
+    },
+    {
+      "track": "Eksakt modell eller serienummer for Massey Harris",
+      "reason": "Ikke dokumentert i gjennomgått kilde."
+    },
+    {
+      "track": "Gjenåpning i 2027",
+      "reason": "MiA estimerer pausen til inntil tre år uten fast gjenåpningsdato."
+    }
+  ],
+  "sources": {
+    "historie": {
+      "url": "https://mia.no/gamlehvam/museets-historie",
+      "title": "MiA – Museets historie",
+      "source_type": "official_museum_history",
+      "review_status": "reviewed",
+      "review_note": "Gårdens identitet, plassering, tun, privat eierskap."
+    },
+    "bua": {
+      "url": "https://mia.no/gamlehvam/bua",
+      "title": "MiA – Bua",
+      "source_type": "official_museum_history",
+      "review_status": "reviewed",
+      "review_note": "Tre etasjer, lagerfunksjoner, såkorn, sikring og tun."
+    },
+    "sval": {
+      "url": "https://mia.no/gamlehvam/svalgangsbygningen",
+      "title": "MiA – Svalgangsbygningen",
+      "source_type": "official_museum_history",
+      "review_status": "reviewed",
+      "review_note": "1728, 1820, tjenerskap, Arnebergs restaurering, festsal og torvtak. Fredningsår er avklart separat."
+    },
+    "arkiv": {
+      "url": "https://mia.no/gamlehvam/utstillinger/manedens-gjenstand/foto-svalgangsbygningen",
+      "title": "MiA – Arkivfoto av svalgangsbygningen",
+      "source_type": "official_museum_archive",
+      "review_status": "reviewed",
+      "review_note": "Innvielse 1915 med avishenvisning; formell fredning i 1923."
+    },
+    "afk": {
+      "url": "https://afk.no/_f/p104/i34443f6e-34b1-4470-abe1-4c170ad2b19a/fylkesdelplan-for-kulturminner-og-kulturmiljoer-i-akershus-2007-2018.pdf#page=103",
+      "title": "Akershus fylkeskommune – Fredningsoversikt PDF s.103",
+      "source_type": "official_cultural_heritage_record",
+      "review_status": "reviewed",
+      "review_note": "Eksakt rad Store Hvam, V:1923 med fem bygninger."
+    },
+    "snl": {
+      "url": "https://snl.no/Gamle_Hvam",
+      "title": "SNL – Gamle Hvam",
+      "source_type": "scholarly_encyclopedia",
+      "review_status": "reviewed",
+      "review_note": "Privat eie frem til 1908, etablert 1915, svalgangsbygning 1728."
+    },
+    "nb1919": {
+      "url": "https://www.nb.no/items/fb40f974a633ab859e33f62d7a0c9248",
+      "title": "Nasjonalbiblioteket – Museumsbygningen paa Hvam",
+      "source_type": "archive_photo",
+      "review_status": "reviewed",
+      "review_note": "Carl Normann 1919; offentlig katalog og bilde inspisert; viser etter restaurering."
+    },
+    "nibio": {
+      "url": "https://www.nibio.no/tema/mat/plantegenetiske-ressurser/bevaring-av-plantemateriale/bevaring-i-klonarkiv-feltgenbank/klonariv/gamle-hvam-museum",
+      "title": "NIBIO – Gamle Hvam museum",
+      "source_type": "official_research_institution",
+      "review_status": "reviewed",
+      "review_note": "Publisert 2021, 221 aksesjoner med egen historie/genotype; ikke ny telling."
+    },
+    "penge": {
+      "url": "https://mia.no/gamlehvam/utstillinger/manedens-gjenstand/manedens-gjenstand-pengepung",
+      "title": "MiA – Strikket pengepung",
+      "source_type": "official_museum_object_description",
+      "review_status": "reviewed",
+      "review_note": "Navn, mai 1811, innlemmet 1977; maker ikke dokumentert."
+    },
+    "virtual": {
+      "url": "https://mia.no/gamlehvam/virtueltmuseum",
+      "title": "MiA – VirtueltMuseum",
+      "source_type": "official_museum_website",
+      "review_status": "reviewed",
+      "review_note": "360-graders dokumentasjon av svalgangsbygningen og separat landhandel; ikke påstand om live visning av child links."
+    },
+    "kalender": {
+      "url": "https://mia.no/gamlehvam/kalender",
+      "title": "MiA – Publikumspause",
+      "source_type": "official_museum_website",
+      "review_status": "reviewed",
+      "review_note": "Ordinært tilbud pause fra 23.10.2026, anslått inntil tre år."
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "claim_gamle_hvam_museum_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Store Hvam i Nes er gården som utgjør hoveddelen av Gamle Hvam museum.",
+      "source_ids": [
+        "historie"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "MiA – Museets historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Museets område ligger på toppen av en bakke over gårdens jorder.",
+      "source_ids": [
+        "historie"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "MiA – Museets historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Inntunet samlet husene der gårdsfolket bodde.",
+      "source_ids": [
+        "historie"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "MiA – Museets historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Uttunet var området med hus for dyr, fôr og avlinger.",
+      "source_ids": [
+        "historie"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "source_location": "MiA – Museets historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Den store bua er tre etasjer høy og skiller de to tunene.",
+      "source_ids": [
+        "bua"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "source_location": "MiA – Bua",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Øverste etasje i bua var lager for såkorn.",
+      "source_ids": [
+        "bua"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "source_location": "MiA – Bua",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "MiA daterer svalgangsbygningen til 1728; huset ble opprinnelig brukt til bolig og oppbevaring.",
+      "source_ids": [
+        "sval"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "MiA – Svalgangsbygningen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_08",
+      "order": 8,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Da Gulbygningen ble oppført i 1820, ble svalgangsbygningen tjenerbolig.",
+      "source_ids": [
+        "sval"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "MiA – Svalgangsbygningen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_09",
+      "order": 9,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Store Hvam var i privat eie frem til 1908.",
+      "source_ids": [
+        "historie",
+        "snl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "MiA – Museets historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_10",
+      "order": 10,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Svalgangsbygningen ble innviet som museumsbygning i 1915.",
+      "source_ids": [
+        "arkiv",
+        "snl"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "MiA – Arkivfoto av svalgangsbygningen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_11",
+      "order": 11,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Fem bygninger på Store Hvam ble vedtaksfredet i 1923.",
+      "source_ids": [
+        "afk",
+        "arkiv"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Akershus fylkeskommune – Fredningsoversikt PDF s.103",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_12",
+      "order": 12,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Arnstein Arneberg ledet restaureringen av svalgangsbygningen.",
+      "source_ids": [
+        "sval"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "MiA – Svalgangsbygningen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_13",
+      "order": 13,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Arneberg innredet en festsal i bygningens andre etasje.",
+      "source_ids": [
+        "sval"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "MiA – Svalgangsbygningen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_14",
+      "order": 14,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "NIBIO registrerte 221 planteaksesjoner i Gamle Hvams klonarkiv i 2021.",
+      "source_ids": [
+        "nibio"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_digital_kulturarv_formidling",
+      "source_location": "NIBIO – Gamle Hvam museum",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_15",
+      "order": 15,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Såkorn ble bevart for å sikre frø til neste dyrkingssesong.",
+      "source_ids": [
+        "bua"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "source_location": "MiA – Bua",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_16",
+      "order": 16,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Stabburets utformede stabber vanskeliggjorde gnageres adgang til matlagrene.",
+      "source_ids": [
+        "bua"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "source_location": "MiA – Bua",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_17",
+      "order": 17,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Overgangen til Gulbygningen som hovedbolig endret hvem som brukte svalgangsbygningen.",
+      "source_ids": [
+        "historie",
+        "sval"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "MiA – Svalgangsbygningen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_18",
+      "order": 18,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Postkortet fra 1919 viser huset etter restaurering, hvor tegltak var endret til torvtak.",
+      "source_ids": [
+        "sval",
+        "nb1919"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "MiA – Svalgangsbygningen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_19",
+      "order": 19,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Museumsetablering i 1915 og juridisk fredning i 1923 var forskjellige hendelser.",
+      "source_ids": [
+        "arkiv",
+        "afk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Akershus fylkeskommune – Fredningsoversikt PDF s.103",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_20",
+      "order": 20,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Pengepungen er merket Christen Holter og mai 1811, men strikkerens identitet er ikke sikker.",
+      "source_ids": [
+        "penge"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "MiA – Strikket pengepung",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_21",
+      "order": 21,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Klonarkivet bevarer dokumenterte levende hageplanter med egen historie og genotype, ikke bare plantenes navn.",
+      "source_ids": [
+        "nibio"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_digital_kulturarv_formidling",
+      "source_location": "NIBIO – Gamle Hvam museum",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_22",
+      "order": 22,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "360-visningen av svalgangsbygningen og digital landhandel finnes selv om ordinært publikumstilbud er pauset.",
+      "source_ids": [
+        "virtual",
+        "kalender"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_digital_kulturarv_formidling",
+      "source_location": "MiA – VirtueltMuseum",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_23",
+      "order": 23,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Bygningsfordelingen og bruksendringen i 1820 gir spor om forskjeller i bolig og rang; individuelle livsløp krever ytterligere kilder.",
+      "source_ids": [
+        "historie",
+        "sval"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "MiA – Svalgangsbygningen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_24",
+      "order": 24,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Et postkort fra 1919 gir kunnskap om en senere fase av huset; opprinnelig tilstand krever eldre dokumentasjon.",
+      "source_ids": [
+        "nb1919",
+        "sval"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "MiA – Svalgangsbygningen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_25",
+      "order": 25,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Inskripsjon dokumenterer Holters navn og 1811, mens muntlig tradisjon om maker ikke har samme bevisstyrke.",
+      "source_ids": [
+        "penge"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "MiA – Strikket pengepung",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_26",
+      "order": 26,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Stabburets etasjer og sikring forklarer organisering av gårdens matforsyning, men ikke et eksakt produksjonsvolum.",
+      "source_ids": [
+        "historie",
+        "bua"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "source_location": "MiA – Bua",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_27",
+      "order": 27,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Et virtuelt museum dokumenterer et utvalg av rom og gjenstander; digital tilgang erstatter ikke alle fysiske observasjoner.",
+      "source_ids": [
+        "virtual"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_digital_kulturarv_formidling",
+      "source_location": "MiA – VirtueltMuseum",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gamle_hvam_museum_28",
+      "order": 28,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Fredning, restaurering og digital formidling er separate typer bevaring og historiebruk.",
+      "source_ids": [
+        "afk",
+        "arkiv",
+        "virtual"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_digital_kulturarv_formidling",
+      "source_location": "Akershus fylkeskommune – Fredningsoversikt PDF s.103",
+      "review_status": "reviewed"
+    }
+  ]
+}

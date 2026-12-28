@@ -1,0 +1,418 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "historie",
+  "targetId": "nannestad_bygdemuseum",
+  "reviewed_at": "2026-12-24",
+  "review_note": "Kildebasert privat kandidat, bilder ikke rettighetsavklart. Canonical kontekst, Knowledge og samlet QA gjenstår.",
+  "selected_curriculum": {
+    "module_ids": [
+      "his_minne_kulturarv_historiebruk",
+      "his_industri_arbeid_sosialhistorie",
+      "his_kilder_arkiv_spor"
+    ],
+    "emne_ids": [
+      "em_his_museum_samling_kanon",
+      "em_his_kulturminner_bevaring",
+      "em_his_sosialhistorie_hverdagsliv",
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_minnesteder_historiebruk"
+    ],
+    "topic_hook_ids": [
+      "his_museum_samling_kanon",
+      "his_kildekritikk",
+      "his_minnested_ritual_offentlig_sorg"
+    ],
+    "method_ids": [
+      "met_museums_og_samlingsanalyse",
+      "met_kildekritikk",
+      "met_restaurerings_autentisitetsanalyse",
+      "met_minnesteds_og_ritualanalyse"
+    ],
+    "thinker_ids": [
+      "tony_bennett",
+      "marc_bloch",
+      "sharon_macdonald",
+      "pierre_nora"
+    ],
+    "works": [
+      "The Birth of the Museum",
+      "The Historian's Craft",
+      "Memorylands",
+      "Realms of Memory"
+    ]
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Avgrenset moderne museumsbygning der kildene gir tre sammenhengende læringsjobber: etablering og bygning; dokumenterte samlingsmiljøer; kildekritikk og offentlig minne. Flere selvstendige sett krever individuelle aksesjonsdata, dybdehistorie eller dokumenterte personprofiler; disse er ikke verifisert. Ingen fyllspørsmål."
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/**",
+      "data/quizcards/**",
+      "data/knowledge/**",
+      "data/stories/**",
+      "git ls-tree -r HEAD"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen treff for stedets mål-ID eller eksakte navn i quiz, QuizCard, Knowledge og Stories på effc6bf. Ingen eksisterende quiz-ID endres."
+    ],
+    "knowledge_migration": [
+      "Nye canonical ID-er planlegges; Knowledge-generator og fersk main-kontroll gjenstår."
+    ]
+  },
+  "held_back_candidates": [
+    {
+      "track": "Presis hendelse i 2006",
+      "reason": "Kort historikk bruker 2006 uten klart avgrenset hendelse; 2007 offisiell utstillingsåpning er tydeligere dokumentert."
+    },
+    {
+      "track": "Nøyaktige år og opprinnelig plassering for hvert objekt",
+      "reason": "Individuell katalog og kilde mangler."
+    },
+    {
+      "track": "Krigsutstilling fortsatt aktiv",
+      "reason": "2007-beretningen omtaler midlertidig utstilling; ikke verifisert i dag."
+    },
+    {
+      "track": "Steinsamlingen og Gråtass som del av den canonicale bygningen",
+      "reason": "Utendørs kontekst, ikke det innendørs museumsbyggets identitet."
+    }
+  ],
+  "sources": {
+    "municipal": {
+      "url": "https://www.nannestad.kommune.no/tjenester/kultur-og-aktivitet/kultur-fritid-og-idrett/museer/",
+      "title": "Nannestad kommune – Museer",
+      "source_type": "official_museum_history",
+      "review_status": "reviewed",
+      "review_note": "Etablering 2007, gave, rekonstruksjoner, samlinger, møter og skoleelever; sist endret 30.03.2026."
+    },
+    "hist": {
+      "url": "https://nannestadhistorielag.lag247.no/omoss/historie/",
+      "title": "Nannestad Historielag – Historie",
+      "source_type": "official_local_history_society",
+      "review_status": "reviewed",
+      "review_note": "Utførlig åpningsberetning med 8.5.2007, 12 års planlegging, gaver, aktører, temautstilling og utlån. Kortoversikt nevner 2006 uten presis separat hendelse."
+    },
+    "plan": {
+      "url": "https://www.nannestad.kommune.no/contentassets/245bea7271d948aab1919773eeefdfc2/vedlegg-delomrader-kulturminneplan.pdf#page=28",
+      "title": "Nannestad kommune – Kulturminneplan, s. 28",
+      "source_type": "official_cultural_heritage_record",
+      "review_status": "reviewed",
+      "review_note": "PDF s.28 eksakt museumsbygning, Skivulstad-kjeller, Gudmund Tangen, åpning 8.5.2007, Grindakerinventar, glassgang til Granåsgården."
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "De offisielle museumsutstillingene åpnet 8. mai 2007.",
+      "source_ids": [
+        "hist",
+        "plan"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_museum_samling_kanon",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Tore G. Solheim bidro med pengegave, møbler og inventar fra hjemgården.",
+      "source_ids": [
+        "municipal",
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_museum_samling_kanon",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Museumsbygget er delvis plassert over den gamle gjødselkjelleren etter Skivulstad-låven.",
+      "source_ids": [
+        "plan",
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Nannestad kommune – Kulturminneplan, s. 28",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Gudmund Tangen tegnet museumsbygget.",
+      "source_ids": [
+        "plan",
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Nannestad kommune – Kulturminneplan, s. 28",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Museet er forbundet med Granåsgården via en glassgang.",
+      "source_ids": [
+        "plan"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Nannestad kommune – Kulturminneplan, s. 28",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Grindakerkroken gjenskaper tre rom med inventar fra Grindaker gård i Bjerke sogn.",
+      "source_ids": [
+        "municipal",
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Historielaget oppgir tolv års planlegging før utstillingsåpningen.",
+      "source_ids": [
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_museum_samling_kanon",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Bosse Tangen og Asbjørn Heiret arbeidet med Tore G. Solheim om prosjektets ideer og fremdrift gjennom en stiftelse.",
+      "source_ids": [
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_museum_samling_kanon",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Dr. Habberstads legekontor ble gjenskapt med mye av utstyret han brukte.",
+      "source_ids": [
+        "municipal",
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "Nannestad kommune – Museer",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Varer og inventar i landhandelen er fra B. Størdal i Maura.",
+      "source_ids": [
+        "municipal"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "Nannestad kommune – Museer",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_11",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "I den tidligere gjødselkjelleren er det en samling eldre jordbruksredskaper.",
+      "source_ids": [
+        "municipal"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "Nannestad kommune – Museer",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_12",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Åpningsdagen omfattet en temautstilling om Nannestad under andre verdenskrig.",
+      "source_ids": [
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_minnesteder_historiebruk",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_13",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Personlige gjenstander ble lånt ut til den midlertidige krigsutstillingen i 2007.",
+      "source_ids": [
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_minnesteder_historiebruk",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_14",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Museet ble samlingspunkt for historielag, møter og ulike lokale foreninger.",
+      "source_ids": [
+        "municipal",
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_museum_samling_kanon",
+      "source_location": "Nannestad kommune – Museer",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_15",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Åpningstekstens dato 8. mai 2007 er underbygget; kortoversikten nevner 2006 uten like presis hendelse.",
+      "source_ids": [
+        "municipal",
+        "hist",
+        "plan"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_16",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Grindakerkroken er et rekonstruert miljø med overført originalt inventar.",
+      "source_ids": [
+        "municipal",
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_17",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Gjenbruk av eldre gjødselkjeller ga et nytt utstillingsformål til en tidligere landbruksdel.",
+      "source_ids": [
+        "plan",
+        "municipal"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Nannestad kommune – Kulturminneplan, s. 28",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_18",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Museets gaver og utlån gir ulike innblikk i lokalt liv, men dokumenterer ikke alle hushold representativt.",
+      "source_ids": [
+        "municipal",
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_museum_samling_kanon",
+      "source_location": "Nannestad kommune – Museer",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_19",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Den detaljerte beretningen og den kommunale planen dokumenterer datoen for den offisielle utstillingsåpningen, ikke hva som skjedde i 2006.",
+      "source_ids": [
+        "hist",
+        "plan"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_20",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Et gjenskapt legekontor med ekte utstyr må tolkes skilt fra det tidligere kontorets nøyaktige rom og praksis.",
+      "source_ids": [
+        "municipal",
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_museum_samling_kanon",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_nannestad_bygdemuseum_21",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Samtidig åpningsutstilling om krigsårene viser offentlig historiebruk; utlånte ting og midlertidighet må skilles fra permanent samling.",
+      "source_ids": [
+        "hist"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_minnesteder_historiebruk",
+      "source_location": "Nannestad Historielag – Historie",
+      "review_status": "reviewed"
+    }
+  ]
+}
