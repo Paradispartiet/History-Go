@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "e3f43341857eeaa6dd74490d87cf242f999f9f4b706320a052d065592fbb4034"
+    "content_sha256": "3856ad48ecf0f81eff27dfa6c54190d7b717508f25e165f2f1302cb5f397b090"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 612,
+    "package_file_count": 615,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1476,
+    "referenced_file_count": 1479,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -3136,9 +3136,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 188,
+      "package_file_count": 191,
       "required_package_file_count": 4,
-      "optional_package_file_count": 184,
+      "optional_package_file_count": 187,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3861,6 +3861,18 @@
           "content_sha256": "0748de44f180abf3325c26a590dc91741059e64b42bf8305af62cfa57db0d2c9"
         },
         {
+          "path": "data/quiz/historie/skanevik_kyrkjestad_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.skanevik_kyrkjestad.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "e8ccf7f21dd2f3ee78214a7e6d307f31dc6d4cd3db9b552766c0fd9793813dfe"
+        },
+        {
           "path": "data/quiz/historie/stattholdergarden_sets.json",
           "required": false,
           "fields": [
@@ -4543,6 +4555,18 @@
           ],
           "exists": true,
           "content_sha256": "ed10814e822651ca9d3f74280cc312bf77bae32fd2b1e6468b790d5cfb468d06"
+        },
+        {
+          "path": "data/quiz/production_briefs/historie/skanevik_kyrkjestad.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.skanevik_kyrkjestad.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "23934131f9e84370b30ea71a38b1edd07645017130cacb726ff90f9d0b0274f9"
         },
         {
           "path": "data/quiz/production_briefs/historie/stattholdergarden.json",
@@ -5229,6 +5253,18 @@
           "content_sha256": "c6b877152ec94d16fb9c1ea85deeaaac8ffb6683534c8a3ef43ccf166cf9eb8f"
         },
         {
+          "path": "data/quiz/production_context/historie/skanevik_kyrkjestad.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.skanevik_kyrkjestad.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "c23284800c1d56f10820fb0b4d63a58746ec81382aaf560d30e2a905f949bfec"
+        },
+        {
           "path": "data/quiz/production_context/historie/stattholdergarden.json",
           "required": false,
           "fields": [
@@ -5397,20 +5433,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "291366e06f3048340b5e39e52f49dc3d71fbd54050ebdb2637d0a757d35121d7",
+      "package_content_sha256": "3d3fbcceca88d99f21b6b73c28dfe84c4fdb612e3d3b08e8af0a4f0f46b3d10a",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "referenced_file_count": 280,
+      "referenced_file_count": 283,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "eb83e40980cdd1a5e202f38dceff6ea7dc9c71642a95fd32f4b736fa1560773d",
-      "content_sha256": "150862d0482ca08bc6e836dbb82184f0b7ecac906718afe8a528997dc22c9e5f",
+      "structure_sha256": "cd026a7e45d8001716a82198f241e915e11fc472897be00dd398bbd067c9d471",
+      "content_sha256": "fe5f34564b10ea45a243a17fdce6c3fd9d6b0fddcc125be74e870c009ad08ffa",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -10065,5 +10101,5 @@
       ]
     }
   },
-  "release_sha256": "421e53e3e8cc7cd49b2a7d29a2d477e76b6aa94d37a55399fd807c9d7442d5ac"
+  "release_sha256": "f78002cd05a106684fe719a6b504c845080c5644959742971a5256ef24cfd940"
 }
