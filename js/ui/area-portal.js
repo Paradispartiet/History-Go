@@ -186,6 +186,55 @@
     a.rel = "noopener noreferrer";
     return a;
   }
+  // A venue photo is not a photo of a particular show. Only reuse a canonical,
+  // local place image with explicit reusable rights and display its attribution.
+  function venueImage(item, venue) {
+    for (const [path, meta] of [[venue?.image, venue?.imageMeta], [venue?.frontImage, venue?.frontImageMeta]]) {
+      if (typeof path !== "string" || !/^bilder\/places\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:webp|avif|png|jpe?g)$/i.test(path) || path.includes("..")) continue;
+      const license = String(meta?.license || "").trim();
+      if (!/^(?:CC BY(?:-SA)?(?: \d(?:\.\d)?)?|CC0(?: \d(?:\.\d)?)?|Public domain|project_asset)$/i.test(license)) continue;
+      const credit = String(meta?.credit || meta?.creator || "").trim();
+      if (!credit) continue;
+      const figure = element("figure", "", "hg-area-venue-image");
+      const image = element("img");
+      image.setAttribute("loading", "lazy"); image.setAttribute("decoding", "async");
+      image.alt = venue.name || "";
+      image.addEventListener("error", () => { figure.remove(); item.classList.remove("hg-area-has-image"); }, {once:true});
+      const caption = element("figcaption", tr("ui.area.placeImage", "Stedsbilde"));
+      const attribution = element("span", credit + " · " + license,"hg-area-image-credit");
+      const source = safeLink(meta.sourcePage || meta.sourceUrl);
+      const licenseUrl = safeLink(meta.licenseUrl);
+      if (source) {
+        const creditLink = link(credit,source); creditLink.className="hg-area-image-credit-link";
+        attribution.replaceChildren(creditLink, document.createTextNode(" · "));
+        if (licenseUrl) { const licenseLink=link(license,licenseUrl); licenseLink.className="hg-area-image-credit-link"; attribution.append(licenseLink); }
+        else attribution.append(document.createTextNode(license));
+      }
+      caption.append(attribution);
+      figure.append(image, caption); item.append(figure); item.classList.add("hg-area-has-image");
+      image.src = path;
+      return;
+    }
+  }
+  function appendDescription(container, description) {
+    if (!description) return;
+    const paragraph = element("p", description, "hg-area-description");
+    container.append(paragraph);
+    if (description.length <= 140) return;
+    paragraph.classList.add("hg-area-description-collapsed");
+    const toggle = element("button", tr("ui.area.readMore", "Les mer"), "hg-area-description-toggle");
+    toggle.type = "button"; toggle.setAttribute("aria-expanded","false");
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(expanded));
+      paragraph.classList.toggle("hg-area-description-collapsed", !expanded);
+      toggle.textContent = expanded ? tr("ui.area.showLess", "Vis mindre") : tr("ui.area.readMore", "Les mer");
+    });
+    container.append(toggle);
+  }
+  function sourceLink(label, href) {
+    const a = link(label, href); a.className = "hg-area-event-source"; return a;
+  }
   let dialog, trigger, locationLabel, eventsList, cityButton, placeButton, nearButton, locateButton, dateFilter, newsList, newsHeading, newsIntro, discoverHeading, heading, categoryFilter, nav;
   let position = null, scope = "city", selectedPlace = "", activeArea = area, generation = 0, openEpoch = 0, previousFocus;
   function setScope(next) {
@@ -229,15 +278,26 @@
         const item = element("article", "", "hg-area-event");
         const formatDate = value => dateFor(value,zone);
         const period = formatDate(event.start) + (event.end && event.end !== event.start && validDate(event.end) ? " – " + formatDate(event.end) : "");
-        item.append(element("h3", event.title), element("p", (place(event.place_id)?.name || event.place_id) + " · " + period));
-        if (dateOnly(event.start) && !event.end) item.append(element("p", tr("ui.area.timeUnconfirmed", "Klokkeslett ikke bekreftet – se arrangørens program.")));
-        if (event.description) item.append(element("p", event.description));
+        const venue = place(event.place_id);
+        venueImage(item, venue);
+        const body = element("div", "", "hg-area-card-body");
+        const category = eventCategory(event);
+        const label = eventCategories.find(([key]) => key === category)?.[1] || "Annet";
+        body.append(element("p", tr("ui.area.category."+category,label), "hg-area-card-category"),
+          element("h3", event.title),
+          element("p", (venue?.name || event.place_id) + " · " + period, "hg-area-card-meta"));
+        if (dateOnly(event.start) && !event.end) body.append(element("p", tr("ui.area.timeUnconfirmed", "Klokkeslett ikke bekreftet – se arrangørens program."), "hg-area-card-note"));
+        appendDescription(body,event.description);
+        const links = element("div", "", "hg-area-card-links");
         const source = safeLink(event.source_url);
-        if (source) item.append(link(event.source || tr("ui.area.organizer", "Arrangørens informasjon"), source));
-        for (const extra of new Set(Array.isArray(event.additional_source_urls) ? event.additional_source_urls : [])) {
+        if (source) links.append(sourceLink(event.source || tr("ui.area.organizer", "Arrangørens informasjon"), source));
+        const seen = new Set([source]);
+        for (const extra of Array.isArray(event.additional_source_urls) ? event.additional_source_urls : []) {
           const href = safeLink(extra);
-          if (href && href !== source) item.append(element("span"," · "),link(tr("ui.area.moreAtSource", "Les mer hos kilden"),href));
+          if (href && !seen.has(href)) { seen.add(href); links.append(sourceLink(tr("ui.area.moreAtSource", "Les mer hos kilden"),href)); }
         }
+        if (links.childElementCount) body.append(links);
+        item.append(body);
         eventsList.append(item);
       }
     } catch {
@@ -268,8 +328,13 @@
     if (!items.length) newsList.append(element("p", tr("ui.area.noNews", "Ingen lokale artikler kunne vises i dette utvalget.")));
     for (const item of items) {
       const article = element("article", "", "hg-area-event");
-      article.append(element("p", categories[item.url] + " · " + item.date), link(item.title, new URL(item.url, newspaper).href));
-      if (item.excerpt) article.append(element("p", item.excerpt));
+      const body = element("div", "", "hg-area-card-body");
+      const title = link(item.title,new URL(item.url,newspaper).href);
+      title.className = "hg-area-news-title";
+      const headline = element("h3"); headline.append(title);
+      body.append(element("p", categories[item.url] + " · " + item.date, "hg-area-card-meta"), headline);
+      appendDescription(body,item.excerpt);
+      article.append(body);
       newsList.append(article);
     }
   }
@@ -340,6 +405,7 @@
     newsHeading = element("h2", "Paradisavisa Oslo"); newsIntro = element("p", "Redaksjonelt avgrenset utvalg av publiserte Oslo-saker · hele byen");
     const newsLink = link(tr("ui.area.openNewspaper","Åpne Paradisavisa"), newspaper);
     staticLabels.push({node:newsLink,key:"ui.area.openNewspaper",fallback:"Åpne Paradisavisa"});
+    newsLink.className = "hg-area-event-source";
     news.append(newsHeading, newsIntro, newsList, newsLink);
     const discover = element("section");
     discoverHeading = element("h2", "Oppdag Oslo");

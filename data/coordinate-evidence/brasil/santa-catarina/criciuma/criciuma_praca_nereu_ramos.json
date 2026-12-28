@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_praca_nereu_ramos",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_01/criciuma_praca_nereu_ramos.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "previousOwnerBlob": "6e5d6803bbbb0b86823ae713472d43aadd6af698",
+  "previousCoordinate": {
+    "lat": -28.67796,
+    "lon": -49.36931,
+    "r": 130,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_foundation_candidate:openstreetmap",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Punktet beskriver torgflaten, ikke et godkjent besøksanker. Ingen GPS-innsjekk før en offentlig gangadkomst er bekreftet."
+  },
+  "currentCoordinate": {
+    "lat": -28.67795681,
+    "lon": -49.36930665,
+    "r": 130,
+    "coordStatus": "verified_geometry",
+    "coordSource": "OSM way 165773276 v5 (ODbL), navngitt områdepolygon; uavhengige kommunale identitetskilder og visuelt kontrollert Esri-flyfoto. Digitalt arealanker i SIRGAS 2000 / UTM 22S.",
+    "coordType": "mapped_public_area_centroid",
+    "coordNote": "Navngitt torgpolygon med tett tredekke og omgivende bykvartaler, visuelt kontrollert. OSM-veiene Avenida Getúlio Vargas og Avenida Rui Barbosa ligger henholdsvis 5,3 og 14,7 m fra polygonets ytre grense; kommunens 2024-kunngjøring beskriver samme torg mellom disse avenyene. Ikke punkt for Monumento ao Mineiro, Catedral, Casa da Cultura eller et besøksmål. Digitalt arealtyngdepunkt i navngitt kartpolygon; gammelt punkt 0.5 m unna. Ikke oppmålt eiendomsgrense, besøksinngang, gangrute, veivisning eller GPS-innsjekk. Fysisk besøk fortsatt sperret, radius uendret."
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "area_anchor",
+  "identity": {
+    "identityStatus": "resolved",
+    "name": "Praça Nereu Ramos",
+    "sourceAddressOrLocality": "Avenida Getúlio Vargas, Centro"
+  },
+  "decision": {
+    "canBecomeVerified": true,
+    "reason": "Existing digitally open place; exact named mapped polygon corroborated by municipal identity and independently inspected imagery; digital area display only."
+  },
+  "scope": "No new place enrollment, no physical permission, entrance, GPS, radius, runtime policy or content change. No geographic legal boundary claim.",
+  "sourceResponseSha256": "3b5b1a0fa7bdc507c69f208c24ad2bcaf0743db94831694b4bc4a2e3f44a77a1",
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/165773276",
+      "role": "Exact named mapped closed OSM area geometry. Actual full way/node response hash.",
+      "version": "5",
+      "sha256": "3b5b1a0fa7bdc507c69f208c24ad2bcaf0743db94831694b4bc4a2e3f44a77a1",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://www.viva.criciuma.sc.gov.br/pontoturistico/6",
+      "role": "Municipal tourism identifies Praça Nereu Ramos on Avenida Getúlio Vargas, Centro. Indexed primary text."
+    },
+    {
+      "url": "https://doe.criciuma.sc.gov.br/files/doe-3482-27-05-2024.pdf#page=20",
+      "role": "2024 municipal gazette identifies the plaza between Avenida Rui Barbosa and Avenida Getúlio Vargas; the works cover is not the plaza boundary."
+    },
+    {
+      "url": "https://fcc.criciuma.sc.gov.br/unidades",
+      "role": "Municipal FCC public unit listing gives Getúlio Vargas, Centro; distinct from Casa da Cultura and other owners."
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "role": "Actual visually inspected z18 imagery tiles with exact polygon and centroid overlay. Prior higher zoom no-data tiles rejected. Reference pixels not published.",
+      "sha256": "02a94888ed2fd97be101eadc59511a7c65d3df824a0920774b250c7d295f855c"
+    }
+  ],
+  "geometryEvidence": {
+    "osmWayId": 165773276,
+    "osmWayVersion": "5",
+    "tags": {
+      "leisure": "park",
+      "name": "Praça Nereu Ramos"
+    },
+    "verticesLonLat": [
+      [
+        -49.3688057,
+        -28.6777976
+      ],
+      [
+        -49.369171,
+        -28.6774408
+      ],
+      [
+        -49.369841,
+        -28.6779807
+      ],
+      [
+        -49.3692731,
+        -28.6785057
+      ],
+      [
+        -49.3692119,
+        -28.6785613
+      ],
+      [
+        -49.3691626,
+        -28.6783829
+      ],
+      [
+        -49.3690535,
+        -28.6780088
+      ],
+      [
+        -49.3688057,
+        -28.6777976
+      ]
+    ],
+    "projection": "EPSG:31982",
+    "areaSqM": 5678.7323365474285,
+    "centroidLatLon": [
+      -28.67795681,
+      -49.36930665
+    ],
+    "centroidInside": true,
+    "landSurveyClaim": false,
+    "tiles": [
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152885/95121",
+        "sha256": "e5ce33aa309df3a67ca130c81512fa89dbabbf66f32dfbbc9ac9251914e0facb"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152885/95122",
+        "sha256": "c53b4744268c8b047bd8da9a8409404e823f7e9d45a71a085d895288ceae968d"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152886/95121",
+        "sha256": "c63cf4ad37f5befefaf0f49eca75344ed7e40c0f481a2a2dd30ce1482ac4fd6b"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152886/95122",
+        "sha256": "b55e25ac0953a266e9e1f1cc3deb4c5cabe629d4e97057e9b11e163a0ae16ae8"
+      }
+    ],
+    "overlaySha256": "02a94888ed2fd97be101eadc59511a7c65d3df824a0920774b250c7d295f855c",
+    "oldDistanceM": 0.48187700826276675
+  },
+  "limits": [
+    "Mapped area, not a cadastral survey, title or legally defined extent. No claim about entry or access.",
+    "Public visual/identity sources corroborate location but are not used for entrance or centering.",
+    "Original radius and hard physical lock unchanged. GPS OFF."
+  ]
+}

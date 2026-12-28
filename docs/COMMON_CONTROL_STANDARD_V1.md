@@ -1,9 +1,9 @@
-# Felles kontrollstandard v1.1 — produksjon, CI og publisering
-Dato: 2026-12-15. Omfang: felles arbeidsstandard for prosjektporteføljen; innføres per repository. Dette dokumentet regulerer kontrollomfang og arbeidsflyt, ikke faglige minstekrav. Eksisterende canonical kontrakter, branch protection og obligatoriske gates gjelder fortsatt. Ved konflikt gjelder strengeste relevante krav inntil en eksplisitt vedtatt revisjon.
+# Felles kontrollstandard v1.2 — produksjon, CI og publisering
+Dato: 2026-12-15. Revidert 2026-12-28: behovsstyrt backup; øvrige kontrollkrav uendret. Omfang: felles arbeidsstandard for prosjektporteføljen; innføres per repository. Dette dokumentet regulerer kontrollomfang og arbeidsflyt, ikke faglige minstekrav. Eksisterende canonical kontrakter, branch protection og obligatoriske gates gjelder fortsatt. Ved konflikt gjelder strengeste relevante krav inntil en eksplisitt vedtatt revisjon.
  
 ## Bindende rekkefølge
 
-[`PRODUCTION_AND_TESTING_WORKFLOW.md`](PRODUCTION_AND_TESTING_WORKFLOW.md) eier rekkefølgen: hele avtalt innholdsenhet først, versjonerte Drive-backuper underveis, deretter samlet integrering og sluttkontroll. Produksjonscheckpoints er backup og restliste, ikke nye CI-runder. K0–K4 bestemmer omfanget ved sluttkontroll; nivåene krever ikke testing etter hver deloppgave.
+[`PRODUCTION_AND_TESTING_WORKFLOW.md`](PRODUCTION_AND_TESTING_WORKFLOW.md) eier rekkefølgen: hele avtalt innholdsenhet først, behovsstyrt sikring av gjenopprettbarhet etter §3, deretter samlet integrering og sluttkontroll. Produksjonscheckpoints er backup og restliste, ikke nye CI-runder. K0–K4 bestemmer omfanget ved sluttkontroll; nivåene krever ikke testing etter hver deloppgave.
 
 ## Klassifisering før arbeid
 Velg høyeste relevante nivå ut fra diff, avhengigheter, påvirket runtime og konsekvens; begrunn nivå og eventuelle eskaleringer i PR. Ukjent påvirkning skal undersøkes, ikke nedklassifiseres.
@@ -21,8 +21,8 @@ Hver repo-adapter skal registrere kontroll-ID, formål, eierdokument, faktisk ko
  
 ## Arbeidsflyt
 1. Les gjeldende AGENTS.md og relevante canonical krav. Klassifiser og bestem kontrollplan før produksjon.
-2. Produser hele avtalt innholdsenhet i sammenhengende bolker. Behold originaler, sporbarhet og eksisterende data; les kilder og gjør redaksjonell gjennomgang underveis. Ta versjonerte Drive-backuper etter vesentlige bolker. Ikke push deloppgaver bare for lagring når det utløser CI.
-3. Når hele innholdsenheten foreligger, materialiser alle berørte leveransefiler samlet og ta kandidatbackup. Kjør deretter én samlet relevant sluttkontroll. Før dette er tekniske testresultater NOT_RUN; kilde-/redaksjonelt arbeid og enkel kontroll av backupens lesbarhet fortsetter under produksjonen. Rapporter utilgjengelig kjørbar kontroll som ikke utført.
+2. Produser hele avtalt innholdsenhet i sammenhengende bolker. Behold originaler, sporbarhet og eksisterende data; les kilder og gjør redaksjonell gjennomgang underveis. Vurder separat backup etter produksjonsveiledningen §3; bruk Drive bare når det er nødvendig og ikke dupliser allerede sikret materiale. Ikke push deloppgaver bare for lagring når det utløser CI.
+3. Når hele innholdsenheten foreligger, materialiser alle berørte leveransefiler samlet og sikre kandidaten ved behov etter produksjonsveiledningen §3. Kjør deretter én samlet relevant sluttkontroll. Før dette er tekniske testresultater NOT_RUN; kilde-/redaksjonelt arbeid og enkel kontroll av backupens lesbarhet fortsetter under produksjonen. Rapporter utilgjengelig kjørbar kontroll som ikke utført.
 4. Åpne PR med kontrollplan og bevis. Før ny Actions-kjøring: sjekk om tilsvarende jobb for samme head og input allerede finnes (queued, in_progress, success). Ikke rerun queued/running jobber. Ved feilet jobb, reparer årsak eller rerun kun feilede jobber ved dokumentert transient feil.
 5. Før merge: bekreft forventet head/base, diff, faglige gates og obligatoriske checks. Gjenbruk bare bevis for identisk kontrollversjon, relevante input, avhengigheter og miljø; repoets krav til final head og fresh-main gjelder. Et tidligere grønt resultat for annen head er ikke en grønn status for ny head.
 6. Merge når eksisterende autorisasjon og gates tillater det. Ikke omgå branch protection, bruk ikke admin-bypass for kapasitet. Verifiser faktisk merge og påkrevde post-merge integritetskontroller. Vercel-kø og live-bekreftelse er separate; fortsett med uavhengig produksjon.

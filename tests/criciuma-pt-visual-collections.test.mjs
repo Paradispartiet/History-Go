@@ -47,7 +47,7 @@ test('reviewed 84 visual-collection rows render translated content by exact kind
   }
   assert.deepEqual(copy(h.place),p);assert.equal(h.calls.filter(x=>x.includes('/visual-collections/')).length,1);
  }finally{h.d.window.close()}}
- assert.equal(seen,84);assert.deepEqual(counts,{structures:16,historical_events:27,productions:20,competitions:19,destinations:2});
+ assert.equal(seen,85);assert.deepEqual(counts,{structures:16,historical_events:27,productions:20,competitions:19,destinations:3});
 });
 test('stale text, source, kind and wrong owner retain canonical text; NB does not download optional pack; PT→NB→PT recovers view',async()=>{
  const id=owners[0],p=sourcePlace(id),k=kinds.find(k=>(p[k]??[]).length),s=p[k][0],h=make(p);

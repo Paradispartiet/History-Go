@@ -92,6 +92,54 @@ assert.equal(visible57.length, 41);
 for (const start of ["2027-03-05T20:00:00+01:00", "2027-04-24T20:00:00+02:00"]) {
   assert.equal(new Set(visible57.filter(e => e.start === start).map(e => e.title)).size, 2);
 }
+// V58: Folketeateret's individually scheduled musicals.
+const folk58 = canonical.filter(e => e.place_id === "folketeateret" && e.verified_at === "2026-12-27");
+assert.equal(folk58.length, 62);
+assert.equal(new Set(folk58.map(e => e.start)).size, 62);
+assert.ok(folk58.every(e => e.source_url.startsWith("https://www.folketeateret.no/forestilling/") && e.start.endsWith(e.start.slice(0,10) < "2027-03-28" || e.start.slice(0,10) >= "2027-10-31" ? "+01:00" : "+02:00")));
+assert.equal(filterCategory(folk58, "stage").length, 62);
+assert.equal(selectEvents(folk58, new Date("2027-01-01T00:00:00Z"), ["folketeateret"]).length, 62);
+assert.deepEqual(folk58.filter(e => e.start.startsWith("2027-04-17")).map(e => e.start).sort(), ["2027-04-17T14:30:00+02:00", "2027-04-17T19:30:00+02:00"]);
+// V59: Oslo Nye Hovedscenen only, including both Treholt calendar months.
+const osloNye59 = canonical.filter(e => e.place_id === "oslo_nye_teater_hovedscenen" && e.verified_at === "2026-12-27");
+assert.equal(osloNye59.length, 43);
+assert.equal(new Set(osloNye59.map(e => e.start)).size, 43);
+assert.ok(osloNye59.every(e => e.source_url.startsWith("https://oslonye.no/forestillinger/") && e.additional_source_urls.some(url => url.startsWith("https://www.ticketmaster.no/artist/"))));
+assert.equal(filterCategory(osloNye59, "family").length, 2);
+assert.equal(filterCategory(osloNye59, "stage").length, 41);
+assert.equal(selectEvents(osloNye59, new Date("2026-12-27T00:00:00Z"), ["oslo_nye_teater_hovedscenen"]).length, 43);
+assert.equal(osloNye59.filter(e => e.title === "Treholt" && e.start.startsWith("2027-04-") && e.start.endsWith("+02:00")).length, 11);
+assert.ok(osloNye59.some(e => e.title === "Treholt" && e.start === "2027-02-20T14:00:00+01:00"));
+// V60: Chat Noir, local ticket times. Exclude the three ÅsEnsemblet cancellation notices.
+const chatNoir60 = canonical.filter(e => e.place_id === "chat_noir" && e.verified_at === "2026-12-27");
+assert.equal(chatNoir60.length, 80);
+assert.equal(new Set(chatNoir60.map(e => e.start)).size, 80);
+assert.equal(new Set(chatNoir60.map(e => e.source_url)).size, 80);
+assert.ok(chatNoir60.every(e => e.source_url.startsWith("https://www.ticketmaster.no/event/") && !e.title.includes("ÅsEnsemblet")));
+assert.equal(selectEvents(chatNoir60, new Date("2026-12-27T00:00:00Z"), ["chat_noir"]).length, 80);
+assert.equal(chatNoir60.filter(e => e.start.startsWith("2027-03-06T")).length, 3);
+assert.equal(chatNoir60.filter(e => e.start.endsWith("+02:00")).length, 16);
+assert.ok(chatNoir60.some(e => e.title.startsWith("duoRETRO") && e.start === "2027-01-17T18:00:00+01:00"));
+
+// V61: Edderkoppen Scene. Preserve matinees and local time across the March clock change.
+const edderkoppen61 = canonical.filter(e => e.place_id === "edderkoppen_scene" && e.verified_at === "2026-12-27");
+assert.equal(edderkoppen61.length, 35);
+assert.equal(new Set(edderkoppen61.map(e => e.start)).size, 35);
+assert.equal(new Set(edderkoppen61.map(e => e.source_url)).size, 35);
+assert.ok(edderkoppen61.every(e => e.source_url.startsWith("https://www.ticketmaster.no/event/") && e.start.endsWith(e.start.startsWith("2027-04-") ? "+02:00" : "+01:00")));
+assert.equal(selectEvents(edderkoppen61, new Date("2026-12-27T00:00:00Z"), ["edderkoppen_scene"]).length, 35);
+assert.equal(filterCategory(edderkoppen61, "family").length, 20);
+assert.deepEqual(edderkoppen61.filter(e => e.start.startsWith("2027-03-06T")).map(e => e.start.slice(11, 16)), ["11:30", "14:00", "19:00"]);
+
+// V62: Latter Oslo, including simultaneous performances in distinct rooms.
+const latter62 = canonical.filter(e => e.place_id === "latter" && e.verified_at === "2026-12-28");
+assert.equal(latter62.length, 180);
+assert.equal(new Set(latter62.map(e => e.title)).size, 24);
+assert.equal(new Set(latter62.map(e => e.start + e.description.split(".")[0])).size, 180);
+assert.ok(latter62.every(e => new URL(e.source_url).searchParams.get("locationId") === "2650"));
+assert.equal(latter62.filter(e => e.start.endsWith("+02:00")).length, 50);
+assert.equal(selectEvents(latter62, new Date("2026-12-28T00:00:00Z"), ["latter"]).length, 180);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
@@ -204,7 +252,7 @@ assert.equal(window.HGEvents.isCurrent({...localDay,status:"cancelled"},localClo
 const areaLanguagePacks = Object.fromEntries(["nb","pt","en","es"].map(lang=>[lang,readJson("data/i18n/ui/"+lang+".json")]));
 const areaKeys = Object.keys(areaLanguagePacks.nb).filter(k=>k.startsWith("ui.area."));
 assert.ok(areaKeys.length >= 49, "complete Here now scope and control labels");
-const requiredAreaKeys = ["hereNow","close","thisPlace","wholeCity","nearby","locate","whatsOn","news","discover","when","upcoming","today","week","category","category.all","category.music","category.stage","category.art","category.film","category.sport","category.market","category.family","category.other","placeEvents","nearbyEvents","cityEvents","loadingEvents","noLocation","noEvents","timeUnconfirmed","organizer","moreAtSource","eventsUnavailable","loadingNews","noNewsIndex","newsPilot","newsUnavailable","noNews","positionUnavailable","positionFailed","positionNearby","localNews","osloNewsIntro","localNewsIntro","discoverCity","discoverArea","discoverDescription","openExplore","openNewspaper"];
+const requiredAreaKeys = ["hereNow","close","thisPlace","wholeCity","nearby","locate","whatsOn","news","discover","when","upcoming","today","week","category","category.all","category.music","category.stage","category.art","category.film","category.sport","category.market","category.family","category.other","placeEvents","nearbyEvents","cityEvents","loadingEvents","noLocation","noEvents","timeUnconfirmed","organizer","placeImage","readMore","showLess","moreAtSource","eventsUnavailable","loadingNews","noNewsIndex","newsPilot","newsUnavailable","noNews","positionUnavailable","positionFailed","positionNearby","localNews","osloNewsIntro","localNewsIntro","discoverCity","discoverArea","discoverDescription","openExplore","openNewspaper"];
 const placeholders = value => Array.from(value.matchAll(/\{(\w+)\}/g),m=>m[1]).sort();
 for(const name of requiredAreaKeys){
  const key="ui.area."+name,nb=areaLanguagePacks.nb[key];
@@ -219,6 +267,6 @@ assert.equal(areaLanguagePacks.nb["ui.area.hereNow"],"Her og nå");
 assert.equal(areaLanguagePacks.pt["ui.area.hereNow"],"Aqui agora");
 const areaEntry=readFileSync(new URL("../index.html",import.meta.url),"utf8");
 assert.match(areaEntry,/<span data-i18n="ui\.area\.hereNow">Her og nå<\/span>/);
-assert.match(areaEntry,/js\/ui\/area-portal\.js\?v=14-pt-area-v921/);
-assert.match(areaEntry,/css\/area-portal\.css\?v=4-pt-area-v921/);
-console.log("Here now: 49 shared labels in four languages, placeholders, footer and cache contract passed");
+assert.match(areaEntry,/js\/ui\/area-portal\.js\?v=15-editorial-cards/);
+assert.match(areaEntry,/css\/area-portal\.css\?v=5-editorial-cards/);
+console.log("Here now: 52 shared labels in four languages, placeholders, footer and cache contract passed");

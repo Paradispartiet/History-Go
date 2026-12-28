@@ -58,6 +58,15 @@ const approvedIds = [
   'criciuma_teatro_elias_angeloni',
   'criciuma_castelo_britanico',
   'criciuma_capela_sao_sebastiao',
+  'criciuma_paco_municipal',
+  'criciuma_centro_cultural_jorge_zanatta',
+  'criciuma_parque_da_prefeitura',
+  'criciuma_parque_das_nacoes',
+  'criciuma_praca_da_chamine',
+  'criciuma_praca_nereu_ramos',
+  'criciuma_praca_do_congresso',
+  'criciuma_parque_dos_imigrantes',
+  'criciuma_monumento_as_etnias',
 ];
 const ownerFile = id => cityManifest.places.files.find(p => p.endsWith('/' + id + '.json'));
 const evidenceFile = id => evidenceDirectory + '/' + id + '.json';
@@ -70,7 +79,7 @@ function readCriciuma(ids, edits = new Map()) {
   });
 }
 
-test('all twelve source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
+test('all twenty-one source-verified hard-locked Criciúma anchors admit digital content only after explicit opt-in', () => {
   assert.equal(readCriciuma([]).places.length, 0);
   const actual = readCriciuma(approvedIds).places;
   assert.deepEqual(actual.map(x => x.id).sort(), [...approvedIds].sort());
@@ -225,7 +234,7 @@ test('admitted verified coordinates do not become GPS targets even at the exact 
   }
 });
 
-test('actual compiled physical visit service rejects supplied owners and id-only records for all twelve admitted places', () => {
+test('actual compiled physical visit service rejects supplied owners and id-only records for all twenty-one admitted places', () => {
   const places = readCriciuma(approvedIds).places;
   const visited = {};
   let writes = 0;
@@ -252,4 +261,104 @@ test('actual compiled physical visit service rejects supplied owners and id-only
   }
   assert.equal(writes,0);
   assert.deepEqual(visited,{});
+});
+
+
+test('Paço Municipal has its exact area-weighted geometric building center in the courtyard, not a roof or entrance',()=>{
+ const id='criciuma_paco_municipal',owner=readActual(ownerFile(id)),e=readActual(evidenceFile(id));
+ assert.equal(owner.coordStatus,'verified'); assert.equal(owner.coordRole,'building_center');
+ assert.equal(owner.sourceObjectId,'osm:relation:6563711');assert.equal(owner.sourceProvider,'osm');
+ assert.deepEqual([owner.lat,owner.lon,owner.r],[-28.68970566,-49.38065623,105]);
+ assert.equal(owner.physicalVisitDisabled,true);
+ assert.equal(e.geometryEvidence.centroidInSolidBuilding,false);assert.equal(e.geometryEvidence.centroidInCourtyard,true);
+ assert.equal(e.geometryEvidence.centroidInOuter,true);assert.deepEqual(e.geometryEvidence.centroidLatLon,[owner.lat,owner.lon]);
+ assert.equal(e.geometryEvidence.overtureDerivedFrom,'r6563711@7');
+ assert.match(owner.coordNote,/gårdsrom/);assert.equal(readCriciuma([id]).places[0].id,id);
+ assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),{...owner,physicalVisitDisabled:false}]])),/Cannot expose digital city place/);
+});
+
+test('Jorge Zanatta uses the independently identified H-shaped main building, not the FCC park center or rear rectangle',()=>{
+ const id='criciuma_centro_cultural_jorge_zanatta', owner=readActual(ownerFile(id)),e=readActual(evidenceFile(id));
+ assert.equal(owner.coordStatus,'verified');assert.equal(owner.coordRole,'building_center');
+ assert.equal(owner.sourceObjectId,'osm:way:1219028623;overture:838f0888-0838-497f-91cb-7d2d2bb23a59');
+ assert.equal(owner.sourceProvider,'manual_research');assert.deepEqual([owner.lat,owner.lon],[-28.6759165,-49.36697093]);
+ assert.equal(owner.physicalVisitDisabled,true);assert.equal(e.geometryEvidence.centroidInside,true);
+ assert.equal(e.geometryEvidence.footprintInsideNamedInstitution,true);
+ assert.equal(e.geometryEvidence.osmFeatureType,'institutional park boundary, not building');
+ assert.equal(e.geometryEvidence.rejectedRearBuilding,'96a1f2e4-45db-4d21-8d16-faa51d42784a');
+ assert.equal(readCriciuma([id]).places[0].id,id);
+ assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),{...owner,physicalVisitDisabled:false}]])),/Cannot expose digital city place/);
+});
+
+test('Three independent named Criciúma area polygons remain distinct, digital-only and fail closed on source mismatches',()=>{
+ const targets=[
+ ['criciuma_parque_da_prefeitura','165736583',-28.69040666,-49.38186757],
+ ['criciuma_parque_das_nacoes','453621835',-28.68087612,-49.35091543],
+ ['criciuma_praca_da_chamine','240565342',-28.67892745,-49.34850260],
+ ];
+ for(const [id,way,lat,lon] of targets){
+  const p=readActual(ownerFile(id)),e=readActual(evidenceFile(id));
+  assert.equal(p.coordStatus,'verified_geometry');assert.equal(p.coordRole,'area_anchor');
+  assert.equal(p.geocodeAccuracy,'semantic_anchor');assert.equal(p.sourceObjectId,'osm:way:'+way);
+  assert.deepEqual([p.lat,p.lon],[lat,lon]);assert.equal(p.physicalVisitDisabled,true);
+  assert.equal(e.geometryEvidence.centroidInside,true);assert.equal(e.geometryEvidence.landSurveyClaim,false);
+  assert.equal(readCriciuma([id]).places[0].id,id);
+  for(const bad of [{...p,physicalVisitDisabled:false},{...p,lat:lat+0.0001},{...p,coordRole:'unlock_point'},{...p,sourceObjectId:'osm:way:123'}])
+    assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),bad]])),/Cannot expose digital city place/);
+ }
+ assert.notEqual(readActual(ownerFile(targets[1][0])).lat,readActual(ownerFile(targets[2][0])).lat);
+});
+
+test('Three named central square and Rio Maina park polygons use exact digital area centroids, never entry anchors',()=>{
+ const targets=[
+ ['criciuma_praca_nereu_ramos','165773276',-28.67795681,-49.36930665,130],
+ ['criciuma_praca_do_congresso','241033487',-28.67518040,-49.36857949,135],
+ ['criciuma_parque_dos_imigrantes','682195063',-28.67078589,-49.41582943,210],
+ ];
+ for(const [id,way,lat,lon,r] of targets){
+  const p=readActual(ownerFile(id)),e=readActual(evidenceFile(id));
+  assert.equal(p.coordStatus,'verified_geometry');assert.equal(p.coordRole,'area_anchor');
+  assert.equal(p.geocodeAccuracy,'semantic_anchor');assert.equal(p.sourceObjectId,'osm:way:'+way);
+  assert.deepEqual([p.lat,p.lon,p.r],[lat,lon,r]);assert.equal(p.physicalVisitDisabled,true);
+  assert.equal(e.geometryEvidence.centroidInside,true);assert.equal(e.geometryEvidence.landSurveyClaim,false);
+  assert.equal(readCriciuma([id]).places[0].id,id);
+  for(const bad of [{...p,physicalVisitDisabled:false},{...p,lat:lat+0.0001},{...p,coordRole:'unlock_point'},{...p,sourceObjectId:'osm:way:123'}])
+    assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),bad]])),/Cannot expose digital city place/);
+ }
+ assert.equal(new Set(targets.map(t=>t[1])).size,3);
+});
+
+
+function etniasContains(ring,x,y) {
+  let inside=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const [a,b]=ring[i], [u,v]=ring[j];
+    if((b>y)!==(v>y) && x<(u-a)*(y-b)/(v-b)+a) inside=!inside;
+  }
+  return inside;
+}
+
+test('Monumento às Etnias uses an exact concave polygon interior anchor, not exterior centroid or neighboring park',()=>{
+  const id='criciuma_monumento_as_etnias',p=readActual(ownerFile(id));
+  assert.equal(p.coordStatus,'verified_geometry');
+  assert.deepEqual([p.lat,p.lon,p.r],[-28.69077921,-49.38328399,55]);
+  assert.equal(p.physicalVisitDisabled,true);
+  assert.equal(p.coordRole,'area_anchor');assert.equal(p.locatorType,'poi');
+  assert.equal(p.geocodeAccuracy,'semantic_anchor');assert.equal(p.sourceObjectId,'osm:way:165642089');
+  const e=readActual(evidenceFile(id)),g=e.geometryEvidence;
+  assert.deepEqual(g.pointOnSurfaceLatLon,[p.lat,p.lon]);
+  assert.equal(g.centroidInside,false);assert.equal(g.pointOnSurfaceInside,true);
+  assert.equal(g.polygonInsideMappedPark,true);
+  assert.equal(etniasContains(g.verticesLonLat,p.lon,p.lat),true);
+  assert.equal(etniasContains(g.verticesLonLat,g.centroidLatLon[1],g.centroidLatLon[0]),false);
+  assert.equal(g.landSurveyClaim,false);assert.match(p.coordNote,/ikke.*besøksinngang/i);
+  assert.equal(readCriciuma([id]).places[0].id,id);
+});
+
+test('Etnias digital anchor fails closed on alternative source, changed coordinate or removed physical lock',()=>{
+  const id='criciuma_monumento_as_etnias',p=readActual(ownerFile(id)),e=readActual(evidenceFile(id));
+  for(const bad of [{...p,lat:p.lat+.0001},{...p,physicalVisitDisabled:false},{...p,coordRole:'unlock_point'},{...p,sourceObjectId:'osm:way:165736583'}])
+    assert.throws(()=>readCriciuma([id],new Map([[ownerFile(id),bad]])),/Cannot expose digital city place/);
+  for(const bad of [null,{...e,currentCoordinate:{...e.currentCoordinate,lat:0}},{...e,sourceEvidence:e.sourceEvidence.filter(s=>!s.url.includes('criciuma.sc.gov.br')&&!s.url.includes('unesc.net'))}])
+    assert.throws(()=>readCriciuma([id],new Map([[evidenceFile(id),bad]])),/Cannot expose digital city place/);
 });

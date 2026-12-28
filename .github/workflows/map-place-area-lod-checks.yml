@@ -26,6 +26,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /tsconfig*.json
+            /index.html
+            /js/
+            /dist/web/
+            /css/
+            /build/
+            /schemas/
+            /tools/
+            /tests/
+            /data/places/
 
       - uses: actions/setup-node@v4
         with:

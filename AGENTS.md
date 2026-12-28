@@ -4,7 +4,7 @@ Disse reglene gjelder for hele repositoriet.
 
 ## Produksjon før testing — vedtatt 2026-12-15
 
-Følg `docs/PRODUCTION_AND_TESTING_WORKFLOW.md` for all produksjon. Ferdigstill hele avtalt innholdsenhet før samlet teknisk testing. Lagre versjonerte Google Drive-backuper underveis; ikke push hver deloppgave bare for lagring når push utløser CI. Etter samlet sluttkontroll rettes feil i bolk, og bare feilede/berørte kontroller gjentas med mindre obligatoriske gates krever mer. Kildearbeid og redaksjonell gjennomgang er del av produksjonen og fortsetter underveis. Denne rekkefølgen overstyrer eldre test-/push-/mergekadens i dette dokumentet; innholdskrav, originalbevaring og publiseringsporter består.
+Følg `docs/PRODUCTION_AND_TESTING_WORKFLOW.md` for all produksjon. Ferdigstill hele avtalt innholdsenhet før samlet teknisk testing. Sikre unikt eller utsatt arbeid etter behovsregelen i produksjonsveiledningen §3; Drive-backup er ikke et generelt krav eller en publiseringsport; ikke push hver deloppgave bare for lagring når push utløser CI. Etter samlet sluttkontroll rettes feil i bolk, og bare feilede/berørte kontroller gjentas med mindre obligatoriske gates krever mer. Kildearbeid og redaksjonell gjennomgang er del av produksjonen og fortsetter underveis. Denne rekkefølgen overstyrer eldre test-/push-/mergekadens i dette dokumentet; innholdskrav, originalbevaring og publiseringsporter består.
 
 ## Felles kontrollstandard — obligatorisk arbeidsflyt
 
@@ -17,7 +17,7 @@ Nye generelle Dikotomiatlas- og felles språkakademiendringer forberedes i `Echo
 
 ## Kartillustrasjoner — obligatorisk hurtigløp
 
-Følg `docs/PLACE_MAP_LOGOS_INTEGRATION.md` § Hurtigløp for bildearkivering. Alle genererte kartillustrasjoner (også forkastede eller uferdige varianter) arkiveres med original og transparent WebP, registreres som inaktive kandidater, lagres i versjonert Drive-backup underveis og overføres samlet til GitHub ved ferdigstilt avtalt produksjonsenhet. Merge og main-verifikasjon skjer etter sluttkontrollen, ikke mellom hver variant. Ikke vent på faglig/visuell godkjenning for å arkivere et bilde. Aktivering er en separat kvalitetsport. Ikke start full Place-, Fagverk-, quiz- eller nettleserproduksjon for en ren inaktiv bildevariant. Eksisterende obligatoriske gates og final-head/fresh-main-krav gjelder inntil eventuell særskilt validert CI-ruting er innført.
+Følg `docs/PLACE_MAP_LOGOS_INTEGRATION.md` § Hurtigløp for bildearkivering. Alle genererte kartillustrasjoner (også forkastede eller uferdige varianter) arkiveres med original og transparent WebP, registreres som inaktive kandidater, sikres i varig lagring med separat backup bare ved behov etter produksjonsveiledningen §3 og overføres samlet til GitHub ved ferdigstilt avtalt produksjonsenhet. Merge og main-verifikasjon skjer etter sluttkontrollen, ikke mellom hver variant. Ikke vent på faglig/visuell godkjenning for å arkivere et bilde. Aktivering er en separat kvalitetsport. Ikke start full Place-, Fagverk-, quiz- eller nettleserproduksjon for en ren inaktiv bildevariant. Eksisterende obligatoriske gates og final-head/fresh-main-krav gjelder inntil eventuell særskilt validert CI-ruting er innført.
 
 ## GitHub-arbeid: lokal checkout/`gh` foretrukket, connector tillatt
 

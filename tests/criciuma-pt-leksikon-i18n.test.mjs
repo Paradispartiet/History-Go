@@ -29,9 +29,9 @@ async function create(dictionary=pack){
  w.eval(code);await delay(30);await w.HG_I18N.setLang('pt');return dom;
 }
 
-test('42 exact Criciúma primary rows expose 496 reviewed PT fields only; canonical runtime objects and identity remain unchanged',async()=>{
+test('43 exact Criciúma primary rows expose 535 reviewed PT fields only; canonical runtime objects and identity remain unchanged',async()=>{
  const d=await create(),w=d.window;try{
-   assert.equal(Object.keys(pack.entries).length,42);let fields=0;
+   assert.equal(Object.keys(pack.entries).length,43);let fields=0;
    for(const [id,e] of Object.entries(pack.entries)){
      const row=read('data/runtime/place-open/'+id+'.json').leksikon.find(z=>JSON.stringify(z)===JSON.stringify(e.source));
      assert(row,id);const before=copy(row),view=w.HG_I18N.localizeLeksikon?.(row,id)??row;
@@ -44,7 +44,7 @@ test('42 exact Criciúma primary rows expose 496 reviewed PT fields only; canoni
      }
      fields+=e.edits.length;
    }
-   assert.equal(fields,496);
+   assert.equal(fields,535);
    const e=pack.entries[placeId];await w.HG_I18N.setLang('nb');assert.equal(w.HG_I18N.localizeLeksikon(e.source,placeId),e.source);
    await w.HG_I18N.setLang('en');assert.equal(w.HG_I18N.getLang(),'en');assert.equal(w.HG_I18N.localizeLeksikon(e.source,placeId),e.source);
  }finally{w.close();}

@@ -34,7 +34,15 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: node --test tests/place-sheet-news-renderer.test.mjs tests/place-sheet-language-renderer.test.mjs
+      - name: Cache exact MapLibre 3.6.2 browser distribution
+        run: |
+          npm pack maplibre-gl@3.6.2 --pack-destination "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP/maplibre-gl-3.6.2.tgz" -C "$RUNNER_TEMP" package/dist/maplibre-gl.js package/dist/maplibre-gl.css
+          cd "$RUNNER_TEMP/package/dist"
+          printf '%s\n' 'c46084df69bbaa995b301a515274a86ec53905c78459b80dccbc27a0c0b8d13b  maplibre-gl.js' '731181d400d65a8b09d842f55b70bc4dc11010b15b8549e2c65a69d233fbdd2e  maplibre-gl.css' | sha256sum -c -
       - run: node tests/schiollgarden-reading-browser.mjs
+        env:
+          HG_MAPLIBRE_CACHE_DIR: ${{ runner.temp }}/package/dist
       - uses: actions/upload-artifact@v4
         if: always()
         with:

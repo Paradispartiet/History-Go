@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_paco_municipal",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_04/criciuma_paco_municipal.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "previousOwnerBlob": "dedc9db289adeb72169ef24bd1a4aff2d1b8dd56",
+  "previousCoordinate": {
+    "lat": -28.69278,
+    "lon": -49.3641,
+    "r": 105,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_official_address_candidate:rua_domenico_sonego_542_santa_barbara",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Arvet visningspunkt ligger ca. 1 600 m fra yttergrensen til den kartlagte rådhusbygningen og ca. 1 545 m fra målet i kommunens kartlenke. Punktet er avvist for fysisk innsjekk. Salão Ouro Negro ligger i rådhuset, men dagens publikumsdør er ikke verifisert."
+  },
+  "currentCoordinate": {
+    "lat": -28.68970566,
+    "lon": -49.38065623,
+    "r": 105,
+    "coordStatus": "verified",
+    "coordSource": "OpenStreetMap relation 6563711 v7, navngitt civic multipolygon med ytre og indre ring; municipal Viva Criciúma, Observatório Social 2016 figur 01–02 og Esri visuell kontroll.",
+    "coordType": "building_center",
+    "coordNote": "Digitalt arealveid geometrisk byggsentrum i SIRGAS 2000 / UTM 22S. Bygningen omslutter et åpent gårdsrom, og centroiden faller i dette gårdsrommet, ikke på tak eller i en inngang. Kommunens tegning og historiske kartfoto (2016), navngitt OSM-relation og ni Esri-fliser bekrefter identitet og bygningsform. Overture gjengir samme OSM-relation, ikke uavhengig geometri. IBGE-adressepunktet ligger ca. 127 m unna på parkeringen og er forkastet som byggsentrum. Tidligere punkt lå ca. 1653 m feil. Ikke adgang, gangrute, inngang, veivisning eller GPS-innsjekk. Fysisk sperre og radius uendret."
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "identity": {
+    "identityStatus": "resolved",
+    "name": "Paço Municipal Marcos Rovaris",
+    "sourceAddressOrLocality": "Rua Domênico Sônego 542, Santa Bárbara, Criciúma"
+  },
+  "scope": "Existing digital-only place, mathematical centroid of exact named building ring; not roof, courtyard access, entrance or GPS. No manifest, radius, content or runtime policy changes.",
+  "decision": {
+    "canBecomeVerified": true,
+    "reason": "Area-weighted geometric centroid of the named civic building with explicitly retained courtyard void. Center in courtyard is mathematically correct, not a footprint-interior point or access claim. Municipal identity, original historical aerial and municipal plan, fresh Esri imagery independently corroborate shape and location."
+  },
+  "sourceResponseSha256": "488e0f846ad2922fc97dca298f0764bd4e67c4e4d8584234d618c8ab3756e096",
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/relation/6563711",
+      "role": "named civic building exact relation v7, outer and courtyard rings; address and townhall identity",
+      "version": "7",
+      "sha256": "488e0f846ad2922fc97dca298f0764bd4e67c4e4d8584234d618c8ab3756e096",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/17",
+      "role": "official municipal place identity and exact address Rua Domênico Sônego 542 Santa Bárbara, seat of municipal executive; indexed official page reviewed, no current visitor access claim"
+    },
+    {
+      "url": "https://oscriciuma.org.br/relatorios/openArquivo?i_arquivo_relatorio=347#page=7",
+      "role": "2016 construction oversight report actual PDF p7 printed p5 fig1 named aerial location; p8 printed p6 fig2 municipal plan (courtyard) and fig3 facades; visually inspected; no images copied",
+      "sha256": "e818fd7395a68493862b4eec7fac38f62cf44a6ef6a7142a0b3ba8060f98c349"
+    },
+    {
+      "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00072-75bf52b0-4870-5669-94c7-13ec11674428-c000.zstd.parquet",
+      "role": "same OSM relation r6563711@7 mirrored in GERS 08771b1c-9dbf-463c-8194-a7cd06ac3230, rowgroup121, exact symmetric difference 0; explicitly not an independent dataset",
+      "sha256": "0ac4927013ba23fc27983614490c37bf841b5e8fec5a1e2eb873a655e4807c47",
+      "attribution": "© Overture Maps Foundation contributors; OpenStreetMap ODbL-1.0"
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "role": "nine actual z18 tiles and exact outer/inner ring overlay visually inspected; no aerial image bytes in repository",
+      "sha256": "ba703b5115e9251892c5c331d2064f3d57e4de8ce6e957d8a79cc4b238ff2cb7"
+    },
+    {
+      "url": "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/42_SC/4204608_CRICIUMA.zip",
+      "role": "official census address original observation 69777192; parking area; not centroid/entrance; only target public establishment row retained",
+      "sha256": "f223f390bab1ab4868315cf81753b7764b77dabbb9fad553edcc5acfcc733fef"
+    }
+  ],
+  "geometryEvidence": {
+    "relation": 6563711,
+    "version": 7,
+    "tags": {
+      "name": "Prefeitura Municipal de Criciúma",
+      "building": "civic",
+      "addr:housename": "Paço Municipal Marcos Rovaris",
+      "addr:street": "Rua Domênico Sônego",
+      "addr:housenumber": "542",
+      "addr:postcode": "88804-050"
+    },
+    "sourceSha256": "488e0f846ad2922fc97dca298f0764bd4e67c4e4d8584234d618c8ab3756e096",
+    "outerLonLat": [
+      [
+        -49.3801626,
+        -28.6898795
+      ],
+      [
+        -49.3808498,
+        -28.6901411
+      ],
+      [
+        -49.3811526,
+        -28.689529
+      ],
+      [
+        -49.3804653,
+        -28.6892675
+      ],
+      [
+        -49.3801626,
+        -28.6898795
+      ]
+    ],
+    "innerLonLat": [
+      [
+        [
+          -49.3806118,
+          -28.6895577
+        ],
+        [
+          -49.380822,
+          -28.6896377
+        ],
+        [
+          -49.3807299,
+          -28.6898238
+        ],
+        [
+          -49.3805198,
+          -28.6897439
+        ],
+        [
+          -49.3806118,
+          -28.6895577
+        ]
+      ]
+    ],
+    "centroidLatLon": [
+      -28.68970566,
+      -49.38065623
+    ],
+    "centroidInSolidBuilding": false,
+    "centroidInOuter": true,
+    "centroidInCourtyard": true,
+    "areaSqM": 4909.337909364711,
+    "distIbgeToCentroidM": 126.9103437884714,
+    "overtureSameOSMId": "08771b1c-9dbf-463c-8194-a7cd06ac3230",
+    "overtureDerivedFrom": "r6563711@7",
+    "symmetricDifferenceM2": 0.0,
+    "tiles": [
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152894/95113",
+        "sha256": "44da5f86224986d5c07c28ed38be646728d3002ea2fd4e24457c7630d5d0138c"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152895/95113",
+        "sha256": "ac67d162f2c877a9176052bf2a797711139ac226e612a084b9cde11746f8a276"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152896/95113",
+        "sha256": "69bcf7da0ebc7a78be68de2ae56fe3f12add14ddc491096453a396268ec012dc"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152894/95114",
+        "sha256": "db5bacc34f5ab16ac385a0a049118672e744ba25f73bf2cde017077dda99104d"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152895/95114",
+        "sha256": "87ed7f25ee383537fac1e621b3691dc309aa48ee629eb15321f352a7e438106d"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152896/95114",
+        "sha256": "fbce41a7dd7901ec405496d7e02eaebec6910ed7c8b665a8bebb2f2e93140644"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152894/95115",
+        "sha256": "22983b66ae3e86cc54ee29f3f5499084894e61007bf894811e1a78e1c329d0b4"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152895/95115",
+        "sha256": "0903123ab7fa97b212e742b580116a7061efa532e0f8e3406011b6ac97838544"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152896/95115",
+        "sha256": "0bd693def0d9a19f73e94bf654ec4f1f2d01f6f65a18603fc4b95c3a165ff9ba"
+      }
+    ],
+    "reviewImageSha256": "ba703b5115e9251892c5c331d2064f3d57e4de8ce6e957d8a79cc4b238ff2cb7",
+    "projection": "EPSG:31982",
+    "method": "area-weighted polygon centroid with inner ring retained, not point-on-surface",
+    "license": "ODbL-1.0"
+  },
+  "oldToAnchorM": 1653.4795735583941,
+  "addressCandidate": {
+    "source": "IBGE CNEFE 2022 code 69777192",
+    "lat": -28.689893,
+    "lon": -49.379375,
+    "accuracyLevel": 1,
+    "role": "parking address observation not center or entrance"
+  },
+  "limits": [
+    "OSM geometry is mapped building outline, not cadastral survey; centroid is in enclosed courtyard void, not solid roof or physical entrance. Overture mirrors same OSM geometry, not independent source.",
+    "Municipal historic plan and other aerial reference images inspected only, no copied pixels. No current entrance/physical visit claim. GPS OFF and radius unchanged."
+  ]
+}

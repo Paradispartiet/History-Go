@@ -54,8 +54,8 @@ test('all active subject packages are indexed with their real parent and stable 
       }
     }
   }
-  assert.equal(allSets.size, 62);
-  assert.equal(allIds.size, 310);
+  assert.equal(allSets.size, 67);
+  assert.equal(allIds.size, 335);
 });
 test('manifest-active canonical packages pass the status gate without granting mastery', () => {
   const engine = read(contract.source.engine);
@@ -66,5 +66,5 @@ test('manifest-active canonical packages pass the status gate without granting m
   assert.ok(engine.includes('!captureCanonicalOnly && window.HGUnlocks'));
   assert.ok(engine.includes('!captureCanonicalOnly && window.HGNatureUnlocks'));
   assert.equal(assessment.packages.filter(x => !x.currentEngineStatusGatePass).length, 0);
-  assert.equal(assessment.packages.reduce((n,x) => n + x.questionCount, 0), 310);
+  assert.equal(assessment.packages.reduce((n,x) => n + x.questionCount, 0), 335);
 });

@@ -14,10 +14,10 @@ async function create(dictionary=pack){
  w.fetch=async url=>{let p=String(url);try{return {ok:true,json:async()=>p==='data/i18n/content/people/pt.json'?dictionary:read(p)}}catch{return {ok:false,status:404}}};
  w.localStorage.setItem('hg_lang','nb');w.eval(code);await delay(30);await w.HG_I18N.setLang('pt');return d;
 }
-test('all 40 public profiles translate only reviewed fields; original identity, sources, portraits and other metadata remain unchanged',async()=>{
+test('all 41 public profiles translate only reviewed fields; original identity, sources, portraits and other metadata remain unchanged',async()=>{
  const d=await create(),w=d.window;
  try{
-  assert.equal(Object.keys(pack.entries).length,40);
+  assert.equal(Object.keys(pack.entries).length,41);
   for(const p of persons){
    const e=pack.entries[p.id],before=JSON.stringify(p),view=w.HG_I18N.localizePerson(p);
    if(!e){assert.equal(view,p);continue;}
@@ -91,5 +91,41 @@ test('original Tjuvholmen illustration disclosure remains explicit in both langu
     assert.equal(w.document.querySelector('.hg-person-hero-image').alt,person.name);
    }
   }
+ }finally{d.window.close();}
+});
+
+test('MuZoo founder shows authentic source-reviewed editorial disclosure and bilingual profile in actual person popup',async()=>{
+ const d=await create(),w=d.window;
+ try{
+  w.showPersonPopup=()=>{};w.makePopup=html=>{w.document.body.innerHTML='<div class="hg-popup person-popup-v2">'+html+'</div>';};
+  w.HGReads={recordPerson:()=>{}};w.HGStories={getByPerson:()=>[]};w.eval(popupCode);
+  const id='morgana_cirimbelli_gaidzinski';
+  const person=read('data/runtime/place-open/criciuma_museu_zoologia_parque_das_nacoes.json').people.find(p=>p.id===id);
+  for(const [lang,label] of [['nb','Illustrasjon'],['pt','Ilustração']]){
+   await w.HG_I18N.setLang(lang);w.showPersonPopup(person);
+   const article=w.document.querySelector('.hg-person-popup-v2'),img=article.querySelector('.hg-person-hero-image');
+   assert.equal(article.querySelector('h2').textContent,person.name);
+   assert.equal(article.querySelector('.hg-person-portrait-kind').textContent,label);
+   assert.equal(img.getAttribute('src'),person.image);
+   assert.equal(img.alt,'Illustrasjon av '+person.name);
+   assert.ok(article.textContent.includes(lang==='pt'?pack.entries[id].translation.popupDesc:person.popupDesc));
+   assert.ok([...article.querySelectorAll('a')].some(a=>a.href===person.imageMeta.licenseUrl));
+   assert.ok(article.textContent.includes('History Go / OpenAI imagegen'));
+  }
+ }finally{d.window.close();}
+});
+
+test('person relation display is bound to exact canonical source, preserves type and identity, and fails closed on stale data',async()=>{
+ const d=await create(),w=d.window;
+ try{
+  const rows=read('data/relations/america/brazil/criciuma/relations_criciuma.json').filter(r=>r.personId==='morgana_cirimbelli_gaidzinski');
+  for(const row of rows){
+   const original=JSON.stringify(row);
+   assert.deepEqual(copy(w.HG_I18N.personRelationDisplay(row)),pack.relations[row.id].translation);
+   for(const k of ['why','type','placeId','personId','source','cityId'])assert.equal(w.HG_I18N.personRelationDisplay({...row,[k]:row[k]+'!'}),null);
+   assert.equal(JSON.stringify(row),original);
+  }
+  await w.HG_I18N.setLang('nb');
+  assert.equal(w.HG_I18N.personRelationDisplay(rows[0]),null);
  }finally{d.window.close();}
 });

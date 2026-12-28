@@ -1,0 +1,95 @@
+name: R2 – mirror 402 reviewed original images
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/r2-original-queue-20261227.yml'
+      - 'scripts/r2-original-queue-20261227.py'
+      - 'scripts/r2-nature-originals-20261227.py'
+      - 'scripts/r2-licensed-place-originals-20261227.py'
+      - 'tests/test_r2_original_queue_20261227.py'
+      - 'docs/R2_COMMONS_PLACE_ORIGINALS_20261227.json'
+      - 'docs/R2_NATURE_ORIGINALS_20261227.json'
+      - 'docs/R2_LICENSED_PLACE_ORIGINALS_20261227.json'
+
+permissions:
+  contents: read
+concurrency:
+  group: r2-original-queue-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/r2-original-queue-20261227.yml
+            /scripts/r2-original-queue-20261227.py
+            /scripts/r2-nature-originals-20261227.py
+            /scripts/r2-licensed-place-originals-20261227.py
+            /tests/test_r2_original_queue_20261227.py
+            /docs/R2_COMMONS_PLACE_ORIGINALS_20261227.json
+            /docs/R2_NATURE_ORIGINALS_20261227.json
+            /docs/R2_LICENSED_PLACE_ORIGINALS_20261227.json
+      - name: Fetch exact pinned source tree and reviewed file paths
+        run: |
+          git fetch --depth=1 --filter=blob:none origin 565b5d2fd867c02e2676981c6650afcde5720bf1
+          python3 scripts/r2-original-queue-20261227.py --sparse-paths > "$RUNNER_TEMP/r2-original-paths.txt"
+          git sparse-checkout add --stdin < "$RUNNER_TEMP/r2-original-paths.txt"
+      - name: Read-only exact combined queue validation
+        run: |
+          aws s3api put-object --generate-cli-skeleton input | python3 -c 'import json,sys; assert "IfNoneMatch" in json.load(sys.stdin)'
+          python3 tests/test_r2_original_queue_20261227.py
+          python3 scripts/r2-original-queue-20261227.py --report "$RUNNER_TEMP/r2-original-queue-inventory.json"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-original-queue-inventory
+          path: ${{ runner.temp }}/r2-original-queue-inventory.json
+
+  mirror:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: r2-media
+    concurrency:
+      group: r2-media-mirror-write
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/r2-original-queue-20261227.py
+            /scripts/r2-nature-originals-20261227.py
+            /scripts/r2-licensed-place-originals-20261227.py
+            /docs/R2_COMMONS_PLACE_ORIGINALS_20261227.json
+            /docs/R2_NATURE_ORIGINALS_20261227.json
+            /docs/R2_LICENSED_PLACE_ORIGINALS_20261227.json
+      - name: Fetch exact pinned source tree and reviewed file paths
+        run: |
+          git fetch --depth=1 --filter=blob:none origin 565b5d2fd867c02e2676981c6650afcde5720bf1
+          python3 scripts/r2-original-queue-20261227.py --sparse-paths > "$RUNNER_TEMP/r2-original-paths.txt"
+          git sparse-checkout add --stdin < "$RUNNER_TEMP/r2-original-paths.txt"
+      - name: Create only missing originals and verify all 402 public objects
+        env:
+          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_EC2_METADATA_DISABLED: 'true'
+        run: python3 scripts/r2-original-queue-20261227.py --upload --report "$RUNNER_TEMP/r2-original-queue-verified.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-original-queue-verified
+          path: ${{ runner.temp }}/r2-original-queue-verified.json
