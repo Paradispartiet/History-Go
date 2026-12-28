@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "saxegarden",
+  "placeFile": "data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_10/saxegarden.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Saxegården i Gamlebyen har bevart middelalderske kjellerspor under en senere trebygning og er dokumentert som møtested i middelalderens Oslo.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Den registrerte gården på Saxegaardsgata 17 knytter fysiske bygningslag til historiske dokumenter. Middelalderens loft og sval er ikke identisk med dagens trehus.",
+    "temporalScope": {
+      "start": "1334",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Første sikre dokumentomtale er fra 1334, men arkeologiske materialspor kan være eldre. Perioden omfatter senere hus og rehabilitering; 2026 er status i kommunal publisering, ikke en bekreftet åpningsdato."
+    },
+    "sourceIds": [
+      "source_oslo_kommune",
+      "source_niku",
+      "source_byleksikon",
+      "source_dn_v100",
+      "source_dn_vii139"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Steinhvelv, brente gulvlag og arkivdokumenter gir ulike kilder til samme sted.",
+      "caseIds": [
+        "case_saxegarden_bygningslag",
+        "case_saxegarden_dokumenterte_moter"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Brannen i 1624, nyere trehus og ombygginger forteller om bygningslag som må skilles fra middelalderens gård.",
+      "caseIds": [
+        "case_saxegarden_bygningslag"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Setningsskader ved Follobanen, arkeologisk dokumentasjon og restaurering viser vern i et aktivt bymiljø.",
+      "caseIds": [
+        "case_saxegarden_bygningslag"
+      ]
+    },
+    {
+      "emneId": "em_his_samtid_ettertid_fortelling",
+      "siteSpecificRationale": "Middelalderbrev dokumenterer møter og rettshandlinger, mens senere tolkninger må skilles fra det brevene faktisk sier.",
+      "caseIds": [
+        "case_saxegarden_dokumenterte_moter"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_oslo_kommune",
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/saxegarden/",
+      "sourceLocation": "Om kultureiendommen; Arkitektur; Saxegaarden åpner igjen i 2026",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-28",
+      "temporalCoverage": "current",
+      "provenance": "Oslo kommunes egen presentasjon av kultureiendommen, bygningens historie og rehabiliteringsplan.",
+      "limitations": "Oppgitt planlagt aktivitet i 2026 bekrefter ikke faktisk åpning, besøksadgang eller dato."
+    },
+    {
+      "id": "source_niku",
+      "url": "https://www.niku.no/prosjekter/saxegarden/",
+      "sourceLocation": "Saxegården – arkeologisk undersøkelse 2020–2021, hvelv og gulvlag",
+      "sourceType": "archaeological_report",
+      "verifiedAt": "2026-12-28",
+      "temporalCoverage": "mixed",
+      "provenance": "NIKU beskriver undersøkelser i forbindelse med setningsskadene og dokumentasjon før restaurering.",
+      "limitations": "Prosjektsiden gir ikke eksakt alder på hele kjelleren og opplyser at den normalt ikke er åpen; rapporten er ikke et driftsregister."
+    },
+    {
+      "id": "source_byleksikon",
+      "url": "https://oslobyleksikon.no/side/Saxeg%C3%A5rden",
+      "sourceLocation": "Saxegården, avsnitt 1–4",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-28",
+      "temporalCoverage": "retrospective",
+      "provenance": "Oslo byleksikons redigerte bygnings- og stedsartikkel.",
+      "limitations": "Artikkelen fra 2024 beskriver restaurert utleie, mens kommunen omtaler rehabilitering; samtidige driftsopplysninger må kontrolleres særskilt."
+    },
+    {
+      "id": "source_dn_v100",
+      "url": "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=4717&s=n&str=",
+      "sourceLocation": "Diplomatarium Norvegicum V nr. 100, s. 88; RN IV nr. 1042",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Trykt kildeutgave av vitnebrevet 1. mai 1334, kontrollert i tidligere kildepakke mot Nasjonalbibliotekets skann.",
+      "limitations": "Dokumenterer en bevitnet jordhandel, ikke den eksakte planløsningen eller samtalen; kildeutgaven er ikke selve pergamentet."
+    },
+    {
+      "id": "source_dn_vii139",
+      "url": "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=6695&s=n&str=",
+      "sourceLocation": "DN VII nr. 139, s. 157–158; RN IV nr. 1060",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Trykt kildeutgave av vitnebrevet 16. august 1334; arkivregistrering bevart i V6.",
+      "limitations": "Dokumenterer et konkret møte i svalen og navngitte aktører, ikke bilder eller arkitekturdetaljer."
+    },
+    {
+      "id": "source_dn_iv715",
+      "url": "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=4186&s=n&str=",
+      "sourceLocation": "DN IV nr. 715, s. 525–526; RN VIII nr. 976",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Trykt kildeutgave av vitnebrevet 5. mars 1401 om opplesing for biskopen.",
+      "limitations": "Dokumenterer opplesing av et eldre domsbrev; ikke at dommen ble avsagt på Saxegården denne dagen."
+    },
+    {
+      "id": "source_arkiv_1401",
+      "url": "https://www.digitalarkivet.no/db60215702000011",
+      "sourceLocation": "Riksarkivets diplomsamling F05/L0196/0004 s. 11, fargedigitalisering 2025",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "retrospective",
+      "provenance": "Digitalarkivets registrering av pergamentvitnebrevet fra 1401, kontrollert i tidligere kildepakke.",
+      "limitations": "Katalog- og kildeidentitet er dokumentert; gjenbruksrett til arkivbildet er ikke fastslått."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_saxegarden_bygningslag",
+      "claim": "Stedet har bevart middelalderske materialspor gjennom utskiftning av bygg, og nyere setningsskader viser hvorfor dokumentasjon og restaurering er nødvendig.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1334",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Første sikre dokumentomtale er fra 1334, men arkeologiske materialspor kan være eldre. Perioden omfatter senere hus og rehabilitering; 2026 er status i kommunal publisering, ikke en bekreftet åpningsdato."
+        },
+        "startPoint": "Gården er skriftlig dokumentert fra 1334; hvelvene regnes som middelalderske uten eksakt byggeår.",
+        "endPoint": "Kommunen beskriver omfattende rehabilitering og planlagt aktivitet i 2026, men åpning er ikke verifisert.",
+        "breaks": [
+          "Bybrannen i 1624 ødela det eldre huset.",
+          "Dagens trebygning omkring 1800 og innvendig ombygging på 1890-tallet.",
+          "Follobanen medførte setningsskader, og deler av hvelvet måtte tas ned og bygges opp igjen."
+        ],
+        "continuities": [
+          "Steinkjelleren knytter nyere trehus til tidligere bygningsfaser.",
+          "Stedets beliggenhet i middelalderbyen er dokumentert, og nye undersøkelser tilfører kunnskap."
+        ],
+        "sourceIds": [
+          "source_oslo_kommune",
+          "source_niku",
+          "source_byleksikon"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Rådmann Ingstad og senere brødrene Schyberg",
+          "roleOrInterest": "Knyttet til nytt trehus omkring 1800 og senere eierskap og ombygging.",
+          "powerPosition": "Eierskap og bruk av bygningen, ikke bygging av middelalderhvelvene.",
+          "sourceIds": [
+            "source_oslo_kommune",
+            "source_byleksikon"
+          ]
+        },
+        {
+          "name": "Bane NOR og NIKU",
+          "roleOrInterest": "Bane NOR rehabiliterer etter anleggsskader; NIKU undersøker de eldre lagene.",
+          "powerPosition": "Aktører i dokumentasjons- og sikringsprosessen, ikke middelalderens beboere.",
+          "sourceIds": [
+            "source_oslo_kommune",
+            "source_niku"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Ny jernbaneinfrastruktur og bevaring av historiske bygningslag møttes da det oppstod setningsskader; undersøkelser var nødvendige før rekonstruksjon av deler av hvelvet. Ikke grunnlag for å tilskrive skyld utover kildenes beskrivelse.",
+        "sourceIds": [
+          "source_oslo_kommune",
+          "source_niku"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_oslo_kommune",
+          "source_niku",
+          "source_byleksikon"
+        ],
+        "comparison": "Kommunen gir bygningshistorie og planlagt bruk. NIKU dokumenterer skader og materielle lag. Byleksikonet gir historiske eierskifter; eldre opplysninger om utleie og nyere rehabiliteringsstatus må ikke slås sammen.",
+        "contradictionsOrSilences": "Eksakt alder for hele kjelleren og faktisk 2026-åpning kan ikke fastslås fra disse kildene. De gir heller ikke grunnlag for å rekonstruere det tapte middelalderhuset i detalj.",
+        "conclusionLimits": "Dokumentomtale, fysiske spor og nyere bygg kan skilles, men ikke brukes som ett entydig byggeår."
+      },
+      "comparativeScale": {
+        "localFinding": "Saxegårdens bevarede steinhvelv overlevde bygningsskifter på samme sted.",
+        "widerContext": "Oslo kommunes fremstilling plasserer gården i middelalderbyen og tidsskiftet ved bybrannen i 1624, et konkret eksempel på kontinuitet og brudd i byens byggemiljø.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_oslo_kommune",
+          "source_niku"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "NIKU knytter setningsskadene til Follobane-arbeidet. Tidligere brann og ombygging er dokumenterte brudd; årsaken til alle andre endringer er ikke fastslått.",
+        "alternativeExplanations": [
+          "Bruksendringer og vedlikeholdsbehov kan ha påvirket senere ombygginger, men kildene gir ikke et fullstendig årsaksbilde."
+        ],
+        "uncertainty": "Alder på deler av steinkjelleren og moderne besøksstatus må holdes åpne.",
+        "sourceIds": [
+          "source_oslo_kommune",
+          "source_niku",
+          "source_byleksikon"
+        ]
+      }
+    },
+    {
+      "id": "case_saxegarden_dokumenterte_moter",
+      "claim": "Middelalderens vitnebrev dokumenterer Saxegården som konkret møtested for jordhandel og rettslige handlinger, uten å beskrive alle sider av livet på gården.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1334",
+          "end": "1401",
+          "precision": "period",
+          "rationale": "Tre dokumenterte møtehendelser, ikke kontinuerlig brukshistorie."
+        },
+        "startPoint": "1. mai 1334 ble jordhandel bevitnet i Olav Bårdssons loft.",
+        "endPoint": "5. mars 1401 ble et eldre domsbrev lest for biskop Sigurd av Hamar.",
+        "breaks": [
+          "To ulike jordhandler i mai og august 1334 dokumenteres separat.",
+          "I 1401 er handlingen opplesing av et tidligere domsbrev, ikke salg eller ny dom."
+        ],
+        "continuities": [
+          "Dokumentert fysisk møtested ved samme historiske gård.",
+          "Vitner og skriftlige dokumenter gjorde rettshandlinger etterprøvbare."
+        ],
+        "sourceIds": [
+          "source_dn_v100",
+          "source_dn_vii139",
+          "source_dn_iv715",
+          "source_arkiv_1401"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Olav Bårdsson og jordhandelens vitner",
+          "roleOrInterest": "Olav var kjøper ved handelen bevitnet 1. mai, og vitne ved augusthandelen.",
+          "powerPosition": "Vitnebrev viser relasjoner mellom kjøper, selger og dokumenterte vitner.",
+          "sourceIds": [
+            "source_dn_v100",
+            "source_dn_vii139"
+          ]
+        },
+        {
+          "name": "Biskop Sigurd av Hamar",
+          "roleOrInterest": "Mottaker av opplesing av domsbrevet 5. mars 1401.",
+          "powerPosition": "Biskopens rolle dokumenteres ved opplesingen, ikke som dommer som avsa en ny dom på stedet.",
+          "sourceIds": [
+            "source_dn_iv715",
+            "source_arkiv_1401"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Vitnebrevene gjelder bevitning av jordhandler, mens brevet fra 1401 bekrefter opplesing knyttet til en tidligere dom om Skrastad. Det er forskjellige rettslige handlinger og dokumentasjonen sier ikke at de var muntlige tvister på stedet.",
+        "sourceIds": [
+          "source_dn_v100",
+          "source_dn_vii139",
+          "source_dn_iv715",
+          "source_arkiv_1401"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_dn_v100",
+          "source_dn_vii139",
+          "source_dn_iv715",
+          "source_arkiv_1401",
+          "source_oslo_kommune"
+        ],
+        "comparison": "Diplomutgavene angir dato, aktører og handling. Arkivregistreringen identifiserer 1401-pergamentet. Kommunen knytter den historiske gården til adressen, men denne bygningsfortellingen erstatter ikke dokumentenes avgrensede vitnesbyrd.",
+        "contradictionsOrSilences": "Kildene gir ikke dialog, presis planløsning, antrekk eller nøyaktige motivasjoner. Ingen kilde viser at dagens trehus var møtelokalet.",
+        "conclusionLimits": "De tre møtene kan gjenfortelles med kildebevis. Hendelsesbildene er utsnitt av trykte kildeutgaver, ikke fotografier av møtene eller skann av pergamentoriginalene."
+      },
+      "comparativeScale": {
+        "localFinding": "Jordhandler ble dokumentert i Saxegårdens loft og sval, og et domsbrev ble lest opp der senere.",
+        "widerContext": "Handel med jord i Follo og Hedmark og biskopens tilknytning til Hamar vitner om forbindelser mellom Oslo og omlandet, uten å gi et fullstendig bilde av regionens rettspraksis.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_dn_v100",
+          "source_dn_vii139",
+          "source_dn_iv715"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Vitner og opplesing dokumenterer at rettshandlingene ble bekreftet; kildene gir ikke grunnlag for å si at møtene alene endret eiendomsforhold utover de konkret beskrevne handlingene.",
+        "alternativeExplanations": [
+          "Møtestedet kan ha vært praktisk eller valgt av aktørene av andre grunner, men det er ikke opplyst hvorfor."
+        ],
+        "uncertainty": "Det er ukjent hvordan rommene så ut, og kildene er ikke en sammenhengende dagbok.",
+        "sourceIds": [
+          "source_dn_v100",
+          "source_dn_vii139",
+          "source_dn_iv715",
+          "source_arkiv_1401"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Kommunens og NIKUs beskrivelser skiller den nyere trebygningen fra de middelalderske hvelvene og dokumenterer restaurering. Dagens kjelleradgang og åpning av kultureiendommen kan ikke fastslås her.",
+    "originalSiteRelationship": "Bygget står over eldre murverk på den dokumenterte gårdens sted; rommene nevnt i middelalderbrevene kan ikke identifiseres med dagens trehus.",
+    "sourceIds": [
+      "source_oslo_kommune",
+      "source_niku",
+      "source_byleksikon"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "saxegarden",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/historie/saxegarden.json",
+    "productionContext": "data/quiz/production_context/historie/saxegarden.json",
+    "requiredInputs": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Arkivpakken bevarer eksisterende kronologi-ID-er og tre kildebelagte HistoricalEvents. Ingen ny selvstendig Story-ID introduseres. Hendelsesbildene er historiske trykksideutsnitt, ikke originalpergament eller rekonstruksjoner."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go historisk redaksjonell kontroll",
+    "reviewedAt": "2026-12-28",
+    "notes": "Kilde- og kontraktsrapport for tidligere verifisert Saxegården V6 med 28 spørsmål og tre historiske hendelser. Nytt stedlig vern, materialspor og kildebegrensninger tydeliggjøres. Gjenstår full native samordning på fersk main og GitHub/produksjonstester."
+  }
+}
