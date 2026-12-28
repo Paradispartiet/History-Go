@@ -1,0 +1,47 @@
+name: Akershus browser baseline (read-only staging)
+on:
+  push:
+    branches: [dot/akershus-browser-baseline-20261228]
+    paths: [.github/workflows/akershus-browser-baseline.yml]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [sentrum_scene, akershus_slott]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b8e057d60556886281d8ff2282cf326264978f44
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Exact base browser diagnostic
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = b8e057d60556886281d8ff2282cf326264978f44
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          if [ "$TARGET" = sentrum_scene ]; then
+            node tests/sentrum-scene-v1-real-app-browser.mjs
+          else
+            node scripts/verify-place-closeout-browser.mjs akershus_slott
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baseline-${{ matrix.target }}
+          path: |
+            artifacts/sentrum_scene-v1-app-qa/**
+            artifacts/place-closeout/**
+          if-no-files-found: warn
+          retention-days: 3
