@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "amerikalinjen",
+  "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_03/amerikalinjen.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Jernbanetorget 2 var Den Norske Amerikalinjes kontor- og publikumsbygg; her ble passasjerreisen forberedt før ombordstigning.",
+    "anchorType": "office",
+    "placeObjectDistinction": "Bygget må skilles fra rederiets skip, ekspedisjonsskur og kaianlegg, og fra DFDS-bygget i Karl Johans gate 1.",
+    "temporalScope": {
+      "start": "1919",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Administrasjonsbygget ble tatt i bruk i 1919. Rederiets oppstart i 1910 og tidligere kaier er bakgrunn, mens hotellet dokumenterer senere bruk."
+    },
+    "sourceIds": [
+      "source_amerikalinjen_kommune",
+      "source_amerikalinjen_byleksikon",
+      "source_amerikalinjen_hotell"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Kontorarbeid, passasjerbetjening og bagasjehåndtering bandt administrasjon til transporttjenesten, uten at byggets omsetning kan isoleres.",
+      "caseIds": [
+        "case_amerikalinjen_passasjerlogistikk"
+      ]
+    },
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Plasseringen ved jernbanen og sjøtransportens skiftende kaier forklarer hvordan arbeidsoppgaver ble fordelt i reisekjeden.",
+      "caseIds": [
+        "case_amerikalinjen_passasjerlogistikk"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_amerikalinjen_kommune",
+      "url": "https://www.oppdagkvadraturen.no/stoppesteder/amerikalinjen-og-dfds",
+      "sourceLocation": "Den Norske Amerikalinje; Emigrasjon til Amerika; Storslåtte fasader",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-28",
+      "temporalCoverage": "historical",
+      "provenance": "Oslo kommunes formidling om rederibygningen, med Byantikvarens dokumentasjon.",
+      "limitations": "Beskriver kontor, venting og bagasje; formuleringen om butikker i første etasje er ikke oppdatert driftsinformasjon."
+    },
+    {
+      "id": "source_amerikalinjen_byleksikon",
+      "url": "https://oslobyleksikon.no/side/Den_norske_Amerikalinje_A/S",
+      "sourceLocation": "Historikk, Vekst, Anløpskaier i Kristiania, Mellomkrigstiden",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-28",
+      "temporalCoverage": "historical",
+      "provenance": "Redigert byhistorisk artikkel om rederi, vekst, kaier og marked.",
+      "limitations": "Rederitall gjelder hele selskapet, ikke en isolert inntekt eller lønnsstatistikk for Jernbanetorget 2."
+    },
+    {
+      "id": "source_amerikalinjen_hotell",
+      "url": "https://amerikalinjen.com/no/kontakt-hotel/",
+      "sourceLocation": "Hvordan du kommer deg til Amerikalinjen; Våre folk; utleie",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-28",
+      "temporalCoverage": "current",
+      "provenance": "Dagens hotellvirksomhets egen adresse og tjenesteinformasjon.",
+      "limitations": "Egenpresentasjon dokumenterer tilbud og adresse, ikke faktisk belegg eller lønnsomhet."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_amerikalinjen_passasjerlogistikk",
+      "claim": "Rederibygget samlet landbaserte oppgaver i passasjertransporten, mens skip og kai utgjorde egne ledd. Senere hotellbruk er en annen økonomisk aktivitet på samme sted.",
+      "unitOfAnalysis": {
+        "unit": "Jernbanetorget 2 som administrasjons- og passasjerbygg",
+        "boundary": "Kontor og passasjerfunksjoner i huset og dokumentert tilknytning til havn; ikke hele NALs flåte eller regnskap.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1919",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Administrasjonsbygget ble tatt i bruk i 1919. Rederiets oppstart i 1910 og tidligere kaier er bakgrunn, mens hotellet dokumenterer senere bruk."
+        },
+        "sourceIds": [
+          "source_amerikalinjen_kommune",
+          "source_amerikalinjen_byleksikon",
+          "source_amerikalinjen_hotell"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Den Norske Amerikalinje",
+          "roleOrInterest": "Organiserte transport og drift fra administrasjonslokalene.",
+          "economicPosition": "Rederiet kontrollerte de kommersielle tjenestene og investerte i eget administrasjonsbygg.",
+          "sourceIds": [
+            "source_amerikalinjen_kommune",
+            "source_amerikalinjen_byleksikon"
+          ]
+        },
+        {
+          "name": "Passasjerer og kontoransatte",
+          "roleOrInterest": "Reisende leverte bagasje; ansatte organiserte tjenester i kontor og ventehall.",
+          "economicPosition": "Brukere av transporttjenester og arbeidstakere i den landbaserte virksomheten.",
+          "sourceIds": [
+            "source_amerikalinjen_kommune"
+          ]
+        },
+        {
+          "name": "Dagens hotell og gjester",
+          "roleOrInterest": "Tilbyr og benytter overnatting, servering og møtelokaler på samme adresse.",
+          "economicPosition": "Ny tjenestevirksomhet; ikke en videreført transatlantisk passasjerrute.",
+          "sourceIds": [
+            "source_amerikalinjen_hotell"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Kontorlokaler, ventehall og arbeidskraft knyttet til passasjerhåndteringen.",
+            "sourceIds": [
+              "source_amerikalinjen_kommune"
+            ]
+          },
+          {
+            "statement": "Kapital fra det etablerte rederiet muliggjorde administrasjonsbygget.",
+            "sourceIds": [
+              "source_amerikalinjen_byleksikon"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Administrativ koordinering og håndtering av reisende og bagasje, med sjøtransporten som separat ledd.",
+          "sourceIds": [
+            "source_amerikalinjen_kommune",
+            "source_amerikalinjen_byleksikon"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Tilgang til rederiets passasjertjenester før avreise; senere hotell- og møtetjenester.",
+            "sourceIds": [
+              "source_amerikalinjen_kommune",
+              "source_amerikalinjen_hotell"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Funksjonene er dokumentert, men verdiskaping, lønn og kostnader for denne bygningen kan ikke skilles ut fra selskapets samlede drift.",
+          "sourceIds": [
+            "source_amerikalinjen_kommune",
+            "source_amerikalinjen_byleksikon"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_logistikk_og_verdikjedeanalyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Skille mellom administrasjonsbygg åpnet 1919, Vippetangkaia fra 1915 og Utstikker 1 fra 1925.",
+        "unit": "dokumenterte ledd og funksjonsskift",
+        "period": "1915–1925, med senere hotellbruk som kontrast",
+        "comparability": "Funksjonene kan ordnes geografisk og kronologisk, men hotellovernatting og sjøtransport er ikke like økonomiske måleenheter.",
+        "dataLimitations": "Ingen stedsspesifikke regnskap, bagasjevolum, lønnsserier eller mål for kaiflyttingens effekt.",
+        "sourceIds": [
+          "source_amerikalinjen_kommune",
+          "source_amerikalinjen_byleksikon",
+          "source_amerikalinjen_hotell"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "NAL finansierte og tok i bruk egne kontorer; amerikanske myndigheter regulerte innvandringen fra 1921. Dagens hotelltilbud er separat.",
+        "laborPosition": "Kontor- og passasjerbetjening knyttet til transport; kildene oppgir ikke konkrete lønnssatser eller arbeidsavtaler for huset.",
+        "beneficiaries": [
+          "Reisende kunne forberede sjøferden i rederiets publikumslokaler.",
+          "Rederiet fikk et samlet sted for administrativt arbeid."
+        ],
+        "costRiskBearers": [
+          "Rederiet bar investerings- og markedsrisiko for transportvirksomheten.",
+          "Reisende og ansatte kunne påvirkes av endret rute- og markedstilbud; fordelingen er ikke tallfestet."
+        ],
+        "sourceIds": [
+          "source_amerikalinjen_kommune",
+          "source_amerikalinjen_byleksikon",
+          "source_amerikalinjen_hotell"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Innreisekvoter fra 1921 og konjunkturendringer reduserte markedet for passasjerfart. Kildene beskriver tilpasning til Canada og cruise, ikke et isolert tap ved kontorbygget.",
+          "sourceIds": [
+            "source_amerikalinjen_byleksikon"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen av de kontrollerte kildene måler stedsspesifikke miljø- eller tredjepartskostnader."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Kommunens bygningsformidling dokumenterer funksjoner; byleksikonet gir rederiets tidslinje og kaiene; hotellets kontaktside dokumenterer ny bruk.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Stedets funksjonsskifter kan dokumenteres. Kildene viser markedstilpasning, men isolerer ikke byggets bidrag til resultat eller årsaken til alle flyttingene.",
+        "alternativeExplanations": [
+          "Kaikapasitet, skipsstørrelse, konkurranse og endret etterspørsel kan ha påvirket de ulike bruksvalgene."
+        ],
+        "uncertainty": "Kildene gir ikke en kvantitativ kontrafaktisk sammenligning av lokalisering eller driftsresultater.",
+        "sourceIds": [
+          "source_amerikalinjen_kommune",
+          "source_amerikalinjen_byleksikon",
+          "source_amerikalinjen_hotell"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "mixed",
+    "statement": "Amerikalinjen tilbyr hotell, servering og arrangementer på Jernbanetorget 2. Den tidligere rederiadministrasjonen er ikke i drift her.",
+    "originalEconomicRoleRelationship": "Bygningen gjenbrukes til gjestetjenester, mens den historiske maritime identiteten ikke innebærer videreføring av rederidriften.",
+    "checkedAt": "2026-12-28",
+    "sourceIds": [
+      "source_amerikalinjen_hotell"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset retting av PlaceCard og kildegrunnlag. Ingen ny fullquiz eller QuizCard i denne endringen."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Datoer og kaienes rekkefølge er kontrollert; ingen nye separate kronologi- eller storyfiler publiseres."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].comparisonAndCausality"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny fullquiz eller QuizCard er del av den avgrensede tekstrettingen."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Ingen separat kronologi eller Story produseres i denne revisjonen."
+    }
+  },
+  "review": {
+    "reviewer": "History Go Næringsliv redaksjonell kontroll",
+    "reviewedAt": "2026-12-28",
+    "notes": "Tre kontrollerte kilder med tydelig skille mellom administrasjonsbygg, havn og nåværende hotell. Ingen nye koordinater, bilder eller kvantitative påstander. A–F gjelder avgrenset rapport, ikke fullført sted."
+  }
+}

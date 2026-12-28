@@ -2,31 +2,50 @@
 body.hg-app .app-footer #hgAreaPortalButton{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;gap:5px;padding:0 6px;border:0;background:transparent;color:#f6c800;font:750 12px/1 system-ui;white-space:nowrap;pointer-events:auto;cursor:pointer}
 #hgAreaPortalButton svg{width:24px;height:24px;flex:none}
 #hgAreaPortalButton:focus-visible,.hg-area-dialog :is(button,a,select):focus-visible{outline:2px solid #f6c800;outline-offset:2px}
-.hg-area-dialog{box-sizing:border-box;width:min(720px,calc(100% - 20px));max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;padding:18px;color:#f8f8f1;background:#101010;border:1px solid #454545;border-radius:16px;font:16px/1.5 system-ui;color-scheme:dark}
+.hg-area-dialog{box-sizing:border-box;width:min(780px,calc(100% - 20px));max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;padding:22px;color:#f8f8f1;background:#101010;border:1px solid #454545;border-radius:20px;font:16px/1.5 system-ui;color-scheme:dark}
 .hg-area-dialog::backdrop{background:#000a}
 .hg-area-dialog h1,.hg-area-dialog h2,.hg-area-dialog h3{color:#f8f8f1;margin:0 0 8px}
-.hg-area-dialog h1{font-size:30px}.hg-area-dialog h2{font-size:20px}.hg-area-dialog h3{font-size:17px}
-.hg-area-dialog p{margin:8px 0;color:#ddd}
+.hg-area-dialog h1{font-size:32px;letter-spacing:-.04em}.hg-area-dialog h2{font-size:22px;letter-spacing:-.02em}.hg-area-dialog h3{font-size:19px;line-height:1.28;letter-spacing:-.015em}
+.hg-area-dialog p{margin:8px 0;color:#d5d5d0}
 .hg-area-header,.hg-area-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .hg-area-toolbar{justify-content:flex-start}
-.hg-area-dialog button,.hg-area-dialog select{min-height:44px;padding:8px 12px;border:1px solid #555;border-radius:8px;color:inherit;background:#171717;font:inherit;cursor:pointer}
-.hg-area-dialog button[aria-pressed=true]{border-color:#f6c800;color:#f6c800}
-.hg-area-dialog a{color:#f6c800;text-decoration:underline}
-.hg-area-dialog section{padding:18px 0;border-top:1px solid #393939;margin-top:14px}
-.hg-area-event{padding:12px 0;border-bottom:1px solid #333}
-
+.hg-area-dialog button,.hg-area-dialog select{min-height:44px;padding:8px 12px;border:1px solid #484848;border-radius:10px;color:inherit;background:#1b1b1b;font:inherit;cursor:pointer}
+.hg-area-dialog button[aria-pressed=true]{border-color:#f6c800;background:#302b15;color:#f6d75a}
+.hg-area-dialog a{color:#c8c9c4;text-decoration:underline;text-decoration-color:#797b75;text-underline-offset:3px}
+.hg-area-dialog a:hover{color:#fff}
+.hg-area-dialog section{padding:20px 0;border-top:1px solid #363636;margin-top:16px}
+.hg-area-event{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px;margin:10px 0;background:#191919;border:1px solid #343434;border-radius:14px;min-width:0}
+.hg-area-event.hg-area-has-image{grid-template-columns:minmax(0,132px) minmax(0,1fr);align-items:start}
+.hg-area-card-body{min-width:0;overflow-wrap:anywhere}
+.hg-area-card-body h3{margin:4px 0 6px}
+.hg-area-card-body .hg-area-card-category{font-size:11px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#b3b5ad;margin:0}
+.hg-area-card-body .hg-area-card-meta{color:#bdbfb8;font-size:14px;line-height:1.35;margin:4px 0 8px}
+.hg-area-card-body .hg-area-card-note{font-size:13px;color:#bdbfb8}
+.hg-area-card-body .hg-area-description{font-size:15px;line-height:1.48;margin:8px 0;color:#deded8}
+.hg-area-description-collapsed{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.hg-area-dialog .hg-area-description-toggle{min-height:36px;font-size:13px;padding:3px 8px;background:none;border:0;color:#d4d5ce;text-decoration:underline;text-underline-offset:3px;margin-left:-8px}
+.hg-area-card-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:8px}
+.hg-area-dialog .hg-area-event-source{font-size:13px;line-height:1.35;font-weight:500;display:inline-flex;align-items:center;gap:4px;min-height:32px;color:#bfc2ba;overflow-wrap:anywhere}
+.hg-area-event-source::after{content:"";width:8px;height:8px;flex:none;border-top:1px solid currentColor;border-right:1px solid currentColor;background:linear-gradient(to bottom right,transparent 45%,currentColor 47%,currentColor 53%,transparent 55%);text-decoration:none}
+.hg-area-dialog .hg-area-news-title{color:#f8f8f1;text-decoration:none;font-size:inherit;font-weight:700}
+.hg-area-dialog .hg-area-news-title:hover{text-decoration:underline}
+.hg-area-venue-image{margin:0;min-width:0}
+.hg-area-venue-image img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#222;border-radius:9px}
+.hg-area-venue-image figcaption{font-size:11px;line-height:1.3;color:#c1c2bc;margin-top:5px;overflow-wrap:anywhere}
+.hg-area-image-credit{display:block;font-size:10px;color:#aeb0a8;margin-top:3px}
+.hg-area-dialog .hg-area-image-credit-link{font-size:inherit;font-weight:400;color:inherit}
 .hg-area-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
-.hg-area-nav button{color:#f6c800;padding:8px 4px;font-weight:700}
-.hg-area-event a{font-size:18px;font-weight:700}
-
+.hg-area-nav button{color:#e2e2dc;padding:8px 4px;font-weight:650}
 #hgAreaPortalButton [data-hg-area-event-count]{color:#101010;background:#f6c800;border-radius:10px;font:700 11px/1 system-ui;min-width:18px;padding:4px;box-sizing:border-box;text-align:center}
 #hgAreaPortalButton [data-hg-area-event-count][hidden],.hg-area-toolbar button[hidden]{display:none}
 .hg-area-toolbar button:disabled{opacity:.5;cursor:default}
-
-/* Keep each localized filter label with its select and allow the pair to wrap. */
-.hg-area-dialog section > label{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:0 12px 8px 0;flex-wrap:wrap}
+.hg-area-dialog section > label{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:0 12px 8px 0;flex-wrap:wrap;color:#d0d1ca;font-size:14px}
 .hg-area-dialog section > label select{max-width:100%;min-width:0}
 @media (max-width:480px){
+  .hg-area-dialog{padding:14px}
   .hg-area-dialog section > label{display:flex;margin-right:0;justify-content:space-between}
   .hg-area-dialog section > label select{flex:1 1 auto}
+  .hg-area-event{padding:12px;gap:10px}
+  .hg-area-event.hg-area-has-image{grid-template-columns:minmax(0,88px) minmax(0,1fr)}
+  .hg-area-dialog h3{font-size:17px}
 }

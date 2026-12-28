@@ -17,7 +17,7 @@ const badges = new Set(read('data/badges/natur.json').sub);
 const city = read('data/cities/criciuma/manifest.json');
 for (const p of places) {
   assert(!Object.prototype.hasOwnProperty.call(p, 'rounds'), `${p.id} skal bruke kategoriens canonical naturprofil`);
-  assert(!Object.prototype.hasOwnProperty.call(p, 'people'), `${p.id} skal ikke ha tom people-rundingsoverstyring`);
+  assert(!Object.prototype.hasOwnProperty.call(p, 'people') || (Array.isArray(p.people) && p.people.length>0), `${p.id} skal ikke ha tom people-rundingsoverstyring`);
   assert(p.tasks_profile?.tasks?.length >= 3, `${p.id} mangler konkrete oppgaver`);
   assert(p.nature_profile?.themes?.length >= 4, `${p.id} mangler naturprofil`);
   assert(p.underbadge_ids.length >= 8 && p.underbadge_ids.every(id => badges.has(id)), `${p.id} bruker ugyldige naturmerker`);
@@ -42,6 +42,15 @@ assert.deepStrictEqual(evidence.slice(0,2).map(e => e.evidenceStatus), ['applied
 assert(evidence.slice(2).every(e => e.coordinateDecision === 'needs_geometry' && e.decision.canBecomeVerified === false));
 assert(storyManifest.files.some(x => x.path === 'data/stories/stories_criciuma_natur_completion_batch1.json'));
 assert(lexManifest.files.includes(lexPath));
-assert.deepStrictEqual(city.coordinateStatus, { needsSource: 48, verified: 2 });
-assert.strictEqual(city.places.count, 50);
+// MuZoo split: independently count the city-owned canonical coordinate statuses.
+const allOwners=city.places.files.map(read);
+assert.strictEqual(city.places.count,51);
+assert.deepStrictEqual(city.coordinateStatus,{needsSource:21,verified:30});
+assert.equal(allOwners.filter(p=>['verified','verified_geometry'].includes(p.coordStatus)).length,30);
+assert.equal(allOwners.filter(p=>!['verified','verified_geometry'].includes(p.coordStatus)).length,21);
+const digital=new Set(city.runtimeIntegration.digitalPlaceIds);
+assert.equal(digital.size,43);
+assert(digital.has('criciuma_museu_zoologia_parque_das_nacoes'));
+assert(!digital.has('criciuma_museu_zoologia'));
+assert(allOwners.filter(p=>digital.has(p.id)).every(p=>p.physicalVisitDisabled));
 console.log('Criciúma nature completion batch OK');

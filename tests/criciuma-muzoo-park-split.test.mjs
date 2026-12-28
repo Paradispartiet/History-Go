@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import { validatePeopleClaimsDocument } from '../tools/audit-people-profile-canonical.mjs';
+const park='criciuma_museu_zoologia_parque_das_nacoes', campus='criciuma_museu_zoologia', person='morgana_cirimbelli_gaidzinski';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const city=read('data/cities/criciuma/manifest.json');
+const owner=id=>read('data/places/by/america/brazil/criciuma/places_criciuma_03/'+id+'.json');
+const runtime=id=>read('data/runtime/place-open/'+id+'.json');
+test('two distinct MuZoo owners preserve old ID and physical lock, park is the only new admitted digital owner',()=>{
+ const p=owner(park),c=owner(campus);assert.notEqual(p.id,c.id);
+ assert.equal(city.places.count,51);
+ assert.equal(new Set(city.runtimeIntegration.digitalPlaceIds).size,43);
+ assert.ok(city.runtimeIntegration.digitalPlaceIds.includes(park));assert.ok(!city.runtimeIntegration.digitalPlaceIds.includes(campus));
+ assert.equal(p.physicalVisitDisabled,true);assert.equal(c.physicalVisitDisabled,true);
+ assert.equal(p.coordRole,'building_center');assert.equal(p.coordStatus,'verified');
+ assert.notEqual(p.lat,c.lat);assert.notEqual(p.lon,c.lon);
+ assert.equal(runtime(park).place.physicalVisitDisabled,true);
+ assert.ok(!fs.existsSync('data/runtime/place-open/'+campus+'.json'));
+});
+test('founder preserves campus primary relationship, exact source-reviewed portrait, education, evidence and PT source parity',()=>{
+ const canonical=read('data/people/by/america/brazil/criciuma/people_criciuma.json').find(x=>x.id===person);
+ assert.equal(canonical.placeId,campus);assert.ok(canonical.places.includes(park));assert.ok(canonical.places.includes(campus));
+ assert.deepEqual(runtime(park).people.find(x=>x.id===person),canonical);
+ const claims=read(canonical.claimsFile);assert.deepEqual(validatePeopleClaimsDocument(claims,canonical,{claimsPath:canonical.claimsFile}),[]);
+ const m=canonical.imageMeta;assert.equal(m.mediaType,'editorial_illustration');assert.equal(m.background,'transparent');
+ for(const f of [canonical.image,canonical.cardImage])assert.equal(crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),m.assetSha256);
+ const t=read('data/i18n/content/people/pt.json').entries[person];
+ assert.deepEqual(t.source,Object.fromEntries(Object.keys(t.source).map(k=>[k,canonical[k]])));
+ assert.equal(t.translation.education.length,canonical.education.length);
+ assert.equal(m.license,'CC BY 4.0');assert.match(m.disclosure,/ikke fotografi/);
+});

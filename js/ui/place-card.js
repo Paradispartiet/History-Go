@@ -1695,7 +1695,11 @@ if (!card) return;
     else card.style.removeProperty("--pc-editorial-badge-accent");
   }
 
-  const categoryLabel = (window.CATEGORY_LIST || []).find(c => String(c?.id || "").trim() === String(place.category || "").trim())?.name || place.category || "";
+  const canonicalCategoryLabel = (window.CATEGORY_LIST || []).find(c => String(c?.id || "").trim() === String(place.category || "").trim())?.name || place.category || "";
+  // Translate only this Criciúma display label before the epoch renderer appends years.
+  const categoryLabel = window.HG_I18N?.getLang?.() === "pt" && /^criciuma_[a-z0-9_]+$/.test(String(place?.id || ""))
+    ? tUI("ui.criciuma.place.header.category." + String(place.category || "").trim(), canonicalCategoryLabel)
+    : canonicalCategoryLabel;
   const sportProfile = /** @type {any} */ ((place?.category === "sport" && place?.sport_profile && typeof place.sport_profile === "object") ? place.sport_profile : null);
   if (metaEl) {
     const metaLines = [categoryLabel];
@@ -1896,8 +1900,9 @@ if (peopleEl) {
     const label = [r?.label, r?.title, r?.name].map(readableValue).find(Boolean) || "";
     const placeName = readableValue(place?.name) || "";
     const title = label || ((aName && bName) ? `${aName} ↔ ${bName}` : ((placeName && bName) ? `${placeName} ↔ ${bName}` : ""));
-    const meta = relationMetaValue(r);
-    const chip = relationChipValue(r);
+    const localizedRelation = window.HG_I18N?.personRelationDisplay?.(r);
+    const meta = localizedRelation?.why || relationMetaValue(r);
+    const chip = localizedRelation?.typeLabel || relationChipValue(r);
 
     const key = String(r?.id || "").trim() || [
       String(r?.fromId || r?.from_id || r?.sourceId || r?.source_id || "").trim(),

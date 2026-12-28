@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_centro_cultural_jorge_zanatta",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_06/criciuma_centro_cultural_jorge_zanatta.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "previousOwnerBlob": "9b07e1db3872e36d4a89a816ddb05c64d92769b6",
+  "previousCoordinate": {
+    "lat": -28.67915,
+    "lon": -49.37065,
+    "r": 70,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_rejected_legacy_point:zanatta_official_link_and_named_cultural_site",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Det gamle kandidatpunktet ligger om lag 510 meter fra kulturstiftelsens punkt som den kommunale turistportalen lenker til, og utenfor det kartlagte kulturområdet. Tallene beholdes kun for revisjon. Ingen verifisert publikumsdør eller trinnfri rute, og ingen deling av koordinat med biblioteket eller arkivet."
+  },
+  "currentCoordinate": {
+    "lat": -28.6759165,
+    "lon": -49.36697093,
+    "r": 70,
+    "coordStatus": "verified",
+    "coordSource": "Overture Maps 2026-12-16.0 building 838f0888-0838-497f-91cb-7d2d2bb23a59 (Google Open Buildings ODbL); OSM way 1219028623 v2 navngitt FCC institusjonspark, kommunal identitet og Observatório 2018 figur 1–3.",
+    "coordType": "building_center",
+    "coordNote": "Digitalt arealveid sentrum i SIRGAS 2000 / UTM 22S av det identifiserte H-formede hovedbyggets modellerte takpolygon. Observatório 2018 viser særskilt H-formet hovedbygg mot Rua Coronel Pedro Benedet og separat rektangulær bakbygning; disse formene samsvarer med to ulike Overture-polygoner i ni kontrollerte Esri-fliser. Det valgte hovedbygget ligger helt innenfor navngitt FCC-institusjonspark (OSM), men parkpolygonet og IBGE-adressepunktet brukes ikke som bygningsgeometri. Tidligere punkt lå ca. 508 m feil. Ikke inngang, oppmålt eiendomsgrense, gangrute eller GPS-innsjekk. Fysisk besøk sperret, radius uendret."
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "identity": {
+    "identityStatus": "resolved",
+    "name": "Centro Cultural Jorge Zanatta",
+    "sourceAddressOrLocality": "Rua Coronel Pedro Benedet 269, Centro, Criciúma"
+  },
+  "scope": "Existing digital-only place: exact independently identified main building H-shaped modeled footprint, no physical access, new city enrollment, GPS, radius, content or runtime logic changes.",
+  "decision": {
+    "canBecomeVerified": true,
+    "reason": "Municipal identity says FCC headquarters is the historical Centro Cultural building. Named FCC OSM park is only institutional-area context; it encloses two distinct building footprints. Independent municipal 2018 plan and named aerial distinguish the elongated rectangular rear building from the H-shaped center; actual Esri aerial confirms both. Exact separate Overture H-footprint selected by shape, location and orientation, not nearest or park midpoint."
+  },
+  "sourceResponseSha256": "d213be8689166f5cd1ad1ecdf169b192b2d0225296156f5e8748700ba587e4cb",
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/1219028623",
+      "role": "named FCC institution area; leisure=park, not a building outline or door; confirms site only",
+      "version": "2",
+      "sha256": "d213be8689166f5cd1ad1ecdf169b192b2d0225296156f5e8748700ba587e4cb",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/18",
+      "role": "municipal source identifies Centro Cultural Jorge Zanatta historic building as administrative headquarters of FCC at Rua Cel Pedro Benedet 269"
+    },
+    {
+      "url": "https://www.fcc.criciuma.sc.gov.br/noticia/FCC-divulga-lista-de-aprovados-do-Edital-de-Oficinas-Culturais/15557",
+      "role": "municipal FCC confirms institution headquartered in named historical casarao at exact address 269"
+    },
+    {
+      "url": "https://oscriciuma.org.br/relatorios/openArquivo?i_arquivo_relatorio=489#page=6",
+      "role": "actual 2018 report p6 figure1 labeled historical aerial, p7 figure2 plan shows two separate buildings (H main, rectangular rear), figure3 facade; visually inspected, no pixels copied",
+      "sha256": "e988270ae6980b632798fe014b4147c2c6556dac3073fd1fe102f9c605a08e8e"
+    },
+    {
+      "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00072-75bf52b0-4870-5669-94c7-13ec11674428-c000.zstd.parquet",
+      "role": "actual Overture selected single feature from rowgroup123; H-shaped main footprint identified independently of named-principal-area, separate rectangular annex and other candidates rejected; hash selected JSON",
+      "sha256": "4e2d9a3fa5fa36983975b3cad183119990785a3900cdb1a22451942d4feec53e",
+      "attribution": "© Overture Maps Foundation contributors, Google Open Buildings ODbL-1.0, GERS 838f0888-0838-497f-91cb-7d2d2bb23a59"
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "role": "actual 9/9 Esri z18 tiles, FCC park/three actual Overture features compared; separate rear rectangle and H front geometry visible; no source pixels copied",
+      "sha256": "6a44fb789da85ad24d18a7c462756d92d24a18107ea8bce079992cbfe172aeab"
+    },
+    {
+      "url": "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/42_SC/4204608_CRICIUMA.zip",
+      "role": "record 69543753 generic public Casa da Cultura/FCC street address at 269; municipality distinguishes FCC administrative center from historical Casa da Cultura Praça Nereu Ramos 50. Address point 33m away from chosen centroid, not building identity by itself and never entrance",
+      "sha256": "f223f390bab1ab4868315cf81753b7764b77dabbb9fad553edcc5acfcc733fef"
+    }
+  ],
+  "geometryEvidence": {
+    "id": "838f0888-0838-497f-91cb-7d2d2bb23a59",
+    "rowgroup": 123,
+    "sources": [
+      {
+        "property": "",
+        "dataset": "Google Open Buildings",
+        "license": "ODbL-1.0",
+        "record_id": "583G8JFM+J6J9",
+        "update_time": null,
+        "confidence": 0.9135,
+        "between": null,
+        "provider": "google",
+        "resource": "open_buildings",
+        "version": "2024-04-16"
+      }
+    ],
+    "centroidLatLon": [
+      -28.6759165,
+      -49.36697093
+    ],
+    "areaSqM": 761.0117513843936,
+    "centroidInside": true,
+    "footprintInsideNamedInstitution": true,
+    "verticesLonLat": [
+      [
+        -49.3671138,
+        -28.6761165
+      ],
+      [
+        -49.3669583,
+        -28.675989
+      ],
+      [
+        -49.3669193,
+        -28.676026
+      ],
+      [
+        -49.3668516,
+        -28.6759705
+      ],
+      [
+        -49.3668906,
+        -28.6759335
+      ],
+      [
+        -49.3668128,
+        -28.6758696
+      ],
+      [
+        -49.3667946,
+        -28.6758869
+      ],
+      [
+        -49.3667254,
+        -28.6758301
+      ],
+      [
+        -49.3668812,
+        -28.6756823
+      ],
+      [
+        -49.3669505,
+        -28.675739
+      ],
+      [
+        -49.3668844,
+        -28.6758017
+      ],
+      [
+        -49.3671139,
+        -28.6759898
+      ],
+      [
+        -49.3671799,
+        -28.6759272
+      ],
+      [
+        -49.3672515,
+        -28.6759859
+      ],
+      [
+        -49.3671138,
+        -28.6761165
+      ]
+    ],
+    "oldDistanceM": 507.6761773613034,
+    "ibgeDistanceM": 33.10127191807609,
+    "osmFeatureType": "institutional park boundary, not building",
+    "osmWayId": 1219028623,
+    "osmWayVersion": 2,
+    "osmAreaGeometry": {
+      "wayId": 1219028623,
+      "version": 2,
+      "centroid": [
+        -28.675829107633056,
+        -49.36694008289591
+      ],
+      "area": 5943.420025851006,
+      "ring": [
+        [
+          -49.3669567,
+          -28.6763088
+        ],
+        [
+          -49.3663692,
+          -28.6758461
+        ],
+        [
+          -49.3669354,
+          -28.6753431
+        ],
+        [
+          -49.3675052,
+          -28.6758244
+        ],
+        [
+          -49.3669567,
+          -28.6763088
+        ]
+      ]
+    },
+    "rejectedRearBuilding": "96a1f2e4-45db-4d21-8d16-faa51d42784a",
+    "rejectedNearbyFootprint": "959bab43-20d6-4c83-9a52-90cf144a8112",
+    "projection": "EPSG:31982",
+    "selectedCaptureSha256": "4e2d9a3fa5fa36983975b3cad183119990785a3900cdb1a22451942d4feec53e",
+    "overlaySha256": "6a44fb789da85ad24d18a7c462756d92d24a18107ea8bce079992cbfe172aeab",
+    "tiles": [
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152882/95123",
+        "sha256": "7aeb2a345172e9c79f5f7896e4a898f81cb4e80e40cb5b682e7803f6714ccaf1"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152883/95123",
+        "sha256": "45132802fb6e7188b0d38ece187b90bffcc8555600ed5e7d29ae07ef14bfe7ca"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152884/95123",
+        "sha256": "e02988a53619ce2c4a603545d5734356bedaeb56893e3372617419286f62a6d9"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152882/95124",
+        "sha256": "6090322bcaa1c198e38d897dc5a032a75da2afedb06ccb1bb28cfc3c7b85146a"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152883/95124",
+        "sha256": "d62183e132bf40bf85133233f5cbfb2d359642cee14ee16dc0e99c4a124e6d91"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152884/95124",
+        "sha256": "76cd8112b3cf2906930973d04b54669e7be3dc44da870b80b286c775f78a4469"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152882/95125",
+        "sha256": "0253415d437cec79c243ac0fd175014e0e4d81400478161b8888332d78f134b0"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152883/95125",
+        "sha256": "86e6692965ddcca5c33e3540ce57bdd332b9626c57ff35507f11a22b9eaf59ee"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152884/95125",
+        "sha256": "eca49262884ce0d173a1cad41a1c12ff979feaa37905456d7db8477380ab135a"
+      }
+    ],
+    "sourceRowGroup": 123
+  },
+  "limits": [
+    "OSM way is institution park not building; exact independently identified H-shaped Overture roofprint is modeled, not survey. Rectangular rear building and near road footprints rejected.",
+    "No access, door, walking route, or GPS claim; physicalVisitDisabled remains true and radius unchanged. Source plan/aerial pixels not stored or published."
+  ]
+}

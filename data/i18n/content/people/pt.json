@@ -1185,6 +1185,100 @@
         ],
         "works": []
       }
+    },
+    "morgana_cirimbelli_gaidzinski": {
+      "source": {
+        "id": "morgana_cirimbelli_gaidzinski",
+        "name": "Morgana Cirimbelli Gaidzinski",
+        "category": "natur",
+        "cityId": "criciuma",
+        "placeId": "criciuma_museu_zoologia",
+        "places": [
+          "criciuma_museu_zoologia",
+          "criciuma_unesc",
+          "criciuma_museu_zoologia_parque_das_nacoes"
+        ],
+        "source_urls": [
+          "https://viva.criciuma.sc.gov.br/pontosturisticos",
+          "https://www.unesc.net/",
+          "https://www.dcc.unesc.net/es/noticias/postagem/museu-de-zoologia-unesc-inaugura-unidade-inedita-no-parque-das-nacoes",
+          "https://www.lasicom.unesc.net/es/noticias/postagem/museu-de-zoologia-da-unesc-lanca-cartilha-para-guiar-visitas-educativas-no-parque-das-nacoes",
+          "https://visite.museus.gov.br/author/museudezoologia/?post_type%5B0%5D=post&post_type%5B1%5D=tnc_col_14_item",
+          "https://visite.museus.gov.br/instituicoes/museu-de-zoologia-professora-morgana-cirimbelli-gaidzinski-universidade-do-extremo-sul-catarinense/",
+          "https://viva.criciuma.sc.gov.br/pontoturistico/39",
+          "https://promosaikchildren.com/wp-content/uploads/2020/11/Vitorino.pdf#page=33"
+        ],
+        "tags": [
+          "natur",
+          "criciuma"
+        ],
+        "year": 2002,
+        "desc": "Zoologiprofessoren grunnla UNESCs zoologimuseum i 2002, og museet fikk hennes navn i 2009.",
+        "popupDesc": "Morgana Cirimbelli Gaidzinski underviste i zoologi ved UNESC fra 1991. Fra 1993 ble museumssamlingen bygd opp med utgangspunkt i zoologiundervisningen hennes. Hun etablerte zoologimuseet i 2002, og i 2009 fikk museet hennes navn. Hun utviklet miljøundervisningsprosjektet Bicho que Educa, som mottok Darcy Ribeiro-prisen i 2008. I 2017 publiserte hun et veiledningshefte for lærere som forbereder museumsbesøk. Criciúmas kommunale museumsomtale knytter også navnet hennes til parkavdelingen med Recanto das Aves.",
+        "kindLabel": "Zoologiprofessor og museumsgrunnlegger",
+        "education": [
+          "FUCRI: naturvitenskap, med fordypning i biologi (1984)",
+          "FUCRI: videreutdanning i naturfagundervisning (1992)",
+          "Universidade Federal de Santa Catarina: mastergrad i geografi, naturressurser (2001)"
+        ]
+      },
+      "translation": {
+        "desc": "Professora de zoologia que fundou o Museu de Zoologia da UNESC em 2002; em 2009 o museu recebeu seu nome.",
+        "popupDesc": "Morgana Cirimbelli Gaidzinski começou a lecionar zoologia na UNESC em 1991. A partir de 1993, o acervo do museu foi sendo constituído com base em suas aulas de zoologia. Ela fundou o museu em 2002, e em 2009 a instituição recebeu seu nome. Desenvolveu o projeto de educação ambiental Bicho que Educa, premiado com o Prêmio Darcy Ribeiro em 2008. Em 2017, publicou uma cartilha para professores que preparam visitas ao museu. A descrição municipal de Criciúma também associa seu nome à unidade do parque com o Recanto das Aves.",
+        "kindLabel": "Professora de zoologia e fundadora do museu",
+        "education": [
+          "FUCRI: Ciências, com habilitação em Biologia (1984)",
+          "FUCRI: especialização em Ensino de Ciências (1992)",
+          "Universidade Federal de Santa Catarina: mestrado em Geografia, Recursos Naturais (2001)"
+        ]
+      }
+    }
+  },
+  "relations": {
+    "criciuma_rel_morgana_cirimbelli_gaidzinski_criciuma_museu_zoologia": {
+      "source": {
+        "id": "criciuma_rel_morgana_cirimbelli_gaidzinski_criciuma_museu_zoologia",
+        "personId": "morgana_cirimbelli_gaidzinski",
+        "placeId": "criciuma_museu_zoologia",
+        "type": "hovedtilknytning",
+        "why": "Professor og navneperson for zoologimuseet, knyttet til biologisk mangfold, samlingsarbeid og miljøundervisning.",
+        "source": "https://viva.criciuma.sc.gov.br/pontosturisticos",
+        "cityId": "criciuma"
+      },
+      "translation": {
+        "why": "Professora que dá nome ao Museu de Zoologia, vinculada à biodiversidade, ao trabalho com coleções e à educação ambiental.",
+        "typeLabel": "Vínculo principal"
+      }
+    },
+    "criciuma_rel_morgana_cirimbelli_gaidzinski_criciuma_unesc": {
+      "source": {
+        "id": "criciuma_rel_morgana_cirimbelli_gaidzinski_criciuma_unesc",
+        "personId": "morgana_cirimbelli_gaidzinski",
+        "placeId": "criciuma_unesc",
+        "type": "sekundaer_tilknytning",
+        "why": "Professor og navneperson for zoologimuseet, knyttet til biologisk mangfold, samlingsarbeid og miljøundervisning.",
+        "source": "https://viva.criciuma.sc.gov.br/pontosturisticos",
+        "cityId": "criciuma"
+      },
+      "translation": {
+        "why": "Professora que dá nome ao Museu de Zoologia, vinculada à biodiversidade, ao trabalho com coleções e à educação ambiental.",
+        "typeLabel": "Vínculo secundário"
+      }
+    },
+    "criciuma_rel_morgana_cirimbelli_gaidzinski_criciuma_museu_zoologia_parque_das_nacoes": {
+      "source": {
+        "id": "criciuma_rel_morgana_cirimbelli_gaidzinski_criciuma_museu_zoologia_parque_das_nacoes",
+        "personId": "morgana_cirimbelli_gaidzinski",
+        "placeId": "criciuma_museu_zoologia_parque_das_nacoes",
+        "type": "sekundaer_tilknytning",
+        "why": "UNESCs omtale av parkavdelingens åpning og undervisningsprogram dokumenterer Morgana Cirimbelli Gaidzinski som museets koordinator og formidler av fugleprosjektet.",
+        "source": "https://www.dcc.unesc.net/es/noticias/postagem/museu-de-zoologia-unesc-inaugura-unidade-inedita-no-parque-das-nacoes",
+        "cityId": "criciuma"
+      },
+      "translation": {
+        "why": "Os relatos da UNESC sobre a abertura da unidade no parque e seu programa educativo documentam Morgana Cirimbelli Gaidzinski como coordenadora do museu e responsável pela divulgação do projeto sobre aves.",
+        "typeLabel": "Vínculo secundário"
+      }
     }
   }
 }

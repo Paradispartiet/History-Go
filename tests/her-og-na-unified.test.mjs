@@ -19,3 +19,29 @@ test('place, city, category and explicit near scope use same canonical data, no 
 test('map opens selected city and unknown city shows selected place without claiming Oslo',async()=>{const {w,doc,dom}=setup({initial:'unknown'});try{doc.getElementById('hgAreaPortalButton').click();await pause();let d=doc.getElementById('hgAreaPortal');assert(d.textContent.includes('Arrangement Ukjent by'));assert(!d.textContent.includes('Arrangement Barcode'));assert(scope(doc,'Hele byen').disabled);d.close();const card=doc.getElementById('placeCard');card.setAttribute('aria-hidden','true');w.HGPos={getLocationOverride:()=>({cityId:'lisboa'})};doc.getElementById('hgAreaPortalButton').click();await pause();assert.match(d.querySelector('h1').textContent,/Lisboa/);assert(d.textContent.includes('Arrangement Lisboa A'));assert(!d.textContent.includes('Arrangement Ukjent by'));assert.equal(w.getGeoCalls(),0);}finally{dom.window.close()}});
 test('fallback embeds retain their old Events popup and Møtes if portal is missing',async()=>{const {w,doc,dom}=setup({withPortal:false});try{await pause();const b=doc.querySelector('#pcOnSiteFooter [data-hg-onsite-action="events"]');assert(b);b.click();await pause();assert.equal(w.__legacy.kind,'events');assert(doc.querySelector('#pcOnSiteFooter [data-hg-onsite-action="meet"]'));}finally{dom.window.close()}});
 test('date-only events use the selected city calendar without changing old Oslo default',()=>{const {w,dom}=setup();try{const e={id:'day',status:'upcoming',start:'2026-12-25',end:''};const now=Date.parse('2026-12-25T23:30:00Z');assert.equal(w.HGEvents.isCurrent(e,now),false);assert.equal(w.HGEvents.isCurrent(e,now,'America/Sao_Paulo'),true);assert.equal(w.HGEvents.isCurrent({...e,status:'cancelled'},now,'America/Sao_Paulo'),false);}finally{dom.window.close()}});
+
+test('editorial cards use safe local venue images, calm source class and expandable descriptions',async()=>{
+ const {w,doc,dom}=setup();
+ try{
+  const p=w.PLACES[0];p.frontImage='bilder/places/example_front.webp';p.frontImageMeta={license:'CC BY 4.0',credit:'Test photographer'};
+  const e=w.HGEvents.all[0];e.description='En lang arrangementsbeskrivelse med innhold. '.repeat(9);
+  w.HGAreaPortal.open({placeId:p.id});await pause();
+  const card=doc.querySelector('.hg-area-event');
+  assert.equal(card.querySelector('img').getAttribute('src'),'bilder/places/example_front.webp');
+  assert.equal(card.querySelector('img').getAttribute('loading'),'lazy');
+  assert.equal(card.querySelector('figcaption').firstChild.textContent,'Stedsbilde');
+  assert.equal(card.querySelector('h3').textContent,e.title);
+  const description=card.querySelector('.hg-area-description');
+  assert.equal(description.textContent,e.description);
+  const more=card.querySelector('.hg-area-description-toggle');
+  assert.equal(more.getAttribute('aria-expanded'),'false');
+  more.click();assert.equal(more.getAttribute('aria-expanded'),'true');
+  more.click();assert.equal(more.getAttribute('aria-expanded'),'false');
+  for(const a of card.querySelectorAll('a')) assert(a.classList.contains('hg-area-event-source'));
+  card.querySelector('img').dispatchEvent(new w.Event('error'));assert.equal(card.querySelector('figure'),null);
+  p.frontImage='https://host.example/external.jpg';p.image='bilder/places/../private.jpg';p.imageMeta={license:'CC BY 4.0',credit:'Credit'};
+  scope(doc,'Dette stedet').click();await pause();assert.equal(doc.querySelector('.hg-area-event img'),null);
+  p.frontImage='bilder/places/example_front.webp';p.frontImageMeta={license:'All rights reserved',credit:'Credit'};
+  scope(doc,'Dette stedet').click();await pause();assert.equal(doc.querySelector('.hg-area-event img'),null);
+ }finally{dom.window.close();}
+});

@@ -416,8 +416,9 @@ function getPersonIdFromSide(r, side /* "from" | "to" */) {
 }
 
 function renderRelationRow(r) {
-  const type  = _s(r?.type || r?.rel || r?.kind) || "kobling";
-  const why   = _s(r?.why || r?.reason || r?.desc || r?.note);
+  const view = window.HG_I18N?.personRelationDisplay?.(r);
+  const type  = view?.typeLabel || _s(r?.type || r?.rel || r?.kind) || "kobling";
+  const why   = view?.why || _s(r?.why || r?.reason || r?.desc || r?.note);
   const src   = _s(r?.source || r?.src);
 
   // 1) Støtt person↔person edges (slekt/mentor/etc)

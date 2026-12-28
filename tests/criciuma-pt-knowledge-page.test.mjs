@@ -28,10 +28,10 @@ test('source changed, wrong quiz/owner/subject or non-quiz remain canonical; NB 
  for(const entry of variants){const {d,w}=await page('pt',[entry]);try{assert.equal(w.document.querySelector('[data-knowledge-entry-id] p').textContent,entry.text);}finally{d.window.close()}}
  const {d,w,fetches}=await page('nb',[canonical]);try{assert.equal(fetches,0);assert.equal(w.document.querySelector('[data-knowledge-entry-id] p').textContent,canonical.text);}finally{d.window.close()}
 });
-test('all 893 entries are source-bound to the canonical generated registry and exact public quiz reference',()=>{
+test('all 916 entries are source-bound to the canonical generated registry and exact public quiz reference',()=>{
  const reg=JSON.parse(fs.readFileSync('data/knowledge/knowledge_units.generated.json','utf8')).units;const lookup=new Map(reg.map(x=>[x.knowledge_unit_id,x]));
  const quiz=JSON.parse(fs.readFileSync('data/i18n/content/quizzes/pt.json','utf8')).targets;
- assert.equal(rows.length,893);
+ assert.equal(rows.length,916);
  for(const [id,row] of rows){
   const canonical=lookup.get(id);assert.equal(row.subjectId,canonical.subject_id);assert.deepEqual(row.quizRefs,canonical.quiz_refs);assert.deepEqual(row.source,{title:canonical.title,summary:canonical.summary,claim:canonical.canonical_claim});
   assert.ok(row.owners.every(owner=>owner.startsWith('criciuma_')&&row.quizRefs.some(ref=>quiz[owner]?.entries?.[ref])));

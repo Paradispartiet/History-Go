@@ -37,7 +37,9 @@
     "data/quiz/by/criciuma_avenida_centenario_sets.json",
     "data/quiz/sport/criciuma_ginasio_walmir_orsi_sets.json",
     "data/quiz/natur/criciuma_rio_criciuma_sets.json",
-    "data/quiz/natur/criciuma_parque_ecologico_jose_milanese_sets.json"
+    "data/quiz/natur/criciuma_parque_ecologico_jose_milanese_sets.json",
+    "data/quiz/natur/criciuma_museu_zoologia_parque_das_nacoes_sets.json",
+    "data/quiz/historie/skanevik_kyrkjestad_sets.json"
   ],
   "sets": [
     {
@@ -7271,9 +7273,53 @@
       "set_id": "natur_criciuma_parque_ecologico_jose_milanese_set_3",
       "order": 3,
       "targetId": "criciuma_parque_ecologico_jose_milanese"
+    },
+    {
+      "file": "data/quiz/natur/criciuma_museu_zoologia_parque_das_nacoes_sets.json",
+      "set_id": "natur_criciuma_museu_zoologia_parque_das_nacoes_set_1",
+      "order": 1,
+      "targetId": "criciuma_museu_zoologia_parque_das_nacoes"
+    },
+    {
+      "file": "data/quiz/natur/criciuma_museu_zoologia_parque_das_nacoes_sets.json",
+      "set_id": "natur_criciuma_museu_zoologia_parque_das_nacoes_set_2",
+      "order": 2,
+      "targetId": "criciuma_museu_zoologia_parque_das_nacoes"
+    },
+    {
+      "file": "data/quiz/natur/criciuma_museu_zoologia_parque_das_nacoes_sets.json",
+      "set_id": "natur_criciuma_museu_zoologia_parque_das_nacoes_set_3",
+      "order": 3,
+      "targetId": "criciuma_museu_zoologia_parque_das_nacoes"
+    },
+    {
+      "file": "data/quiz/historie/skanevik_kyrkjestad_sets.json",
+      "set_id": "historie_skanevik_kyrkjestad_set_1",
+      "order": 1,
+      "targetId": "skanevik_kyrkjestad"
+    },
+    {
+      "file": "data/quiz/historie/skanevik_kyrkjestad_sets.json",
+      "set_id": "historie_skanevik_kyrkjestad_set_2",
+      "order": 2,
+      "targetId": "skanevik_kyrkjestad"
+    },
+    {
+      "file": "data/quiz/historie/skanevik_kyrkjestad_sets.json",
+      "set_id": "historie_skanevik_kyrkjestad_set_3",
+      "order": 3,
+      "targetId": "skanevik_kyrkjestad"
     }
   ],
   "subjectPackages": [
+    {
+      "subjectId": "film_tv",
+      "targetId": "subject_film_tv",
+      "packageKind": "subject_pathway",
+      "file": "data/quiz/film_tv/film_tv_subject_pathways_v1.json",
+      "schema": "data/quiz/regler/QUIZ_SUBJECT_PATHWAY_PACKAGE_SCHEMA_V1.json",
+      "status": "active"
+    },
     {
       "subjectId": "litteratur",
       "targetId": "subject_litteratur",
@@ -7331,7 +7377,8 @@
     "mollergata_skole": "historie/mollergata_skole_sets.json",
     "peststotten_krist_kirkegard": "historie/peststotten_krist_kirkegard_sets.json",
     "kirkeristen_basarene_brannvakten": "historie/kirkeristen_basarene_brannvakten_sets.json",
-    "abelonegarden": "historie/abelonegarden_sets.json"
+    "abelonegarden": "historie/abelonegarden_sets.json",
+    "skanevik_kyrkjestad": "historie/skanevik_kyrkjestad_sets.json"
   },
   "politikk": {
     "oslo_radhus": "politikk/oslo_radhus_sets.json",
@@ -7364,6 +7411,10 @@
     {
       "targetId": "criciuma_museu_augusto_casagrande",
       "file": "data/quiz/historie/criciuma_museu_augusto_casagrande_sets.json"
+    },
+    {
+      "targetId": "skanevik_kyrkjestad",
+      "file": "data/quiz/historie/skanevik_kyrkjestad_sets.json"
     }
   ]
 }

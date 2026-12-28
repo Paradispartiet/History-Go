@@ -1,0 +1,51 @@
+name: Film Academy playable 25 questions
+on:
+  pull_request:
+    paths:
+      - 'data/quiz/film_tv/**'
+      - 'data/quiz/manifest.json'
+      - 'data/knowledge/**'
+      - 'data/education/education_assessment_contract_v1.json'
+      - 'scripts/knowledge-canonical-data.mts'
+      - 'tests/education-*.test.mjs'
+      - 'tests/film-reference-delivery.test.mjs'
+      - 'tests/film-pathway-browser.test.mjs'
+      - '.github/workflows/film-pathway-activation.yml'
+permissions:
+  contents: read
+concurrency:
+  group: film-pathway-activation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:scripts
+      - name: Verify reference owners and education integration
+        run: |
+          node --test tests/film-reference-delivery.test.mjs tests/education-*.test.mjs
+          node scripts/audit-film-assessment-25.mjs
+      - name: Confirm activation does not rewrite canonical knowledge
+        run: |
+          node dist/scripts/knowledge-canonical-data.mjs --write
+          node dist/scripts/knowledge-canonical-data.mjs --check
+          git diff --exit-code -- data/knowledge data/quiz reports/knowledge-id-backfill.json
+      - run: npx playwright install --with-deps chromium
+      - name: Play all 25 questions on mobile and desktop
+        run: node tests/film-pathway-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-pathway-browser
+          path: artifacts/film-pathway/
+          if-no-files-found: ignore

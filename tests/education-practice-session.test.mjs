@@ -49,8 +49,8 @@ test('all 19 institutions render exactly their registered pathways and ordinary 
       count++;
     }
   }
-  assert.equal(count, 62);
-  assert.equal(empty, 14);
+  assert.equal(count, 67);
+  assert.equal(empty, 13);
   const ordinary = await render('?subject=musikk');
   assert.equal(ordinary.requested.length, 0);
   assert.equal(ordinary.root.children.length, 0);

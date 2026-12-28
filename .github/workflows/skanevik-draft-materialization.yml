@@ -1,0 +1,65 @@
+name: Skanevik canonical materialization (draft branch only)
+on:
+  push:
+    branches: [dot/skanevik-tekst-claims-v40-20261227]
+    paths:
+      - .github/workflows/skanevik-draft-materialization.yml
+permissions:
+  contents: write
+concurrency:
+  group: skanevik-draft-materialization
+  cancel-in-progress: false
+jobs:
+  materialize:
+    if: github.ref == 'refs/heads/dot/skanevik-tekst-claims-v40-20261227'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Verify unchanged source base and generate native artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^2)" = 93cd27b91b8cc31d7d47ce5e247483412fc28dae
+          npm run knowledge:canonical:write
+          npm run places:index:build
+          node scripts/build-place-open-payloads.mjs
+          node scripts/build-epoke-place-index.mjs
+          node scripts/build-quiz-production-context.mjs --category historie --target skanevik_kyrkjestad --output data/quiz/production_context/historie/skanevik_kyrkjestad.json --check
+          node scripts/build-fagverk-release-manifest.mjs
+          node scripts/audit-quiz-manifest-v2.mjs
+          node scripts/audit-historie-place-production.mjs --all
+          node --test tests/place-card-lokalhistoriewiki-source.test.mjs
+          npm run knowledge:canonical:check
+          node scripts/build-place-open-payloads.mjs --check
+          node scripts/build-epoke-place-index.mjs --check
+          node scripts/build-fagverk-release-manifest.mjs --check
+      - name: Assert exact reviewed generated files and commit only those
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object -- data/knowledge/knowledge_units.generated.json)" = e44655405d04fe5967456ddb210fa90a4c93f190
+          test "$(git hash-object -- reports/knowledge-id-backfill.json)" = 76b895289cef785970379e759952ef3d9ac91e51
+          test "$(git hash-object -- data/places/places_index.json)" = 91d4722d47e78d97bb709cede0ef83c3dabd3cfd
+          test "$(git hash-object -- data/epoker/epoke-place-index.json)" = 47bee9301555e3d85470360c005643ae225a2dcd
+          test "$(git hash-object -- data/fagverk/fagverk_release.json)" = 578f8eef3dc724e71264e94a09fbcb43f37a6787
+          test "$(git hash-object -- data/runtime/leksikon-all/part-004.json)" = ae85054254b37e6a0aab20263b8afb1726fd3c13
+          test "$(git hash-object -- data/runtime/leksikon-all/part-005.json)" = 7b24f7ef477f13a5fc7f537bcb6e3ca8d64d81e0
+          test "$(git hash-object -- data/runtime/stories-all/part-002.json)" = e382dcfc8fa9d4e9e720b37736bfc7b15811eab0
+          test "$(git hash-object -- data/runtime/place-open/skanevik_kyrkjestad.json)" = 45578a68c2fdfa440e8ace14e6b95e4471d98010
+          test "$(git hash-object -- reports/quiz_manifest_v2_audit_report.json)" = 0caeaa1312a233f5ace8960876900e6d45ab5744
+          git add -- data/knowledge/knowledge_units.generated.json reports/knowledge-id-backfill.json data/places/places_index.json data/epoker/epoke-place-index.json data/fagverk/fagverk_release.json data/runtime/leksikon-all/part-004.json data/runtime/leksikon-all/part-005.json data/runtime/stories-all/part-002.json data/runtime/place-open/skanevik_kyrkjestad.json reports/quiz_manifest_v2_audit_report.json
+          git diff --cached --name-only
+          test "$(git diff --cached --name-only | wc -l)" -eq 10
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Skanevik: materialize reviewed native artifacts"
+          git push origin HEAD:refs/heads/dot/skanevik-tekst-claims-v40-20261227

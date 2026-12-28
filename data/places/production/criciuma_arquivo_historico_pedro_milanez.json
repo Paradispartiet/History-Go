@@ -21,7 +21,7 @@
   "textHashes": {
     "algorithm": "sha256",
     "desc": "37a428a40218cfc6ff5734e5f613c510c49061cd16690cbf3278a36f509dbc5f",
-    "popupDesc": "2fe15fb0eb4f6d6f50b964f8b30c0b89166443d8a70e4cbb5458adea55bb596b"
+    "popupDesc": "4b9e99b4db0f4dbf578c4dec6510dac1ae14409e81c74dff87ba39822d2182ac"
   },
   "claims": [
     {
@@ -161,6 +161,42 @@
       "claimKind": "ordinary",
       "evidenceMode": "explicit",
       "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_criciuma_arquivo_historico_pedro_milanez_zanatta2026",
+      "claim": "I omtalen av Feira do Livro 2026 oppgir FCC at Arquivo Histórico Pedro Milanez var tilgjengelig i Centro Cultural Jorge Zanatta.",
+      "sourceUrl": "https://www.fcc.criciuma.sc.gov.br/noticia/Feira-do-Livro-de-Criciuma-chega-a-19-edicao-com-foco-na-historia-da-imprensa-local/19801",
+      "sourceLocation": "Avsnittet Lançamento da Hemeroteca Digital",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-27",
+      "status": "verified",
+      "claimKind": "identity",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_criciuma_arquivo_historico_pedro_milanez_fcc_adresse",
+      "claim": "FCCs enhetsliste oppgir Rua Visconde de Cairú 1127 for Arquivo Histórico Pedro Milanez.",
+      "sourceUrl": "https://fcc.criciuma.sc.gov.br/unidades",
+      "sourceLocation": "Oppføringen Arquivo Histórico Pedro Milanez",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-27",
+      "status": "verified",
+      "claimKind": "identity",
+      "evidenceMode": "explicit",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_criciuma_arquivo_historico_pedro_milanez_portal_adresse",
+      "claim": "Kommunens åpenhetsportal, side 6, oppgir Rua Visconde de Cairú 1127 for Arquivo Histórico Pedro Milanez.",
+      "sourceUrl": "https://transparencia.criciuma.sc.gov.br/unidades?page=6&url=unidades",
+      "sourceLocation": "Oppføringen Arquivo Histórico Pedro Milanez",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-27",
+      "status": "verified",
+      "claimKind": "identity",
+      "evidenceMode": "explicit",
+      "temporalStatus": "current"
     }
   ],
   "sentenceCoverage": {
@@ -249,6 +285,19 @@
         "claimIds": [
           "claim_criciuma_arquivo_historico_pedro_milanez_bryllup"
         ]
+      },
+      {
+        "sentence": 11,
+        "claimIds": [
+          "claim_criciuma_arquivo_historico_pedro_milanez_zanatta2026"
+        ]
+      },
+      {
+        "sentence": 12,
+        "claimIds": [
+          "claim_criciuma_arquivo_historico_pedro_milanez_fcc_adresse",
+          "claim_criciuma_arquivo_historico_pedro_milanez_portal_adresse"
+        ]
       }
     ]
   },
@@ -257,14 +306,14 @@
       "status": "passed",
       "reviewedAt": "2026-12-27",
       "reviewer": "Dot",
-      "notes": "Påstandene er avgrenset til navngitte kilder. Rapportert beholdning, historiske hendelser og plan er skilt. Redaksjonell revisjon 27.12: verifisert mot eksisterende godkjente claim-tekster og kildeplasseringer; ingen ny ekstern faktadatering eller endrede claims. Setningskoblingene er fornyet."
+      "notes": "Påstandene er avgrenset til navngitte kilder. Rapportert beholdning, historiske hendelser og plan er skilt. Redaksjonell revisjon 27.12: verifisert mot eksisterende godkjente claim-tekster og kildeplasseringer; ingen ny ekstern faktadatering eller endrede claims. Setningskoblingene er fornyet. Skiller FCCs daterte stedsangivelse for arkivet fra to katalogers adresse; gjelder kildekonflikt, ikke bekreftet lesesal, fysisk adgang eller ny kartposisjon."
     },
     "editorial": {
       "status": "passed",
       "reviewedAt": "2026-12-27",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Setningsbelegg gjennomgått; teksten gir ingen veiledning om en ubekreftet publikumsinngang. Revisjon 27.12: Knytter digital tilgang til det konkrete arbeidet med skanning og papirstell og dokumenterte bilder i stedet for en samlingsoppramsing. Bevarer quiz-readiness, identitet og kildeavgrensninger."
+      "notes": "Setningsbelegg gjennomgått; teksten gir ingen veiledning om en ubekreftet publikumsinngang. Revisjon 27.12: Knytter digital tilgang til det konkrete arbeidet med skanning og papirstell og dokumenterte bilder i stedet for en samlingsoppramsing. Bevarer quiz-readiness, identitet og kildeavgrensninger. Kun redaksjonell bruk av verifisert claim-register; ingen udokumenterte påstander."
     }
   },
   "quizReadiness": {
@@ -355,10 +404,10 @@
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-17",
+    "sourceVerifiedAt": "2026-12-27",
     "claimsVerified": {
-      "verified": 11,
-      "total": 11
+      "verified": 14,
+      "total": 14
     },
     "factualReview": "passed",
     "editorialReview": "passed",

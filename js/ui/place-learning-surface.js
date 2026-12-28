@@ -151,8 +151,9 @@
   }
 
   function renderRelationCard(relation) {
-    const type = relationType(relation);
-    const why = relationWhy(relation);
+    const view = global.HG_I18N?.personRelationDisplay?.(relation);
+    const type = view?.typeLabel || relationType(relation);
+    const why = view?.why || relationWhy(relation);
     const source = relationSource(relation);
     const target = targetDescriptor(relation);
     const targetAttr = target.kind === 'person'
