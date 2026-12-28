@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_casarao_atafona",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_04/criciuma_casarao_atafona.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "previousOwnerBlob": "6a86cda69745c55d668377df0549c33b492b2919",
+  "previousCoordinate": {
+    "lat": -28.69112,
+    "lon": -49.421,
+    "r": 60,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_foundation_candidate:park_location_candidate",
+    "coordType": "rejected_foundation_coordinate",
+    "coordNote": "Det gamle punktet ligger over to kilometer fra den kartlagte parken. Kommunen plasserer møllehuset inne i parken. Ingen ny bygningsdør, gangadkomst eller åpningstid er verifisert."
+  },
+  "currentCoordinate": {
+    "lat": -28.6707444,
+    "lon": -49.41543351,
+    "r": 60,
+    "coordStatus": "verified",
+    "coordSource": "OSM way 974121610 v1 (ODbL), unavhengig visuell identifikasjon med Observatório Social 2019 figur 26, kommunalt oversiktsfoto og kontrollert Esri-flyfoto; Overture 8149eebb-1fa4-44e6-967e-e71634ad81e9 er samme OSM-geometri.",
+    "coordType": "building_center",
+    "coordNote": "Digitalt byggsentrum beregnet i SIRGAS 2000 / UTM 22S fra eksakt kartlagt takpolygon. OSM-objektet er generisk building=house, ikke navngitt. Inspeksjonsrapporten 02.04.2019 figur 26 viser samme lyse langstrakte saltak, vannhjul og hevet trekanal med den buede blå scenen bak; kommunens oversiktsfoto viser møllehuset og flylekeplassen, og Esri viser det separate taket ca. 65 m nordøst for scenen. Hele takpolygonet ligger inne i parken; parkens eget sentrum og scenen er avvist som alternative ankre. Overture speiler samme OSM-way. Tidligere punkt lå 2322,85 m feil. Takpolygonet er 172,30 m², ikke areal for begge etasjer eller serveringsareal. Ikke oppmålt eiendomsgrense, inngang, gangrute, veivisning, aktuell drift eller GPS-innsjekk; fysisk besøk fortsatt sperret. Radius uendret."
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "identity": {
+    "identityStatus": "resolved",
+    "name": "Casarão e atafona do Parque dos Imigrantes",
+    "sourceAddressOrLocality": "Inside Parque dos Imigrantes, Rua José Geronimo Mateus, Distrito do Rio Maina. No separate numbered building address verified."
+  },
+  "decision": {
+    "canBecomeVerified": true,
+    "reason": "Existing digital-only owner; OSM roof polygon inside named park independently identified using actual 2019 inspection Figure 26, municipal oblique image and source-aligned current aerial. Display building center only."
+  },
+  "scope": "No new place enrollment, access approval, GPS, radius, content edits, illustration changes, runtime policy or navigation. No historic or cadastral area claim.",
+  "sourceResponseSha256": "5267343b794f20416abebc60d2da36126742efa7d5a9e2a9b5d9f0b76a513f26",
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/974121610",
+      "role": "Exact mapped closed roof geometry; generic building=house, independent documentary identification required. Full live way/node JSON receipt.",
+      "version": "1",
+      "sha256": "5267343b794f20416abebc60d2da36126742efa7d5a9e2a9b5d9f0b76a513f26",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://oscriciuma.org.br/relatorios/openArquivo?i_arquivo_relatorio=417",
+      "role": "Independent Observatório Social RAO 010/OSC/2019 visit 02.04.2019; downloaded 59 page, 14979490 byte PDF. Actual rendered pp10,22,24 visually reviewed. Page 22 Figure 26 shows mill and curved blue stage in same photograph; Figure 27 identifies built materials and roof; Figure 30 identifies waterwheel. Page 10 Figures 2/3 municipal plan context, not an as-built measurement.",
+      "sha256": "d6fec1761610804ccbdbd8c39c633c3ad6d23b1e09b1a4c607b796cb07eb4cc5"
+    },
+    {
+      "url": "https://viva.criciuma.sc.gov.br/pontoturistico/28",
+      "role": "Municipal tourism identifies Casarão housing atafona inside Rio Maina park, Rua José Geronimo Mateus. No independent numbered building address."
+    },
+    {
+      "url": "https://viva.criciuma.sc.gov.br/img/1744298323-parque-dos-imigrantes-um-marco-na-historia-do-distrito-do-rio-maina.jpg",
+      "role": "Actual municipal oblique image visually inspected through web source; unique mill gable, side wheel, elevated flume, airplane playground and event court. Direct binary download returned HTTP503; no digest or copying claimed."
+    },
+    {
+      "url": "https://fcc.criciuma.sc.gov.br/noticia/Parque-dos-Imigrantes-um-marco-na-historia-do-distrito-do-Rio-Maina/18306",
+      "role": "Official 2024 distinction between mill house and overall park; source confirms water-driven mill, separate event stage and sports/airplane-playground context."
+    },
+    {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2237-30-05-2019.html",
+      "role": "Official 2019 concession area 377.60 m²; scope is area offered for commercial use, not measured roofprint."
+    },
+    {
+      "url": "https://apoio.criciuma.sc.gov.br/files/doe-2255-26-06-2019.html",
+      "role": "Upper hall area 198.72 m² separately identified; do not infer roof size or current access."
+    },
+    {
+      "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00072-75bf52b0-4870-5669-94c7-13ec11674428-c000.zstd.parquet",
+      "role": "Overture release 2026-12-16.0 rowgroup122; GERS geometry derivative of same OSM source. ETag and content ranges checked; no independent source implication."
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "role": "Nine actual distinct z18 imagery tiles with roof/park overlay independently visually checked. z19/20 returned identical no-data tiles and are excluded. Reference pixels not published.",
+      "sha256": "9e5792b628ff6fa5880506f16489213bc18f8a9b76f0498ce28b12e4d614f5c3"
+    }
+  ],
+  "geometryEvidence": {
+    "osmWayId": 974121610,
+    "osmWayVersion": "1",
+    "tags": {
+      "building": "house"
+    },
+    "verticesLonLat": [
+      [
+        -49.4154847,
+        -28.6708308
+      ],
+      [
+        -49.4155406,
+        -28.6707698
+      ],
+      [
+        -49.4153824,
+        -28.670658
+      ],
+      [
+        -49.4153264,
+        -28.670719
+      ],
+      [
+        -49.4154847,
+        -28.6708308
+      ]
+    ],
+    "projection": "EPSG:31982",
+    "areaSqM": 172.30416519397693,
+    "centroidLatLon": [
+      -28.6707444,
+      -49.41543351
+    ],
+    "centroidInside": true,
+    "centroidBoundaryDistanceM": 4.347066999403768,
+    "polygonInsideMappedPark": true,
+    "mappedParkWayId": 682195063,
+    "stageWayId": 974121630,
+    "stageCentroidDistanceM": 65.30706303974657,
+    "parkCentroidDistanceM": 38.96707990545291,
+    "overtureId": "8149eebb-1fa4-44e6-967e-e71634ad81e9",
+    "overtureDerivedFrom": "w974121610@1",
+    "overtureSymmetricDifferenceSqM": 0.0,
+    "overtureSource": {
+      "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00072-75bf52b0-4870-5669-94c7-13ec11674428-c000.zstd.parquet",
+      "size": 549697517,
+      "etag": "\"f41ff9974af979cdec69b630c1110e26-9\"",
+      "receipts": [
+        {
+          "range": [
+            549631981,
+            549697516
+          ],
+          "sha256": "8c1b334212c20caea09eff7f4b0a53a45634ed1bd0db03aa420d12f227b4f967",
+          "etag": "\"f41ff9974af979cdec69b630c1110e26-9\""
+        },
+        {
+          "range": [
+            549009921,
+            549697508
+          ],
+          "sha256": "56e79ac6fe0c504b8c46c661b83fabd5a9887cc99fb42ca4a01d075af4a897cf",
+          "etag": "\"f41ff9974af979cdec69b630c1110e26-9\""
+        },
+        {
+          "range": [
+            525547235,
+            529855766
+          ],
+          "sha256": "cf01c0d66394f5f1a0acd1f53cc68cd00217a5c219378ea66b265cdfa200f196",
+          "etag": "\"f41ff9974af979cdec69b630c1110e26-9\""
+        }
+      ]
+    },
+    "landSurveyClaim": false,
+    "tiles": [
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152878/95087",
+        "sha256": "725fe1651c89950b06e9173aaad7ee741ca41b0752ad7efa803dd9f87d823d5a"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152878/95088",
+        "sha256": "24082c507313b13708290b9636e7600922a09ddf047e44069802c3f43e93de92"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152878/95089",
+        "sha256": "4a57fd4d7df441cf1b26d169d8b07016a4a2161eb7ff71a01581352c267a61ff"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152879/95087",
+        "sha256": "d77d74ee9924d6e12a51f0175d160011ffadfebd2cfa2a971518e885715b6681"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152879/95088",
+        "sha256": "17885791cc3133a32bdc524ac96a0bdaa01a16c38642cee76ffa5d04e0887878"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152879/95089",
+        "sha256": "79e81e332fae2cc7925c49f5f70fa36804c1a1971fbe1ef5d1efa5f265d2d18c"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152880/95087",
+        "sha256": "87efae93aa122413b35dd3055b289d48c95f62dd1c55df07f6bc3c239586a1be"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152880/95088",
+        "sha256": "29e59c96ee677ce082cbb9a8dcb2fa444f534c7b332a2824b13d46d91493e0b3"
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152880/95089",
+        "sha256": "efcfdc379122e5d1e288e27929d979a9b6dfb4be6f2fce71755977e9f00fc724"
+      }
+    ],
+    "overlaySha256": "9e5792b628ff6fa5880506f16489213bc18f8a9b76f0498ce28b12e4d614f5c3",
+    "oldDistanceM": 2322.850094834758,
+    "rejectedAlternatives": [
+      "Park centroid (separate canonical parent)",
+      "Blue curved stage roof (separate object)",
+      "Northern administration/sports building",
+      "Eastern orange-roof building and newer construction",
+      "Earlier unsupported point 2.32 km away"
+    ],
+    "contextualSources": [
+      {
+        "url": "https://www.openstreetmap.org/way/682195063",
+        "role": "Named containing Parque dos Imigrantes polygon; contextual only, not the mill source object.",
+        "version": "2",
+        "sha256": "7acacb14d834f7949c1c053ea9de46064dcdfece16d6ba5c99a7fef5f002d93b",
+        "attribution": "© OpenStreetMap contributors, ODbL"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/974121630",
+        "role": "Distinct mapped structure visually aligned with curved blue stage; contextual only, not the mill.",
+        "version": "1",
+        "sha256": "813bada8ffca05a2e9a60f63a12ba3026ab3c2ee5881ee8e8a9fb4ec5dff4b56",
+        "attribution": "© OpenStreetMap contributors, ODbL"
+      }
+    ]
+  },
+  "limits": [
+    "Source OSM building is generic, not independently named in OSM; identity comes from the actual photographed building and curved event stage correspondence.",
+    "Overture is an exact derivative of OSM, not independent. Nine current aerial tiles and independent inspection report independently corroborate building identity and geometry.",
+    "No separate numbered address, physical entrance, route or ordinary current opening verified. All physical access/GPS stays locked; original radius 60m.",
+    "No copyrighted source pixels, document pages, or unrelated building/POI data published."
+  ]
+}
