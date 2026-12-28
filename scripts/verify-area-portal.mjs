@@ -121,6 +121,16 @@ assert.equal(chatNoir60.filter(e => e.start.startsWith("2027-03-06T")).length, 3
 assert.equal(chatNoir60.filter(e => e.start.endsWith("+02:00")).length, 16);
 assert.ok(chatNoir60.some(e => e.title.startsWith("duoRETRO") && e.start === "2027-01-17T18:00:00+01:00"));
 
+// V61: Edderkoppen Scene. Preserve matinees and local time across the March clock change.
+const edderkoppen61 = canonical.filter(e => e.place_id === "edderkoppen_scene" && e.verified_at === "2026-12-27");
+assert.equal(edderkoppen61.length, 35);
+assert.equal(new Set(edderkoppen61.map(e => e.start)).size, 35);
+assert.equal(new Set(edderkoppen61.map(e => e.source_url)).size, 35);
+assert.ok(edderkoppen61.every(e => e.source_url.startsWith("https://www.ticketmaster.no/event/") && e.start.endsWith(e.start.startsWith("2027-04-") ? "+02:00" : "+01:00")));
+assert.equal(selectEvents(edderkoppen61, new Date("2026-12-27T00:00:00Z"), ["edderkoppen_scene"]).length, 35);
+assert.equal(filterCategory(edderkoppen61, "family").length, 20);
+assert.deepEqual(edderkoppen61.filter(e => e.start.startsWith("2027-03-06T")).map(e => e.start.slice(11, 16)), ["11:30", "14:00", "19:00"]);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
