@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_museu_zoologia_parque_das_nacoes",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_03/criciuma_museu_zoologia_parque_das_nacoes.json",
+  "evidenceStatus": "applied_to_place",
+  "coordinateDecision": "candidate_ready_for_production",
+  "currentCoordinate": {
+    "lat": -28.681593631265898,
+    "lon": -49.35154702729954,
+    "r": 30,
+    "coordStatus": "verified",
+    "coordSource": "OSM named museum way336701914 v6 centroid, independent operator map point inside footprint; Esri z18 corroboration",
+    "coordType": "mapped_building_center",
+    "coordNote": "Digital display anchor for named museum building only. Independent operator link point within footprint ~2.75 m from centroid; no pedestrian entrance proof. GPS/check-in remain disabled."
+  },
+  "previousCoordinate": {
+    "lat": -28.68161,
+    "lon": -49.35155,
+    "r": 80,
+    "coordStatus": "needs_source",
+    "coordSource": "criciuma_identity_split_required:unesc_campus_and_parque_das_nacoes",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Identity split required. The current candidate is near the Parque das Nações branch, while the record also describes the 2002 Unesc campus institution. Do not verify or apply one coordinate until two physical place records exist."
+  },
+  "identity": {
+    "currentName": "Estação Mata Atlântica – MuZoo Parque das Nações",
+    "identityStatus": "resolved",
+    "resolvedIdentity": "Second station, Estação Mata Atlântica / MuZoo at Parque das Nações; NOT campus or primary replica",
+    "locatorTypeCandidate": "building"
+  },
+  "sourceEvidence": [
+    {
+      "url": "https://www.openstreetmap.org/way/336701914",
+      "objectId": "way/336701914",
+      "version": 6,
+      "timestamp": "2025-12-17T01:25:56Z",
+      "role": "Named polygon center; no entrance",
+      "sha256": "48dd1b2a1d750218b40882033237b79eab2e15c483b8c4379048cfc0598ebe93",
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    {
+      "url": "https://linktr.ee/museudezoologia1",
+      "role": "Separate park/campus operator links, park direct map point lies inside OSM polygon",
+      "sha256": "b7ac96c1355dcce03a78ce44ad991f7be92a1119ac495f76e61551b377a37666"
+    },
+    {
+      "url": "https://maps.app.goo.gl/DTYKcKjiej9VkiVp9",
+      "role": "Operator point -28.681596,-49.351519, in footprint; not independent of operator profile"
+    },
+    {
+      "url": "https://www.dcc.unesc.net/es/noticias/postagem/museu-de-zoologia-unesc-inaugura-unidade-inedita-no-parque-das-nacoes",
+      "role": "Institutional account specifies second station 126.49 m²; excludes replica. Indexed text reviewed, direct HTTP 503."
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152888/95135",
+      "role": "Visual corroboration of narrow building roof; no entrance; no republication of imagery.",
+      "sha256": "5c300782029e17a2b2ad4874cac986949c05c7ccdd9e898948212e996b32c4cf"
+    }
+  ],
+  "osmResponseSha256": "48dd1b2a1d750218b40882033237b79eab2e15c483b8c4379048cfc0598ebe93",
+  "sourceAttribution": "© OpenStreetMap contributors, ODbL; aerial and institution references link-only",
+  "distancesM": {
+    "operatorPointToBuildingCenter": 2.746762386337637,
+    "operatorPointToBuildingEdge": 1.433628396656271,
+    "separateReplicaApprox": 135
+  },
+  "physicalVisitDisabled": true,
+  "coordRole": "building_center",
+  "scope": "Digital building-center anchor only, user-approved split 2026-12-28. GPS/check-in and physical entry remain disabled; not proof of visitor access.",
+  "limitations": [
+    "No verified public pedestrian entrance, route, current opening or active GPS-radius.",
+    "Campus general POI remains unverified; separate historical ID retained.",
+    "Geometric point not access evidence."
+  ],
+  "baselineOwnerBlob": "dba55b818dc767e198d84b82f4d4f1ce01e7fa4d"
+}

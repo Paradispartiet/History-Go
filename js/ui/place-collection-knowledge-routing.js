@@ -167,8 +167,9 @@
 
     return `<section class="pc-collection-supplement" data-collection-supplement="people-relations"><h3>Relasjoner</h3><div class="pc-relation-list">${rows.map(relation => {
       const title = text(relation?.label || relation?.title || relation?.name || relation?.relation || relation?.type || "Relasjon");
-      const desc = text(relation?.description || relation?.desc || relation?.note || relation?.why);
-      const type = text(relation?.type || relation?.kind || relation?.category);
+      const view = global.HG_I18N?.personRelationDisplay?.(relation);
+      const desc = view?.why || text(relation?.description || relation?.desc || relation?.note || relation?.why);
+      const type = view?.typeLabel || text(relation?.type || relation?.kind || relation?.category);
       return `<article class="pc-relation-card">${type ? `<div class="pc-relation-chip">${esc(type)}</div>` : ""}<div class="pc-relation-title">${esc(title)}</div>${desc ? `<p class="pc-relation-desc">${esc(desc)}</p>` : ""}</article>`;
     }).join("")}</div></section>`;
   }

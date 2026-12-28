@@ -42,7 +42,7 @@ test('all translated chronology rows match the exact runtime source, scoped by p
    const staleSources={...row,sources:row.sources.map((s,i)=>i?s:{...s,url:s.url+'?stale=1'})};assert.equal(w.HG_I18N.localizeChronology(staleSources,e.placeId),staleSources);
    count++;
   }
-  assert.equal(count,364);assert.equal(byPlace.size,42);
+  assert.equal(count,368);assert.equal(byPlace.size,43);
   const e=Object.values(pack.entries)[0];await w.HG_I18N.setLang('nb');assert.equal(w.HG_I18N.localizeChronology(e.source,e.placeId),e.source);
  }finally{d.window.close();}
 });
