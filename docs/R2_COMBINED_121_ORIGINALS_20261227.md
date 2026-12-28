@@ -3,7 +3,8 @@
 Denne puljen er en avgrenset, offentlig speiling av allerede publiserte,
 rettighetskontrollerte bildefiler. Den endrer **ingen originale filer**,
 produksjons-URL-er, Pages-innhold, klientkode, bucket, domene eller CORS.
-Kildecommit: `6df1e23be7dd46f5a87c8e06706ba3a0d8bb83df`.
+Opprinnelig kildecommit: `6df1e23be7dd46f5a87c8e06706ba3a0d8bb83df`. Nytt eksakt kontrollgrunnlag: `546ac7a44986749798e54d9b46fc59ff4d9ac1a5`.
+Alle 121 bildeblobs, innholdsadresser, metadata, format og bytes er uendret; aktive kilde-/runtime-bånd og renderer er kontrollert på nytt.
 
 | Gruppe | Antall | Eksakte bytes |
 |---|---:|---:|

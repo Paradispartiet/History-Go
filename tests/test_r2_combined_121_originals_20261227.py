@@ -64,7 +64,7 @@ class CombinedOriginalTests(unittest.TestCase):
         self.assertIn('group: r2-media-mirror-write',wf)
         self.assertIn('cancel-in-progress: false',wf)
         self.assertNotIn('  push:',wf)
-        self.assertEqual(wf.count('git fetch --depth=1 --filter=blob:none origin 6df1e23be7dd46f5a87c8e06706ba3a0d8bb83df'),2)
+        self.assertEqual(wf.count('git fetch --depth=1 --filter=blob:none origin 546ac7a44986749798e54d9b46fc59ff4d9ac1a5'),2)
         self.assertIn('IfNoneMatch',wf)
         self.assertIn('node tests/r2-combined-121-credit.cjs',wf)
 

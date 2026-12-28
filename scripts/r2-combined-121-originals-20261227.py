@@ -16,9 +16,9 @@ import subprocess
 import unicodedata
 
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE='6df1e23be7dd46f5a87c8e06706ba3a0d8bb83df'
+SOURCE='546ac7a44986749798e54d9b46fc59ff4d9ac1a5'
 MANIFEST='docs/R2_COMBINED_121_ORIGINALS_20261227.json'
-MANIFEST_SHA='8699bd81b7639a7c94ebc188a1ce84ea01b4e2bf2ec95f887741f251134bd2aa'
+MANIFEST_SHA='a99873874a305389a86d024e596e5c114b943e269fd27a594f7ce6b7b14d215c'
 EXPECTED={'people_commons':{'objects':74,'bytes':61785060},'people_editorial':{'objects':17,'bytes':11633300},
           'collections_commons':{'objects':23,'bytes':2500560},'place_project_art':{'objects':7,'bytes':880060}}
 RENDERERS={'js/ui/person-popup-v2.js','js/ui/place-rounds-visual-collections.js','dist/web/place-unified-surface.js'}
