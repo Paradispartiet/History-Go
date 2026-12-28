@@ -1,0 +1,90 @@
+name: Etne two-place canonical materialization (staging branch only)
+on:
+  push:
+    branches: [dot/etne-two-full-places-20261228]
+    paths:
+      - .github/workflows/etne-draft-materialization.yml
+permissions:
+  contents: write
+concurrency:
+  group: etne-draft-materialization
+  cancel-in-progress: false
+jobs:
+  materialize:
+    if: github.ref == 'refs/heads/dot/etne-two-full-places-20261228'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Verify exact source base and generate native artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = c9875c48b45d2ce97d8bac8b87cb20cfb97f3836
+          npm run knowledge:canonical:write
+          npm run places:index:build
+          node scripts/build-place-open-payloads.mjs
+          node scripts/build-epoke-place-index.mjs
+          for id in fjaera_kapell gjerde_kyrkje_etne; do
+            node scripts/build-quiz-production-context.mjs --category historie --target "$id" --output "data/quiz/production_context/historie/${id}.json" --check
+          done
+          node scripts/build-fagverk-release-manifest.mjs
+          node scripts/audit-quiz-manifest-v2.mjs
+          node scripts/audit-historie-place-production.mjs --all
+          npm run knowledge:canonical:check
+          node scripts/build-place-open-payloads.mjs --check
+          node scripts/build-epoke-place-index.mjs --check
+          node scripts/build-fagverk-release-manifest.mjs --check
+      - name: Assert exact generated hashes and commit those paths only
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "data/places/places_index.json: $(git hash-object -- data/places/places_index.json)"
+          test "$(git hash-object -- data/places/places_index.json)" = ecdd04a09cccb932403c2f5389ed462d2dfe646c
+          echo "data/knowledge/knowledge_units.generated.json: $(git hash-object -- data/knowledge/knowledge_units.generated.json)"
+          test "$(git hash-object -- data/knowledge/knowledge_units.generated.json)" = 2afb1e37565ff0dd60f5089edd30db63b6bac2c4
+          echo "data/knowledge/concepts.generated.json: $(git hash-object -- data/knowledge/concepts.generated.json)"
+          test "$(git hash-object -- data/knowledge/concepts.generated.json)" = 16206c20065ff55f98dd1b4cf8f287055423f6bd
+          echo "data/epoker/epoke-place-index.json: $(git hash-object -- data/epoker/epoke-place-index.json)"
+          test "$(git hash-object -- data/epoker/epoke-place-index.json)" = fc857fcb1f5e4b050c92293174193a8c513f2d79
+          echo "data/fagverk/fagverk_release.json: $(git hash-object -- data/fagverk/fagverk_release.json)"
+          test "$(git hash-object -- data/fagverk/fagverk_release.json)" = aab6a95b209c125c6b09088145717a26608127ea
+          echo "data/runtime/leksikon-all/part-003.json: $(git hash-object -- data/runtime/leksikon-all/part-003.json)"
+          test "$(git hash-object -- data/runtime/leksikon-all/part-003.json)" = dd3ada3f71af4f012d679d3ec0d907f15903793a
+          echo "data/runtime/leksikon-all/part-004.json: $(git hash-object -- data/runtime/leksikon-all/part-004.json)"
+          test "$(git hash-object -- data/runtime/leksikon-all/part-004.json)" = 124869da53b1a692cc21256eafd93f93342807a4
+          echo "data/runtime/leksikon-all/part-010.json: $(git hash-object -- data/runtime/leksikon-all/part-010.json)"
+          test "$(git hash-object -- data/runtime/leksikon-all/part-010.json)" = e40df9100cbd511fc900fa172c17602f1cc5e2f3
+          echo "data/runtime/place-open/gjerde_kyrkje_etne.json: $(git hash-object -- data/runtime/place-open/gjerde_kyrkje_etne.json)"
+          test "$(git hash-object -- data/runtime/place-open/gjerde_kyrkje_etne.json)" = 3fb0c8df2c556807d36750f50380d860db201e79
+          echo "data/runtime/place-open/fjaera_kapell.json: $(git hash-object -- data/runtime/place-open/fjaera_kapell.json)"
+          test "$(git hash-object -- data/runtime/place-open/fjaera_kapell.json)" = ce097c7e367a2f4e6547eba6e587458cf553bc96
+          echo "data/runtime/stories-all/part-003.json: $(git hash-object -- data/runtime/stories-all/part-003.json)"
+          test "$(git hash-object -- data/runtime/stories-all/part-003.json)" = 43990102589e87702c9afd8593f3be67e2e1b0d7
+          echo "data/runtime/stories-all/part-004.json: $(git hash-object -- data/runtime/stories-all/part-004.json)"
+          test "$(git hash-object -- data/runtime/stories-all/part-004.json)" = de6ee3eac35ef2f659d56cbf677745cb1054952e
+          echo "data/runtime/stories-all/part-006.json: $(git hash-object -- data/runtime/stories-all/part-006.json)"
+          test "$(git hash-object -- data/runtime/stories-all/part-006.json)" = 04c4de9b6bfd3956a7238dceb7681edaf30e87da
+          echo "data/runtime/stories-all/part-005.json: $(git hash-object -- data/runtime/stories-all/part-005.json)"
+          test "$(git hash-object -- data/runtime/stories-all/part-005.json)" = 469d7f8557fa0c4286974975a57a662394fddff0
+          echo "data/runtime/stories-all/part-002.json: $(git hash-object -- data/runtime/stories-all/part-002.json)"
+          test "$(git hash-object -- data/runtime/stories-all/part-002.json)" = 7c90bb6d548fc09c95b5b283c59fb921edd854b3
+          echo "reports/knowledge-id-backfill.json: $(git hash-object -- reports/knowledge-id-backfill.json)"
+          test "$(git hash-object -- reports/knowledge-id-backfill.json)" = f0a1073d21c645cd3bd6bd3a4801ee28a3c0b97b
+          echo "reports/quiz_manifest_v2_audit_report.json: $(git hash-object -- reports/quiz_manifest_v2_audit_report.json)"
+          test "$(git hash-object -- reports/quiz_manifest_v2_audit_report.json)" = 307913f0272e1eaa250434fbc7ad6049b3635395
+          git add -- data/places/places_index.json data/knowledge/knowledge_units.generated.json data/knowledge/concepts.generated.json data/epoker/epoke-place-index.json data/fagverk/fagverk_release.json data/runtime/leksikon-all/part-003.json data/runtime/leksikon-all/part-004.json data/runtime/leksikon-all/part-010.json data/runtime/place-open/gjerde_kyrkje_etne.json data/runtime/place-open/fjaera_kapell.json data/runtime/stories-all/part-003.json data/runtime/stories-all/part-004.json data/runtime/stories-all/part-006.json data/runtime/stories-all/part-005.json data/runtime/stories-all/part-002.json reports/knowledge-id-backfill.json reports/quiz_manifest_v2_audit_report.json
+          git diff --cached --name-only
+          test "$(git diff --cached --name-only | wc -l)" -eq 17
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Etne: materialize two reviewed place packages"
+          git push origin HEAD:refs/heads/dot/etne-two-full-places-20261228

@@ -1,0 +1,433 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "historie",
+  "targetId": "fjaera_kapell",
+  "reviewed_at": "2026-12-24",
+  "review_note": "Kildebasert lokal kandidat. Canonical kontekst, Knowledge og hel QA gjenstår.",
+  "selected_curriculum": {
+    "module_ids": [
+      "his_religion_reformasjon_livssyn",
+      "his_tid_periodisering",
+      "his_kilder_arkiv_spor",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_religion_reformasjon_statskirke_disiplin_og_religios_orden",
+      "em_his_brudd_kontinuitet",
+      "em_his_kulturminner_bevaring",
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_spor_materialitet"
+    ],
+    "topic_hook_ids": [
+      "his_kildekritikk",
+      "his_brudd_kontinuitet",
+      "his_kulturminneutvelgelse_verdi"
+    ],
+    "method_ids": [
+      "met_kildekritikk",
+      "met_proveniensanalyse",
+      "met_kronologisk_rekonstruksjon",
+      "met_kulturarvutvelgelsesanalyse"
+    ],
+    "thinker_ids": [
+      "marc_bloch",
+      "knut_kjeldstadli",
+      "alois_riegl"
+    ],
+    "works": [
+      "The Historian's Craft",
+      "Fortida er ikke hva den en gang var",
+      "The Modern Cult of Monuments"
+    ]
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sjølvstendige læringsløp: lokal kyrkjereise og oppføring, konkret kyrkjerom/inventar og dokumenterte endringar, kjeldekritikk og kulturminnevern. 12 fakta, 5 kontekst og 4 analyse. Ei fjerde sjølvstendig læringsoppgåve om kyrkjelyd, eigarskap eller endring i gudstenestepraksis krev nye lokale kjelder. Ingen fyllspørsmål."
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/**",
+      "data/quizcards/**",
+      "data/knowledge/**",
+      "data/stories/**",
+      "git ls-tree -r HEAD"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen treff for mål-ID eller eksakt namn i quiz, QuizCard og Knowledge på effc6bf; eksisterande Story st_fjaera_forste_kyrkja_i_fjaera bevart. Ingen quiz-ID endra."
+    ],
+    "knowledge_migration": [
+      "Nye canonical ID-ar; Knowledge-generator og fersk main-kontroll står att."
+    ]
+  },
+  "held_back_candidates": [
+    {
+      "track": "Eksakt opptaksår for arkivfoto",
+      "reason": "NB oppgir berre 1920–1970."
+    },
+    {
+      "track": "Individuelle kyrkjereiser",
+      "reason": "Brosjyra dokumenterer båtskyss, ikkje einskildpersonar eller frekvens."
+    },
+    {
+      "track": "Dagens tilstand til inventaret",
+      "reason": "Hoff 2000 og historiske fotografi dokumenterer ikkje ei ny fysisk befaring."
+    }
+  ],
+  "sources": {
+    "nk": {
+      "url": "https://norgeskirker.no/wiki/Fj%C3%A6ra_kapell",
+      "title": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "source_type": "historical_scholarly_inventory",
+      "review_status": "reviewed",
+      "review_note": "Byggjehistorie, plassering, konstruksjon, inventar, restaurering 1968, bårerom 1973 og orgel 1975."
+    },
+    "parish": {
+      "url": "https://etne.kyrkja.no/Portals/0/brosjyre%20om%20kyrkje%20i%20Etne%20kommune_1.pdf#page=10",
+      "title": "Etne kyrkje – Kyrkjer og kapell, s. 10",
+      "source_type": "official_parish_history",
+      "review_status": "reviewed",
+      "review_note": "Båtreise til Åkra før første lokale kapell, oppføring 1912–1913."
+    },
+    "hero": {
+      "url": "https://www.nb.no/items/cd2ae90de66618e46538fa959330c227",
+      "title": "Nasjonalbiblioteket – kyrkjerommet",
+      "source_type": "archive_catalog",
+      "review_status": "reviewed",
+      "review_note": "Interiørfoto, katalogperiode 1920–1970; ingen eksakt dato."
+    },
+    "front": {
+      "url": "https://commons.wikimedia.org/wiki/File:Fj%C3%A6ra_kapell_16.jpg",
+      "title": "Henny Stokseth – Fjæra kapell (2016)",
+      "source_type": "documentary_photo",
+      "review_status": "reviewed",
+      "review_note": "Datert eksteriørfoto med synleg tårn og inngang."
+    },
+    "altar": {
+      "url": "https://www.nb.no/items/fe704dfdba4573359b3dd2019887fb20",
+      "title": "Nasjonalbiblioteket – altartavla",
+      "source_type": "archive_catalog",
+      "review_status": "reviewed",
+      "review_note": "Arkivfoto av spissboga felt, 1920–1970."
+    },
+    "pulpit": {
+      "url": "https://www.nb.no/items/de31a75bae5022ca60b2f6b8df1287be",
+      "title": "Nasjonalbiblioteket – preikestolen",
+      "source_type": "archive_catalog",
+      "review_status": "reviewed",
+      "review_note": "Arkivfoto av preikestolen, 1920–1970; restaureringa kan ikkje daterast frå fotoet åleine."
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "claim_fjaera_kapell_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Byggjearbeidet i 1912–1913 gav Fjæra den første kyrkja på staden.",
+      "source_ids": [
+        "nk",
+        "parish"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "H.S. Eckhoff teikna kapellet som vart bygd inst i fjorden.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Bygget ligg på nordsida av elva, innanfor enden av Åkrafjorden.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Den lokale kyrkjebrosjyra omtalar båtskyssen til soknekyrkja i Åkra.",
+      "source_ids": [
+        "parish"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_religion_reformasjon_statskirke_disiplin_og_religios_orden",
+      "source_location": "Etne kyrkje – Kyrkjer og kapell, s. 10",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Norges kirker dokumenterer langkyrkja i lafta plank, ikkje ei stein- eller teglkyrkje.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Det dokumenterte talet på plassar seier noko om storleiken til kyrkjerommet.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Tårnet står over inngangen i vest, medan koret ligg i aust.",
+      "source_ids": [
+        "nk",
+        "front"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Koret i aust er smalare enn skipet; skiljet er synleg i bygningsforma.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Dei tre spissboga felta høyrer til den gotiserande utforminga av tavla.",
+      "source_ids": [
+        "nk",
+        "altar"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Hoff skildrar ein åttekanta døypefont i tre, eit særskilt stykke kyrkjeinventar.",
+      "source_ids": [
+        "nk",
+        "hero"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_11",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Hoff dokumenterer utskifting av fyllingane i preikestolen og galleribrystninga i 1968.",
+      "source_ids": [
+        "nk",
+        "pulpit"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_12",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Det nye bårerommet og toalettet vart lagde i eiga bygning, ikkje som eit nytt kyrkjeskip.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_13",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Hoff registrerer eit orgel frå VEB Orgelbau Dresden med fem stemmer. Tidlegare hadde kyrkja harmonium.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_religion_reformasjon_statskirke_disiplin_og_religios_orden",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_14",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Det lokale kyrkjerommet endra tilgangen til gudstenester; ein treng ikkje gjette kor ofte kvar einskild tok turen tidlegare.",
+      "source_ids": [
+        "nk",
+        "parish"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_religion_reformasjon_statskirke_disiplin_og_religios_orden",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_15",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Dei dokumenterte endringane kom i to omgangar, fem år frå kvarandre.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_16",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Fotoet dokumenterer rom og synleg inventar, medan Hoff skildrar bygningsdelane og bruken deira.",
+      "source_ids": [
+        "nk",
+        "hero"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_17",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Eksteriørfotoet dokumenterer synlege ytre former; interiørdetaljane krev andre kjelder.",
+      "source_ids": [
+        "nk",
+        "front"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_18",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Katalogintervallet avgrensar opptakstida, men ingen av endepunkta er dokumentert som eksakt dato.",
+      "source_ids": [
+        "hero",
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Nasjonalbiblioteket – kyrkjerommet",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_19",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Hoff daterer utskiftinga av fyllingane, men fotoet har ei katalogdatering som omfattar både før og etter restaureringa.",
+      "source_ids": [
+        "pulpit",
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Nasjonalbiblioteket – preikestolen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_20",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Restaureringa i 1968 og bårerommet i 1973 skil seinare historiske lag frå oppføringa i 1912–1913.",
+      "source_ids": [
+        "nk",
+        "front"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_21",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Arkivfotoa og Hoffs skildring viser at vernet av inventar krev merksemd på dei enkelte delane og endringshistoria.",
+      "source_ids": [
+        "nk",
+        "altar",
+        "pulpit"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    }
+  ]
+}

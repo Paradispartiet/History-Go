@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "historie",
+  "targetId": "gjerde_kyrkje_etne",
+  "reviewed_at": "2026-12-25",
+  "review_note": "Avgrensa, rekonstruert kjeldebrief frå dei 21 V11-spørsmåla og det eldre V8/V10 kjeldearbeidet. Følg reell setrekkjefølgje, ikkje numerisk suffix i spørsmåls-ID. Fagverk V12 har eigen primærkjeldekontroll; Urda 1842 p.57/figur 5 underbyggjer innskrifta frå 1315 (Q18) utan at quizens kjelde-ID-ar vert endra. Ingen ny quiz eller Knowledge-generering, ingen aktivering.",
+  "selected_curriculum": {
+    "module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_middelalder_kirke_kongemakt"
+    ],
+    "emne_ids": [
+      "em_his_spor_materialitet",
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kirke_kloster_middelalder"
+    ],
+    "topic_hook_ids": [
+      "his_kildekritikk"
+    ],
+    "method_ids": [
+      "met_sporlesning",
+      "met_kildekritikk"
+    ],
+    "thinker_ids": [
+      "marc_bloch"
+    ],
+    "works": [
+      "The Historian's Craft"
+    ]
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Eitt avgrensa kyrkjebygg med eldre inventar, flytting og kjeldekritikk; tre sett (7+7+7) gjev ei dokumentert læringsreise. Ingen kunstig utviding med udokumentert heilklokke, byggestad eller maktkontinuitet."
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/historie/gjerde_kyrkje_etne_sets.json",
+      "data/quizcards/historie/manifest.json",
+      "data/fag/fag_manifest.json"
+    ],
+    "active_before": [
+      {
+        "targetId": "gjerde_kyrkje_etne",
+        "file": "data/quiz/historie/gjerde_kyrkje_etne_sets.json",
+        "questions": 15,
+        "sha256": "0100854bcd23b01acb7919ad73970741de7f8228dc569caad9567cf9320b150c"
+      }
+    ],
+    "decisions": [
+      "15 aktive spørsmåls-ID-ar, quiz_ids, fasit, alternativ, primære og sekundære Knowledge-ID-ar, term- og konsept-ID-ar bevart. Seks nye V11-spørsmål. Aktiv QuizCard-manifest har ikkje målet i fersk main; V11 QuizCard er kandidat. Ingen nytt mål/alias."
+    ],
+    "knowledge_migration": [
+      "V11-revisjonen bevarer eksisterende quiz/Knowledge-lenker. Q9 si kjeldeforklaring må oppdaterast ved native gjenoppbygging utan å endre ID eller andre stader. Faktisk Knowledge --write/--check gjenstår."
+    ]
+  },
+  "held_back_candidates": [
+    {
+      "track": "Full heilklokke, to separate klokkeidentitetar",
+      "reason": "Urda figur 5 viser innskrifta, ikkje heile klokka; ingen falsk dokumentarfoto eller gjetting."
+    },
+    {
+      "track": "Eksakt opphavsstad, original byggjeår og første avdekking av veggmåleri",
+      "reason": "Kjeldene er ufullstendige/ulike; 1288 er nemning, ikkje oppføringsår, Lille Sandviken identitet usikker; 1930/1956 må ikkje slås saman."
+    },
+    {
+      "track": "Runeobjekt ved dagens kyrkjekart",
+      "reason": "Museumskatalogane har gardsnivå, ikkje eksakt funnstad. Worm Gierdisense skiljast frå Grindemense og frå den andre katalogførte steinen."
+    }
+  ],
+  "sources": {
+    "norges_kirker_gjerde": {
+      "url": "https://norgeskirker.no/wiki/Gjerde_kyrkje",
+      "title": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje",
+      "source_type": "scholarly_church_inventory",
+      "review_status": "reviewed",
+      "review_note": "Gjennomgått i Gjerde V11 ved kjelderevisjon 24.12; ingen ny fysisk befaring. Kjelder om avdekking vert haldne frå kvarandre."
+    },
+    "snl_gjerde_kirke": {
+      "url": "https://snl.no/Gjerde_kirke",
+      "title": "Store norske leksikon – Gjerde kirke",
+      "source_type": "scholarly_reference",
+      "review_status": "reviewed",
+      "review_note": "Gjennomgått i Gjerde V11 ved kjelderevisjon 24.12; ingen ny fysisk befaring. Kjelder om avdekking vert haldne frå kvarandre."
+    },
+    "kringom_gjerde_kyrkje": {
+      "url": "https://kringom.no/nb/sunnhordland/etne/gjerde-kyrkje",
+      "title": "Kringom – Gjerde kyrkje",
+      "source_type": "historical_scholarly_reference",
+      "review_status": "reviewed",
+      "review_note": "Gjennomgått i Gjerde V11 ved kjelderevisjon 24.12; ingen ny fysisk befaring. Kjelder om avdekking vert haldne frå kvarandre."
+    },
+    "snl_etne": {
+      "url": "https://snl.no/Etne",
+      "title": "Store norske leksikon – Etne",
+      "source_type": "scholarly_reference",
+      "review_status": "reviewed",
+      "review_note": "Gjennomgått i Gjerde V11 ved kjelderevisjon 24.12; ingen ny fysisk befaring. Kjelder om avdekking vert haldne frå kvarandre."
+    },
+    "nb_gjerde_arkiv": {
+      "url": "https://www.nb.no/items/c3842dde15f13ca1b5cfb9e09607a81b",
+      "title": "Nasjonalbiblioteket – Gjerde kirke, arkivfoto",
+      "source_type": "archive_catalog",
+      "review_status": "reviewed",
+      "review_note": "Gjennomgått i Gjerde V11 ved kjelderevisjon 24.12; ingen ny fysisk befaring. Kjelder om avdekking vert haldne frå kvarandre."
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Gjerde kyrkje har stått på den noverande staden sidan 1676.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kyrkja på Storgarden Gjerde er omtalt i ei skriftleg kjelde frå 1288.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Den eldre stavkyrkja vart teken av vinden i 1673 etter lang tids forfall.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Hovuddelen av Gjerde kyrkje er bygd i lafta tømmer.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Tårnet i bindingsverk vart reist i 1930 og erstatta eit eldre våpenhus.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_16",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Ved kyrkjesalet i 1723 vart kyrkja seld til oberst J.F. Tüchsen.",
+      "source_ids": [
+        "norges_kirker_gjerde"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_17",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kyrkjelyden kjøpte kyrkja i 1860.",
+      "source_ids": [
+        "norges_kirker_gjerde"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_06",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Nattverden er hovudmotivet i midtfeltet på altertavla.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_07",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Preikestolen har framstillingar av dei fire evangelistane.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_08",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "To kyrkjeklokker frå mellomalderen er bevarte i kyrkja.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_09",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Delar av eldre inventar vart overførte då tømmerkyrkja vart reist på same kyrkjestad i 1676.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "kringom_gjerde_kyrkje"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Kringom – Gjerde kyrkje",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_10",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kyrkja samlar inventar og bygningsdelar frå fleire historiske fasar.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_18",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Eitt av dei to klokkeobjekta har ei innskrift med årstalet 1315.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "kringom_gjerde_kyrkje"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Kringom – Gjerde kyrkje",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_19",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Hoff registrerer innrissa initialar og årstala 1646, 1673 og 1676 i dei eldre borda.",
+      "source_ids": [
+        "norges_kirker_gjerde"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_11",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Den eldre Gjerde-kyrkja var bygd som stavkyrkje.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_12",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Dagens kyrkje er ei lafta tømmerkyrkje.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_13",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Tårnet frå 1930 er bygt i bindingsverk.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_14",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kyrkja vart flytta hit i 1676, medan den fulle alderen til bygningen er usikker.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_15",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Gjerde blir tolka som eit mogleg eldre maktmiljø, men samanhengen til den seinare kyrkjestaden er ikkje sikkert dokumentert som ubrutt kontinuitet.",
+      "source_ids": [
+        "snl_etne"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Store norske leksikon – Etne",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_20",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "NB katalogiserer eksteriørfotoet til 1920–1970.",
+      "source_ids": [
+        "nb_gjerde_arkiv"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Nasjonalbiblioteket – Gjerde kirke, arkivfoto",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_gjerde_kyrkje_etne_21",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Kringom knyter avdekking til 1930; Hoff og SNL til 1956.",
+      "source_ids": [
+        "norges_kirker_gjerde",
+        "kringom_gjerde_kyrkje",
+        "snl_gjerde_kirke"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Anne Marta Hoff – Norges kirker: Gjerde kyrkje / Kringom – Gjerde kyrkje / Store norske leksikon – Gjerde kirke",
+      "review_status": "reviewed"
+    }
+  ]
+}
