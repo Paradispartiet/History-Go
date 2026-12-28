@@ -35,7 +35,7 @@ jobs:
             /tests/r2-cc-map-56-credit.cjs
       - name: Fetch exact pinned source tree and reviewed file paths
         run: |
-          git fetch --depth=1 --filter=blob:none origin 7edd27f7cf69e1f8007cc1227594199ba6659f2f
+          git fetch --depth=1 --filter=blob:none origin 8ed7161d06016b25e9a860815d465d35c95fe14e
           python3 scripts/r2-cc-map-56-originals-20261228.py --sparse-paths > "$RUNNER_TEMP/r2-original-paths.txt"
           git sparse-checkout add --stdin < "$RUNNER_TEMP/r2-original-paths.txt"
       - name: Read-only exact combined originals validation
@@ -71,7 +71,7 @@ jobs:
             /docs/R2_CC_MAP_56_ORIGINALS_20261228.json
       - name: Fetch exact pinned source tree and reviewed file paths
         run: |
-          git fetch --depth=1 --filter=blob:none origin 7edd27f7cf69e1f8007cc1227594199ba6659f2f
+          git fetch --depth=1 --filter=blob:none origin 8ed7161d06016b25e9a860815d465d35c95fe14e
           python3 scripts/r2-cc-map-56-originals-20261228.py --sparse-paths > "$RUNNER_TEMP/r2-original-paths.txt"
           git sparse-checkout add --stdin < "$RUNNER_TEMP/r2-original-paths.txt"
       - name: Create only missing originals and verify all 56 public objects
