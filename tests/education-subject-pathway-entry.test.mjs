@@ -36,7 +36,7 @@ function harness(pack, manifestData = manifest) {
 }
 const active = manifest.subjectPackages.filter(x => x.status === 'active' && x.packageKind === 'subject_pathway');
 
-test('all 62 manifest-active sets launch and review in the isolated real entry point', async () => {
+test('all 67 manifest-active sets launch and review in the isolated real entry point', async () => {
   let launches = 0, reviewArticles = 0, captured = 0;
   for (const row of active) {
     const pack = json(row.file);
@@ -66,9 +66,9 @@ test('all 62 manifest-active sets launch and review in the isolated real entry p
       captured += h.captures.length;
     }
   }
-  assert.equal(launches, 62);
-  assert.equal(reviewArticles, 310);
-  assert.equal(captured, 248);
+  assert.equal(launches, 67);
+  assert.equal(reviewArticles, 335);
+  assert.equal(captured, 268);
 });
 
 test('unregistered, inactive, malformed and mismatched subject packages fail closed', async () => {
