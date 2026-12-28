@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "3856ad48ecf0f81eff27dfa6c54190d7b717508f25e165f2f1302cb5f397b090"
+    "content_sha256": "2ffb8518c0d990ba1f347c7fb6640c7f656eae10a14525f55989db4adc3e83dc"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 615,
+    "package_file_count": 621,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1479,
+    "referenced_file_count": 1485,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -3136,9 +3136,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 191,
+      "package_file_count": 197,
       "required_package_file_count": 4,
-      "optional_package_file_count": 187,
+      "optional_package_file_count": 193,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3537,6 +3537,18 @@
           "content_sha256": "2fdf15d19d96019286a148ca045f8c0e180fa8d1e9e13647e52278e73854f405"
         },
         {
+          "path": "data/quiz/historie/fjaera_kapell_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.fjaera_kapell.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "da31017b7b10773c189fe7c224726b0e42a8637e8a1b050aef964217248a3be9"
+        },
+        {
           "path": "data/quiz/historie/forsvarsmuseet_sets.json",
           "required": false,
           "fields": [
@@ -3595,6 +3607,18 @@
           ],
           "exists": true,
           "content_sha256": "0e528a8bc6de78a260b98edfe5e8b354c24dbdf486dd3c975825e9320954d5d4"
+        },
+        {
+          "path": "data/quiz/historie/gjerde_kyrkje_etne_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.gjerde_kyrkje_etne.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "0b756dd2c46cd2c61d9f015b8bd56f5abfb467ddea2ede8a60564216a6f8c52f"
         },
         {
           "path": "data/quiz/historie/grindheim_runestein_sets.json",
@@ -4233,6 +4257,18 @@
           "content_sha256": "755566f90b1a459c5b551c7b79a5d782feaa2b0ca7274989ceac9cca309ec74e"
         },
         {
+          "path": "data/quiz/production_briefs/historie/fjaera_kapell.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.fjaera_kapell.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "155d77cd45c1d7ef854d822abf6edcb72c0ea36d99b1b9573fd8b39ee6284f42"
+        },
+        {
           "path": "data/quiz/production_briefs/historie/forsvarsmuseet.json",
           "required": false,
           "fields": [
@@ -4291,6 +4327,18 @@
           ],
           "exists": true,
           "content_sha256": "3d37cc88742f35addf9c395187177fef23fea772751a89f9c5e5c5c5a51289b8"
+        },
+        {
+          "path": "data/quiz/production_briefs/historie/gjerde_kyrkje_etne.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.gjerde_kyrkje_etne.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "751bc2529f252bf272a73422c7e2c90e03f114f69b2e92488a216551697e46da"
         },
         {
           "path": "data/quiz/production_briefs/historie/grindheim_runestein.json",
@@ -4929,6 +4977,18 @@
           "content_sha256": "8ce17efbb290a18e0021c4e00c1505df9ccfd4d1e05e4b27cf5aec2c70fbc686"
         },
         {
+          "path": "data/quiz/production_context/historie/fjaera_kapell.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.fjaera_kapell.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "e5153d79a359ed4c2f1b460c04204753af3748bb629b78242139adfa6d40c249"
+        },
+        {
           "path": "data/quiz/production_context/historie/forsvarsmuseet.json",
           "required": false,
           "fields": [
@@ -4987,6 +5047,18 @@
           ],
           "exists": true,
           "content_sha256": "cb947101425e61060209e7f83f276e910379b335c569d7b1ba459bfd314ff21c"
+        },
+        {
+          "path": "data/quiz/production_context/historie/gjerde_kyrkje_etne.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.gjerde_kyrkje_etne.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "47d038b7fe35b7fadec140abdf24377795b8ff634bc36d28448507cfe189657f"
         },
         {
           "path": "data/quiz/production_context/historie/grindheim_runestein.json",
@@ -5433,20 +5505,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "3d3fbcceca88d99f21b6b73c28dfe84c4fdb612e3d3b08e8af0a4f0f46b3d10a",
+      "package_content_sha256": "ac2da1c13d8aacc59125f14f09c28298d4b18ebdb129a04ed65116a2c0ec78d7",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "referenced_file_count": 283,
+      "referenced_file_count": 289,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "cd026a7e45d8001716a82198f241e915e11fc472897be00dd398bbd067c9d471",
-      "content_sha256": "fe5f34564b10ea45a243a17fdce6c3fd9d6b0fddcc125be74e870c009ad08ffa",
+      "structure_sha256": "2e68e28f84dc028c5ca8abc1cc56113f4afd3b1cbc318f8409a199ab6a33599a",
+      "content_sha256": "4f4d4817e18c040407bb9e2871f3336c140abbd0f47cb8ce24997a89efaea408",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -10101,5 +10173,5 @@
       ]
     }
   },
-  "release_sha256": "f78002cd05a106684fe719a6b504c845080c5644959742971a5256ef24cfd940"
+  "release_sha256": "dd825754f5d49228a6c003d1d5041d2462df2f5f4c9ae711c612eb75f3e37903"
 }

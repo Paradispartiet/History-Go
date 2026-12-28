@@ -1,0 +1,674 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "historie",
+  "targetId": "fjaera_kapell",
+  "profile": "narrow_3x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1777,
+    "selection_sha256": "818647cd562a34d24ee2abd018c687d138dab626a22482d0d98e23cfd5785a1b",
+    "category_id": "historie",
+    "target_id": "fjaera_kapell"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "bytes": 93945,
+      "sha256": "37abfe99b9f3f1db23bb0cb307b2076407076a405c15868b0524ef5b9e31c72d",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "bytes": 2142053,
+      "sha256": "bcb20665e0a013c4f57e17719b610224874552b942b9bcd7421a7239463931ec",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "bytes": 1127330,
+      "sha256": "6db315c9b911fc04b99dd7609e493e744f919448668cf35fe3c72d3dabff59b1",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "bytes": 252328,
+      "sha256": "9462f9fc4a07c9c08593abaa75e4ee1bddd6af9e45a87304b52df66bcdb654be",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "bytes": 6935,
+      "sha256": "162f166d3c5be89d77b7529ba9186a552b791e9dbd04a590a01fdaad28944098",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/historie/fjaera_kapell.json",
+      "bytes": 15215,
+      "sha256": "4b71d4f0ad7257e2dfb20584a559297bcd30e9254b7b2817f9371d7d6ca32f64"
+    },
+    "target": {
+      "path": "data/places/historie/vestland/etne/fjaera_kapell.json",
+      "bytes": 28116,
+      "sha256": "9da43c9a25ed4a83cd715baa4f2aca90309228c06d141396d5269e54e4b2c6ef"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 1229,
+      "selection_sha256": "81b986b1b22b1eef6cd2bb42109095eca037f7ef232b060721cdff2d24b7b263"
+    },
+    "relations": [
+      {
+        "path": "data/relations.json",
+        "matches": 1,
+        "selection_bytes": 307,
+        "selection_sha256": "6edb24c180a038f3e3dd95666489f792e0c4286f35026114d79901c738103603"
+      }
+    ],
+    "stories": [
+      {
+        "path": "data/stories/stories_etne_historie_rounds_batch7.json",
+        "matches": 1,
+        "selection_bytes": 2909,
+        "selection_sha256": "9faaf29afaf6cbfb575fadab53e04b6f494bfe29de398e9f91fdbaa62ca69911"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/historie/fjaera_kapell_sets.json",
+  "source_registry": {
+    "nk": {
+      "url": "https://norgeskirker.no/wiki/Fj%C3%A6ra_kapell",
+      "title": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "source_type": "historical_scholarly_inventory",
+      "review_status": "reviewed",
+      "review_note": "Byggjehistorie, plassering, konstruksjon, inventar, restaurering 1968, bårerom 1973 og orgel 1975."
+    },
+    "parish": {
+      "url": "https://etne.kyrkja.no/Portals/0/brosjyre%20om%20kyrkje%20i%20Etne%20kommune_1.pdf#page=10",
+      "title": "Etne kyrkje – Kyrkjer og kapell, s. 10",
+      "source_type": "official_parish_history",
+      "review_status": "reviewed",
+      "review_note": "Båtreise til Åkra før første lokale kapell, oppføring 1912–1913."
+    },
+    "hero": {
+      "url": "https://www.nb.no/items/cd2ae90de66618e46538fa959330c227",
+      "title": "Nasjonalbiblioteket – kyrkjerommet",
+      "source_type": "archive_catalog",
+      "review_status": "reviewed",
+      "review_note": "Interiørfoto, katalogperiode 1920–1970; ingen eksakt dato."
+    },
+    "front": {
+      "url": "https://commons.wikimedia.org/wiki/File:Fj%C3%A6ra_kapell_16.jpg",
+      "title": "Henny Stokseth – Fjæra kapell (2016)",
+      "source_type": "documentary_photo",
+      "review_status": "reviewed",
+      "review_note": "Datert eksteriørfoto med synleg tårn og inngang."
+    },
+    "altar": {
+      "url": "https://www.nb.no/items/fe704dfdba4573359b3dd2019887fb20",
+      "title": "Nasjonalbiblioteket – altartavla",
+      "source_type": "archive_catalog",
+      "review_status": "reviewed",
+      "review_note": "Arkivfoto av spissboga felt, 1920–1970."
+    },
+    "pulpit": {
+      "url": "https://www.nb.no/items/de31a75bae5022ca60b2f6b8df1287be",
+      "title": "Nasjonalbiblioteket – preikestolen",
+      "source_type": "archive_catalog",
+      "review_status": "reviewed",
+      "review_note": "Arkivfoto av preikestolen, 1920–1970; restaureringa kan ikkje daterast frå fotoet åleine."
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/**",
+      "data/quizcards/**",
+      "data/knowledge/**",
+      "data/stories/**",
+      "git ls-tree -r HEAD"
+    ],
+    "active_before": [],
+    "decisions": [
+      "Ingen treff for mål-ID eller eksakt namn i quiz, QuizCard og Knowledge på effc6bf; eksisterande Story st_fjaera_forste_kyrkja_i_fjaera bevart. Ingen quiz-ID endra."
+    ],
+    "knowledge_migration": [
+      "Nye canonical ID-ar; Knowledge-generator og fersk main-kontroll står att."
+    ]
+  },
+  "profile_decision": {
+    "profile": "narrow",
+    "set_count": 3,
+    "questions_per_set": 7,
+    "justification": "Tre sjølvstendige læringsløp: lokal kyrkjereise og oppføring, konkret kyrkjerom/inventar og dokumenterte endringar, kjeldekritikk og kulturminnevern. 12 fakta, 5 kontekst og 4 analyse. Ei fjerde sjølvstendig læringsoppgåve om kyrkjelyd, eigarskap eller endring i gudstenestepraksis krev nye lokale kjelder. Ingen fyllspørsmål."
+  },
+  "held_back_candidates": [
+    {
+      "track": "Eksakt opptaksår for arkivfoto",
+      "reason": "NB oppgir berre 1920–1970."
+    },
+    {
+      "track": "Individuelle kyrkjereiser",
+      "reason": "Brosjyra dokumenterer båtskyss, ikkje einskildpersonar eller frekvens."
+    },
+    {
+      "track": "Dagens tilstand til inventaret",
+      "reason": "Hoff 2000 og historiske fotografi dokumenterer ikkje ei ny fysisk befaring."
+    }
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 23,
+      "emner": 230,
+      "topic_hooks": 230,
+      "methods": 105
+    },
+    "candidate_emner": [
+      {
+        "id": "em_his_brudd_kontinuitet",
+        "title": "Brudd og kontinuitet",
+        "score": 100
+      },
+      {
+        "id": "em_his_kildekritikk_arkiv_spor",
+        "title": "Kildekritikk, arkiv og spor",
+        "score": 100
+      },
+      {
+        "id": "em_his_kulturminner_bevaring",
+        "title": "Kulturminner, utvelgelse og bevaring",
+        "score": 100
+      },
+      {
+        "id": "em_his_religion_reformasjon_statskirke_disiplin_og_religios_orden",
+        "title": "Statskirke, disiplin og religiøs orden",
+        "score": 100
+      },
+      {
+        "id": "em_his_spor_materialitet",
+        "title": "Spor og materialitet",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "his_brudd_kontinuitet",
+        "title": "Brudd, kontinuitet og omforming",
+        "category_id": "his_tid_periodisering",
+        "score": 10
+      },
+      {
+        "id": "his_kildekritikk",
+        "title": "Kildekritikk, opphav og formål",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      },
+      {
+        "id": "his_kulturminneutvelgelse_verdi",
+        "title": "Kulturminneutvelgelse og verdi",
+        "category_id": "his_minne_kulturarv_historiebruk",
+        "score": 10
+      },
+      {
+        "id": "his_religion_reformasjon_statskirke_disiplin_og_religios_orden",
+        "title": "Statskirke, disiplin og religiøs orden: forklarings- og kildebane",
+        "category_id": "his_religion_reformasjon_livssyn",
+        "score": 10
+      },
+      {
+        "id": "his_spor_materialitet",
+        "title": "Materielle spor og sted som kilde",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "his_religion_reformasjon_livssyn",
+      "his_tid_periodisering",
+      "his_kilder_arkiv_spor",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_religion_reformasjon_statskirke_disiplin_og_religios_orden",
+      "em_his_brudd_kontinuitet",
+      "em_his_kulturminner_bevaring",
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_spor_materialitet"
+    ],
+    "topic_hook_ids": [
+      "his_kildekritikk",
+      "his_brudd_kontinuitet",
+      "his_kulturminneutvelgelse_verdi"
+    ],
+    "method_ids": [
+      "met_kildekritikk",
+      "met_proveniensanalyse",
+      "met_kronologisk_rekonstruksjon",
+      "met_kulturarvutvelgelsesanalyse"
+    ],
+    "thinker_ids": [
+      "marc_bloch",
+      "knut_kjeldstadli",
+      "alois_riegl"
+    ],
+    "works": [
+      "The Historian's Craft",
+      "Fortida er ikke hva den en gang var",
+      "The Modern Cult of Monuments"
+    ]
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_fjaera_kapell_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Byggjearbeidet i 1912–1913 gav Fjæra den første kyrkja på staden.",
+      "source_ids": [
+        "nk",
+        "parish"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "H.S. Eckhoff teikna kapellet som vart bygd inst i fjorden.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Bygget ligg på nordsida av elva, innanfor enden av Åkrafjorden.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "context",
+      "statement": "Den lokale kyrkjebrosjyra omtalar båtskyssen til soknekyrkja i Åkra.",
+      "source_ids": [
+        "parish"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_religion_reformasjon_statskirke_disiplin_og_religios_orden",
+      "source_location": "Etne kyrkje – Kyrkjer og kapell, s. 10",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Norges kirker dokumenterer langkyrkja i lafta plank, ikkje ei stein- eller teglkyrkje.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Det dokumenterte talet på plassar seier noko om storleiken til kyrkjerommet.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Tårnet står over inngangen i vest, medan koret ligg i aust.",
+      "source_ids": [
+        "nk",
+        "front"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_08",
+      "order": 8,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Koret i aust er smalare enn skipet; skiljet er synleg i bygningsforma.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_09",
+      "order": 9,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Dei tre spissboga felta høyrer til den gotiserande utforminga av tavla.",
+      "source_ids": [
+        "nk",
+        "altar"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_10",
+      "order": 10,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Hoff skildrar ein åttekanta døypefont i tre, eit særskilt stykke kyrkjeinventar.",
+      "source_ids": [
+        "nk",
+        "hero"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_11",
+      "order": 11,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Hoff dokumenterer utskifting av fyllingane i preikestolen og galleribrystninga i 1968.",
+      "source_ids": [
+        "nk",
+        "pulpit"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_12",
+      "order": 12,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Det nye bårerommet og toalettet vart lagde i eiga bygning, ikkje som eit nytt kyrkjeskip.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_13",
+      "order": 13,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Hoff registrerer eit orgel frå VEB Orgelbau Dresden med fem stemmer. Tidlegare hadde kyrkja harmonium.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_religion_reformasjon_statskirke_disiplin_og_religios_orden",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_14",
+      "order": 14,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Det lokale kyrkjerommet endra tilgangen til gudstenester; ein treng ikkje gjette kor ofte kvar einskild tok turen tidlegare.",
+      "source_ids": [
+        "nk",
+        "parish"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_religion_reformasjon_statskirke_disiplin_og_religios_orden",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_15",
+      "order": 15,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Dei dokumenterte endringane kom i to omgangar, fem år frå kvarandre.",
+      "source_ids": [
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_16",
+      "order": 16,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Fotoet dokumenterer rom og synleg inventar, medan Hoff skildrar bygningsdelane og bruken deira.",
+      "source_ids": [
+        "nk",
+        "hero"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_17",
+      "order": 17,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Eksteriørfotoet dokumenterer synlege ytre former; interiørdetaljane krev andre kjelder.",
+      "source_ids": [
+        "nk",
+        "front"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_18",
+      "order": 18,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Katalogintervallet avgrensar opptakstida, men ingen av endepunkta er dokumentert som eksakt dato.",
+      "source_ids": [
+        "hero",
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Nasjonalbiblioteket – kyrkjerommet",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_19",
+      "order": 19,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Hoff daterer utskiftinga av fyllingane, men fotoet har ei katalogdatering som omfattar både før og etter restaureringa.",
+      "source_ids": [
+        "pulpit",
+        "nk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "source_location": "Nasjonalbiblioteket – preikestolen",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_20",
+      "order": 20,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Restaureringa i 1968 og bårerommet i 1973 skil seinare historiske lag frå oppføringa i 1912–1913.",
+      "source_ids": [
+        "nk",
+        "front"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    },
+    {
+      "claim_id": "claim_fjaera_kapell_21",
+      "order": 21,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Arkivfotoa og Hoffs skildring viser at vernet av inventar krev merksemd på dei enkelte delane og endringshistoria.",
+      "source_ids": [
+        "nk",
+        "altar",
+        "pulpit"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "source_location": "Anne Marta Hoff – Norges kirker: Fjæra kapell (2000)",
+      "review_status": "reviewed"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "relation",
+      "id": "rel_fjaera_kyrkjelyden",
+      "source_file": "data/relations.json",
+      "summary": "Kapellet vart den første kyrkja på staden og eit lokalt samlingspunkt frå 1913."
+    },
+    {
+      "type": "story",
+      "id": "st_fjaera_forste_kyrkja_i_fjaera",
+      "source_file": "data/stories/stories_etne_historie_rounds_batch7.json",
+      "summary": "Før Fjæra fekk eit eige kyrkjebygg, høyrde fjordbygdene til Åkra sokn og brukte båt som kyrkjeskyss. Kapellet frå 1913 endra kvar kyrkjelyden kunne samlast og gravleggje sine døde."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "historie_fjaera_kapell_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_fjaera_kapell_01",
+        "claim_fjaera_kapell_02",
+        "claim_fjaera_kapell_03",
+        "claim_fjaera_kapell_04",
+        "claim_fjaera_kapell_05",
+        "claim_fjaera_kapell_06",
+        "claim_fjaera_kapell_07"
+      ]
+    },
+    {
+      "set_id": "historie_fjaera_kapell_set_2",
+      "order": 2,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_fjaera_kapell_08",
+        "claim_fjaera_kapell_09",
+        "claim_fjaera_kapell_10",
+        "claim_fjaera_kapell_11",
+        "claim_fjaera_kapell_12",
+        "claim_fjaera_kapell_13",
+        "claim_fjaera_kapell_14"
+      ]
+    },
+    {
+      "set_id": "historie_fjaera_kapell_set_3",
+      "order": 3,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_fjaera_kapell_15",
+        "claim_fjaera_kapell_16",
+        "claim_fjaera_kapell_17",
+        "claim_fjaera_kapell_18",
+        "claim_fjaera_kapell_19",
+        "claim_fjaera_kapell_20",
+        "claim_fjaera_kapell_21"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 21,
+    "counts": {
+      "fact": 12,
+      "context": 5,
+      "concept_theory": 4
+    },
+    "ratios": {
+      "fact": 0.571,
+      "context": 0.238,
+      "concept_theory": 0.19
+    }
+  }
+}
