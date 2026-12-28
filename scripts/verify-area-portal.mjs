@@ -154,6 +154,18 @@ assert.ok(manu64.every(e => e.title === "Hamlet" && e.source_url === "https://te
 assert.deepEqual(manu64.map(e => e.additional_source_urls[0].split("-").pop()), ["2040317", "2040326"]);
 assert.equal(selectEvents(manu64, new Date("2026-12-28T00:00:00Z"), ["teater_manu"]).length, 2);
 
+// V65: Kloden Pilotscenen, all five productions with school-only shows labeled.
+const kloden65 = canonical.filter(e => e.place_id === "kloden_teater_pilotscenen" && e.verified_at === "2026-12-28");
+assert.equal(kloden65.length, 25);
+assert.equal(new Set(kloden65.map(e => e.title)).size, 5);
+assert.equal(new Set(kloden65.map(e => e.start)).size, 25);
+assert.equal(new Set(kloden65.map(e => e.source_url)).size, 5);
+assert.ok(kloden65.every(e => e.source_url.startsWith("https://www.kloden.no/program/") && e.description.startsWith("Pilotscenen.")));
+assert.equal(kloden65.filter(e => e.start.endsWith("+02:00")).length, 8);
+assert.equal(kloden65.filter(e => e.description.includes("skoleforestilling")).length, 4);
+assert.equal(filterCategory(kloden65, "family").length, 14);
+assert.equal(selectEvents(kloden65, new Date("2026-12-28T00:00:00Z"), ["kloden_teater_pilotscenen"]).length, 25);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
