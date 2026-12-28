@@ -12,6 +12,7 @@ type PlaceSheetSourcesApi = {
 type MapIllustrationCredit = {
   src: string; creator: string; license: string; licenseUrl: string | null;
   references: readonly string[]; reviewNote: string;
+  symbolicDisclosure?: Readonly<{ nb: string; pt: string }>;
 };
 
 type PlaceSheetSourcesRuntime = Window & typeof globalThis & {
@@ -118,6 +119,7 @@ function renderMapIllustrationCredit(place: PlaceLike): string {
     <p>${escapeHtml(credit.creator)}</p>
     <p>${licence}</p>
     <p class="hg-place-image-disclosure">${label("Illustrasjon – ikke fotografi.", "Ilustração – não é fotografia.")}</p>
+    ${credit.symbolicDisclosure ? `<p class="hg-place-image-disclosure" data-map-symbolic-disclosure>${escapeHtml(pt ? credit.symbolicDisclosure.pt : credit.symbolicDisclosure.nb)}</p>` : ""}
     <details class="hg-map-credit-references"><summary>${projectAsset ? label("Referansekilder", "Referências") : label("Opphav, bearbeiding og referanser", "Autoria, adaptação e referências")} (${credit.references.length})</summary>
       ${projectAsset ? "" : `<p>${label("Motivgrunnlag og bearbeiding:", "Referências e adaptação (nota original):")} ${escapeHtml(credit.reviewNote)}</p>`}
       <ul>${credit.references.map((url, index) => `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label("Åpne referansekilde", "Abrir referência")} ${index + 1} ↗</a></li>`).join("")}</ul>

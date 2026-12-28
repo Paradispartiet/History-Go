@@ -32,6 +32,13 @@
       licenseUrl = `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/${cc[3] ? "no/" : ""}`;
       if (variant.licenseUrl !== licenseUrl) return null;
     }
+    let symbolicDisclosure;
+    if (Object.prototype.hasOwnProperty.call(variant, "symbolicDisclosure")) {
+      const value = variant.symbolicDisclosure;
+      if (!value || typeof value.nb !== "string" || !value.nb.trim()
+          || typeof value.pt !== "string" || !value.pt.trim()) return null;
+      symbolicDisclosure = Object.freeze({ nb: value.nb.trim(), pt: value.pt.trim() });
+    }
     const references = [];
     for (const raw of review.reference.split(";")) {
       try {
@@ -43,7 +50,8 @@
     return Object.freeze({
       src: variant.src, creator: variant.creator.trim(), license: variant.license,
       licenseUrl, references: Object.freeze([...new Set(references)]),
-      reviewNote: review.note.trim()
+      reviewNote: review.note.trim(),
+      ...(symbolicDisclosure ? { symbolicDisclosure } : {})
     });
   }
   function load() {
@@ -72,8 +80,13 @@
         ];
         for (const [placeId, entry] of entries) {
           const matches = variants.filter(variant => variant?.placeId === placeId && variant?.src === entry.src);
-          if (matches.length !== 1) continue;
-          const credit = creditFor(matches[0]);
+          const symbolic = matches.some(variant => Object.prototype.hasOwnProperty.call(variant, "symbolicDisclosure"));
+          const credit = matches.length === 1 ? creditFor(matches[0]) : null;
+          // A symbolic variant must not appear without its exact bilingual limitation.
+          if (symbolic && !credit?.symbolicDisclosure) {
+            entries.delete(placeId);
+            continue;
+          }
           if (credit) credits.set(placeId, credit);
         }
       }).catch(() => {});
