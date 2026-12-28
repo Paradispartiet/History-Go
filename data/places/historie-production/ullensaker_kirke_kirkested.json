@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "ullensaker_kirke_kirkested",
+  "placeFile": "data/places/historie/akershus/places_historie_akershus_batch5/ullensaker_kirke_kirkested.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Ullensaker kirke på Kløfta er Romeriksdomen fra 1958 og det senere kirkestedet etter den tapte Ullinhof-kirken.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Det stående 1958-bygget er fysisk anker for det senere kirkestedet og rommer bevart inventar fra eldre kirker; eldste kirkested er skilt fra dagens tomt.",
+    "temporalScope": {
+      "start": "middelalderen",
+      "end": "1958",
+      "precision": "period",
+      "rationale": "Den eldste kirkens byggeår og skredår er ikke sikkert kjent. Byggeskiftene og gjenreisningen i 1958 er dokumenterte; senere vern og kildebruk vurderes separat."
+    },
+    "sourceIds": [
+      "source_raold",
+      "source_ranew",
+      "source_nk",
+      "source_parish"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kirke_kloster_middelalder",
+      "siteSpecificRationale": "Den eldste steinkirken og den senere stavkirken knytter kirkestedets plassering til lokal kirkefunksjon og ferdsel.",
+      "caseIds": [
+        "case_ullensaker_kirkested_brudd_og_kontinuitet"
+      ]
+    },
+    {
+      "emneId": "em_his_brudd_kontinuitet",
+      "siteSpecificRationale": "Flytting, kirkebyggskifter og gjenreising viser forskjellen mellom institusjonskontinuitet og materialkontinuitet.",
+      "caseIds": [
+        "case_ullensaker_kirkested_brudd_og_kontinuitet"
+      ]
+    },
+    {
+      "emneId": "em_his_kildekritikk_arkiv_spor",
+      "siteSpecificRationale": "Retrospektive brev, kulturminnegeometri og daterte fotografier har ulike bevisroller.",
+      "caseIds": [
+        "case_ullensaker_kirkested_brudd_og_kontinuitet"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Den bergete prekestolen, fonten og altertavlen samt ny himling skiller bevaring fra rekonstruksjon.",
+      "caseIds": [
+        "case_ullensaker_kirkested_brudd_og_kontinuitet"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_nk",
+      "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+      "sourceLocation": "Den eldste kirken, stavkirken, tømmerkirken og inventar",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "retrospective",
+      "provenance": "Sigrid og Håkon Christie, Norges kirker",
+      "limitations": "Den eldste kirkens form og byggeår er ukjent, 1552-brevet er retrospektivt."
+    },
+    {
+      "id": "source_raold",
+      "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+      "sourceLocation": "Lokalitet 175393, tapt romansk steinkirke",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "mixed",
+      "provenance": "Riksantikvarens kulturminneregister",
+      "limitations": "Lokalisering og utstrekning er usikker. Ingen ny geometri."
+    },
+    {
+      "id": "source_ranew",
+      "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json",
+      "sourceLocation": "Lokalitet 85714, senere kirkested",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "mixed",
+      "provenance": "Riksantikvarens kulturminneregister",
+      "limitations": "Geometrien gjelder senere kirkested, ikke den tapte middelalderkirken."
+    },
+    {
+      "id": "source_trail",
+      "url": "https://www.ullensaker.kommune.no/kloftakultursti",
+      "sourceLocation": "Tangen, Ullinshov og ferdselslandskap",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "mixed",
+      "provenance": "Ullensaker kommune, kultursti",
+      "limitations": "Historisk veimøte, ikke samlet arkeologisk oppmåling."
+    },
+    {
+      "id": "source_parish",
+      "url": "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/",
+      "sourceLocation": "Gjenreisning, byggmester, vigsling",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "mixed",
+      "provenance": "Ullensaker menighet",
+      "limitations": "Den korte omtalen av det eldste byggematerialet avviker fra RA og Norges kirker."
+    },
+    {
+      "id": "source_municipal",
+      "url": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+      "sourceLocation": "Ullensaker kirke, inventar og utsmykning",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "current",
+      "provenance": "Kommunens kirkebeskrivelse",
+      "limitations": "Ingen fysisk befaring eller verifisert adgang i dag."
+    },
+    {
+      "id": "source_snl",
+      "url": "https://snl.no/Ullensaker_kirke",
+      "sourceLocation": "Byggeskifter, brann og inventar",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "retrospective",
+      "provenance": "Store norske leksikon",
+      "limitations": "Kort oversikt, ikke eksakt arkeologisk rapport."
+    },
+    {
+      "id": "source_photo1",
+      "url": "https://www.nb.no/items/a8717ebf460a6f172889dae35002bdaa",
+      "sourceLocation": "Jac Brun, landskapsfoto 1958",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Nasjonalbiblioteket, Mittet & Co",
+      "limitations": "Viser bygget i 1958, ikke alle nåværende detaljer."
+    },
+    {
+      "id": "source_photo2",
+      "url": "https://www.nb.no/items/195c630d1d237e35e3b1ea80f0a31eb0",
+      "sourceLocation": "Jac Brun, andre foto 1958",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Nasjonalbiblioteket, Mittet & Co",
+      "limitations": "Uavhengig opptak samme år, ikke dokumentasjon av hele byggehistorien."
+    },
+    {
+      "id": "source_oldphoto",
+      "url": "https://www.nb.no/items/7c307788e596d112c4334fe2fbce2a06",
+      "sourceLocation": "Eldre fotografi av trekirken",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Nasjonalbibliotekets arkiv",
+      "limitations": "Katalogintervall 1920–1970; motiv før brannen, ukjent eksakt opptaksår."
+    },
+    {
+      "id": "source_chest",
+      "url": "https://www.khm.uio.no/samlinger/norsk-middelalderkunst/mobler-og-kirkeinventar/",
+      "sourceLocation": "Kiste C21429",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "retrospective",
+      "provenance": "Kulturhistorisk museum",
+      "limitations": "Katalog identifiserer objektet, ikke nåværende fysisk plassering i kirken."
+    },
+    {
+      "id": "source_drawing",
+      "url": "https://commons.wikimedia.org/wiki/File:ULLENSAKER_KIRKE_-_an10071111182001.jpg",
+      "sourceLocation": "Håkon Thorsen, tegning 1882",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Riksantikvarens arkiv via Wikimedia Commons",
+      "limitations": "Tegning, ikke fotografi, og ikke dokumentasjon av bevaring i dag."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_ullensaker_kirkested_brudd_og_kontinuitet",
+      "claim": "Gjenreisingen på Ullensaker viser hvordan en kirkelig institusjon kan bevare bruk og inventar gjennom to katastrofer, stedsskifte og utskifting av bygninger.",
+      "temporalSequence": {
+        "scope": {
+          "start": "middelalderen",
+          "end": "1958",
+          "precision": "period",
+          "rationale": "Den eldste kirkens byggeår og skredår er ikke sikkert kjent. Byggeskiftene og gjenreisningen i 1958 er dokumenterte; senere vern og kildebruk vurderes separat."
+        },
+        "startPoint": "Den tapte middelalderkirken er identifisert i kulturminneregisteret; eksakt byggeår er ikke kjent.",
+        "endPoint": "12. oktober 1958 ble den nye kirken vigslet av Johannes Smemo.",
+        "breaks": [
+          "Skred ødela den eldre kirken, trolig sent på 1400-tallet.",
+          "På 1500-tallet ble stavkirken reist på det senere kirkestedet.",
+          "Tømmerkirken erstattet stavkirken i 1768.",
+          "Lynnedslag og brann 16. juni 1952.",
+          "Dagens betongkirke vigslet i 1958."
+        ],
+        "continuities": [
+          "Kirkelig funksjon i samme lokale samfunn fortsetter etter kirkeskiftene.",
+          "Font, altertavle og prekestol ble berget og plassert i den nye kirken."
+        ],
+        "sourceIds": [
+          "source_raold",
+          "source_ranew",
+          "source_nk",
+          "source_parish",
+          "source_municipal"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Kjeld Stub",
+          "roleOrInterest": "Sogneprest og giver av prekestolen i 1649.",
+          "powerPosition": "Kirkelig embete og dokumentert giverrolle; personlig motiv ikke fastslått.",
+          "sourceIds": [
+            "source_nk"
+          ]
+        },
+        {
+          "name": "Arnstein Arneberg og Per Solemslie",
+          "roleOrInterest": "Arkitekt og medarbeider ved gjenreisningen.",
+          "powerPosition": "Faglig ansvar for utforming av etterkrigsbygget, ikke dokumentert individuell beslutningsmyndighet i alle detaljer.",
+          "sourceIds": [
+            "source_parish",
+            "source_municipal"
+          ]
+        },
+        {
+          "name": "Alf Rolfsen",
+          "roleOrInterest": "Kunstneren bak freskene i kirkerommet.",
+          "powerPosition": "Kunstnerisk rolle, ikke dokumentert beslutningsansvar for kirkens samlede konstruksjon.",
+          "sourceIds": [
+            "source_municipal"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Gjenreisningen forente berget inventar med ny konstruksjon og ny utsmykning. Det er en dokumentert material- og formavveining, ikke dokumentasjon av en eksplisitt konflikt mellom aktørene.",
+        "sourceIds": [
+          "source_nk",
+          "source_parish",
+          "source_municipal"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_raold",
+          "source_nk",
+          "source_trail",
+          "source_parish",
+          "source_photo1",
+          "source_photo2",
+          "source_oldphoto",
+          "source_chest",
+          "source_drawing"
+        ],
+        "comparison": "Register og arkitekturhistorie identifiserer en eldre tapt steinkirke. Menighetens korte omtale avviker på materialet. Fotografiene viser ulike bygninger og tegningen dokumenterer kisten i 1882; ingen av dem daterer jordfallet direkte.",
+        "contradictionsOrSilences": "Kildene fastslår ikke form eller eksakt byggeår for den tapte kirken, menighetens tekst avviker på byggematerialet, og eldre fotokatalog har vid datering.",
+        "conclusionLimits": "Ingen presis arkeologisk geometri for den eldste bygningen, eksakt skredår, opptaksår for det gamle fotografiet eller nåværende utstillingsplassering av kisten."
+      },
+      "comparativeScale": {
+        "localFinding": "Ullensaker har en lokal kirkestedshistorie med skifte mellom stein, stavverk, tømmer og betong.",
+        "widerContext": "Byggeskiftene gir sammenligningsgrunnlag for norske kirkesteder, men ett sted etablerer ikke en allmenn utviklingslinje.",
+        "scale": "national",
+        "sourceIds": [
+          "source_nk",
+          "source_snl"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Jordfall og brann forklarer to tap av kirkebygninger; berget inventar viser fysisk kontinuitet på tvers av brannen.",
+        "alternativeExplanations": [
+          "Den ufullstendige dokumentasjonen om eldste lokalitet begrenser hva vi kan utlede om valg av den senere tomten."
+        ],
+        "uncertainty": "Datering av jordfallet er omtrentlig, ingen direkte øyenvitneskildring kontrollert.",
+        "sourceIds": [
+          "source_nk",
+          "source_raold",
+          "source_snl"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Dagens betongkirke og berget kirkeinventar er dokumentert i bygningshistorie, kommunens kirkebeskrivelse og to daterte fotografier.",
+    "originalSiteRelationship": "Nåværende kirke er ved det senere kirkestedet; det tapte eldste stedet er en annen uavklart lokalitet. Kistens nåværende plassering er ikke verifisert.",
+    "sourceIds": [
+      "source_ranew",
+      "source_raold",
+      "source_municipal",
+      "source_photo1",
+      "source_photo2",
+      "source_chest"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "ullensaker_kirke_kirkested",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/historie/ullensaker_kirke_kirkested.json",
+    "productionContext": "data/quiz/production_context/historie/ullensaker_kirke_kirkested.json",
+    "requiredInputs": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Ingen eksisterende Story med mål-ID eller eksakt navn i kontrollert main. Seks daterte innslag 1552, 1633, 1649, 1768, 1952 og 1958; 1552 er brevets dato, ikke skredåret. Legacy year 1200 beholdt som historisk anker."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity",
+        "presentTrace"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics",
+        "caseRealizations.case_ullensaker_kirkested_brudd_og_kontinuitet"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_ullensaker_kirkested_brudd_og_kontinuitet.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_ullensaker_kirkested_brudd_og_kontinuitet.actors",
+        "caseRealizations.case_ullensaker_kirkested_brudd_og_kontinuitet.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources",
+        "caseRealizations.case_ullensaker_kirkested_brudd_og_kontinuitet.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_ullensaker_kirkested_brudd_og_kontinuitet.comparativeScale",
+        "caseRealizations.case_ullensaker_kirkested_brudd_og_kontinuitet.causationAndUncertainty"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening",
+        "sources"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot, historisk kilde- og redaksjonskontroll",
+    "reviewedAt": "2026-12-24",
+    "notes": "Kilde- og innholdsgate; ingen påstand om full nettleserprøve eller produksjon."
+  }
+}

@@ -1,0 +1,2518 @@
+{
+  "targetId": "ullensaker_kirke_kirkested",
+  "categoryId": "historie",
+  "generator_version": "quiz_production_canonical_v3_5_manual_source_based_candidate",
+  "generated_from": [
+    "data/places/historie/akershus/places_historie_akershus_batch5/ullensaker_kirke_kirkested.json",
+    "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+    "data/fag/historie/supersetQUIZMAL_historie.json"
+  ],
+  "production_context": {
+    "manifest_category": "historie",
+    "source_brief": "data/quiz/production_briefs/historie/ullensaker_kirke_kirkested.json",
+    "context_artifact": "data/quiz/production_context/historie/ullensaker_kirke_kirkested.json",
+    "standard_version": "3.5",
+    "profile": "normal_4x7",
+    "pensum_module_ids": [
+      "his_middelalder_kirke_kongemakt",
+      "his_tid_periodisering",
+      "his_kilder_arkiv_spor",
+      "his_minne_kulturarv_historiebruk"
+    ],
+    "emne_ids": [
+      "em_his_kirke_kloster_middelalder",
+      "em_his_brudd_kontinuitet",
+      "em_his_kulturminner_bevaring",
+      "em_his_kildekritikk_arkiv_spor"
+    ],
+    "topic_hook_ids": [
+      "his_kildekritikk",
+      "his_brudd_kontinuitet",
+      "his_kulturminneutvelgelse_verdi"
+    ],
+    "method_ids": [
+      "met_kildekritikk",
+      "met_kronologisk_rekonstruksjon",
+      "met_proveniensanalyse",
+      "met_sporlesning",
+      "met_kulturarvutvelgelsesanalyse",
+      "met_arkivlesning"
+    ],
+    "thinker_ids": [
+      "marc_bloch",
+      "knut_kjeldstadli",
+      "alois_riegl",
+      "e_h_carr"
+    ],
+    "works": [
+      "The Historian's Craft",
+      "Fortida er ikke hva den en gang var",
+      "The Modern Cult of Monuments",
+      "What Is History?"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz/**",
+        "data/quizcards/**",
+        "data/knowledge/**",
+        "data/stories/**",
+        "git ls-tree -r HEAD"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Ingen treff for stedets mål-ID eller eksakte navn i quiz, QuizCard, Knowledge og Stories på effc6bf. Ingen eksisterende quiz-ID endres."
+      ],
+      "knowledge_migration": [
+        "Nye canonical ID-er; Knowledge-generator og fersk main-kontroll gjenstår."
+      ]
+    },
+    "profile_decision": {
+      "profile": "normal",
+      "set_count": 4,
+      "questions_per_set": 7,
+      "justification": "Fire distinkte læringsløp: kirkestedets byggeskifter; arkitektur, mennesker og bevart inventar; dokumenterte overføringer og romfunksjoner; kildekritikk, kontinuitet og kulturarv. Fire generasjoner kirker, to objektidentiteter og to tidslag i arkivmaterialet bærer fire sett. En femte selvstendig læringsjobb om middelalderens lokalisering, eiendomsforhold, gjenstandenes konkrete bruk eller nyere liturgi krever dokumentasjon utover de kontrollerte kildene. Ingen fyllspørsmål."
+    },
+    "held_back_candidates": [
+      {
+        "track": "Eksakt middelalderkirkepunkt eller avstand",
+        "reason": "RA 175393 har uttrykkelig uavklart avgrensning og lokalisering."
+      },
+      {
+        "track": "Eksakt år for vigsling eller ras",
+        "reason": "Kildene fastslår ikke eksakte årstall; 1552 er brev, ikke hendelse."
+      },
+      {
+        "track": "Utstilt middelalderkiste eller oversatte runer",
+        "reason": "Katalogidentitet og utlånsplan dokumentert, nåværende visning/lesning ikke verifisert."
+      },
+      {
+        "track": "Smijernets nøyaktige nåværende plassering",
+        "reason": "Kildene skiller ikke konsekvent originaler og kopier."
+      }
+    ],
+    "theory_start_phase": "final",
+    "method_start_phase": "final",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "profile_snapshot": {
+    "place_type": "kirke_og_kirkested",
+    "subtype": "romeriksdomen_med_middelalderkontinuitet",
+    "signature_features": [
+      "Romeriksdomen i armert betong fra 1958",
+      "kirkested brukt siden 1500-tallet og eldre Ullinshov-kirke i nærheten",
+      "altertavle, prekestol og døpefont reddet fra kirken som brant i 1952"
+    ],
+    "primary_angles": [
+      "historie",
+      "religion",
+      "arkitektur",
+      "brann",
+      "navnehistorie",
+      "kulturarv"
+    ],
+    "question_families": [
+      "kirkestedskontinuitet",
+      "middelalder_og_modernisme",
+      "brann_og_gjenbruk",
+      "ullinhof_og_navnehistorie"
+    ],
+    "avoid_angles": [
+      "generisk_moderne_kirke",
+      "påstått_eksakt_middelalderpunkt"
+    ],
+    "must_include": [
+      "dagens kirke fra 1958 og brannen i 1952",
+      "Ullinshov/Ullinhof og den lange kirkestedskontinuiteten"
+    ],
+    "contrast_targets": [
+      "frogner_gamle_kirke",
+      "sorum_kirke"
+    ],
+    "notes": "Skal spørres som moderne fysisk anker for et eldre kirkested. Det eldste Ullinhof-kirkestedet dokumenteres tekstlig, men får ikke en konstruert sekundærkoordinat."
+  },
+  "sources": {
+    "raold": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+    "ranew": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json",
+    "nk": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+    "trail": "https://www.ullensaker.kommune.no/kloftakultursti",
+    "mun": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+    "parish": "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/",
+    "snl": "https://snl.no/Ullensaker_kirke",
+    "khm": "https://www.khm.uio.no/samlinger/norsk-middelalderkunst/mobler-og-kirkeinventar/",
+    "county": "https://afk.no/tjenester/kultur/aktuelt-kultur/31-prosjekter-tildeles-tilskudd-til-profesjonell-kunst-og-kultur.226700.aspx",
+    "nb1": "https://www.nb.no/items/a8717ebf460a6f172889dae35002bdaa",
+    "nb2": "https://www.nb.no/items/195c630d1d237e35e3b1ea80f0a31eb0",
+    "nbold": "https://www.nb.no/items/7c307788e596d112c4334fe2fbce2a06",
+    "chestdraw": "https://commons.wikimedia.org/wiki/File:ULLENSAKER_KIRKE_-_an10071111182001.jpg",
+    "fontdraw": "https://commons.wikimedia.org/wiki/File:ULLENSAKER_KIRKE_-_an10071111182002.jpg"
+  },
+  "sets": [
+    {
+      "set_id": "historie_ullensaker_kirke_kirkested_set_1",
+      "level": 1,
+      "order": 1,
+      "xp": 50,
+      "title": "Fra Ullinhof til Romeriksdomen",
+      "phase": "opening",
+      "questions": [
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_1",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_1_q1",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hva skjedde med den første kjente kirken ved Ullinhof?",
+          "options": [
+            "Den ble revet ved en planlagt veiutvidelse",
+            "Den ble flyttet som hel bygning",
+            "Den gikk tapt i et jordskred"
+          ],
+          "answer": "Den gikk tapt i et jordskred",
+          "answerIndex": 2,
+          "knowledge": "Riksantikvaren og Norges kirker beskriver et jordfall som ødela steinkirken mot slutten av middelalderen.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kirke_kloster_middelalder",
+          "source": [
+            "raold",
+            "nk"
+          ],
+          "source_urls": [
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+            "https://norgeskirker.no/wiki/Ullensaker_kirke"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_01",
+          "claim_basis": "Riksantikvaren og Norges kirker beskriver et jordfall som ødela steinkirken mot slutten av middelalderen.",
+          "core_concepts": [
+            "kirkested"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "kirkested"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kirke_kloster_middelalder",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "raold",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker gamle kirkested 175393",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+              "claim_basis": "Riksantikvaren og Norges kirker beskriver et jordfall som ødela steinkirken mot slutten av middelalderen.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "Riksantikvaren og Norges kirker beskriver et jordfall som ødela steinkirken mot slutten av middelalderen.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_riksantikvaren_og_norges_15eb59ce7a",
+          "knowledge_unit_ids": [
+            "ku_historie_riksantikvaren_og_norges_15eb59ce7a"
+          ],
+          "concept_ids": [
+            "co_historie_kirkested_0e9879255e"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_2",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_1_q2",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hva slags bygning var den eldste Ullinhof-kirken ifølge kulturminneregisteret?",
+          "options": [
+            "En murt nygotisk kirke",
+            "En romansk steinkirke",
+            "En laftet korskirke"
+          ],
+          "answer": "En romansk steinkirke",
+          "answerIndex": 1,
+          "knowledge": "Riksantikvaren identifiserer den tapte kirken som romansk steinkirke. Menighetens korte tekst avviker på materialet; spørsmålet gjelder registerets identifikasjon.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kirke_kloster_middelalder",
+          "source": [
+            "raold",
+            "trail"
+          ],
+          "source_urls": [
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+            "https://www.ullensaker.kommune.no/kloftakultursti"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_02",
+          "claim_basis": "Riksantikvaren identifiserer den tapte kirken som romansk steinkirke. Menighetens korte tekst avviker på materialet; spørsmålet gjelder registerets identifikasjon.",
+          "core_concepts": [
+            "middelalderkirke"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "middelalderkirke"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kirke_kloster_middelalder",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "raold",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker gamle kirkested 175393",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+              "claim_basis": "Riksantikvaren identifiserer den tapte kirken som romansk steinkirke. Menighetens korte tekst avviker på materialet; spørsmålet gjelder registerets identifikasjon.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "trail",
+              "source_type": "official_local_history",
+              "title": "Ullensaker kommune – Kløfta kultursti",
+              "url": "https://www.ullensaker.kommune.no/kloftakultursti",
+              "claim_basis": "Riksantikvaren identifiserer den tapte kirken som romansk steinkirke. Menighetens korte tekst avviker på materialet; spørsmålet gjelder registerets identifikasjon.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_riksantikvaren_identifis_acb067f755",
+          "knowledge_unit_ids": [
+            "ku_historie_riksantikvaren_identifis_acb067f755",
+            "ku_historie_menighetens_korte_tekst__4dc696b4df"
+          ],
+          "concept_ids": [
+            "co_historie_middelalderkirke_e73d22d671"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_3",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_1_q3",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvilket kirkebygg ble reist etter at middelalderens steinkirke gikk tapt?",
+          "options": [
+            "En stavkirke",
+            "En åttekantet tømmerkirke",
+            "En teglsteinskirke"
+          ],
+          "answer": "En stavkirke",
+          "answerIndex": 0,
+          "knowledge": "En stavkirke overtok på grunnen der dagens kirke ligger.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kirke_kloster_middelalder",
+          "source": [
+            "ranew",
+            "nk"
+          ],
+          "source_urls": [
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json",
+            "https://norgeskirker.no/wiki/Ullensaker_kirke"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_03",
+          "claim_basis": "En stavkirke overtok på grunnen der dagens kirke ligger.",
+          "core_concepts": [
+            "stavkirke"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "stavkirke"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kirke_kloster_middelalder",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "ranew",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker kirkested 85714",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json",
+              "claim_basis": "En stavkirke overtok på grunnen der dagens kirke ligger.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "En stavkirke overtok på grunnen der dagens kirke ligger.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_en_stavkirke_overtok_pa__e9498d4a83",
+          "knowledge_unit_ids": [
+            "ku_historie_en_stavkirke_overtok_pa__e9498d4a83"
+          ],
+          "concept_ids": [
+            "co_historie_stavkirke_c392285d2e"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_4",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_1_q4",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvilket år ble stavkirken erstattet av en tømmerkirke?",
+          "options": [
+            "1768",
+            "1650",
+            "1853"
+          ],
+          "answer": "1768",
+          "answerIndex": 0,
+          "knowledge": "Kirkeforskningen og kulturminneregisteret oppgir riving og utskifting i 1768.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": 1768,
+          "epoke_id": "historie_tidlig_moderne_stat_handel_og_reformasjon",
+          "epoke_domain": "historie",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "nk",
+            "ranew"
+          ],
+          "source_urls": [
+            "https://norgeskirker.no/wiki/Ullensaker_kirke",
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_04",
+          "claim_basis": "Kirkeforskningen og kulturminneregisteret oppgir riving og utskifting i 1768.",
+          "core_concepts": [
+            "kirkebygg"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "kirkebygg"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_brudd_kontinuitet",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "Kirkeforskningen og kulturminneregisteret oppgir riving og utskifting i 1768.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "ranew",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker kirkested 85714",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json",
+              "claim_basis": "Kirkeforskningen og kulturminneregisteret oppgir riving og utskifting i 1768.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_kirkeforskningen_og_kult_158c3a8bb7",
+          "knowledge_unit_ids": [
+            "ku_historie_kirkeforskningen_og_kult_158c3a8bb7"
+          ],
+          "concept_ids": [
+            "co_historie_kirkebygg_8ddc6b875c"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_5",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_1_q5",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hva utløste brannen som ødela tømmerkirken i 1952?",
+          "options": [
+            "Feil i en fyringsovn",
+            "Skogbrann",
+            "Lynnedslag"
+          ],
+          "answer": "Lynnedslag",
+          "answerIndex": 2,
+          "knowledge": "Tømmerkirken gikk tapt etter et lynnedslag 16. juni 1952.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": 1952,
+          "epoke_id": "historie_velferdsstat_kald_krig_og_sosialdemokrati",
+          "epoke_domain": "historie",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "snl",
+            "parish"
+          ],
+          "source_urls": [
+            "https://snl.no/Ullensaker_kirke",
+            "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_05",
+          "claim_basis": "Tømmerkirken gikk tapt etter et lynnedslag 16. juni 1952.",
+          "core_concepts": [
+            "kirkebrann"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "kirkebrann"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_brudd_kontinuitet",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "snl",
+              "source_type": "scholarly_reference",
+              "title": "Store norske leksikon – Ullensaker kirke",
+              "url": "https://snl.no/Ullensaker_kirke",
+              "claim_basis": "Tømmerkirken gikk tapt etter et lynnedslag 16. juni 1952.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "parish",
+              "source_type": "official_parish_history",
+              "title": "Ullensaker menighet – Om Ullensaker kirke",
+              "url": "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/",
+              "claim_basis": "Tømmerkirken gikk tapt etter et lynnedslag 16. juni 1952.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_t_mmerkirken_gikk_tapt_e_340cb699fc",
+          "knowledge_unit_ids": [
+            "ku_historie_t_mmerkirken_gikk_tapt_e_340cb699fc"
+          ],
+          "concept_ids": [
+            "co_historie_kirkebrann_a56fda2eed"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_6",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_1_q6",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Når ble den nåværende Romeriksdomen vigslet?",
+          "options": [
+            "16. juni 1952",
+            "12. oktober 1958",
+            "17. mai 1960"
+          ],
+          "answer": "12. oktober 1958",
+          "answerIndex": 1,
+          "knowledge": "Biskop Johannes Smemo vigslet kirken 12. oktober 1958 med kong Olav til stede.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": 1958,
+          "epoke_id": "historie_velferdsstat_kald_krig_og_sosialdemokrati",
+          "epoke_domain": "historie",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "parish",
+            "snl"
+          ],
+          "source_urls": [
+            "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/",
+            "https://snl.no/Ullensaker_kirke"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_06",
+          "claim_basis": "Biskop Johannes Smemo vigslet kirken 12. oktober 1958 med kong Olav til stede.",
+          "core_concepts": [
+            "gjenreising"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "gjenreising"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_brudd_kontinuitet",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "parish",
+              "source_type": "official_parish_history",
+              "title": "Ullensaker menighet – Om Ullensaker kirke",
+              "url": "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/",
+              "claim_basis": "Biskop Johannes Smemo vigslet kirken 12. oktober 1958 med kong Olav til stede.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "snl",
+              "source_type": "scholarly_reference",
+              "title": "Store norske leksikon – Ullensaker kirke",
+              "url": "https://snl.no/Ullensaker_kirke",
+              "claim_basis": "Biskop Johannes Smemo vigslet kirken 12. oktober 1958 med kong Olav til stede.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_biskop_johannes_smemo_vi_ae20538bcb",
+          "knowledge_unit_ids": [
+            "ku_historie_biskop_johannes_smemo_vi_ae20538bcb"
+          ],
+          "concept_ids": [
+            "co_historie_gjenreising_a4388f8b0b"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_7",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_1_q7",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvilket materiale preger konstruksjonen i den nåværende kirken?",
+          "options": [
+            "Laftet tømmer",
+            "Bærende teglmur",
+            "Armert betong"
+          ],
+          "answer": "Armert betong",
+          "answerIndex": 2,
+          "knowledge": "Arnebergs etterkrigsbygg fikk en konstruksjon av armert betong.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": 1958,
+          "epoke_id": "historie_velferdsstat_kald_krig_og_sosialdemokrati",
+          "epoke_domain": "historie",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "mun",
+            "parish"
+          ],
+          "source_urls": [
+            "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+            "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_07",
+          "claim_basis": "Arnebergs etterkrigsbygg fikk en konstruksjon av armert betong.",
+          "core_concepts": [
+            "materialbruk"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "materialbruk"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_brudd_kontinuitet",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "mun",
+              "source_type": "official_municipal_history",
+              "title": "Ullensaker kommune – Kirker",
+              "url": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+              "claim_basis": "Arnebergs etterkrigsbygg fikk en konstruksjon av armert betong.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "parish",
+              "source_type": "official_parish_history",
+              "title": "Ullensaker menighet – Om Ullensaker kirke",
+              "url": "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/",
+              "claim_basis": "Arnebergs etterkrigsbygg fikk en konstruksjon av armert betong.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_arnebergs_etterkrigsbygg_a4817831f8",
+          "knowledge_unit_ids": [
+            "ku_historie_arnebergs_etterkrigsbygg_a4817831f8"
+          ],
+          "concept_ids": [
+            "co_historie_materialbruk_130d425881"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_ullensaker_kirke_kirkested_set_2",
+      "level": 2,
+      "order": 2,
+      "xp": 50,
+      "title": "Kirkerom, mennesker og inventar",
+      "phase": "middle",
+      "questions": [
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_8",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_2_q1",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvem tegnet den nåværende Ullensaker kirke sammen med medarbeideren Per Solemslie?",
+          "options": [
+            "Arnstein Arneberg",
+            "Henrik Nissen",
+            "Holger Sinding-Larsen"
+          ],
+          "answer": "Arnstein Arneberg",
+          "answerIndex": 0,
+          "knowledge": "Arneberg var arkitekt for 1958-kirken, med Solemslie som medarbeider.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": 1958,
+          "epoke_id": "historie_velferdsstat_kald_krig_og_sosialdemokrati",
+          "epoke_domain": "historie",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "parish",
+            "mun"
+          ],
+          "source_urls": [
+            "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/",
+            "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_08",
+          "claim_basis": "Arneberg var arkitekt for 1958-kirken, med Solemslie som medarbeider.",
+          "core_concepts": [
+            "arkitektur"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "arkitektur"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_brudd_kontinuitet",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "parish",
+              "source_type": "official_parish_history",
+              "title": "Ullensaker menighet – Om Ullensaker kirke",
+              "url": "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/",
+              "claim_basis": "Arneberg var arkitekt for 1958-kirken, med Solemslie som medarbeider.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "mun",
+              "source_type": "official_municipal_history",
+              "title": "Ullensaker kommune – Kirker",
+              "url": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+              "claim_basis": "Arneberg var arkitekt for 1958-kirken, med Solemslie som medarbeider.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_arneberg_var_arkitekt_fo_e01070751e",
+          "knowledge_unit_ids": [
+            "ku_historie_arneberg_var_arkitekt_fo_e01070751e"
+          ],
+          "concept_ids": [
+            "co_historie_arkitektur_62c619da83"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_9",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_2_q2",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvem malte de store freskene i kirkerommet?",
+          "options": [
+            "Anders Ragnvald Andersen",
+            "Alf Rolfsen",
+            "Ragnhild Butenschøn"
+          ],
+          "answer": "Alf Rolfsen",
+          "answerIndex": 1,
+          "knowledge": "Rolfsens vegg- og takmalerier preger selve kirkerommet; Andersen dekorerte menighetssalen og kapellet.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": 1958,
+          "epoke_id": "historie_velferdsstat_kald_krig_og_sosialdemokrati",
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "mun",
+            "parish"
+          ],
+          "source_urls": [
+            "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+            "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_09",
+          "claim_basis": "Rolfsens vegg- og takmalerier preger selve kirkerommet; Andersen dekorerte menighetssalen og kapellet.",
+          "core_concepts": [
+            "fresker"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "fresker"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kulturminner_bevaring",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "mun",
+              "source_type": "official_municipal_history",
+              "title": "Ullensaker kommune – Kirker",
+              "url": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+              "claim_basis": "Rolfsens vegg- og takmalerier preger selve kirkerommet; Andersen dekorerte menighetssalen og kapellet.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "parish",
+              "source_type": "official_parish_history",
+              "title": "Ullensaker menighet – Om Ullensaker kirke",
+              "url": "https://www.kirken.no/nb-NO/fellesrad/Ullensaker_fellesraad/menigheter/ullensaker-menighet/om-oss/om-sagene-kirke/",
+              "claim_basis": "Rolfsens vegg- og takmalerier preger selve kirkerommet; Andersen dekorerte menighetssalen og kapellet.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_rolfsens_vegg_og_takmale_d45f16bf37",
+          "knowledge_unit_ids": [
+            "ku_historie_rolfsens_vegg_og_takmale_d45f16bf37"
+          ],
+          "concept_ids": [
+            "co_historie_fresker_a8b71f03d4"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_10",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_2_q3",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hva er den middelalderske døpefonten laget av?",
+          "options": [
+            "Eik",
+            "Kleberstein",
+            "Messing"
+          ],
+          "answer": "Kleberstein",
+          "answerIndex": 1,
+          "knowledge": "Fonten fra 1100-tallet er hogd i kleberstein.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "mun",
+            "snl"
+          ],
+          "source_urls": [
+            "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+            "https://snl.no/Ullensaker_kirke"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_10",
+          "claim_basis": "Fonten fra 1100-tallet er hogd i kleberstein.",
+          "core_concepts": [
+            "døpefont"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "døpefont"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kulturminner_bevaring",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "mun",
+              "source_type": "official_municipal_history",
+              "title": "Ullensaker kommune – Kirker",
+              "url": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+              "claim_basis": "Fonten fra 1100-tallet er hogd i kleberstein.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "snl",
+              "source_type": "scholarly_reference",
+              "title": "Store norske leksikon – Ullensaker kirke",
+              "url": "https://snl.no/Ullensaker_kirke",
+              "claim_basis": "Fonten fra 1100-tallet er hogd i kleberstein.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_fonten_fra_1100_tallet_e_6ad884a550",
+          "knowledge_unit_ids": [
+            "ku_historie_fonten_fra_1100_tallet_e_6ad884a550"
+          ],
+          "concept_ids": [
+            "co_historie_d_pefont_07291effc5"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_11",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_2_q4",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvilket år ble den utskårne altertavlen utført?",
+          "options": [
+            "1633",
+            "1649",
+            "1768"
+          ],
+          "answer": "1633",
+          "answerIndex": 0,
+          "knowledge": "Altertavlen er fra 1633; senere staffering må skilles fra utførelsesåret.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": 1633,
+          "epoke_id": "historie_tidlig_moderne_stat_handel_og_reformasjon",
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "nk",
+            "snl"
+          ],
+          "source_urls": [
+            "https://norgeskirker.no/wiki/Ullensaker_kirke",
+            "https://snl.no/Ullensaker_kirke"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_11",
+          "claim_basis": "Altertavlen er fra 1633; senere staffering må skilles fra utførelsesåret.",
+          "core_concepts": [
+            "altertavle"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "altertavle"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kulturminner_bevaring",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "Altertavlen er fra 1633; senere staffering må skilles fra utførelsesåret.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "snl",
+              "source_type": "scholarly_reference",
+              "title": "Store norske leksikon – Ullensaker kirke",
+              "url": "https://snl.no/Ullensaker_kirke",
+              "claim_basis": "Altertavlen er fra 1633; senere staffering må skilles fra utførelsesåret.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_altertavlen_er_fra_1633__ac0876e12c",
+          "knowledge_unit_ids": [
+            "ku_historie_altertavlen_er_fra_1633__ac0876e12c"
+          ],
+          "concept_ids": [
+            "co_historie_altertavle_709be41879"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_12",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_2_q5",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvilken sogneprest skjenket prekestolen i 1649?",
+          "options": [
+            "Jonas Rist",
+            "Christopher Madsøn Gram",
+            "Kjeld Stub"
+          ],
+          "answer": "Kjeld Stub",
+          "answerIndex": 2,
+          "knowledge": "Kjeld Stub var giveren av prekestolen; himlingen som gikk tapt i 1952 bar også hans monogram.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": 1649,
+          "epoke_id": "historie_tidlig_moderne_stat_handel_og_reformasjon",
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kirke_kloster_middelalder",
+          "source": [
+            "snl",
+            "nk"
+          ],
+          "source_urls": [
+            "https://snl.no/Ullensaker_kirke",
+            "https://norgeskirker.no/wiki/Ullensaker_kirke"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_12",
+          "claim_basis": "Kjeld Stub var giveren av prekestolen; himlingen som gikk tapt i 1952 bar også hans monogram.",
+          "core_concepts": [
+            "prestegave"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "prestegave"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kirke_kloster_middelalder",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "snl",
+              "source_type": "scholarly_reference",
+              "title": "Store norske leksikon – Ullensaker kirke",
+              "url": "https://snl.no/Ullensaker_kirke",
+              "claim_basis": "Kjeld Stub var giveren av prekestolen; himlingen som gikk tapt i 1952 bar også hans monogram.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "Kjeld Stub var giveren av prekestolen; himlingen som gikk tapt i 1952 bar også hans monogram.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_kjeld_stub_var_giveren_a_41b4b27b97",
+          "knowledge_unit_ids": [
+            "ku_historie_kjeld_stub_var_giveren_a_41b4b27b97"
+          ],
+          "concept_ids": [
+            "co_historie_prestegave_48e56610b4"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_13",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_2_q6",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvilken identifisert kirkelig gjenstand bærer museumsnummeret C21429?",
+          "options": [
+            "Døpefonten i kleberstein",
+            "Eikekisten fra Ullensaker",
+            "Den utskårne prekestolen"
+          ],
+          "answer": "Eikekisten fra Ullensaker",
+          "answerIndex": 1,
+          "knowledge": "Kulturhistorisk museum registrerer middelalderkisten som C21429.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "khm",
+            "nk"
+          ],
+          "source_urls": [
+            "https://www.khm.uio.no/samlinger/norsk-middelalderkunst/mobler-og-kirkeinventar/",
+            "https://norgeskirker.no/wiki/Ullensaker_kirke"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_13",
+          "claim_basis": "Kulturhistorisk museum registrerer middelalderkisten som C21429.",
+          "core_concepts": [
+            "museumsgjenstand"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "museumsgjenstand"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kulturminner_bevaring",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "khm",
+              "source_type": "museum_catalog",
+              "title": "Kulturhistorisk museum – C21429",
+              "url": "https://www.khm.uio.no/samlinger/norsk-middelalderkunst/mobler-og-kirkeinventar/",
+              "claim_basis": "Kulturhistorisk museum registrerer middelalderkisten som C21429.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "Kulturhistorisk museum registrerer middelalderkisten som C21429.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_kulturhistorisk_museum_r_4356339bb3",
+          "knowledge_unit_ids": [
+            "ku_historie_kulturhistorisk_museum_r_4356339bb3"
+          ],
+          "concept_ids": [
+            "co_historie_museumsgjenstand_1a31d8d7a2"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_14",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_2_q7",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvem tok de to daterte arkivfotografiene av den nye kirken som er brukt i stedets bildepar?",
+          "options": [
+            "Håkon Thorsen",
+            "Christian Christensen Thomhav",
+            "Jac Brun"
+          ],
+          "answer": "Jac Brun",
+          "answerIndex": 2,
+          "knowledge": "Nasjonalbibliotekets katalogføringer identifiserer begge eksponeringene med Jac Brun og 1958.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "year": 1958,
+          "epoke_id": "historie_velferdsstat_kald_krig_og_sosialdemokrati",
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "nb1",
+            "nb2"
+          ],
+          "source_urls": [
+            "https://www.nb.no/items/a8717ebf460a6f172889dae35002bdaa",
+            "https://www.nb.no/items/195c630d1d237e35e3b1ea80f0a31eb0"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_14",
+          "claim_basis": "Nasjonalbibliotekets katalogføringer identifiserer begge eksponeringene med Jac Brun og 1958.",
+          "core_concepts": [
+            "arkivfoto"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "arkivfoto"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kildekritikk_arkiv_spor",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "nb1",
+              "source_type": "archive_catalog",
+              "title": "Nasjonalbiblioteket – FNR 18424",
+              "url": "https://www.nb.no/items/a8717ebf460a6f172889dae35002bdaa",
+              "claim_basis": "Nasjonalbibliotekets katalogføringer identifiserer begge eksponeringene med Jac Brun og 1958.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "nb2",
+              "source_type": "archive_catalog",
+              "title": "Nasjonalbiblioteket – FNR 18422",
+              "url": "https://www.nb.no/items/195c630d1d237e35e3b1ea80f0a31eb0",
+              "claim_basis": "Nasjonalbibliotekets katalogføringer identifiserer begge eksponeringene med Jac Brun og 1958.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_nasjonalbibliotekets_kat_126c11e286",
+          "knowledge_unit_ids": [
+            "ku_historie_nasjonalbibliotekets_kat_126c11e286"
+          ],
+          "concept_ids": [
+            "co_historie_arkivfoto_ca845fdfd4"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_ullensaker_kirke_kirkested_set_3",
+      "level": 3,
+      "order": 3,
+      "xp": 50,
+      "title": "Byggeskifte, gjenbruk og arkivspor",
+      "phase": "bridge",
+      "questions": [
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_15",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_3_q1",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvem var byggmester for kirken som ble reist i 1958?",
+          "options": [
+            "Agaton Borgen",
+            "Oluf Helmen",
+            "Henrik Nissen"
+          ],
+          "answer": "Agaton Borgen",
+          "answerIndex": 0,
+          "knowledge": "Ullensaker kommunes kirkebeskrivelse oppgir Agaton Borgen som byggmester.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "year": 1958,
+          "epoke_id": "historie_velferdsstat_kald_krig_og_sosialdemokrati",
+          "epoke_domain": "historie",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "mun"
+          ],
+          "source_urls": [
+            "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_15",
+          "claim_basis": "Ullensaker kommunes kirkebeskrivelse oppgir Agaton Borgen som byggmester.",
+          "core_concepts": [
+            "byggmester"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "byggmester"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_brudd_kontinuitet",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "mun",
+              "source_type": "official_municipal_history",
+              "title": "Ullensaker kommune – Kirker",
+              "url": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+              "claim_basis": "Ullensaker kommunes kirkebeskrivelse oppgir Agaton Borgen som byggmester.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_ullensaker_kommunes_kirk_d6b64a3f37",
+          "knowledge_unit_ids": [
+            "ku_historie_ullensaker_kommunes_kirk_d6b64a3f37"
+          ],
+          "concept_ids": [
+            "co_historie_byggmester_195f964913"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_16",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_3_q2",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hva er den viktigste forskjellen mellom Riksantikvarens to lokaliteter på Ullensaker?",
+          "options": [
+            "De gjelder et eldre tapt kirkested og det senere kirkestedet",
+            "De gjelder to ulike navn på dagens kirkebygg",
+            "De gjelder to vernegrader for samme bygning"
+          ],
+          "answer": "De gjelder et eldre tapt kirkested og det senere kirkestedet",
+          "answerIndex": 0,
+          "knowledge": "RA 175393 identifiserer det gamle, usikkert lokaliserte kirkestedet; RA 85714 gjelder det senere kirkestedet.",
+          "difficulty": 2,
+          "question_type": "context",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kirke_kloster_middelalder",
+          "source": [
+            "raold",
+            "ranew"
+          ],
+          "source_urls": [
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_16",
+          "claim_basis": "RA 175393 identifiserer det gamle, usikkert lokaliserte kirkestedet; RA 85714 gjelder det senere kirkestedet.",
+          "core_concepts": [
+            "stedsidentitet"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "stedsidentitet"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kirke_kloster_middelalder",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "raold",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker gamle kirkested 175393",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+              "claim_basis": "RA 175393 identifiserer det gamle, usikkert lokaliserte kirkestedet; RA 85714 gjelder det senere kirkestedet.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "ranew",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker kirkested 85714",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json",
+              "claim_basis": "RA 175393 identifiserer det gamle, usikkert lokaliserte kirkestedet; RA 85714 gjelder det senere kirkestedet.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_ra_175393_identifiserer__4d9138c5c4",
+          "knowledge_unit_ids": [
+            "ku_historie_ra_175393_identifiserer__4d9138c5c4"
+          ],
+          "concept_ids": [
+            "co_historie_stedsidentitet_a1b5d2693d"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_17",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_3_q3",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hva skjedde med stavkirken omkring 1650, før den ble erstattet?",
+          "options": [
+            "Den ble revet for en betongkirke",
+            "Den ble utvidet til korskirke",
+            "Den ble flyttet til den gamle steinkirketomten"
+          ],
+          "answer": "Den ble utvidet til korskirke",
+          "answerIndex": 1,
+          "knowledge": "Stavkirken fikk korsarmer omkring 1650 og ble først erstattet i 1768.",
+          "difficulty": 2,
+          "question_type": "context",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "nk",
+            "ranew"
+          ],
+          "source_urls": [
+            "https://norgeskirker.no/wiki/Ullensaker_kirke",
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_17",
+          "claim_basis": "Stavkirken fikk korsarmer omkring 1650 og ble først erstattet i 1768.",
+          "core_concepts": [
+            "bygningsendring"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "bygningsendring"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_brudd_kontinuitet",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "Stavkirken fikk korsarmer omkring 1650 og ble først erstattet i 1768.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "ranew",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker kirkested 85714",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json",
+              "claim_basis": "Stavkirken fikk korsarmer omkring 1650 og ble først erstattet i 1768.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_stavkirken_fikk_korsarme_b755748ea6",
+          "knowledge_unit_ids": [
+            "ku_historie_stavkirken_fikk_korsarme_b755748ea6"
+          ],
+          "concept_ids": [
+            "co_historie_bygningsendring_3a76607a8b"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_18",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_3_q4",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvorfor kan den nye kirken inneholde inventar som er flere hundre år eldre enn bygget?",
+          "options": [
+            "Det ble laget kopier av alt inventar i 1958",
+            "Det nye bygget ble reist med murene fra middelalderen",
+            "Inventar ble berget fra den brente kirken og flyttet inn"
+          ],
+          "answer": "Inventar ble berget fra den brente kirken og flyttet inn",
+          "answerIndex": 2,
+          "knowledge": "Altertavle, prekestol og font ble reddet og tatt i bruk i 1958-bygget.",
+          "difficulty": 2,
+          "question_type": "context",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "snl",
+            "mun"
+          ],
+          "source_urls": [
+            "https://snl.no/Ullensaker_kirke",
+            "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_18",
+          "claim_basis": "Altertavle, prekestol og font ble reddet og tatt i bruk i 1958-bygget.",
+          "core_concepts": [
+            "gjenbruk"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "gjenbruk"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kulturminner_bevaring",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "snl",
+              "source_type": "scholarly_reference",
+              "title": "Store norske leksikon – Ullensaker kirke",
+              "url": "https://snl.no/Ullensaker_kirke",
+              "claim_basis": "Altertavle, prekestol og font ble reddet og tatt i bruk i 1958-bygget.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "mun",
+              "source_type": "official_municipal_history",
+              "title": "Ullensaker kommune – Kirker",
+              "url": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+              "claim_basis": "Altertavle, prekestol og font ble reddet og tatt i bruk i 1958-bygget.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_altertavle_prekestol_og__7f1d5f6f8a",
+          "knowledge_unit_ids": [
+            "ku_historie_altertavle_prekestol_og__7f1d5f6f8a"
+          ],
+          "concept_ids": [
+            "co_historie_gjenbruk_5720f684ee"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_19",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_3_q5",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvorfor er det misvisende å datere prekestolens himling til 1649 i dagens kirkerom?",
+          "options": [
+            "Hele prekestolen ble skåret i 1958",
+            "Den gamle himlingen brant, og en ny ble laget",
+            "Himlingen ble flyttet til Ullinhof på 1500-tallet"
+          ],
+          "answer": "Den gamle himlingen brant, og en ny ble laget",
+          "answerIndex": 1,
+          "knowledge": "Den opprinnelige himlingen med 1649-årstallet gikk tapt, mens prekestolen ble reddet.",
+          "difficulty": 2,
+          "question_type": "context",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "nk",
+            "mun"
+          ],
+          "source_urls": [
+            "https://norgeskirker.no/wiki/Ullensaker_kirke",
+            "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_19",
+          "claim_basis": "Den opprinnelige himlingen med 1649-årstallet gikk tapt, mens prekestolen ble reddet.",
+          "core_concepts": [
+            "dateringspresisjon"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "dateringspresisjon"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kulturminner_bevaring",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "Den opprinnelige himlingen med 1649-årstallet gikk tapt, mens prekestolen ble reddet.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "mun",
+              "source_type": "official_municipal_history",
+              "title": "Ullensaker kommune – Kirker",
+              "url": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+              "claim_basis": "Den opprinnelige himlingen med 1649-årstallet gikk tapt, mens prekestolen ble reddet.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_den_opprinnelige_himling_ad0166b211",
+          "knowledge_unit_ids": [
+            "ku_historie_den_opprinnelige_himling_ad0166b211"
+          ],
+          "concept_ids": [
+            "co_historie_dateringspresisjon_41e4e5d527"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_20",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_3_q6",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvorfor viser de eldre og nyere arkivfotografiene forskjellige bygningsformer?",
+          "options": [
+            "De viser to identiske bygg i forskjellige årstider",
+            "De viser det gamle kirkestedet og et urelatert kapell",
+            "De viser to ulike kirkegenerasjoner på samme tomt"
+          ],
+          "answer": "De viser to ulike kirkegenerasjoner på samme tomt",
+          "answerIndex": 2,
+          "knowledge": "Motivet i det gamle arkivbildet er tømmerkirken; Brun dokumenterte det nye anlegget i 1958.",
+          "difficulty": 2,
+          "question_type": "context",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "nbold",
+            "nb1",
+            "nb2"
+          ],
+          "source_urls": [
+            "https://www.nb.no/items/7c307788e596d112c4334fe2fbce2a06",
+            "https://www.nb.no/items/a8717ebf460a6f172889dae35002bdaa",
+            "https://www.nb.no/items/195c630d1d237e35e3b1ea80f0a31eb0"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_20",
+          "claim_basis": "Motivet i det gamle arkivbildet er tømmerkirken; Brun dokumenterte det nye anlegget i 1958.",
+          "core_concepts": [
+            "fotodokumentasjon"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "fotodokumentasjon"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kildekritikk_arkiv_spor",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "nbold",
+              "source_type": "archive_catalog",
+              "title": "Nasjonalbiblioteket – tidligere Ullensaker kirke",
+              "url": "https://www.nb.no/items/7c307788e596d112c4334fe2fbce2a06",
+              "claim_basis": "Motivet i det gamle arkivbildet er tømmerkirken; Brun dokumenterte det nye anlegget i 1958.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "nb1",
+              "source_type": "archive_catalog",
+              "title": "Nasjonalbiblioteket – FNR 18424",
+              "url": "https://www.nb.no/items/a8717ebf460a6f172889dae35002bdaa",
+              "claim_basis": "Motivet i det gamle arkivbildet er tømmerkirken; Brun dokumenterte det nye anlegget i 1958.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "nb2",
+              "source_type": "archive_catalog",
+              "title": "Nasjonalbiblioteket – FNR 18422",
+              "url": "https://www.nb.no/items/195c630d1d237e35e3b1ea80f0a31eb0",
+              "claim_basis": "Motivet i det gamle arkivbildet er tømmerkirken; Brun dokumenterte det nye anlegget i 1958.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_motivet_i_det_gamle_arki_644a49435f",
+          "knowledge_unit_ids": [
+            "ku_historie_motivet_i_det_gamle_arki_644a49435f"
+          ],
+          "concept_ids": [
+            "co_historie_fotodokumentasjon_237d5916c5"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_21",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_3_q7",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvilken funksjon gjorde de åpnbare skilleveggene i 1958-anlegget mulig?",
+          "options": [
+            "Å knytte sammen kirkerom og andre menighetsrom",
+            "Å dele kirkerommet permanent i adskilte kapeller",
+            "Å stenge sideinngangene for ordinær bruk"
+          ],
+          "answer": "Å knytte sammen kirkerom og andre menighetsrom",
+          "answerIndex": 0,
+          "knowledge": "Norges kirker beskriver skillevegger som lot rom åpnes mot hverandre, ikke flyttbare yttervegger.",
+          "difficulty": 2,
+          "question_type": "context",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "nk",
+            "mun"
+          ],
+          "source_urls": [
+            "https://norgeskirker.no/wiki/Ullensaker_kirke",
+            "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_21",
+          "claim_basis": "Norges kirker beskriver skillevegger som lot rom åpnes mot hverandre, ikke flyttbare yttervegger.",
+          "core_concepts": [
+            "romfunksjon"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "romfunksjon"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_brudd_kontinuitet",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "Norges kirker beskriver skillevegger som lot rom åpnes mot hverandre, ikke flyttbare yttervegger.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "mun",
+              "source_type": "official_municipal_history",
+              "title": "Ullensaker kommune – Kirker",
+              "url": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+              "claim_basis": "Norges kirker beskriver skillevegger som lot rom åpnes mot hverandre, ikke flyttbare yttervegger.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_norges_kirker_beskriver__61f0605829",
+          "knowledge_unit_ids": [
+            "ku_historie_norges_kirker_beskriver__61f0605829"
+          ],
+          "concept_ids": [
+            "co_historie_romfunksjon_d9f8339975"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_ullensaker_kirke_kirkested_set_4",
+      "level": 4,
+      "order": 4,
+      "xp": 50,
+      "title": "Kildekritikk, kontinuitet og kulturarv",
+      "phase": "final",
+      "questions": [
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_22",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_4_q1",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hva kan vi konkludere når fylkeskommunen beskriver planlagt utlån av middelalderkisten?",
+          "options": [
+            "At kisten med sikkerhet står i kirken i dag",
+            "At museets eierskap er overført til menigheten",
+            "Et utlånsprosjekt er dokumentert, ikke at utstillingen har åpnet"
+          ],
+          "answer": "Et utlånsprosjekt er dokumentert, ikke at utstillingen har åpnet",
+          "answerIndex": 2,
+          "knowledge": "Fylkeskommunen omtaler prosjektet og utlånsløftet; katalogen dokumenterer kisten. Levering og offentlig visning må bekreftes særskilt.",
+          "difficulty": 2,
+          "question_type": "context",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "khm",
+            "county"
+          ],
+          "source_urls": [
+            "https://www.khm.uio.no/samlinger/norsk-middelalderkunst/mobler-og-kirkeinventar/",
+            "https://afk.no/tjenester/kultur/aktuelt-kultur/31-prosjekter-tildeles-tilskudd-til-profesjonell-kunst-og-kultur.226700.aspx"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_22",
+          "claim_basis": "Fylkeskommunen omtaler prosjektet og utlånsløftet; katalogen dokumenterer kisten. Levering og offentlig visning må bekreftes særskilt.",
+          "core_concepts": [
+            "proveniens"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "proveniens"
+          ],
+          "guidance_basis": {
+            "emne_id": "em_his_kulturminner_bevaring",
+            "canonical_files_used_as_guidance_only": [
+              "data/fag/historie/emner_historie_canonical_v4_5.json",
+              "data/fag/historie/supersetQUIZMAL_historie.json",
+              "data/fag/historie/methods_historie_canonical_v4_5.json"
+            ]
+          },
+          "sources": [
+            {
+              "source_id": "khm",
+              "source_type": "museum_catalog",
+              "title": "Kulturhistorisk museum – C21429",
+              "url": "https://www.khm.uio.no/samlinger/norsk-middelalderkunst/mobler-og-kirkeinventar/",
+              "claim_basis": "Fylkeskommunen omtaler prosjektet og utlånsløftet; katalogen dokumenterer kisten. Levering og offentlig visning må bekreftes særskilt.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "county",
+              "source_type": "official_project_record",
+              "title": "Akershus fylkeskommune – planlagt utlån",
+              "url": "https://afk.no/tjenester/kultur/aktuelt-kultur/31-prosjekter-tildeles-tilskudd-til-profesjonell-kunst-og-kultur.226700.aspx",
+              "claim_basis": "Fylkeskommunen omtaler prosjektet og utlånsløftet; katalogen dokumenterer kisten. Levering og offentlig visning må bekreftes særskilt.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_fylkeskommunen_omtaler_p_1751f5a814",
+          "knowledge_unit_ids": [
+            "ku_historie_fylkeskommunen_omtaler_p_1751f5a814",
+            "ku_historie_levering_og_offentlig_vi_d9c7c687bb"
+          ],
+          "concept_ids": [
+            "co_historie_proveniens_5db2f6a4e0"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_23",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_4_q2",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hva er den kildekritisk sikreste måten å datere skredet på ut fra brevet fra 1552?",
+          "options": [
+            "Å kombinere den senere beretningen med andre spor og bruke et omtrentlig tidsrom",
+            "Å bruke brevets dato som dagen skredet fant sted",
+            "Å bruke døpefontens alder som året skredet fant sted"
+          ],
+          "answer": "Å kombinere den senere beretningen med andre spor og bruke et omtrentlig tidsrom",
+          "answerIndex": 0,
+          "knowledge": "Brevet gjenforteller eldre opplysninger, mens senere funnberetninger og kulturminneregisteret støtter en omtrentlig datering.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "nk",
+            "raold"
+          ],
+          "source_urls": [
+            "https://norgeskirker.no/wiki/Ullensaker_kirke",
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_23",
+          "claim_basis": "Brevet gjenforteller eldre opplysninger, mens senere funnberetninger og kulturminneregisteret støtter en omtrentlig datering.",
+          "core_concepts": [
+            "kildekritikk"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "kildekritikk"
+          ],
+          "guidance_basis": [
+            "data/fag/historie/emner_historie_canonical_v4_5.json",
+            "data/fag/historie/supersetQUIZMAL_historie.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "sources": [
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "Brevet gjenforteller eldre opplysninger, mens senere funnberetninger og kulturminneregisteret støtter en omtrentlig datering.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "raold",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker gamle kirkested 175393",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+              "claim_basis": "Brevet gjenforteller eldre opplysninger, mens senere funnberetninger og kulturminneregisteret støtter en omtrentlig datering.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_kildekritikk",
+          "topic_hook_id": "his_kildekritikk",
+          "thinker_id": "marc_bloch",
+          "thinker_name": "Marc Bloch",
+          "work": "The Historian's Craft",
+          "theory_ref": {
+            "topic_hook_id": "his_kildekritikk",
+            "thinker_id": "marc_bloch",
+            "work": "The Historian's Craft",
+            "why_it_helps": "Skiller senere gjengivelse fra samtidig øyenvitne og datering."
+          },
+          "primary_knowledge_unit_id": "ku_historie_brevet_gjenforteller_eld_941a300dbc",
+          "knowledge_unit_ids": [
+            "ku_historie_brevet_gjenforteller_eld_941a300dbc"
+          ],
+          "concept_ids": [
+            "co_historie_kildekritikk_7f0fe7940b"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_24",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_4_q3",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvilken historisk kontinuitet kan påvises selv om den første kirketomten ble forlatt?",
+          "options": [
+            "Alle fire kirkene hadde identisk grunnplan",
+            "En lokal kirkelig institusjon fortsatte med andre bygninger",
+            "Den romanske steinkirken er bevart under dagens kor"
+          ],
+          "answer": "En lokal kirkelig institusjon fortsatte med andre bygninger",
+          "answerIndex": 1,
+          "knowledge": "En lokal kirkelig tradisjon kan fortsette gjennom ombygging og flytting. Den materielle kontinuiteten må undersøkes separat.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "raold",
+            "ranew",
+            "trail"
+          ],
+          "source_urls": [
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json",
+            "https://www.ullensaker.kommune.no/kloftakultursti"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_24",
+          "claim_basis": "En lokal kirkelig tradisjon kan fortsette gjennom ombygging og flytting. Den materielle kontinuiteten må undersøkes separat.",
+          "core_concepts": [
+            "brudd og kontinuitet"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "brudd og kontinuitet"
+          ],
+          "guidance_basis": [
+            "data/fag/historie/emner_historie_canonical_v4_5.json",
+            "data/fag/historie/supersetQUIZMAL_historie.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "sources": [
+            {
+              "source_id": "raold",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker gamle kirkested 175393",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+              "claim_basis": "En lokal kirkelig tradisjon kan fortsette gjennom ombygging og flytting. Den materielle kontinuiteten må undersøkes separat.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "ranew",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker kirkested 85714",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json",
+              "claim_basis": "En lokal kirkelig tradisjon kan fortsette gjennom ombygging og flytting. Den materielle kontinuiteten må undersøkes separat.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "trail",
+              "source_type": "official_local_history",
+              "title": "Ullensaker kommune – Kløfta kultursti",
+              "url": "https://www.ullensaker.kommune.no/kloftakultursti",
+              "claim_basis": "En lokal kirkelig tradisjon kan fortsette gjennom ombygging og flytting. Den materielle kontinuiteten må undersøkes separat.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_kronologisk_rekonstruksjon",
+          "topic_hook_id": "his_brudd_kontinuitet",
+          "thinker_id": "knut_kjeldstadli",
+          "thinker_name": "Knut Kjeldstadli",
+          "work": "Fortida er ikke hva den en gang var",
+          "theory_ref": {
+            "topic_hook_id": "his_brudd_kontinuitet",
+            "thinker_id": "knut_kjeldstadli",
+            "work": "Fortida er ikke hva den en gang var",
+            "why_it_helps": "Skiller institusjonens tidslinje fra bygningsskiftene."
+          },
+          "primary_knowledge_unit_id": "ku_historie_en_lokal_kirkelig_tradis_f47dda757c",
+          "knowledge_unit_ids": [
+            "ku_historie_en_lokal_kirkelig_tradis_f47dda757c",
+            "ku_historie_den_materielle_kontinuit_92845c6eea"
+          ],
+          "concept_ids": [
+            "co_historie_brudd_og_kontinuitet_2505eec261"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_25",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_4_q4",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hva kan en sammenligning av Thorsens kistetegning med museets nyere dokumentasjon belyse?",
+          "options": [
+            "Den nøyaktige bruken av hvert oppbevaringsrom i 1300",
+            "Kistens dokumenterte utseende på ulike tidspunkt",
+            "Den eksakte byggedatoen til middelalderkirken"
+          ],
+          "answer": "Kistens dokumenterte utseende på ulike tidspunkt",
+          "answerIndex": 1,
+          "knowledge": "Tegning og katalogfotografi kan sammenlignes for form og ornamentikk; de kan ikke alene fastslå historisk bruk av hvert rom.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "khm",
+            "chestdraw"
+          ],
+          "source_urls": [
+            "https://www.khm.uio.no/samlinger/norsk-middelalderkunst/mobler-og-kirkeinventar/",
+            "https://commons.wikimedia.org/wiki/File:ULLENSAKER_KIRKE_-_an10071111182001.jpg"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_25",
+          "claim_basis": "Tegning og katalogfotografi kan sammenlignes for form og ornamentikk; de kan ikke alene fastslå historisk bruk av hvert rom.",
+          "core_concepts": [
+            "visuell kildekritikk"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "visuell kildekritikk"
+          ],
+          "guidance_basis": [
+            "data/fag/historie/emner_historie_canonical_v4_5.json",
+            "data/fag/historie/supersetQUIZMAL_historie.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "sources": [
+            {
+              "source_id": "khm",
+              "source_type": "museum_catalog",
+              "title": "Kulturhistorisk museum – C21429",
+              "url": "https://www.khm.uio.no/samlinger/norsk-middelalderkunst/mobler-og-kirkeinventar/",
+              "claim_basis": "Tegning og katalogfotografi kan sammenlignes for form og ornamentikk; de kan ikke alene fastslå historisk bruk av hvert rom.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "chestdraw",
+              "source_type": "archive_catalog",
+              "title": "Riksantikvaren – Thorsens kistetegning, 1882",
+              "url": "https://commons.wikimedia.org/wiki/File:ULLENSAKER_KIRKE_-_an10071111182001.jpg",
+              "claim_basis": "Tegning og katalogfotografi kan sammenlignes for form og ornamentikk; de kan ikke alene fastslå historisk bruk av hvert rom.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_proveniensanalyse",
+          "topic_hook_id": "his_kildekritikk",
+          "thinker_id": "marc_bloch",
+          "thinker_name": "Marc Bloch",
+          "work": "The Historian's Craft",
+          "theory_ref": {
+            "topic_hook_id": "his_kildekritikk",
+            "thinker_id": "marc_bloch",
+            "work": "The Historian's Craft",
+            "why_it_helps": "Sammenholder to visuelt dokumenterte stadier uten å gjette bruk."
+          },
+          "primary_knowledge_unit_id": "ku_historie_tegning_og_katalogfotogr_9c885e224e",
+          "knowledge_unit_ids": [
+            "ku_historie_tegning_og_katalogfotogr_9c885e224e"
+          ],
+          "concept_ids": [
+            "co_historie_visuell_kildekritikk_b2f784a849"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_26",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_4_q5",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvorfor bør et kart over kirkens historie ikke markere middelalderkirken med et sikkert bygningsomriss?",
+          "options": [
+            "Registreringen av det gamle kirkestedet har uavklart lokalisering og avgrensning",
+            "Den nye kirkens nøyaktige tomtegrense gjelder også den gamle kirken",
+            "Den gamle kirken mangler et moderne gatenummer"
+          ],
+          "answer": "Registreringen av det gamle kirkestedet har uavklart lokalisering og avgrensning",
+          "answerIndex": 0,
+          "knowledge": "Riksantikvaren beskriver 175393 som grovt lokalisert. Et presist omriss ville gjøre usikker dokumentasjon mer sikker enn den er.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "raold",
+            "nk",
+            "ranew"
+          ],
+          "source_urls": [
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+            "https://norgeskirker.no/wiki/Ullensaker_kirke",
+            "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_26",
+          "claim_basis": "Riksantikvaren beskriver 175393 som grovt lokalisert. Et presist omriss ville gjøre usikker dokumentasjon mer sikker enn den er.",
+          "core_concepts": [
+            "arkeologisk kontekst"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "arkeologisk kontekst"
+          ],
+          "guidance_basis": [
+            "data/fag/historie/emner_historie_canonical_v4_5.json",
+            "data/fag/historie/supersetQUIZMAL_historie.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "sources": [
+            {
+              "source_id": "raold",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker gamle kirkested 175393",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/175393?f=json",
+              "claim_basis": "Riksantikvaren beskriver 175393 som grovt lokalisert. Et presist omriss ville gjøre usikker dokumentasjon mer sikker enn den er.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "Riksantikvaren beskriver 175393 som grovt lokalisert. Et presist omriss ville gjøre usikker dokumentasjon mer sikker enn den er.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "ranew",
+              "source_type": "official_cultural_heritage_record",
+              "title": "Riksantikvaren – Ullensaker kirkested 85714",
+              "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/85714?f=json",
+              "claim_basis": "Riksantikvaren beskriver 175393 som grovt lokalisert. Et presist omriss ville gjøre usikker dokumentasjon mer sikker enn den er.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_sporlesning",
+          "topic_hook_id": "his_kildekritikk",
+          "thinker_id": "knut_kjeldstadli",
+          "thinker_name": "Knut Kjeldstadli",
+          "work": "Fortida er ikke hva den en gang var",
+          "theory_ref": {
+            "topic_hook_id": "his_kildekritikk",
+            "thinker_id": "knut_kjeldstadli",
+            "work": "Fortida er ikke hva den en gang var",
+            "why_it_helps": "Skiller grov lokalitetsregistrering fra dokumentert bygningsgeometri."
+          },
+          "primary_knowledge_unit_id": "ku_historie_riksantikvaren_beskriver_fb47631e90",
+          "knowledge_unit_ids": [
+            "ku_historie_riksantikvaren_beskriver_fb47631e90",
+            "ku_historie_et_presist_omriss_ville__d4564cb943"
+          ],
+          "concept_ids": [
+            "co_historie_arkeologisk_kontekst_5a15eeb4eb"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_27",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_4_q6",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvilken tolkning av 1958-kirkens bevaringsverdi tar både nordisk modernisme og det eldre inventaret på alvor?",
+          "options": [
+            "At bare gjenstander fra middelalderen har kulturhistorisk verdi",
+            "At alle eldre gjenstander må dateres som del av betongbygget",
+            "At ulike historiske materiallag kan ha selvstendig kulturhistorisk verdi"
+          ],
+          "answer": "At ulike historiske materiallag kan ha selvstendig kulturhistorisk verdi",
+          "answerIndex": 2,
+          "knowledge": "Bevaring kan omfatte den nye arkitekturen og de eldre, gjenbrukte artefaktene uten å gi dem samme datering.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "mun",
+            "snl",
+            "nb1"
+          ],
+          "source_urls": [
+            "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+            "https://snl.no/Ullensaker_kirke",
+            "https://www.nb.no/items/a8717ebf460a6f172889dae35002bdaa"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_27",
+          "claim_basis": "Bevaring kan omfatte den nye arkitekturen og de eldre, gjenbrukte artefaktene uten å gi dem samme datering.",
+          "core_concepts": [
+            "kulturminneverdi"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "kulturminneverdi"
+          ],
+          "guidance_basis": [
+            "data/fag/historie/emner_historie_canonical_v4_5.json",
+            "data/fag/historie/supersetQUIZMAL_historie.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "sources": [
+            {
+              "source_id": "mun",
+              "source_type": "official_municipal_history",
+              "title": "Ullensaker kommune – Kirker",
+              "url": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+              "claim_basis": "Bevaring kan omfatte den nye arkitekturen og de eldre, gjenbrukte artefaktene uten å gi dem samme datering.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "snl",
+              "source_type": "scholarly_reference",
+              "title": "Store norske leksikon – Ullensaker kirke",
+              "url": "https://snl.no/Ullensaker_kirke",
+              "claim_basis": "Bevaring kan omfatte den nye arkitekturen og de eldre, gjenbrukte artefaktene uten å gi dem samme datering.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "nb1",
+              "source_type": "archive_catalog",
+              "title": "Nasjonalbiblioteket – FNR 18424",
+              "url": "https://www.nb.no/items/a8717ebf460a6f172889dae35002bdaa",
+              "claim_basis": "Bevaring kan omfatte den nye arkitekturen og de eldre, gjenbrukte artefaktene uten å gi dem samme datering.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_kulturarvutvelgelsesanalyse",
+          "topic_hook_id": "his_kulturminneutvelgelse_verdi",
+          "thinker_id": "alois_riegl",
+          "thinker_name": "Alois Riegl",
+          "work": "The Modern Cult of Monuments",
+          "theory_ref": {
+            "topic_hook_id": "his_kulturminneutvelgelse_verdi",
+            "thinker_id": "alois_riegl",
+            "work": "The Modern Cult of Monuments",
+            "why_it_helps": "Skiller historiske materiallag og kulturminneverdi fra en felles byggedato."
+          },
+          "primary_knowledge_unit_id": "ku_historie_bevaring_kan_omfatte_den_ac81a7bf01",
+          "knowledge_unit_ids": [
+            "ku_historie_bevaring_kan_omfatte_den_ac81a7bf01"
+          ],
+          "concept_ids": [
+            "co_historie_kulturminneverdi_6c1f5fa301"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "ullensaker_kirke_kirkested_quiz_28",
+          "quiz_id": "historie_ullensaker_kirke_kirkested_set_4_q7",
+          "categoryId": "historie",
+          "placeId": "ullensaker_kirke_kirkested",
+          "targetId": "ullensaker_kirke_kirkested",
+          "question_scope": "place",
+          "question": "Hvorfor kan vi bruke døpefontens tegning fra 1882 uten å kalle den et fotografi?",
+          "options": [
+            "Alle detaljer i en dokumentasjonstegning er like sikre som et nyere fotografi",
+            "Den er en historisk dokumentasjonstegning av en identifisert gjenstand, med egen kilde og dato",
+            "Tegningens datering er samtidig en sikker datering av selve fonten"
+          ],
+          "answer": "Den er en historisk dokumentasjonstegning av en identifisert gjenstand, med egen kilde og dato",
+          "answerIndex": 1,
+          "knowledge": "Arkivtegningen har dokumentert opphav i 1882; fonten har en mye eldre datering. Det er en egen kildeform og ikke moderne fotografisk dokumentasjon.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "year": null,
+          "epoke_id": null,
+          "epoke_domain": "historie",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "fontdraw",
+            "mun",
+            "nk"
+          ],
+          "source_urls": [
+            "https://commons.wikimedia.org/wiki/File:ULLENSAKER_KIRKE_-_an10071111182002.jpg",
+            "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+            "https://norgeskirker.no/wiki/Ullensaker_kirke"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_ullensaker_kirke_kirkested_28",
+          "claim_basis": "Arkivtegningen har dokumentert opphav i 1882; fonten har en mye eldre datering. Det er en egen kildeform og ikke moderne fotografisk dokumentasjon.",
+          "core_concepts": [
+            "representasjon"
+          ],
+          "tags": [
+            "ullensaker_kirke_kirkested",
+            "representasjon"
+          ],
+          "guidance_basis": [
+            "data/fag/historie/emner_historie_canonical_v4_5.json",
+            "data/fag/historie/supersetQUIZMAL_historie.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ],
+          "sources": [
+            {
+              "source_id": "fontdraw",
+              "source_type": "archive_catalog",
+              "title": "Riksantikvaren – Thorsens fonttegning, 1882",
+              "url": "https://commons.wikimedia.org/wiki/File:ULLENSAKER_KIRKE_-_an10071111182002.jpg",
+              "claim_basis": "Arkivtegningen har dokumentert opphav i 1882; fonten har en mye eldre datering. Det er en egen kildeform og ikke moderne fotografisk dokumentasjon.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "mun",
+              "source_type": "official_municipal_history",
+              "title": "Ullensaker kommune – Kirker",
+              "url": "https://www.ullensaker.kommune.no/virksomheter/opplevullensaker/attraksjoner/kirker/",
+              "claim_basis": "Arkivtegningen har dokumentert opphav i 1882; fonten har en mye eldre datering. Det er en egen kildeform og ikke moderne fotografisk dokumentasjon.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "nk",
+              "source_type": "historical_scholarly_inventory",
+              "title": "S. M. og H. Christie – Norges kirker, Ullensaker (1969)",
+              "url": "https://norgeskirker.no/wiki/Ullensaker_kirke",
+              "claim_basis": "Arkivtegningen har dokumentert opphav i 1882; fonten har en mye eldre datering. Det er en egen kildeform og ikke moderne fotografisk dokumentasjon.",
+              "reviewed_at": "2026-12-24",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_arkivlesning",
+          "topic_hook_id": "his_kildekritikk",
+          "thinker_id": "e_h_carr",
+          "thinker_name": "E. H. Carr",
+          "work": "What Is History?",
+          "theory_ref": {
+            "topic_hook_id": "his_kildekritikk",
+            "thinker_id": "e_h_carr",
+            "work": "What Is History?",
+            "why_it_helps": "Identifiserer en kildes medium, opphav og egne dateringsgrenser."
+          },
+          "primary_knowledge_unit_id": "ku_historie_arkivtegningen_har_dokum_3864d24370",
+          "knowledge_unit_ids": [
+            "ku_historie_arkivtegningen_har_dokum_3864d24370",
+            "ku_historie_det_er_en_egen_kildeform_4ead1af3c1"
+          ],
+          "concept_ids": [
+            "co_historie_representasjon_9b7e501e30"
+          ],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}

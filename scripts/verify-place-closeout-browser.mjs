@@ -148,6 +148,15 @@ try {
           if (!(el instanceof HTMLElement)) return false;
           const rect = el.getBoundingClientRect();
           if (el.hidden || el.getAttribute('aria-hidden') === 'true' || el.dataset.collectionId !== id) return false;
+          if (editorial && card.dataset.pcEditorialRounds === '1') {
+            const slot=card.querySelector('[data-pc-editorial-round="'+iconId+'"]');
+            const button=slot?.querySelector('button.pc-editorial-round-button');
+            const img=button?.querySelector('img');
+            const visible=button?.getBoundingClientRect();
+            return el.dataset.pcEditorialSource==='1' && getComputedStyle(el).display==='none'
+              && button instanceof HTMLButtonElement && visible?.width>0 && visible?.height>0
+              && img instanceof HTMLImageElement && img.complete && img.naturalWidth>0;
+          }
           if (editorial && (id === 'brands' || el.dataset.pcRoundGallerySource === '1') && id !== 'people') {
             const button = id === 'brands'
               ? card.querySelector('.pc-sheet-canonical-about [data-pc-round-gallery-brand="1"] button')
@@ -169,7 +178,7 @@ try {
         const card = document.getElementById('placeCard');
         return {
           classes: card?.className, mode: card?.dataset.collectionMode, count: card?.dataset.collectionCount,
-          galleries: [...(card?.querySelectorAll('[data-pc-round-gallery-item], [data-pc-round-gallery-brand]') || [])].map(el=>({item:el.getAttribute('data-pc-round-gallery-item'),brand:el.getAttribute('data-pc-round-gallery-brand'),image:el.querySelector('img')?.getAttribute('src')})),
+          galleries: [...(card?.querySelectorAll('[data-pc-round-gallery-item], [data-pc-round-gallery-brand], [data-pc-editorial-round]') || [])].map(el=>({item:el.getAttribute('data-pc-round-gallery-item'),brand:el.getAttribute('data-pc-round-gallery-brand'),editorial:el.getAttribute('data-pc-editorial-round'),image:el.querySelector('img')?.getAttribute('src')})),
           icons: collections.map(({id,iconId})=>{const el=document.getElementById(iconId);return {id,iconId,actualId:el?.dataset.collectionId,hidden:el?.hidden,display:el?getComputedStyle(el).display:null,width:el?.getBoundingClientRect().width,source:el?.dataset.pcRoundGallerySource};})
         };
       }, expectedUiCollections);
@@ -212,7 +221,9 @@ try {
 
     const collectionState = await page.evaluate((collections) => collections.map(({ iconId, id }) => {
       const el = document.getElementById(iconId);
-      const image = el?.querySelector(':scope > img.pc-person-img');
+      const card=document.getElementById('placeCard');
+      const inline=card?.dataset.pcEditorialRounds==='1' ? card.querySelector('[data-pc-editorial-round="'+iconId+'"] button') : null;
+      const image = inline?.querySelector('img') || el?.querySelector(':scope > img.pc-person-img');
       return {
         id,
         actualId: el?.dataset?.collectionId || '',
@@ -230,13 +241,28 @@ try {
       const gallery = await page.evaluate(({id,iconId})=>{
         const card=document.getElementById('placeCard'), el=document.getElementById(iconId);
         if(!card?.classList.contains('is-place-sheet-direct') || !el || getComputedStyle(el).display !== 'none') return null;
+        if(card.dataset.pcEditorialRounds==='1'){
+          const selector='#placeCard [data-pc-editorial-round="'+iconId+'"] button.pc-editorial-round-button';
+          const button=document.querySelector(selector);
+          return {selector,inline:true,section:button?.closest('[data-hg-place-sheet-section]')?.getAttribute('data-hg-place-sheet-section')||null};
+        }
         const selector=id==='brands'
           ? '#placeCard .pc-sheet-canonical-about [data-pc-round-gallery-brand="1"] button'
           : '#placeCard [data-pc-round-gallery-section] [data-pc-round-gallery-item="'+iconId+'"]';
         const button=document.querySelector(selector);
         return {selector,section:id==='brands'?'about':button?.closest('[data-pc-round-gallery-section]')?.getAttribute('data-pc-round-gallery-section')};
       },expected);
-      if(gallery) {
+      if(gallery?.inline) {
+        // The inline editorial round is the actual clickable reader surface.
+        // Prove a distinct, loaded canonical thumbnail and visible button,
+        // then click it; the same popup assertion below remains mandatory.
+        assert.ok(gallery.section,'Inline editorial collection must belong to a real section');
+        const action=page.locator(gallery.selector);
+        await action.waitFor({state:'visible',timeout:15000});
+        const info=await action.evaluate(button=>{const img=button.querySelector('img');return {loaded:img instanceof HTMLImageElement&&img.complete&&img.naturalWidth>0,label:button.getAttribute('aria-label')||''};});
+        assert.ok(info.loaded&&info.label.trim(),'Inline collection must have a loaded image and accessible label');
+        await action.click();
+      } else if(gallery) {
         assert.ok(gallery.section,'Editorial collection must have a real section');
         const jump = page.locator('#placeCard > [data-hg-place-sheet-nav="1"] [data-hg-place-sheet-jump="'+gallery.section+'"]');
         const section = page.locator('#placeCard [data-hg-place-sheet-section="'+gallery.section+'"]').first();

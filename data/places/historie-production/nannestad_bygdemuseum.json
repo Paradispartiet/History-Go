@@ -1,0 +1,293 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "nannestad_bygdemuseum",
+  "placeFile": "data/places/historie/akershus/places_historie_akershus_batch5/nannestad_bygdemuseum.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Nannestad bygdemuseum er et lokalhistorisk museum ved Teiealleen 11, med utstillinger offisielt åpnet 8. mai 2007.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Bygget er reist delvis over tidligere Skivulstad-kjeller; inventar fra andre bygninger er flyttet inn i rekonstruerte miljøer.",
+    "temporalScope": {
+      "start": "Planleggingen før åpningen 8. mai 2007",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Tolv års planlegging frem til den dokumenterte offisielle utstillingsåpningen. Eldre gjenstander og gjødselkjeller er eldre enn museumsbygget. 2006 er nevnt i kort historikk uten en klar hendelse."
+    },
+    "sourceIds": [
+      "source_municipal",
+      "source_historielag",
+      "source_plan"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_museum_samling_kanon",
+      "siteSpecificRationale": "Solheims gave og rekonstruerte interiører gjør utvalg og samlingshistorie til stedets hovedspor.",
+      "caseIds": [
+        "case_nannestad_bygdemuseum_samling_og_minne"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Det nyere bygget bruker delvis den eldre gjødselkjelleren, et konkret ombruksspor.",
+      "caseIds": [
+        "case_nannestad_bygdemuseum_samling_og_minne"
+      ]
+    },
+    {
+      "emneId": "em_his_sosialhistorie_hverdagsliv",
+      "siteSpecificRationale": "Gårdsinventar, legekonsultasjonsutstyr og landhandel viser ulike konkrete nærings- og hverdagsmiljøer.",
+      "caseIds": [
+        "case_nannestad_bygdemuseum_samling_og_minne"
+      ]
+    },
+    {
+      "emneId": "em_his_kildekritikk_arkiv_spor",
+      "siteSpecificRationale": "Kort historikk oppgir 2006, detaljert åpningstekst og kommuneplan 8. mai 2007; kildepresisjon må skilles.",
+      "caseIds": [
+        "case_nannestad_bygdemuseum_samling_og_minne"
+      ]
+    },
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Åpning på frigjøringsdagen og en midlertidig krigsutstilling med private utlån viser offentlig minnearbeid.",
+      "caseIds": [
+        "case_nannestad_bygdemuseum_samling_og_minne"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_municipal",
+      "url": "https://www.nannestad.kommune.no/tjenester/kultur-og-aktivitet/kultur-fritid-og-idrett/museer/",
+      "sourceLocation": "Nannestad bygdemuseum – etablering, faste samlinger og adresse",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "current",
+      "provenance": "Nannestad kommune, oppdatert 30.03.2026.",
+      "limitations": "Beskriver samlingsmiljøer; ikke individuell gjenstandskatalog eller komplett utstillingsoversikt for alle perioder."
+    },
+    {
+      "id": "source_historielag",
+      "url": "https://nannestadhistorielag.lag247.no/omoss/historie/",
+      "sourceLocation": "Museumet – utførlig åpningstekst og utstillinger",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "mixed",
+      "provenance": "Nannestad historielag, åpningmøtets referent Jan-Einar Moe.",
+      "limitations": "Kort historikk nevner 2006, detaljberetning spesifiserer 8. mai 2007. Planlagt tidsbegrenset krigsutstilling, ikke dokumentasjon på dagens utstilling."
+    },
+    {
+      "id": "source_plan",
+      "url": "https://www.nannestad.kommune.no/contentassets/245bea7271d948aab1919773eeefdfc2/vedlegg-delomrader-kulturminneplan.pdf#page=28",
+      "sourceLocation": "Kommunedelplan for kulturminner, side 28",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "retrospective",
+      "provenance": "Nannestad kommune, bygningshistorie og kulturmiljø.",
+      "limitations": "Beskriver gjenbrukt kjeller, nøyaktig alder ikke angitt; bildet har ikke verifisert åpen brukslisens."
+    },
+    {
+      "id": "source_geometry",
+      "url": "https://www.openstreetmap.org/way/591392894",
+      "sourceLocation": "OSM way 591392894, museumsbygg på Teiealleen 11",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "current",
+      "provenance": "Eksisterende canonical koordinatgrunnlag, kildebevis i data/coordinate-evidence/akershus/historie/nannestad_bygdemuseum.json.",
+      "limitations": "Koordinat bekrefter byggidentitet; ingen ny synfaring eller endring."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_nannestad_bygdemuseum_samling_og_minne",
+      "claim": "Museets tilblivelse og samlinger viser hvordan en privat gave, lokalt samarbeid og selektiv bevaring av gjenstander gjør bygdas historie til en offentlig museumsfortelling.",
+      "temporalSequence": {
+        "scope": {
+          "start": "Planleggingen før åpningen 8. mai 2007",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Tolv års planlegging frem til den dokumenterte offisielle utstillingsåpningen. Eldre gjenstander og gjødselkjeller er eldre enn museumsbygget. 2006 er nevnt i kort historikk uten en klar hendelse."
+        },
+        "startPoint": "Museet tok form gjennom tolv års planlegging med gave fra Tore G. Solheim og samarbeid gjennom en stiftelse.",
+        "endPoint": "Kommunens oppdaterte museumsbeskrivelse i 2026 omtaler samlinger, skolebesøk og møtelokale.",
+        "breaks": [
+          "Det nyere museumshuset ble reist delvis over den eldre Skivulstad-kjelleren.",
+          "Utstillingene åpnet offisielt 8. mai 2007.",
+          "Krigsutstillingen var planlagt midlertidig, mens andre interiører ble faste.",
+          "Solheim døde i 2015, mens museet fortsatte sin funksjon."
+        ],
+        "continuities": [
+          "Grindaker-inventaret, legens utstyr og landhandelen bevares i museumsformidlingen.",
+          "Museet er en møteplass for historielag og lokale organisasjoner."
+        ],
+        "sourceIds": [
+          "source_municipal",
+          "source_historielag",
+          "source_plan"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Tore G. Solheim",
+          "roleOrInterest": "Utflyttet nannestadsokning som finansierte og bidro med inventar fra Grindaker.",
+          "powerPosition": "Giver og initiativtaker; hans utvalg preger museumsinnholdet, men representerer ikke alle hushold.",
+          "sourceIds": [
+            "source_municipal",
+            "source_historielag",
+            "source_plan"
+          ]
+        },
+        {
+          "name": "Bosse Tangen og Asbjørn Heiret",
+          "roleOrInterest": "Samarbeidet med Solheim gjennom en stiftelse om planlegging og fremdrift.",
+          "powerPosition": "Prosjektaktører i dokumentert samarbeid med historielaget; individuelle ansvarsgrenser ikke spesifisert.",
+          "sourceIds": [
+            "source_historielag"
+          ]
+        },
+        {
+          "name": "Gudmund Tangen",
+          "roleOrInterest": "Arkitekt for museumsbygget som delvis bruker den eldre kjelleren.",
+          "powerPosition": "Dokumentert faglig rolle i byggets utforming, ikke bevis på individuell beslutning om samlingen.",
+          "sourceIds": [
+            "source_historielag",
+            "source_plan"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Åpningsberetningen beskriver samarbeid om bygg, utstilling og utlån og omtaler den eldre kjelleren som omdiskutert. Kildene bekrefter gjenbruk, men gir ikke en tilstrekkelig oversikt over de ulike standpunktene i diskusjonen.",
+        "sourceIds": [
+          "source_historielag",
+          "source_plan"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_municipal",
+          "source_historielag",
+          "source_plan"
+        ],
+        "comparison": "Kommuneplanen dokumenterer bygning og åpning, den lokale åpningsteksten aktører, gave og utlån, kommunens museumsside dagens institusjonsbeskrivelse. Eldre rom og inventar må dateres separat.",
+        "contradictionsOrSilences": "Kort oversikt 2006, utførlig beretning 8. mai 2007. Ingen individuell gjenstandskatalog med mål og verifisert bilde i de gjennomgåtte kildene.",
+        "conclusionLimits": "Ingen sikker egen hendelse i 2006, alder på den eldre kjelleren, alle objekters proveniens eller at krigsutstillingen fortsatt er åpen."
+      },
+      "comparativeScale": {
+        "localFinding": "Tre gjenskapte rom med Grindakerinventar, legekontor og landhandel formidler lokale hverdagsmiljøer.",
+        "widerContext": "Et bygdemuseum kan være et lokalt sammenligningspunkt for hvordan frivillige samler og organiserer historiske ting. Én samling beviser ikke hva alle norske bygdemuseer bevarer.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_municipal",
+          "source_historielag"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Gaven og samarbeidet ga et materielt og organisatorisk grunnlag for museumsetableringen; museumsutvalget er også påvirket av hvilke ting som er overlevert og lånt ut.",
+        "alternativeExplanations": [
+          "Kommunen, stiftelsen og historielagets bidrag kan ha hatt ulike roller; kildene dokumenterer samarbeid, men ikke full budsjett- eller beslutningshistorikk."
+        ],
+        "uncertainty": "Full beslutningshistorikk, økonomiske beløp og den omtalte kjellerdiskusjonen er ikke dokumentert i de undersøkte kildene.",
+        "sourceIds": [
+          "source_municipal",
+          "source_historielag",
+          "source_plan"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Den eldre gjødselkjelleren er dokumentert i kulturminneplanen; dagens museum har ifølge kommunen rekonstruerte utstillingsrom og flyttet inventar.",
+    "originalSiteRelationship": "Museets egen bygning og innendørs samlinger er canonical scope. Eksterne gårder og tidligere lege-/butikklokaler er opphavssteder, utendørs samlinger er kontekst.",
+    "sourceIds": [
+      "source_municipal",
+      "source_historielag",
+      "source_plan"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "nannestad_bygdemuseum",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/historie/nannestad_bygdemuseum.json",
+    "productionContext": "data/quiz/production_context/historie/nannestad_bygdemuseum.json",
+    "requiredInputs": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Ingen eksisterende Story mål-ID eller eksakt navn i kontrollert main. En ny kildebelagt chronology-rad 2007 med presis offisiell utstillingsåpning 8. mai; 2006 og 2015 er ikke nye stedshendelser. Faktisk epokevisning kontrolleres separat."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity",
+        "presentTrace"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics",
+        "caseRealizations.case_nannestad_bygdemuseum_samling_og_minne"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_nannestad_bygdemuseum_samling_og_minne.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_nannestad_bygdemuseum_samling_og_minne.actors",
+        "caseRealizations.case_nannestad_bygdemuseum_samling_og_minne.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources",
+        "caseRealizations.case_nannestad_bygdemuseum_samling_og_minne.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_nannestad_bygdemuseum_samling_og_minne.comparativeScale",
+        "caseRealizations.case_nannestad_bygdemuseum_samling_og_minne.causationAndUncertainty"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening",
+        "sources"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot, historisk kilde- og redaksjonskontroll",
+    "reviewedAt": "2026-12-26",
+    "notes": "Historisk kilde- og redaksjonsarbeid lokalt; 14 normale åpningsspørsmål og én eksakt tidslinjehendelse. V4 hoved- og frontfoto har dokumenterte fotografkreditter og CC BY-SA 4.0, lokalt nettlesertestet i V4. V5 har kildebelagt oppdatert museumsbruk i PlaceCard og Fagverk; naboparken er ikke del av museumsbygget. Individuelle objekter og People-bilder krever egne kilder. Ingen full stedsgodkjenning eller publisering."
+  }
+}

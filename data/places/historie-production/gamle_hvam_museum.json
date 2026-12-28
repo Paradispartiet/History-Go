@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "gamle_hvam_museum",
+  "placeFile": "data/places/historie/akershus/places_historie_akershus_batch2/gamle_hvam_museum.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Gamle Hvam museum i Nes består i hovedsak av den tidligere storgården Store Hvam med historiske hus fordelt på inn- og uttun.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "De dokumenterte bygningene er stående deler av gårdens gamle bygningsmiljø; restaurering og museumsbruk har endret funksjon og enkelte materialer.",
+    "temporalScope": {
+      "start": "1700-tallet",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Bosetningen har eldre røtter; dagens bygningers kildebelagte bruks- og vernehistorie er avgrenset til 1700-tallet og senere. Byggeåret 1728 er museumskildens datering av svalgangsbygningen, ikke av gården."
+    },
+    "sourceIds": [
+      "source_history",
+      "source_sval",
+      "source_afk"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "siteSpecificRationale": "Buas lagerfunksjon og sikring, steinfjøset og gjødselkjelleren dokumenterer gårdens materielle ressursøkonomi.",
+      "caseIds": [
+        "case_gamle_hvam_gardsarbeid_og_vern"
+      ]
+    },
+    {
+      "emneId": "em_his_sosialhistorie_hverdagsliv",
+      "siteSpecificRationale": "Boligskiftet omkring 1820 dokumenterer ulik tilgang til boliger for Bredesen, kokka, stuepiken og resten av tjenerskapet.",
+      "caseIds": [
+        "case_gamle_hvam_gardsarbeid_og_vern"
+      ]
+    },
+    {
+      "emneId": "em_his_kildekritikk_arkiv_spor",
+      "siteSpecificRationale": "1919-postkortet, museumsarkivet og fredningsoversikten har ulike bevisroller; 1915 og 1923 må holdes adskilt.",
+      "caseIds": [
+        "case_gamle_hvam_gardsarbeid_og_vern"
+      ]
+    },
+    {
+      "emneId": "em_his_digital_kulturarv_formidling",
+      "siteSpecificRationale": "Klonarkiv og virtuell organisert museumsinngang bevarer ulike typer kilder, og må skilles fra fysisk besøk.",
+      "caseIds": [
+        "case_gamle_hvam_gardsarbeid_og_vern"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_history",
+      "url": "https://mia.no/gamlehvam/museets-historie",
+      "sourceLocation": "Gården, terrenget, tunet og privat eie",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "retrospective",
+      "provenance": "MiA, museumets egen historiefortelling",
+      "limitations": "Ikke en fullstendig folketelling eller driftsregnskap."
+    },
+    {
+      "id": "source_sval",
+      "url": "https://mia.no/gamlehvam/svalgangsbygningen",
+      "sourceLocation": "Bygningens historie, romfunksjoner og restaurering",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "mixed",
+      "provenance": "MiA, museumsbygningens historie",
+      "limitations": "Formell fredning er avklart særskilt gjennom fylkeskommunens oversikt."
+    },
+    {
+      "id": "source_gul",
+      "url": "https://mia.no/gamlehvam/gulbygningen",
+      "sourceLocation": "Lars Bredesen, 1820, tjenestefolk og farger",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "retrospective",
+      "provenance": "MiA, bygningsbeskrivelse",
+      "limitations": "Tidsangivelsen er omkring 1820; ikke fullstendig husholdsliste."
+    },
+    {
+      "id": "source_bua",
+      "url": "https://mia.no/gamlehvam/bua",
+      "sourceLocation": "Tre etasjer, lagerfunksjoner og sikring",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "retrospective",
+      "provenance": "MiA, stabburets funksjon",
+      "limitations": "Ingen samtidige lagerbokføringer som fastslår mengder."
+    },
+    {
+      "id": "source_fjos",
+      "url": "https://mia.no/gamlehvam/fjoset",
+      "sourceLocation": "Fjøset, kapasitet og gjødselkjeller",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "mixed",
+      "provenance": "MiA, bygningsbeskrivelse",
+      "limitations": "Byggeåret er omtrentlig; kapasitet er ikke en telling av faktiske kyr."
+    },
+    {
+      "id": "source_archive",
+      "url": "https://mia.no/gamlehvam/utstillinger/manedens-gjenstand/foto-svalgangsbygningen",
+      "sourceLocation": "1915 innvielse, 1923 fredning",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "retrospective",
+      "provenance": "MiA, arkivfotoartikkel med avisreferanse",
+      "limitations": "Avisreferanse gjengitt av museet; avisoriginal ikke lest."
+    },
+    {
+      "id": "source_afk",
+      "url": "https://afk.no/_f/p104/i34443f6e-34b1-4470-abe1-4c170ad2b19a/fylkesdelplan-for-kulturminner-og-kulturmiljoer-i-akershus-2007-2018.pdf#page=103",
+      "sourceLocation": "PDF side 103, rad Store Hvam V:1923",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "retrospective",
+      "provenance": "Akershus fylkeskommunes plan Spor for framtiden, fredningsoversikt",
+      "limitations": "Dokumenterer fem bygninger, ikke alt landskap eller nytilførte bygninger."
+    },
+    {
+      "id": "source_photo",
+      "url": "https://www.nb.no/items/fb40f974a633ab859e33f62d7a0c9248",
+      "sourceLocation": "Carl Normann, 1919, postkort",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Nasjonalbiblioteket, public domain",
+      "limitations": "Foto etter restaureringen, ikke 1728-tilstand."
+    },
+    {
+      "id": "source_purse",
+      "url": "https://mia.no/gamlehvam/utstillinger/manedens-gjenstand/manedens-gjenstand-pengepung",
+      "sourceLocation": "Innskrift, datering, 1977 overføring",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "retrospective",
+      "provenance": "MiA, gjenstandsbeskrivelse",
+      "limitations": "Maker er ikke kjent; ingen etablert accession ID eller åpen bildelisens."
+    },
+    {
+      "id": "source_plant",
+      "url": "https://www.nibio.no/tema/mat/plantegenetiske-ressurser/bevaring-av-plantemateriale/bevaring-i-klonarkiv-feltgenbank/klonariv/gamle-hvam-museum",
+      "sourceLocation": "Publikasjon 2021, 221 aksesjoner",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "retrospective",
+      "provenance": "NIBIO, Norsk Genressurssenter",
+      "limitations": "Historisk opptelling; gir ikke nåværende plantetall."
+    },
+    {
+      "id": "source_virtual",
+      "url": "https://mia.no/gamlehvam/virtueltmuseum",
+      "sourceLocation": "360-graders visninger og landhandel",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "current",
+      "provenance": "MiA, virtuell museumsinngang",
+      "limitations": "Landhandelen er kuratert etter eldre miljøer; ikke et uendret originalinteriør. Underliggende avspilling ikke testet."
+    },
+    {
+      "id": "source_restoration",
+      "url": "https://mia.no/gamlehvam/bakgrunn",
+      "sourceLocation": "2019 takarbeid, 2022 stillas og demontering av svalgangen",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "current",
+      "provenance": "MiA, istandsettingsdokumentasjon kontrollert 24.12.2026.",
+      "limitations": "Beskriver utførte arbeider fram til 2026; ikke fysisk ny tilstandskontroll."
+    },
+    {
+      "id": "source_calendar",
+      "url": "https://mia.no/gamlehvam/kalender",
+      "sourceLocation": "Pause fra 23. oktober 2026",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-24",
+      "temporalCoverage": "current",
+      "provenance": "MiA, aktuell kunngjøring",
+      "limitations": "Anslått varighet inntil tre år, ingen bekreftet gjenåpningsdato."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_gamle_hvam_gardsarbeid_og_vern",
+      "claim": "Tunet på Store Hvam dokumenterer organisert jordbruk og boligdeling; restaurering, museumsetablering og vern gir egne tidslag som må leses med kildekritikk.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1700-tallet",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Bosetningen har eldre røtter; dagens bygningers kildebelagte bruks- og vernehistorie er avgrenset til 1700-tallet og senere. Byggeåret 1728 er museumskildens datering av svalgangsbygningen, ikke av gården."
+        },
+        "startPoint": "Svalgangsbygningen er datert til 1728 av museet.",
+        "endPoint": "MiA opplyser at ordinært publikumstilbud ble pauset fra 23. oktober 2026 i forbindelse med istandsetting.",
+        "breaks": [
+          "Gulbygningen overtok som hovedhus omkring 1820.",
+          "Privat eie opphørte i 1908.",
+          "Museumsinnvielse 1915.",
+          "Vedtaksfredning 1923.",
+          "Hele tunet tatt i bruk som museum i 1970-årene."
+        ],
+        "continuities": [
+          "De store gårdsbygningene og tuninndelingen er fysisk lesbare.",
+          "Museet formidler landbruks- og boligfunksjoner gjennom huset og samlingene."
+        ],
+        "sourceIds": [
+          "source_history",
+          "source_gul",
+          "source_archive",
+          "source_afk",
+          "source_calendar"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Lars Bredesen",
+          "roleOrInterest": "Lot bygge Gulbygningen omkring 1820 etter å ha lært om moderne jordbruk.",
+          "powerPosition": "Gårdens eier, fikk en ny hovedbolig.",
+          "sourceIds": [
+            "source_gul"
+          ]
+        },
+        {
+          "name": "Tjenestefolk på Store Hvam",
+          "roleOrInterest": "Kokka og stuepiken flyttet med Bredesen; resten ble boende i svalgangsbygningen.",
+          "powerPosition": "Arbeids- og boligfunksjoner var ulikt fordelt; kilden fastslår ikke individuelle kontrakter eller lønn.",
+          "sourceIds": [
+            "source_gul",
+            "source_sval"
+          ]
+        },
+        {
+          "name": "Arnstein Arneberg",
+          "roleOrInterest": "Ledet restaureringen og innredet festsal.",
+          "powerPosition": "Arkitekt med faglig ansvar for bygningsendring; ikke sikker oppdragsmotivasjon utover restaureringsoppgaven.",
+          "sourceIds": [
+            "source_sval",
+            "source_archive"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Overgangen fra felles bolig i svalgangsbygningen til en ny hovedbolig for eieren med enkelte tjenestefolk illustrerer romlig differensiering. Kilden dokumenterer endringen, men ikke en uttrykt konflikt eller individuell samtykkeprosess.",
+        "sourceIds": [
+          "source_gul",
+          "source_sval"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_history",
+          "source_sval",
+          "source_gul",
+          "source_afk",
+          "source_archive",
+          "source_photo",
+          "source_purse"
+        ],
+        "comparison": "Museets bygningsbeskrivelser gir funksjon og bruk; arkivfotoet viser den restaurerte bygningen i 1919; fylkesoversikten dokumenterer vedtaksfredning. Pengepungen gir en innskrift, men ikke et bekreftet makernavn.",
+        "contradictionsOrSilences": "MiAs generelle svalgangsside sammenfatter innvielse og fredning; arkivartikkel og fylkesplan skiller 1915 fra 1923. Opplysninger om nøyaktig arbeid, beboere og lagervolum er begrensede.",
+        "conclusionLimits": "Ingen sikker identifikasjon av strikkeren, kvantitative avlinger, full individliste eller nøyaktig juridisk fredningsdato."
+      },
+      "comparativeScale": {
+        "localFinding": "Store Hvam hadde større gårdsbygninger enn mange andre gårder i bygda, ifølge MiA.",
+        "widerContext": "Den store bua og skillet mellom inn- og uttun gir en regional sammenligningsinngang; ett gårdstun alene dokumenterer ikke alle gårders organisering.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_history",
+          "source_bua"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Lagerplass, sikringen av korn og gjødselkjelleren kan forklares gjennom behov for matforsyning og ressursutnyttelse. At Bredesen reiste en ny hovedbolig endret arbeidsfolkenes boligbruk.",
+        "alternativeExplanations": [
+          "Sosial rang og praktiske boligbehov kan begge bidra til å forklare boligmønstrene; de individuelle motivene er ikke kjent."
+        ],
+        "uncertainty": "Ingen driftsregnskap eller husholdsopptegnelser kontrollert for å bestemme faktiske avlinger, lønn eller alle beboere.",
+        "sourceIds": [
+          "source_bua",
+          "source_fjos",
+          "source_gul"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "De to hovedbygningene, steinfjøset og stabburet er dokumentert i fredningsoversikten, bygningsbeskrivelsene og autentiske fotografier fra 1919, 1945 og 2005.",
+    "originalSiteRelationship": "De navngitte bygningene er avgrenset til den historiske gården. Senere restaureringer og andre musealt tilflyttede bygninger skal ikke forveksles med det opprinnelige tunet.",
+    "sourceIds": [
+      "source_afk",
+      "source_sval",
+      "source_gul",
+      "source_bua",
+      "source_fjos",
+      "source_photo",
+      "source_restoration"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "gamle_hvam_museum",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/historie/gamle_hvam_museum.json",
+    "productionContext": "data/quiz/production_context/historie/gamle_hvam_museum.json",
+    "requiredInputs": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Ingen eksisterende Story med place-ID eller eksakt navn i kontrollert main. Ny stedseid Leksikon-artikkel har fem dokumenterte tidsankere 1728, 1820, 1908, 1915 og 1923. Eldre numerisk year 1720 beholdt, ikke tolket som eksakt oppføringsår. Actual runtime epoke må sjekkes separat."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity",
+        "presentTrace"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics",
+        "caseRealizations.case_gamle_hvam_gardsarbeid_og_vern"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_gamle_hvam_gardsarbeid_og_vern.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_gamle_hvam_gardsarbeid_og_vern.actors",
+        "caseRealizations.case_gamle_hvam_gardsarbeid_og_vern.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources",
+        "caseRealizations.case_gamle_hvam_gardsarbeid_og_vern.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_gamle_hvam_gardsarbeid_og_vern.comparativeScale",
+        "caseRealizations.case_gamle_hvam_gardsarbeid_og_vern.causationAndUncertainty"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening",
+        "sources"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot, historisk kilde- og redaksjonskontroll",
+    "reviewedAt": "2026-12-24",
+    "notes": "Lokalt kildefaglig arbeid, 14 normale åpningsspørsmål og fem kildebundne tidsankere. Ikke full place-workflow, runtime-browser, CI eller produksjonsgodkjenning."
+  }
+}
