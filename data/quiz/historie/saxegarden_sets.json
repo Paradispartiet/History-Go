@@ -1,0 +1,1475 @@
+{
+  "targetId": "saxegarden",
+  "categoryId": "historie",
+  "title": "Saxegården – gård, middelalderbrev og historiske spor",
+  "sources": {
+    "src_saxegarden_sted": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/saxegarden/",
+    "src_saxegarden_hvelv": "https://www.niku.no/prosjekter/saxegarden/",
+    "src_saxegarden_ingstad": "https://oslobyleksikon.no/side/Saxeg%C3%A5rden",
+    "src_saxegarden_1334_motet": "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=4717&s=n&str=",
+    "src_saxegarden_1334_vitner": "https://www.dokpro.uio.no/cgi-bin/middelalder/regest_vise_tekst_2020.cgi?b=4441&s=n&str=",
+    "src_saxegarden_1334_august_motet": "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=6695&s=n&str=",
+    "src_saxegarden_1393_hamar": "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=14358&s=n&str=",
+    "src_saxegarden_1401_opplesing": "https://www.dokpro.uio.no/cgi-bin/middelalder/regest_vise_tekst_2020.cgi?b=9970&s=n&str=",
+    "src_saxegarden_1401_skrastad": "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=4186&s=n&str=",
+    "src_saxegarden_datering": "https://ricerca.unich.it/retrieve/abaf3398-4c64-4a65-9589-9d36449e5006/FC2024%20completS.pdf#page=106",
+    "src_saxegarden_foto": "https://commons.wikimedia.org/wiki/File:Saxegaarden_02.09.2012_15-42-52.JPG",
+    "src_saxegarden_1413_sjobod": "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=4264&s=n&str=",
+    "src_saxegarden_1401_original": "https://www.digitalarkivet.no/db60215702000011"
+  },
+  "production_context": {
+    "manifest_category": "historie",
+    "profile": "normal_4x7",
+    "standard_version": "3.5",
+    "source_brief": "data/quiz/production_briefs/historie/saxegarden.json",
+    "context_artifact": "data/quiz/production_context/historie/saxegarden.json",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ],
+    "pensum_module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_byhistorie_stedsendring",
+      "his_minne_kulturarv_historiebruk",
+      "his_tid_periodisering"
+    ],
+    "emne_ids": [
+      "em_his_historiske_lag_i_byrom",
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_spor_materialitet",
+      "em_his_brudd_kontinuitet",
+      "em_his_kulturminner_bevaring"
+    ],
+    "topic_hook_ids": [
+      "his_tidslag_samtidighet",
+      "his_kildekritikk"
+    ],
+    "method_ids": [
+      "met_sporlesning",
+      "met_kildekritikk",
+      "met_proveniensanalyse"
+    ],
+    "thinker_ids": [
+      "knut_kjeldstadli",
+      "marc_bloch"
+    ],
+    "works": [
+      "Fortida er ikke hva den en gang var",
+      "The Historian's Craft"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "data/quiz (alle aktive/arkivfiler)",
+        "data/quizcards (alle kategori-/manifestfiler)",
+        "data/knowledge",
+        "data/fag/fag_manifest.json (exact base)"
+      ],
+      "active_before": {
+        "set_count": 0,
+        "question_count": 0
+      },
+      "decisions": [
+        "Ingen mål-ID eller navnet Saxegården funnet i Git-søk av quiz, QuizCard, Knowledge og fagmanifest på eksakt base. Tidligere V1 var bare privat utkast, ingen aktive ID-er overskrevet.",
+        "V1s doble spørsmål om 1334 og datering erstattet med uavhengige, kildebelagte oppgaver; svakere distraktorer erstattet."
+      ],
+      "knowledge_migration": "Ingen eksisterende målquiz funnet, ny canonical Knowledge må genereres under full integrasjon."
+    },
+    "profile_decision": {
+      "profile": "normal",
+      "set_count": 4,
+      "questions_per_set": 7,
+      "confirmed": true,
+      "justification": "28 ulike primærpåstander i 45 verifiserte Place-claims dekker stående hus, bruk og ombygging, tre bevitnede middelalderhendelser, eiendom og dokumentasjon, arkeologisk kildebruk. Fire sett gir en hel faglig bro og avslutning. Et femte sett ville splitte samme diplomer og reparasjonshistorie; verken besøkstilgang, eksakt middelalderarkitektur eller navn alene bærer egne sett."
+    },
+    "held_back_candidates": [
+      "Eksakt byggeår for hele steinkjelleren; kilden daterer bare undersøkte deler.",
+      "Pavebesøk i Oslo eller salg av Saxegården i 1334; kildene sier ikke dette.",
+      "Eldre foto uten kjent opptaksdato eller originalfoto med uklar lisens brukes ikke som selvstendige spørsmål.",
+      "Navneopphav og biografier om middelaldervitner uten mer uavhengig dokumentasjon.",
+      "Besøkstilgang og dagens fasadestatus kan endres; spørsmålene handler om dokumenterte tider."
+    ],
+    "theory_start_phase": "final",
+    "method_start_phase": "final",
+    "release_gate": "pending_full_knowledge_browser_ci"
+  },
+  "sets": [
+    {
+      "set_id": "historie_saxegarden_set_1",
+      "level": 1,
+      "order": 1,
+      "phase": "opening",
+      "title": "Gården og huset",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_saxegarden_quiz_01",
+        "claim_saxegarden_quiz_02",
+        "claim_saxegarden_quiz_03",
+        "claim_saxegarden_quiz_04",
+        "claim_saxegarden_quiz_05",
+        "claim_saxegarden_quiz_06",
+        "claim_saxegarden_quiz_07"
+      ],
+      "questions": [
+        {
+          "id": "saxegarden_quiz_01",
+          "quiz_id": "historie_saxegarden_set_1_q1",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvor i Oslo ligger Saxegården?",
+          "options": [
+            "Grünerløkka",
+            "Sagene",
+            "Gamlebyen",
+            "Frogner"
+          ],
+          "answer": "Gamlebyen",
+          "answerIndex": 2,
+          "knowledge": "Saxegården ligger i Saxegaardsgata 17 i Gamlebyen.",
+          "explanation": "Saxegården ligger i Saxegaardsgata 17 i Gamlebyen.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_historiske_lag_i_byrom",
+          "source": [
+            "src_saxegarden_sted"
+          ],
+          "source_urls": [
+            "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_01",
+          "claim_basis": "Saxegården ligger i Gamlebyen, Saxegaardsgata 17.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_saxegarden_ligger_i_saxe_9c73e2bdb4",
+          "knowledge_unit_ids": [
+            "ku_historie_saxegarden_ligger_i_saxe_9c73e2bdb4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_02",
+          "quiz_id": "historie_saxegarden_set_1_q2",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Når nevnes Saxegården første gang i kjente skriftlige kilder?",
+          "options": [
+            "1334",
+            "1287",
+            "1401",
+            "1414"
+          ],
+          "answer": "1334",
+          "answerIndex": 0,
+          "knowledge": "Den tidligste kjente skriftlige omtalen er fra 1334; den daterer ikke oppføringen av steinkjelleren.",
+          "explanation": "Den tidligste kjente skriftlige omtalen er fra 1334; den daterer ikke oppføringen av steinkjelleren.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "src_saxegarden_sted"
+          ],
+          "source_urls": [
+            "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_02",
+          "claim_basis": "Dokumentert skriftlig fra 1334 til 1414.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_den_tidligste_kjente_skr_25e2eaf22c",
+          "knowledge_unit_ids": [
+            "ku_historie_den_tidligste_kjente_skr_25e2eaf22c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_03",
+          "quiz_id": "historie_saxegarden_set_1_q3",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvor mange rom med steinhvelv har kjelleren?",
+          "options": [
+            "Ett",
+            "Tre",
+            "Fire",
+            "To"
+          ],
+          "answer": "To",
+          "answerIndex": 3,
+          "knowledge": "NIKU beskriver to hvelvede rom under trehuset.",
+          "explanation": "NIKU beskriver to hvelvede rom under trehuset.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_spor_materialitet",
+          "source": [
+            "src_saxegarden_hvelv"
+          ],
+          "source_urls": [
+            "https://www.niku.no/prosjekter/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_03",
+          "claim_basis": "Kjelleren har to rom med steinhvelv.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_niku_beskriver_to_hvelve_dbd19b27a4",
+          "knowledge_unit_ids": [
+            "ku_historie_niku_beskriver_to_hvelve_dbd19b27a4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_04",
+          "quiz_id": "historie_saxegarden_set_1_q4",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvilket år brant middelalderhuset?",
+          "options": [
+            "1567",
+            "1624",
+            "1686",
+            "1708"
+          ],
+          "answer": "1624",
+          "answerIndex": 1,
+          "knowledge": "Etter brannen i 1624 ble ny bebyggelse reist på eldre murer.",
+          "explanation": "Etter brannen i 1624 ble ny bebyggelse reist på eldre murer.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "src_saxegarden_sted"
+          ],
+          "source_urls": [
+            "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_04",
+          "claim_basis": "Middelalderhuset brant i 1624; ny bebyggelse oppført på gamle murer.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_etter_brannen_i_1624_ble_ba6c4ba04d",
+          "knowledge_unit_ids": [
+            "ku_historie_etter_brannen_i_1624_ble_ba6c4ba04d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_05",
+          "quiz_id": "historie_saxegarden_set_1_q5",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvem ble hovedhuset omkring 1800 oppført for?",
+          "options": [
+            "Brødrene Schyberg",
+            "Olav Bårdsson",
+            "Rådmann Ingstad",
+            "Ulv Saksesson"
+          ],
+          "answer": "Rådmann Ingstad",
+          "answerIndex": 2,
+          "knowledge": "Dagens hovedhus er langt yngre enn gårdens dokumenterte middelalderhistorie.",
+          "explanation": "Dagens hovedhus er langt yngre enn gårdens dokumenterte middelalderhistorie.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_historiske_lag_i_byrom",
+          "source": [
+            "src_saxegarden_ingstad"
+          ],
+          "source_urls": [
+            "https://oslobyleksikon.no/side/Saxeg%C3%A5rden"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_05",
+          "claim_basis": "Dagens hovedbygning ble oppført ca. 1800 for rådmann Ingstad.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_dagens_hovedhus_er_langt_d1b266d62f",
+          "knowledge_unit_ids": [
+            "ku_historie_dagens_hovedhus_er_langt_d1b266d62f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_06",
+          "quiz_id": "historie_saxegarden_set_1_q6",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvilken stil preger hovedhuset?",
+          "options": [
+            "Barokk",
+            "Louis-seize",
+            "Sveitserstil",
+            "Jugendstil"
+          ],
+          "answer": "Louis-seize",
+          "answerIndex": 1,
+          "knowledge": "Kommunen beskriver bygningen med louis-seize-preg og en tydelig inndelt fasade.",
+          "explanation": "Kommunen beskriver bygningen med louis-seize-preg og en tydelig inndelt fasade.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_historiske_lag_i_byrom",
+          "source": [
+            "src_saxegarden_sted"
+          ],
+          "source_urls": [
+            "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_06",
+          "claim_basis": "Huset har louis-seize-preg og en tydelig inndelt fasade.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_kommunen_beskriver_bygni_3600080ac0",
+          "knowledge_unit_ids": [
+            "ku_historie_kommunen_beskriver_bygni_3600080ac0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_07",
+          "quiz_id": "historie_saxegarden_set_1_q7",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvilken barne-TV-serie spilte NRK inn i Saxegården?",
+          "options": [
+            "Uhu!",
+            "Sesam Stasjon",
+            "Jul i Blåfjell",
+            "Portveien 2"
+          ],
+          "answer": "Uhu!",
+          "answerIndex": 0,
+          "knowledge": "Saxegården fikk også en moderne rolle som innspillingssted etter en periode med forfall.",
+          "explanation": "Saxegården fikk også en moderne rolle som innspillingssted etter en periode med forfall.",
+          "difficulty": 1,
+          "question_type": "fact",
+          "emne_id": "em_his_historiske_lag_i_byrom",
+          "source": [
+            "src_saxegarden_sted"
+          ],
+          "source_urls": [
+            "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_07",
+          "claim_basis": "NRK brukte huset som innspillingssted for barne-TV-serien Uhu!.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_saxegarden_fikk_ogsa_en__9816859681",
+          "knowledge_unit_ids": [
+            "ku_historie_saxegarden_fikk_ogsa_en__9816859681"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_saxegarden_set_2",
+      "level": 2,
+      "order": 2,
+      "phase": "middle",
+      "title": "Bruk og ombygging",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_saxegarden_quiz_08",
+        "claim_saxegarden_quiz_09",
+        "claim_saxegarden_quiz_10",
+        "claim_saxegarden_quiz_11",
+        "claim_saxegarden_quiz_12",
+        "claim_saxegarden_quiz_13",
+        "claim_saxegarden_quiz_14"
+      ],
+      "questions": [
+        {
+          "id": "saxegarden_quiz_08",
+          "quiz_id": "historie_saxegarden_set_2_q1",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvilket materiale er hovedhuset bygget av?",
+          "options": [
+            "Pusset tegl",
+            "Hugget naturstein",
+            "Bindingsverk med murfylling",
+            "Panelt tømmer"
+          ],
+          "answer": "Panelt tømmer",
+          "answerIndex": 3,
+          "knowledge": "Trehuset fra omkring 1800 står over en eldre steinkjeller.",
+          "explanation": "Trehuset fra omkring 1800 står over en eldre steinkjeller.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_spor_materialitet",
+          "source": [
+            "src_saxegarden_ingstad"
+          ],
+          "source_urls": [
+            "https://oslobyleksikon.no/side/Saxeg%C3%A5rden"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_08",
+          "claim_basis": "Hovedhuset omkring 1800 ble bygd i panelt tømmer over steinkjelleren.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_trehuset_fra_omkring_180_8fe885e01e",
+          "knowledge_unit_ids": [
+            "ku_historie_trehuset_fra_omkring_180_8fe885e01e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_09",
+          "quiz_id": "historie_saxegarden_set_2_q2",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvem overtok Saxegården i 1868?",
+          "options": [
+            "Rådmann Ingstad",
+            "Brødrene Schyberg",
+            "Oslo kommune",
+            "Norsk Folkemuseum"
+          ],
+          "answer": "Brødrene Schyberg",
+          "answerIndex": 1,
+          "knowledge": "Overtakelsen i 1868 er et dokumentert eierskifte, ikke året hovedhuset ble oppført.",
+          "explanation": "Overtakelsen i 1868 er et dokumentert eierskifte, ikke året hovedhuset ble oppført.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "src_saxegarden_ingstad"
+          ],
+          "source_urls": [
+            "https://oslobyleksikon.no/side/Saxeg%C3%A5rden"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_09",
+          "claim_basis": "Brødrene Schyberg overtok bygningen i 1868.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_overtakelsen_i_1868_er_e_8a103a1b55",
+          "knowledge_unit_ids": [
+            "ku_historie_overtakelsen_i_1868_er_e_8a103a1b55"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_10",
+          "quiz_id": "historie_saxegarden_set_2_q3",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvor mange leiligheter fikk huset etter ombyggingen i 1890-årene?",
+          "options": [
+            "To",
+            "Tre",
+            "Seks",
+            "Fire"
+          ],
+          "answer": "Fire",
+          "answerIndex": 3,
+          "knowledge": "Den innvendige ombyggingen endret bruken av bolighuset; ved overtakelsen i 1868 hadde det tre leiligheter.",
+          "explanation": "Den innvendige ombyggingen endret bruken av bolighuset; ved overtakelsen i 1868 hadde det tre leiligheter.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "src_saxegarden_sted"
+          ],
+          "source_urls": [
+            "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_10",
+          "claim_basis": "Ombyggingen i 1890-årene delte huset i fire leiligheter.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_den_innvendige_ombygging_a7fa141581",
+          "knowledge_unit_ids": [
+            "ku_historie_den_innvendige_ombygging_a7fa141581"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_11",
+          "quiz_id": "historie_saxegarden_set_2_q4",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Når ble huset okkupert etter en lang periode med forfall?",
+          "options": [
+            "2000",
+            "1970",
+            "1980",
+            "1990"
+          ],
+          "answer": "2000",
+          "answerIndex": 0,
+          "knowledge": "Okkupasjonen i 2000 inngår i den nyere historien til gården.",
+          "explanation": "Okkupasjonen i 2000 inngår i den nyere historien til gården.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_brudd_kontinuitet",
+          "source": [
+            "src_saxegarden_sted"
+          ],
+          "source_urls": [
+            "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_11",
+          "claim_basis": "Huset ble okkupert i 2000 etter periode med forfall.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_okkupasjonen_i_2000_inng_f43a1e0a9f",
+          "knowledge_unit_ids": [
+            "ku_historie_okkupasjonen_i_2000_inng_f43a1e0a9f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_12",
+          "quiz_id": "historie_saxegarden_set_2_q5",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvilket anleggsprosjekt førte til alvorlige setningsskader på Saxegården?",
+          "options": [
+            "Lørenbanen",
+            "Fornebubanen",
+            "Follobanen",
+            "Gardermobanen"
+          ],
+          "answer": "Follobanen",
+          "answerIndex": 2,
+          "knowledge": "Arbeidene med Follobanen førte til at murpartier sank og hvelv fikk sprekker.",
+          "explanation": "Arbeidene med Follobanen førte til at murpartier sank og hvelv fikk sprekker.",
+          "difficulty": 2,
+          "question_type": "context",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_saxegarden_hvelv"
+          ],
+          "source_urls": [
+            "https://www.niku.no/prosjekter/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_12",
+          "claim_basis": "Under arbeid med Follobanen ble det registrert alvorlige setningsskader på Saxegården.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_arbeidene_med_follobanen_29a6c5f65e",
+          "knowledge_unit_ids": [
+            "ku_historie_arbeidene_med_follobanen_29a6c5f65e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_13",
+          "quiz_id": "historie_saxegarden_set_2_q6",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvor mye sank enkelte murpartier under Follobanearbeidene?",
+          "options": [
+            "Opptil 10 centimeter",
+            "Opptil 40 centimeter",
+            "Opptil 20 centimeter",
+            "Opptil 60 centimeter"
+          ],
+          "answer": "Opptil 40 centimeter",
+          "answerIndex": 1,
+          "knowledge": "De målte forskyvningene inngikk i NIKUs dokumentasjon av omfattende setningsskader.",
+          "explanation": "De målte forskyvningene inngikk i NIKUs dokumentasjon av omfattende setningsskader.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_saxegarden_hvelv"
+          ],
+          "source_urls": [
+            "https://www.niku.no/prosjekter/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_13",
+          "claim_basis": "Ved Follobane-arbeidet sank enkelte murpartier opptil 40 centimeter.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_de_malte_forskyvningene__7867dfa27c",
+          "knowledge_unit_ids": [
+            "ku_historie_de_malte_forskyvningene__7867dfa27c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_14",
+          "quiz_id": "historie_saxegarden_set_2_q7",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hva ble brukt for å sikre bygningen innvendig?",
+          "options": [
+            "Stålbjelker og trestøtter",
+            "Murpilarer av tegl",
+            "Støpte betongvegger",
+            "Nye granittfundamenter"
+          ],
+          "answer": "Stålbjelker og trestøtter",
+          "answerIndex": 0,
+          "knowledge": "Inntil skadene kunne utbedres, ble huset støttet opp med stål og tre.",
+          "explanation": "Inntil skadene kunne utbedres, ble huset støttet opp med stål og tre.",
+          "difficulty": 2,
+          "question_type": "fact",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_saxegarden_hvelv"
+          ],
+          "source_urls": [
+            "https://www.niku.no/prosjekter/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_14",
+          "claim_basis": "Bygningen ble sikret innvendig med stålbjelker og trestøtter.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_inntil_skadene_kunne_utb_b9126927b9",
+          "knowledge_unit_ids": [
+            "ku_historie_inntil_skadene_kunne_utb_b9126927b9"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_saxegarden_set_3",
+      "level": 3,
+      "order": 3,
+      "phase": "bridge",
+      "title": "Middelalderens brev og vitner",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_saxegarden_quiz_15",
+        "claim_saxegarden_quiz_16",
+        "claim_saxegarden_quiz_17",
+        "claim_saxegarden_quiz_18",
+        "claim_saxegarden_quiz_19",
+        "claim_saxegarden_quiz_20",
+        "claim_saxegarden_quiz_21"
+      ],
+      "questions": [
+        {
+          "id": "saxegarden_quiz_15",
+          "quiz_id": "historie_saxegarden_set_3_q1",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvor møttes vitnene i Saxegården 1. mai 1334?",
+          "options": [
+            "I svalen foran skytningsstua",
+            "Ved biskopens brygge",
+            "I Olav Bårdssons loft",
+            "I en domkirkes sakristi"
+          ],
+          "answer": "I Olav Bårdssons loft",
+          "answerIndex": 2,
+          "knowledge": "Diplomet oppgir loftet som stedet for vitnehandlingen; det kan ikke identifiseres med et bestemt rom i dagens trehus.",
+          "explanation": "Diplomet oppgir loftet som stedet for vitnehandlingen; det kan ikke identifiseres med et bestemt rom i dagens trehus.",
+          "difficulty": 3,
+          "question_type": "fact",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "src_saxegarden_1334_motet"
+          ],
+          "source_urls": [
+            "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=4717&s=n&str="
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_15",
+          "claim_basis": "Fire menn var til stede den 1. mai 1334 i Olav Bårdssons loft på Saxegården.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_diplomet_oppgir_loftet_s_212a8d4fdd",
+          "knowledge_unit_ids": [
+            "ku_historie_diplomet_oppgir_loftet_s_212a8d4fdd"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_16",
+          "quiz_id": "historie_saxegarden_set_3_q2",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hva gjaldt jordhandelen som ble bevitnet i Saxegården 1. mai 1334?",
+          "options": [
+            "Jord på Haug i Nes",
+            "Jord på Skrastad",
+            "Jord ved biskopens brygge",
+            "Jord på Hauger i Ås"
+          ],
+          "answer": "Jord på Hauger i Ås",
+          "answerIndex": 3,
+          "knowledge": "Vitnene bekreftet salget til Olav Bårdsson. Det var ikke Saxegården som ble solgt.",
+          "explanation": "Vitnene bekreftet salget til Olav Bårdsson. Det var ikke Saxegården som ble solgt.",
+          "difficulty": 3,
+          "question_type": "context",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "src_saxegarden_1334_motet"
+          ],
+          "source_urls": [
+            "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=4717&s=n&str="
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_16",
+          "claim_basis": "Vitnene bekreftet at Arnstein Vidarsson og Reidun hadde solgt jord på gården Hauger i Ås på Follo til Olav Bårdsson.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_vitnene_bekreftet_salget_038fa4b6fa",
+          "knowledge_unit_ids": [
+            "ku_historie_vitnene_bekreftet_salget_038fa4b6fa",
+            "ku_historie_det_var_ikke_saxegarden__6bfb27d2fb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_17",
+          "quiz_id": "historie_saxegarden_set_3_q3",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvilket embete hadde Øyvind Hallvardsson, et av vitnene 1. mai 1334?",
+          "options": [
+            "Lagmann i Oslo",
+            "Biskop av Hamar",
+            "Rådmann i Oslo",
+            "Erkebiskop i Nidaros"
+          ],
+          "answer": "Lagmann i Oslo",
+          "answerIndex": 0,
+          "knowledge": "Regesta Norvegica navngir Øyvind Hallvardsson som lagmann og en av fire vitner.",
+          "explanation": "Regesta Norvegica navngir Øyvind Hallvardsson som lagmann og en av fire vitner.",
+          "difficulty": 3,
+          "question_type": "fact",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "src_saxegarden_1334_vitner"
+          ],
+          "source_urls": [
+            "https://www.dokpro.uio.no/cgi-bin/middelalder/regest_vise_tekst_2020.cgi?b=4441&s=n&str="
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_17",
+          "claim_basis": "Øyvind Hallvardsson, lagmann i Oslo, var en av fire vitner til jordhandelen på Saxegården 1. mai 1334.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_regesta_norvegica_navngi_1343fb8123",
+          "knowledge_unit_ids": [
+            "ku_historie_regesta_norvegica_navngi_1343fb8123"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_18",
+          "quiz_id": "historie_saxegarden_set_3_q4",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvor ble jordhandelen 16. august 1334 bevitnet?",
+          "options": [
+            "I loftet til Olav Bårdsson",
+            "På biskopens brygge",
+            "I svalen foran skytningsstua",
+            "I domkirken på Hamar"
+          ],
+          "answer": "I svalen foran skytningsstua",
+          "answerIndex": 2,
+          "knowledge": "To diplomer fra samme år viser at Saxegården var møtested for flere rettslige vitnehandlinger.",
+          "explanation": "To diplomer fra samme år viser at Saxegården var møtested for flere rettslige vitnehandlinger.",
+          "difficulty": 3,
+          "question_type": "context",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "src_saxegarden_1334_august_motet"
+          ],
+          "source_urls": [
+            "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=6695&s=n&str="
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_18",
+          "claim_basis": "16. august 1334 ble en annen jordhandel bevitnet i svalen foran skytningsstua i Saxegården.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_to_diplomer_fra_samme_ar_4489a15319",
+          "knowledge_unit_ids": [
+            "ku_historie_to_diplomer_fra_samme_ar_4489a15319"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_19",
+          "quiz_id": "historie_saxegarden_set_3_q5",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvilken kirkelig institusjon ble Saxegården nevnt som eiendom til i pavebrevet fra 1393?",
+          "options": [
+            "Oslo domkirke",
+            "Nidaros domkirke",
+            "Bergen domkirke",
+            "Hamar domkirke"
+          ],
+          "answer": "Hamar domkirke",
+          "answerIndex": 3,
+          "knowledge": "Brevet ble utstedt i Perugia, og dokumenterer en eiendomsrelasjon, ikke et pavebesøk på gården.",
+          "explanation": "Brevet ble utstedt i Perugia, og dokumenterer en eiendomsrelasjon, ikke et pavebesøk på gården.",
+          "difficulty": 3,
+          "question_type": "context",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "src_saxegarden_1393_hamar"
+          ],
+          "source_urls": [
+            "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=14358&s=n&str="
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_19",
+          "claim_basis": "I 1393 bekreftet pave Bonifatius IX i et brev fra Perugia Hamar domkirkes eiendommer, blant dem Saxegården i Oslo.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_brevet_ble_utstedt_i_per_867da0667e",
+          "knowledge_unit_ids": [
+            "ku_historie_brevet_ble_utstedt_i_per_867da0667e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_20",
+          "quiz_id": "historie_saxegarden_set_3_q6",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hvem ble domsbrevet lest opp for på Saxegården i 1401?",
+          "options": [
+            "Erkebiskop Vinald",
+            "Biskop Sigurd av Hamar",
+            "Lagmann Øyvind Hallvardsson",
+            "Pave Bonifatius IX"
+          ],
+          "answer": "Biskop Sigurd av Hamar",
+          "answerIndex": 1,
+          "knowledge": "Det eldre domsbrevet fra erkebiskop Vinald ble lest opp for biskop Sigurd 5. mars 1401.",
+          "explanation": "Det eldre domsbrevet fra erkebiskop Vinald ble lest opp for biskop Sigurd 5. mars 1401.",
+          "difficulty": 3,
+          "question_type": "fact",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "src_saxegarden_1401_opplesing"
+          ],
+          "source_urls": [
+            "https://www.dokpro.uio.no/cgi-bin/middelalder/regest_vise_tekst_2020.cgi?b=9970&s=n&str="
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_20",
+          "claim_basis": "5. mars 1401 ble et domsbrev fra erkebiskop Vinald lest opp i Saxegården for biskop Sigurd av Hamar.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_det_eldre_domsbrevet_fra_551f2178fa",
+          "knowledge_unit_ids": [
+            "ku_historie_det_eldre_domsbrevet_fra_551f2178fa"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_21",
+          "quiz_id": "historie_saxegarden_set_3_q7",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hva gjaldt domsbrevet som ble lest opp i 1401?",
+          "options": [
+            "Gården Hauger i Ås",
+            "Gården Haug på Nes",
+            "Saxegården selv",
+            "Gården Skrastad"
+          ],
+          "answer": "Gården Skrastad",
+          "answerIndex": 3,
+          "knowledge": "Her var Saxegården stedet for opplesningen, mens dommens sak gjaldt Skrastad.",
+          "explanation": "Her var Saxegården stedet for opplesningen, mens dommens sak gjaldt Skrastad.",
+          "difficulty": 3,
+          "question_type": "context",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "src_saxegarden_1401_skrastad"
+          ],
+          "source_urls": [
+            "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=4186&s=n&str="
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_21",
+          "claim_basis": "Domsbrevet som ble lest opp, gjaldt gården Skrastad.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_her_var_saxegarden_stede_82ebee4279",
+          "knowledge_unit_ids": [
+            "ku_historie_her_var_saxegarden_stede_82ebee4279"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_saxegarden_set_4",
+      "level": 4,
+      "order": 4,
+      "phase": "final",
+      "title": "Spor, kilder og restaurering",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_saxegarden_quiz_22",
+        "claim_saxegarden_quiz_23",
+        "claim_saxegarden_quiz_24",
+        "claim_saxegarden_quiz_25",
+        "claim_saxegarden_quiz_26",
+        "claim_saxegarden_quiz_27",
+        "claim_saxegarden_quiz_28"
+      ],
+      "questions": [
+        {
+          "id": "saxegarden_quiz_22",
+          "quiz_id": "historie_saxegarden_set_4_q1",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hva kan dateringen av hvelv og gulv til rundt 1300 fortelle oss?",
+          "options": [
+            "Alderen på de undersøkte delene",
+            "Byggeåret for dagens trehus",
+            "Datoen for den første jordhandelen",
+            "Alderen på hele bygningsanlegget"
+          ],
+          "answer": "Alderen på de undersøkte delene",
+          "answerIndex": 0,
+          "knowledge": "Bauer daterer de undersøkte bevarte delene til sent 1200- eller tidlig 1300-tall. Det er en avgrenset datering, ikke et sikkert byggeår for alt murverk.",
+          "explanation": "Bauer daterer de undersøkte bevarte delene til sent 1200- eller tidlig 1300-tall. Det er en avgrenset datering, ikke et sikkert byggeår for alt murverk.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_his_historiske_lag_i_byrom",
+          "source": [
+            "src_saxegarden_datering"
+          ],
+          "source_urls": [
+            "https://ricerca.unich.it/retrieve/abaf3398-4c64-4a65-9589-9d36449e5006/FC2024%20completS.pdf#page=106"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_22",
+          "claim_basis": "Bevart hvelv og gulv dateres i forskningsartikkelen til tidlig 1300-tall eller sent 1200-tall.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "method_id": "met_sporlesning",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "topic_hook_id": "his_tidslag_samtidighet",
+          "thinker_id": "knut_kjeldstadli",
+          "work": "Fortida er ikke hva den en gang var",
+          "theory_ref": {
+            "topic_hook_id": "his_tidslag_samtidighet",
+            "thinker_id": "knut_kjeldstadli",
+            "work": "Fortida er ikke hva den en gang var",
+            "why_it_helps": "Skiller datering av et konkret bygningslag fra alder på hele gården."
+          },
+          "primary_knowledge_unit_id": "ku_historie_bauer_daterer_de_unders__745eeea6ab",
+          "knowledge_unit_ids": [
+            "ku_historie_bauer_daterer_de_unders__745eeea6ab",
+            "ku_historie_det_er_en_avgrenset_date_0e793a0517"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_23",
+          "quiz_id": "historie_saxegarden_set_4_q2",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hva gir de brente tregulvene over hvelvene spor etter?",
+          "options": [
+            "Utformingen av et nytt tegltak",
+            "Tidligere bygningsfaser",
+            "Follobanens nøyaktige trasé",
+            "Saxegårdens senere dørbeslag"
+          ],
+          "answer": "Tidligere bygningsfaser",
+          "answerIndex": 1,
+          "knowledge": "NIKU registrerte gulvlag fra forskjellige faser; materialspor kan knytte bygningsendringer til arkeologisk kontekst.",
+          "explanation": "NIKU registrerte gulvlag fra forskjellige faser; materialspor kan knytte bygningsendringer til arkeologisk kontekst.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_his_spor_materialitet",
+          "source": [
+            "src_saxegarden_hvelv"
+          ],
+          "source_urls": [
+            "https://www.niku.no/prosjekter/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_23",
+          "claim_basis": "Brente tregulv fra flere tidligere faser lå i lag over hvelvene og ble arkeologisk registrert.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "method_id": "met_sporlesning",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_niku_registrerte_gulvlag_ef3d583215",
+          "knowledge_unit_ids": [
+            "ku_historie_niku_registrerte_gulvlag_ef3d583215"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_24",
+          "quiz_id": "historie_saxegarden_set_4_q3",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hva måtte arkeologene gjøre før steinhvelvet kunne restaureres?",
+          "options": [
+            "Skifte ut husets originale dører",
+            "Demontere den nyere hovedtrappen",
+            "Registrere lagene over hvelvet",
+            "Fjerne alle leilighetsveggene"
+          ],
+          "answer": "Registrere lagene over hvelvet",
+          "answerIndex": 2,
+          "knowledge": "Registreringen sikret kunnskap om historiske lag før reparasjonen endret de fysiske sporene.",
+          "explanation": "Registreringen sikret kunnskap om historiske lag før reparasjonen endret de fysiske sporene.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_saxegarden_hvelv"
+          ],
+          "source_urls": [
+            "https://www.niku.no/prosjekter/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_24",
+          "claim_basis": "Lagene over steinhvelvet ble registrert før hvelvet kunne restaureres.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "method_id": "met_sporlesning",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_registreringen_sikret_ku_5d63dd95c2",
+          "knowledge_unit_ids": [
+            "ku_historie_registreringen_sikret_ku_5d63dd95c2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_25",
+          "quiz_id": "historie_saxegarden_set_4_q4",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hva skjedde med deler av ett steinhvelv etter skadene?",
+          "options": [
+            "Det ble tatt ned og bygget opp igjen",
+            "Det ble erstattet av et trehvelv",
+            "Det ble flyttet til en annen gård",
+            "Det ble liggende urørt under gulvet"
+          ],
+          "answer": "Det ble tatt ned og bygget opp igjen",
+          "answerIndex": 0,
+          "knowledge": "Reparasjonen innebærer at noe av materialformen er rekonstruert; hvelvet er samtidig historisk viktig.",
+          "explanation": "Reparasjonen innebærer at noe av materialformen er rekonstruert; hvelvet er samtidig historisk viktig.",
+          "difficulty": 3,
+          "question_type": "context",
+          "emne_id": "em_his_kulturminner_bevaring",
+          "source": [
+            "src_saxegarden_hvelv"
+          ],
+          "source_urls": [
+            "https://www.niku.no/prosjekter/saxegarden/"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_25",
+          "claim_basis": "Deler av ett av steinhvelvene måtte tas ned og bygges opp på nytt.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_reparasjonen_inneb_rer_a_95fb524f5c",
+          "knowledge_unit_ids": [
+            "ku_historie_reparasjonen_inneb_rer_a_95fb524f5c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_26",
+          "quiz_id": "historie_saxegarden_set_4_q5",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hva kan fotografiet av Saxegården fra 2012 brukes til å dokumentere?",
+          "options": [
+            "Fasadens farge omkring 1800",
+            "Den eldste steinkjellerens byggeår",
+            "Den nåværende fargen uten ny kontroll",
+            "Fasadens rosa farge på opptaksdatoen"
+          ],
+          "answer": "Fasadens rosa farge på opptaksdatoen",
+          "answerIndex": 3,
+          "knowledge": "Et datert fotografi er et spor etter en bestemt tilstand, ikke en direkte kilde til tidligere eller senere fasadefarger.",
+          "explanation": "Et datert fotografi er et spor etter en bestemt tilstand, ikke en direkte kilde til tidligere eller senere fasadefarger.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "src_saxegarden_foto"
+          ],
+          "source_urls": [
+            "https://commons.wikimedia.org/wiki/File:Saxegaarden_02.09.2012_15-42-52.JPG"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_26",
+          "claim_basis": "Vidarivs fotografi fra 2. september 2012 viser rosa fasade.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "method_id": "met_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_et_datert_fotografi_er_e_c412349e40",
+          "knowledge_unit_ids": [
+            "ku_historie_et_datert_fotografi_er_e_c412349e40"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_27",
+          "quiz_id": "historie_saxegarden_set_4_q6",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hva forteller brevet fra 1413 om biskopens brygge?",
+          "options": [
+            "At jordhandelen i mai 1334 skjedde på bryggen",
+            "At hele Saxegården ble flyttet til bryggen",
+            "En tilknytning mellom en sjøbod og Saxegården",
+            "At gårdens hovedhus ble bygget på bryggen"
+          ],
+          "answer": "En tilknytning mellom en sjøbod og Saxegården",
+          "answerIndex": 2,
+          "knowledge": "Brevet nevner Osmunds sjøbod og Saxegården, men tildelingen skjedde på bryggen. Navnets forekomst dokumenterer ikke en fysisk hendelse på Saxegården.",
+          "explanation": "Brevet nevner Osmunds sjøbod og Saxegården, men tildelingen skjedde på bryggen. Navnets forekomst dokumenterer ikke en fysisk hendelse på Saxegården.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "src_saxegarden_1413_sjobod"
+          ],
+          "source_urls": [
+            "https://dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=4264&s=n&str="
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_27",
+          "claim_basis": "Et brev fra 1413 om en tomt på biskopens brygge nevner Osmunds sjøbod og Saxegården.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "method_id": "met_kildekritikk",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "topic_hook_id": "his_kildekritikk",
+          "thinker_id": "marc_bloch",
+          "work": "The Historian's Craft",
+          "theory_ref": {
+            "topic_hook_id": "his_kildekritikk",
+            "thinker_id": "marc_bloch",
+            "work": "The Historian's Craft",
+            "why_it_helps": "Skiller et dokument som nevner et sted fra en beretning om en handling på stedet."
+          },
+          "primary_knowledge_unit_id": "ku_historie_brevet_nevner_osmunds_sj_d781002fd3",
+          "knowledge_unit_ids": [
+            "ku_historie_brevet_nevner_osmunds_sj_d781002fd3",
+            "ku_historie_navnets_forekomst_dokume_dd12855a92"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        },
+        {
+          "id": "saxegarden_quiz_28",
+          "quiz_id": "historie_saxegarden_set_4_q7",
+          "categoryId": "historie",
+          "targetId": "saxegarden",
+          "placeId": "saxegarden",
+          "question_scope": "place",
+          "question": "Hva er forholdet mellom vitnebrevet fra 1401 og det eldre domsbrevet som følger det?",
+          "options": [
+            "Vitnebrevet er en kopi av selve dommen",
+            "Vitnebrevet bekrefter en senere opplesning",
+            "Det eldre domsbrevet bekrefter vitnenes oppmøte i 1401",
+            "Begge brevene er selvstendige dommer om Skrastad"
+          ],
+          "answer": "Vitnebrevet bekrefter en senere opplesning",
+          "answerIndex": 1,
+          "knowledge": "Den bevarte fysiske sammenføyningen gjør det mulig å skille den eldre saken fra dokumenteringen av den senere opplesningen.",
+          "explanation": "Den bevarte fysiske sammenføyningen gjør det mulig å skille den eldre saken fra dokumenteringen av den senere opplesningen.",
+          "difficulty": 3,
+          "question_type": "analysis",
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "source": [
+            "src_saxegarden_1401_original"
+          ],
+          "source_urls": [
+            "https://www.digitalarkivet.no/db60215702000011"
+          ],
+          "source_origin": "external",
+          "claim_id": "claim_saxegarden_quiz_28",
+          "claim_basis": "Vitnebrevet fra 5. mars 1401 er bevart på pergament i Riksarkivets diplomsamling, NRA AM fasc. 79 nr. 7b, og forbundet med det eldre domsbrevet.",
+          "knowledge_contract_version": 1,
+          "tags": [
+            "saxegarden",
+            "historie",
+            "source_review_20261226"
+          ],
+          "method_id": "met_proveniensanalyse",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ],
+          "primary_knowledge_unit_id": "ku_historie_den_bevarte_fysiske_samm_d5f63a96f5",
+          "knowledge_unit_ids": [
+            "ku_historie_den_bevarte_fysiske_samm_d5f63a96f5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_link_status": "linked"
+        }
+      ]
+    }
+  ]
+}
