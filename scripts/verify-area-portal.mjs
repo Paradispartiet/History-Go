@@ -131,6 +131,15 @@ assert.equal(selectEvents(edderkoppen61, new Date("2026-12-27T00:00:00Z"), ["edd
 assert.equal(filterCategory(edderkoppen61, "family").length, 20);
 assert.deepEqual(edderkoppen61.filter(e => e.start.startsWith("2027-03-06T")).map(e => e.start.slice(11, 16)), ["11:30", "14:00", "19:00"]);
 
+// V62: Latter Oslo, including simultaneous performances in distinct rooms.
+const latter62 = canonical.filter(e => e.place_id === "latter" && e.verified_at === "2026-12-28");
+assert.equal(latter62.length, 180);
+assert.equal(new Set(latter62.map(e => e.title)).size, 24);
+assert.equal(new Set(latter62.map(e => e.start + e.description.split(".")[0])).size, 180);
+assert.ok(latter62.every(e => new URL(e.source_url).searchParams.get("locationId") === "2650"));
+assert.equal(latter62.filter(e => e.start.endsWith("+02:00")).length, 50);
+assert.equal(selectEvents(latter62, new Date("2026-12-28T00:00:00Z"), ["latter"]).length, 180);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
