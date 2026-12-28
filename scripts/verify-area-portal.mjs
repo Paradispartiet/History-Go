@@ -166,6 +166,13 @@ assert.equal(kloden65.filter(e => e.description.includes("skoleforestilling")).l
 assert.equal(filterCategory(kloden65, "family").length, 14);
 assert.equal(selectEvents(kloden65, new Date("2026-12-28T00:00:00Z"), ["kloden_teater_pilotscenen"]).length, 25);
 
+// V66: Dramatikkens hus at Tøyenbekken 34. No dated Intimscenen listings in source audit.
+const dh66 = canonical.filter(e => e.place_id === "dramatikkens_hus" && e.verified_at === "2026-12-28");
+assert.deepEqual(dh66.map(e => e.start), ["2027-01-04T09:30:00+01:00", "2027-01-28T17:00:00+01:00"]);
+assert.ok(dh66.every(e => e.source_url.startsWith("https://www.dramatikkenshus.no/kalender/") && e.end === ""));
+assert.equal(selectEvents(dh66, new Date("2026-12-28T00:00:00Z"), ["dramatikkens_hus"]).length, 2);
+assert.equal(selectEvents(dh66, new Date("2026-12-28T00:00:00Z"), ["det_andre_teatret_intimscenen"]).length, 0);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
