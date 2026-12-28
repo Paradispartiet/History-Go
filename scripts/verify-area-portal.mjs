@@ -147,6 +147,13 @@ assert.ok(svart63.every(e => e.start === e.valid_through + "T19:00:00+01:00" && 
 assert.equal(selectEvents(svart63, new Date("2026-12-28T00:00:00Z"), ["grusomhetens_teater"]).length, 5);
 assert.equal(selectEvents(svart63, new Date("2026-12-28T00:00:00Z"), ["black_box_teater"]).length, 0);
 
+// V64: Hamlet at Teater Manu in Oslo, excluding touring performances.
+const manu64 = canonical.filter(e => e.place_id === "teater_manu" && e.verified_at === "2026-12-28");
+assert.deepEqual(manu64.map(e => e.start), ["2027-04-22T18:00:00+02:00", "2027-04-23T18:00:00+02:00"]);
+assert.ok(manu64.every(e => e.title === "Hamlet" && e.source_url === "https://teatermanu.no/produksjoner/hamlet/"));
+assert.deepEqual(manu64.map(e => e.additional_source_urls[0].split("-").pop()), ["2040317", "2040326"]);
+assert.equal(selectEvents(manu64, new Date("2026-12-28T00:00:00Z"), ["teater_manu"]).length, 2);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
