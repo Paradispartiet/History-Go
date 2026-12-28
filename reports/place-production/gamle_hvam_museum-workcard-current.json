@@ -1,0 +1,162 @@
+{
+  "schema": "history_go_place_workcard_v2",
+  "place_id": "gamle_hvam_museum",
+  "category": "historie",
+  "status": "in_progress",
+  "source_file": "data/places/historie/akershus/places_historie_akershus_batch2/gamle_hvam_museum.json",
+  "base_commit": "b8e057d60556886281d8ff2282cf326264978f44",
+  "scope": "Arkivert V8 historisk innhold og adaptiv PlaceCard-samlingsprofil, samordnet med nåværende Fagverk, fotopar, Lesespor og geometri. Ikke vFerdig; faktisk nettleser-QA og øvrig closeout gjenstår.",
+  "badge_basis": {
+    "primary": "historie",
+    "underbadge_ids_current": [],
+    "underbadge_review": "Kulturminner/bevaring, sosialhistorie og attenhundretallet er relevante researchspor, men canonical underbadge-ID-er er foreløpig ikke satt; beholdes uendret i denne pakken.",
+    "research_lanes": [
+      "chronology",
+      "historical_periods",
+      "material_traces",
+      "actors",
+      "social_context",
+      "preservation_and_memory"
+    ]
+  },
+  "identity": "Gamle Hvam museum på gamle Store Hvam i Nes, med flere dokumenterte bygninger og dagens museumssamlinger. Ikke en tilfeldig enkeltbygning eller et separat delsted.",
+  "production_profile": "standard",
+  "profile_status": "provisional",
+  "profile_reason": "Kildene dokumenterer utvikling, flere navngitte bygg, istandsetting, samlinger og jordbruksspor. Standard er passende; full closeout avventer øvrige porter.",
+  "coordinate_status": "Eksisterende area_anchor / institutional_area / verified_geometry, lat 60.10201 lon 11.38486 r 260, beholdt. Ikke ny koordinatverifikasjon.",
+  "preserved": [
+    "Tidligere verifiserte hoved-/frontfotografier og bildeproveniens",
+    "Eksisterende kuratert Fagverk og Lesespor",
+    "Eksisterende canonical People-portrett og identitet; bare additive stedskoblinger til Arnstein Arneberg",
+    "Eksisterende kart og koordinat"
+  ],
+  "collection_review": {
+    "people": {
+      "status": "ready_for_review",
+      "member_ids": [
+        "arnstein_arneberg"
+      ],
+      "reason": "MiA dokumenterer Arnebergs ledelse av istandsetting av svalgangsbygningen fram mot 1915. Eksisterende portrett gjenbrukes; preview og faktisk åpning avventer slutt-QA.",
+      "sources": [
+        "https://mia.no/gamlehvam/bakgrunn",
+        "https://mia.no/gamlehvam/svalgangsbygningen"
+      ]
+    },
+    "objects": {
+      "status": "BLOCKED",
+      "reason": "Kildebelagte kandidater som pengepung fra 1811 og navneduk GH.07131 er undersøkt i tidligere kildepakke. Navneduken har ikke dokumentert bruk ved Hvam, og gjenstandsbilder/identitet må klareres separat; ikke opprett filler eller falske objekter.",
+      "sources": [
+        "https://mia.no/gamlehvam/utstillinger/manedens-gjenstand/manedens-gjenstand-pengepung",
+        "https://digitaltmuseum.no/021028386638/navneduk"
+      ]
+    },
+    "brands": {
+      "status": "review_pending",
+      "reason": "MiA og Gamle Hvam skal vurderes etter Brand-kontrakten; Gamle Hvam er place-first. Fravær i runtime Brands er ikke N/A-bevis, ingen Brand aktiveres i pakken.",
+      "sources": [
+        "https://mia.no/gamlehvam/museets-historie"
+      ]
+    },
+    "category_expression": {
+      "status": "ready_for_review",
+      "variant": "structures",
+      "member_ids": [
+        "gamle_hvam_svalgangsbygningen",
+        "gamle_hvam_gulbygningen",
+        "gamle_hvam_stabburet",
+        "gamle_hvam_steinfjos"
+      ],
+      "reason": "Fire dokumenterte, navngitte og bildebelagte bygg utgjør et reelt fysisk museumsmiljø og er et sterkere stedsspesifikt uttrykk enn enkeltstående hendelser. De er fast bygg, ikke Objects. Historiske milepæler beholdes separat i chronology.",
+      "sources": [
+        "https://mia.no/gamlehvam/svalgangsbygningen",
+        "https://mia.no/gamlehvam/gulbygningen",
+        "https://mia.no/gamlehvam/bua",
+        "https://mia.no/gamlehvam/fjoset"
+      ]
+    }
+  },
+  "placecard_collections_candidate": [
+    "people",
+    "structures"
+  ],
+  "knowledge_and_quiz_status": "28 fullquizspørsmål, ti QuizCard-spørsmål; native quiz-, knowledge-, description-, PlaceOpen- og Fagverk-auditer bestått lokalt og materialiseringsjobb 52400457124 bestått.",
+  "open_gates": [
+    "Fersk READ-FIRST preflight ved adaptiv profilendring",
+    "Obligatoriske PR-tester på endelig head",
+    "Faktisk PlaceCard-/samlings-/quizflip-QA; fysisk iPad ikke bekreftet",
+    "Uavklarte objekter og Brand-kandidatgjennomgang; ingen full vFerdig-erklæring",
+    "Kartillustrasjonens selvstendige aktiveringsstatus må verifiseres før full closeout"
+  ],
+  "branch_status": "draft_pr_8670",
+  "live_status": "not_live",
+  "rule_preflight": {
+    "schema": "history_go_place_rule_preflight_v1",
+    "status": "PASS",
+    "place_id": "gamle_hvam_museum",
+    "category": "historie",
+    "recorded_at": "2026-12-28T22:43:18.487Z",
+    "rule": "Files must be read in full before this evidence is recorded; hashes prove freshness, not comprehension.",
+    "files": [
+      {
+        "path": "docs/PLACE_PRODUCTION_CHECKLIST.md",
+        "sha256": "e3439d29b9a387e622c5840f69e3caac1377b1304d48206cbeb57a5112b27fe7"
+      },
+      {
+        "path": "docs/PLACE_PRODUCTION_CHECKLIST_REFERENCE_V1.md",
+        "sha256": "2fba6e0e7e6747b6c95266c57ca875ce7b6b2bfbe5e9e1abac79c02ad35aee0d"
+      },
+      {
+        "path": "docs/PLACE_PRODUCTION_PROFILES.md",
+        "sha256": "b42bb5cc086737acc0046d8d871c54f10b2b7fdf1d56cf0a447b02b9227feb8b"
+      },
+      {
+        "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+        "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213"
+      },
+      {
+        "path": "data/places/README_place_rounds.md",
+        "sha256": "9e7eb88f4c701b8588473e63bb03697762f3c178df7716acdc12a16d406c4525"
+      },
+      {
+        "path": "data/badges/index.json",
+        "sha256": "7a796a0902c6ec0f651241d062363f2dfd8a196e9eebfc78baf960e4f507fdbf"
+      },
+      {
+        "path": "data/badges/place_production_routing_v1.json",
+        "sha256": "97e1b78c1797a5194492ef16a66f3c9d3d5b543c093a35962fd60bbb7be3d721"
+      },
+      {
+        "path": "docs/PLACE_OBJECTS_CANONICAL.md",
+        "sha256": "fbd5e39905942e116c1fef9e375253c54f93d292b82bac03379d011f38fe93c6"
+      },
+      {
+        "path": "data/brands/brand_rules_v1_1.json",
+        "sha256": "c8009c5f872560c46a164d3399e193cd7fd33d80ecb70f37496f8ad1b89b786a"
+      },
+      {
+        "path": "data/badges/historie.json",
+        "sha256": "e13bbc4d1d7ecfb2cee76f7af58c1ae4a33578002be7685dd2b772eb751f12e2"
+      }
+    ],
+    "contract_snapshot": {
+      "full_place_collection_count": 4,
+      "candidate_collections": [
+        "people",
+        "objects",
+        "brands",
+        "historical_events"
+      ],
+      "category_expression": "historical_events",
+      "related_is_placecard_collection": false,
+      "no_filler": true,
+      "routing_order": [
+        "universal_canonical_core",
+        "primary_badge_family",
+        "active_underbadge_ids",
+        "place_specific_source_review",
+        "confirmed_production_profile",
+        "final_content_plan"
+      ]
+    }
+  }
+}
