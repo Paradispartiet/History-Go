@@ -140,6 +140,13 @@ assert.ok(latter62.every(e => new URL(e.source_url).searchParams.get("locationId
 assert.equal(latter62.filter(e => e.start.endsWith("+02:00")).length, 50);
 assert.equal(selectEvents(latter62, new Date("2026-12-28T00:00:00Z"), ["latter"]).length, 180);
 
+// V63: confirmed host theatre dates only. Black Box is off-site in spring 2027.
+const svart63 = canonical.filter(e => e.id.startsWith("evt_auto_grusomhetens_teater_svart_og_hvit_natt_2027") && e.verified_at === "2026-12-28");
+assert.deepEqual(svart63.map(e => e.valid_through), ["2027-01-29", "2027-01-30", "2027-02-02", "2027-02-03", "2027-02-05"]);
+assert.ok(svart63.every(e => e.start === e.valid_through + "T19:00:00+01:00" && e.end === e.valid_through + "T21:00:00+01:00"));
+assert.equal(selectEvents(svart63, new Date("2026-12-28T00:00:00Z"), ["grusomhetens_teater"]).length, 5);
+assert.equal(selectEvents(svart63, new Date("2026-12-28T00:00:00Z"), ["black_box_teater"]).length, 0);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
