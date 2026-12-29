@@ -15,9 +15,9 @@
   },
   "identity": {
     "currentName": "Centro de Memória e Documentação da Unesc (CEDOC)",
-    "resolvedIdentity": "CEDOC/Unesc in Bloco Administrativo, sala 5, at the Unesc campus",
+    "resolvedIdentity": "The CEDOC/Unesc archive and laboratories at the Unesc campus, Avenida Universitária 1105. The current university home and directory list Bloco Administrativo, sala 5, but a 2025 virtual exhibition labels the address Bloco XX.",
     "identityStatus": "resolved",
-    "identityProblem": "",
+    "identityProblem": "Internal block/room source labels conflict; the institution itself is resolved, but neither source proves equivalence, exact current interior geometry or visitor entrance.",
     "locatorTypeCandidate": "documentation_center",
     "requiresSplit": false,
     "splitReason": "The three laboratories and Memorial Unesc form one documentation centre."
@@ -89,6 +89,61 @@
       "sourceResponseSha256": "bd15ef1bdc6205826c8fa2089e3d20b00398e0d06c449b4360a766bda87c2cbd",
       "canVerifyCoordinate": false,
       "reason": "CEDOC is internal room 5, not the entirety of the host building. Existing collocated-place gate requires exact role and safe visitor documentation. Do not present roof centroid as CEDOC room or entrance."
+    },
+    {
+      "sourceProvider": "official_institution",
+      "sourceName": "CEDOC/UNESC – Do Arquivo às Ruas: Greves e Memórias Operárias (created 2025-06-05)",
+      "sourceUrl": "https://www.unesc.net/portal/resources/official_documents/26065.pdf",
+      "sourceObjectId": "unesc:official-document:26065:p18",
+      "sourceQuality": "official_exhibition_pdf",
+      "finding": "Page 18 visibly gives Campus Unesc – Bloco XX. PDF creation metadata 2025-06-05, not the later web-index date.",
+      "sourceResponseSha256": "6443d68f45f14bd4153ed0bafb6350a2ce997ec0db89eb6bd55dab63fa32ae8f",
+      "canVerifyCoordinate": false,
+      "reason": "Conflict with university directory and CEDOC homepage; no room or mapped footprint."
+    },
+    {
+      "sourceProvider": "official_institution",
+      "sourceName": "CEDOC Unesc current homepage",
+      "sourceUrl": "https://files.unesc.net/cedoc",
+      "sourceObjectId": "unesc:cedoc-home-contact",
+      "sourceQuality": "actual_official_contact_page",
+      "finding": "The contact block lists Bloco Administrativo, sala 5; visit/research by prior arrangement.",
+      "sourceResponseSha256": "dee8329245af18522743c16493f975ace2f7d805636f5f8a905dc8cecf9381b3",
+      "canVerifyCoordinate": false,
+      "reason": "No proof Block XX is identical to the administrative block and no exact door or room geometry."
+    },
+    {
+      "sourceProvider": "official_institution",
+      "sourceName": "UNESC órgãos e setores",
+      "sourceUrl": "https://files.unesc.net/portal/capa/index/220/",
+      "sourceObjectId": "unesc:directory:cedoc",
+      "sourceQuality": "actual_official_directory",
+      "finding": "The CEDOC section lists Bloco Administrativo, sala 5. Hours differ from the homepage.",
+      "sourceResponseSha256": "e619887f251a6cc06a7a98c95daeb4d5c079407043173f6c2682b1dabecda138",
+      "canVerifyCoordinate": false,
+      "reason": "No validated current hours, visitor entrance or exact room geometry."
+    },
+    {
+      "sourceProvider": "official_map",
+      "sourceName": "UNESC – Mapa das Salas 2020/1",
+      "sourceUrl": "https://www.unesc.net/portal/resources/files/786/unesc_mapa_salas_2020_1.pdf?5233154",
+      "sourceObjectId": "unesc:campusmap2020:legend",
+      "sourceQuality": "official_historical_campus_schematic",
+      "finding": "The map visually labels 02 Bloco Administrativo, 07/08/11 XXIA/XXIB/XXIC and 20 Bloco Apoio Logístico. There is no explicit equation of Bloco XX to one of these labels.",
+      "sourceResponseSha256": "cb95038168bd9bfde89a97f76f84c6389a6a9e6a532d508d8aac8a78a7ac6015",
+      "canVerifyCoordinate": false,
+      "reason": "Historical schematic not georeferenced; numbering is not room proof."
+    },
+    {
+      "sourceProvider": "official_institution",
+      "sourceName": "CONARQ – CEDOC/UNESC BR SCCEDOC/UNESC",
+      "sourceUrl": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+      "sourceObjectId": "conarq:BR-SCCEDOC-UNESC",
+      "sourceQuality": "national_archival_directory",
+      "finding": "CONARQ lists Avenida Universitária 1105, campus-level institutional address.",
+      "sourceResponseSha256": "cfd9be9f239c4ba2c8184c0c838a7a7581c57fb4229fa0d23f0ec7993d4ae361",
+      "canVerifyCoordinate": false,
+      "reason": "No independent internal block or room identifier."
     }
   ],
   "addressCandidates": [
@@ -119,8 +174,8 @@
   ],
   "decision": {
     "canBecomeVerified": false,
-    "blockedReason": "The inherited campus point is about 82m from the administrative building outline and does not establish room 5. UNESC and CONARQ describe consultation by arrangement; no verified door or exact interior anchor.",
-    "nextAction": "Confirm current building/room identity and separately document a permitted pedestrian entrance before considering a visitor anchor."
+    "blockedReason": "The inherited campus point is approximately 82m from the previously identified administrative building outline. Current institutional pages list administrative room 5, while a 2025 CEDOC exhibit lists Bloco XX. The labels cannot be equated from the historical campus map; no verified door or exact interior anchor.",
+    "nextAction": "Obtain a current official explicit equivalence or floor plan for CEDOC internal block and room; require separate visitor evidence before physical navigation. Preserve invalid digital and physical locks."
   },
   "notes": [
     "The record represents CEDOC's active archive and laboratories, not the whole Unesc campus.",
@@ -210,6 +265,6 @@
         "bytes": 17037
       }
     ],
-    "nextAction": "Exact archive room geometry and public visitor documentation remain unverified; CEDOC physical visits are by arrangement. No changes to current marker, access or GPS."
+    "nextAction": "Named administrative host roof remains a research candidate. Resolve the source conflict with Bloco XX, and do not infer Archive room or visitor doorway from host roof."
   }
 }
