@@ -1,0 +1,48 @@
+name: Bankplassen 4 editorial action candidate browser (diagnostic only)
+on:
+  push:
+    branches: [dot/bank4-browser-baseline-20261229]
+    paths:
+      - .github/workflows/bank4-exact-baseline.yml
+permissions:
+  contents: read
+jobs:
+  actual-target:
+    if: github.ref == 'refs/heads/dot/bank4-browser-baseline-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - name: Confirm only temporary helper and test changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = b541fb0ef95cb9f3feb9f55abac440e9a10289cb
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 2
+          git diff --name-only HEAD^ HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Resolve runner Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          "$CHROME_BIN" --version
+      - name: Actual Bankplassen 4 mobile and desktop closeout
+        run: |
+          node scripts/verify-place-closeout-browser.mjs norges_bank_bankplassen_4
+          node scripts/verify-place-closeout-browser.mjs akershus_slott
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bank4-editorial-action-candidate-browser
+          path: artifacts/place-closeout/
+          if-no-files-found: error
+          retention-days: 14
