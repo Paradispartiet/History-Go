@@ -87,6 +87,26 @@ try {
       });
       await page.locator('#pcQuiz').click({timeout:20000});
       await page.waitForFunction(id => location.hash.startsWith('#/quiz/' + id),placeId,{timeout:15000});
+      // Regression: a real daily-progress notification must not obscure
+      // questions or capture touch input. Exercise the actual reward lane in
+      // the default browser acceptance target and the recorded failure target.
+      if (profile.hasTouch && ['abelonegarden','kulturkirken_jakob_litteratur'].includes(placeId)) {
+        await page.waitForFunction(() => document.getElementById('quizModal')?.style.display === 'flex');
+        assert.equal(await page.evaluate(() => window.HG_DailyProgressToast.show(
+          'QA: quiz progress notice', 'Styrk læringssporet.', {type:'objective_completed'})),true);
+        await page.waitForFunction(() => document.getElementById('hgDailyProgressToast')?.textContent.includes('QA: quiz progress notice'),
+          null,{timeout:20000});
+        const layering = await page.evaluate(() => {
+          const toast=document.getElementById('hgDailyProgressToast');
+          const modal=document.getElementById('quizModal');
+          return {pointer:getComputedStyle(toast).pointerEvents,toastZ:Number(getComputedStyle(toast).zIndex),
+            modalZ:Number(getComputedStyle(modal).zIndex),live:toast.getAttribute('aria-live')};
+        });
+        assert.equal(layering.pointer,'none','Daily progress cannot intercept mobile quiz taps');
+        assert.ok(layering.toastZ < layering.modalZ,'Notification must stay behind the quiz controls');
+        assert.equal(layering.live,'polite','Progress announcement must remain accessible');
+        console.log('QUIZ_DAILY_PROGRESS_OVERLAY_OK',JSON.stringify(layering));
+      }
       for (let si=0;si<quiz.sets.length;si++) {
         const set = quiz.sets[si];
         for (const [qi,q] of set.questions.entries()) {
