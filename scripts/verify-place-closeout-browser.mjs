@@ -240,12 +240,16 @@ try {
       const before = await page.evaluate(() => window.__HG_PLACE_CLOSEOUT_POPUPS__?.length || 0);
       const gallery = await page.evaluate(({id,iconId})=>{
         const card=document.getElementById('placeCard'), el=document.getElementById(iconId);
-        if(!card?.classList.contains('is-place-sheet-direct') || !el || getComputedStyle(el).display !== 'none') return null;
+        if(!card?.classList.contains('is-place-sheet-direct') || !el) return null;
+        // Editorial mode owns the interactive round even if a delayed hydration
+        // has changed the legacy element's own display; its ancestor can still hide it.
         if(card.dataset.pcEditorialRounds==='1'){
           const selector='#placeCard [data-pc-editorial-round="'+iconId+'"] button.pc-editorial-round-button';
           const button=document.querySelector(selector);
           return {selector,inline:true,section:button?.closest('[data-hg-place-sheet-section]')?.getAttribute('data-hg-place-sheet-section')||null};
         }
+        const rect=el.getBoundingClientRect();
+        if(getComputedStyle(el).display!=='none' && getComputedStyle(el).visibility!=='hidden' && rect.width>0 && rect.height>0) return null;
         const selector=id==='brands'
           ? '#placeCard .pc-sheet-canonical-about [data-pc-round-gallery-brand="1"] button'
           : '#placeCard [data-pc-round-gallery-section] [data-pc-round-gallery-item="'+iconId+'"]';

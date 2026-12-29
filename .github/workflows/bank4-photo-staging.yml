@@ -1,0 +1,46 @@
+name: Bankplassen 4 photo materialization (staging branch only)
+on:
+  push:
+    branches: [dot/bank4-photo-test-20261229]
+    paths:
+      - .github/workflows/bank4-photo-staging.yml
+permissions:
+  contents: write
+jobs:
+  materialize:
+    if: github.ref == 'refs/heads/dot/bank4-photo-test-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Exact source and native photo checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = be6a293d7d94378fc08382fdd6634c41c439ef87
+          node scripts/check-distinct-place-photos.mjs --place data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_04/norges_bank_bankplassen_4.json --require-both
+          npm run places:index:build
+          node scripts/build-place-open-payloads.mjs
+          node scripts/build-epoke-place-index.mjs --check
+          node scripts/build-place-open-payloads.mjs --check
+          node --check scripts/verify-place-closeout-browser.mjs
+      - name: Assert two exact generated blobs and materialize only these
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object -- data/places/places_index.json)" = 4481cb3424c905874b3a0ee51bcf4da5a5b38432
+          test "$(git hash-object -- data/runtime/place-open/norges_bank_bankplassen_4.json)" = 401dff7797aecbfe9838c013909d51911ef76991
+          git add -- data/places/places_index.json data/runtime/place-open/norges_bank_bankplassen_4.json
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Bankplassen 4: materialize exact photo fields"
+          git push origin HEAD:refs/heads/dot/bank4-photo-test-20261229
