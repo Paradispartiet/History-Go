@@ -1,0 +1,65 @@
+name: Vikingtidsmuseet opening correction materialization (staging only)
+on:
+  push:
+    branches: [dot/vikingtidsmuseet-opening-2028-20261229]
+    paths:
+      - .github/workflows/vikingtidsmuseet-opening-materialization.yml
+permissions:
+  contents: write
+concurrency:
+  group: vikingtidsmuseet-opening-materialization
+  cancel-in-progress: false
+jobs:
+  materialize:
+    if: github.ref == 'refs/heads/dot/vikingtidsmuseet-opening-2028-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Verify exact source base and generate native artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 978c4fa4e8829ba5ed0bfc99cd1a26b300962e85
+          npm run knowledge:canonical:write
+          npm run places:index:build
+          node scripts/build-place-open-payloads.mjs
+          node scripts/build-epoke-place-index.mjs
+          node scripts/build-quiz-production-context.mjs --category historie --target vikingtidsmuseet --output data/quiz/production_context/historie/vikingtidsmuseet.json --check
+          node scripts/build-fagverk-release-manifest.mjs
+          node scripts/audit-quiz-manifest-v2.mjs
+          node scripts/audit-historie-place-production.mjs --all
+          node scripts/validate-place-description-production-v4_2_policy.mjs --all
+          npm run knowledge:canonical:check
+          node scripts/build-place-open-payloads.mjs --check
+          node scripts/build-epoke-place-index.mjs --check
+          node scripts/build-fagverk-release-manifest.mjs --check
+      - name: Assert exact generated hashes and commit those paths only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object -- data/places/places_index.json)" = 0ca8e2952977346ef58a98bfffec95d302885cc9
+          test "$(git hash-object -- data/knowledge/knowledge_units.generated.json)" = 4ac4d318f579a11afa696ca36f89711cfc459267
+          test "$(git hash-object -- data/epoker/epoke-place-index.json)" = f9506e6dbb5dd76282566ae4e6405b7d595365c0
+          test "$(git hash-object -- data/fagverk/fagverk_release.json)" = c95c12a63a4ec87b563289924a709fbb0729528a
+          test "$(git hash-object -- data/runtime/place-open/vikingtidsmuseet.json)" = 0a09c956f6ac8c6bf6e4d771cecdd183fd12b61b
+          test "$(git hash-object -- data/places/production/vikingtidsmuseet.json)" = 3b18b694f4a4b4e25871e1bd4abc772d0ce01cc7
+          test "$(git hash-object -- data/places/historie/oslo/places_historie/vikingtidsmuseet.json)" = 54a33467f71b4177599fabda6692ae3ad96502c4
+          test "$(git hash-object -- data/quiz/historie/vikingtidsmuseet_sets.json)" = 9ce239409e3b8da170487de4d547303244afae55
+          test "$(git hash-object -- data/quiz/production_briefs/historie/vikingtidsmuseet.json)" = 5a357896fd68b9c128bdbeee0fd2a5f00b0e9300
+          test "$(git hash-object -- data/quiz/production_context/historie/vikingtidsmuseet.json)" = 6abac94c14c15f665d841e0a771d08f9e7db03b8
+          git add -- data/places/places_index.json data/knowledge/knowledge_units.generated.json data/epoker/epoke-place-index.json data/fagverk/fagverk_release.json data/runtime/place-open/vikingtidsmuseet.json
+          git diff --cached --name-only
+          test "$(git diff --cached --name-only | wc -l)" -eq 5
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Vikingtidsmuseet: materialize revised 2028 opening"
+          git push origin HEAD:refs/heads/dot/vikingtidsmuseet-opening-2028-20261229
