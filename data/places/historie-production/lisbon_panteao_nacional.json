@@ -1,0 +1,374 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_panteao_nacional",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_panteao_nacional.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Panteão Nacional i den uferdige Santa Engrácia-kirken ble skapt ved ombygging av det barokke anlegget, grunnstein1682 og innvielse1966.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Stedet er den fysiske tidligere kirken, nå et nasjonalt minnested; kenotafer er minnesmerker, ikke de fysiske opprinnelsesgravene.",
+    "temporalScope": {
+      "start": "1681",
+      "end": "2025",
+      "precision": "year",
+      "rationale": "Uvær1681, byggestart1682, nasjonal innvielse1966 og senere overføringer."
+    },
+    "sourceIds": [
+      "source_panteao_history",
+      "source_panteao_archives",
+      "source_panteao_trienal",
+      "source_panteao_monument"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Det konkrete skillet mellom graver, kenotafer og senere minneplater viser flere former for minnebruk.",
+      "caseIds": [
+        "case_panteao_nasjonal_minnesamling"
+      ]
+    },
+    {
+      "emneId": "em_his_nasjonal_identitet_fortellinger",
+      "siteSpecificRationale": "Utvelgelsen ved innvielsen og den senere inkluderingen av kultur- og idrettspersoner belyser institusjonell nasjonal erindring.",
+      "caseIds": [
+        "case_panteao_nasjonal_minnesamling"
+      ]
+    },
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "1836-dekretet, 1916-bestemmelsen og 1966-åpningen viser statlig institusjonsdannelse gjennom ombruk av kirken.",
+      "caseIds": [
+        "case_panteao_kirke_til_institusjon",
+        "case_panteao_nasjonal_minnesamling"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_panteao_history",
+      "url": "https://panteaonacional.gov.pt/historia",
+      "sourceLocation": "Grundleggelses-, barokk- og panteonhistorie, avsnitt om 1568–1966 og Homenageados",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Monumentets institusjonelle historikk dokumenterer byggestart, skiftende funksjon og senere minneformer.",
+      "limitations": "Institusjonshistorien er retrospektiv; datoene for dekret/lov er ikke helt samstemte med parlamentariske kilder."
+    },
+    {
+      "id": "source_panteao_archives",
+      "url": "https://www.museu.presidencia.pt/pt/conhecer/arquivo-dos-presidentes-mpr/destaques-arquivo-mpr/destaques-arquivo-mpr-38/",
+      "sourceLocation": "Arkivpresentasjon av innvielsesbrosjyre og overføring i 1966",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Presidentmuseet viser arkivbrosjyre knyttet til innvielsen og det offisielle jubileet.",
+      "limitations": "Arkivpresentasjonen dokumenterer offisielt minneprogram, ikke alle reaksjoner i offentligheten."
+    },
+    {
+      "id": "source_panteao_parliament",
+      "url": "https://app.parlamento.pt/comunicar/v1/202111/77/artigos/art3.html",
+      "sourceLocation": "Parlamentets historiske oversikt over panteon og minneutmerkelser",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Parlamentets historiske artikkel gjennomgår de lovfestede ordningene og innvielsen.",
+      "limitations": "Artikkelen er ikke en oppdatert lovkonsolidering; den oppgir 29. april 1916 og museets side oppgir 26. april. Bruk kun år."
+    },
+    {
+      "id": "source_panteao_trienal",
+      "url": "https://www.trienaldelisboa.com/ohl/espaco/panteao-nacional/",
+      "sourceLocation": "Arkitekturbeskrivelse, grunnstein 1682 og moderne kuppel",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Lisboas arkitekturtriennale beskriver den sentraliserte kirken og den senere kuppelkonstruksjonen.",
+      "limitations": "Arkitekturpresentasjonen gir ikke oppmålt besøkspunkt eller full bygningsrapport."
+    },
+    {
+      "id": "source_panteao_monument",
+      "url": "https://panteaonacional.gov.pt/monumento",
+      "sourceLocation": "Beskrivelse av nåværende monument, gravrom og kenotafer",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Monumentets egen presentasjon identifiserer fysiske graver og symbolske minnesmerker.",
+      "limitations": "Ikke alle enkeltpersoners gravhistorie er dokumentert her; besøksadgang og ruter må kontrolleres separat."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_panteao_kirke_til_institusjon",
+      "claim": "Santa Engrácia gikk fra planlagt sognekirke til statlig minnested gjennom flere hundre års bygging, avbrudd og institusjonelle funksjonsskifter.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1681",
+          "end": "1966",
+          "precision": "year",
+          "rationale": "Uværet i 1681, grunnstein i 1682 og panteoninnvielsen i 1966."
+        },
+        "startPoint": "Uværet i 1681 ødela deler av den gamle kirken, og João Antunes utformet nytt bygg.",
+        "endPoint": "Den nye kuppelen ble ferdig; anlegget åpnet som panteon 7. desember 1966.",
+        "breaks": [
+          "Ny grunnstein i 1682.",
+          "I 1834 fikk militære myndigheter bygningen.",
+          "I 1916 ble stedet lovfestet som panteon, mens militær bruk fortsatte til 1954.",
+          "Ferdigstillelse i 1966."
+        ],
+        "continuities": [
+          "Den sentraliserte barokkbygningen ble stående og dannet utgangspunkt for den senere kuppelen.",
+          "Statlige og institusjonelle prosjekter vendte gjentatte ganger tilbake til spørsmålet om å avslutte eller restaurere bygget."
+        ],
+        "sourceIds": [
+          "source_panteao_history",
+          "source_panteao_archives",
+          "source_panteao_parliament",
+          "source_panteao_trienal"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Brorskapet og João Antunes",
+          "roleOrInterest": "Valgte og utformet et nytt tempel etter uværet.",
+          "powerPosition": "Brorskapet initierte byggingen; arkitekten formet den bygde løsningen.",
+          "sourceIds": [
+            "source_panteao_history",
+            "source_panteao_trienal"
+          ]
+        },
+        {
+          "name": "Den portugisiske staten og militære myndigheter",
+          "roleOrInterest": "Brukte den uferdige bygningen og bestemte etter hvert ny minnefunksjon.",
+          "powerPosition": "Statens institusjoner hadde råderett og finansieringsmulighet, men prosjektene tok tid.",
+          "sourceIds": [
+            "source_panteao_history",
+            "source_panteao_parliament"
+          ]
+        },
+        {
+          "name": "Luís Amoroso Lopes og Estado Novo",
+          "roleOrInterest": "Valgt ferdigstillelsesprosjekt i 1956, innvielse i 1966.",
+          "powerPosition": "Statlig begrunnet utvalg av arkitekturprosjekt og tidspunkt for innvielse.",
+          "sourceIds": [
+            "source_panteao_history",
+            "source_panteao_archives"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Historikken beskriver tvil om bygget skulle avsluttes eller restaureres og om hvilken panteonmodell som skulle brukes. Militær bruk fortsatte lenge etter 1916-vedtaket, og ferdigstillelsen ble lagt til et regimejubileum.",
+        "sourceIds": [
+          "source_panteao_history",
+          "source_panteao_archives",
+          "source_panteao_parliament"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_panteao_history",
+          "source_panteao_archives",
+          "source_panteao_parliament",
+          "source_panteao_trienal"
+        ],
+        "comparison": "Monumenthistorien dokumenterer utsatt byggearbeid og funksjoner, arkitekturtriennalen selve kuppelløsningen, parlamentets oversikt det juridiske vedtaket, og presidentmuseets arkivpresentasjon jubileet ved innvielsen.",
+        "contradictionsOrSilences": "Museets historikk oppgir 26. april 1916 mens parlamentet angir 29. april; vi bruker året. 1681 er uvær og prosjektvalg, 1682 dokumentert grunnstein.",
+        "conclusionLimits": "1966 er åpningen som panteon; 1682 gjelder byggestart. Kildene forklarer ikke enhver forsinkelse eller alle beslutningstakernes begrunnelser."
+      },
+      "comparativeScale": {
+        "localFinding": "Santa Engrácias historiske bygg ble gjenbrukt som monument for en nasjonal institusjon.",
+        "widerContext": "Den nasjonale panteonideen ble lovfestet før et bestemt bygg var ferdig, og ble omsatt gjennom skiftende politiske regimer.",
+        "scale": "national",
+        "sourceIds": [
+          "source_panteao_history",
+          "source_panteao_parliament",
+          "source_panteao_archives"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene viser flere separate årsaker til forsinkelsen: uferdig arkitektur, militær bruk, ulike institusjonelle forslag og uavklarte valg om ferdigstillelse. Regimejubileet påvirket det endelige tidspunktet.",
+        "alternativeExplanations": [
+          "Forsinkelsen var ikke én sammenhengende byggeetappe; perioder uten byggearbeid, ulik bruk og skiftende prosjekt var sentrale.",
+          "Historiske minnefortellinger om en forbannelse er ikke en forklaring på bygningsprosessen."
+        ],
+        "uncertainty": "Årsaken til hver byggefases avbrudd og alle finansieringsbeslutninger er ikke fullstendig dokumentert.",
+        "sourceIds": [
+          "source_panteao_history",
+          "source_panteao_archives",
+          "source_panteao_trienal",
+          "source_panteao_parliament"
+        ]
+      }
+    },
+    {
+      "id": "case_panteao_nasjonal_minnesamling",
+      "claim": "Panteonets graver, kenotafer og senere minneplater dokumenterer hvordan det nasjonale erindringsprogrammet har blitt utvidet siden innvielsen.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1966",
+          "end": "2025",
+          "precision": "year",
+          "rationale": "Fra innvielsen med seks overføringer til dokumentert overføring av Eça de Queiroz i 2025."
+        },
+        "startPoint": "Kommisjonen ledet av Damião Peres valgte det nasjonale minneprogrammet ved åpningen.",
+        "endPoint": "Eça de Queiroz ble overført i 2025; minneplateformen ble brukt ved Aristides de Sousa Mendes i 2021.",
+        "breaks": [
+          "Seks fysiske graver overført fra Jerónimos i 1966.",
+          "Amália Rodrigues overført i 2001 og nye kultur- og idrettsprofiler senere.",
+          "I 2021 ble diplomat Aristides de Sousa Mendes hedret med en minneplate."
+        ],
+        "continuities": [
+          "Institusjonen fortsetter å hedre personer med betydning for portugisisk samfunn og kultur.",
+          "Fysiske graver og symbolske minnesmerker er distinkte former for erindring."
+        ],
+        "sourceIds": [
+          "source_panteao_history",
+          "source_panteao_archives",
+          "source_panteao_monument",
+          "source_panteao_parliament"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Damião Peres og den rådgivende kommisjonen",
+          "roleOrInterest": "Valgte hvem som skulle hedres i det nye panteonet.",
+          "powerPosition": "Hadde mandat til å utforme det opprinnelige nasjonale minneprogrammet.",
+          "sourceIds": [
+            "source_panteao_history"
+          ]
+        },
+        {
+          "name": "Portugisiske lovgivende og offentlige institusjoner",
+          "roleOrInterest": "Har formalisert og videreført ordningen med nasjonale minneutmerkelser.",
+          "powerPosition": "Bestemmer institusjonelle rammer for offentlig hedring.",
+          "sourceIds": [
+            "source_panteao_parliament"
+          ]
+        },
+        {
+          "name": "De hedrede personene og deres ettertid",
+          "roleOrInterest": "Kultur, politikk og samfunnsliv blir representert gjennom utvalgte navngitte personer.",
+          "powerPosition": "Personene er historiske aktører; den etterfølgende utvelgelsen gjøres av institusjoner.",
+          "sourceIds": [
+            "source_panteao_history",
+            "source_panteao_monument"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Et panteon må skille mellom valg av hvem som hedres og hvilken fysisk minneform som brukes. Nye kultur- og samfunnsprofiler samt minneplater viser at programmet har flere tidslag.",
+        "sourceIds": [
+          "source_panteao_history",
+          "source_panteao_monument",
+          "source_panteao_parliament"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_panteao_history",
+          "source_panteao_archives",
+          "source_panteao_monument",
+          "source_panteao_parliament"
+        ],
+        "comparison": "Arkivet dokumenterer overføringene ved 1966-innvielsen, monumentets presentasjon skiller graver og symbolsk erindring, historikken oppgir senere overføringer og parlamentet gir lovhistorisk ramme.",
+        "contradictionsOrSilences": "Kildene dokumenterer valg og overføringer, men ikke alle politiske debatter, motstand eller begrunnelser for hver utmerkelse.",
+        "conclusionLimits": "Endringen i utvalg og minneform kan dokumenteres; den er ikke bevis for én enstemmig nasjonal identitet."
+      },
+      "comparativeScale": {
+        "localFinding": "Gravrom og kenotafer står i samme historiske bygning og viser ulike former for minne.",
+        "widerContext": "Offentlig hedring knytter nasjonal institusjonsmyndighet til litteratur, politikk, musikkhistorie og idrett.",
+        "scale": "national",
+        "sourceIds": [
+          "source_panteao_history",
+          "source_panteao_monument",
+          "source_panteao_parliament"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kommisjonens opprinnelige utvalg og senere overføringer viser at panteonet er en institusjon som fortsetter å velge hvordan samfunnet minnes personer.",
+        "alternativeExplanations": [
+          "Fysisk overføring og minneplate kan være forskjellige ordninger; de kan ikke tolkes som identiske ritualer.",
+          "En nyere innlemmelse forteller ikke alene hvorfor en person ikke ble hedret tidligere."
+        ],
+        "uncertainty": "Kildene beskriver ikke hele utvelgelsesprosessen eller samtlige vurderinger og reaksjoner.",
+        "sourceIds": [
+          "source_panteao_history",
+          "source_panteao_archives",
+          "source_panteao_parliament",
+          "source_panteao_monument"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Monumentets barokke yttervegger, moderne kuppel og innvendige grav- og minnerom representerer ulike byggefaser og institusjonelle funksjoner.",
+    "originalSiteRelationship": "Den tidligere kirken står fortsatt som den tilpassede panteonbygningen; flere faktiske levninger ble flyttet inn, mens kenotafer er representasjoner.",
+    "sourceIds": [
+      "source_panteao_trienal",
+      "source_panteao_monument",
+      "source_panteao_history"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset tekst- og kildearbeid; ni readiness-spørsmål er ikke aktiv fullquiz eller materialisert 14-spørsmålsåpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende 1966-Story kontrollert: grunnstein1682, seks overføringer, videre minnebruk. Story beholdes identisk. Ingen ny kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning i avgrenset tekstpakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Kontrollert eksisterende episode og historiske tidslag, ikke ny full kronologi eller episodeproduksjon."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "Grunnsteinsåret 1682 følger institusjonens egen kilde og samme eksisterende Story. Ingen fysisk tilgang eller GPS-endring."
+  }
+}

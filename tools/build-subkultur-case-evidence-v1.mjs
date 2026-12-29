@@ -503,5 +503,5 @@ if (CHECK && changed.length) {
   for (const relative of changed) console.error(`- ${relative}`);
   process.exitCode = 1;
 } else {
-  console.log(`Subkultur case evidence ${WRITE ? 'skrevet' : 'OK'}: ${CASES.length} validerte, ${REJECTED_CANDIDATES.length} avviste og ${CASES.length * 2} casekilder; ${changed.length} avvik.`);
+  console.log(`Subkultur case evidence ${WRITE ? 'skrevet' : 'OK'}: ${CASES.length} validerte, ${REJECTED_CANDIDATES.length} avviste og ${generated['data/fag/subkultur/case_sources_subkultur_canonical_v1.json'].sources.length} casekilder; ${changed.length} avvik.`);
 }

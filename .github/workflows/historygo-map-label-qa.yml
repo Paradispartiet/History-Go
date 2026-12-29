@@ -38,6 +38,22 @@ jobs:
         run: npx playwright install --with-deps chromium webkit
       - name: Phone and tablet geometry tests
         run: node --test tests/historygo-map-label-browser.test.mjs
+      - name: Brannmuseet and Grønlandsleiret real map click tests
+        run: node --test tests/historygo-map-label-brannmuseet-browser.test.mjs
+      - name: Frysja 33 and Frysja miljostasjon real map click tests
+        run: node --test tests/historygo-map-label-frysja33-browser.test.mjs
+      - name: Peststotten and Gamle Deichman real map click tests
+        run: node --test tests/historygo-map-label-peststotten-browser.test.mjs
+      - name: Christian Radich and Hjemmefrontmuseet real map click tests
+        run: node --test tests/historygo-map-label-radich-browser.test.mjs
+      - name: Bankplassen 2 and both nearest neighbors real map click tests
+        run: node --test tests/historygo-map-label-bank2-browser.test.mjs
+      - name: Hauges Minde and two local neighbors real map click tests
+        run: node --test tests/historygo-map-label-hauges-minde-browser.test.mjs
+      - name: Eldorado Bokhandel and two local neighbors real map click tests
+        run: node --test tests/historygo-map-label-eldorado-browser.test.mjs
+      - name: Det Vestnorske Teateret and Den Nationale Scene real map click tests
+        run: node --test tests/historygo-map-label-logen-browser.test.mjs
       - name: Export regenerated map runtime
         if: always()
         uses: actions/upload-artifact@v4

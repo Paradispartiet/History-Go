@@ -1,0 +1,501 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_santa_apolonia_station",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_santa_apolonia_station.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Santa Apolónia er en konkret historisk jernbaneterminal ved Tejo, permanent bygning fra 1865, med senere endret trafikkfunksjon.",
+    "anchorType": "logistics_hub",
+    "placeObjectDistinction": "Stedets identitet er terminalbygningen og de direkte transportfunksjonene; Rossio, Oriente og andre omliggende virksomheter er separate steder.",
+    "temporalScope": {
+      "start": "1856",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Skiller midlertidig stasjon 1856, permanent terminal 1865 og senere endringer i transport og bygningsbruk."
+    },
+    "sourceIds": [
+      "source_santa_ip161",
+      "source_santa_heritage",
+      "source_santa_ip160",
+      "source_santa_rehab",
+      "source_santa_rossio"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Terminalens elvenære plassering, plattformer og dokumenterte omstilling belyser hvordan infrastruktur organiserer transportnett.",
+      "caseIds": [
+        "case_santa_transportnett"
+      ]
+    },
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Passasjertransport, vedlikehold og separat hotellbruk gir konkret arbeid og tjenester, med avgrensning mot udokumentert regnskap.",
+      "caseIds": [
+        "case_santa_transporttjeneste"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_santa_ip161",
+      "url": "https://www.infraestruturasdeportugal.pt/pt-pt/estacao-de-santa-apolonia-161-anos-do-berco-da-ferrovia-em-portugal",
+      "sourceLocation": "04.05.2026, história, localização, serviços atuais",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Operatørens jubileumsbeskrivelse dokumenterer planlagt jernbane–elv-knutepunkt, åpning 1865 og nåværende tjenestetyper.",
+      "limitations": "Summarisk historikk, ikke fullstendige økonomiske data eller garantier om adgang og rutetid."
+    },
+    {
+      "id": "source_santa_heritage",
+      "url": "https://www.ippatrimonio.pt/pt-pt/node/4225",
+      "sourceLocation": "Descrição arquitetónica, bygningsplan, materialer og funksjon",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "IP Patrimonio dokumenterer geografisk plassering, U-plan og konkret byggemateriale, terminalens funksjoner og metroforbindelse.",
+      "limitations": "Bygningshistorikken gir ikke sammenlignbare driftskostnader eller arbeidsvilkår."
+    },
+    {
+      "id": "source_santa_ip160",
+      "url": "https://www.infraestruturasdeportugal.pt/pt-pt/estacao-ferroviaria-de-santa-apolonia-celebra-160-anos",
+      "sourceLocation": "01.05.2025, byggeoppdrag, fjerntrafikk, forlengede perronger, ny hotellbruk",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Operatøren dokumenterer entreprenør, ingeniører, senere utbygging og endret kommersiell funksjon.",
+      "limitations": "Oppgir ikke kontraktenes fullstendige økonomiske vilkår, inntekter eller bemanning."
+    },
+    {
+      "id": "source_santa_rehab",
+      "url": "https://www.infraestruturasdeportugal.pt/pt-pt/trabalhos-de-reabilitacao-na-estacao-de-santa-apolonia",
+      "sourceLocation": "Daterte arbeider og passasjertall for 2022",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "historical",
+      "provenance": "Operatøren oppgir ca. 3 706 600 passasjerer i 2022 og omtaler vedlikeholdsarbeider.",
+      "limitations": "Ett år og en enkelt trafikkindikator, ikke tidsserie, unike personer eller resultatregnskap."
+    },
+    {
+      "id": "source_santa_rossio",
+      "url": "https://www.infraestruturasdeportugal.pt/pt-pt/node/7496",
+      "sourceLocation": "11.06.2025, elektrifiseringen 1955 og flytting av fjerntrafikk",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Operatørens Rossio-jubileum gir kontekst til arbeidsdelingen mellom de to terminalene.",
+      "limitations": "Dokumenterer overføring, men verken samlede virkninger eller alternativ utvikling uten investeringene."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_santa_transportnett",
+      "claim": "Den permanente stasjonens elvenære beliggenhet og senere ombygging dokumenterer hvordan transportsystemets geografi og infrastruktur organiserte passasjerflyt og terminalfunksjoner.",
+      "unitOfAnalysis": {
+        "unit": "Santa Apolónia jernbaneterminal, Lisboa",
+        "boundary": "Den permanente terminalen ved Tejo og dens direkte transportforbindelser; ikke hele jernbaneselskapets nett.",
+        "scale": "network",
+        "temporalScope": {
+          "start": "1856",
+          "end": "2007",
+          "precision": "period",
+          "rationale": "Midlertidig drift fra 1856, permanent terminal fra 1865, omfordeling av fjerntrafikk på 1950-tallet, Oriente 1998, metro 2007."
+        },
+        "sourceIds": [
+          "source_santa_ip161",
+          "source_santa_heritage",
+          "source_santa_ip160",
+          "source_santa_rossio"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Jernbaneingeniørene og CA Oppermann",
+          "roleOrInterest": "Utformet og bygde permanent jernbaneterminal.",
+          "economicPosition": "Design- og entreprisearbeid organiserte den fysiske infrastrukturen.",
+          "sourceIds": [
+            "source_santa_heritage",
+            "source_santa_ip160"
+          ]
+        },
+        {
+          "name": "Jernbaneoperatører og infrastrukturforvaltere",
+          "roleOrInterest": "Fordelte fjerntrafikk, bygde lengre perronger og tilpasset terminalen.",
+          "economicPosition": "Planla transporttilbud og disponering av anleggene.",
+          "sourceIds": [
+            "source_santa_ip160",
+            "source_santa_rossio"
+          ]
+        },
+        {
+          "name": "Metropolitano de Lisboa",
+          "roleOrInterest": "Koblet stasjonen til metronettet i 2007.",
+          "economicPosition": "Forvalter en separat, sammenkoblet transporttjeneste.",
+          "sourceIds": [
+            "source_santa_heritage",
+            "source_santa_ip161"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Elvenær tomt, U-formet terminal, spor og overdekket perronghall.",
+            "sourceIds": [
+              "source_santa_ip161",
+              "source_santa_heritage",
+              "source_santa_ip160",
+              "source_santa_rossio"
+            ]
+          },
+          {
+            "statement": "Senere elektrifisering, forlengede plattformer og metroforbindelse.",
+            "sourceIds": [
+              "source_santa_ip161",
+              "source_santa_heritage",
+              "source_santa_ip160",
+              "source_santa_rossio"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Samordning av terminalens jernbanefunksjoner og senere overgang mellom tog og metro.",
+          "sourceIds": [
+            "source_santa_ip161",
+            "source_santa_heritage",
+            "source_santa_ip160",
+            "source_santa_rossio"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Fjern- og lokaltransport gjennom terminalen; direkte omstigning til metro.",
+            "sourceIds": [
+              "source_santa_ip161",
+              "source_santa_heritage",
+              "source_santa_ip160",
+              "source_santa_rossio"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Trafikktjenestens verdi skapes ved tilgjengelig transportkapasitet og forbindelser, ikke ved at alle passasjerer kan regnes som inntekt.",
+          "sourceIds": [
+            "source_santa_ip161",
+            "source_santa_heritage",
+            "source_santa_ip160",
+            "source_santa_rossio"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_industrihistorisk_analyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Dokumentert permanent anlegg, endret arbeidsdeling med Rossio og Oriente, og metroforbindelse 2007.",
+        "unit": "historiske infrastruktur- og driftsendringer",
+        "period": "1856–2007",
+        "comparability": "Faser i infrastruktur og terminalfunksjon kan sammenholdes; det finnes ikke en felles målt trafikkserie i utvalget.",
+        "dataLimitations": "Ulike beskrivelser av elektrifisering vektlegger tunnelen og Nordlinjen; ikke målbar kausal effekt.",
+        "sourceIds": [
+          "source_santa_ip161",
+          "source_santa_heritage",
+          "source_santa_ip160",
+          "source_santa_rossio"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Entreprenøren utførte det konkrete anlegget; senere jernbane- og metroforvaltere sto for tekniske og organisatoriske forbindelser.",
+        "laborPosition": "Ingeniører, byggearbeidere og senere terminalens passasjertjenester inngår i den dokumenterte funksjonen; yrkes- og lønnstall mangler.",
+        "beneficiaries": [
+          "Passasjerer som bytter mellom tog og andre transportformer.",
+          "Operatører som bruker terminalens transportkapasitet."
+        ],
+        "costRiskBearers": [
+          "Anleggs- og driftsforvalterne hadde kostnader ved utbygging og vedlikehold, ikke målt her."
+        ],
+        "sourceIds": [
+          "source_santa_ip161",
+          "source_santa_heritage",
+          "source_santa_ip160",
+          "source_santa_rossio"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Konkurranse fra Oriente og endret trafikkfordeling viser at transportnettets funksjoner kan endres ved ny infrastruktur.",
+          "sourceIds": [
+            "source_santa_ip161",
+            "source_santa_heritage",
+            "source_santa_ip160",
+            "source_santa_rossio"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen målt lokal luftkvalitet, utslipp, lønn, arbeidsulykker eller samfunnsøkonomisk effekt i kildeutvalget; ingen kvantifisering."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "IP Patrimonio dokumenterer fysisk plan og metroforbindelse; operatørens jubileumstekster beskriver trafikkfordeling og utbygging.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Den dokumenterte omfordelingen og metrotilkoblingen beskrives som historiske hendelser; en separat kausal effekt på byøkonomi er ikke beregnet.",
+        "alternativeExplanations": [
+          "Etterspørsel, rutetilbud og beslutninger om nettutbygging kan ha påvirket terminaltrafikk samtidig."
+        ],
+        "uncertainty": "Ingen sammenhengende passasjer-, kostnads- eller inntektsserie for de ulike fasene.",
+        "sourceIds": [
+          "source_santa_ip161",
+          "source_santa_heritage",
+          "source_santa_ip160",
+          "source_santa_rossio"
+        ]
+      }
+    },
+    {
+      "id": "case_santa_transporttjeneste",
+      "claim": "Transporttjenestene på Santa Apolónia og nyere hotellbruk viser flere konkrete aktiviteter i samme historiske bygning, uten at passasjermengde alene måler verdiskapingen.",
+      "unitOfAnalysis": {
+        "unit": "Santa Apolónia jernbaneterminal, Lisboa",
+        "boundary": "Den permanente terminalen ved Tejo og dens direkte transportforbindelser; ikke hele jernbaneselskapets nett.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "2022",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Daterte passasjertall 2022, ny hotellbruk samme år og operatørbeskrivelse av togtyper i 2026."
+        },
+        "sourceIds": [
+          "source_santa_ip161",
+          "source_santa_heritage",
+          "source_santa_ip160",
+          "source_santa_rehab"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Infraestruturas de Portugal",
+          "roleOrInterest": "Forvalter jernbaneinfrastruktur og rapporterer passasjerflyt og vedlikehold.",
+          "economicPosition": "Offentlig infrastrukturforvalter med ansvar for anlegget.",
+          "sourceIds": [
+            "source_santa_ip161",
+            "source_santa_rehab"
+          ]
+        },
+        {
+          "name": "Reisende og transporttjenester",
+          "roleOrInterest": "Benytter terminalen for lokale, regionale og lengre reiser.",
+          "economicPosition": "Passasjerer er tjenestebrukere; togtilbudet er en konkret økonomisk aktivitet.",
+          "sourceIds": [
+            "source_santa_ip161",
+            "source_santa_rehab"
+          ]
+        },
+        {
+          "name": "Hotellvirksomheten i den sørlige fløyen",
+          "roleOrInterest": "Tok en del av historisk stasjonsbygning i ny kommersiell bruk i 2022.",
+          "economicPosition": "Separat kommersiell aktivitet, ikke jernbanens passasjerinntekter.",
+          "sourceIds": [
+            "source_santa_ip160"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Historisk terminalbygning, perronger, vedlikehold og passasjertjenester.",
+            "sourceIds": [
+              "source_santa_ip161",
+              "source_santa_heritage",
+              "source_santa_ip160",
+              "source_santa_rehab"
+            ]
+          },
+          {
+            "statement": "Sørlig bygningsfløy mot Tejo omdisponert til hotell.",
+            "sourceIds": [
+              "source_santa_ip161",
+              "source_santa_heritage",
+              "source_santa_ip160",
+              "source_santa_rehab"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Avvikling av togreiser og en særskilt hotellfunksjon i en bygningsdel.",
+          "sourceIds": [
+            "source_santa_ip161",
+            "source_santa_heritage",
+            "source_santa_ip160",
+            "source_santa_rehab"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Passasjertransport som lokalt, regionalt og lengre tjenestetilbud.",
+            "sourceIds": [
+              "source_santa_ip161",
+              "source_santa_heritage",
+              "source_santa_ip160",
+              "source_santa_rehab"
+            ]
+          },
+          {
+            "statement": "Hotellovernatting som separat kommersiell tjeneste.",
+            "sourceIds": [
+              "source_santa_ip161",
+              "source_santa_heritage",
+              "source_santa_ip160",
+              "source_santa_rehab"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Passasjerantall viser bruk av terminalen; uten priser, kostnader og regnskap kan det ikke gjøres om til produktivitet, gevinst eller netto verdiskaping.",
+          "sourceIds": [
+            "source_santa_ip161",
+            "source_santa_heritage",
+            "source_santa_ip160",
+            "source_santa_rehab"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_arbeidslivsanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "IP oppgir ca. 3 706 600 passasjerer i 2022. Hotell åpnet i sørlig fløy samme år; tjenestesammensetning omtalt i 2026.",
+        "unit": "passasjerer (operatørens oppgitte årlige trafikkflyt); dokumentert bruksendring",
+        "period": "2022–2026",
+        "comparability": "Ett trafikkår kan ikke sammenlignes med inntektene eller kapasitetsbruken til hotellet, og gir ikke vekstrate.",
+        "dataLimitations": "Ingen arbeidsstyrketall, prisgrunnlag, lønn, driftsinntekter eller regnskap for hver tjeneste.",
+        "sourceIds": [
+          "source_santa_ip161",
+          "source_santa_ip160",
+          "source_santa_rehab",
+          "source_santa_heritage"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Infrastrukturforvaltningen og den kommersielle hotellvirksomheten må skilles; kildene fastslår ikke fullstendige eierskaps- eller leieavtaler.",
+        "laborPosition": "Passasjertjenester og hotellvirksomhet innebærer ulike arbeidsoppgaver; kildene gir ikke bemanning eller lønninger.",
+        "beneficiaries": [
+          "Reisende som bruker transporttilbudet.",
+          "Gjester og virksomhet knyttet til hotellbruken."
+        ],
+        "costRiskBearers": [
+          "Infrastrukturforvalter og kommersiell virksomhet har ulike driftskostnader; kildene tallfester dem ikke."
+        ],
+        "sourceIds": [
+          "source_santa_ip161",
+          "source_santa_heritage",
+          "source_santa_ip160",
+          "source_santa_rehab"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Behovet for vedlikehold er dokumentert; trafikkmengden alene viser ikke økonomisk risiko eller lønnsomhet for hotellet eller jernbanen.",
+          "sourceIds": [
+            "source_santa_ip161",
+            "source_santa_heritage",
+            "source_santa_ip160",
+            "source_santa_rehab"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen målt lokal luftkvalitet, utslipp, lønn, arbeidsulykker eller samfunnsøkonomisk effekt i kildeutvalget; ingen kvantifisering."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Operatørens 2022-passasjertall og 2025/26 tjenestehistorikk sammenholdes med kulturarvpostens beskrivelse av terminalbygningen.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kildegrunnlaget viser samtidig transport- og hotellbruk, men etablerer ingen årsakssammenheng mellom hotellbruk og endret passasjertrafikk.",
+        "alternativeExplanations": [
+          "Reiseetterspørsel og operatørenes rutetilbud kan variere uavhengig av hotellbruken."
+        ],
+        "uncertainty": "Én datert passasjerindikator og ingen separate regnskaper eller tidsserie.",
+        "sourceIds": [
+          "source_santa_ip161",
+          "source_santa_heritage",
+          "source_santa_ip160",
+          "source_santa_rehab"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "IP beskriver Santa Apolónia i 2026 som jernbaneterminal for lokal-, regional- og fjerntrafikk; en bygningsfløy har separat hotellbruk fra 2022.",
+    "originalEconomicRoleRelationship": "Den historiske jernbaneterminalen er i fortsatt transportbruk selv om fordelingen av togtrafikk og deler av bygningsbruken er endret.",
+    "checkedAt": "2026-12-29",
+    "sourceIds": [
+      "source_santa_ip161",
+      "source_santa_ip160",
+      "source_santa_heritage"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset kildebelagt tekst og dokumentarfoto, ingen ny spillquiz eller materialisert quizåpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Historiske tidslag og eksisterende runtime uten Story er gjennomgått; ingen ny separat kronologi eller episode."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].comparisonAndCausality"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Avgrenset tekst, kilde og dokumentarfoto, ingen ny quiz eller separat kronologi/Story."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Avgrenset tekst, kilde og dokumentarfoto, ingen ny quiz eller separat kronologi/Story."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "To eksisterende Næringslivsemner får konkrete cases. Skill 1856, 1865, 1950-tallet, 1998, 2007 og 2022; ingen ny emnedefinisjon, GPS-, tilgangs- eller spillendring."
+  }
+}

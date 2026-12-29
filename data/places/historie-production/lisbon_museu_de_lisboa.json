@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_museu_de_lisboa",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_museu_de_lisboa.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Museu de Lisboa i Palácio Pimenta er hovedsetet for et kommunalt bymuseum, i et historisk lystslott med senere funksjonsskifter.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Place-et eier museets nåværende hovedsete; de fire andre museumsstedene og opprinnelsesstedene til samlingsgjenstandene er særskilte.",
+    "temporalScope": {
+      "start": "før midten av 1700-tallet",
+      "end": "2024",
+      "precision": "year",
+      "rationale": "Byggeintervall er usikkert; museumets åpning i 1979 og permanentutstillingens fornyelse i 2024 er dokumentert."
+    },
+    "sourceIds": [
+      "source_pimenta_egeac",
+      "source_pimenta_registry_new",
+      "source_pimenta_registry_old",
+      "source_pimenta_reopen"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "Kommunens kjøp, Irisalva Moitas program og bymuseets flytting viser institusjonsbygging i en historisk bygning.",
+      "caseIds": [
+        "case_pimenta_museum_funskifte"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Lystslottet, tekstilfabrikkperioden og museumstilpasningen viser ombruk og bevaring med flere tidslag.",
+      "caseIds": [
+        "case_pimenta_museum_funskifte"
+      ]
+    },
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Bymodellen, 2024-utstillingens gjenstandsvalg og de nye temaene viser hvordan offentlig historiebruk endres.",
+      "caseIds": [
+        "case_pimenta_utstilling_kuratorisk_fornyelse"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_pimenta_egeac",
+      "url": "https://egeac.pt/espacos/museu-de-lisboa/",
+      "sourceLocation": "Innledning, Palácio Pimenta, Santo António og modellens bildetekst.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Museets kommunale operatør beskriver anlegget, åpningen, fem avdelinger og samlingen.",
+      "limitations": "Ikke eksakt byggeår for lystslottet eller fullstendig flyttearkiv."
+    },
+    {
+      "id": "source_pimenta_registry_new",
+      "url": "https://www.e-cultura.pt/patrimonio_item/8010",
+      "sourceLocation": "Palassets historie, 1734–1746 og museumsprogrammet i 1979.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Centro Nacional de Cultura sin kulturarvoppføring om museumsbygningen.",
+      "limitations": "Byggeintervallet avviker fra kulturarvoppføring 2158; eksakt byggedato holdes tilbake."
+    },
+    {
+      "id": "source_pimenta_registry_old",
+      "url": "https://www.e-cultura.pt/patrimonio_item/2158",
+      "sourceLocation": "Byggeperiode 1744–1748 og tradisjon om kongelig initiativ.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Kulturarvregisterets separate oppføring om Casa da Quinta da Pimenta.",
+      "limitations": "Motstridende byggeintervall og overtakelsesår; kongelig initiativ omtales som tradisjon."
+    },
+    {
+      "id": "source_pimenta_book",
+      "url": "https://loja.museudelisboa.pt/produtos/2050000000706-as-tres-vidas-do-palacio-pimenta",
+      "sourceLocation": "Bokbeskrivelsen As Três Vidas do Palácio Pimenta.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets egen omtale av forskningspublikasjon om bygning, tekstilfabrikk og museum.",
+      "limitations": "Kort bokbeskrivelse angir ikke fabrikktidens presise start eller sluttdato."
+    },
+    {
+      "id": "source_pimenta_reopen",
+      "url": "https://egeac.pt/museu-de-lisboa-palacio-pimenta-reabre-integralmente-em-setembro/",
+      "sourceLocation": "Omtalen av 11 rom, nær 300 objekter og nye temaer, 12.09.2024.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Operatørens direkte redegjørelse for gjenåpningen av den permanente utstillingen.",
+      "limitations": "Ikke fullstendig objektregister eller dokumentasjon av nåværende åpningstider."
+    },
+    {
+      "id": "source_pimenta_contract",
+      "url": "https://egeac.pt/wp-content/uploads/2026/12/anexo-ii-condicoes-contratuais-concurso-concessao-quiosque-ml-pp.pdf#page=1",
+      "sourceLocation": "Kontraktsvilkår, s. 1 A–C om kommunal forvaltning og hovedsete.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Kommunalt eid EGEAC offentlig kontraktsdokument med forvaltningshjemmel.",
+      "limitations": "Dokumenterer administrativt ansvar og sted, ikke ganginngang eller fysisk besøksgodkjenning."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_pimenta_museum_funskifte",
+      "claim": "Palácio Pimentas historie rommer et skifte fra lystslott og industriell bruk til hovedsete for det kommunale bymuseet.",
+      "temporalSequence": {
+        "scope": {
+          "start": "før midten av 1700-tallet",
+          "end": "1979",
+          "precision": "year",
+          "rationale": "Kulturarvoppføringene har ulike byggeintervaller; museumets åpning i 1979 er dokumentert."
+        },
+        "startPoint": "Bygningen ble oppført som lystslott i første halvdel av 1700-tallet.",
+        "endPoint": "Museu da Cidade åpnet i egne nye lokaler ved Palácio Pimenta i mai 1979.",
+        "breaks": [
+          "Bygningen huset i en periode en tekstilfabrikk.",
+          "Kommunen kjøpte palasset i 1962 ifølge museumsoperatøren.",
+          "Bymuseet flyttet fra Palácio da Mitra til Palácio Pimenta og åpnet i 1979."
+        ],
+        "continuities": [
+          "Dagens museum bruker den historiske palassbygningen, som ble tilpasset ny funksjon.",
+          "Museu da Cidade sin identitet som bymuseum fortsatte gjennom flyttingen."
+        ],
+        "sourceIds": [
+          "source_pimenta_egeac",
+          "source_pimenta_registry_new",
+          "source_pimenta_registry_old",
+          "source_pimenta_book"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Manuel Joaquim Pimenta og senere eiere",
+          "roleOrInterest": "Eiendommens tidligere eiere, hvis bruk og ombygging inngår i bygningens historie.",
+          "powerPosition": "Hadde råderett over eiendommen i sin periode.",
+          "sourceIds": [
+            "source_pimenta_egeac",
+            "source_pimenta_book"
+          ]
+        },
+        {
+          "name": "Lisboa kommune",
+          "roleOrInterest": "Kjøpte palasset og organiserte flytting og museumstilpasning.",
+          "powerPosition": "Eide bygningen og fastsatte institusjonsfunksjonen.",
+          "sourceIds": [
+            "source_pimenta_egeac",
+            "source_pimenta_registry_new"
+          ]
+        },
+        {
+          "name": "Irisalva Moita",
+          "roleOrInterest": "Utformet programmet for bymuseets nye lokaler.",
+          "powerPosition": "Knyttet det museologiske innholdet til det tilpassede anlegget.",
+          "sourceIds": [
+            "source_pimenta_registry_new"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Det eksisterende palasset måtte tilpasses en ny museumsfunksjon. Arkitektur, museumsprogram og samlingshistorie var forskjellige hensyn i arbeidet.",
+        "sourceIds": [
+          "source_pimenta_egeac",
+          "source_pimenta_registry_new",
+          "source_pimenta_book"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_pimenta_egeac",
+          "source_pimenta_registry_new",
+          "source_pimenta_registry_old",
+          "source_pimenta_book"
+        ],
+        "comparison": "Operatøren dokumenterer museumets flytting og åpning; kulturarvoppføringene gir ulike byggeintervaller; museets bokomtale påviser det industrielle tidslaget.",
+        "contradictionsOrSilences": "Oppføringene skiller mellom 1734–1746 og 1744–1748; ulike årstall for overtakelsen finnes. Ingen eksakt byggedato eller entydig fabrikkperiode påstås.",
+        "conclusionLimits": "1979 er museumsåpningen i palasset, ikke byggeår. Kildene bærer funksjonsskiftene, ikke en komplett bygningskronologi."
+      },
+      "comparativeScale": {
+        "localFinding": "Et tidligere lystslott i Campo Grande ble tilpasset et museum med byomfattende samlinger.",
+        "widerContext": "Museu de Lisboa har flere fysiske avdelinger som fortolker byens historie fra ulike steder.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_pimenta_egeac",
+          "source_pimenta_registry_new"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kommunens erverv, bygningsmessig tilpasning og det museologiske programmet muliggjorde åpningen i 1979; den eldre bygningens funksjon endret seg.",
+        "alternativeExplanations": [
+          "Åpningen kan ikke forklares bare med eiendomskjøpet; den krevde et museologisk program og ombygging.",
+          "Navnet Pimenta forteller om en eier, men er ikke bevis for en bestemt opphavsperson eller byggedato."
+        ],
+        "uncertainty": "Eldre byggeintervaller og den eksakte lengden av fabrikkperioden er ikke entydig dokumentert i kildene.",
+        "sourceIds": [
+          "source_pimenta_egeac",
+          "source_pimenta_registry_new",
+          "source_pimenta_registry_old",
+          "source_pimenta_book"
+        ]
+      }
+    },
+    {
+      "id": "case_pimenta_utstilling_kuratorisk_fornyelse",
+      "claim": "Fornyelsen i 2024 viser at et bymuseum både bevarer kilder og aktivt velger hvilke deler av kollektiv historie som presenteres.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1979",
+          "end": "2024",
+          "precision": "year",
+          "rationale": "Museumsåpningen ved Palácio Pimenta og dokumentert gjenåpning av permanentutstillingen."
+        },
+        "startPoint": "Bymuseet åpnet i palasset i 1979.",
+        "endPoint": "Elleve fornyede rom gjenåpnet 12. september 2024, med nær 300 objekter.",
+        "breaks": [
+          "Omtrent halvparten av gjenstandene i fornyelsen ble vist for første gang.",
+          "Nye temaområder om slaveri og inkvisisjonen ble lagt til."
+        ],
+        "continuities": [
+          "Museets samling og formidling forteller Lisboa sin historie over lang tid.",
+          "Bymodellen før 1755 er en dokumentert del av utstillingen."
+        ],
+        "sourceIds": [
+          "source_pimenta_egeac",
+          "source_pimenta_reopen"
+        ]
+      },
+      "actors": [
+        {
+          "name": "EGEAC og kommunens museum",
+          "roleOrInterest": "Forvalter bymuseet og fornyer utstillinger.",
+          "powerPosition": "Har ansvar for kuratoriske valg og formidling.",
+          "sourceIds": [
+            "source_pimenta_reopen",
+            "source_pimenta_contract"
+          ]
+        },
+        {
+          "name": "Museets tidligere og eksisterende samlingsarbeid",
+          "roleOrInterest": "Modeller, bilder og andre objekter gjør historisk dokumentasjon tilgjengelig.",
+          "powerPosition": "Utvalg av materiale former hvilke deler av fortiden som blir synlige.",
+          "sourceIds": [
+            "source_pimenta_egeac",
+            "source_pimenta_reopen"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Når nye temaer og objekter innføres, må museet prioritere mellom ulike historier, rom og gjenstander. Det oppdaterte tilbudet synliggjør også slaveri og inkvisisjon.",
+        "sourceIds": [
+          "source_pimenta_reopen"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_pimenta_egeac",
+          "source_pimenta_reopen",
+          "source_pimenta_contract"
+        ],
+        "comparison": "Operatørens stedspresentasjon beskriver fem avdelinger og samlingens lange spenn; pressemeldingen daterer konkrete nye temaer og rom; kontrakten dokumenterer kommunal forvaltning.",
+        "contradictionsOrSilences": "Kildene dokumenterer de nye temaene, men ikke alle historiske perspektiver som fortsatt kan være fraværende i utstillingen.",
+        "conclusionLimits": "Utstillingsendringen er dokumentert; det hevdes ikke at museet fremstiller hele Lisboas historie fullstendig."
+      },
+      "comparativeScale": {
+        "localFinding": "Fornyelsen av hovedsetet gir et konkret eksempel på offentlig historiebruk.",
+        "widerContext": "Et bymuseum kan kombinere kilder fra flere steder og gjøre tidligere mindre synlige temaer til del av fortellingen.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_pimenta_egeac",
+          "source_pimenta_reopen"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Nye temaer og gjenstander er dokumenterte kuratoriske endringer i fornyelsen, uten at kildene forklarer samtlige valg eller virkninger på publikum.",
+        "alternativeExplanations": [
+          "Fornyelsen omfatter både bygningsarbeid og innhold; den kan ikke reduseres til bare én av delene.",
+          "Et nytt tema i utstillingen dokumenterer ikke nødvendigvis når museumsforskningen om det begynte."
+        ],
+        "uncertainty": "Hele objektkatalogen og fullstendig beslutningsprosess framgår ikke av de åpne kildene.",
+        "sourceIds": [
+          "source_pimenta_reopen",
+          "source_pimenta_contract"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Palasset står som tilpasset museumsbygning og rommer en samling om byen; bymodellen representerer historisk Lisboa før 1755.",
+    "originalSiteRelationship": "Palasset er hovedsetets fysiske anker, mens de øvrige avdelingene ligger andre steder og bymodellen er en representasjon.",
+    "sourceIds": [
+      "source_pimenta_egeac",
+      "source_pimenta_reopen",
+      "source_pimenta_contract"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset stedstekst og kildekontroll. Ingen materialisert tosetts Historie-åpningsquiz finnes for denne ID-en; ni kildebaserte readiness-spørsmål er dokumentasjon, ikke aktiv quiz eller ferdig 14-spørsmålsopning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Datoene og den eksisterende episode-Storyen er kontrollert som historisk kontekst, ingen separat kronologi eller ny Story materialisert i denne avgrensede redaksjonelle leveransen."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quizåpning inngår; readiness er ikke gameplay."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story og tidslag kontrollert, men ikke nyprodusert."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "Museumets år 1979 i palasset, konflikt i 1700-tallets byggeintervaller, funksjonsskifter, offentlige museumets historie og 2024-fornyelse kontrollert. Eksisterende 1979-Story bevart; ingen aktiv quiz eller GPS-endring."
+  }
+}

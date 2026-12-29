@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "frysja_33_brekke_kraftstasjon",
+  "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv_oslo_kultureiendommer_batch_13/frysja_33_brekke_kraftstasjon.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Den bevarte Brekke kraftstasjon ved Akerselva forsynte det lokale sagbruksmiljøet med kraft; nå fungerer bygningen som Frysja 33 aktivitetshus og utleielokale.",
+    "anchorType": "infrastructure",
+    "placeObjectDistinction": "Gjelder det konkrete kraftstasjonsbygget i Kjelsåsveien 151C, ikke hele Frysja industriområde, Brekkedammen eller kraftstasjonen ved Halden.",
+    "temporalScope": {
+      "start": "1892",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "NVE daterer selve kraftstasjonsbygningen til 1892. Eldre sagbruk er bakgrunn, dagens aktivitetshus er senere bruk; datoene for avslutning av sagbruksdrift varierer i kildene."
+    },
+    "sourceIds": [
+      "source_frysja33_kommune",
+      "source_frysja33_nve",
+      "source_frysja33_stiftelse",
+      "source_frysja33_historielag"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Lokal vannkraft var en innsatsfaktor for trelastproduksjon; senere endret rommene funksjon fra industri til kunst og lokale tjenester.",
+      "caseIds": [
+        "case_frysja33_kraft_og_gjenbruk"
+      ]
+    },
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Elven knyttet tømmertransport og energitilgang til sagbruket, mens Gjøvikbanen fra Kjelsås endret transportkjeden.",
+      "caseIds": [
+        "case_frysja33_kraft_og_gjenbruk"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_frysja33_kommune",
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/frysja-33/",
+      "sourceLocation": "Om kultureiendommen, avsnitt 1–4",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Oslo kommune, offentlig eiendoms- og industrihistorisk omtale.",
+      "limitations": "Oppgir omtrent 90 ansatte for hele bruket i 1930-årene, ikke bare kraftstasjonen; oppgir 1965 som nedleggelsesår."
+    },
+    {
+      "id": "source_frysja33_nve",
+      "url": "https://publikasjoner.nve.no/rapport/2013/rapport2013_52.pdf#page=71",
+      "sourceLocation": "Norsk kraftverksarkitektur, trykt s. 71, avsnittet om Brekke",
+      "sourceType": "technical_documentation",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "historical",
+      "provenance": "NVE-rapport fra 2013, Ivar E. Stav, bygningsfaglig datering og teknisk funksjonsdeling.",
+      "limitations": "Ingen målt produksjonsserie; 1892-dateringen avviker fra dagens drivers 1850."
+    },
+    {
+      "id": "source_frysja33_stiftelse",
+      "url": "https://www.frysja33.no/",
+      "sourceLocation": "Huset i dag; Historie; Aktiviteter",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Stiftelsen Aktivitetshuset 33 Frysja, egen beskrivelse av virksomhet og historikk.",
+      "limitations": "Nåværende tilbud dokumenteres, ikke inntekter; byggeår 1850 og sagdrift til 1962 avviker fra NVE og kommunen."
+    },
+    {
+      "id": "source_frysja33_historielag",
+      "url": "https://gknhistorie.no/Tillegg/Brekke%20kraftstasjon.html",
+      "sourceLocation": "Innledende avsnitt: adresse, kapasitet, keramikk, ungdomsklubb",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "historical",
+      "provenance": "Grefsen–Kjelsås–Nydalen historielag, lokalhistorisk beskrivelse av bygningen og bruksendringer.",
+      "limitations": "Oppgir 250 kW, ikke målt årsproduksjon; 1962 gjelder oppgitt sagdrift, avvik fra kommunens 1965 ikke forklart."
+    },
+    {
+      "id": "source_frysja33_byleksikon",
+      "url": "https://oslobyleksikon.no/side/Brekke_bru_%28%C3%98vre%29",
+      "sourceLocation": "Brekke bru, avsnitt om Sagdammen og industriområdet",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "historical",
+      "provenance": "Oslo byleksikon om elvelandskapet, sagbruk og brua.",
+      "limitations": "Beskriver området bredt; ikke et regnskap for kraftstasjonen."
+    },
+    {
+      "id": "source_frysja33_utleie",
+      "url": "https://www.frysja33.no/utleie",
+      "sourceLocation": "Utleie: Hovedhuset og Hallen; beskrivelser av rom og tjenester",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Stiftelsens egen aktuelle utleieside.",
+      "limitations": "Dokumenterer tilbud, ikke faktisk belegg, inntekter eller lønnsomhet. Ingen pris eller tilgjengelighet påstås."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_frysja33_kraft_og_gjenbruk",
+      "claim": "Kraftstasjonen inngikk som teknisk innsatsfaktor for lokal trelastproduksjon; bevarte rom har siden inngått i andre former for verdiskaping og fellesskap.",
+      "unitOfAnalysis": {
+        "unit": "Brekke kraftstasjonsbygning, Frysja 33",
+        "boundary": "Selve kraftstasjonsbyggets funksjon og dokumenterte kobling til sagbruk og arbeiderboliger; ikke hele Brekke Bruks regnskap.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1892",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "NVE daterer selve kraftstasjonsbygningen til 1892. Eldre sagbruk er bakgrunn, dagens aktivitetshus er senere bruk; datoene for avslutning av sagbruksdrift varierer i kildene."
+        },
+        "sourceIds": [
+          "source_frysja33_kommune",
+          "source_frysja33_nve",
+          "source_frysja33_stiftelse",
+          "source_frysja33_historielag"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Brekke Bruk",
+          "roleOrInterest": "Sagbruksvirksomhet som brukte elva og lokal kraft, og senere jernbane for trelast.",
+          "economicPosition": "Historisk industriaktør; næringsdrift og utnyttelse av energi og råvare.",
+          "sourceIds": [
+            "source_frysja33_kommune",
+            "source_frysja33_nve",
+            "source_frysja33_historielag"
+          ]
+        },
+        {
+          "name": "Arbeidere og beboere ved bruket",
+          "roleOrInterest": "Arbeidskraft i sagbruksmiljøet og knyttet til lokal energiforsyning.",
+          "economicPosition": "Kommunens arbeidstakerantall gjelder hele bruket; individuelle lønns- og boligkostnader er ikke kjent.",
+          "sourceIds": [
+            "source_frysja33_kommune",
+            "source_frysja33_historielag"
+          ]
+        },
+        {
+          "name": "Oslo kommune og Stiftelsen Aktivitetshuset 33 Frysja",
+          "roleOrInterest": "Senere forvaltning og bruk av det bevarte lokalet til fellesskap og utleie.",
+          "economicPosition": "Nye kulturelle og tjenesteytende aktiviteter; ikke dokumentert videreført kraftdrift.",
+          "sourceIds": [
+            "source_frysja33_kommune",
+            "source_frysja33_stiftelse",
+            "source_frysja33_historielag"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Elvas fall, tømmer og kraftanleggets bygning og tekniske utstyr.",
+            "sourceIds": [
+              "source_frysja33_kommune",
+              "source_frysja33_nve"
+            ]
+          },
+          {
+            "statement": "Arbeidskraft, lokal kraftforsyning og transportmuligheter ved Kjelsås.",
+            "sourceIds": [
+              "source_frysja33_kommune",
+              "source_frysja33_historielag"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Kraftforsyning knyttet til sagbruk og arbeiderboliger, med vannvei og senere jernbane som ledd i trelastvirksomheten.",
+          "sourceIds": [
+            "source_frysja33_kommune",
+            "source_frysja33_nve",
+            "source_frysja33_historielag"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Kraft til det lokale sagbruksmiljøet; senere gjenbruk av bygningen til utleie, kultur og fellesskap.",
+            "sourceIds": [
+              "source_frysja33_stiftelse",
+              "source_frysja33_historielag"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Historiske funksjoner er kildebelagt, men inntekter, energiproduksjon, kostnader og produktivitet for kraftstasjonen er ikke målt i disse kildene.",
+          "sourceIds": [
+            "source_frysja33_kommune",
+            "source_frysja33_nve",
+            "source_frysja33_historielag"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_infrastrukturanalyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Historielaget oppgir 250 kW teknisk kapasitet. Kommunen beskriver transportmulighet fra 1900 og ny bruk. NVE daterer stasjonen til 1892.",
+        "unit": "kW oppgitt kapasitet, daterte funksjoner",
+        "period": "1892–2026, med NVE 1892 og senere bruk som avgrensede observasjoner",
+        "comparability": "Teknisk kapasitet kan ikke likestilles med faktisk årsproduksjon eller omsetning; tjenester ved dagens aktivitetshus har andre måleenheter.",
+        "dataLimitations": "Ingen målt driftstid, strømproduksjon, inntekts-, lønns- eller kostnadsserier. Dateringene 1850/1892 og 1962/1965 varierer mellom kilder.",
+        "sourceIds": [
+          "source_frysja33_kommune",
+          "source_frysja33_nve",
+          "source_frysja33_stiftelse",
+          "source_frysja33_historielag"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Kildene knytter kraftstasjonen til Brekke Bruk. Historielaget og dagens driver beskriver senere kommunal leieavtale og stiftelsesdrift; full eldre eierhistorikk er ikke dokumentert.",
+        "laborPosition": "Kommunens ansattall gjelder hele bruket; konkret lønn, arbeidstid og ansettelse ved kraftstasjonen er ikke dokumentert.",
+        "beneficiaries": [
+          "Sagbruk og tilknyttede arbeiderboliger fikk lokal kraft ifølge historielaget.",
+          "Senere brukere fikk lokaler til aktiviteter og møter gjennom gjenbruk."
+        ],
+        "costRiskBearers": [
+          "Investering, drift og økonomisk risiko knyttet til historisk kraftproduksjon er ikke tallfestet.",
+          "Endringer i bruk kan innebære kostnader, men dagens regnskap eller leiebelastning er ikke dokumentert."
+        ],
+        "sourceIds": [
+          "source_frysja33_kommune",
+          "source_frysja33_nve",
+          "source_frysja33_stiftelse",
+          "source_frysja33_historielag"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Drift av vannkraft og sagbruk var avhengig av lokale ressurser og transportmuligheter. Kildene gir ingen kvantifisering av investerings-, drifts- eller markedsrisiko.",
+          "sourceIds": [
+            "source_frysja33_kommune",
+            "source_frysja33_nve",
+            "source_frysja33_historielag"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Kildene beskriver elv, dam og industrilandskap, men måler ikke konkrete historiske miljø- eller tredjepartskostnader."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "NVE dokumenterer bygningens teknologi og arkitektur; kommunen dokumenterer brukets transporthistorie; stiftelsen og historielaget beskriver senere gjenbruk.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kildene viser at kraft, transport og bruksendring henger sammen i stedets historie, men isolerer ikke effekten av hver enkelt investering.",
+        "alternativeExplanations": [
+          "Tilgang på råvarer, marked, energi, nye transportmuligheter og virksomhetens organisering kan ha påvirket valgene; ingen uavhengig effektmåling."
+        ],
+        "uncertainty": "Ulike årstall i kildene, ingen produksjonsserie eller årsregnskap. Vi skiller byggeår, sagbruksdrift og senere aktivitetshus.",
+        "sourceIds": [
+          "source_frysja33_kommune",
+          "source_frysja33_nve",
+          "source_frysja33_stiftelse",
+          "source_frysja33_historielag"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "mixed",
+    "statement": "Frysja 33 drives ifølge stiftelsen som aktivitetshus, møteplass og utleielokale; den gamle kraftproduksjonen er avsluttet.",
+    "originalEconomicRoleRelationship": "Industribygget er gjenbrukt til en annen tjenestevirksomhet, ikke videreføring av sagbruk eller kraftdrift.",
+    "checkedAt": "2026-12-29",
+    "sourceIds": [
+      "source_frysja33_kommune",
+      "source_frysja33_nve",
+      "source_frysja33_stiftelse",
+      "source_frysja33_utleie"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset PlaceCard, foto og Fagverk. Ingen ny fullquiz eller QuizCard i denne endringen."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Dateringer og kildemotsetninger kontrollert. Ingen separate aktive Story-filer eller ny kronologi publiseres."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].comparisonAndCausality"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny fullquiz eller QuizCard."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Ingen separat kronologi eller Story i denne revisjonen."
+    }
+  },
+  "review": {
+    "reviewer": "History Go næringsliv redaksjonell kontroll",
+    "reviewedAt": "2026-12-29",
+    "notes": "Stedsspesifikk kildegjennomgang, vekt på avgrenset kraftstasjonsbygning, teknologi, transport og gjenbruk. Dateringsforskjeller eksplisitt skilt. Ikke fullført quiz eller kartaktivering."
+  }
+}

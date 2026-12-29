@@ -1,0 +1,403 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_igreja_de_sao_roque",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_igreja_de_sao_roque.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "São Roque er jesuittkirken med en bevaringsverdig kirkearkitektur, romersk kongelig kapell og tidligere Casa Professa som senere museumsbygning.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Dette stedet eier kirkebygningen og dens relasjon til museet; kapellet, modellen og skatten utgjør et historisk sammenhengende, men særskilt kunstmiljø.",
+    "temporalScope": {
+      "start": "1553",
+      "end": "2026",
+      "precision": "year",
+      "rationale": "Jesuittisk overtakelse, innvielse 1573, 1700-tallets bestilling og senere museumsforvaltning."
+    },
+    "sourceIds": [
+      "source_roque_museum",
+      "source_roque_reg",
+      "source_roque_model",
+      "source_roque_chapel",
+      "source_roque_mwnf",
+      "source_roque_national"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "Kirkens overføring fra Jesuittordenen til Santa Casa i 1768 dokumenterer institusjonelt skifte og senere museumsbruk.",
+      "caseIds": [
+        "case_roque_institusjonsendring"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Det romerske kapellet, modellen og museets bevarte skatt viser håndverk, autentisitet, klassifisering og offentlig bevaring.",
+      "caseIds": [
+        "case_roque_kapell_og_samling"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_roque_museum",
+      "url": "https://museusaoroque.scml.pt/museu-igreja/",
+      "sourceLocation": "Museets innledning, orgel, tak, Asiática og kerkens plan",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Forvalteren beskriver kirke, samlinger, institusjonell overgang og egen museumsåpning.",
+      "limitations": "Innvielsens år er eksplisitt; institusjonspresentasjonen er ikke en oppmålt byggingskronologi eller regnskapskilde."
+    },
+    {
+      "id": "source_roque_reg",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=71215",
+      "sourceLocation": "Proteção og Nota histórico-artística",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Statlig kulturarvregister dokumenterer monumentstatus, fasade, materialer og kunsthistoriske trekk.",
+      "limitations": "Registerens summariske historikk fordeler ikke alle arkitektenes roller entydig."
+    },
+    {
+      "id": "source_roque_model",
+      "url": "https://museusaoroque.scml.pt/colecoes/csjb/maqueta-da-capela-de-sao-joao-baptista/",
+      "sourceLocation": "Katalogpost MB.326, datering og montering",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Museets katalogpost for den bevarte modellen skiller Roma-vielsen, transporten og monteringens slutt.",
+      "limitations": "Modellens nøyaktige praktiske bruk er en faglig sannsynlighetsvurdering, ikke et sikkert dokumentert faktum."
+    },
+    {
+      "id": "source_roque_chapel",
+      "url": "https://museusaoroque.scml.pt/museu-igreja/capela-de-sao-joao-baptista/",
+      "sourceLocation": "Bestilling, arkitekter, teknikker og materialer",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Museets rombeskrivelse dokumenterer kapellets tilblivelse, mosaikk og materialer.",
+      "limitations": "Enkeltmaterialenes geografiske opphav og finansieringsregnskap fremgår ikke fullstendig."
+    },
+    {
+      "id": "source_roque_mwnf",
+      "url": "https://baroqueart.museumwnf.org/database_item.php?id=monument%3BBAR%3Bpt%3BMon11%3B12%3Bpt&pageD=N",
+      "sourceLocation": "Historial og Descrição",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Kunsthistorisk katalog gir den tidligere ermidaen, jesuittenes ankomst, overtakelse og kongelig overdragelse.",
+      "limitations": "Katalogen omtaler kapellets bestillingsstart og formell innvielse noe annerledes enn dagens museums katalogpost; skill start, reise og ferdig montering."
+    },
+    {
+      "id": "source_roque_echiado",
+      "url": "https://www.e-chiado.pt/en/patrimonio/igreja-de-sao-roque/",
+      "sourceLocation": "Historisk byggeavsnitt, Afonso Álvares og Filippo Terzi",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Lokal kulturhistorisk presentasjon identifiserer arkitektenes roller og reparasjoner.",
+      "limitations": "Senere kirkebyggs startår oppgis 1566 her; andre forskningskilder daterer større utviding fra 1567."
+    },
+    {
+      "id": "source_roque_national",
+      "url": "https://museusaoroque.scml.pt/ha-um-novo-tesouro-na-cidade/",
+      "sourceLocation": "Aktuell meddelelse om klassifisering av kapellets skatt",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Museet dokumenterer samlingens omfang, enhet og status som nasjonalskatt.",
+      "limitations": "Meddelelsen er institusjonell og ikke selve fullstendige dekretteksten; lovens ordlyd er ikke gjengitt."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_roque_institusjonsendring",
+      "claim": "Jesuittkirken og den tidligere Casa Professa viser endring i religiøse institusjoners rolle og forvaltning, fra jesuittenes overtakelse til Santa Casa.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1553",
+          "end": "1905",
+          "precision": "year",
+          "rationale": "Overtakelse 1553, innvielse 1573, utvisning 1759, overdragelse 1768 og museum 1905."
+        },
+        "startPoint": "Den tidligere ermidaen ble overtatt av jesuittene i 1553.",
+        "endPoint": "Santa Casa åpnet museum for kapellets skatt i den tidligere Casa Professa i 1905.",
+        "breaks": [
+          "Større kirkebygg innviet i 1573.",
+          "Jesuittordenen ble utvist i 1759.",
+          "Kirken og Casa Professa ble overdratt i 1768."
+        ],
+        "continuities": [
+          "Kirken og de bevarte samlingene ble fortsatt del av samme stedskompleks.",
+          "Den enkle hallplanen og de mange sidekapellene opprettholdt den historiske bygningsformen."
+        ],
+        "sourceIds": [
+          "source_roque_museum",
+          "source_roque_reg",
+          "source_roque_mwnf",
+          "source_roque_echiado"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Companhia de Jesus",
+          "roleOrInterest": "Overtok kapellet og organiserte kirkens liturgiske funksjon.",
+          "powerPosition": "Religiøs institusjon med ansvar for kirkens bruk frem til ordensopphøret i Portugal.",
+          "sourceIds": [
+            "source_roque_museum",
+            "source_roque_mwnf"
+          ]
+        },
+        {
+          "name": "Kongelige myndigheter",
+          "roleOrInterest": "Besluttet overdragelsen etter ordensutvisningen.",
+          "powerPosition": "Formell myndighet til å overføre bygninger og eiendeler til en annen institusjon.",
+          "sourceIds": [
+            "source_roque_mwnf",
+            "source_roque_museum"
+          ]
+        },
+        {
+          "name": "Santa Casa da Misericórdia",
+          "roleOrInterest": "Overtok kirken og samlingene og utviklet museet.",
+          "powerPosition": "Institusjonell forvaltning og bevaring av offentlig kulturarv.",
+          "sourceIds": [
+            "source_roque_museum"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Ordensutvisningen og kongelig overdragelse endret hvem som kunne forvalte kirke og kunst; museets forvaltning videreførte ikke jesuittordenens myndighet.",
+        "sourceIds": [
+          "source_roque_museum",
+          "source_roque_reg",
+          "source_roque_mwnf",
+          "source_roque_echiado"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_roque_museum",
+          "source_roque_reg",
+          "source_roque_mwnf",
+          "source_roque_echiado"
+        ],
+        "comparison": "Museets tidslinje gir 1573, 1768 og 1905; den kunsthistoriske katalogen klargjør 1553 og 1759; registeret dokumenterer den bevarte kirkearkitekturen.",
+        "contradictionsOrSilences": "Kildene oppgir ulike åpnings- og utbyggingsfaser, og den eldre canonical-årsverdien 1565 har ikke presis støtte som innvielse.",
+        "conclusionLimits": "1573 brukes som dokumentert innvielse, ikke som påstått startår for alle byggearbeider."
+      },
+      "comparativeScale": {
+        "localFinding": "Den gamle Casa Professa og kirken har skiftet institusjonell eier og bruksfunksjon.",
+        "widerContext": "Kongelige myndigheters forhold til religiøse ordener og senere museumsforvaltning viser skiftende institusjonsmakt i Portugal.",
+        "scale": "national",
+        "sourceIds": [
+          "source_roque_museum",
+          "source_roque_reg",
+          "source_roque_mwnf",
+          "source_roque_echiado"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Utvisningen i 1759 og overdragelsen i 1768 er dokumenterte vendepunkter; de skiller religiøs ordensbruk fra den senere forvaltningen.",
+        "alternativeExplanations": [
+          "Museumsåpning i 1905 var en egen institusjonell endring, ikke en direkte følge i samme år som utvisningen.",
+          "Den bevarte kirkearkitekturen viser også kontinuitet på tross av eierskiftet."
+        ],
+        "uncertainty": "Kildene fastslår ikke en eneste udiskutabel dato for start av den større kirken eller alle politiske motiver.",
+        "sourceIds": [
+          "source_roque_museum",
+          "source_roque_reg",
+          "source_roque_mwnf",
+          "source_roque_echiado"
+        ]
+      }
+    },
+    {
+      "id": "case_roque_kapell_og_samling",
+      "claim": "Kongelig bestilling, internasjonale verksteder og en fremdeles sammenhengende samling gjør kapellet og dets skatt til et dokumentert eksempel på kunstpatronasje og kulturminnebevaring.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1742",
+          "end": "2026",
+          "precision": "year",
+          "rationale": "Bestilling 1742, reise 1747, ferdig montering 1752 og aktuell bevaringsstatus i 2026."
+        },
+        "startPoint": "João V bestilte kapellet hos Vanvitelli og Salvi i Roma i 1742.",
+        "endPoint": "Kirke, modell og den sammenhengende samlingen er bevart og museet dokumenterer klassifisering av kapellets skatt.",
+        "breaks": [
+          "Alteret ble viet i Roma før sjøtransport i 1747.",
+          "Montering i Lisboa ble ferdigstilt i 1752 etter kongens død.",
+          "Museet åpnet i 1905 og skattens status omtales særskilt i nyere meddelelse."
+        ],
+        "continuities": [
+          "De kunstneriske elementene ble montert i kirken for den funksjonen bestillingen hadde.",
+          "Modell og tilhørende liturgiske gjenstander vitner om samme prosjekt."
+        ],
+        "sourceIds": [
+          "source_roque_museum",
+          "source_roque_reg",
+          "source_roque_model",
+          "source_roque_chapel",
+          "source_roque_mwnf",
+          "source_roque_national"
+        ]
+      },
+      "actors": [
+        {
+          "name": "João V",
+          "roleOrInterest": "Bestilte et kongelig kapell og kunstnerisk utstyr.",
+          "powerPosition": "Monarkens patronasje formet bestillingens omfang og kunstneriske ressurser.",
+          "sourceIds": [
+            "source_roque_chapel",
+            "source_roque_model"
+          ]
+        },
+        {
+          "name": "Luigi Vanvitelli og Nicola Salvi",
+          "roleOrInterest": "Ledet den romerske arkitektur- og kunstbestillingen.",
+          "powerPosition": "Faglig design og samordning av verkstedenes arbeid.",
+          "sourceIds": [
+            "source_roque_chapel",
+            "source_roque_model"
+          ]
+        },
+        {
+          "name": "Museu de São Roque",
+          "roleOrInterest": "Forvalter og katalogiserer den bevarte modellen og skatten.",
+          "powerPosition": "Har ansvar for bevaring og tolkning av samlingens sammenheng.",
+          "sourceIds": [
+            "source_roque_model",
+            "source_roque_national",
+            "source_roque_museum"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "En stor bestilling ble utformet og produsert utenfor Portugal, transportert og montert i kirken; verkstedsarbeid og liturgiske behov var del av samme prosjekt.",
+        "sourceIds": [
+          "source_roque_museum",
+          "source_roque_reg",
+          "source_roque_model",
+          "source_roque_chapel",
+          "source_roque_mwnf",
+          "source_roque_national"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_roque_reg",
+          "source_roque_model",
+          "source_roque_mwnf",
+          "source_roque_museum"
+        ],
+        "comparison": "Museets rom- og katalogbeskrivelse etablerer arkitekter, 1747-transport og 1752-montering; kulturarvregisteret dokumenterer interiørets materialer og den kunsthistoriske katalogen tolkning og bestillingsfaser.",
+        "contradictionsOrSilences": "Kunsthistorisk katalog skiller en bestilling i 1740 og innvielse i 1750, mens eierens nyere katalog gir 1742 engasjement og 1752 ferdig montering. Ingen direkte dokumentasjon av eksakt finansieringskjede.",
+        "conclusionLimits": "1747 kan ikke behandles som ferdig montering i Lisboa. Modellen kan ha tjent godkjenning eller montering, men dens nøyaktige funksjon er ikke sikker."
+      },
+      "comparativeScale": {
+        "localFinding": "Kapellet og modellen dokumenterer en kunstbestilling som reiste mellom Roma og Lisboa.",
+        "widerContext": "Kongelig europeisk kunstpatronasje knyttet verksteder, materialer, spesialkunnskap og liturgisk bruk sammen over landegrensene.",
+        "scale": "european",
+        "sourceIds": [
+          "source_roque_museum",
+          "source_roque_reg",
+          "source_roque_model",
+          "source_roque_chapel",
+          "source_roque_mwnf",
+          "source_roque_national"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Bestillingen og den dokumenterte produksjons- og transportrekkefølgen forklarer kapellets romerske håndverksuttrykk og portugisiske plassering.",
+        "alternativeExplanations": [
+          "Kongelig representasjon og gudstjenestens materielle behov var begge relevante for bestillingen.",
+          "Klassifisering og museets senere forvaltning er en separat historisk bevaringsprosess."
+        ],
+        "uncertainty": "Kildene dokumenterer ikke direkte en bestemt brasiliansk gull- eller diamantfinansiering; ingen slik konkret regnskapspåstand beholdes.",
+        "sourceIds": [
+          "source_roque_museum",
+          "source_roque_reg",
+          "source_roque_model",
+          "source_roque_chapel",
+          "source_roque_mwnf",
+          "source_roque_national"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Den maneristiske hallkirken med historisk tak, sidekapeller og det kongelige kapellet består; museumsbygningen er tidligere jesuittresidens.",
+    "originalSiteRelationship": "Kapellet ble skapt i Roma og montert på sin nåværende historiske plass i 1752, og modellen og skatten bevares i museet ved siden av.",
+    "sourceIds": [
+      "source_roque_museum",
+      "source_roque_reg",
+      "source_roque_chapel",
+      "source_roque_model",
+      "source_roque_national"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset tekst-, kilde- og fotoproduksjon med ni kildebaserte readiness-spørsmål; ingen ny spillquiz eller materialisert quizåpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende episode, ID og øvrige Story-koblinger beholdes; ingen separat ny kronologi- eller episodeproduksjon."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning i avgrenset tekstpakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Kontrollert eksisterende episode og historiske tidslag; ingen ny full Story eller kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "Vurdert faktum, originalfoto, språk, og to canonical Historie-koblinger som var tomme i kildefilen. Ingen nye emnedefinisjoner eller systemendringer."
+  }
+}
