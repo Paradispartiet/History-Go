@@ -59,7 +59,104 @@ const CASES = [
     current: 'Crew Hassans egen side viser nyere aktivitet, mens den uavhengige kilden dokumenterer programprofilen historisk; status behandles derfor som mixed.',
     presentStatus: 'mixed',
     outsideTemporal: 'historical',
-    outsideLimit: 'Time Out er en redaksjonell byguide, ikke en organisasjons- eller forskningskilde.'
+    outsideLimit: 'Time Out er en redaksjonell byguide, ikke en organisasjons- eller forskningskilde.',
+    ...{
+      "identity": "Crew Hassan var et selvorganisert kulturkooperativ og flerbruksarena med konserter, DJ-sett, workshops og kollektiv kulturproduksjon; aktiviteten begynte i 2004 og tidligere lokale i Anjos stengte i 2023.",
+      "canonicalIdentity": "Crew Hassan var et selvorganisert kulturkooperativ og flerbruksarena med konserter, DJ-sett, workshops og kollektiv kulturproduksjon; aktiviteten begynte i 2004 og tidligere lokale i Anjos stengte i 2023.",
+      "end": "2023",
+      "temporalRationale": "Oppstart 2004 dokumentert; tidligere Anjos-lokale stengt i juli 2023 etter fagpublikasjon, år bekreftet av Lusa og Lisboa Extinta.",
+      "milieuTemporal": "historical",
+      "milieuLocation": "Crew Hassans egen arrangements- og organisasjonsside",
+      "milieuLimit": "Egenpresentasjonen dokumenterer praksis og selvforståelse, men kan framheve positive sider og kommersielle mål. Organisasjonens historiske program er ikke dokumentasjon på dagens lokaler eller adgang.",
+      "milieuVerifiedAt": "2026-08-03",
+      "additionalSources": [
+        {
+          "id": "source_lisbon_crew_hassan_closure_lusa",
+          "url": "https://www.rtp.pt/noticias/cultura/lista-de-espacos-culturais-e-associativos-de-lisboa-em-risco-de-fechar-continua-a-crescer_n1610874",
+          "sourceLocation": "Lusa/RTP, kultur- og foreningsrom i Lisboa, 28. oktober 2024",
+          "sourceType": "reputable_secondary",
+          "perspective": "secondary",
+          "verifiedAt": "2026-12-29",
+          "temporalCoverage": "historical",
+          "provenance": "Uavhengig presseomtale av kulturrom og eiendomspress, eksplisitt år for Crew Hassan.",
+          "limitations": "Dokumenterer stenging, men ikke eksakt dato eller juridisk status."
+        },
+        {
+          "id": "source_lisbon_crew_hassan_closure_matoso",
+          "url": "https://www.ipleiria.pt/esadcr/wp-content/uploads/sites/17/2025/09/2025_Rui-Matoso.pdf#page=17",
+          "sourceLocation": "Rui Matoso, Cultural Detox, Politécnico de Leiria 2025, s. 17",
+          "sourceType": "reputable_secondary",
+          "perspective": "secondary",
+          "verifiedAt": "2026-12-29",
+          "temporalCoverage": "historical",
+          "provenance": "Fagpublikasjon, side 17, eksplisitt juli 2023.",
+          "limitations": "Oppgir måned, ikke dag; omtaler bredere eiendomspress."
+        },
+        {
+          "id": "source_lisbon_crew_hassan_closure_zabra",
+          "url": "https://lisboaextinta.com/",
+          "sourceLocation": "ZABRA, Lisboa Cultura Extinta, uavhengig kulturkart fra 2026",
+          "sourceType": "reputable_secondary",
+          "perspective": "secondary",
+          "verifiedAt": "2026-12-29",
+          "temporalCoverage": "historical",
+          "provenance": "Uavhengig kulturkart som samler stengte lokaler og historikk.",
+          "limitations": "Kartets registrering av stenging er ikke presisjonsbelegg for fysisk adgang eller koordinat."
+        }
+      ],
+      "identitySourceIds": [
+        "source_lisbon_crew_hassan_milieu",
+        "source_lisbon_crew_hassan_outside",
+        "source_lisbon_crew_hassan_closure_lusa",
+        "source_lisbon_crew_hassan_closure_matoso",
+        "source_lisbon_crew_hassan_closure_zabra"
+      ],
+      "institutionalization": "Kollektivet ble kulturkooperativ med faste lokaler; det historiske rommet i Anjos stengte i 2023.",
+      "displacementSourceIds": [
+        "source_lisbon_crew_hassan_milieu",
+        "source_lisbon_crew_hassan_outside",
+        "source_lisbon_crew_hassan_closure_lusa",
+        "source_lisbon_crew_hassan_closure_matoso",
+        "source_lisbon_crew_hassan_closure_zabra"
+      ],
+      "spaceSourceIds": [
+        "source_lisbon_crew_hassan_milieu",
+        "source_lisbon_crew_hassan_outside",
+        "source_lisbon_crew_hassan_closure_lusa",
+        "source_lisbon_crew_hassan_closure_matoso",
+        "source_lisbon_crew_hassan_closure_zabra"
+      ],
+      "changeScopeRationale": "Driftsperioden som sted: 2004–2023, ikke dato for eventuell organisatorisk oppløsning.",
+      "changeOrTurningPoint": "Et selvorganisert prosjekt ble stabilisert som kulturkooperativ med fast program og adresse.",
+      "currentOrEndPoint": "Crew Hassans tidligere lokale i Anjos ble stengt i 2023. Kilder gir ikke belegg for at den samme møteplassen er gjenåpnet; status gjelder lokalet, ikke juridisk oppløsning av organisasjonen.",
+      "changeSourceIds": [
+        "source_lisbon_crew_hassan_milieu",
+        "source_lisbon_crew_hassan_outside",
+        "source_lisbon_crew_hassan_closure_lusa",
+        "source_lisbon_crew_hassan_closure_matoso",
+        "source_lisbon_crew_hassan_closure_zabra"
+      ],
+      "current": "Crew Hassans tidligere lokale i Anjos ble stengt i 2023. Kilder gir ikke belegg for at den samme møteplassen er gjenåpnet; status gjelder lokalet, ikke juridisk oppløsning av organisasjonen.",
+      "presentStatus": "closed",
+      "presentHistoricalRelationship": "Lokalet er historisk; eventuell videre organisasjonsaktivitet på andre steder er ikke dokumentasjon på gjenåpning.",
+      "presentSourceIds": [
+        "source_lisbon_crew_hassan_closure_lusa",
+        "source_lisbon_crew_hassan_closure_matoso",
+        "source_lisbon_crew_hassan_closure_zabra"
+      ],
+      "presentCheckedAt": "2026-12-29",
+      "chronologyStories": {
+        "status": "PASS",
+        "chronologyReviewed": true,
+        "storiesReviewed": true,
+        "rationale": "Stedets historiske tidsavgrensning og den eksisterende Story er kildekontrollert og korrigert. Ingen ny chronology-post eller stedquiz åpnet."
+      },
+      "review": {
+        "reviewer": "Subkultur-fagverkredaksjon",
+        "reviewedAt": "2026-12-29",
+        "notes": "Definisjon, stemmebalanse, rommakt, representasjon, slutningsgrense og nåstatus er kontrollert. Stedsdrift korrigert til 2004–2023; ingen fysisk tilgang eller juridisk oppløsning hevdet. Story og historisk/current avgrensning samordnet med stedsteksten."
+      }
+    }
   },
   {
     placeId: 'lisbon_desterro',
@@ -85,7 +182,70 @@ const CASES = [
     stigmaRisk: 'En ren «undergrunnsklubb»-etikett kan skjule foreningsarbeid, tverrfaglighet og de formelle adgangsrammene.',
     current: 'DARC presenterer fortsatt sitt formål, programområde og støtte til skapende produksjon på egen side.',
     outsideTemporal: 'historical',
-    outsideLimit: 'Atlas Lisboa er en uavhengig bykulturpublikasjon, men omtalen er fra 2019.'
+    outsideLimit: 'Atlas Lisboa er en uavhengig bykulturpublikasjon, men omtalen er fra 2019.',
+    ...{
+      "identity": "DARC/Desterro er en medlemsbasert, tverrfaglig forening som støtter produksjon innen musikk, lyd, scenekunst og visuell kunst.",
+      "canonicalIdentity": "DARC/Desterro er en medlemsbasert, tverrfaglig forening som støtter produksjon innen musikk, lyd, scenekunst og visuell kunst.",
+      "end": "2026",
+      "temporalRationale": "Startåret følger kildene; sluttpunktet følger kontroll av nåværende eller blandet funksjon.",
+      "milieuTemporal": "current",
+      "milieuLocation": "DARC About; formål, kunstfelt og åpenhet for forslag; medlemskap og oppgitt Calçada do Desterro",
+      "milieuLimit": "Egenpresentasjonen dokumenterer praksis og selvforståelse, men kan framheve positive sider og kommersielle mål.",
+      "milieuVerifiedAt": "2026-12-29",
+      "additionalSources": [
+        {
+          "id": "source_lisbon_desterro_program_20261226",
+          "url": "https://ra.co/events/2609521",
+          "sourceLocation": "Resident Advisor – Desterro, arrangementsoppføring 26. desember 2026",
+          "sourceType": "reputable_secondary",
+          "perspective": "secondary",
+          "verifiedAt": "2026-12-29",
+          "temporalCoverage": "current",
+          "provenance": "Datofestet offentlig arrangementsoppføring dokumenterer programaktivitet i desember 2026.",
+          "limitations": "Arrangementskilden dokumenterer program, men ikke fysisk inngang eller tilgangsvilkår."
+        }
+      ],
+      "identitySourceIds": [
+        "source_lisbon_desterro_milieu",
+        "source_lisbon_desterro_outside"
+      ],
+      "institutionalization": "En eksperimentell scene er stabilisert gjennom foreningsform, medlemskap og et vedvarende produksjonsprogram.",
+      "displacementSourceIds": [
+        "source_lisbon_desterro_milieu",
+        "source_lisbon_desterro_outside"
+      ],
+      "spaceSourceIds": [
+        "source_lisbon_desterro_milieu",
+        "source_lisbon_desterro_outside"
+      ],
+      "changeScopeRationale": "Perioden følger oppstart og siste kontrollerte publiserte aktivitet.",
+      "changeOrTurningPoint": "En eksperimentell scene er stabilisert gjennom foreningsform, medlemskap og et vedvarende produksjonsprogram.",
+      "currentOrEndPoint": "Foreningen oppgir formål, medlemsbasert kulturproduksjon og Calçada do Desterro på egen side; et arrangement 26. desember 2026 er dokumentert. Dette er ikke Hospital do Desterro eller et tilbud om fri adgang.",
+      "changeSourceIds": [
+        "source_lisbon_desterro_milieu",
+        "source_lisbon_desterro_outside",
+        "source_lisbon_desterro_program_20261226"
+      ],
+      "current": "Foreningen oppgir formål, medlemsbasert kulturproduksjon og Calçada do Desterro på egen side; et arrangement 26. desember 2026 er dokumentert. Dette er ikke Hospital do Desterro eller et tilbud om fri adgang.",
+      "presentStatus": "active",
+      "presentHistoricalRelationship": "Nåværende eller siste dokumenterte drift viderefører deler av miljøfunksjonen, men organisering og adgang kan ha endret seg.",
+      "presentSourceIds": [
+        "source_lisbon_desterro_milieu",
+        "source_lisbon_desterro_program_20261226"
+      ],
+      "presentCheckedAt": "2026-12-29",
+      "chronologyStories": {
+        "status": "PASS",
+        "chronologyReviewed": true,
+        "storiesReviewed": true,
+        "rationale": "Stedets historiske tidsavgrensning og den eksisterende Story er kildekontrollert og korrigert. Ingen ny chronology-post eller stedquiz åpnet."
+      },
+      "review": {
+        "reviewer": "Subkultur-fagverkredaksjon",
+        "reviewedAt": "2026-12-29",
+        "notes": "Definisjon, stemmebalanse, rommakt, representasjon, slutningsgrense og nåstatus er kontrollert. Story og historisk/current avgrensning samordnet med stedsteksten."
+      }
+    }
   },
   {
     placeId: 'lisbon_anjos70',
@@ -730,7 +890,56 @@ const CASES = [
     presentStatus: 'closed',
     presentUsesOutside: true,
     outsideTemporal: 'current',
-    outsideLimit: 'Liveurope er et uavhengig venuesamarbeid der Musicbox var medlem; kilden dokumenterer drift og stenging, men ikke alle lokale publikumsstemmer.'
+    outsideLimit: 'Liveurope er et uavhengig venuesamarbeid der Musicbox var medlem; kilden dokumenterer drift og stenging, men ikke alle lokale publikumsstemmer.',
+    ...{
+      "identity": "Musicbox var fra 2006 til september 2025 en konsert- og klubbscene som koblet uavhengige artister, arrangører, publikum og internasjonale scenenettverk i Lisboa.",
+      "canonicalIdentity": "Musicbox var fra 2006 til september 2025 en konsert- og klubbscene som koblet uavhengige artister, arrangører, publikum og internasjonale scenenettverk i Lisboa.",
+      "end": "2025",
+      "temporalRationale": "Drift 2006 til permanent stenging 15. september 2025; senere kildekontroll er ikke driftsår.",
+      "milieuTemporal": "historical",
+      "milieuLocation": "CT Lisboa, Musicbox; arrangørens historikk, årlige konsert- og klubbprogram og rolle i musikkproduksjon",
+      "milieuLimit": "Egenpresentasjonen dokumenterer praksis og selvforståelse, men kan framheve positive sider og kommersielle mål.",
+      "milieuVerifiedAt": "2026-08-04",
+      "additionalSources": [],
+      "identitySourceIds": [
+        "source_lisbon_musicbox_milieu",
+        "source_lisbon_musicbox_outside"
+      ],
+      "institutionalization": "En uavhengig scene ble del av et europeisk venuesamarbeid; etter stengingen videreføres deler av arrangørarbeidet ved Casa Capitão.",
+      "displacementSourceIds": [
+        "source_lisbon_musicbox_milieu",
+        "source_lisbon_musicbox_outside"
+      ],
+      "spaceSourceIds": [
+        "source_lisbon_musicbox_milieu",
+        "source_lisbon_musicbox_outside"
+      ],
+      "changeScopeRationale": "Perioden følger dokumentert drift til permanent stenging 15. september 2025.",
+      "changeOrTurningPoint": "En uavhengig scene ble del av et europeisk venuesamarbeid; etter stengingen videreføres deler av arrangørarbeidet ved Casa Capitão.",
+      "currentOrEndPoint": "Musicbox stengte permanent 15. september 2025; kommende arrangementer ble flyttet, og arrangørmiljøets arbeid fortsetter andre steder.",
+      "changeSourceIds": [
+        "source_lisbon_musicbox_milieu",
+        "source_lisbon_musicbox_outside"
+      ],
+      "current": "Musicbox stengte permanent 15. september 2025; kommende arrangementer ble flyttet, og arrangørmiljøets arbeid fortsetter andre steder.",
+      "presentStatus": "closed",
+      "presentHistoricalRelationship": "Nåværende eller siste dokumenterte drift viderefører deler av miljøfunksjonen, men organisering og adgang kan ha endret seg.",
+      "presentSourceIds": [
+        "source_lisbon_musicbox_outside"
+      ],
+      "presentCheckedAt": "2026-08-04",
+      "chronologyStories": {
+        "status": "PASS",
+        "chronologyReviewed": true,
+        "storiesReviewed": true,
+        "rationale": "Stedets historiske tidsavgrensning og den eksisterende Story er kildekontrollert og korrigert. Ingen ny chronology-post eller stedquiz åpnet."
+      },
+      "review": {
+        "reviewer": "Subkultur-fagverkredaksjon",
+        "reviewedAt": "2026-12-29",
+        "notes": "Definisjon, stemmebalanse, rommakt, representasjon, slutningsgrense og nåstatus er kontrollert. Story og historisk/current avgrensning samordnet med stedsteksten."
+      }
+    }
   },
   {
     placeId: 'huset_oslo',
@@ -1388,7 +1597,7 @@ function report(config) {
       anchorType: config.anchorType,
       mainSocietyRelationship: config.relationship,
       placeObjectDistinction: config.placeObjectDistinction ?? 'Rapporten skiller det fysiske stedet, driftsorganisasjonen, arrangementene og miljøene som bruker tilbudet.',
-      temporalScope: { start: config.start, end: '2026', precision: 'year', rationale: config.temporalRationale ?? 'Startåret følger kildene; sluttpunktet følger kontroll av nåværende eller blandet funksjon.' },
+      temporalScope: { start: config.start, end: config.end ?? '2026', precision: 'year', rationale: config.temporalRationale ?? 'Startåret følger kildene; sluttpunktet følger kontroll av nåværende eller blandet funksjon.' },
       sourceIds: identitySourceIds
     },
     subcultureTopics: config.emneIds.map((emneId) => ({
@@ -1403,7 +1612,7 @@ function report(config) {
         sourceLocation: config.milieuLocation,
         sourceType: config.milieuSourceType ?? 'community_primary',
         perspective: config.milieuPerspective ?? 'milieu',
-        verifiedAt: config.verifiedAt ?? '2026-08-03',
+        verifiedAt: config.milieuVerifiedAt ?? config.verifiedAt ?? '2026-08-03',
         temporalCoverage: config.milieuTemporal ?? 'current',
         provenance: config.milieuProvenance ?? 'Miljøets eller driftsorganisasjonens egen publiserte beskrivelse og programinformasjon.',
         limitations: config.milieuLimit ?? 'Egenpresentasjonen dokumenterer praksis og selvforståelse, men kan framheve positive sider og kommersielle mål.'
@@ -1462,7 +1671,7 @@ function report(config) {
         sourceIds: config.methodSourceIds ?? [milieu, outside]
       },
       changeOverTime: {
-        scope: { start: config.start, end: '2026', precision: 'period', rationale: config.changeScopeRationale ?? 'Perioden følger oppstart og siste kontrollerte publiserte aktivitet.' },
+        scope: { start: config.start, end: config.end ?? '2026', precision: 'period', rationale: config.changeScopeRationale ?? 'Perioden følger oppstart og siste kontrollerte publiserte aktivitet.' },
         startingPoint: config.startingPoint ?? `Miljø- eller driftsformen er dokumentert fra ${config.start}.`,
         changeOrTurningPoint: config.changeOrTurningPoint ?? config.institutionalization,
         currentOrEndPoint: config.currentOrEndPoint ?? config.current,
@@ -1474,7 +1683,7 @@ function report(config) {
       status: config.presentStatus ?? 'active',
       statement: config.current,
       historicalRelationship: config.presentHistoricalRelationship ?? 'Nåværende eller siste dokumenterte drift viderefører deler av miljøfunksjonen, men organisering og adgang kan ha endret seg.',
-      checkedAt: config.verifiedAt ?? '2026-08-03',
+      checkedAt: config.presentCheckedAt ?? config.verifiedAt ?? '2026-08-03',
       sourceIds: config.presentSourceIds ?? (config.presentUsesOutside ? [outside] : [milieu])
     },
     quizOpening,
