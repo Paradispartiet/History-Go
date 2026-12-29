@@ -52,6 +52,8 @@ jobs:
         run: node --test tests/historygo-map-label-hauges-minde-browser.test.mjs
       - name: Eldorado Bokhandel and two local neighbors real map click tests
         run: node --test tests/historygo-map-label-eldorado-browser.test.mjs
+      - name: Det Vestnorske Teateret and Den Nationale Scene real map click tests
+        run: node --test tests/historygo-map-label-logen-browser.test.mjs
       - name: Export regenerated map runtime
         if: always()
         uses: actions/upload-artifact@v4
