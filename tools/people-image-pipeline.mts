@@ -276,6 +276,11 @@ function normalizedLicenseUrl(ext: any, license: string): string {
 function candidateFromMeta(e: Entry, qid: string, file: string, info: any, identity?: Identity, sourceScore = 0): Candidate | null {
   const ext = info?.extmetadata || {}; const license = cleanHtml(ext.LicenseShortName?.value || ext.UsageTerms?.value);
   const url = reqStr(info?.url); if (!url || !isAllowedLicense(license)) return null;
+  // Commons title searches also return audio, documents and broken metadata.
+  // Only actual image MIME types with finite positive dimensions enter review.
+  const mime = reqStr(info?.mime).toLowerCase();
+  const width = Number(info?.width), height = Number(info?.height);
+  if (!mime.startsWith('image/') || !Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return null;
   // An image without author/credit cannot enter a publishable candidate queue.
   // Reject it during discovery, not after an otherwise complete bulk scan.
   const creator = cleanHtml(ext.Artist?.value || ext.Credit?.value);
