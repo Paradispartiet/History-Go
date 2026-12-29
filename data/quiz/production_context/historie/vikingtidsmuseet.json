@@ -68,19 +68,19 @@
   "source_files": {
     "brief": {
       "path": "data/quiz/production_briefs/historie/vikingtidsmuseet.json",
-      "bytes": 31791,
-      "sha256": "0c9de754c240b88ed3b4fb6537fbb6038917f6c0a01a3af4e3a46aebc714ce18"
+      "bytes": 31906,
+      "sha256": "a366da1e706c4e854ddd3800262fa2a540c0ae503eb310e5cdd558bb89a26556"
     },
     "target": {
       "path": "data/places/historie/oslo/places_historie/vikingtidsmuseet.json",
-      "bytes": 16670,
-      "sha256": "f318c46a9c5633a41ede61303e3d8c0fb2c25c4188906a47d441b83ff6b0647f"
+      "bytes": 17294,
+      "sha256": "e480dc72c5a4237a72e3f832c91d2eb56a1e3da62d5c7643ce990934ba7fb44d"
     },
     "target_index": {
       "path": "data/places/places_index.json",
       "matches": 1,
-      "selection_bytes": 1336,
-      "selection_sha256": "acc0df3a9ca9e7641540ad652b5c0799355c124f3cb67e48238120e543a5410f"
+      "selection_bytes": 1390,
+      "selection_sha256": "57fd19bc5242edf5a7c390e9fe1ed01c502c94976d4f884618775b055e71e0a3"
     },
     "relations": [],
     "stories": [
@@ -105,8 +105,8 @@
       "url": "https://www.vikingtidsmuseet.no/besok/",
       "source_type": "museum_primary_institution",
       "review_status": "reviewed",
-      "reviewed_at": "2026-10-27",
-      "review_note": "Museets besøksside brukes for nåværende besøksstatus og anslått åpning, som må regnes som foreløpig og kan endres. Ikke tolk flytting av gjenstander som åpning for publikum."
+      "reviewed_at": "2026-12-29",
+      "review_note": "Besøkssiden oppga 29. desember 2026 at åpningen er planlagt i 2028, uten fastsatt dato. Flytting av gjenstander betyr ikke at museet er åpnet for publikum."
     },
     "museum": {
       "url": "https://www.vikingtidsmuseet.no/om/om-det-kommende-vikingtidsmuseet.html",
@@ -177,7 +177,7 @@
     },
     "decisions": [
       "The existing canonical Place is sufficient: do not add a second Vikingskipshuset place.",
-      "Distinguish 2021 closure, 2025/2026 relocation and expected 2027 public opening.",
+      "Distinguish 2021 closure, 2025/2026 relocation and the revised planned 2028 public opening (checked 2026-12-29; no final date).",
       "Avoid year-only question prompts."
     ],
     "knowledge_migration": "Regenerate canonical Knowledge IDs."
@@ -508,10 +508,9 @@
       "order": 19,
       "planned_phase": "final",
       "family": "context",
-      "statement": "Museet planlegger åpning sent i 2027, men understreker at datoen kan endres.",
+      "statement": "Museets besøksinformasjon oppga 29. desember 2026 at åpningen er planlagt i 2028, uten fastsatt åpningsdato.",
       "source_ids": [
-        "opening",
-        "museum"
+        "opening"
       ],
       "source_origin": "external",
       "emne_id": "em_his_spor_materialitet"
