@@ -1,0 +1,89 @@
+name: R2 – mirror 84 reviewed Lisboa project images
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/r2-lisboa-project-originals-20261229.yml'
+      - 'scripts/r2-lisboa-project-originals-20261229.py'
+      - 'scripts/r2-nature-originals-20261227.py'
+      - 'docs/R2_LISBOA_PROJECT_ORIGINALS_20261229.json'
+      - 'tests/test_r2_lisboa_project_originals_20261229.py'
+      - 'tests/r2-lisboa-project-credit.cjs'
+
+permissions:
+  contents: read
+concurrency:
+  group: r2-lisboa-project-originals-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/r2-lisboa-project-originals-20261229.yml
+            /scripts/r2-lisboa-project-originals-20261229.py
+            /scripts/r2-nature-originals-20261227.py
+            /docs/R2_LISBOA_PROJECT_ORIGINALS_20261229.json
+            /tests/test_r2_lisboa_project_originals_20261229.py
+            /tests/r2-lisboa-project-credit.cjs
+      - name: Fetch exact pinned source tree and reviewed file paths
+        run: |
+          git fetch --depth=1 --filter=blob:none origin 355fb0e2a0a2d864de2a62ad58d72d1c0b065ce3
+          python3 scripts/r2-lisboa-project-originals-20261229.py --sparse-paths > "$RUNNER_TEMP/r2-original-paths.txt"
+          git sparse-checkout add --stdin < "$RUNNER_TEMP/r2-original-paths.txt"
+      - name: Read-only exact combined originals validation
+        run: |
+          aws s3api put-object --generate-cli-skeleton input | python3 -c 'import json,sys; assert "IfNoneMatch" in json.load(sys.stdin)'
+          python3 tests/test_r2_lisboa_project_originals_20261229.py
+          node tests/r2-lisboa-project-credit.cjs
+          python3 scripts/r2-lisboa-project-originals-20261229.py --report "$RUNNER_TEMP/r2-lisboa-project-originals-inventory.json"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-lisboa-project-originals-inventory
+          path: ${{ runner.temp }}/r2-lisboa-project-originals-inventory.json
+
+  mirror:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: r2-media
+    concurrency:
+      group: r2-media-mirror-write
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/r2-lisboa-project-originals-20261229.py
+            /scripts/r2-nature-originals-20261227.py
+            /docs/R2_LISBOA_PROJECT_ORIGINALS_20261229.json
+      - name: Fetch exact pinned source tree and reviewed file paths
+        run: |
+          git fetch --depth=1 --filter=blob:none origin 355fb0e2a0a2d864de2a62ad58d72d1c0b065ce3
+          python3 scripts/r2-lisboa-project-originals-20261229.py --sparse-paths > "$RUNNER_TEMP/r2-original-paths.txt"
+          git sparse-checkout add --stdin < "$RUNNER_TEMP/r2-original-paths.txt"
+      - name: Create only missing originals and verify all 84 public objects
+        env:
+          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_EC2_METADATA_DISABLED: 'true'
+        run: python3 scripts/r2-lisboa-project-originals-20261229.py --upload --report "$RUNNER_TEMP/r2-lisboa-project-originals-verified.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-lisboa-project-originals-verified
+          path: ${{ runner.temp }}/r2-lisboa-project-originals-verified.json
