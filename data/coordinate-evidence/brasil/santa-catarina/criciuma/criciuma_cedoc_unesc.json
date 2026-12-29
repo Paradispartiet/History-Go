@@ -1,1 +1,215 @@
-{"schemaVersion":"1.0","placeId":"criciuma_cedoc_unesc","placeFile":"data/places/by/america/brazil/criciuma/places_criciuma_09/criciuma_cedoc_unesc.json","evidenceStatus":"candidate_sources_collected","coordinateDecision":"needs_geometry_source","currentCoordinate":{"lat":-28.7002,"lon":-49.4087,"r":50,"coordStatus":"invalid","coordSource":"criciuma_colocated_interior_candidate:unesc_campus","coordType":"candidate_display_marker","coordNote":"Arvet campuspunkt beholdes kun som kildehistorikk. Omtrent 82 meter fra administrasjonsbyggets kartomriss; ingen verifisert dør til rom 5. UNESC og CONARQ krever avtale for arkivkonsultasjon. Ingen kartveivisning eller fysisk innsjekk."},"identity":{"currentName":"Centro de Memória e Documentação da Unesc (CEDOC)","resolvedIdentity":"CEDOC/Unesc in Bloco Administrativo, sala 5, at the Unesc campus","identityStatus":"resolved","identityProblem":"","locatorTypeCandidate":"documentation_center","requiresSplit":false,"splitReason":"The three laboratories and Memorial Unesc form one documentation centre."},"requiredEvidence":["exact Bloco Administrativo building or entrance geometry","explicit co-located interior coordinate role for sala 5","cross-check of the active visitor route"],"evidence":[{"sourceProvider":"official_web","sourceName":"Unesc – CEDOC","sourceUrl":"https://www.unesc.net/cedoc","sourceObjectId":"unesc:cedoc:current","sourceQuality":"official_current_services_collections_and_room","finding":"Unesc identifies CEDOC, its paper, photo and audiovisual collections, three laboratories, Memorial Unesc, services and current location in Bloco Administrativo, sala 5.","canVerifyCoordinate":false,"reason":"The page resolves the active room but does not publish building geometry."},{"sourceProvider":"official_web","sourceName":"Unesc – CEDOC history","sourceUrl":"https://www.unesc.net/cedoc/sobre","sourceObjectId":"unesc:cedoc:history","sourceQuality":"official_foundation_history","finding":"Unesc documents the 2000 origin in the rescue of court records that were at risk of destruction.","canVerifyCoordinate":false,"reason":"Historical identity evidence does not provide an exact point."},{"sourceProvider":"official_web","sourceName":"CONARQ – CEDOC/Unesc","sourceUrl":"https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc","sourceObjectId":"conarq:BR-SCCEDOC-UNESC","sourceQuality":"official_archive_registry_address_and_holdings","finding":"CONARQ registers CODEARQ BR SCCEDOC/UNESC at Avenida Universitária 1105 and describes holdings, access rules and digitization.","canVerifyCoordinate":false,"reason":"The registry resolves the campus address but not the room's geometry."}],"addressCandidates":[{"sourceProvider":"official_address","address":{"street":"Avenida Universitária","number":"1105","postcode":"","city":"Criciúma","country":"BR"},"sourceUrl":"https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc","canApplyToPlace":true}],"sourceObjectCandidates":[],"geometryCandidates":[],"coordinateCandidates":[{"sourceProvider":"host_place","sourceObjectId":"place:criciuma_unesc","lat":-28.7002,"lon":-49.4087,"coordRole":"colocated_interior_candidate","canApplyToPlace":false}],"decision":{"canBecomeVerified":false,"blockedReason":"The inherited campus point is about 82m from the administrative building outline and does not establish room 5. UNESC and CONARQ describe consultation by arrangement; no verified door or exact interior anchor.","nextAction":"Confirm current building/room identity and separately document a permitted pedestrian entrance before considering a visitor anchor."},"notes":["The record represents CEDOC's active archive and laboratories, not the whole Unesc campus.","The campus remains a separate place record."],"previousCoordinate":{"lat":-28.7002,"lon":-49.4087,"r":50,"coordStatus":"needs_source","coordSource":"criciuma_colocated_interior_candidate:unesc_campus","coordType":"candidate_display_marker","coordNote":"Unesc and CONARQ resolve Avenida Universitária 1105 and the current room as Bloco Administrativo, sala 5. The displayed point is the existing campus candidate; an exact building entrance or interior anchor is still required before verification."},"physicalVisitDisabled":true,"snapshotReconciliation":{"date":"2026-12-27","source":"Exact canonical place owner; audit metadata reconciliation only; previous research snapshot retained.","canonicalOwnerBlob":"0c092796de7fc7d12600fa4ea5888c6528f82a1d","decision":"Do not change coordinates. Legacy candidate is invalid for navigation; the earlier research notes remain historical and do not establish a current building, doorway or visitor anchor. No physical access or GPS.","previousDecision":{"canBecomeVerified":false,"blockedReason":"The campus address and room are resolved, but no exact administrative-block entrance or interior anchor has been captured.","nextAction":"Resolve Bloco Administrativo geometry and document the visitor entrance for sala 5."}}}
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_cedoc_unesc",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_09/criciuma_cedoc_unesc.json",
+  "evidenceStatus": "candidate_sources_collected",
+  "coordinateDecision": "needs_geometry_source",
+  "currentCoordinate": {
+    "lat": -28.7002,
+    "lon": -49.4087,
+    "r": 50,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_colocated_interior_candidate:unesc_campus",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Arvet campuspunkt beholdes kun som kildehistorikk. Omtrent 82 meter fra administrasjonsbyggets kartomriss; ingen verifisert dør til rom 5. UNESC og CONARQ krever avtale for arkivkonsultasjon. Ingen kartveivisning eller fysisk innsjekk."
+  },
+  "identity": {
+    "currentName": "Centro de Memória e Documentação da Unesc (CEDOC)",
+    "resolvedIdentity": "CEDOC/Unesc in Bloco Administrativo, sala 5, at the Unesc campus",
+    "identityStatus": "resolved",
+    "identityProblem": "",
+    "locatorTypeCandidate": "documentation_center",
+    "requiresSplit": false,
+    "splitReason": "The three laboratories and Memorial Unesc form one documentation centre."
+  },
+  "requiredEvidence": [
+    "exact Bloco Administrativo building or entrance geometry",
+    "explicit co-located interior coordinate role for sala 5",
+    "cross-check of the active visitor route"
+  ],
+  "evidence": [
+    {
+      "sourceProvider": "official_web",
+      "sourceName": "Unesc – CEDOC",
+      "sourceUrl": "https://www.unesc.net/cedoc",
+      "sourceObjectId": "unesc:cedoc:current",
+      "sourceQuality": "official_current_services_collections_and_room",
+      "finding": "Unesc identifies CEDOC, its paper, photo and audiovisual collections, three laboratories, Memorial Unesc, services and current location in Bloco Administrativo, sala 5.",
+      "canVerifyCoordinate": false,
+      "reason": "The page resolves the active room but does not publish building geometry."
+    },
+    {
+      "sourceProvider": "official_web",
+      "sourceName": "Unesc – CEDOC history",
+      "sourceUrl": "https://www.unesc.net/cedoc/sobre",
+      "sourceObjectId": "unesc:cedoc:history",
+      "sourceQuality": "official_foundation_history",
+      "finding": "Unesc documents the 2000 origin in the rescue of court records that were at risk of destruction.",
+      "canVerifyCoordinate": false,
+      "reason": "Historical identity evidence does not provide an exact point."
+    },
+    {
+      "sourceProvider": "official_web",
+      "sourceName": "CONARQ – CEDOC/Unesc",
+      "sourceUrl": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+      "sourceObjectId": "conarq:BR-SCCEDOC-UNESC",
+      "sourceQuality": "official_archive_registry_address_and_holdings",
+      "finding": "CONARQ registers CODEARQ BR SCCEDOC/UNESC at Avenida Universitária 1105 and describes holdings, access rules and digitization.",
+      "canVerifyCoordinate": false,
+      "reason": "The registry resolves the campus address but not the room's geometry."
+    },
+    {
+      "sourceProvider": "official_web",
+      "sourceName": "Unesc – official sector directory",
+      "sourceUrl": "https://files.unesc.net/portal/capa/index/220/",
+      "sourceObjectId": "unesc:cedoc:administrative-block-room5",
+      "sourceQuality": "official_current_public_room_identity",
+      "finding": "The university CEDOC directory explicitly identifies Bloco Administrativo, sala 5; university 2025 public donation request confirms the same room.",
+      "canVerifyCoordinate": false,
+      "reason": "Shared host building and room number, not actual interior coordinates or confirmed public visitor door."
+    },
+    {
+      "sourceProvider": "official_map",
+      "sourceName": "Unesc – Mapa Campus 2018",
+      "sourceUrl": "https://www.unesc.net/portal/resources/files/213/20181/Mapasalas2018.pdf",
+      "sourceObjectId": "unesc:campus-map2018:building02",
+      "sourceQuality": "official_historical_campus_schematic",
+      "finding": "Official schematic identifies Bloco Administrativo as building 02; elongated outline matches independently named OSM host building and actual Esri aerial roof. Schematic not georeferenced.",
+      "sourceResponseSha256": "3d7c12f4721c04a2a248dd8f50ac83ad35e40d42c3e482b8391167c32213abe8",
+      "canVerifyCoordinate": false,
+      "reason": "Host building only, not interior room or visitor access."
+    },
+    {
+      "sourceProvider": "osm",
+      "sourceName": "OpenStreetMap Bloco Administrativo",
+      "sourceUrl": "https://www.openstreetmap.org/way/165665604",
+      "sourceObjectId": "osm:way:165665604",
+      "sourceQuality": "named_host_building_closed_ring",
+      "finding": "Actual named closed roof polygon version 8 with official campus map comparison and nine actual Esri aerial tile receipts; legacy point outside by approximately 81.77 m. Roof location is a host-building research candidate only.",
+      "sourceResponseSha256": "bd15ef1bdc6205826c8fa2089e3d20b00398e0d06c449b4360a766bda87c2cbd",
+      "canVerifyCoordinate": false,
+      "reason": "CEDOC is internal room 5, not the entirety of the host building. Existing collocated-place gate requires exact role and safe visitor documentation. Do not present roof centroid as CEDOC room or entrance."
+    }
+  ],
+  "addressCandidates": [
+    {
+      "sourceProvider": "official_address",
+      "address": {
+        "street": "Avenida Universitária",
+        "number": "1105",
+        "postcode": "",
+        "city": "Criciúma",
+        "country": "BR"
+      },
+      "sourceUrl": "https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-santa-catarina/centro-de-memoria-e-documentacao-cedoc-unesc",
+      "canApplyToPlace": true
+    }
+  ],
+  "sourceObjectCandidates": [],
+  "geometryCandidates": [],
+  "coordinateCandidates": [
+    {
+      "sourceProvider": "host_place",
+      "sourceObjectId": "place:criciuma_unesc",
+      "lat": -28.7002,
+      "lon": -49.4087,
+      "coordRole": "colocated_interior_candidate",
+      "canApplyToPlace": false
+    }
+  ],
+  "decision": {
+    "canBecomeVerified": false,
+    "blockedReason": "The inherited campus point is about 82m from the administrative building outline and does not establish room 5. UNESC and CONARQ describe consultation by arrangement; no verified door or exact interior anchor.",
+    "nextAction": "Confirm current building/room identity and separately document a permitted pedestrian entrance before considering a visitor anchor."
+  },
+  "notes": [
+    "The record represents CEDOC's active archive and laboratories, not the whole Unesc campus.",
+    "The campus remains a separate place record."
+  ],
+  "previousCoordinate": {
+    "lat": -28.7002,
+    "lon": -49.4087,
+    "r": 50,
+    "coordStatus": "needs_source",
+    "coordSource": "criciuma_colocated_interior_candidate:unesc_campus",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Unesc and CONARQ resolve Avenida Universitária 1105 and the current room as Bloco Administrativo, sala 5. The displayed point is the existing campus candidate; an exact building entrance or interior anchor is still required before verification."
+  },
+  "physicalVisitDisabled": true,
+  "snapshotReconciliation": {
+    "date": "2026-12-27",
+    "source": "Exact canonical place owner; audit metadata reconciliation only; previous research snapshot retained.",
+    "canonicalOwnerBlob": "0c092796de7fc7d12600fa4ea5888c6528f82a1d",
+    "decision": "Do not change coordinates. Legacy candidate is invalid for navigation; the earlier research notes remain historical and do not establish a current building, doorway or visitor anchor. No physical access or GPS.",
+    "previousDecision": {
+      "canBecomeVerified": false,
+      "blockedReason": "The campus address and room are resolved, but no exact administrative-block entrance or interior anchor has been captured.",
+      "nextAction": "Resolve Bloco Administrativo geometry and document the visitor entrance for sala 5."
+    }
+  },
+  "hostBuildingResearch": {
+    "checkedAt": "2026-12-29",
+    "scope": "Public named host roof only; not a coordinate for room 5 or a visitor door; no coordinate activation.",
+    "sourceObjectId": "osm:way:165665604",
+    "sourceObjectVersion": "8",
+    "sourceResponseSha256": "bd15ef1bdc6205826c8fa2089e3d20b00398e0d06c449b4360a766bda87c2cbd",
+    "sourceAttribution": "© OpenStreetMap contributors, ODbL",
+    "campusSchematicSha256": "3d7c12f4721c04a2a248dd8f50ac83ad35e40d42c3e482b8391167c32213abe8",
+    "roofCandidateNotApplied": {
+      "lat": -28.70105725,
+      "lon": -49.40837718,
+      "areaApproxM2": 2843.83,
+      "pointInsideRoof": true,
+      "insideBoundaryDistanceM": 13.75,
+      "oldPointOutsideByM": 81.77
+    },
+    "aerialReceipts": [
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152903/95092",
+        "sha256": "f23a6c953691f8d9654de3793b99a5fea8b425011cda2d48ed8fe5827380039b",
+        "bytes": 14235
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152903/95093",
+        "sha256": "78f856de3759740469ec93befb262a2152d14533fc9ab729f6b0b543c5c4f043",
+        "bytes": 16301
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152903/95094",
+        "sha256": "a784d9e450d289581be2aece91aabb843d0beab1a4941793d36fca62dd9d54f7",
+        "bytes": 17689
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152904/95092",
+        "sha256": "346810a3ef44406357336d4f5eb933e7b1b8edb3138cc7ec5bfda7066bac9ae6",
+        "bytes": 16572
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152904/95093",
+        "sha256": "503770ed54c8308bdc30770291e2562d6946161fb12479656fb00ac026276e23",
+        "bytes": 15382
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152904/95094",
+        "sha256": "a9e1ddfdba846e4e132a2b5760551d009e675512123548a8e2bde301e6246d82",
+        "bytes": 16500
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152905/95092",
+        "sha256": "84ad03d4cd282cb2cf151d54b020544504c304124228dddc9f0edcbf68d84817",
+        "bytes": 16973
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152905/95093",
+        "sha256": "d2aa164529b52c337781c6a6a443f7f9edda6e850d2b1598e3b104fbac5166f9",
+        "bytes": 14806
+      },
+      {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/152905/95094",
+        "sha256": "43d4d4c094624ca75ce071a01fde43c44daa94e63000073921c5a1233321db56",
+        "bytes": 17037
+      }
+    ],
+    "nextAction": "Exact archive room geometry and public visitor documentation remain unverified; CEDOC physical visits are by arrangement. No changes to current marker, access or GPS."
+  }
+}
