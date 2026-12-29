@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_igreja_de_santo_antonio",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_igreja_de_santo_antonio.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Igreja de Santo António markerer det tradisjonelle fødestedet ved Sé; nåværende kirke er et dokumentert resultat av gjenoppbyggingen etter 1755 og har nasjonalmonumentstatus.",
+    "placeRelationType": "reconstructed_site",
+    "placeRelationStatement": "Dagens kirkebygg ligger på stedet knyttet til tradisjonen og historisk kommunal funksjon; krypten er et andaktsminne, ikke et arkeologisk bevis.",
+    "temporalScope": {
+      "start": "1326",
+      "end": "2026",
+      "precision": "year",
+      "rationale": "Dokumentert bystyre og bygg, 1755, vern, bryllupstradisjon og samtidige kulturprogram."
+    },
+    "sourceIds": [
+      "source_antonio_church",
+      "source_antonio_registry",
+      "source_antonio_cathedral",
+      "source_antonio_festival"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "Bystyret var knyttet til Casa Santo António og hadde dokumentert gjenoppbyggingsrolle.",
+      "caseIds": [
+        "case_antonio_byraad_kirke"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Etter jordskjelv, arkitektur og nasjonalmonumentstatus; ulik kildeavgrensning av byggefase bevares.",
+      "caseIds": [
+        "case_antonio_byraad_kirke",
+        "case_antonio_tradisjon_og_vern"
+      ]
+    },
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Tradisjonelt fødested, krypt, kommunalt bryllupsinitiativ og bydelsidentitet skilt fra presist arkeologisk belegg.",
+      "caseIds": [
+        "case_antonio_byraad_kirke",
+        "case_antonio_tradisjon_og_vern"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_antonio_church",
+      "url": "https://stoantoniolisboa.com/index.php/igreja/",
+      "sourceLocation": "História, Exterior, Interior, Capela-mor",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Menighetens historiske presentasjon fra tidlig helligdom og bystyre til jordskjelv og gjenoppbygging.",
+      "limitations": "Tradisjonelt fødested er ikke arkeologisk bevist; dato 1812 er kirkens opplysning om gjenoppbygging, ikke eksplisitt innvielse."
+    },
+    {
+      "id": "source_antonio_registry",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70503",
+      "sourceLocation": "Nota Histórico-Artística og Proteção Decreto n.º 19 484",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Kulturminneregister daterer dagens bygning til 1767–1787 og beskriver arkitektur, interiør og vern.",
+      "limitations": "Gir ikke fullstendig dokumentasjon av alle arbeidsfaser eller forklaring på ulik sluttdato hos kirken."
+    },
+    {
+      "id": "source_antonio_cathedral",
+      "url": "https://www.sedelisboa.pt/santosetradicoes/",
+      "sourceLocation": "Santo António: fødsel og Casamentos de Santo António",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Sé beskriver helgenkult og bryllupsinitiativ 1958, opphold etter 1974 og kommunal gjenopptakelse 1997.",
+      "limitations": "Den oppgir 1191–95 i innledningen men et annet fødselsår i legendestoff; det eksakte året er usikkert."
+    },
+    {
+      "id": "source_antonio_festival",
+      "url": "https://egeac.pt/a-noite-em-que-lisboa-nao-dorme/",
+      "sourceLocation": "A noite em que Lisboa não dorme, 9.6.2026",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Kulturarrangørens 2026-program beskriver sivile vielser i rådhuset, katolske i Sé, og brudepar i Marchas Populares.",
+      "limitations": "Dette er program/forhåndsomtale, ikke uavhengig opptelling av faktisk deltakelse."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_antonio_byraad_kirke",
+      "claim": "Casa de Santo António er et dokumentert krysningspunkt mellom kommunal institusjonshistorie og religiøs minnekultur; den nåværende kirkens arkitektur ble formet av gjenoppbyggingen etter 1755.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1326",
+          "end": "1812",
+          "precision": "year",
+          "rationale": "Bystyre1326–1753, jordskjelv1755, register1767–87 og kirkens framstilling1767–1812."
+        },
+        "startPoint": "Byrådet holdt fra 1326 til i Casa de Santo António.",
+        "endPoint": "Dagens kirke ble oppført i den dokumenterte gjenoppbyggingen etter 1755.",
+        "breaks": [
+          "Byrådsfunksjon dokumentert fra 1326.",
+          "João II startet ombygging 1495.",
+          "Kommunal funksjon opphørte 1753, jordskjelvet ødela kirken 1755.",
+          "Mateus Vicente de Oliveira tegnet ny kirke med dokumenterte, men ulikt avgrensede sluttår."
+        ],
+        "continuities": [
+          "Stedet forble knyttet til Santo António-tradisjonen.",
+          "Menigheten beskriver at hovedkapellet og en trefigur overlevde jordskjelvet."
+        ],
+        "sourceIds": [
+          "source_antonio_church",
+          "source_antonio_registry"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Câmara de Lisboa",
+          "roleOrInterest": "Kommunal institusjon med historisk tilhold og bidrag til gjenoppbygging.",
+          "powerPosition": "Kommunalt organ med dokumentert institusjonell rolle.",
+          "sourceIds": [
+            "source_antonio_church"
+          ]
+        },
+        {
+          "name": "João II og Manuel I",
+          "roleOrInterest": "Kongelig initiativ og videreføring av ombygging.",
+          "powerPosition": "Monarkisk patronasje knyttet til tempelet.",
+          "sourceIds": [
+            "source_antonio_church"
+          ]
+        },
+        {
+          "name": "Mateus Vicente de Oliveira",
+          "roleOrInterest": "Arkitekt for den nye kirken etter jordskjelvet.",
+          "powerPosition": "Prosjekterende aktør.",
+          "sourceIds": [
+            "source_antonio_church",
+            "source_antonio_registry"
+          ]
+        },
+        {
+          "name": "Byens innbyggere, inkludert barn",
+          "roleOrInterest": "Deltok i pengeinnsamling til gjenoppbygging, ifølge kirkens historie.",
+          "powerPosition": "Bidragsytere uten dokumentert beslutningsmyndighet.",
+          "sourceIds": [
+            "source_antonio_church"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Stedet var både religiøst minne og kommunal institusjon; kongelig støtte, kommunalt engasjement og folkelige bidrag illustrerer konkrete ulike aktørroller i utviklingen, uten kilder om private motiver.",
+        "sourceIds": [
+          "source_antonio_church",
+          "source_antonio_registry"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_antonio_church",
+          "source_antonio_registry"
+        ],
+        "comparison": "Kirken dokumenterer kommunal funksjon, jordskjelv og innsamlingshistorie. Registeret dokumenterer arkitektur og byggeperiode 1767–1787; kirken oppgir 1767–1812.",
+        "contradictionsOrSilences": "Kildene forklarer ikke presist hva som avgrenser 1787 versus 1812. Ingen arkeologisk bevisføring for det tradisjonelle fødestedet er framlagt.",
+        "conclusionLimits": "Presenter begge dateringer som kildenes avgrensninger og 1812 som eksisterende representativt år, ikke en sikker innvielsestid."
+      },
+      "comparativeScale": {
+        "localFinding": "Krypten markerer den religiøse tradisjonen, mens kirkerommets marmor og hvelv viser det senere byggverket.",
+        "widerContext": "Stedet viser hvordan kommunale, monarkiske og religiøse institusjoner kunne samvirke i byens historiske utvikling.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_antonio_church",
+          "source_antonio_registry"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Jordskjelv og dokumentert gjenoppbygging forklarer at dagens kirke har en nyere arkitektonisk fase. Forskjellige kildedatoer krever varsom behandling.",
+        "alternativeExplanations": [
+          "Kulturminneregisterets bygningsfaser kan leses separat fra den religiøse tradisjonen.",
+          "Bystyrets institusjonelle historie er ikke identisk med helgenkultens historie."
+        ],
+        "uncertainty": "Ingen direkte historisk regnskapsanalyse eller arkeologisk bekreftelse av fødested; presis sluttfase ikke avklart.",
+        "sourceIds": [
+          "source_antonio_church",
+          "source_antonio_registry"
+        ]
+      }
+    },
+    {
+      "id": "case_antonio_tradisjon_og_vern",
+      "claim": "Santo António-kulten har blitt formidlet som religiøst minne, vern og en kommunal bryllupstradisjon knyttet til Lisboas bydelsidentitet.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1931",
+          "end": "2026",
+          "precision": "year",
+          "rationale": "Nasjonalmonument1931; bryllupstradisjon1958, opphold og gjenopptakelse1997; arrangement i2026."
+        },
+        "startPoint": "Kirken og sakristiet ble klassifisert som nasjonalmonument i 1931.",
+        "endPoint": "Bryllupsarrangøren beskrev i 2026 sammenhengen mellom rådhus, Sé og Marchas Populares.",
+        "breaks": [
+          "Nasjonalmonument 1931.",
+          "Bryllupsinitiativet startet i 1958 med sosialt formål.",
+          "Etter 1974 lå initiativet nede før kommunal gjenopptakelse i 1997.",
+          "I 2026 beskrives religiøse og sivile seremonier i forskjellige bygg."
+        ],
+        "continuities": [
+          "Helgenkulten forblir et tema ved kirken og i katedralens framstilling.",
+          "Byens kulturarrangør viser at bryllup og bydelsmarsjer fortsatt har en dokumentert sammenheng."
+        ],
+        "sourceIds": [
+          "source_antonio_church",
+          "source_antonio_registry",
+          "source_antonio_cathedral",
+          "source_antonio_festival"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Gjenopptok bryllupsinitiativet i 1997.",
+          "powerPosition": "Kommunal arrangør og forvalter av en offentlig tradisjon.",
+          "sourceIds": [
+            "source_antonio_cathedral",
+            "source_antonio_festival"
+          ]
+        },
+        {
+          "name": "Sé de Lisboa",
+          "roleOrInterest": "Katedralen beskriver den religiøse tradisjonen og er sted for katolske vielser i 2026-programmet.",
+          "powerPosition": "Religiøs institusjon med formidlings- og seremonifunksjon.",
+          "sourceIds": [
+            "source_antonio_cathedral",
+            "source_antonio_festival"
+          ]
+        },
+        {
+          "name": "Par med begrensede økonomiske ressurser",
+          "roleOrInterest": "Opprinnelig målgruppe for 1958-initiativet.",
+          "powerPosition": "Mottakere av et sosialt orientert initiativ, ikke én ensartet gruppes stemme.",
+          "sourceIds": [
+            "source_antonio_cathedral"
+          ]
+        },
+        {
+          "name": "EGEAC og Lisboas bydeler",
+          "roleOrInterest": "Kulturarrangør og deltakende nabolag beskrevet i 2026-programmet.",
+          "powerPosition": "Arrangør og lokale kulturmiljøer, ikke belegg for hver deltakers fortolkning.",
+          "sourceIds": [
+            "source_antonio_festival"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Den religiøse helgenfiguren er knyttet til en sosial kommunal tradisjon som også inngår i bydelenes kulturarrangement. Dokumentasjon av formål og program er ikke det samme som dokumentert individuell erfaring.",
+        "sourceIds": [
+          "source_antonio_church",
+          "source_antonio_registry",
+          "source_antonio_cathedral",
+          "source_antonio_festival"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_antonio_registry",
+          "source_antonio_cathedral",
+          "source_antonio_festival"
+        ],
+        "comparison": "Registeret fastslår kulturminnestatus. Sé kilden beskriver utviklingen av bryllupene; EGEAC beskriver konkret program i 2026 og skiller seremonistedene.",
+        "contradictionsOrSilences": "Katedralens fødselsdatering er ikke helt ensartet og første bryllupsdag er omtalt forskjellig av kildene. Det er ikke grunnlag for å gjette datoen eller bruk av kirken i alle senere år.",
+        "conclusionLimits": "Skill den historiske kirken og tradisjonen fra de konkrete seremonistedene i 2026; bruk år 1958 uten eksakt dag."
+      },
+      "comparativeScale": {
+        "localFinding": "Igreja de Santo António er et fysisk minnesmerke, samtidig som tradisjonen har flere urbane arenaer.",
+        "widerContext": "Kombinasjonen av offentlig kulturvern, kommunalt initiativ og bydelsprogram uttrykker hvordan religiøse symboler også kan inngå i byens kulturelle liv.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_antonio_church",
+          "source_antonio_registry",
+          "source_antonio_cathedral",
+          "source_antonio_festival"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Den tradisjonelle koblingen mellom helgenen og ekteskap er oppgitt av Sé som bakgrunn for initiativet. Det dokumenterer ikke årsaken til hver enkelt persons deltakelse.",
+        "alternativeExplanations": [
+          "Bryllupsinitiativet kan leses som sosial politikk og bykultur uavhengig av individuell tro.",
+          "Kulturminnevern og festivalprogram er ulike typer offentlig bruk av historie."
+        ],
+        "uncertainty": "Ingen individintervjuer eller statistisk undersøkelse; programmet beskriver planlagt arrangement.",
+        "sourceIds": [
+          "source_antonio_church",
+          "source_antonio_registry",
+          "source_antonio_cathedral",
+          "source_antonio_festival"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Dagens kirke har dokumenterte arkitekturtrekk fra gjenoppbyggingsfasen og senere vern. Krypten markerer et tradisjonelt fødested.",
+    "originalSiteRelationship": "Historisk sted, men ikke påstått sikker arkeologisk fødselslokalisering.",
+    "sourceIds": [
+      "source_antonio_church",
+      "source_antonio_registry"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset tekst-, kilde- og fotoproduksjon med ni kildebaserte readiness-spørsmål; ingen ny spillquiz eller materialisert quizåpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende episode, ID og øvrige Story-koblinger beholdes; ingen separat ny kronologi- eller episodeproduksjon."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning i avgrenset tekstpakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Kontrollert eksisterende episode og historiske tidslag; ingen ny full Story eller kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "Canonical historie og eksisterende effective religion override beholdes. Tre kildebelagte Historie-emner til den tidligere tomme listen; eksisterende Story og metadataår1812 uendret. Ingen ny fysisk adgang eller GPS."
+  }
+}
