@@ -31,6 +31,7 @@ type PlaceRow = JsonObject & {
   cardImage?: unknown;
   frontImage?: unknown;
   mapIllustration?: unknown;
+  mapDisplayCoordinate?: unknown;
   imageMeta?: unknown;
   hidden?: unknown;
   stub?: unknown;
@@ -54,7 +55,7 @@ type PlaceExclusions = JsonObject & {
   disabledPlaceIds?: unknown[];
 };
 const LIGHT_FIELDS = [
-  'id','name','lat','lon','r','category','subcategory_id','placeTier','micro_place_profile','year','desc','aliases','image','cardImage','frontImage','mapIllustration','imageMeta','hidden','stub','groundhopper','placeScope','mapLod','locatorType','sourceProvider','sourceObjectId','address','geocodeAccuracy','coordRole','coordType','coordStatus','coordSource','coordVerifiedAt','coordNote','sourceFile'
+  'id','name','lat','lon','r','category','subcategory_id','placeTier','micro_place_profile','year','desc','aliases','image','cardImage','frontImage','mapIllustration','mapDisplayCoordinate','imageMeta','hidden','stub','groundhopper','placeScope','mapLod','locatorType','sourceProvider','sourceObjectId','address','geocodeAccuracy','coordRole','coordType','coordStatus','coordSource','coordVerifiedAt','coordNote','sourceFile'
 ] as const;
 type LightField = (typeof LIGHT_FIELDS)[number];
 type LightPlace = Partial<Record<LightField, unknown>>;

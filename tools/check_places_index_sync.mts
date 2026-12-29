@@ -26,6 +26,7 @@ type PlaceRow = JsonObject & {
   cardImage?: unknown;
   frontImage?: unknown;
   mapIllustration?: unknown;
+  mapDisplayCoordinate?: unknown;
   imageMeta?: unknown;
   hidden?: unknown;
   stub?: unknown;
@@ -81,7 +82,7 @@ const LIGHT_FIELDS: LightField[] = [
   'image',
   'cardImage',
   'frontImage',
-  'mapIllustration',
+  'mapIllustration','mapDisplayCoordinate',
   'imageMeta',
   'hidden',
   'stub',

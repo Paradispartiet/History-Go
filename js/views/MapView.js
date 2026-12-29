@@ -212,15 +212,20 @@
     pendingPlaceNavigation = null;
   }
 
+  function displayCoordinateForPlace(place) {
+    return window.HGMap?.getDisplayCoordinate?.(place) || { lat: place?.lat, lon: place?.lon };
+  }
+
   /** @param {Place} place */
   function isMapCenteredOnPlace(map, place) {
+    const target = displayCoordinateForPlace(place);
     const center = map?.getCenter?.();
     const centerLon = Number(center?.lng ?? center?.lon);
     const centerLat = Number(center?.lat);
     return Number.isFinite(centerLon)
       && Number.isFinite(centerLat)
-      && Math.abs(centerLon - place.lon) <= PLACE_CENTER_TOLERANCE_DEGREES
-      && Math.abs(centerLat - place.lat) <= PLACE_CENTER_TOLERANCE_DEGREES;
+      && Math.abs(centerLon - target.lon) <= PLACE_CENTER_TOLERANCE_DEGREES
+      && Math.abs(centerLat - target.lat) <= PLACE_CENTER_TOLERANCE_DEGREES;
   }
 
   function showExploreBase() {
@@ -264,7 +269,8 @@
   function navigateToPlace(place) {
     void window.HGPlaceOpen?.preload?.(place);
     const map = window.HGMap?.getMap?.() || window.MAP;
-    if (!Number.isFinite(place?.lon) || !Number.isFinite(place?.lat)) return false;
+    const target = displayCoordinateForPlace(place);
+    if (!Number.isFinite(target.lon) || !Number.isFinite(target.lat)) return false;
 
     if (!map?.flyTo) {
       cancelPendingPlaceNavigation();
@@ -282,8 +288,8 @@
     const centerLat = Number(center?.lat);
     const zoom = Number(map.getZoom?.());
     const exactCenter = Number.isFinite(centerLon) && Number.isFinite(centerLat)
-      && Math.abs(centerLon - place.lon) <= 0.000001
-      && Math.abs(centerLat - place.lat) <= 0.000001;
+      && Math.abs(centerLon - target.lon) <= 0.000001
+      && Math.abs(centerLat - target.lat) <= 0.000001;
     if (exactCenter && Number.isFinite(zoom) && zoom >= 16 && map.isMoving?.() === false) {
       cancelPendingPlaceNavigation();
       if (typeof window.openPlaceCard !== "function") return false;
@@ -318,7 +324,7 @@
     }
 
     map.flyTo({
-      center: [place.lon, place.lat],
+      center: [target.lon, target.lat],
       zoom: Math.max(map.getZoom?.() || 13, 16),
       speed: 1.1,
       essential: true

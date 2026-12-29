@@ -227,6 +227,33 @@
     return "review";
   }
 
+  // Optional, source-verified digital presentation only. Never modify place.lat/lon/r
+  // or expose the display point to the GPS/physical visit service.
+  function getDisplayCoordinate(place) {
+    const fallback = { lat: num(place?.lat), lon: num(place?.lon), trust: getCoordinateTrust(place), displayOnly: false };
+    const point = place?.mapDisplayCoordinate;
+    if (!String(place?.id || "").startsWith("lisbon_") || !point || point.displayOnly !== true) return fallback;
+    if (typeof point.lat !== "number" || typeof point.lon !== "number" ||
+        ["r", "anchors", "physicalVisitDisabled"].some(key => Object.prototype.hasOwnProperty.call(point, key)) ||
+        !["current_place", "poi", "building", "street", "square", "park", "linear_area", "institutional_area"].includes(point.locatorType) ||
+        !["rooftop", "building", "parcel", "geometric_center", "semantic_anchor"].includes(point.geocodeAccuracy) ||
+        typeof point.sourceUrl !== "string" || !/^https:\/\/[^\s]+$/.test(point.sourceUrl) ||
+        !["display_marker", "label_anchor", "building_center", "line_anchor", "area_anchor"].includes(point.coordRole) ||
+        !["verified", "verified_geometry"].includes(point.coordStatus)) return fallback;
+    const sourceIdentity = typeof point.sourceObjectId === "string" && (
+      (point.sourceProvider === "osm" && /^osm:(node|way|relation):[1-9]\d*$/.test(point.sourceObjectId)) ||
+      (point.sourceProvider === "municipality" && /^CML:[A-Za-z0-9_]+:[1-9]\d*$/.test(point.sourceObjectId))
+    );
+    if (!sourceIdentity) return fallback;
+    // Contract check on an isolated object; the old visit radius is borrowed only
+    // for validation and never written into the display metadata or the place.
+    const trust = getCoordinateTrust({ ...point, r: place.r });
+    if (trust !== "verified") return fallback;
+    if (point.geocodeAccuracy === "semantic_anchor" &&
+        (point.coordStatus !== "verified_geometry" || !["line_anchor", "area_anchor"].includes(point.coordRole))) return fallback;
+    return { lat: point.lat, lon: point.lon, trust, displayOnly: true };
+  }
+
   function lighten(hex, amount = 0.25) {
     let c = String(hex || "#000000").trim();
     if (c.startsWith("#")) c = c.slice(1);
@@ -1561,15 +1588,15 @@
     const features = [];
     for (const p of places) {
       if (favoriteViewOnly && !(window as any).HGFavoritePlaces?.has?.(p.id)) continue;
-      const coordinateTrust = getCoordinateTrust(p);
-      p.coordinateTrust = coordinateTrust;
+      const display = getDisplayCoordinate(p);
+      const coordinateTrust = display.trust;
+      p.coordinateTrust = getCoordinateTrust(p);
       if (coordinateTrust === "invalid") {
         console.warn("[HGMap] Skipping invalid place coordinate", { id: p?.id, name: p?.name });
         continue;
       }
 
-      const lat = num(p?.lat);
-      const lon = num(p?.lon);
+      const { lat, lon } = display;
 
       const isVisited = !!visited[p.id];
       const base = catColor(p.category);
@@ -1588,7 +1615,8 @@
           isAreaPlace: isAreaPlace(p) ? 1 : 0,
           mapLod: getMapLod(p),
           coordinateTrust,
-          coordinateTrustNote: coordinateTrust === "review" || coordinateTrust === "unknown" ? "Koordinat trenger kontroll" : "",
+          coordinateTrustNote: display.displayOnly ? "Digitalt kartpunkt – GPS-innsjekk uendret" : coordinateTrust === "review" || coordinateTrust === "unknown" ? "Koordinat trenger kontroll" : "",
+          ...(display.displayOnly ? { mapDisplayOnly: true } : {}),
           fill,
           border
         },
@@ -1992,6 +2020,7 @@
     setUser,
 
     getCoordinateTrust,
+    getDisplayCoordinate,
     isAreaPlace,
     getMapLod,
     badgeKeyForPlace,
