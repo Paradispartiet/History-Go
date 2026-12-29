@@ -86,10 +86,9 @@ test('Akerselva publishes only two evidenced, deduplicated People profiles', () 
     assert.ok(claims.claims.every(claim => claim.status === 'verified'));
     assert.deepEqual(validatePeopleClaimsDocument(claims, person, {claimsPath:person.claimsFile,now:new Date('2026-10-31T12:00:00Z')}), []);
   }
-  const shard3 = load('data/runtime/people-all/part-003.json');
-  const shard7 = load('data/runtime/people-all/part-007.json');
+  const allPeople = load('data/runtime/people-all.json').files.flatMap(load);
   for (const person of [graah, schou]) {
-    const entries = [...shard3, ...shard7].filter(item => item.id === person.id);
+    const entries = allPeople.filter(item => item.id === person.id);
     assert.equal(entries.length, 1, 'People global payload must not duplicate ' + person.id);
     assert.deepEqual(entries[0], person);
   }
@@ -144,9 +143,8 @@ test('Knud Graah portrait is source-backed, unmistakably a painting, and synced 
     const people = load('data/runtime/place-open/' + id + '.json').people;
     assert.deepEqual(people.find(person => person.id === graah.id), graah);
   }
-  const rows = [...Array.from({length:7},(_,i) =>
-    load('data/runtime/people-all/part-' + String(i+1).padStart(3,'0') + '.json'))]
-    .flat().filter(person => person.id === graah.id);
+  const rows = load('data/runtime/people-all.json').files.flatMap(load)
+    .filter(person => person.id === graah.id);
   assert.deepEqual(rows, [graah]);
   const civication = load('data/Civication/historyPeople_index.json').categories[graah.category]
     .find(person => person.id === graah.id);
