@@ -6,7 +6,7 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 
 // Exercise the existing real application locally, not a mock MapLibre map.
-// These seven individually source-reviewed motifs are now approved artwork.
+// These nine individually source-reviewed motifs are now approved artwork.
 const scope = new Map([
   ['myntgatakvartalet','bilder/kart/steder/myntgatakvartalet-v3.webp'],
   ['klingenberg_kino','bilder/kart/steder/klingenberg_kino-v1.webp'],
@@ -15,6 +15,8 @@ const scope = new Map([
   ['latter','bilder/kart/steder/latter-v1.webp'],
   ['chat_noir','bilder/kart/steder/chat_noir-v1.webp'],
   ['centralteatret','bilder/kart/steder/centralteatret-v1.webp'],
+  ['nordic_black_theatre_cafeteatret','bilder/kart/steder/nordic_black_theatre_cafeteatret-v1.webp'],
+  ['teater_manu','bilder/kart/steder/teater_manu-v1.webp'],
 ]);
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.woff':'font/woff'};
 const root=process.cwd();
