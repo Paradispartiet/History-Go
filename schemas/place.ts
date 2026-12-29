@@ -231,6 +231,22 @@ export interface Place {
   frontImage?: string;
   /** Dedicated local transparent landmark artwork for the map, not the PlaceCard. */
   mapIllustration?: string;
+  /** Source-verified Lisbon map/camera presentation only; never a GPS or visit anchor. */
+  mapDisplayCoordinate?: {
+    displayOnly: true;
+    lat: number;
+    lon: number;
+    locatorType: string;
+    sourceProvider: "osm" | "municipality";
+    sourceObjectId: string;
+    sourceUrl: string;
+    geocodeAccuracy: "rooftop" | "building" | "parcel" | "geometric_center" | "semantic_anchor";
+    coordRole: "display_marker" | "label_anchor" | "building_center" | "line_anchor" | "area_anchor";
+    coordType: string;
+    coordStatus: "verified" | "verified_geometry";
+    coordNote: string;
+    coordVerifiedAt?: string;
+  };
   cardImage?: string;
   popupImage?: string;
   /** Alternative public names used for search without changing canonical identity. */

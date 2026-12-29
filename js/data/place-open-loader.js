@@ -53,6 +53,16 @@
       if (Object.prototype.hasOwnProperty.call(indexed, key)) place[key] = indexed[key];
       else if (mixed) delete place[key];
     }
+    // The Lisbon map-only point belongs to the current map index, even when
+    // an otherwise matching full payload is stale. Never copy a cached point
+    // into the index or into visit/position fields.
+    if (idOf(incoming).startsWith("lisbon_")) {
+      if (Object.prototype.hasOwnProperty.call(indexed, "mapDisplayCoordinate")) {
+        place.mapDisplayCoordinate = indexed.mapDisplayCoordinate;
+      } else {
+        delete place.mapDisplayCoordinate;
+      }
+    }
     return place;
   }
 

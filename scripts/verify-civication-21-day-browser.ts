@@ -4,6 +4,21 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { nextDayViaUi } from './verify-civication-arbeidsledig-browser.js';
 
+// Min dag renders before the asynchronous shell finishes loading its LifePositions runtime.
+// A reload must use the same readiness contract as the initial navigation; waiting for
+// the primary scene alone can race the real day-21 identity assertions.
+function isThreeWeekLifeReady() {
+  const app = globalThis as any;
+  return !!app.CivicationLifestoryUI?.getCurrentSceneInfo?.()
+    && typeof app.CivicationLifestoryState?.load === 'function'
+    && typeof app.CivicationLifePositions?.getUnlockedPositions === 'function'
+    && typeof app.CivicationLifePositions?.getLifeContext === 'function'
+    && typeof app.CivicationCalendar?.getClock === 'function'
+    && typeof app.CivicationState?.getWallet === 'function'
+    && typeof app.CivicationState?.getActivePosition === 'function'
+    && typeof app.CivicationEconomyEngine?.getEconomySnapshot === 'function';
+}
+
 export default async function verifyThreeWeekLife(browser: any, origin: string, outputDir: string) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await context.newPage();
@@ -32,13 +47,7 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
 
   try {
     await page.goto(origin + '/Civication.html', { waitUntil: 'load', timeout: 90000 });
-    await page.waitForFunction(() => {
-      const app = globalThis as any;
-      return !!app.CivicationLifestoryUI?.getCurrentSceneInfo?.()
-        && !!app.CivicationLifestoryState?.load
-        && !!app.CivicationLifePositions?.getUnlockedPositions
-        && !!app.CivicationCalendar?.getClock;
-    }, null, { timeout: 90000 });
+    await page.waitForFunction(isThreeWeekLifeReady, null, { timeout: 90000 });
     const initial = await readState();
     assert.equal(initial.rolle, 'arbeidsledig', 'fresh player starts without formal work');
     assert.equal(initial.livsdag, 1, 'fresh player starts on life day 1');
@@ -98,7 +107,7 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
           const moneyBeforeReload = await readEconomy();
           const archivedChoices = snapshot.arkiv.map((row: any) => [row.sceneId, row.valgId, row.livsdag]);
           await page.reload({ waitUntil: 'load', timeout: 90000 });
-          await page.waitForFunction(() => !!(globalThis as any).CivicationLifestoryUI?.getCurrentSceneInfo?.(), null, { timeout: 90000 });
+          await page.waitForFunction(isThreeWeekLifeReady, null, { timeout: 90000 });
           const restored = await readState();
           const moneyAfterReload = await readEconomy();
           assert.deepEqual(moneyAfterReload, moneyBeforeReload,
