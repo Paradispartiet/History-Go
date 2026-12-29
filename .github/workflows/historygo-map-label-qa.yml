@@ -42,6 +42,8 @@ jobs:
         run: node --test tests/historygo-map-label-brannmuseet-browser.test.mjs
       - name: Frysja 33 and Frysja miljostasjon real map click tests
         run: node --test tests/historygo-map-label-frysja33-browser.test.mjs
+      - name: Peststotten and Gamle Deichman real map click tests
+        run: node --test tests/historygo-map-label-peststotten-browser.test.mjs
       - name: Export regenerated map runtime
         if: always()
         uses: actions/upload-artifact@v4
