@@ -140,6 +140,7 @@
     const hasCommonsLicense =
       (meta.license === "CC0" && meta.licenseUrl === "https://creativecommons.org/publicdomain/zero/1.0/") ||
       (meta.license === "CC BY 2.0" && meta.licenseUrl === "https://creativecommons.org/licenses/by/2.0/") ||
+      (meta.license === "CC BY 4.0" && meta.licenseUrl === "https://creativecommons.org/licenses/by/4.0/") ||
       (meta.license === "CC BY-SA 3.0" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/3.0/") ||
       (meta.license === "CC BY-SA 4.0" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/4.0/") ||
       (meta.license === "CC BY-SA 3.0 NO" && meta.licenseUrl === "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en") ||

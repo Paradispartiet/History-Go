@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_aqueduto_das_aguas_livres",
+  "placeFile": "data/places/by/europe/portugal/lisbon/lisbon_aqueduto_das_aguas_livres/lisbon_aqueduto_das_aguas_livres.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Aqueduto das Águas Livres er et vannforsyningssystem initiert i 1731 med monumental del ved Alcântara, vannankomst markert i 1748, flere utvidelser og vernestatus i 1910 og 2002.",
+    "placeRelationType": "historical_landscape",
+    "placeRelationStatement": "Den bevarte arkaden og systemets tilknyttede strukturer utgjør et historisk anlegg over flere kommuner; stedet representerer anlegget og ikke en påvist besøksinngang.",
+    "temporalScope": {
+      "start": "1731",
+      "end": "2002",
+      "precision": "year",
+      "rationale": "Royal order1731, commemorative arrival1748, earthquake1755, works1799/1834, later protection1910/2002."
+    },
+    "sourceIds": [
+      "source_aqua_registry",
+      "source_aqua_cnc",
+      "source_aqua_scholar",
+      "source_aqua_amadora"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "Kongelig vedtak, kommunalt initiativ, skattefinansiering og byggeledelse viser dokumentert organisering av offentlig vannforsyning.",
+      "caseIds": [
+        "case_aqueduto_byforsyning"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Dokumenterte jordskjelvskader og reparasjoner, delvis vern1910 og utvidelse2002 gir grunnlag for kildekritisk vurdering av kulturminnet.",
+      "caseIds": [
+        "case_aqueduto_jordskjelv_vern"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_aqua_registry",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70216",
+      "sourceLocation": "Nota Histórico-Artística, proteção 1910 e Decreto 5/2002",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Statlig register dokumenterer kongelig initiativ i 1731, byggeledelse, kilder ved Belas, utvikling av nettverket og juridisk vern.",
+      "limitations": "Registeret oppgir vannets ankomst mot slutten av 1740-tallet uten å gi en presis dato for alle faser; ulike lengder gjelder ulike deler."
+    },
+    {
+      "id": "source_aqua_cnc",
+      "url": "https://www.e-cultura.pt/patrimonio_item/3558",
+      "sourceLocation": "Museu da Água da EPAL – Núcleo Aqueduto das Águas Livres, história e Arco das Amoreiras",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "CNC beskriver initiativ, skattefinansiering samt minneinnskriftene som markerer ankomst i 1748.",
+      "limitations": "Teksten beskriver enkelte systemdeler og kan ikke brukes til å angi presis besøksinngang eller første vannankomst før markeringen."
+    },
+    {
+      "id": "source_aqua_scholar",
+      "url": "https://www.museuarqueologicodocarmo.arqueologos.pt/publicacoes/arqueologia_historia/serie_13/Vol_68/AH_Vol68.pdf",
+      "sourceLocation": "Bárbara Bruno, O Aqueduto das Águas Livres e o terramoto de 1755, Arqueologia & História 68 (2016), trykt s.103–109",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Forskningsartikkelen av EPAL/Museu da Água-forsker Bruno dokumenterer byggefaser, 1799/1834-avslutninger, arkivkilder om reparasjoner, tap av historisk dokumentasjon og Alcântara-delen 1740–1744.",
+      "limitations": "Artikkelen understreker manglende fullstendig dokumentasjon; begrensede skader på hoveddelen er ikke det samme som ingen skade på hele systemet."
+    },
+    {
+      "id": "source_aqua_amadora",
+      "url": "https://www.cm-amadora.pt/pt/territorio/informacao-geografica/187-conteudos/cultura/patrimonio-cultural/738-monumentos-nacionais-aqueduto-geral-das-aguas-livres.html",
+      "sourceLocation": "Monumentos Nacionais – Aqueduto Geral das Águas Livres; Decreto 5/2002",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Kommunen Amadora dokumenterer vernets utvidelse og nevner hovedanlegg og tilknyttede deler i kommunen.",
+      "limitations": "Steds- og juridisk omfang kan ikke brukes som bevis for fysisk adgang eller nåværende teknisk bruk."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_aqueduto_byforsyning",
+      "claim": "Vannforsyningsanlegget var et offentlig initiativ finansiert gjennom særskilte skatter, utviklet over flere byggefaser og knyttet til omformingen av byens offentlige rom.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1731",
+          "end": "1834",
+          "precision": "year",
+          "rationale": "Kongelig vedtak1731, dokumenterte arbeidsfaser, markering1748, systemarbeid1799 og reservoar1834."
+        },
+        "startPoint": "João Vs kongelige vedtak satte i gang ny vannforsyning.",
+        "endPoint": "System- og reservoararbeid ble avsluttet i forskjellige faser.",
+        "breaks": [
+          "Kongelig vedtak 1731 etter initiativ fra byens representant.",
+          "Ny ledelse gjennom 1730-årene og Alcântara-delen 1740–44.",
+          "Minneinnskrifter 1748 dokumenterer markering av vannets ankomst.",
+          "Ulike utvidelser og avslutninger1799/1834."
+        ],
+        "continuities": [
+          "Anleggets grunnleggende formål var vannforsyning.",
+          "Kilder, fordelingsgallerier, reservoar og offentlige fontener dannet et sammenhengende system."
+        ],
+        "sourceIds": [
+          "source_aqua_registry",
+          "source_aqua_cnc",
+          "source_aqua_scholar"
+        ]
+      },
+      "actors": [
+        {
+          "name": "João V",
+          "roleOrInterest": "Ga kongelig vedtak i 1731 og organiserte ledelsen av prosjektet.",
+          "powerPosition": "Monarkisk og institusjonell initiativtaker.",
+          "sourceIds": [
+            "source_aqua_registry",
+            "source_aqua_cnc"
+          ]
+        },
+        {
+          "name": "Cláudio Gorgel do Amaral",
+          "roleOrInterest": "Byens representant som ifølge CNC foreslo prosjektet.",
+          "powerPosition": "Kommunalt tilknyttet initiativ i det offentlige prosjektet.",
+          "sourceIds": [
+            "source_aqua_cnc"
+          ]
+        },
+        {
+          "name": "Manuel da Maia og Custódio Vieira",
+          "roleOrInterest": "Ingeniører og byggeledere i ulike faser.",
+          "powerPosition": "Prosjekterings- og byggeledelse med innflytelse over anleggets utvikling.",
+          "sourceIds": [
+            "source_aqua_registry",
+            "source_aqua_scholar"
+          ]
+        },
+        {
+          "name": "Carlos Mardel",
+          "roleOrInterest": "Leder i fasen da vannets ankomst ble markert.",
+          "powerPosition": "Arkitekt/ingeniør med ansvar i en senere byggeperiode.",
+          "sourceIds": [
+            "source_aqua_registry",
+            "source_aqua_scholar"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Finansiering gjennom særskilte skatter og kongelig styring viser at byens vannforsyning forutsatte både institusjonelle beslutninger og praktisk byggeledelse. Ulike ledere og byggeperioder innebærer ikke belegg for detaljer om hver enkelt forhandling.",
+        "sourceIds": [
+          "source_aqua_registry",
+          "source_aqua_cnc",
+          "source_aqua_scholar"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_aqua_registry",
+          "source_aqua_cnc",
+          "source_aqua_scholar"
+        ],
+        "comparison": "Statlig register dokumenterer byggeledelsen og nettverket; CNC oppgir initiativ og finansiering; Bruno analyserer sammenheng mellom anlegget og offentlige rom, samt avslutningen av forskjellige byggearbeider.",
+        "contradictionsOrSilences": "Ulike kilder omtaler datoer og systemlengde for forskjellige elementer. 1748 er dokumentert gjennom minneinnskrifter, men ikke belegg for at alle delsystemer ble ferdige samtidig. Ikke samle ulike lengder til én fysisk linje.",
+        "conclusionLimits": "Beskriv dokumenterte institusjoner, byggefaser og urban betydning; ikke hevde full dekning av byen, presis effekt på folkehelsen eller én samlet innvielsesdato."
+      },
+      "comparativeScale": {
+        "localFinding": "Akvedukt, kildeanlegg, fontener og reservoar kan leses som deler av byens historiske vannforsyning.",
+        "widerContext": "Den offentlige organiseringen av vannforsyning viser hvordan tidligmoderne urbane behov kunne knyttes til nasjonale og kommunale institusjoner.",
+        "scale": "national",
+        "sourceIds": [
+          "source_aqua_registry",
+          "source_aqua_cnc",
+          "source_aqua_scholar"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Byggeledelse, finansiering og det dokumenterte nettverket etablerer et konkret grunnlag for å forstå forsyningsanleggets utvikling. Den historiske forbindelsen til byrom er kildedokumentert, ikke en målt effekt av tiltaket alene.",
+        "alternativeExplanations": [
+          "Prosjektet kan også undersøkes gjennom ingeniørhistorie og arkitektur, ikke bare styresett.",
+          "Byrommenes utvikling kan ha andre samtidige økonomiske og sosiale forklaringer."
+        ],
+        "uncertainty": "Ingen fullstendig finansregnskap eller data om husholdningenes vannforbruk; ingen eksakte nåværende tilgangs- eller tekniske påstander.",
+        "sourceIds": [
+          "source_aqua_registry",
+          "source_aqua_cnc",
+          "source_aqua_scholar"
+        ]
+      }
+    },
+    {
+      "id": "case_aqueduto_jordskjelv_vern",
+      "claim": "Forskningen på jordskjelvet i 1755 viser at anleggets monumentale buerekke i Alcântara overlevde med begrensede skader, mens andre deler av nettverket krevde reparasjoner; senere kulturminnevern omfatter den historiske helheten.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1755",
+          "end": "2002",
+          "precision": "year",
+          "rationale": "Jordskjelv1755, dokumenterte etterarbeider, vern1910, utvidelse2002."
+        },
+        "startPoint": "Jordskjelvet rammet byen og enkelte deler av vannforsyningssystemet.",
+        "endPoint": "Kulturminnevernet ble utvidet i 2002 til systemet med tilknyttede strukturer.",
+        "breaks": [
+          "Jordskjelv og brann 1755, tap av historiske dokumenter.",
+          "Reparasjonsopplysninger dokumenterer skader i flere deler.",
+          "Delvis nasjonalmonumentstatus 1910.",
+          "Vernet ble utvidet gjennom Decreto 5/2002."
+        ],
+        "continuities": [
+          "Den monumentale buerekken i Alcântara overlevde og forble en synlig del av systemet.",
+          "Historiske materielle spor og dokumentbasert forskning gir flere former for etterprøvbarhet."
+        ],
+        "sourceIds": [
+          "source_aqua_registry",
+          "source_aqua_scholar",
+          "source_aqua_amadora"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Byens byggeforvaltning",
+          "roleOrInterest": "Historiske dokumenter registrerer etterarbeider og reparasjoner.",
+          "powerPosition": "Institusjonell gjennomføring av vedlikehold og gjenoppbygging.",
+          "sourceIds": [
+            "source_aqua_scholar"
+          ]
+        },
+        {
+          "name": "Bárbara Bruno",
+          "roleOrInterest": "Forsker ved Museu da Água som analyserer dokumentasjonen om jordskjelv og skader.",
+          "powerPosition": "Forsknings- og formidlingsrolle med tydelig redegjørelse for kunnskapshull.",
+          "sourceIds": [
+            "source_aqua_scholar"
+          ]
+        },
+        {
+          "name": "Portugisiske kulturminnemyndigheter",
+          "roleOrInterest": "Vernet akvedukt og Mãe d’Água i 1910 og utvidet vernet i 2002.",
+          "powerPosition": "Statlig verneautoritet.",
+          "sourceIds": [
+            "source_aqua_registry",
+            "source_aqua_amadora"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Den populære fortellingen om en struktur som overlevde jordskjelvet må nyanseres mot dokumenterte reparasjoner og tapte kilder. Juridisk vern av nettverket er en senere beslutning og betyr ikke fysisk adgang.",
+        "sourceIds": [
+          "source_aqua_registry",
+          "source_aqua_scholar",
+          "source_aqua_amadora"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_aqua_registry",
+          "source_aqua_scholar",
+          "source_aqua_amadora"
+        ],
+        "comparison": "Brunos fagartikkel gir primærkildenære opplysninger om reparasjoner og arkivtap; nasjonalt register og kommunen dokumenterer formelt vern og geografisk omfang. Artikkelen skiller hovedbuenes bevaring fra nettverkets faktiske skader.",
+        "contradictionsOrSilences": "Kildene gir ikke komplett skadeinventar; fravær av en reparasjonspost er ikke sikkert bevis på at en del aldri ble skadet. Vernet er ikke adgangsbevis.",
+        "conclusionLimits": "Formidle få skader på Alcântara-delen, reparasjoner i andre deler og tydelig avgrenset juridisk vern. Ikke hevde at hele anlegget forble uskadd."
+      },
+      "comparativeScale": {
+        "localFinding": "Alcântara-delen og andre kulturminneelementer gir en synlig sammenheng med byens vannforsyningshistorie.",
+        "widerContext": "Faglig etterkontroll viser betydningen av å skille ikoniske materielle spor fra historiske dokumenter og senere vernebeslutninger.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_aqua_registry",
+          "source_aqua_scholar",
+          "source_aqua_amadora"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Jordskjelvet forårsaket både skade på systemdeler og tap av kilder; forskningsartikkelen dokumenterer reparasjoner. Senere vern dokumenteres som selvstendig juridisk status, ikke årsakssammenheng til en enkelt hendelse.",
+        "alternativeExplanations": [
+          "Den bevarte monumentale arkaden kan betraktes som ingeniør- og arkitekturhistorie uten at dette alene fastslår tilstanden i andre deler.",
+          "Kulturminnevern og historisk gjenoppbygging er forskjellige former for bevaring."
+        ],
+        "uncertainty": "Ingen komplett rekonstruksjon av alle skader eller dagens adgang. Ingen fysiske etterkontroller.",
+        "sourceIds": [
+          "source_aqua_registry",
+          "source_aqua_scholar",
+          "source_aqua_amadora"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Akveduktens monumentale Alcântara-delen og andre historiske elementer er bevart i et nettverk av vannforsyningsstrukturer, med dokumenterte endringer og kulturminnevern.",
+    "originalSiteRelationship": "Materielt bevart historisk system på opprinnelige steder, men ingen påstand om nøyaktig besøksanker eller dagens adgang.",
+    "sourceIds": [
+      "source_aqua_registry",
+      "source_aqua_scholar",
+      "source_aqua_amadora"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset tekst-, kilde- og fotoproduksjon med ni kildebaserte readiness-spørsmål; ingen ny spillquiz eller materialisert quizåpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende episode, ID og øvrige Story-koblinger beholdes; ingen separat ny kronologi- eller episodeproduksjon."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning i avgrenset tekstpakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Kontrollert eksisterende episode og historiske tidslag; ingen ny full Story eller kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "Begge eksisterende Historie-emner og to By-emner bevart; canonical By beholdes. År1748 markering av vannets ankomst, ikke presis byggestart. Ingen GPS/koordinater/adgang. Ikke aktiv quiz eller ny Story."
+  }
+}

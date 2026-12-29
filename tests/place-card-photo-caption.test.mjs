@@ -110,3 +110,24 @@ for (const [place,field,license,terms] of [
   assert.equal(viewerCredit(place,field,'https://history.invalid/other.webp'),null);
  });
 }
+
+// Source-verified Lisbon bridge original: CC BY 4.0, distinct from BY-SA 4.0.
+const lisbonBridge=JSON.parse(fs.readFileSync('data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_ponte_25_de_abril.json','utf8'));
+test('CC BY 4.0 documentary original exposes exact licence terms, and rejects mismatched provenance',()=>{
+ const meta=lisbonBridge.imageMeta;
+ assert.equal(meta.license,'CC BY 4.0');
+ const c=viewerCredit(lisbonBridge);
+ assert.ok(c);
+ assert.equal(c.source,new URL(meta.sourcePage).href);
+ assert.equal(c.licenseUrl,'https://creativecommons.org/licenses/by/4.0/');
+ assert.equal(c.license,meta.license);
+ assert.equal(c.transformation,meta.transformation);
+ for(const patch of [
+  {licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
+  {licenseUrl:'https://creativecommons.org/licenses/by/4.0/?fake=1'},
+  {sourcePage:'https://commons.wikimedia.org.evil.example/wiki/File:Fake.jpg'},
+  {sourcePage:meta.sourcePage+'?fake=1'},
+  {assetType:'illustration'}, {creator:''}, {credit:'unrelated'}, {transformation:''}
+ ]) assert.equal(viewerCredit({...lisbonBridge,imageMeta:{...meta,...patch}}),null,JSON.stringify(patch));
+ assert.equal(viewerCredit(lisbonBridge,'image','https://history.invalid/other.webp'),null);
+});
