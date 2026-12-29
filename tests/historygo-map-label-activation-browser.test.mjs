@@ -45,7 +45,12 @@ test('reviewed gold artwork opens the exact PlaceCard from real app map on mobil
           await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true&&window.HGMap?.getMap?.()&&document.getElementById('placeCard')?.dataset.currentPlaceId==='oslo_prosjektrom',null,{timeout:60000});
           for(const [id,art] of scope) {
             const row=rows.find(r=>r.id===id);assert.ok(row);
-            await page.locator('#pcClose').click({timeout:15000});
+            // The live PlaceCard no longer renders the legacy #pcClose element.
+            // Use the real collapse API only as test setup; the map target itself
+            // still receives a genuine Playwright tap/click below.
+            await page.waitForFunction(()=>typeof window.collapsePlaceCard==='function',null,{timeout:15000});
+            await page.evaluate(()=>window.collapsePlaceCard());
+            await page.waitForFunction(()=>window.isPlaceCardCollapsed?.()===true,null,{timeout:15000});
             const nearby=rows.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lon)&&Math.hypot((r.lat-row.lat)*111195,(r.lon-row.lon)*111195*Math.cos(row.lat*Math.PI/180))<700);
             await page.evaluate(({nearby,row})=>{
               const map=window.HGMap.getMap();
@@ -66,7 +71,7 @@ test('reviewed gold artwork opens the exact PlaceCard from real app map on mobil
             if(view.mobile)await marker.tap({timeout:15000});else await marker.click({timeout:15000});
             await page.waitForFunction(({id,art})=>{
               const card=document.getElementById('placeCard'),img=card?.querySelector('.pc-map-logo');
-              return card?.dataset.currentPlaceId===id&&card.getAttribute('aria-hidden')!=='true'&&img?.getAttribute('src')===art&&img.complete&&img.naturalWidth>0&&!img.hidden;
+              return card?.dataset.currentPlaceId===id&&card.getAttribute('aria-hidden')!=='true'&&window.isPlaceCardCollapsed?.()===false&&img?.getAttribute('src')===art&&img.complete&&img.naturalWidth>0&&!img.hidden;
             },{id,art},{timeout:30000});
             assert.equal(await page.locator('#placeCard .pc-map-logo').count(),1);
             assert.ok((await page.locator('#pcTitle').textContent()).trim().length);
