@@ -41,16 +41,14 @@ test('reviewed gold artwork opens the exact PlaceCard from real app map on mobil
         page.on('pageerror',e=>pageErrors.push(e.message));
         await context.addInitScript(()=>{localStorage.setItem('hg_onboarding_shown_v1','1');localStorage.setItem('HG_TEST_MODE','1');localStorage.setItem('hg_lang','nb');localStorage.setItem('hg_map_marker_mode','dots');});
         try{
-          await page.goto(base+'/index.html?hgTest=1#/place/oslo_prosjektrom',{waitUntil:'domcontentloaded',timeout:60000});
-          await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true&&window.HGMap?.getMap?.()&&document.getElementById('placeCard')?.dataset.currentPlaceId==='oslo_prosjektrom',null,{timeout:60000});
+          await page.goto(base+'/index.html?hgTest=1#/map',{waitUntil:'domcontentloaded',timeout:60000});
+          await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true&&window.HGMap?.getMap?.(),null,{timeout:60000});
           for(const [id,art] of scope) {
             const row=rows.find(r=>r.id===id);assert.ok(row);
-            // The live PlaceCard no longer renders the legacy #pcClose element.
-            // Use the real collapse API only as test setup; the map target itself
-            // still receives a genuine Playwright tap/click below.
-            await page.waitForFunction(()=>typeof window.collapsePlaceCard==='function',null,{timeout:15000});
-            await page.evaluate(()=>window.collapsePlaceCard());
-            await page.waitForFunction(()=>window.isPlaceCardCollapsed?.()===true,null,{timeout:15000});
+            // Navigate through the actual map route, which hides and clears
+            // the previous PlaceCard. No synthetic card or click handler.
+            await page.evaluate(()=>window.HGAppRouter.toMap({replace:true}));
+            await page.waitForFunction(()=>location.hash==='#/map'&&(document.getElementById('placeCard')?.getAttribute('aria-hidden')==='true'||!document.getElementById('placeCard')?.dataset.currentPlaceId),null,{timeout:20000});
             const nearby=rows.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lon)&&Math.hypot((r.lat-row.lat)*111195,(r.lon-row.lon)*111195*Math.cos(row.lat*Math.PI/180))<700);
             await page.evaluate(({nearby,row})=>{
               const map=window.HGMap.getMap();
@@ -71,14 +69,14 @@ test('reviewed gold artwork opens the exact PlaceCard from real app map on mobil
             if(view.mobile)await marker.tap({timeout:15000});else await marker.click({timeout:15000});
             await page.waitForFunction(({id,art})=>{
               const card=document.getElementById('placeCard'),img=card?.querySelector('.pc-map-logo');
-              return card?.dataset.currentPlaceId===id&&card.getAttribute('aria-hidden')!=='true'&&window.isPlaceCardCollapsed?.()===false&&img?.getAttribute('src')===art&&img.complete&&img.naturalWidth>0&&!img.hidden;
+              return card?.dataset.currentPlaceId===id&&card.getAttribute('aria-hidden')!=='true'&&img?.getAttribute('src')===art&&img.complete&&img.naturalWidth>0&&!img.hidden&&img.getBoundingClientRect().width>0;
             },{id,art},{timeout:30000});
             assert.equal(await page.locator('#placeCard .pc-map-logo').count(),1);
             assert.ok((await page.locator('#pcTitle').textContent()).trim().length);
             console.log('ACTUAL_GOLD_MAP_TAP_PASS',view.tag,id,art,nearby.length);
           }
         }catch(error){
-          const diag=await page.evaluate(()=>({ready:window.__HG_APP_READY__,router:window.__HG_ROUTER_STARTED__,map:!!window.HGMap?.getMap?.(),placeId:document.getElementById('placeCard')?.dataset.currentPlaceId,markers:document.querySelectorAll('.hg-place-detail-marker').length,logos:document.querySelectorAll('.pc-map-logo').length})).catch(()=>({}));
+          const diag=await page.evaluate(()=>({ready:window.__HG_APP_READY__,router:window.__HG_ROUTER_STARTED__,map:!!window.HGMap?.getMap?.(),placeId:document.getElementById('placeCard')?.dataset.currentPlaceId,markers:document.querySelectorAll('.hg-place-detail-marker').length,logos:document.querySelectorAll('.pc-map-logo').length,hash:location.hash,cardHidden:document.getElementById('placeCard')?.getAttribute('aria-hidden'),cardClass:document.getElementById('placeCard')?.className,mapZoom:window.HGMap?.getMap?.()?.getZoom?.(),activeArt:Array.from(document.querySelectorAll('.has-place-illustration')).map(e=>e.dataset.placeId)})).catch(()=>({}));
           console.error('ACTUAL_GOLD_MAP_TAP_FAILURE',view.tag,JSON.stringify(diag),pageErrors.slice(-5));
           throw error;
         }finally{await context.close();}
