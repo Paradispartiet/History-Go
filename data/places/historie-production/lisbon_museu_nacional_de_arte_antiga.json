@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_museu_nacional_de_arte_antiga",
+  "placeFile": "data/places/kunst/europe/portugal/lisbon/places_lisbon_kunst/lisbon_museu_nacional_de_arte_antiga.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Museu Nacional de Arte Antiga er en statlig museumsinstitusjon fra 1884 i Palácio Alvor, tilpasset og fornyet over tid.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Stedet eier museumsinstitusjonen ved Palácio Alvor, ikke opprinnelsesstedene til samlingens gjenstander.",
+    "temporalScope": {
+      "start": "1834",
+      "end": "2026",
+      "precision": "year",
+      "rationale": "Forvaltningshistorie etter oppløsningen av ordenene; museoåpning1884, reorganisering1911 og 2026-gjenåpning."
+    },
+    "sourceIds": [
+      "source_mnaa_cultura",
+      "source_mnaa_annex",
+      "source_mnaa_ccdr"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Statlig forvaltning av tidligere kirkelige kunstsamlinger, gjenbruk av historisk palass og kloster og dokumentert rehabilitering viser både materielt vern og endret formidling.",
+      "caseIds": [
+        "case_mnaa_statlig_samling_1834_1911",
+        "case_mnaa_palass_rehabilitering_1940_2026"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_mnaa_cultura",
+      "url": "https://culturaportugal.gov.pt/pt/conhecer/local/mmp-locais/museu-nacional-de-arte-antiga/",
+      "sourceLocation": "Historikk, institusjon og samlingsbeskrivelse",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Offisiell kulturportal identifiserer museets åpning, samling og palass.",
+      "limitations": "Oppgitt standard åpningstid beviser ikke hvilke rom eller enkeltverk som er tilgjengelige nå."
+    },
+    {
+      "id": "source_mnaa_annex",
+      "url": "https://ffms.pt/sites/default/files/2022-08/Museu-arte-antiga.pdf#page=56",
+      "sourceLocation": "MNAA2020, trykt side 56, vedlegg III punkt 1–4",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets strategidokument redegjør for egen institusjons- og bygningshistorie.",
+      "limitations": "Retrospektiv institutionshistorie og strategiske behov, ikke opprinnelige byggekontrakter eller dagens romstatus."
+    },
+    {
+      "id": "source_mnaa_reopening",
+      "url": "https://portugal.gov.pt/gc25/comunicacao/noticias/museu-nacional-de-arte-antiga-reabre-ao-publico-e-renova-a-apresentacao-das-colecoes",
+      "sourceLocation": "Regjeringens gjenåpningsmelding 21. november 2026",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Regjeringen beskriver gjenåpningsbegivenheten og det fornyede utstillingsløpet.",
+      "limitations": "Pressemelding ved en bestemt begivenhet, ikke komplett rom- eller katalogoversikt."
+    },
+    {
+      "id": "source_mnaa_ccdr",
+      "url": "https://www.ccdr-lvt.pt/2026/11/ccdr-lvt-marca-presenca-na-reabertura-do-museu-nacional-de-arte-antiga/",
+      "sourceLocation": "Regional offentlig institusjons rapport om deltakelse ved gjenåpningen",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "CCDR LVT opplyser om egne representanter ved arrangementet og konkret rehabiliteringsomfang.",
+      "limitations": "Institusjonell gjenåpningsrapport, ikke en uavhengig evaluering av publikumsopplevelse eller oppmåling."
+    },
+    {
+      "id": "source_mnaa_prr",
+      "url": "https://recuperarportugal.gov.pt/2026/10/15/museu-nacional-de-arte-antiga-reabre-a-21-de-novembro-com-apoio-do-prr/",
+      "sourceLocation": "15. oktober 2026, rehabilitering og formidling utenfor museet",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Det offentlige PRR-programmet beskriver finansieringen og planlagt gjenåpning.",
+      "limitations": "Før åpningen; faktisk åpningsdato må bekreftes med nyere dokumentasjon."
+    },
+    {
+      "id": "source_mnaa_panorama",
+      "url": "https://baroqueart.museumwnf.org/database_item.php?id=object%3BBAR%3Bpt%3BMus12%3B41%3Bpt&pageT=N",
+      "sourceLocation": "Grande Panorama de Lisboa, samlingshistorikk",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Objektkatalogen dokumenterer tidligere erverv, visning og overføring.",
+      "limitations": "Panoramaet er én gjenstand; samlingens øvrige proveniens må dokumenteres særskilt."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_mnaa_statlig_samling_1834_1911",
+      "claim": "Overgangen fra kirkelig forvaltede kunstgjenstander til offentlig museumssamling formet MNAA som institusjon og endret hvordan kunst kunne oppbevares og fortolkes.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1834",
+          "end": "1911",
+          "precision": "year",
+          "rationale": "Oppløsning av ordener 1834, museum 1884 og reorganisering 1911."
+        },
+        "startPoint": "I 1834 ble religiøse ordener oppløst, og mye kunst gikk til statens eiendom.",
+        "endPoint": "Museet fikk sitt nåværende navn i 1911 da arkeologi og samtidskunst ble skilt ut fra den eldre kunstsamlingen.",
+        "breaks": [
+          "Museu Nacional de Belas Artes e Arqueologia åpnet i Palácio Alvor 12.06.1884.",
+          "I 1911 ble institusjonens kunstprofil reorganisert."
+        ],
+        "continuities": [
+          "Samlingene ble fortsatt ivaretatt i statlig museumsforvaltning.",
+          "Palácio Alvor forble museets bygningsmessige utgangspunkt."
+        ],
+        "sourceIds": [
+          "source_mnaa_cultura",
+          "source_mnaa_annex"
+        ]
+      },
+      "actors": [
+        {
+          "name": "De religiøse ordenene",
+          "roleOrInterest": "Hadde tidligere forvaltet mange av de kunstverkene staten overtok.",
+          "powerPosition": "Mistet institusjonell råderett ved oppløsningen av ordenene.",
+          "sourceIds": [
+            "source_mnaa_cultura"
+          ]
+        },
+        {
+          "name": "Den portugisiske staten og museumsinstitusjonen",
+          "roleOrInterest": "Overtok kunstgjenstander og organiserte en offentlig samling.",
+          "powerPosition": "Kunne fastsette nye institusjonelle rammer, navn og samlingsprofil.",
+          "sourceIds": [
+            "source_mnaa_cultura",
+            "source_mnaa_annex"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Overgangen fra religiøse brukssammenhenger til statlig samling innebærer endret myndighet over gjenstandene; organiseringen av egne kunst-, arkeologi- og samtidskunstsamlinger ga ulike faglige rammer.",
+        "sourceIds": [
+          "source_mnaa_cultura",
+          "source_mnaa_annex"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_mnaa_cultura",
+          "source_mnaa_annex",
+          "source_mnaa_panorama"
+        ],
+        "comparison": "Kulturportalen knytter etableringen til oppløsningen i 1834, mens museets strategidokument presiserer omorganisering og fysisk plassering. Objektkatalogen viser senere overføring av Lisboa-panoramaet til et annet spesialmuseum.",
+        "contradictionsOrSilences": "Kildene dokumenterer institusjonelle skifter, men ikke komplette ervervsforløp eller reaksjoner fra tidligere forvaltere.",
+        "conclusionLimits": "Institusjonshistorien er dokumentert; proveniens for hvert kunstverk må vurderes særskilt."
+      },
+      "comparativeScale": {
+        "localFinding": "Palácio Alvor ble fysisk sete for en statlig samlingsinstitusjon.",
+        "widerContext": "Omorganiseringen i 1911 viser at nasjonale kunst-, arkeologi- og moderne kunstsamlinger fikk ulike institusjonelle rammer.",
+        "scale": "national",
+        "sourceIds": [
+          "source_mnaa_cultura",
+          "source_mnaa_annex"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kulturportalen beskriver den statlige samlingsoppgaven etter oppløsningen av ordenene som historisk bakgrunn for museets etablering; reorganiseringen i 1911 endret samlingsprofilen.",
+        "alternativeExplanations": [
+          "Opprettelsen kan ikke forklares bare med overtakelsen av kirkelig kunst; den krevde også en museumsinstitusjon og bygning.",
+          "Det er ikke dokumentert at alle gjenstander fulgte den samme overføringsprosessen."
+        ],
+        "uncertainty": "Kildene gir ikke fullstendige opplysninger om individuelle gjenstandsovertakelser, konflikter eller beslutningsprosesser.",
+        "sourceIds": [
+          "source_mnaa_cultura",
+          "source_mnaa_annex",
+          "source_mnaa_panorama"
+        ]
+      }
+    },
+    {
+      "id": "case_mnaa_palass_rehabilitering_1940_2026",
+      "claim": "Ombygging av Palácio Alvor og den tilstøtende klostereiendommen viser hvordan bevaringshensyn og nye museumsfunksjoner har vært forhandlet gjennom flere utbyggingsfaser.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1940",
+          "end": "2026",
+          "precision": "year",
+          "rationale": "Prosjektet fra 1940–42 og den dokumenterte rehabiliteringen med gjenåpning i 2026."
+        },
+        "startPoint": "G. Rebello de Andrades atelier tegnet utvidelse av palasset og paviljong i 1940–42.",
+        "endPoint": "Museet gjenåpnet 21. november 2026 med 16 fornyede saler og omtrent tusen gjenstander i et nytt utstillingsløp.",
+        "breaks": [
+          "Utvidelsen innlemmet den lille kirken fra Convento de Santo Alberto.",
+          "Midlertidig stenging fra september 2025 for rehabilitering.",
+          "Gjenåpning i november 2026 etter blant annet fasade-, tak- og kapellarbeider."
+        ],
+        "continuities": [
+          "Museet bevarte Palácio Alvor som fysisk sete.",
+          "Under den siste stengingen fortsatte museumsformidling i andre institusjoner gjennom O MNAA está Aqui."
+        ],
+        "sourceIds": [
+          "source_mnaa_annex",
+          "source_mnaa_ccdr",
+          "source_mnaa_reopening",
+          "source_mnaa_prr"
+        ]
+      },
+      "actors": [
+        {
+          "name": "G. Rebello de Andrades atelier",
+          "roleOrInterest": "Utformet utvidelse til museumsfunksjoner og innlemmelse av historisk klosterkirke.",
+          "powerPosition": "Hadde ansvar for den arkitektoniske prosjekteringen, innenfor bygningens rammer.",
+          "sourceIds": [
+            "source_mnaa_annex"
+          ]
+        },
+        {
+          "name": "Museet, portugisiske kulturmyndigheter og PRR-programmet",
+          "roleOrInterest": "Forvaltet samlingene, rehabiliterte bygningen og utviklet nytt utstillingsløp.",
+          "powerPosition": "Hadde ansvar for institusjonelle og finansielle prioriteringer.",
+          "sourceIds": [
+            "source_mnaa_ccdr",
+            "source_mnaa_reopening",
+            "source_mnaa_prr"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Behov for bibliotek, auditorium og større utstillingsrom måtte forenes med historisk palass og klosterkirke; rehabilitering og museumsformidling krevde i 2025–26 midlertidig flytting av deler av publikumsarbeidet.",
+        "sourceIds": [
+          "source_mnaa_annex",
+          "source_mnaa_ccdr",
+          "source_mnaa_prr"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_mnaa_annex",
+          "source_mnaa_prr",
+          "source_mnaa_ccdr",
+          "source_mnaa_reopening"
+        ],
+        "comparison": "Museets strategidokument beskriver 1940-tallsutvidelsen, PRR-programmet beskriver finansiering og planlagt gjenåpning, mens CCDR og regjeringen bekrefter den faktiske gjenåpningen og ny utstilling.",
+        "contradictionsOrSilences": "Ingen av kildene gir komplett aktuell romplan, adgang til alle samlinger eller detaljert restaureringsmetode for alle verk.",
+        "conclusionLimits": "Dokumenterte fysiske og museale endringer er avgrenset; ingen påstand om at alle rom nå er tilgjengelige."
+      },
+      "comparativeScale": {
+        "localFinding": "Den innlemmede klosterkirken og Palácio Alvor viser konkrete spor etter tilpasning for museet.",
+        "widerContext": "Rehabilitering gjennom offentlig kulturarvsfinansiering og formidling på tvers av institusjoner viser sammenhengen mellom bygningsvern og museumsdrift.",
+        "scale": "national",
+        "sourceIds": [
+          "source_mnaa_annex",
+          "source_mnaa_ccdr",
+          "source_mnaa_prr"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Den dokumenterte mangelen på museumsrom forklarer utvidelsesprosjektet, mens rehabiliteringsprogrammet i 2025–26 ga nye bevarings- og formidlingsløsninger.",
+        "alternativeExplanations": [
+          "Bygningsvern og endring av utstillingsinnhold er to forskjellige mål, selv om de kan samordnes.",
+          "Gjenåpningens nye utstillingsløp sier ikke i seg selv når alle andre rom kan åpnes."
+        ],
+        "uncertainty": "De åpne kildene gir ikke hele beslutningsprosessen eller kontrollert oppregning av dagens tilgjengelige enkeltsamlinger.",
+        "sourceIds": [
+          "source_mnaa_annex",
+          "source_mnaa_ccdr",
+          "source_mnaa_reopening",
+          "source_mnaa_prr"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Palácio Alvor forblir museumsbygning; innlemmet klosterkirke og dokumentert rehabilitering av fasade, tak og kapell viser eldre og nyere lag.",
+    "originalSiteRelationship": "Museet er knyttet til det historiske palasset og den ombygde klostereiendommen; samlingsobjektene har forskjellige opprinnelsessteder.",
+    "sourceIds": [
+      "source_mnaa_annex",
+      "source_mnaa_cultura",
+      "source_mnaa_ccdr",
+      "source_mnaa_reopening"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset kilde- og stedstekstkorreksjon. De ni nye readiness-spørsmålene er ikke en materialisert 14-spørsmåls Historie-åpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Dokumenterte tidslag og eksisterende museumsepisode kontrollert. Ingen separat kronologi eller ny Story inngår i denne redaksjonelle pakken."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning i avgrenset tekstpakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story kontrollert; ingen ny kronologi eller Story materialisert."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "Supplerer det eksisterende ene em_his_kulturminner_bevaring-emnet med to kildebaserte caser. Ingen nye emner, koordinat eller tilgang. Faktisk gjenåpning 21.11.2026, men ikke påstand om dagens fulle tilgang."
+  }
+}
