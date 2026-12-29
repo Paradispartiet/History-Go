@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_museu_de_marinha",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_museu_de_marinha.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Museu de Marinha ble opprettet i 1863 og har holdt til ved Mosteiro dos Jerónimos siden 1962. Samlingene gir materielle kilder til navigasjon, handel, sjøfart og museumshistorie.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Dagens sted er museet ved Jerónimos, ikke opprinnelige undervisningslokaler i Arsenal da Marinha, forlisstedet ved São Julião eller det separate Aveiro-funnstedet.",
+    "temporalScope": {
+      "start": "1606",
+      "end": "2026",
+      "precision": "year",
+      "rationale": "Vrakfunn og handel fra tidlig 1600-tall formidlet av museet etablert 1863 og på dagens sted 1962, kontrollert institusjonskilder i 2026."
+    },
+    "sourceIds": [
+      "source_marinha_hist",
+      "source_marinha_1962",
+      "source_marinha_legal",
+      "source_marinha_rpm",
+      "source_marinha_present",
+      "source_marinha_deposit",
+      "source_marinha_archaeology",
+      "source_marinha_aveiro"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "Kongelig opprettelse, undervisningsformål, flytting og formell museumsakkreditering dokumenterer endring i institusjon.",
+      "caseIds": [
+        "case_marinha_institusjon_og_samlingsbevaring"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Brann, privat samling, deponering av arkeologiske objekter og faglig kildekritikk belyser bevaring og formidling.",
+      "caseIds": [
+        "case_marinha_institusjon_og_samlingsbevaring",
+        "case_marinha_indiafart_og_arkeologisk_kildekritikk"
+      ]
+    },
+    {
+      "emneId": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+      "siteSpecificRationale": "De konkrete varefunnene fra India-farten og tilhørende navigasjonsinstrumenter gir en stedsspesifikk materiell inngang til historiske handelsnettverk.",
+      "caseIds": [
+        "case_marinha_indiafart_og_arkeologisk_kildekritikk"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_marinha_hist",
+      "url": "https://cultura.marinha.pt/pt/museu/sobrenos/omuseu",
+      "sourceLocation": "O Museu: fundação, incêndio, doação Seixas e instalações",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Institusjonens historiske sammenfatning av opprinnelsen og samlingene.",
+      "limitations": "Museets egen fremstilling er retrospektiv, ikke en fullstendig uavhengig institusjonshistorie eller alle samtidige primærdokumenter."
+    },
+    {
+      "id": "source_marinha_1962",
+      "url": "https://cultura.marinha.pt/pt/museumarinha_web/multimedia_web/Paginas/os-60-anos-do-museu-de-marinha-mosteiro-dos-jeronimos.aspx",
+      "sourceLocation": "60-års historikk, midlertidige lokaler og åpning 1962",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets daterte jubileumstekst om flytting og den nye museumsbygningen.",
+      "limitations": "Begrenset til institusjonens egen historikk, ikke dagens tilstandsrapport."
+    },
+    {
+      "id": "source_marinha_legal",
+      "url": "https://files.dre.pt/2s/2022/09/181000000/0006300063.pdf",
+      "sourceLocation": "Diário da República, Despacho n.º 11237/2022, p.63, publisert 19.09.2022",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Originalt vedtak fra kulturministeren godkjenner akkreditering og innlemmelse i Rede Portuguesa de Museus. Ikrafttredelse dagen etter publisering.",
+      "limitations": "Vedtaket fastslår akkrediteringen, ikke detaljer om museets utstillingsinnhold."
+    },
+    {
+      "id": "source_marinha_rpm",
+      "url": "https://backend.museusemonumentos.pt/uploads/Ata_Encontro_de_Museus_RPM_2022_602dc09044.pdf",
+      "sourceLocation": "2022 konferanseprotokoll for Rede Portuguesa de Museus, PDF s.48",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Nasjonal museumsnettverksprotokoll med museets plassering, stiftelse og dato for akkreditering.",
+      "limitations": "Protokollen oppgir ikrafttredelsen 20.09, kunngjøringen har publiseringsdato 19.09; oppgi måned eller skill de to."
+    },
+    {
+      "id": "source_marinha_present",
+      "url": "https://cultura.marinha.pt/pt/museumarinha_web/exposicoes_web/exposicaopermanente_web",
+      "sourceLocation": "Exposição permanente: dokumenterte utstillingstemaer",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Institusjonens ordinære beskrivelse av samlingene og utstillingsdelen.",
+      "limitations": "Ikke uavhengig vurdering av kuratoriske holdninger, åpningstider eller fysisk adgang."
+    },
+    {
+      "id": "source_marinha_deposit",
+      "url": "https://cultura.marinha.pt/pt/museumarinha_web/multimedia_web/Paginas/protocolo-colaboracao-dgpc.aspx",
+      "sourceLocation": "Protokoll 22.11.2018, omtalt 05.02.2019: 279 deponerte gjenstander",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Museets daterte opplysninger om avtalen med DGPC om midlertidig deponering av arkeologiske gjenstander og utvalgte gjenstander fra India-farten.",
+      "limitations": "Omtaler vrakets identitet som etablert og bruker funnår 1994. Kildene til arkeologisk identifikasjon er mer forsiktige. Ikke bevis for endelig eierskap eller alle gjenstandenes aktuelle plassering."
+    },
+    {
+      "id": "source_marinha_archaeology",
+      "url": "https://www.museunacionalarqueologia.gov.pt/wp-content/uploads/Rot-OTRM-PT-UKCOMP.pdf",
+      "sourceLocation": "O Tempo Resgatado ao Mar, trykt s.86–87 / PDF s.44; Jorge Freire, José Bettencourt, Inês Coelho; Filipe Castro, Nuno Fonseca; objektnr.136–141",
+      "sourceType": "archaeological_report",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Katalog med utgravernes arkeologiske og historiske oppsummering av São Julião da Barra, foreløpig identifikasjon, materialkatalog og tolkningsbegrensning.",
+      "limitations": "Vrakområdet har flere overlappende funn, og forlisets dag oppgis som 14 eller 15 september 1606; identifikasjon av skroget er foreløpig."
+    },
+    {
+      "id": "source_marinha_aveiro",
+      "url": "https://cultura.marinha.pt/pt/museumarinha_web/colecoes_web/pecasemdestaque_web/Paginas/astrolabioaveiro.aspx",
+      "sourceLocation": "Astrolábio Aveiro, MM.05255: c.1575, funn 1994, skala",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Museets objektkatalog for et spesifikt portugisisk navigasjonsinstrument.",
+      "limitations": "Aveiro-instrumentet er et separat funn, ikke det samme som astrolabier fra vraket ved São Julião da Barra."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_marinha_institusjon_og_samlingsbevaring",
+      "claim": "Undervisningssamlingen fra 1863 utviklet seg gjennom brann, ny privat samling og statlig museumsakkreditering til en permanent offentlig museumsinstitusjon ved Jerónimos.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1863",
+          "end": "2022",
+          "precision": "year",
+          "rationale": "Opprettelsen i 1863, brann 1916, separasjon 1936, samling 1948, flytting 1962 og akkreditering 2022."
+        },
+        "startPoint": "Opprettelsen ved dekret i juli 1863 knyttet undervisningssamlingene til Escola Naval.",
+        "endPoint": "Det nye permanente stedet i Jerónimos ble innviet i 1962; i september 2022 ble museet akkreditert og innlemmet i det nasjonale museumsnettverket.",
+        "breaks": [
+          "Brann ødela en stor del av samlingen i 1916.",
+          "Escola Naval flyttet i 1936, og museet ble en separat institusjon.",
+          "Seixas donerte sin omfattende samling i 1948 med betingelser om egnede lokaler; i 1949 fikk museet et midlertidig palass.",
+          "De permanente lokalene ble åpnet 1962 og museet senere akkreditert i 2022."
+        ],
+        "continuities": [
+          "Overlevende gjenstander, modeller og nyere samlinger knytter periodene sammen.",
+          "Sjøfart, navigasjon og andre maritime aktiviteter er fortsatt dokumenterte museumstemaer."
+        ],
+        "sourceIds": [
+          "source_marinha_hist",
+          "source_marinha_1962",
+          "source_marinha_legal",
+          "source_marinha_rpm",
+          "source_marinha_present"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Luís I",
+          "roleOrInterest": "Opprettet museet ved dekret og knyttet det til undervisning.",
+          "powerPosition": "Konge og tidligere sjøoffiser; formell beslutningsmyndighet ved grunnleggelsen.",
+          "sourceIds": [
+            "source_marinha_hist"
+          ]
+        },
+        {
+          "name": "Henrique Maufroy de Seixas",
+          "roleOrInterest": "Donerte en samling, med betingelse om egnede utstillingslokaler.",
+          "powerPosition": "Privat samler med innflytelse på museets utvikling gjennom samlingsdonasjonen.",
+          "sourceIds": [
+            "source_marinha_hist",
+            "source_marinha_1962"
+          ]
+        },
+        {
+          "name": "Kulturministeren og DGPC",
+          "roleOrInterest": "Gjennomførte og godkjente akkreditering i 2022.",
+          "powerPosition": "Offentlig museumsforvaltning med formell myndighet til å godkjenne medlemskap i museumsnettverket.",
+          "sourceIds": [
+            "source_marinha_legal",
+            "source_marinha_rpm"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Seixas knyttet donasjonen til vilkår for egnede lokaler. Museets egen historikk beskriver dette som en grunn til flyttingen; senere offentlig akkreditering fulgte en selvstendig juridisk prosess.",
+        "sourceIds": [
+          "source_marinha_hist",
+          "source_marinha_1962",
+          "source_marinha_legal",
+          "source_marinha_rpm",
+          "source_marinha_present"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_marinha_hist",
+          "source_marinha_legal",
+          "source_marinha_rpm"
+        ],
+        "comparison": "Museets retrospektive historikk forklarer undervisningsgrunnlaget, brannen og flyttingene; den statlige museumsnettverksprotokollen dokumenterer institusjonens anerkjennelse og vedtaket bekrefter akkrediteringens rettslige grunnlag.",
+        "contradictionsOrSilences": "Museumsnettverkets dato 20. september og vedtakets publisering 19. september er forenlige fordi det fikk virkning neste dag. Museets jubileumsframstilling gir ikke uavhengige kilder til alle detaljer om 1800-tallet.",
+        "conclusionLimits": "Skille grunnleggelsen i 1863 fra dagens lokaler i 1962, og akkreditering fra faktisk endring av samling eller daglig drift."
+      },
+      "comparativeScale": {
+        "localFinding": "Museumsinstitusjonen i Jerónimos dokumenterer en omforming fra skolebasert samling til selvstendig museum.",
+        "widerContext": "I portugisisk museumshistorie kan kongelige initiativer, privat samlerarbeid og senere offentlig akkreditering bidra på ulike tidspunkter i en institusjons utvikling.",
+        "scale": "national",
+        "sourceIds": [
+          "source_marinha_hist",
+          "source_marinha_1962",
+          "source_marinha_legal",
+          "source_marinha_rpm",
+          "source_marinha_present"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Det eksplisitte donasjonsvilkåret forklarer behovet for nye lokaler. Juridisk akkreditering er dokumentert over seks tiår etter flyttingen og må ikke forstås som den samme beslutningen.",
+        "alternativeExplanations": [
+          "Brannen og skoleflyttingen var andre, selvstendige vendepunkt.",
+          "Valget av Jerónimos kan ikke forklares av donasjonsvilkåret alene; det krevde senere offentlig planlegging."
+        ],
+        "uncertainty": "Ingen fullstendig originale bygnings- eller donasjonsarkiv kontrollert; det er ikke grunnlag for å fastslå alle administrative motiver.",
+        "sourceIds": [
+          "source_marinha_hist",
+          "source_marinha_1962",
+          "source_marinha_legal",
+          "source_marinha_rpm",
+          "source_marinha_present"
+        ]
+      }
+    },
+    {
+      "id": "case_marinha_indiafart_og_arkeologisk_kildekritikk",
+      "claim": "De arkeologiske gjenstandene fra India-farten gjør handelsforbindelser materielt lesbare, samtidig som den tentative vrakidentifikasjonen krever kildekritikk.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1606",
+          "end": "2018",
+          "precision": "year",
+          "rationale": "Forlis ved begynnelsen av 1600-tallet, arkeologiske undersøkelser i 1990-årene, deponering i 2018."
+        },
+        "startPoint": "Et skip i den portugisiske India-farten forliste ved Tejo i 1606.",
+        "endPoint": "I 2018 inngikk kulturarvforvaltningen og museet en avtale om deponering av 279 gjenstander fra vrakfunnene som museet knytter til Nossa Senhora dos Mártires.",
+        "breaks": [
+          "Historisk sjøhandel etterlot gjenstander og vrakmateriale.",
+          "Undersøkelsene i São Julião da Barra tydeliggjorde behovet for å sammenholde materiell, arkeologisk og skriftlig dokumentasjon.",
+          "Deponeringen i 2018 endret hvor de 279 gjenstandene kunne formidles, ikke nødvendigvis eierskapet."
+        ],
+        "continuities": [
+          "Fysiske gjenstander gjør maritime handels- og navigasjonsforbindelser etterprøvbare.",
+          "Den skriftlige identifikasjonen forblir foreløpig selv ved senere museumspresentasjon."
+        ],
+        "sourceIds": [
+          "source_marinha_deposit",
+          "source_marinha_archaeology",
+          "source_marinha_aveiro",
+          "source_marinha_present"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Statens kulturarvforvaltning DGPC",
+          "roleOrInterest": "Deponerte arkeologiske gjenstander i Museu de Marinha gjennom avtale.",
+          "powerPosition": "Forvaltningsmyndighet over de utlånte gjenstandene, ikke dokumentert salg eller gave.",
+          "sourceIds": [
+            "source_marinha_deposit"
+          ]
+        },
+        {
+          "name": "Filipe Castro og Nuno Fonseca",
+          "roleOrInterest": "Undersøkte og tolket vrakmateriale i sammenheng med skriftlige kilder til skipshistorie.",
+          "powerPosition": "Forskere med faglig ansvar for en eksplisitt foreløpig identifikasjon og tolkning.",
+          "sourceIds": [
+            "source_marinha_archaeology"
+          ]
+        },
+        {
+          "name": "Museu de Marinha",
+          "roleOrInterest": "Forvalter og formidler de mottatte gjenstandene i sin sjøfartshistoriske sammenheng.",
+          "powerPosition": "Utstillende institusjon med formidlingsansvar, ikke nødvendigvis eier av alle gjenstandene.",
+          "sourceIds": [
+            "source_marinha_deposit",
+            "source_marinha_present"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Museets utstilling knytter vrakfunnene til det navngitte skipet, mens arkeologene uttrykkelig markerer identifikasjonen som foreløpig. Det viser hvorfor sikkerhet om gjenstanden og sikkerhet om navnet må vurderes hver for seg.",
+        "sourceIds": [
+          "source_marinha_deposit",
+          "source_marinha_archaeology",
+          "source_marinha_aveiro",
+          "source_marinha_present"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_marinha_deposit",
+          "source_marinha_archaeology",
+          "source_marinha_aveiro"
+        ],
+        "comparison": "Deponeringskilden dokumenterer 279 gjenstander og varetyper; den arkeologiske katalogen beskriver funnområdet, en foreløpig vrakidentifikasjon og registrerte objekter. Aveiro-katalogen beskriver et annet navigasjonsfunn og er ikke bevis for vrakidentiteten.",
+        "contradictionsOrSilences": "Publikasjoner bruker ulike datoer for forliset, og kildene skiller ikke alltid mellom første funn og senere undersøkelse. Deponering sier ikke at gjenstandene ble gitt til museet, og Aveiro-instrumentet skal ikke blandes med vrakmateriale.",
+        "conclusionLimits": "Bruk forlisår 1606 og forbehold om navngitt vrak; skill handelsmateriell, dokumentert deponering og separat instrumentfunn. Ikke trekk konklusjon om hele den portugisiske kolonihistorien eller dagens museumperspektiv."
+      },
+      "comparativeScale": {
+        "localFinding": "Importerte varer og instrumenter knytter dagens museumssamlinger til maritime handelsforbindelser og historisk navigasjon.",
+        "widerContext": "Portugisisk handel og oversjøisk ekspansjon inngikk i interkontinentale forbindelser mellom Europa og Asia; arkeologiske funn kan belyse deler av dette, ikke hele systemet.",
+        "scale": "global",
+        "sourceIds": [
+          "source_marinha_deposit",
+          "source_marinha_archaeology",
+          "source_marinha_aveiro",
+          "source_marinha_present"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Avtalen forklarer den dokumenterte overføringen til museet; sammenfall mellom funnområde, tidspunkt og gjenstandsmateriale støtter en tentativ identifikasjon av vraket, ikke et absolutt bevis.",
+        "alternativeExplanations": [
+          "Overlappende forlis på samme funnsted kan komplisere tilskrivningen av enkeltgjenstander.",
+          "Et instrument på samme museum kan ha en helt annen funnhistorie, som Aveiro-astrolabiet."
+        ],
+        "uncertainty": "Det er ikke dokumentert at alle de 279 gjenstandene er knyttet til et sikkert identifisert skrog eller at alle fortsatt er utstilt; kildene dokumenterer avtalen og den foreløpige tolkningen.",
+        "sourceIds": [
+          "source_marinha_deposit",
+          "source_marinha_archaeology",
+          "source_marinha_aveiro",
+          "source_marinha_present"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Den maritime institusjonen er dokumentert i sin nåværende del av Jerónimos-komplekset med museums- og samlingsfunksjoner; gjenstander er flyttet fra tidligere opprinnelses- eller funnsteder.",
+    "originalSiteRelationship": "Museet er dagens formidlingssted, ikke opprinnelig skolelokal eller vrakfunnsted. Verken tidligere marineinstitusjon eller funnsted innebærer ny adgang/GPS.",
+    "sourceIds": [
+      "source_marinha_hist",
+      "source_marinha_1962",
+      "source_marinha_present",
+      "source_marinha_deposit",
+      "source_marinha_aveiro"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset tekst-, kilde- og fotoproduksjon med ni kildebaserte readiness-spørsmål; ingen ny spillquiz eller materialisert quizåpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende episode, ID og øvrige Story-koblinger beholdes; ingen separat ny kronologi- eller episodeproduksjon."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning i avgrenset tekstpakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Kontrollert eksisterende episode og historiske tidslag; ingen ny full Story eller kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "To kildesammenlignede historiske cases, skille mellom 1863 institusjon og 1962 sted, tentativ vrakidentifikasjon og deponering. Ingen ny Story, quiz, GPS eller adgang."
+  }
+}
