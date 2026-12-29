@@ -1,0 +1,351 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_museu_do_aljube",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_museu_do_aljube.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Museu do Aljube er et museum for diktatur og motstand i den tidligere politiske fengselsbygningen, med andre eldre bygningslag.",
+    "placeRelationType": "later_memory_site",
+    "placeRelationStatement": "Stedet eier fengselsbygningen og det senere museets formidling; rekonstruksjonene av curros er museumsrepresentasjoner, ikke sikkert bevarte originalceller.",
+    "temporalScope": {
+      "start": "1928",
+      "end": "2015",
+      "precision": "year",
+      "rationale": "Politisk fengsel 1928–1965, museum åpnet 2015; eldre bygningslag er kontekst."
+    },
+    "sourceIds": [
+      "source_aljube_permanent",
+      "source_aljube_memoria"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "Det politiske fengselet og det senere museet viser to ulike statlige og kommunale institusjonsfunksjoner over tid.",
+      "caseIds": [
+        "case_aljube_fengsel_til_minnested"
+      ]
+    },
+    {
+      "emneId": "em_his_organisering_motstand_offentlighet",
+      "siteSpecificRationale": "Illegal presse, organisert opposisjon og Rosas sitt vitnesbyrd viser motstand under kontrollert offentlighet.",
+      "caseIds": [
+        "case_aljube_fengsel_til_minnested"
+      ]
+    },
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Museets åpning på revolusjonens årsdag og senere formidling viser kuratert offentlig minnearbeid.",
+      "caseIds": [
+        "case_aljube_fengsel_til_minnested"
+      ]
+    },
+    {
+      "emneId": "em_his_kildekritikk_arkiv_spor",
+      "siteSpecificRationale": "Rekonstruksjonen av curros viser eksplisitt hvordan motstridende vitnesbyrd og tegninger fortolkes.",
+      "caseIds": [
+        "case_aljube_curros_kildesyntese"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_aljube_permanent",
+      "url": "https://www.museudoaljube.pt/exposicao-permanente/",
+      "sourceLocation": "Innledning og plan -1–3.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Museet beskriver sin egen bygning og permanente utstilling.",
+      "limitations": "Viser kuratert formidling, ikke fullstendig plantegning, nåværende inngang eller hele diktaturhistorien."
+    },
+    {
+      "id": "source_aljube_rosas",
+      "url": "https://www.museudoaljube.pt/doc/fernando-rosas/",
+      "sourceLocation": "Biografi og innsamlet vitnesbyrd 20.04.2016.",
+      "sourceType": "oral_history",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets vitnesbyrdsamling presenterer Fernando Rosas sin biografi og egen erfaring.",
+      "limitations": "Én persons erfaring kan ikke representere alle fanger. Biografien er institusjonelt redigert."
+    },
+    {
+      "id": "source_aljube_memoria",
+      "url": "https://www.museudoaljube.pt/wp-content/uploads/2022/03/2022_Disputa-da-Memoria_CC.pdf#page=12",
+      "sourceLocation": "Trykt side 12 om etablering og curros-prosessen.",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets egen publikasjon beskriver etablerernes arbeid med utstillingen og motstridende erindringer.",
+      "limitations": "Rekonstruksjonen er en syntese av minner og dokumenter, ikke en fullstendig oppmåling av originalcellen."
+    },
+    {
+      "id": "source_aljube_mission",
+      "url": "https://www.museudoaljube.pt/sobre-o-museu/",
+      "sourceLocation": "Institusjonens formålsbeskrivelse.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Museets formulerte mandat om demokrati, frihet og historisk erindring.",
+      "limitations": "Formålsbeskrivelse må ikke brukes til å tilskrive samtlige opposisjonelle én politisk motivasjon."
+    },
+    {
+      "id": "source_aljube_installers",
+      "url": "https://www.museudoaljube.pt/evento/aljube-como-se-constroi-um-museu-onde-funcionou-uma-prisao-da-pide/",
+      "sourceLocation": "Program og deltakere ved museets tiårssamtale.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets program dokumenterer etableringskommisjonen og minnearbeidet.",
+      "limitations": "Et arrangementsprogram er ikke et fullstendig arkiv over alle beslutninger."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_aljube_fengsel_til_minnested",
+      "claim": "Aljube gikk fra politisk fengsel til et museum som setter undertrykkelse og motstand inn i den portugisiske demokratihistorien.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1928",
+          "end": "2015",
+          "precision": "year",
+          "rationale": "Politisk fengsel 1928–1965, diktaturets fall i 1974, museum åpnet 25. april 2015."
+        },
+        "startPoint": "Aljube ble tatt i bruk som politisk fengsel i 1928.",
+        "endPoint": "Museu do Aljube åpnet på årsdagen for Nellikerevolusjonen i 2015.",
+        "breaks": [
+          "Fengselets politiske funksjon opphørte i 1965.",
+          "Diktaturet falt 25. april 1974.",
+          "Museet åpnet i 2015 i den tidligere fengselsbygningen."
+        ],
+        "continuities": [
+          "Bygningen og enkelte historiske spor knytter de ulike tidslagene til samme sted.",
+          "Fangenes erfaringer står sentralt i senere historisk dokumentasjon."
+        ],
+        "sourceIds": [
+          "source_aljube_permanent",
+          "source_aljube_memoria",
+          "source_aljube_rosas"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Det politiske politiet og politiske domstoler",
+          "roleOrInterest": "Undertrykte politisk opposisjon og organiserte fengsling.",
+          "powerPosition": "Statlige institusjoner disponerte tvangsmidler.",
+          "sourceIds": [
+            "source_aljube_permanent"
+          ]
+        },
+        {
+          "name": "Fernando Rosas og andre opposisjonelle",
+          "roleOrInterest": "Rosas var selv fange og arbeidet senere for dokumentasjon av samtidshistorien.",
+          "powerPosition": "Opposisjonen var utsatt for statlig undertrykkelse, med andre muligheter for handling etter diktaturet.",
+          "sourceIds": [
+            "source_aljube_rosas"
+          ]
+        },
+        {
+          "name": "Museets etableringskommisjon",
+          "roleOrInterest": "Utformet et museum for erindring og historisk dokumentasjon.",
+          "powerPosition": "Kunne velge og organisere kilder, ikke endre den fortidige erfaringen.",
+          "sourceIds": [
+            "source_aljube_memoria",
+            "source_aljube_installers"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Utstillingen setter statens kontroll av offentligheten opp mot den illegale pressen og motstanden; senere minnearbeid gir rom til erfaringer som tidligere ble undertrykt.",
+        "sourceIds": [
+          "source_aljube_permanent",
+          "source_aljube_mission"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_aljube_permanent",
+          "source_aljube_rosas",
+          "source_aljube_memoria"
+        ],
+        "comparison": "Permanentutstillingen avgrenser fengselsperioden og institusjonene; den muntlig-historiske biografien belyser Rosas sin erfaring; etablerernes publikasjon dokumenterer den senere museale omformingen.",
+        "contradictionsOrSilences": "En tidligere fange representerer ikke alle, og museets kuraterte framstilling gir ikke komplett oversikt over alle tidligere fengselsforhold.",
+        "conclusionLimits": "Kildene dokumenterer funksjoner, tidsrom og minnearbeid, ikke hvert enkelt fengselsrom eller alle opposisjonsgrupper."
+      },
+      "comparativeScale": {
+        "localFinding": "Fengselsbygningen i Lisboa fikk ny institusjonell funksjon som museum etter diktaturet.",
+        "widerContext": "Museets utstilling knytter portugisisk demokratihistorie til kolonialisme, krig og frigjøringskamp.",
+        "scale": "national",
+        "sourceIds": [
+          "source_aljube_permanent",
+          "source_aljube_mission"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Det dokumenterte funksjonsskiftet krever å skille nedleggelsen av det politiske fengselet i 1965, diktaturets fall i 1974 og det organiserte etableringsarbeidet før 2015.",
+        "alternativeExplanations": [
+          "Avslutningen av fengselsfunksjonen kan ikke forklares som en umiddelbar følge av revolusjonen, som kom ni år senere.",
+          "Museumsåpningen skyldtes ikke årsdagen alene; kuratorisk etableringsarbeid og kildesamling var nødvendig."
+        ],
+        "uncertainty": "Kildene gir ikke fullstendige opplysninger om beslutningene bak nedleggelsen eller alle senere byggearbeider.",
+        "sourceIds": [
+          "source_aljube_permanent",
+          "source_aljube_memoria",
+          "source_aljube_installers"
+        ]
+      }
+    },
+    {
+      "id": "case_aljube_curros_kildesyntese",
+      "claim": "De rekonstruerte curros i museet viser hvorfor historiske vitnesbyrd må sammenholdes med andre kilder.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1928",
+          "end": "2015",
+          "precision": "year",
+          "rationale": "Historisk fengselsperiode og senere museumsrekonstruksjon er tydelig adskilte."
+        },
+        "startPoint": "Aljube hadde svært små isolasjonsceller under perioden som politisk fengsel.",
+        "endPoint": "Museets etablerere framstilte curros på grunnlag av dokumenter og ulike minner.",
+        "breaks": [
+          "Original bruk som fengselsrom opphørte.",
+          "Rekonstruksjon ble utformet som en del av museumsformidlingen."
+        ],
+        "continuities": [
+          "Fangenes erindringer og tegninger formidler kunnskap om den historiske isolasjonen."
+        ],
+        "sourceIds": [
+          "source_aljube_permanent",
+          "source_aljube_memoria"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Tidligere politiske fanger",
+          "roleOrInterest": "Bidro med minner om opphold og rommene.",
+          "powerPosition": "Kunne vitne om egne erfaringer, ikke nødvendigvis alle detaljer eller perioder.",
+          "sourceIds": [
+            "source_aljube_memoria",
+            "source_aljube_rosas"
+          ]
+        },
+        {
+          "name": "Museets etablerere",
+          "roleOrInterest": "Tolket erindringer, tegninger og dokumenter i en utstillingsframstilling.",
+          "powerPosition": "Tok kuratoriske valg etter kildekontroll og sammenligning.",
+          "sourceIds": [
+            "source_aljube_memoria"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Vitnesbyrdene var ikke alltid samstemte; museet måtte avveie ulike representasjoner framfor å fremstille en enkelt erindring som fullstendig fasit.",
+        "sourceIds": [
+          "source_aljube_memoria"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_aljube_permanent",
+          "source_aljube_memoria",
+          "source_aljube_rosas"
+        ],
+        "comparison": "Den permanente guiden forteller om isolasjonen; etablerernes primærskildring forklarer rekonstruksjonen; muntlig-historisk biografi viser individuelt minnearbeid.",
+        "contradictionsOrSilences": "Tidligere fangers minner og dokumenter om cellene var ikke helt samstemte.",
+        "conclusionLimits": "Rekonstruksjonen er en etterprøvbar fortolkning, ikke garanti for eksakt bevart original."
+      },
+      "comparativeScale": {
+        "localFinding": "Et konkret museumsrom materialiserer arbeid med kildesammenligning.",
+        "widerContext": "Et minnemuseum må skille dokumenterte spor, personlige erindringer og ny formidling.",
+        "scale": "national",
+        "sourceIds": [
+          "source_aljube_memoria",
+          "source_aljube_mission"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Rekonstruksjonens utforming skyldes samordningen av flere kildetyper, ikke at alle de historiske detaljene er bevart.",
+        "alternativeExplanations": [
+          "Én tidligere fanges minne kan være korrekt for en bestemt periode uten å beskrive alle celler.",
+          "Dokumenterte bygningselementer kan være originale selv om utstillingsframstillingen av curros ikke er det."
+        ],
+        "uncertainty": "Nøyaktig original plan, materialer og variasjon mellom enkelte celler er ikke dokumentert av den aktuelle kilden.",
+        "sourceIds": [
+          "source_aljube_memoria",
+          "source_aljube_permanent"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Historisk fengselsbygning, arkeologiske spor og lukket tidligere port inngår i museet; utstillingen om isolasjonen bruker rekonstruksjoner.",
+    "originalSiteRelationship": "Museet ligger i samme tidligere fengselsbygning, men de utstilte rekonstruksjonene er senere kuratoriske representasjoner.",
+    "sourceIds": [
+      "source_aljube_permanent",
+      "source_aljube_memoria"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset stedstekst og kildekontroll. Ingen materialisert tosetts Historie-åpningsquiz finnes for denne ID-en; ni kildebaserte readiness-spørsmål er dokumentasjon, ikke aktiv quiz eller ferdig 14-spørsmålsopning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Datoene og den eksisterende episode-Storyen er kontrollert som historisk kontekst, ingen separat kronologi eller ny Story materialisert i denne avgrensede redaksjonelle leveransen."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quizåpning inngår; readiness er ikke gameplay."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story og tidslag kontrollert, men ikke nyprodusert."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "Fengselsperioden, Rosas-vitnesbyrd, rekonstruksjon, minnebruk og bevaring er kontrollert. Storyen om studentene i 1965 er lest; ingen Story, aktiv quiz, GPS eller besøksstatus endres."
+  }
+}
