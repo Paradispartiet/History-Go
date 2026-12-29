@@ -520,3 +520,33 @@ test("Only an ordinary entry offers the generic welcome, without silencing Civic
   visit();
   assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,undefined,"dismissal is respected");
 }
+
+// A canonical queued reminder survives a reload before display in the owning
+// map tab. The unrelated message ahead of it stays on the Civication side.
+{
+  const key="hg_civi_map_return_v1", tab=new Map();
+  const civi=harness({isCivication:true,tabStorage:tab});
+  const file=path.join(__dirname,"..","js/Civication/ui/CivicationHistoryGoPlaceLayer.js");
+  vm.runInContext(fs.readFileSync(file,"utf8"),civi.context,{filename:file});
+  civi.context.CivicationCalendar={getClock:()=>({currentMinutes:1084})};
+  const flag="departure_notice:14:opera_arya_20261219:depart_now", message="Dra nå til Operaen.";
+  civi.context.showToast("Privat melding");
+  civi.context.showToast(message,{key:"civication:departure:14:opera_arya_20261219",mapDepartureFlag:flag});
+  civi.context.CivicationHistoryGoPlaceLayer.visitHistoryGoPlace("operahuset");
+  const arrive=()=>{
+    const hg=harness({storage:civi.storage,tabStorage:tab});
+    Object.assign(hg.context.location,{pathname:"/index.html",hash:"#/place/operahuset"});
+    hg.context.HGCivicationMode.boot();
+    return hg;
+  };
+  arrive();
+  assert.equal(tab.has("hg_civi_map_departure_shown"),false);
+  const hg=arrive();
+  hg.tick(260);
+  assert.equal(hg.toastText(),message);
+  assert.equal(tab.get("hg_civi_map_departure_shown"),flag);
+  assert.equal(JSON.parse(civi.storage.get(key)).pending_departure,undefined);
+  const reload=arrive();
+  reload.tick(260);
+  assert.notEqual(reload.toastText(),message);
+}

@@ -214,6 +214,11 @@ window.HGToastRuntime = {
   getPendingCount: () => pendingToasts.length,
   isShowing: () => toastActive,
   getActiveDepartureNotice: () => activeDepartureNotice,
+  getPendingDepartureNotice: () => {
+    const item = pendingToasts.find(item => item.options?.mapDepartureFlag &&
+      /^civication:departure:[0-9]+:[a-z0-9_-]+$/.test(item.options.key));
+    return item ? { message: item.msg, flag: item.options.mapDepartureFlag } : null;
+  },
   enqueueReward,
   dismissByKey: dismissToastByKey
 };
@@ -261,6 +266,7 @@ earlyToastQueue.forEach((args) => {
     return String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0");
   }
   function clearMapReturn() { try { localStorage.removeItem(MAP_RETURN_KEY); } catch {} }
+  let queuedDepartureEntry = "";
   function notifyMapClock(v, clock = pausedClock(v)) {
     // The dock already shows the paused clock. Do not cover quiz choices
     // with the same information, or change unrelated notifications.
@@ -270,6 +276,20 @@ earlyToastQueue.forEach((args) => {
     }
     // A fresh inbound map trip can carry its own short message and the
     // visible departure reminder, once and only in the tab that left Civication.
+    const pending = v.pending_departure;
+    if (pending && v.entry_token && getTabMapReturn()?.entry_token === v.entry_token &&
+        isMapArrivalRoute(v) && queuedDepartureEntry !== v.entry_token &&
+        typeof pending.message === "string" && pending.message.length <= 240 &&
+        /^departure_notice:[0-9]+:[a-z0-9_-]+:(depart_soon|depart_now|late)$/.test(pending.flag)) {
+      queuedDepartureEntry = v.entry_token;
+      showToast(pending.message, { key: MAP_DEPARTURE_TOAST_KEY, onShown() {
+        const current = getTabMapReturn();
+        if (current?.entry_token !== v.entry_token) return;
+        const { pending_departure, ...ticket } = current;
+        localStorage.setItem(MAP_RETURN_KEY, JSON.stringify(ticket));
+        W.sessionStorage.setItem("hg_civi_map_departure_shown", pending.flag);
+      } });
+    }
     if (clock && !isWaitingForIndexAppReady() && v.clock_notice_shown !== true && isMapArrivalRoute(v)) {
       try {
         const { departure_notice: notice, ...ticket } = v;

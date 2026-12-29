@@ -1191,12 +1191,24 @@
       const key=q.dayIndex+":"+q.id+":"+q.agendaStatus;
       const calendar=W.CivicationCalendar;
       const flag="departure_notice:"+key;
+      let shownOnMap=false;
+      try { shownOnMap=W.sessionStorage.getItem("hg_civi_map_departure_shown")===flag; } catch {}
+      if(shownOnMap) {
+        if(calendar?.getClock?.()?.dayIndex===q.dayIndex) {
+          if(!calendar.hasDailyFlag?.(flag))calendar.markDailyFlag?.(flag);
+          if(calendar.hasDailyFlag?.(flag)) {
+            try { W.sessionStorage.removeItem("hg_civi_map_departure_shown"); } catch {}
+            W.HGToastRuntime?.dismissByKey?.(cultureDepartureToastKey(q.dayIndex,q.id));
+          }
+        }
+        continue;
+      }
       if(cultureDepartureNotices.has(key)||calendar?.hasDailyFlag?.(flag))continue;
       const message=q.agendaStatus==="late"?"Du rekker ikke "+q.title+" til fots etter dagens anslag."
         :q.agendaStatus==="depart_now"?"Dra nå til "+q.title+" (gangtidsanslag)."
         :"Snart tid for avreise til "+q.title+".";
       try {
-        W.showToast(message,null,{key:cultureDepartureToastKey(q.dayIndex,q.id),onShown(){
+        W.showToast(message,null,{key:cultureDepartureToastKey(q.dayIndex,q.id),mapDepartureFlag:flag,onShown(){
           if(calendar?.getClock?.()?.dayIndex===q.dayIndex)calendar.markDailyFlag?.(flag);
         }});
         cultureDepartureNotices.add(key);

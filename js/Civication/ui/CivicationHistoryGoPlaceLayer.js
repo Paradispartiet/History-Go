@@ -304,6 +304,7 @@
     const place = _activeMenuPlace?.id === placeId ? _activeMenuPlace : placeFromInput(placeId);
     const minute = window.CivicationCalendar?.getClock?.()?.currentMinutes;
     const departureNotice = window.HGToastRuntime?.getActiveDepartureNotice?.();
+    const pendingDeparture = !departureNotice && window.HGToastRuntime?.getPendingDepartureNotice?.();
     const entryToken = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
     try {
       localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({
@@ -312,6 +313,7 @@
         category: place?.category,
         ...(_activeMenuPlace?.id === placeId && _activeAppointmentId ? { appointment_id: _activeAppointmentId } : {}),
         ...(Number.isInteger(minute) && minute >= 0 && minute < 1440 ? { clock_minute: minute } : {}),
+        ...(pendingDeparture ? { pending_departure: pendingDeparture } : {}),
         ...(departureNotice ? { departure_notice: departureNotice } : {}),
         started_ts: Date.now()
       }));
