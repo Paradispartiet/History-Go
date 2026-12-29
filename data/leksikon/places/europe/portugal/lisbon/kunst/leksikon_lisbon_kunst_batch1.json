@@ -89,7 +89,9 @@
   },
   {
     "place_id": "lisbon_fundacao_calouste_gulbenkian",
-    "visual": { "designCode": "article_institution_miniature" },
+    "visual": {
+      "designCode": "article_institution_miniature"
+    },
     "version": 1,
     "popupDesc": "Privat stiftelse opprettet etter testamentet til Calouste Gulbenkian (1869–1955), med museum, hage og konsertsal i Lisboa. Anlegget er et nøkkelmiljø for moderne kunst, klassisk musikk og tverrfaglig kulturformidling i portugisisk offentlighet.",
     "wikiText": [
@@ -179,13 +181,14 @@
       "designCode": "article_art_miniature"
     },
     "version": 1,
-    "popupDesc": "Museum for moderne og samtidskunst åpnet i 2007 i Centro Cultural de Belém, lenge basert på Coleção Berardo og siden 2024 omdøpt til MAC/CCB. Samlingen er en av de viktigste portugisiske presentasjonene av internasjonal modernisme og etterkrigskunst.",
+    "popupDesc": "MAC/CCB er museet for samtidskunst og arkitektur i Centro Cultural de Belém. Forgjengeren Museu Coleção Berardo åpnet for publikum i 2007. Det nye museet ble innviet 27. oktober 2023, med både Berardo-samlingen og andre samlinger.",
     "wikiText": [
-      "MAC/CCB (tidligere Museu Coleção Berardo) har i place-data en tydelig kunstfaglig rolle i Lisboa, enten gjennom museumssamling, utstillingsprogram eller scenekunstproduksjon, og fungerer som en konkret institusjon i byens kunstinfrastruktur.",
-      "Utviklingsløpet viser hvordan stedet har gått fra opprinnelig funksjon til nåværende kunstprofil, der kuratering, materialitet og forholdet til byrommet styrer hvordan publikum møter kunst i praksis."
+      "Senteret for utstillinger i Centro Cultural de Belém hadde vært i virksomhet siden 1993. En avtale fra 2006 dannet grunnlaget for Museu Coleção Berardo, som åpnet 25. juni 2007. Museet forvaltet utstillingsrom og en samling på 862 verk utlånt av kunstsamler José Berardo.",
+      "Ved utgangen av 2022 ble den tidligere museumsstiftelsen avviklet og utlånsavtalen oppsagt. Fundação Centro Cultural de Belém overtok driften 1. januar 2023, slik at publikum fortsatt kunne se kunst. Den 27. oktober åpnet MAC/CCB, og det nye museet markerer også en tettere forbindelse mellom billedkunst og arkitektur.",
+      "Åpningsprogrammet presenterte verk fra Berardo-samlingen, den portugisiske statens samtidssamling og Coleção Teixeira de Freitas, samt en utstilling av Berlinde De Bruyckere. Museets historie viser hvordan private samlinger, offentlig forvaltning og kulturpolitikk kan møtes i samme institusjon. Utlån og deponering er ikke det samme som eierskap."
     ],
     "summary": {
-      "one_liner": "MAC/CCB (tidligere Museu Coleção Berardo) er et stedsspesifikt knutepunkt i Lisboas kunstfelt.",
+      "one_liner": "Museu Coleção Berardo åpnet i 2007; MAC/CCB ble innviet 27. oktober 2023 med flere kunstsamlinger og arkitektursenter.",
       "themes": [
         "kunstinstitusjon",
         "kuratering",
@@ -199,23 +202,74 @@
     "facts": [
       {
         "id": "fact_01",
-        "label": "Stedsspesifikt trekk",
-        "desc": "MAC/CCB (tidligere Museu Coleção Berardo) har i place-data en tydelig kunstfaglig rolle i Lisboa, enten gjennom museumssamling, utstillingsprogram eller scenekunstproduksjon, og fungerer som en konkret institusjon i byens kunstinfrastruktur.",
-        "confidence": "medium",
-        "sources": []
+        "label": "Utlånt samling",
+        "desc": "Museu Coleção Berardo forvaltet utstillingsrom og en samling på 862 utlånte kunstverk.",
+        "confidence": "high",
+        "sources": [
+          "ccb_report_2022"
+        ]
+      },
+      {
+        "id": "fact_02",
+        "label": "Ny institusjon",
+        "desc": "Fundação CCB overtok driften 1. januar 2023 og innviet MAC/CCB 27. oktober.",
+        "confidence": "high",
+        "sources": [
+          "ccb_report_2023",
+          "ccb_mac"
+        ]
       }
     ],
     "chronology": [
       {
         "id": "chrono_01",
-        "year": null,
-        "period": "Utviklingsløp",
-        "desc": "Utviklingsløpet viser hvordan stedet har gått fra opprinnelig funksjon til nåværende kunstprofil, der kuratering, materialitet og forholdet til byrommet styrer hvordan publikum møter kunst i praksis.",
-        "confidence": "medium",
-        "sources": []
+        "year": 2007,
+        "period": "Museu Coleção Berardo åpner",
+        "desc": "Museet åpnet for publikum 25. juni 2007 etter avtalen fra 2006.",
+        "confidence": "high",
+        "sources": [
+          {
+            "title": "CCB: Relatório de Atividades e Gestão 2022, s. 128",
+            "url": "https://www.ccb.pt/wp-content/uploads/2023/05/relatoriodeatividadesegestao2022.pdf#page=65",
+            "verifiedAt": "2026-12-29"
+          }
+        ]
+      },
+      {
+        "id": "chrono_02",
+        "year": 2023,
+        "period": "MAC/CCB innvies",
+        "desc": "Museet åpnet 27. oktober, etter at CCB hadde overtatt driften i januar.",
+        "confidence": "high",
+        "sources": [
+          {
+            "title": "CCB: Relatório de Atividades e Gestão 2023, s. 31",
+            "url": "https://www.ccb.pt/wp-content/uploads/2024/09/RelatorioAtividadesGeral23_digit.pdf#page=16",
+            "verifiedAt": "2026-12-29"
+          }
+        ]
       }
     ],
-    "sources": []
+    "sources": [
+      {
+        "id": "ccb_mac",
+        "title": "CCB: MAC/CCB – Museu de Arte Contemporânea e Centro de Arquitetura",
+        "url": "https://www.ccb.pt/macccb/",
+        "type": "official"
+      },
+      {
+        "id": "ccb_report_2022",
+        "title": "CCB: Relatório de Atividades e Gestão 2022, s. 128",
+        "url": "https://www.ccb.pt/wp-content/uploads/2023/05/relatoriodeatividadesegestao2022.pdf#page=65",
+        "type": "official"
+      },
+      {
+        "id": "ccb_report_2023",
+        "title": "CCB: Relatório de Atividades e Gestão 2023, s. 31",
+        "url": "https://www.ccb.pt/wp-content/uploads/2024/09/RelatorioAtividadesGeral23_digit.pdf#page=16",
+        "type": "official"
+      }
+    ]
   },
   {
     "place_id": "lisbon_mude",
