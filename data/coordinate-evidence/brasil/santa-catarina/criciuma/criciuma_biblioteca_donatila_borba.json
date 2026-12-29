@@ -56,6 +56,39 @@
       "finding": "Municipal site identifies the historic Centro Cultural at this address as FCC administrative headquarters.",
       "canVerifyCoordinate": false,
       "reason": "Existing host geometry distinguishes H-shaped main and separate rear building; cannot assign library room."
+    },
+    {
+      "sourceProvider": "academic_work",
+      "sourceName": "UNESC, Escola de Dança em Criciúma (2014), printed p. 48 (PDF p. 49), figure 62",
+      "sourceUrl": "https://repositorio.unesc.net/server/api/core/bitstreams/0c896df1-c6a1-479c-b33c-aae9adf8997d/content#page=49",
+      "sourceObjectId": "unesc:2014:escola-de-danca:fig62",
+      "sourceQuality": "dated_academic_secondary_host_identity",
+      "finding": "The architectural student study documents the former co-location of the art gallery, municipal library and arena theater at Centro Cultural Santos Guglielmi; figure 62 shows the then exterior and cites the municipal tourism site.",
+      "canVerifyCoordinate": false,
+      "reason": "Historical host context only, no interior room geometry or current access. The image is reference-only and not copied into production.",
+      "sourceResponseSha256": "fc676d558d1538e6b83c7882df47da837fe4041d7f7aa6c40063ce482043b45d"
+    },
+    {
+      "sourceProvider": "document_mirror",
+      "sourceName": "Law Insider redacted mirror of Criciúma municipal competition edital 024/PMC/2023, process 648749, Annex IV (Relação de Espaços)",
+      "sourceUrl": "https://www.lawinsider.com/pt/contracts/gB94k94r6tk",
+      "sourceObjectId": "criciuma:edital:024/PMC/2023:annex-IV:mirror",
+      "sourceQuality": "secondary_redacted_historical_document_mirror",
+      "finding": "Annex IV describes an upper gallery and lower Donatila Borba library joined by an internal stair, with the theater/library/gallery reached through the cultural complex hall. Captions identify figures 4/5 as floor plans of theater and rear rooms, 14/15 as gallery photographs and 16/17 as library photographs. The mirror does not contain the plan images or georeferenced room outlines.",
+      "canVerifyCoordinate": false,
+      "reason": "The source is a redacted secondary reproduction, not a verified original municipality PDF. The listed combined area is ambiguous in the excerpt; it is not used to assign a room or size. The named original municipal link returned HTTP 503 on 29 December 2026: https://sistemas.criciuma.sc.gov.br/licitacao/webroot/archives/63dd3b8b52afe-cp-024.pmc.2022-concessao-centro-cultural-santos-guglielmi.pdf. Do not infer current room use, public access or GPS from old layout.",
+      "sourceResponseSha256": "510f505711c20c8e102cb78d74b35a878def8cd3a140af59ce0c6bd493730fec"
+    },
+    {
+      "sourceProvider": "official_operator",
+      "sourceName": "Teatro Criciúma, Locação de espaços – current operator presentation",
+      "sourceUrl": "https://teatrocriciuma.com.br/espacos",
+      "sourceObjectId": "teatrocriciuma:operator:espacos:2026-12-29",
+      "sourceQuality": "current_operator_room_listing",
+      "finding": "The current venue-space listing identifies a second-floor event hall, theatre, foyer and gourmet area; it does not explicitly identify the gallery or the former library space.",
+      "canVerifyCoordinate": false,
+      "reason": "A marketing space list is not an exhaustive institutional inventory and omission does not establish closure. No current gallery or library room assignment or pedestrian entrance is proved.",
+      "sourceResponseSha256": "ff437a9ffd43393ed6fd06344c5ef7942d89708b8901f31457b303d36cb2b929"
     }
   ],
   "addressCandidates": [
@@ -78,7 +111,7 @@
   "decision": {
     "canBecomeVerified": false,
     "blockedReason": "Current host address corroborated but no exact library room, building portion or visitor entrance documented. Legacy marker remains invalid, no navigation or GPS.",
-    "nextAction": "Determine exact room/building and separate access evidence before any coordinate decision."
+    "nextAction": "Confirm current library room/building at the FCC headquarters with independent geometry; the 2014 co-location and 2023 lower-floor tender location describe its earlier premises, not the post-2024 address. No host-center or entrance reuse."
   },
   "notes": [
     "Library remains distinct place record from Centro Cultural and Archive. No shared centroid or radius."
