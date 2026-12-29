@@ -87,10 +87,16 @@ assert.ok(bridge, "CivicationFriendMessages skal være lastet");
 const locations = readJSON("data/Civication/map/phaseLocations.json").phaseLocations;
 const friends = readJSON("data/Civication/map/friends.json").friends;
 const snapshots = readJSON("data/Civication/map/friendPhaseSnapshots.json").friendPhaseSnapshots;
-const opts = { friends, snapshots, locations, dayIndex: 1 };
+const park = "place:vigelandsparken";
+const opts = { friends, snapshots, locations: [...locations, {
+  id: park, sourcePlaceId: "vigelandsparken", label: "Vigelandsparken",
+  type: "park", socialPlaceType: "park_public_space"
+}], dayIndex: 1 };
 
 function freshApproachEvent(id) {
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts)[0];
+  const enc = eng.getSocialEncountersForLocation("leisure", park, opts)
+    .find(item => item.friendId === "friend_demo_01");
+  assert.ok(enc, "Mariam is present at the concrete park in her leisure snapshot");
   const msg = bridge.createApproachMessageFromEncounter(enc);
   const ev = bridge.toMailEvent(msg);
   if (id) { ev.id = id; ev.mail_key = id; }
@@ -290,7 +296,7 @@ check("reply øker relationshipLevel, trust og familiarity via bridgen", () => {
   assert.strictEqual(rel.trust, 1);
   assert.strictEqual(rel.familiarity, 1);
   assert.strictEqual(rel.lastInteractionPhase, "leisure");
-  assert.strictEqual(rel.lastInteractionLocationId, "park");
+  assert.strictEqual(rel.lastInteractionLocationId, park);
   assert.strictEqual(rel.availabilityModifier, "warmer");
   // Sammendrag følger med.
   assert.ok(res.relationshipSummary);

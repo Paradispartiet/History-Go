@@ -77,7 +77,7 @@
       if (!item) return false;
       if (item.deleted === true || item.archived === true || item.resolved === true) return false;
       const status = String(item.status || "pending").trim().toLowerCase();
-      return status === "pending" || status === "open";
+      return (status === "pending" || status === "open") && !isInactiveDailyMail(item);
     },
     hasChoices: function (item) {
       const ev = item?.event || item || null;
@@ -3762,8 +3762,12 @@
     return isOpenItem(item);
   }
 
+  function isInactiveDailyMail(item) {
+    return window.CivicationDayProgression?.isOutsidePrivateInboxDay?.(item) === true;
+  }
+
   function isOpenItem(item) {
-    if (!inboxFilters.isOpenInboxItem(item)) return false;
+    if (!inboxFilters.isOpenInboxItem(item) || isInactiveDailyMail(item)) return false;
     return !window.CivicationDayProgression?.isPreviouslyAnsweredInboxItem?.(item);
   }
 
@@ -4057,7 +4061,9 @@
   function renderInboxCard(item, channelLabel, ownedIds, currentId) {
     const lines = bodyLinesOf(item);
     const pending = isOpenItem(item);
-    const statusLabel = pending ? "Åpen" : "Avklart";
+    const inactive = isInactiveDailyMail(item) && !isResolved(item)
+      && !window.CivicationDayProgression?.isPreviouslyAnsweredInboxItem?.(item);
+    const statusLabel = pending ? "Åpen" : inactive ? "Ikke aktiv i dag" : "Avklart";
     const meta = metaOf(item, channelLabel);
 
     return `

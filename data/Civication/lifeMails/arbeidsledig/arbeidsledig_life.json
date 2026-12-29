@@ -146,37 +146,44 @@
           "repeatable": false,
           "source": "Bemanningsbyrå",
           "from": "bemanning_konsulent",
-          "subject": "Kort oppdrag med rask oppstart",
-          "purpose": "Vise presset mellom økonomisk nødvendighet, verdighet og ustabil arbeidstilknytning.",
-          "stakes": "Spilleren må velge mellom rask inntekt og arbeid som kan spise tid fra bedre langsiktig retning.",
+          "subject": "Kan et kort oppdrag passe?",
+          "purpose": "Vise presset mellom behovet for inntekt nå og ønsket om mer forutsigbart arbeid.",
+          "stakes": "Spilleren kan be om vilkårene, melde seg tilgjengelig eller takke nei til å bli vurdert.",
           "situation": [
-            "Et bemanningsbyrå tilbyr et kort oppdrag med oppstart i morgen.",
-            "Lønnen er grei nok til å hjelpe denne måneden, men oppdraget er usikkert og ligger langt unna det du egentlig prøver å bygge deg mot.",
-            "Det er ikke et dårlig tilbud. Det er bare ikke et trygt svar på hele situasjonen."
+            "Bemanningsbyrået du er registrert hos spør om du har mulighet til å ta et kort oppdrag. Kunden trenger folk på kort varsel, kanskje allerede i morgen.",
+            "Det står ingenting om hvor du skal møte, hvor mange vakter det er eller hva de betaler. Byrået samler inn navn nå. Du har ikke fått noen vakt ennå."
           ],
           "choices": [
             {
               "id": "A",
-              "label": "Ta oppdraget, men sett en tydelig grense for hvor lenge det skal styre uken",
-              "reply": "Jeg kan ta oppdraget, men trenger avklart varighet og arbeidstid før jeg bekrefter.",
+              "label": "Spør om sted, arbeidstid og lønn før du svarer ja",
+              "reply": "Hei! Det kan være aktuelt. Hvor er oppmøtet, hvor mange vakter gjelder det, og hva er timelønnen?",
               "tags": [
                 "economic_stability",
                 "boundary",
                 "process"
               ],
               "effect": 1,
-              "feedback": "Du tar inntekt uten å gi fra deg hele retningen."
+              "feedback": "Du har bedt om vilkårene. Du har ikke lovet å møte."
             },
             {
               "id": "B",
-              "label": "Si ja med en gang fordi kontoen trenger det",
-              "reply": "Jeg tar det. Send oppmøtedetaljer.",
+              "label": "Si at du er ledig fra i morgen",
+              "reply": "Hei! Jeg er ledig fra i morgen. Send meg gjerne detaljene når dere vet mer.",
               "tags": [
                 "economic_pressure",
                 "short_term"
               ],
               "effect": 0,
-              "feedback": "Du får bevegelse raskt. Du vet ikke om det løser noe mer enn denne uken."
+              "feedback": "Byrået vet at du er tilgjengelig. Du har ikke fått bekreftet en vakt."
+            },
+            {
+              "id": "C",
+              "label": "Takk nei denne gangen",
+              "reply": "Takk for forespørselen. Det passer ikke med et oppdrag på så kort varsel denne gangen.",
+              "tags": [],
+              "effect": 0,
+              "feedback": "Du har svart nei på forespørselen. Ingen vakt er satt opp."
             }
           ]
         }

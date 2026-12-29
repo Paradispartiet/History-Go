@@ -190,7 +190,14 @@ async function run() {
   assert.strictEqual(cultureMails.evening.source_mail_id, 'evening_culture_place_return_001',
     `kulturprofil skal få kultur-/sted-mail i evening (fikk «${cultureMails.evening.source_mail_id}»)`);
   assert.strictEqual(cultureMails.afternoon.source_mail_id, 'private_afternoon_kultur_profile_002',
-    'kulturprofil skal få kulturell omvei i afternoon');
+    'kulturprofil skal få en lesepause i afternoon');
+  const readingPause = cultureMails.afternoon;
+  assert.strictEqual(readingPause.spatial_appointment, undefined, 'lesepausen skal ikke bli en reise');
+  assert.strictEqual(readingPause.choices.find(c => c.id === 'A').duration_minutes, 10,
+    'tiden som vises i valget skal brukes av klokka');
+  assert.strictEqual(readingPause.choices.find(c => c.id === 'B').duration_minutes, undefined,
+    'å la stedet ligge skal ikke bruke spilltid');
+  assert.strictEqual(readingPause.choices.find(c => c.id === 'B').label, 'La det ligge i dag');
 
   setProfile(PROFILES.sport);
   const sportMails = await buildItems(JOB_A);

@@ -12,6 +12,7 @@ from sqlalchemy.exc import DBAPIError, IntegrityError
 from app.core.database import Database
 from app.domains.social_meet.abuse_models import evaluate_invite_abuse_snapshot
 from app.domains.social_meet.abuse_repository import PostgresSocialMeetAbuseRepository
+from app.domains.social_meet.service import SUPPORTED_CONSENT_VERSION
 from app.domains.social_meet.spotmeeting_models import (
     DEFAULT_INVITE_TTL,
     CreateSpotmeetingInviteRequest,
@@ -276,7 +277,31 @@ class PostgresSpotmeetingInviteRepository:
                         join public.hg_profiles recipient on recipient.user_id = i.target_user_id
                         where (i.created_by = :user_id or i.target_user_id = :user_id)
                           and i.sync_version > :cursor
-                          and (:state is null or i.status = :state)
+                          and (cast(:state as text) is null or i.status = :state)
+                          and (
+                            i.context_type <> 'civication' or (
+                              sender.deleted_at is null and recipient.deleted_at is null
+                              and sender.profile_visibility = 'discoverable'
+                              and recipient.profile_visibility = 'discoverable'
+                              and sender.consent_version = :consent_version
+                              and recipient.consent_version = :consent_version
+                              and not exists (
+                                select 1 from public.hg_social_meet_blocks b
+                                where b.status = 'active' and (
+                                  (b.blocker_profile_id = sender.profile_id
+                                   and b.blocked_profile_id = recipient.profile_id)
+                                  or
+                                  (b.blocker_profile_id = recipient.profile_id
+                                   and b.blocked_profile_id = sender.profile_id)
+                                )
+                              )
+                              and not exists (
+                                select 1 from public.hg_social_meet_profile_restrictions r
+                                where r.profile_id in (sender.profile_id, recipient.profile_id)
+                                  and r.status = 'active'
+                              )
+                            )
+                          )
                         order by i.sync_version asc
                         limit :fetch_limit
                         """
@@ -285,6 +310,7 @@ class PostgresSpotmeetingInviteRepository:
                         "user_id": auth_user_id,
                         "cursor": cursor,
                         "state": state.value if state is not None else None,
+                        "consent_version": SUPPORTED_CONSENT_VERSION,
                         "fetch_limit": limit + 1,
                     },
                 )

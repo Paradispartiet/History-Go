@@ -1168,11 +1168,24 @@ export async function compileRegistryFromRepo(repoRoot = process.cwd()) {
   return { ...baseRegistry, registry_hash: sha256(baseRegistry) };
 }
 
+// Keep short scalar lists on one line in this generated artifact. This
+// shrinks the payload without changing data, content hashes or key order.
+export function serializeRegistry(registry) {
+  return stableStringify(registry, 2).replace(
+    /^( +)(?:"(?:[^"\\]|\\.)+": )?\[\n(?: +(?:"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?|true|false|null),?\n)+\1\]/gm,
+    (match) => {
+      const lines = match.split("\n");
+      const compact = lines[0] + " " + lines.slice(1,-1).map(line => line.trim()).join(" ") + " ]";
+      return compact.length <= 120 ? compact : match;
+    }
+  ) + "\n";
+}
+
 export async function writeRegistry(repoRoot = process.cwd(), outputPath = DEFAULT_OUTPUT) {
   const registry = await compileRegistryFromRepo(repoRoot);
   const absoluteOutput = path.resolve(repoRoot, outputPath);
   await mkdir(path.dirname(absoluteOutput), { recursive: true });
-  await writeFile(absoluteOutput, `${stableStringify(registry, 2)}\n`, "utf8");
+  await writeFile(absoluteOutput, serializeRegistry(registry), "utf8");
   return { registry, outputPath: repoRelative(path.resolve(repoRoot), absoluteOutput) };
 }
 
@@ -1181,7 +1194,7 @@ export async function checkRegistry(repoRoot = process.cwd(), outputPath = DEFAU
   const absoluteOutput = path.resolve(repoRoot, outputPath);
   if (!(await exists(absoluteOutput))) throw new Error(`${outputPath} finnes ikke; kjør compiler med --write når 4H-B materialiserer registryet`);
   const current = await readFile(absoluteOutput, "utf8");
-  const expected = `${stableStringify(registry, 2)}\n`;
+  const expected = serializeRegistry(registry);
   if (current !== expected) throw new Error(`${outputPath} er ute av sync med kildene`);
   return registry;
 }

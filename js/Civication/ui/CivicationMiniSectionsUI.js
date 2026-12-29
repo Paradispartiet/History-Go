@@ -467,8 +467,10 @@
     if (item.deleted === true || item.archived === true || item.resolved === true) return false;
     const status = normalize(item.status || "pending");
     if (status !== "pending" && status !== "open") return false;
-    // Do not show an already answered legacy inbox copy as today's next step.
-    return !window.CivicationDayProgression?.isPreviouslyAnsweredInboxItem?.(item);
+    // A legacy copy can remain in history without demanding a new response.
+    const progression = window.CivicationDayProgression;
+    return !progression?.isPreviouslyAnsweredInboxItem?.(item)
+      && !progression?.isOutsidePrivateInboxDay?.(item);
   }
 
   function hasChoices(item) {
@@ -798,22 +800,35 @@
       section.dataset.civiLifeCategory = config.category || "system";
     });
 
-    const hasVisible = Object.entries(SECTION_CONFIG).some(function ([key, config]) {
-      if (config.hideFromGrid || config.category === "system") return false;
-      return config.category === selectedCategory && !!resolveSection(key, config);
-    });
+    decorateLeisureEntry();
+  }
 
-    let empty = document.getElementById("civiCategoryEmptyCard");
-    if (!empty) {
-      empty = document.createElement("article");
-      empty.id = "civiCategoryEmptyCard";
-      empty.className = "civi-category-empty";
-      empty.innerHTML = "<h3>Ingen aktive fritidsvalg akkurat nå.</h3><p>Fritid kan senere kobles til sport, natur, steder og aktiviteter.</p>";
-      const panels = document.querySelector(".civi-panels");
-      if (panels) panels.insertBefore(empty, panels.firstElementChild);
+  function decorateLeisureEntry() {
+    const panels = document.querySelector(".civi-panels");
+    if (!panels) return;
+    const isCulture = selectedCategory === "kultur";
+    const show = isCulture || selectedCategory === "fritid";
+    let card = document.getElementById("civiLeisureEntry");
+    if (!card && show) {
+      card = document.createElement("article");
+      card.id = "civiLeisureEntry";
+      card.className = "civi-leisure-entry";
+      card.innerHTML = '<h2></h2><p></p><button type="button" class="civi-btn" data-civi-leisure-entry>Se steder og arrangementer</button>';
+      card.querySelector("button")?.addEventListener("click", function () {
+        showLifeCategory("minDag", false);
+        const found = window.CivicationSpatialDayBridge?.showLeisureDiscovery?.();
+        if (!found) document.getElementById("civiDayHeading")?.focus();
+      });
+      panels.prepend(card);
     }
-
-    empty.classList.toggle("is-visible", selectedCategory === "fritid" && !hasVisible);
+    if (!card) return;
+    card.hidden = !show;
+    if (!show || card.dataset.civiLifeCategory === selectedCategory) return;
+    card.dataset.civiLifeCategory = selectedCategory;
+    card.querySelector("h2").textContent = isCulture ? "Kultur i byen" : "Steder og aktiviteter";
+    card.querySelector("p").textContent = isCulture
+      ? "Se programmet for spilldatoen og steder du kan besøke."
+      : "Se hva du rekker fra stedet du er, og hva som skjer i byen.";
   }
 
   function refreshTopActionCard() {
@@ -1220,16 +1235,19 @@
       const category = btn.getAttribute("data-category") || "";
       if (!CATEGORY_CONFIG[category]) return;
 
-      // Forlat kartmodus hvis vi står i den — ellers er panelene usynlige.
-      document.body.classList.remove("civi-mapmode");
-      setSelectedCategory(category);
-      refreshCategoryNav();
-      applyCategoryFilter();
-      refreshSummaries();
-
-      const firstVisible = document.querySelector(`.civi-panels > [data-civi-life-category="${category}"]:not(.civi-hidden-by-category)`);
-      firstVisible?.scrollIntoView?.({ block: "start", behavior: "smooth" });
+      showLifeCategory(category);
     });
+  }
+
+  function showLifeCategory(category, scroll = true) {
+    // Kartet, kategoriene og lenken til fritid bruker samme navigasjon.
+    document.body.classList.remove("civi-mapmode");
+    setSelectedCategory(category);
+    refreshCategoryNav();
+    refreshSummaries();
+    if (!scroll) return;
+    const firstVisible = document.querySelector(`.civi-panels > [data-civi-life-category="${category}"]:not(.civi-hidden-by-category):not([hidden])`);
+    firstVisible?.scrollIntoView?.({ block: "start", behavior: "smooth" });
   }
 
   function bootMiniSections() {

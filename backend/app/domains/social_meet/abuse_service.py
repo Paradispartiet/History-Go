@@ -12,8 +12,9 @@ from app.domains.social_meet.abuse_repository import SocialMeetAbuseRepository
 from app.domains.social_meet.models import ProfileVisibility, SocialMeetProfileRecord
 from app.domains.social_meet.repository import SocialMeetIdentityRepository
 from app.domains.social_meet.service import SUPPORTED_CONSENT_VERSION, SocialMeetDomainError
+from app.domains.social_meet.spotmeeting_models import SpotmeetingContextType
 
-_ALLOWED_CONTEXT_TYPES = frozenset({"place", "quiz", "route", "observation", "topic", "circle"})
+_ALLOWED_CONTEXT_TYPES = frozenset(item.value for item in SpotmeetingContextType)
 
 
 class SocialMeetInteractionGuard(Protocol):

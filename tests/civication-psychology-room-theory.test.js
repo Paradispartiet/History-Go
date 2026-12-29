@@ -374,5 +374,16 @@ const press = (selector) => {
   assert.match(rendered, /FRA BEGREP TIL HANDLING/);
   assert.match(rendered, /data-psych-related="tool"/);
   assert.match(rendered, /Teoretisk bakgrunn/);
+  press('[data-psych-nav="phenomena"]');
+  press("phenomenon:stressrespons");
+  press("related-exercise:tre_minutters_pust_v1");
+  assert.match(rendered, /Kort refleksjon \(valgfritt\)/);
+  assert.doesNotMatch(rendered, /<textarea[^>]*required/);
+  const beforeBreathing = window.PsychologyRoom.getProfile().insight_points;
+  handlers.get("#psychologyRoomExerciseForm:submit")({
+    preventDefault() {}, currentTarget: { elements: { reflection: { value: "" } } }
+  });
+  assert.match(rendered, /Du har gjennomført en øvelse/);
+  assert.equal(window.PsychologyRoom.getProfile().insight_points, beforeBreathing + 5);
   console.log("psychology-room-theory.test.js passed");
 })().catch((error) => { console.error(error); process.exitCode = 1; });

@@ -6661,7 +6661,7 @@
         "mail_families": {
           "job": {
             "path": "data/Civication/mailFamilies/kunst/job/kunst_publikum_og_formidling_job.json",
-            "count": 4
+            "count": 5
           },
           "people": {
             "path": "data/Civication/mailFamilies/kunst/people/kunst_publikum_og_formidling_people.json",
@@ -6701,6 +6701,8 @@
           "tests/civication-kunst-publikum-og-formidling-prerequisites.test.js",
           "tests/civication-kunst-publikum-og-formidling-role-world-rollout.test.js",
           "tests/civication-lifestory-shell-role-bridge.test.js",
+          "tests/civication-museum-after-plan-work.test.js",
+          "tests/civication-museum-private-rhythm.test.js",
           "tests/civication-natur-felt-og-formidling-role-world-rollout.test.js"
         ],
         "life_story": null
@@ -6724,6 +6726,8 @@
               "tests/civication-kunst-publikum-og-formidling-prerequisites.test.js",
               "tests/civication-kunst-publikum-og-formidling-role-world-rollout.test.js",
               "tests/civication-lifestory-shell-role-bridge.test.js",
+              "tests/civication-museum-after-plan-work.test.js",
+              "tests/civication-museum-private-rhythm.test.js",
               "tests/civication-natur-felt-og-formidling-role-world-rollout.test.js"
             ],
             "note": "Role plan and role-specific test prove a first playable day."
@@ -6738,6 +6742,8 @@
               "tests/civication-kunst-publikum-og-formidling-prerequisites.test.js",
               "tests/civication-kunst-publikum-og-formidling-role-world-rollout.test.js",
               "tests/civication-lifestory-shell-role-bridge.test.js",
+              "tests/civication-museum-after-plan-work.test.js",
+              "tests/civication-museum-private-rhythm.test.js",
               "tests/civication-natur-felt-og-formidling-role-world-rollout.test.js"
             ],
             "note": "Repeatable work content is connected to a tested plan."
@@ -6817,6 +6823,8 @@
               "tests/civication-kunst-publikum-og-formidling-prerequisites.test.js",
               "tests/civication-kunst-publikum-og-formidling-role-world-rollout.test.js",
               "tests/civication-lifestory-shell-role-bridge.test.js",
+              "tests/civication-museum-after-plan-work.test.js",
+              "tests/civication-museum-private-rhythm.test.js",
               "tests/civication-natur-felt-og-formidling-role-world-rollout.test.js"
             ],
             "note": "Later consequence/follow-up path is role-tested."
@@ -6830,6 +6838,8 @@
               "tests/civication-kunst-publikum-og-formidling-prerequisites.test.js",
               "tests/civication-kunst-publikum-og-formidling-role-world-rollout.test.js",
               "tests/civication-lifestory-shell-role-bridge.test.js",
+              "tests/civication-museum-after-plan-work.test.js",
+              "tests/civication-museum-private-rhythm.test.js",
               "tests/civication-natur-felt-og-formidling-role-world-rollout.test.js"
             ],
             "note": "Positive and negative outcomes are defined and role-tested."
@@ -13156,6 +13166,8 @@
           "tests/civication-ekspeditor-price-handover.test.js",
           "tests/civication-lifestory-day-sync.test.js",
           "tests/civication-lifestory-job-role-persistence.test.js",
+          "tests/civication-lifestory-month30.test.js",
+          "tests/civication-lifestory-next-day-focus.test.js",
           "tests/civication-lifestory-place-marker.test.js",
           "tests/civication-lifestory-renholder-soel.test.js",
           "tests/civication-lifestory-renholder-uke2.test.js",
@@ -13164,7 +13176,9 @@
           "tests/civication-lifestory-shell-role-bridge.test.js",
           "tests/civication-lifestory-wave-g-second-16.test.js",
           "tests/civication-lifestory-wave-g-third-16.test.js",
+          "tests/civication-museum-after-plan-work.test.js",
           "tests/civication-naeringsliv-life-career-split.test.js",
+          "tests/civication-next-action-day-end-no-rebuild.test.js",
           "tests/civication-pilot-wave-closure.test.js",
           "tests/civication-psykologi-miljoarbeid-playability.test.js",
           "tests/civication-reference-role-playability.test.js",
@@ -13182,6 +13196,7 @@
           "tests/civication-source-grounded-wave-d.test.js",
           "tests/civication-source-grounded-wave-e.test.js",
           "tests/civication-source-grounded-wave-f.test.js",
+          "tests/civication-state-parse-cache.test.js",
           "tests/civication-test-mode-ui.test.js",
           "tests/civication-work-grammar-story-simulation.test.js"
         ],
@@ -13216,6 +13231,8 @@
               "tests/civication-ekspeditor-price-handover.test.js",
               "tests/civication-lifestory-day-sync.test.js",
               "tests/civication-lifestory-job-role-persistence.test.js",
+              "tests/civication-lifestory-month30.test.js",
+              "tests/civication-lifestory-next-day-focus.test.js",
               "tests/civication-lifestory-place-marker.test.js",
               "tests/civication-lifestory-renholder-soel.test.js",
               "tests/civication-lifestory-renholder-uke2.test.js",
@@ -13224,7 +13241,9 @@
               "tests/civication-lifestory-shell-role-bridge.test.js",
               "tests/civication-lifestory-wave-g-second-16.test.js",
               "tests/civication-lifestory-wave-g-third-16.test.js",
+              "tests/civication-museum-after-plan-work.test.js",
               "tests/civication-naeringsliv-life-career-split.test.js",
+              "tests/civication-next-action-day-end-no-rebuild.test.js",
               "tests/civication-pilot-wave-closure.test.js",
               "tests/civication-psykologi-miljoarbeid-playability.test.js",
               "tests/civication-reference-role-playability.test.js",
@@ -13242,6 +13261,7 @@
               "tests/civication-source-grounded-wave-d.test.js",
               "tests/civication-source-grounded-wave-e.test.js",
               "tests/civication-source-grounded-wave-f.test.js",
+              "tests/civication-state-parse-cache.test.js",
               "tests/civication-test-mode-ui.test.js",
               "tests/civication-work-grammar-story-simulation.test.js"
             ],
@@ -13259,6 +13279,8 @@
               "tests/civication-ekspeditor-price-handover.test.js",
               "tests/civication-lifestory-day-sync.test.js",
               "tests/civication-lifestory-job-role-persistence.test.js",
+              "tests/civication-lifestory-month30.test.js",
+              "tests/civication-lifestory-next-day-focus.test.js",
               "tests/civication-lifestory-place-marker.test.js",
               "tests/civication-lifestory-renholder-soel.test.js",
               "tests/civication-lifestory-renholder-uke2.test.js",
@@ -13267,7 +13289,9 @@
               "tests/civication-lifestory-shell-role-bridge.test.js",
               "tests/civication-lifestory-wave-g-second-16.test.js",
               "tests/civication-lifestory-wave-g-third-16.test.js",
+              "tests/civication-museum-after-plan-work.test.js",
               "tests/civication-naeringsliv-life-career-split.test.js",
+              "tests/civication-next-action-day-end-no-rebuild.test.js",
               "tests/civication-pilot-wave-closure.test.js",
               "tests/civication-psykologi-miljoarbeid-playability.test.js",
               "tests/civication-reference-role-playability.test.js",
@@ -13285,6 +13309,7 @@
               "tests/civication-source-grounded-wave-d.test.js",
               "tests/civication-source-grounded-wave-e.test.js",
               "tests/civication-source-grounded-wave-f.test.js",
+              "tests/civication-state-parse-cache.test.js",
               "tests/civication-test-mode-ui.test.js",
               "tests/civication-work-grammar-story-simulation.test.js"
             ],
@@ -13380,6 +13405,8 @@
               "tests/civication-ekspeditor-price-handover.test.js",
               "tests/civication-lifestory-day-sync.test.js",
               "tests/civication-lifestory-job-role-persistence.test.js",
+              "tests/civication-lifestory-month30.test.js",
+              "tests/civication-lifestory-next-day-focus.test.js",
               "tests/civication-lifestory-place-marker.test.js",
               "tests/civication-lifestory-renholder-soel.test.js",
               "tests/civication-lifestory-renholder-uke2.test.js",
@@ -13388,7 +13415,9 @@
               "tests/civication-lifestory-shell-role-bridge.test.js",
               "tests/civication-lifestory-wave-g-second-16.test.js",
               "tests/civication-lifestory-wave-g-third-16.test.js",
+              "tests/civication-museum-after-plan-work.test.js",
               "tests/civication-naeringsliv-life-career-split.test.js",
+              "tests/civication-next-action-day-end-no-rebuild.test.js",
               "tests/civication-pilot-wave-closure.test.js",
               "tests/civication-psykologi-miljoarbeid-playability.test.js",
               "tests/civication-reference-role-playability.test.js",
@@ -13406,6 +13435,7 @@
               "tests/civication-source-grounded-wave-d.test.js",
               "tests/civication-source-grounded-wave-e.test.js",
               "tests/civication-source-grounded-wave-f.test.js",
+              "tests/civication-state-parse-cache.test.js",
               "tests/civication-test-mode-ui.test.js",
               "tests/civication-work-grammar-story-simulation.test.js"
             ],
@@ -13422,6 +13452,8 @@
               "tests/civication-ekspeditor-price-handover.test.js",
               "tests/civication-lifestory-day-sync.test.js",
               "tests/civication-lifestory-job-role-persistence.test.js",
+              "tests/civication-lifestory-month30.test.js",
+              "tests/civication-lifestory-next-day-focus.test.js",
               "tests/civication-lifestory-place-marker.test.js",
               "tests/civication-lifestory-renholder-soel.test.js",
               "tests/civication-lifestory-renholder-uke2.test.js",
@@ -13430,7 +13462,9 @@
               "tests/civication-lifestory-shell-role-bridge.test.js",
               "tests/civication-lifestory-wave-g-second-16.test.js",
               "tests/civication-lifestory-wave-g-third-16.test.js",
+              "tests/civication-museum-after-plan-work.test.js",
               "tests/civication-naeringsliv-life-career-split.test.js",
+              "tests/civication-next-action-day-end-no-rebuild.test.js",
               "tests/civication-pilot-wave-closure.test.js",
               "tests/civication-psykologi-miljoarbeid-playability.test.js",
               "tests/civication-reference-role-playability.test.js",
@@ -13448,6 +13482,7 @@
               "tests/civication-source-grounded-wave-d.test.js",
               "tests/civication-source-grounded-wave-e.test.js",
               "tests/civication-source-grounded-wave-f.test.js",
+              "tests/civication-state-parse-cache.test.js",
               "tests/civication-test-mode-ui.test.js",
               "tests/civication-work-grammar-story-simulation.test.js"
             ],

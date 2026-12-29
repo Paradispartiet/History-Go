@@ -3973,7 +3973,7 @@
   }
   function ignoreTarget(t) {
     return !!(t && t.closest && t.closest(
-      ".civi-map-zoom-controls, .civi-system-hud, .civi-system-panel, .civi-system-close, .civi-zone-node, .civi-map-legend"
+      ".civi-map-zoom-controls, .civi-system-hud, .civi-system-panel, .civi-system-close, .civi-zone-node, .civi-map-legend, .civi-city-detail, .civi-city-place, .civi-city-friend"
     ));
   }
 

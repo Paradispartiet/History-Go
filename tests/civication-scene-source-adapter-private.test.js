@@ -33,6 +33,16 @@ const fixtureFamily = {
   }]
 };
 
+const fixtureChoices = [{ id:"A", label:"Ta en pause", effect:0 }];
+const morningCard = (id, extras = {}) => ({id, subject:id, choices:fixtureChoices, ...extras});
+const morningFamily = { id:"fixture_private_morning", mails:[
+  morningCard("learning", {requiresAnyProfileTags:["learning"],weightFrom:["privatePhaseWeights.learning"]}),
+  morningCard("rest", {requiresAnyProfileTags:["rest","low_energy"]}),
+  morningCard("ordinary"),
+  morningCard("appointment", {spatial_appointment:{id:"time-place"}}),
+  morningCard("sport", {requiresAnyProfileTags:["sport"]})
+] };
+
 const active = {
   career_id: "fixture_career",
   role_id: "fixture_role",
@@ -60,7 +70,8 @@ const windowObject = {
   CivicationMailRuntime: { makeCandidateMailsForActiveRole: async () => [] },
   CivicationEventEngine: MockEventEngine,
   CivicationJsonStore: {
-    fetchJson: async (sourcePath) => sourcePath.endsWith("/afternoon.json") ? fixtureFamily : null
+    fetchJson: async (sourcePath) => sourcePath.endsWith("/afternoon.json") ? fixtureFamily
+      : sourcePath.endsWith("/morning.json") ? morningFamily : null
   },
   CivicationProfileSignalBridge: { getSignals: async () => null }
 };
@@ -120,6 +131,22 @@ assert.deepEqual(adapters, [{ name: "private", source_format: "private_phase_mai
   assert.equal(scene.scene_source_format, "private_phase_mail_families_v1");
   assert.equal(scene.scene_catalog_owner, "CivicationSceneCatalog");
   assert.equal(scene.scene_catalog_version, 1);
+
+  const morning = async (signals, previousPrivateSourceId) => (await catalog.getSourceScenes("private", {
+    phaseId:"morning",date:"2026-08-15",rotation:"calendar-day:33",signals,previousPrivateSourceId
+  }))[0];
+  const learned = {profileTags:["learning"],privatePhaseWeights:{learning:1}};
+  assert.equal((await morning(learned)).source_mail_id,"learning","profile still leads on the first day");
+  assert.equal((await morning(learned,"learning")).source_mail_id,"ordinary",
+    "yesterday's answer cannot cause a new appointment or show a conditional sport card");
+  assert.equal((await morning(learned,"learning")).id,(await morning(learned,"learning")).id,
+    "the same selection inputs are deterministic");
+  const tired = {profileTags:["learning","low_energy"],privatePhaseWeights:{learning:1}};
+  assert.equal((await morning(tired,"rest")).source_mail_id,"rest","keep suitable rest if the only eligible rest card");
+  const singleCard = (await catalog.getSourceScenes("private", {
+    phaseId:"afternoon",date:"2026-08-15",previousPrivateSourceId:"fixture_private_scene"
+  }))[0];
+  assert.equal(singleCard.source_mail_id,"fixture_private_scene","an unsuitable alternative does not remove the only playable card");
 
   // Re-registration of the same producer is idempotent and creates no parallel owner.
   assert.equal(windowObject.CivicationPrivatePhaseMailBuilder.registerSceneSourceAdapter(), true);

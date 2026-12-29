@@ -151,6 +151,33 @@ def test_create_invite_rejects_unknown_preset_and_extra_free_text() -> None:
     assert free_text_response.status_code == 422
 
 
+def test_civication_invite_validates_structured_time_and_fixed_copy() -> None:
+    client, _ = _client()
+    endpoint = "/api/v1/social-meet/spotmeeting/invites"
+    payload = _payload()
+    payload["presetMessageId"] = "route_one_day"
+    context = {
+        "contextType": "civication",
+        "contextId": "st_hanshaugen_park:2026-12-09:0980",
+        "title": "Civication · St. Hanshaugen park",
+        "reason": "Avtale på spillklokka, ikke et fysisk møte.",
+        "sourceSurface": "civicationMinDag",
+    }
+    assert client.post(endpoint, json={**payload, "context": context}).status_code == 201
+    for value in (
+        {"contextId": "st_hanshaugen_park:2026-02-29:0980"},
+        {"contextId": "st_hanshaugen_park:2026-12-09:0990"},
+        {"contextId": "unverified_place:2026-12-09:0980"},
+        {"title": "Alternate text"},
+        {"sourceSurface": "place_card"},
+    ):
+        reply = client.post(endpoint, json={**payload, "context": {**context, **value}})
+        assert reply.status_code == 422
+        assert reply.json()["detail"]["code"] == "invalid_invite_payload"
+    wrong_preset = {**payload, "context": context, "presetMessageId": "meet_topic"}
+    assert client.post(endpoint, json=wrong_preset).status_code == 422
+
+
 def test_create_invite_response_exposes_only_public_profile_ids() -> None:
     client, service = _client()
 

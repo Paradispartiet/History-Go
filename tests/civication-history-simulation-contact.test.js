@@ -10,13 +10,14 @@ const place = {id:"place:vigelandsparken",locationId:"place:vigelandsparken",sou
 const collected = JSON.stringify({gustav_vigeland:true});
 const store = new Map([["people_collected",collected]]);
 const inbox = [];
+const deleted = new Map();
 let day = 1, phase = "afternoon", arrived = true;
 async function boot(){
   const localStorage={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)};
-  const window={localStorage,CivicationCalendar:{getPhase:()=>phase,getClock:()=>({dayIndex:day,phase,currentMinutes:950})},CivicationTravelState:{getCurrentLocation:()=>({status:arrived?"arrived":"travelling",dayIndex:day,placeId:"vigelandsparken",calendarMinute:930})},CivicationMailEngine:{getInbox:()=>inbox,sendMail:({event})=>{if(inbox.some(e=>e.id===event.id))return {ok:false};inbox.push(event);return {ok:true};}}};
+  const window={localStorage,CivicationCalendar:{getPhase:()=>phase,getClock:()=>({dayIndex:day,phase,currentMinutes:950})},CivicationTravelState:{getCurrentLocation:()=>({status:arrived?"arrived":"travelling",dayIndex:day,placeId:"vigelandsparken",calendarMinute:930})},CivicationMailEngine:{getInbox:()=>inbox,getMail:id=>deleted.get(id)||inbox.find(e=>e.id===id),sendMail:({event})=>{if(inbox.some(e=>e.id===event.id))return {ok:false};inbox.push(event);return {ok:true};}}};
   const fetch=async p=>({ok:true,json:async()=>p.endsWith("friends.json")?friendData:p.endsWith("phaseLocations.json")?{phaseLocations:[place]}:p.endsWith("friendPhaseSnapshots.json")?{friendPhaseSnapshots:[]}: {categories:{kunst:[{id:"gustav_vigeland",name:"Gustav Vigeland"}]}}});
   const ctx={window,localStorage,fetch,console};
-  for(const p of ["js/Civication/systems/civicationHistoryPeopleBridge.js","js/Civication/systems/civicationFriendsEngine.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/systems/CivicationSocialConversationEngine.js"])vm.runInNewContext(src(p),ctx);
+  for(const p of ["js/Civication/systems/civicationActorRoleContract.js","js/Civication/systems/civicationHistoryPeopleBridge.js","js/Civication/systems/civicationFriendsEngine.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/systems/CivicationSocialConversationEngine.js"])vm.runInNewContext(src(p),ctx);
   const e=window.CivicationFriendsEngine,m=window.CivicationFriendMessages,c=window.CivicationSocialConversationEngine;
   await e.getCityModel();
   return {e,m,c};
@@ -33,6 +34,11 @@ async function run(){
   assert.ok(sent.mailEvent.subject.includes("simulert versjon"));
   assert.strictEqual(sent.mailEvent.id,"friend_"+id+"_approach_day_1");
   assert.strictEqual(m.handleCivicationFriendMessageAction(act).ok,false);
+  deleted.set(sent.mailEvent.id,inbox.pop());
+  assert.strictEqual(m.hasSimulationApproach(id,1),true);
+  assert.strictEqual(m.handleCivicationFriendMessageAction(act).ok,false);
+  inbox.push(sent.mailEvent);
+  deleted.clear();
   assert.strictEqual(m.getSocialRelationship(id),null);
   const reply=m.handleSocialEncounterResponse(sent.mailEvent.id,"reply",{message:sent.mailEvent});
   assert.strictEqual(reply.ok,true);

@@ -29,6 +29,7 @@ function createHarness({ hasQuiz = true } = {}) {
     hidden: true,
     isConnected: true,
     removed: false,
+    addEventListener(name, listener) { this[name] = listener; },
     remove() { this.removed = true; }
   };
   const popup = {
@@ -348,4 +349,25 @@ test("person surface follows PlaceCard framing while quiz stays compact", () => 
   assert.match(css, /\.hg-popup-inner\{[\s\S]*?border-radius:\s*var\(--pc-radius, 22px\)/);
   assert.match(css, /hg-person-quiz-btn\.hg-quiz-btn\{[\s\S]*?width:\s*auto/);
   assert.doesNotMatch(css, /hg-person-quiz-btn\.hg-quiz-btn\{[\s\S]*?background:\s*#FFD600/);
+});
+
+test("starts the canonical quiz from the person's own button without a legacy delegate", async () => {
+  const { window, quizButton } = createHarness();
+  const order = [];
+  window.closePopup = () => order.push("close");
+  window.HGAppRouter = { toQuiz(id) { order.push(id); } };
+  window.showPersonPopup({ id: "edvard_munch", name: "Edvard Munch" });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(quizButton.hidden, false);
+  quizButton.click({ preventDefault() {}, stopPropagation() { order.push("stop"); } });
+  assert.deepEqual(order, ["stop", "close", "edvard_munch"]);
+});
+
+test("uses the History Go index route if the popup has no router", async () => {
+  const { window, quizButton } = createHarness();
+  window.location = { href: "profile.html" };
+  window.showPersonPopup({ id: "test:person", name: "Prøveperson" });
+  await new Promise(resolve => setImmediate(resolve));
+  quizButton.click({ preventDefault() {}, stopPropagation() {} });
+  assert.equal(window.location.href, "index.html#/quiz/test%3Aperson");
 });

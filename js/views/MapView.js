@@ -14,10 +14,6 @@
   let quizColdStartComplete = false;
   let activeQuizStartPromise = null;
 
-  function getPlaceCard() {
-    return document.getElementById("placeCard");
-  }
-
   function closeQuizModals() {
     const quizModal = document.getElementById("quizModal");
     if (quizModal) quizModal.remove();
@@ -173,19 +169,8 @@
   };
 
   function hidePlaceCardForMap() {
-    const card = getPlaceCard();
-    if (!card) return;
-
-    card.setAttribute("aria-hidden", "true");
-    card.dataset.currentPlaceId = "";
-
-    if (typeof window.collapsePlaceCard === "function") {
-      window.collapsePlaceCard();
-    } else {
-      card.classList.add("is-collapsed");
-    }
-
-    window.bottomSheetController?.hide?.();
+    // Leaving a place is not the player's choice to minimize its card.
+    window.dismissPlaceCard?.();
   }
 
   // A pending navigation is deliberately kept here, beside the route view state.
@@ -248,6 +233,7 @@
    * @returns {boolean}
    */
   function navigateToPlace(place) {
+    window.HGAreaOverview?.closeUnlessCenteredOn?.(place?.id);
     void window.HGPlaceOpen?.preload?.(place);
     const map = window.HGMap?.getMap?.() || window.MAP;
     if (!Number.isFinite(place?.lon) || !Number.isFinite(place?.lat)) return false;
@@ -259,9 +245,15 @@
       return true;
     }
 
-    hidePlaceCardForMap();
+    // Keep the current card if the router renders its place again. A stationary
+    // map may not emit another movement event; a different place must still
+    // wait for the map to arrive before revealing its card.
+    const id = String(place.id || "");
+    if (document.getElementById("placeCard")?.dataset.currentPlaceId !== id) {
+      hidePlaceCardForMap();
+    }
 
-    const pending = { place, id: String(place.id || "") };
+    const pending = { place, id };
     pendingPlaceNavigation = pending;
     const openWhenMapStops = () => {
       if (pendingPlaceNavigation !== pending) return;
@@ -297,6 +289,7 @@
   /** @type {MapViewApi} */
   const MapView = {
     showMap() {
+      window.HGAreaOverview?.close?.();
       closeQuizModals();
       showExploreBase();
       cancelPendingPlaceNavigation();
@@ -327,6 +320,7 @@
       const id = String(targetId || "").trim();
       if (!id) return false;
 
+      window.HGAreaOverview?.close?.();
       // Quiz er en overlay på stedet brukeren allerede ser på. Ikke naviger til
       // stedet på nytt her: navigateToPlace() skjuler PlaceCard, flyr kartet og
       // åpner kortet igjen, som ga et synlig lukke/åpne-flimmer ved hvert quiztrykk.
@@ -354,6 +348,7 @@
     openDebate(debateId) {
       const id = String(debateId || "").trim();
       if (!id) return false;
+      window.HGAreaOverview?.close?.();
       showExploreBase();
       // HGDebatesContent.open is async (loads data, then renders); kick it off optimistically.
       if (window.HGDebatesContent?.open) {

@@ -7,6 +7,8 @@ const read = path => fs.readFileSync(path, "utf8");
 const json = path => JSON.parse(read(path));
 
 const index = read("index.html");
+const civication = read("Civication.html");
+const profile = read("profile.html");
 const app = read("js/app.js");
 const config = read("js/config.js");
 const source = read("js/ui/leftPanelMode.ts");
@@ -30,9 +32,14 @@ test("Events og Møtes vises ikke som globale Utforsk-tabs", () => {
 });
 
 test("index laster de faktiske Events-, Social Meet- og PlaceCard-runtimene", () => {
-  assert.match(app, /loadHGSocialMeetUI[\s\S]*js\/social\/HGSocialMeetUI\.js\?v=20260912-live-surfaces2/);
+  const sharedUi = app.match(/loadHGSocialMeetUI[^\n]*?(js\/social\/HGSocialMeetUI\.js\?v=[0-9]{8}-[a-z0-9-]+)/)?.[1];
+  assert.ok(sharedUi, "Index loads the versioned Social Meet UI");
+  assert.ok(civication.includes(sharedUi), "Index and Civication load the same Social Meet UI release");
   assert.match(app, /loadHGSocialMeetSupabaseClient[\s\S]*HGSocialMeetSupabaseClient\.js\?v=20260913-social-ready1/);
-  assert.match(app, /loadHGSocialMeetAdapter[\s\S]*HGSocialMeetAdapter\.js\?v=20260913-place-status1/);
+  const sharedAdapter = app.match(/loadHGSocialMeetAdapter[^\n]*?(js\/social\/HGSocialMeetAdapter\.js\?v=[0-9]{8}-[a-z0-9-]+)/)?.[1];
+  assert.ok(sharedAdapter, "Index loads the versioned Social Meet adapter");
+  assert.ok(civication.includes(sharedAdapter) && profile.includes(sharedAdapter),
+    "Index, Civication and profile load the same adapter release");
   assert.match(app, /loadHGSocialMeetProfileBridge[\s\S]*HGSocialMeetProfileBridge\.js\?v=[0-9]{8}-[a-z0-9-]+/);
   assert.match(app, /loadHGSpotmeetingUI[\s\S]*js\/social\/HGSpotmeetingUI\.js\?v=[0-9]{8}-[a-z0-9-]+/);
   assert.match(app, /loadEventsRuntime[\s\S]*js\/events\/events_loader\.js\?v=20260912-live-surfaces2/);

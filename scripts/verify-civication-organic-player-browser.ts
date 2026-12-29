@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { nextDayViaUi, queuedPointerFallbacks } from './verify-civication-arbeidsledig-browser.js';
+import { advanceStoryPhaseViaUi, closeTransientDialogs } from './verify-civication-21-day-browser.js';
 
 export default async function verifyOrganicPlayer(browser: any, origin: string) {
   const quiz = JSON.parse(readFileSync(join(process.cwd(), 'data/quiz/kunst/munch_museet_sets.json'), 'utf8'));
@@ -53,21 +54,26 @@ export default async function verifyOrganicPlayer(browser: any, origin: string) 
   };
   async function playStoryDay(day: number) {
     let actions = 0;
-    // A genuine day rollover can leave the inbox popup open in front of
-    // Min dag. Close it using the real visible UI before choosing in the
-    // underlying story; never force-click through an overlay.
-    const openingPopupClose = page.locator('#civiSectionPopup.is-open button[data-civi-popup-close]').first();
-    if (await openingPopupClose.isVisible().catch(() => false)) {
-      await openingPopupClose.click({ timeout: 12000 });
+    let phaseActions = 0;
+    const panel = page.locator('#civiLifestoryPanel');
+    const closingPhase = panel.locator('[data-jobless-wait="day_end"], [data-retail-wait="day_end"]');
+    await closeTransientDialogs(page);
+    if (!(await panel.isVisible())) {
+      await page.locator('.civi-footer button[data-category="minDag"]').click({ timeout: 20000 });
     }
-    await page.locator('.civi-footer button[data-category="minDag"]').click({ timeout: 20000 });
     while (true) {
       const before = await readStory();
       assert.equal(before.livsdag, day, 'private Life Story day must stay synchronized');
-      if (before.dagFerdig) break;
-      const sceneId: string | null = await page.evaluate(() =>
-        (globalThis as any).CivicationLifestoryUI?.getCurrentSceneInfo?.()?.sceneId || null);
-      assert.ok(sceneId, 'day ' + day + ': playable canonical scene exists');
+      if (before.dagFerdig && !(await closingPhase.count())) break;
+      await closeTransientDialogs(page);
+      const sceneId: string | null = before.dagFerdig ? null : await page.evaluate(
+        () => (globalThis as any).CivicationLifestoryUI?.getCurrentSceneInfo?.()?.sceneId || null);
+      if (!sceneId) {
+        assert.ok(++phaseActions <= 30, 'day ' + day + ': phase actions must make progress');
+        await advanceStoryPhaseViaUi(page, day);
+        assert.equal((await readStory()).arkiv.length, before.arkiv.length, 'phase action cannot play a story choice');
+        continue;
+      }
       const choices = page.locator('[data-lifestory-scene="' + sceneId + '"][data-lifestory-choice]:not([disabled])');
       const standard = choices.filter({ hasNot: page.locator('.civi-lifestory-action-hint') });
       const available = await standard.count() ? standard : choices;
@@ -85,9 +91,10 @@ export default async function verifyOrganicPlayer(browser: any, origin: string) 
       assert.equal(after.arkiv.at(-1).valgId, choiceId);
       played.push({ day, scene: sceneId, choice: choiceId });
       assert.ok(++actions < 220, 'day ' + day + ' terminates without repeated scenes');
-      const popup = page.locator('#civiSectionPopup.is-open button[data-civi-popup-close]');
-      if (await popup.isVisible().catch(() => false)) await popup.click();
-      await page.locator('.civi-footer button[data-category="minDag"]').click({ timeout: 20000 });
+      await closeTransientDialogs(page);
+      if (!(await panel.isVisible())) {
+        await page.locator('.civi-footer button[data-category="minDag"]').click({ timeout: 20000 });
+      }
     }
     assert.ok(actions > 0 || day === 8, 'every ordinary day has at least one real choice');
   }
@@ -152,7 +159,8 @@ export default async function verifyOrganicPlayer(browser: any, origin: string) 
     await page.waitForFunction(() => {
       const app = globalThis as any;
       return !!app.CivicationLifestoryUI?.getCurrentSceneInfo?.()
-        && !!app.CivicationCalendar?.getClock && !!app.CivicationEconomyEngine?.getEconomySnapshot;
+        && !!app.CivicationCalendar?.getClock && !!app.CivicationEconomyEngine?.getEconomySnapshot
+        && !!app.CivicationDayProgression?.inspect && !!app.CivicationNextActionSelector?.getCurrent;
     }, null, { timeout: 90000 });
     const starting = await readStory();
     assert.equal(starting.livsdag, 1, 'an organic player starts on day one');
@@ -260,11 +268,15 @@ export default async function verifyOrganicPlayer(browser: any, origin: string) 
 
     // A real Min dag choice must survive an earned job offer: private history
     // belongs to the person, even when the new job has no Life Story package.
-    await page.waitForFunction(() =>
-      !!(globalThis as any).CivicationLifestoryUI?.getCurrentSceneInfo?.()?.sceneId,
-    null, { timeout: 30000 });
-    const privateSceneId: string = await page.evaluate(() =>
-      (globalThis as any).CivicationLifestoryUI.getCurrentSceneInfo().sceneId);
+    await closeTransientDialogs(page);
+    const readPrivateScene = () => page.evaluate(
+      () => (globalThis as any).CivicationLifestoryUI.getCurrentSceneInfo()?.sceneId || null);
+    let privateSceneId = await readPrivateScene();
+    for (let n = 0; !privateSceneId && n < 12; n++) {
+      await advanceStoryPhaseViaUi(page, 8);
+      privateSceneId = await readPrivateScene();
+    }
+    assert.ok(privateSceneId, 'day 8 offers a private scene after the visible phase actions');
     const privateBefore = await page.evaluate(() => {
       const state = (globalThis as any).CivicationLifestoryState.load();
       return { day: state.livsdag, entries: state.arkiv.length, role: state.rolle };

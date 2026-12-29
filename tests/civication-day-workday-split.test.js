@@ -76,6 +76,10 @@ async function run() {
   const workday = global.CivicationWorkdayRuntime;
   const dayFlow = global.CivicationDayFlow;
   const calendar = global.CivicationCalendar;
+  assert.strictEqual(dayFlow.getNextAction({current_day_phase:"forenoon",has_active_job:false,
+    workday_completed_today:false}),"continue_day","a lost job cannot leave a stale shift prompt");
+  assert.strictEqual(dayFlow.getNextAction({current_day_phase:"forenoon",has_active_job:true,
+    workday_completed_today:false}),"continue_workday","a real active job still owns the work phase");
 
   const active = {
     career_id: 'by',
@@ -183,6 +187,62 @@ async function run() {
   assert.strictEqual(went.ok, true, 'goToWork skal starte arbeidsdagen');
   assert.strictEqual(dayFlow.getCurrentPhase(), 'forenoon', 'goToWork skal flytte inn i arbeidsfasen');
   assert.strictEqual(workday.isWorkdayActive(), true, 'arbeidsdagen skal være aktiv etter goToWork');
+
+  // The automatic inbox completion must use the same simulated-day key as
+  // the start. Multiple shifts on the same UTC date count separately.
+  workday.reset();
+  const answerShift = async (day) => {
+    const q = await builder.buildQueue(active, { date: '2026-06-22' });
+    const required = q.items.filter(row => WORK_PHASES.includes(row.phase) && row.optional !== true);
+    assert(required.length > 0);
+    const pending = required.at(-1);
+    const items = q.items.map(row => required.includes(row) && row !== pending ? { ...row, status: 'answered' } : row);
+    global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: { ...q, items } });
+    workday.startWorkday(active);
+    assert.strictEqual(workday.getRuntime().started_date, `calendar-day:${day}`);
+    const choiceId = pending.event.choices?.[0]?.id || 'handled';
+    await builder.markAnswered(pending.event.id, choiceId);
+    assert.strictEqual(workday.isWorkdayCompletedToday(), true, 'the inbox finishes the current simulated shift');
+    assert.strictEqual(workday.isWorkdayActive(), false);
+    const count = workday.getWorkdayDayIndex();
+    await builder.markAnswered(pending.event.id, choiceId);
+    assert.strictEqual(workday.getWorkdayDayIndex(), count, 'replaying the same mail cannot count the shift twice');
+  };
+  const firstDay = calendar.getClock().dayIndex;
+  await answerShift(firstDay);
+  calendar.setPhase('day_end');
+  calendar.advancePhase();
+  await answerShift(firstDay + 1);
+  assert.strictEqual(workday.getWorkdayDayIndex(), 2);
+  assert.strictEqual(workday.getRuntime().completed_dates['2026-06-22'], undefined);
+
+  // Restore an old UTC timestamp while the player is still in the same
+  // simulated dinner. Auto-refill must not rebuild and re-deliver morning.
+  const savedDay = calendar.getClock().dayIndex;
+  calendar.setPhase('dinner');
+  const savedRuntime = {
+    ...builder.inspect().runtime, date: '2001-01-01', current_index: 0,
+    items: [
+      { phase:'dinner', status:'answered', event:{ id:'dinner_saved', thread_key:'dinner.saved' } },
+      { phase:'evening', status:'queued', event:{ id:'evening_saved', thread_key:'evening.saved', phase_tag:'evening' } }
+    ]
+  };
+  global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: savedRuntime });
+  const kept = await builder.startToday({active, enqueue:false});
+  assert.equal(kept.runtime.date, '2001-01-01');
+  assert.equal(kept.runtime.items[0].status, 'answered');
+  assert.equal(builder.hasBuiltDayForActiveRole({active}), true);
+  global.CivicationSpatialDayBridge = { pendingCultureDeparture:()=>({id:'film'}) };
+  await builder.enqueueNext(null, {active, ignorePending:true});
+  assert.equal(calendar.getPhase(), 'dinner');
+  assert.equal(builder.inspect().runtime.items[1].status, 'queued');
+  delete global.CivicationSpatialDayBridge;
+  calendar.setPhase('day_end');
+  calendar.advancePhase();
+  const fresh = await builder.startToday({active, enqueue:false});
+  assert.equal(fresh.runtime.calendar_day, savedDay + 1);
+  assert.notEqual(fresh.runtime.date, '2001-01-01');
+  assert.ok(!fresh.runtime.items.some(r=>r.event.id === 'dinner_saved'));
 
   console.log('civication-day-workday-split.test.js passed');
 }

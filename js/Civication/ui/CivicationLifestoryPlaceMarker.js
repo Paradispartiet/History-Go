@@ -9,7 +9,7 @@
 //     merkelapp med arbeidsgiver/rollenavn uten kartanker.
 //   - privatliv-scene  -> hjemmet: valgt bydel fra CivicationHome (mapZone),
 //     ellers «Hjemme» uten kartanker.
-//   - dagen er over    -> hjemme.
+//   - dagens kartreise går foran scenens sted; en ferdig scene er ikke dagslutt.
 //
 // Forankringen GJENBRUKER CivicationCityLayer.resolveLocationAnchor (samme
 // projeksjon som steds-/vennemarkørene: skjermpiksler når en kartmotor er
@@ -43,13 +43,25 @@
    * Ren: scene-info + skall-avhengigheter -> hvor dagen foregår.
    * @param {{ threadType?: string|null, dagFerdig?: boolean, fase?: string, rolleNavn?: string|null }|null} sceneInfo
    *   fra CivicationLifestoryUI.getCurrentSceneInfo()
-   * @param {{ activePosition?: any, homeDistrictId?: string|null, homeDistrictName?: string|null }} deps
-   * @returns {{ kind: "jobb"|"hjem", label: string, mapZone: string|null }|null}
+   * @param {{ activePosition?: any, homeDistrictId?: string|null, homeDistrictName?: string|null, arrival?: any, trip?: any, clock?: any }} deps
+   * @returns {{ kind: "jobb"|"hjem"|"sted"|"reise"|"dag", label: string, mapZone: string|null }|null}
    *   null = ingen scene-info ennå (marker skjules).
    */
   function resolveSceneMapLoc(sceneInfo, deps) {
-    if (!sceneInfo) return null;
     const d = deps || {};
+    const trip = d.trip;
+    if (trip?.place?.name && trip.quote?.dayIndex === d.clock?.dayIndex) {
+      return { kind: "reise", label: "Reise til " + trip.place.name + " på vent", mapZone: null };
+    }
+    const here = d.arrival;
+    if (here?.status === "arrived" && here.placeName && Number.isInteger(d.clock?.dayIndex)
+        && here.dayIndex === d.clock.dayIndex && Number.isInteger(here.calendarMinute) && here.calendarMinute <= d.clock.currentMinutes) {
+      return { kind: "sted", label: here.placeName, mapZone: null };
+    }
+    if (!sceneInfo) return null;
+    if (sceneInfo.dagFerdig && d.clock?.phase && d.clock.phase !== "day_end") {
+      return { kind: "dag", label: "Dagen fortsetter", mapZone: null };
+    }
 
     // Et fiktivt øvingsrom/pub er et fortellingssted, aldri et GPS-anker.
     // Fjernmøter foregår fortsatt ved spillerens bosted.
@@ -88,6 +100,9 @@
     const dEntry = districts.find((x) => String(x && x.id) === String(homeDistrictId || ""));
     return {
       activePosition: w.CivicationState && w.CivicationState.getActivePosition ? w.CivicationState.getActivePosition() : null,
+      clock: w.CivicationCalendar?.getClock?.(),
+      arrival: w.CivicationTravelState?.getCurrentLocation?.(),
+      trip: w.CivicationTravelState?.getActiveMapTrip?.(),
       homeDistrictId: homeDistrictId,
       homeDistrictName: dEntry && dEntry.name ? String(dEntry.name) : null
     };
@@ -190,7 +205,7 @@
 
   if (typeof window !== "undefined" && typeof document !== "undefined") {
     // Scenen skifter / skallet booter / hjem velges / kartet flytter seg.
-    for (const eventName of ["civi:lifestoryChanged", "civi:booted", "civi:homeChanged", "civi:canvasMapTransformChanged", "updateProfile"]) {
+    for (const eventName of ["civi:lifestoryChanged", "civi:booted", "civi:homeChanged", "civi:canvasMapTransformChanged", "civi:dayCalendarReady", "civi:dayPhaseChanged", "civi:travelStateUpdated", "pageshow", "updateProfile"]) {
       window.addEventListener(eventName, () => { try { refresh(); } catch { /* markøren må aldri velte noe */ } });
     }
     window.addEventListener("resize", () => { setTimeout(() => { try { refresh(); } catch { /* som over */ } }, 80); });

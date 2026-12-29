@@ -12,6 +12,7 @@ const vm = require("vm");
 const root = path.resolve(__dirname, "..");
 const figuresPath = path.join(root, "js/Civication/systems/civicationHistoryFigures.js");
 const bridgePath = path.join(root, "js/Civication/systems/civicationHistoryPeopleBridge.js");
+const contract = require("../js/Civication/systems/civicationActorRoleContract.js");
 
 const LOCATIONS = [
   { id: "home", type: "home", label: "Hjem" },
@@ -30,6 +31,7 @@ const COLLECTED = [
 function freshEnv() {
   global.window = global;
   global.CivicationHistoryFigures = undefined;
+  global.CivicationActorRoleContract = contract;
   global.CivicationHistoryPeopleBridge = undefined;
   global.document = { readyState: "complete", addEventListener() {} };
   global.addEventListener = () => {};
@@ -92,14 +94,18 @@ async function run() {
     const empty = await figures.getFiguresForRender({ snapshotPhase: "evening", dayIndex: 1, locations: LOCATIONS });
     assert.deepStrictEqual(empty, []);
 
-    // Last den ekte broen med en fixture-indeks + samlet person.
+    // Den eksisterende samlingen eier opptak; selv en ukjent ID i samlingen
+    // skal ikke kunne opprette en aktør. Ingen kode kan skrive tilbake dit.
+    let collection = { edvard_munch: true, invented_id: true };
+    const sourcePerson = Object.freeze({ ...COLLECTED[1] });
+    const original = JSON.stringify(sourcePerson);
     global.localStorage = {
-      getItem: (k) => (k === "people_collected" ? JSON.stringify({ edvard_munch: true }) : null),
-      setItem() {}, removeItem() {}
+      getItem: (k) => (k === "people_collected" ? JSON.stringify(collection) : null),
+      setItem() { throw Error("read-only"); }, removeItem() { throw Error("read-only"); }
     };
     global.fetch = async () => ({
       ok: true,
-      json: async () => ({ categories: { kunst: [COLLECTED[1]] } })
+      json: async () => ({ categories: { kunst: [sourcePerson], litteratur: [COLLECTED[2]] } })
     });
     vm.runInThisContext(fs.readFileSync(bridgePath, "utf8"), { filename: bridgePath });
 
@@ -107,6 +113,16 @@ async function run() {
     assert.strictEqual(rows.length, 1);
     assert.strictEqual(rows[0].figure.id, "edvard_munch");
     assert.strictEqual(rows[0].figure.name, "Edvard Munch");
+    assert.strictEqual(rows[0].actor.actor_id, "hg-sim:edvard_munch");
+    assert.strictEqual(rows[0].actor.actor_type, "history_go_simulation");
+    assert.strictEqual(rows[0].actor.person_ref.person_id, "edvard_munch");
+    assert.strictEqual(rows[0].actor.role_ref, null);
+    assert.strictEqual(rows[0].friend, undefined);
+    assert.strictEqual(global.CivicationHistoryPeopleBridge.projectCollectedActor("camilla_collett"), null);
+    assert.strictEqual(global.CivicationHistoryPeopleBridge.projectCollectedActor("invented_id"), null);
+    assert.strictEqual(JSON.stringify(sourcePerson), original);
+    collection = {};
+    assert.deepStrictEqual(await figures.getFiguresForRender({ snapshotPhase:"evening", dayIndex:1, locations:LOCATIONS }), []);
   }
 
   // 7) Sted-kobling: person hvis placeId finnes som sourcePlaceId i bymodellen

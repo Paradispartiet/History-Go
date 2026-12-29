@@ -82,7 +82,7 @@
     const clockDay = Number(root.CivicationCalendar?.getClock?.()?.dayIndex);
     const day = Number.isInteger(clockDay) && clockDay >= 1
       ? clockDay : (life?.dag || null);
-    const shellPhase = root.CivicationCalendar?.getPhase?.();
+    const shellPhase = root.CivicationCalendar?.getPhase?.() || root.CivicationCalendar?.getClock?.()?.phase;
     const phase = shellPhase
       ? (root.CivicationCalendar?.getPhaseLabel?.(shellPhase) || shellPhase)
       : (options.view?.dagFerdig ? "Dagen er over"

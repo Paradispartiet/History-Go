@@ -17,6 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const assert = require("assert");
+const { loadSocialLocations } = require("./fixtures/civication-social-locations.cjs");
 
 const repoRoot = path.resolve(__dirname, "..");
 
@@ -53,13 +54,12 @@ const locationsData = readJSON("data/Civication/map/phaseLocations.json");
 const friendsData = readJSON("data/Civication/map/friends.json");
 const snapshotsData = readJSON("data/Civication/map/friendPhaseSnapshots.json");
 
-const locations = locationsData.phaseLocations;
+const eng = loadEngine();
+const locations = loadSocialLocations(eng, locationsData.phaseLocations);
 const friends = friendsData.friends;
 const snapshots = snapshotsData.friendPhaseSnapshots;
 const locationIds = new Set(locations.map((l) => l.id));
 const friendIds = new Set(friends.map((f) => f.id));
-
-const eng = loadEngine();
 
 console.log("friendPhaseSnapshots.json – struktur og referanser");
 
@@ -87,9 +87,12 @@ check("alle snapshot-faser er gyldige Civication-faser", () => {
 
 check("alle snapshot.locationId peker til et ekte sted i fase-/kartdata", () => {
   snapshots.forEach((rec) => {
-    Object.entries(rec.snapshots).forEach(([phase, snap]) => {
-      assert.ok(locationIds.has(snap.locationId), `${rec.friendId}/${phase}: ukjent locationId ${snap.locationId}`);
-    });
+    const entries = [["ukeplan", rec.snapshots], ...Object.entries(rec.datedSnapshots || {})];
+    for (const [schedule, phases] of entries) {
+      for (const [phase, snap] of Object.entries(phases)) {
+        assert.ok(locationIds.has(snap.locationId), `${rec.friendId}/${schedule}/${phase}: ukjent locationId ${snap.locationId}`);
+      }
+    }
   });
 });
 
@@ -146,7 +149,7 @@ check("snapshot velges for aktiv fase og prioriteres over generell presence", ()
   // Snapshot (park) skal vinne over presenceByPhase.afternoon (cafe).
   assert.strictEqual(p.source, "snapshot");
   assert.strictEqual(p.isSnapshot, true);
-  assert.strictEqual(p.locationId, "park");
+  assert.strictEqual(p.locationId, "place:vigelandsparken");
   assert.strictEqual(p.mood, "avslappet");
   // Uten snapshot ville fallback gitt cafe – bekreft at de faktisk er ulike.
   const fallbackOnly = eng.resolveFriendMapPresence(mariam, "leisure", [], 1);
@@ -155,7 +158,7 @@ check("snapshot velges for aktiv fase og prioriteres over generell presence", ()
 
 check("fallback til presenceByPhase brukes når snapshot mangler", () => {
   const jonas = friends.find((f) => f.id === "friend_demo_02");
-  const p = eng.resolveFriendMapPresence(jonas, "leisure", snapshots, 1);
+  const p = eng.resolveFriendMapPresence(jonas, "leisure", snapshots.filter(r => r.friendId !== jonas.id), 1);
   assert.strictEqual(p.source, "presence_fallback");
   assert.strictEqual(p.isSnapshot, false);
   assert.strictEqual(p.locationId, "workplace"); // afternoon-presence

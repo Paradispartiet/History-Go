@@ -40,8 +40,12 @@ assert.equal(R.hasPendingPrivateScenes(state, content), true,
 const archive = JSON.stringify(state.arkiv);
 R.startNextDay(state, content);
 assert.equal(state.livsdag, 22, 'the life clock can reach the actual future event');
-assert.equal(state.dagFerdig, true, 'a day without a due story ends safely');
-assert.equal(JSON.stringify(state.arkiv), archive, 'waiting creates no fictional scene or player choice');
+assert.equal(state.dagFerdig, false, 'day 22 now has a universal private choice');
+assert.equal(JSON.stringify(state.arkiv), archive, 'opening a new day creates no fictional choice');
+const monthScene = R.selectNextScene(state, content);
+assert.ok(monthScene && monthScene.id === 'wave_e_life21_d22_det_som_faar_plass');
+R.applyChoice(state, content, monthScene.id, monthScene.valg[0].id);
+assert.ok(state.arkiv.some(row => row.sceneId === monthScene.id && row.livsdag === 22));
 assert.ok(!state.spilteScener.includes(future.id), 'the future hook has not been played early');
 // Readiness is read-only and uses the same canonical time predicate. This
 // observation does not advance the player or award the future event.

@@ -31,7 +31,11 @@ const wallet=()=>state.getWallet();
 const cash=()=>window.CivicationNokBudget.monthlyCashFlow(wallet(),"2026-12");
 const ticketCount=()=>wallet().nok_v1.cultureTicketPurchases?.length||0;
 const setDay=(dayIndex,phase,currentMinutes)=>cal.setClock({startDateISO:"2026-12-10",dayIndex,phase,currentMinutes,shiftStartMinutes:480,dailyFlags:{},cultureEventProgress:null});
-const arrive=()=>assert.equal(travel.takeMapTravel(place,travel.previewMapTravel(place)).ok,true);
+const arrive=()=>{
+  const route=travel.previewMapTravel(place);
+  if(route.reason==="already_here")assert.equal(travel.estimateMapTravelMinutes(place.id),0);
+  else assert.equal(travel.takeMapTravel(place,route).ok,true);
+};
 const write=localStorage.setItem;
 async function main(){
   state.updateWallet({balance:240,nok_v1:{active:true,version:1,restaurantPurchases:[]},legacy:{preserved:true}});
@@ -125,8 +129,15 @@ async function main(){
   assert.equal(q(cross).state,"phase_transition");
   assert.equal((await bridge.advanceCultureEventPhase(q(cross))).ok,true);
   assert.equal(q(cross).state,"resume");
+  const exitMinute=clock().currentMinutes;
   assert.equal(bridge.performCultureEvent(q(cross),"cancel").cancelled,true);
-  assert.equal(q(cross).state,"missed");
+  assert.equal(q(cross).state,"interrupted","having attended the first part is not a no-show");
+  assert.equal(q(cross).ticketStatus,"paid","leaving does not void the ticket");
+  assert.equal(clock().currentMinutes,exitMinute,"leaving does not spend the rest of the event time");
+  vm.runInNewContext(read("js/Civication/systems/civicationSpatialDayBridge.js"),{...context});
+  bridge=window.CivicationSpatialDayBridge;
+  assert.equal(q(cross).state,"interrupted","the outcome survives reloading the bridge");
+  assert.equal(bridge.performCultureEvent(q(cross),"complete").ok,false,"a closed outing cannot be completed a second time");
   assert.equal(wallet().balance,40);
   assert.equal(ticketCount(),2);
   assert.equal(bridge.getLeisureHistory().length,1);

@@ -16,7 +16,16 @@ window.CivicationState.updateWallet({ balance: 123, nok_v1: { active: true, vers
 const jobs = window.CivicationJobs;
 assert.equal(jobs.pushOffer({ career_id: config.job.careerId, career_name: 'Næringsliv',
   title: config.job.roleTitle, threshold: 1, points_at_offer: 1, nok_employment_percent: 50 }).ok, true);
+window.CivicationState.setState({ stability: 'FIRED', strikes: 3, warning_used: true, score: -2,
+  consumed: { former_shift: true },
+  career_reentry_locks: { kunst: {status: 'locked'} }
+});
 assert.equal(jobs.acceptOffer('naeringsliv:1').ok, true);
+const afterHire = window.CivicationState.getState();
+assert.deepEqual([afterHire.stability, afterHire.strikes, afterHire.warning_used, afterHire.score],
+  ['STABLE', 0, false, 0], 'the new job does not start with old strikes');
+assert.equal(afterHire.consumed.former_shift, true);
+assert.equal(afterHire.career_reentry_locks.kunst.status, 'locked');
 const active = window.CivicationState.getActivePosition();
 assert.equal(active.nok_salary_contract.jobId, config.job.id);
 assert.equal(active.nok_salary_contract.sourceId, config.job.source);

@@ -10,7 +10,7 @@ class E{constructor(type,options={}){this.type=type;this.detail=options.detail;}
 const window={localStorage,URL,Event:E,CustomEvent:E,console,addEventListener(){},dispatchEvent(){return true;}};
 window.window=window;
 const context={window,localStorage,URL,Event:E,CustomEvent:E,console,setTimeout:()=>0};
-const scripts=["js/Civication/core/CivicationStorageAdapter.js","js/Civication/core/civicationState.js","js/Civication/core/civicationCalendar.js","js/Civication/systems/day/dayCalendarBridge.js","js/Civication/core/CivicationTravelState.js","js/Civication/systems/CivicationSocialPlaceResolver.js","js/Civication/systems/civicationFriendsEngine.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/systems/civicationMailEngine.js","js/Civication/systems/civicationSpatialDayBridge.js"];
+const scripts=["js/Civication/core/CivicationStorageAdapter.js","js/Civication/core/civicationState.js","js/Civication/core/civicationCalendar.js","js/Civication/systems/day/dayCalendarBridge.js","js/Civication/systems/day/dayProgressionController.js","js/Civication/core/CivicationTravelState.js","js/Civication/systems/CivicationSocialPlaceResolver.js","js/Civication/systems/civicationFriendsEngine.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/systems/civicationMailEngine.js","js/Civication/systems/civicationSpatialDayBridge.js"];
 for(const p of scripts)vm.runInNewContext(read(p),{...context,document:p.endsWith("dayCalendarBridge.js")?{readyState:"complete"}:undefined});
 const cal=window.CivicationCalendar,travel=window.CivicationTravelState,state=window.CivicationState;
 const engine=window.CivicationFriendsEngine,messages=window.CivicationFriendMessages,mail=window.CivicationMailEngine,bridge=window.CivicationSpatialDayBridge;
@@ -66,12 +66,17 @@ async function main(){
   assert.equal(bridge.socialActivityPlaceAllowed("library_shared_read","gamle_deichman"),false);
   arriveEarlier(places[0],"afternoon",915);
   const id=prepare(places[0],"library_shared_read",930,45);
+  assert.equal(bridge.pendingCultureDeparture(),null,"a proposal alone must not stop the day");
   assert.equal((await messages.simulateWalkInvitationResponse(id)).proposal.status,"accepted");
+  assert.equal(bridge.pendingCultureDeparture()?.id,id,"a confirmed shared activity must survive automatic phase advance");
+  assert.equal((await window.CivicationDayProgression.advancePhaseIfReady({holdForCulture:true})).advanced,false);
+  assert.equal(cal.getClock().currentMinutes,915);
   assert.equal(bridge.canScheduleSocialWalk({kind:"library_shared_study",placeId:places[0].id,placeName:places[0].name,dayIndex:1,phase:"afternoon",startMinute:945,endMinute:1005}),false);
   assert.equal(bridge.socialWalkAction(id,"complete").ok,false);
   assert.equal(bridge.socialWalkAction(id,"wait").ok,true);
   assert.equal(bridge.socialWalkAction(id,"complete").minutes,45);
   assert.equal(cal.getClock().currentMinutes,975);
+  assert.equal(bridge.pendingCultureDeparture(),null,"a completed commitment no longer holds the phase");
   assert.equal(bridge.socialWalkAction(id,"complete").ok,false);
   assert.equal(bridge.getLeisureHistory()[0].kind,"shared_reading");
   assert.equal(messages.getSocialRelationship(sara.id).familiarity,1);

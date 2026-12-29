@@ -832,7 +832,7 @@
 
   function ignoreTarget(target) {
     return !!(target && target.closest && target.closest(
-      ".civi-map-zoom-controls, .civi-system-hud, .civi-system-panel, .civi-system-close, .civi-zone-node, .civi-map-legend"
+      ".civi-map-zoom-controls, .civi-system-hud, .civi-system-panel, .civi-system-close, .civi-zone-node, .civi-map-legend, .civi-city-detail, .civi-city-place, .civi-city-friend"
     ));
   }
 

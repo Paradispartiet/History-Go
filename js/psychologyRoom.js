@@ -1757,7 +1757,7 @@
     const path = isPathContext ? findById(dataCache?.paths || [], context.pathId) : null;
     const contextText = path ? `Denne øvelsen hører til: ${path.title} – dag ${Number(context.dayNumber || 1)}` : "";
     const back = path ? pathBackButton(path.id) : context?.type === "phenomenon" ? backButton("phenomenon:" + context.phenomenonId) : backButton();
-    setContent(shell(`${back}<form id="psychologyRoomExerciseForm" class="psychology-room-form"><h3>${escapeHtml(exercise.title)}</h3>${contextText ? `<p class="psychology-room-path-context">${escapeHtml(contextText)}</p>` : ""}<p class="psychology-room-muted">${escapeHtml(exercise.description)}</p><ol class="psychology-room-steps">${(exercise.steps || []).map(step => `<li>${escapeHtml(step.text)}</li>`).join("")}</ol><label class="psychology-room-textarea-label">Kort refleksjon<textarea name="reflection" rows="5" required></textarea></label><button class="psychology-room-primary" type="submit">Lagre øvelse</button></form>`));
+    setContent(shell(`${back}<form id="psychologyRoomExerciseForm" class="psychology-room-form"><h3>${escapeHtml(exercise.title)}</h3>${contextText ? `<p class="psychology-room-path-context">${escapeHtml(contextText)}</p>` : ""}<p class="psychology-room-muted">${escapeHtml(exercise.description)}</p><ol class="psychology-room-steps">${(exercise.steps || []).map(step => `<li>${escapeHtml(step.text)}</li>`).join("")}</ol><label class="psychology-room-textarea-label">Kort refleksjon${exercise.reflection_optional ? " (valgfritt)" : ""}<textarea name="reflection" rows="5"${exercise.reflection_optional ? "" : " required"}></textarea></label><button class="psychology-room-primary" type="submit">Lagre øvelse</button></form>`));
     bindBack();
     document.getElementById("psychologyRoomExerciseForm")?.addEventListener("submit", event => {
       event.preventDefault();
@@ -2122,7 +2122,7 @@
     }
     saveProfile(profile);
 
-    window.showToast?.(`Psykologrommet: refleksjon lagret · +${points} innsikt`);
+    window.showToast?.(`Psykologrommet: ${type === "exercise" ? "øvelse fullført" : screeningResult ? "innsjekk lagret" : "refleksjon lagret"} · +${points} innsikt`);
     if (options?.returnPathId) {
       const path = findById(dataCache?.paths || [], options.returnPathId);
       if (path) {

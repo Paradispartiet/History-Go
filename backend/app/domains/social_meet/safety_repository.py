@@ -187,7 +187,7 @@ class PostgresSocialMeetSafetyRepository:
 
     def interaction_is_blocked(self, first_profile_id: UUID, second_profile_id: UUID) -> bool:
         with self._database.engine.connect() as connection:
-            value = connection.execute(
+            value: bool = connection.execute(
                 text(
                     """
                     select exists (

@@ -923,15 +923,6 @@ function syncRoleBaseline() {
 
  const careerId = active.career_id;
 
-// 🔥 KONFLIKT-TEST
-window.CivicationConflicts
-  ?.load(careerId)
-  ?.then(data => {
-    const conflict = window.CivicationConflicts
-      ?.getForTier(data, active.title);
-
-    console.log("Active conflict:", conflict);
-  });
   const badge = Array.isArray(window.BADGES)
     ? window.BADGES.find((/** @type {any} */ b) => b && String(b.id) === String(careerId))
     : null;

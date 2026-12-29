@@ -273,7 +273,7 @@ class PostgresSocialMeetModerationRepository:
         staff_user_id: UUID,
     ) -> RestrictionView | None:
         with self._database.engine.begin() as connection:
-            profile_exists = connection.execute(
+            profile_exists: bool = connection.execute(
                 text(
                     """
                     select exists (
@@ -409,7 +409,7 @@ class PostgresSocialMeetModerationRepository:
         reason_code: AppealReasonCode,
     ) -> AppealView | None:
         with self._database.engine.begin() as connection:
-            owns_restriction = connection.execute(
+            owns_restriction: bool = connection.execute(
                 text(
                     """
                     select exists (

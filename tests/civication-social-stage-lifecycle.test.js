@@ -110,6 +110,16 @@ async function main(){
   assert.equal(wallet().balance,1190);
   assert.equal(ticketCount(),1);
   day(11,"afternoon",930);
+  const offer={id:"concert-offer",kind:"culture_arja",friendName:mariam.name,gameDate:"2026-12-19",
+    dayIndex:11,startMinute:1140,endMinute:1280,placeName:"Operahuset",amountMinor:58000};
+  const previousBalance=wallet().balance;
+  state.updateWallet({...wallet(),balance:280});
+  const lowBalanceHtml=bridge.friendInitiativesHtml([offer]);
+  assert.doesNotMatch(lowBalanceHtml,/data-civi-walk-action="friend_accept"/);
+  assert.match(lowBalanceHtml,/Takk nei/);
+  assert.match(bridge.friendInitiativesHtml([{...offer,dayIndex:12}]),/Takk ja/);
+  state.updateWallet({...wallet(),balance:previousBalance});
+  assert.match(bridge.friendInitiativesHtml([offer]),/Takk ja/);
   const aid=await invite("culture_arja",mariam,opera);
   assert.equal(q(ar).socialMailId,aid);
   assert.equal(q(ar).state,"phase_boundary");

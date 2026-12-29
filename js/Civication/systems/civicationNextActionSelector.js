@@ -208,6 +208,7 @@
     // life/role-mail state. Use the same answer truth here: a stale inbox copy
     // must never become "Neste handling" again after the player answered it.
     if (window.CivicationDayProgression?.isPreviouslyAnsweredInboxItem?.(item)) return false;
+    if (window.CivicationDayProgression?.isOutsidePrivateInboxDay?.(item)) return false;
     return true;
   }
 
@@ -294,6 +295,8 @@
     const inspection = getInspection();
     const phaseAction = getPhaseAction(inspection);
     const action = phaseAction || getInboxAction();
+    const culture = (/** @type {any} */ (window)).CivicationSpatialDayBridge;
+    if (action && culture?.activeCultureWindow?.() && culture.deferrableCultureMail?.(action.id)) return null;
     const story = inspection?.storyCheckpoint;
     if (!action) return story ? {
       ...story, source: "lifestory", phase: inspection.phase, phaseLabel: inspection.phaseLabel,
@@ -304,7 +307,7 @@
       : window.CivicationSharedPriceCase?.isLinked?.(event) ? "price" : null;
     const checkpoint = window.CivicationDailyMailBuilder?.isSharedLunchAction?.(action.id)
       ? { subject: "Lunsjpausen", body: "Velg i Min dag. Du trenger ikke svare her etterpå." }
-      : kind && window.CivicationLifestoryUI?.retailCheckpoint?.(kind);
+      : kind && (window.CivicationLifestoryUI?.workStoryCheckpoint?.(kind) || window.CivicationLifestoryUI?.retailCheckpoint?.(kind));
     return checkpoint ? {
       ...action, ...checkpoint, summary: "", situation: [], choices: [], status: "story_checkpoint", isQueued: false,
       isAnswerable: false, isStoryCheckpoint: true

@@ -407,11 +407,15 @@
             map.addEventListener("click",()=>{
               const link=model.resolveFysenPlace(row.restaurant);
               const layer=window.CivicationHistoryGoPlaceLayer;
-              const known=layer?.getPlaces?.()?.find(p=>p.id===link?.placeId);
-              if(!known||typeof layer.openPlaceMenu!=="function"||typeof window.CivicationSpatialDayBridge?.openMap!=="function"){
-                result.textContent="Det registrerte kartstedet er ikke lastet ennå.";return;
+              const bridge=window.CivicationSpatialDayBridge;
+              const known=link && layer?.getCatalogPlace?.(link.placeId);
+              if(!known||typeof layer?.openPlaceMenu!=="function"||typeof bridge?.openMap!=="function"){
+                result.textContent="Kartstedet er ikke tilgjengelig ennå. Prøv igjen om litt.";return;
               }
-              window.CivicationSpatialDayBridge.openMap({place_id:known.id,label:known.name,purpose:"activity",source:"fysen_curated_link"});
+              // End the food dialog before moving focus to the place card.
+              // Otherwise its Tab handler is still active over the map.
+              window.CivicationMiniSectionsUI?.closePopup?.();
+              bridge.openMap({place_id:known.id,label:known.name,purpose:"activity",source:"fysen_curated_link"});
               layer.openPlaceMenu(known);
             });
           }else create("p","Ingen entydig kobling til et spillsted ennå.",item).className="muted";

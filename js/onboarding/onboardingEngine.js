@@ -447,6 +447,11 @@
   }
 
   function maybeShowWelcomeToast(progress) {
+    // The generic History Go introduction is not a Civication status message.
+    // Leave the welcome flag untouched during play or a map detour. Progress
+    // and milestone announcements still go through refreshOnboarding.
+    if (document.body?.classList.contains("civi-app") ||
+        (/** @type {any} */ (window)).HGCivicationMode?.isMapArrivalRoute?.()) return;
     if (typeof window.showToast !== "function") return;
 
     try {

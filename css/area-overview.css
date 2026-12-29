@@ -422,23 +422,6 @@ body.hg-area-open{
   font: 800 17px/1.25 system-ui, sans-serif;
 }
 
-/* Footer entry: area is a PlaceCard action, centered on the current place. */
-#pcArea::before{
-  content: "◎";
-  font-size: 25px;
-  line-height: 1;
-}
-
-#pcArea{
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-  padding: 0;
-  font-size: 0;
-  border-radius: 50%;
-  background: rgba(255,255,255,.08);
-}
-
 @media (max-width: 700px){
   .hg-area-content{
     padding-top: 12px;
@@ -484,12 +467,6 @@ body.hg-area-open{
   .hg-area-place-media img{
     min-height: 80px;
   }
-}
-
-body.hg-app.hg-phone #pcArea{
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
 }
 
 @media (prefers-reduced-motion: reduce){

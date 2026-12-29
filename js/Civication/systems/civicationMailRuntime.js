@@ -535,8 +535,15 @@
     const isThread = norm(eventObj?.source_type) === "thread" || eventObj?._is_thread === true;
     if (!isPlanned && !isThread) return null;
 
-    const planId = norm(eventObj?.mail_plan_meta?.plan_id || runtime.role_plan_id);
-    const stepIndex = Math.max(0, Number(runtime.step_index || 0));
+    const previousPlanId = norm(runtime.role_plan_id);
+    const answerPlanId = norm(eventObj?.mail_plan_meta?.plan_id);
+    const planId = answerPlanId || previousPlanId;
+    // A new plan may already have queued its own first case while the previous
+    // job's runtime still owns the saved cursor. Keep the history, not its cursor.
+    const authoredStep = eventObj?.mail_plan_meta?.step_index;
+    const stepIndex = answerPlanId && answerPlanId !== previousPlanId
+      ? (isPlanned && Number.isInteger(authoredStep) && authoredStep >= 0 ? authoredStep : 0)
+      : Math.max(0, Number(runtime.step_index || 0));
     const nextStepIndex = isPlanned && !isThread ? stepIndex + 1 : stepIndex;
 
     const consumedIds = uniqueStrings([...(Array.isArray(runtime.consumed_ids) ? runtime.consumed_ids : []), id]);
