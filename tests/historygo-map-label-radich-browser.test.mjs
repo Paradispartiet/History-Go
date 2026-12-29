@@ -38,7 +38,7 @@ test('Christian Radich and Hjemmefrontmuseet remain separately tappable in the r
         try{
           await page.goto(base+'/index.html?hgTest=1#/map',{waitUntil:'domcontentloaded',timeout:60000});
           await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true&&window.HGMap?.getMap?.(),null,{timeout:60000});
-          // At mobile zoom 18, the 106 m separation extends beyond the 390 px viewport.\n          // Test both neighboring hit areas in the same real viewport at 16 and 17; desktop still checks 18.\n          for(const [id,art] of scope) for(const zoom of (view.mobile?[16,17]:[16,18])) {
+          for(const [id,art] of scope) for(const zoom of (view.mobile?[16,17]:[16,18])) {
             const row=rows.find(r=>r.id===id);assert.ok(row);
             // Navigate through the actual map route, which hides and clears
             // the previous PlaceCard. No synthetic card or click handler.
