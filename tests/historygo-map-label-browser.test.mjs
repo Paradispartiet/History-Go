@@ -80,3 +80,6 @@ for (const [engine, launcher] of [["chromium",chromium],["webkit",webkit]]) {
     });
   }
 }
+
+// Actual app regression for the reference-reviewed naturalistic Oslo additions.
+import "./historygo-map-label-activation-browser.test.mjs";
