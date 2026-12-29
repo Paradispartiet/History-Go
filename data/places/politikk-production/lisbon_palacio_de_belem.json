@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "politikk_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_palacio_de_belem",
+  "placeFile": "data/places/politikk/europe/portugal/lisbon/places_lisbon_politikk/lisbon_palacio_de_belem.json",
+  "status": "ready",
+  "primaryFunction": {
+    "statement": "Offisiell residens for Portugals president og historisk sted for overgangen fra kongelig eiendom til republikansk presidentinstitusjon.",
+    "placeObjectDistinction": "Stedsoppføringen gjelder palassets institusjonelle historie og offentlige kulturhistoriske formidling, ikke privatbolig, nåværende sikkerhetsforhold eller kartlagt besøksadgang.",
+    "sourceIds": [
+      "source_presidence",
+      "source_history",
+      "source_secretariat",
+      "source_functions"
+    ]
+  },
+  "politicsTopics": [],
+  "sources": [
+    {
+      "id": "source_presidence",
+      "url": "https://www.presidencia.pt/presidente-da-republica/visitar/palacio-de-belem/",
+      "sourceLocation": "Offisiell historikk og navngitt status som presidentresidens.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "source_history",
+      "url": "https://www.museu.presidencia.pt/pt/conhecer/palacio-nacional-de-belem/",
+      "sourceLocation": "Palassets historie fra 1500-tallet, kjøpet i 1726, statlig eierskap og nasjonalmonument.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_secretariat",
+      "url": "https://www.museu.presidencia.pt/pt/conhecer/mprplus/vigesimo-segundo-numero/",
+      "sourceLocation": "Grunnloven 1911, sekretariatet, kongressvedtaket i 1912 og Manuel de Arriagas innflytting i juli 1912.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_rent",
+      "url": "https://www.museu.presidencia.pt/pt/conhecer/mprplus/quarto-numero/",
+      "sourceLocation": "Grunnloven 1911 art. 45 og kongressvedtaket 28. juni 1912 om leie, senere endring av ordningen.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_functions",
+      "url": "https://www.presidencia.pt/presidente-da-republica/as-funcoes/",
+      "sourceLocation": "Offisiell gjennomgang av presidentens konstitusjonelle oppgaver og samspill med øvrige statsorganer.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "source_museum_powers",
+      "url": "https://www.museu.presidencia.pt/pt/visitar/museu-da-presidencia-da-republica/exposicao-permanente/poderes-do-presidente-da-republica/",
+      "sourceLocation": "Museets formidling av presidentens kompetanse og historiske utøvelse av embetet.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalStatus": "current"
+    }
+  ],
+  "evidenceChains": [
+    {
+      "id": "chain_republic",
+      "claim": "Palasset gikk fra kongelig eiendom til en statlig presidentinstitusjon. Skillet mellom sekretariatet i 1911 og kongressens boligvedtak i 1912 er avgjørende.",
+      "stages": {
+        "institutionActor": {
+          "status": "documented",
+          "statement": "Kong Manuel II avstod eiendommen til staten i 1908; den republikanske presidentinstitusjonen fikk senere tilknytning til palasset.",
+          "sourceIds": [
+            "source_history",
+            "source_secretariat"
+          ]
+        },
+        "competenceRole": {
+          "status": "documented",
+          "statement": "Den nye republikkens presidentembete fikk sitt sekretariat i palasset etter grunnloven i 1911.",
+          "sourceIds": [
+            "source_secretariat"
+          ]
+        },
+        "ruleDecision": {
+          "status": "documented",
+          "statement": "Kongressen godkjente i juni 1912 at presidenten kunne bo i palasset under en leieordning.",
+          "sourceIds": [
+            "source_rent",
+            "source_secretariat"
+          ]
+        },
+        "resourceInstrument": {
+          "status": "documented",
+          "statement": "Bruk av nasjonal eiendom ble regulert ved krav om månedlig leie.",
+          "sourceIds": [
+            "source_rent"
+          ]
+        },
+        "implementation": {
+          "status": "documented",
+          "statement": "Manuel de Arriaga flyttet inn i juli 1912.",
+          "sourceIds": [
+            "source_secretariat"
+          ]
+        },
+        "output": {
+          "status": "documented",
+          "statement": "Den tidligere kongelige eiendommen fikk en konkret funksjon som residens for republikkens president.",
+          "sourceIds": [
+            "source_history",
+            "source_secretariat"
+          ]
+        },
+        "outcomeEffect": {
+          "status": "documented",
+          "statement": "Museets formidling dokumenterer at eiendommen fikk republikansk institusjonell betydning; ingen kvantifisert samfunnseffekt hevdes.",
+          "sourceIds": [
+            "source_history",
+            "source_museum_powers"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chain_presidency",
+      "claim": "Presidentpalasset representerer en statlig institusjon, mens presidentens myndighet følger av grunnloven og ikke av bygningen.",
+      "stages": {
+        "institutionActor": {
+          "status": "documented",
+          "statement": "Portugals president er statsoverhode; palasset er institusjonens offisielle residens.",
+          "sourceIds": [
+            "source_presidence",
+            "source_functions"
+          ]
+        },
+        "competenceRole": {
+          "status": "documented",
+          "statement": "Presidenten representerer republikken og skal ivareta regulær demokratisk institusjonsfunksjon innen konstitusjonens rammer.",
+          "sourceIds": [
+            "source_functions",
+            "source_museum_powers"
+          ]
+        },
+        "ruleDecision": {
+          "status": "documented",
+          "statement": "Presidentens beslutningskompetanse følger grunnloven; den offisielle funksjonsoversikten skiller denne fra de øvrige statsorganenes myndighet.",
+          "sourceIds": [
+            "source_functions"
+          ]
+        },
+        "resourceInstrument": {
+          "status": "not_applicable",
+          "rationale": "Ingen budsjettberegning eller ressursallokering behandles i denne avgrensede historiske stedspresentasjonen."
+        },
+        "implementation": {
+          "status": "documented",
+          "statement": "Presidentens konstitusjonelle handlinger utøves i samspill med de øvrige institusjonene; museet formidler historiske dokumenter om embetet.",
+          "sourceIds": [
+            "source_functions",
+            "source_museum_powers"
+          ]
+        },
+        "output": {
+          "status": "documented",
+          "statement": "Offisiell statsrepresentasjon og dokumentert formidling av presidentembetets konstitusjonelle funksjoner.",
+          "sourceIds": [
+            "source_presidence",
+            "source_museum_powers"
+          ]
+        },
+        "outcomeEffect": {
+          "status": "not_applicable",
+          "rationale": "Ingen empirisk effektmåling, påstand om en bestemt presidents resultater eller fysisk adgang inngår i denne revisjonen."
+        }
+      }
+    }
+  ],
+  "currentVerification": {
+    "status": "PASS",
+    "checkedAt": "2026-12-29",
+    "currentClaimIds": [
+      "chain_presidency"
+    ],
+    "sourceIds": [
+      "source_presidence",
+      "source_functions",
+      "source_museum_powers"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen nye spillbare quizsett åpnes i denne tekst- og illustrasjonsrevisjonen; ni kildestøttede v4.2-spørsmål er redaksjonell quizberedskap."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Røtter på 1500-tallet, 1726, 1908, 1910, sekretariat 1911 og kongressvedtak/innflytting 1912 er kontrollert mot institusjonens historiske tekster. Ingen nye fysiske ankere eller egen GPS-kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "primaryFunction",
+        "source_history",
+        "source_presidence"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "primaryFunction",
+        "politicsTopics",
+        "chain_republic",
+        "chain_presidency"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chain_republic",
+        "chain_presidency"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "currentVerification",
+        "source_presidence",
+        "source_functions"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chain_republic",
+        "chain_presidency",
+        "source_rent"
+      ]
+    },
+    "F": {
+      "status": "N/A",
+      "rationale": "Ingen nye stedquizsett åpnes."
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories",
+        "data/stories/stories_lisbon_palacio_de_belem.json"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot – Politikk produksjonskontroll",
+    "reviewedAt": "2026-12-29",
+    "notes": "Offisielle kilder og museumshistorikk, tidligere og nåværende institusjonsfunksjon, tidslag og stedsavgrensning gjennomgått. Eksisterende tomme emne_ids beholdes. Ingen nye GPS-, sikkerhets- eller adgangspåstander."
+  }
+}
