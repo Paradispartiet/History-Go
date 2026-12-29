@@ -192,6 +192,16 @@ assert.ok(dat68.every(e => e.description.startsWith("Hovedscenen.") && e.end ===
 assert.equal(selectEvents(dat68, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret"]).length, 28);
 assert.equal(selectEvents(dat68, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret_intimscenen"]).length, 0);
 
+// V69: Det Andre Teatret Hovedscenen, March 2027, excluding conflicting listings.
+const dat69 = canonical.filter(e => e.place_id === "det_andre_teatret" && e.start.startsWith("2027-03-") && e.verified_at === "2026-12-29");
+assert.deepEqual(dat69.map(e => e.start), ["2027-03-04T19:00:00+01:00","2027-03-05T19:00:00+01:00","2027-03-05T21:00:00+01:00","2027-03-06T19:00:00+01:00","2027-03-06T22:00:00+01:00","2027-03-09T12:00:00+01:00","2027-03-10T19:00:00+01:00","2027-03-11T19:00:00+01:00","2027-03-12T19:00:00+01:00","2027-03-12T21:00:00+01:00","2027-03-13T13:00:00+01:00","2027-03-13T21:00:00+01:00","2027-03-16T19:00:00+01:00","2027-03-17T19:00:00+01:00","2027-03-18T19:00:00+01:00","2027-03-19T19:00:00+01:00","2027-03-19T21:00:00+01:00","2027-03-20T13:00:00+01:00","2027-03-20T19:00:00+01:00","2027-03-20T22:00:00+01:00","2027-03-22T18:00:00+01:00","2027-03-22T21:00:00+01:00","2027-03-23T18:00:00+01:00","2027-03-23T21:00:00+01:00","2027-03-24T19:00:00+01:00","2027-03-31T19:00:00+02:00"]);
+assert.equal(new Set(dat69.map(e => e.title)).size, 12);
+assert.equal(filterCategory(dat69, "family").length, 2);
+assert.equal(dat69.filter(e => e.title === "Murder, she improvised").length, 5);
+assert.ok(dat69.every(e => e.description.startsWith("Hovedscenen.") && e.end === "" && e.source_url.startsWith("https://detandreteatret.no/program/side/")));
+assert.equal(selectEvents(dat69, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret"]).length, 26);
+assert.equal(selectEvents(dat69, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret_intimscenen"]).length, 0);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
