@@ -75,3 +75,38 @@ test('Commons PD links fail closed for unsafe or mismatched rights and provenanc
  }
  assert.equal(viewerCredit(canonical,'image','https://history.invalid/other.webp'),null);
 });
+
+// Actual source-verified Lisboa originals use three additional precisely
+// identified Commons licence/URL pairs. They must expose original and terms,
+// without accepting an arbitrary licence or a mismatched rights URL.
+const lisbonOriente=JSON.parse(fs.readFileSync('data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_oriente_station.json','utf8'));
+const lisbonCais=JSON.parse(fs.readFileSync('data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_gare_do_cais_do_sodre.json','utf8'));
+for (const [place,field,license,terms] of [
+ [lisbonOriente,'image','CC0','https://creativecommons.org/publicdomain/zero/1.0/'],
+ [lisbonOriente,'frontImage','CC BY 2.0','https://creativecommons.org/licenses/by/2.0/'],
+ [lisbonCais,'frontImage','CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/']
+]) {
+ test(`Exact Commons original and ${license} terms are linked`,()=>{
+  const meta=place[field+'Meta'];
+  assert.equal(meta.license,license);
+  const c=viewerCredit(place,field);
+  assert.ok(c,'the real viewer must expose exact original source and licence');
+  assert.equal(c.source,new URL(meta.sourcePage).href);
+  assert.equal(c.license,license);
+  assert.equal(c.licenseUrl,terms);
+  assert.equal(c.transformation,meta.transformation);
+ });
+ test(`${license} remains fail-closed for mismatched or spoofed attribution`,()=>{
+  const meta=place[field+'Meta'];
+  for(const patch of [
+   {licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
+   {licenseUrl:'https://evil.example/terms'},
+   {licenseUrl:terms+'?fake=1'},
+   {sourcePage:'https://commons.wikimedia.org.evil.example/wiki/File:Fake.jpg'},
+   {sourcePage:'https://commons.wikimedia.org/wiki/Category:Fake'},
+   {sourcePage:meta.sourcePage+'?fake=1'},
+   {assetType:'illustration'}, {creator:''}, {credit:'unrelated'}, {transformation:''}
+  ]) assert.equal(viewerCredit({...place,[field+'Meta']:{...meta,...patch}},field),null,JSON.stringify(patch));
+  assert.equal(viewerCredit(place,field,'https://history.invalid/other.webp'),null);
+ });
+}
