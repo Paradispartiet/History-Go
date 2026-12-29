@@ -183,6 +183,15 @@ assert.ok(dat67.every(e => e.description.startsWith("Hovedscenen.") && e.end ===
 assert.equal(selectEvents(dat67, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret"]).length, 28);
 assert.equal(selectEvents(dat67, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret_intimscenen"]).length, 0);
 
+// V68: Det Andre Teatret, Hovedscenen, confirmed non-conflicting February listings.
+const dat68 = canonical.filter(e => e.place_id === "det_andre_teatret" && e.start.startsWith("2027-02-") && e.verified_at === "2026-12-29");
+assert.deepEqual(dat68.map(e => e.start), ["2027-02-02T19:00:00+01:00","2027-02-03T19:00:00+01:00","2027-02-04T19:00:00+01:00","2027-02-05T19:00:00+01:00","2027-02-05T22:00:00+01:00","2027-02-06T13:00:00+01:00","2027-02-06T19:00:00+01:00","2027-02-06T21:00:00+01:00","2027-02-09T19:00:00+01:00","2027-02-10T19:00:00+01:00","2027-02-11T19:00:00+01:00","2027-02-12T19:00:00+01:00","2027-02-12T21:00:00+01:00","2027-02-13T13:00:00+01:00","2027-02-13T18:30:00+01:00","2027-02-13T21:00:00+01:00","2027-02-16T19:00:00+01:00","2027-02-17T19:00:00+01:00","2027-02-18T19:00:00+01:00","2027-02-19T19:00:00+01:00","2027-02-19T21:00:00+01:00","2027-02-20T19:00:00+01:00","2027-02-20T22:00:00+01:00","2027-02-24T19:00:00+01:00","2027-02-26T19:00:00+01:00","2027-02-26T21:00:00+01:00","2027-02-27T18:30:00+01:00","2027-02-27T21:00:00+01:00"]);
+assert.equal(new Set(dat68.map(e => e.title)).size, 14);
+assert.equal(filterCategory(dat68, "family").length, 2);
+assert.ok(dat68.every(e => e.description.startsWith("Hovedscenen.") && e.end === "" && e.source_url.startsWith("https://detandreteatret.no/program/side/")));
+assert.equal(selectEvents(dat68, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret"]).length, 28);
+assert.equal(selectEvents(dat68, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret_intimscenen"]).length, 0);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
