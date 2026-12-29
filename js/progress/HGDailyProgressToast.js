@@ -27,6 +27,8 @@
         position:fixed;left:50%;transform:translateX(-50%);
         bottom:calc(130px + env(safe-area-inset-bottom, 0px));
         z-index:2147481800;
+        /* Status announcements must not capture taps on controls below. */
+        pointer-events:none;
         width:max-content;max-width:min(420px,calc(100vw - 24px));
         padding:13px 16px;border-radius:14px;
         background:#14532d;color:#fff;
@@ -34,6 +36,10 @@
         font:14px/1.35 system-ui,sans-serif;overflow-wrap:anywhere;
       }
       #${ID} strong{display:block}
+      /* Keep the ongoing question and its answer labels unobscured. */
+      body:has(#quizModal:not(.fade-out), #quizSummaryModal:not(.fade-out)) #${ID}{
+        z-index:10049;
+      }
       body.hg-app:has(#hgCivicationModeToast) #${ID}{
         bottom:var(--hg-mission-notification-bottom,calc(env(safe-area-inset-bottom,0px) + 162px));
       }`;
