@@ -54,6 +54,8 @@ jobs:
         run: node --test tests/historygo-map-label-eldorado-browser.test.mjs
       - name: Det Vestnorske Teateret and Den Nationale Scene real map click tests
         run: node --test tests/historygo-map-label-logen-browser.test.mjs
+      - name: Teater Ibsen actual map click tests
+        run: node --test tests/historygo-map-label-teater-ibsen-browser.test.mjs
       - name: Export regenerated map runtime
         if: always()
         uses: actions/upload-artifact@v4
