@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "vikingtidsmuseet",
+  "placeFile": "data/places/historie/oslo/places_historie/vikingtidsmuseet.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Vikingtidsmuseet på Bygdøy omfatter det gamle Vikingskipshuset, åpnet i 1926, og en ny museumsdel som er under ferdigstillelse.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Steds-ID gjelder museumsanlegget i Huk aveny 35; funnstedene Oseberg, Gokstad og Tune ligger andre steder. Forventet museumsåpning i 2028 endrer ikke det historiske året 1926.",
+    "temporalScope": {
+      "start": "1914–1926",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "1914 arkitektkonkurranse, 1926 åpning av første fløy; pågående ombygging dokumentert i 2026. 2028 er planlagt åpning, ikke inntruffet hendelse."
+    },
+    "sourceIds": [
+      "source_vikingtidsmuseet_building",
+      "source_vikingtidsmuseet_project",
+      "source_vikingtidsmuseet_opening"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Skipsmateriale og nyere støttesystemer gir sammenholdbare spor; originalt treverk og rekonstruerte deler må skilles.",
+      "caseIds": [
+        "case_vikingtidsmuseet_samlingsvern_og_museumsbygg"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Museumsfløyene fra 1926, 1932 og 1957 og nyere påbygg er dokumenterte bygningslag på Bygdøy.",
+      "caseIds": [
+        "case_vikingtidsmuseet_samlingsvern_og_museumsbygg"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Dokumentert bevaringsrisiko og kontrollert flytting viser forholdet mellom vern, teknologi og publikumsadgang.",
+      "caseIds": [
+        "case_vikingtidsmuseet_samlingsvern_og_museumsbygg"
+      ]
+    },
+    {
+      "emneId": "em_his_samtid_ettertid_fortelling",
+      "siteSpecificRationale": "Gravfunn, museumskatalog og moderne museumsutstilling er fortolkninger fra forskjellige tidslag; de kan ikke behandles som like samtidige kilder.",
+      "caseIds": [
+        "case_vikingtidsmuseet_samlingsvern_og_museumsbygg"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_vikingtidsmuseet_building",
+      "url": "https://www.vikingtidsmuseet.no/aktuelt/na-skal-vikingskipshuset-rehabiliteres.html",
+      "sourceLocation": "Vikingskipshusets historie: 1914, 1926, 1932, 1957, 2021, 2025",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets offisielle historikk publisert 19. juni 2026.",
+      "limitations": "Eldre tidslinje oppgir 2027; denne prognosen er avløst av museets novembermelding."
+    },
+    {
+      "id": "source_vikingtidsmuseet_project",
+      "url": "https://www.vikingtidsmuseet.no/om/byggeprosjektet.html",
+      "sourceLocation": "Om byggeprosjektet og oppdatert tidslinje (23. november 2026)",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Kulturhistorisk museums prosjektbeskrivelse med arkitektur, eier og byggherre.",
+      "limitations": "Planlagte funksjoner beskrives som framtidige; ingen ferdigstillelse eller endelig dato kan utledes."
+    },
+    {
+      "id": "source_vikingtidsmuseet_opening",
+      "url": "https://www.vikingtidsmuseet.no/besok/",
+      "sourceLocation": "Når åpner Vikingtidsmuseet?",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Museets oppdaterte praktiske besøksinformasjon.",
+      "limitations": "Oppgir 2028, men ikke vedtatt dato, priser eller åpningstider."
+    },
+    {
+      "id": "source_vikingtidsmuseet_delay",
+      "url": "https://www.vikingtidsmuseet.no/aktuelt/vikingtidsmuseet-apner-i-2028.html",
+      "sourceLocation": "Offisiell melding 23.11.2026, endret 10.12.2026",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Museumsledelsens forklaring om den omfattende rehabiliteringen og den endrede åpningsprognosen.",
+      "limitations": "Det oppgis ikke endelig overtakelses- eller åpningsdato."
+    },
+    {
+      "id": "source_vikingtidsmuseet_statsbygg",
+      "url": "https://www.statsbygg.no/byggeprosjekter/vikingtidsmuseet/",
+      "sourceLocation": "Prosjektpresentasjonen, byggherre og forventet ferdigstillelse 2028",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Statsbyggs offentlige byggeprosjektbeskrivelse, separat fra museets besøksinformasjon.",
+      "limitations": "Ferdigstillelse av bygget er ikke synonymt med museumsåpning."
+    },
+    {
+      "id": "source_vikingtidsmuseet_move",
+      "url": "https://www.vikingtidsmuseet.no/aktuelt/norges-spektakulare-flytteprosjekt.html",
+      "sourceLocation": "Melding 30. april 2026 om avsluttet flytting",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Museets samtidige dokumentasjon av flyttingen av skip og sleder.",
+      "limitations": "Fullført flytting av de store gjenstandene er ikke ferdig utstilling."
+    },
+    {
+      "id": "source_vikingtidsmuseet_preservation",
+      "url": "https://www.vikingtidsmuseet.no/aktuelt/ofte-stilte-sporsmal.html",
+      "sourceLocation": "Hvorfor må vikingskipene flyttes? Hvorledes forbedres bevaringen?",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets faglige forklaring om ekspertutvalgets vurdering, klimasvingninger, støtter og sikring.",
+      "limitations": "FAQ beholdt eldre 2027-prognose; kun bevaringsbegrunnelse og historikk anvendes."
+    },
+    {
+      "id": "source_vikingtidsmuseet_objects",
+      "url": "https://www.vikingtidsmuseet.no/aktuelt/forste-flyttelass-pa-plass-pa-vikingtidsmuseet.html",
+      "sourceLocation": "Melding 30. september 2026 om første flyttelass",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Museets dokumentasjon av oppstarten av transport fra magasinene.",
+      "limitations": "Første lass betyr ikke at alle gjenstander er på plass."
+    },
+    {
+      "id": "source_vikingtidsmuseet_oseberg",
+      "url": "https://www.vikingtidsmuseet.no/vikingtiden/vikingskip/osebergskipet.html",
+      "sourceLocation": "Funnsted, gravbruk og originalt versus nyere treverk",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets faglige presentasjon av Osebergskipet.",
+      "limitations": "Gravfunnets to kvinner kan ikke navnebestemmes sikkert gjennom denne teksten."
+    },
+    {
+      "id": "source_vikingtidsmuseet_tune",
+      "url": "https://www.vikingtidsmuseet.no/vikingtiden/vikingskip/tuneskipet.html",
+      "sourceLocation": "Funnet ved Glomma i Østfold; skipets bevaringstilstand",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets faglige presentasjon av Tuneskipet.",
+      "limitations": "Bevaringstilstand er ikke et mål på hvor fullstendig all vikingtids skipskunnskap er."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_vikingtidsmuseet_samlingsvern_og_museumsbygg",
+      "claim": "Vikingtidsmuseet knytter sammen skiftende museumsarkitektur, vitenskapelig arbeid med arkeologisk originalmateriale og et dokumentert behov for sikrere bevaringsvilkår.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1914–1926",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "1914 arkitektkonkurranse, 1926 åpning av første fløy; pågående ombygging dokumentert i 2026. 2028 er planlagt åpning, ikke inntruffet hendelse."
+        },
+        "startPoint": "Arnstein Arnebergs museumsløsning ble valgt i arkitektkonkurransen i 1914, og Osebergfløyen åpnet i 1926.",
+        "endPoint": "Alle tre skip og skjøre Oseberg-sleder var flyttet til nybygget innen april 2026; museet er fremdeles stengt, og åpning er planlagt i 2028.",
+        "breaks": [
+          "Gokstad- og Tunefløyene åpnet i 1932 og gjenstandsfløyen i 1957.",
+          "Ekspertutvalgets vurdering i 2012 og stenging i 2021 markerer en endring i forholdet mellom adgang og trygg bevaring.",
+          "Skipene ble flyttet i 2025–2026 og de tre sledene innen april 2026.",
+          "Museets melding 23. november 2026 forklarer at rehabiliteringen skyver forventet åpning til 2028."
+        ],
+        "continuities": [
+          "Den gamle museumsbygningen er fortsatt en del av anlegget på Bygdøy.",
+          "Arkeologiske originaler og det faglige ansvaret for dem videreføres, selv om støtter, klima og formidlingsrom endres."
+        ],
+        "sourceIds": [
+          "source_vikingtidsmuseet_building",
+          "source_vikingtidsmuseet_project",
+          "source_vikingtidsmuseet_move",
+          "source_vikingtidsmuseet_preservation",
+          "source_vikingtidsmuseet_delay"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Universitetet i Oslo og Kulturhistorisk museum",
+          "roleOrInterest": "Forvalter og formidler samlinger; fagpersoner undersøker og bevarer gjenstandene.",
+          "powerPosition": "Eier og driftsansvarlig institusjon med kunnskaps- og samlingsansvar.",
+          "sourceIds": [
+            "source_vikingtidsmuseet_project",
+            "source_vikingtidsmuseet_preservation"
+          ]
+        },
+        {
+          "name": "Statsbygg og prosjektets tekniske fagmiljøer",
+          "roleOrInterest": "Gjennomfører byggeprosjektet og sikringen av transporten til nybygget.",
+          "powerPosition": "Byggherre og ansvar for fysiske rammer i samarbeid med museet.",
+          "sourceIds": [
+            "source_vikingtidsmuseet_project",
+            "source_vikingtidsmuseet_statsbygg",
+            "source_vikingtidsmuseet_preservation",
+            "source_vikingtidsmuseet_move"
+          ]
+        },
+        {
+          "name": "Museets konservatorer",
+          "roleOrInterest": "Vurderer gjenstandenes tilstand og følger transport og bevaringsarbeid.",
+          "powerPosition": "Faglig ansvar for gjenstandenes tilstand og grenser for håndtering.",
+          "sourceIds": [
+            "source_vikingtidsmuseet_preservation",
+            "source_vikingtidsmuseet_move"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Utfordringen var at fortsatt oppbevaring i det gamle huset truet treverket, samtidig som flytting av de skjøre skipene innebar risiko. Kildene beskriver et faglig samarbeid om løsningen, og omfattende rehabilitering har påvirket åpningsplanen; de dokumenterer ikke alle private forhandlingsposisjoner.",
+        "sourceIds": [
+          "source_vikingtidsmuseet_preservation",
+          "source_vikingtidsmuseet_project",
+          "source_vikingtidsmuseet_move",
+          "source_vikingtidsmuseet_delay"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_vikingtidsmuseet_building",
+          "source_vikingtidsmuseet_opening",
+          "source_vikingtidsmuseet_delay",
+          "source_vikingtidsmuseet_statsbygg",
+          "source_vikingtidsmuseet_move",
+          "source_vikingtidsmuseet_oseberg",
+          "source_vikingtidsmuseet_tune"
+        ],
+        "comparison": "Museets historiske oversikt daterer fløyene; samtidige flyttemeldinger dokumenterer fullført transport, mens besøksinformasjonen oppgir forventet åpning. Statsbygg beskriver byggferdigstillelse som separat hendelse. Kildene om skipene viser hvilke deler som er originalmateriale eller rekonstruert.",
+        "contradictionsOrSilences": "Eldre FAQ og rehabiliteringsmelding omtaler 2027, men 23. november 2026 kunngjorde museet 2028 uten endelig dato. Kildene er ikke samtidige med gravleggingene og gir ikke full dokumentasjon av alle tidligere gjenstandsflyttinger.",
+        "conclusionLimits": "Ingen fast åpningsdag, fullstendig inventarliste, eller identiteten til alle gravlagte personer kan etableres. Det at skipene er flyttet inn innebærer ikke at publikum har adgang."
+      },
+      "comparativeScale": {
+        "localFinding": "Bygdøy-anlegget viser hvordan et eldre museumsbygg er koblet til et nyere bygg rundt skjøre, arkeologiske originaler.",
+        "widerContext": "Sammenligningen med andre museumsinstitusjoner må skille utstilling, forskning og konservering fra tekniske sikringstiltak. Dette er ett særlig eksempel på vern av store arkeologiske originaler, ikke bevis for at alle museer har de samme utfordringene.",
+        "scale": "national",
+        "sourceIds": [
+          "source_vikingtidsmuseet_project",
+          "source_vikingtidsmuseet_preservation",
+          "source_vikingtidsmuseet_move"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene knytter behovet for nybygget til vibrasjoner, klimasvingninger og ujevn understøtting; bedre bevaring nødvendiggjorde et planlagt og kontrollert flytteprosjekt. Museet oppgir den senere omfattende rehabiliteringen som årsak til utsettelsen til 2028.",
+        "alternativeExplanations": [
+          "Større formidlingsarealer og nyere museumsfunksjoner var også en del av prosjektet; bevaringsrisiko alene forklarer ikke alle arkitektoniske valg."
+        ],
+        "uncertainty": "Endelig åpningstidspunkt og alle prosjektprioriteringer er ikke fastsatt eller dokumentert i disse kildene.",
+        "sourceIds": [
+          "source_vikingtidsmuseet_project",
+          "source_vikingtidsmuseet_preservation",
+          "source_vikingtidsmuseet_delay",
+          "source_vikingtidsmuseet_opening"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Den opprinnelige museumsbygningen er bevart og inngår i det nye anlegget, mens skipene og sledene er flyttet til nybygget. Publikum har ennå ikke adgang.",
+    "originalSiteRelationship": "Stående arkitektur og ny museumsdel er stedets fysiske identitet; skipsfunnene er flyttede gjenstander med andre arkeologiske funnsteder.",
+    "sourceIds": [
+      "source_vikingtidsmuseet_project",
+      "source_vikingtidsmuseet_building",
+      "source_vikingtidsmuseet_move",
+      "source_vikingtidsmuseet_opening"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "vikingtidsmuseet",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/historie/vikingtidsmuseet.json",
+    "productionContext": "data/quiz/production_context/historie/vikingtidsmuseet.json",
+    "requiredInputs": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story st_vikingtidsmuseet_da_skipene_ble_flyttet er gjennomgått; flytteforløpet 2025–2026 er bekreftet av museets samtidige melding. Ingen ny Story, historisk år eller separat canonical chronology endres. De verifiserte årstallene i beskrivelsespakken gir epokeankere; 2028 er kun en framtidig plan og ikke en inntruffet hendelse."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity",
+        "presentTrace"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics",
+        "caseRealizations.case_vikingtidsmuseet_samlingsvern_og_museumsbygg"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_vikingtidsmuseet_samlingsvern_og_museumsbygg.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_vikingtidsmuseet_samlingsvern_og_museumsbygg.actors",
+        "caseRealizations.case_vikingtidsmuseet_samlingsvern_og_museumsbygg.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources",
+        "caseRealizations.case_vikingtidsmuseet_samlingsvern_og_museumsbygg.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_vikingtidsmuseet_samlingsvern_og_museumsbygg.comparativeScale",
+        "caseRealizations.case_vikingtidsmuseet_samlingsvern_og_museumsbygg.causationAndUncertainty"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening",
+        "sources"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-29",
+    "notes": "Avgrenset kildekorrigering av åpningsåret med ny full Historie-produksjonsrapport for eksisterende sted. Eksisterende 21 fullquizspørsmål, 10 QuizCard, åpning 14 spørsmål og Story bevart; én feilaktig prognose i tredje sett rettet, samme Knowledge-ID. Ingen koordinat, kunst eller fotoendring."
+  }
+}
