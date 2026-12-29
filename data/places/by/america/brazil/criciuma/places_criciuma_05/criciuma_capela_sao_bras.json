@@ -4,8 +4,8 @@
   "visual": {
     "designCode": "heritage_miniature"
   },
-  "lat": -28.706,
-  "lon": -49.4055,
+  "lat": -28.75678846,
+  "lon": -49.39628617,
   "r": 45,
   "category": "historie",
   "rounds": [
@@ -19,14 +19,14 @@
   "people": [],
   "quiz_profile": {
     "place_type": "kapell",
-    "subtype": "lokalt_kapell_mae_luzia",
+    "subtype": "lokalt_historisk_trekapell_terceira_linha",
     "signature_features": [
       "lite nabolagskapell",
-      "sosialt sentrum i Mãe Luzia"
+      "sosialt samlingssted i 3ª Linha/Sangão"
     ],
     "must_include": [
       "lite nabolagskapell",
-      "sosialt sentrum i Mãe Luzia"
+      "sosialt samlingssted i 3ª Linha/Sangão"
     ],
     "notes": "Konkret Criciúma-sted; unngå generiske spørsmål."
   },
@@ -38,14 +38,17 @@
       "hvorfor Capela de São Brás hører hjemme i Criciúmas samlede byfortelling"
     ]
   },
-  "coordStatus": "invalid",
-  "coordSource": "criciuma_rejected_legacy_point:sao_bras_viva_poi_and_osm_mae_luzia",
+  "coordStatus": "verified",
+  "coordSource": "Overture Maps 2026-12-16.0 GERS f54ae2de-23a1-4d79-ad19-a86a67542f9d (Google Open Buildings, ODbL-1.0), offentlig navngitt Capela São Brás i Capão Bonito, lokalt katalogpunkt, historisk foto og visuelt kontrollert Esri-flyfoto.",
   "source_urls": [
     "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/10",
     "https://www.diocesecriciuma.com.br/paroquia/paroquia-nossa-senhora-da-saude-forquilhinha-sc-ouro-negro",
     "https://repositorio.flacsoandes.edu.ec/server/api/core/bitstreams/c57ea679-f086-4e9f-afd8-8ab7ca5a7a17/content#page=59",
     "https://www.openstreetmap.org/node/4420692432",
-    "https://comccri.blogspot.com/2017/11/?m=0"
+    "https://comccri.blogspot.com/2017/11/?m=0",
+    "https://caminhosagrado.org/no-ultimo-dia-conheca-a-capelinha-de-sao-braz-obra-centenaria-ela-e-uma-das-mais-antigas-de-criciuma/",
+    "https://www.nsctotal.com.br/cotidiano/conheca-a-capelinha-centenaria-que-e-patrimonio-historico-de-criciuma",
+    "https://www.google.com/maps/place/Capela+S%C3%A3o+Br%C3%A1s/@-28.7568291,-49.3962797,17z/data=!3m1!4b1!4m6!3m5!1s0x9521815698c8dbf3:0xba494e40fbee35f7!8m2!3d-28.7568291!4d-49.3962797!16s%2Fg%2F11k521b2_5"
   ],
   "underbadge_ids": [
     "sosialhistorie",
@@ -54,8 +57,8 @@
   "cityId": "criciuma",
   "country": "BR",
   "region": "Santa Catarina",
-  "coordType": "candidate_display_marker",
-  "coordNote": "Det gamle kandidatpunktet ligger om lag 6,6 km fra punktet kommunen lenker til for kapellet. Et nærliggende OSM-punkt heter Igreja Mãe Luzia, men skiller ikke sikkert trekapellet fra andre kirkebygg. Det gamle punktet beholdes kun for revisjon. Ingen erstatning for fysisk innsjekk er verifisert.",
+  "coordType": "building_center",
+  "coordNote": "Digitalt takmidtpunkt for det lille vernede trekapellet ved Rua Terceira Linha, Capão Bonito/3ª Linha de Sangão. Overture/Google Open Buildings-polygonet dekker det synlige saltaket i Esri-flyfoto; sentrum er beregnet i SIRGAS 2000 / UTM 22S. Google Maps har en separat navngitt oppføring i Capão Bonito med stedsfoto som viser samme grønne trekapell, dør og buevindu som NSCs 2025-omtale. Katalogpunktet på riktig sted ligger i polygonet. Caminho Sagrado beskrev kapellet i 2022 som rundt 40 m² og plasserte det i Capão Bonito. Kommunens kartlenke peker derimot til Mãe Luzia 9,48 km unna; OSMs São Brás i Verdinho er også et annet kirkebygg. En separat Microsoft-ML-polygon ved siden av det synlige taket er avvist; arealet 33,39 m² gjelder omtrent kartlagt takflate, ikke innvendig, oppmålt areal. Gamle punkt ligger 5,70 km unna. Radius 45 m uendret. Ikke inngang, veivisning, nåværende adgang, åpning eller GPS-innsjekk. Fysisk besøk fortsatt sperret.",
   "fagverk": {
     "schema": "history_go_place_fagverk_v2",
     "level": "standard",
@@ -147,18 +150,23 @@
       {
         "title": "To menigheter med samme navn",
         "observation": "Bispedømmet fører São Brás i Mãe Luzia og São Brás i Verdinho som separate lokalsamfunn under samme sogn.",
-        "interpretation_boundary": "Felles navn eller sogn er ikke nok til å overføre åpningstider, helgenbilder eller inngang fra ett sted til et annet.",
+        "interpretation_boundary": "Felles navn eller sogn er ikke nok til å overføre åpningstider, helgenbilder eller inngang. Det vernede trekapellet er dessuten identifisert i ordinær kartoppføring i Capão Bonito.",
         "source_urls": [
           "https://www.diocesecriciuma.com.br/paroquia/paroquia-nossa-senhora-da-saude-forquilhinha-sc-ouro-negro"
         ]
       },
       {
-        "title": "Kartpunktet ved Mãe Luzia",
-        "observation": "Kommunens kartlenke til kapellet peker nær det kartlagte kirkepunktet Igreja Mãe Luzia. Det ligger rundt 6,6 kilometer fra den gamle kandidaten.",
-        "interpretation_boundary": "Det nærliggende punktet er ikke merket som en bestemt, åpen besøksinngang til det vernede kapellet.",
+        "title": "Tre forskjellige kartreferanser",
+        "observation": "Kommunens kartlenke peker nær Igreja Mãe Luzia, mens OSM har en annen São Brás i Verdinho. Den historiske kapellomtalen fra Caminho Sagrado plasserer det lille trekapellet i 3ª Linha, Capão Bonito; ordinært kartoppslag der har samsvarende grønne trevegger, saltak og buevindu i bilde og navngitt sted. Overture/Google Open Buildings og Esri dokumenterer en liten, separat takflate i samme område.",
+        "interpretation_boundary": "Digitalt takmidtpunkt, ikke verifisert dør, adgang eller GPS-innsjekk. De to andre kartreferansene gjelder ikke dette kulturminnets markør.",
         "source_urls": [
           "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/10",
-          "https://www.openstreetmap.org/node/4420692432"
+          "https://www.openstreetmap.org/node/4420692432",
+          "https://www.openstreetmap.org/node/5567344164",
+          "https://caminhosagrado.org/no-ultimo-dia-conheca-a-capelinha-de-sao-braz-obra-centenaria-ela-e-uma-das-mais-antigas-de-criciuma/",
+          "https://www.nsctotal.com.br/cotidiano/conheca-a-capelinha-centenaria-que-e-patrimonio-historico-de-criciuma",
+          "https://www.google.com/maps/place/Capela+S%C3%A3o+Br%C3%A1s/@-28.7568291,-49.3962797,17z/data=!3m1!4b1!4m6!3m5!1s0x9521815698c8dbf3:0xba494e40fbee35f7!8m2!3d-28.7568291!4d-49.3962797!16s%2Fg%2F11k521b2_5",
+          "https://www.locaisdobrasil.com.br/encontre/igreja/criciuma-sc/capela-sao-bras/6802fdf965cfa5bc317671d7"
         ]
       }
     ],
@@ -199,7 +207,22 @@
     },
     {
       "url": "https://www.openstreetmap.org/node/4420692432",
-      "label": "OpenStreetMap: kirkepunkt ved Mãe Luzia, ikke en inngang",
+      "label": "OpenStreetMap: annet kirkepunkt ved Mãe Luzia (ikke kulturminnets markør)",
+      "type": "reference"
+    },
+    {
+      "url": "https://caminhosagrado.org/no-ultimo-dia-conheca-a-capelinha-de-sao-braz-obra-centenaria-ela-e-uma-das-mais-antigas-de-criciuma/",
+      "label": "Caminho Sagrado: historisk trekirkebygg i Capão Bonito",
+      "type": "reference"
+    },
+    {
+      "url": "https://www.nsctotal.com.br/cotidiano/conheca-a-capelinha-centenaria-que-e-patrimonio-historico-de-criciuma",
+      "label": "NSC: historisk kapell, foto og vedlikehold",
+      "type": "reference"
+    },
+    {
+      "url": "https://www.google.com/maps/place/Capela+S%C3%A3o+Br%C3%A1s/@-28.7568291,-49.3962797,17z/data=!3m1!4b1!4m6!3m5!1s0x9521815698c8dbf3:0xba494e40fbee35f7!8m2!3d-28.7568291!4d-49.3962797!16s%2Fg%2F11k521b2_5",
+      "label": "Google Maps: egen navngitt Capela São Brás i Capão Bonito (ikke besøksinngang)",
       "type": "reference"
     }
   ],
@@ -410,5 +433,11 @@
         "rightsBasis": "original_editorial_vector_art_no_third_party_photo"
       }
     }
-  }
+  },
+  "locatorType": "building",
+  "sourceProvider": "manual_research",
+  "sourceObjectId": "overture:f54ae2de-23a1-4d79-ad19-a86a67542f9d;google_places:g/11k521b2_5",
+  "geocodeAccuracy": "building",
+  "coordRole": "building_center",
+  "coordVerifiedAt": "2026-12-29"
 }
