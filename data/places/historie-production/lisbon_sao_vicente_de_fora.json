@@ -1,0 +1,407 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_sao_vicente_de_fora",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_sao_vicente_de_fora.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "São Vicente de Fora er et tidligere augustinsk kloster med middelaldergrunnleggelse, monumental manieristisk kirke og senere kongelige og kirkelige gravrom.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Stedet eier klosterkirken og komplekset, med Bragança-panteon i refektoriet og patriarkpanteon i kapittelrommet; Panteão Nacional er et annet sted.",
+    "temporalScope": {
+      "start": "1147",
+      "end": "1955",
+      "precision": "year",
+      "rationale": "Grunnleggelse1147, ombygging1582–1629, betydelige skader1755, senere romombruk og panteon1955."
+    },
+    "sourceIds": [
+      "source_sv_history",
+      "source_sv_trienal",
+      "source_sv_royal",
+      "source_sv_patriarch",
+      "source_sv_church"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kirke_kloster_middelalder",
+      "siteSpecificRationale": "Grunnlegging etter erobringen 1147 og den regulære kannikordenens institusjon knytter anlegget til middelalderens klosterhistorie.",
+      "caseIds": [
+        "case_sv_middelalder_ombygging"
+      ]
+    },
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "Kongelig ombygging, statlig overtakelse etter 1834 og omdisponerte rom viser endring i styring og bruk.",
+      "caseIds": [
+        "case_sv_middelalder_ombygging",
+        "case_sv_kongelig_og_patriarkalsk_minne"
+      ]
+    },
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "De atskilte konge- og patriarkgravplassene og rommenes omforming viser flere former for historisk erindring.",
+      "caseIds": [
+        "case_sv_kongelig_og_patriarkalsk_minne"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_sv_history",
+      "url": "https://mosteirodesaovicentedefora.com/origem-e-historia-do-mosteiro/",
+      "sourceLocation": "Historien fra 1147, ombygging og dagens kuria",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Klosterets offisielle presentasjon knytter Afonso Henriques, Filipe I, kannikene og kuria til stedet.",
+      "limitations": "Institusjonens retrospektive formidling dokumenterer ikke alle detaljer ved middelalderens anlegg."
+    },
+    {
+      "id": "source_sv_culture",
+      "url": "https://culturaportugal.gov.pt/pt/conhecer/local/_lvt/igreja-de-sao-vicente-de-fora/",
+      "sourceLocation": "Arkitekturhistorisk beskrivelse, Herrera og Terzi",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Den offentlige kulturportalen presiserer attribusjon av planer og de forskjellige arkitektenes rolle.",
+      "limitations": "Planattribusjon er ikke signert dokumentasjon av samtlige enkeltvalg."
+    },
+    {
+      "id": "source_sv_trienal",
+      "url": "https://www.trienaldelisboa.com/ohl/espaco/mosteiro-de-sao-vicente-de-fora/",
+      "sourceLocation": "Arkitekturbeskrivelse, 1582–1629 og nåværende institusjoner",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Arkitekturtriennalen beskriver tidsrommet for kirkens bygging og det senere panteon- og museumsanlegget.",
+      "limitations": "Ikke en komplett rekonstruksjon av hele klosterkomplekset eller et fysisk adgangskart."
+    },
+    {
+      "id": "source_sv_church",
+      "url": "https://mosteirodesaovicentedefora.com/igreja/",
+      "sourceLocation": "Kirken: jordskjelvskader, Patriarcal og baldakin",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Klosterets kirkepresentasjon identifiserer ødeleggelsene i 1755 og etterfølgende reparasjoner.",
+      "limitations": "Kilden angir ikke fullstendig skadeoppmåling eller nøyaktig nåværende tilgjengelighet."
+    },
+    {
+      "id": "source_sv_royal",
+      "url": "https://mosteirodesaovicentedefora.com/panteao-real/",
+      "sourceLocation": "Panteão Real dos Bragança: opprinnelig sted, 1854-ordre, 1933 reformulering",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Den ansvarlige institusjonen identifiserer refektoriet og daterer Fernando IIs ordre om å flytte gravplassen.",
+      "limitations": "Dato for ordren er kjent; kilden fastsetter ikke dato for ferdigstillelsen av alle arbeider."
+    },
+    {
+      "id": "source_sv_patriarch",
+      "url": "https://mosteirodesaovicentedefora.com/panteao-patriarcal/",
+      "sourceLocation": "Panteão Patriarcal, tidligere kapittelrom og bruk siden 1955",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Klosterets presentasjon skiller kapittelrom og patriarkgravsted fra det kongelige panteonet.",
+      "limitations": "Ingen oppmålt geometri eller adgangsvurdering."
+    },
+    {
+      "id": "source_sv_cloisters",
+      "url": "https://mosteirodesaovicentedefora.com/claustros/",
+      "sourceLocation": "Klostergangene og 65 paneler montert i 1737",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Klosterets kuraterte rombeskrivelse knytter azulejo-panelene til klostergangene og dokumenterer attribusjonen.",
+      "limitations": "Attribusjon til verksted, ikke individuell signatur på hvert panel."
+    },
+    {
+      "id": "source_sv_exhibitions",
+      "url": "https://mosteirodesaovicentedefora.com/exposicoes/",
+      "sourceLocation": "Fábulas de La Fontaine, 38 paneler; Igreja Lisbonense",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Museet beskriver nåværende formidling, restaurering og utstilling av de flyttede fabelpanelene.",
+      "limitations": "Museet opplyser at motivvalgets årsak ikke er kjent."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_sv_middelalder_ombygging",
+      "claim": "São Vicente de Fora ble formet gjennom grunnleggingen etter erobringen av Lisboa, kongelig ombygging i den iberiske unionstiden og reparasjoner etter jordskjelvet i 1755.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1147",
+          "end": "1792",
+          "precision": "year",
+          "rationale": "Grunnleggelse 1147, ombygging1582–1629, skader1755 og reparasjon/Patriarcal fram til slutten av 1700-tallet."
+        },
+        "startPoint": "Afonso Henriques grunnla São Vicente-klosteret utenfor middelalderens bymur i 1147.",
+        "endPoint": "Den ødelagte kirken ble reparert etter jordskjelvet i 1755 og fungerte en periode som patriarkalkirke fram mot 1792.",
+        "breaks": [
+          "Monumental ombygging under Filipe I fra 1582, kirkens ferdigstillelse i 1629.",
+          "Jordskjelvet i 1755 ødela kuppelen, hvelvet, koret og tverrskipet."
+        ],
+        "continuities": [
+          "Kirken forble viet til São Vicente; klosterinstitusjonen fortsatte frem til 1834.",
+          "Senere kunstutsmykning og reparasjoner ble innlemmet i det ombygde anlegget."
+        ],
+        "sourceIds": [
+          "source_sv_history",
+          "source_sv_culture",
+          "source_sv_trienal",
+          "source_sv_church"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Afonso Henriques",
+          "roleOrInterest": "Grunnla klosteret etter erobringen av Lisboa.",
+          "powerPosition": "Kongelig initiativ skapte en religiøs institusjon utenfor bymurene.",
+          "sourceIds": [
+            "source_sv_history"
+          ]
+        },
+        {
+          "name": "Filipe I av Portugal, Herrera, Terzi og Álvares",
+          "roleOrInterest": "Igangsatte og formet monumental ombygging.",
+          "powerPosition": "Kongelig bestilling og arkitektonisk prosjekt fikk konsekvenser for det bygde anlegget.",
+          "sourceIds": [
+            "source_sv_culture",
+            "source_sv_trienal",
+            "source_sv_history"
+          ]
+        },
+        {
+          "name": "Kannikene og de kirkelige institusjonene",
+          "roleOrInterest": "Forvaltet religiøst liv og gjenbrukte kirken etter jordskjelvet.",
+          "powerPosition": "Fungerte som institusjonelle brukere frem til de religiøse ordenene ble oppløst.",
+          "sourceIds": [
+            "source_sv_history",
+            "source_sv_church"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "En ny kongelig bestiller omformet det eldre anlegget, mens kirkens religiøse funksjon ble videreført. Jordskjelvskadene krevde etterfølgende reparasjon og tilpasning til en ny kirkelig bruk.",
+        "sourceIds": [
+          "source_sv_trienal",
+          "source_sv_culture",
+          "source_sv_church"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_sv_history",
+          "source_sv_culture",
+          "source_sv_trienal",
+          "source_sv_church"
+        ],
+        "comparison": "Klosteret dokumenterer den middelalderske grunnleggelsen og skader; kulturportalen differensierer arkitektenes roller, triennalen daterer bygging 1582–1629.",
+        "contradictionsOrSilences": "Planene tilskrives Herrera, men arkitektenes delansvar er ikke entydig signert av alle. Kildene gir heller ikke skadeomfanget i oppmålte rom.",
+        "conclusionLimits": "1582 er den monumentale ombyggingens start, 1147 institusjonsgrunnleggelse og 1629 kirkens ferdigstillelse; skadene i 1755 var betydelige."
+      },
+      "comparativeScale": {
+        "localFinding": "Klosteret ble grunnlagt utenfor byen og fikk et nytt kirkeanlegg under Filipe I.",
+        "widerContext": "Ombyggingen viser kongelig arkitekturpatronasje og forbindelser til iberiske, manieristiske arkitekturmiljøer.",
+        "scale": "european",
+        "sourceIds": [
+          "source_sv_history",
+          "source_sv_culture",
+          "source_sv_trienal"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene knytter grunnleggelsen til erobringen, den senere ombyggingen til kongelig initiativ og 1700-tallets reparasjon til dokumenterte jordskjelvskader.",
+        "alternativeExplanations": [
+          "Ombyggingen var både institusjonell og arkitektonisk patronasje; ikke bare videreføring av et middelalderbygg.",
+          "Den senere barokke utsmykningen må skilles fra den manieristiske byggestarten."
+        ],
+        "uncertainty": "Ikke alle arkitektoniske detaljer kan tilskrives den samme arkitekten eller byggefasen.",
+        "sourceIds": [
+          "source_sv_history",
+          "source_sv_culture",
+          "source_sv_church",
+          "source_sv_trienal"
+        ]
+      }
+    },
+    {
+      "id": "case_sv_kongelig_og_patriarkalsk_minne",
+      "claim": "De kongelige og patriarkalske gravrommene viser hvordan et tidligere klosters forskjellige rom fikk nye minnefunksjoner etter oppløsningen av ordenene.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1834",
+          "end": "1955",
+          "precision": "year",
+          "rationale": "Opphør av kannikenes klosterbruk1834, kongelig flytteordre1854, omforming1933 og patriarkpanteon1955."
+        },
+        "startPoint": "Da ordenene ble oppløst i 1834, opphørte klosterets tidligere bruk som religiøst fellesskap.",
+        "endPoint": "Det tidligere kapittelrommet ble patriarkpanteon i 1955; kongelig panteon var allerede innrettet i det tidligere refektoriet.",
+        "breaks": [
+          "Fernando II ga ordre om flytting til refektoriet i 1854.",
+          "Raul Lino sto for omforming av det kongelige panteonet i 1933.",
+          "Kapittelrommet ble patriarkpanteon i 1955."
+        ],
+        "continuities": [
+          "João IV hadde valgt klosteret som dynastiets gravsted allerede under monarkiet.",
+          "De to minnefunksjonene beholdt en forbindelse til det historiske klosteranlegget."
+        ],
+        "sourceIds": [
+          "source_sv_history",
+          "source_sv_royal",
+          "source_sv_patriarch",
+          "source_sv_trienal"
+        ]
+      },
+      "actors": [
+        {
+          "name": "João IV",
+          "roleOrInterest": "Valgte klosteret for dynastiets gravplass.",
+          "powerPosition": "Kongelig beslutningsmakt knyttet dynastiets minne til en eldre kongelig grunnleggelse.",
+          "sourceIds": [
+            "source_sv_royal"
+          ]
+        },
+        {
+          "name": "Fernando II",
+          "roleOrInterest": "Ga ordre om å flytte den kongelige gravplassen til refektoriet etter Maria IIs død.",
+          "powerPosition": "Kongelig initiativ endret rombruken i klosteret.",
+          "sourceIds": [
+            "source_sv_royal"
+          ]
+        },
+        {
+          "name": "Raul Lino og kirkens institusjoner",
+          "roleOrInterest": "Omformet kongelig panteon og forvaltet de særskilte gravrommene.",
+          "powerPosition": "Utforming og institusjonsforvaltning påvirket formidlingen av tidligere kongelig og kirkelig historie.",
+          "sourceIds": [
+            "source_sv_royal",
+            "source_sv_patriarch",
+            "source_sv_history"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Tidligere måltids- og møterom ble omdisponert til gravsteder etter at ordenenes funksjon opphørte; kongelig og kirkelig erindring måtte skilles i ulike rom. Den separate gravskulpturen Dor minnes 1908-hendelsen.",
+        "sourceIds": [
+          "source_sv_history",
+          "source_sv_royal",
+          "source_sv_patriarch"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_sv_history",
+          "source_sv_royal",
+          "source_sv_patriarch",
+          "source_sv_trienal"
+        ],
+        "comparison": "Klosterets rompresentasjon daterer 1854-ordren og 1933-omformingen samt 1955 patriarkpanteon. Triennalen identifiserer to særskilte panteoner og museet i anlegget.",
+        "contradictionsOrSilences": "En tidligere turistbeskrivelse/Story oppga 1885 som omgjøringsår. Nåværende klosterkilde dokumenterer 1854-ordren, men ikke en presis ferdigdato for hvert flyttearbeid. Episode justert til den dokumenterte ordren.",
+        "conclusionLimits": "1854 er ordren, ikke påstått eksakt ferdigstillelsesdato. Gravplass i refektoriet og patriarkpanteon i kapittelrommet må skilles fra Santa Engrácia Panteão Nacional."
+      },
+      "comparativeScale": {
+        "localFinding": "Kongelig panteon i refektoriet og patriarkpanteon i tidligere kapittelrom er to separate minnerom.",
+        "widerContext": "Kongelig dynastisk minne, kirkelig minne og det nasjonale panteonet ved Santa Engrácia formidler ulike institusjonelle erindringer.",
+        "scale": "national",
+        "sourceIds": [
+          "source_sv_royal",
+          "source_sv_patriarch",
+          "source_sv_trienal"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Etter oppløsningen av ordenene kunne nye institusjonsformål innrettes i klosterets tidligere rom. Daterte beslutninger og omforminger viser hvordan de særskilte panteonene utviklet seg.",
+        "alternativeExplanations": [
+          "Flytteordren i 1854 og senere ombygging er forskjellige stadier; de må ikke behandles som samme ferdigstillelsesdato.",
+          "Ny bruk av refektoriet forklarer ikke alle individuelle gravenes historie."
+        ],
+        "uncertainty": "Den presise tidslinjen for overføring av hver grav og de mellomliggende ombygningsfasene er ikke fullstendig dokumentert.",
+        "sourceIds": [
+          "source_sv_royal",
+          "source_sv_patriarch",
+          "source_sv_history",
+          "source_sv_trienal"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Kirken har manieristiske bygningslag og betydelige senere reparasjoner; flispaneler i klostergangen og tidligere refektorium og kapittelrom dokumenterer romhistorien.",
+    "originalSiteRelationship": "Historiske rom er tilpasset andre formål; kongelig og patriarkalsk panteon har ulike rom og minnefunksjoner, fabelpanelene er restaurert og flyttet fra arkadene.",
+    "sourceIds": [
+      "source_sv_history",
+      "source_sv_church",
+      "source_sv_royal",
+      "source_sv_patriarch",
+      "source_sv_cloisters",
+      "source_sv_exhibitions"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset tekst- og kildearbeid; ni readiness-spørsmål er ikke aktiv fullquiz eller materialisert 14-spørsmålsåpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende episode korrigeres kun fra påstand om omgjøring1885 til dokumentert flytteordre1854, beholder episode-ID og øvrige koblinger. Ingen ny kronologi eller quiz."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning i avgrenset tekstpakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Kontrollert eksisterende episode og historiske tidslag, ikke ny full kronologi eller episodeproduksjon."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "Korrigerer feil om jordskjelvskade, sakristi og panteonår; eksisterende emne-ID-er og digital/fysisk tilgang beholdes."
+  }
+}
