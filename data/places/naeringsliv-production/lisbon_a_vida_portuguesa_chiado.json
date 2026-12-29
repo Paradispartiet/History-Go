@@ -1,0 +1,338 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_a_vida_portuguesa_chiado",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_a_vida_portuguesa_chiado.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Kuratert butikk for portugisiske tradisjonsvarer, design og håndverk med dokumentert Chiado-adresse i tidligere Livraria Férin.",
+    "anchorType": "shop",
+    "placeObjectDistinction": "Ny butikkvirksomhet i tidligere bokhandelslokaler, ikke Férin som fortsatt aktiv bokhandel, ikke den tidligere Rua Anchieta-butikken eller fysisk besøksanker.",
+    "temporalScope": {
+      "start": "2007 etablering av butikkonsept; tidligere bokhandel fra 1840.",
+      "end": "2026-12-29 digital kildekontroll av butikkens stedspresentasjon.",
+      "precision": "period",
+      "rationale": "Skiller virksomhetens start, historisk bokhandel og flytting i 2024 fra den moderne butikkens nåværende digitale presentasjon."
+    },
+    "sourceIds": [
+      "source_cronologia",
+      "source_move",
+      "source_chiado",
+      "source_timeout",
+      "source_pdm"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Handelskonseptet kuraterer portugisiske industriprodukter og håndverk, formidler produsentenes og designets historie og leverer et samlet varetilbud. Ingen påstand om målt produksjonsverdi.",
+      "caseIds": [
+        "case_vida_portuguesa_chiado_handel_design"
+      ]
+    },
+    {
+      "emneId": "em_naering_merkevare_og_status",
+      "siteSpecificRationale": "Virksomhetens kronologi, merkevarebok og vareutvalg viser at historisk grafikk og emballasje inngår i profileringen; ingen måling av betalingsvilje eller statusforskjeller.",
+      "caseIds": [
+        "case_vida_portuguesa_chiado_handel_design"
+      ]
+    },
+    {
+      "emneId": "em_naering_forbruk_marked",
+      "siteSpecificRationale": "Varegrupper, bokavdeling og dagligvarer retter seg mot butikkens kunder; flyttekunngjøringen og uavhengig reportasje dokumenterer tilbudet, ikke faktisk etterspørselselastisitet.",
+      "caseIds": [
+        "case_vida_portuguesa_chiado_handel_design"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_cronologia",
+      "url": "https://www.avidaportuguesa.com/pt/sobre/cronologia",
+      "sourceLocation": "Juni 2007; juli 2024; august–desember 2024; omtalen av boka om merkevarer og grafisk design.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "A Vida Portuguesa sin egen daterte kronologi.",
+      "limitations": "Virksomhetens egen framstilling; ingen regnskap, timetall eller kostnadsfordeling."
+    },
+    {
+      "id": "source_move",
+      "url": "https://www.avidaportuguesa.com/pt/coisas-da-vida/da-anchieta-para-a-rua-nova-do-almada-mas-continuamos-no-chiado",
+      "sourceLocation": "Flyttekunngjøring 3. juli 2024 om leieforholdet, Férins opphørte drift, bevaring og bokavdelingen.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "historical",
+      "provenance": "A Vida Portuguesa sin egen offentliggjorte flyttekunngjøring.",
+      "limitations": "Mål om bevaring er ikke verifisering av alle bygningsdetaljer eller avtalevilkår."
+    },
+    {
+      "id": "source_chiado",
+      "url": "https://www.avidaportuguesa.com/en/stores/chiado",
+      "sourceLocation": "Adresse Rua Nova do Almada 72, Férin-historikk og beskrivelse av varegrupper og etasjer.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Butikkens egen stedspresentasjon, tilgjengelig ved gjennomgangen.",
+      "limitations": "Digital presentasjon, ikke en fysisk inspeksjon av besøkstilgang eller varelager."
+    },
+    {
+      "id": "source_timeout",
+      "url": "https://www.timeout.pt/lisboa/pt/noticias/ja-pode-fazer-compras-na-nova-a-vida-portuguesa-do-chiado-082724",
+      "sourceLocation": "Reportasje august 2024 om nyåpnet butikk, bokavdelingen og vareutvalget.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "historical",
+      "provenance": "Uavhengig redaksjonell dekning av flyttingen og åpningen.",
+      "limitations": "Ingen salgsdata, dokumenterte lønnsforhold eller effektmåling."
+    },
+    {
+      "id": "source_renascenca",
+      "url": "https://rr.pt/noticia/amp/vida/2024/03/20/a-vida-portuguesa-vai-ocupar-o-espaco-que-era-da-livraria-ferin/371411/",
+      "sourceLocation": "20. mars 2024, omtale av planlagt overtakelse av lokalet og Férins opphør, med tidligere eierens begrunnelse.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "historical",
+      "provenance": "Renascença sin redaksjonelle dekning før flyttingen.",
+      "limitations": "Planlagt åpningstidspunkt er ikke endelig faktisk dato; omtalen av Férins økonomi gir ingen tall for A Vida Portuguesa."
+    },
+    {
+      "id": "source_pdm",
+      "url": "https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/PDM_DR_2s_n168_Aviso_n11622_2012.pdf#page=92",
+      "sourceLocation": "Diário da República 168, 2012, oppføring 48.102, Livraria Férin, Rua Nova do Almada 70–74.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "historical",
+      "provenance": "Kommunens offentliggjorte planregister, dokumenterer den historiske handelsadressen.",
+      "limitations": "Registerområdet identifiserer historisk lokalitet, ikke dagens butikkgrenser, fysisk inngang eller besøkskoordinater."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_vida_portuguesa_chiado_handel_design",
+      "claim": "Flyttingen i 2024 og butikkens presentasjon viser et handelskonsept som knytter portugisiske merkevarer og hverdagsprodukter til et historisk handelslokale. Bevaring og ombruk er dokumenterte mål; økonomisk effekt er ikke målt.",
+      "unitOfAnalysis": {
+        "unit": "A Vida Portuguesa sin Chiado-butikk i Rua Nova do Almada 72 og dens dokumenterte flyttehistorie.",
+        "boundary": "Butikkens vareprofil og bruk av tidligere Livraria Férin. Ikke alle selskapets avdelinger, bokhandelsvirksomheten som sluttet i 2023 eller hele handelsbymiljøet.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "2007 etablering av butikkonsept; tidligere bokhandel fra 1840.",
+          "end": "2026-12-29 digital kildekontroll av butikkens stedspresentasjon.",
+          "precision": "period",
+          "rationale": "Skiller virksomhetens start, historisk bokhandel og flytting i 2024 fra den moderne butikkens nåværende digitale presentasjon."
+        },
+        "sourceIds": [
+          "source_cronologia",
+          "source_move",
+          "source_chiado",
+          "source_timeout",
+          "source_pdm"
+        ]
+      },
+      "actors": [
+        {
+          "name": "A Vida Portuguesa / Catarina Portas",
+          "roleOrInterest": "Butikkonseptets grunnlegger og virksomhet; offentliggjorde flyttingen og ønsket om bevaring.",
+          "economicPosition": "Leietaker etter egen kunngjøring; driver handel og kuraterer portugisiske produkter. Leiebeløp, stillingsandel og kapital er ukjent.",
+          "sourceIds": [
+            "source_cronologia",
+            "source_move"
+          ]
+        },
+        {
+          "name": "Lokale eiere / utleiere",
+          "roleOrInterest": "Kunngjøringen omtaler samarbeid mellom leietaker og utleiere om det historiske lokalet.",
+          "economicPosition": "Tilbyr næringslokalet; kontraktsvilkår, eierandeler og kostnadsfordeling er ikke dokumentert.",
+          "sourceIds": [
+            "source_move",
+            "source_renascenca"
+          ]
+        },
+        {
+          "name": "Portugisiske produsenter og butikksøkende kunder",
+          "roleOrInterest": "Butikken presenterer nasjonale varegrupper, fra papir og parfyme til keramikk og matvarer.",
+          "economicPosition": "Varetilbudet dokumenterer kommersielle forbindelser, men det foreligger ingen data om produsentavtaler, lønn eller kjøpsvolum.",
+          "sourceIds": [
+            "source_chiado",
+            "source_timeout"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Portugisisk vareutvalg, produktdesign, emballasje og tilgang til leide historiske lokaler inngår i det dokumenterte handelskonseptet.",
+            "sourceIds": [
+              "source_cronologia",
+              "source_move",
+              "source_chiado"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Kuratering og salg av tradisjonsvarer, med bokavdelingen ved inngangen og egne varegrupper på to etasjer ifølge virksomhet og reportasje.",
+          "sourceIds": [
+            "source_chiado",
+            "source_timeout"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Butikkens offentlig beskrevne bok-, papir-, parfyme-, tekstil-, husholdnings- og matvaretilbud i tidligere Férin.",
+            "sourceIds": [
+              "source_chiado",
+              "source_timeout"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Profilen kombinerer handel med formidling av produktenes og lokalets kulturhistorie; omsetning, margin, verdiskaping per ansatt og bevaringseffekt kan ikke utledes fra presentasjonen.",
+          "sourceIds": [
+            "source_cronologia",
+            "source_move",
+            "source_timeout"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_byhistorisk_naeringsanalyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Dokumentert etablering 2007, kommunal Férin-oppføring 2012, bokhandelens slutt i 2023 og dokumentert flytting i 2024; sammenholdt varegrupper og leierelasjon.",
+        "unit": "Historiske hendelser, dokumentert adresse og kvalitative varegrupper.",
+        "period": "2007–2026, med eldre bygningshistorie skilt ut.",
+        "comparability": "Sammenholder daterte kilder og skiller planlagt flytting fra bekreftet åpning; vareutvalg og adresse er ikke omsetningsindikatorer.",
+        "dataLimitations": "Ingen regnskap, kundeobservasjoner, sammenlignbare prisserier, leverandørkontrakter eller arbeidsvilkår.",
+        "sourceIds": [
+          "source_cronologia",
+          "source_move",
+          "source_chiado",
+          "source_timeout",
+          "source_renascenca",
+          "source_pdm"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "A Vida Portuguesa oppga å leie det tidligere Férin-lokalet etter å ha forlatt Rua Anchieta. Kommuneoppføringen dokumenterer historisk adresse, ikke juridisk eierskap.",
+        "laborPosition": "Kuratering og butikkarbeid er nødvendig for varetilbudet; kildene spesifiserer ikke arbeidstid, lønn, bemanning, kontrakter eller produksjonsforhold.",
+        "beneficiaries": [
+          "Butikken beskriver et nytt salgssted for sitt dokumenterte vareutvalg.",
+          "Bokavdelingen er beholdt som en del av butikkens tilbud og lokalets kulturelle formidling; faktisk økonomisk gevinst er ukjent."
+        ],
+        "costRiskBearers": [
+          "Leie- og ombyggingskostnader, kapitalinnsats og vedlikeholdsansvar er ikke tallfestet.",
+          "Kildene dokumenterer den tidligere bokhandelens opphør; økonomiske årsaker eller kostnader for den nye butikken må ikke utledes derfra."
+        ],
+        "sourceIds": [
+          "source_move",
+          "source_cronologia",
+          "source_renascenca",
+          "source_timeout"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Flytting og ombruk dokumenterer en endring av handelslokale; ingen regnskaper viser butikkens lønnsomhet, leierisiko, tapsrisiko eller fremtidig drift.",
+          "sourceIds": [
+            "source_move",
+            "source_renascenca"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Historisk vareformidling og bevaringsmål dokumenteres kvalitativt. Ingen sammenlignbar studie måler ringvirkninger for nærmiljøets handel eller økonomi."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Sammenholder kommunens historiske register med virksomhetens kronologi, flyttekunngjøring og uavhengige reportasjer om ny butikk.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Historiske kilder dokumenterer rekkefølgen og endringen i handelsbruk, men ikke at flyttingen eller lokalets kulturhistorie økte salg eller hindret næringsnedgang.",
+        "alternativeExplanations": [
+          "Vareprofil og lokalisering kan være begrunnet i både kommersielle og kulturelle hensyn; kildene gir ikke målt effekt av hver faktor.",
+          "Den tidligere bokhandelens avslutning og A Vida Portuguesas flytting er særskilte hendelser med forskjellige aktører og forhold."
+        ],
+        "uncertainty": "Ingen før- og etterdata om salg, pris, kundestrøm eller byutvikling, ingen kontrollbutikk.",
+        "sourceIds": [
+          "source_pdm",
+          "source_move",
+          "source_timeout",
+          "source_renascenca",
+          "source_cronologia"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "Virksomhetens digitale stedspresentasjon oppgir Rua Nova do Almada 72 og varegruppene i Chiado-butikken. Dette er digital kildeverifisering, ikke fysisk besøkskontroll.",
+    "originalEconomicRoleRelationship": "Butikkonseptet fortsatte i nye lokaler mens Férin som bokhandel avsluttet i 2023. Bokavdelingen formidler en del av adressehistorien uten å videreføre Férin som samme virksomhet.",
+    "checkedAt": "2026-12-29",
+    "sourceIds": [
+      "source_chiado",
+      "source_move",
+      "source_timeout"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Revisjonen åpner ikke nye quizsett. Åtte spørsmål i v4.2 er redaksjonell quiz-readiness, ikke publisert quizproduksjon."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "2007, avslutningen av Férin i 2023 og flyttingen i 2024 er kontrollert mot de navngitte kildene og revidert fortelling. Ingen nye geografiske ankre eller fysisk adgang."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Revisjonen åpner ikke nye quizsett. Åtte spørsmål i v4.2 er redaksjonell quiz-readiness, ikke publisert quizproduksjon."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-29",
+    "notes": "Faglig avgrensning kontrollert, eksisterende tre Næringsliv-emner bevart, to uavhengige samtidige kilder og kommunal historisk oppføring sammenholdt med primærkildene. Ingen økonomiske effekter, fysisk adkomst, GPS eller nye quizsett påstått."
+  }
+}
