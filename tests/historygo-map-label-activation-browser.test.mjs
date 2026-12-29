@@ -6,12 +6,14 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 
 // Exercise the existing real application locally, not a mock MapLibre map.
-// These four individually source-reviewed motifs are now approved artwork.
+// These six individually source-reviewed motifs are now approved artwork.
 const scope = new Map([
   ['myntgatakvartalet','bilder/kart/steder/myntgatakvartalet-v3.webp'],
   ['klingenberg_kino','bilder/kart/steder/klingenberg_kino-v1.webp'],
   ['christiania_torv','bilder/kart/steder/christiania_torv-v1.webp'],
   ['vega_scene','bilder/kart/steder/vega_scene-v1.webp'],
+  ['latter','bilder/kart/steder/latter-v1.webp'],
+  ['chat_noir','bilder/kart/steder/chat_noir-v1.webp'],
 ]);
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.woff':'font/woff'};
 const root=process.cwd();
@@ -21,7 +23,7 @@ for(const [id,src] of scope) {
   assert.equal(registry.approved.find(row=>row.placeId===id)?.src,src);
   assert.ok(fs.statSync(path.join(root,src)).size>1000);
 }
-test('reviewed gold artwork opens the exact PlaceCard from real app map on mobile and desktop', {timeout:240000}, async (t)=>{
+test('reviewed gold artwork opens the exact PlaceCard from real app map on mobile and desktop', {timeout:300000}, async (t)=>{
   const server=http.createServer((request,response)=>{
     let name;
     try{name=decodeURIComponent(new URL(request.url,'http://local').pathname);}catch{response.writeHead(400).end();return;}
