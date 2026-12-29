@@ -1,0 +1,407 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_museu_do_oriente",
+  "placeFile": "data/places/kunst/europe/portugal/lisbon/places_lisbon_kunst/lisbon_museu_do_oriente.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Museu do Oriente åpnet i Edifício Pedro Álvares Cabral ved Tejo i 2008, med to dokumenterte samlingsgrunnlag og et senere formulert inkluderingsoppdrag.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Stedet er det nåværende ombygde museet ved Tejo, ikke den opprinnelige museale bygningen i Paris eller opprinnelsesstedene for de asiatiske objektene.",
+    "temporalScope": {
+      "start": "1939",
+      "end": "2026",
+      "precision": "year",
+      "rationale": "Tidligere lager fra 1939, samlingens dokumenterte gaver fra1971/1999 og museum2008, vern2010 og inkluderingsoppdrag2024."
+    },
+    "sourceIds": [
+      "source_orient_register",
+      "source_orient_architect",
+      "source_orient_rtp",
+      "source_orient_museum",
+      "source_orient_collections",
+      "source_orient_kwok",
+      "source_orient_rpm"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_minoritetshistorie",
+      "siteSpecificRationale": "Museumsnettverket 2024 s.36 dokumenterer mål om inkludering av asiatiske migrantmiljøer; konkrete samlinger og deres formidling gir en inngang til spørsmål om representasjon, med tydelige kildebegrensninger.",
+      "caseIds": [
+        "case_oriente_samling_og_representasjon"
+      ]
+    },
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Ombruket av lageret og dokumentert samlingshistorie viser hvordan eldre materielle spor og kulturelle fortellinger settes inn i et nytt museum.",
+      "caseIds": [
+        "case_oriente_lager_til_museum",
+        "case_oriente_samling_og_representasjon"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_orient_register",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=12569400",
+      "sourceLocation": "Nota Histórico-Artística, bygningens opphav, bruk og ombygging; Portaria401/2010",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Statlig register over tidligere kjølelager, opprinnelig funksjon, arkitekter, materialer, avslutning1992 og vern i2010.",
+      "limitations": "Ikke fullstendig byggeregnskap, samlingsproveniens eller nåværende adgangsordning."
+    },
+    {
+      "id": "source_orient_architect",
+      "url": "https://www.carrilhodagraca.pt/oriente",
+      "sourceLocation": "Arkitektens prosjektbeskrivelse av Museu do Oriente og opprinnelige rombegrensninger",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Arkitektens egen prosjektbeskrivelse av ombruk og museets behov for endrede romfordelinger og lys.",
+      "limitations": "Arkitektens hensikt er ikke en besøks- eller bruksbekreftelse for alle enkeltrom i dag."
+    },
+    {
+      "id": "source_orient_rtp",
+      "url": "https://www.rtp.pt/noticias/cultura/museu-do-oriente-abre-com-musica-danca-e-exposicoes-voltadas-para-a-asia_n165645",
+      "sourceLocation": "Lusa/RTP, 5. mai2008; museumsprosjekt og navngitte arkitekter",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Samtidig nyhetsdekning før åpningen dokumenterer prosjektet, samlingspresentasjon og navn på arkitekter.",
+      "limitations": "Framoverskuende åpning/program er ikke alene bevis på at arrangementer faktisk fant sted; museets og RPMs senere kilde bekrefter åpningen."
+    },
+    {
+      "id": "source_orient_museum",
+      "url": "https://www.foriente.pt/o-museu",
+      "sourceLocation": "Museets oppdrag, to samlinger og dokumentasjonssenter",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Institusjonens egen nåværende beskrivelse av samlingene og formidlingsoppdraget.",
+      "limitations": "Oppdraget er en institusjonell målsetning, ikke uavhengig evaluering av publikumsopplevelse eller samlingsetikk."
+    },
+    {
+      "id": "source_orient_collections",
+      "url": "https://www.foriente.pt/o-museu/coleccoes",
+      "sourceLocation": "Colecções: Presença Portuguesa na Ásia, Kwok On og dokumentasjonsreiser",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Samlingens dokumenterte opphav i kunstmarkedsinnkjøp samt dokumentert innsamlings- og kontekstregistrering for Kwok On.",
+      "limitations": "Samlingsbeskrivelsen kan ikke i seg selv fastslå proveniens for hvert objekt eller etiske forhold ved hver historisk transaksjon."
+    },
+    {
+      "id": "source_orient_kwok",
+      "url": "https://www.foriente.pt/o-museu/coleccoes/kwok-on",
+      "sourceLocation": "Kwok On, gave1971, Paris, donasjon1999, scenekunsttradisjoner",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Nåværende samlingshistorikk navngir Kwok On, Jacques Pimpaneau, donasjoner og konkrete asiatiske tradisjoner.",
+      "limitations": "Ingen fullstendig provenienskatalog for alle gjenstander; dokumentert generell samlingshistorie er ikke identisk med opprinnelse for hvert enkelt objekt."
+    },
+    {
+      "id": "source_orient_rpm",
+      "url": "https://backend.museusemonumentos.pt/uploads/ATA_Encontro_RPM_f1495e3369.pdf",
+      "sourceLocation": "Encontro Anual RPM, trykt s.36, museum åpnet8. mai2008 og inklusjonsoppdrag",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Nasjonalt museumsnettverks konferansepublikasjon, museets dokumenterte rolle i dialog og det uttalte målet om inkludering av asiatiske migrantmiljøer i Portugal.",
+      "limitations": "Målsetningene er presentert som oppdrag og institusjonelt perspektiv; ikke belegg for målte resultater eller et bestemt innvandrermiljøs oppfatning."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_oriente_lager_til_museum",
+      "claim": "Museu do Oriente er et konkret eksempel på hvordan en tidligere havnebygning fikk en ny kulturhistorisk funksjon, samtidig som deler av den eldre arkitektoniske identiteten ble beholdt.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1939",
+          "end": "2010",
+          "precision": "year",
+          "rationale": "Byggeprosjekt fra1939, nedlagt kjølelager1992, museumsåpning2008, vern2010."
+        },
+        "startPoint": "João Simões tegnet kjølelager og lokaler for bacalhau-regulering fra 1939.",
+        "endPoint": "Den ombygde bygningen rommet museet fra 2008 og ble klassifisert Monumento de Interesse Público i 2010.",
+        "breaks": [
+          "Det tidligere kjølelageret ble nedlagt i 1992.",
+          "Arkitektene reorganiserte den eksisterende bygningen for museets nye funksjoner.",
+          "Den nye institusjonen åpnet 8. mai2008 og den eksisterende bygningen fikk vern i2010."
+        ],
+        "continuities": [
+          "Armert betong og den tidligere lagerbygningens fasade er konkrete spor etter opprinnelig funksjon.",
+          "Den nye museumsbruken lar en eldre industriell struktur inngå i formidlingen av handel og kulturelle forbindelser."
+        ],
+        "sourceIds": [
+          "source_orient_register",
+          "source_orient_architect",
+          "source_orient_rtp",
+          "source_orient_museum",
+          "source_orient_rpm"
+        ]
+      },
+      "actors": [
+        {
+          "name": "João Simões og tidligere bacalhau-forvaltning",
+          "roleOrInterest": "Utformet og brukte et funksjonsbestemt kjølelager ved Lisboa havn.",
+          "powerPosition": "Arkitektonisk fagansvar og et offentlig regulert havne- og vareprogram.",
+          "sourceIds": [
+            "source_orient_register"
+          ]
+        },
+        {
+          "name": "Carrilho da Graça og Rui Francisco",
+          "roleOrInterest": "Omformet bygningen til museumsfunksjon med ny romorganisering.",
+          "powerPosition": "Arkitektonisk fagansvar innen eksisterende bygg og museumsprogram.",
+          "sourceIds": [
+            "source_orient_register",
+            "source_orient_architect",
+            "source_orient_rtp"
+          ]
+        },
+        {
+          "name": "Fundação Oriente og kulturarvforvaltningen",
+          "roleOrInterest": "Drev museumsprosjektet og dokumenterte formell kulturminnebeskyttelse.",
+          "powerPosition": "Privat museumsstiftelse samt offentlig verneautoritet med ulike roller i ombruk og klassifisering.",
+          "sourceIds": [
+            "source_orient_museum",
+            "source_orient_register",
+            "source_orient_rpm"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Originalt lager hadde få åpninger og romhøyder/avstander som ikke var utformet for museum. Arkitektens prosjekt beskriver avveining mellom opprinnelig identitet, museets rombehov og lys. Dette er dokumenterte faglige hensyn, ikke en påstand om konsensus hos alle aktører.",
+        "sourceIds": [
+          "source_orient_register",
+          "source_orient_architect",
+          "source_orient_rtp",
+          "source_orient_museum",
+          "source_orient_rpm"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_orient_register",
+          "source_orient_architect",
+          "source_orient_rtp"
+        ],
+        "comparison": "Statens kulturminneregister beskriver konstruksjon, opprinnelig vareformål og etterfølgende bruk; arkitektens egen prosjektbeskrivelse forklarer romutfordringer og ombruk; samtidig RTP og museumsnettverket daterer museumsprosjektet og åpningen.",
+        "contradictionsOrSilences": "Statlig register og arkitektens tekst beskriver ulike aspekter ved en ombygging, ikke alle faktiske plan- eller bruksdetaljer. Den opprinnelige industrifunksjonen må ikke brukes til å utlede udokumenterte geografiske forsyningskjeder.",
+        "conclusionLimits": "Behold skillet mellom lagerets 1939-prosjekt, nedleggelse 1992, museumsåpning 2008 og vern 2010. Vis konkret sammenheng mellom bevart bygning og endret funksjon uten å fastslå nåværende adgang."
+      },
+      "comparativeScale": {
+        "localFinding": "Den tidligere lagerbygningens struktur og relieffpaneler kan leses sammen med dens senere museumsbruk.",
+        "widerContext": "Ombruk av industri- og havnebygninger til kulturelle institusjoner gir et dokumentert eksempel på moderne portugisisk by- og kulturminnehistorie.",
+        "scale": "national",
+        "sourceIds": [
+          "source_orient_register",
+          "source_orient_architect",
+          "source_orient_rtp",
+          "source_orient_museum",
+          "source_orient_rpm"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Den dokumenterte nedleggelsen og ombyggingen gjorde ny anvendelse mulig; arkitektens beskrivelse viser at eksisterende bygningsform påvirket museumsprosjektet. Senere vernestatus må skilles fra opprinnelig lagervedtak.",
+        "alternativeExplanations": [
+          "Bygningens nye funksjon forklares også av stiftelsens museumsambisjon, ikke bare den tidligere industrien.",
+          "Arkitektonisk ombruk og juridisk klassifisering er to forskjellige beslutningsprosesser."
+        ],
+        "uncertainty": "Ingen fullstendige historiske kontrakter, logistikkregistre eller aktuell adgangsundersøkelse; ingen nye kartkoordinater.",
+        "sourceIds": [
+          "source_orient_register",
+          "source_orient_architect",
+          "source_orient_rtp",
+          "source_orient_museum",
+          "source_orient_rpm"
+        ]
+      }
+    },
+    {
+      "id": "case_oriente_samling_og_representasjon",
+      "claim": "Kwok On-samlingens dokumenterte gaver, videre innsamlingsarbeid og museumsnettverkets uttalte inkluderingsoppdrag viser hvordan representasjon av asiatiske kulturtradisjoner og migrantmiljøer kan undersøkes gjennom museumshistorie.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1971",
+          "end": "2024",
+          "precision": "year",
+          "rationale": "Kwok On-gave1971, Paris-samlingen, donasjon1999, museum2008, museumsnettverkets 2024-dokumenterte oppdrag."
+        },
+        "startPoint": "I 1971 ga Kwok On om lag seks hundre gjenstander til Jacques Pimpaneau, som videreutviklet samlingen i Paris.",
+        "endPoint": "Den dokumenterte 2024-presentasjonen i den portugisiske museumsnettverkets konferansepublikasjon framhever museets inkluderingsoppdrag overfor asiatiske migrantmiljøer i Portugal.",
+        "breaks": [
+          "Den opprinnelige gaven i1971 ga grunnlag for en samlet scenekunstsamling.",
+          "I1999 ble Kwok On-samlingen donert til Fundação Oriente, som videreførte arbeidet.",
+          "Åpningen i2008 ga samlingen en ny museal sammenheng sammen med gjenstander knyttet til portugisisk tilstedeværelse i Asia."
+        ],
+        "continuities": [
+          "Dokumenterte asiatiske scenekunsttradisjoner og rituelle sammenhenger forblir sentrale i samlingens beskrivelse.",
+          "Institusjonen opplyser at nyere innsamlingsarbeid også registrerer bruk og produksjon av objekter."
+        ],
+        "sourceIds": [
+          "source_orient_kwok",
+          "source_orient_collections",
+          "source_orient_museum",
+          "source_orient_rpm"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Kwok On",
+          "roleOrInterest": "Ga opprinnelige gjenstander og arbeidet med tradisjoner knyttet til kinesisk teater.",
+          "powerPosition": "Bankmann og samler med sentral rolle i samlingens tidlige opphav.",
+          "sourceIds": [
+            "source_orient_kwok"
+          ]
+        },
+        {
+          "name": "Jacques Pimpaneau",
+          "roleOrInterest": "Videreutviklet og organiserte samlingen i Paris.",
+          "powerPosition": "Sinolog og samlingsbygger med innflytelse på klassifisering og kontekstualisering.",
+          "sourceIds": [
+            "source_orient_kwok"
+          ]
+        },
+        {
+          "name": "Fundação Oriente og Museu do Oriente",
+          "roleOrInterest": "Mottok samlingen, fortsatte dokumentasjonsarbeid og formulerte et inkluderingsoppdrag.",
+          "powerPosition": "Museumsstiftelse og institusjon med formidlingsmakt og et dokumentert samfunnsmandat.",
+          "sourceIds": [
+            "source_orient_collections",
+            "source_orient_kwok",
+            "source_orient_museum",
+            "source_orient_rpm"
+          ]
+        },
+        {
+          "name": "Asiatiske migrantmiljøer i Portugal",
+          "roleOrInterest": "Omtales som målgruppe for inkluderingsoppdraget i museumsnettverkets dokumentasjon.",
+          "powerPosition": "Kulturelle fellesskap omtalt av museet; egne stemmer eller konkrete mottakerreaksjoner er ikke dokumentert her.",
+          "sourceIds": [
+            "source_orient_rpm"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Museet har to dokumenterte samlingsgrunnlag, portugisiske historiske forbindelser og asiatiske scenekunsttradisjoner. Inkluderingsoppdraget peker på en institusjonell målsetning om representasjon og deltakelse; dette kan drøftes uten å hevde at bestemte grupper faktisk opplever seg representert eller at historiske proveniensspørsmål er løst.",
+        "sourceIds": [
+          "source_orient_kwok",
+          "source_orient_collections",
+          "source_orient_museum",
+          "source_orient_rpm"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_orient_kwok",
+          "source_orient_collections",
+          "source_orient_rpm"
+        ],
+        "comparison": "Objekt- og samlingskildene beskriver hvem som ga og utviklet samlingen og hvilke tradisjoner den omfatter; den nasjonale museumsnettverkspublikasjonen fra2024 dokumenterer den uttalte rollen i kulturell dialog og inkludering av migrantmiljøer. Samlingshistoriske kilder og offentlig institusjonell presentasjon svarer på ulike spørsmål.",
+        "contradictionsOrSilences": "Voksende samling betyr ikke at hver gjenstands historie er dokumentert i den generelle presentasjonen. Mål om inkludering er ikke det samme som deltakelsesstatistikk, etisk godkjenning eller bevis for hvordan asiatiske migrantmiljøer faktisk vurderer museet.",
+        "conclusionLimits": "Beskriv det konkrete samlingsgrunnlaget, dokumentasjonsarbeidet og museets uttalte inkluderingsoppdrag, uten påståtte målte effekter eller kollektiv enighet hos forskjellige asiatiske kulturer."
+      },
+      "comparativeScale": {
+        "localFinding": "Et konkret museum i Lisboa bringer ulike kulturelle samlingstradisjoner sammen i en institusjonell ramme, der mål om representasjon også omtales.",
+        "widerContext": "Overføringen fra Hongkong-relatert samlerarbeid til Paris og Lisboa illustrerer noen av de internasjonale forbindelsene som kan prege museers historie og representasjon.",
+        "scale": "global",
+        "sourceIds": [
+          "source_orient_kwok",
+          "source_orient_collections",
+          "source_orient_museum",
+          "source_orient_rpm"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Gaven og senere museumsdonasjon forklarer dokumentert sammenheng mellom samlingens opphav og nåværende institusjon. 2024-presentasjonen dokumenterer formulerte inkluderingsmål, ikke en årsakssammenheng mellom utstilling og publikumseffekt.",
+        "alternativeExplanations": [
+          "Samlingens tema og historie kan også tolkes via kunst, religion og scenekunst, ikke bare gjennom portugisisk kolonihistorie.",
+          "Ulikt opphav og ulike samlingsveier krever separat vurdering av enkeltgjenstanders dokumentasjon."
+        ],
+        "uncertainty": "Ingen direkte intervjuer, publikumsdata eller fullstendig proveniensundersøkelse; ikke anta at oppdraget er nådd, eller at alle gjenstander har lik opphavshistorie.",
+        "sourceIds": [
+          "source_orient_kwok",
+          "source_orient_collections",
+          "source_orient_museum",
+          "source_orient_rpm"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Havnebygningen omformet til museum i 2008 har bevarte trekk fra lagerets arkitektur, med samlinger der gjenstander er flyttet fra ulike opprinnelsessteder.",
+    "originalSiteRelationship": "Det nåværende museet er sted for formidling av bygningens og samlingenes historie, ikke ensbetydende med historisk eierskap eller fysisk tilgang til alle objekter.",
+    "sourceIds": [
+      "source_orient_register",
+      "source_orient_museum",
+      "source_orient_collections",
+      "source_orient_kwok"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset tekst-, kilde- og fotoproduksjon med ni kildebaserte readiness-spørsmål; ingen ny spillquiz eller materialisert quizåpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende episode, ID og øvrige Story-koblinger beholdes; ingen separat ny kronologi- eller episodeproduksjon."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning i avgrenset tekstpakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Kontrollert eksisterende episode og historiske tidslag; ingen ny full Story eller kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "Canonical kategori kunst og eksisterende effective historie-override bevares. Eksisterende historie-emner dokumentert, inklusjonsmål skilles fra målte resultater. Ingen nye spillquizer, koordinater, GPS eller Stories."
+  }
+}
