@@ -45,7 +45,7 @@ test('Brannmuseet and Grønlandsleiret remain separately tappable in the real ap
             await page.evaluate(()=>window.HGAppRouter.toMap({replace:true}));
             await page.waitForFunction(()=>location.hash==='#/map'&&(document.getElementById('placeCard')?.getAttribute('aria-hidden')==='true'||!document.getElementById('placeCard')?.dataset.currentPlaceId),null,{timeout:20000});
             const nearby=rows.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lon)&&Math.hypot((r.lat-row.lat)*111195,(r.lon-row.lon)*111195*Math.cos(row.lat*Math.PI/180))<700);
-            await page.evaluate(({nearby,row})=>{
+            await page.evaluate(({nearby,row,zoom})=>{
               const map=window.HGMap.getMap();
               window.HGMap.setMarkerMode('dots');
               map.jumpTo({center:[row.lon,row.lat],zoom});
