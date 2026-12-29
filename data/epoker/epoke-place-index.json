@@ -14029,6 +14029,10 @@
               "source_file": "places/historie/oslo/places_historie/brannmuseet_oslo.json",
               "roles": [
                 {
+                  "id": "arbeid_og_okonomi",
+                  "label": "Arbeid og økonomi"
+                },
+                {
                   "id": "em_his_branner_ulykker_brudd",
                   "label": "Branner/ulykker"
                 },
@@ -14037,8 +14041,16 @@
                   "label": "Langsomme katastrofer og miljøskade"
                 },
                 {
+                  "id": "makt_og_styring",
+                  "label": "Makt og styring"
+                },
+                {
                   "id": "em_his_katastrofer_brudd_brann_epidemi_og_naturfare",
                   "label": "Skyld, ansvar, gransking og rett"
+                },
+                {
+                  "id": "stedshistorisk_spor",
+                  "label": "Stedshistorisk spor"
                 },
                 {
                   "id": "em_his_katastrofer_brudd_katastrofe_som_sosial_prosess",
@@ -14046,6 +14058,44 @@
                 }
               ],
               "milestones": [
+                {
+                  "id": "production_claim_brannmuseet_oslo_01",
+                  "year": 1859,
+                  "title": "Da Christiania ble utvidet i 1859, ble blant annet Gamlebyen, Grønland og Enerhaugen en del av byen.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Brannstasjoner: etableringen i 1861, fotnoten om byutvidelsen i 1859",
+                      "url": "https://brannmuseet.no/brannstasjoner/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_01",
+                  "story_id": "",
+                  "limitations": []
+                },
+                {
+                  "id": "production_claim_brannmuseet_oslo_03",
+                  "year": 1860,
+                  "title": "Museets historikk knytter etableringen til den voksende befolkningen øst for det opprinnelige byområdet, og kommunen hadde allerede kjøpt eiendommen på nummer 32 i 1860.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Grønland brannstasjon: kjøp i 1860 og økt bosetning østover",
+                      "url": "https://brannmuseet.no/brannstasjoner/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_03",
+                  "story_id": "",
+                  "limitations": []
+                },
                 {
                   "id": "claim_claim_his_brannmuseet_greenland_station_professionalization_1861_1978",
                   "year": 1861,
@@ -14067,6 +14117,63 @@
                     "Museets historie dokumenterer organisasjon, stasjoner og driftsår, men gir ikke en komplett serie for bemanning, responstid, budsjett eller brannutfall gjennom hele perioden.",
                     "Stasjonsnettet kan leses som profesjonalisering og risikoreduserende kapasitet, samtidig som utbyggingen fulgte befolkningsvekst og byutvidelse og ikke dokumenterer lik beskyttelse i alle bydeler."
                   ]
+                },
+                {
+                  "id": "production_claim_brannmuseet_oslo_02",
+                  "year": 1861,
+                  "title": "Grønland fikk en egen brannstasjon i 1861, først i leide lokaler i Grønlandsleiret 29.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Grønland brannstasjon: første leide lokaler i Grønlandsleiret 29 og etableringen 1861",
+                      "url": "https://brannmuseet.no/brannstasjoner/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_02",
+                  "story_id": "",
+                  "limitations": []
+                },
+                {
+                  "id": "production_claim_brannmuseet_oslo_08",
+                  "year": 1864,
+                  "title": "Brannvesenet leide først hester fra en vognmann, før det kjøpte egne hester i 1864.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Hestene: leie og første innkjøp 1864",
+                      "url": "https://brannmuseet.no/hestene/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_08",
+                  "story_id": "",
+                  "limitations": []
+                },
+                {
+                  "id": "production_claim_brannmuseet_oslo_04",
+                  "year": 1866,
+                  "title": "Den kombinerte brann- og politistasjonen i Grønlandsleiret 32 ble tatt i bruk i 1866.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Grønland brannstasjon: kombinert brann og politistasjon, tatt i bruk 1866",
+                      "url": "https://brannmuseet.no/brannstasjoner/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_04",
+                  "story_id": "",
+                  "limitations": []
                 },
                 {
                   "id": "claim_claim_his_brannmuseet_mechanization_fire_driven_change_1870_1924",
@@ -14094,6 +14201,101 @@
                     "Kilden dokumenterer teknologisk rekkefølge og anskaffelsesimpuls, men gir ikke en kausal ulykkesgransking av 1919-brannen eller sammenlignbare effektmål før og etter motoriseringen.",
                     "Materiellskiftet kan forstås som institusjonell læring og kapasitetsbygging, men også som respons på byvekst og tilgjengelig teknologi; ett anskaffelsesvedtak må ikke likestilles med redusert samlet brannrisiko."
                   ]
+                },
+                {
+                  "id": "production_claim_brannmuseet_oslo_09",
+                  "year": 1886,
+                  "title": "Museets historikk oppgir tre brannhester på Grønland ved utgangen av 1886.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Hestene: antall per stasjon ved utgangen av 1886",
+                      "url": "https://brannmuseet.no/hestene/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_09",
+                  "story_id": "",
+                  "limitations": []
+                },
+                {
+                  "id": "production_claim_brannmuseet_oslo_13",
+                  "year": 1894,
+                  "title": "Mannskapenes forening fra 1894 arbeidet blant annet for lettere tjenestevilkår og rett til ferie.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Dagliglivet: foreningen stiftet 1894 og krav om tjenesteordning og ferie",
+                      "url": "https://brannmuseet.no/dagliglivet/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_13",
+                  "story_id": "",
+                  "limitations": []
+                },
+                {
+                  "id": "production_claim_brannmuseet_oslo_14",
+                  "year": 1898,
+                  "title": "Ifølge museets framstilling fikk ulike grupper av ansatte sommerferie etter forskjellige ordninger i 1898, avhengig av stilling og tjenestetid.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Dagliglivet: sommerferie 1898 etter stilling og ansiennitet",
+                      "url": "https://brannmuseet.no/dagliglivet/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_14",
+                  "story_id": "",
+                  "limitations": []
+                },
+                {
+                  "id": "production_claim_brannmuseet_oslo_10",
+                  "year": 1901,
+                  "title": "Årsberetningen for 1901 viser at tiden for å gjøre slangevognene klare til utrykning varierte mellom stasjonene, fra 18 til 33 sekunder i gjennomsnitt.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Hestene: årsberetningen 1901 og forspenningstid",
+                      "url": "https://brannmuseet.no/hestene/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_10",
+                  "story_id": "",
+                  "limitations": []
+                },
+                {
+                  "id": "production_claim_brannmuseet_oslo_06",
+                  "year": 1902,
+                  "title": "Politiet flyttet ut i 1902, slik at brannvesenet kunne bruke hele stasjonen.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Grønland brannstasjon: politiet flyttet ut 1902",
+                      "url": "https://brannmuseet.no/brannstasjoner/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_06",
+                  "story_id": "",
+                  "limitations": []
                 }
               ],
               "period_cases": [],
@@ -30795,7 +30997,7 @@
             }
           ],
           "placeCount": 170,
-          "milestoneCount": 633
+          "milestoneCount": 643
         },
         "historie_nasjon_massepolitikk_og_moderne_institusjoner": {
           "places": [
@@ -32467,6 +32669,45 @@
                     "type": "turning_point"
                   }
                 ]
+              }
+            },
+            {
+              "place_id": "brannmuseet_oslo",
+              "name": "Brannmuseet i Oslo",
+              "category": "historie",
+              "source_file": "places/historie/oslo/places_historie/brannmuseet_oslo.json",
+              "roles": [
+                {
+                  "id": "stedshistorisk_spor",
+                  "label": "Stedshistorisk spor"
+                }
+              ],
+              "milestones": [
+                {
+                  "id": "production_claim_brannmuseet_oslo_15",
+                  "year": 1924,
+                  "title": "Museet regner hesten Sigurd som den siste brannhesten, tatt ut av tjeneste i januar 1924.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Hestene: Sigurd tatt ut av tjeneste 25. januar 1924",
+                      "url": "https://brannmuseet.no/hestene/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_15",
+                  "story_id": "",
+                  "limitations": []
+                }
+              ],
+              "period_cases": [],
+              "connections": {
+                "person_ids": [],
+                "works": [],
+                "stories": []
               }
             },
             {
@@ -42929,8 +43170,8 @@
               }
             }
           ],
-          "placeCount": 144,
-          "milestoneCount": 356
+          "placeCount": 145,
+          "milestoneCount": 357
         },
         "historie_krig_okkupasjon_og_etterkrigsoppgjor": {
           "places": [
@@ -49578,6 +49819,45 @@
                     "type": "turning_point"
                   }
                 ]
+              }
+            },
+            {
+              "place_id": "brannmuseet_oslo",
+              "name": "Brannmuseet i Oslo",
+              "category": "historie",
+              "source_file": "places/historie/oslo/places_historie/brannmuseet_oslo.json",
+              "roles": [
+                {
+                  "id": "stedshistorisk_spor",
+                  "label": "Stedshistorisk spor"
+                }
+              ],
+              "milestones": [
+                {
+                  "id": "production_claim_brannmuseet_oslo_16",
+                  "year": 1978,
+                  "title": "Den ordinære brannberedskapen ved stasjonen tok slutt i 1978.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Grønland brannstasjon: nedlagt i 1978",
+                      "url": "https://brannmuseet.no/brannstasjoner/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_16",
+                  "story_id": "",
+                  "limitations": []
+                }
+              ],
+              "period_cases": [],
+              "connections": {
+                "person_ids": [],
+                "works": [],
+                "stories": []
               }
             },
             {
@@ -58862,8 +59142,8 @@
               }
             }
           ],
-          "placeCount": 125,
-          "milestoneCount": 303
+          "placeCount": 126,
+          "milestoneCount": 304
         },
         "historie_senmoderne_globalisering_og_markedsvending": {
           "places": [
@@ -61265,6 +61545,64 @@
                     "type": "historical_event"
                   }
                 ]
+              }
+            },
+            {
+              "place_id": "brannmuseet_oslo",
+              "name": "Brannmuseet i Oslo",
+              "category": "historie",
+              "source_file": "places/historie/oslo/places_historie/brannmuseet_oslo.json",
+              "roles": [
+                {
+                  "id": "stedshistorisk_spor",
+                  "label": "Stedshistorisk spor"
+                }
+              ],
+              "milestones": [
+                {
+                  "id": "production_claim_brannmuseet_oslo_17",
+                  "year": 1992,
+                  "title": "Tidligere og nåværende framstillinger bruker også 1992 som nedleggelsesår, men kildene avklarer ikke hva den senere datoen viser til.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Grønland brannstasjon: nedleggelse angitt til 1992; forskjellen mot museets 1978 er ikke forklart",
+                      "url": "https://lokalhistoriewiki.no/wiki/Gr%C3%B8nland_brannstasjon",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_17",
+                  "story_id": "",
+                  "limitations": []
+                },
+                {
+                  "id": "production_claim_brannmuseet_oslo_18",
+                  "year": 2002,
+                  "title": "Brannmuseet ble offisielt åpnet 14. april 2002.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Brann & Redning: offisiell åpning 14. april 2002",
+                      "url": "https://brannredning.no/hoy-aktivitet-pa-gamle-gronland-brannstasjon/",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_18",
+                  "story_id": "",
+                  "limitations": []
+                }
+              ],
+              "period_cases": [],
+              "connections": {
+                "person_ids": [],
+                "works": [],
+                "stories": []
               }
             },
             {
@@ -73489,8 +73827,8 @@
               }
             }
           ],
-          "placeCount": 167,
-          "milestoneCount": 444
+          "placeCount": 168,
+          "milestoneCount": 446
         },
         "historie_digital_samtid_kriser_og_ny_offentlighet": {
           "places": [
@@ -75822,6 +76160,72 @@
                     "type": "turning_point"
                   }
                 ]
+              }
+            },
+            {
+              "place_id": "brannmuseet_oslo",
+              "name": "Brannmuseet i Oslo",
+              "category": "historie",
+              "source_file": "places/historie/oslo/places_historie/brannmuseet_oslo.json",
+              "roles": [
+                {
+                  "id": "by_og_infrastruktur",
+                  "label": "By og infrastruktur"
+                },
+                {
+                  "id": "makt_og_styring",
+                  "label": "Makt og styring"
+                },
+                {
+                  "id": "religion_og_livssyn",
+                  "label": "Religion og livssyn"
+                }
+              ],
+              "milestones": [
+                {
+                  "id": "production_claim_brannmuseet_oslo_22",
+                  "year": 2024,
+                  "title": "Gatefotografiet fra 2024 viser stasjonsbygningen og Grønland kirke som to forskjellige bygninger.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Commons fotografi 2024, faktisk gatefasade og kirken i bakgrunnen",
+                      "url": "https://commons.wikimedia.org/wiki/File:Gr%C3%B8nland_brannstasjon_(nedlagt).jpg",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_22",
+                  "story_id": "",
+                  "limitations": []
+                },
+                {
+                  "id": "production_claim_brannmuseet_oslo_23",
+                  "year": 2025,
+                  "title": "Portrettbildet fra 2025 viser en brannbil i museets samling.",
+                  "consequence": "",
+                  "confidence": "",
+                  "sources": [
+                    {
+                      "title": "Commons fotografi 2025, brannbil i museet",
+                      "url": "https://commons.wikimedia.org/wiki/File:Brannbil_i_Brannmuseet_i_Oslo,_2025.jpg",
+                      "verifiedAt": "2026-12-29"
+                    }
+                  ],
+                  "source_file": "data/places/production/brannmuseet_oslo.json",
+                  "evidence_type": "verified_place_production_claim",
+                  "claim_id": "claim_brannmuseet_oslo_23",
+                  "story_id": "",
+                  "limitations": []
+                }
+              ],
+              "period_cases": [],
+              "connections": {
+                "person_ids": [],
+                "works": [],
+                "stories": []
               }
             },
             {
@@ -85165,8 +85569,8 @@
               }
             }
           ],
-          "placeCount": 136,
-          "milestoneCount": 344
+          "placeCount": 137,
+          "milestoneCount": 346
         }
       },
       "parallel_tracks": {
@@ -118242,10 +118646,10 @@
     "connected_work_count": 159,
     "connected_story_count": 294,
     "canonical_story_milestone_count": 259,
-    "verified_place_production_milestone_count": 1246,
+    "verified_place_production_milestone_count": 1262,
     "indexed_place_count": 371,
-    "epoch_place_relations": 925,
-    "milestone_count": 2543
+    "epoch_place_relations": 929,
+    "milestone_count": 2559
   },
   "warnings": {
     "missing_source_files": [
