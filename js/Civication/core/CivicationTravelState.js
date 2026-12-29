@@ -436,8 +436,8 @@
     const dayEnd = home ? 1440 : root.CivicationCalendar?.getMapTravelDayEndMinute?.() ?? 1440;
     const output = { ...quote, phase: clock.phase, phaseEndMinute, crossesPhase };
     if (home && quote.arrivalMinute >= dayEnd) return { ...output, ok: false, reason: "after_midnight" };
-    if (!Number.isFinite(phaseEndMinute) || quote.arrivalMinute >= dayEnd ||
-      (crossesPhase && !mapTransition())) return { ...output, ok: false, reason: "phase" };
+    if (!Number.isFinite(phaseEndMinute) || quote.arrivalMinute >= dayEnd) return { ...output, ok: false, reason: "phase" };
+    if (crossesPhase && !mapTransition()) return { ...output, ok: false, reason: "phase", loading: true };
     if (crossesPhase && !mapTransition().inspect?.()?.canAdvance) {
       return { ...output, ok: false, reason: "phase_tasks" };
     }
@@ -468,6 +468,7 @@
     const placeId = place?.id == null ? "" : String(place.id).trim();
     const dayIndex = Number(clock?.dayIndex);
     const departureMinute = Number(clock?.currentMinutes);
+    if (!calendar?.getCurrentPhaseEndMinute) return { ok: false, reason: "route_loading" };
     const phaseEnd = mapPhaseBoundary(placeId, clock);
     // The approved commute itself is the morning obligation. Capture arrival
     // on the same clock without answering its mail or starting the shift.
@@ -677,6 +678,7 @@
   };
 
   root.CivicationTravelState = api;
+  if (typeof root.Event === "function") root.dispatchEvent?.(new root.Event("civi:travelReady"));
 
   if (typeof root.addEventListener === "function") {
     root.addEventListener("civi:historyGoPlaceTravelRequested", handleTravelRequest);

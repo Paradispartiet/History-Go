@@ -257,6 +257,7 @@ assert.equal(travel.previewMapTravel(library).durationMinutes,5);
 assert.equal(travel.previewMapTravel(library).distanceMeters,337);
 assert.equal(travel.previewMapTravel(park).durationMinutes,56);
 assert.equal(travel.previewMapTravel(park).reason,"phase");
+assert.equal(travel.previewMapTravel(park).loading,true,"cross-phase travel waits for the progression controller");
 const current = travel.getState();
 const {mapCoordinates, ...legacyLocation} = current.currentLocation;
 travel.setState({...current,currentLocation:legacyLocation});

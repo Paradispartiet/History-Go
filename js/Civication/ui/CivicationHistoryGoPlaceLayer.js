@@ -820,6 +820,7 @@
 
   function travelMessage(reason) {
     return ({
+      route_loading: "Henter gangruten …",
       phase: "Reisen får ikke plass før dagslutt.",
       phase_tasks: "Et valg i Min dag må tas før du kan gå videre.",
       other_trip: "Du har allerede en reise på vent. Åpne den fra Min dag.",
@@ -849,6 +850,8 @@
   function refreshTravelChoice(place) {
     const menu = _placeMenu;
     const quote = window.CivicationTravelState?.previewMapTravel?.(place);
+    const loading = !quote
+      || (_places === null && ["origin_coordinates", "destination_coordinates"].includes(quote.reason));
     menu.travelQuote = quote;
     menu.travel.disabled = !quote?.ok;
     const hidePhaseAction = !blockedTravelAction(quote);
@@ -873,13 +876,13 @@
     menu.travelHint.textContent = hasEstimate
       ? (quote.resume ? `Ca. ${quote.durationMinutes} min igjen. ` : `${from} · ${distance} til fots (kartanslag). `)
         + (quote.ok ? `Ankomst kl. ${clockLabel(quote.arrivalMinute)} i Civication. Ikke et fysisk besøk i History Go.`
-          : travelMessage(quote.reason))
+          : travelMessage(quote.loading ? "route_loading" : quote.reason))
         + (quote.ok && quote.crossesPhase ? " Reisen kan ta en pause hvis neste del av dagen krever et valg." : "")
         + (activeAppointment ? ` ${appointment.deadlineText} for møtet.` : "")
         + (arrivesLate ? " Til fots rekker du ikke møtet."
           : quote.ok && Number.isInteger(lastDeparture) && lastDeparture >= quote.departureMinute
             ? ` Dra senest kl. ${clockLabel(lastDeparture)}.` : "")
-      : travelMessage(quote?.reason);
+      : loading ? "Henter gangruten …" : travelMessage(quote?.reason);
     refreshAppointment(appointment);
     const section = menu.afterShift;
     const activity = window.CivicationSpatialDayBridge?.afterShiftActivityHtml?.(String(place.id)) || "";
@@ -1396,7 +1399,7 @@
     if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);
     renderDayArrival();
   });
-  ["civi:dayReady", "civi:inboxChanged", "civi:dayPhaseChanged", "civi:lifestoryChanged", "civi:travelStateUpdated",
+  ["civi:travelReady", "civi:dayReady", "civi:inboxChanged", "civi:dayPhaseChanged", "civi:lifestoryChanged", "civi:travelStateUpdated",
     "civi:leisureActivityChanged", "civi:playerMeetAgendaUpdated", "storage"].forEach(name =>
     window.addEventListener(name, () => {
       if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);
