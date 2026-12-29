@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "eidsvoll_verk_andelva",
+  "placeFile": "data/places/naeringsliv/akershus/eidsvoll_verk_andelva/eidsvoll_verk_andelva.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Eidsvoll Verk og Andelva er et historisk industrilandskap der vannkraft, jernproduksjon og senere næringsvirksomhet ble knyttet til elven.",
+    "anchorType": "mixed_economic_site",
+    "placeObjectDistinction": "Jernverkslandskapet, den bevarte Krutthusbygningen, Eidsvollsbygningen som eget politisk Place, tresliperiet og moderne kraftverk er ulike objekter og tidssjikt.",
+    "temporalScope": {
+      "start": "1624",
+      "end": "2005",
+      "precision": "period",
+      "rationale": "Jernverket 1624–1822, tresliperi fra 1894 og senere elektrisk kraftproduksjon fra 2005 er forskjellige virksomheter. Dagens formidling behandles separat."
+    },
+    "sourceIds": [
+      "source_eidsvoll_museum_iron",
+      "source_eidsvoll_museum_industry",
+      "source_eidsvoll_snl_verk",
+      "source_eidsvoll_snl_mago",
+      "source_eidsvoll_hafslund"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_industri_og_mekanisering",
+      "siteSpecificRationale": "Vannhjul, blåsebelger, malmforedling og stangjern som dokumentert produksjonsteknologi.",
+      "caseIds": [
+        "case_eidsvoll_industrikjede"
+      ]
+    },
+    {
+      "emneId": "em_naering_arbeid_verdiskaping",
+      "siteSpecificRationale": "Arbeid og råvarer i en avgrenset produksjonskjede, uten oppdiktet lønns- eller produksjonsregnskap.",
+      "caseIds": [
+        "case_eidsvoll_industrikjede"
+      ]
+    },
+    {
+      "emneId": "em_naering_eierskap_styring",
+      "siteSpecificRationale": "Overdragelse, testamentkonflikt og lånefinansiert modernisering viser konkret kontroll over eiendom og kapital.",
+      "caseIds": [
+        "case_eidsvoll_industrikjede"
+      ]
+    },
+    {
+      "emneId": "em_naering_logistikk_verdikjeder",
+      "siteSpecificRationale": "Planen om råjern fra Feiring og foredling på Eidsvoll viser geografisk arbeidsdeling.",
+      "caseIds": [
+        "case_eidsvoll_industrikjede"
+      ]
+    },
+    {
+      "emneId": "em_naering_omstilling_kriser_skift",
+      "siteSpecificRationale": "Markedssvikt, konkurs og senere andre former for vannkraftbasert næring viser avgrensede funksjonsskifter.",
+      "caseIds": [
+        "case_eidsvoll_industrikjede"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_eidsvoll_museum_iron",
+      "url": "https://eidsvoll1814.no/jerverkshistorien",
+      "sourceLocation": "Jernverkshistorien: etablering, drift, råvarer, eiere, testament, Anker, Feiring, eksport og konkurs",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "historical",
+      "provenance": "Kilde gjennomgått i arkivkopi 24.–26. desember: etablering og første driftsopplysninger, vannkraft, masovn, eiere, testament, Feiring, investering og konkurs.",
+      "limitations": "Institusjonell historisk formidling, ikke separat regnskap som tallfester produktivitet eller lønnsfordeling."
+    },
+    {
+      "id": "source_eidsvoll_museum_industry",
+      "url": "https://eidsvoll1814.no/eidsvoll-verk-var-1800tallets-silicone-valley-i-miniatyr",
+      "sourceLocation": "Industrimiljøet: råvarer, slaggodden og omgivelsene til hovedbygningen",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "mixed",
+      "provenance": "Industrimiljøet, råvarer, slaggholdig odde og industriell tolkning av området omkring hovedbygningen.",
+      "limitations": "Dagens terrengspor og fortelling kan dokumentere materiell prosess, ikke beregne historisk miljøskade."
+    },
+    {
+      "id": "source_eidsvoll_museum_garden",
+      "url": "https://eidsvoll1814.no/uteomraadet",
+      "sourceLocation": "Uteområdet: industrihistorisk sti, modell og slaggodde",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "current",
+      "provenance": "Industrihistorisk formidling i uteområdet, jernverksmodell og slaggodde.",
+      "limitations": "Modellen er et tolket formidlingsobjekt, ikke et bevart produksjonsanlegg."
+    },
+    {
+      "id": "source_eidsvoll_snl_verk",
+      "url": "https://snl.no/Eidsvold_V%C3%A6rk",
+      "sourceLocation": "Eidsvold Værk: eierhistorie og driftsperiode",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "historical",
+      "provenance": "Eierhistorie og avgrensning av jernverkets driftsperiode.",
+      "limitations": "Oppslagsverk, ikke primært bedriftsregnskap."
+    },
+    {
+      "id": "source_eidsvoll_mev",
+      "url": "https://www.mev.no/kultur/krutthuset",
+      "sourceLocation": "Krutthuset: bevart jernverksbygning og antatt alder",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "mixed",
+      "provenance": "Krutthuset som gjenværende autentisk jernverksbygning; omtrentlig alder, ikke presist byggeår.",
+      "limitations": "Alderen er omtrentlig; kilden gir ikke presis datering eller originalt produksjonsvolum."
+    },
+    {
+      "id": "source_eidsvoll_survey",
+      "url": "https://commons.wikimedia.org/wiki/File:Akershus_amt_nr_25-_Kart_over_Eidsvold_Verks_s%C3%B8ndre_side,_1801.jpg",
+      "sourceLocation": "Darre: kart over Eidsvold Verks søndre side, oppmåling 1801, kopi 1802",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "historical",
+      "provenance": "Darre 1801 oppmåling og 1802 kopi; kartets avgrensning og datering, ikke fullstendig georeferering.",
+      "limitations": "Kartet er geografisk avgrenset, ikke stedets fullstendige inventar eller økonomiske regnskap."
+    },
+    {
+      "id": "source_eidsvoll_snl_mago",
+      "url": "https://snl.no/Mago_Tresliperi",
+      "sourceLocation": "Mago Tresliperi: Mago B ved Ludvigsfossen fra 1894",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "historical",
+      "provenance": "Mago B ved Ludvigsfossen, opprettelse 1894.",
+      "limitations": "Historisk tresliperi skal ikke identifiseres med dagens kraftverk."
+    },
+    {
+      "id": "source_eidsvoll_hafslund",
+      "url": "https://www.hafslund.no/no/kraftverk/eidsvoll-verkene",
+      "sourceLocation": "Eidsvoll-verkene: Mago B, idriftsatt 2005",
+      "sourceType": "technical_documentation",
+      "verifiedAt": "2026-12-26",
+      "temporalCoverage": "current",
+      "provenance": "Dagens Mago B kraftverk fra 2005, skilt fra det historiske tresliperiet.",
+      "limitations": "Operatørens anleggsopplysning dokumenterer moderne kraftverk, ikke lønnsomhet eller historisk tresliperi."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_eidsvoll_industrikjede",
+      "claim": "Andelva var en stedbundet energiressurs i jernverkets verdikjede; kapital, eiendom og markedsforhold påvirket investering og omstilling. Senere industri og elektrisitetsproduksjon er separate tidslag.",
+      "unitOfAnalysis": {
+        "unit": "Jernverkslandskapets produksjonskjede ved Andelva",
+        "boundary": "Eidsvolls verk og dokumenterte forsyningsledd, med Feiring som separat produksjonsledd; ikke hele det politiske Eidsvoll 1814.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1624",
+          "end": "2005",
+          "precision": "period",
+          "rationale": "Jernverket 1624–1822, tresliperi fra 1894 og senere elektrisk kraftproduksjon fra 2005 er forskjellige virksomheter. Dagens formidling behandles separat."
+        },
+        "sourceIds": [
+          "source_eidsvoll_museum_iron",
+          "source_eidsvoll_museum_industry",
+          "source_eidsvoll_survey",
+          "source_eidsvoll_snl_mago",
+          "source_eidsvoll_hafslund"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Heinrich von Schlanbusch og familien",
+          "roleOrInterest": "Overtok verket i 1688 og solgte det i 1781. Testamentets bestemmelser fikk betydning for eiendommene.",
+          "economicPosition": "Eierkontroll over verk og skogressurser.",
+          "sourceIds": [
+            "source_eidsvoll_museum_iron",
+            "source_eidsvoll_snl_verk"
+          ]
+        },
+        {
+          "name": "Arbeidere og husmenn",
+          "roleOrInterest": "Eiendommene og testamentet knyttet arbeidsbefolkningens boforhold til verkets eierskifte.",
+          "economicPosition": "Andres eierskap og råstoffbehov påvirket handlingsrommet; individuelle lønninger er ikke oppgitt.",
+          "sourceIds": [
+            "source_eidsvoll_museum_iron"
+          ]
+        },
+        {
+          "name": "Carsten Anker",
+          "roleOrInterest": "Overtok nedslitt verk 1794 og lånefinansierte fornying samt arbeidsdeling med Feiring.",
+          "economicPosition": "Eide og investerte i anlegget, men ble eksponert for finans- og markedsrisiko.",
+          "sourceIds": [
+            "source_eidsvoll_museum_iron",
+            "source_eidsvoll_snl_verk"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Malm, trekull, vannkraft, arbeidskraft og kapital var innsatsfaktorer.",
+            "sourceIds": [
+              "source_eidsvoll_museum_iron",
+              "source_eidsvoll_museum_industry"
+            ]
+          },
+          {
+            "statement": "Planlagt råjernforsyning fra Feiring og foredling ved Eidsvoll delte produksjonsleddene geografisk.",
+            "sourceIds": [
+              "source_eidsvoll_museum_iron"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Vannhjul drev mekanisk utstyr; jernet ble foredlet ved verket. Sagbruk og mølle kom i tillegg under Anker.",
+          "sourceIds": [
+            "source_eidsvoll_museum_iron",
+            "source_eidsvoll_museum_industry"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Stangjern var et halvfabrikat til videre bearbeiding.",
+            "sourceIds": [
+              "source_eidsvoll_museum_iron"
+            ]
+          },
+          {
+            "statement": "Slagg fra produksjonen er dokumentert i landskapet.",
+            "sourceIds": [
+              "source_eidsvoll_museum_industry",
+              "source_eidsvoll_museum_garden"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Funksjon og fysiske spor dokumenterer verdikjedeleddene. Ingen disponible kilder gir en isolert måling av stedets verdiskaping, arbeidsproduktivitet eller resultat.",
+          "sourceIds": [
+            "source_eidsvoll_museum_iron",
+            "source_eidsvoll_museum_industry",
+            "source_eidsvoll_survey"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_logistikk_og_verdikjedeanalyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Dokumenterte ledd: råjern fra Feiring, foredling ved Eidsvoll, stangjern og slaggrester; kart 1801 og Krutthuset som materialspor.",
+        "unit": "navngitte produksjonsledd og dokumenterte spor",
+        "period": "1794–1822, med historisk og moderne vannkraft som kontrast",
+        "comparability": "Kart og materielle spor kan sammenholdes med kildeteksten, men produksjon i jernverk, tresliperi og kraftverk har ulike enheter.",
+        "dataLimitations": "Ingen tallfestet serie for volum, regnskap, lønn eller ressursforbruk i disse kildene.",
+        "sourceIds": [
+          "source_eidsvoll_museum_iron",
+          "source_eidsvoll_museum_industry",
+          "source_eidsvoll_survey",
+          "source_eidsvoll_mev",
+          "source_eidsvoll_snl_mago",
+          "source_eidsvoll_hafslund"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Eierskifte og testamentkonflikt omkring gårder og husmannsplasser; Ankers lånefinansierte fornying viser kapitalavhengighet.",
+        "laborPosition": "Arbeidere og husmenn inngikk i produksjonsmiljøet; individuelle lønnstall og arbeidsavtaler er ikke dokumentert her.",
+        "beneficiaries": [
+          "Eiere organiserte produksjon og forsyningskjeder.",
+          "Testamentsbestemmelsen gjaldt arbeidernes eiendommer og ble opprettholdt i 1788."
+        ],
+        "costRiskBearers": [
+          "Anker bar finansiell risiko ved lånefinansiert modernisering.",
+          "Arbeidsbefolkning og råstofforsyning var berørt av eiendomsstriden; effektene er ikke tallfestet."
+        ],
+        "sourceIds": [
+          "source_eidsvoll_museum_iron",
+          "source_eidsvoll_snl_verk"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Lånefinansierte investeringer og bortfall av trelastmarkedet i krigen fra 1807 er relevante risikoforhold før konkursen 1822; ingen isolert eneårsak er fastslått.",
+          "sourceIds": [
+            "source_eidsvoll_museum_iron",
+            "source_eidsvoll_snl_verk"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "documented",
+          "statement": "Trekullbehov og slaggspor viser naturressursbruk og materielle restprodukter, men kildene tallfester ikke miljøskade eller tredjepartskostnad.",
+          "sourceIds": [
+            "source_eidsvoll_museum_iron",
+            "source_eidsvoll_museum_industry"
+          ]
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Museets historiske tekst, SNLs eierhistorie, arkivkartet og fysisk bevart Krutthus sammenholdes; moderne kraftverksopplysninger skiller tidslagene.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kildene dokumenterer arbeidsdeling, investering og markedsbortfall. De isolerer ikke bidraget fra hvert forhold til konkursen.",
+        "alternativeExplanations": [
+          "Tilgang til råvarer, kapitalbehov og krigstidens eksportbegrensninger kan ha påvirket forskjellige deler av virksomheten; graden kan ikke fastslås her."
+        ],
+        "uncertainty": "Ingen sammenlignbare bedriftsregnskaper eller kontrafaktisk analyse av enkelttiltak i kildepakken.",
+        "sourceIds": [
+          "source_eidsvoll_museum_iron",
+          "source_eidsvoll_snl_verk",
+          "source_eidsvoll_survey",
+          "source_eidsvoll_mev",
+          "source_eidsvoll_hafslund"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "mixed",
+    "statement": "Jernverksdriften opphørte i 1822. Museet formidler industrilandskapet, og moderne Mago B kraftverk fra 2005 er en annen virksomhet.",
+    "originalEconomicRoleRelationship": "Historisk mekanisk vannkraft, tresliperi og moderne kraftproduksjon er atskilte tekniske og økonomiske bruksmåter; Krutthuset og modellen er kulturhistoriske spor.",
+    "checkedAt": "2026-12-26",
+    "sourceIds": [
+      "source_eidsvoll_museum_iron",
+      "source_eidsvoll_museum_garden",
+      "source_eidsvoll_hafslund"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "eidsvoll_verk_andelva",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/naeringsliv/eidsvoll_verk_andelva.json",
+    "productionContext": "data/quiz/production_context/naeringsliv/eidsvoll_verk_andelva.json",
+    "requiredInputs": [
+      "data/fag/naeringsliv/naeringslivpensum_canonical_v4_5.json",
+      "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
+      "data/fag/naeringsliv/fagkart_naeringsliv_canonical_v4_5.json",
+      "data/fag/naeringsliv/methods_naeringsliv_canonical_v4_5.json",
+      "data/fag/naeringsliv/supersetQUIZMAL_naeringsliv.json",
+      "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Kildebundne tidsankere er materialisert gjennom leksikon og native epokeindeks; ingen nye Stories opprettes bare ut fra årstall."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].comparisonAndCausality"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go Næringsliv redaksjonell kontroll",
+    "reviewedAt": "2026-12-28",
+    "notes": "Gjenbruker tidligere gjennomgått V15-kildepakke og dens kildestatus 24.–26. desember, native quizkontekst, stoff og kildetolkning. Avgrenset rapport, ikke full vFerdig. Ingen nye bilder, geometri eller oppdiktede økonomiske målinger."
+  }
+}

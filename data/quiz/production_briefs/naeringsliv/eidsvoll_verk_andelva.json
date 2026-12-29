@@ -1,0 +1,499 @@
+{
+  "schema_version": "1.0",
+  "status": "reviewed",
+  "categoryId": "naeringsliv",
+  "targetId": "eidsvoll_verk_andelva",
+  "profile_hint": "normal",
+  "reviewed_at": "2026-12-26",
+  "review_note": "V1/V4 og V12 gjennomgåtte kildekopier. Industrilandskapet ved Andelva, ikke den politiske Eidsvollsbygningen. Daterings- og årsaksforbehold beholdt; quiz er ennå ikke skrevet.",
+  "scope": {
+    "place": "Eidsvoll Verk / Andelva",
+    "production_profile": "normal",
+    "set_count": 4,
+    "questions_per_set": 7,
+    "total_questions": 28,
+    "normal_opening_questions": 14
+  },
+  "sources": {
+    "museum_iron": {
+      "url": "https://eidsvoll1814.no/jerverkshistorien",
+      "source_type": "museum_history",
+      "review_status": "reviewed",
+      "review_note": "Kilde gjennomgått i arkivkopi 24.–26. desember: etablering og første driftsopplysninger, vannkraft, masovn, eiere, testament, Feiring, investering og konkurs."
+    },
+    "museum_industry": {
+      "url": "https://eidsvoll1814.no/eidsvoll-verk-var-1800tallets-silicone-valley-i-miniatyr",
+      "source_type": "museum_history",
+      "review_status": "reviewed",
+      "review_note": "Industrimiljøet, råvarer, slaggholdig odde og industriell tolkning av området omkring hovedbygningen."
+    },
+    "museum_garden": {
+      "url": "https://eidsvoll1814.no/uteomraadet",
+      "source_type": "museum_heritage",
+      "review_status": "reviewed",
+      "review_note": "Industrihistorisk formidling i uteområdet, jernverksmodell og slaggodde."
+    },
+    "snl_verk": {
+      "url": "https://snl.no/Eidsvold_V%C3%A6rk",
+      "source_type": "recognized_reference",
+      "review_status": "reviewed",
+      "review_note": "Eierhistorie og avgrensning av jernverkets driftsperiode."
+    },
+    "mev": {
+      "url": "https://www.mev.no/kultur/krutthuset",
+      "source_type": "institutional_reference",
+      "review_status": "reviewed",
+      "review_note": "Krutthuset som gjenværende autentisk jernverksbygning; omtrentlig alder, ikke presist byggeår."
+    },
+    "survey": {
+      "url": "https://commons.wikimedia.org/wiki/File:Akershus_amt_nr_25-_Kart_over_Eidsvold_Verks_s%C3%B8ndre_side,_1801.jpg",
+      "source_type": "historical_map",
+      "review_status": "reviewed",
+      "review_note": "Darre 1801 oppmåling og 1802 kopi; kartets avgrensning og datering, ikke fullstendig georeferering."
+    },
+    "snl_mago": {
+      "url": "https://snl.no/Mago_Tresliperi",
+      "source_type": "recognized_reference",
+      "review_status": "reviewed",
+      "review_note": "Mago B ved Ludvigsfossen, opprettelse 1894."
+    },
+    "hafslund": {
+      "url": "https://www.hafslund.no/no/kraftverk/eidsvoll-verkene",
+      "source_type": "operator_reference",
+      "review_status": "reviewed",
+      "review_note": "Dagens Mago B kraftverk fra 2005, skilt fra det historiske tresliperiet."
+    }
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "arbeid_produksjon_verdiskaping",
+      "kapital_eierskap_finans",
+      "logistikk_infrastruktur_rom",
+      "makt_regulering_baerekraft"
+    ],
+    "emne_ids": [
+      "em_naering_industri_og_mekanisering",
+      "em_naering_arbeid_verdiskaping",
+      "em_naering_eierskap_styring",
+      "em_naering_logistikk_verdikjeder",
+      "em_naering_omstilling_kriser_skift",
+      "em_naering_baerekraft_eksternaliteter"
+    ],
+    "topic_hook_ids": [
+      "produksjonsprosess",
+      "maskin_menneske_produksjon",
+      "verdikjede_spor",
+      "eierskap_og_styring",
+      "risiko_og_krise",
+      "ressursbruk",
+      "miljokostnader",
+      "omstilling_av_naeringsrom"
+    ],
+    "method_ids": [
+      "met_naering_industrihistorisk_analyse",
+      "met_naering_logistikk_og_verdikjedeanalyse",
+      "met_naering_eierskaps_og_styringsanalyse",
+      "met_naering_omstilling_og_endringsanalyse",
+      "met_naering_risiko_og_kriseanalyse",
+      "met_naering_baerekraft_og_eksternalitetsanalyse"
+    ],
+    "thinker_ids": [
+      "karl_polanyi"
+    ],
+    "works": []
+  },
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz",
+      "data/quizcards",
+      "data/places/naeringsliv/akershus/eidsvoll_verk_andelva/eidsvoll_verk_andelva.json"
+    ],
+    "active_before": {
+      "file": null,
+      "set_count": 0,
+      "question_count": 0,
+      "finding": "Ingen treff på mål-ID eller separat Eidsvoll Verk/Andelva-quiz. Den eksisterende politiske Eidsvollsbygningen-quizen og kontekstuelle omtaler i andre quizer beholdes."
+    },
+    "decisions": [
+      "Én normal 4x7-pakke, to konkrete faktasett først.",
+      "Ingen sammenslåing med Eidsvollsbygningen.",
+      "Velg fagmetoder etter dokumenterte spor og kildenes begrensninger."
+    ],
+    "knowledge_migration": "28 nye stabile Knowledge-ID-er skal materialiseres sammen med den ferdige pakken."
+  },
+  "profile_decision": {
+    "profile": "normal",
+    "set_count": 4,
+    "questions_per_set": 7,
+    "justification": "Fire læringsjobber: anleggets identitet og innsatsvarer; eierskap, foredling og krise; omstilling og terreng; metoder og kildeanalyse. Fire sett gir god dekning uten overproduksjon."
+  },
+  "held_back_candidates": [
+    "Eksakt byggeår for Krutthuset.",
+    "Påstand om nøyaktig utstrekning, produksjonsvolum eller lønnsnivå.",
+    "Omstridt Feiring-etableringsår.",
+    "Konkursen forklart av én enkelt årsak.",
+    "Rettigheter til katalogbilder, eller kartet presentert som 1814-kart."
+  ],
+  "claims": [
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Jernverket ble etablert i 1624.",
+      "source_ids": [
+        "museum_iron",
+        "snl_verk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "De første skriftlige driftsopplysningene er fra 1627, ikke et nytt etableringsår.",
+      "source_ids": [
+        "museum_iron"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Jernmalm var råvaren som ble bearbeidet ved verket.",
+      "source_ids": [
+        "museum_iron",
+        "museum_industry"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Trekull var en viktig innsatsvare i jernproduksjonen.",
+      "source_ids": [
+        "museum_iron",
+        "museum_industry"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Vannkraft fra Andelva drev maskiner, blant annet vannhjul for blåsebelger.",
+      "source_ids": [
+        "museum_iron",
+        "museum_industry"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Stangjern var et halvfabrikat til videre smiing.",
+      "source_ids": [
+        "museum_iron"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_arbeid_verdiskaping"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Den røde bygningen Krutthuset er bevart fra jernverksmiljøet.",
+      "source_ids": [
+        "mev",
+        "museum_industry"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_08",
+      "order": 8,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Christian V overdro verket til Heinrich von Schlanbusch i 1688.",
+      "source_ids": [
+        "museum_iron",
+        "snl_verk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_09",
+      "order": 9,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Schlanbusch-familiens salg i 1781 utløste testamentets bestemmelse om eiendommer.",
+      "source_ids": [
+        "museum_iron"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_10",
+      "order": 10,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Høyesterett opprettholdt testamentet i 1788.",
+      "source_ids": [
+        "museum_iron",
+        "snl_verk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_11",
+      "order": 11,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Carsten Anker kjøpte et nedslitt Eidsvoll Verk i 1794.",
+      "source_ids": [
+        "museum_iron",
+        "snl_verk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_12",
+      "order": 12,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Feiring skulle levere råjern som kunne foredles i Eidsvoll.",
+      "source_ids": [
+        "museum_iron"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_logistikk_verdikjeder"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_13",
+      "order": 13,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Krigen med Storbritannia fra 1807 rammet trelastmarkedet.",
+      "source_ids": [
+        "museum_iron"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_omstilling_kriser_skift"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_14",
+      "order": 14,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Ankers konkurs i 1822 avsluttet jernverksdriften.",
+      "source_ids": [
+        "museum_iron",
+        "snl_verk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_omstilling_kriser_skift"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_15",
+      "order": 15,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Vannkraften og tilgangen til trekull og malm forklarer hvorfor anlegget var et stedbundet produksjonssystem.",
+      "source_ids": [
+        "museum_iron",
+        "museum_industry"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_16",
+      "order": 16,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Slagget som dannet odden ved museet knytter dagens terreng til tidligere jernproduksjon.",
+      "source_ids": [
+        "museum_industry",
+        "museum_garden"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_17",
+      "order": 17,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Eierens motstand mot testamentet gjaldt blant annet betydningen av skogeiendommer som forsyning av trekull til driften.",
+      "source_ids": [
+        "museum_iron"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_18",
+      "order": 18,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Anker lånefinansierte moderniseringen, slik at nye investeringer hang sammen med finansiell risiko.",
+      "source_ids": [
+        "museum_iron"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_19",
+      "order": 19,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Sagbruk og mølle utvidet Ankers virksomhet utover jernproduksjon.",
+      "source_ids": [
+        "museum_iron"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_omstilling_kriser_skift"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_20",
+      "order": 20,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Mago B tresliperi ved Ludvigsfossen fra 1894 viser at elva fortsatt var en industriell ressurs etter jernverkets slutt.",
+      "source_ids": [
+        "snl_mago",
+        "museum_iron"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_omstilling_kriser_skift"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_21",
+      "order": 21,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Kraftverket fra 2005 og det historiske tresliperiet Mago B er ulike virksomheter som utnyttet vannkraft.",
+      "source_ids": [
+        "snl_mago",
+        "hafslund"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_omstilling_kriser_skift"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_22",
+      "order": 22,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En verdikjedeanalyse av Eidsvoll bør skille råjern fra Feiring, foredling ved Eidsvoll og videre bearbeiding av stangjern.",
+      "source_ids": [
+        "museum_iron"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_logistikk_verdikjeder"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_23",
+      "order": 23,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Industrihistorisk analyse bør kombinere Darres daterte kart med Krutthuset og bevarte terrengspor; kartet er ikke et produksjonsregnskap.",
+      "source_ids": [
+        "survey",
+        "mev",
+        "museum_industry"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_24",
+      "order": 24,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Et studium av omstilling bør sammenligne vannhjulenes mekaniske kraft med den senere elektriske kraftproduksjonen, uten å gjøre anleggene samtidige.",
+      "source_ids": [
+        "museum_iron",
+        "hafslund"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_omstilling_kriser_skift"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_25",
+      "order": 25,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Analysen av ressursbruk kan undersøke jernverkets trekullbehov og slaggspor; kildene alene tallfester ikke miljøskaden.",
+      "source_ids": [
+        "museum_iron",
+        "museum_industry"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_baerekraft_eksternaliteter",
+      "topic_hook_id": "ressursbruk",
+      "thinker_id": "karl_polanyi"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_26",
+      "order": 26,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Eierskapsanalyse må ta med den rettslige konflikten om eiendommene og skogens økonomiske rolle, ikke bare navnet på verkseieren.",
+      "source_ids": [
+        "museum_iron",
+        "snl_verk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_eierskap_styring"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_27",
+      "order": 27,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En risikoanalyse kan belyse sammenhengen mellom lånefinansierte investeringer og bortfall av eksportmarkedet uten å tillegge konkursen én dokumentert eneårsak.",
+      "source_ids": [
+        "museum_iron",
+        "snl_verk"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_omstilling_kriser_skift"
+    },
+    {
+      "claim_id": "claim_eidsvoll_verk_andelva_quiz_28",
+      "order": 28,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Industrilandskapet omkring Eidsvollsbygningen og hovedbygningens politiske historie er nære, men utgjør forskjellige læringsobjekter; den moderne modellen er en formidlingskilde, ikke et bevart jernverksanlegg.",
+      "source_ids": [
+        "museum_industry",
+        "museum_garden",
+        "survey"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_naering_industri_og_mekanisering"
+    }
+  ]
+}

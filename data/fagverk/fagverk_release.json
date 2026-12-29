@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "7c75ca57ba893118a1a5843cdea2bc270838c76ae36cf3752e35193e763de916"
+    "content_sha256": "61502c605e3f630d8cf9236493686c2e250248edee426d01a0a13d735cfdc81d"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 633,
+    "package_file_count": 639,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1497,
+    "referenced_file_count": 1503,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -3136,9 +3136,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 209,
+      "package_file_count": 212,
       "required_package_file_count": 4,
-      "optional_package_file_count": 205,
+      "optional_package_file_count": 208,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3883,6 +3883,18 @@
           ],
           "exists": true,
           "content_sha256": "d7c5988286a38aec9f5a7e3432f31ce018b29e00511bd45995bd67f4e6d0d9a9"
+        },
+        {
+          "path": "data/quiz/historie/raknehaugen_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.raknehaugen.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "2c6cb078bcc468a6d55b1bc17c96148201e9237aa70f0a0ced5d4b5ee9c6eb71"
         },
         {
           "path": "data/quiz/historie/sagene_folkebad_sets.json",
@@ -4653,6 +4665,18 @@
           "content_sha256": "7d552df173bedb3a2a62e49efa066448f32849933a7063b2434098f0b910c18b"
         },
         {
+          "path": "data/quiz/production_briefs/historie/raknehaugen.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.raknehaugen.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "ff818dd838d9493f3fd0732d780fc95a043b7d4f709e9c7c398647f8f880d835"
+        },
+        {
           "path": "data/quiz/production_briefs/historie/sagene_folkebad.json",
           "required": false,
           "fields": [
@@ -5421,6 +5445,18 @@
           "content_sha256": "e3f6845e0435eb0f0ce97f2bde2d3d340632c66f53dd515c9dcdf6a9aec675af"
         },
         {
+          "path": "data/quiz/production_context/historie/raknehaugen.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.raknehaugen.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "5e5d825d5da554704f914cf94d25538fbe6117ebb513fca2c7ef6f34020dab8e"
+        },
+        {
           "path": "data/quiz/production_context/historie/sagene_folkebad.json",
           "required": false,
           "fields": [
@@ -5649,20 +5685,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "c21eed0e19eb3a72940c091b57c9c260b64b0572e28bacae7611e4b10b97a2b8",
+      "package_content_sha256": "197e6bd9c7f418810af62f2d4d39b1cbf64d7df4d3d8ccaed6a4997cc0df2af1",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "referenced_file_count": 301,
+      "referenced_file_count": 304,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "ed8d83de681942b8121168c9455f4aecf80ef06ebdd240c5327bcb9d78357c5b",
-      "content_sha256": "804506953dcace4c99b6d32d76823ffdb3130a8d15435d2f7e71c93f30bd42c4",
+      "structure_sha256": "01ffd2e4e6f87ae0e796316e12f08ddef2a803c8e60d372d34330b03d46f2a4b",
+      "content_sha256": "1e1ec12e1d469ce581b3dcff1af42d1b6073bfd02ff6612f992077f878a16cef",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -6776,9 +6812,9 @@
         "universityFramework"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 79,
+      "package_file_count": 82,
       "required_package_file_count": 4,
-      "optional_package_file_count": 75,
+      "optional_package_file_count": 78,
       "package_files": [
         {
           "path": "data/fag/naeringsliv/emner_naeringsliv_canonical_v4_5.json",
@@ -7021,6 +7057,18 @@
           "content_sha256": "d1d93ab5247de771895099fa8fee82b79973a5a0f6437114f1c84b0402d549e0"
         },
         {
+          "path": "data/quiz/naeringsliv/eidsvoll_verk_andelva_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.eidsvoll_verk_andelva.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "ba34b211d62faff778081a556676466368fa8fc26ef07fdb7ec9f9583e786b8f"
+        },
+        {
           "path": "data/quiz/naeringsliv/freia_fabrikken_sets.json",
           "required": false,
           "fields": [
@@ -7259,6 +7307,18 @@
           ],
           "exists": true,
           "content_sha256": "4c55a55429e180d3b4832a05cc271b8fe246bf43dcb8acffa2f91dffbabfb223"
+        },
+        {
+          "path": "data/quiz/production_briefs/naeringsliv/eidsvoll_verk_andelva.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.eidsvoll_verk_andelva.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "e0407617984fa62eb7c3437bc9e6c661027e370b2d4f7a9c2b1a05dad0496e47"
         },
         {
           "path": "data/quiz/production_briefs/naeringsliv/freia_fabrikken.json",
@@ -7501,6 +7561,18 @@
           "content_sha256": "a45bfa663a12d3704f73feb6112a313a4c1f8d8fa323fc4bff7c24cdc4cff7ca"
         },
         {
+          "path": "data/quiz/production_context/naeringsliv/eidsvoll_verk_andelva.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.eidsvoll_verk_andelva.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "0220a992735cb8b266fc865ee60e0294002a1e777137058360510c70c33bebad"
+        },
+        {
           "path": "data/quiz/production_context/naeringsliv/freia_fabrikken.json",
           "required": false,
           "fields": [
@@ -7729,20 +7801,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "17443d27a6070cf7faa4ff32c3e0bca23cff27c8f9b4915ad21ffb9a31184135",
+      "package_content_sha256": "cb051a689af4628e937faac54cb200247f4fe092d29e19edfa9afd3c2ba57d7c",
       "chapter_count": 12,
       "module_file_count": 36,
       "brief_file_count": 12,
       "claims_file_count": 12,
       "chapter_referenced_file_count": 72,
       "chapter_content_sha256": "06d3f52d2c3e2ff12545cbbc2fc0c1a783071c46a79f1e46ae368e44562143d1",
-      "referenced_file_count": 151,
+      "referenced_file_count": 154,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "06a35fdc4dc2dded274bfe7870eb105e86699b25970c8e0d104e82a69b9b69bc",
-      "content_sha256": "7a65683aa76f9511739248e6dcde8f5720964c80bce8938535dab780459cc195",
+      "structure_sha256": "a91de5f099cd9cbfe0e5873e3941d9fec91662ff34d5dc4b187ebe2e572fcde0",
+      "content_sha256": "f2f7c2d999846eec85f85a8c3460d4de7a730f47ebe6cb873084349cbe906cf7",
       "chapters": [
         {
           "chapter_id": "arbeid-produksjon-verdiskaping",
@@ -10317,5 +10389,5 @@
       ]
     }
   },
-  "release_sha256": "73234e51c63abb1a4896e9aabb569d79d314e848aa542296487f02e69cd58441"
+  "release_sha256": "9e744c5a5482cfbde3f75c58f5a9cde440a8f09910f7af2a6f87c5f13f7a3d55"
 }
