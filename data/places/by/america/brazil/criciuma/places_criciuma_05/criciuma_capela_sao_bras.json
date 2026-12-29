@@ -4,8 +4,8 @@
   "visual": {
     "designCode": "heritage_miniature"
   },
-  "lat": -28.75678846,
-  "lon": -49.39628617,
+  "lat": -28.706,
+  "lon": -49.4055,
   "r": 45,
   "category": "historie",
   "rounds": [
@@ -38,8 +38,8 @@
       "hvorfor Capela de São Brás hører hjemme i Criciúmas samlede byfortelling"
     ]
   },
-  "coordStatus": "verified",
-  "coordSource": "Overture Maps 2026-12-16.0 GERS f54ae2de-23a1-4d79-ad19-a86a67542f9d (Google Open Buildings, ODbL-1.0), offentlig navngitt Capela São Brás i Capão Bonito, lokalt katalogpunkt, historisk foto og visuelt kontrollert Esri-flyfoto.",
+  "coordStatus": "invalid",
+  "coordSource": "criciuma_rejected_legacy_point:sao_bras_viva_poi_and_osm_mae_luzia",
   "source_urls": [
     "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/10",
     "https://www.diocesecriciuma.com.br/paroquia/paroquia-nossa-senhora-da-saude-forquilhinha-sc-ouro-negro",
@@ -57,8 +57,8 @@
   "cityId": "criciuma",
   "country": "BR",
   "region": "Santa Catarina",
-  "coordType": "building_center",
-  "coordNote": "Digitalt takmidtpunkt for det lille vernede trekapellet ved Rua Terceira Linha, Capão Bonito/3ª Linha de Sangão. Overture/Google Open Buildings-polygonet dekker det synlige saltaket i Esri-flyfoto; sentrum er beregnet i SIRGAS 2000 / UTM 22S. Google Maps har en separat navngitt oppføring i Capão Bonito med stedsfoto som viser samme grønne trekapell, dør og buevindu som NSCs 2025-omtale. Katalogpunktet på riktig sted ligger i polygonet. Caminho Sagrado beskrev kapellet i 2022 som rundt 40 m² og plasserte det i Capão Bonito. Kommunens kartlenke peker derimot til Mãe Luzia 9,48 km unna; OSMs São Brás i Verdinho er også et annet kirkebygg. En separat Microsoft-ML-polygon ved siden av det synlige taket er avvist; arealet 33,39 m² gjelder omtrent kartlagt takflate, ikke innvendig, oppmålt areal. Gamle punkt ligger 5,70 km unna. Radius 45 m uendret. Ikke inngang, veivisning, nåværende adgang, åpning eller GPS-innsjekk. Fysisk besøk fortsatt sperret.",
+  "coordType": "candidate_display_marker",
+  "coordNote": "Det gamle kandidatpunktet er ugyldig for navigasjon. Kommunens kartlenke peker på et annet kirkebygg ved Mãe Luzia; Verdinho er også et annet kirkebygg. Det vernede trekapellet er identifisert ved Rua Terceira Linha i Capão Bonito. Takflaten er dokumentert som forskningskandidat, men mangler den OSM-objektidentiteten som prosjektets eksisterende digitale publiseringsport krever. Ingen erstatningskoordinat, inngang, veivisning eller GPS-innsjekk er aktivert. Det gamle punktet står bare for revisjon.",
   "fagverk": {
     "schema": "history_go_place_fagverk_v2",
     "level": "standard",
@@ -158,7 +158,7 @@
       {
         "title": "Tre forskjellige kartreferanser",
         "observation": "Kommunens kartlenke peker nær Igreja Mãe Luzia, mens OSM har en annen São Brás i Verdinho. Den historiske kapellomtalen fra Caminho Sagrado plasserer det lille trekapellet i 3ª Linha, Capão Bonito; ordinært kartoppslag der har samsvarende grønne trevegger, saltak og buevindu i bilde og navngitt sted. Overture/Google Open Buildings og Esri dokumenterer en liten, separat takflate i samme område.",
-        "interpretation_boundary": "Digitalt takmidtpunkt, ikke verifisert dør, adgang eller GPS-innsjekk. De to andre kartreferansene gjelder ikke dette kulturminnets markør.",
+        "interpretation_boundary": "Takflaten er en forskningskandidat, ikke aktiv kartmarkør. Prosjektets godkjente OSM-baserte kildeport er ikke oppfylt. Ingen verifisert dør, adgang eller GPS-innsjekk. De to andre kartreferansene gjelder ikke dette kulturminnets markør.",
         "source_urls": [
           "https://www.viva.criciuma.sc.gov.br/historia/patrimonio-historico/10",
           "https://www.openstreetmap.org/node/4420692432",
@@ -433,11 +433,5 @@
         "rightsBasis": "original_editorial_vector_art_no_third_party_photo"
       }
     }
-  },
-  "locatorType": "building",
-  "sourceProvider": "manual_research",
-  "sourceObjectId": "overture:f54ae2de-23a1-4d79-ad19-a86a67542f9d;google_places:g/11k521b2_5",
-  "geocodeAccuracy": "building",
-  "coordRole": "building_center",
-  "coordVerifiedAt": "2026-12-29"
+  }
 }

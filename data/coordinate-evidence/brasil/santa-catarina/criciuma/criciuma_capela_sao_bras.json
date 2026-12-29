@@ -2,8 +2,8 @@
   "schemaVersion": "1.0",
   "placeId": "criciuma_capela_sao_bras",
   "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_05/criciuma_capela_sao_bras.json",
-  "evidenceStatus": "applied_to_place",
-  "coordinateDecision": "candidate_ready_for_production",
+  "evidenceStatus": "candidate_sources_collected",
+  "coordinateDecision": "needs_geometry_source",
   "previousOwnerBlob": "47d1935202a16d7d346dff5e98d5cef96fc6f95a",
   "previousCoordinate": {
     "lat": -28.706,
@@ -15,19 +15,13 @@
     "coordNote": "Det gamle kandidatpunktet ligger om lag 6,6 km fra punktet kommunen lenker til for kapellet. Et nærliggende OSM-punkt heter Igreja Mãe Luzia, men skiller ikke sikkert trekapellet fra andre kirkebygg. Det gamle punktet beholdes kun for revisjon. Ingen erstatning for fysisk innsjekk er verifisert."
   },
   "currentCoordinate": {
-    "lat": -28.75678846,
-    "lon": -49.39628617,
+    "lat": -28.706,
+    "lon": -49.4055,
     "r": 45,
-    "coordStatus": "verified",
-    "coordSource": "Overture Maps 2026-12-16.0 GERS f54ae2de-23a1-4d79-ad19-a86a67542f9d (Google Open Buildings, ODbL-1.0), offentlig navngitt Capela São Brás i Capão Bonito, lokalt katalogpunkt, historisk foto og visuelt kontrollert Esri-flyfoto.",
-    "coordType": "building_center",
-    "coordNote": "Digitalt takmidtpunkt for det lille vernede trekapellet ved Rua Terceira Linha, Capão Bonito/3ª Linha de Sangão. Overture/Google Open Buildings-polygonet dekker det synlige saltaket i Esri-flyfoto; sentrum er beregnet i SIRGAS 2000 / UTM 22S. Google Maps har en separat navngitt oppføring i Capão Bonito med stedsfoto som viser samme grønne trekapell, dør og buevindu som NSCs 2025-omtale. Katalogpunktet på riktig sted ligger i polygonet. Caminho Sagrado beskrev kapellet i 2022 som rundt 40 m² og plasserte det i Capão Bonito. Kommunens kartlenke peker derimot til Mãe Luzia 9,48 km unna; OSMs São Brás i Verdinho er også et annet kirkebygg. En separat Microsoft-ML-polygon ved siden av det synlige taket er avvist; arealet 33,39 m² gjelder omtrent kartlagt takflate, ikke innvendig, oppmålt areal. Gamle punkt ligger 5,70 km unna. Radius 45 m uendret. Ikke inngang, veivisning, nåværende adgang, åpning eller GPS-innsjekk. Fysisk besøk fortsatt sperret.",
-    "locatorType": "building",
-    "sourceProvider": "manual_research",
-    "sourceObjectId": "overture:f54ae2de-23a1-4d79-ad19-a86a67542f9d;google_places:g/11k521b2_5",
-    "geocodeAccuracy": "building",
-    "coordRole": "building_center",
-    "coordVerifiedAt": "2026-12-29"
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_rejected_legacy_point:sao_bras_viva_poi_and_osm_mae_luzia",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Det gamle kandidatpunktet er ugyldig for navigasjon. Kommunens kartlenke peker på et annet kirkebygg ved Mãe Luzia; Verdinho er også et annet kirkebygg. Det vernede trekapellet er identifisert ved Rua Terceira Linha i Capão Bonito. Takflaten er dokumentert som forskningskandidat, men mangler den OSM-objektidentiteten som prosjektets eksisterende digitale publiseringsport krever. Ingen erstatningskoordinat, inngang, veivisning eller GPS-innsjekk er aktivert. Det gamle punktet står bare for revisjon."
   },
   "physicalVisitDisabled": true,
   "coordRole": "building_center",
@@ -37,10 +31,10 @@
     "sourceAddressOrLocality": "Rua Terceira Linha, Capão Bonito / 3ª Linha de Sangão, Criciúma; no numbered public entrance verified"
   },
   "decision": {
-    "canBecomeVerified": true,
-    "reason": "Distinct public named Capela São Brás in Capão Bonito, actual map photo visually matches NSC historical chapel with green wooden siding, pale door and arched side window; separate directory point in Overture Google Open Buildings roofprint; historic source places tiny 40 m² chapel in same locality and actual Esri aerial verifies single visible roof, not adjacent Microsoft offset. Existing digital-only record; no GPS."
+    "canBecomeVerified": false,
+    "reason": "Distinct public named Capela São Brás in Capão Bonito, actual map photo visually matches NSC historical chapel with green wooden siding, pale door and arched side window; separate directory point in Overture Google Open Buildings roofprint; historic source places tiny 40 m² chapel in same locality and actual Esri aerial verifies single visible roof, not adjacent Microsoft offset. Existing digital-only record; no GPS. Existing digital-city admission gate requires a matching OSM node/way/relation and reviewed independent source URL. OSM bbox contains only road/wood/powerline, no mapped chapel object; do not activate or fabricate one. Candidate stored separately."
   },
-  "scope": "Digital cartographic roof center only; no current access, routing, opening, physical visit or GPS. No radius, media or narrative translation edits. Correct stale quiz-profile and fagverk map references only.",
+  "scope": "Research-only roof candidate, not applied. Correct stale quiz profile and factual source references; no coordinates, physical access, routing, opening or GPS changes.",
   "sourceResponseSha256": "6e949762b859de8b70b1dbdb9d9965cbfc9aa171cd0da21df54c2ca98e86f845",
   "sourceEvidence": [
     {
@@ -193,5 +187,23 @@
     "No precise surveyed cadastral or floor area claim.",
     "Public roof marker rounded to eight decimals; geometry is mapped roof footprint, not survey accuracy.",
     "No source photo pixels included in repository."
+  ],
+  "candidateCoordinate": {
+    "lat": -28.75678846,
+    "lon": -49.39628617,
+    "r": 45,
+    "coordStatus": "needs_source",
+    "coordSource": "Overture Maps 2026-12-16.0 GERS f54ae2de-23a1-4d79-ad19-a86a67542f9d (Google Open Buildings, ODbL-1.0), offentlig navngitt Capela São Brás i Capão Bonito, lokalt katalogpunkt, historisk foto og visuelt kontrollert Esri-flyfoto.",
+    "coordType": "building_center",
+    "coordNote": "Digitalt takmidtpunkt for det lille vernede trekapellet ved Rua Terceira Linha, Capão Bonito/3ª Linha de Sangão. Overture/Google Open Buildings-polygonet dekker det synlige saltaket i Esri-flyfoto; sentrum er beregnet i SIRGAS 2000 / UTM 22S. Google Maps har en separat navngitt oppføring i Capão Bonito med stedsfoto som viser samme grønne trekapell, dør og buevindu som NSCs 2025-omtale. Katalogpunktet på riktig sted ligger i polygonet. Caminho Sagrado beskrev kapellet i 2022 som rundt 40 m² og plasserte det i Capão Bonito. Kommunens kartlenke peker derimot til Mãe Luzia 9,48 km unna; OSMs São Brás i Verdinho er også et annet kirkebygg. En separat Microsoft-ML-polygon ved siden av det synlige taket er avvist; arealet 33,39 m² gjelder omtrent kartlagt takflate, ikke innvendig, oppmålt areal. Gamle punkt ligger 5,70 km unna. Radius 45 m uendret. Ikke inngang, veivisning, nåværende adgang, åpning eller GPS-innsjekk. Fysisk besøk fortsatt sperret. Kun forskningskandidat. Publisering av kartmarkør avvist av eksisterende OSM-kildeport; ikke aktivert.",
+    "locatorType": "building",
+    "sourceProvider": "manual_research",
+    "sourceObjectId": "overture:f54ae2de-23a1-4d79-ad19-a86a67542f9d;google_places:g/11k521b2_5",
+    "geocodeAccuracy": "building",
+    "coordRole": "building_center",
+    "coordVerifiedAt": "2026-12-29"
+  },
+  "requiredEvidence": [
+    "Exact corresponding OSM chapel node or building way with inspectable geometry, or separately reviewed alternative source-admission policy."
   ]
 }
