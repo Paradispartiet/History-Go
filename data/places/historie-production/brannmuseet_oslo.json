@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "brannmuseet_oslo",
+  "placeFile": "data/places/historie/oslo/places_historie/brannmuseet_oslo.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Brannmuseet i Oslo holder til i den tidligere Grønland brannstasjon, bygningen i Grønlandsleiret 32 tatt i bruk i 1866 og museum offisielt åpnet i 2002.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Steds-ID representerer den konkrete tidligere brannstasjonen og dagens museum i Grønlandsleiret 32, ikke hele gaten, kirken eller de første leide lokalene i nummer 29.",
+    "temporalScope": {
+      "start": "1866",
+      "end": "2026",
+      "precision": "year",
+      "rationale": "Stedets bygningshistorie starter ved innflytting i 1866; virksomhetens opprettelse i 1861 i en annen bygning er bakgrunn, museumsåpningen i 2002 et nytt funksjonsskifte."
+    },
+    "sourceIds": [
+      "source_brannmuseet_official",
+      "source_brannmuseet_home",
+      "source_brannmuseet_trade",
+      "source_brannmuseet_lex"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Bygningens porteåpninger, eldre teglfasade og bevarte brannutstyr gir konkrete fysiske spor av beredskap og endret teknologi.",
+      "caseIds": [
+        "case_brannmuseet_beredskap_byvekst_arbeid"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Grønlandsleiret 32 samler brann-, politi- og museumsfunksjoner og inngår samtidig i et større historisk bygningsmiljø.",
+      "caseIds": [
+        "case_brannmuseet_beredskap_byvekst_arbeid"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Den tidligere stasjonsbygningen og museumsgjenstandene gir innblikk i bevaring gjennom ny bruk uten å likestille gamle og nye funksjoner.",
+      "caseIds": [
+        "case_brannmuseet_beredskap_byvekst_arbeid"
+      ]
+    },
+    {
+      "emneId": "em_his_samtid_ettertid_fortelling",
+      "siteSpecificRationale": "Dagens museumsfortelling velger ut gjenstander og erfaringer etter at stasjonen sluttet som ordinær arbeidsplass; senere fortolkning må skilles fra samtidige hendelser.",
+      "caseIds": [
+        "case_brannmuseet_beredskap_byvekst_arbeid"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_brannmuseet_official",
+      "url": "https://brannmuseet.no/brannstasjoner/",
+      "sourceLocation": "Oversikten over Christiania/Oslo-stasjoner, særskilt Grønland brannstasjon",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Brannmuseets egen historiske framstilling av stasjonene og etableringen.",
+      "limitations": "Historisk sammenfatning; ikke komplett arkiv for formelle nedleggelsesbeslutninger."
+    },
+    {
+      "id": "source_brannmuseet_home",
+      "url": "https://brannmuseet.no/",
+      "sourceLocation": "Forsidens presentasjon av museet og samlingen",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Brannmuseets oppdaterte egenpresentasjon og kontaktadresse.",
+      "limitations": "Beskriver museumsformidling og samling, ikke fullstendig inventarkatalog."
+    },
+    {
+      "id": "source_brannmuseet_lex",
+      "url": "https://oslobyleksikon.no/side/Gr%C3%B8nland_brannstasjon",
+      "sourceLocation": "Artikkelen Grønland brannstasjon om bygning og arkitektmiljø",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Oslo byleksikons redaksjonelle oppslag om bygningen i Grønlandsleiret.",
+      "limitations": "Kort oppslagsformat; ikke full byggehistorisk dokumentasjon."
+    },
+    {
+      "id": "source_brannmuseet_trade",
+      "url": "https://brannredning.no/hoy-aktivitet-pa-gamle-gronland-brannstasjon/",
+      "sourceLocation": "Høy aktivitet på gamle Grønland brannstasjon, museumsåpning og intervju",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "mixed",
+      "provenance": "Brannfaglig publikasjon med utsagn fra museumsmiljøet og opplysninger om åpning.",
+      "limitations": "Intervju- og formidlingstekst, ikke uttømmende kommunal nedleggelsesprotokoll."
+    },
+    {
+      "id": "source_brannmuseet_local",
+      "url": "https://lokalhistoriewiki.no/wiki/Gr%C3%B8nland_brannstasjon",
+      "sourceLocation": "Lokalhistoriewikis artikkel om Grønland brannstasjon",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Lokalhistorisk oppslagsartikkel som oppgir nedleggelse 1992 og renovering.",
+      "limitations": "Den gir ingen dokumentert forklaring på avviket fra museets egen dato 1978."
+    },
+    {
+      "id": "source_brannmuseet_horses",
+      "url": "https://brannmuseet.no/hestene/",
+      "sourceLocation": "Museets historikk om hestene, fordeling og forspenningstid",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Institusjonell historikk som gjengir opplysninger blant annet fra årsberetning 1901.",
+      "limitations": "Ikke selvstendig tilgang til hele årsberetningen eller hver enkelt utrykning."
+    },
+    {
+      "id": "source_brannmuseet_work",
+      "url": "https://brannmuseet.no/dagliglivet/",
+      "sourceLocation": "Dagliglivet: vakter, organisering og foreningsarbeid",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Brannmuseets framstilling av arbeidstid, rutiner og mannskapsforening.",
+      "limitations": "Byomfattende historikk, ikke nødvendigvis alle forhold ved Grønland stasjon."
+    },
+    {
+      "id": "source_brannmuseet_hero",
+      "url": "https://commons.wikimedia.org/wiki/File:Gr%C3%B8nland_brannstasjon_(nedlagt).jpg",
+      "sourceLocation": "Commons, Ssu fotografi av Grønland brannstasjon, 11.11.2024",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Datert fotografi viser bygningsfasaden etter overgang til museumsbruk, CC BY-SA 4.0.",
+      "limitations": "Viser eksteriør i 2024; ikke 1866-fasade eller hele museumsområdet."
+    },
+    {
+      "id": "source_brannmuseet_front",
+      "url": "https://commons.wikimedia.org/wiki/File:Brannbil_i_Brannmuseet_i_Oslo,_2025.jpg",
+      "sourceLocation": "Commons, Ssu fotografi av brannbil i Brannmuseet, 19.08.2025",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Datert fotografi av kjøretøy i samlingen, CC BY-SA 4.0.",
+      "limitations": "Ingen dokumentert modell, alder eller tidligere stasjonstilhørighet i bildeteksten."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_brannmuseet_beredskap_byvekst_arbeid",
+      "claim": "Den tidligere Grønland brannstasjon viser hvordan byvekst, offentlig beredskap, arbeidsliv og senere museumsbruk kan sette ulike fysiske og institusjonelle spor på samme adresse.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1866",
+          "end": "2026",
+          "precision": "year",
+          "rationale": "Stedets bygningshistorie starter ved innflytting i 1866; virksomhetens opprettelse i 1861 i en annen bygning er bakgrunn, museumsåpningen i 2002 et nytt funksjonsskifte."
+        },
+        "startPoint": "Kommunen tok den kombinerte brann- og politistasjonen i Grønlandsleiret 32 i bruk i 1866.",
+        "endPoint": "Adressen rommer nå Brannmuseet med formidling av byens brannhistorie og bevarte kjøretøy og utstyr.",
+        "breaks": [
+          "Politiet flyttet ut i 1902.",
+          "Den ordinære brannberedskapen ble avsluttet i 1978 etter museets egen oversikt.",
+          "Museet ble offisielt åpnet i 2002."
+        ],
+        "continuities": [
+          "Den eldre stasjonsbygningen med teglfasade og porteåpninger står fortsatt.",
+          "Kunnskap om brannberedskap formidles videre gjennom gjenstander og yrkeserfaring."
+        ],
+        "sourceIds": [
+          "source_brannmuseet_official",
+          "source_brannmuseet_home",
+          "source_brannmuseet_trade",
+          "source_brannmuseet_lex"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Christianias kommune og brannvesen",
+          "roleOrInterest": "Bestemte lokalisering, bemanning og lokaler for å dekke en voksende østkant.",
+          "powerPosition": "Kommunal myndighet organiserte ressurser, plassering og vilkår for den offentlige beredskapen.",
+          "sourceIds": [
+            "source_brannmuseet_official"
+          ]
+        },
+        {
+          "name": "Brannmannskap og mannskapsforeningen",
+          "roleOrInterest": "Gjennomførte vakter og utrykninger, og arbeidet for bedre tjeneste- og ferievilkår.",
+          "powerPosition": "Arbeidsvilkårene ble bestemt av etaten; organisering ga mannskapene en kanal for å fremme interesser.",
+          "sourceIds": [
+            "source_brannmuseet_work"
+          ]
+        },
+        {
+          "name": "Historielaget og frivillige museumsarbeidere",
+          "roleOrInterest": "Bevarer gjenstander, arbeidsminner og formidler brannhistorie til publikum.",
+          "powerPosition": "Museet velger hvilke fortellinger og materielle spor som gjøres synlige; ikke alle erfaringer er bevart.",
+          "sourceIds": [
+            "source_brannmuseet_home",
+            "source_brannmuseet_trade"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Historisk beredskap krevde rask utrykning og lange vakter, mens mannskapenes forening fra 1894 arbeidet for endringer i tjenesteordningen og ferie. Kildene beskriver brannvesenet i byen, ikke alle konflikter ved Grønland selv.",
+        "sourceIds": [
+          "source_brannmuseet_work",
+          "source_brannmuseet_horses"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_brannmuseet_official",
+          "source_brannmuseet_lex",
+          "source_brannmuseet_local",
+          "source_brannmuseet_trade",
+          "source_brannmuseet_hero"
+        ],
+        "comparison": "Museets stasjonshistorie skiller etablering 1861 fra åpning av bygget i 1866, byleksikon beskriver arkitektur og senere renovering, og det daterte fotografiet dokumenterer den synlige fasaden i 2024.",
+        "contradictionsOrSilences": "Museets oversikt oppgir 1978 som nedleggelse, mens lokalhistoriewiki oppgir 1992. De åpne kildene forklarer ikke presist hvilken administrativ eller praktisk hendelse den senere datoen viser til.",
+        "conclusionLimits": "Bruk 1866 for bygningen og 1978 for ordinær beredskap. Ikke fastslå årsaken til 1992-avviket eller hvert enkelt gjenstandsforløp uten mer dokumentasjon."
+      },
+      "comparativeScale": {
+        "localFinding": "Grønlandsleiret 32 viser hvordan en konkret offentlig beredskapsinstitusjon ble plassert i et voksende byområde.",
+        "widerContext": "Museets stasjonsoversikt viser at også Sagene, Grünerløkka og Vålerenga fikk lokaler tilpasset befolkningsveksten i ulike perioder; Grønland er ett lokalt ledd i byens regionale utvikling.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_brannmuseet_official"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Museets historikk knytter etableringen til befolkningsveksten østover. Tilgjengelig tomt, kommunal organisering og senere overgang fra hester til biler kan også belyse hvordan stasjonens behov endret seg, uten at én årsak forklarer alle ombygginger.",
+        "alternativeExplanations": [
+          "Byutvidelsen og økende bosetning kan forklare behovet for lokal beredskap, mens tomtekjøpet i 1860 ga mulighet for en kombinert stasjon.",
+          "Teknologi og plassbehov kan ha påvirket ombyggingene; kildene angir ikke en entydig hovedårsak til alle utvidelsene."
+        ],
+        "uncertainty": "Kildene avklarer ikke det fulle administrative avslutningsforløpet, alle bemanningsendringer eller opprinnelig brukssted for hvert museumsobjekt.",
+        "sourceIds": [
+          "source_brannmuseet_official",
+          "source_brannmuseet_horses",
+          "source_brannmuseet_work",
+          "source_brannmuseet_local"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Den tidligere stasjonsbygningen står på originaladresse, med synlig teglfasade og portstruktur, men funksjonen er endret til blant annet museum og annen bruk.",
+    "originalSiteRelationship": "Stedsmarkøren peker til den dokumenterte adressen, mens den nærliggende kirken og gateforløpet har egne identiteter.",
+    "sourceIds": [
+      "source_brannmuseet_home",
+      "source_brannmuseet_hero",
+      "source_brannmuseet_lex"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen aktiv fullquiz-manifestrad foreligger. Denne avgrensede leveransen har kildebelagt readiness, ni faktaspørsmål, men ikke en ferdig 14-spørsmålsåpning, som derfor ikke påstås."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Ingen separat canonical chronology eller Story for brannmuseet er funnet i fersk Git eller runtime. Kildemilepæler finnes i produksjonsrapporten og epokeindeksen; separat chronology og Story påstås ikke ferdig."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity",
+        "presentTrace"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics",
+        "caseRealizations.case_brannmuseet_beredskap_byvekst_arbeid"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_brannmuseet_beredskap_byvekst_arbeid.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_brannmuseet_beredskap_byvekst_arbeid.actors",
+        "caseRealizations.case_brannmuseet_beredskap_byvekst_arbeid.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "sources",
+        "caseRealizations.case_brannmuseet_beredskap_byvekst_arbeid.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.case_brannmuseet_beredskap_byvekst_arbeid.comparativeScale",
+        "caseRealizations.case_brannmuseet_beredskap_byvekst_arbeid.causationAndUncertainty"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen fullquizåpning i dette avgrensede historiske innholdssteget; readiness er dokumentert."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Ingen separat canonical chronology eller Story materialisert; epokemilepæler fra produksjonskilder er avgrenset."
+    }
+  },
+  "review": {
+    "reviewer": "History Go editorial source review",
+    "reviewedAt": "2026-12-29",
+    "notes": "Bygningen fra 1866 er skilt fra stasjonens etablering i 1861. 1978 og alternativt 1992 er avgrenset, museumsåpning 2002 dokumentert. Ingen aktiv quiz eller Story påstått; art holdt inaktiv."
+  }
+}
