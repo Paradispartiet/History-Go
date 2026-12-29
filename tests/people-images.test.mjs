@@ -201,7 +201,7 @@ for (const bad of [
       const u = String(url);
       if (u.includes('upload.wikimedia.org')) return new Response(jpeg);
       if (u.includes('Q1.json')) return wikidataEntityResponse('Q1', { P31: [humanClaim()], P18: [p18Claim('Ada.jpg')] });
-      if (u.includes('commons.wikimedia.org')) return new Response(JSON.stringify({ query: { pages: { 1: { imageinfo: [{ url:'https://upload.wikimedia.org/wikipedia/commons/a/ada.jpg', width:640, height:480, extmetadata: { LicenseShortName:{value:'CC BY-SA 4.0'}, License:{value:'<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>'}, Artist:{value:'Ada Artist'}, Credit:{value:'Ada Credit'} } }] } } } }));
+      if (u.includes('commons.wikimedia.org')) return new Response(JSON.stringify({ query: { pages: { 1: { imageinfo: [{ url:'https://upload.wikimedia.org/wikipedia/commons/a/ada.jpg', mime: 'image/jpeg', width:640, height:480, extmetadata: { LicenseShortName:{value:'CC BY-SA 4.0'}, License:{value:'<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>'}, Artist:{value:'Ada Artist'}, Credit:{value:'Ada Credit'} } }] } } } }));
       throw new Error(`unexpected url ${u}`);
     });
     const out = JSON.parse(await readFile('data/people/people_image_candidates.json','utf8'));
@@ -226,7 +226,7 @@ for (const bad of [
       const u = String(url);
       if (u.includes('Q1.json')) return wikidataEntityResponse('Q1', { P31: [humanClaim()], P18: [p18Claim('Ada.jpg')] });
       if (u.includes('commons.wikimedia.org')) return new Response(JSON.stringify({ query: { pages: { 1: { imageinfo: [{
-        url: 'https://upload.wikimedia.org/wikipedia/commons/a/ada.jpg', width: 800, height: 600,
+        url: 'https://upload.wikimedia.org/wikipedia/commons/a/ada.jpg', mime: 'image/jpeg', width: 800, height: 600,
         extmetadata: { LicenseShortName: { value: 'CC BY-SA 4.0' } }
       }] } } } }));
       throw new Error('Photo lacking creator should not be downloaded: ' + u);
@@ -235,6 +235,38 @@ for (const bad of [
     assert.deepEqual(out, [], 'missing author and credit cannot produce a candidate');
   });
 }
+
+  // A licensed pronunciation audio file, as found for Toini Gustafsson, is
+  // not a portrait. Also reject zero or absent dimensions before downloading.
+  {
+    const { buildCandidates } = await import('../dist/tools/people-image-pipeline.mjs');
+    for (const meta of [
+      { mime: 'audio/wav', width: 0, height: 0 },
+      { mime: 'audio/wav', width: 800, height: 600 },
+      { mime: 'image/jpeg', width: 0, height: 600 },
+      { mime: 'image/jpeg', width: 800 },
+      { width: 800, height: 600 }
+    ]) {
+      const dir = await fixture();
+      await withCwd(dir, async () => {
+        await writeFile('data/people/folder/array.json', JSON.stringify({ people: [{ id: 'ada', name: 'Ada', wikidataId: 'Q1' }] }));
+        let downloads = 0;
+        await buildCandidates(['--ids=ada', '--limit=1'], async (url) => {
+          const u = String(url);
+          if (u.includes('Q1.json')) return wikidataEntityResponse('Q1', { P31: [humanClaim()], P18: [p18Claim('Ada.wav')] });
+          if (u.includes('commons.wikimedia.org')) return new Response(JSON.stringify({ query: { pages: { 1: { imageinfo: [{
+            url: 'https://upload.wikimedia.org/wikipedia/commons/a/ada.wav', ...meta,
+            extmetadata: { LicenseShortName: { value: 'CC0' }, Artist: { value: 'Author' }, Credit: { value: 'Source' } }
+          }] } } } }));
+          if (u.includes('upload.wikimedia.org')) downloads++;
+          throw new Error('Non-image or invalid metadata should not be downloaded: ' + u);
+        });
+        const out = JSON.parse(await readFile('data/people/people_image_candidates.json', 'utf8'));
+        assert.deepEqual(out, [], 'invalid media must not enter the candidate register');
+        assert.equal(downloads, 0, 'reject invalid media before fetching bytes');
+      });
+    }
+  }
 
   assert.equal(candidateIdFor('Rolv_Wesenlund', '57196 Rolv Wesenlund.jpg'), 'rolv_wesenlund__57196_rolv_wesenlund_jpg', 'candidateId is stable');
   const ranked = rankCandidates([candidateFor('p18', { quality: { ...candidateFor('p18').quality, score: 45, tier: 'best_available', warnings: ['lav_kontrast'] } }), candidateFor('better', { personId: 'p18', candidateId: candidateIdFor('p18','Better.jpg'), commonsFileName: 'Better.jpg', quality: { ...candidateFor('p18').quality, score: 95, tier: 'recommended' } })]);
@@ -338,7 +370,7 @@ console.log('people image pipeline tests passed');
       if (u.includes('search=Grace') && u.includes('language=nb')) return new Response(JSON.stringify({ search: [] }));
       if (u.includes('Q1.json')) return wikidataEntityResponse('Q1', { P31: [humanClaim()] });
       if (u.includes('Q2.json')) return wikidataEntityResponse('Q2', { P31: [humanClaim()], P18: [p18Claim('Grace.jpg')] });
-      if (u.includes('commons.wikimedia.org')) return new Response(JSON.stringify({ query: { pages: { 1: { imageinfo: [{ url:'https://upload.wikimedia.org/wikipedia/commons/g/grace.jpg', width:10, height:10, extmetadata: { LicenseShortName:{value:'CC BY-SA 4.0'}, LicenseUrl:{value:'https://creativecommons.org/licenses/by-sa/4.0/'}, Artist:{value:'Artist'}, Credit:{value:'Credit'} } }] } } } }));
+      if (u.includes('commons.wikimedia.org')) return new Response(JSON.stringify({ query: { pages: { 1: { imageinfo: [{ url:'https://upload.wikimedia.org/wikipedia/commons/g/grace.jpg', mime: 'image/jpeg', width:10, height:10, extmetadata: { LicenseShortName:{value:'CC BY-SA 4.0'}, LicenseUrl:{value:'https://creativecommons.org/licenses/by-sa/4.0/'}, Artist:{value:'Artist'}, Credit:{value:'Credit'} } }] } } } }));
       throw new Error(`unexpected url ${u}`);
     });
     const out = JSON.parse(await readFile('data/people/people_image_candidates.json','utf8'));
