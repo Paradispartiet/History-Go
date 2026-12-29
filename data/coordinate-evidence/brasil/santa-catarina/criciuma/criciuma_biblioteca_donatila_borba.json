@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0",
+  "placeId": "criciuma_biblioteca_donatila_borba",
+  "placeFile": "data/places/by/america/brazil/criciuma/places_criciuma_06/criciuma_biblioteca_donatila_borba.json",
+  "evidenceStatus": "candidate_sources_collected",
+  "coordinateDecision": "needs_geometry",
+  "currentCoordinate": {
+    "lat": -28.67855,
+    "lon": -49.37015,
+    "r": 65,
+    "coordStatus": "invalid",
+    "coordSource": "criciuma_rejected_legacy_point:address_conflict",
+    "coordType": "candidate_display_marker",
+    "coordNote": "Legacy Santa Bárbara map candidate rejected for navigation: the unit directory and dated sources point to different buildings. Keep past coordinate only for audit. No replacement visitor entrance or unlock point is verified."
+  },
+  "identity": {
+    "currentName": "Biblioteca Pública Municipal Donatila Borba",
+    "resolvedIdentity": "Municipal public library, current FCC units list 269 Rua Coronel Pedro Benedet and October 2026 report identifies the FCC headquarters since 2024. Designated room or building portion not established.",
+    "identityStatus": "resolved",
+    "identityProblem": "Legacy point is invalid; correct host institution address is not a separately verified library room or entrance.",
+    "locatorTypeCandidate": "library",
+    "requiresSplit": false
+  },
+  "requiredEvidence": [
+    "current exact library room or building assignment",
+    "independent room/entrance geometry and permitted pedestrian access"
+  ],
+  "evidence": [
+    {
+      "sourceProvider": "official_web",
+      "sourceName": "FCC – current units",
+      "sourceUrl": "https://fcc.criciuma.sc.gov.br/unidades",
+      "sourceObjectId": "criciuma-fcc:unit:biblioteca-donatila-borba",
+      "sourceQuality": "official_current_unit_address",
+      "finding": "Current FCC directory lists Biblioteca Municipal Donatila Borba at Rua Coronel Pedro Benedet 269.",
+      "canVerifyCoordinate": false,
+      "reason": "Address only, shared FCC complex; no separate library room or entrance."
+    },
+    {
+      "sourceProvider": "local_press",
+      "sourceName": "Portal Engeplus – municipal library, 29 October 2026",
+      "sourceUrl": "https://engeplus.com.br/noticia/biblioteca-publica-de-criciuma-reune-25-mil-livros-em-acervo-saiba-como-utilizar",
+      "sourceObjectId": "engeplus:2026-10-29:biblioteca-host",
+      "sourceQuality": "dated_independent_current_library_host_context",
+      "finding": "The named municipal library has been based at the FCC headquarters on Rua Coronel Pedro Benedet since 2024 according to the report, which interviews the foundation president.",
+      "canVerifyCoordinate": false,
+      "reason": "Current host corroboration but no precise room or door.",
+      "sourceResponseSha256": "f3e5ca5529ffd6cb80aac5e2cfdf1990231bc37a31179ff947230dc00c5d726f"
+    },
+    {
+      "sourceProvider": "official_web",
+      "sourceName": "Viva Criciúma – Centro Cultural Jorge Zanatta",
+      "sourceUrl": "https://viva.criciuma.sc.gov.br/pontoturistico/18",
+      "sourceObjectId": "viva-criciuma:point:18",
+      "sourceQuality": "official_named_host_context",
+      "finding": "Municipal site identifies the historic Centro Cultural at this address as FCC administrative headquarters.",
+      "canVerifyCoordinate": false,
+      "reason": "Existing host geometry distinguishes H-shaped main and separate rear building; cannot assign library room."
+    }
+  ],
+  "addressCandidates": [
+    {
+      "sourceProvider": "official_current_address",
+      "address": {
+        "street": "Rua Coronel Pedro Benedet",
+        "number": "269",
+        "postcode": "88801-250",
+        "city": "Criciúma",
+        "country": "BR"
+      },
+      "sourceUrl": "https://fcc.criciuma.sc.gov.br/unidades",
+      "canApplyToPlace": false
+    }
+  ],
+  "sourceObjectCandidates": [],
+  "geometryCandidates": [],
+  "coordinateCandidates": [],
+  "decision": {
+    "canBecomeVerified": false,
+    "blockedReason": "Current host address corroborated but no exact library room, building portion or visitor entrance documented. Legacy marker remains invalid, no navigation or GPS.",
+    "nextAction": "Determine exact room/building and separate access evidence before any coordinate decision."
+  },
+  "notes": [
+    "Library remains distinct place record from Centro Cultural and Archive. No shared centroid or radius."
+  ],
+  "physicalVisitDisabled": true,
+  "hostBuildingResearch": {
+    "checkedAt": "2026-12-29",
+    "scope": "Host institution context only. Existing Centro Cultural verified footprint covers the historic H-shaped main administrative building, not the exact archive/library room. Separate rectangular rear building exists. DO NOT reuse the host centroid or radius for these institutions; no visitor access, GPS or navigation change.",
+    "hostPlaceId": "criciuma_centro_cultural_jorge_zanatta",
+    "hostEvidenceFile": "data/coordinate-evidence/brasil/santa-catarina/criciuma/criciuma_centro_cultural_jorge_zanatta.json",
+    "hostEvidenceGitBlob": "c59a050046c53733bee8dc6f41a04ab5917aaaf7",
+    "hostSourceObjectId": "overture:building:838f0888-0838-497f-91cb-7d2d2bb23a59",
+    "hostFootprintSourceResponseSha256": "4e2d9a3fa5fa36983975b3cad183119990785a3900cdb1a22451942d4feec53e",
+    "hostCoordDecision": "independent H-shaped headquarter building only; no room/specific entrance assigned",
+    "nextAction": "Obtain explicit current room/building assignment and independent pedestrian entrance evidence before any coordinate or access decision."
+  }
+}
