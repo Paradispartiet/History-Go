@@ -48,6 +48,8 @@ jobs:
         run: node --test tests/historygo-map-label-radich-browser.test.mjs
       - name: Bankplassen 2 and both nearest neighbors real map click tests
         run: node --test tests/historygo-map-label-bank2-browser.test.mjs
+      - name: Hauges Minde and two local neighbors real map click tests
+        run: node --test tests/historygo-map-label-hauges-minde-browser.test.mjs
       - name: Export regenerated map runtime
         if: always()
         uses: actions/upload-artifact@v4
