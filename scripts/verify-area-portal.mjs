@@ -212,6 +212,15 @@ assert.ok(dat70.every(e => e.start.endsWith("+02:00") && e.description.startsWit
 assert.equal(selectEvents(dat70, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret"]).length, 25);
 assert.equal(selectEvents(dat70, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret_intimscenen"]).length, 0);
 
+// V71: Det Andre Teatret Hovedscenen, May and June 2027.
+const dat71 = canonical.filter(e => e.place_id === "det_andre_teatret" && /^2027-0[56]-/.test(e.start) && e.verified_at === "2026-12-29");
+assert.deepEqual(dat71.map(e => e.start), ["2027-05-14T19:00:00+02:00","2027-05-14T21:00:00+02:00","2027-05-15T22:00:00+02:00","2027-05-21T19:00:00+02:00","2027-05-21T21:00:00+02:00","2027-05-22T18:30:00+02:00","2027-05-22T21:00:00+02:00","2027-05-28T19:00:00+02:00","2027-05-28T21:00:00+02:00","2027-05-29T18:00:00+02:00","2027-05-29T21:00:00+02:00","2027-06-04T19:00:00+02:00","2027-06-04T21:00:00+02:00"]);
+assert.equal(new Set(dat71.map(e => e.title)).size, 6);
+assert.equal(dat71.filter(e => e.title === "Lørdagsrådet improviserer løsninger!").length, 2);
+assert.ok(dat71.every(e => e.start.endsWith("+02:00") && e.description.startsWith("Hovedscenen.") && e.end === "" && e.source_url.startsWith("https://detandreteatret.no/program/side/")));
+assert.equal(selectEvents(dat71, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret"]).length, 13);
+assert.equal(selectEvents(dat71, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret_intimscenen"]).length, 0);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
