@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_se_de_lisboa",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_se_de_lisboa.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Sé de Lisboa, Basílica de Santa Maria Maior, er den eksisterende middelalderkatedralen med flere byggefaser og restaureringer.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Bygningens fasade, skip, gotisk kor og klostergård viser historiske spor og nyere tolkninger; ikke en uendret bygning fra 1147.",
+    "temporalScope": {
+      "start": "1147",
+      "end": "1990",
+      "precision": "period",
+      "rationale": "Erobringskontekst, middelalderske bygge- og gravfaser, 1755 skade, ombygginger og utgravninger fra 1990."
+    },
+    "sourceIds": [
+      "source_se_history",
+      "source_se_register",
+      "source_se_dgpc",
+      "source_se_ecultura",
+      "source_se_culture"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kirke_kloster_middelalder",
+      "siteSpecificRationale": "Byggefasene, klostergården og koromgangen viser institusjonell kirke- og gravhistorie i middelalderen.",
+      "caseIds": [
+        "case_se_medieval_city_power"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Arkeologien fra 1990 samt forskjellen mellom middelalderstruktur og nyere restaurering viser ulike bruksfaser.",
+      "caseIds": [
+        "case_se_medieval_city_power",
+        "case_se_quake_restoration_trace"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Jordskjelvskader, ombygging og Fuschinis og Abreus dokumenterte arbeider viser endret restaureringsforståelse.",
+      "caseIds": [
+        "case_se_quake_restoration_trace"
+      ]
+    },
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Kongelige gravsteder og gjenåpningen til 1940-jubileene viser hvordan monumentets historie brukes i senere minnepraksis.",
+      "caseIds": [
+        "case_se_medieval_city_power",
+        "case_se_quake_restoration_trace"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_se_history",
+      "url": "https://www.sedelisboa.pt/historia/",
+      "sourceLocation": "História: bygging, Gilberto, Roberto, Dinis, Afonso IV, 1755, restaurering og 1940.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Katedralens egen historieside, faktisk HTTP 200.",
+      "limitations": "Tradisjonen om starten og byggefaser må skilles fra endelig arkeologisk bevis."
+    },
+    {
+      "id": "source_se_register",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70502",
+      "sourceLocation": "Património Cultural 70502: Nota Histórico-Artística og Proteção.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Nasjonal kulturminneoppføring, faktisk HTTP 200.",
+      "limitations": "Formuleringen om en moské er kvalifisert, ingen presis oppmålt moskégeometri eller aktuell adgang."
+    },
+    {
+      "id": "source_se_dgpc",
+      "url": "https://imprensanacional.pt/wp-content/uploads/2022/03/DGPC_RP4.pdf?btn=red#page=116",
+      "sourceLocation": "Fagstudie «A Sé de Lisboa e o seu claustro», trykte pp114–118: grunnform, klostergård, 1755 skade, restaurering og arkeologi.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "ARTIS/DGPC-publikasjon, faktisk PDF SHA256 9368b6893d049b0c78b3ccf447fa5dc7bdb3933a973223722da77b1258627993.",
+      "limitations": "Tolker historisk bygg og dokumentasjon; omtaler moské som tradisjon, ikke definitiv geometrisk identifikasjon."
+    },
+    {
+      "id": "source_se_ecultura",
+      "url": "https://www.e-cultura.pt/patrimonio_item/7602",
+      "sourceLocation": "Historikk: kirken som sivilt møtested, gravkapell og gotisk kor.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Centro Nacional de Cultura, faktisk HTTP 200.",
+      "limitations": "Regional faglig oppsummering; datoer for gjenoppbygging kan avvike fra spesialistens faseinndeling."
+    },
+    {
+      "id": "source_se_culture",
+      "url": "https://culturaportugal.gov.pt/pt/conhecer/local/_lvt/se-de-lisboa/",
+      "sourceLocation": "Kulturportal: sannsynlig moské, gotisk bygging, Fuschini og Abreu, 1940.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Portugals kulturportal, faktisk HTTP 200.",
+      "limitations": "Oppsummeringen følger nasjonal kulturminnetekst, ikke en uavhengig arkeologisk sjakt eller tilstandsvurdering."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_se_medieval_city_power",
+      "claim": "Katedralen oppstod i erobringskonteksten etter 1147 og utviklet seg gjennom flere romanske og gotiske bygge- og bruksfaser der både kirkelig og verdslig makt kom til uttrykk.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1147",
+          "end": "1300-tallet",
+          "precision": "period",
+          "rationale": "Bispedømmet, romansk byggefasen, privat gravkapell, gotisk klostergård og kongelig koromgang."
+        },
+        "startPoint": "Det reorganiserte bispedømmet og katedralens tidlige romanske byggevirksomhet.",
+        "endPoint": "Kongelige graver og pilegrimsmål får koromgang i det gotiske koret.",
+        "breaks": [
+          "Etter erobringen ble Gilberto de Hastings utnevnt til biskop.",
+          "Bygningens romanske grunnform ble videre utviklet.",
+          "Gravkapell, gotisk klostergård og koromgang utvidet kirkens funksjoner."
+        ],
+        "continuities": [
+          "Kirkens religiøse funksjon og plass i byen.",
+          "Middelalderens arkitektoniske spor i den eksisterende bygningen."
+        ],
+        "sourceIds": [
+          "source_se_history",
+          "source_se_register",
+          "source_se_dgpc",
+          "source_se_ecultura"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Gilberto de Hastings",
+          "roleOrInterest": "Utnevnt biskop ved reorganiseringen etter erobringen.",
+          "powerPosition": "Kirkelig myndighet i bispedømmet.",
+          "sourceIds": [
+            "source_se_history"
+          ]
+        },
+        {
+          "name": "Mester Roberto",
+          "roleOrInterest": "Knyttes til den romanske byggefasen.",
+          "powerPosition": "Arkitektonisk planlegging.",
+          "sourceIds": [
+            "source_se_history",
+            "source_se_register"
+          ]
+        },
+        {
+          "name": "Bartolomeu Joanes",
+          "roleOrInterest": "Instituerte et privat gravkapell ved nordfasaden.",
+          "powerPosition": "Velstående byborger og privat gravpatron.",
+          "sourceIds": [
+            "source_se_register",
+            "source_se_ecultura"
+          ]
+        },
+        {
+          "name": "Dinis og Afonso IV",
+          "roleOrInterest": "Kongelig knyttet til klostergården og koromgangen.",
+          "powerPosition": "Kongelig patronasje og gravminne.",
+          "sourceIds": [
+            "source_se_history",
+            "source_se_register"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Erobringskonteksten dokumenterer et endret maktforhold; private og kongelige gravsteder viser forskjellige samfunnsaktører i katedralens middelalderhistorie.",
+        "sourceIds": [
+          "source_se_history",
+          "source_se_register",
+          "source_se_dgpc",
+          "source_se_ecultura"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_se_history",
+          "source_se_register",
+          "source_se_dgpc",
+          "source_se_ecultura"
+        ],
+        "comparison": "Katedralens egen historie daterer bispedømme og byggfaser, nasjonalt register kvalifiserer moskéhistorien, og ARTIS-studien viser form, klostergård og daterte byggearbeider.",
+        "contradictionsOrSilences": "Kulturminneregisterets sannsynlige moské er ikke et sikkert målt funnsted. Ikke én sikker bygge- eller ferdigstillelsesdato for hele katedralen.",
+        "conclusionLimits": "Skille erobringen fra byggefasene og tradisjon fra arkeologisk dokumentasjon."
+      },
+      "comparativeScale": {
+        "localFinding": "Vestfasade, skip, gotisk klostergård og koromgang er spor etter skiftende religiøs og sosial bruk.",
+        "widerContext": "Katedraler kan uttrykke samspill mellom kongemakt, bispestol, pilegrimspraksis og lokal urban organisering.",
+        "scale": "national",
+        "sourceIds": [
+          "source_se_history",
+          "source_se_register",
+          "source_se_dgpc",
+          "source_se_ecultura"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Katedralens bygging er knyttet til reorganisering av bispedømmet etter erobringen. Kildene dokumenterer senere patronasje og pilegrimsfunksjon, men ikke en enkelt forklaring på alle arkitektoniske valg.",
+        "alternativeExplanations": [
+          "Behov for kongelige gravsteder og pilegrimsbevegelse påvirket koret.",
+          "Tilgjengelig areal øst for koret er med på å forklare klostergårdens trapesform."
+        ],
+        "uncertainty": "Moskéens nøyaktige utforming og katedralens første byggeår er ikke endelig dokumentert.",
+        "sourceIds": [
+          "source_se_history",
+          "source_se_register",
+          "source_se_dgpc",
+          "source_se_ecultura"
+        ]
+      }
+    },
+    {
+      "id": "case_se_quake_restoration_trace",
+      "claim": "Jordskjelv, brann, senere ombygginger og restaureringsideal har formet katedralens nåværende uttrykk.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1755",
+          "end": "1990",
+          "precision": "period",
+          "rationale": "1755 skade, ny korfase etter 1767, 1902–1940 restaureringer, 1990 arkeologiske undersøkelser."
+        },
+        "startPoint": "Jordskjelv og brann skadet tårn, skip og deler av korets struktur.",
+        "endPoint": "Utgravningene fra 1990 dokumenterte flere bruksfaser tilbake til romersk tid.",
+        "breaks": [
+          "Deler av middelalderkoret overlevde skaden til senere byggearbeider fra 1767.",
+          "Fuschinis restaurering 1902–1911, Abreus plan og senere arbeid 1929–1940.",
+          "Gjenåpningen i 1940 og utgravning i klostergården fra 1990."
+        ],
+        "continuities": [
+          "Katedralstedet og historiske strukturer videreført.",
+          "Senere generasjoner har tolket og endret det middelalderske uttrykket."
+        ],
+        "sourceIds": [
+          "source_se_history",
+          "source_se_register",
+          "source_se_dgpc",
+          "source_se_culture"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Augusto Fuschini",
+          "roleOrInterest": "Ledet den tidlige 1900-tallsrestaureringen og arbeidet med nordfasaden.",
+          "powerPosition": "Ingeniør og ansvarlig restaurator.",
+          "sourceIds": [
+            "source_se_dgpc",
+            "source_se_register"
+          ]
+        },
+        {
+          "name": "António do Couto Abreu",
+          "roleOrInterest": "Ledet den senere restaureringsfasen og utformet skipets rekonstruerte struktur.",
+          "powerPosition": "Arkitekt-restaurator med faglig beslutningsrolle.",
+          "sourceIds": [
+            "source_se_dgpc",
+            "source_se_register"
+          ]
+        },
+        {
+          "name": "Machado de Castro",
+          "roleOrInterest": "Utførte de nye gravkistene som erstattet eldre skadede graver.",
+          "powerPosition": "Billedhugger med oppdrag i den senere ombyggingen.",
+          "sourceIds": [
+            "source_se_dgpc"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Restaureringshistorien viser ulike valg: Fuschini ville gjenskape en middelalderlig katedral og Abreu omarbeidet deler av forgjengerens plan.",
+        "sourceIds": [
+          "source_se_history",
+          "source_se_register",
+          "source_se_dgpc",
+          "source_se_culture"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_se_history",
+          "source_se_register",
+          "source_se_dgpc",
+          "source_se_culture"
+        ],
+        "comparison": "Katedralens historie omtaler jordskjelvødeleggelse og restaurering; ARTIS-studien presiserer at deler av koret overlevde til senere riving. Nasjonalt register beskriver det tydelige nyromanske sluttresultatet.",
+        "contradictionsOrSilences": "Kilder har ulike faseinndelinger; den tidlige katedralens eksakte utseende kan ikke rekonstrueres sikkert fra dagens uttrykk.",
+        "conclusionLimits": "Omtal skade og senere riving separat. Den restaurerte katedralen er ikke en uendret romansk bygning, og utgravning er ikke fysisk besøksbevis."
+      },
+      "comparativeScale": {
+        "localFinding": "Vestfasaden og skipet kan leses som en blanding av gamle strukturer og dokumenterte rekonstruksjoner.",
+        "widerContext": "Estado Novo-periodens kulturminnearbeid kan sammenlignes med restaureringen av andre monumenter ved jubileene i 1940.",
+        "scale": "national",
+        "sourceIds": [
+          "source_se_history",
+          "source_se_register",
+          "source_se_dgpc",
+          "source_se_culture"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Jordskjelv og brann utløste reparasjoner; senere restaureringsvalg var ulike faser med faglige og politiske rammer. Vi påstår ikke at alle nyere endringer skyldes én årsak.",
+        "alternativeExplanations": [
+          "Skadene og konstruksjonens tilstand krevde senere arbeider.",
+          "Restauratorenes ideal om et middelaldersk uttrykk påvirket formvalgene."
+        ],
+        "uncertainty": "Fasenes eksakte omfang i hvert byggparti og dagens tilgjengelighet er ikke kontrollert.",
+        "sourceIds": [
+          "source_se_history",
+          "source_se_register",
+          "source_se_dgpc",
+          "source_se_culture"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Den historiske katedralen består av middelalderske strukturer og senere ombygginger med tydelig nyromansk rekonstruksjon.",
+    "originalSiteRelationship": "Dette er det historiske kirkestedet med flere fysiske bygge- og restaureringsfaser, ikke en identifisert tidligere moské eller en uendret bygning.",
+    "sourceIds": [
+      "source_se_register",
+      "source_se_history",
+      "source_se_dgpc"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende 1147-episode og aktører, år og relasjoner gjennomgått. Jordskjelvskade skilt fra senere riving, og restaureringen datert. Ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, koblinger og episode bevart, og påstander gjennomgått. Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og fire språk. Ingen fysisk tilgang, GPS, aktiv quiz eller ny kronologi påstås."
+  }
+}
