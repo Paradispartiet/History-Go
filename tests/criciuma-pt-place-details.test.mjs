@@ -199,7 +199,7 @@ test('all runtime loaders share one cache-versioned URL for each changed display
  assert.match(status,/place-rounds-visual-collections\.js\?v=[^"]*details-pt2/);
  assert.match(app,/place-card\.js\?v=[^"]*details-pt1-tasks-pt1-place-label-v922-criciuma-header-pt-v1044-muzoo-v1077"/);
  assert.match(app,/place-card-epoke\.js\?v=[^"]*place-label-v922-criciuma-header-pt-v1044"/);
- assert.match(html,/js\/app\.js\?v=[^"]*criciuma-header-pt-v1044-map-credit1-muzoo-v1077"/);
+ assert.match(html,/js\/app\.js\?v=[^"]*criciuma-header-pt-v1044-map-credit1-muzoo-v1077(?:-20261230-compact-footer1)?"/);
  assert.match(html,/js\/config\.js\?v=[^"]*details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984-map-credit1-muzoo-v1077"/);
  assert.match(html,/place-card-image-viewer\.js\?v=[^"]*media-pt1"/);
 });
