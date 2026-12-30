@@ -37,12 +37,12 @@ test("all four collections use local, specific preview assets", () => {
 test("runtime, story and History case are complete", () => {
   assert.equal(runtime.language.entries.length, 4);
   assert.equal(runtime.leksikon.length, 1);
-  assert.equal(runtime.lesespor.length, 4);
+  assert.deepEqual(runtime.lesespor.map(item => item.id), ["lesespor_ekebergparken_museum_museum", "lesespor_ekebergparken_museum_timeline", "lesespor_ekebergparken_museum_heritage", "lesespor_ekebergparken_museum_local", "lesespor_lunds_hus_arkitekturkatalog_2014", "lesespor_lunds_hus_arkitekturpris_vinner_2014", "lesespor_lunds_hus_kulturpark_20261231"]);
   assert.equal(runtime.stories.length, 1);
   assert.equal(runtime.stories[0].quality_profile, "episode_v1");
   assert.equal(history.status, "ready");
   assert.ok(Object.values(history.gates).every(gate => gate.status === "PASS"));
-  assert.match(history.caseRealizations[0].sourceComparison.contradictionsOrSilences, /begrensning/);
+  assert.match(history.caseRealizations[0].sourceComparison.contradictionsOrSilences, /få opplysninger om de kommunale beboernes erfaringer.*ingen komplett rom-for-rom-historie/);
 });
 
 test("quiz follows normal 4x7 progression", () => {
