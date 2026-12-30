@@ -49,9 +49,22 @@ async function positionQuizCard(page){
    await new Promise(resolve=>setTimeout(resolve,50));
    const next=geometry(),upper=Math.max(next.body.top,heroPinned()?visibleHeroBottom():next.body.top);
    const lower=Math.min(next.body.bottom,next.nav?.top??innerHeight,innerHeight);
-   const x=next.card.left+20,y=next.card.top+Math.max(24,next.card.height-24);
-   const hit=document.elementFromPoint(x,y);
-   if(next.card.top>=upper&&next.card.bottom<=lower&&hit?.closest('#pcFrontCardFlip')===el)return {before,after:next};
+   // V7 intentionally separates the front photo viewer and the quiz action.
+   // On the front face, prove the explicit quiz button is visible and its
+   // actual hit target is reachable; the back keeps its original card test.
+   const flipped=el.classList.contains('is-flipped');
+   let actionReachable=false;
+   if(flipped){
+    const x=next.card.left+20,y=next.card.top+Math.max(24,next.card.height-24);
+    const hit=document.elementFromPoint(x,y);
+    actionReachable=hit?.closest('#pcFrontCardFlip')===el;
+   }else{
+    const action=document.querySelector('#placeCard .pc-photo-quiz-flip');
+    const q=action?.getBoundingClientRect();
+    const hit=q&&document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);
+    actionReachable=!!q&&q.width>0&&q.height>0&&q.top>=upper&&q.bottom<=lower&&action.contains(hit);
+   }
+   if(next.card.top>=upper&&next.card.bottom<=lower&&actionReachable)return {before,after:next};
   }
   throw new Error('QuizCard is not fully readable and pointer-reachable: '+JSON.stringify({before,after:geometry()}));
  });
@@ -130,7 +143,8 @@ try{
     const rect=await flip.boundingBox();
     assert.ok(rect?.height>75,'QuizCard zero height');
     item.phase='quizcard-flip';
-    await flip.click({position:{x:20,y:Math.max(24,rect.height-24)},timeout:12000});
+    const quizFlip=page.locator('#placeCard .pc-photo-quiz-flip');
+    if(mobile)await quizFlip.tap({timeout:12000});else await quizFlip.click({timeout:12000});
     await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:12000});
     assert.ok((await page.locator('.pc-card-face-back').innerText()).length>50);
     await flip.locator('.pc-card-flip-inner').evaluate(async el=>{
