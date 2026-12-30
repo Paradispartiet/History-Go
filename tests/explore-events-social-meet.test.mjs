@@ -27,7 +27,7 @@ test("Events og Møtes vises ikke som globale Utforsk-tabs", () => {
   assert.doesNotMatch(index, /id="leftSocialList"/);
   assert.match(index, /id="btnSocialMeet"/);
   assert.match(index, /aria-label="Møtes"/);
-  assert.match(nearbyCss, /\.nearby-tabs\{[\s\S]*flex-wrap:\s*wrap[\s\S]*overflow:\s*visible/);
+  assert.match(nearbyCss, /\.nearby-tabs\{[^}]*flex-wrap:\s*nowrap/);
 });
 
 test("index laster de faktiske Events-, Social Meet- og PlaceCard-runtimene", () => {
@@ -39,7 +39,7 @@ test("index laster de faktiske Events-, Social Meet- og PlaceCard-runtimene", ()
   assert.match(app, /loadEventsRuntime[\s\S]*js\/events\/events_loader\.js\?v=[0-9]{8}-[a-z0-9-]+/);
   assert.match(app, /loadPlaceOnsiteSurface[\s\S]*js\/ui\/place-onsite-surface\.js\?v=[0-9]{8}-[a-z0-9-]+/);
   assert.match(app, /loadPlaceCard[\s\S]*js\/ui\/place-card\.js\?v=[0-9]{8}-[a-z0-9-]+/);
-  assert.match(app, /dist\/web\/leftPanelMode\.js\?v=20260912-live-surfaces2/);
+  assert.match(app, /dist\/web\/leftPanelMode\.js\?v=20261230-compact-explore1/);
   assert.match(app, /dist\/web\/left-panel\.js\?v=20260912-live-surfaces2/);
   assert.match(app, /loadPlaceCardStatusSurface[\s\S]*js\/ui\/place-card-status-surface\.js\?v=[0-9]{8}-[a-z0-9-]+/);
   assert.match(index, /js\/config\.js\?v=[0-9]{8}-[a-z0-9-]+/);
