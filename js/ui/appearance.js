@@ -17,6 +17,7 @@
     const lang = (root.lang || 'nb').toLowerCase().split('-')[0];
     const words = labels[lang] || labels.en;
     document.querySelectorAll('[data-hg-appearance-toggle]').forEach(button => {
+      if (!(button instanceof HTMLElement)) return;
       button.hidden = false; // Progressive enhancement; no inert UI before this script runs.
       button.setAttribute('aria-pressed', String(paper));
       button.setAttribute('aria-label', words[0]);
@@ -32,7 +33,7 @@
   }
   apply(paper);
   document.addEventListener('click', event => {
-    const button = event.target.closest?.('[data-hg-appearance-toggle]');
+    const button = event.target instanceof Element ? event.target.closest('[data-hg-appearance-toggle]') : null;
     if (!button) return;
     apply(!paper);
     try { localStorage.setItem(key, paper ? 'paper' : 'dark'); } catch (_) {}
