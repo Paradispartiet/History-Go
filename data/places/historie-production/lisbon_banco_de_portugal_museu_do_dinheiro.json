@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_banco_de_portugal_museu_do_dinheiro",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_banco_de_portugal_museu_do_dinheiro.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Banco de Portugals hovedkontorkvartal i Baixa med tidligere São Julião-kirke som pengemuseum dokumenterer institusjonell og materiell omforming.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Museet i kirken er en del av hovedkontorkvartalet; ikke bankvesenets øvrige bygninger eller et påstått fysisk besøksanker.",
+    "temporalScope": {
+      "start": "1846",
+      "end": "2016",
+      "precision": "period",
+      "rationale": "Fra bankfusjon i 1846 via nasjonalisering og organisk lov i 1974–1975 til museets innvielse i 2016."
+    },
+    "sourceIds": [
+      "source_banco_cncs",
+      "source_banco_oe",
+      "source_banco_byrne",
+      "source_banco_patrimonium",
+      "source_banco_pres_open",
+      "source_banco_rtp_public"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "Dokumentert skifte fra privateid utstedelsesbank til offentlig sentralbankrolle, samt senere museumsformidling i samme institusjonskvartal.",
+      "caseIds": [
+        "case_banco_institusjonsendring"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_banco_cncs",
+      "url": "https://www.cncs.gov.pt/docs/rose-cncs-bancario.pdf#page=107",
+      "sourceLocation": "CNCS ROSE setor bancário, bankhistorikk s.107 i PDF",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Portugals nasjonale cybersikkerhetssenter, historisk kontekst om bankfusjon, utstedelse og nasjonalisering.",
+      "limitations": "Ikke bankens regnskap eller nåværende operative data."
+    },
+    {
+      "id": "source_banco_oe",
+      "url": "https://www.oe.gov.pt/oe2026/financas-a-lupa/artigos/de-banco-dos-bancos-a-supervisao-o-que-e-o-banco-de-portugal/",
+      "sourceLocation": "Orçamento do Estado 2026, Banco de Portugal, 20.08.2026",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Regjeringens økonomiske opplysningsside om sentralbankoppgaver og loven i 1975.",
+      "limitations": "Forklarer institusjonelle funksjoner; ikke kvantitativ effektmåling."
+    },
+    {
+      "id": "source_banco_byrne",
+      "url": "https://www.goncalobyrnearquitectos.com/bank-of-portugal-home",
+      "sourceLocation": "Gonçalo Byrne Arquitectos, Bank of Portugal Home, prosjekt 2007–2012",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Arkitektens prosjektbeskrivelse om bygningens gjenbruk og historisk stein.",
+      "limitations": "Ikke bankens operative sikkerhetsforhold, byggekostnader eller lønnsomhet."
+    },
+    {
+      "id": "source_banco_patrimonium",
+      "url": "https://patrimonium.pt/lisboa/portfolio-item/museu-do-dinheiro/",
+      "sourceLocation": "Patrimonium, Museu do Dinheiro (Igreja de São Julião), historikk 1755–1933",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Kulturminneformidling av kirkens rekonstruksjon, brann og kjøp.",
+      "limitations": "Digital nåtidsbeskrivelse og historisk tilbakeblikk; ikke fysisk adgang eller full transaksjonsdokumentasjon."
+    },
+    {
+      "id": "source_banco_pres_open",
+      "url": "https://www.arquivo.presidencia.pt/details?detailsType=Description&id=196477",
+      "sourceLocation": "Presidência da República, fotoarkiv 007533, 19.04.2016",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Presidentens samtidige arkiv dokumenterer museumsinnvielsen.",
+      "limitations": "Dokumenterer hendelse, ikke besøkstall eller økonomisk effekt."
+    },
+    {
+      "id": "source_banco_rtp_public",
+      "url": "https://www.rtp.pt/noticias/pais/museu-do-dinheiro-abre-quarta-feira-com-entrada-gratuita-e-experiencias-interativas_a912520",
+      "sourceLocation": "RTP, Museu do Dinheiro abre quarta-feira, reportasje om åpning og interaktive utstillinger",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Samtidig offentlig medieomtale av museet i tidligere kirke.",
+      "limitations": "Åpningsopplysninger er historiske og gir ikke gjeldende adgang eller åpningstid."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_banco_institusjonsendring",
+      "claim": "Bankens institusjonelle rolle endret seg mellom 1846 og 1975, mens den tidligere kirken i det historiske kvartalet fikk en ny offentlig formidlingsfunksjon i 2016.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1846",
+          "end": "2016",
+          "precision": "period",
+          "rationale": "Fra bankfusjon i 1846 via nasjonalisering og organisk lov i 1974–1975 til museets innvielse i 2016."
+        },
+        "startPoint": "Banco de Lisboa og Companhia Confiança Nacional ble slått sammen i 1846.",
+        "endPoint": "President Marcelo Rebelo de Sousa innviet Museu do Dinheiro i 2016.",
+        "breaks": [
+          "Nasjonaliseringen i 1974.",
+          "Organisk lov i 1975.",
+          "Bankkvartalets arkitektoniske ombygging 2007–2012.",
+          "Museumsinnvielsen 2016."
+        ],
+        "continuities": [
+          "Penge- og bankhistorie knytter den eksisterende institusjonen og museet sammen.",
+          "Det historiske kvartalets arkitektur er en materiell referanse i bykjernen."
+        ],
+        "sourceIds": [
+          "source_banco_cncs",
+          "source_banco_oe",
+          "source_banco_byrne",
+          "source_banco_patrimonium",
+          "source_banco_pres_open",
+          "source_banco_rtp_public"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Banco de Portugal",
+          "roleOrInterest": "Oppstod som kommersiell utstedelsesbank, senere nasjonal sentralbank.",
+          "powerPosition": "Dokumentert institusjonsrolle, ikke maktforhold i konkrete finansielle transaksjoner.",
+          "sourceIds": [
+            "source_banco_cncs",
+            "source_banco_oe"
+          ]
+        },
+        {
+          "name": "Marcelo Rebelo de Sousa",
+          "roleOrInterest": "Innviet pengemuseet i 2016.",
+          "powerPosition": "Presidentens dokumenterte offentlige representasjonsrolle.",
+          "sourceIds": [
+            "source_banco_pres_open"
+          ]
+        },
+        {
+          "name": "Gonçalo Byrne og João Pedro Falcão de Campos",
+          "roleOrInterest": "Ledet gjenbruken av det historiske bankkvartalet.",
+          "powerPosition": "Arkitektonisk prosjektansvar, ikke juridisk beslutningsmyndighet over bankens mandat.",
+          "sourceIds": [
+            "source_banco_byrne"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Nasjonaliseringen og ny lov dokumenterer en endring av institusjonell kontroll. Kildene gir ikke full dokumentasjon av forhandlinger eller politisk konflikt.",
+        "sourceIds": [
+          "source_banco_cncs",
+          "source_banco_oe"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_banco_cncs",
+          "source_banco_oe",
+          "source_banco_byrne",
+          "source_banco_patrimonium",
+          "source_banco_pres_open",
+          "source_banco_rtp_public"
+        ],
+        "comparison": "Offentlig bankhistorikk og regjeringens opplysningsside skiller juridisk utvikling fra arkitektens prosjekt og presidentarkivets dokumenterte innvielse.",
+        "contradictionsOrSilences": "Museumsåpningen er ikke bankens grunnleggelse; kildene gir ikke kvantifisering av alle virkninger av reformene.",
+        "conclusionLimits": "Institusjonshistorie og bygningsombruk kan belegges, ikke politiske motivers fulle forløp."
+      },
+      "comparativeScale": {
+        "localFinding": "Det tidligere kirkerommet i bankens historiske kvartal ble pengemuseum.",
+        "widerContext": "Den nasjonale sentralbankens institusjonsendringer knytter lokal byhistorie til Portugals politiske og økonomiske historie.",
+        "scale": "national",
+        "sourceIds": [
+          "source_banco_cncs",
+          "source_banco_oe",
+          "source_banco_byrne",
+          "source_banco_pres_open"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Nasjonalisering og organisk lov dokumenterer endret institusjonsordning; ingen grunnlag for å tilskrive økonomiske resultater til bygningsombyggingen.",
+        "alternativeExplanations": [
+          "Bredere økonomisk og politisk utvikling kan forklare banksektorens endring uavhengig av det konkrete kvartalet."
+        ],
+        "uncertainty": "Kildene dokumenterer hendelser og roller, ikke alle beslutningsprosesser.",
+        "sourceIds": [
+          "source_banco_cncs",
+          "source_banco_oe",
+          "source_banco_byrne",
+          "source_banco_patrimonium",
+          "source_banco_pres_open",
+          "source_banco_rtp_public"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Kirkens og bankkvartalets dokumenterte ombruk er bevart i museumsarkitekturen; den juridiske sentralbankrollen beskrives av regjeringen.",
+    "originalSiteRelationship": "Museet ligger i den tidligere kirken som banken kjøpte i 1933; kvartalet er senere ombygd, ingen påstand om fysisk besøksadkomst.",
+    "sourceIds": [
+      "source_banco_patrimonium",
+      "source_banco_byrne",
+      "source_banco_pres_open",
+      "source_banco_oe"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset K1, ti quizforberedelser, ingen ny aktiv quiz."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID beholdt, institusjons- og museumshistorie holdt atskilt; ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Avgrenset K1-revisjon; ti kildebelagte v4.2 quizforberedelser, ingen ny aktiv quiz."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-30",
+    "notes": "Kildebelagt historisk case for eksisterende Historie-emne stat og institusjoner, fysisk tilgang og GPS uendret."
+  }
+}
