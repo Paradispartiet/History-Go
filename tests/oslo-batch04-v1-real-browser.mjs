@@ -80,22 +80,14 @@ try {
         await page.waitForTimeout(250);
         const flip = page.locator("#pcFrontCardFlip");
         assert.equal(await flip.evaluate(el => el.classList.contains("is-flipped")), false);
-        await flip.scrollIntoViewIfNeeded();
-        // A tall portrait can extend below the viewport. Select a visible point
-        // that actually belongs to the card, then retain normal pointer checks.
-        const point = await flip.evaluate(el => {
-          const rect = el.getBoundingClientRect();
-          for (const fraction of [.5,.75,.25,.9,.1]) {
-            const y = Math.max(rect.top,0) + (Math.min(rect.bottom,innerHeight)-Math.max(rect.top,0))*fraction;
-            for (const x of [rect.left+20,rect.left+rect.width/2]) {
-              const hit = document.elementFromPoint(x,y);
-              if (hit && el.contains(hit)) return {x:x-rect.left,y:y-rect.top};
-            }
-          }
-          return null;
-        });
-        assert.ok(point, "PlaceCard has no unobstructed pointer target");
-        await flip.click({position:point});
+        // The photo viewer now places its actual quiz-flip button over the
+        // image. Use that visible, operable control instead of probing behind
+        // the image viewer; retain the flip state and full reader assertions.
+        const quizFlip = page.locator("#placeCard .pc-photo-quiz-flip");
+        await quizFlip.scrollIntoViewIfNeeded();
+        if (width === 390) await quizFlip.tap({timeout:12000});
+        else await quizFlip.click({timeout:12000});
+        await page.waitForFunction(() => document.querySelector("#pcFrontCardFlip")?.classList.contains("is-flipped"), null, {timeout:12000});
         assert.equal(await flip.evaluate(el => el.classList.contains("is-flipped")), true);
         await page.locator("#pcQuizExpandBtn").click();
         const expanded = page.locator("#pcQuizExpanded");
