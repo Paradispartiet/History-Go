@@ -82,7 +82,11 @@ test("alle samlingspreviews finnes og stående frontbilde er fysisk portrett",as
 
 test("Fagverk v2, kronologi, Story, språk og Lesespor er stedseide",()=>{
   assert.equal(place.fagverk.schema,"history_go_place_fagverk_v2");
-  assert.equal(place.fagverk.level,"standard");
+  assert.equal(place.fagverk.level,"full");
+  assert.ok(place.fagverk.article.join(" ").trim().split(/\s+/u).length>=350);
+  assert.ok(place.fagverk.lenses.length>=5);
+  assert.ok(place.fagverk.guiding_questions.length>=6);
+  assert.ok(place.fagverk.observable_traces.length>=3);
   assert.equal(place.fagverk.status,"curated");
   assert.ok(place.fagverk.chapter_ids.includes("makt_stat_institusjoner"));
   assert.ok(place.fagverk.emne_ids.includes("em_his_okkupasjon_motstand"));
@@ -93,7 +97,13 @@ test("Fagverk v2, kronologi, Story, språk og Lesespor er stedseide",()=>{
   assert.equal(stories[0].place_id,id);
   assert.equal(language.entries.length,6);
   const reading=read("data/lesespor/oslo/lesespor_oslo_historie.json");
-  assert.equal(reading.items.filter(item=>item.place_ids?.includes(id)).length,4);
+  const placeReading=reading.items.filter(item=>item.place_ids?.includes(id));
+  assert.equal(placeReading.length,8);
+  assert.equal(new Set(placeReading.map(item=>item.url)).size,8);
+  const sourceLinks=new Set(place.externalLinks.map(link=>link.url));
+  assert.ok(place.fagverk.source_urls.every(url=>sourceLinks.has(url)));
+  const runtimeReading=read("data/runtime/lesespor-all.json").filter(item=>item.place_ids?.includes(id));
+  assert.deepEqual(runtimeReading.map(item=>item.id).sort(),placeReading.map(item=>item.id).sort());
   assert.equal(place.module_audit.for_na.status,"source_bounded_holdback");
 });
 
