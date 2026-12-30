@@ -253,6 +253,17 @@ assert.equal(central74.filter(e=>e.source==="Ticketmaster").length,1);
 assert.ok(central74.every(e=>e.end===""));
 assert.equal(selectEvents(central74, new Date("2026-12-30T00:00:00Z"), ["centralteatret"]).length,24);
 
+// V75: April programme, including vendor-confirmed premiere and extra shows.
+const central75 = canonical.filter(e=>e.place_id==="centralteatret" && e.start.startsWith("2027-04-") && e.verified_at==="2026-12-30");
+assert.deepEqual(central75.map(e=>e.id), ["evt_auto_centralteatret_jeg_tror_jeg_elsker_deg_nora_20270401_2000","evt_auto_centralteatret_jeg_tror_jeg_elsker_deg_nora_20270402_1800","evt_auto_centralteatret_jeg_tror_jeg_elsker_deg_nora_20270402_2100","evt_auto_centralteatret_jeg_tror_jeg_elsker_deg_nora_20270403_1800","evt_auto_centralteatret_jeg_tror_jeg_elsker_deg_nora_20270403_2100","evt_auto_centralteatret_lys_i_forste_etasje_20270407_1900","evt_auto_centralteatret_jeg_tror_jeg_elsker_deg_nora_20270408_1800","evt_auto_centralteatret_jeg_tror_jeg_elsker_deg_nora_20270408_2100","evt_auto_centralteatret_jeg_tror_jeg_elsker_deg_nora_20270409_1800","evt_auto_centralteatret_jeg_tror_jeg_elsker_deg_nora_20270409_2100","evt_auto_centralteatret_jeg_tror_jeg_elsker_deg_nora_20270410_1800","evt_auto_centralteatret_jeg_tror_jeg_elsker_deg_nora_20270410_2100","evt_auto_centralteatret_lys_i_forste_etasje_20270414_1900","evt_auto_centralteatret_cabaret_club_2_20270416_2000","evt_auto_centralteatret_the_one_where_everyone_drinks_2_20270417_2000","evt_auto_centralteatret_the_rocky_horror_show_20270421_1900","evt_auto_centralteatret_the_rocky_horror_show_20270422_1900","evt_auto_centralteatret_the_rocky_horror_show_20270423_1900","evt_auto_centralteatret_kikis_burly_q_2_20270423_2100","evt_auto_centralteatret_the_rocky_horror_show_20270424_1800","evt_auto_centralteatret_the_rocky_horror_show_20270428_1900","evt_auto_centralteatret_the_rocky_horror_show_20270429_1900","evt_auto_centralteatret_the_rocky_horror_show_20270430_1900"]);
+assert.equal(central75.filter(e=>e.title==="Jeg tror jeg elsker deg, Nora"&&e.category==="standup"&&e.source==="Ticketmaster").length,11);
+assert.equal(central75.filter(e=>e.description.includes("Ekstraforestilling.")).length,9);
+assert.equal(central75.filter(e=>e.description.includes("få eller ingen ledige billetter")).length,1);
+assert.equal(central75.filter(e=>e.title==="The Rocky Horror Show").length,7);
+assert.equal(central75.filter(e=>e.description.startsWith("Teaterkjelleren.")).length,5);
+assert.ok(central75.every(e=>e.start.endsWith("+02:00")&&e.end===""));
+assert.equal(selectEvents(central75,new Date("2026-12-30T00:00:00Z"),["centralteatret"]).length,23);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
