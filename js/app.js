@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     await safeRun("loadNearbyDrawer", () => loadScriptOnce("js/ui/nearby-drawer.js"));
     await safeRun("loadNearbyFilters", () => loadScriptOnce("dist/web/nearbyFilters.js"));
-    await safeRun("loadLeftPanelMode", () => loadScriptOnce("dist/web/leftPanelMode.js?v=20260912-live-surfaces2"));
+    await safeRun("loadLeftPanelMode", () => loadScriptOnce("dist/web/leftPanelMode.js?v=20261230-compact-explore1"));
     await safeRun("loadNearbyFilterControls", () => loadScriptOnce("dist/web/nearbyFilterControls.js"));
     await safeRun("loadNearbyBadgesPanel", () => loadScriptOnce("dist/web/nearbyBadgesPanel.js"));
     await safeRun("loadLeftPanel", () => loadScriptOnce("dist/web/left-panel.js?v=20260912-live-surfaces2"));

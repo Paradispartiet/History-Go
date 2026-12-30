@@ -6,11 +6,14 @@ import { runInNewContext } from "node:vm";
 const source = readFileSync(new URL("../js/ui/nearby-explore-guide.js", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const compactCss = readFileSync(new URL("../css/nearby-explore-guide.css", import.meta.url), "utf8");
+const toolbarCss = readFileSync(new URL("../css/nearby.css", import.meta.url), "utf8");
 
-test("Utforsk enhancement preserves the canonical five categories", () => {
-  for (const mode of ["nearby", "people", "nature", "routes", "badges"]) {
+test("Utforsk has four header categories; Merker remains available in Veiviser", () => {
+  for (const mode of ["nearby", "people", "nature", "routes"]) {
     assert.match(html, new RegExp('data-leftmode="' + mode + '"'));
   }
+  assert.doesNotMatch(html, /data-leftmode="badges"/);
+  assert.match(html, /data-hg-guide-action="badges"/);
   assert.match(html, /id="nearbyQuickSearch"/);
   assert.match(html, /id="nearbyGuidePanel"/);
   assert.match(html, /nearby-explore-guide\.js/);
@@ -142,15 +145,16 @@ test("Utforsk search and guide work on current cards without replacing them", ()
 });
 
 test("Utforsk tabs use compact responsive pills without changing category labels", () => {
-  assert.match(compactCss, /#nearbyListContainer \.nearby-tab\s*\{[^}]*min-height:34px;[^}]*padding:7px 12px;[^}]*font-size:13px;/s);
-  assert.match(compactCss, /body\.hg-app\.hg-phone #nearbyListContainer \.nearby-tab\s*\{[^}]*min-height:32px;[^}]*padding:6px 9px;[^}]*font-size:12px;/s);
+  assert.match(toolbarCss, /#nearbyListContainer \.nearby-tabs\s*\{[^}]*flex-wrap:\s*nowrap;/s);
+  assert.match(toolbarCss, /@container explore-toolbar/);
+  assert.match(html, /data-open-explore-collections[^>]*aria-label="Samlinger"/);
   for (const [container, icon] of [
     ["leftPeopleList", "👤"], ["leftNatureList", "🌿"],
     ["leftRoutesList", "🥾"], ["leftBadgesList", "🏅"]
   ]) {
     assert.ok(compactCss.includes("#nearbyListContainer #" + container + " .nearby-thumbWrap.hg-image-missing::before{content:\"" + icon + "\";}"));
   }
-  for (const label of ["Steder", "Folk", "Natur", "Ruter", "Merker"]) {
-    assert.match(html, new RegExp(">" + label + "</button>"));
+  for (const label of ["Steder", "Folk", "Natur", "Ruter"]) {
+    assert.match(html, new RegExp(">" + label + "</span>"));
   }
 });
