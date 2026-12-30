@@ -100,3 +100,23 @@ test("episode Story and six-dimension gate close without blockers", () => {
   assert.equal(audit.quality_score.critical_findings, 0);
   assert.equal(audit.quality_score.unresolved_blockers, 0);
 });
+
+test("Full Fagverk holder åpning, arkivforvaltning og nåtidig utstilling fra hverandre", () => {
+  const f = place.fagverk;
+  assert.equal(f.schema, "history_go_place_fagverk_v2");
+  assert.equal(f.level, "full");
+  assert.equal(f.status, "curated");
+  assert.ok(f.article.join(" ").trim().split(/\s+/u).length >= 400);
+  assert.equal(f.lenses.length, 5);
+  assert.equal(f.guiding_questions.length, 6);
+  assert.ok(f.observable_traces.length >= 3);
+  assert.match(f.article.join(" "), /7\. mai 1970.*8\. mai/);
+  assert.match(f.article.join(" "), /ikke bevis for at hele den avtalte mengden allerede er flyttet/);
+  const region = read("data/lesespor/oslo/lesespor_oslo_historie.json").items.filter(item=>item.place_ids?.includes(place.id));
+  assert.equal(region.length, 9);
+  assert.equal(new Set(region.map(item=>item.url)).size, 9);
+  const sourceLinks = new Set(place.externalLinks.map(link=>link.url));
+  assert.ok(f.source_urls.every(url=>sourceLinks.has(url)));
+  const runtime = read("data/runtime/lesespor-all.json").filter(item=>item.place_ids?.includes(place.id));
+  assert.deepEqual(runtime.map(item=>item.id).sort(),region.map(item=>item.id).sort());
+});
