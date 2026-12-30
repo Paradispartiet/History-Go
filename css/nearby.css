@@ -322,7 +322,7 @@ body.hg-app.map-only #nearbyExploreToggle{
   display:flex;
   align-items:center;
   gap:4px;
-  flex:0 1 auto;
+  flex:0 0 auto;
   min-width:0;
   flex-wrap:nowrap;
   margin:0;
@@ -383,7 +383,7 @@ body.hg-app.map-only #nearbyExploreToggle{
 
 /* On the very narrowest screens (or with longer translated labels),
    show the same four coloured tabs as icons. Text remains accessible. */
-@container explore-toolbar (max-width:303px){
+@container explore-toolbar (max-width:310px){
   #nearbyListContainer .nearby-tab{width:28px;padding:0;}
   #nearbyListContainer .nearby-tab-icon{display:inline;font-size:16px;}
   #nearbyListContainer .nearby-tab-label{
@@ -391,7 +391,7 @@ body.hg-app.map-only #nearbyExploreToggle{
     overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;
   }
 }
-@container explore-toolbar (max-width:355px){
+@container explore-toolbar (max-width:400px){
   html:is([lang="es"],[lang="pt"],[lang="pt-BR"]) #nearbyListContainer .nearby-tab{width:28px;padding:0;}
   html:is([lang="es"],[lang="pt"],[lang="pt-BR"]) #nearbyListContainer .nearby-tab-icon{display:inline;font-size:16px;}
   html:is([lang="es"],[lang="pt"],[lang="pt-BR"]) #nearbyListContainer .nearby-tab-label{
@@ -399,7 +399,7 @@ body.hg-app.map-only #nearbyExploreToggle{
     overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;
   }
 }
-@container explore-toolbar (max-width:325px){
+@container explore-toolbar (max-width:385px){
   html[lang="en"] #nearbyListContainer .nearby-tab{width:28px;padding:0;}
   html[lang="en"] #nearbyListContainer .nearby-tab-icon{display:inline;font-size:16px;}
   html[lang="en"] #nearbyListContainer .nearby-tab-label{

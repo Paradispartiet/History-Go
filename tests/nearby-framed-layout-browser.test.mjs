@@ -98,7 +98,7 @@ async function assertCompactToolbar(page, width) {
   assert.deepEqual(controls.buttons.map(el=>el.id),["nearbyFilterBtn","nearbyBadgeFilterBtn","nearbyFavoritesFilterBtn","nearbySortBtn","nearby","people","nature","routes","collections"],"All four filters, four tabs and Collections share the same toolbar at "+width);
   assert.ok(controls.buttons.every(el=>el.left>=controls.left-1&&el.right<=controls.right+1&&el.width>=24&&el.height>=28&&el.labelFits&&el.label),"Every control must be visible, labelled and tappable at "+width+" "+JSON.stringify(controls));
   assert.ok(controls.buttons.every(el=>Math.abs(el.center-controls.buttons[0].center)<=1.5),"All control centers occupy a single row at "+width);
-  assert.ok(controls.buttons.every((el,i)=>!i||el.left>=controls.buttons[i-1].right-1),"Controls never overlap at "+width);
+  assert.ok(controls.buttons.every((el,i)=>!i||el.left>=controls.buttons[i-1].right-1),"Controls never overlap at "+width+" "+JSON.stringify(controls));
   assert.ok(controls.scrollWidth<=controls.clientWidth+1,"No horizontal toolbar scroll at "+width);
   const starContrast=await page.locator("#nearbyFavoritesFilterBtn").evaluate(el=>{
     const luminance = color => color.match(/\d+/g).slice(0,3).map(Number).map(v => v/255).map(v => v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[0.2126,0.7152,0.0722][i],0);
