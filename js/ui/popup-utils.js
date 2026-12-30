@@ -57,6 +57,7 @@ window.showPlaceCardRoundPopup = function ({
   // an empty portrait column. Keep the canonical person button and all text.
   if (kind === "people") {
     currentPopup.querySelectorAll(".pc-person .pc-person-img").forEach(img => {
+      if (!(img instanceof HTMLImageElement)) return;
       const row = img.closest(".pc-person");
       const unavailable = () => row?.classList.add("is-portrait-unavailable");
       img.addEventListener("error", unavailable, { once: true });
