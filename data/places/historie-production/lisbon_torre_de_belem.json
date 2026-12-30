@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_torre_de_belem",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_torre_de_belem.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Torre de São Vicente de Belém er det historiske tårnet og bastionen ved Tejo, bestilt under Manuel I.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Fysisk monument på historisk sted, med eldre bygningsmasse, senere restaurering og vern; ikke en uendret bygning eller adgangsbevis.",
+    "temporalScope": {
+      "start": "1490-tallet",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Kongelige initiativ, byggefase omtrent 1514–1520, restaureringer og kulturminneforvaltning."
+    },
+    "sourceIds": [
+      "source_t_operator",
+      "source_t_register",
+      "source_t_unesco",
+      "source_t_rossio",
+      "source_t_reopen"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "1800-talls restaurering, nasjonal klassifisering, verdensarv og PRR-bevaring viser monumentets endrede forvaltning.",
+      "caseIds": [
+        "case_belem_conservation_layers"
+      ]
+    },
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Kongelig monument, manuelinsk dekor og verdensarv viser politisk symbolikk og senere formidling.",
+      "caseIds": [
+        "case_belem_port_power",
+        "case_belem_conservation_layers"
+      ]
+    },
+    {
+      "emneId": "em_his_minoritetshistorie",
+      "siteSpecificRationale": "Lisboas maritime historie inkluderer tvang og slavehandel; den dokumenterte bykonteksten leses kritisk uten å tillegge tårnet udokumentert funksjon.",
+      "caseIds": [
+        "case_belem_port_power"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_t_operator",
+      "url": "https://mosteirojeronimos.torrebelem.gov.pt/torre-de-belem",
+      "sourceLocation": "A defesa do Tejo og tårnets historiske rolle i Lisboas maritime miljø.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Monumentforvalterens direkte kilde, HTTP 200.",
+      "limitations": "Brukes som historisk havne- og handelsbakgrunn, ikke teknisk militær veiledning eller fysisk adgang."
+    },
+    {
+      "id": "source_t_register",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=323060",
+      "sourceLocation": "Register 323060, Nota Histórico-Artística og fotografier: navn, Arruda, 1514–1520, form, dekor og 1800-talls restaurering.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Nasjonalt kulturminneregister, direkte HTTP 200.",
+      "limitations": "Byggeperioden er omtrent, originaliteten til hvert steinparti og dagens elvegeometri er ikke målt."
+    },
+    {
+      "id": "source_t_unesco",
+      "url": "https://whc.unesco.org/en/list/263/",
+      "sourceLocation": "World Heritage property 263: historisk funksjon, Avis-dynastiet og verdensarv.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "UNESCOs direkte side, HTTP 200.",
+      "limitations": "Verdensarv kan ikke brukes som nåværende tilgangsbevis."
+    },
+    {
+      "id": "source_t_rossio",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/revista_rossio/rossio_estudos_de_lisboa_n_7.pdf#page=63",
+      "sourceLocation": "Arlindo Manuel Caldeira, Da costa ocidental africana a Lisboa: o comércio de escravos nos séculos XV e XVI, s. 63 og 74–75.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "CML Rossio 7, faktisk PDF SHA256 040dc698097926b4887c5d47682f6bdbe26703150b6ed9040948b9c4d8eeeb64.",
+      "limitations": "Dokumenterer slavehandel og Lisboa som havn; ikke bevis for at tårnet selv administrerte handelen."
+    },
+    {
+      "id": "source_t_reopen",
+      "url": "https://mosteirojeronimos.torrebelem.gov.pt/post/publicacoes-4",
+      "sourceLocation": "Reabertura da Torre de Belém, 26. mai 2026: PRR, bevaring, annonsert besøksstart 27. mai.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Forvalterens daterte kunngjøring, faktisk HTTP 200.",
+      "limitations": "Historisk kunngjøring, ikke uavhengig kontroll av at dagens besøk er mulig."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_belem_port_power",
+      "claim": "Belém-tårnet er et byggverk fra Manuel Is regjering med historisk havnevernsfunksjon og manuelinsk arkitektur i en by preget av sjøhandel og slavehandel.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1490-tallet",
+          "end": "1520",
+          "precision": "period",
+          "rationale": "João IIs initiativ, Manuel Is kongelige byggearbeid, 1512-regulering og tårnets byggeperiode."
+        },
+        "startPoint": "João II tok initiativ til vern av innseilingen til Lisboa.",
+        "endPoint": "Francisco de Arruda tegnet tårnet som ble bygd omkring 1514–1520.",
+        "breaks": [
+          "Manuel I videreførte havnevernprosjektet.",
+          "Manuel Is bestemmelse fra 1512 gjorde Lisboa til et sentralt sted for innførsel av mennesker slavegjort i Afrika.",
+          "Tårnet fikk en sammensatt bygning med høy tårnform og lav bastion."
+        ],
+        "continuities": [
+          "Tejo som maritim handelsvei.",
+          "Kongelig patronasje og voksende kontakt med andre regioner."
+        ],
+        "sourceIds": [
+          "source_t_operator",
+          "source_t_register",
+          "source_t_unesco",
+          "source_t_rossio"
+        ]
+      },
+      "actors": [
+        {
+          "name": "João II og Manuel I",
+          "roleOrInterest": "Tidligere initiativ og senere kongelig oppføring.",
+          "powerPosition": "Monarker og myndighet over byens havnevern.",
+          "sourceIds": [
+            "source_t_operator",
+            "source_t_register"
+          ]
+        },
+        {
+          "name": "Francisco de Arruda",
+          "roleOrInterest": "Arkitekt for tårnet.",
+          "powerPosition": "Arkitektonisk fagansvar under kongelig patronasje.",
+          "sourceIds": [
+            "source_t_register"
+          ]
+        },
+        {
+          "name": "Mennesker slavegjort i Afrika",
+          "roleOrInterest": "Tvunget inn i handels- og samfunnsstrukturer i Lisboa.",
+          "powerPosition": "Underlagt tvang og utnyttelse, uten samme kontroll over egne liv som kronen eller handelsaktørene.",
+          "sourceIds": [
+            "source_t_rossio"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Det kongelige monumentets representasjon av maritim makt må leses sammen med den dokumenterte menneskelige kostnaden i byens handelsliv; ikke en påstand om direkte administrasjon av handelen ved tårnet.",
+        "sourceIds": [
+          "source_t_operator",
+          "source_t_register",
+          "source_t_unesco",
+          "source_t_rossio"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_t_operator",
+          "source_t_register",
+          "source_t_unesco",
+          "source_t_rossio"
+        ],
+        "comparison": "Forvalter og register beskriver havnevernet, UNESCO understreker minnet om Vasco da Gamas ekspedisjon; Caldeiras forskning gir uavhengig belegg for Lisboas rolle i slavehandelen.",
+        "contradictionsOrSilences": "Registeret beskriver tårnets byggefase omtrent 1514–1520. Forskningen om slavehandel gjelder byen og havneområdet generelt.",
+        "conclusionLimits": "Skill byggets konkret dokumenterte funksjon fra bredere kolonihistorie og ikke hevde at tårnet var et slavehandelskontor."
+      },
+      "comparativeScale": {
+        "localFinding": "Tårnformen, den lavere bastionen og fremmede dekorative motiver er fysiske spor etter tidlig moderne arkitektur.",
+        "widerContext": "Stedet er knyttet til politisk myndighet og et sammenvevd maritimt handelsnettverk med både frivillig og tvungen mobilitet.",
+        "scale": "national",
+        "sourceIds": [
+          "source_t_operator",
+          "source_t_register",
+          "source_t_unesco",
+          "source_t_rossio"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kongelige byggeinitiativ førte til tårnet; havnens vekst og slavehandelen var uavhengig dokumenterte kontekstforhold. Ingen påstand om at slavehandelen alene finansierte eller forklarte bygget.",
+        "alternativeExplanations": [
+          "Kongelig prestisje og minne om sjøreiser bidro til monumentets symbolikk.",
+          "Havnebyens betydning lå bak det bredere kongelige verninitiativet."
+        ],
+        "uncertainty": "Eksakt byggeferdigstillelse og direkte finansieringsfordeling er ikke kontrollert.",
+        "sourceIds": [
+          "source_t_operator",
+          "source_t_register",
+          "source_t_unesco",
+          "source_t_rossio"
+        ]
+      }
+    },
+    {
+      "id": "case_belem_conservation_layers",
+      "claim": "Belém-tårnets synlige uttrykk har blitt endret gjennom restaurering og offentlig kulturminnevern, senest ved det dokumenterte bevaringsprosjektet i 2026.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1800-tallet",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "1800-talls restaurering, nasjonalt vern, UNESCO-innskriving og PRR-arbeid."
+        },
+        "startPoint": "På 1800-tallet ble parapeter og dekorative deler restaurert.",
+        "endPoint": "Forvalter kunngjorde gjenåpning i mai 2026 etter bevaringsarbeidet.",
+        "breaks": [
+          "Nasjonalt monument fra 1907.",
+          "Verdensarv sammen med klosteret i 1983.",
+          "Konservering og restaurering gjennom PRR og kunngjort tidsbestemt besøk i 2026."
+        ],
+        "continuities": [
+          "Det historiske monumentet står fortsatt på sitt historiske sted.",
+          "Steinarkitektur og dekor formidler eldre byggekunst, samtidig som deler er restaurert."
+        ],
+        "sourceIds": [
+          "source_t_register",
+          "source_t_operator",
+          "source_t_unesco",
+          "source_t_reopen"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Portugisiske kulturminnemyndigheter",
+          "roleOrInterest": "Dokumenterer og klassifiserer monumentet.",
+          "powerPosition": "Statlig vern og dokumentasjonsmyndighet.",
+          "sourceIds": [
+            "source_t_register",
+            "source_t_operator"
+          ]
+        },
+        {
+          "name": "UNESCO",
+          "roleOrInterest": "Innlemmet monumentkomplekset i verdensarvlisten.",
+          "powerPosition": "Internasjonal kulturminneklassifisering.",
+          "sourceIds": [
+            "source_t_unesco"
+          ]
+        },
+        {
+          "name": "Monumentforvalteren",
+          "roleOrInterest": "Kunngjorde gjennomført bevaring og planlagt gjenåpning.",
+          "powerPosition": "Forvaltning, offentlig formidling og besøksordninger.",
+          "sourceIds": [
+            "source_t_reopen"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Forvalteren framhevet hensynet til både autentisitet, utsatt bevaringsmiljø og mottak av besøkende. Kildene fastslår ikke hvor mye historisk materiale ble endret i hvert parti.",
+        "sourceIds": [
+          "source_t_register",
+          "source_t_operator",
+          "source_t_unesco",
+          "source_t_reopen"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_t_register",
+          "source_t_operator",
+          "source_t_unesco",
+          "source_t_reopen"
+        ],
+        "comparison": "Registeret dokumenterer nyere restaureringer, UNESCO klassifisering og forvalterens daterte nyhet forklarer formålet med 2026-arbeidet.",
+        "contradictionsOrSilences": "Ingen oppmålt sammenligning av alle originalsteiner eller uavhengig verifisering av nåværende besøkstilgjengelighet.",
+        "conclusionLimits": "Ikke beskrive alt som uforandret 1500-talls arkitektur; skill kunngjort gjenåpning fra aktuell fysisk adgang."
+      },
+      "comparativeScale": {
+        "localFinding": "Parapeter, steindekor og tårnets sammensatte form kan sammenholdes med restaureringsdokumentasjonen.",
+        "widerContext": "Vernet og verdensarvstatus illustrerer endrede rammer for historiske monumenter i nasjonal og internasjonal kulturminneforvaltning.",
+        "scale": "national",
+        "sourceIds": [
+          "source_t_register",
+          "source_t_operator",
+          "source_t_unesco",
+          "source_t_reopen"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Forvalteren knyttet bevaringsarbeidet til utsatt miljø og behovet for å ivareta autentisitet og mottak. Det gir ikke eksakt årsak til hvert restaurert parti.",
+        "alternativeExplanations": [
+          "Tidligere restaureringsideal påvirket monumentets form.",
+          "Miljø og værforhold begrunnet nyere bevaringsinnsats."
+        ],
+        "uncertainty": "Materialenes nøyaktige alder og dagens åpningstilstand er ikke målt.",
+        "sourceIds": [
+          "source_t_register",
+          "source_t_operator",
+          "source_t_unesco",
+          "source_t_reopen"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Det eksisterende tårnet og bastionen omfatter historisk arkitektur og dokumenterte restaurerte detaljer.",
+    "originalSiteRelationship": "Dette er det historiske byggverket i Belém, ikke en replika, og det er ikke dokumentert at hele dagens uttrykk er opprinnelig.",
+    "sourceIds": [
+      "source_t_register",
+      "source_t_operator",
+      "source_t_unesco",
+      "source_t_reopen"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID, år, type, relasjoner og score beholdt. Byggeperiode og fysisk arkitektur kildekorrigert; 2026 gjenåpningskunngjøring ikke besøksbevis. Ingen aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, koblinger og episode bevart, og påstander gjennomgått. Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og fire språk. Ingen fysisk tilgang, GPS, aktiv quiz eller ny kronologi påstås."
+  }
+}
