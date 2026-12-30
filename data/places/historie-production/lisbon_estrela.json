@@ -1,0 +1,434 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_estrela",
+  "placeFile": "data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_estrela.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Historisk byområde med eldre kloster, kongelig basilika, parlament, hage og undervisningsbygning.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Nabolagets ulike historiske bygninger og hagen er separate objekter i samme bylandskap, uten ny besøksforankring.",
+    "temporalScope": {
+      "start": "1500-tallet",
+      "end": "2025",
+      "precision": "period",
+      "rationale": "Historiske perioder og dokumenterte enkelthendelser; avgrenset til stedets materielle spor."
+    },
+    "sourceIds": [
+      "source_e_convent",
+      "source_e_basilica",
+      "source_e_parliament",
+      "source_e_toponym",
+      "source_e_parish",
+      "source_e_citygarden",
+      "source_e_casa",
+      "source_e_garden"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Det eldre benediktinerklosteret, det kongelige karmelittanlegget og São Bento har forskjellige opprinnelser og gjenbrukshistorier. Jardim da Estrela viser en ny type offentlig hage, med senere kultur- og undervisningsfunksjoner og en separat klassifiseringsprosess.",
+      "caseIds": [
+        "case_estrela_convents_reuse",
+        "case_estrela_garden_education"
+      ]
+    },
+    {
+      "emneId": "em_his_byhistorie_stedsendring_bydannelse_og_urban_morfologi",
+      "siteSpecificRationale": "Det eldre benediktinerklosteret, det kongelige karmelittanlegget og São Bento har forskjellige opprinnelser og gjenbrukshistorier. Jardim da Estrela viser en ny type offentlig hage, med senere kultur- og undervisningsfunksjoner og en separat klassifiseringsprosess.",
+      "caseIds": [
+        "case_estrela_convents_reuse",
+        "case_estrela_garden_education"
+      ]
+    },
+    {
+      "emneId": "em_his_byhistorie_stedsendring_klasse_segregasjon_og_offentlige_rom",
+      "siteSpecificRationale": "Jardim da Estrela viser en ny type offentlig hage, med senere kultur- og undervisningsfunksjoner og en separat klassifiseringsprosess.",
+      "caseIds": [
+        "case_estrela_garden_education"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_e_convent",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=9899767",
+      "sourceLocation": "Património Cultural, note Igreja e antigo Convento de Nossa Senhora da Estrela; 1572, 1615, 1755, 1797, 1817.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte offentlig originalkilde HTTP200, kontrollert og lagret i privat kildepakke.",
+      "limitations": "Kildens 1572 vs CML 1571; bruk kun 1500-tallet. Ikke nåværende sykehusadgang."
+    },
+    {
+      "id": "source_e_basilica",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=71146",
+      "sourceLocation": "Património Cultural, note Basílica da Estrela; D Maria I, Mateus Vicente, Reinaldo Manuel, arkitekturelementer og skulpturer.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte offentlig originalkilde HTTP200, kontrollert og lagret i privat kildepakke.",
+      "limitations": "Basilika og karmelittkloster er et eget anlegg, ikke eldre benediktinerkloster."
+    },
+    {
+      "id": "source_e_parliament",
+      "url": "https://app.parlamento.pt/comunicar/Artigo.aspx?ID=590",
+      "sourceLocation": "Assembleia da República, Evolução da Fachada: oppføring fra 1598, virksomhet 1615, sekulære funksjoner og to kamre fra 1834.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte offentlig originalkilde HTTP200, kontrollert og lagret i privat kildepakke.",
+      "limitations": "Parlamentets historie, ikke adgang eller sikkerhetsopplysninger."
+    },
+    {
+      "id": "source_e_toponym",
+      "url": "https://revelar.lisboa.pt/explorar/toponimia/lista/ficha/praca-da-estrela?cHash=354cc5eba118749e979978e37b878716",
+      "sourceLocation": "CML Toponímia, Praça da Estrela; to klostre, 1790 ferdigstillelse og Edital 08.06.1889.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Offisiell kilde lest via webindeks/open; direkte HTTP403, ikke lagret fulltekst.",
+      "limitations": "Offisiell page lesbar via web open; direkte HTTP403. Motstrid 1571/1572 avgrenset."
+    },
+    {
+      "id": "source_e_parish",
+      "url": "https://jf-estrela.pt/index.php/comunidade/locais-a-visitar/1-jardim-da-estrela",
+      "sourceLocation": "Junta de Freguesia Estrela, Jardim da Estrela: 1842, åpnet 03.04.1852, engelsk hageform, dam og coreto 1936.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte offentlig originalkilde HTTP200, kontrollert og lagret i privat kildepakke.",
+      "limitations": "Dagens åpningstider ikke kontrollert og ikke tatt inn."
+    },
+    {
+      "id": "source_e_citygarden",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/ambiente/arvoredo_jardins_parques_publicos_lisboa.pdf#page=110",
+      "sourceLocation": "CML Arvoredo, jardins e parques públicos de Lisboa, Jardim da Estrela, PDF s.110; arbeidet gjenopptatt 1850, Jean Bonnard og João Francisco, åpnet 1852.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Offisiell kilde lest via webindeks/open; direkte HTTP403, ikke lagret fulltekst.",
+      "limitations": "Direkte PDF 403; offisiell sideindeks og separat CML planrapport PDF s.31 samsvarer. Ingen besøkspåstand."
+    },
+    {
+      "id": "source_e_casa",
+      "url": "https://www.lisboa.pt/cidade-informa/noticias/arquivo/detalhe/casa-do-jardim-da-estrela-reabre-como-um-teatro-em-cada-bairro",
+      "sourceLocation": "CML nyhet om Casa do Jardim da Estrela, tidligere Escola Froebel, José Luiz Monteiro 1882, ny kulturbruk september 2023.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Offisiell kilde lest via webindeks/open; direkte HTTP403, ikke lagret fulltekst.",
+      "limitations": "Offisiell nyhet lesbar i webindeks, bekreftet av CML ettårsmarkering (24.09.2023). Ikke påstand om dagens program eller åpning."
+    },
+    {
+      "id": "source_e_garden",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=33227418",
+      "sourceLocation": "Património Cultural, Jardim Guerra Junqueiro; Despacho 23.04.2025 og Anúncio 158/2025; Em Vias de Classificação.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte offentlig originalkilde HTTP200, kontrollert og lagret i privat kildepakke.",
+      "limitations": "Prosedyrestart; ikke endelig klassifisering."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_estrela_convents_reuse",
+      "claim": "Det eldre benediktinerklosteret, det kongelige karmelittanlegget og São Bento har forskjellige opprinnelser og gjenbrukshistorier.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1500-tallet",
+          "end": "1889",
+          "precision": "period",
+          "rationale": "Kildene dokumenterer de oppførte tidspunktene; ikke presis stiftelsesdato for hele bydelen."
+        },
+        "startPoint": "Benediktinerklosteret Nossa Senhora da Estrela ble etablert på 1500-tallet.",
+        "endPoint": "Navnet Praça da Estrela ble fastsatt i 1889.",
+        "breaks": [
+          "São Bento i funksjon 1615",
+          "Jordskjelv 1755",
+          "D Maria I basilika fullført 1790",
+          "Eldre kloster overtatt av staten 1797",
+          "Parlament i São Bento 1834"
+        ],
+        "continuities": [
+          "Klosterbygninger og Estrela-navnet som dokumenterte historiske spor."
+        ],
+        "sourceIds": [
+          "source_e_convent",
+          "source_e_basilica",
+          "source_e_parliament",
+          "source_e_toponym"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Frei Plácido de Vila-Lobos",
+          "roleOrInterest": "Igangsatte eldre kloster",
+          "powerPosition": "Benediktinerabbed",
+          "sourceIds": [
+            "source_e_convent"
+          ]
+        },
+        {
+          "name": "Dronning Maria I",
+          "roleOrInterest": "Løfte om et nytt helligdomsanlegg",
+          "powerPosition": "Kongelig initiativ",
+          "sourceIds": [
+            "source_e_basilica"
+          ]
+        },
+        {
+          "name": "Mateus Vicente de Oliveira og Reinaldo Manuel",
+          "roleOrInterest": "Arkitektonisk utførelse",
+          "powerPosition": "Arkitekter",
+          "sourceIds": [
+            "source_e_basilica"
+          ]
+        },
+        {
+          "name": "Portugals parlament",
+          "roleOrInterest": "Flyttet to kamre til São Bento",
+          "powerPosition": "Statens institusjoner",
+          "sourceIds": [
+            "source_e_parliament"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Statlig overtakelse, nye militære funksjoner og parlamentets innflytting viser forhandling mellom tidligere religiøs eiendom og sekulære institusjoner.",
+        "sourceIds": [
+          "source_e_convent",
+          "source_e_basilica",
+          "source_e_parliament",
+          "source_e_toponym"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_e_convent",
+          "source_e_basilica",
+          "source_e_parliament",
+          "source_e_toponym"
+        ],
+        "comparison": "Nasjonalt register identifiserer forskjellige religiøse anlegg; parlamentets historikk dokumenterer 1834; kommunal toponymi forklarer 1790 og 1889.",
+        "contradictionsOrSilences": "1571/1572 er motstridende opplysninger, derfor bare 1500-tallet. Ingen påstand om eksakte adgangsforhold eller at samme kloster ble både basilika og parlament.",
+        "conclusionLimits": "Historiske opplysninger er stedsspesifikke og beviser ikke fysisk adgang, GPS eller nåværende forhold."
+      },
+      "comparativeScale": {
+        "localFinding": "Tre separate religiøse anlegg fikk ulike funksjoner; de kan ikke omtales som én bygning.",
+        "widerContext": "Portugals omforming av religiøse institusjoner og sekulær statsforvaltning på 1800-tallet.",
+        "scale": "national",
+        "sourceIds": [
+          "source_e_convent",
+          "source_e_basilica",
+          "source_e_parliament",
+          "source_e_toponym"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Dokumenterte endringer i institusjoner og bygninger kan følges kronologisk uten å anta en enkelt årsaksmodell.",
+        "alternativeExplanations": [
+          "Kongelige byggeprosjekter, jordskjelvskader og statlig ombruk hadde forskjellige bakgrunner."
+        ],
+        "uncertainty": "1571/1572 er motstridende opplysninger, derfor bare 1500-tallet. Ingen påstand om eksakte adgangsforhold eller at samme kloster ble både basilika og parlament.",
+        "sourceIds": [
+          "source_e_convent",
+          "source_e_basilica",
+          "source_e_parliament",
+          "source_e_toponym"
+        ]
+      }
+    },
+    {
+      "id": "case_estrela_garden_education",
+      "claim": "Jardim da Estrela viser en ny type offentlig hage, med senere kultur- og undervisningsfunksjoner og en separat klassifiseringsprosess.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1842",
+          "end": "2025",
+          "precision": "period",
+          "rationale": "Kildene dokumenterer de oppførte tidspunktene; ikke presis stiftelsesdato for hele bydelen."
+        },
+        "startPoint": "Arbeidet med Passeio da Estrela startet 1842.",
+        "endPoint": "Åpnet særskilt nasjonal verneklassifiseringsprosedyre i 2025.",
+        "breaks": [
+          "Planting 1850",
+          "Park åpnet 1852",
+          "Escola Froebel bygning 1882",
+          "Coreto flyttet 1936",
+          "Gjenåpnet kulturhus2023",
+          "Klassifiseringsprosess2025"
+        ],
+        "continuities": [
+          "Romantisk hageform, stier og hagens historiske bygninger."
+        ],
+        "sourceIds": [
+          "source_e_parish",
+          "source_e_citygarden",
+          "source_e_casa",
+          "source_e_garden"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Bernardo da Costa Cabral",
+          "roleOrInterest": "Parkinitiativ",
+          "powerPosition": "Statsmann og offentlig initiativ",
+          "sourceIds": [
+            "source_e_citygarden"
+          ]
+        },
+        {
+          "name": "Jean Bonnard og João Francisco",
+          "roleOrInterest": "Hagebeplantning",
+          "powerPosition": "Faglig arbeid",
+          "sourceIds": [
+            "source_e_citygarden"
+          ]
+        },
+        {
+          "name": "José Luiz Monteiro",
+          "roleOrInterest": "Tegnet Froebel-bygning",
+          "powerPosition": "Arkitekt",
+          "sourceIds": [
+            "source_e_casa"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Kulturbruk av tidligere Froebel-bygning",
+          "powerPosition": "Kommunal forvaltning",
+          "sourceIds": [
+            "source_e_casa"
+          ]
+        },
+        {
+          "name": "Património Cultural",
+          "roleOrInterest": "Åpnet klassifiseringsprosess",
+          "powerPosition": "Nasjonal verneforvaltning",
+          "sourceIds": [
+            "source_e_garden"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Politisk uro avbrøt arbeidene med hagen; senere kulturbruk og klassifiseringsprosess gjelder forskjellige beslutninger om det offentlige rommet.",
+        "sourceIds": [
+          "source_e_parish",
+          "source_e_citygarden",
+          "source_e_casa",
+          "source_e_garden"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_e_parish",
+          "source_e_citygarden",
+          "source_e_casa",
+          "source_e_garden"
+        ],
+        "comparison": "Kommunalt hageinventar og freguesia dokumenterer historisk hage; kommunalt kulturhusbelegg beskriver ombruk; nasjonal registeroppføring dokumenterer bare åpnet prosess.",
+        "contradictionsOrSilences": "Klassifiseringsprosess er ikke endelig vern. Ingen påstand om parkåpningstider, nåværende arrangement eller publikumsadgang.",
+        "conclusionLimits": "Historiske opplysninger er stedsspesifikke og beviser ikke fysisk adgang, GPS eller nåværende forhold."
+      },
+      "comparativeScale": {
+        "localFinding": "Hage, coreto og Froebel-bygning er dokumenterte historiske lag.",
+        "widerContext": "Utvikling av romantiske byparker, småbarnsundervisning og kulturtilbud i Lisboa.",
+        "scale": "national",
+        "sourceIds": [
+          "source_e_parish",
+          "source_e_citygarden",
+          "source_e_casa",
+          "source_e_garden"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Dokumenterte endringer i institusjoner og bygninger kan følges kronologisk uten å anta en enkelt årsaksmodell.",
+        "alternativeExplanations": [
+          "Offentlig grøntanlegg og undervisningsbygning har ulike tidsskalaer og institusjonelle formål."
+        ],
+        "uncertainty": "Klassifiseringsprosess er ikke endelig vern. Ingen påstand om parkåpningstider, nåværende arrangement eller publikumsadgang.",
+        "sourceIds": [
+          "source_e_parish",
+          "source_e_citygarden",
+          "source_e_casa",
+          "source_e_garden"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Basilika, hageanlegg, coreto og tidligere Froebel-bygning er dokumenterte materielle spor.",
+    "originalSiteRelationship": "Nabolagets ulike historiske bygninger og hagen er separate objekter i samme bylandskap, uten ny besøksforankring.",
+    "sourceIds": [
+      "source_e_basilica",
+      "source_e_parish",
+      "source_e_casa",
+      "source_e_garden"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID gjennomgått; ingen ny aktiv kronologi eller Story-oppføring."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; kildebaserte readiness-spørsmål i stedspakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID gjennomgått, ingen ny aktiv kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og eksisterende Story-ID beholdt. Ingen ny aktiv quiz/kronologi, fysisk adgang eller GPS påstått."
+  }
+}
