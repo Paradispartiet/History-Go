@@ -113,7 +113,7 @@ test('verified SNL batch 2 resolves canonical places and keeps both surface load
   assert.equal(new Set(Object.values(expected)).size,30);
   for(const path of ['index.html','profile.html']){
     const html=read(path);
-    assert.match(html,/js\/place-snl-links\.js\?v=20261230-v6/);
+    assert.match(html,/js\/place-snl-links\.js\?v=20261230-v7/);
     assert.ok(html.indexOf('js/place-snl-links.js')<html.indexOf('js/ui/personal-collection-v1.js'));
   }
 });
@@ -152,6 +152,15 @@ test('SNL batch 6 exactly resolves the documented canonical place IDs',()=>{
     assert.equal(window.HGPlaceSnlLinks.get(id),url,id);
   }
   assert.equal(new Set(batch.links.map(row=>row.url)).size,27);
+});
+test('SNL batch 7 exactly resolves the documented canonical place IDs',()=>{
+  const batch=JSON.parse(read('docs/collections/place-snl-link-batch-07.json'));
+  assert.equal(batch.links.length,37);
+  for(const {id,url} of batch.links){
+    assert.ok(places.some(place=>place.id===id),id);
+    assert.equal(window.HGPlaceSnlLinks.get(id),url,id);
+  }
+  assert.equal(new Set(batch.links.map(row=>row.url)).size,37);
 });
 test('railway and castle collectors exclude unrelated similarly named places',()=>{
   assert.equal(rows('jernbane').length,40);
