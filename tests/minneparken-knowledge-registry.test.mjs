@@ -68,3 +68,22 @@ test('Knowledge registration alone cannot activate quiz or Story before release 
     assert.ok(history.review.notes.includes('slutt'));
   }
 });
+
+test('Minneparken full Fagverk distinguishes indirect archaeological evidence and later conservation',()=>{
+  const p=read('data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_11/minneparken_gamlebyen.json');
+  const f=p.fagverk;
+  assert.equal(f.level,'full');
+  assert.equal(f.status,'curated');
+  assert.ok(f.article.join(' ').trim().split(/\s+/u).length>=400);
+  assert.equal(f.lenses.length,5);
+  assert.equal(f.guiding_questions.length,6);
+  assert.ok(f.observable_traces.length>=3);
+  assert.match(f.article.join(' '),/gateløpet er en arkeologisk slutning basert på indirekte spor/);
+  assert.match(f.article.join(' '),/rekonstruert over kulverttaket i 1930–31/);
+  const links=read('data/lesespor/oslo/lesespor_oslo_historie.json').items.filter(x=>x.place_ids?.includes(ID));
+  assert.equal(links.length,6);
+  assert.equal(new Set(links.map(x=>x.url)).size,6);
+  assert.ok(f.source_urls.every(url=>p.externalLinks.some(x=>x.url===url)));
+  const runtime=read('data/runtime/lesespor-all.json').filter(x=>x.place_ids?.includes(ID));
+  assert.deepEqual(runtime.map(x=>x.id).sort(),links.map(x=>x.id).sort());
+});
