@@ -153,3 +153,25 @@ test('CC BY 3.0 original must expose exact terms and reject mismatched attributi
  ]) assert.equal(viewerCredit({...lisbonPrincipe,frontImageMeta:{...meta,...patch}},'frontImage'),null,JSON.stringify(patch));
  assert.equal(viewerCredit(lisbonPrincipe,'frontImage','https://history.invalid/other.webp'),null);
 });
+
+// Verified Camões portrait (Haydn Blackey), distinct exact CC BY-SA 2.0 terms.
+const lisbonCamoes = JSON.parse(fs.readFileSync('data/places/litteratur/europe/portugal/lisbon/places_lisbon_litteratur/lisbon_praca_luis_de_camoes.json','utf8'));
+test('CC BY-SA 2.0 original exposes exact licence terms and rejects mismatched attribution',()=>{
+ const meta=lisbonCamoes.frontImageMeta;
+ assert.equal(meta.license,'CC BY-SA 2.0');
+ assert.equal(meta.licenseUrl,'https://creativecommons.org/licenses/by-sa/2.0/');
+ const c=viewerCredit(lisbonCamoes,'frontImage');
+ assert.ok(c,'Missing exact CC BY-SA 2.0 original and licence links');
+ assert.equal(c.source,new URL(meta.sourcePage).href);
+ assert.equal(c.licenseUrl,meta.licenseUrl);
+ assert.equal(c.license,meta.license);
+ assert.equal(c.transformation,meta.transformation);
+ for(const patch of [
+   {licenseUrl:'https://creativecommons.org/licenses/by/2.0/'},
+   {licenseUrl:meta.licenseUrl+'?fake=1'},
+   {sourcePage:'https://commons.wikimedia.org.evil.example/wiki/File:Fake.jpg'},
+   {sourcePage:meta.sourcePage+'?fake=1'}, {assetType:'illustration'},
+   {creator:''}, {credit:'unrelated'}, {transformation:''}
+ ]) assert.equal(viewerCredit({...lisbonCamoes,frontImageMeta:{...meta,...patch}},'frontImage'),null,JSON.stringify(patch));
+ assert.equal(viewerCredit(lisbonCamoes,'frontImage','https://history.invalid/other.webp'),null);
+});
