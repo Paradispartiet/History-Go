@@ -1981,7 +1981,8 @@ body.hg-app #locationPickerModal .hg-location-close{
 }
 /* Portraitless records must occupy the full grid, not its 64px image track.
    A zoom wrapper, when present, remains before the metadata. */
-.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person-meta:first-child {
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person-meta:first-child,
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person.is-portrait-unavailable .pc-person-meta {
   grid-column: 1 / -1;
 }
 .hg-popup.placecard-round-popup .pc-round-popup-people .pc-person-img {
@@ -2038,4 +2039,8 @@ body.hg-app #locationPickerModal .hg-location-close{
     width: 54px;
     height: 54px;
   }
+}
+
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person.is-portrait-unavailable > :not(.pc-person-meta) {
+  display: none !important;
 }

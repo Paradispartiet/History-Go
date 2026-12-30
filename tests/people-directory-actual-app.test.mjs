@@ -50,6 +50,8 @@ test('actual Bjørvika People directory keeps each person readable and opens the
      });
      assert.ok(geo.meta>=geo.row-(geo.hasImage?94:8)&&geo.overflow<=1,JSON.stringify(geo));
      if(view.mobile) assert.ok(geo.height<240,JSON.stringify(geo));
+     const broken=await modal.locator('.pc-person-img').evaluateAll(imgs=>imgs.filter(img=>img.complete&&img.naturalWidth===0).every(img=>img.closest('.pc-person').classList.contains('is-portrait-unavailable')));
+     assert.ok(broken,'failed portraits are hidden and full-width text remains');
      await page.screenshot({path:'people-directory-actual-'+view.width+'.png'});
      const target=modal.locator('[data-person="ellen_de_vibe"]');
      if(view.mobile)await target.tap();else await target.click();

@@ -5,7 +5,7 @@ const people = JSON.parse(fs.readFileSync("data/runtime/place-open/bjorvika.json
 const art = "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#b39873"/></svg>');
 // Real popup renderer, canonical IDs/descriptions and CSS. The photo is a
 // geometry fixture; no image ownership or portrait validity is inferred.
-const html = people.map(p=>`<button class="pc-person" data-person="${p.id}">${p.id==="kjetil_traedal_thorsen"||p.image?`<img src="${art}" class="pc-person-img" alt="">`:""}<div class="pc-person-meta"><div class="pc-person-name-row"><span class="pc-person-name">${p.name}</span><span class="pc-person-year">${p.year||""}</span></div><div class="pc-person-desc">${p.desc||""}</div></div></button>`).join("");
+const html = people.map(p=>`<button class="pc-person" data-person="${p.id}">${p.id==="kjetil_traedal_thorsen"||p.image?`<img src="${p.id==="haakon_nyhuus"?"data:image/png;base64,broken":art}" class="pc-person-img" alt="">`:""}<div class="pc-person-meta"><div class="pc-person-name-row"><span class="pc-person-name">${p.name}</span><span class="pc-person-year">${p.year||""}</span></div><div class="pc-person-desc">${p.desc||""}</div></div></button>`).join("");
 for(const [name,engine] of [["chromium",chromium],["webkit",webkit]].filter(([name])=>!process.env.HG_PEOPLE_CHROMIUM_ONLY||name==="chromium")){
  const browser=await engine.launch({headless:true,...(name==="chromium"&&process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN,args:["--no-sandbox"]}:{})});
  try{
@@ -22,6 +22,9 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]].filter(([na
    await modal.waitFor({state:"visible"});
    await page.waitForTimeout(300);
    assert.equal(await modal.locator("button[data-person]").count(),people.length);
+   const broken=modal.locator('[data-person="haakon_nyhuus"]');
+   await broken.locator('.pc-person-img').waitFor({state:"hidden"});
+   assert.ok(await broken.evaluate(n=>n.classList.contains("is-portrait-unavailable")&&n.querySelector(".pc-person-meta").getBoundingClientRect().width>=n.getBoundingClientRect().width-6));
    const geo=await modal.evaluate(el=>{
     const r=n=>n.getBoundingClientRect();
     const no=el.querySelector('[data-person="ellen_de_vibe"]');
