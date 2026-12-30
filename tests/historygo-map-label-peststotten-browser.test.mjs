@@ -86,7 +86,7 @@ test('Peststøtten and Gamle Deichman remain separately tappable in the real app
             },{id,art},{timeout:30000});
             await page.waitForFunction(()=>!window.HGMap.getMap().isMoving(),null,{timeout:15000});
             await page.waitForTimeout(800);
-            const hit=await page.evaluate(({street,id})=>{
+            const probe=()=>page.evaluate(({street,id})=>{
               const map=window.HGMap.getMap(), c=map.getCanvas().getBoundingClientRect(),
                 point=map.project([street.lon,street.lat]), x=c.left+point.x,y=c.top+point.y,
                 art=document.querySelector('.hg-place-detail-marker[data-place-id="'+id+'"]'),
@@ -94,14 +94,38 @@ test('Peststøtten and Gamle Deichman remain separately tappable in the real app
               const rect = node => { const r=node?.getBoundingClientRect();return r?{left:r.left,top:r.top,right:r.right,bottom:r.bottom}:null; };
               const stack=document.elementsFromPoint(x,y).slice(0,6).map(n=>({tag:n.tagName,id:n.id,cls:String(n.getAttribute('class')||''),placeId:n.closest('[data-place-id]')?.dataset?.placeId||null}));
               return {x,y,pointHit:el?.closest?.('[data-place-id]')?.dataset?.placeId||null,
+                styleControlHit:!!el?.closest?.('.hg-map-style-toggle'),
+                zoom:map.getZoom(),
                 stack, viewport:{width:innerWidth,height:innerHeight},canvas:rect(map.getCanvas()),footer:rect(document.querySelector('.app-footer')),header:rect(document.querySelector('.site-header')),
                 insideArt:!!a&&x>=a.left&&x<=a.right&&y>=a.top&&y<=a.bottom,
                 outsideCanvas:x<c.left||x>c.right||y<c.top||y>c.bottom};
             },{street,id});
-            assert.equal(hit.insideArt,false,'Neighbor anchor intersects actual Peststøtten hitbox');
-            assert.equal(hit.outsideCanvas,false,'Neighbor anchor outside real map viewport');
-            assert.notEqual(hit.pointHit,id,'Neighbor anchor is covered by artwork hit target');
+            let hit=await probe();
+            // Prove the original, unchanged camera does not put the neighbor
+            // in the illustration's hitbox, even if a fixed map control
+            // happens to cover that geographic point on a short display.
+            const assertSeparate = hit => {
+              assert.equal(hit.insideArt,false,'Neighbor anchor intersects actual Peststøtten hitbox');
+              assert.equal(hit.outsideCanvas,false,'Neighbor anchor outside real map viewport');
+              assert.notEqual(hit.pointHit,id,'Neighbor anchor is covered by artwork hit target');
+              assert.ok(Math.abs(hit.zoom-zoom)<0.001,'Camera zoom changed');
+            };
+            assertSeparate(hit);
             console.log('ACTUAL_ADJACENT_NEIGHBOR_HIT_PROBE',view.tag,zoom,JSON.stringify(hit));
+            if (hit.styleControlHit) {
+              // The fixed style toggle belongs to the real map UI and must
+              // keep its pointer area. Pan only the viewport, not place
+              // coordinates or marker layout, just as a user would.
+              assert.equal(view.tag,'mobile','Unexpected fixed control overlap on desktop');
+              await page.evaluate(()=>window.HGMap.getMap().panBy([0,80],{duration:0}));
+              await page.waitForFunction(()=>!window.HGMap.getMap().isMoving(),null,{timeout:15000});
+              await page.waitForTimeout(800);
+              hit=await probe();
+              assertSeparate(hit);
+              assert.equal(hit.styleControlHit,false,'Neighbor is still covered by map style toggle');
+              console.log('ACTUAL_ADJACENT_NEIGHBOR_AFTER_PAN',view.tag,zoom,JSON.stringify(hit));
+            }
+            assert.equal(hit.pointHit,'gamle_deichman','Projected point must hit the real neighboring marker');
             if(view.mobile)await page.touchscreen.tap(hit.x,hit.y);else await page.mouse.click(hit.x,hit.y);
             await page.waitForFunction(()=>{const card=document.getElementById('placeCard');return card?.dataset.currentPlaceId==='gamle_deichman'&&card.getAttribute('aria-hidden')!=='true';},null,{timeout:30000});
             console.log('ACTUAL_ADJACENT_NEIGHBOR_TAP_PASS',view.tag,zoom,hit);
