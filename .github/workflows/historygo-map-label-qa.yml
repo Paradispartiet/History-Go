@@ -68,6 +68,8 @@ jobs:
         run: node --test tests/historygo-map-label-waisenhuset-browser.test.mjs
       - name: Hulen Bergen and Nygardsparken actual map click tests
         run: node --test tests/historygo-map-label-hulen-bergen-browser.test.mjs
+      - name: Telenor Fornebu and Tjernsmyr real map click tests
+        run: node --test tests/historygo-map-label-telenor-fornebu-browser.test.mjs
       - name: Export regenerated map runtime
         if: always()
         uses: actions/upload-artifact@v4
