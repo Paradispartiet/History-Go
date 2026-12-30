@@ -13,12 +13,14 @@
   var MODES = new Set(Object.keys(LIST_IDS_BY_MODE));
   var renderRaf = 0;
   var renderTimer = 0;
+  var selectedMode = null;
   function normalizeMode(mode) {
     const normalized = String(mode != null ? mode : "").trim();
     return MODES.has(normalized) ? normalized : "nearby";
   }
   function getActiveMode() {
     var _a;
+    if (selectedMode !== null) return selectedMode;
     const activeMode = (_a = document.querySelector(".nearby-tab.is-active")) == null ? void 0 : _a.getAttribute("data-leftmode");
     return normalizeMode(activeMode);
   }
@@ -239,6 +241,7 @@
   function setMode(input) {
     var _a, _b, _c, _d, _e, _f, _g, _h, _i;
     const mode = normalizeMode(input);
+    selectedMode = mode;
     for (const [candidateMode, id] of Object.entries(LIST_IDS_BY_MODE)) {
       const list2 = document.getElementById(id);
       if (list2) list2.hidden = candidateMode !== mode;
