@@ -62,12 +62,16 @@
       #${SHEET_ID} .hg-social-meet-chat-head{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.18);gap:8px}
       #${SHEET_ID} .hg-social-meet-chat-layer iframe{width:100%;flex:1;min-height:420px;border:0;background:#101116}
       #${SHEET_ID} .hg-social-meet-panel{position:relative}
+      #${SHEET_ID} .hg-social-meet-chat-direct{color:#f7e2a3;font-size:12px;white-space:nowrap}
+      #${SHEET_ID} .hg-social-meet-chat-head{flex-wrap:wrap}
       #${SHEET_ID} .hg-social-meet-chat-close{min-height:40px;padding:6px 12px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:#222;color:#fff;cursor:pointer}
       @media(max-width:720px){#${SHEET_ID} .hg-social-meet-chat-layer iframe{min-height:65dvh}}
       #${SHEET_ID} .profile-social-stack{display:grid;gap:12px}
       #${SHEET_ID} .hg-social-meet-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
       #${SHEET_ID} .hg-social-meet-tab{min-height:40px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font-size:12px;font-weight:750;cursor:pointer}
       #${SHEET_ID} .hg-social-meet-tab[aria-selected="true"]{border-color:#f7e2a3;background:rgba(247,226,163,.16);color:#f7e2a3}
+      #${SHEET_ID} .hg-social-meet-friends-entry{display:grid;gap:6px}
+      #${SHEET_ID} .hg-social-meet-friends-entry p{margin:0}
       #${SHEET_ID} .hg-social-meet-find{min-height:42px;border:1px solid rgba(247,226,163,.55);border-radius:12px;background:#f7e2a3;color:#241a0d;font-weight:800;cursor:pointer}
       @media(max-width:520px){#${SHEET_ID} .hg-social-meet-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
       #${SHEET_ID} .section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -396,9 +400,13 @@
     return `<details class="hg-social-safety" data-hg-social-meet-safety-overview><summary>Min sikkerhetsoversikt</summary>${blocks}${reports}</details>`;
   }
 
+  function renderFriendsEntry(){
+    return '<div class="hg-social-meet-friends-entry"><button type="button" class="hg-social-meet-find" data-hg-social-meet-friends="1">Venner i AHA</button><p class="muted">Én venneliste for AHA og History Go. Vennskap deler ikke posisjon eller aktivitet automatisk.</p></div>';
+  }
+
   function renderProfileSocialContent(options){
     if (currentMode === 'unavailable') {
-      return `<section class="profile-section profile-social-stack" aria-label="Mine møter"><p class="muted" role="status">${escapeHTML(currentWarning || 'Møteoversikten er ikke tilgjengelig.')}</p>${currentCanRetry ? '<button class="hg-social-meet-find" type="button" data-hg-social-meet-retry="1">Hent møter på nytt</button>' : ''}</section>`;
+      return `<section class="profile-section profile-social-stack" aria-label="Mine møter">${renderFriendsEntry()}<p class="muted" role="status">${escapeHTML(currentWarning || 'Møteoversikten er ikke tilgjengelig.')}</p>${currentCanRetry ? '<button class="hg-social-meet-find" type="button" data-hg-social-meet-retry="1">Hent møter på nytt</button>' : ''}</section>`;
     }
     const groups = {
       pending: ['Møteforslag', sourceForStatus('pending', options), 'Ingen møteforslag akkurat nå.'],
@@ -416,6 +424,7 @@
       : '<p class="muted">For å finne folk: Åpne et sted på kartet og velg Møtes.</p>';
     return `
       <section class="profile-section knowledge-match-section profile-social-stack" id="hgSocialMeetPopupLayer" aria-label="Mine møter">
+        ${renderFriendsEntry()}
         ${findPeople}
         ${currentWarning ? `<p class="muted" role="status">${escapeHTML(currentWarning)}</p>` : ''}
         ${currentWarning && currentCanRetry ? '<button class="hg-social-meet-find" type="button" data-hg-social-meet-retry="1">Hent møter på nytt</button>' : ''}
@@ -641,26 +650,52 @@
     if (currentMode !== 'fastapi' || !safetyStatusKnown || !/^[a-f0-9-]{36}$/i.test(inviteId)) return;
     const authorized = ['accepted','completed'].flatMap(key=>sourceForStatus(key,currentOptions)).some(invite=>String(invite?.inviteId || invite?.id || '')===inviteId&&!isBlocked(invite));
     if (!authorized) return;
+    openAHAFrame({
+      label: 'Privat chat · AHA',
+      ariaLabel: 'Privat samtale i AHA Chat',
+      title: 'AHA privat chat – verifisert møtekontakt',
+      url: 'https://echonetaha.github.io/AHA-EchoNet/friend-chat.html?embed=1&meetInviteId='+encodeURIComponent(inviteId)
+    });
+  }
+
+  function openFriends(){
+    // Ordinary friendship is independently authenticated and owned by AHA.
+    // Do not pass a meeting, place, account, position, or activity identifier.
+    openAHAFrame({
+      label: 'Venner · AHA',
+      ariaLabel: 'Venner i AHA',
+      title: 'AHA venneliste og venneforespørsler',
+      url: 'https://echonetaha.github.io/AHA-EchoNet/friend-chat.html?embed=1'
+    });
+  }
+
+  function openAHAFrame({ label: heading, ariaLabel, title, url }){
     const sheet = ensureSheet();
     const panel = sheet.querySelector('.hg-social-meet-panel');
     if (!panel) return;
     panel.querySelector('.hg-social-meet-chat-layer')?.remove();
     const layer = root.document.createElement('section');
     layer.className = 'hg-social-meet-chat-layer';
-    layer.setAttribute('aria-label','Privat samtale i AHA Chat');
+    layer.setAttribute('aria-label',ariaLabel);
     const head = root.document.createElement('div');
     head.className = 'hg-social-meet-chat-head';
     const label = root.document.createElement('strong');
-    label.textContent = 'Privat chat · AHA';
+    label.textContent = heading;
     const closeButton = root.document.createElement('button');
     closeButton.type = 'button';
     closeButton.className = 'hg-social-meet-chat-close';
     closeButton.textContent = 'Tilbake til mine møter';
     closeButton.setAttribute('data-hg-social-meet-chat-close','1');
-    head.append(label,closeButton);
+    const direct = root.document.createElement('a');
+    direct.href = url;
+    direct.target = '_blank';
+    direct.rel = 'noopener noreferrer';
+    direct.className = 'hg-social-meet-chat-direct';
+    direct.textContent = 'Åpne i AHA';
+    head.append(label,direct,closeButton);
     const frame = root.document.createElement('iframe');
-    frame.title = 'AHA privat chat – verifisert møtekontakt';
-    frame.src = 'https://paradispartiet.github.io/AHA-EchoNet/friend-chat.html?embed=1&meetInviteId='+encodeURIComponent(inviteId);
+    frame.title = title;
+    frame.src = url;
     frame.referrerPolicy = 'no-referrer';
     layer.append(head,frame);
     panel.append(layer);
@@ -677,12 +712,13 @@
   }
 
   function handleClick(event){
-    const target = event.target?.closest?.('[data-hg-social-meet-open], [data-hg-social-meet-close], [data-hg-social-meet-action], [data-hg-social-meet-safety], [data-hg-social-meet-chat], [data-hg-social-meet-chat-close], [data-hg-social-meet-tab], [data-hg-social-meet-find], [data-hg-social-meet-retry], [data-hg-social-meet-more]');
+    const target = event.target?.closest?.('[data-hg-social-meet-open], [data-hg-social-meet-close], [data-hg-social-meet-action], [data-hg-social-meet-safety], [data-hg-social-meet-chat], [data-hg-social-meet-chat-close], [data-hg-social-meet-friends], [data-hg-social-meet-tab], [data-hg-social-meet-find], [data-hg-social-meet-retry], [data-hg-social-meet-more]');
     if (!target) return;
     event.preventDefault?.();
     event.stopPropagation?.();
     if (target.hasAttribute('data-hg-social-meet-close')) { close(); return; }
     if (target.hasAttribute('data-hg-social-meet-chat-close')) { target.closest('.hg-social-meet-chat-layer')?.remove(); return; }
+    if (target.hasAttribute('data-hg-social-meet-friends')) { openFriends(); return; }
     if (target.hasAttribute('data-hg-social-meet-chat')) { openChat(String(target.getAttribute('data-hg-social-meet-chat') || '')); return; }
     if (target.hasAttribute('data-hg-social-meet-safety')) { handleSafetyClick(target); return; }
     if (target.hasAttribute('data-hg-social-meet-action')) { handleStatusClick(target); return; }

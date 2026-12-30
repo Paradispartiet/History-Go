@@ -48,6 +48,17 @@ def test_list_queue_maps_staff_safe_queue_fields() -> None:
     assert params == {"state": "queued", "limit": 25}
 
 
+def test_unfiltered_moderation_queue_binds_optional_state_as_text() -> None:
+    database, connection = _database_connect(all_rows=[])
+    repository = PostgresSocialMeetModerationRepository(database)
+    repository.reconcile_queue = MagicMock()  # type: ignore[method-assign]
+
+    assert repository.list_queue(state=None, limit=25) == []
+    statement = str(connection.execute.call_args.args[0])
+    assert "cast(:state as text) is null" in statement.lower()
+    assert connection.execute.call_args.args[1]["state"] is None
+
+
 def test_get_queue_item_returns_none_for_unknown_id() -> None:
     database, _ = _database_connect(one_or_none=None)
     repository = PostgresSocialMeetModerationRepository(database)
