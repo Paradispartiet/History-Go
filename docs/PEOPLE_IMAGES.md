@@ -91,6 +91,8 @@ GitHub-hosted Actions-runneren er den autoritative nettverkskjøringen for peopl
 8. Bruk draft-PR bare etter en vellykket og ikke-tom kandidatbatch.
 9. Ingen kandidater skal godkjennes i selve workflowen; alle kandidater skal fortsatt ha `approved: false` og må gjennom manuell identitets- og lisenskontroll før apply.
 
+Kontrollerte push-bestillinger kan inneholde `source_hints` med en verifisert Wikidata-ID og opptil åtte eksakte Commons-filnavn for en person i batchen. Dette omgår søk på tvetydige navn og finner også arkivbilder med generiske filnavn. Hintene inngår bare som kandidater med `identity.status: "review"` og `approved: false`; metadata-, lisens-, bildekvalitets- og manuell identitetskontroll gjelder uendret. Manuell dispatch leser ikke gamle push-hint.
+
 Workflowen kjører DNS-/HTTP-sjekker mot npm, Wikidata og Wikimedia Commons før verktøykjeden installeres og kandidatinnhentingen starter. Ved feil stopper workflowen uten å endre kandidatfila eller opprette branch/PR, men rapport-artifactet lastes fortsatt opp for feilsøking. Når `open_draft_pr` er aktivert etter en grønn kjøring, committes bare kandidatfila og korte verifikasjonsrapporter til en `automation/people-image-candidates-<run_id>`-branch. Workflowen pusher aldri direkte til `main`, merger aldri og kjører ikke apply eller bildenedlasting.
 
 ## Stedsuavhengig apply-kontroll

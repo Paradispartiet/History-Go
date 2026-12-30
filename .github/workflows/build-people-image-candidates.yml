@@ -221,15 +221,19 @@ jobs:
 
       - name: Build people image candidates
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           mkdir -p "$REPORT_DIR"
           cp "$CANDIDATE_FILE" "$REPORT_DIR/people_image_candidates.before.json"
+          source_hint_args=()
+          if [[ "$EVENT_NAME" == "push" ]]; then source_hint_args+=(--request-source-hints); fi
           npm run people:images:candidates -- \
             --ids="${{ steps.validate_inputs.outputs.people_ids }}" \
             --limit="${{ steps.validate_inputs.outputs.limit }}" \
             --max-candidates-per-person="${{ steps.validate_inputs.outputs.max_candidates_per_person }}" \
-            --merge-existing \
+            --merge-existing "${source_hint_args[@]}" \
             2>&1 | tee "$REPORT_DIR/candidates.txt"
 
       - name: Verify people image candidate output

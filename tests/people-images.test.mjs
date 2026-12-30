@@ -215,6 +215,39 @@ for (const bad of [
 
 
 {
+  // A scoped manually supplied Commons filename can be unrelated to the
+  // label, and a verified explicit QID must bypass ambiguous name lookup.
+  const { buildCandidates } = await import('../dist/tools/people-image-pipeline.mjs');
+  const jpeg = await sharp({ create: { width: 640, height: 480, channels: 3, background: { r: 123, g: 145, b: 167 } } }).jpeg().toBuffer();
+  const dir = await fixture();
+  await withCwd(dir, async () => {
+    await writeFile('data/people/folder/array.json', JSON.stringify({ people: [{ id: 'ada', name: 'Ada' }] }));
+    const request = { source_hints: { ada: { wikidataId: 'Q2', commonsFiles: ['Archive photograph.jpg'] } } };
+    await writeFile('data/people/portrait_image_batch_request.json', JSON.stringify(request));
+    const fetcher = async url => {
+      const u = String(url);
+      if (u.includes('Q2.json')) return wikidataEntityResponse('Q2', { P31: [humanClaim()] });
+      if (u.includes('list=search')) return new Response(JSON.stringify({ query: { search: [] } }));
+      if (u.includes('upload.wikimedia.org')) return new Response(jpeg);
+      if (u.includes('Archive%20photograph.jpg')) return new Response(JSON.stringify({ query: { pages: { 1: { imageinfo: [{
+        url: 'https://upload.wikimedia.org/wikipedia/commons/a/archive.jpg', mime: 'image/jpeg', width: 640, height: 480,
+        extmetadata: { LicenseShortName: { value: 'CC BY 4.0' }, LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0/' }, Artist: { value: 'Archive' }, Credit: { value: 'Archive' } }
+      }] } } } }));
+      throw new Error('Unexpected lookup: ' + u);
+    };
+    await buildCandidates(['--ids=ada', '--limit=1', '--request-source-hints'], fetcher);
+    const out = JSON.parse(await readFile('data/people/people_image_candidates.json', 'utf8'));
+    assert.equal(out.length, 1);
+    assert.equal(out[0].wikidataId, 'Q2');
+    assert.equal(out[0].commonsFileName, 'Archive photograph.jpg');
+    assert.equal(out[0].identity.status, 'review');
+    assert.equal(out[0].approved, false);
+    await assert.rejects(buildCandidates(['--ids=other', '--limit=1', '--request-source-hints'], fetcher), /out-of-scope source hint/);
+  });
+}
+
+
+{
 {
   // A licence alone is insufficient: photos without author or credit are
   // excluded before they can invalidate a large place portrait batch.
