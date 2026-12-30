@@ -81,8 +81,11 @@ try{
       assert.ok(image.loaded,placeId+'/'+profile.name+': portrait not decoded');
       await page.locator('#placeCard').screenshot({path:out+'/'+profile.name+'-placecard.png'});
       assert.equal(await page.locator('#pcQuizCardContent li').count(),10,'QuizCard reverse must show 10 questions');
-      const flip=page.locator('#pcFrontCardFlip');
-      await flip.click({position:{x:25,y:55},timeout:15000});
+      const flip=page.locator('#placeCard .pc-photo-quiz-flip');
+      await flip.waitFor({state:'visible',timeout:15000});
+      if(profile.mobile) await flip.tap({timeout:15000});
+      else await flip.click({timeout:15000});
+
       await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),
         null,{timeout:15000});
       await page.waitForTimeout(350);
