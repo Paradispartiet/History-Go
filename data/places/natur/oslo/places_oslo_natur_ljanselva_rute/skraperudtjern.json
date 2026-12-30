@@ -113,6 +113,27 @@
       "url": "https://commons.wikimedia.org/wiki/File:Skraperudtjern_(6._januar_2021).jpg",
       "type": "reference",
       "verifiedAt": "2026-10-21"
+    },
+    {
+      "type": "source",
+      "label": "Oslo kommune – Skraperudtjern – badeplass",
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/badeplasser/skraperudtjern",
+      "lang": "nb",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "type": "source",
+      "label": "Oslo kommune, Vann- og avløpsetaten – Faktaark Ljanselva",
+      "url": "https://www.oslo.kommune.no/get-file/282670/0461f2cc16a14c4416ae968d19ad22f0cb53039c3e54f485e5244f7bbfd75217/#page=17",
+      "lang": "nb",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "type": "source",
+      "label": "Østensjø historielag – Skraperudtjern – bildebase",
+      "url": "https://ostensjo-hist.no/omeka/items/show/58667",
+      "lang": "nb",
+      "verifiedAt": "2026-12-30"
     }
   ],
   "frontImage": "bilder/places/skraperudtjern_front_portrait.webp",
@@ -165,14 +186,17 @@
   },
   "fagverk": {
     "schema": "history_go_place_fagverk_v2",
-    "level": "standard",
+    "level": "full",
     "status": "curated",
     "intro": "Skraperudtjern viser hvordan ett lite vann kan fortelle om flere epoker i Østmarka: en forsvunnet gård, sagbrukenes vannkraft og et tjern som etter hvert ble bade- og fiskeplass.",
     "article": [
       "Skraperudtjern ligger mellom Rustadsaga og Skullerudstua. Skraperudbekken kommer fra Nøklevann og renner inn i tjernet fra nord; Ljanselva går videre sørover. Denne geografien gjør tjernet til et mellomledd i vassdraget. Vannet følger samme retning i dag, men menneskenes bruk av det har skiftet med teknologi og samfunn.",
       "Skraperud var også et gårdsnavn. Oslo byleksikon knytter tjernnavnet til en nedlagt plass øst for vannet, mens Østensjø historielag beskriver en middelaldergård som ble liggende øde. Historielagets omtale av et engstykke kjøpt i 1737 viser at området inngikk i eiendom og jordbruk, ikke bare utmark.",
       "Vannfallet ovenfor tjernet drev Rustadsaga og annen virksomhet. Ved det gamle sagbruket ble stokkene skåret til bord, og sagflis havnet i bekken og tjernet. Oslo byleksikon beskriver særlig store sagflisavsetninger i nordenden. Tjernet er derfor et eksempel på hvordan en næring kunne endre bunnforholdene. Oslo Elveforum dokumenterer at vannsaga ble avløst av dampkraft i 1914, og at spinneri og kornmølle også brukte fallet.",
-      "Da bading og turbruk ble vanligere, fikk området en ny rolle. Restriksjonene ved Nøklevann gjorde Skraperudtjern viktig som badested før 1983. Dagens ferdsel på stier og langs bredden viser hvordan samme vassdrag kan romme naturvern, kulturminner og friluftsliv. Historien bør forstås ut fra konkrete kart, kildeopplysninger og synlige spor, ikke påstander om vannkvaliteten basert på utseendet alene."
+      "Da bading og turbruk ble vanligere, fikk området en ny rolle. Restriksjonene ved Nøklevann gjorde Skraperudtjern viktig som badested før 1983. Dagens ferdsel på stier og langs bredden viser hvordan samme vassdrag kan romme naturvern, kulturminner og friluftsliv. Historien bør forstås ut fra konkrete kart, kildeopplysninger og synlige spor, ikke påstander om vannkvaliteten basert på utseendet alene.",
+      "Det kommunale faktaarket for Ljanselva fra 2018 beskriver hvordan vassdraget fortsetter fra Lutvann gjennom Nøklevann og Skraperudtjern til Oslofjorden. Det oppgir et nedbørfelt på 37,6 kvadratkilometer, fordelt mellom Marka og bebygde områder. Når regn faller på skog, veger eller tak, kommer vannet til elva via ulike veier. Tjernet ligger oppstrøms flere av de mer urbane delene; for å forstå belastningen må målepunktet plasseres i riktig del av nedbørfeltet.",
+      "Faktaarket sammenfatter også undersøkelser fra 2016 og 2017. Fisk og bunndyr ga ulike vurderinger av tilstanden nederst i vassdraget. Det er en påminnelse om at vannmiljø må beskrives med flere indikatorer, ikke bare med hvor klart vannet ser ut. Undersøkelsene i dokumentet er daterte og gjelder hele elvesystemet eller angitte målestasjoner. De er ikke ferske målinger i Skraperudtjern.",
+      "Hvor mennesker møter vannet, har også betydning. Kommunen beskriver en gresslette mot nord og et terreng med bratte åser på begge sider. Det kan sammenlignes med fotografiet Østensjø historielag registrerte i mai 2009, hvor det blant annet ses fiskebrygger. Bildet gir et inntrykk av bruken ved fotograferingen, ikke en tilstandsgaranti for anleggene i dag. Kommunens badeplassinformasjon og eventuelle aktuelle måledata bør holdes atskilt fra den historiske økologiske vurderingen."
     ],
     "subject_ids": [
       "natur"
@@ -210,13 +234,31 @@
         "subject_id": "natur",
         "emne_id": "em_natur_friluftsliv_helse",
         "evidence": "Oslo byleksikon beskriver den viktige badeplassen nordvest i tjernet og endringen i 1983."
+      },
+      {
+        "id": "skraperud-nedborfelt",
+        "title": "Nedbørfelt og målested",
+        "prompt": "Hvorfor må en måling nederst i Ljanselva skilles fra en prøve i Skraperudtjern?",
+        "subject_id": "natur",
+        "emne_id": "em_natur_elver_bekker_vassdrag",
+        "evidence": "Vann- og avløpsetatens faktaark fra 2018 plasserer tjernet oppstrøms flere målesteder."
+      },
+      {
+        "id": "skraperud-indikatorer",
+        "title": "Forskjellige indikatorer",
+        "prompt": "Hvorfor kan undersøkelser av fisk og bunndyr gi forskjellige vurderinger av det samme vassdraget?",
+        "subject_id": "natur",
+        "emne_id": "em_natur_vannkvalitet_forurensning",
+        "evidence": "Faktaarket fra 2018 viser ulike vurderinger ved nedstrøms målesteder i 2016–2017."
       }
     ],
     "guiding_questions": [
       "Hvilken vei renner vannet fra Nøklevann gjennom Skraperudtjern og videre mot fjorden?",
       "Hva forteller sagflisavsetningene i nordenden om sagbrukenes tidligere drift?",
       "Hvorfor fikk Skraperudtjern navn etter en plass som nå er borte?",
-      "Hvordan endret badebruken seg da drikkevannsrestriksjonene ved Nøklevann falt bort i 1983?"
+      "Hvordan endret badebruken seg da drikkevannsrestriksjonene ved Nøklevann falt bort i 1983?",
+      "Hvorfor er et bilde av en badeplass utilstrekkelig for å dokumentere dagens badevannskvalitet?",
+      "Hva kan kart over nedbørfelt og målepunkter fortelle om betydningen av tette flater nedstrøms tjernet?"
     ],
     "concepts": [
       "vassdrag",
@@ -224,7 +266,9 @@
       "avløp",
       "vannkraft",
       "sagflisavsetning",
-      "kantsone"
+      "kantsone",
+      "målepunkt",
+      "kildekritikk"
     ],
     "observable_traces": [
       {
@@ -244,6 +288,14 @@
           "https://www.osloelveforum.org/wp-content/uploads/2023/05/LJA-foss.pdf",
           "https://www.ostensjo-hist.no/rundt_vannet/RV-artikler-pdf/rv10_a3.html"
         ]
+      },
+      {
+        "title": "Målestasjoner i riktig del av vassdraget",
+        "observation": "Følg kartet i faktaarket fra Lutvann til Fiskevollbukta, og sammenlign plasseringen av tjernet med målestasjonene i elva.",
+        "interpretation_boundary": "De eldre nedstrøms prøvene er ikke målinger av badevannet i tjernet; ikke tolk dem som dagens lokale tilstand.",
+        "source_urls": [
+          "https://www.oslo.kommune.no/get-file/282670/0461f2cc16a14c4416ae968d19ad22f0cb53039c3e54f485e5244f7bbfd75217/#page=17"
+        ]
       }
     ],
     "source_urls": [
@@ -251,8 +303,11 @@
       "https://www.osloelveforum.org/wp-content/uploads/2023/05/LJA-foss.pdf",
       "https://www.ostensjo-hist.no/kultur.html",
       "https://www.ostensjo-hist.no/rundt_vannet/RV-artikler-pdf/rv10_a3.html",
-      "https://www.skiforeningen.no/utimarka/omrader/ostmarka/steder/skraperudtjern/"
+      "https://www.skiforeningen.no/utimarka/omrader/ostmarka/steder/skraperudtjern/",
+      "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/badeplasser/skraperudtjern",
+      "https://www.oslo.kommune.no/get-file/282670/0461f2cc16a14c4416ae968d19ad22f0cb53039c3e54f485e5244f7bbfd75217/#page=17",
+      "https://ostensjo-hist.no/omeka/items/show/58667"
     ],
-    "verified_at": "2026-10-21"
+    "verified_at": "2026-12-30"
   }
 }
