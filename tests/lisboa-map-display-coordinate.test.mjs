@@ -182,5 +182,5 @@ test('Pink Street documentary source and credits are synchronized and original c
   assert.equal(p.imageMeta.isDocumentaryPhoto,true);
  }
  assert.deepEqual(payload.imageMeta,canon.imageMeta);
- assert.match(read('index.html'),/js\/app\.js\?v=[^"]*lisboa-display-coordinate-v1[^"]*criciuma-header-pt-v1044-map-credit1-muzoo-v1077"/);
+ assert.match(read('index.html'),/js\/app\.js\?v=[^"]*lisboa-display-coordinate-v1[^"]*criciuma-header-pt-v1044-map-credit1-muzoo-v1077(?:-20261230-compact-footer1)?"/);
 });
