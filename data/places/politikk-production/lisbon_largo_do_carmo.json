@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "politikk_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_largo_do_carmo",
+  "placeFile": "data/places/politikk/europe/portugal/lisbon/places_lisbon_politikk/lisbon_largo_do_carmo.json",
+  "status": "ready",
+  "primaryFunction": {
+    "statement": "Offentlig byrom med dokumentert sivil mobilisering i 1974 og stedlig nærhet til GNR-institusjonen der overføringen av makt fant sted.",
+    "placeObjectDistinction": "Selve Largo er offentlig plass, ikke kvarterets indre, kirkemuseet eller minneplaten ved Rossio. Ingen påstand om aktuell adgang eller GPS.",
+    "sourceIds": [
+      "source_largo_chiado",
+      "source_largo_a25",
+      "source_largo_aljube",
+      "source_largo_fountain"
+    ]
+  },
+  "politicsTopics": [
+    {
+      "emneId": "em_pol_makt_institusjoner",
+      "siteSpecificRationale": "Diktaturets ledelse, MFA og GNR-kvarteret dokumenterer en konkret institusjonell maktovergang, knyttet til det offentlige Largo.",
+      "evidenceChainIds": [
+        "chain_institutional_transition"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_largo_chiado",
+      "url": "https://www.e-chiado.pt/en/toponimia/largo-do-carmo/",
+      "sourceLocation": "Toponímia, historisk plass og nåværende GNR-/museumsmiljø",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "source_largo_fountain",
+      "url": "https://www.e-cultura.pt/patrimonio_item/2860",
+      "sourceLocation": "CNC kulturminnekatalog, fontene og arkitektur",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "source_largo_aljube",
+      "url": "https://www.museudoaljube.pt/2024/04/25/25-de-abril-de-1974/",
+      "sourceLocation": "25 de Abril de 1974, sivil støtte og maktoverføring",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_largo_a25",
+      "url": "https://a25abril.pt/base-de-dados-historicos/locais-de-abril/largo-do-carmo-e-quartel-do-carmo/",
+      "sourceLocation": "Largo e Quartel do Carmo, overgivelse og Spínola",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_largo_rtp",
+      "url": "https://media.rtp.pt/ashorasdecisivasdeabril/",
+      "sourceLocation": "Historisk kronologi, folkemengde og maktoverføring",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_largo_defence",
+      "url": "https://www.defesa.gov.pt/pt/defesa/organizacao/comissoes/cphm/rphm/edicoes/ANO4/62024/13/",
+      "sourceLocation": "Nuno Andrade abstract, politisk overgang",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    }
+  ],
+  "evidenceChains": [
+    {
+      "id": "chain_institutional_transition",
+      "claim": "Den offentlige plassen ble et sted for sivil mobilisering, mens den faktiske politiske maktoverføringen skjedde inne i det tilstøtende GNR-kvarteret.",
+      "stages": {
+        "institutionActor": {
+          "status": "documented",
+          "statement": "Regjeringssjef Marcelo Caetano, MFA, Salgueiro Maia, Spínola og GNR var dokumenterte institusjonelle aktører.",
+          "sourceIds": [
+            "source_largo_a25",
+            "source_largo_defence"
+          ]
+        },
+        "competenceRole": {
+          "status": "documented",
+          "statement": "Caetano ledet regjeringen, mens Spínola mottok makt på vegne av MFA; sivile viste politisk støtte i byrommet.",
+          "sourceIds": [
+            "source_largo_a25",
+            "source_largo_aljube"
+          ]
+        },
+        "ruleDecision": {
+          "status": "documented",
+          "statement": "Caetano overga makten til Spínola i det tilstøtende GNR-kvarteret, dokumentert i historisk database og fagartikkel.",
+          "sourceIds": [
+            "source_largo_a25",
+            "source_largo_defence"
+          ]
+        },
+        "resourceInstrument": {
+          "status": "not_applicable",
+          "rationale": "Saken undersøker politisk maktoverføring og offentlig minne, ikke ressursdisponering eller militær operativ kapasitet."
+        },
+        "implementation": {
+          "status": "documented",
+          "statement": "Maktoverføringen ble gjennomført i Quartel do Carmo, mens innbyggere samlet seg på Largo.",
+          "sourceIds": [
+            "source_largo_a25",
+            "source_largo_aljube",
+            "source_largo_rtp"
+          ]
+        },
+        "output": {
+          "status": "documented",
+          "statement": "Maktoverføringen markerte diktaturets fall, og den offentlige plassen kan fortsatt identifiseres ved de historiske institusjonene og fontenen.",
+          "sourceIds": [
+            "source_largo_defence",
+            "source_largo_chiado",
+            "source_largo_fountain"
+          ]
+        },
+        "outcomeEffect": {
+          "status": "documented",
+          "statement": "Hendelsene startet en politisk overgang; kildene gir ikke grunnlag for å hevde at all demokratisering var fullført på dette stedet eller at alle sivile hadde samme holdning.",
+          "sourceIds": [
+            "source_largo_defence",
+            "source_largo_chiado"
+          ]
+        }
+      }
+    }
+  ],
+  "currentVerification": {
+    "status": "PASS",
+    "checkedAt": "2026-12-30",
+    "currentClaimIds": [
+      "chain_institutional_transition"
+    ],
+    "sourceIds": [
+      "source_largo_chiado",
+      "source_largo_fountain"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen aktiv ny quizåpning; ni kildebaserte readiness-spørsmål som redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story 1974, ID, år og relasjoner bevart; direkte historiske kilder og tekst lagt til. Ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "primaryFunction"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "politicsTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "evidenceChains[0]"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "evidenceChains[0]"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "currentVerification"
+      ]
+    },
+    "F": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning; ni kildebaserte readiness-spørsmål som redaksjonell forberedelse."
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story 1974, ID, år og relasjoner bevart; direkte historiske kilder og tekst lagt til. Ingen ny aktiv kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-30",
+    "notes": "Kildebasert institusjonell maktovergang og stedets offentlige minne. Ingen detaljer om militær taktikk, målt politisk effekt, nåværende tilgang eller GPS."
+  }
+}
