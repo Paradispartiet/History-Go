@@ -68,13 +68,13 @@
   "source_files": {
     "brief": {
       "path": "data/quiz/production_briefs/naeringsliv/oslo_posthus.json",
-      "bytes": 19790,
-      "sha256": "c181f496a05bbd4c6d26e1f07010a4918ec5c83df9728f92119eb42a07e736be"
+      "bytes": 20164,
+      "sha256": "296734f608f06464e4f755329e189945874da1bd17416af961bf5137dae5f4cf"
     },
     "target": {
       "path": "data/places/naeringsliv/oslo/places_naeringsliv/oslo_posthus.json",
-      "bytes": 19399,
-      "sha256": "decd4e1239130c4eb76292a39b071f3136dafdeb4a078de3eaabfda2f88fad7c"
+      "bytes": 23617,
+      "sha256": "4cfe37b4b5078fdad1638911ab2629d7d5a43fa0124bbed0d21c4c5c6d1e3f0f"
     },
     "target_index": {
       "path": "data/places/places_index.json",
@@ -87,8 +87,8 @@
       {
         "path": "data/stories/stories_oslo_posthus.json",
         "matches": 1,
-        "selection_bytes": 1721,
-        "selection_sha256": "66a9397703ce1add06e4a4849434352aad6b0501f3d8fc4087c4343cfb08e5a3"
+        "selection_bytes": 1849,
+        "selection_sha256": "ad3ec618900a92e2b50324304cf443edb38f2f1ae6d144f22dd2e2e197469e72"
       }
     ]
   },
@@ -135,6 +135,12 @@
       "source_type": "architecture_and_reuse_project",
       "review_status": "reviewed",
       "review_note": "Brukt for Posthallen-konverteringen, publikumsfunksjoner og bevarte bygningsdeler."
+    },
+    "museum_history": {
+      "url": "https://postmuseet.no/om-norges-postmuseum/norges-postmuseums-historie",
+      "source_type": "postal_history_museum",
+      "review_status": "reviewed",
+      "review_note": "Dokumenterer museets flytting sommeren 2003 og åpning av ny utstilling i 2004."
     }
   },
   "source_review_status": "reviewed",
@@ -573,10 +579,10 @@
       "order": 16,
       "planned_phase": "middle",
       "family": "context",
-      "statement": "Hovedterminalfunksjonen sluttet i 1975, mens postkontor, direktorat og museum fortsatte til 2004, så omstillingen skjedde trinnvis.",
+      "statement": "Hovedterminalfunksjonen sluttet i 1975, andre postfunksjoner fortsatte i bygningen, og Postmuseet flyttet til Lillehammer i 2003; omstillingen skjedde trinnvis.",
       "source_ids": [
         "oslo_byleksikon",
-        "lokalhistoriewiki"
+        "museum_history"
       ],
       "source_origin": "external",
       "emne_id": "em_naering_omstilling_kriser_skift"
@@ -586,10 +592,10 @@
       "order": 17,
       "planned_phase": "middle",
       "family": "fact",
-      "statement": "Oslo byleksikon og Lokalhistoriewiki skriver at bygningen huset Sentrum postkontor, Postdirektoratet og Postmuseet til 2004.",
+      "statement": "Sentrum postkontor, Postdirektoratet og Postmuseet hadde fortsatt funksjoner etter flyttingen av hovedterminalen; Postmuseets egen historie daterer museets flytting til 2003.",
       "source_ids": [
         "oslo_byleksikon",
-        "lokalhistoriewiki"
+        "museum_history"
       ],
       "source_origin": "external",
       "emne_id": "em_naering_arbeid_verdiskaping"
