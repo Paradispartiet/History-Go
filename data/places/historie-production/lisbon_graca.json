@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_graca",
+  "placeFile": "data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_graca.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Historisk høydenabolag med augustinerkloster og ulike dokumenterte boligmiljøer.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Nabolaget er større enn klosteret og Vila-bebyggelsen; ingen fysisk inngang eller besøksadgang påstås.",
+    "temporalScope": {
+      "start": "middelalder",
+      "end": "2024",
+      "precision": "period",
+      "rationale": "Historisk kloster, boligtypologi og nyere avgrenset forskning."
+    },
+    "sourceIds": [
+      "source_g_convent",
+      "source_g_vila_sousa",
+      "source_g_vila_berta",
+      "source_g_quinta",
+      "source_g_photo"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Kloster, palassombygging og boliggrupper viser ulike historiske lag.",
+      "caseIds": [
+        "case_graca_convent_layers",
+        "case_graca_housing_courtyards"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Klosterregister og Vila Berta-klassifisering dokumenterer verneobjekter og historiske byggefaser.",
+      "caseIds": [
+        "case_graca_convent_layers",
+        "case_graca_housing_courtyards"
+      ]
+    },
+    {
+      "emneId": "em_his_byhistorie_stedsendring_klasse_segregasjon_og_offentlige_rom",
+      "siteSpecificRationale": "Ulike boligformer og en lokal studie viser variasjon i sosialhistorie og medvirkning.",
+      "caseIds": [
+        "case_graca_housing_courtyards"
+      ]
+    },
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Klosterets vern og det dokumenterte bylandskapet viser hvordan historisk arkitektur bevares og tolkes.",
+      "caseIds": [
+        "case_graca_convent_layers"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_g_convent",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70588",
+      "sourceLocation": "Kulturminneregister 70588: augustinerklosterets historiske byggefaser, 1556 og etter 1755.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte originalkilde HTTP 200, arkivert",
+      "limitations": "Kilden dokumenterer beskrevne historiske forhold eller avgrenset forskning, ikke dagens fysiske adgang, GPS eller hele områdets sosiale sammensetning."
+    },
+    {
+      "id": "source_g_vila_sousa",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=71980",
+      "sourceLocation": "Kulturminneregister 71980: palassbrann 1819, boligombygging 1890, fasade og boligtypologi.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte originalkilde HTTP 200, arkivert",
+      "limitations": "Kilden dokumenterer beskrevne historiske forhold eller avgrenset forskning, ikke dagens fysiske adgang, GPS eller hele områdets sosiale sammensetning."
+    },
+    {
+      "id": "source_g_vila_berta",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=72359",
+      "sourceLocation": "Kulturminneregister 72359: Joaquim Francisco Tojal, 1902–08, sosial boligbruk, jugendstil, 1974, 1996/2021.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte originalkilde HTTP 200, arkivert",
+      "limitations": "Kilden dokumenterer beskrevne historiske forhold eller avgrenset forskning, ikke dagens fysiske adgang, GPS eller hele områdets sosiale sammensetning."
+    },
+    {
+      "id": "source_g_quinta",
+      "url": "https://scielo.pt/scielo.php?pid=S2182-30302024000200148&script=sci_arttext",
+      "sourceLocation": "2024 studie av Quinta do Ferro: konkret case om beboerorganisering og deltagende planlegging.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte originalkilde HTTP 200, arkivert",
+      "limitations": "Kilden dokumenterer beskrevne historiske forhold eller avgrenset forskning, ikke dagens fysiske adgang, GPS eller hele områdets sosiale sammensetning."
+    },
+    {
+      "id": "source_g_photo",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Igreja_e_convento_da_Gra%C3%A7a_from_Castelo_de_S%C3%A3o_Jorge.JPG",
+      "sourceLocation": "José Luiz, fotografi av klosteret og bylandskapet, 21.1.2013.",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Eksakt originalfoto HTTP200 SHA256 377d779fd9702144b92a40d6a2a5c544d42ba1ad92f0b55b1f65a5cbb8919890; CC BY-SA3.0.",
+      "limitations": "Dokumenterer synlig bygningsmiljø i 2013, ikke middelalderhendelser eller aktuell adgang."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_graca_convent_layers",
+      "claim": "Mosteiro da Graça ble formet gjennom flere historiske byggefaser og post1755-gjenoppbygging.",
+      "temporalSequence": {
+        "scope": {
+          "start": "middelalder",
+          "end": "1700-tallet",
+          "precision": "period",
+          "rationale": "Registeret dokumenterer kristen gjenerobringstid og senere byggeperioder uten å etablere presist grunnleggingsår."
+        },
+        "startPoint": "Augustinerklosterets tidlige etablering.",
+        "endPoint": "Senbarokk og rokokko etter gjenoppbygging.",
+        "breaks": [
+          "1556 ombyggingskampanje",
+          "1755 jordskjelv",
+          "gjenreising etter jordskjelvet"
+        ],
+        "continuities": [
+          "Klosteret og kirkemiljøet som dokumentert historisk bygningsobjekt."
+        ],
+        "sourceIds": [
+          "source_g_convent",
+          "source_g_vila_sousa",
+          "source_g_photo"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Augustinerordenen",
+          "roleOrInterest": "Klosterets religiøse funksjon",
+          "powerPosition": "Institusjonell bruk",
+          "sourceIds": [
+            "source_g_convent"
+          ]
+        },
+        {
+          "name": "Frei Luís de Montóia",
+          "roleOrInterest": "Ledet 1556-kampanjen",
+          "powerPosition": "Klosterledelse",
+          "sourceIds": [
+            "source_g_convent"
+          ]
+        },
+        {
+          "name": "Caetano Tomás de Sousa og Manuel Caetano de Sousa",
+          "roleOrInterest": "Arkitekter etter jordskjelvet",
+          "powerPosition": "Bygningsfaglig omforming",
+          "sourceIds": [
+            "source_g_convent"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Jordskjelvets ødeleggelse og senere gjenoppbygging representerer et materielt brudd i klosterhistorien.",
+        "sourceIds": [
+          "source_g_convent",
+          "source_g_vila_sousa",
+          "source_g_photo"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_g_convent",
+          "source_g_vila_sousa",
+          "source_g_photo"
+        ],
+        "comparison": "Det nasjonale kulturminneregisteret beskriver historiske byggefaser; det daterte oversiktsfotoet fra 2013 viser klosterets plass i det dokumenterte bylandskapet. Boligregisteret gjelder et annet objekt.",
+        "contradictionsOrSilences": "Klosterregisteret gir ingen eksakt grunnleggingsdag, og boligkilden gjelder et annet objekt.",
+        "conclusionLimits": "Ikke likestill hele Graça med klosteret, eller oppgi ubekreftet 1271 som påstand."
+      },
+      "comparativeScale": {
+        "localFinding": "Klosterets monumentale bygninger inngår i det historiske bylandskapet som vises i daterte oversiktsfoto.",
+        "widerContext": "Lisboas religiøse arkitektur og gjenoppbyggingen etter 1755.",
+        "scale": "national",
+        "sourceIds": [
+          "source_g_convent",
+          "source_g_vila_sousa",
+          "source_g_photo"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Registeret støtter endringer og kronologi, men ikke full rekonstruksjon av alle middelalderske byggefaser.",
+        "alternativeExplanations": [
+          "Klosterets senere bevaring og boligmiljøets utvikling er separate prosesser."
+        ],
+        "uncertainty": "Ingen aktuell adgang eller GPS påstås.",
+        "sourceIds": [
+          "source_g_convent",
+          "source_g_vila_sousa",
+          "source_g_photo"
+        ]
+      }
+    },
+    {
+      "id": "case_graca_housing_courtyards",
+      "claim": "Vila Sousa og Vila Berta dokumenterer ulike boligtypologier, eierskap og sosialhistorie i Graça.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1819",
+          "end": "2024",
+          "precision": "period",
+          "rationale": "Boligregister, ombygging og et separat, avgrenset studiecase."
+        },
+        "startPoint": "Palasset ved Largo da Graça sto tomt etter brann i 1819.",
+        "endPoint": "Quinta do Ferro-studien publisert i 2024.",
+        "breaks": [
+          "1890 Vila Sousa",
+          "1902–08 Vila Berta",
+          "1974 seksjonering av Vila Berta",
+          "2016 og 2018 beboerorganisering i Quinta do Ferro"
+        ],
+        "continuities": [
+          "Eldre gårdsromstypologi og tette boliggrupper, med ulike former for eierskap og bruk."
+        ],
+        "sourceIds": [
+          "source_g_vila_sousa",
+          "source_g_vila_berta",
+          "source_g_quinta"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Grevene av Vale de Reis",
+          "roleOrInterest": "Historisk palasseier",
+          "powerPosition": "Eiendomsstruktur",
+          "sourceIds": [
+            "source_g_vila_sousa"
+          ]
+        },
+        {
+          "name": "Joaquim Francisco Tojal",
+          "roleOrInterest": "Arkitekt og industrimann bak Vila Berta",
+          "powerPosition": "Boligbygging og eierskap",
+          "sourceIds": [
+            "source_g_vila_berta"
+          ]
+        },
+        {
+          "name": "Beboer- og grunneierforeningen i Quinta do Ferro",
+          "roleOrInterest": "Organisering og deltakende planforslag",
+          "powerPosition": "Avgrenset lokalt medvirkningsarbeid",
+          "sourceIds": [
+            "source_g_quinta"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Historiske eierformer og boligenes sosiale bruk var varierte; nyere lokal medvirkning dokumenterer egne forhandlingsprosesser.",
+        "sourceIds": [
+          "source_g_vila_sousa",
+          "source_g_vila_berta",
+          "source_g_quinta"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_g_vila_sousa",
+          "source_g_vila_berta",
+          "source_g_quinta"
+        ],
+        "comparison": "De to registeroppføringene sammenliknes som ulike boliggrupper; Quinta do Ferro-studien gir et separat nyere case.",
+        "contradictionsOrSilences": "Vila Berta var ikke utelukkende arbeiderboliger; Vila Sousa kvalitativt nærmere småborgerskap. Ingen total statistikk for hele Graça.",
+        "conclusionLimits": "Ikke foreslå fysisk tilgang til private gårdsrom eller overføre studiens funn til alle beboere."
+      },
+      "comparativeScale": {
+        "localFinding": "Keramikkfliser, historisk fasade og gårdsromsform kan studeres i kilder og foto.",
+        "widerContext": "Lisboas historiske pátios og vilas, og nyere byomforming.",
+        "scale": "national",
+        "sourceIds": [
+          "source_g_vila_sousa",
+          "source_g_vila_berta",
+          "source_g_quinta"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene dokumenterer endringer i bruk, eierskap og medvirkning, uten generell årsaksmodell.",
+        "alternativeExplanations": [
+          "Boligstandard, eierskap og medvirkning er separate forhold."
+        ],
+        "uncertainty": "Ingen slutning om individuell økonomi eller dagens adgang.",
+        "sourceIds": [
+          "source_g_vila_sousa",
+          "source_g_vila_berta",
+          "source_g_quinta"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Historisk kloster, tett bylandskap og Vila Sousas dokumenterte flisfasade er materielle historiske spor.",
+    "originalSiteRelationship": "Boligmiljøene og klosteret er særskilte bygningsobjekter i samme nabolag; ingen inngangspåstand.",
+    "sourceIds": [
+      "source_g_convent",
+      "source_g_vila_sousa",
+      "source_g_vila_berta",
+      "source_g_photo"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story om boliggatene beholdt og kildeavgrenset; ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, koblinger og episode bevart, og påstander gjennomgått. Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og fire språk. Ingen fysisk tilgang, GPS, aktiv quiz eller ny kronologi påstås."
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_principe_real",
+  "placeFile": "data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_principe_real.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Historisk høyde, kommunal hage, vannforsyning, palasser og dokumentert kulturell byhistorie.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Nabolaget omkring hagen er det stedlige ankeret; det er ikke identisk med ett palass eller reservoaret.",
+    "temporalScope": {
+      "start": "1400-tallet",
+      "end": "2019",
+      "precision": "period",
+      "rationale": "Historisk byrom, vannforsyning, arkitektur og kulturell forskning."
+    },
+    "sourceIds": [
+      "source_p_garden",
+      "source_p_topo",
+      "source_p_palace",
+      "source_p_lgbt"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Alto da Cotovia, tidligere byggeprosjekter, reservoar og hage viser ulike historiske lag.",
+      "caseIds": [
+        "case_principe_urban_garden",
+        "case_principe_urban_culture"
+      ]
+    },
+    {
+      "emneId": "em_his_byhistorie_stedsendring_bydannelse_og_urban_morfologi",
+      "siteSpecificRationale": "Kommunal plass og romantisk hage formet det historiske byrommet.",
+      "caseIds": [
+        "case_principe_urban_garden"
+      ]
+    },
+    {
+      "emneId": "em_his_byhistorie_stedsendring_klasse_segregasjon_og_offentlige_rom",
+      "siteSpecificRationale": "Nabolagets kultur og gjenbruk analyseres gjennom avgrenset komparativ forskning.",
+      "caseIds": [
+        "case_principe_urban_culture"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_p_garden",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/ambiente/arvoredo_jardins_parques_publicos_lisboa.pdf",
+      "sourceLocation": "CML hageinventar 61PRI, s.154–157: Alto da Cotovia, historiske byggeprosjekter, vannreservoar, hage 1869, klassifisert sypress, bibliotek og markeder.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte originalkilde HTTP 200, arkivert",
+      "limitations": "Kilden dokumenterer beskrevne historiske forhold eller avgrenset forskning, ikke dagens fysiske adgang, GPS eller hele områdets sosiale sammensetning."
+    },
+    {
+      "id": "source_p_topo",
+      "url": "https://revelar.lisboa.pt/explorar/toponimia/lista/ficha/avenida-alvares-cabral",
+      "sourceLocation": "CML Revelar Lisboa: republikansk navnevedtak 5.11.1910, Praça do Rio de Janeiro.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Offisiell kilde kontrollert i web; direkte terminal HTTP403.",
+      "limitations": "Kilden dokumenterer beskrevne historiske forhold eller avgrenset forskning, ikke dagens fysiske adgang, GPS eller hele områdets sosiale sammensetning."
+    },
+    {
+      "id": "source_p_palace",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=21828223",
+      "sourceLocation": "Kulturminneregister 21828223: Ribeiro da Cunha 1877, arkitekt, maurisk utforming og senere ombruk.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte originalkilde HTTP 200, arkivert",
+      "limitations": "Kilden dokumenterer beskrevne historiske forhold eller avgrenset forskning, ikke dagens fysiske adgang, GPS eller hele områdets sosiale sammensetning."
+    },
+    {
+      "id": "source_p_lgbt",
+      "url": "https://scielo.pt/scielo.php?pid=S2182-30302019000200006&script=sci_arttext",
+      "sourceLocation": "2019 forskning: komparativ etnografisk bystudie av Príncipe Real og Chueca.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte originalkilde HTTP 200, arkivert",
+      "limitations": "Kilden dokumenterer beskrevne historiske forhold eller avgrenset forskning, ikke dagens fysiske adgang, GPS eller hele områdets sosiale sammensetning."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_principe_urban_garden",
+      "claim": "Príncipe Real viser hvordan et høydedrag med flere ufullførte byggeprosjekter fikk en kommunal plass, vanninfrastruktur og hage.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1400-tallet",
+          "end": "1925",
+          "precision": "period",
+          "rationale": "Historisk kommunal kart- og hageinventar; perioden er dokumentert uten usikker kongelig identifikasjon."
+        },
+        "startPoint": "Vindmøller og dyrkede områder på Alto da Cotovia.",
+        "endPoint": "Hagen fikk navnet Jardim França Borges i 1925.",
+        "breaks": [
+          "Ufullført Tarouca-palass",
+          "1755 jordskjelv avbrøt jesuittkollegium",
+          "Real Erário-prosjekt forlatt",
+          "1833 rydding, 1856 reservoarprosjekt og hageanlegg 1869"
+        ],
+        "continuities": [
+          "Høyden som byrom, senere vannforsyningsfunksjon under hagen."
+        ],
+        "sourceIds": [
+          "source_p_garden",
+          "source_p_topo"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Greven av Tarouca",
+          "roleOrInterest": "Igangsatte palassprosjekt",
+          "powerPosition": "Privat aristokratisk byggeinitiativ",
+          "sourceIds": [
+            "source_p_garden"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Tok over ryddet plassområde og anla byrom",
+          "powerPosition": "Kommunal forvaltning",
+          "sourceIds": [
+            "source_p_garden",
+            "source_p_topo"
+          ]
+        },
+        {
+          "name": "João Francisco da Silva",
+          "roleOrInterest": "Prosjekterte landskap og belysning",
+          "powerPosition": "Hagefaglig utforming",
+          "sourceIds": [
+            "source_p_garden"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Kildene viser flere byggeforsøk avbrutt av kostnad, brann og jordskjelv, før myndighetene utviklet plassen.",
+        "sourceIds": [
+          "source_p_garden",
+          "source_p_topo"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_p_garden",
+          "source_p_topo"
+        ],
+        "comparison": "Kommunalt hageinventar dokumenterer fysisk historie; kommunal toponymi bekrefter republikansk navnevedtak.",
+        "contradictionsOrSilences": "Hageinventarets opplysning om Pedro blander år og slektskap; den brukes ikke. Reservoarets eksakte ferdigstillelse er avgrenset til 1860-tallet.",
+        "conclusionLimits": "Verken tomtehistorie eller vannreservoar regnes som inngangsbevis eller GPS."
+      },
+      "comparativeScale": {
+        "localFinding": "Dammen over reservoaret og den romantiske hageformen er historiske, dokumenterte byromsspor.",
+        "widerContext": "Lisboas 1800-talls vannforsyning og utvikling av offentlige plasser.",
+        "scale": "national",
+        "sourceIds": [
+          "source_p_garden",
+          "source_p_topo"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "De daterte endringene kan følges i dokumentasjonen; de er ikke én enkel kjede av årsaker uten andre institusjonelle forhold.",
+        "alternativeExplanations": [
+          "Brann, finansiering, vannteknikk og kommunal forvaltning var forskjellige forhold."
+        ],
+        "uncertainty": "Ingen påstand om dagens adgang eller individuell bruk.",
+        "sourceIds": [
+          "source_p_garden",
+          "source_p_topo"
+        ]
+      }
+    },
+    {
+      "id": "case_principe_urban_culture",
+      "claim": "Príncipe Real har historiske palasser, gjenbruk og dokumentert nyere sosial bykultur.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1877",
+          "end": "2019",
+          "precision": "period",
+          "rationale": "Kulturminneregisterets palasshistorie og komparativ forskning."
+        },
+        "startPoint": "José Ribeiro da Cunha bestilte palasset i 1877.",
+        "endPoint": "2019-studien dokumenterer sosial synlighet og nabolagsliv.",
+        "breaks": [
+          "Ombruk til Embaixada i 2013",
+          "2019 komparativ forskning"
+        ],
+        "continuities": [
+          "Hagen og gatene som ramme for sosiale og kulturelle funksjoner."
+        ],
+        "sourceIds": [
+          "source_p_palace",
+          "source_p_lgbt",
+          "source_p_garden"
+        ]
+      },
+      "actors": [
+        {
+          "name": "José Ribeiro da Cunha",
+          "roleOrInterest": "Bestilte palasset",
+          "powerPosition": "Privat eiendomsinitiativ",
+          "sourceIds": [
+            "source_p_palace"
+          ]
+        },
+        {
+          "name": "Henrique Carlos Afonso",
+          "roleOrInterest": "Arkitekt",
+          "powerPosition": "Utforming av palass",
+          "sourceIds": [
+            "source_p_palace"
+          ]
+        },
+        {
+          "name": "LHBT-beboere og møteplassmiljøer",
+          "roleOrInterest": "Historisk byliv studert gjennom intervjuer og observasjon",
+          "powerPosition": "Ulike sosiale erfaringer og kommersiell tilstedeværelse",
+          "sourceIds": [
+            "source_p_lgbt"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Studien drøfter gentrifisering og turisme sammen med kulturell betydning, ikke enkle positive eller negative virkninger for alle.",
+        "sourceIds": [
+          "source_p_palace",
+          "source_p_lgbt",
+          "source_p_garden"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_p_palace",
+          "source_p_lgbt",
+          "source_p_garden"
+        ],
+        "comparison": "Registeret er stedsspesifikt om palasset; forskningen undersøker nabolag og sosial bykultur.",
+        "contradictionsOrSilences": "Kildene har ulike nivåer; eiendomsombruk er ikke bevis for bestemte individuelle identiteter eller trygghet.",
+        "conclusionLimits": "Ikke anta aktuell trygghet, kommersiell åpningstid eller adgang til private rom."
+      },
+      "comparativeScale": {
+        "localFinding": "Hagen og det mauriskinspirerte palasset kan leses gjennom daterte fotografier og vernedokumentasjon.",
+        "widerContext": "Sammenlikningen med Madrid belyser hvordan sosiale bymiljøer formes forskjellig.",
+        "scale": "national",
+        "sourceIds": [
+          "source_p_palace",
+          "source_p_lgbt",
+          "source_p_garden"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Ombruk og nabolagskultur er dokumenterte forhold, men ingen isolert målt årsaksmodell.",
+        "alternativeExplanations": [
+          "Boliger, næringsliv, turisme og kulturelle nettverk har ulik betydning."
+        ],
+        "uncertainty": "Individuelle erfaringer og nåværende forhold kan ikke generaliseres.",
+        "sourceIds": [
+          "source_p_palace",
+          "source_p_lgbt",
+          "source_p_garden"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Historisk hageform, dam og palass dokumentert i daterte foto og myndighetskilder.",
+    "originalSiteRelationship": "Området har flere historiske byggefaser; vannreservoar og palass er særskilte objekter.",
+    "sourceIds": [
+      "source_p_garden",
+      "source_p_palace",
+      "source_p_topo"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID om vannreservoaret beholdt, datoer avgrenset; ingen aktiv kronologi lagt til."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, koblinger og episode bevart, og påstander gjennomgått. Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og fire språk. Ingen fysisk tilgang, GPS, aktiv quiz eller ny kronologi påstås."
+  }
+}
