@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "politikk_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_assembleia_da_republica",
+  "placeFile": "data/places/politikk/europe/portugal/lisbon/places_lisbon_politikk/lisbon_assembleia_da_republica.json",
+  "status": "ready",
+  "primaryFunction": {
+    "statement": "Nasjonalt demokratisk parlament med lovgivning og kontroll, i et historisk klosterkompleks.",
+    "placeObjectDistinction": "Parlamentet er ikke statsministerens separate residens eller en garanti for fysisk besøk.",
+    "sourceIds": [
+      "source_p_exhibit",
+      "source_p_hemiciclo",
+      "source_p_hemi",
+      "source_p_register",
+      "source_p_museum",
+      "source_p_1976",
+      "source_p_constituent",
+      "source_p_young"
+    ]
+  },
+  "politicsTopics": [
+    {
+      "emneId": "em_pol_makt_institusjoner",
+      "siteSpecificRationale": "Samme sted viser to kamre i monarkiet, senere skiftende regimer og dagens parlamentariske funksjon.",
+      "evidenceChainIds": [
+        "chain_saobento_transfer",
+        "chain_saobento_representation"
+      ]
+    },
+    {
+      "emneId": "em_pol_institusjonell_endring",
+      "siteSpecificRationale": "1833–34 overgangen og 1976 konstitusjonelle rammer dokumenterer endring.",
+      "evidenceChainIds": [
+        "chain_saobento_transfer",
+        "chain_saobento_representation"
+      ]
+    },
+    {
+      "emneId": "em_pol_parlamentarisme_maktbalanse",
+      "siteSpecificRationale": "Lovgivning og kontroll med regjering og komiteer forklarer det nåværende parlamentet.",
+      "evidenceChainIds": [
+        "chain_saobento_representation"
+      ]
+    },
+    {
+      "emneId": "em_pol_demokrati_representasjon",
+      "siteSpecificRationale": "1975–76 grunnlov og valg samt representantenes arbeid viser representasjon.",
+      "evidenceChainIds": [
+        "chain_saobento_representation"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_p_exhibit",
+      "url": "https://app.parlamento.pt/comunicar/Artigo.aspx?ID=590",
+      "sourceLocation": "Parlamentets utstilling 2015: klosteret 1598, 1615, 1833, parlament fra 1834.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_p_hemiciclo",
+      "url": "https://app.parlamento.pt/COMUNICAR/Artigo.aspx?ID=1023",
+      "sourceLocation": "Parlamentets samlingsartikkel: Possidónio da Silva, knapp finansiering, åpningsmøte 15. august 1834 og gallerier.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_p_hemi",
+      "url": "https://www.parlamento.pt/ArquivoDocumentacao/Documents/nucle.pdf#page=4",
+      "sourceLocation": "Núcleo museológico, trykte sider 6–7: 1895 brann, Ventura Terra, 1903, dekorasjon, regjeringens benker.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_p_register",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70140",
+      "sourceLocation": "Nasjonalt register 70140: fasade, trapp 1936, vern og rom.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "source_p_museum",
+      "url": "https://museu.parlamento.pt/Apresentacao",
+      "sourceLocation": "Parlamentsmuseet: betegnelser 1834–1910, 1910–1933, Estado Novo og demokrati, nasjonalt monument 2002.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "source_p_1976",
+      "url": "https://app.parlamento.pt/comunicar/Artigo.aspx?ID=745",
+      "sourceLocation": "ComunicAR om første møte 3. juni 1976 etter valget 25. april.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_p_constituent",
+      "url": "https://debates.parlamento.pt/catalogo/r3/dac",
+      "sourceLocation": "Parlamentets debattarkiv: Assembleia Constituinte valgt 1975 og mandat avsluttet med grunnloven 2. april 1976.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_p_young",
+      "url": "https://espacojovem.parlamento.pt/o-que-e-o-parlamento",
+      "sourceLocation": "Offisiell pedagogisk side: valg, 230 medlemmer, president, plenumsarbeid, komiteer og Canal Parlamento.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "current"
+    }
+  ],
+  "evidenceChains": [
+    {
+      "id": "chain_saobento_transfer",
+      "claim": "Omdanningen fra kloster til parlament dokumenterer institusjonell endring og fysisk ressursbruk.",
+      "stages": {
+        "institutionActor": {
+          "status": "documented",
+          "statement": "Pedro IV, Possidónio da Silva og det nye parlamentets to kamre er dokumenterte aktører.",
+          "sourceIds": [
+            "source_p_exhibit",
+            "source_p_hemiciclo"
+          ]
+        },
+        "competenceRole": {
+          "status": "documented",
+          "statement": "Monarken bestemte ny bruk; arkitekten fikk oppdraget med å innrede møtesalen til deputertkammeret.",
+          "sourceIds": [
+            "source_p_exhibit",
+            "source_p_hemiciclo"
+          ]
+        },
+        "ruleDecision": {
+          "status": "documented",
+          "statement": "Klosterfellesskapet ble avviklet i 1833 og kamrene fikk lokaler i 1834.",
+          "sourceIds": [
+            "source_p_exhibit",
+            "source_p_museum"
+          ]
+        },
+        "resourceInstrument": {
+          "status": "documented",
+          "statement": "Samlingsartikkelen beskriver knapp finansiering og kort tidsfrist, ikke en fullstendig pengefordeling.",
+          "sourceIds": [
+            "source_p_hemiciclo"
+          ]
+        },
+        "implementation": {
+          "status": "documented",
+          "statement": "Møtesalen ble bygd på litt over femti dager og brukt til åpningsmøtet 15. august 1834.",
+          "sourceIds": [
+            "source_p_hemiciclo"
+          ]
+        },
+        "output": {
+          "status": "documented",
+          "statement": "Bygningen fikk parlamentarisk funksjon, og salen ble erstattet etter brannen i 1895.",
+          "sourceIds": [
+            "source_p_exhibit",
+            "source_p_hemi"
+          ]
+        },
+        "outcomeEffect": {
+          "status": "documented",
+          "statement": "Stedet dokumenterer overgangen til konstitusjonelle institusjoner; det beviser ikke at arkitekturen alene ga demokrati.",
+          "sourceIds": [
+            "source_p_exhibit",
+            "source_p_museum"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chain_saobento_representation",
+      "claim": "Grunnloven og valget skapte den demokratiske Assembleia, med dokumentert organisering av representasjon og kontroll.",
+      "stages": {
+        "institutionActor": {
+          "status": "documented",
+          "statement": "Assembleia Constituinte og senere de 230 valgte representantene er ulike politiske aktører.",
+          "sourceIds": [
+            "source_p_constituent",
+            "source_p_1976",
+            "source_p_young"
+          ]
+        },
+        "competenceRole": {
+          "status": "documented",
+          "statement": "Den grunnlovgivende forsamlingen hadde et særskilt grunnlovsmandat; dagens Assembleia har lovgivnings- og kontrollfunksjon.",
+          "sourceIds": [
+            "source_p_constituent",
+            "source_p_young"
+          ]
+        },
+        "ruleDecision": {
+          "status": "documented",
+          "statement": "Grunnloven trådte i kraft og parlamentsvalget fant sted 25. april 1976.",
+          "sourceIds": [
+            "source_p_1976"
+          ]
+        },
+        "resourceInstrument": {
+          "status": "documented",
+          "statement": "Plenumsbehandling, komiteer og egen TV-kanal er dokumenterte institusjonelle arbeids- og formidlingsmidler.",
+          "sourceIds": [
+            "source_p_young"
+          ]
+        },
+        "implementation": {
+          "status": "documented",
+          "statement": "Assembleia møttes 3. juni 1976; representantene velger president og arbeider i plenum og komiteer.",
+          "sourceIds": [
+            "source_p_1976",
+            "source_p_young"
+          ]
+        },
+        "output": {
+          "status": "documented",
+          "statement": "Forsamlingen vedtar lover og undersøker regjeringsarbeidet; komiteer behandler bestemte fagområder.",
+          "sourceIds": [
+            "source_p_young"
+          ]
+        },
+        "outcomeEffect": {
+          "status": "documented",
+          "statement": "Kilder dokumenterer institusjonell representasjon og mulighet til å følge prosessene, ikke målt politisk tillit.",
+          "sourceIds": [
+            "source_p_young",
+            "source_p_1976"
+          ]
+        }
+      }
+    }
+  ],
+  "currentVerification": {
+    "status": "PASS",
+    "checkedAt": "2026-12-30",
+    "currentClaimIds": [
+      "chain_saobento_representation"
+    ],
+    "sourceIds": [
+      "source_p_register",
+      "source_p_museum",
+      "source_p_young"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story med ID, år, type og relasjoner bevart. Ingen ny kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "primaryFunction"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "politicsTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "evidenceChains[0]"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "evidenceChains[1]"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "currentVerification"
+      ]
+    },
+    "F": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er forberedelse."
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story med ID, år, type og relasjoner bevart. Ingen ny kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-30",
+    "notes": "Dokumenterte institusjonelle roller og avgrenset historisk symbolbruk. Ingen GPS, fysisk adgang eller effektmåling."
+  }
+}
