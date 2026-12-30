@@ -113,7 +113,9 @@ def get_spotmeeting_invite_service(
     return SpotmeetingInviteService(
         identity_repository,
         PostgresSpotmeetingInviteRepository(
-            database, require_discovery_pilot=settings.is_production
+            database,
+            require_discovery_pilot=settings.is_production,
+            friends_enabled=settings.spotmeeting_friends_enabled,
         ),
         abuse_service,
         safety_service,

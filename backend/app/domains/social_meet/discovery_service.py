@@ -3,6 +3,8 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
+from sqlalchemy.exc import DBAPIError
+
 from app.core.config import Settings
 from app.domains.social_meet.discovery_models import (
     ContextCandidateRequest,
@@ -10,11 +12,13 @@ from app.domains.social_meet.discovery_models import (
     DiscoveryCandidate,
     DiscoveryCandidateProfile,
     DiscoveryFeatureGate,
+    DiscoveryMatchReason,
     DiscoveryMode,
     RankedDiscoveryCandidate,
     discovery_gate_allows,
 )
 from app.domains.social_meet.discovery_repository import PostgresSocialMeetDiscoveryRepository
+from app.domains.social_meet.friend_projection import FRIEND_FEATURE_KEY
 from app.domains.social_meet.models import (
     KnowledgeFingerprint,
     PlaceStatusState,
@@ -78,7 +82,34 @@ class SocialMeetCandidateDiscoveryService:
                 )
 
         limit = min(request.limit, self._settings.spotmeeting_discovery_max_candidates)
-        if request.mode is DiscoveryMode.PLACE_STATUS:
+        if request.mode is DiscoveryMode.FRIENDS:
+            if not self._settings.spotmeeting_friends_enabled:
+                raise _friends_unavailable()
+            friend_gate = self._discovery_repository.get_feature_gate(FRIEND_FEATURE_KEY)
+            if not _gate_allows(friend_gate, requester_profile_id):
+                raise _friends_unavailable()
+            try:
+                ranked = self._discovery_repository.rank_context_candidates(
+                    requester_profile_id=requester_profile_id,
+                    requester_auth_user_id=auth_user_id,
+                    context=request.context,
+                    supported_consent_version=SUPPORTED_CONSENT_VERSION,
+                    mode=DiscoveryMode.FRIENDS,
+                    now=generated_at,
+                    limit=limit,
+                )
+            except DBAPIError as exc:
+                # Missing/unavailable private projection must never become
+                # an ordinary discovery fallback or expose database details.
+                raise _friends_unavailable() from exc
+            ranked = [
+                item
+                for item in ranked
+                if DiscoveryMatchReason.AHA_FRIEND in item.match_reasons
+                and _gate_allows(gate, item.profile.profile_id)
+                and _gate_allows(friend_gate, item.profile.profile_id)
+            ][:limit]
+        elif request.mode is DiscoveryMode.PLACE_STATUS:
             ranked = self._discovery_repository.rank_context_candidates(
                 requester_profile_id=requester_profile_id,
                 context=request.context,
@@ -186,4 +217,11 @@ def _to_candidate(item: RankedDiscoveryCandidate) -> DiscoveryCandidate:
             profile_updated_at=profile.updated_at,
         ),
         match_reasons=list(item.match_reasons),
+    )
+
+
+def _friends_unavailable() -> SocialMeetDomainError:
+    return SocialMeetDomainError(
+        code="backend_not_enabled",
+        detail="Friend discovery is not enabled or currently unavailable",
     )

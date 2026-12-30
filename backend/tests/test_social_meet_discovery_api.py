@@ -17,6 +17,7 @@ from app.domains.social_meet.discovery_models import (
     DiscoveryCandidate,
     DiscoveryCandidateProfile,
     DiscoveryMatchReason,
+    DiscoveryMode,
 )
 from app.domains.social_meet.models import (
     KnowledgeFingerprint,
@@ -48,6 +49,7 @@ class StubDiscoveryService:
         if self.error is not None:
             raise self.error
         return ContextCandidateResponse(
+            mode=request.mode,
             context_type=request.context.context_type,
             context_id=request.context.context_id,
             generated_at=NOW,
@@ -65,7 +67,11 @@ class StubDiscoveryService:
                         knowledge_fingerprint_summary=KnowledgeFingerprint(theme_tags=["history"]),
                         profile_updated_at=NOW,
                     ),
-                    match_reasons=[DiscoveryMatchReason.CONTEXT_THEME],
+                    match_reasons=[
+                        DiscoveryMatchReason.AHA_FRIEND
+                        if request.mode is DiscoveryMode.FRIENDS
+                        else DiscoveryMatchReason.CONTEXT_THEME
+                    ],
                 )
             ],
         )
@@ -236,3 +242,34 @@ def _payload() -> dict[str, object]:
         },
         "limit": 10,
     }
+
+
+def test_friend_mode_is_authenticated_public_projection_only() -> None:
+    client, service = _client()
+    payload = _payload()
+    payload["mode"] = "friends"
+    response = client.post(
+        "/api/v1/social-meet/spotmeeting/discovery/context-candidates", json=payload
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["mode"] == "friends"
+    assert body["candidates"][0]["matchReasons"] == ["aha_friend"]
+    assert set(body["candidates"][0]["profile"]) == {
+        "profileId",
+        "displayName",
+        "avatarRef",
+        "shortBio",
+        "preferredThemes",
+        "favoriteEras",
+        "learningGoals",
+        "knowledgeFingerprintSummary",
+        "profileUpdatedAt",
+    }
+    assert service.calls == 1
+    payload["requesterAuthUserId"] = str(uuid4())
+    forged = client.post(
+        "/api/v1/social-meet/spotmeeting/discovery/context-candidates", json=payload
+    )
+    assert forged.status_code == 422
+    assert service.calls == 1

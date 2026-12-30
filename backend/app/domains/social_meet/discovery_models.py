@@ -19,9 +19,11 @@ MAX_DISCOVERY_TAG_LENGTH = 64
 class DiscoveryMode(StrEnum):
     MATCH = "match"
     PLACE_STATUS = "place_status"
+    FRIENDS = "friends"
 
 
 class DiscoveryMatchReason(StrEnum):
+    AHA_FRIEND = "aha_friend"
     PLACE_STATUS = "place_status"
     CONTEXT_INTEREST_PLACE = "context_interest_place"
     CONTEXT_THEME = "context_theme"

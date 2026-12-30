@@ -316,11 +316,40 @@ async function testCompiledNameClientRequiresAuthAndUsesNarrowRoute(){
   window.close();
 }
 
+async function testFriendAdapterRejectsFallbackAndNonFriendRows() {
+  const window=makeWindow();
+  window.HG_SOCIAL_MEET_BACKEND='fastapi';
+  window.HG_SOCIAL_MEET_API={enabled:true,baseUrl:'https://api.example.test'};
+  let mode='match', payload;
+  window.HG_SocialMeetFastApiClient=fakeFastApiClient({
+    discoverCandidates:async p=>{
+      payload=p;
+      return {ok:true,data:{mode,candidates:[
+        {profile:{profileId:'friend-public',displayName:'Venn'},matchReasons:['aha_friend']},
+        {profile:{profileId:'not-friend',displayName:'Andre'},matchReasons:['shared_theme']}
+      ]}};
+    }
+  });
+  runScript(window,'js/social/HGSocialMeetAdapter.js');
+  const ctx={contextType:'place',contextId:'p1',title:'Sted',reason:'Møte',sourceSurface:'aha_friends'};
+  const fail=await window.HG_SocialMeetAdapter.discoverCandidates(ctx,{mode:'friends',signals:{}});
+  assert.strictEqual(fail.ok,false);
+  mode='friends';
+  const result=await window.HG_SocialMeetAdapter.discoverCandidates(ctx,{mode:'friends',signals:{}});
+  assert.strictEqual(payload.mode,'friends');
+  assert.strictEqual(result.mode,'friends');
+  assert.strictEqual(result.suggestions.length,1);
+  assert.strictEqual(result.suggestions[0].profileId,'friend-public');
+  assert.strictEqual(result.suggestions[0].reason,'Bekreftet AHA-venn');
+  window.close();
+}
+
 (async () => {
   await testCompiledNameClientRequiresAuthAndUsesNarrowRoute();
   await testDisplayNameUsesOnlyExplicitOwnAliasContract();
   await testAdapterUsesPublicProfileIdsAndFastApiPayloads();
   await testPlaceStatusUsesCanonicalPlaceOnly();
+  await testFriendAdapterRejectsFallbackAndNonFriendRows();
   await testLazyLoadsTypedClientOnce();
   await testProductionFailureDoesNotCreateLocalInvite();
   console.log('Social Meet FastAPI adapter tests passed.');

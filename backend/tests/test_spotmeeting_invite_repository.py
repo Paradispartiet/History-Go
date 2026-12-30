@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from typing import cast
 from unittest.mock import MagicMock
@@ -557,3 +558,203 @@ def test_production_invite_pilot_requires_both_profiles_in_live_gate(
     else:
         assert result.record is not None
         assert any("insert into public.hg_spotmeeting_invites" in s for s in statements)
+
+
+def test_friend_invite_requires_fresh_friend_check_prior_to_insert(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.domains.social_meet.discovery_models import DiscoveryFeatureGate
+
+    database, connection = _database_with_connect_results([])
+    sender, recipient = uuid4(), uuid4()
+    recipient_public, sender_public = uuid4(), uuid4()
+    repo = PostgresSpotmeetingInviteRepository(
+        database, require_discovery_pilot=False, friends_enabled=True
+    )
+    monkeypatch.setattr(repo, "_lock_profiles", lambda *args, **kwargs: [])
+    monkeypatch.setattr(repository_module, "_profiles_are_eligible", lambda *args, **kwargs: True)
+    monkeypatch.setattr(
+        repo, "_find_by_idempotency_key_on_connection", lambda *args, **kwargs: None
+    )
+    monkeypatch.setattr(repo, "_active_block_exists", lambda *args, **kwargs: False)
+    repo._abuse_repository.get_invite_creation_snapshot_on_connection = MagicMock(  # type: ignore[method-assign]
+        return_value=_snapshot()
+    )
+    monkeypatch.setattr(
+        repository_module,
+        "read_discovery_feature_gate",
+        lambda *args, **kwargs: DiscoveryFeatureGate(True, 100, frozenset()),
+    )
+    check_friend = MagicMock(return_value=False)
+    monkeypatch.setattr(repository_module, "friend_allowed", check_friend)
+    request = _request(recipient_public)
+    request = request.model_copy(
+        update={"context": request.context.model_copy(update={"source_surface": "aha_friends"})}
+    )
+    result = repo.create_invite_atomic(
+        sender_auth_user_id=sender,
+        sender_profile_id=sender_public,
+        recipient_auth_user_id=recipient,
+        recipient_profile_id=recipient_public,
+        request=request,
+        supported_consent_version="social_meet_identity_v1",
+        now=NOW,
+    )
+    assert result.record is None
+    assert result.failure_code == "recipient_unavailable"
+    check_friend.assert_called_once_with(connection, sender, recipient_public)
+    connection.exec_driver_sql.assert_called_once_with(
+        "SET TRANSACTION ISOLATION LEVEL SERIALIZABLE"
+    )
+    assert not connection.execute.called
+
+
+def test_friend_invites_are_disabled_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    database, connection = _database_with_connect_results([])
+    recipient_public, sender_public = uuid4(), uuid4()
+    repo = PostgresSpotmeetingInviteRepository(database, require_discovery_pilot=False)
+    request = _request(recipient_public)
+    request = request.model_copy(
+        update={"context": request.context.model_copy(update={"source_surface": "aha_friends"})}
+    )
+    monkeypatch.setattr(repo, "_lock_profiles", lambda *args, **kwargs: [])
+    monkeypatch.setattr(repository_module, "_profiles_are_eligible", lambda *args, **kwargs: True)
+    monkeypatch.setattr(
+        repo, "_find_by_idempotency_key_on_connection", lambda *args, **kwargs: None
+    )
+    result = repo.create_invite_atomic(
+        sender_auth_user_id=uuid4(),
+        sender_profile_id=sender_public,
+        recipient_auth_user_id=uuid4(),
+        recipient_profile_id=recipient_public,
+        request=request,
+        supported_consent_version="social_meet_identity_v1",
+        now=NOW,
+    )
+    assert result.failure_code == "recipient_unavailable"
+    assert not connection.execute.called
+
+
+@pytest.mark.parametrize("allowed", [False, True])
+def test_friend_invite_keeps_canonical_preset_and_rechecks_both_rollout_gates(
+    monkeypatch: pytest.MonkeyPatch,
+    allowed: bool,
+) -> None:
+    from app.domains.social_meet.discovery_models import DiscoveryFeatureGate
+
+    row = _insert_row()
+    database, connection = _database_with_connect_results([_mapped_result(row)] if allowed else [])
+    sender, recipient = uuid4(), uuid4()
+    sender_public, recipient_public = uuid4(), uuid4()
+    repo = PostgresSpotmeetingInviteRepository(
+        database, require_discovery_pilot=False, friends_enabled=True
+    )
+    monkeypatch.setattr(repo, "_lock_profiles", lambda *args, **kwargs: [])
+    monkeypatch.setattr(repository_module, "_profiles_are_eligible", lambda *args, **kwargs: True)
+    monkeypatch.setattr(
+        repo, "_find_by_idempotency_key_on_connection", lambda *args, **kwargs: None
+    )
+    monkeypatch.setattr(repo, "_active_block_exists", lambda *args, **kwargs: False)
+    repo._abuse_repository.get_invite_creation_snapshot_on_connection = MagicMock(  # type: ignore[method-assign]
+        return_value=_snapshot()
+    )
+    gate_calls: list[str] = []
+
+    def read_gate(
+        *args: object, feature_key: str = "spotmeeting_discovery"
+    ) -> DiscoveryFeatureGate:
+        gate_calls.append(feature_key)
+        cohort = (
+            {sender_public, recipient_public}
+            if feature_key == "spotmeeting_discovery" or allowed
+            else {sender_public}
+        )
+        return DiscoveryFeatureGate(True, 0, frozenset(cohort))
+
+    monkeypatch.setattr(repository_module, "read_discovery_feature_gate", read_gate)
+    fresh_friend = MagicMock(return_value=True)
+    monkeypatch.setattr(repository_module, "friend_allowed", fresh_friend)
+    request = _request(recipient_public)
+    request = request.model_copy(
+        update={"context": request.context.model_copy(update={"source_surface": "aha_friends"})}
+    )
+    result = repo.create_invite_atomic(
+        sender_auth_user_id=sender,
+        sender_profile_id=sender_public,
+        recipient_auth_user_id=recipient,
+        recipient_profile_id=recipient_public,
+        request=request,
+        supported_consent_version="social_meet_identity_v1",
+        now=NOW,
+    )
+    assert gate_calls == ["spotmeeting_discovery", "spotmeeting_friends"]
+    if allowed:
+        assert result.record is not None
+        fresh_friend.assert_called_once_with(connection, sender, recipient_public)
+        params = connection.execute.call_args.args[1]
+        assert params["source_surface"] == "aha_friends"
+        assert params["preset_message_id"] == "compare_place_learning"
+    else:
+        assert result.failure_code == "recipient_unavailable"
+        fresh_friend.assert_not_called()
+        assert not connection.execute.called
+
+
+@pytest.mark.parametrize(
+    ("gate_enabled", "friend_ok", "expected"),
+    [
+        (False, True, False),
+        (True, False, False),
+        (True, True, True),
+    ],
+)
+def test_friend_acceptance_rechecks_canonical_friend_and_both_gates(
+    monkeypatch: pytest.MonkeyPatch,
+    gate_enabled: bool,
+    friend_ok: bool,
+    expected: bool,
+) -> None:
+    from app.domains.social_meet.discovery_models import DiscoveryFeatureGate
+
+    pending = replace(_record(), source_surface="aha_friends")
+    accepted = replace(pending, state=SpotmeetingInviteState.ACCEPTED, version=2)
+    database = MagicMock(spec=Database)
+    connection = MagicMock()
+    database.engine.begin.return_value.__enter__.return_value = connection
+    connection.execute.return_value.scalar_one_or_none.return_value = pending.invite_id
+    repository = PostgresSpotmeetingInviteRepository(cast(Database, database), friends_enabled=True)
+    identities = MagicMock(side_effect=[pending, accepted])
+    monkeypatch.setattr(repository, "_get_participant_invite_on_connection", identities)
+    cohort = frozenset((pending.sender_profile_id, pending.recipient_profile_id))
+    gate = MagicMock(
+        side_effect=[
+            DiscoveryFeatureGate(True, 0, cohort),
+            DiscoveryFeatureGate(gate_enabled, 0, cohort),
+        ]
+    )
+    monkeypatch.setattr(repository_module, "read_discovery_feature_gate", gate)
+    projection = MagicMock(return_value=friend_ok)
+    monkeypatch.setattr(repository_module, "friend_allowed", projection)
+
+    result = repository.transition_invite(
+        auth_user_id=pending.recipient_auth_user_id,
+        invite_id=pending.invite_id,
+        current_state=SpotmeetingInviteState.PENDING,
+        next_state=SpotmeetingInviteState.ACCEPTED,
+        expected_version=1,
+        now=NOW,
+        friend_acceptance=True,
+    )
+
+    assert (result is not None) is expected
+    connection.exec_driver_sql.assert_called_once_with(
+        "SET TRANSACTION ISOLATION LEVEL SERIALIZABLE"
+    )
+    if gate_enabled:
+        projection.assert_called_once_with(
+            connection, pending.recipient_auth_user_id, pending.sender_profile_id
+        )
+    if expected:
+        assert connection.execute.call_count == 1
+    else:
+        connection.execute.assert_not_called()

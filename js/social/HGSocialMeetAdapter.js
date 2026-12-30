@@ -29,6 +29,7 @@
     context_learning_goal:'Har relevant læringsmål',
     placeStatus:'Har valgt å vise seg på dette stedet nå',
     place_status:'Har valgt å vise seg på dette stedet nå',
+    aha_friend:'Bekreftet AHA-venn',
     sharedTheme:'Dere deler tema-interesser',
     shared_theme:'Dere deler tema-interesser',
     sharedEra:'Dere deler epoke-interesser',
@@ -262,6 +263,7 @@
     const result = await resolved.client.discoverCandidates(payload);
     if (!result?.ok) return { ok:false, reason:result?.reason || 'backend_error', status:result?.status, detail:result?.detail, suggestions:[] };
     const data = result.data || {};
+    if (payload.mode === 'friends' && data.mode !== 'friends') return {ok:false,reason:'backend_not_enabled',suggestions:[]};
     const suggestions = list(data.candidates).map(candidate => {
       const profile = candidate?.profile || {};
       const profileId = str(profile.profileId || profile.profile_id);
@@ -274,9 +276,10 @@
         profile,
         backend:'fastapi'
       };
-    }).filter(candidate => candidate.profileId);
+    }).filter(candidate => candidate.profileId && (payload.mode !== 'friends' || candidate.matchReasons.includes('aha_friend')));
     return {
       ok:true,
+      mode: data.mode || payload.mode,
       context:normalized.context,
       suggestions,
       generatedAt:data.generatedAt || data.generated_at,
