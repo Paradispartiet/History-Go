@@ -100,6 +100,13 @@ async function assertCompactToolbar(page, width) {
   assert.ok(controls.buttons.every(el=>Math.abs(el.center-controls.buttons[0].center)<=1.5),"All control centers occupy a single row at "+width);
   assert.ok(controls.buttons.every((el,i)=>!i||el.left>=controls.buttons[i-1].right-1),"Controls never overlap at "+width);
   assert.ok(controls.scrollWidth<=controls.clientWidth+1,"No horizontal toolbar scroll at "+width);
+  const starContrast=await page.locator("#nearbyFavoritesFilterBtn").evaluate(el=>{
+    const luminance = color => color.match(/\d+/g).slice(0,3).map(Number).map(v => v/255).map(v => v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[0.2126,0.7152,0.0722][i],0);
+    const style=getComputedStyle(el);
+    const a=luminance(style.color), b=luminance(style.backgroundColor);
+    return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+  });
+  assert.ok(starContrast>=4.5,"Favorite icon stays legible against dark toolbar at "+width+": "+starContrast);
   const collections=page.locator("[data-open-explore-collections]");
   assert.equal(await collections.count(),1);
   assert.equal(await collections.getAttribute("aria-haspopup"),"dialog");

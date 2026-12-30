@@ -742,7 +742,10 @@ body.hg-app.hg-phone #nearbyList:not(.nearby-strip) .nearby-dist{
   text-shadow: 0 2px 8px rgba(0,0,0,.9);
 }
 
-/* Favorite filter remains available in the Nearby control row. */
+/* Favorite filter remains visible against the dark toolbar, in both states. */
+.nearby-favorites-filter-icon {
+  color: #f1f1f1;
+}
 .nearby-favorites-filter-icon.is-active {
   color: #ffd75a;
 }
