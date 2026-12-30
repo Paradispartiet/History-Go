@@ -1909,3 +1909,133 @@ body.hg-app #locationPickerModal .hg-location-close{
   }
 }
 
+
+/* People directory: a compact, editorial reading surface with or without
+   portraits. Scope to this round; other collections retain their layout. */
+.hg-popup.placecard-round-popup:has(.pc-round-popup-people) {
+  background: rgba(0, 0, 0, .64);
+}
+.hg-popup.placecard-round-popup:has(.pc-round-popup-people) .hg-popup-inner {
+  box-sizing: border-box;
+  width: min(620px, calc(100vw - 20px));
+  max-height: min(88dvh, 820px);
+  background: var(--hg-people-surface, #000);
+  color: var(--hg-people-text, #fff);
+  border: 1px solid var(--hg-people-border, rgba(255,255,255,.16));
+  border-radius: 18px;
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people {
+  max-height: min(88dvh, 820px);
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-round-popup-head {
+  padding: 17px 66px 13px 18px;
+  border-bottom: 1px solid var(--hg-people-border, rgba(255,255,255,.16));
+  background: var(--hg-people-surface, #000);
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-round-popup-title {
+  font-size: clamp(22px, 5.4vw, 28px);
+  margin: 0 0 3px;
+  font-weight: 800;
+  color: var(--hg-people-text, #fff);
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-round-popup-sub {
+  font-size: 13px;
+  color: var(--hg-people-muted, #c9c9c9);
+  margin: 0;
+}
+.hg-popup.placecard-round-popup:has(.pc-round-popup-people) .hg-popup-close {
+  background: transparent;
+  border: 1px solid var(--hg-people-border, rgba(255,255,255,.16));
+  color: var(--hg-people-text, #fff);
+  z-index: 2;
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-round-popup-body {
+  gap: 0;
+  padding: 0 16px 14px;
+  max-height: calc(min(88dvh, 820px) - 78px);
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person {
+  box-sizing: border-box;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  color: var(--hg-people-text, #fff);
+  border: 0;
+  border-bottom: 1px solid var(--hg-people-border, rgba(255,255,255,.16));
+  border-radius: 0;
+  padding: 15px 2px;
+  flex: 0 0 auto;
+  transform: none;
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person:hover {
+  background: var(--hg-people-hover, rgba(255,255,255,.055));
+  transform: none;
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person:focus-visible,
+.hg-popup.placecard-round-popup:has(.pc-round-popup-people) .hg-popup-close:focus-visible {
+  outline: 2px solid var(--hg-people-accent, #f6c800);
+  outline-offset: -2px;
+}
+/* Portraitless records must occupy the full grid, not its 64px image track.
+   A zoom wrapper, when present, remains before the metadata. */
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person-meta:first-child {
+  grid-column: 1 / -1;
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: 50% 30%;
+  background: var(--hg-people-surface, #000);
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person-meta {
+  min-width: 0;
+  gap: 4px;
+  align-self: center;
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person-name-row {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person-name {
+  flex: 1 1 130px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.24;
+  color: var(--hg-people-text, #fff);
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person-year {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--hg-people-accent, #f6c800);
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-person-desc {
+  font-size: 14px;
+  line-height: 1.46;
+  overflow-wrap: anywhere;
+  color: var(--hg-people-muted, #c9c9c9);
+}
+.hg-popup.placecard-round-popup .pc-round-popup-people .pc-relations-section {
+  margin-top: 14px;
+}
+@media (max-width: 360px) {
+  .hg-popup.placecard-round-popup .pc-round-popup-people .pc-round-popup-body {
+    padding-inline: 12px;
+  }
+  .hg-popup.placecard-round-popup .pc-round-popup-people .pc-person {
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .hg-popup.placecard-round-popup .pc-round-popup-people .pc-person-img {
+    width: 54px;
+    height: 54px;
+  }
+}
