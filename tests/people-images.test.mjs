@@ -544,7 +544,7 @@ for (const [args, message] of [
  // Generic apply-scope contract: exact candidate selection, unchanged identities
  // and non-portrait fields, preservation of existing person cards.
  {
-   const { resolveSelections, verifyPeople } = await import('../scripts/people-image-apply-scope.mjs');
+   const { resolveSelections, verifyPeople, verifyCivication } = await import('../scripts/people-image-apply-scope.mjs');
    const candidate = {personId:'a',candidateId:'a__one',sourceFile:'data/people/sport/a.json',commonsPage:'https://commons.wikimedia.org/wiki/File:A.jpg'};
    const other = {...candidate,candidateId:'a__two'};
    const selection = {personId:'a',candidateId:'a__two',approvalMode:'normal'};
@@ -557,6 +557,22 @@ for (const [args, message] of [
    const after = [{...before[0],image:'bilder/kort/people/a.jpg',cardImage:'bilder/kort/people/a.jpg',imageMeta:{candidateId:other.candidateId,sourcePage:other.commonsPage}},before[1]];
    const selected = new Map([['a',other]]);
    verifyPeople(before,after,selected,'test place');
+   const civBefore = {person_count:2,categories:{sport:[{id:'a',name:'A',category:'sport'},{id:'b',name:'B',category:'sport',image:'old.webp'}]}};
+   const civAfter = structuredClone(civBefore);
+   Object.assign(civAfter.categories.sport[0],{image:after[0].image,cardImage:after[0].cardImage});
+   const globalAfter = new Map(after.map(p=>[p.id,{...p,category:'sport'}]));
+   assert.equal(verifyCivication(civBefore,civAfter,selected,globalAfter),1);
+   assert.throws(()=>verifyCivication(civBefore,civBefore,selected,globalAfter),/changed outside/);
+   const unrelated = structuredClone(civAfter);
+   unrelated.categories.sport[1].image='wrong.jpg';
+   assert.throws(()=>verifyCivication(civBefore,unrelated,selected,globalAfter),/changed outside/);
+   const removed = structuredClone(civAfter);
+   removed.categories.sport.pop();
+   assert.throws(()=>verifyCivication(civBefore,removed,selected,globalAfter),/changed outside/);
+   assert.throws(()=>verifyCivication({person_count:0,categories:{}},{person_count:0,categories:{}},selected,globalAfter),/missing from Civication/);
+   const unclassified = new Map([['a',{...after[0],category:''}]]);
+   assert.equal(verifyCivication({person_count:0,categories:{}},{person_count:0,categories:{}},selected,unclassified),0);
+
    assert.throws(()=>verifyPeople(before,after.slice(0,1),selected,'test place'),/identities changed/);
    assert.throws(()=>verifyPeople(before,[after[0],{...after[1],image:'changed.webp'}],selected,'test place'),/Unselected person changed/);
    assert.throws(()=>verifyPeople(before,[{...after[0],name:'Wrong'},after[1]],selected,'test place'),/Non-portrait fields changed/);

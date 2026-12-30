@@ -47,10 +47,39 @@ export function verifyPeople(before, after, selected, label) {
   }
 }
 
+// Civication is a lighter view of the same canonical People registry. Verify
+// the complete index, not just its selected rows, to prevent unrelated drift.
+export function verifyCivication(before, after, selected, global) {
+  const expected = structuredClone(before);
+  const seen = new Set();
+  let linked = 0;
+  for (const rows of Object.values(expected.categories)) {
+    for (const row of rows) {
+      assert.ok(!seen.has(row.id), 'Duplicate Civication identity: ' + row.id);
+      seen.add(row.id);
+      if (!selected.has(row.id)) continue;
+      const person = global.get(row.id);
+      assert.ok(person?.image && person.cardImage === person.image, 'Missing global portrait: ' + row.id);
+      assert.ok(!row.image && !row.cardImage, 'Existing Civication portrait: ' + row.id);
+      row.image = person.image;
+      row.cardImage = person.cardImage;
+      linked++;
+    }
+  }
+  for (const id of selected.keys()) {
+    const person = global.get(id);
+    if (person?.category?.trim() && person.name?.trim()) {
+      assert.ok(seen.has(id), 'Categorized selected person missing from Civication: ' + id);
+    }
+  }
+  assert.deepEqual(after, expected, 'Civication index changed outside the selected portraits');
+  return linked;
+}
+
 function snapshot() {
   const people = read('data/runtime/people-all.json').files.flatMap(read);
   const places = Object.fromEntries(fs.readdirSync('data/runtime/place-open').filter(f => f.endsWith('.json')).sort().map(f => [f, read(path.join('data/runtime/place-open', f)).people || []]));
-  return { people, places };
+  return { people, places, civication: read('data/Civication/historyPeople_index.json') };
 }
 
 function prepare() {
@@ -120,7 +149,8 @@ function audit() {
       linked++;
     }
   }
-  console.log('Verified ' + after.people.length + ' global identities, ' + Object.keys(after.places).length + ' place payloads, ' + linked + ' selected links');
+  const civicationLinks = verifyCivication(plan.before.civication, after.civication, selected, global);
+  console.log('Verified ' + after.people.length + ' global identities, ' + Object.keys(after.places).length + ' place payloads, ' + linked + ' selected links, ' + civicationLinks + ' Civication portraits');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
