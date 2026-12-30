@@ -1,0 +1,309 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_feira_da_ladra",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/lisbon_feira_da_ladra.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Historisk og aktivt annonsert gate- og gjenbruksmarked; stedlig handelsorganisering med dokumenterte flyttinger og kommunale markedsdager.",
+    "anchorType": "market",
+    "placeObjectDistinction": "Det tilbakevendende utendørsmarkedet skilles fra den overdekkede hallen Mercado de Santa Clara og de enkelte handelsvirksomhetene.",
+    "temporalScope": {
+      "start": "Middelalderske røtter; fast plass i Santa Clara fra 1882.",
+      "end": "Digital kildekontroll 30.12.2026.",
+      "precision": "uncertain",
+      "rationale": "Kildene har ulike middelalderske dateringer; varig plassering og utvidet markedsrytme må skilles."
+    },
+    "sourceIds": [
+      "source_feira_1934",
+      "source_feira_rtp",
+      "source_feira_cml",
+      "source_feira_visit"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_forbruk_marked",
+      "siteSpecificRationale": "Historisk og aktuell handel med brukte gjenstander, antikviteter og håndverk viser vareutveksling, ikke målt etterspørsel.",
+      "caseIds": [
+        "case_lisbon_feira_da_ladra_handelsorganisering"
+      ]
+    },
+    {
+      "emneId": "em_naering_handel_butikk_byrom",
+      "siteSpecificRationale": "Den dokumenterte plasseringen i 1882 og markedsrytmen fra 1903 viser hvordan midlertidig handel organiseres i offentlig byrom.",
+      "caseIds": [
+        "case_lisbon_feira_da_ladra_handelsorganisering"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_feira_1934",
+      "url": "https://hemerotecadigital.lisboa.pt/fileadmin/user_upload/magalone/m_feiradaladra_revista_t6_1934/pdf/full.pdf#page=107",
+      "sourceLocation": "Historisk artikkel, trykte s. 89–96: handelsvarer, flytting, protester og markedsdager.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Original tidsskriftartikkel lest i kommunens digitale Hemeroteca via web-visning.",
+      "limitations": "Historisk gjennomgang fra 1934, ikke samtidige 1800-talls markeds- eller salgsregnskaper."
+    },
+    {
+      "id": "source_feira_rtp",
+      "url": "https://ensina.rtp.pt/artigo/historia-da-feira-da-ladra/",
+      "sourceLocation": "Historisk gjennomgang, Rossio, flytting og 1882.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "RTP Ensina, direkte lest i kildekontrollen.",
+      "limitations": "Oppsummering av historien, ikke primærmarkedets regnskap eller entydig etableringsdato."
+    },
+    {
+      "id": "source_feira_visit",
+      "url": "https://www.visitlisboa.com/pt-pt/locais/feira-da-ladra",
+      "sourceLocation": "Markedssted, tirsdag/lørdag, brukte varer og kulturhistorie.",
+      "sourceType": "industry",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Visit Lisboa, turistorganisasjonens direkte stedsside.",
+      "limitations": "Turistinformasjon er ikke telling av handelsfolk, omsetning eller fysisk adgangsverifisering."
+    },
+    {
+      "id": "source_feira_cml",
+      "url": "https://comercio.lisboa.pt/feiras-e-mercados/",
+      "sourceLocation": "Feira da Ladra, handelsfolk, unge selgere, kommunalt regelverk.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Lisboa Comércio, kommunal presentasjon lest via web-open.",
+      "limitations": "Presentasjonen er ikke individdata, tillatelse til å selge eller kontroll av en konkret markedsdag."
+    },
+    {
+      "id": "source_feira_agenda",
+      "url": "https://www.lisboa.pt/cidade-informa/agenda/municipal/feira-da-ladra",
+      "sourceLocation": "Kommunal kalenderoppføring for den tilbakevendende feiraen, åpningstid og vareprofil.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Kommunens offentlige agenda, søkeindeksert 29.12.2026.",
+      "limitations": "Digital kalenderoppføring; ingen observasjon av faktisk drift eller avvik på en bestemt dag."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_lisbon_feira_da_ladra_handelsorganisering",
+      "claim": "Ved Feira da Ladra møtes gjenbrukshandel, selgernes tilgang til midlertidig handelsplass og kommunal organisering. Kildene viser historiske endringer i sted og markedsrytme, ikke økonomisk avkastning.",
+      "unitOfAnalysis": {
+        "unit": "Feira da Ladra som tilbakevendende gatehandel i Campo de Santa Clara.",
+        "boundary": "Selve feiraens handelsorganisering; ikke det overdekkede Mercado de Santa Clara eller hele bydelen.",
+        "scale": "market",
+        "temporalScope": {
+          "start": "Middelalderske røtter; fast plass i Santa Clara fra 1882.",
+          "end": "Digital kildekontroll 30.12.2026.",
+          "precision": "uncertain",
+          "rationale": "Kildene har ulike middelalderske dateringer; varig plassering og utvidet markedsrytme må skilles."
+        },
+        "sourceIds": [
+          "source_feira_1934",
+          "source_feira_rtp",
+          "source_feira_cml",
+          "source_feira_visit"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Historiske og nåværende feirantes",
+          "roleOrInterest": "Tilbyr varer på den midlertidige markedsplassen; 1882-kilden omtaler protester mot flytting.",
+          "economicPosition": "Selgere disponerer handelsplass innenfor kommunal organisering; inntekter og individuelle vilkår er ukjent.",
+          "sourceIds": [
+            "source_feira_1934",
+            "source_feira_cml"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Organiserer plassering og handelsvilkår; markedsdager ble historisk fastsatt kommunalt.",
+          "economicPosition": "Offentlig styring av areal og marked, uten dokumenterte samlede driftskostnader.",
+          "sourceIds": [
+            "source_feira_1934",
+            "source_feira_cml"
+          ]
+        },
+        {
+          "name": "Kjøpere og samlere",
+          "roleOrInterest": "Historiske og nåværende beskrivelser dokumenterer brukte varer og samleobjekter.",
+          "economicPosition": "Etterspørsel etter varer er en rolle, ikke et kvantifisert kunde- eller inntektsanslag.",
+          "sourceIds": [
+            "source_feira_1934",
+            "source_feira_visit"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Midlertidig offentlig handelsareal, brukte gjenstander og selgernes varesortiment.",
+            "sourceIds": [
+              "source_feira_cml",
+              "source_feira_visit"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Faste ukedager samler kjøpere og selgere på gategrunn; historisk omfatter handelen blant annet klær, møbler og redskaper.",
+          "sourceIds": [
+            "source_feira_1934",
+            "source_feira_visit"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Tilbud av brukte gjenstander og antikviteter til nye kjøpere, uten dokumenterte salgsvolum.",
+            "sourceIds": [
+              "source_feira_1934",
+              "source_feira_agenda"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "De historiske kildene og den aktuelle vareprofilen viser videreformidling av eksisterende varer; dokumenterer verken netto verdiskaping, miljøbesparelse eller lønnsomhet.",
+          "sourceIds": [
+            "source_feira_1934",
+            "source_feira_cml",
+            "source_feira_visit"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_byhistorisk_naeringsanalyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Varig flytting 1882, ekstra lørdagsmarked 1903, historisk vareutvalg og offentlig publiserte ukedager i 2026.",
+        "unit": "Daterte institusjonelle hendelser og kvalitative varegrupper.",
+        "period": "Middelalder–2026; særlig 1882, 1903 og nåværende presentasjon.",
+        "comparability": "Skiller historiske markedsplassvedtak fra dagens annonserte rytme. Varetyper kan sammenlignes deskriptivt, ikke som telling.",
+        "dataLimitations": "Ingen prisserier, selgertelling, omsetning, kostnader, arbeidsinntekt eller miljøregnskap.",
+        "sourceIds": [
+          "source_feira_1934",
+          "source_feira_rtp",
+          "source_feira_visit"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Kommunale beslutninger styrer areal og markedsdager; konkret dagens eierskap til varer og tillatelser er ikke kartlagt.",
+        "laborPosition": "Selgerne utfører handelen; ingen data om kontrakter, lønn eller arbeidsforhold.",
+        "beneficiaries": [
+          "Selgere og kjøpere som faktisk inngår handel; ingen gevinstbeløp er målt."
+        ],
+        "costRiskBearers": [
+          "Selgere og den kommunale markedsorganiseringen er berørte parter; fordeling av kostnader er ikke målt."
+        ],
+        "sourceIds": [
+          "source_feira_1934",
+          "source_feira_cml"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Historiske protester i 1882 viser uenighet om plassering; økonomisk tap, etterspørselsendringer eller årsaker til dagens risiko er ikke målt.",
+          "sourceIds": [
+            "source_feira_1934",
+            "source_feira_cml"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Gjenbruk er dokumentert som handelsform, men ingen kilde måler avfallsbesparelse, støy eller virkninger for andre næringsdrivende."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Sammenholder historisk artikkel om flyttinger og varesortiment med kommunal presentasjon og turistorganisasjonens nåværende vareprofil.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Flytting og markedsdager er dokumentert; kildene viser ikke at én bestemt plassering ga høyere omsetning eller gjenbruksgevinst.",
+        "alternativeExplanations": [
+          "Markedsrytmen kan være påvirket av kommunal organisering, selgernes ønsker og kjøpernes behov; effektene er ikke isolert."
+        ],
+        "uncertainty": "Ulike tidlige dateringer; ingen kontrollmarkeder eller økonomiske før- og etterdata.",
+        "sourceIds": [
+          "source_feira_1934",
+          "source_feira_rtp",
+          "source_feira_cml",
+          "source_feira_visit"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "Kommunens agenda og Visit Lisboa presenterer fortsatt feiraen som et tilbakevendende marked i Campo de Santa Clara. Kontroll gjelder digital informasjon, ikke fysisk åpning i dag.",
+    "originalEconomicRoleRelationship": "Gjenbruks- og gatehandel er fortsatt den annonserte virksomheten; kontinuitet i den enkelte bod eller moderne lønnsomhet er ikke dokumentert.",
+    "checkedAt": "2026-12-30",
+    "sourceIds": [
+      "source_feira_agenda",
+      "source_feira_visit",
+      "source_feira_cml"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen nye quizsett åpnes i denne revisjonen. Kildebaserte redaksjonelle spørsmål er readiness, ikke en endring av eksisterende quiz- eller besøkslogikk."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Middelalderens ulike dateringer, 1882 varig plassering, 1903 ekstra markedsdag og eksisterende 1882-Story kontrollert. Ingen ny aktiv kronologi eller quiz åpnes."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen nye quizsett åpnes i denne revisjonen. Kildebaserte redaksjonelle spørsmål er readiness, ikke en endring av eksisterende quiz- eller besøkslogikk."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "Kilder, faglig avgrensning, emnekoblinger og eksisterende Story er kontrollert. Ingen fysiske besøk, GPS, åpning av quiz eller målte økonomiske virkninger påstås."
+  }
+}
