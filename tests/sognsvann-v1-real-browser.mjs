@@ -48,7 +48,8 @@ try{
    assert.ok(image.src.includes('sognsvann_front_portrait.webp')&&image.width>0,name+': local documentary portrait not decoded');
    await page.screenshot({path:folder+'/'+name+'-front.png',fullPage:true});
    const front=page.locator('#pcFrontCardFlip');
-   await front.click({position:{x:22,y:Math.max(24,(await front.boundingBox()).height-25)},timeout:8000});
+   const quizFlip=page.locator('#placeCard .pc-photo-quiz-flip');
+   if(mobile)await quizFlip.tap({timeout:12000});else await quizFlip.click({timeout:12000});
    await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:12000});
    await page.waitForTimeout(800);
    const flip=await page.locator('#pcQuizCardContent').evaluate(el=>{
@@ -73,6 +74,7 @@ try{
    // The real gate is a positive painted area and substantive readable DOM text.
    assert.ok(flip.width>85&&flip.height>100&&flip.innerWidth>65&&flip.innerHeight>100,name+': QuizCard occupies no visible area');
    assert.ok(/Sognsvann/i.test(flip.text)&&flip.text.length>120,name+': QuizCard reverse has no readable questions');
+   assert.equal(await page.locator('#pcQuizCardContent li').count(),10,name+': QuizCard missing questions');
    // Reopening the same canonical place is legitimate during progressive
    // hydration and must not erase the user's currently flipped QuizCard.
    const hydrated=await page.evaluate(async placeId=>{
@@ -89,15 +91,20 @@ try{
     renderedText:el.querySelector('.pc-rendered-quiz-card')?.innerText||''
    }));
    assert.ok(afterReopen.flipped&&afterReopen.reverseVisible==='visible'&&afterReopen.renderedText.length>120,name+': same-place hydration erased QuizCard reverse');
-   await front.click({position:{x:22,y:Math.max(24,(await front.boundingBox()).height-25)},timeout:8000});
+   const reversePosition={x:22,y:Math.max(24,(await front.boundingBox()).height-25)};
+   await page.waitForFunction(()=>!document.querySelector('#placeCard .pc-photo-quiz-flip')&&document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:12000});
+   if(mobile)await front.tap({position:reversePosition,timeout:12000});else await front.click({position:reversePosition,timeout:12000});
+   await page.waitForFunction(()=>!document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:12000});
    await page.locator('#pcQuiz').click({timeout:18000});
    await page.waitForFunction(id=>location.hash.startsWith('#/quiz/'+id),id,{timeout:18000});
    const quizRoute=await page.evaluate(()=>location.hash);
    await page.goto(base+'/fagverk-sted.html?place='+id,{waitUntil:'domcontentloaded',timeout:70000});
    await page.waitForFunction(()=>document.querySelector('#fagverkPlaceContent')?.hidden===false,null,{timeout:30000});
    assert.match(await page.locator('#fagverkPlaceTitle').innerText(),/Sognsvann/);
-   assert.equal(await page.locator('#fagverkPlaceQuestions li').count(),4);
-   assert.equal(await page.locator('#fagverkPlaceLenses a').count(),3);
+   assert.equal(await page.locator('#fagverkPlaceQuestions li').count(),6);
+   assert.equal(await page.locator('#fagverkPlaceLenses a').count(),5);
+   assert.match(await page.locator('#fagverkPlaceContent').innerText(),/Pinabekken/);
+   assert.match(await page.locator('#fagverkPlaceContent').innerText(),/Frognerelva/);
    assert.equal(await page.locator('#fagverkPlaceError').isHidden(),true);
    await page.screenshot({path:folder+'/'+name+'-fagverk.png',fullPage:true});
    assert.deepEqual(pageErrors,[],name+': app browser errors');
