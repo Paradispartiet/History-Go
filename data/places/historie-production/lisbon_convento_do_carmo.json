@@ -1,0 +1,396 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_convento_do_carmo",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_convento_do_carmo.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Historisk karmelittkirke, ufullført nygotisk gjenoppbygging og arkeologisk museum på samme sted.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Kirkeruinens materielle lag viser historisk byggearbeid, katastrofe, bevaringsvalg og ny bruk.",
+    "temporalScope": {
+      "start": "1389",
+      "end": "1995",
+      "precision": "period",
+      "rationale": "Fra grunnleggelsen av kirken gjennom katastrofe, gjenoppbygging, kulturminnevern og institusjonell omforming."
+    },
+    "sourceIds": [
+      "source_carmo_church",
+      "source_carmo_register",
+      "source_carmo_ecultura",
+      "source_carmo_aap",
+      "source_carmo_collections",
+      "source_carmo_history"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kirke_kloster_middelalder",
+      "siteSpecificRationale": "Karmelittkirken, grunnleggeren og middelaldersk institusjon viser kirkens historiske rolle.",
+      "caseIds": [
+        "case_carmo_medieval_reconstruction"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Vern, museumsinstitusjon og romantisk bevaringssyn viser ulike bevaringsvalg.",
+      "caseIds": [
+        "case_carmo_memory_museum"
+      ]
+    },
+    {
+      "emneId": "em_his_ruiner_rester_ombruk",
+      "siteSpecificRationale": "Jordskjelv, ufullført rekonstruksjon og museets bruk av ruinen dokumenterer ombruk.",
+      "caseIds": [
+        "case_carmo_medieval_reconstruction",
+        "case_carmo_memory_museum"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Portal og kor, nygotiske buer og museum viser forskjellige historiske lag i samme bygning.",
+      "caseIds": [
+        "case_carmo_medieval_reconstruction",
+        "case_carmo_memory_museum"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_carmo_church",
+      "url": "https://www.museuarqueologicodocarmo.pt/qr_codes/igrejadocarmo.html",
+      "sourceLocation": "História do Edifício: 1389, 1755 jordskjelv og brann, reddet kunst, 1756 nygotikk og 1834 stopp.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets faglige bygningshistorie, direkte HTTP200.",
+      "limitations": "En kort institusjonell oversikt, ikke en stein-for-stein bygningsarkeologisk undersøkelse."
+    },
+    {
+      "id": "source_carmo_register",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=72498",
+      "sourceLocation": "Nota Histórico-Artística: latinsk korsplan, portal, kor, skip, ressurser og bevaringssyn; vernedekret 1907 og 1910.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Nasjonalt kulturminneregister code72498, direkte HTTP200.",
+      "limitations": "Ingen bevis for nåværende fysisk besøksadgang eller nøyaktig alder på alle partier."
+    },
+    {
+      "id": "source_carmo_ecultura",
+      "url": "https://www.e-cultura.pt/patrimonio_item/8007",
+      "sourceLocation": "Descrição: Nuno Álvares gravvalg; ombygginger; 1756 nygotikk, 1834 avbrudd, romantisk bevaring, museum 1864.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Centro Nacional de Cultura faglig presentasjon, direkte HTTP200.",
+      "limitations": "Dateringen av kobberaldersamlingen avviker fra museets bredere anslag. Bruk ikke eksakt startår."
+    },
+    {
+      "id": "source_carmo_aap",
+      "url": "https://www.museuarqueologicodocarmo.pt/qr_codes/aap.html",
+      "sourceLocation": "AAP and museum: 1863 forening, 1864 museum, Joaquim Possidónio Narciso da Silva, kulturminnevern.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Foreningens og museets egen historiske beskrivelse, direkte HTTP200.",
+      "limitations": "Institusjonell fremstilling, ikke uttømmende dokumentasjon av alle aktører eller alle museumsrom."
+    },
+    {
+      "id": "source_carmo_collections",
+      "url": "https://www.museuarqueologicodocarmo.pt/coleccoes.html",
+      "sourceLocation": "Colecções: reddet kunst, senere romersk epigrafi, førkolumbiansk kunst, egyptisk samling, Vila Nova de São Pedro.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Museets samlingspresentasjon, direkte HTTP200.",
+      "limitations": "Angitt anslag på kobberalder avviker fra CNC; omtale av samlingen er ikke dokumentasjon av alle nåværende utstilte gjenstander."
+    },
+    {
+      "id": "source_carmo_history",
+      "url": "https://museuarqueologicodocarmo.pt/historia.html",
+      "sourceLocation": "História: foreningens organisering, 1995 metro og reformulering av museet.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "AAP institusjonshistorie, direkte HTTP200.",
+      "limitations": "Ingen ny nøyaktig gjenåpningsdato eller aktuell adgang uten særskilt verifikasjon."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_carmo_medieval_reconstruction",
+      "claim": "Det tidligere klosteranleggets fysiske kirkespor viser både middelaldersk religiøs institusjon og den ufullførte nygotiske gjenoppbyggingen etter 1755.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1389",
+          "end": "1834",
+          "precision": "period",
+          "rationale": "Fra Nuno Álvares Pereiras byggeinitiativ til ordensoppløsningen."
+        },
+        "startPoint": "Byggingen av Santa Maria do Carmo starter i 1389.",
+        "endPoint": "Gjenoppbyggingsarbeidet stanser i 1834.",
+        "breaks": [
+          "Jordskjelv og brann i 1755 skader bygning og samling.",
+          "Nygotiske byggearbeider starter januar 1756.",
+          "Oppløsning av religiøse ordener i 1834 stanser arbeidet."
+        ],
+        "continuities": [
+          "Middelalderportalen og korpartiet forblir fysiske spor.",
+          "Kirkeplanen og det historiske kirkestedet formidler sammenheng mellom byggefasene."
+        ],
+        "sourceIds": [
+          "source_carmo_church",
+          "source_carmo_register",
+          "source_carmo_ecultura"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Nuno Álvares Pereira",
+          "roleOrInterest": "Tok initiativ til kirkebyggingen og valgte kirken som gravsted.",
+          "powerPosition": "Rikets konstabel og grunnlegger.",
+          "sourceIds": [
+            "source_carmo_church",
+            "source_carmo_ecultura"
+          ]
+        },
+        {
+          "name": "Karmelittmunkene",
+          "roleOrInterest": "Reddet rundt hundre gjenstander etter katastrofen.",
+          "powerPosition": "Religiøs institusjon med ansvar for kunst og liturgi.",
+          "sourceIds": [
+            "source_carmo_church"
+          ]
+        },
+        {
+          "name": "Portugal – ordensoppløsningen",
+          "roleOrInterest": "Den juridiske oppløsningen fikk konsekvenser for byggearbeidet.",
+          "powerPosition": "Statlig institusjonell omforming.",
+          "sourceIds": [
+            "source_carmo_church",
+            "source_carmo_register"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "En religiøs institusjon, dens bygning og kunstsamling ble rammet av katastrofe og senere forandrede juridiske vilkår; gjenoppbyggingen ble ikke fullført.",
+        "sourceIds": [
+          "source_carmo_church",
+          "source_carmo_register",
+          "source_carmo_ecultura"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_carmo_church",
+          "source_carmo_register",
+          "source_carmo_ecultura"
+        ],
+        "comparison": "Museets bygningshistorie daterer nygotiske søyler og buer; nasjonalt register beskriver bygningsplan og forklarer manglende tak med både ressurser og bevaringssyn.",
+        "contradictionsOrSilences": "Kildene identifiserer ikke alderen på hver eneste bygningsdel; de gir ikke sikkert belegg for gammel industribruk på selve kirketomten.",
+        "conclusionLimits": "Skill portal/kor som middelalderspor fra flere buer og søyler etter 1756."
+      },
+      "comparativeScale": {
+        "localFinding": "Det åpne kirkeskipet viser en historisk endring i bruk og fysisk form.",
+        "widerContext": "Ordensoppløsningen i 1834 viser hvordan statlige beslutninger påvirket religiøse bygninger.",
+        "scale": "national",
+        "sourceIds": [
+          "source_carmo_church",
+          "source_carmo_register",
+          "source_carmo_ecultura"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "1755-skadene utløste gjenoppbyggingen i 1756; ordensoppløsningen sammenfaller med den dokumenterte stansen; ingen enkeltforklaring på senere bevaring.",
+        "alternativeExplanations": [
+          "Mangel på midler til videre arbeid.",
+          "Et endret bevaringssyn, ikke bare tekniske forhold."
+        ],
+        "uncertainty": "Eksakt alder og skadegrad for enkelte bygningsdeler krever særskilt bygningsundersøkelse.",
+        "sourceIds": [
+          "source_carmo_church",
+          "source_carmo_register",
+          "source_carmo_ecultura"
+        ]
+      }
+    },
+    {
+      "id": "case_carmo_memory_museum",
+      "claim": "Ruinen ble et arkeologisk museum og kulturminnevernsted, der romantisk bevaringssyn og konkret redning av kunst og bygningsfragmenter fikk varige følger.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1834",
+          "end": "1995",
+          "precision": "period",
+          "rationale": "Fra ordensoppløsning og bevaringsvalg til forening, museum, vern og ombygging."
+        },
+        "startPoint": "Rekonstruksjonen blir avbrutt etter 1834.",
+        "endPoint": "I 1995 utnyttes metroarbeidet til å reformulere museets rom.",
+        "breaks": [
+          "Romantisk interesse på 1800-tallet bidrar til å bevare skipene åpne.",
+          "AAP grunnlegges i 1863 og museet i 1864.",
+          "Ruinen får nasjonalmonumentklassifisering 1907 og 1910."
+        ],
+        "continuities": [
+          "Kirkeruinen forblir utgangspunkt for museum og foreningsvirksomhet.",
+          "Bevaring av fysiske kulturminner videreføres i senere samlinger."
+        ],
+        "sourceIds": [
+          "source_carmo_register",
+          "source_carmo_ecultura",
+          "source_carmo_aap",
+          "source_carmo_collections",
+          "source_carmo_history"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Joaquim Possidónio Narciso da Silva",
+          "roleOrInterest": "Grunnla museet i 1864 og ledet foreningen.",
+          "powerPosition": "Arkitekt og institusjonsbygger.",
+          "sourceIds": [
+            "source_carmo_aap"
+          ]
+        },
+        {
+          "name": "Associação dos Arqueólogos Portugueses",
+          "roleOrInterest": "Samlet og vernet truet kulturarv, senere utvidet samlingene.",
+          "powerPosition": "Kulturminnevern, museum og faglig forening.",
+          "sourceIds": [
+            "source_carmo_aap",
+            "source_carmo_collections"
+          ]
+        },
+        {
+          "name": "Det nasjonale kulturminnevernet",
+          "roleOrInterest": "Klassifiserte kirkeruinen som nasjonalt monument.",
+          "powerPosition": "Formelt vern av historisk bygning.",
+          "sourceIds": [
+            "source_carmo_register"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Bevaringen av ruinen og etableringen av museum representerer en ny bruk av et tidligere religiøst rom, med både materielle begrensninger og historisk bevisste valg.",
+        "sourceIds": [
+          "source_carmo_register",
+          "source_carmo_ecultura",
+          "source_carmo_aap",
+          "source_carmo_collections",
+          "source_carmo_history"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_carmo_register",
+          "source_carmo_ecultura",
+          "source_carmo_aap",
+          "source_carmo_collections",
+          "source_carmo_history"
+        ],
+        "comparison": "Sammenhold CNCs romantiske forklaring med det nasjonale registerets mer sammensatte vurdering og museets egen dokumentasjon av bergede kulturminner.",
+        "contradictionsOrSilences": "Museets og CNCs anslag for datering av Vila Nova de São Pedro varierer; eksakt år brukes ikke. Et bevart ruinrom er heller ikke bevis for at alle objektene til enhver tid er utstilt.",
+        "conclusionLimits": "Ingen enkel påstand om at ruinformen ble planlagt allerede i 1755, og ingen påstand om aktuell besøksadgang."
+      },
+      "comparativeScale": {
+        "localFinding": "Museumsbruk ble etablert i selve den tidligere kirkens ruin og dens overdekkede rom.",
+        "widerContext": "Foreningens innsats for bevaring henger sammen med tap av kulturminner etter ordensoppløsning og politiske omveltninger i Portugal.",
+        "scale": "national",
+        "sourceIds": [
+          "source_carmo_register",
+          "source_carmo_ecultura",
+          "source_carmo_aap",
+          "source_carmo_collections",
+          "source_carmo_history"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Det endrede bevaringssynet bidro til videreføring av den åpne ruinen, mens museet institusjonaliserte vern og formidling.",
+        "alternativeExplanations": [
+          "Manglende økonomiske ressurser til full restaurering.",
+          "Samlingene vokste også gjennom senere utgravninger og anskaffelser, uavhengig av jordskjelvet."
+        ],
+        "uncertainty": "Vekten av ressursmangel og estetisk bevaringsideologi kan ikke kvantifiseres fra disse kildene.",
+        "sourceIds": [
+          "source_carmo_register",
+          "source_carmo_ecultura",
+          "source_carmo_aap",
+          "source_carmo_collections",
+          "source_carmo_history"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Kirkeruinen består av middelaldersk portal og korpartier samt nyere byggelag, inkludert nygotiske søyler og buer; den åpne ruinen er del av det arkeologiske museum.",
+    "originalSiteRelationship": "Det opprinnelige kirkestedet med flere materielle faser, ikke det tilstøtende Quartel do Carmo eller en komplett uendret middelalderkirke.",
+    "sourceIds": [
+      "source_carmo_church",
+      "source_carmo_register",
+      "source_carmo_aap"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende 1864-episode, år, aktør, relasjoner gjennomgått; gjenoppbygde buer presisert. Ingen ny aktiv kronologi eller Story."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, koblinger og episode bevart, og påstander gjennomgått. Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og fire språk. Ingen fysisk tilgang, GPS, aktiv quiz eller ny kronologi påstås."
+  }
+}
