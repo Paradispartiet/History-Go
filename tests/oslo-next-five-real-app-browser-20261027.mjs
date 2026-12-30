@@ -140,7 +140,7 @@ try{
    await page.locator('#placeCard').screenshot({path:path.join(reportDir,id+'-'+width+'-placecard.png')});
    const flip=page.locator('#pcFrontCardFlip'),bb=await flip.boundingBox();
    assert.ok(bb,id+'/'+width+' flip control not visible');
-   await flip.click({position:{x:20,y:Math.min(bb.height-20,80)},timeout:14000});
+   await page.locator('#placeCard .pc-photo-quiz-flip').click({timeout:14000});
    await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:15000});
    // Wait for the actual 420 ms CSS flip to complete before the real pointer click.
    await page.waitForTimeout(530);

@@ -201,7 +201,7 @@ test('all runtime loaders share one cache-versioned URL for each changed display
  assert.match(app,/place-card-epoke\.js\?v=[^"]*place-label-v922-criciuma-header-pt-v1044"/);
  assert.match(html,/js\/app\.js\?v=[^"]*criciuma-header-pt-v1044-map-credit1-muzoo-v1077(?:-20261230-compact-footer1)?"/);
  assert.match(html,/js\/config\.js\?v=[^"]*details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984-map-credit1-muzoo-v1077"/);
- assert.match(html,/place-card-image-viewer\.js\?v=[^"]*media-pt1"/);
+ assert.equal(extract(html,'js/ui/place-card-image-viewer.js'),'js/ui/place-card-image-viewer.js?v=20261230-direct-photo2');
 });
 
 test('unified Nature and landscape section uses the PT profile and restores Norwegian on language changes',async()=>{
