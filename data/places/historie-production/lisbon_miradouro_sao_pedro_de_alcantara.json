@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_miradouro_sao_pedro_de_alcantara",
+  "placeFile": "data/places/natur/europe/portugal/lisbon/places_lisbon_natur/lisbon_miradouro_sao_pedro_de_alcantara.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Miradouro de São Pedro de Alcântara er et offentlig toetasjes hage- og utsiktsanlegg fra 1835 som innlemmer et eldre vannprosjekt og senere minnekunst.",
+    "placeRelationType": "historical_landscape",
+    "placeRelationStatement": "Terrassene, støttemurene, hageformen og de historisk daterte minneelementene knytter dagens sted til vannforsyningsplaner, kommunal hage og kulturhistorie. Ingen fysisk GPS-påstand.",
+    "temporalScope": {
+      "start": "1732",
+      "end": "2005",
+      "precision": "year",
+      "rationale": "1732 vannplan, 1835 offentlig hage, 1864 gradeamento, 1904 Coelho, 1962 panoramakart og 2005 rehabilitering."
+    },
+    "sourceIds": [
+      "source_alcantara_geo_study",
+      "source_alcantara_nova",
+      "source_alcantara_inventory",
+      "source_alcantara_cultural",
+      "source_alcantara_tourism"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Stedet dokumenterer hvordan tidligere infrastruktur, offentlig parkpolitikk og senere monumenter og kartformidling iscenesetter byens historiske landskap.",
+      "caseIds": [
+        "case_alcantara_water_to_garden",
+        "case_alcantara_public_memory"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_alcantara_geo_study",
+      "url": "https://fenix.ciencias.ulisboa.pt/downloadFile/1970462275930554/3%20-%20Miradouro%20Alcantara.pdf",
+      "sourceLocation": "Pinto, Cristóvão, Fartaria, Godinho og Rocha: Mitigação do risco de instabilização, §1, abstract og monitoring",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Fagrapport med kommunal medforfatter dokumenterer 1732 vannplan, offentlig hage fra 1835, murverk og geoteknisk stabilisering.",
+      "limitations": "Intervensjonen og målingene er historiske, ikke en ny sikkerhetsvurdering eller adgangsbekreftelse."
+    },
+    {
+      "id": "source_alcantara_nova",
+      "url": "https://maislisboa.fcsh.unl.pt/jardim-sao-pedro-alcantara-palco-suicidios-quase-simbolo-da-lisboa-romantica/",
+      "sourceLocation": "Ana Sofia Paiva (2017), NOVA FCSH, historisk artikkel basert på Joana Cunha Leal (2000)",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Dokumenterer 1830 politigardens hageinitiativ, 1835 kommunal hage, 1864 jerngitter og sosialhistorisk fortolkning.",
+      "limitations": "Artikkelen er en forskningsformidling, ikke en tidsserie av alle brukere eller fullstendig kommunalt vedtaksarkiv. Uvedkommende selvskadingsomtale er utelatt."
+    },
+    {
+      "id": "source_alcantara_inventory",
+      "url": "https://pdn-patrimonia.unicaen.fr/iejp/portugal/PTIEJP_Lisboa.xml/PTIEJP_Lisboa_J51.html",
+      "sourceLocation": "IEJP Lisboa J51, História, Descrição, Informação administrativa",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Hageinventaret dokumenterer de to terrassene, tidlige hagearbeider, vann og minneskulpturer, kommunal oppgradering 2005.",
+      "limitations": "Historisk faglig oversikt; inventaret dokumenterer ikke alle deler av nåværende vegetasjon eller tilkomst."
+    },
+    {
+      "id": "source_alcantara_cultural",
+      "url": "https://www.e-chiado.pt/patrimonio/sao-pedro-do-alcantara/",
+      "sourceLocation": "Centro Nacional de Cultura, e-Chiado §São Pedro de Alcântara",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Institusjonens kulturminneside identifiserer panoramakartet fra 1962 og Eduardo Coelho-gruppen fra 1904.",
+      "limitations": "Angir 1864 som byggeår uten å skille etablering av hagen og senere gradeamento. Ingen rettighet til å gjengi det moderne keramikkverket."
+    },
+    {
+      "id": "source_alcantara_tourism",
+      "url": "https://www.visitlisboa.com/pt-pt/locais/miradouro-de-s-pedro-de-alcantara",
+      "sourceLocation": "Visit Lisboa, Miradouro de S. Pedro de Alcântara, Detalhes",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Den offisielle reiselivssiden identifiserer hagen og panoramapunktet i Lisboa.",
+      "limitations": "Reiselivsside er ingen dokumentasjon av objektets eksakte koordinat eller fysisk besøksinngang."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_alcantara_water_to_garden",
+      "claim": "Stedsidentiteten endret seg fra et ufullført vannforsyningsprosjekt til en offentlig hage, der terrassemurene og vannsporene fortsatt bærer den eldre planens historie.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1732",
+          "end": "1864",
+          "precision": "year",
+          "rationale": "1732 kommunalt grunnerverv; 1830 dyrkingsinitiativ, 1835 offentlig hage; 1864 jerngitter."
+        },
+        "startPoint": "Kommunen ervervet området til vannforsyning i 1732.",
+        "endPoint": "Jerngitteret ble tilført den eksisterende hagen i 1864.",
+        "breaks": [
+          "Vannprosjektet ble ikke fullført som planlagt.",
+          "Den kongelige politigarden brukte området til hageforsøk i 1830.",
+          "Kommunen etablerte offentlig hage i 1835."
+        ],
+        "continuities": [
+          "Mur og fontene representerer eldre vannplaner innenfor den senere hagen.",
+          "Skråningens terrassering preger både historisk infrastruktur og grøntrom."
+        ],
+        "sourceIds": [
+          "source_alcantara_geo_study",
+          "source_alcantara_nova",
+          "source_alcantara_inventory"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Eier og initiativtaker til vannplan og senere offentlig hage.",
+          "powerPosition": "Kommunal rådighet over areal og hageanlegg.",
+          "sourceIds": [
+            "source_alcantara_geo_study",
+            "source_alcantara_nova",
+            "source_alcantara_inventory"
+          ]
+        },
+        {
+          "name": "Guarda Real da Polícia",
+          "roleOrInterest": "Tok området i bruk til hageforsøk i 1830.",
+          "powerPosition": "Offentlig institusjon med lokalt bruksinitiativ før kommunal hage.",
+          "sourceIds": [
+            "source_alcantara_nova"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Kildene viser skiftende prioriteringer fra vannforsyning til et kommunalt opparbeidet grøntrom, og ikke et uforanderlig hageprosjekt fra 1864.",
+        "sourceIds": [
+          "source_alcantara_geo_study",
+          "source_alcantara_nova",
+          "source_alcantara_inventory"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_alcantara_geo_study",
+          "source_alcantara_nova",
+          "source_alcantara_inventory",
+          "source_alcantara_cultural"
+        ],
+        "comparison": "Den geotekniske rapporten og NOVAs historiske formidling er enige om offentlig hage fra 1835. Hageinventaret dokumenterer hagearbeider fra 1830; e-Chiado angir 1864 som byggeår, som NOVA knytter til jerngitteret.",
+        "contradictionsOrSilences": "1864 er en senere dokumentert milepæl, ikke det tidligste dokumenterte tidspunktet for offentlig hage. Kildene gir ikke et komplett kommunalt beslutningsarkiv.",
+        "conclusionLimits": "Bruk 1835 som år for offentlig hage, og skille 1864 jerngitter fra etablering. Ingen fysisk adgangs- eller sikkerhetskonklusjon."
+      },
+      "comparativeScale": {
+        "localFinding": "Terrasser og murverk gjør en eldre vannforsyningsplan lesbar som del av et senere offentlig bylandskap.",
+        "widerContext": "Vannforsyning og kommunal parkpolitikk gir to forskjellige historiske perspektiver på byens omforming, ikke én enkel romantisk stilfortelling.",
+        "scale": "national",
+        "sourceIds": [
+          "source_alcantara_geo_study",
+          "source_alcantara_nova",
+          "source_alcantara_inventory"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Jordskjelvet omdirigerte prioriteringer, men kildene dokumenterer flere senere bruksendringer før etableringen av den offentlige hagen.",
+        "alternativeExplanations": [
+          "Hagens omforming kan undersøkes som resultat av endret kommunal arealforvaltning.",
+          "Terrasseringen og vannsporene kan leses som kontinuitet i teknisk infrastruktur."
+        ],
+        "uncertainty": "Kildene gir ikke fullstendige budsjett- eller beslutningsreferater, og dokumenterer ikke en nøyaktig nåværende besøksinngang.",
+        "sourceIds": [
+          "source_alcantara_geo_study",
+          "source_alcantara_nova",
+          "source_alcantara_inventory"
+        ]
+      }
+    },
+    {
+      "id": "case_alcantara_public_memory",
+      "claim": "Terrassene ble utviklet som et sted hvor kunst og visuell lesning av byen bærer ulike historiefortellinger: historiske skikkelser, avisgrunnleggeren Eduardo Coelho og panoramakartet fra 1962.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1835",
+          "end": "2005",
+          "precision": "year",
+          "rationale": "Offentlig hage 1835, Eduardo Coelho-gruppe 1904, panoramakart 1962, kommunal oppgradering 2005."
+        },
+        "startPoint": "Den offentlige hagen ble etablert i 1835.",
+        "endPoint": "Kommunen rehabiliterte anlegget i 2005.",
+        "breaks": [
+          "Eduardo Coelho-monumentet fra 1904 tilføyde en fortelling om pressens historie.",
+          "Fred Kradolfer utformet et keramisk panoramakart i 1962.",
+          "Hageanlegget ble rehabilitert i 2005."
+        ],
+        "continuities": [
+          "Utsikten over byen og terrassene knytter de forskjellige historiske lagene sammen.",
+          "Skulpturer og hageanlegg gjør utsikten til et kulturelt lesbart rom."
+        ],
+        "sourceIds": [
+          "source_alcantara_geo_study",
+          "source_alcantara_inventory",
+          "source_alcantara_cultural",
+          "source_alcantara_tourism"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Eduardo Coelho",
+          "roleOrInterest": "Grunnlegger av Diário de Notícias som minnes i monumentet.",
+          "powerPosition": "Pressehistorisk aktør og senere minneobjekt.",
+          "sourceIds": [
+            "source_alcantara_cultural"
+          ]
+        },
+        {
+          "name": "Álvaro Machado og Costa Motta (tio)",
+          "roleOrInterest": "Arkitekt og billedhugger bak gruppen innviet 1904.",
+          "powerPosition": "Faglig ansvar for utformingen av minneobjektet.",
+          "sourceIds": [
+            "source_alcantara_cultural"
+          ]
+        },
+        {
+          "name": "Fred Kradolfer",
+          "roleOrInterest": "Grafisk kunstner som laget panoramakartet i 1962.",
+          "powerPosition": "Kunstnerisk formidler av det navngitte bylandskapet.",
+          "sourceIds": [
+            "source_alcantara_cultural"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Rehabiliterte hagen i 2005.",
+          "powerPosition": "Lokal forvalter av det offentlige stedet.",
+          "sourceIds": [
+            "source_alcantara_inventory"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Det historiske stedet rommer ulike fortellinger om byen og dens aktører. Monumentenes og panoramakartets utvalg er kulturformidling, ikke et uttømmende historisk kart.",
+        "sourceIds": [
+          "source_alcantara_inventory",
+          "source_alcantara_cultural",
+          "source_alcantara_nova"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_alcantara_inventory",
+          "source_alcantara_cultural",
+          "source_alcantara_nova",
+          "source_alcantara_tourism"
+        ],
+        "comparison": "Hageinventaret beskriver to terrasser og minneskulpturer, mens e-Chiado navngir kunstnerne og daterer pressens monument og panoramakartet. NOVA gir politisk og sosialhistorisk sammenheng.",
+        "contradictionsOrSilences": "Ingen av disse beskriver alle individuelle skulpturenes fullstendige tilkomst- og restaureringshistorikk eller gir et koordinat for det moderne kunstverket.",
+        "conclusionLimits": "Formidle navngitte dokumenterte minneelementer og panoramafunksjon; ikke generaliser plassering, nøyaktig nåværende tilstand, eller gjengi den keramiske kunsten."
+      },
+      "comparativeScale": {
+        "localFinding": "Byutsikten kombineres med statuer, mediehistorisk monument og et navngitt historisk panorama.",
+        "widerContext": "Offentlige minnesteder i Lisboa kan formidle ulike historiske valg om hvem og hva som blir synlig i byens kollektive hukommelse.",
+        "scale": "national",
+        "sourceIds": [
+          "source_alcantara_inventory",
+          "source_alcantara_cultural",
+          "source_alcantara_nova",
+          "source_alcantara_tourism"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene dokumenterer konkrete tilførte minneelementer over tid, men gir ikke én felles motivasjon eller bestillerhistorikk for alle elementene.",
+        "alternativeExplanations": [
+          "Monumentene kan leses gjennom pressens historie og offentlig minnekultur.",
+          "Panoramakartet kan også undersøkes som grafisk design og formidling av topografi."
+        ],
+        "uncertainty": "Ingen fullstendig bestillerhistorikk eller aktuell vurdering av kunstverkenes tilstand og tilgang.",
+        "sourceIds": [
+          "source_alcantara_inventory",
+          "source_alcantara_cultural",
+          "source_alcantara_nova",
+          "source_alcantara_tourism"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Den dokumenterte toterrassehagen, vann- og mursporene, utsiktspanoramaet og minneelementene befinner seg i det historiske landskapet med senere omforming.",
+    "originalSiteRelationship": "Hageanlegget viderefører det historiske terrasserte området; dagens adgang, nøyaktig objektlokalisering og ingeniørmessig sikkerhet er ikke bekreftet her.",
+    "sourceIds": [
+      "source_alcantara_geo_study",
+      "source_alcantara_inventory",
+      "source_alcantara_cultural",
+      "source_alcantara_tourism"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset tekst, kilde- og fotoproduksjon med ni kildebaserte readiness-kandidater; ingen ny aktiv quizåpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende episode-ID og relasjoner beholdt; episodeåret rettes til 1835 og direkte kilder legges til, mens 1864 dokumenteres særskilt som jerngitter. Ingen ny eksplisitt kronologi eller full episode produsert."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning i avgrenset pakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Kontrollert eksisterende episode og historiske tidslag; år og kilder rettet, ingen ny full Story eller kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-30",
+    "notes": "Bevarer eksisterende Historie-emne og By-emner; to kildebaserte cases; skiller 1835 hage og 1864 gradeamento, daterer fotos; ingen adgang/GPS/aktive quiz-endringer."
+  }
+}
