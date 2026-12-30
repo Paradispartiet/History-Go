@@ -221,6 +221,16 @@ assert.ok(dat71.every(e => e.start.endsWith("+02:00") && e.description.startsWit
 assert.equal(selectEvents(dat71, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret"]).length, 13);
 assert.equal(selectEvents(dat71, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret_intimscenen"]).length, 0);
 
+// V72: January 2027, Centralteatret physical complex, three stages.
+const central72 = canonical.filter(e => e.place_id === "centralteatret" && e.start.startsWith("2027-01-") && e.verified_at === "2026-12-30");
+assert.deepEqual(central72.map(e=>e.id), ["evt_auto_centralteatret_mette_prinsesse_pa_evig_prove_20270109_2000","evt_auto_centralteatret_trott_20270113_1800","evt_auto_centralteatret_trott_20270115_1800","evt_auto_centralteatret_cabaret_club_2_20270115_2000","evt_auto_centralteatret_trott_20270116_1800","evt_auto_centralteatret_tipsy_ibsen_2_20270116_2000","evt_auto_centralteatret_the_one_where_everyone_drinks_2_20270122_2000","evt_auto_centralteatret_kikis_burly_q_2_20270123_2000","evt_auto_centralteatret_bestemorungen_20270128_1800","evt_auto_centralteatret_dracula_20270128_1900","evt_auto_centralteatret_dracula_20270129_1900","evt_auto_centralteatret_mette_prinsesse_pa_evig_prove_20270129_2000","evt_auto_centralteatret_dracula_20270130_1900","evt_auto_centralteatret_mette_prinsesse_pa_evig_prove_20270130_2000"]);
+assert.equal(new Set(central72.map(e=>e.title)).size, 8);
+assert.equal(central72.filter(e=>e.description.startsWith("Centralteatret.")).length, 3);
+assert.equal(central72.filter(e=>e.description.startsWith("Caféscenen.")).length, 3);
+assert.equal(central72.filter(e=>e.description.startsWith("Teaterkjelleren.")).length, 8);
+assert.ok(central72.every(e=>e.start.endsWith("+01:00") && e.end === "" && e.source_url.startsWith("https://oslonye.no/forestillinger/")));
+assert.equal(selectEvents(central72, new Date("2026-12-30T00:00:00Z"), ["centralteatret"]).length, 14);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
