@@ -143,6 +143,18 @@ try {
           if (!(el instanceof HTMLElement)) return false;
           const rect = el.getBoundingClientRect();
           if (el.hidden || el.getAttribute('aria-hidden') === 'true' || el.dataset.collectionId !== id) return false;
+          if (editorial && card.dataset.pcEditorialRounds === '1') {
+            const slot = card.querySelector('[data-pc-editorial-round="'+iconId+'"]');
+            const button = slot?.querySelector('button.pc-editorial-round-button');
+            const preview = button?.querySelector('img');
+            const original = el.querySelector(':scope > img');
+            const box = button?.getBoundingClientRect();
+            return getComputedStyle(el).display === 'none' && el.dataset.pcEditorialSource === '1'
+              && Boolean(slot?.closest('[data-hg-place-sheet-section]'))
+              && button instanceof HTMLButtonElement && box?.width > 0 && box?.height > 0
+              && preview instanceof HTMLImageElement && original instanceof HTMLImageElement
+              && preview.getAttribute('src') === original.getAttribute('src');
+          }
           if (editorial && (id === 'objects' || id === 'historical_events')) {
             // Place Sheet Direct deliberately hides original round icons.
             // Require their real editorial gallery buttons in the proper
@@ -263,31 +275,48 @@ try {
       // The canonical source rounds are CSS-hidden under Place Sheet Direct.
       // Select their real editorial section and click the visible gallery
       // button, which forwards to the original popup handler.
+      const editorial = await page.locator('#placeCard').evaluate(card =>
+        card.classList.contains('is-place-sheet-direct') && card.classList.contains('is-unified-place')
+          && card.dataset.pcEditorialRounds === '1');
       const section = expected.id === 'objects' ? 'history'
         : expected.id === 'historical_events' || expected.id === 'brands' ? 'about' : null;
-      if (section) {
+      if (section && !editorial) {
         await page.locator('#placeCard > [data-hg-place-sheet-nav="1"] [data-hg-place-sheet-jump="'+section+'"]').press('Enter');
         await page.locator('#placeCard [data-hg-place-sheet-section="'+section+'"]').first().waitFor({state:'visible',timeout:15_000});
       }
-      const gallerySelector = expected.id === 'brands'
-        ? '#placeCard .pc-sheet-canonical-about [data-pc-round-gallery-brand="1"] button'
-        : section
-          ? '#placeCard [data-pc-round-gallery-section="'+section+'"] [data-pc-round-gallery-item="'+expected.iconId+'"]'
-          : null;
+      const gallerySelector = editorial
+        ? '#placeCard [data-pc-editorial-round="'+expected.iconId+'"] button.pc-editorial-round-button'
+        : expected.id === 'brands'
+          ? '#placeCard .pc-sheet-canonical-about [data-pc-round-gallery-brand="1"] button'
+          : section
+            ? '#placeCard [data-pc-round-gallery-section="'+section+'"] [data-pc-round-gallery-item="'+expected.iconId+'"]'
+            : null;
       const action = page.locator(gallerySelector || `#${expected.iconId}`);
       if (gallerySelector) {
-        await action.scrollIntoViewIfNeeded();
-        await page.waitForFunction((selector) => {
+        // The direct editorial button can be replaced by same-place hydration;
+        // re-resolve the locator, then require the real canonical image.
+        for(let attempt=0;attempt<3;attempt++) {
+          try {await action.scrollIntoViewIfNeeded({timeout:15000});break;}
+          catch(error) {
+            if (!/not attached to the DOM/i.test(String(error)) || attempt===2) throw error;
+            await action.waitFor({state:'visible',timeout:15000});
+          }
+        }
+        await page.waitForFunction(({selector,iconId,editorial}) => {
           const button = document.querySelector(selector);
           const image = button?.querySelector('img');
           const rect = button?.getBoundingClientRect();
+          const source = document.getElementById(iconId)?.querySelector(':scope > img');
           return button instanceof HTMLButtonElement
             && rect?.width > 0 && rect?.height > 0
-            && image instanceof HTMLImageElement
-            && image.complete && image.naturalWidth > 0;
-        }, gallerySelector, {timeout:30_000});
+            && image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0
+            && (!editorial || (source instanceof HTMLImageElement &&
+              source.getAttribute('src')===image.getAttribute('src') &&
+              Boolean(button.closest('[data-hg-place-sheet-section]'))));
+        }, {selector:gallerySelector,iconId:expected.iconId,editorial}, {timeout:30_000});
       }
-      await action.click();
+      const labelAction=action.locator(":scope > .pc-round-gallery-label, :scope > span:last-child").first();
+      await (await labelAction.isVisible()?labelAction:action).click();
       await page.waitForFunction(
         (count) => (window.__HG_PLACE_CLOSEOUT_POPUPS__?.length || 0) > count,
         before,
@@ -380,7 +409,7 @@ try {
     fs.writeFileSync(path.join(outDir,profile.name+'-tabs.json'),JSON.stringify(tabChecks,null,2));
     await nav.locator('[data-hg-place-sheet-jump="about"]').press('Enter');
     const beforeFlipText = await page.locator('#pcQuizCardContent').textContent();
-    await page.locator('#pcFrontCardFlip').click();
+    await page.locator('.pc-photo-quiz-flip').click();
     await page.waitForFunction(
       () => document.getElementById('pcFrontCardFlip')?.classList.contains('is-flipped') === true,
       null,

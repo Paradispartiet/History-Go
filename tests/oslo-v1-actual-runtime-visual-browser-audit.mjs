@@ -256,7 +256,7 @@ try{
        await pane.evaluate(el=>el.scrollTo({top:0,behavior:"instant"}));
        for (const selector of ["#pcHeaderHero", ".pc-sheet-hero-media"]) {
         const zoom=page.locator(selector+" > .pc-photo-expand");
-        await zoom.click({timeout:4500}).catch(async error=>{
+        await zoom.click({timeout:4500,position:{x:Math.max(18,Math.round((await zoom.boundingBox()).width/2)),y:20}}).catch(async error=>{
          const hit=await zoom.evaluate(el=>{
           const rect=el.getBoundingClientRect();
           const target=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
@@ -292,7 +292,7 @@ try{
        if(!bounds)throw Error("QuizCard has no clickable bounds");
        // The pinned hero may cover the card center after screenshot scrolling.
        // Click its visible lower-left area with normal pointer-hit checks.
-       await flipCard.click({timeout:5500,position:{x:20,y:Math.max(20,bounds.height-24)}});
+       await page.locator(".pc-photo-quiz-flip").click({timeout:5500});
        await page.waitForTimeout(500);
        flip=await page.evaluate(()=>{
         const card=document.querySelector("#pcFrontCardFlip");

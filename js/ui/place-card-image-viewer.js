@@ -1,5 +1,5 @@
-/* Zoom is a sibling action. Never wrap an existing button, link or QuizCard
-   flip target in another button or replace the original photo node. */
+/* A transparent photo-sized sibling button keeps the image itself as the
+   direct tap target. Preserve separate collection and QuizCard actions. */
 (function () {
   "use strict";
   const card = document.getElementById("placeCard");
@@ -19,6 +19,7 @@
   const stage = viewer.querySelector(".pc-photo-stage");
   const caption = viewer.querySelector("p");
   let active = null;
+  let quizFlip = null;
   let pending = false;
   let hiddenCloseTimer;
   const cancelHiddenClose = () => { clearTimeout(hiddenCloseTimer); hiddenCloseTimer = undefined; };
@@ -205,7 +206,6 @@
     button.className = "pc-photo-expand";
     button.setAttribute("aria-haspopup", "dialog");
     button.setAttribute("aria-controls", viewer.id);
-    button.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>';
     button.onclick = event => {
       event.preventDefault();
       event.stopPropagation();
@@ -250,6 +250,9 @@
       // Badge and map artwork are identity marks, not expandable photographs.
       if (image.closest("#pcBadgesIcon, .pc-badge-round-img, .pc-underbadge-thumb")) continue;
       if (image.closest(".pc-map-logo")) continue;
+      // Compact People controls are navigational thumbnails, not photographs
+      // in the reading surface. The actual person popup keeps photo viewing.
+      if (image.closest('#pcPeopleIcon, [data-pc-editorial-round="pcPeopleIcon"], .pc-people-context-cover, .pc-people-context-portrait')) continue;
       // The QuizCard back already has its own expansion and reading controls.
       if (!image.naturalWidth || image.closest("[hidden], .pc-side-stack, .pc-card-face-back, .is-flipped .pc-card-face-front, [data-pc-editorial-source]")) continue;
       const box = image.getBoundingClientRect();
@@ -266,20 +269,42 @@
       const button = controls.get(image) || create(image, host);
       wanted.add(image);
       const parent = host.getBoundingClientRect();
-      const small = Math.min(box.width, box.height) < 105;
-      const size = small ? 28 : 40;
-      const gap = small ? 0 : 6;
-      // The home logo extends into the upper left corner on tablets.
-      // Reserve the badge's corner and put the cover action just before it.
-      const cover = image.id === "pcHeaderImage";
-      const left = Math.max(box.left, box.right - size - (cover ? 98 : gap));
-      const top = cover ? box.top + 14 : small ? Math.max(box.top, box.bottom - size) : box.top + gap;
-      button.classList.toggle("is-small", small);
-      button.style.left = Math.round(left - parent.left + host.scrollLeft - host.clientLeft) + "px";
-      button.style.top = Math.round(top - parent.top + host.scrollTop - host.clientTop) + "px";
-      const kind = cover ? "toppbilde" : image.id === "pcFrontImage" ? "frontbilde" : "bilde";
+      button.style.left = Math.round(box.left - parent.left + host.scrollLeft - host.clientLeft) + "px";
+      button.style.top = Math.round(box.top - parent.top + host.scrollTop - host.clientTop) + "px";
+      button.style.width = Math.round(box.width) + "px";
+      button.style.height = Math.round(box.height) + "px";
+      if (image.id === "pcFrontImage") {
+        const flip = image.closest("#pcFrontCardFlip");
+        const rendered = flip?.querySelector("#pcQuizCardContent:not([hidden]) .pc-rendered-quiz-card");
+        if (flip instanceof HTMLElement && (flip.classList.contains("has-quiz-card") || rendered)) {
+          if (quizFlip && quizFlip.parentElement !== host) { quizFlip.remove(); quizFlip = null; }
+          if (!quizFlip) {
+            quizFlip = document.createElement("button");
+            quizFlip.type = "button";
+            quizFlip.className = "pc-photo-quiz-flip";
+            quizFlip.onclick = event => {
+              event.preventDefault();
+              event.stopPropagation();
+              flip.click();
+            };
+            host.append(quizFlip);
+          }
+          const label = flip.getAttribute("aria-label") || "Vis quizkort";
+          if (quizFlip.textContent !== label) quizFlip.textContent = label;
+          quizFlip.style.left = button.style.left;
+          quizFlip.style.top = Math.round(box.bottom - parent.top + host.scrollTop - host.clientTop - 44) + "px";
+          quizFlip.style.width = button.style.width;
+        }
+      }
+      const kind = image.id === "pcHeaderImage" ? "toppbilde" : image.id === "pcFrontImage" ? "frontbilde" : "bilde";
       const label = "Forstørr " + kind + " – " + (image.alt || card.querySelector("#pcTitle")?.textContent || "stedet");
       if (button.getAttribute("aria-label") !== label) button.setAttribute("aria-label", label);
+    }
+    if (quizFlip && ![...wanted].some(image => image.id === "pcFrontImage" &&
+        (image.closest("#pcFrontCardFlip")?.classList.contains("has-quiz-card") ||
+         image.closest("#pcFrontCardFlip")?.querySelector("#pcQuizCardContent:not([hidden]) .pc-rendered-quiz-card")))) {
+      quizFlip.remove();
+      quizFlip = null;
     }
     for (const [image, button] of controls) {
       if (wanted.has(image)) continue;

@@ -65,7 +65,7 @@ try{
    const editorialDeadline=Date.now()+25000;
    while(Date.now()<editorialDeadline){
      const state=await page.evaluate(()=>{
-       const el=document.querySelector('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button');
+       const el=document.querySelector('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button > span:last-child');
        if(!el)return null;
        const rect=el.getBoundingClientRect();
        if(!rect.width||!rect.height)return null;
@@ -82,7 +82,7 @@ try{
    }
    assert.ok(editorialStable,"the actual inline Objects pointer target did not stabilize");
    await page.screenshot({path:'artifacts/toyen-trafo-objects/'+label+'-preview.png'});
-   await gallery.click({timeout:20000});
+   await gallery.locator(":scope > span:last-child").click({timeout:20000});
    const popup=page.locator('.hg-popup.placecard-round-popup.visible');
    await popup.waitFor({state:'visible',timeout:20000});
    await page.waitForFunction(()=>{

@@ -36,12 +36,6 @@
 #placeCard .pc-heading-hero.has-photo-source .pc-heading-content .pc-title-row:has(> .pc-map-logo:not([hidden])) > #pcPeopleIcon {
   right: var(--pc-people-with-map-right);
 }
-/* The photo-expand control is not an identity icon. Keep its existing action
-   but shift it clear of the extra top-right illustration. */
-body.hg-app #placeCard.is-place-sheet-direct #pcHeaderHero:has(.pc-map-logo:not([hidden])) > .pc-photo-expand {
-  left: auto !important;
-  right: 206px;
-}
 body.hg-app #placeCard.is-place-sheet-direct #pcHeaderHero:has(.pc-map-logo:not([hidden])) .pc-photo-caption {
   max-width: min(300px, calc(100% - 264px));
 }
@@ -65,9 +59,6 @@ body.hg-app #placeCard.is-place-sheet-direct #pcHeaderHero:has(.pc-map-logo:not(
     --pc-corner-top: 10px;
     --pc-map-right: 68px;
     --pc-people-with-map-right: 120px;
-  }
-  body.hg-app #placeCard.is-place-sheet-direct #pcHeaderHero:has(.pc-map-logo:not([hidden])) > .pc-photo-expand {
-    right: 166px;
   }
   body.hg-app #placeCard.is-place-sheet-direct #pcHeaderHero:has(.pc-map-logo:not([hidden])) .pc-photo-caption {
     max-width: min(300px, calc(100% - 224px));
