@@ -222,7 +222,7 @@ assert.equal(selectEvents(dat71, new Date("2026-12-29T00:00:00Z"), ["det_andre_t
 assert.equal(selectEvents(dat71, new Date("2026-12-29T00:00:00Z"), ["det_andre_teatret_intimscenen"]).length, 0);
 
 // V72: January 2027, Centralteatret physical complex, three stages.
-const central72 = canonical.filter(e => e.place_id === "centralteatret" && e.start.startsWith("2027-01-") && e.verified_at === "2026-12-30");
+const central72 = canonical.filter(e => e.place_id === "centralteatret" && e.start.startsWith("2027-01-") && e.verified_at === "2026-12-30" && e.source_url.startsWith("https://oslonye.no/forestillinger/"));
 assert.deepEqual(central72.map(e=>e.id), ["evt_auto_centralteatret_mette_prinsesse_pa_evig_prove_20270109_2000","evt_auto_centralteatret_trott_20270113_1800","evt_auto_centralteatret_trott_20270115_1800","evt_auto_centralteatret_cabaret_club_2_20270115_2000","evt_auto_centralteatret_trott_20270116_1800","evt_auto_centralteatret_tipsy_ibsen_2_20270116_2000","evt_auto_centralteatret_the_one_where_everyone_drinks_2_20270122_2000","evt_auto_centralteatret_kikis_burly_q_2_20270123_2000","evt_auto_centralteatret_bestemorungen_20270128_1800","evt_auto_centralteatret_dracula_20270128_1900","evt_auto_centralteatret_dracula_20270129_1900","evt_auto_centralteatret_mette_prinsesse_pa_evig_prove_20270129_2000","evt_auto_centralteatret_dracula_20270130_1900","evt_auto_centralteatret_mette_prinsesse_pa_evig_prove_20270130_2000"]);
 assert.equal(new Set(central72.map(e=>e.title)).size, 8);
 assert.equal(central72.filter(e=>e.description.startsWith("Centralteatret.")).length, 3);
@@ -230,6 +230,16 @@ assert.equal(central72.filter(e=>e.description.startsWith("Caféscenen.")).lengt
 assert.equal(central72.filter(e=>e.description.startsWith("Teaterkjelleren.")).length, 8);
 assert.ok(central72.every(e=>e.start.endsWith("+01:00") && e.end === "" && e.source_url.startsWith("https://oslonye.no/forestillinger/")));
 assert.equal(selectEvents(central72, new Date("2026-12-30T00:00:00Z"), ["centralteatret"]).length, 14);
+
+// V73: February programme plus one January supplement from official ticket vendor.
+const central73 = canonical.filter(e=>["evt_auto_centralteatret_snl_sketchy_night_live_20270127_2000","evt_auto_centralteatret_knutsen_ludvigsen_20270206_1500","evt_auto_centralteatret_knutsen_ludvigsen_20270212_1800","evt_auto_centralteatret_cabaret_club_2_20270212_2000","evt_auto_centralteatret_knutsen_ludvigsen_20270213_1300","evt_auto_centralteatret_knutsen_ludvigsen_20270213_1500","evt_auto_centralteatret_snl_sketchy_night_live_20270217_2000","evt_auto_centralteatret_kikis_burly_q_2_20270219_2100","evt_auto_centralteatret_the_one_where_everyone_drinks_2_20270220_2000","evt_auto_centralteatret_mysteriet_myrna_vep_20270225_1900","evt_auto_centralteatret_mysteriet_myrna_vep_20270226_1900","evt_auto_centralteatret_knutsen_ludvigsen_20270227_1430","evt_auto_centralteatret_mysteriet_myrna_vep_20270227_1800","evt_auto_centralteatret_tipsy_ibsen_2_20270227_2030"].includes(e.id));
+assert.deepEqual(central73.map(e=>e.id), ["evt_auto_centralteatret_snl_sketchy_night_live_20270127_2000","evt_auto_centralteatret_knutsen_ludvigsen_20270206_1500","evt_auto_centralteatret_knutsen_ludvigsen_20270212_1800","evt_auto_centralteatret_cabaret_club_2_20270212_2000","evt_auto_centralteatret_knutsen_ludvigsen_20270213_1300","evt_auto_centralteatret_knutsen_ludvigsen_20270213_1500","evt_auto_centralteatret_snl_sketchy_night_live_20270217_2000","evt_auto_centralteatret_kikis_burly_q_2_20270219_2100","evt_auto_centralteatret_the_one_where_everyone_drinks_2_20270220_2000","evt_auto_centralteatret_mysteriet_myrna_vep_20270225_1900","evt_auto_centralteatret_mysteriet_myrna_vep_20270226_1900","evt_auto_centralteatret_knutsen_ludvigsen_20270227_1430","evt_auto_centralteatret_mysteriet_myrna_vep_20270227_1800","evt_auto_centralteatret_tipsy_ibsen_2_20270227_2030"]);
+assert.equal(central73.filter(e=>e.start.startsWith("2027-02-")).length,13);
+assert.equal(central73.filter(e=>e.category==="familie").length,5);
+assert.equal(filterCategory(central73,"family").length,5);
+assert.equal(central73.filter(e=>e.source==="Ticketmaster" && e.title==="SNL – Sketchy Night Live").length,2);
+assert.ok(central73.every(e=>e.place_id==="centralteatret" && e.start.endsWith("+01:00") && e.end===""));
+assert.equal(selectEvents(central73, new Date("2026-12-30T00:00:00Z"), ["centralteatret"]).length,14);
 
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
