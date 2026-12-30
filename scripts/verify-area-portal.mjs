@@ -298,6 +298,15 @@ assert.equal(nbt78.filter(e=>e.start.endsWith("+02:00")).length,10);
 assert.ok(nbt78.every(e=>e.place_id==="nordic_black_theatre_cafeteatret" && e.end==="" && e.source_url.startsWith("https://www.nordicblacktheatre.no/program/")));
 assert.equal(selectEvents(nbt78,new Date("2026-12-30T00:00:00Z"),["nordic_black_theatre_cafeteatret"]).length,15);
 
+// V79: Rommen Scene, TAGGERHUE public performances (including premiere).
+const rommen79 = canonical.filter(e=>e.place_id==="rommen_scene" && ["evt_auto_rommen_scene_taggerhue_20270211_1800","evt_auto_rommen_scene_taggerhue_20270212_1800","evt_auto_rommen_scene_taggerhue_20270213_1800","evt_auto_rommen_scene_taggerhue_20270214_1800","evt_auto_rommen_scene_taggerhue_20270218_1800","evt_auto_rommen_scene_taggerhue_20270219_1800","evt_auto_rommen_scene_taggerhue_20270220_1800"].includes(e.id));
+assert.deepEqual(rommen79.map(e=>[e.id,e.start,e.end]), [["evt_auto_rommen_scene_taggerhue_20270211_1800","2027-02-11T18:00:00+01:00","2027-02-11T20:00:00+01:00"],["evt_auto_rommen_scene_taggerhue_20270212_1800","2027-02-12T18:00:00+01:00","2027-02-12T20:00:00+01:00"],["evt_auto_rommen_scene_taggerhue_20270213_1800","2027-02-13T18:00:00+01:00","2027-02-13T20:00:00+01:00"],["evt_auto_rommen_scene_taggerhue_20270214_1800","2027-02-14T18:00:00+01:00","2027-02-14T20:00:00+01:00"],["evt_auto_rommen_scene_taggerhue_20270218_1800","2027-02-18T18:00:00+01:00","2027-02-18T20:00:00+01:00"],["evt_auto_rommen_scene_taggerhue_20270219_1800","2027-02-19T18:00:00+01:00","2027-02-19T20:00:00+01:00"],["evt_auto_rommen_scene_taggerhue_20270220_1800","2027-02-20T18:00:00+01:00","2027-02-20T20:00:00+01:00"]]);
+assert.equal(rommen79.length,7);
+assert.equal(rommen79.filter(e=>e.tags.includes("premiere")).length,1);
+assert.equal(new Set(rommen79.map(e=>e.source_url)).size,7);
+assert.ok(rommen79.every(e=>e.title==="TAGGERHUE – The Musical" && e.source_url.startsWith("https://rommenscene.no/program-1/") && e.category==="teater"));
+assert.equal(selectEvents(rommen79,new Date("2026-12-30T00:00:00Z"),["rommen_scene"]).length,7);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
