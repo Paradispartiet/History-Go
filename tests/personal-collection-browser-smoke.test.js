@@ -52,6 +52,7 @@ assert.strictEqual(tablistStyle.borderRadius, "0px", "tablist is a flush bar rat
 
 run("js/profile.js");
 window.initProfileTabs?.();
+run("js/place-snl-links.js");
 run("js/ui/personal-collection-v1.js");
 window.HGPersonalCollectionV1.renderAll();
   
@@ -240,6 +241,7 @@ ex.localStorage.setItem("hg_groundhopper_stats_v1",JSON.stringify({visited_groun
 ex.HTMLDialogElement.prototype.showModal ||= function(){this.setAttribute("open","");};
 ex.HTMLDialogElement.prototype.close ||= function(){this.removeAttribute("open");this.dispatchEvent(new ex.Event("close"));};
 const exploreMap=installMapStub(ex);
+vm.runInContext(read("js/place-snl-links.js"),exploreDom.getInternalVMContext());
 vm.runInContext(read("js/ui/personal-collection-v1.js"),exploreDom.getInternalVMContext());
 ex.document.dispatchEvent(new ex.Event("DOMContentLoaded"));
 const exClick=selector=>{const node=ex.document.querySelector(selector);assert(node,selector);node.click();};
@@ -586,6 +588,11 @@ const detail=ex.document.querySelector(".hg-collector-dialog:not(.hg-explore-dir
 assert(detail.open && directory.open);
 assert.strictEqual(detail.querySelectorAll("[data-collector-list] .hg-collector-place").length,28);
 assert.strictEqual(detail.querySelectorAll("[data-collector-list] article.hg-collector-place").length,11);
+assert.strictEqual(detail.querySelectorAll("[data-collector-list] .hg-collector-snl").length,28);
+assert.strictEqual(detail.querySelectorAll("[data-collector-list] .hg-collector-place-main").length,17);
+assert.strictEqual(detail.querySelectorAll("[data-collector-list] a a").length,0);
+assert(detail.querySelector('a[href="https://snl.no/Heddal_stavkirke"][target="_blank"]'));
+assert(detail.querySelector('a[href="https://snl.no/Urnes_stavkirke"][rel="noopener noreferrer"]'));
 assert.strictEqual(exploreMap.activeMap.markers.length,17);
 assert.strictEqual(exploreMap.activeMap.markers.filter(marker=>marker.style.color==="#21824e").length,1);
 exClick('.hg-collector-dialog [data-collector-filter="visited"]');

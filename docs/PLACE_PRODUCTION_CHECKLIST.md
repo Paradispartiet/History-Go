@@ -227,6 +227,8 @@ For nye og fullproduserte ordinære Places gjelder:
 
 ### Kilder — felles visningsregel (obligatorisk)
 
+- [ ] Slå opp det konkrete stedet i Store norske leksikon (SNL). Når SNL har en egen, identitetskontrollert artikkel om stedet, registrer canonical Place-ID og direkte artikkel-URL i `js/place-snl-links.js`, med kontrolltidspunkt for puljen. Ikke gjett URL eller bruk generiske artikler, nabosteder eller søkesider. Hvis ingen egen artikkel er funnet, dokumenter søket i stedets kildearbeid; ikke vis tom lenke. Kontroller samme lenke i samlerlisten og PlaceCard → Kilder når disse flatene er tilgjengelige.
+
 - PlaceCard skal være en ryddig opplevelsesflate, ikke en dokumentasjonsside. Kilder skal bare presenteres med en diskret «Kilder»-tekstlenke som åpner en separat popup; ingen synlig kildeliste nederst i kortet.
 - Gjenbruk den canonicale kilde-rendereren og behold alle fagkilder, eksterne lenker, kildefotografier, krediteringer og lisensdata. Skjul inngangen dersom ingen brukerrettede kilder finnes.
 - Popupen skal kunne lukkes med en tydelig lukkeknapp og Escape uten å flytte leseposisjonen. Stedsbytte og lukking av PlaceCard skal aldri etterlate en gammel kildepopup.
