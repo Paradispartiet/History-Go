@@ -48,7 +48,7 @@ try{
    assert.ok(image.src.includes('maerradalen_front_portrait.webp')&&image.width>0,name+': local documentary portrait not decoded');
    await page.screenshot({path:folder+'/'+name+'-front.png',fullPage:true});
    const front=page.locator('#pcFrontCardFlip');
-   await front.click({position:{x:22,y:Math.max(24,(await front.boundingBox()).height-25)},timeout:8000});
+   await page.locator(".pc-photo-quiz-flip").click({timeout:8000});
    await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:12000});
    await page.waitForTimeout(800);
    const flip=await page.locator('#pcQuizCardContent').evaluate(el=>{

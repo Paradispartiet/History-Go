@@ -265,7 +265,8 @@ try {
         await action.waitFor({state:'visible',timeout:15000});
         const info=await action.evaluate(button=>{const img=button.querySelector('img');return {loaded:img instanceof HTMLImageElement&&img.complete&&img.naturalWidth>0,label:button.getAttribute('aria-label')||''};});
         assert.ok(info.loaded&&info.label.trim(),'Inline collection must have a loaded image and accessible label');
-        await action.click();
+        const labelAction=action.locator(":scope > .pc-round-gallery-label, :scope > span:last-child").first();
+      await (await labelAction.isVisible()?labelAction:action).click();
       } else if(gallery) {
         assert.ok(gallery.section,'Editorial collection must have a real section');
         const jump = page.locator('#placeCard > [data-hg-place-sheet-nav="1"] [data-hg-place-sheet-jump="'+gallery.section+'"]');
@@ -312,7 +313,8 @@ try {
           return button instanceof HTMLButtonElement && rect?.width>0 && rect?.height>0
             && (textBrand || (img instanceof HTMLImageElement && img.complete && img.naturalWidth>0));
         },gallery.selector,{timeout:30000});
-        await action.click();
+        const labelAction=action.locator(":scope > .pc-round-gallery-label, :scope > span:last-child").first();
+      await (await labelAction.isVisible()?labelAction:action).click();
       } else {
         await page.locator('#'+expected.iconId).click();
       }
@@ -337,7 +339,7 @@ try {
     const aboutJump = page.locator('#placeCard > [data-hg-place-sheet-nav="1"] [data-hg-place-sheet-jump="about"]');
     if (await aboutJump.isVisible()) await aboutJump.press('Enter');
     const beforeFlipText = await page.locator('#pcQuizCardContent').textContent();
-    await page.locator('#pcFrontCardFlip').click();
+    await page.locator('.pc-photo-quiz-flip').click();
     await page.waitForFunction(
       () => document.getElementById('pcFrontCardFlip')?.classList.contains('is-flipped') === true,
       null,

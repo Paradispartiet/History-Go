@@ -88,7 +88,9 @@ try{
         for(const [field,key] of media){
           activeField=field;
           const label = field === 'image' ? /^Forstørr toppbilde/ : /^Forstørr frontbilde/;
-          await page.getByRole('button',{name:label}).click({timeout:15000});
+          const photoTarget=page.getByRole('button',{name:label});
+          const bounds=await photoTarget.boundingBox();
+          await photoTarget.click({timeout:15000,position:{x:Math.round(bounds.width/2),y:20}});
           const viewer=page.locator('#pcImageViewer[open]');
           await viewer.waitFor({state:'visible'});
           const caption=viewer.locator('#pcImageCaption');

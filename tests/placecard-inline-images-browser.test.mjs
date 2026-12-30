@@ -48,6 +48,7 @@ try {
         document.querySelector("#pcHeaderHero").classList.add("has-photo-source","has-image");
         document.querySelector("#pcHeaderImage").src=picture;
         document.querySelector("#pcFrontImage").src=picture;
+        document.querySelector("#pcFrontCardFlip").classList.add("has-quiz-card");
         document.querySelector("#pcFrontCardFlip").onclick=() => window.calls.push("flip");
       },{park,picture});
       for (const path of ["dist/web/place-unified-surface.js","js/ui/place-rounds-visual-collections.js",
@@ -79,14 +80,27 @@ try {
       assert.match(await object.evaluate(s=>s.nextElementSibling.textContent),/Asbjørnsen-monumentet/);
       assert.match(await structure.evaluate(s=>s.nextElementSibling.textContent),/tårn/);
       if (process.env.PC_SHOTS) await page.screenshot({path:process.env.PC_SHOTS+"/"+width+".png"});
-      await object.locator("button").tap();
+      await object.locator(".pc-editorial-round-button > span:last-child").tap();
       await structure.locator("button").press("Enter");
       assert.deepEqual(await page.evaluate(()=>window.calls),["Gjenstander","Bygg og anlegg"]);
       await page.evaluate(()=>document.querySelectorAll(".placecard-round-popup").forEach(node=>node.remove()));
       const viewer = page.locator("#pcImageViewer");
+      await page.evaluate(()=>document.getElementById("pcFavorite").addEventListener("click",()=>window.calls.push("favorite"),{once:true}));
+      await page.locator("#pcFavorite").tap();
+      assert.equal((await page.evaluate(()=>window.calls)).at(-1),"favorite","Hero controls remain above photo tap target");
+      assert.equal(await viewer.isVisible(),false);
+      await page.evaluate(()=>window.calls.pop());
       for (const selector of ["#pcHeaderHero", ".pc-sheet-hero-media"]) {
         const zoom=page.locator(selector+" > .pc-photo-expand");
-        await zoom.tap();
+        const geometry=await zoom.evaluate(el=>{
+          const photo=el.parentElement.querySelector(el.parentElement.id==="pcHeaderHero"?"#pcHeaderImage":"#pcFrontImage");
+          const a=el.getBoundingClientRect(), b=photo.getBoundingClientRect();
+          return {width:a.width,height:a.height,photoWidth:b.width,photoHeight:b.height,icons:el.children.length,background:getComputedStyle(el).backgroundColor};
+        });
+        assert.equal(geometry.icons,0,"No magnifier icon over a photo");
+        assert.equal(geometry.background,"rgba(0, 0, 0, 0)");
+        assert.ok(Math.abs(geometry.width-geometry.photoWidth)<=2 && Math.abs(geometry.height-geometry.photoHeight)<=2,"Photo-sized direct tap target");
+        await zoom.tap({position:{x:20,y:20}});
         assert.ok(await viewer.isVisible());
         assert.match(await viewer.locator("p").innerText(),/St. Hanshaugen/);
         await viewer.getByText("100 %").tap();
@@ -104,7 +118,7 @@ try {
           card.setAttribute("aria-hidden",String(hidden));
         },hidden);
         const openPhoto=async()=> {
-          await page.locator("#pcHeaderHero > .pc-photo-expand").tap();
+          await page.locator("#pcHeaderHero > .pc-photo-expand").tap({position:{x:20,y:20}});
           await viewer.waitFor({state:"visible"});
         };
         await openPhoto();
@@ -133,6 +147,10 @@ try {
         await viewer.waitFor({state:"hidden"});
         await page.evaluate(()=>delete document.getElementById("placeCard").dataset.userCollapsedPlaceId);
       }
+      const flip=page.locator(".pc-photo-quiz-flip");
+      await flip.tap();
+      assert.equal((await page.evaluate(()=>window.calls)).at(-1),"flip");
+      await page.evaluate(()=>window.calls.pop());
       await page.evaluate(picture=>{
         const icon=document.getElementById("pcObjectsIcon");
         const img=new Image();
@@ -185,7 +203,7 @@ try {
             collection_ids:["objects","structures","brands","people"].slice(0,size)};
           place.objects[0].image=picture;
           place.brands=[{id:"brand",name:"Test",image:picture}];
-          window.PEOPLE=size===4?[{id:"person",name:"Testperson",placeId:place.id,image:picture}]:[];
+          window.PEOPLE=size===4?[{id:"person",name:"Testperson",desc:"Dokumentert tilknytning til parken.",placeId:place.id,image:picture}]:[];
           await window.HGPlaceCardCollections.apply();
         },{size,picture});
         await settle();
@@ -197,8 +215,28 @@ try {
             shell.scrollWidth-shell.clientWidth];
         });
         assert.deepEqual(layout,[size,size,true,0]);
+        if (size===4) {
+          const people=page.locator('[data-pc-editorial-round="pcPeopleIcon"]');
+          assert.ok(await people.isVisible());
+          const geometry=await people.evaluate(slot=>{
+            const image=slot.querySelector("img"),copy=slot.querySelector(".pc-editorial-people-copy");
+            const a=image?.getBoundingClientRect(),b=copy?.getBoundingClientRect();
+            return {image:a?{w:a.width,h:a.height,right:a.right}:null,copy:b?{left:b.left,top:b.top,bottom:b.bottom}:null,text:copy?.textContent,radius:image?getComputedStyle(image).borderRadius:null};
+          });
+          assert.ok(geometry.image?.w>=82 && geometry.image.h>=82,"A clearly visible round person image");
+          assert.equal(geometry.radius,"50%");
+          assert.ok(geometry.copy && geometry.copy.left>=geometry.image.right,"Person context must be beside the portrait");
+          assert.match(geometry.text,/Testperson/);
+          assert.match(geometry.text,/Dokumentert tilknytning til parken/);
+          assert.equal(await people.locator(".pc-photo-expand").count(),0,"People portrait is a collection action, not a separate photo");
+          if(process.env.PC_SHOTS) await people.screenshot({path:process.env.PC_SHOTS+"/people-"+width+".png"});
+          await page.evaluate(()=>document.getElementById("pcPeopleIcon").addEventListener("click",()=>window.calls.push("People"),{once:true}));
+          await people.locator("button").tap();
+          assert.equal((await page.evaluate(()=>window.calls)).at(-1),"People");
+          await page.evaluate(()=>document.querySelectorAll(".placecard-round-popup").forEach(el=>el.remove()));
+        }
       }
-      await page.locator("#pcHeaderHero > .pc-photo-expand").tap();
+      await page.locator("#pcHeaderHero > .pc-photo-expand").tap({position:{x:20,y:20}});
       await viewer.waitFor();
       await page.evaluate(async()=>{
         const next={...window.PLACES[0],id:"kort",popupDesc:"Kort tekst",desc:"Kort tekst",objects:[],subplaces:[],brands:[]};

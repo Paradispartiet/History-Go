@@ -37,7 +37,7 @@ try{
    const before=await visitState();
    const profile=await page.locator('#placeCard').evaluate(el=>({mode:el.dataset.collectionMode,count:Number(el.dataset.collectionCount)}));
    assert.equal(profile.mode,'place-card-collections-v2');assert.equal(profile.count,1);
-   const flip=page.locator('#pcFrontCardFlip');await flip.scrollIntoViewIfNeeded();await flip.click();assert.equal(await flip.evaluate(e=>e.classList.contains('is-flipped')),true);
+   const flip=page.locator('#pcFrontCardFlip');await flip.scrollIntoViewIfNeeded();await page.locator(".pc-photo-quiz-flip").click();assert.equal(await flip.evaluate(e=>e.classList.contains('is-flipped')),true);
    assert.match(await page.locator('#pcQuizCardContent').innerText(),/MIR/);
    await flip.click();assert.equal(await flip.evaluate(e=>e.classList.contains('is-flipped')),false);
    const icon=page.locator('#pcObjectsIcon');assert.equal(await icon.getAttribute('data-collection-id'),'objects');assert.equal(Number(await icon.getAttribute('data-collection-item-count')),2);
@@ -45,7 +45,9 @@ try{
    // canonical source icon remains hidden and owns its collection data.
    const inline=page.locator('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button');
    const gallery=page.locator('[data-pc-round-gallery-item="pcObjectsIcon"]');
-   await inline.or(gallery).or(icon).filter({visible:true}).first().click({timeout:20000});
+   const control=inline.or(gallery).or(icon).filter({visible:true}).first();
+   const collectionLabel=control.locator(":scope > span:last-child");
+   await (await collectionLabel.isVisible()?collectionLabel:control).click({timeout:20000});
    const popup=page.locator('.hg-popup.placecard-round-popup.visible');await popup.waitFor({state:'visible',timeout:20000});
    const body=await popup.innerText();assert.match(body,/Nord Stage 3/);assert.match(body,/Technics/);assert.match(body,/Illustrasjon/);
    await page.waitForFunction(paths=>{const imgs=[...document.querySelectorAll('.hg-popup.placecard-round-popup.visible img')];return paths.every(p=>imgs.some(i=>(i.currentSrc||i.src).includes(p)&&i.complete&&i.naturalWidth>0));},place.objects.map(x=>x.image),{timeout:30000});

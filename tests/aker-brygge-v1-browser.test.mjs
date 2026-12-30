@@ -52,7 +52,7 @@ try{
     assert.ok(!result.brandsVisible&&result.peopleVisible,tag+": no empty Brands preview; People visible");
     assert.ok(result.peoplePreview?.startsWith("bilder/kort/people/"),tag+": real People preview image");
     await page.waitForFunction(()=>document.querySelector("#pcFrontCardFlip")?.classList.contains("has-quiz-card")||!!document.querySelector("#pcQuizCardContent .pc-rendered-quiz-card"),null,{timeout:40000});
-    await page.locator("#pcFrontCardFlip").click({timeout:20000});
+    await page.locator(".pc-photo-quiz-flip").click({timeout:20000});
     await page.waitForFunction(()=>document.querySelector("#pcFrontCardFlip")?.classList.contains("is-flipped"),null,{timeout:10000});
     assert.equal(errors.length,0,tag+": JavaScript errors: "+errors.join(" | "));
     await page.screenshot({path:path.join(out,tag+"-aker-brygge.png"),fullPage:false});
