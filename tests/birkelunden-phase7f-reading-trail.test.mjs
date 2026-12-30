@@ -21,8 +21,31 @@ assert.equal(data.category, 'by');
 assert.equal(data.rights_policy.default, 'link_only');
 assert.equal(data.generated_at, '2026-08-23T00:00:00+02:00');
 
-const items = data.items.filter(item => item.place_ids?.includes('birkelunden'));
-assert.equal(items.length, 3, '7F skal publisere tre åpne, direkte Birkelunden-lesespor');
+const allItems = data.items.filter(item => item.place_ids?.includes('birkelunden'));
+assert.equal(allItems.length, 6, 'Tre opprinnelige og tre nye åpne Birkelunden-lesespor');
+const items = allItems.slice(0, 3);
+assert.equal(items.length, 3, '7F beholder tre opprinnelige åpne, direkte Birkelunden-lesespor');
+const additional = allItems.slice(3);
+assert.deepEqual(additional.map(item => item.id), [
+  'lesespor_birkelunden_kommunen_20261230',
+  'lesespor_birkelunden_paulus_20261230',
+  'lesespor_birkelunden_traer_20261230'
+]);
+assert.deepEqual(additional.map(item => item.url), [
+  'https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/birkelunden/',
+  'https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/paulus-plass/',
+  'https://www.oslo.kommune.no/natur-kultur-og-fritid/trar-i-oslo/forvaltning-av-traer/'
+]);
+for (const item of additional) {
+  assert.deepEqual(item.place_ids, ['birkelunden']);
+  assert.equal(item.access, 'open');
+  assert.equal(item.rights, 'link_only');
+  assert.equal(item.source_quality, 'institutional');
+  assert.equal(item.curation_status, 'approved');
+  assert.ok(item.relevance?.length > 45);
+}
+assert.equal(new Set(allItems.map(item => item.url)).size, 6);
+
 assert.deepEqual(items.map(item => item.id), [
   'lesespor_birkelunden_riksantikvaren_001',
   'lesespor_birkelunden_byarkiv_2006_001',

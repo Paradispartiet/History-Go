@@ -396,17 +396,38 @@
       "label": "Pensjonistforbundet – Vår historie",
       "url": "https://www.pensjonistforbundet.no/om-oss/var-historie",
       "verifiedAt": "2026-08-31"
+    },
+    {
+      "type": "source",
+      "label": "Birkelunden: areal, grenser og parktilbud",
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/birkelunden/",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "type": "source",
+      "label": "Paulus’ plass – separat tilstøtende plass",
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/paulus-plass/",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "type": "source",
+      "label": "Forvaltning av trær i Oslo",
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/trar-i-oslo/forvaltning-av-traer/",
+      "verifiedAt": "2026-12-30"
     }
   ],
   "fagverk": {
     "schema": "history_go_place_fagverk_v2",
-    "level": "standard",
+    "level": "full",
     "status": "curated",
     "intro": "Birkelunden gjør det mulig å undersøke hvordan et planlagt grøntrom blir sosial infrastruktur, minnelandskap og vernet bymiljø samtidig, uten å blande selve parken på 16,3 dekar med det langt større fredede kulturmiljøet rundt.",
     "article": [
       "Birkelunden ble anlagt som del av utbyggingen av Grünerløkka i 1860-årene og overført til kommunen i 1882 med vilkår om at parken ikke skulle bebygges. Det gjør eierskap, planlegging og offentlig tilgang til en konkret del av stedets historie. Parkens avgrensning, ganglinjer og åpne flater kan leses som fysisk infrastruktur, men de sier ikke alene hvem som bruker parken eller hvor lenge folk oppholder seg der.",
       "Omleggingen i 1916–1920, musikkpaviljongen fra 1926 og vannbassenget fra 1927–1928 viser hvordan nye aktivitets- og oppholdsfunksjoner ble skrevet inn i det samme grøntrommet. Kilder knytter også Birkelunden til arbeiderbevegelsens massemønstringer og til pensjonistenes organisering. Slike historiske brukslag kan dokumenteres, mens dagens bruksmønstre må undersøkes gjennom daterte observasjoner fremfor å antas fra parkens form.",
-      "Parken rommer flere offentlige minnespor, blant annet Føll, Jack Johnsen-bysten og Spaniamonumentet. Samtidig inngår den i Birkelunden kulturmiljø, som dekker et langt større område med kirke, skole og bygårder. En faglig lesning må derfor holde to skalaer fra hverandre: hva som fysisk og historisk tilhører parkstedet, og hva som er relevant nabokontekst i det fredede bymiljøet."
+      "Parken rommer flere offentlige minnespor, blant annet Føll, Jack Johnsen-bysten og Spaniamonumentet. Samtidig inngår den i Birkelunden kulturmiljø, som dekker et langt større område med kirke, skole og bygårder. En faglig lesning må derfor holde to skalaer fra hverandre: hva som fysisk og historisk tilhører parkstedet, og hva som er relevant nabokontekst i det fredede bymiljøet.",
+      "Det er viktig å se parken i forbindelse med boligbyen den ble anlagt i. Før parken ble kommunal, var tomtene rundt allerede under utvikling. Riksantikvarens kart fra 1887 viser hvordan gatenettet omsluttet det åpne rommet, før Paulus kirke i 1892 og Grünerløkka skole i 1895 var ferdige. De tette karrékvartalene har gårdsrom for beboerne, mens parken ble et fellesrom på tvers av hus og eiendommer. På et historisk kart kan eleven skille disse romtypene og undersøke hvilke endringer som faktisk kan dateres.",
+      "Den nåværende musikkpaviljongen, tegnet av Otto Hald, kom til etter en konkurranse og ble oppført i 1926. Den må ikke forveksles med paviljongen i eldre bilder. Skulpturen av et føll, av Ørnulf Bast, kom i 1953, mens monumentet over frivillige i den spanske borgerkrigen, av Nils Aas, ble reist i 1989. Det er tre forskjellige historiske uttrykk i en park som også har vært arena for politiske møter. Ingen enkelt skulptur kan forklare parkens samlede politiske betydning.",
+      "Fredningen 28. april 2006 omfatter rundt 116 dekar, med femten kvartaler og 139 bygårder, samt parken, skolen og kirken. Kommunen oppgir derimot selve parkarealet til 16,3 dekar. Forskjellen gjør Birkelunden til et særlig tydelig eksempel på kulturmiljøvern: det omfatter ikke bare ett monument, men sammenhengen mellom grøntrom, gater og bygninger. Paulus’ plass er et eget tilstøtende offentlig rom. Bjørketrærne er en del av miljøets særpreg, men dagens enkelte trær kan ikke uten videre dateres til 1860-årene. Sjekk dokumentasjon før du tilskriver et bestemt tre parkens opprinnelige alder."
     ],
     "subject_ids": [
       "by"
@@ -442,6 +463,22 @@
         "subject_id": "by",
         "emne_id": "em_by_parker_som_sosial_infrastruktur",
         "evidence": "Sammenhold parkens dokumenterte areal og fysiske kanter med Riksantikvarens langt større kulturmiljøavgrensning."
+      },
+      {
+        "id": "birkelunden-kvartal-og-park",
+        "title": "Boligby og offentlig rom",
+        "prompt": "Hvordan skiller det offentlige parkrommet seg fra gårdsrommene i murgårdskvartalene?",
+        "subject_id": "by",
+        "emne_id": "em_by_parker_som_sosial_infrastruktur",
+        "evidence": "Bruk Riksantikvarens daterte kart fra 1887 og de offentlige gatekantene; ikke gå inn i private gårdsrom eller generaliser fra én bolig."
+      },
+      {
+        "id": "birkelunden-minne-og-bruk",
+        "title": "Historiske minner i et aktivt byrom",
+        "prompt": "Hvorfor kan paviljongen, Føll og Spaniamonumentet leses som ulike historiske lag?",
+        "subject_id": "by",
+        "emne_id": "em_by_opphold_vs_gjennomgang",
+        "evidence": "Sammenlign det historiske bildet og dagens plass, bruk dokumenterte årstall og registrer bare faktisk synlig bruk som bruksevidens."
       }
     ],
     "guiding_questions": [
@@ -449,7 +486,8 @@
       "Hvordan kan paviljongen og vannbassenget brukes som daterte spor etter endringer i parkens planlagte funksjoner?",
       "Hva må observeres flere ganger før du kan beskrive et stabilt sosialt bruksmønster i Birkelunden?",
       "Hvilke minnespor tilhører selve parkrommet, og hvilke historiske forbindelser ligger i kulturmiljøet utenfor parkgrensen?",
-      "Hvorfor er forskjellen mellom 16,3 dekar park og det større fredede kulturmiljøet viktig for en presis stedsanalyse?"
+      "Hvorfor er forskjellen mellom 16,3 dekar park og det større fredede kulturmiljøet viktig for en presis stedsanalyse?",
+      "Hva viser 1887-kartet om forholdet mellom private boligkvartaler og offentlig parkrom?"
     ],
     "concepts": [
       "sosial infrastruktur",
@@ -458,7 +496,10 @@
       "gjennomgang",
       "kulturmiljø",
       "minnelandskap",
-      "romlig avgrensning"
+      "romlig avgrensning",
+      "karrékvartal",
+      "kulturmiljøfredning",
+      "historisk kart"
     ],
     "observable_traces": [
       {
@@ -476,13 +517,26 @@
         "source_urls": [
           "https://www.riksantikvaren.no/kulturhistorie/birkelunden-murbyens-hjerte/"
         ]
+      },
+      {
+        "title": "Bjørketrær og parkkanter",
+        "observation": "Bjørkevegetasjon, parkflate og gateløp gjør det mulig å registrere både grøntstruktur og den fysiske grensen mot naboområdene.",
+        "interpretation_boundary": "Kulturmiljøets dokumenterte bjørkepreg betyr ikke at hvert tre er like gammelt. Skill vedlikehold og gjenplanting fra opprinnelig parkutforming.",
+        "source_urls": [
+          "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/birkelunden/",
+          "https://www.oslo.kommune.no/natur-kultur-og-fritid/trar-i-oslo/forvaltning-av-traer/",
+          "https://www.riksantikvaren.no/kulturhistorie/birkelunden-murbyens-hjerte/"
+        ]
       }
     ],
     "source_urls": [
       "https://oslobyleksikon.no/side/Birkelunden",
       "https://www.riksantikvaren.no/kulturhistorie/birkelunden-murbyens-hjerte/",
-      "https://www.pensjonistforbundet.no/om-oss/var-historie"
+      "https://www.pensjonistforbundet.no/om-oss/var-historie",
+      "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/birkelunden/",
+      "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/paulus-plass/",
+      "https://www.oslo.kommune.no/natur-kultur-og-fritid/trar-i-oslo/forvaltning-av-traer/"
     ],
-    "verified_at": "2026-08-31"
+    "verified_at": "2026-12-30"
   }
 }
