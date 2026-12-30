@@ -1,0 +1,41 @@
+name: History Go appearance browser
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'css/appearance.css'
+      - 'css/theme.css'
+      - 'css/place-card-editorial-polish.css'
+      - 'css/popups.css'
+      - 'css/universal-header-nav.css'
+      - 'js/ui/appearance.js'
+      - 'js/ui/header-menu.js'
+      - 'tests/historygo-appearance-browser.test.mjs'
+      - '.github/workflows/historygo-appearance-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  appearance-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node --test tests/historygo-appearance-browser.test.mjs
+        env:
+          HG_APPEARANCE_SCREENSHOTS: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historygo-paper-appearance
+          path: historygo-paper-*.png
+          if-no-files-found: ignore

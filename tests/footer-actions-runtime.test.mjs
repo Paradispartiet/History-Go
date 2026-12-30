@@ -7,7 +7,7 @@ const read = path => readFileSync(path, "utf8");
 const app = read("js/app.js");
 const card = read("js/ui/place-card.js");
 
-test("canonical Note, Observation and Routes APIs load before place selection", () => {
+test("canonical notes navigation, Observation and Routes APIs load before place selection", () => {
   const after = (snippet, predecessor) => {
     const pos = app.indexOf(snippet);
     assert.ok(pos >= 0, "missing " + snippet);
@@ -26,7 +26,8 @@ test("canonical Note, Observation and Routes APIs load before place selection", 
   assert.match(card, /function getFooterActionPlace\(\)/);
   assert.match(card, /document\.addEventListener\("click", \(e\) => \{/);
   assert.doesNotMatch(card, /btn(?:Quiz|Route|Note|Obs)\.onclick\s*=/);
-  assert.match(card, /window\.handlePlaceNote\(place\)/);
+  assert.match(card, /window\.location\.assign\("https:\/\/echonetaha\.github\.io\/AHA-EchoNet\/notes\.html"\)/);
+  assert.doesNotMatch(card, /window\.handlePlaceNote\(place\)/);
   assert.match(card, /window\.HGObservations\.start\(\{/);
   assert.match(card, /window\.HGNearbyDrawer\?\.open\?\.\(\)/);
   assert.match(card, /window\.setLeftPanelMode\("routes"\)/);
@@ -42,7 +43,7 @@ test("canonical Note, Observation and Routes APIs load before place selection", 
   assert.match(visitPatch, /runtime\.HGPhysicalVisits/);
 });
 
-test("Notat executes the original private place-note save flow", () => {
+test("Existing private History Go place-note save flow remains available to its other callers", () => {
   const dom = new JSDOM('<!doctype html><body><div id="placeCard"><p id="pcDesc"></p></div></body>', {
     url: "https://history-go.test/", runScripts: "outside-only"
   });
@@ -116,7 +117,7 @@ test("all four always-present footer actions respond before and after selection,
     });
   try {
     const w = dom.window;
-    const calls = { route: [], note: [], obs: [], quiz: [], mode: [], toast: [], drawer: 0 };
+    const calls = { route: [], note: [], legacyNote: [], obs: [], quiz: [], mode: [], toast: [], drawer: 0 };
     w.tUI = (_key, fallback) => fallback;
     w.showToast = msg => calls.toast.push(msg);
     w.HGNearbyDrawer = { open: () => { calls.drawer++; } };
@@ -124,7 +125,9 @@ test("all four always-present footer actions respond before and after selection,
     w.renderLeftRoutesList = () => calls.mode.push("rendered");
     w.HGAppRouter = { navigate: hash => calls.quiz.push(hash) };
     w.HGObservations = { start: options => { calls.obs.push(options); return Promise.resolve(); } };
-    w.handlePlaceNote = place => calls.note.push(place.id);
+    w.handlePlaceNote = place => calls.legacyNote.push(place.id);
+    const notesUrl = "https://echonetaha.github.io/AHA-EchoNet/notes.html";
+    w.__testNavigate = url => calls.note.push(url);
     w.showNavRouteToPlace = place => calls.route.push(place.id);
     const places = {
       torggata: {id:"torggata", name:"Torggata", category:"by"},
@@ -136,11 +139,15 @@ test("all four always-present footer actions respond before and after selection,
     const end = card.indexOf("// PLACE CARD – bottom sheet bridge", start);
     assert.ok(start > 0 && end > start, "production footer controller extraction");
     const controller = card.slice(start, card.lastIndexOf("// ============================================================", end));
-    w.eval(controller);
+    // JSDOM cannot navigate cross-origin. Substitute only the browser location
+    // boundary; the real Playwright app test covers the actual URL request.
+    assert.equal((controller.match(/window\.location\.assign\(/g)||[]).length,1);
+    w.eval(controller.replace("window.location.assign(", "window.__testNavigate("));
 
     const press = id => w.document.getElementById(id).click();
     press("pcQuiz"); press("pcNote"); press("pcObserve");
-    assert.equal(calls.toast.length, 3, "no action is silently inert without a selected place");
+    assert.equal(calls.toast.length, 2, "Quiz and Observer need a selected place");
+    assert.deepEqual(calls.note,[notesUrl],"AHA Notater works without a selected place");
     assert.ok(calls.toast.every(msg => /Velg et sted/.test(msg)));
     press("pcRoute");
     assert.equal(calls.drawer, 1, "Rute opens the real routes drawer even without a selected place");
@@ -150,7 +157,8 @@ test("all four always-present footer actions respond before and after selection,
     press("pcQuiz");
     assert.deepEqual(calls.quiz, ["#/quiz/torggata"]);
     press("pcNote");
-    assert.deepEqual(calls.note, ["torggata"]);
+    assert.deepEqual(calls.note, [notesUrl,notesUrl]);
+    assert.deepEqual(calls.legacyNote,[],"old popup is never called");
     press("pcObserve");
     await Promise.resolve();
     assert.equal(calls.obs.length, 1);
@@ -167,7 +175,8 @@ test("all four always-present footer actions respond before and after selection,
     w.document.getElementById("placeCard").dataset.currentPlaceId = "stortorget";
     press("pcQuiz"); press("pcNote"); press("pcObserve");
     assert.equal(calls.quiz.at(-1), "#/quiz/stortorget");
-    assert.equal(calls.note.at(-1), "stortorget");
+    assert.deepEqual(calls.note,[notesUrl,notesUrl,notesUrl]);
+    assert.deepEqual(calls.legacyNote,[]);
     assert.equal(calls.obs.at(-1).target.targetId, "stortorget");
     press("pcRoute");
     w.document.querySelector('[data-route-action="go"]').click();

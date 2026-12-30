@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_cais_do_sodre",
+  "placeFile": "data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_cais_do_sodre.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Elvefrontområde med historisk markeds- og transportutvikling, senere offentlig byromsfornyelse.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Området er en historisk landskaps- og transportkorridor, ikke bare jernbanestasjonen.",
+    "temporalScope": {
+      "start": "1771",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Marked, utfylling, transport, hage og byromsomforming."
+    },
+    "sourceIds": [
+      "source_c_topo",
+      "source_c_gardens",
+      "source_c_market",
+      "source_c_wharf",
+      "source_c_train",
+      "source_c_ferry",
+      "source_c_2017"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Marked, eldre brygge, jernbane, hage og nyere terminal viser forskjellige historiske byromslag.",
+      "caseIds": [
+        "case_cais_reclamation_market",
+        "case_cais_interchange_renewal"
+      ]
+    },
+    {
+      "emneId": "em_his_industriby_1900",
+      "siteSpecificRationale": "Elvefrontens marked, transport og utfyllinger dokumenterer den moderne havnebyen.",
+      "caseIds": [
+        "case_cais_reclamation_market"
+      ]
+    },
+    {
+      "emneId": "em_his_byhistorie_stedsendring_bydannelse_og_urban_morfologi",
+      "siteSpecificRationale": "Utfyllinger, transport og 2017-byromsfornyelse endret romstruktur.",
+      "caseIds": [
+        "case_cais_reclamation_market",
+        "case_cais_interchange_renewal"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_c_topo",
+      "url": "https://revelar.lisboa.pt/explorar/toponimia/lista/ficha/praca-do-duque-da-terceira",
+      "sourceLocation": "CML Revelar Lisboa: Praça Duque da Terceira og navnevedtak 1889.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Offisiell nettside/PDF åpnet og kontrollert i web; direkte terminal HTTP403.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    },
+    {
+      "id": "source_c_gardens",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/ambiente/arvoredo_jardins_parques_publicos_lisboa.pdf",
+      "sourceLocation": "CML hageinventar 15CAI: utfylling, jernbane, hage, skulptur og trenedgang.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP 200, arkivert.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    },
+    {
+      "id": "source_c_market",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/revista_lisboa/Revista_Lisboa_34.pdf",
+      "sourceLocation": "Revista Lisboa 34 s.30: markedet opprettet 1771, flyttet til Cais, bygning 1882.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Offisiell nettside/PDF åpnet og kontrollert i web; direkte terminal HTTP403.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    },
+    {
+      "id": "source_c_wharf",
+      "url": "https://commons.wikimedia.org/wiki/File:Pont%C3%A3o_de_acesso_aos_barcos_para_Cacilhas,_1912.png",
+      "sourceLocation": "AML Joshua Benoliel arkivfoto 1912: bryggen mot Cacilhas.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Offisiell nettside/PDF åpnet og kontrollert i web; direkte terminal HTTP403.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    },
+    {
+      "id": "source_c_train",
+      "url": "https://www.infraestruturasdeportugal.pt/pt-pt/do-rossio-ao-cais-do-sodre-duas-viagens-pela-historia-viva-do-caminho-de-ferro",
+      "sourceLocation": "Infraestruturas de Portugal: jernbanestasjon 1928.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200, arkivert.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    },
+    {
+      "id": "source_c_ferry",
+      "url": "https://ttsl.pt/terminais-e-frota/terminais-e-estacoes/",
+      "sourceLocation": "Transtejo Soflusa terminaloversikt: terminal 2004, grensesnitt 2009 og rutetyper.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200, arkivert.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    },
+    {
+      "id": "source_c_2017",
+      "url": "https://www.lisboa.pt/cidade-informa/noticias/detalhe/venha-conhecer-o-novo-cais-do-sodre",
+      "sourceLocation": "CML nyhet 2017: dokumentert byromsfornyelse ved Cais do Sodré.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Offisiell nettside/PDF åpnet og kontrollert i web; direkte terminal HTTP403.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_cais_reclamation_market",
+      "claim": "Utfylling, marked og tidlig transport knyttet sammen elvefronten og byens vare- og passasjerstrømmer.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1771",
+          "end": "1934",
+          "precision": "period",
+          "rationale": "Historisk marked, utfylling, jernbane, fotografert brygge og hage."
+        },
+        "startPoint": "Marked opprettet i 1771 etter jordskjelvet.",
+        "endPoint": "Hagen fikk navnet Roque Gameiro i 1934.",
+        "breaks": [
+          "Utfyllingsforslag 1871",
+          "Marked 1882",
+          "Navnevedtak 1889",
+          "Jernbane 1895",
+          "Brygge fotografert 1912"
+        ],
+        "continuities": [
+          "Handel og ferdselsårer ved elvefronten."
+        ],
+        "sourceIds": [
+          "source_c_market",
+          "source_c_topo",
+          "source_c_gardens",
+          "source_c_wharf"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Marquês de Pombal",
+          "roleOrInterest": "Markedsplan etter jordskjelvet",
+          "powerPosition": "Historisk statlig planlegging",
+          "sourceIds": [
+            "source_c_market"
+          ]
+        },
+        {
+          "name": "Ressano Garcia",
+          "roleOrInterest": "Tegnet markedsbygningen",
+          "powerPosition": "Arkitektur og offentlig infrastruktur",
+          "sourceIds": [
+            "source_c_market"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Utfylling og navnevedtak",
+          "powerPosition": "Byromsforvaltning",
+          "sourceIds": [
+            "source_c_gardens",
+            "source_c_topo"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Elvefrontens tidligere bruk ble endret gjennom utfylling og urbanisering.",
+        "sourceIds": [
+          "source_c_market",
+          "source_c_topo",
+          "source_c_gardens",
+          "source_c_wharf"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_c_market",
+          "source_c_topo",
+          "source_c_gardens",
+          "source_c_wharf"
+        ],
+        "comparison": "Kommunal kart- og markedsformidling beskriver byomforming; det daterte arkivfotoet dokumenterer bryggen i bruk.",
+        "contradictionsOrSilences": "Kildene dokumenterer ikke én samlet grunnleggingsdato eller alle arbeidernes vilkår.",
+        "conclusionLimits": "Ikke forveksle en historisk markedsetablering, jernbanestasjonen og hele Cais do Sodré."
+      },
+      "comparativeScale": {
+        "localFinding": "Plassen, hagen, transportområdet og fotografert historisk brygge viser ulike lag.",
+        "widerContext": "Lisboas havnefront ble knyttet til transport og markedsøkonomi.",
+        "scale": "national",
+        "sourceIds": [
+          "source_c_market",
+          "source_c_topo",
+          "source_c_gardens",
+          "source_c_wharf"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Utfyllinger og transportinfrastruktur skapte nye byrom; ikke en enkel årsaksforklaring på alle funksjoner.",
+        "alternativeExplanations": [
+          "Markedsflytting og jernbaneutvikling hadde flere institusjonelle beslutninger."
+        ],
+        "uncertainty": "Ingen slutning om dagens fysiske adgang eller GPS.",
+        "sourceIds": [
+          "source_c_market",
+          "source_c_topo",
+          "source_c_gardens",
+          "source_c_wharf"
+        ]
+      }
+    },
+    {
+      "id": "case_cais_interchange_renewal",
+      "claim": "Cais do Sodré er et dokumentert transportområde som ble omformet gjennom terminalutvikling og kommunal byromsfornyelse.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1928",
+          "end": "2017",
+          "precision": "period",
+          "rationale": "Jernbanestasjon, nyere terminal og utforming av offentlige rom."
+        },
+        "startPoint": "Jernbanestasjonen innviet i 1928.",
+        "endPoint": "2017-fornyelsen ble markert offentlig.",
+        "breaks": [
+          "2004 nyere terminal",
+          "2009 integrert transportknutepunkt",
+          "2017 offentlig byromsfornyelse"
+        ],
+        "continuities": [
+          "Elvefrontens transport- og møtestedsfunksjoner."
+        ],
+        "sourceIds": [
+          "source_c_train",
+          "source_c_ferry",
+          "source_c_2017",
+          "source_c_gardens"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Porfírio Pardal Monteiro",
+          "roleOrInterest": "Tegnet jernbanestasjonen",
+          "powerPosition": "Arkitektonisk utforming",
+          "sourceIds": [
+            "source_c_train"
+          ]
+        },
+        {
+          "name": "Transtejo Soflusa",
+          "roleOrInterest": "Terminal og ruter",
+          "powerPosition": "Elvetransportoperatør",
+          "sourceIds": [
+            "source_c_ferry"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Rapporterte byromsfornyelsen",
+          "powerPosition": "Kommunal styring",
+          "sourceIds": [
+            "source_c_2017"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Kommunal rapport dokumenterer omordning av kjørebaner og vekst i gang- og oppholdsarealer.",
+        "sourceIds": [
+          "source_c_train",
+          "source_c_ferry",
+          "source_c_2017",
+          "source_c_gardens"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_c_train",
+          "source_c_ferry",
+          "source_c_2017",
+          "source_c_gardens"
+        ],
+        "comparison": "IP forklarer jernbanestasjonen; TTSL skiller terminal og grensesnitt; CML beskriver fornyet byrom.",
+        "contradictionsOrSilences": "De gir ikke en felles, fullstendig effektmåling av mobilitet eller boligmarkedet.",
+        "conclusionLimits": "Ingen påstand om alle planlagte tiltak er uendret i dag eller om bestemte avganger."
+      },
+      "comparativeScale": {
+        "localFinding": "Moderne terminalområde og hage kan leses som forskjellige funksjonelle rom i den samme korridoren.",
+        "widerContext": "Intermodalitet og elvefrontens omforming inngår i Lisboas nyere byplanlegging.",
+        "scale": "national",
+        "sourceIds": [
+          "source_c_train",
+          "source_c_ferry",
+          "source_c_2017",
+          "source_c_gardens"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Tidsfestet dokumentasjon viser ombyggingssekvensen; ikke målt at den alene endret økonomi eller bosetting.",
+        "alternativeExplanations": [
+          "Transportetterspørsel og byromskvalitet kan analyseres på separate nivåer."
+        ],
+        "uncertainty": "Operatørens gjeldende rutelistinger er ikke avgangsgaranti.",
+        "sourceIds": [
+          "source_c_train",
+          "source_c_ferry",
+          "source_c_2017",
+          "source_c_gardens"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "landscape_trace",
+    "statement": "Historisk elvefront, Praça Duque da Terceira, hage og sammensatt transportområde dokumentert i foto og kart.",
+    "originalSiteRelationship": "Omformet elvefront, ikke én bevart opprinnelig brygge eller én stasjonsinngang.",
+    "sourceIds": [
+      "source_c_gardens",
+      "source_c_wharf",
+      "source_c_2017",
+      "source_c_topo"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende story identitet og episode bevart; ingen ny kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, koblinger og episode bevart, og påstander gjennomgått. Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og fire språk. Ingen fysisk tilgang, GPS, aktiv quiz eller ny kronologi påstås."
+  }
+}

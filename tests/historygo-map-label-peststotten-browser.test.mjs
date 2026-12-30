@@ -91,13 +91,17 @@ test('Peststøtten and Gamle Deichman remain separately tappable in the real app
                 point=map.project([street.lon,street.lat]), x=c.left+point.x,y=c.top+point.y,
                 art=document.querySelector('.hg-place-detail-marker[data-place-id="'+id+'"]'),
                 a=art?.getBoundingClientRect(), el=document.elementFromPoint(x,y);
+              const rect = node => { const r=node?.getBoundingClientRect();return r?{left:r.left,top:r.top,right:r.right,bottom:r.bottom}:null; };
+              const stack=document.elementsFromPoint(x,y).slice(0,6).map(n=>({tag:n.tagName,id:n.id,cls:String(n.getAttribute('class')||''),placeId:n.closest('[data-place-id]')?.dataset?.placeId||null}));
               return {x,y,pointHit:el?.closest?.('[data-place-id]')?.dataset?.placeId||null,
+                stack, viewport:{width:innerWidth,height:innerHeight},canvas:rect(map.getCanvas()),footer:rect(document.querySelector('.app-footer')),header:rect(document.querySelector('.site-header')),
                 insideArt:!!a&&x>=a.left&&x<=a.right&&y>=a.top&&y<=a.bottom,
                 outsideCanvas:x<c.left||x>c.right||y<c.top||y>c.bottom};
             },{street,id});
             assert.equal(hit.insideArt,false,'Neighbor anchor intersects actual Peststøtten hitbox');
             assert.equal(hit.outsideCanvas,false,'Neighbor anchor outside real map viewport');
             assert.notEqual(hit.pointHit,id,'Neighbor anchor is covered by artwork hit target');
+            console.log('ACTUAL_ADJACENT_NEIGHBOR_HIT_PROBE',view.tag,zoom,JSON.stringify(hit));
             if(view.mobile)await page.touchscreen.tap(hit.x,hit.y);else await page.mouse.click(hit.x,hit.y);
             await page.waitForFunction(()=>{const card=document.getElementById('placeCard');return card?.dataset.currentPlaceId==='gamle_deichman'&&card.getAttribute('aria-hidden')!=='true';},null,{timeout:30000});
             console.log('ACTUAL_ADJACENT_NEIGHBOR_TAP_PASS',view.tag,zoom,hit);

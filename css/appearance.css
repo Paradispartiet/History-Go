@@ -1,0 +1,237 @@
+/* Optional History Go reading appearance. The original dark palette remains
+   the default. Only shell and editorial surfaces are styled; map geometry,
+   basemap, map illustrations, documentary photos and image overlays are not. */
+body.hg-app .hg-appearance-toggle {
+  display:inline-grid; place-items:center; flex:0 0 44px;
+  width:44px;height:44px;min-width:44px;min-height:44px;
+  padding:0;border:1px solid rgba(255,255,255,.14);border-radius:10px;
+  color:#f6c800;background:transparent;cursor:pointer;touch-action:manipulation;
+}
+body.hg-app .hg-appearance-toggle[hidden] {display:none!important;}
+body.hg-app .hg-appearance-toggle:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+body.hg-app .hg-appearance-toggle:hover {background:rgba(255,255,255,.08);}
+body.hg-app .hg-appearance-moon,body.hg-app .hg-appearance-menu {display:none;}
+html[data-hg-appearance="paper"] body.hg-app .hg-appearance-moon {display:block;}
+html[data-hg-appearance="paper"] body.hg-app .hg-appearance-sun {display:none;}
+/* Reserved back/home/header slots are already tight on small phones. The
+   same control lives in the header menu there, keeping one visible button. */
+@media(max-width:640px){
+  body.hg-app .hg-appearance-toolbar {display:none;}
+  body.hg-app .hg-appearance-menu {display:inline-grid;}
+  body.hg-app .header-menu-heading-tools {gap:6px;}
+}
+@media(max-width:350px){body.hg-app .header-menu-intro strong{display:none;}}
+
+html[data-hg-appearance="paper"] {
+  color-scheme:light;
+  --hg-paper:#f8f5ed;
+  --hg-paper-raised:#fffdf7;
+  --hg-paper-subtle:#eee7d9;
+  --hg-paper-line:#c7bda8;
+  --hg-paper-ink:#241f18;
+  --hg-paper-muted:#5b5143;
+  --hg-paper-accent:#79520a;
+  --hg-paper-highlight:#f1e4be;
+  --hg-paper-hover:#e9dfcd;
+  --bg:var(--hg-paper);
+  --panel:var(--hg-paper-raised);
+  --panel-border:var(--hg-paper-line);
+  --text:var(--hg-paper-ink);
+  --muted:var(--hg-paper-muted);
+  --primary:#1b6394;
+  --yellow:var(--hg-paper-accent);
+  --hg-toolbar-yellow:var(--hg-paper-accent);
+  --hg-toolbar-text:var(--hg-paper-ink);
+  --hg-toolbar-bg:var(--hg-paper-raised);
+  --hg-toolbar-button:var(--hg-paper-subtle);
+  --hg-toolbar-hover:var(--hg-paper-hover);
+  --pc-surface:var(--hg-paper-raised);
+  --pc-surface-2:var(--hg-paper);
+  --pc-border:var(--hg-paper-line);
+  --pc-shadow:0 12px 32px rgba(58,43,20,.16);
+  --hg-people-surface:var(--hg-paper-raised);
+  --hg-people-text:var(--hg-paper-ink);
+  --hg-people-muted:var(--hg-paper-muted);
+  --hg-people-border:var(--hg-paper-line);
+  --hg-people-accent:var(--hg-paper-accent);
+  --hg-people-hover:var(--hg-paper-hover);
+}
+html[data-hg-appearance="paper"] body.hg-app {background:var(--hg-paper);color:var(--hg-paper-ink);}
+/* Header/footer: same height, hit areas, horizontal scrolling and positions. */
+html[data-hg-appearance="paper"] body.hg-app :is(header.site-header,.app-footer){
+  background:var(--hg-paper-raised);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);
+}
+html[data-hg-appearance="paper"] body.hg-app header.site-header :is(.hg-appearance-toggle,.hg-universal-back,.hg-universal-home,#nearbyExploreToggle,.iconbtn,#miniProfile){
+  background:var(--hg-paper-raised);color:var(--hg-paper-accent);border-color:var(--hg-paper-line);
+  box-shadow:none;
+}
+html[data-hg-appearance="paper"] body.hg-app header.site-header :is(.hg-appearance-toggle,.hg-universal-back,.hg-universal-home,#nearbyExploreToggle,.iconbtn):hover {background:var(--hg-paper-hover);}
+html[data-hg-appearance="paper"] body.hg-app header.site-header #nearbyExploreToggle[aria-expanded="true"]{background:var(--hg-paper-highlight);}
+html[data-hg-appearance="paper"] body.hg-app #miniProfile :is(.mpt-name,.mpt-count,.mpt-badges){color:var(--hg-paper-ink);}
+html[data-hg-appearance="paper"] body.hg-app #miniProfile :is(small,.muted,.linkish){color:var(--hg-paper-muted);}
+html[data-hg-appearance="paper"] body.hg-app header.site-header svg [stroke="#f6c800"] {stroke:var(--hg-paper-accent);}
+html[data-hg-appearance="paper"] body.hg-app header.site-header svg [fill="#f6c800"] {fill:var(--hg-paper-accent);}
+html[data-hg-appearance="paper"] body.hg-app .app-footer :is(.pc-action,#hgAreaPortalButton,.pc-onsite-action,.pc-nextup-btn,.pc-mini){color:var(--hg-paper-ink);background:transparent;border-color:var(--hg-paper-line);}
+html[data-hg-appearance="paper"] body.hg-app .app-footer :is(#hgAreaPortalButton,.pc-nextup-btn){color:var(--hg-paper-accent);}
+/* Existing footer glyphs contain baked-in white/yellow strokes. Only these
+   UI glyphs are dimmed for paper contrast, never content images or the map. */
+html[data-hg-appearance="paper"] body.hg-app .app-footer .app-actions :is(#pcQuiz,#pcVisit,#pcRoute,#pcObserve,#pcNote)::before,
+html[data-hg-appearance="paper"] body.hg-app .app-footer .pc-onsite-action-icon::before {filter:brightness(.42) saturate(1.2);}
+html[data-hg-appearance="paper"] body.hg-app .app-footer :is(button:focus-visible,a:focus-visible){outline-color:var(--hg-paper-accent);}
+html[data-hg-appearance="paper"] body.hg-app .header-menu-panel{
+  background:var(--hg-paper-raised);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);
+  box-shadow:0 20px 54px rgba(58,43,20,.24);scrollbar-color:var(--hg-paper-line) transparent;
+}
+html[data-hg-appearance="paper"] body.hg-app .header-menu-intro strong {color:var(--hg-paper-ink);}
+html[data-hg-appearance="paper"] body.hg-app .header-menu-eyebrow {color:var(--hg-paper-accent);}
+html[data-hg-appearance="paper"] body.hg-app .header-menu-panel :is(.header-menu-language,.header-menu-action,.header-menu-action-icon,#globalSearch){
+  color:var(--hg-paper-ink);background:var(--hg-paper-subtle);border-color:var(--hg-paper-line);box-shadow:none;color-scheme:light;
+}
+html[data-hg-appearance="paper"] body.hg-app .header-menu-panel .header-menu-action--featured {background:var(--hg-paper-highlight);}
+html[data-hg-appearance="paper"] body.hg-app .header-menu-action:is(:hover,:focus-visible){background:var(--hg-paper-hover);border-color:var(--hg-paper-accent);}
+html[data-hg-appearance="paper"] body.hg-app .header-menu-panel #globalSearch::placeholder{color:var(--hg-paper-muted);}
+html[data-hg-appearance="paper"] body.hg-app .header-menu-search::before{border-color:var(--hg-paper-muted);}
+html[data-hg-appearance="paper"] body.hg-app .header-menu-search::after{background:var(--hg-paper-muted);}
+html[data-hg-appearance="paper"] body.hg-app :is(.search-section h3,.search-item .name){color:var(--hg-paper-ink);}
+html[data-hg-appearance="paper"] body.hg-app :is(.search-empty,.search-item .desc){color:var(--hg-paper-muted);}
+html[data-hg-appearance="paper"] body.hg-app .search-item:is(:hover,.is-active){background:var(--hg-paper-hover);}
+
+/* Utforsk: category tabs and photo/text overlays retain the original palette;
+   controls, drawer and readable cards use the shared paper substrate. */
+html[data-hg-appearance="paper"] body.hg-app #nearbyListContainer,
+html[data-hg-appearance="paper"] body.hg-app.hg-phone #nearbyListContainer.is-drawer-open{
+  background:var(--hg-paper-raised);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);
+}
+html[data-hg-appearance="paper"] body.hg-app #nearbyListContainer :is(.leftpanel-title,.nearby-discovery-tools,#nearbyQuickSearch,#nearbyDailyOpen,.nearby-guide-heading){color:var(--hg-paper-ink);}
+html[data-hg-appearance="paper"] body.hg-app #nearbyListContainer :is(.nearby-filter-icon,.nearby-quick-search,#nearbyGuideToggle,#nearbyGuidePanel,#nearbyDailyPlace,.leftpanel-select,.hg-explore-card,#nearbyPlacePager button,[data-hg-guide-action]){background:var(--hg-paper-subtle);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);}
+html[data-hg-appearance="paper"] body.hg-app #nearbyListContainer :is(.nearby-discovery-status,.nearby-daily-caption,.nearby-daily-eyebrow,.hg-explore-card-meta,.hg-explore-empty,.hg-explore-card > small){color:var(--hg-paper-muted);}
+html[data-hg-appearance="paper"] body.hg-app #nearbyListContainer :is(.hg-explore-card-kicker,.nearby-favorites-filter-icon.is-active){color:var(--hg-paper-accent);}
+html[data-hg-appearance="paper"] body.hg-app #nearbyQuickSearch::placeholder{color:var(--hg-paper-muted);}
+
+/* PlaceCard uses its existing editorial variables, not a duplicate layout. */
+html[data-hg-appearance="paper"] body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct{
+  --pc-editorial-accent:var(--hg-paper-accent);
+  --pc-editorial-heading:var(--hg-paper-ink);
+  --pc-editorial-gallery-surface:var(--hg-paper-raised);
+  --pc-editorial-gallery-hover:var(--hg-paper-hover);
+  --pc-editorial-gallery-credit:var(--hg-paper-muted);
+  --pc-editorial-line:var(--hg-paper-line);
+  --pc-editorial-text:var(--hg-paper-ink);
+  --pc-editorial-muted:var(--hg-paper-muted);
+  --pc-editorial-surface:var(--hg-paper);
+  color:var(--hg-paper-ink);background:var(--hg-paper);border-color:var(--hg-paper-line);
+}
+html[data-hg-appearance="paper"] body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct :is(.pc-body,.pc-sheet-section-nav){
+  background:var(--hg-paper);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);
+}
+html[data-hg-appearance="paper"] body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct .pc-sheet-section-nav button[data-hg-place-sheet-jump]:not([hidden]){color:var(--hg-paper-ink);border-color:var(--hg-paper-line);}
+html[data-hg-appearance="paper"] body.hg-app #placeCard .pc-heading-hero:not(.has-photo-source) :is(#pcTitle,#pcMeta,.pc-epoke){color:var(--hg-paper-ink);}
+/* Photograph title overlays, image viewer, quiz card artwork remain dark for
+   legibility against unpredictable photos; never invert media. */
+html[data-hg-appearance="paper"] body.hg-app #placeCard .pc-heading-hero.has-photo-source #pcMeta{color:#fff;}
+html[data-hg-appearance="paper"] body.hg-app #placeCard :is(.pc-text,#pcDesc,.pc-round-label,.pc-events-title,.pc-lesespor-title,.pc-section-head h3,.pc-person span,.pc-relation-title,.pc-badge span){color:var(--hg-paper-ink);}
+html[data-hg-appearance="paper"] body.hg-app #placeCard :is(.pc-empty,.pc-lesespor-meta,.pc-lesespor-relevance,.pc-section-head p,.pc-relation-meta,.pc-coordinate-trust-note){color:var(--hg-paper-muted);}
+html[data-hg-appearance="paper"] body.hg-app #placeCard :is(.pc-lesespor,.pc-relation-card,.pc-events-quad,.pc-onsite-action,.pc-onsite-event,.pc-onsite-meet-choice,.pc-reader-controls,.pc-reader-controls button,.pc-round-gallery-brand-button,.pc-round-gallery-brand-link){color:var(--hg-paper-ink);background:var(--hg-paper-subtle);border-color:var(--hg-paper-line);}
+html[data-hg-appearance="paper"] body.hg-app #placeCard :is(.pc-lesespor-link,.pc-reader-toggle){color:var(--hg-paper-accent);}
+html[data-hg-appearance="paper"] body.hg-app #placeCard .pc-reader-toggle:not([aria-pressed="true"]){background:var(--hg-paper-raised);border-color:var(--hg-paper-line);}
+html[data-hg-appearance="paper"] body.hg-app #placeCard :is(.pc-onsite-action-label,.pc-onsite-action-count,.pc-onsite-event span,.pc-onsite-meet-choice small){color:var(--hg-paper-ink);}
+
+/* Round dialogs, People, PersonCard and text-based popup interiors. */
+html[data-hg-appearance="paper"] body.hg-app .hg-popup:not(.reward-popup):not(:has(.pc-round-popup-people)) .hg-popup-inner{
+  background:var(--hg-paper-raised);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);
+  box-shadow:0 16px 48px rgba(58,43,20,.22);
+}
+html[data-hg-appearance="paper"] body.hg-app .hg-popup:not(.reward-popup):not(:has(.pc-round-popup-people)) :is(.hg-popup-title,.hg-popupdesc,.hg-section h3,.hg-place,.pc-round-popup-title,.pc-person-name,.pc-person-desc){color:var(--hg-paper-ink);}
+html[data-hg-appearance="paper"] body.hg-app .hg-popup:not(.reward-popup):not(:has(.pc-round-popup-people)) :is(.hg-muted,.pc-round-popup-sub,.pc-person-year,.pc-empty){color:var(--hg-paper-muted);}
+html[data-hg-appearance="paper"] body.hg-app .hg-popup:not(.reward-popup):not(:has(.pc-round-popup-people)) :is(.hg-popup-close,.hg-place,.pc-person,.pc-brand-entry,.pc-flora,.pc-story,.pc-badges-main,.pc-badges-time-grid > div,.pc-badges-chip,.pc-badges-topic){background:var(--hg-paper-subtle);border-color:var(--hg-paper-line);color:var(--hg-paper-ink);}
+html[data-hg-appearance="paper"] body.hg-app .hg-popup:not(.reward-popup):not(:has(.pc-round-popup-people)) :is(.pc-person,.pc-brand-entry,.pc-flora):hover{background:var(--hg-paper-hover);}
+html[data-hg-appearance="paper"] body.hg-app .hg-person-popup-v2 :is(.hg-person-popup-header,.hg-person-overview,.hg-person-section,.hg-person-fact,.hg-person-work-card,.hg-person-chip,.hg-person-place-card,.hg-person-relations-list > li,.hg-person-source-list a,.hg-person-source-list > div,.hg-person-action-btn,.hg-person-quiz-btn.hg-quiz-btn),
+html[data-hg-appearance="paper"] body.hg-app .hg-place-popup-v2 :is(.hg-place-popup-header,.hg-place-overview,.hg-place-section,.hg-place-feature-list li,.hg-place-route-summary > div,.hg-place-person-card,.hg-place-relations-list > li,.hg-place-metric,.hg-place-subplace-card,.hg-place-nature-block,.hg-place-chip,.hg-place-source-list li){background:var(--hg-paper-subtle);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);}
+html[data-hg-appearance="paper"] body.hg-app .hg-person-popup-v2 :is(.hg-person-lead,.hg-person-longread,.hg-person-fact > strong,.hg-person-work-card strong,.hg-person-knowledge-group h4,.hg-person-knowledge-group ul),
+html[data-hg-appearance="paper"] body.hg-app .hg-place-popup-v2 :is(.hg-place-lead p,.hg-place-longread,.hg-place-route-summary strong,.hg-place-metric > strong,.hg-place-knowledge-group h4,.hg-place-knowledge-group ul,.hg-place-timeline-copy > strong,.hg-place-nature-block h4){color:var(--hg-paper-ink);}
+html[data-hg-appearance="paper"] body.hg-app :is(.hg-person-popup-v2,.hg-place-popup-v2) .hg-modal-meta,
+html[data-hg-appearance="paper"] body.hg-app .hg-person-popup-v2 :is(.hg-person-fact > span,.hg-person-work-card p,.hg-person-place-copy small,.hg-person-place-arrow),
+html[data-hg-appearance="paper"] body.hg-app .hg-place-popup-v2 :is(.hg-place-route-summary span,.hg-place-person-summary,.hg-place-metric > span,.hg-place-metric > small,.hg-place-subplace-card > p,.hg-place-timeline-copy > p,.hg-place-source-list li){color:var(--hg-paper-muted);}
+html[data-hg-appearance="paper"] body.hg-app .hg-person-popup-v2 :is(.hg-person-popup-eyebrow,.hg-person-section > h3,.hg-section-stories > h3,.hg-person-work-card > span,.hg-person-place-icon,.hg-person-place-copy > span,.hg-person-source-list a span:last-child),
+html[data-hg-appearance="paper"] body.hg-app .hg-place-popup-v2 :is(.hg-place-popup-eyebrow,.hg-place-type-chip,.hg-place-section > h3,.hg-place-person-meta,.hg-place-subplace-type,.hg-place-subplace-open,.hg-place-timeline-period){color:var(--hg-paper-accent);}
+
+/* Her og nå and profile modal / native quiz (not the designed quiz artwork). */
+html[data-hg-appearance="paper"] body.hg-app :is(.hg-area-dialog,dialog.hg-profile-card,#quizModal .modal-body,#quizSummaryModal .modal-body){background:var(--hg-paper-raised);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);}
+html[data-hg-appearance="paper"] body.hg-app .hg-area-dialog :is(h1,h2,h3,.hg-area-news-title,.hg-area-description){color:var(--hg-paper-ink);}
+html[data-hg-appearance="paper"] body.hg-app .hg-area-dialog :is(p,a,section > label,.hg-area-card-category,.hg-area-card-meta,.hg-area-card-note,figcaption,.hg-area-image-credit,.hg-area-event-source,.hg-area-description-toggle){color:var(--hg-paper-muted);}
+html[data-hg-appearance="paper"] body.hg-app .hg-area-dialog :is(button,select,.hg-area-event){background:var(--hg-paper-subtle);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);}
+html[data-hg-appearance="paper"] body.hg-app .hg-area-dialog button[aria-pressed="true"]{background:var(--hg-paper-highlight);color:var(--hg-paper-accent);}
+html[data-hg-appearance="paper"] body.hg-app :is(.hg-profile-card-bar h2,.hg-profile-card-full){color:var(--hg-paper-accent);}
+html[data-hg-appearance="paper"] body.hg-app :is(#hgProfileCardClose,#quizClose,#quizSummaryClose,#quizSummarySecondary,.quiz-choices button){background:var(--hg-paper-subtle);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);}
+html[data-hg-appearance="paper"] body.hg-app :is(#quizTitle,#quizSummaryTitle,#quizQuestion,#quizSummaryLead,.quiz-feedback){color:var(--hg-paper-ink);}
+html[data-hg-appearance="paper"] body.hg-app :is(#quizProgress,#quizSummaryMeta){color:var(--hg-paper-muted)!important;}
+html[data-hg-appearance="paper"] body.hg-app #quizSummaryMeta {background:var(--hg-paper-subtle);}
+html[data-hg-appearance="paper"] body.hg-app .quiz-progress{background:var(--hg-paper-line);}
+html[data-hg-appearance="paper"] body.hg-app .quiz-progress .bar{background:var(--hg-paper-accent);}
+html[data-hg-appearance="paper"] body.hg-app .quiz-choices button.correct{background:#e2efdd;color:#23451e;border-color:#69945e;}
+html[data-hg-appearance="paper"] body.hg-app .quiz-choices button.wrong{background:#f7dfdb;color:#782b24;border-color:#bc6960;}
+html[data-hg-appearance="paper"] body.hg-app .quiz-choices button:hover:not(:disabled){background:var(--hg-paper-hover);}
+/* Deferred header learning styles and menu description retain contrast. */
+html[data-hg-appearance="paper"] body.hg-app .header-menu-panel :is(.header-menu-section-label,.header-menu-action-description){color:var(--hg-paper-muted);}
+html[data-hg-appearance="paper"] body.hg-app .hg-area-dialog {color-scheme:light;}
+
+/* All canonical PlaceCard shell variants, including micro/legacy and deferred
+   direct-sheet hydration, must acquire an opaque paper reading surface.
+   The white/dark photograph overlay is separate and remains unchanged. */
+html[data-hg-appearance="paper"] body.hg-app #placeCard,
+html[data-hg-appearance="paper"] body.hg-app #placeCard .pc-body {
+  background-color:var(--hg-paper)!important;
+  color:var(--hg-paper-ink);
+}
+html[data-hg-appearance="paper"] body.hg-app #placeCard #pcDesc {
+  color:var(--hg-paper-ink)!important;
+}
+/* People directory uses the same paper tokens even as its own independent
+   responsive layout evolves. Preserve the portrait images and existing CTA. */
+html[data-hg-appearance="paper"] body.hg-app .hg-popup.placecard-round-popup:has(.pc-round-popup-people) .hg-popup-inner {
+  background:var(--hg-paper-raised);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);
+}
+html[data-hg-appearance="paper"] body.hg-app .pc-round-popup-people :is(.pc-round-popup-title,.pc-person-name,.pc-relations-heading,.pc-relation-title) {
+  color:var(--hg-paper-ink);
+}
+html[data-hg-appearance="paper"] body.hg-app .pc-round-popup-people :is(.pc-round-popup-sub,.pc-person-desc,.pc-empty,.pc-relation-meta,.pc-people-spotmeeting-note) {
+  color:var(--hg-paper-muted);
+}
+html[data-hg-appearance="paper"] body.hg-app .pc-round-popup-people :is(.pc-person-year,.pc-people-spotmeeting-cta) {
+  color:var(--hg-paper-accent);
+}
+html[data-hg-appearance="paper"] body.hg-app .pc-round-popup-people .pc-people-spotmeeting-cta {
+  background:var(--hg-paper-highlight);border-color:var(--hg-paper-line);
+}
+
+/* Preserve contrast of dynamically rendered footer labels and counters. */
+html[data-hg-appearance="paper"] body.hg-app .app-footer .pc-onsite-action-label {
+  color:var(--hg-paper-ink);
+}
+html[data-hg-appearance="paper"] body.hg-app .app-footer .pc-onsite-action-count {
+  background:var(--hg-paper-highlight);
+  color:var(--hg-paper-accent);
+}
+/* The cloud-save status is a real third line in the mini-profile. Reserve
+   its own grid area in paper mode instead of stacking it over the stats. */
+html[data-hg-appearance="paper"] body.hg-app .site-header .top-actions #miniProfile {
+  grid-template-rows:13px 10px 10px;
+  grid-template-areas:"name" "stats" "cloud";
+  padding-block:3px;
+  row-gap:0;
+}
+html[data-hg-appearance="paper"] body.hg-app .site-header .top-actions #miniProfile #miniName {
+  color:var(--hg-paper-ink);
+  line-height:1;
+}
+html[data-hg-appearance="paper"] body.hg-app .site-header .top-actions #miniProfile :is(#linkPlaces,#linkQuiz) {
+  color:var(--hg-paper-accent);
+}
+html[data-hg-appearance="paper"] body.hg-app .site-header .top-actions #miniProfile #historygoCloudSaveStatus {
+  grid-area:cloud;
+  color:var(--hg-paper-muted);
+  line-height:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}

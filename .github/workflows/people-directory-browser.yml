@@ -1,0 +1,43 @@
+name: People directory responsive browser
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "css/popups.css"
+      - "js/ui/popup-utils.js"
+      - "js/ui/place-card.js"
+      - "tests/people-directory-browser.test.mjs"
+      - "tests/people-directory-actual-app.test.mjs"
+      - ".github/workflows/people-directory-browser.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: people-directory-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  real-popup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/people-directory-browser.test.mjs
+        env:
+          HG_PEOPLE_SCREENSHOTS: '1'
+      - run: node --test tests/people-directory-actual-app.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: people-directory-responsive
+          path: people-directory-*.png
+          if-no-files-found: ignore

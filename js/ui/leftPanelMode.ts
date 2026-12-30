@@ -68,6 +68,8 @@ const MODES = new Set<LeftPanelMode>(Object.keys(LIST_IDS_BY_MODE) as LeftPanelM
 
 let renderRaf = 0;
 let renderTimer = 0;
+// Badge exploration remains available via Veiviser, without a header tab.
+let selectedMode: LeftPanelMode | null = null;
 
 function normalizeMode(mode: unknown): LeftPanelMode {
   const normalized = String(mode ?? "").trim() as LeftPanelMode;
@@ -75,6 +77,7 @@ function normalizeMode(mode: unknown): LeftPanelMode {
 }
 
 function getActiveMode(): LeftPanelMode {
+  if (selectedMode !== null) return selectedMode;
   const activeMode = document
     .querySelector(".nearby-tab.is-active")
     ?.getAttribute("data-leftmode");
@@ -344,6 +347,7 @@ function rerender(): void {
 
 function setMode(input: unknown): LeftPanelMode {
   const mode = normalizeMode(input);
+  selectedMode = mode;
 
   for (const [candidateMode, id] of Object.entries(LIST_IDS_BY_MODE) as Array<[LeftPanelMode, string]>) {
     const list = document.getElementById(id);

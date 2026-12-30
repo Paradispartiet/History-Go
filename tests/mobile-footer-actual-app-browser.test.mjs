@@ -46,6 +46,39 @@ test("actual History Go Bislett PlaceCard and footer share one effective bottom 
    assert.ok(x.footer.bottom-x.actions.bottom-expected<=8,"no surplus black row");
    console.log("ACTUAL_BISLETT_FOOTER_PASS",reported,x.footer.height,x.cardBottom,x.footer.top,x.style);
   }
+  const here=page.locator('#hgAreaPortalButton');
+  assert.equal(await page.locator('.app-actions > #hgAreaPortalButton').count(),1);
+  assert.equal(await here.locator('[data-i18n="ui.area.hereNow"]').evaluate(el=>getComputedStyle(el).display),"none");
+  assert.ok(await here.getAttribute('aria-label'));
+  const delta=await page.locator(".app-actions").evaluate(el=>{
+   el.scrollLeft=0;const icon=el.querySelector("#hgAreaPortalButton"),left=icon.getBoundingClientRect().left;
+   el.scrollLeft=el.scrollWidth;const moved=left-icon.getBoundingClientRect().left;el.scrollLeft=0;return moved;
+  });
+  assert.ok(delta>0,'Here now scrolls with row');
+  await here.tap();
+  const dialog=page.locator('#hgAreaPortal');
+  await dialog.waitFor({state:'visible',timeout:15000});
+  const firstHeading=await dialog.locator('h1').textContent();
+  await dialog.locator('header button').click();
+  await dialog.waitFor({state:'hidden',timeout:15000});
+  await page.locator('#headerMenuButton').tap();
+  await page.locator('#btnHereNow').tap();
+  await dialog.waitFor({state:'visible',timeout:15000});
+  assert.equal(await dialog.count(),1,'same canonical area dialog');
+  assert.equal(await dialog.locator('h1').textContent(),firstHeading,'same place/area context');
+  await dialog.locator('header button').click();
+  await dialog.waitFor({state:'hidden',timeout:15000});
+  const notesUrl='https://echonetaha.github.io/AHA-EchoNet/notes.html';
+  let requestedNotes=null;
+  await page.route(notesUrl,async route=>{
+   requestedNotes=route.request().url();
+   await route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>AHA notes destination fixture</title>'});
+  });
+  const note=page.locator('#pcNote');
+  await note.scrollIntoViewIfNeeded();
+  await Promise.all([page.waitForURL(notesUrl,{timeout:15000}),note.tap()]);
+  assert.equal(requestedNotes,notesUrl,'actual navigation request goes to existing AHA notes, not old popup');
+  console.log('ACTUAL_HERE_NOW_AND_AHA_NOTES_PASS',delta,requestedNotes);
   await context.close();
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 });

@@ -53,6 +53,18 @@ window.showPlaceCardRoundPopup = function ({
 
   if (!currentPopup) return;
 
+  // A missing/unavailable portrait must not leave a broken image or reserve
+  // an empty portrait column. Keep the canonical person button and all text.
+  if (kind === "people") {
+    currentPopup.querySelectorAll(".pc-person .pc-person-img").forEach(img => {
+      if (!(img instanceof HTMLImageElement)) return;
+      const row = img.closest(".pc-person");
+      const unavailable = () => row?.classList.add("is-portrait-unavailable");
+      img.addEventListener("error", unavailable, { once: true });
+      if (img.complete && img.naturalWidth === 0) unavailable();
+    });
+  }
+
   currentPopup.querySelectorAll("[data-person]").forEach(btn => {
     btn.onclick = () => {
       const pid = String(btn.dataset.person || "").trim();
