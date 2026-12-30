@@ -1,5 +1,7 @@
 /* Permanent area entry outside the scrollable place actions. */
-body.hg-app .app-footer #hgAreaPortalButton{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;gap:5px;padding:0 6px;border:0;background:transparent;color:#f6c800;font:750 12px/1 system-ui;white-space:nowrap;pointer-events:auto;cursor:pointer}
+body.hg-app .app-footer .app-actions #hgAreaPortalButton{position:relative;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:0;padding:0;border:0;background:transparent;color:#f6c800;font-size:0;line-height:0;pointer-events:auto;cursor:pointer}
+#hgAreaPortalButton [data-i18n="ui.area.hereNow"]{display:none}
+
 #hgAreaPortalButton svg{width:24px;height:24px;flex:none}
 #hgAreaPortalButton:focus-visible,.hg-area-dialog :is(button,a,select):focus-visible{outline:2px solid #f6c800;outline-offset:2px}
 .hg-area-dialog{box-sizing:border-box;width:min(780px,calc(100% - 20px));max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;padding:22px;color:#f8f8f1;background:#101010;border:1px solid #454545;border-radius:20px;font:16px/1.5 system-ui;color-scheme:dark}
@@ -36,7 +38,7 @@ body.hg-app .app-footer #hgAreaPortalButton{flex:0 0 auto;min-height:44px;displa
 .hg-area-dialog .hg-area-image-credit-link{font-size:inherit;font-weight:400;color:inherit}
 .hg-area-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
 .hg-area-nav button{color:#e2e2dc;padding:8px 4px;font-weight:650}
-#hgAreaPortalButton [data-hg-area-event-count]{color:#101010;background:#f6c800;border-radius:10px;font:700 11px/1 system-ui;min-width:18px;padding:4px;box-sizing:border-box;text-align:center}
+#hgAreaPortalButton [data-hg-area-event-count]{position:absolute;top:1px;right:1px;color:#101010;background:#f6c800;border-radius:10px;font:700 10px/1 system-ui;min-width:16px;padding:3px;box-sizing:border-box;text-align:center}
 #hgAreaPortalButton [data-hg-area-event-count][hidden],.hg-area-toolbar button[hidden]{display:none}
 .hg-area-toolbar button:disabled{opacity:.5;cursor:default}
 .hg-area-dialog section > label{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:0 12px 8px 0;flex-wrap:wrap;color:#d0d1ca;font-size:14px}

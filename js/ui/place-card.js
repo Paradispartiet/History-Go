@@ -2871,14 +2871,17 @@ function bindFooterActionsOnce() {
       window.addEventListener("resize", resize);
       return;
     }
+    // Notater now opens AHA's canonical notebook, independent of a place
+    // selection. Do not fall back to the old History Go note popup.
+    if (button.id === "pcNote") {
+      window.location.assign("https://echonetaha.github.io/AHA-EchoNet/notes.html");
+      return;
+    }
     if (!place) return window.showToast?.("Velg et sted på kartet først.");
     if (button.id === "pcQuiz") {
       const next = "#/quiz/" + encodeURIComponent(String(place.id).trim());
       if (window.HGAppRouter?.navigate) window.HGAppRouter.navigate(next);
       else if (location.hash !== next) location.hash = next;
-    } else if (button.id === "pcNote") {
-      if (typeof window.handlePlaceNote === "function") window.handlePlaceNote(place);
-      else window.showToast?.(tUI("ui.notes.notLoaded", "Notatfunksjonen er ikke klar ennå"));
     } else if (button.id === "pcObserve") {
       if (typeof window.HGObservations?.start !== "function") {
         window.showToast?.(tUI("ui.observations.notLoaded", "Observasjoner er ikke lastet"));

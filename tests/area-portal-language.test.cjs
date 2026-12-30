@@ -19,7 +19,7 @@ test('Criciúma Here now opens in Portuguese, preserves city data and source, sw
   assert.equal(dialog.querySelector('a[href="https://example.test/organizador"]').href,'https://example.test/organizador');
   for(const next of ['nb','en','es','pt']){
    lang=next;w.dispatchEvent(new w.Event('hg:langchange'));await after();assert(dialog.open);
-   assert.equal(trigger.textContent,dicts[lang]['ui.area.hereNow']);assert.equal(dialog.querySelector('nav').getAttribute('aria-label'),dicts[lang]['ui.area.hereNow']);
+   assert.equal(trigger.textContent,dicts[lang]['ui.area.hereNow']);assert.equal(w.document.getElementById('hgAreaPortalButton').getAttribute('aria-label'),dicts[lang]['ui.area.hereNow']);assert.equal(dialog.querySelector('nav').getAttribute('aria-label'),dicts[lang]['ui.area.hereNow']);
    assert.ok(dialog.textContent.includes(dicts[lang]['ui.area.whatsOn']));assert.equal(dialog.querySelector('figcaption').firstChild.textContent,dicts[lang]['ui.area.placeImage']);assert.ok(dialog.textContent.includes(dicts[lang]['ui.area.thisPlace']));assert.match(dialog.textContent,/Atividade local/);assert(!dialog.textContent.includes('Outro lugar'));assert.equal(fetches,0);assert.equal(geo,0);
   }
   lang='nb';dialog.close();w.dispatchEvent(new w.Event('hg:langchange'));assert.equal(trigger.textContent,'Her og nå');assert.equal(geo,0);assert.equal(trigger.parentNode.querySelectorAll('svg').length,1);
