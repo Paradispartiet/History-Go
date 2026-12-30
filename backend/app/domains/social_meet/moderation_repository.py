@@ -95,7 +95,7 @@ class PostgresSocialMeetModerationRepository:
                         f"""
                         select {_QUEUE_COLUMNS}
                         from public.hg_social_meet_moderation_queue
-                        where (:state is null or state = :state)
+                        where (cast(:state as text) is null or state = :state)
                         order by
                           case priority
                             when 'urgent' then 1
@@ -133,7 +133,9 @@ class PostgresSocialMeetModerationRepository:
             )
         return _map_queue_item(row) if row is not None else None
 
-    def claim_queue_item(self, queue_item_id: UUID, staff_user_id: UUID) -> ModerationQueueItem | None:
+    def claim_queue_item(
+        self, queue_item_id: UUID, staff_user_id: UUID
+    ) -> ModerationQueueItem | None:
         with self._database.engine.begin() as connection:
             row = (
                 connection.execute(

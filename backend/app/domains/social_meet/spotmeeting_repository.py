@@ -292,7 +292,7 @@ class PostgresSpotmeetingInviteRepository:
                         join public.hg_profiles recipient on recipient.user_id = i.target_user_id
                         where (i.created_by = :user_id or i.target_user_id = :user_id)
                           and i.sync_version > :cursor
-                          and (:state is null or i.status = :state)
+                          and (cast(:state as text) is null or i.status = :state)
                         order by i.sync_version asc
                         limit :fetch_limit
                         """
