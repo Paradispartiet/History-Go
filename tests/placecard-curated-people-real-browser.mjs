@@ -62,37 +62,43 @@ try {
         await page.waitForFunction(placeId=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true&&document.querySelector("#placeCard")?.dataset.currentPlaceId===placeId,id,{timeout:90000});
         // Wait for the actual app's asynchronously hydrated canonical list and
         // contextual gallery, not a mock fixture or hardcoded artificial people.
-        await page.waitForFunction(expected=>{
+        const snapshotHandle=await page.waitForFunction(expected=>{
           const shell=document.querySelector('#placeCard [data-hg-place-sheet-shell="1"]');
           if(!shell||shell.dataset.placeId!==expected.id)return false;
-          const rows=[...shell.querySelectorAll(".pc-people-context-group")];
-          const visibleIds=new Set(rows.flatMap(row=>[...row.querySelectorAll("[data-pc-people-context-person]")].map(n=>n.dataset.pcPeopleContextPerson)));
-          if(!expected.eligible.every(id=>visibleIds.has(id)))return false;
-          return expected.groups.every(group=>rows.some(row=>{
-            const title=row.querySelector(".pc-people-context-title")?.firstChild?.textContent;
-            const members=[...row.querySelectorAll("[data-pc-people-context-person]")].map(n=>n.dataset.pcPeopleContextPerson);
-            return title===group.title&&JSON.stringify(members)===JSON.stringify(group.person_ids);
+          // Resolve all DOM rows and their owning sections in the same browser
+          // task. Separate locator handles can be detached by a legitimate
+          // same-place hydration between selection and evaluateAll.
+          const anchors=["about","history","stories","before-after","language","learning"].filter(section=>
+            section==="about"?shell.querySelector(".pc-sheet-explore-grid"):shell.querySelector('[data-hg-place-sheet-section="'+section+'"]'));
+          const actual=[...shell.querySelectorAll(".pc-people-context-group")].map(row=>({
+            title:row.querySelector(".pc-people-context-title")?.firstChild?.textContent,
+            section:row.closest("[data-pc-people-context-section]")?.dataset.pcPeopleContextSection,
+            ids:[...row.querySelectorAll("[data-pc-people-context-person]")].map(n=>n.dataset.pcPeopleContextPerson)
           }));
+          const visibleIds=new Set(actual.flatMap(row=>row.ids));
+          if(!expected.eligible.every(id=>visibleIds.has(id)))return false;
+          if(!expected.groups.every(group=>actual.some(row=>{
+            const section=[group.section,"about","history","stories","before-after","language","learning"].find(s=>anchors.includes(s));
+            return row.title===group.title && row.section===section &&
+              JSON.stringify(row.ids)===JSON.stringify(group.person_ids);
+          })))return false;
+          const canonical=[...new Set([...document.querySelectorAll("#pcPeopleList button[data-person]")].map(n=>n.dataset.person))];
+          return {actual,anchors,canonical};
         },{id,groups,eligible},{timeout:90000});
+        const {actual,anchors,canonical}=await snapshotHandle.jsonValue();
+        await snapshotHandle.dispose();
         const shell=page.locator('#placeCard [data-hg-place-sheet-shell="1"]');
-        const actual=await shell.locator(".pc-people-context-group").evaluateAll(rows=>rows.map(row=>({
-          title:row.querySelector(".pc-people-context-title")?.firstChild?.textContent,
-          section:row.closest("[data-pc-people-context-section]")?.dataset.pcPeopleContextSection,
-          ids:[...row.querySelectorAll("[data-pc-people-context-person]")].map(n=>n.dataset.pcPeopleContextPerson)
-        })));
         const allIds=actual.flatMap(g=>g.ids);
         assert.equal(new Set(allIds).size,allIds.length,label+" no duplicate person across contextual groups");
         assert.ok(heldIds.every(id=>!allIds.includes(id)),label+" editorially held profiles must stay out of contextual rounds");
         assert.ok(suppressed.every(title=>!actual.some(group=>group.title===title)),label+" groups with no eligible profiles must not render");
         assert.ok(eligible.every(id=>allIds.includes(id)),label+" every eligible payload profile appears");
-        const anchors=await shell.evaluate(el=>["about","history","stories","before-after","language","learning"].filter(section=>section==="about"?el.querySelector(".pc-sheet-explore-grid"):el.querySelector('[data-hg-place-sheet-section="'+section+'"]')));
         for(const group of groups) {
           const row=actual.find(x=>x.title===group.title);
           assert.deepEqual(row.ids,group.person_ids,label+" "+group.title+" member order");
           const expectedSection=[group.section,"about","history","stories","before-after","language","learning"].find(s=>anchors.includes(s));
           assert.equal(row.section,expectedSection,label+" "+group.title+" section placement");
         }
-        const canonical=await page.locator("#pcPeopleList button[data-person]").evaluateAll(rows=>[...new Set(rows.map(n=>n.dataset.person))]);
         assert.ok(heldIds.every(id=>!canonical.includes(id)),label+" canonical People owner preserves editorial holdbacks");
         assert.deepEqual([...new Set(allIds)].sort(),canonical.sort(),label+" all canonical people remain represented");
         const group=shell.locator(".pc-people-context-group").filter({has:page.locator("summary .pc-people-context-title").filter({hasText:selected.title})});

@@ -81,7 +81,7 @@ try{
    }));
    await page.screenshot({path:path.join(output,profile.name+'-front-historical-photo.png'),fullPage:true});
    assert.equal(await flip.evaluate(el=>el.classList.contains('is-flipped')),false);
-   await flip.click({timeout:15000});
+   await page.locator(".pc-photo-quiz-flip").click({timeout:15000});
    await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:15000});
    const visibleAfterFlip=await page.locator('#pcQuizCardContent').innerText();
    assert.match(visibleAfterFlip,/Minneparken/,'QuizCard text must be visibly rendered after a real flip');

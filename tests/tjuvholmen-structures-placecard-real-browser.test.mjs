@@ -166,7 +166,7 @@ try{
           return original?.(payload);
         };
       });
-      await structuresTile.click({timeout:20000});
+      await structuresTile.locator(":scope > span:last-child").click({timeout:20000});
       await page.waitForFunction(()=>window.__tjuvholmenStructuresPopup?.kind==="structures",
         null,{timeout:20000});
       const popup=await page.evaluate(()=>window.__tjuvholmenStructuresPopup);

@@ -285,7 +285,8 @@ try {
             && image.getAttribute('src') === sourceImage?.getAttribute('src');
         }, gallerySelector, {timeout:30_000});
       }
-      await action.click();
+      const labelAction=action.locator(":scope > .pc-round-gallery-label, :scope > span:last-child").first();
+      await (await labelAction.isVisible()?labelAction:action).click();
       await page.waitForFunction(
         (count) => (window.__HG_PLACE_CLOSEOUT_POPUPS__?.length || 0) > count,
         before,
@@ -379,7 +380,7 @@ try {
     fs.writeFileSync(path.join(outDir,profile.name+'-tabs.json'),JSON.stringify(tabChecks,null,2));
     await nav.locator('[data-hg-place-sheet-jump="about"]').press('Enter');
     const beforeFlipText = await page.locator('#pcQuizCardContent').textContent();
-    await page.locator('#pcFrontCardFlip').click();
+    await page.locator('.pc-photo-quiz-flip').click();
     await page.waitForFunction(
       () => document.getElementById('pcFrontCardFlip')?.classList.contains('is-flipped') === true,
       null,

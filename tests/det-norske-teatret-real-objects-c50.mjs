@@ -110,7 +110,7 @@ try {
       const editorialDeadline=Date.now()+15000;
       while(Date.now()<editorialDeadline){
         const state=await page.evaluate(()=>{
-          const el=document.querySelector('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button');
+          const el=document.querySelector('[data-pc-editorial-round="pcObjectsIcon"] button.pc-editorial-round-button > span:last-child');
           if(!el)return null;
           const rect=el.getBoundingClientRect();
           if(!rect.width||!rect.height)return null;
@@ -128,7 +128,7 @@ try {
       assert.ok(editorialStable,"the actual inline Objects pointer target did not stabilize");
       await page.screenshot({path:artifactPath+"/"+name+"-objects-preview.png"});
       phase="objects-click";
-      await objectButton.click({timeout:15000});
+      await objectButton.locator(":scope > span:last-child").click({timeout:15000});
       phase="popup-member-rows";
       await page.waitForFunction(()=>{
         const rows=[...document.querySelectorAll(".pc-object-member")];

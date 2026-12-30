@@ -64,9 +64,16 @@ test('History Go opt-in paper mode preserves default dark, map, responsive navig
     assert.ok(await page.locator('#placeCard > [data-hg-place-sheet-nav="1"] button:not([hidden])').count()>=5);
     if(process.env.HG_APPEARANCE_SCREENSHOTS==='1')await page.screenshot({path:`historygo-paper-${width}.png`});
     await page.waitForFunction(()=>document.querySelector('#pcPeopleList [data-person="ellen_de_vibe"]')&&typeof window.showPlaceCardRoundPopup==='function',null,{timeout:30000});
-    const peopleIcon=page.locator('#pcPeopleIcon');
-    if(await peopleIcon.isVisible()){if(mobile)await peopleIcon.tap();else await peopleIcon.click();}
-    else await peopleIcon.evaluate(el=>el.click());
+    // The canonical editorial People preview is a readable image with context,
+    // including in optional paper mode, and opens the same canonical directory.
+    const peoplePreview=page.locator('[data-pc-editorial-round="pcPeopleIcon"] .pc-editorial-round-button');
+    await peoplePreview.waitFor({state:'visible',timeout:30000});
+    const peopleContext=peoplePreview.locator('.pc-editorial-person-context');
+    await peopleContext.waitFor({state:'visible'});
+    assert.ok((await peopleContext.textContent()).trim().length>0);
+    assert.equal(await peopleContext.evaluate(n=>getComputedStyle(n).color),'rgb(36, 31, 24)');
+    assert.equal(await peoplePreview.locator('.pc-editorial-people-title').evaluate(n=>getComputedStyle(n).color),'rgb(36, 31, 24)');
+    if(mobile)await peoplePreview.tap();else await peoplePreview.click();
     const peopleModal=page.locator('.pc-round-popup-people');
     await peopleModal.waitFor({state:'visible',timeout:15000});
     await page.waitForTimeout(300);

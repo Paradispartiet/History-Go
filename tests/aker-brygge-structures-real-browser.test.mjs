@@ -137,7 +137,7 @@ try{
           return original?.(payload);
         };
       });
-      await tile.click({timeout:20000});
+      await tile.locator(":scope > span:last-child").click({timeout:20000});
       await page.waitForFunction(()=>window.__akerBryggeStructuresPopup?.kind==="structures",
         null,{timeout:20000});
       const popup=await page.evaluate(()=>window.__akerBryggeStructuresPopup);
@@ -178,7 +178,7 @@ try{
       await page.locator('.hg-popup.placecard-round-popup [data-close-popup]').click();
       const brandsTile=editorialTile("pcBrandsIcon");
       await brandsTile.waitFor({state:"visible",timeout:20000});
-      await brandsTile.click();
+      await brandsTile.locator(":scope > span:last-child").click();
       const brandRows=page.locator('.hg-popup.placecard-round-popup .pc-brand-entry');
       await brandRows.first().waitFor({state:"visible",timeout:20000});
       assert.equal(await brandRows.count(),5,tag+": exactly five sourced Brands");
@@ -191,7 +191,7 @@ try{
       assert.ok(listImages.every(img=>img.fit==='contain'&&img.radius!=='50%'),tag+": full unmasked logos in collection");
       await page.screenshot({path:path.join(output,tag+'-aker-brygge-brands.png'),fullPage:false});
       for(const [index,brand] of runtime.brands.entries()){
-        if(index>0){await brandsTile.click();await brandRows.first().waitFor({state:'visible'});}
+        if(index>0){await brandsTile.locator(":scope > span:last-child").click();await brandRows.first().waitFor({state:'visible'});}
         await page.locator('.hg-popup.placecard-round-popup .pc-brand-entry[data-brand="'+brand.id+'"]').click();
         const detail=page.locator('.hg-popup.brand-popup');
         await detail.waitFor({state:'visible',timeout:20000});

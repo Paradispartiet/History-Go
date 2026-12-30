@@ -313,12 +313,56 @@
       const image = button.querySelector("img");
       return [{
         id, name,
+        description: String(button.querySelector(".pc-person-desc")?.textContent || "").trim(),
         year: String(button.querySelector(".pc-person-year")?.textContent || "").trim(),
         image: image?.getAttribute("src") || "",
         alt: image?.alt || name,
         illustration: Boolean(button.querySelector(".pc-person-image-kind"))
       }];
     });
+  }
+
+  // Explain the actual pictured person using only place-linked registry data.
+  // Never attach an unrelated person's description to a representative image.
+  function editorialPeopleContext(placeId, src, alt) {
+    const language = document.documentElement.lang.toLowerCase().split("-")[0];
+    const fallback = {
+      nb: "Mennesker knyttet til dette stedet. Åpne samlingen for å lese historiene deres.",
+      nn: "Menneske knytte til denne staden. Opne samlinga for å lese historiene deira.",
+      en: "People connected with this place. Open the collection to read their stories.",
+      es: "Personas vinculadas a este lugar. Abre la colección para conocer sus historias.",
+      pt: "Pessoas ligadas a este lugar. Abra a coleção para conhecer as suas histórias."
+    }[language] || "Mennesker knyttet til dette stedet. Åpne samlingen for å lese historiene deres.";
+    if (!src) return { name:"", description:fallback, illustration:false };
+    const sameImage = value => {
+      if (!value) return false;
+      try { return new URL(String(value), document.baseURI).href === new URL(src,document.baseURI).href; }
+      catch { return String(value) === src; }
+    };
+    const rows = peopleRows().filter(person => sameImage(person.image) || (person.name === alt && person.image));
+    const row = rows.find(person => person.name === alt || person.alt === alt) ||
+      (rows.length === 1 ? rows[0] : null);
+    let registered = [];
+    try { registered = window.getPeopleForPlace?.(placeId) || []; } catch { /* fall back to canonical payload */ }
+    const linked = [
+      ...(Array.isArray(registered) ? registered : []),
+      ...(Array.isArray(window.PEOPLE) ? window.PEOPLE.filter(person =>
+        String(person?.placeId || person?.place_id || "") === placeId ||
+        (Array.isArray(person?.places) && person.places.includes(placeId)) ||
+        (Array.isArray(person?.place_ids) && person.place_ids.includes(placeId))) : [])
+    ];
+    const records = Array.from(new Map(linked.filter(person =>
+      person?.id && ([person.cardImage,person.imageCard,person.image].some(sameImage) ||
+        (row && person.id === row.id))).map(person=>[person.id,person])).values());
+    const record = records.find(person => (row && person.id === row.id) || person.name === alt) ||
+      (records.length === 1 ? records[0] : null);
+    const view = record ? window.HG_I18N?.localizePerson?.(record) || record : null;
+    return {
+      name: row?.name || String(view?.name || "").trim(),
+      description: row?.description || String(view?.desc || "").trim() || fallback,
+      illustration: Boolean(row?.illustration || record?.imageKind === "illustration" ||
+        record?.imageMeta?.assetKind === "illustration" || record?.imageMeta?.source === "history_go_editorial_illustration")
+    };
   }
 
   function recordedCentury(value) {
@@ -574,7 +618,8 @@
       const alt = image?.getAttribute("alt") || label;
       const emoji = source.querySelector(".pc-round-emoji")?.textContent || "";
       const disclosure = source.querySelector(".pc-object-preview-disclosure")?.textContent || "";
-      const signature = JSON.stringify([placeId, caption, src, alt, emoji, disclosure]);
+      const peopleContext = id === "pcPeopleIcon" ? editorialPeopleContext(placeId, src, alt) : null;
+      const signature = JSON.stringify([placeId, caption, src, alt, emoji, disclosure, peopleContext]);
       let slot = existing.get(id);
       if (!slot) {
         slot = document.createElement("div");
@@ -608,7 +653,32 @@
           button.append(symbol);
         }
         const text = document.createElement("span");
-        text.textContent = [caption, disclosure].filter(Boolean).join(" · ");
+        if (peopleContext) {
+          text.className = "pc-editorial-people-copy";
+          const heading = document.createElement("strong");
+          heading.className = "pc-editorial-people-title";
+          heading.textContent = caption;
+          text.append(heading);
+          if (peopleContext.name) {
+            const name = document.createElement("strong");
+            name.className = "pc-editorial-person-name";
+            name.textContent = peopleContext.name;
+            text.append(name);
+          }
+          const description = document.createElement("span");
+          description.className = "pc-editorial-person-context";
+          description.id = "pcPeopleEditorialContext";
+          description.textContent = peopleContext.description;
+          text.append(description);
+          button.setAttribute("aria-describedby", description.id);
+          if (peopleContext.illustration) {
+            const note = document.createElement("small");
+            note.textContent = "Illustrasjon";
+            text.append(note);
+          }
+        } else {
+          text.textContent = [caption, disclosure].filter(Boolean).join(" · ");
+        }
         button.append(text);
         slot.replaceChildren(button);
       }
@@ -697,6 +767,7 @@
         card.classList.contains("is-unified-place")) syncInline(shell, placeId);
     schedule();
   });
+  window.addEventListener("hg:langchange", schedule);
   window.addEventListener("hg:place-unified-ready", schedule);
   window.addEventListener("hg:place-selected", schedule);
   schedule();

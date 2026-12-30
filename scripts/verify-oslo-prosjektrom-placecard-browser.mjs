@@ -64,7 +64,7 @@ try{
       assert.ok(before.quizCardText.length>100,'Full QuizCard must render');
       assert.ok(before.overflow<=4,'No horizontal overflow');
       await page.screenshot({path:path.join(out,profile.name+'-front.png'),fullPage:true});
-      await page.locator('#pcFrontCardFlip').click();
+      await page.locator('.pc-photo-quiz-flip').click();
       await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:10000});
       const back=await page.locator('.pc-card-face-back').evaluate(el=>({visibility:getComputedStyle(el).visibility,text:el.textContent||''}));
       assert.equal(back.visibility,'visible');
