@@ -11,7 +11,7 @@
     "schema": "history_go_fagverk_registry_v1",
     "version": "3.17.15",
     "updated_at": "2026-10-28",
-    "content_sha256": "c1bd6e853c4dbf3338f89c3af0e96b9309170a5e1a51b164bc11dc2a56c07982"
+    "content_sha256": "dd72581e3bc6a381ec763d478f83b44bb4acb67076a02903cb01f3035e34e0fc"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -40,7 +40,7 @@
     "chapter_referenced_file_count": 935,
     "referenced_file_count": 1503,
     "missing_file_count": 0,
-    "optional_gap_count": 1
+    "optional_gap_count": 2
   },
   "subjects": {
     "by": {
@@ -49,7 +49,7 @@
       "parent_subject_id": null,
       "schema_family": "by_compatibility",
       "pilot": true,
-      "package_status": "complete",
+      "package_status": "complete_with_optional_gaps",
       "chapter_status": "materialized",
       "required_manifest_fields": [
         "pensum",
@@ -1793,8 +1793,8 @@
           "key_paths": [
             "quizProduction.targets.tigeren.quiz_file"
           ],
-          "exists": true,
-          "content_sha256": "595bbd8634c9b7665abfbabd82df59a35895c8da0bdf73d2b8bb9422efe67ca5"
+          "exists": false,
+          "content_sha256": null
         },
         {
           "path": "scripts/build-quiz-production-context.mjs",
@@ -1809,7 +1809,7 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "3329119500c76817596b1c26ae8d57a5cdda532ab115ed5002853e644ae43aad",
+      "package_content_sha256": "f6b3ff55df84ae6b6dbf59d4fec43d0b9620c2612f60c70b16054b52c26b1a92",
       "chapter_count": 17,
       "module_file_count": 51,
       "brief_file_count": 17,
@@ -1818,11 +1818,15 @@
       "chapter_content_sha256": "38e5be5259e0aa3d733f4ddeeb46df87769c935ad9dd76cd175f8bb645ee79fa",
       "referenced_file_count": 246,
       "missing_required_files": [],
-      "missing_optional_files": [],
+      "missing_optional_files": [
+        "reports/quiz-production/tigeren-main-42-staged.json"
+      ],
       "missing_chapter_files": [],
-      "missing_files": [],
+      "missing_files": [
+        "reports/quiz-production/tigeren-main-42-staged.json"
+      ],
       "structure_sha256": "b4baf6845a655e4c561af7499cce594877471eba4256a76c34d52990f3642651",
-      "content_sha256": "4ba1779f3908c7dfa675b382b174856f043b147905f9e472e36361557b0efbc0",
+      "content_sha256": "9a08a0dffb00b0c0bc838cc3c2be92cac61158cfe81f4774cadfd5f6bab3130f",
       "chapters": [
         {
           "chapter_id": "byliv-offentlige-rom",
@@ -5346,7 +5350,7 @@
             "quizProduction.targets.myntgatakvartalet.context_artifact"
           ],
           "exists": true,
-          "content_sha256": "0a78d01e93f5f503f11ef17f30526cc75951d3caa1f523b7061d567df92f11e6"
+          "content_sha256": "6f116c1a27140b28bcbe4de65231fff7081105066de084bc597fa6e966bf8522"
         },
         {
           "path": "data/quiz/production_context/historie/nannestad_bygdemuseum.json",
@@ -5685,7 +5689,7 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "30dc400823d6c9b40d53d74f167bce9b5bd81d156e9f4a94388b312896498906",
+      "package_content_sha256": "0173430738a01028f114c9fdc25d5a475f14507f171b582cfc3b6aa1ab6bfc64",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
@@ -5698,7 +5702,7 @@
       "missing_chapter_files": [],
       "missing_files": [],
       "structure_sha256": "01ffd2e4e6f87ae0e796316e12f08ddef2a803c8e60d372d34330b03d46f2a4b",
-      "content_sha256": "3d25e86f5c53379caee3292a0099b9cc3ac18bdd010b85ddfaa20617c5b75304",
+      "content_sha256": "909db42486405eeda9f3170ec5d01ae2b950aece15cf56e766916c6f5cfdc90b",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -10389,5 +10393,5 @@
       ]
     }
   },
-  "release_sha256": "f3260a564d6c728c3246dd962c4b8590b700f5ca879df295e9560c4dc43a552e"
+  "release_sha256": "ab059ffe041bd2697a714169bac7ec5dc3bcc490808ce149ef53bc8abd307109"
 }
