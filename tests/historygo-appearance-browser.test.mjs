@@ -46,6 +46,15 @@ test('History Go opt-in paper mode preserves default dark, map, responsive navig
     const light=await state();assert.equal(light.appearance,'paper');assert.equal(light.header,raised);assert.equal(light.footer,raised);
     assert.deepEqual(light.map,dark.map);assert.deepEqual(light.style,dark.style);assert.equal(light.filter,dark.filter);
     assert.equal(light.h.h,dark.h.h);assert.equal(light.f.h,dark.f.h);assert.ok(light.menu.right<=width+1&&light.menu.x>=0);
+    assert.equal(await page.locator('.app-footer').evaluate(n=>{const probe=document.createElement('span');probe.style.color='var(--hg-toolbar-text)';n.append(probe);const color=getComputedStyle(probe).color;probe.remove();return color;}),'rgb(36, 31, 24)');
+    const profileLines=await page.locator('#miniProfile').evaluate(n=>{
+      const box=id=>{const e=n.querySelector(id);if(!e||!e.getClientRects().length)return null;const r=e.getBoundingClientRect();return {y:r.y,b:r.bottom,h:r.height};};
+      return {name:box('#miniName'),stats:box('#miniStats'),cloud:box('#historygoCloudSaveStatus')};
+    });
+    if(profileLines.name&&profileLines.stats&&profileLines.cloud){
+      assert.ok(profileLines.name.b<=profileLines.stats.y+2&&profileLines.stats.b<=profileLines.cloud.y+2,JSON.stringify(profileLines));
+    }
+
     if(mobile){assert.equal(await page.locator('#headerMenuPanel').evaluate(n=>getComputedStyle(n).backgroundColor),raised);await page.locator('#headerMenuButton').click();}
     await page.evaluate(()=>window.HGAppRouter.toPlace('bjorvika',{replace:true}));
     await page.waitForFunction(()=>{const c=document.getElementById('placeCard');return c?.dataset.currentPlaceId==='bjorvika'&&c.getAttribute('aria-hidden')!=='true'&&getComputedStyle(c).transform==='none';},null,{timeout:30000});

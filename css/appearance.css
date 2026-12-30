@@ -41,6 +41,10 @@ html[data-hg-appearance="paper"] {
   --primary:#1b6394;
   --yellow:var(--hg-paper-accent);
   --hg-toolbar-yellow:var(--hg-paper-accent);
+  --hg-toolbar-text:var(--hg-paper-ink);
+  --hg-toolbar-bg:var(--hg-paper-raised);
+  --hg-toolbar-button:var(--hg-paper-subtle);
+  --hg-toolbar-hover:var(--hg-paper-hover);
   --pc-surface:var(--hg-paper-raised);
   --pc-surface-2:var(--hg-paper);
   --pc-border:var(--hg-paper-line);
@@ -198,4 +202,36 @@ html[data-hg-appearance="paper"] body.hg-app .pc-round-popup-people :is(.pc-pers
 }
 html[data-hg-appearance="paper"] body.hg-app .pc-round-popup-people .pc-people-spotmeeting-cta {
   background:var(--hg-paper-highlight);border-color:var(--hg-paper-line);
+}
+
+/* Preserve contrast of dynamically rendered footer labels and counters. */
+html[data-hg-appearance="paper"] body.hg-app .app-footer .pc-onsite-action-label {
+  color:var(--hg-paper-ink);
+}
+html[data-hg-appearance="paper"] body.hg-app .app-footer .pc-onsite-action-count {
+  background:var(--hg-paper-highlight);
+  color:var(--hg-paper-accent);
+}
+/* The cloud-save status is a real third line in the mini-profile. Reserve
+   its own grid area in paper mode instead of stacking it over the stats. */
+html[data-hg-appearance="paper"] body.hg-app .site-header .top-actions #miniProfile {
+  grid-template-rows:13px 10px 10px;
+  grid-template-areas:"name" "stats" "cloud";
+  padding-block:3px;
+  row-gap:0;
+}
+html[data-hg-appearance="paper"] body.hg-app .site-header .top-actions #miniProfile #miniName {
+  color:var(--hg-paper-ink);
+  line-height:1;
+}
+html[data-hg-appearance="paper"] body.hg-app .site-header .top-actions #miniProfile :is(#linkPlaces,#linkQuiz) {
+  color:var(--hg-paper-accent);
+}
+html[data-hg-appearance="paper"] body.hg-app .site-header .top-actions #miniProfile #historygoCloudSaveStatus {
+  grid-area:cloud;
+  color:var(--hg-paper-muted);
+  line-height:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
