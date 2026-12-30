@@ -5,8 +5,12 @@ on:
     paths:
       - "index.html"
       - "css/footer.css"
+      - "css/layout.css"
+      - "js/core/viewportManager.js"
+      - "js/app.js"
       - "tests/mobile-footer-layout.test.mjs"
       - "tests/mobile-footer-browser.test.mjs"
+      - "tests/mobile-footer-actual-app-browser.test.mjs"
       - ".github/workflows/footer-label-visibility.yml"
   workflow_dispatch:
 
@@ -35,5 +39,6 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox
       - run: node tests/mobile-footer-browser.test.mjs
+      - run: node --test tests/mobile-footer-actual-app-browser.test.mjs

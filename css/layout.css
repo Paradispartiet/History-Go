@@ -43,10 +43,28 @@ body.hg-app.map-scroll-locked{
   /* Footerens synlige kontrollrad + iOS home-indicator-område. Dette er den
      autoritative geometrien for både footer-boksen og lagene over den. */
   --hg-bottom-nav-content-height: var(--hg-visual-footer-height, 72px);
-  --hg-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --hg-reported-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --hg-safe-area-bottom: var(--hg-reported-safe-area-bottom);
   --hg-bottom-nav-height: calc(
     var(--hg-bottom-nav-content-height) + var(--hg-safe-area-bottom)
   );
+}
+
+/* Mobile browsers can report their already-reserved bottom toolbar as a
+   safe area. Bound the physical home-indicator space; Gecko on phones
+   already keeps the app above browser chrome, so do not add it a second time.
+   Every layer uses the same effective inset, never the raw value twice. */
+@media (max-width: 520px) {
+  :root {
+    --hg-safe-area-bottom: clamp(0px, var(--hg-reported-safe-area-bottom), 34px);
+  }
+}
+@supports (-moz-appearance: none) {
+  @media (max-width: 520px) {
+    :root {
+      --hg-safe-area-bottom: 0px;
+    }
+  }
 }
 
 body.hg-app .app-shell{

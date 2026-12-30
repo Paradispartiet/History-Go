@@ -54,10 +54,10 @@ function renderViewport(width, height) {
 test('phone footer stays a single row with 44px tap targets', () => {
   const { vars, classes, viewport } = renderViewport(390, 844);
   assert.equal(classes.has('hg-phone'), true);
-  assert.equal(viewport.footerHeight, 60);
-  assert.equal(vars.get('--hg-visual-footer-height'), '60px');
-  assert.equal(vars.get('--hg-design-footer-offset'), `${60 / viewport.scale}px`);
-  assert.match(footerCSS, /body\.hg-app\.hg-phone \.app-footer\s*\{[^}]*padding:\s*6px 8px calc\(6px \+ env\(safe-area-inset-bottom, 0px\)\)/);
+  assert.equal(viewport.footerHeight, 55);
+  assert.equal(vars.get('--hg-visual-footer-height'), '55px');
+  assert.equal(vars.get('--hg-design-footer-offset'), `${55 / viewport.scale}px`);
+  assert.match(footerCSS, /body\.hg-app\.hg-phone \.app-footer\s*\{[^}]*padding:\s*3px 8px calc\(3px \+ var\(--hg-safe-area-bottom, 0px\)\)/);
   assert.match(footerCSS, /body\.hg-app\.hg-phone \.pc-mini\s*\{[^}]*width:\s*48px;[^}]*height:\s*48px;[^}]*flex:\s*0 0 48px/);
   assert.match(footerCSS, /body\.hg-app\.hg-phone \.app-actions button\s*\{[^}]*height:\s*44px/);
 });
@@ -72,6 +72,10 @@ test('tablet footer keeps original height', () => {
 test('footer safe area is counted once and buttons remain in one scrolling row', () => {
   assert.match(layoutCSS, /--hg-bottom-nav-content-height:\s*var\(--hg-visual-footer-height, 72px\)/);
   assert.match(layoutCSS, /--hg-bottom-nav-height:\s*calc\(\s*var\(--hg-bottom-nav-content-height\) \+ var\(--hg-safe-area-bottom\)/);
+  assert.match(layoutCSS, /--hg-reported-safe-area-bottom:\s*env\(safe-area-inset-bottom, 0px\)/);
+  assert.match(layoutCSS, /--hg-safe-area-bottom:\s*clamp\(0px, var\(--hg-reported-safe-area-bottom\), 34px\)/);
+  assert.match(layoutCSS, /@supports \(-moz-appearance: none\)\s*\{[\s\S]*?--hg-safe-area-bottom:\s*0px/);
+  assert.doesNotMatch(footerCSS, /env\(safe-area-inset-bottom/);
   assert.match(footerCSS, /\.app-actions\s*\{[^}]*min-width:\s*0;[^}]*overflow-x:\s*auto/);
   assert.match(footerCSS, /body\.hg-app\.hg-phone \.app-actions\s*\{[^}]*overflow-x:\s*auto/);
   assert.match(footerCSS, /body\.hg-app \.app-footer\s*\{[^}]*background:\s*var\(--hg-toolbar-bg\)/);
