@@ -2868,6 +2868,18 @@
     if(!dialog.open)dialog.showModal();
     render(true);
   }
+  function collectorSnlLink(id) {
+    const href=global.HGPlaceSnlLinks?.get(id);
+    return href ? `<a class="hg-collector-snl" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Les på Store norske leksikon ↗</a>` : "";
+  }
+  function collectorPlaceHtml(p, visited) {
+    const snl=collectorSnlLink(p.id);
+    const content=`<strong>${esc(p.name||p.id)}</strong><span>${visited?"✓ Besøkt":"Ikke besøkt"} · Åpne sted →</span>`;
+    const href=`index.html?collectionPlace=${encodeURIComponent(p.id)}`;
+    return snl
+      ? `<div class="hg-collector-place"><a class="hg-collector-place-main" href="${href}">${content}</a>${snl}</div>`
+      : `<a class="hg-collector-place" href="${href}">${content}</a>`;
+  }
   function openCollector(def, personal = false) {
     const state=collectorState();
     const rows=collectorRows(def,state.places,state.visited,state.groundVisits);
@@ -2904,7 +2916,7 @@
     function filter(mode) {
       const visible=rows.filter(row=>mode==="all" || (mode==="visited" ? row.visited : !row.visited));
       const unavailable=mode==="visited" ? [] : pending;
-      target.innerHTML=visible.map(({place:p,visited})=>`<a class="hg-collector-place" href="index.html?collectionPlace=${encodeURIComponent(p.id)}"><strong>${esc(p.name||p.id)}</strong><span>${visited?"✓ Besøkt":"Ikke besøkt"} · Åpne sted →</span></a>`) .join("") + unavailable.map(entry=>`<article class="hg-collector-place"><strong>${esc(entry.name)}</strong><span>${esc(entry.municipality)} · ${esc(entry.county)}</span><span>Ikke lagt inn i History Go ennå</span><a href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">Les fagkilden ↗</a></article>`).join("");
+      target.innerHTML=visible.map(({place:p,visited})=>collectorPlaceHtml(p,visited)).join("") + unavailable.map(entry=>`<article class="hg-collector-place"><strong>${esc(entry.name)}</strong><span>${esc(entry.municipality)} · ${esc(entry.county)}</span><span>Ikke lagt inn i History Go ennå</span>${collectorSnlLink(entry.id) || `<a href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">Les fagkilden ↗</a>`}</article>`).join("");
       if(!target.innerHTML) target.innerHTML="<p>Ingen steder i dette utvalget.</p>";
       collectorDialog.querySelectorAll("[data-collector-filter]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.collectorFilter===mode)));
       drawCollectorMap(map,visible);

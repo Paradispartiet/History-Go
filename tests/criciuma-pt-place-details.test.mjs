@@ -194,13 +194,13 @@ test('all runtime loaders share one cache-versioned URL for each changed display
  const extract=(s,path)=>s.match(new RegExp('["\x27]('+path.replaceAll('.','\\.')+'\\?v=[^"\x27]+)["\x27]'))?.[1];
  for(const [first,second,path] of [[app,status,'js/ui/place-popup-tabs.js'],[config,status,'dist/web/place-unified-surface.js'],[html,config,'js/i18n.js']]){
   const a=extract(first,path),b=extract(second,path);
-  assert(a&&a===b&&a.endsWith(path==="js/i18n.js"?"details-pt1-media1-nature-people-pt-v1077":path==="dist/web/place-unified-surface.js"?"details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984-map-credit1":"details-pt2-media-pt1-source-figure-v984"),path);
+  assert(a&&a===b&&a.endsWith(path==="js/i18n.js"?"details-pt1-media1-nature-people-pt-v1077":path==="dist/web/place-unified-surface.js"?"details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984-map-credit1-snl1":"details-pt2-media-pt1-source-figure-v984"),path);
  }
  assert.match(status,/place-rounds-visual-collections\.js\?v=[^"]*details-pt2/);
  assert.match(app,/place-card\.js\?v=[^"]*details-pt1-tasks-pt1-place-label-v922-criciuma-header-pt-v1044-muzoo-v1077"/);
  assert.match(app,/place-card-epoke\.js\?v=[^"]*place-label-v922-criciuma-header-pt-v1044"/);
  assert.match(html,/js\/app\.js\?v=[^"]*criciuma-header-pt-v1044-map-credit1-muzoo-v1077(?:-20261230-compact-footer1)?"/);
- assert.match(html,/js\/config\.js\?v=[^"]*details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984-map-credit1-muzoo-v1077"/);
+ assert.match(html,/js\/config\.js\?v=[^"]*details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984-map-credit1-muzoo-v1077-snl1"/);
  assert.match(html,/place-card-image-viewer\.js\?v=[^"]*media-pt1"/);
 });
 
