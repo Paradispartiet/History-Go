@@ -1,0 +1,516 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_lx_factory",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_lx_factory.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Det tidligere industrikomplekset ble formålsbygd for tekstilproduksjon i 1846–1849, fikk andre industrifunksjoner og fra 2008 nye arbeids- og kulturformål.",
+    "anchorType": "business_cluster",
+    "placeObjectDistinction": "Det tidligere tekstil- og trykkerianlegget i Santo Amaro i Alcântara, ikke hele bydelen eller en enkelt leietaker.",
+    "temporalScope": {
+      "start": "1846",
+      "end": "2009 og senere dokumentert bruk",
+      "precision": "period",
+      "rationale": "Byggeperioden 1846–1849, skiftende industribruk og ombruk fra 2008; selskapets tidligere stiftelsesår er omstridt."
+    },
+    "sourceIds": [
+      "source_lx_factory_lx1",
+      "source_lx_factory_lx2",
+      "source_lx_factory_lx3",
+      "source_lx_factory_lx4",
+      "source_lx_factory_lx5",
+      "source_lx_factory_lx6",
+      "source_lx_factory_lx7",
+      "source_lx_factory_lx8"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Formålsbygget i Santo Amaro knytter fabrikkens plassering til byens industri- og transportutvikling langs elvebredden; senere utnyttes samme bygningsmasse.",
+      "caseIds": [
+        "case_lx_factory_industry",
+        "case_lx_factory_reuse"
+      ]
+    },
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Skiftet fra fysisk produksjon og trykkeri til leietakere, bokhandel og kultur illustrerer ulike arbeids- og produksjonsformer.",
+      "caseIds": [
+        "case_lx_factory_industry",
+        "case_lx_factory_reuse"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_lx_factory_lx1",
+      "url": "https://mainside.pt/projects/imobiliario/lxfactory/",
+      "sourceLocation": "Mainside, LxFactory, historikk: hovedbygning 1846–1849, senere industri, kjøp 2005 og leietaker 2008.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte HTTP200; tidligere prosjektutviklerens egen historikk.",
+      "limitations": "Direkte HTTP200; tidligere prosjektutviklerens egen historikk. Ingen fysisk adgang eller økonomisk effektmåling utledet."
+    },
+    {
+      "id": "source_lx_factory_lx2",
+      "url": "https://www.trienaldelisboa.com/ohl/espaco/lx-factory-2/",
+      "sourceLocation": "Trienal de Arquitectura de Lisboa, LX Factory: João Pires da Fonte 1849, Mainside 2008, Xabregas, jern/stein, senere virksomheter og selektiv ombruk.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte HTTP200; faglig arkitekturpresentasjon, ikke målt drift eller lønnsomhet.",
+      "limitations": "Direkte HTTP200; faglig arkitekturpresentasjon, ikke målt drift eller lønnsomhet. Ingen fysisk adgang eller økonomisk effektmåling utledet."
+    },
+    {
+      "id": "source_lx_factory_lx3",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=71938",
+      "sourceLocation": "Património Cultural ficha 71938, Companhia de Fiação e Tecidos Lisbonense, historisk notat om tidligere spredte produksjonssteder og fabrikken i Santo Amaro.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Indeksert offentlig kilde lest; direkte timeout to ganger. Stiftelsesår varierer med forskning.",
+      "limitations": "Indeksert offentlig kilde lest; direkte timeout to ganger. Stiftelsesår varierer med forskning. Ingen fysisk adgang eller økonomisk effektmåling utledet."
+    },
+    {
+      "id": "source_lx_factory_lx4",
+      "url": "https://www.jf-alcantara.pt/freguesia/",
+      "sourceLocation": "Junta de Freguesia de Alcântara, historikk om fabrikker, jernbane og utfylling langs elvebredden.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP200; lokal geografisk og historisk oversikt.",
+      "limitations": "Direkte HTTP200; lokal geografisk og historisk oversikt. Ingen fysisk adgang eller økonomisk effektmåling utledet."
+    },
+    {
+      "id": "source_lx_factory_lx5",
+      "url": "https://novosmedia.fcsh.unl.pt/?p=1577",
+      "sourceLocation": "NOVA FCSH Novos Media, artikkel om LX Factory: tidligere spredte lokaler, byggeprosjekt, Gráfica Mirandela og åpning 2008.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte HTTP200; studentredaksjonens reportasje, ikke fagfellevurdert økonomisk studie.",
+      "limitations": "Direkte HTTP200; studentredaksjonens reportasje, ikke fagfellevurdert økonomisk studie. Ingen fysisk adgang eller økonomisk effektmåling utledet."
+    },
+    {
+      "id": "source_lx_factory_lx6",
+      "url": "https://novosmedia.fcsh.unl.pt/?p=1899",
+      "sourceLocation": "NOVA FCSH Novos Media, Ler Devagar: 1999 Bairro Alto, 2009 Gráfica Mirandela, intervju med Raquel Santos og eldre trykkerimaskiner.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte HTTP200; studentreportasje med navngitt representant, ikke full drifts- eller besøkskontroll.",
+      "limitations": "Direkte HTTP200; studentreportasje med navngitt representant, ikke full drifts- eller besøkskontroll. Ingen fysisk adgang eller økonomisk effektmåling utledet."
+    },
+    {
+      "id": "source_lx_factory_lx7",
+      "url": "https://lxfabricas.com/",
+      "sourceLocation": "LX Fábricas, nåværende operatørpresentasjon av arrangementslokaler og LX Factory som arbeids-, atelier-, handels- og serveringsmiljø.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP200; operatørens tilbud, ikke kontroll av alle leietakere eller konkret åpningstid.",
+      "limitations": "Direkte HTTP200; operatørens tilbud, ikke kontroll av alle leietakere eller konkret åpningstid. Ingen fysisk adgang eller økonomisk effektmåling utledet."
+    },
+    {
+      "id": "source_lx_factory_lx8",
+      "url": "https://research.unl.pt/ws/portalfiles/portal/12764272/Patrimonializa_o_e_Sustentabilidade_do_Patrim_nio_Reflex_o_e_Prospectiva_HighRes_371_384.pdf#page=8",
+      "sourceLocation": "Susana Domingues og Sandra Marques, IHC/FCSH-UNL, Circuitos pela tardia industrialização portuguesa: Lisboa entre dois mundos, avsnitt 2 om Fábrica de Santo Amaro.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte PDF HTTP200, s.8 lest. 1839 oppgitt som selskapets stiftelse mens nasjonalt register oppgir 1838; ikke velg ett år sikkert.",
+      "limitations": "Direkte PDF HTTP200, s.8 lest. 1839 oppgitt som selskapets stiftelse mens nasjonalt register oppgir 1838; ikke velg ett år sikkert. Ingen fysisk adgang eller økonomisk effektmåling utledet."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_lx_factory_industry",
+      "claim": "Tekstilbedriften samlet produksjonen i et nytt fabrikkbygg i Santo Amaro, utformet med stein og jern; senere tok gjærproduksjon og trykkerier over bygningene.",
+      "unitOfAnalysis": {
+        "unit": "Det tidligere tekstil- og trykkerianlegget i Santo Amaro i Alcântara, ikke hele bydelen eller en enkelt leietaker.",
+        "boundary": "Avgrenset sted og dokumentert funksjon, ikke hele byen eller nåværende omsetning.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1846",
+          "end": "Senere 1900-tall",
+          "precision": "period",
+          "rationale": "Byggeperioden 1846–1849, skiftende industribruk og ombruk fra 2008; selskapets tidligere stiftelsesår er omstridt."
+        },
+        "sourceIds": [
+          "source_lx_factory_lx1",
+          "source_lx_factory_lx2",
+          "source_lx_factory_lx4",
+          "source_lx_factory_lx5",
+          "source_lx_factory_lx8"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Companhia de Fiação e Tecidos Lisbonense",
+          "roleOrInterest": "Samlet spinning og veving i formålsbygd fabrikk.",
+          "economicPosition": "Historisk tekstilvirksomhet",
+          "sourceIds": [
+            "source_lx_factory_lx1",
+            "source_lx_factory_lx5"
+          ]
+        },
+        {
+          "name": "João Pires da Fonte",
+          "roleOrInterest": "Tegnet fabrikkbygningen.",
+          "economicPosition": "Arkitekt og teknisk utforming",
+          "sourceIds": [
+            "source_lx_factory_lx2"
+          ]
+        },
+        {
+          "name": "Companhia Industrial de Portugal e Colónias / trykkeriene",
+          "roleOrInterest": "Tok senere i bruk bygningsmassen til andre produkter.",
+          "economicPosition": "Etterfølgende næringsvirksomheter",
+          "sourceIds": [
+            "source_lx_factory_lx1",
+            "source_lx_factory_lx8"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Bygningsmasse, jern og stein, tekstilproduksjonens samlokalisering og senere industriell infrastruktur.",
+            "sourceIds": [
+              "source_lx_factory_lx1",
+              "source_lx_factory_lx2",
+              "source_lx_factory_lx4",
+              "source_lx_factory_lx5",
+              "source_lx_factory_lx8"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Spinning og veving, senere gjærproduksjon og trykkerivirksomhet.",
+          "sourceIds": [
+            "source_lx_factory_lx1",
+            "source_lx_factory_lx2",
+            "source_lx_factory_lx4",
+            "source_lx_factory_lx5",
+            "source_lx_factory_lx8"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Tekstiler, gjær og trykte produkter i ulike historiske perioder.",
+            "sourceIds": [
+              "source_lx_factory_lx1",
+              "source_lx_factory_lx2",
+              "source_lx_factory_lx4",
+              "source_lx_factory_lx5",
+              "source_lx_factory_lx8"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Kildene dokumenterer skiftende produkter og industriell bruk, ikke målte mengder eller verdiskaping.",
+          "sourceIds": [
+            "source_lx_factory_lx1",
+            "source_lx_factory_lx2",
+            "source_lx_factory_lx4",
+            "source_lx_factory_lx5",
+            "source_lx_factory_lx8"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_industrihistorisk_analyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Daterte bygningsetapper 1846–1849 og dokumentert rekkefølge av virksomhetstyper.",
+        "unit": "Daterte hendelser og kvalitative virksomhets-/varetyper.",
+        "period": "1846–Senere 1900-tall",
+        "comparability": "Prosjektutviklerens historikk beskriver brukssekvensen; arkitekturtriennalen forklarer konstruksjonen; forskning og bydelsforvaltning belyser industriell kontekst.",
+        "dataLimitations": "Ikke oppgitt produksjonskostnader, arbeidsvilkår, stiftelsesår entydig eller salgsresultater.",
+        "sourceIds": [
+          "source_lx_factory_lx1",
+          "source_lx_factory_lx2",
+          "source_lx_factory_lx4",
+          "source_lx_factory_lx5",
+          "source_lx_factory_lx8"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "De historiske virksomhetene benyttet anlegget i ulike perioder; eksakte kontrakter og eierandeler er ikke gjennomgått.",
+        "laborPosition": "Arbeidsplassene skiftet fra tekstilproduksjon til andre industri- og trykkerifunksjoner; ingen arbeidskontrakts- eller lønnsdata.",
+        "beneficiaries": [
+          "Virksomheter og brukere deltok i produksjonen, uten målt verdifordeling."
+        ],
+        "costRiskBearers": [
+          "Brann og skiftende industriell bruk er dokumentert, men økonomiske tap og kostnadsansvar er ikke kvantifisert."
+        ],
+        "sourceIds": [
+          "source_lx_factory_lx1",
+          "source_lx_factory_lx2",
+          "source_lx_factory_lx4",
+          "source_lx_factory_lx5",
+          "source_lx_factory_lx8"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Brann og skiftende industriell bruk er dokumentert, men økonomiske tap og kostnadsansvar er ikke kvantifisert.",
+          "sourceIds": [
+            "source_lx_factory_lx1",
+            "source_lx_factory_lx2",
+            "source_lx_factory_lx4",
+            "source_lx_factory_lx5",
+            "source_lx_factory_lx8"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Kildene dokumenterer fysisk eller organisatorisk endring, men ingen måling av miljøvirkninger eller eksterne økonomiske kostnader."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Prosjektutviklerens historikk beskriver brukssekvensen; arkitekturtriennalen forklarer konstruksjonen; forskning og bydelsforvaltning belyser industriell kontekst.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kildene dokumenterer et utbyggingsvalg og skiftende bruksformer; de må ikke brukes som isolert effektmåling.",
+        "alternativeExplanations": [
+          "Samling av produksjonen og brannsikkerhet kan begge ha påvirket utformingen."
+        ],
+        "uncertainty": "Ikke oppgitt produksjonskostnader, arbeidsvilkår, stiftelsesår entydig eller salgsresultater.",
+        "sourceIds": [
+          "source_lx_factory_lx1",
+          "source_lx_factory_lx2",
+          "source_lx_factory_lx4",
+          "source_lx_factory_lx5",
+          "source_lx_factory_lx8"
+        ]
+      }
+    },
+    {
+      "id": "case_lx_factory_reuse",
+      "claim": "Anlegget ble kjøpt i 2005 og tatt i bruk til nye formål fra 2008; Ler Devagar flyttet inn i den tidligere trykkerihallen i 2009.",
+      "unitOfAnalysis": {
+        "unit": "Det tidligere tekstil- og trykkerianlegget i Santo Amaro i Alcântara, ikke hele bydelen eller en enkelt leietaker.",
+        "boundary": "Avgrenset sted og dokumentert funksjon, ikke hele byen eller nåværende omsetning.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "2005",
+          "end": "2009 og senere dokumentert bruk",
+          "precision": "period",
+          "rationale": "Byggeperioden 1846–1849, skiftende industribruk og ombruk fra 2008; selskapets tidligere stiftelsesår er omstridt."
+        },
+        "sourceIds": [
+          "source_lx_factory_lx1",
+          "source_lx_factory_lx2",
+          "source_lx_factory_lx6",
+          "source_lx_factory_lx7"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Mainside",
+          "roleOrInterest": "Kjøpte anlegget og utviklet prosjektet.",
+          "economicPosition": "Prosjektutvikler",
+          "sourceIds": [
+            "source_lx_factory_lx1",
+            "source_lx_factory_lx2"
+          ]
+        },
+        {
+          "name": "Ler Devagar / José Pinho",
+          "roleOrInterest": "Etablerte bokhandel i tidligere trykkerilokaler i 2009.",
+          "economicPosition": "Leietaker og kulturvirksomhet",
+          "sourceIds": [
+            "source_lx_factory_lx6"
+          ]
+        },
+        {
+          "name": "LX Fábricas",
+          "roleOrInterest": "Presenterer nyere arrangementstilbud i industrimiljøet.",
+          "economicPosition": "Nåværende arrangementsaktør",
+          "sourceIds": [
+            "source_lx_factory_lx7"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Tidligere industribygninger, ombygging og leietakernes aktiviteter.",
+            "sourceIds": [
+              "source_lx_factory_lx1",
+              "source_lx_factory_lx2",
+              "source_lx_factory_lx6",
+              "source_lx_factory_lx7"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Ombruk til bokhandel, arbeid, servering og kultur; Ler Devagar i gammel trykkerihall.",
+          "sourceIds": [
+            "source_lx_factory_lx1",
+            "source_lx_factory_lx2",
+            "source_lx_factory_lx6",
+            "source_lx_factory_lx7"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Tilbud om nye arbeids- og kulturrom, bokhandel og arrangementer.",
+            "sourceIds": [
+              "source_lx_factory_lx1",
+              "source_lx_factory_lx2",
+              "source_lx_factory_lx6",
+              "source_lx_factory_lx7"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Den endrede virksomhetsformen dokumenteres, men netto økonomisk gevinst er ikke målt.",
+          "sourceIds": [
+            "source_lx_factory_lx1",
+            "source_lx_factory_lx2",
+            "source_lx_factory_lx6",
+            "source_lx_factory_lx7"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_byhistorisk_naeringsanalyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Kjøp 2005, leietakere 2008 og bokhandelens flytting 2009; nåværende kvalitative tilbud.",
+        "unit": "Daterte hendelser og kvalitative virksomhets-/varetyper.",
+        "period": "2005–2009 og senere dokumentert bruk",
+        "comparability": "Prosjektutviklerens historikk dokumenterer kjøp og leietakere, Trienal beskriver byggemåten, og NOVA-reportasjen dokumenterer bokhandelens konkrete gjenbruk.",
+        "dataLimitations": "Ingen før/etter-data om leie, omsetning eller befolkningssammensetning.",
+        "sourceIds": [
+          "source_lx_factory_lx1",
+          "source_lx_factory_lx2",
+          "source_lx_factory_lx6",
+          "source_lx_factory_lx7"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Mainside dokumenterer historisk kjøp og utvikling; dagens eierskap og avtalevilkår er ikke kartlagt.",
+        "laborPosition": "Nye aktører som bokhandel og arrangementstilbyder benytter rommene; ingen opplysninger om individuelle jobber eller lønn.",
+        "beneficiaries": [
+          "Leietakere, kulturaktører og besøkende, uten kvantifisert fordelingsanalyse."
+        ],
+        "costRiskBearers": [
+          "Kostnader ved ombruk og leie er ikke målt; ikke utled virkninger på naboers levekår."
+        ],
+        "sourceIds": [
+          "source_lx_factory_lx1",
+          "source_lx_factory_lx2",
+          "source_lx_factory_lx6",
+          "source_lx_factory_lx7"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Kostnader ved ombruk og leie er ikke målt; ikke utled virkninger på naboers levekår.",
+          "sourceIds": [
+            "source_lx_factory_lx1",
+            "source_lx_factory_lx2",
+            "source_lx_factory_lx6",
+            "source_lx_factory_lx7"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Kildene dokumenterer fysisk eller organisatorisk endring, men ingen måling av miljøvirkninger eller eksterne økonomiske kostnader."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Prosjektutviklerens historikk dokumenterer kjøp og leietakere, Trienal beskriver byggemåten, og NOVA-reportasjen dokumenterer bokhandelens konkrete gjenbruk.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Den dokumenterte etableringen av nye virksomheter følger et kjøp og en gradvis ombygging, men faktisk effekt på byen er ikke målt.",
+        "alternativeExplanations": [
+          "Leietakernes egne initiativ og bygningenes etablerte rom kan også ha påvirket utviklingen."
+        ],
+        "uncertainty": "Ingen før/etter-data om leie, omsetning eller befolkningssammensetning.",
+        "sourceIds": [
+          "source_lx_factory_lx1",
+          "source_lx_factory_lx2",
+          "source_lx_factory_lx6",
+          "source_lx_factory_lx7"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "mixed",
+    "statement": "Operatørpresentasjonen og arkitekturkildene beskriver LX Factory som et aktivt miljø med arrangementer, arbeidslokaler og kommersielle virksomheter; ingen fysisk driftstest.",
+    "originalEconomicRoleRelationship": "Det tidligere tekstil- og trykkerianlegget har skiftet funksjon til arbeids-, handels- og kulturmiljø; kontinuitet i den opprinnelige produksjonen påstås ikke.",
+    "checkedAt": "2026-12-30",
+    "sourceIds": [
+      "source_lx_factory_lx7",
+      "source_lx_factory_lx2",
+      "source_lx_factory_lx6"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen nye aktive quizsett; ni redaksjonelle kildebaserte readiness-spørsmål i stedspakken."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID og historisk år gjennomgått og beholdt; ingen ny aktiv kronologi/quiz."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen nye aktive quizsett; kildebaserte readiness-spørsmål ligger i stedspakken."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-30",
+    "notes": "Kildebasert næringslivsrevisjon, to avgrensede case; ingen lønnsomhet, målte effekter eller fysisk adgang påstås."
+  }
+}
