@@ -1,0 +1,413 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_monsanto",
+  "placeFile": "data/places/natur/europe/portugal/lisbon/places_lisbon_natur/lisbon_monsanto.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Parque Florestal de Monsanto er et plantet kommunalt skoglandskap på Serra de Monsanto, vedtatt i 1934 og plantet fra 1938.",
+    "placeRelationType": "historical_landscape",
+    "placeRelationStatement": "Åsrygg, skog, ferdselsårer og rekreasjonsområder hører til skogparkens historiske areal- og institusjonsutvikling.",
+    "temporalScope": {
+      "start": "1868",
+      "end": "2026",
+      "precision": "year",
+      "rationale": "1868 forslag, 1934 vedtak, 1938 planting og senere forvaltning fram til datert FSC-fornyelse 2026."
+    },
+    "sourceIds": [
+      "source_decree1934",
+      "source_anniv",
+      "source_fauna",
+      "source_plan",
+      "source_decree1974",
+      "source_reot",
+      "source_fsc"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "Skogparkens etablering, lovreform og etterfølgende kommunal og nasjonal forvaltning viser ulike statlige institusjoners konkrete roller.",
+      "caseIds": [
+        "case_monsanto_forest_state",
+        "case_monsanto_public_recreation"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_decree1934",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/24625-1934-448500",
+      "sourceLocation": "Diário da República, Decreto-Lei 24625, 1.11.1934, sumário",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Regjeringsvedtaket pålegger Lisboa kommune å etablere skogspark på Serra de Monsanto.",
+      "limitations": "Dokumenterer beslutningen, ikke at skogen ble plantet samme år. Original lovvisning lest; direkte GET ga tomt HTML-skall."
+    },
+    {
+      "id": "source_anniv",
+      "url": "https://www.lisboa.pt/cidade-informa/noticias/detalhe/monsanto-celebrou-91-anos-em-festa",
+      "sourceLocation": "CML 2025, Monsanto celebrou 91 anos em festa, historikk",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Kommunen beskriver tidligere åker, beiter og steinbrudd, Magalhães forslag i 1868 og kommisjonen i 1929.",
+      "limitations": "Omtrent 900 hektar i 2025 er ikke en identisk avgrensning som FSC-sertifisert areal."
+    },
+    {
+      "id": "source_fauna",
+      "url": "https://www.lisboa.pt/fileadmin/portal/temas/ambiente/documentos/Biod_Lxa_Relatorio_final.pdf#page=185",
+      "sourceLocation": "CML biodiversitetsguide pp184–185",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Beskriver skogplanting fra 1938, arbeidere, soldater, innsatte og grønn korridor ferdig 2012.",
+      "limitations": "Guide gir ingen individuell arbeids- eller kontraktshistorikk. Direkte GET403; dokumentet lest i offentlig dokumentvisning."
+    },
+    {
+      "id": "source_plan",
+      "url": "https://www.lisboa.pt/fileadmin/portal/temas/ambiente/documentos/plano_gestao_PFM.pdf#page=84",
+      "sourceLocation": "CML Plano Gestão PFM, printed pp83–84",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Beskriver Keil do Amarals prosjekt 1938–45, tre sirkulære veier og delvis realisering, samt revitalisering rundt1990.",
+      "limitations": "Planlagte tiltak sidestilles ikke med full realisering; direkte dokumentvisning via web."
+    },
+    {
+      "id": "source_decree1974",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/380-1974-475733",
+      "sourceLocation": "Diário da República, Decreto-Lei 380/1974, preambel og art 1",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Opphever avhendingsordningen fra 1970; begrunner offentlig naturkontakt og rekreasjon og nevner mangler ved stier og transport.",
+      "limitations": "Selve loven er senere opphevet; brukes kun som historisk kilde."
+    },
+    {
+      "id": "source_reot",
+      "url": "https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/REOT/7_SUP_BM_1589.pdf#page=245",
+      "sourceLocation": "CML REOT 2024, printed p944",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Dokumenterer ekspropriasjon, tidlig plantemateriale, korridor og ICNF-godkjenning 2021.",
+      "limitations": "Senere administrativ oversikt, ikke komplett historisk matrikkel eller feltundersøkelse."
+    },
+    {
+      "id": "source_fsc",
+      "url": "https://www.lisboa.pt/cidade-informa/noticias/detalhe/monsanto-renova-certificacao-de-gestao-florestal-sustentavel",
+      "sourceLocation": "CML 26.09.2026, renovação certificação FSC",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Kommunen oppgir 955,12 hektar sertifisert og årlig revisjon fram til 2031.",
+      "limitations": "Dette er sertifisert forvaltningsareal, ikke nødvendigvis hele parkens geometriske utstrekning."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_monsanto_forest_state",
+      "claim": "Statlige vedtak og kommunal arealplanlegging gjorde tidligere private landbrukseiendommer til et plantet byskoglandskap.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1868",
+          "end": "1945",
+          "precision": "year",
+          "rationale": "1868 skogforslag, 1929 kommisjon, 1934 vedtak, planting 1938, planperioden 1938–45."
+        },
+        "startPoint": "Magalhães foreslo skogplanting i 1868.",
+        "endPoint": "Keil do Amarals prosjekt for skog og rekreasjon ble utviklet i perioden 1938–45.",
+        "breaks": [
+          "Kommisjon 1929; statlig vedtak 1934 påla kommunen å etablere parken.",
+          "Ekspropriasjon av tidligere private gårdseiendommer.",
+          "Planting fra 1938 endret arealbruken; Keil do Amarals prosjekt ble ikke realisert fullt ut."
+        ],
+        "continuities": [
+          "Serra de Monsanto forble den fysiske rammen for prosjektet.",
+          "Planen knyttet skogen til rekreasjon og ferdselsårer."
+        ],
+        "sourceIds": [
+          "source_decree1934",
+          "source_anniv",
+          "source_reot",
+          "source_fauna",
+          "source_plan"
+        ]
+      },
+      "actors": [
+        {
+          "name": "João Maria de Magalhães",
+          "roleOrInterest": "Foreslo skogplanting i 1868.",
+          "powerPosition": "Skogfaglig initiativ, ikke kommunal vedtaksmyndighet.",
+          "sourceIds": [
+            "source_anniv"
+          ]
+        },
+        {
+          "name": "Portugisiske stat",
+          "roleOrInterest": "Påla kommunen etablering i 1934.",
+          "powerPosition": "Lovgivningsmyndighet.",
+          "sourceIds": [
+            "source_decree1934"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Kommunal etablering og planlegging.",
+          "powerPosition": "Offentlig areal- og parkforvaltning.",
+          "sourceIds": [
+            "source_decree1934",
+            "source_reot"
+          ]
+        },
+        {
+          "name": "Keil do Amaral",
+          "roleOrInterest": "Planla skog, ferdselsårer og fritidsanlegg.",
+          "powerPosition": "Arkitektfaglig planansvar.",
+          "sourceIds": [
+            "source_plan"
+          ]
+        },
+        {
+          "name": "Landarbeidere, soldater og innsatte",
+          "roleOrInterest": "Medvirket i skogplantingen.",
+          "powerPosition": "Arbeidskraft med ulike institusjonelle posisjoner; individuelle vilkår er ikke dokumentert.",
+          "sourceIds": [
+            "source_fauna"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Ekspropriasjon endret eierskap og bruk. Den kommunale planen skulle kombinere skog og rekreasjon, men andre offentlige funksjoner gjorde at den ikke ble realisert i sin helhet.",
+        "sourceIds": [
+          "source_decree1934",
+          "source_anniv",
+          "source_reot",
+          "source_fauna",
+          "source_plan"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_decree1934",
+          "source_anniv",
+          "source_reot",
+          "source_fauna",
+          "source_plan"
+        ],
+        "comparison": "1934-lovens pålegg kan sammenholdes med kommunens daterte jubileumshistorie, den nyere arealrapporten og biodiversitetsguidens dokumentasjon av planting 1938. Parkplanen forklarer hva som var planlagt, og hva som ikke ble gjennomført.",
+        "contradictionsOrSilences": "Vedtaket sier ikke plantingsåret. Kildene belyser ulike nivåer og gir ikke full eiendoms- eller arbeidshistorikk.",
+        "conclusionLimits": "1934 er beslutningsår, 1938 er begynnelsen på plantingen. Ingen generell påstand om arbeidsvilkår, propaganda eller nøyaktig historisk areal."
+      },
+      "comparativeScale": {
+        "localFinding": "Bylandskapet ble skapt gjennom statlig institusjonell styring og arbeid over flere år.",
+        "widerContext": "Parkens utvikling er et konkret eksempel på samspill mellom nasjonal lovgivning, kommunal plan og lokal arealbruk.",
+        "scale": "national",
+        "sourceIds": [
+          "source_decree1934",
+          "source_anniv",
+          "source_reot",
+          "source_fauna",
+          "source_plan"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene dokumenterer en eksplisitt beslutning om etablering, ekspropriasjon og senere planting. Den opprinnelige planen alene forklarer ikke alle senere endringer.",
+        "alternativeExplanations": [
+          "Tidligere initiativ gjorde skogplanting til et planleggingsspørsmål før 1934.",
+          "Andre offentlige funksjoner og landskapsforhold påvirket planens grad av realisering."
+        ],
+        "uncertainty": "Ingen fullstendig oversikt over hver eiendom, arbeidskontrakt eller konkret planendring.",
+        "sourceIds": [
+          "source_decree1934",
+          "source_anniv",
+          "source_reot",
+          "source_fauna",
+          "source_plan"
+        ]
+      }
+    },
+    {
+      "id": "case_monsanto_public_recreation",
+      "claim": "Den historiske lovreformen i 1974 illustrerer konflikt mellom avgrensede anlegg og parkens offentlige rekreasjonsfunksjon; senere forvaltning dokumenterer nye økologiske prioriteringer.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1970",
+          "end": "2026",
+          "precision": "year",
+          "rationale": "1970 ordning, 1974 opphevelse, revitalisering rundt 1990, korridor 2012, plan 2021 og FSC 2026."
+        },
+        "startPoint": "Ordningen fra 1970 åpnet for avhending av store parkarealer.",
+        "endPoint": "Kommunen meldte fornyet FSC-sertifisering i september 2026.",
+        "breaks": [
+          "1974-dekretet opphevet ordningen fra 1970.",
+          "Rundt 1990 startet nye plan- og revitaliseringstiltak.",
+          "Korridor ferdig 2012 og forvaltningsplan godkjent 2021."
+        ],
+        "continuities": [
+          "Parkens rekreasjonsrolle gjentas i historiske planer og vedtak.",
+          "Kommunal forvaltning er knyttet til skoglandskapet gjennom ulike tiltak og målemetoder."
+        ],
+        "sourceIds": [
+          "source_decree1974",
+          "source_plan",
+          "source_fauna",
+          "source_reot",
+          "source_fsc"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Portugisiske stat",
+          "roleOrInterest": "Opphevet tidligere avhendingsordning i 1974.",
+          "powerPosition": "Lovgivningsmakt, dokumentert i historisk rettskilde.",
+          "sourceIds": [
+            "source_decree1974"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Revitalisering, korridor og sertifisering.",
+          "powerPosition": "Kommunal planlegging og forvaltningsansvar.",
+          "sourceIds": [
+            "source_plan",
+            "source_fauna",
+            "source_fsc"
+          ]
+        },
+        {
+          "name": "ICNF",
+          "roleOrInterest": "Godkjente skogforvaltningsplanen i 2021.",
+          "powerPosition": "Nasjonal natur- og skogmyndighet.",
+          "sourceIds": [
+            "source_reot"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "1974-preambelen setter offentlig naturkontakt, hvile, idrett og rekreasjon opp mot mangler ved stier og transport og avgrensede anlegg. Senere planer gir egne belegg for de endrede forvaltningsprioriteringene.",
+        "sourceIds": [
+          "source_decree1974",
+          "source_plan",
+          "source_fauna",
+          "source_reot",
+          "source_fsc"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_decree1974",
+          "source_plan",
+          "source_fauna",
+          "source_reot",
+          "source_fsc"
+        ],
+        "comparison": "1974-rettskilden dokumenterer begrunnelser for opphevelsen, 2021-planen beskriver revitalisering, arealrapporten dokumenterer skogforvaltningsplan og FSC-nyheten daterer sertifiseringen.",
+        "contradictionsOrSilences": "Det historiske dekretet er senere opphevet. Kildene gir ingen fullstendig oversikt over faktisk tilgjengelighet eller alle brukergruppenes erfaringer. Arealopplysninger varierer med kilde og avgrensning.",
+        "conclusionLimits": "Bruk loven som historisk vedtak, ikke nåværende rettstilstand. FSC-arealet 955,12 hektar er datert sertifisert areal, ikke en GPS-grense."
+      },
+      "comparativeScale": {
+        "localFinding": "Stier, grønne korridorer og skogforvaltning viser flere faser i parkens utvikling.",
+        "widerContext": "Historisk lovgivning og dagens forvaltningskunnskap har ulike roller når offentlige grøntområder skal dokumenteres.",
+        "scale": "national",
+        "sourceIds": [
+          "source_decree1974",
+          "source_plan",
+          "source_fauna",
+          "source_reot",
+          "source_fsc"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "1974-preambelen forklarer hvorfor den tidligere ordningen ble opphevet. Senere parkplaner har egne dokumenterte prioriteringer, men kildene beviser ikke enkel årsakskjede fra 1974 til FSC.",
+        "alternativeExplanations": [
+          "Revitalisering kan forstås som respons på praktiske behov for ferdsel og rekreasjon.",
+          "Sertifisering og økologiske korridorer gir egne nyere faglige rammer for skogforvaltning."
+        ],
+        "uncertainty": "Ingen kontroll av nåværende adgang, stitilstand eller planens fullstendige realisering.",
+        "sourceIds": [
+          "source_decree1974",
+          "source_plan",
+          "source_fauna",
+          "source_reot",
+          "source_fsc"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "landscape_trace",
+    "statement": "Den plantede skogåsens vegetasjon, ferdselsårer og rekreasjonsrom danner dagens historiske landskap; forvaltningsplan og FSC dokumenterer nyere institusjonelle lag.",
+    "originalSiteRelationship": "Dette er den opprinnelige skogparkens eget landskap med senere endringer, ikke en rekonstruert park eller ny stedspost. Ingen besøksinngang eller GPS verifisert.",
+    "sourceIds": [
+      "source_anniv",
+      "source_fauna",
+      "source_plan",
+      "source_reot",
+      "source_fsc"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset kildebelagt stedstekst, foto og readiness; ingen aktiv quiz åpnes."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID og år 1934 beholdt som vedtaksår; direkte kilder og datert kronologi presisert."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv quizåpning."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID bevart med direkte kildebelagt innhold, ingen ny kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke cases, historisk lov ikke framstilt som gjeldende. Begge parkens emnelag og eksisterende spillsemantikk beholdt."
+  }
+}
