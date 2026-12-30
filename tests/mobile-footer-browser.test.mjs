@@ -82,7 +82,7 @@ try {
       const footer = document.querySelector(".app-footer");
       const mini = document.querySelector("#pcMini");
       const actions = document.querySelector(".app-actions");
-      const buttons = [...actions.querySelectorAll("button"), document.getElementById("hgAreaPortalButton"), document.getElementById("footerNextUpButton")];
+      const buttons = [...actions.querySelectorAll("button"), document.getElementById("footerNextUpButton")];
       const rect = el => {
         const r = el.getBoundingClientRect();
         return { top: r.top, bottom: r.bottom, height: r.height };
@@ -194,6 +194,18 @@ try {
         return el.scrollLeft;
       });
       assert.ok(scrolled > 0, `actions can actually scroll sideways at ${width}`);
+    }
+
+    const here = page.locator("#hgAreaPortalButton");
+    assert.equal(await page.locator(".app-actions > #hgAreaPortalButton").count(),1,"Her og nå belongs to the scrolling row");
+    assert.equal(await here.getAttribute("aria-label"),"Her og nå");
+    assert.equal(await here.locator('[data-i18n="ui.area.hereNow"]').evaluate(el=>getComputedStyle(el).display),"none","only icon visible");
+    if(width <= 390){
+      const delta=await page.locator(".app-actions").evaluate(el=>{
+        el.scrollLeft=0;const icon=el.querySelector("#hgAreaPortalButton"),left=icon.getBoundingClientRect().left;
+        el.scrollLeft=el.scrollWidth;const moved=left-icon.getBoundingClientRect().left;el.scrollLeft=0;return moved;
+      });
+      assert.ok(delta>0,"Her og nå scrolls with other actions");
     }
 
     // The raw browser inset can be an already reserved toolbar. On Chromium

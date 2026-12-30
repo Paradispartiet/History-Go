@@ -53,8 +53,9 @@ test('Observer beholder learning-log-eierskap og place-target', () => {
   assert.match(observationsRuntime, /tags/);
 });
 
-test('Notat bruker eksisterende privat place-note-flow', () => {
-  assert.match(card, /window\.handlePlaceNote\(place\)/);
+test('Notat åpner den canonicale AHA-notatboken, med eldre private notater bevart', () => {
+  assert.match(card, /if \(button\.id === "pcNote"\) \{\s*window\.location\.assign\("https:\/\/echonetaha\.github\.io\/AHA-EchoNet\/notes\.html"\);\s*return;/);
+  assert.doesNotMatch(card, /window\.handlePlaceNote\(place\)/);
   assert.match(interactions, /function handlePlaceNote\(place\)/);
   assert.match(interactions, /type: "place"/);
   assert.match(interactions, /placeId: place\.id/);
