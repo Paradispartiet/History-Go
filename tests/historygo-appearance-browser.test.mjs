@@ -54,6 +54,18 @@ test('History Go opt-in paper mode preserves default dark, map, responsive navig
     assert.equal(await page.locator('#pcHeaderImage').evaluate(n=>getComputedStyle(n).filter),'none');
     assert.ok(await page.locator('#placeCard > [data-hg-place-sheet-nav="1"] button:not([hidden])').count()>=5);
     if(process.env.HG_APPEARANCE_SCREENSHOTS==='1')await page.screenshot({path:`historygo-paper-${width}.png`});
+    await page.waitForFunction(()=>document.querySelector('#pcPeopleList [data-person="ellen_de_vibe"]')&&typeof window.showPlaceCardRoundPopup==='function',null,{timeout:30000});
+    const peopleIcon=page.locator('#pcPeopleIcon');
+    if(await peopleIcon.isVisible()){if(mobile)await peopleIcon.tap();else await peopleIcon.click();}
+    else await peopleIcon.evaluate(el=>el.click());
+    const peopleModal=page.locator('.pc-round-popup-people');
+    await peopleModal.waitFor({state:'visible',timeout:15000});
+    await page.waitForTimeout(300);
+    assert.equal(await peopleModal.locator('.pc-person-name').first().evaluate(n=>getComputedStyle(n).color),'rgb(36, 31, 24)');
+    assert.equal(await page.locator('.hg-popup:has(.pc-round-popup-people) .hg-popup-inner').evaluate(n=>getComputedStyle(n).backgroundColor),raised);
+    if(process.env.HG_APPEARANCE_SCREENSHOTS==='1')await page.screenshot({path:`historygo-paper-people-${width}.png`});
+    await page.locator('.hg-popup:has(.pc-round-popup-people) [data-close-popup]').click();
+
     await page.reload({waitUntil:'domcontentloaded'});await ready();
     assert.equal((await state()).appearance,'paper');
     if(mobile)await openMenu();

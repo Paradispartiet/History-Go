@@ -7,6 +7,7 @@ body.hg-app .hg-appearance-toggle {
   padding:0;border:1px solid rgba(255,255,255,.14);border-radius:10px;
   color:#f6c800;background:transparent;cursor:pointer;touch-action:manipulation;
 }
+body.hg-app .hg-appearance-toggle[hidden] {display:none!important;}
 body.hg-app .hg-appearance-toggle:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
 body.hg-app .hg-appearance-toggle:hover {background:rgba(255,255,255,.08);}
 body.hg-app .hg-appearance-moon,body.hg-app .hg-appearance-menu {display:none;}
@@ -169,3 +170,32 @@ html[data-hg-appearance="paper"] body.hg-app .quiz-choices button:hover:not(:dis
 /* Deferred header learning styles and menu description retain contrast. */
 html[data-hg-appearance="paper"] body.hg-app .header-menu-panel :is(.header-menu-section-label,.header-menu-action-description){color:var(--hg-paper-muted);}
 html[data-hg-appearance="paper"] body.hg-app .hg-area-dialog {color-scheme:light;}
+
+/* All canonical PlaceCard shell variants, including micro/legacy and deferred
+   direct-sheet hydration, must acquire an opaque paper reading surface.
+   The white/dark photograph overlay is separate and remains unchanged. */
+html[data-hg-appearance="paper"] body.hg-app #placeCard,
+html[data-hg-appearance="paper"] body.hg-app #placeCard .pc-body {
+  background-color:var(--hg-paper)!important;
+  color:var(--hg-paper-ink);
+}
+html[data-hg-appearance="paper"] body.hg-app #placeCard #pcDesc {
+  color:var(--hg-paper-ink)!important;
+}
+/* People directory uses the same paper tokens even as its own independent
+   responsive layout evolves. Preserve the portrait images and existing CTA. */
+html[data-hg-appearance="paper"] body.hg-app .hg-popup.placecard-round-popup:has(.pc-round-popup-people) .hg-popup-inner {
+  background:var(--hg-paper-raised);color:var(--hg-paper-ink);border-color:var(--hg-paper-line);
+}
+html[data-hg-appearance="paper"] body.hg-app .pc-round-popup-people :is(.pc-round-popup-title,.pc-person-name,.pc-relations-heading,.pc-relation-title) {
+  color:var(--hg-paper-ink);
+}
+html[data-hg-appearance="paper"] body.hg-app .pc-round-popup-people :is(.pc-round-popup-sub,.pc-person-desc,.pc-empty,.pc-relation-meta,.pc-people-spotmeeting-note) {
+  color:var(--hg-paper-muted);
+}
+html[data-hg-appearance="paper"] body.hg-app .pc-round-popup-people :is(.pc-person-year,.pc-people-spotmeeting-cta) {
+  color:var(--hg-paper-accent);
+}
+html[data-hg-appearance="paper"] body.hg-app .pc-round-popup-people .pc-people-spotmeeting-cta {
+  background:var(--hg-paper-highlight);border-color:var(--hg-paper-line);
+}

@@ -17,6 +17,7 @@
     const lang = (root.lang || 'nb').toLowerCase().split('-')[0];
     const words = labels[lang] || labels.en;
     document.querySelectorAll('[data-hg-appearance-toggle]').forEach(button => {
+      button.hidden = false; // Progressive enhancement; no inert UI before this script runs.
       button.setAttribute('aria-pressed', String(paper));
       button.setAttribute('aria-label', words[0]);
       button.title = words[paper ? 2 : 1];
