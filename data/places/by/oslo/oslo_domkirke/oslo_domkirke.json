@@ -122,13 +122,16 @@
   },
   "fagverk": {
     "schema": "history_go_place_fagverk_v2",
-    "level": "standard",
+    "level": "full",
     "status": "curated",
     "intro": "Oslo domkirke ble reist som Vår Frelsers kirke etter bybrannen i Christiania. Bak fasaden finnes spor av flere ombygginger, utsmykkinger og offentlige minnehendelser.",
     "article": [
       "Da Hellige Trefoldighets kirke brant under bybrannen i 1686, måtte Christiania få en ny hovedkirke. Den ble reist på høyden ved innfartsveien utenfor byvollene og innviet som Vår Frelsers kirke i 1697. Plasseringen kan fortsatt forstås gjennom møtet mellom domkirken og Stortorvet; dette er ikke det samme kirkebygget som middelalderens Hallvardskatedral.",
       "På 1850-tallet ledet Alexis de Chateauneuf en ombygging som hevet tårnet og ga kirkerommet et nygotisk preg. Man kan fortsatt se forskjellen i teglfargen mellom den eldre kirkekroppen og tårnets påbygg. Ved restaureringen frem mot byjubileet i 1950 førte Arnstein Arneberg tilbake viktige barokke inventardeler og tegnet et nytt kapell. Skiftene viser at også en historisk kirke har endret utseende i takt med skiftende arkitektursyn.",
-      "Kirkerommet rommer kunst fra flere perioder. Emanuel Vigeland tegnet glassmalerier i koret tidlig på 1900-tallet, Hugo Lous Mohr malte det store taket frem mot 1950, og Borgar Hauglids vinduer i sideskipene minnes falne fra andre verdenskrig. Etter terrorangrepene 22. juli 2011 ble plassen foran domkirken et samlingssted for blomster, lys og sorg. Kirkens offentlige rolle kan dermed leses både i bygningen og i hvordan byens innbyggere har brukt området."
+      "Kirkerommet rommer kunst fra flere perioder. Emanuel Vigeland tegnet glassmalerier i koret tidlig på 1900-tallet, Hugo Lous Mohr malte det store taket frem mot 1950, og Borgar Hauglids vinduer i sideskipene minnes falne fra andre verdenskrig. Etter terrorangrepene 22. juli 2011 ble plassen foran domkirken et samlingssted for blomster, lys og sorg. Kirkens offentlige rolle kan dermed leses både i bygningen og i hvordan byens innbyggere har brukt området.",
+      "Ved tårnfoten, på høyre side av hovedinngangen, sitter en innmurt billedstein fra omkring 1100. Den ble funnet ved utgravninger i Gamlebyen og knyttes med forbehold til Hallvardskirken. Den er et synlig spor av en langt eldre kirkehistorie enn den nåværende domkirkens murverk. Bygningshistorien dokumenterer dessuten gjenbruk av stein fra begge de tidligere kirkene. Det betyr ikke at alle gamle steiner kan identifiseres på stedet, eller at dagens domkirke er en middelalderkirke.",
+      "To av barokkinteriørets sentrale arbeider, altertavlen og prekestolen, ble satt opp i 1699. Skåret ornamentikk med akantusblad viser hvordan en stil kunne formidles gjennom håndverk. På 1800-tallet ble de fleste eldre delene tatt ut da nygotikken preget ombyggingen, mens orgelfasaden fra 1727 ble stående. Fasaden fikk tilbake sin historiske grønnfarge i forbindelse med nytt orgel i 1997. Derfor er det viktig å skille alder på fasade, instrument og restaurering.",
+      "Kirken var også omgitt av en gravplass som ble innviet sammen med bygningen. Den strakte seg over en del av det som nå er Stortorvet, og ned mot Dronningens gate. Basarene ble anlagt langs de gamle kirkegårdsmurene på 1800-tallet. Dagens møte mellom kirke, handel og trafikk kan dermed brukes til å undersøke hvordan en historisk avgrensning får nye funksjoner. Kirkens plassering og basarenes form gir spor, men dagens ferdselslinjer kan ikke leses som en uendret plan fra 1697."
     ],
     "subject_ids": [
       "by",
@@ -178,13 +181,31 @@
           "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/les-mer-om-oslo-domkirke/glassmaleriene-i-oslo-domkirke/",
           "https://snl.no/Oslo_domkirke"
         ]
+      },
+      {
+        "id": "oslo-domkirke-gjenbruk-av-historiske-spor",
+        "subject_id": "historie",
+        "emne_id": "em_his_historiske_lag_i_byrom",
+        "title": "Gjenbruk av middelalderens stein",
+        "prompt": "Hva kan billedsteinen i tårnfoten fortelle om tidligere kirker, og hva bygger attribusjonen på?",
+        "evidence": "Sammenhold det synlige relieffet med domkirkens dokumentasjon; byggens dateringer og steinens datering må skilles."
+      },
+      {
+        "id": "oslo-domkirke-gravplass-byrom",
+        "subject_id": "by",
+        "emne_id": "em_by_offentlige_rom_motesteder",
+        "title": "Fra kirkegård til byrom",
+        "prompt": "Hvordan kan basarenes plassering og dagens torg belyse kirkegårdens tidligere utstrekning?",
+        "evidence": "Sammenlign dokumentert utstrekning med dagens offentlige rom uten å anta at dagens murer er uendret fra den første kirken."
       }
     ],
     "guiding_questions": [
       "Hva forteller domkirkens plassering om bybrannen og Christianias forsvarsanlegg?",
       "Hva er forskjellen mellom den opprinnelige barokkirken og ombyggingen i nygotikk?",
       "Hvilke synlige spor knytter byens 1800-tall til gjenreisningen av interiøret i 1950?",
-      "Hvordan har malerier, glassvinduer og blomsterhavet gitt stedet ulike betydninger?"
+      "Hvordan har malerier, glassvinduer og blomsterhavet gitt stedet ulike betydninger?",
+      "Hvorfor er det viktig å skille det daterte relieffets alder fra kirken det er murt inn i?",
+      "Hva kan orgelfasadens bevaringshistorie fortelle om forholdet mellom et instrument og interiøret?"
     ],
     "concepts": [
       "domkirke",
@@ -192,7 +213,10 @@
       "barokk",
       "nygotikk",
       "glassmaleri",
-      "minnested"
+      "minnested",
+      "akantusbarokk",
+      "bygningsgjenbruk",
+      "kirkegård"
     ],
     "observable_traces": [
       {
@@ -211,15 +235,26 @@
           "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/var-frelsers-kirke/",
           "https://snl.no/Oslo_domkirke"
         ]
+      },
+      {
+        "title": "Billedstein ved hovedinngangen",
+        "observation": "Se etter den innmurte eldre billedsteinen ved tårnfoten på høyre side av hovedinngangen.",
+        "interpretation_boundary": "Relieffets tidligere kirkesammenheng er en faglig attribusjon, ikke en sikker proveniens for alle steiner i muren.",
+        "source_urls": [
+          "https://www.kirken.no/nn-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/les-mer-om-oslo-domkirke/spor-etter-historien/"
+        ]
       }
     ],
     "source_urls": [
       "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/les-mer-om-oslo-domkirke/kirkebygget/",
       "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/les-mer-om-oslo-domkirke/glassmaleriene-i-oslo-domkirke/",
       "https://snl.no/Oslo_domkirke",
-      "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/var-frelsers-kirke/"
+      "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/var-frelsers-kirke/",
+      "https://www.kirken.no/nn-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/les-mer-om-oslo-domkirke/spor-etter-historien/",
+      "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/les-mer-om-oslo-domkirke/barokkinterioret/",
+      "https://oslobyleksikon.no/side/Vor_Fr%C3%A6lsers_Kirkegaard"
     ],
-    "verified_at": "2026-10-27"
+    "verified_at": "2026-12-30"
   },
   "externalLinks": [
     {
@@ -245,6 +280,24 @@
       "label": "Oslo domkirke – Vår Frelsers kirke",
       "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/var-frelsers-kirke/",
       "lang": "nb"
+    },
+    {
+      "type": "source",
+      "label": "Spor etter historien",
+      "url": "https://www.kirken.no/nn-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/les-mer-om-oslo-domkirke/spor-etter-historien/",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "type": "source",
+      "label": "Barokkinteriøret",
+      "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/oslo-domkirken/om-domkirken/om-oslo-domkike/les-mer-om-oslo-domkirke/barokkinterioret/",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "type": "source",
+      "label": "Vor Frælsers Kirkegaard",
+      "url": "https://oslobyleksikon.no/side/Vor_Fr%C3%A6lsers_Kirkegaard",
+      "verifiedAt": "2026-12-30"
     }
   ]
 }
