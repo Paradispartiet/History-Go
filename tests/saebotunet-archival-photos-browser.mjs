@@ -9,6 +9,8 @@ const id=process.argv.includes('--grindheim')?'grindheim_kyrkje_etne':process.ar
 const p=JSON.parse(fs.readFileSync(path.join(root,rel)));
 assert.equal(p.id,id);
 assert.equal(p.fagverk.status,'curated');
+const expectedLevel=id==='grindheim_kyrkje_etne'?'standard':'full';
+assert.equal(p.fagverk.level,expectedLevel);
 assert.equal(p.externalLinks.length,id==='grindheim_kyrkje_etne'?6:5);
 const runtime='data/runtime/place-open/'+id+'.json';
 const media=[['image','imageMeta'],['frontImage','frontImageMeta']];
@@ -110,10 +112,11 @@ try{
         }
         const fag=await context.newPage();
         await fag.goto(base+'/fagverk-sted.html?place='+id,{waitUntil:'domcontentloaded',timeout:45000});
-        await fag.waitForFunction(id=>document.body.dataset.placeId===id&&document.querySelector('#fagverkPlaceCoverageStatus')?.dataset.level==='standard'&&document.querySelector('#fagverkPlaceContent')?.hidden===false,id,{timeout:45000});
+        activeField='Fagverk';
+        await fag.waitForFunction(({id,expectedLevel})=>document.body.dataset.placeId===id&&document.querySelector('#fagverkPlaceCoverageStatus')?.dataset.level===expectedLevel&&document.querySelector('#fagverkPlaceContent')?.hidden===false,{id,expectedLevel},{timeout:45000});
         await fag.waitForFunction(src=>{const img=document.querySelector('#fagverkPlaceImage');return !img?.hidden&&img?.naturalWidth===1536&&img.currentSrc.endsWith('/'+src);},p.image,{timeout:10000});
         check(await fag.locator('#fagverkPlaceArticle').isVisible(),name+': curated article must display');
-        check((await fag.locator('#fagverkPlaceArticle p').count())===p.fagverk.article.length,name+': exact three article paragraphs');
+        check((await fag.locator('#fagverkPlaceArticle p').count())===p.fagverk.article.length,name+': exact article paragraph count');
         for(const [field,key] of media){
           const displayed=await fag.locator('img').evaluateAll((imgs,src)=>imgs.some(img=>img.currentSrc.endsWith('/'+src)&&img.naturalWidth>0&&img.getClientRects().length>0),p[field]);
           if(displayed)check(await visibleCredit(fag,'main',p[key].sourcePage,p[key].creator),name+': visible Fagverk credit for '+field);
