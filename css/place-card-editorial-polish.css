@@ -510,6 +510,36 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   }
 }
 
+
+/* Compact PlaceCard dock: one icon-only row, independent of app footer.
+   Text remains in native buttons for accessible names and localization.
+   Specificity also wins over the asynchronously inserted sources stylesheet. */
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav[data-hg-place-sheet-nav="1"]{
+  padding:2px 6px;
+  margin:0;
+  gap:2px;
+  scroll-padding-inline:6px;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav[data-hg-place-sheet-nav="1"] button[data-hg-place-sheet-jump]:not([hidden]){
+  flex:1 0 44px;
+  min-width:44px;
+  max-width:none;
+  height:44px;
+  min-height:44px;
+  box-sizing:border-box;
+  padding:0;
+  gap:0;
+  font-size:0;
+  line-height:0;
+  text-decoration:none;
+  border-radius:6px;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav[data-hg-place-sheet-nav="1"] button[data-hg-place-sheet-jump]:not([hidden])::before{
+  display:block;
+  width:22px;
+  height:22px;
+}
+
 /* Tablet magazine layout: adapt to the available card width, not device model.
    No changes to full-bleed hero, portrait/quiz geometry, collection artwork,
    full-width round gallery, or section order. Phones retain the V6 layout. */

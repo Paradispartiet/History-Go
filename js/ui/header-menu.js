@@ -203,6 +203,16 @@
       event.stopPropagation();
     });
 
+    document.getElementById("btnHereNow")?.addEventListener("click", () => {
+      headerMenuApi.close();
+      button.focus?.();
+      if (typeof window.HGAreaPortal?.openCurrent === "function") {
+        window.HGAreaPortal.openCurrent();
+      } else {
+        window.showToast?.("Her og nå er ikke lastet ennå");
+      }
+    });
+
     document.getElementById("btnSocialMeet")?.addEventListener("click", () => {
       // Header-snarveien må fungere selv om Utforsk-draweren ikke er initialisert.
       // Social Meet er den canonicale oppfølgingsflaten; Utforsk er kun fallback.

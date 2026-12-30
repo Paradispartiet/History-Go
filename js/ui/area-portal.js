@@ -86,8 +86,14 @@
     return node;
   }
   function refreshTriggerLabel() {
-    const label = trigger?.querySelector?.('[data-i18n="ui.area.hereNow"]');
-    if (label) label.textContent = tr("ui.area.hereNow", "Her og nå");
+    const text = tr("ui.area.hereNow", "Her og nå");
+    for (const control of [trigger, document.getElementById("btnHereNow")]) {
+      if (!control) continue;
+      const label = control.querySelector?.('[data-i18n="ui.area.hereNow"]');
+      if (label) label.textContent = text;
+      control.setAttribute("aria-label", text);
+      control.setAttribute("title", text);
+    }
   }
   function refreshStaticLabels() {
     refreshTriggerLabel();
@@ -425,7 +431,7 @@
     dialog.append(header, locationLabel, toolbar, main);
     document.body.append(dialog);
     dialog.addEventListener("close", () => { generation++; openEpoch++; position = null; trigger.setAttribute("aria-expanded", "false"); previousFocus?.focus(); });
-    trigger.addEventListener("click", () => open({placeId:activePlaceId()}));
+    trigger.addEventListener("click", openCurrent);
     refreshTriggerLabel();
     global.HGPlaceOnSiteSurface?.decorate?.(true);
   }
@@ -470,7 +476,8 @@
     loadNews();
     return true;
   }
-  global.HGAreaPortal = { open, selectEvents, isCurrent, supportsPlace: id => Boolean(areaForPlace(place(id) || {id})), areaForPlace, countForPlace, isOsloPlace, selectNews, indexCategories, eventCategory, filterCategory };
+  function openCurrent() { return open({placeId:activePlaceId()}); }
+  global.HGAreaPortal = { open, openCurrent, selectEvents, isCurrent, supportsPlace: id => Boolean(areaForPlace(place(id) || {id})), areaForPlace, countForPlace, isOsloPlace, selectNews, indexCategories, eventCategory, filterCategory };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })(window);

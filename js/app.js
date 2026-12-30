@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     await safeRun("loadNearbyDrawer", () => loadScriptOnce("js/ui/nearby-drawer.js"));
     await safeRun("loadNearbyFilters", () => loadScriptOnce("dist/web/nearbyFilters.js"));
-    await safeRun("loadLeftPanelMode", () => loadScriptOnce("dist/web/leftPanelMode.js?v=20260912-live-surfaces2"));
+    await safeRun("loadLeftPanelMode", () => loadScriptOnce("dist/web/leftPanelMode.js?v=20261230-compact-explore1"));
     await safeRun("loadNearbyFilterControls", () => loadScriptOnce("dist/web/nearbyFilterControls.js"));
     await safeRun("loadNearbyBadgesPanel", () => loadScriptOnce("dist/web/nearbyBadgesPanel.js"));
     await safeRun("loadLeftPanel", () => loadScriptOnce("dist/web/left-panel.js?v=20260912-live-surfaces2"));
@@ -130,7 +130,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Leksikon-hubben rendrer Wonderkammer-rader med data-wonderkammer-entry;
     // entry-handleren må derfor være lastet før brukeren kan klikke dem.
     await safeRun("loadWonderkammerEntry", () => loadScriptOnce("js/ui/wonderkammer-entry.js"));
-    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1-20261214-badge-identity1-details-pt1-tasks-pt1-place-label-v922-criciuma-header-pt-v1044-muzoo-v1077"));
+    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1-20261214-badge-identity1-20261230-aha-notes1-details-pt1-tasks-pt1-place-label-v922-criciuma-header-pt-v1044-muzoo-v1077"));
     await safeRun("loadPlaceCardReader", () => loadScriptOnce("js/ui/place-card-reader.js?v=20261102-visible-layout6"));
     await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261225-unified-area-v14-place-label-v922"));
     await safeRun("loadMicroPlaceCard", () => loadScriptOnce("js/ui/micro-place-card.js"));

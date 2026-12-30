@@ -25,12 +25,10 @@
 
 /* Shared Explore and profile collection presentation. */
 .hg-collector-grid > [hidden] {display:none!important;}
-.hg-explore-collections-entry {display:flex;align-items:center;gap:.8rem;width:100%;box-sizing:border-box;margin:.45rem 0;padding:.7rem .9rem;background:#202329;color:#fff;border:1px solid #42474f;border-radius:12px;text-align:left;font:inherit;cursor:pointer;}
-.hg-explore-collections-entry strong,.hg-explore-collections-entry small {display:block;}
-.hg-explore-collections-entry small {font-size:.76rem;color:#d4d7dd;margin-top:.2rem;}
-.hg-explore-collections-symbol {font-size:1.65rem;line-height:1;}
-.hg-explore-collections-arrow {margin-left:auto;font-size:1.7rem;}
-.hg-explore-collections-entry:hover,.hg-explore-collections-entry:focus-visible {border-color:#f6c800;}
+/* Explore opens the same directory from a compact toolbar icon. */
+.hg-explore-collections-entry {display:inline-flex;align-items:center;justify-content:center;color:#fff;font:inherit;cursor:pointer;}
+.hg-explore-collections-symbol {font-size:1.05rem;line-height:1;}
+.hg-explore-collections-entry:hover,.hg-explore-collections-entry:focus-visible {color:#f6c800;}
 .hg-collector-dialog {color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.45;}
 .hg-collector-dialog > * {max-width:1120px;margin-inline:auto;}
 .hg-collector-heading {position:sticky;top:0;background:Canvas;z-index:2;padding-block:.6rem;}

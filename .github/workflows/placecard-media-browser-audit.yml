@@ -5,6 +5,8 @@ on:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - 'css/placeCard.css'
+      - 'css/place-card-editorial-polish.css'
+      - 'tests/placecard-compact-dock-browser.test.mjs'
       - 'css/place-sheet.css'
       - 'css/place-card-reader.css'
       - 'css/place-card-sticky-header.css'
@@ -74,6 +76,8 @@ jobs:
         run: npm ci
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Verify actual Bjørvika icon-only compact PlaceCard dock
+        run: node --test tests/placecard-compact-dock-browser.test.mjs
       - name: Verify background reinitialization preserves an open PlaceCard
         run: node --test tests/bottom-sheet-controller-reinit.test.mjs
       - name: Verify first PlaceCard at phone and tablet widths

@@ -133,3 +133,11 @@ test('unframed header/footer icons retain accessible labels, seven glyphs and st
   assert.match(surface, /footerOwnsCore/);
   assert.match(surface, /if \(!actions.length\) return ""/);
 });
+
+test("Here and now is an accessible icon within the scroller and has a main-menu entry", () => {
+ const areaCSS=readFileSync(new URL("../css/area-portal.css",import.meta.url),"utf8");
+ assert.match(indexHTML, /<div class="app-actions"[\s\S]*?<button id="hgAreaPortalButton"[^>]*aria-label="Her og nå"/);
+ assert.match(indexHTML, /<button id="btnHereNow"[^>]*aria-haspopup="dialog"/);
+ assert.match(areaCSS, /\.app-footer \.app-actions #hgAreaPortalButton\{[^}]*min-height:44px/);
+ assert.match(areaCSS, /#hgAreaPortalButton \[data-i18n="ui\.area\.hereNow"\]\{display:none\}/);
+});
