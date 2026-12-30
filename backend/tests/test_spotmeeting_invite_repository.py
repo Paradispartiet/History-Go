@@ -247,6 +247,19 @@ def test_list_participant_invites_uses_monotonic_sync_cursor_and_lookahead() -> 
     assert params["state"] == "pending"
 
 
+def test_unfiltered_inbox_binds_optional_state_as_text() -> None:
+    database, connection = _database_with_connect_results([_all_mapped_result([])])
+    repository = PostgresSpotmeetingInviteRepository(database)
+
+    assert repository.list_participant_invites(uuid4(), cursor=0, limit=10, state=None) == (
+        [],
+        False,
+    )
+    statement = str(connection.execute.call_args.args[0])
+    assert "cast(:state as text) is null" in statement.lower()
+    assert connection.execute.call_args.args[1]["state"] is None
+
+
 def test_get_participant_invite_returns_none_for_missing_record() -> None:
     database, _ = _database_with_connect_results([_mapped_result(None)])
     repository = PostgresSpotmeetingInviteRepository(database)
