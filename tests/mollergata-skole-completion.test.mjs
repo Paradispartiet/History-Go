@@ -68,11 +68,13 @@ test("Nordan-relasjonen, medier og dedikert quizkort er komplette",async()=>{
 
 test("Fagverk, kronologi, Story, språk og Lesespor er stedseide",()=>{
   assert.equal(place.fagverk.schema,"history_go_place_fagverk_v2");
-  assert.equal(place.fagverk.level,"standard");
+  assert.equal(place.fagverk.level,"full");
+  assert.ok(place.fagverk.article.join(" ").trim().split(/\s+/u).length>=400);
+  assert.ok(place.fagverk.observable_traces.length>=3);
   assert.equal(place.fagverk.status,"curated");
-  assert.equal(place.fagverk.article.length,10);
-  assert.equal(place.fagverk.lenses.length,4);
-  assert.equal(place.fagverk.guiding_questions.length,5);
+  assert.ok(place.fagverk.article.length>=6);
+  assert.equal(place.fagverk.lenses.length,5);
+  assert.equal(place.fagverk.guiding_questions.length,6);
   assert.equal(leksikon[0].chronology.length,12);
   assert.equal(stories.length,1);
   assert.equal(stories[0].quality_profile,"episode_v1");
@@ -80,7 +82,14 @@ test("Fagverk, kronologi, Story, språk og Lesespor er stedseide",()=>{
   assert.equal(language.entries.length,6);
   assert.match(language.entries.find(item=>item.term==="Mølla").meaning,/videregående/i);
   const reading=read("data/lesespor/oslo/lesespor_oslo_historie.json");
-  assert.equal(reading.items.filter(item=>item.place_ids?.includes(id)).length,4);
+  const placeReading=reading.items.filter(item=>item.place_ids?.includes(id));
+  assert.equal(placeReading.length,9);
+  assert.equal(new Set(placeReading.map(item=>item.url)).size,9);
+  const sourceLinks=new Set(place.externalLinks.map(link=>link.url));
+  assert.ok(place.fagverk.source_urls.every(url=>sourceLinks.has(url)));
+  const runtimeReading=read("data/runtime/lesespor-all.json").filter(item=>item.place_ids?.includes(id));
+  assert.deepEqual(runtimeReading.map(item=>item.id).sort(),placeReading.map(item=>item.id).sort());
+  assert.match(place.fagverk.article.join(" "),/vedtatte navnet Møllergata videregående skole/);
   assert.equal(place.module_audit.for_na.status,"source_bounded_holdback");
 });
 
