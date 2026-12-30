@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       safeRun("loadPeoplePortraits", () => loadScriptOnce("js/data/people-portraits.js?v=20261212-people-portraits17")),
       safeRun("loadPlaceOpenLoader", () => loadScriptOnce("js/data/place-open-loader.js?v=20261229-lisboa-display-coordinate-v1"))
     ]);
-    await safeRun("loadPopupUtils", () => loadScriptOnce("js/ui/popup-utils.js"));
+    await safeRun("loadPopupUtils", () => loadScriptOnce("js/ui/popup-utils.js?v=20261230-people-directory3"));
     // Leksikon-hubben rendrer Wonderkammer-rader med data-wonderkammer-entry;
     // entry-handleren må derfor være lastet før brukeren kan klikke dem.
     await safeRun("loadWonderkammerEntry", () => loadScriptOnce("js/ui/wonderkammer-entry.js"));
