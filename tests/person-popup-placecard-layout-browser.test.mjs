@@ -20,7 +20,7 @@ const styles = [
 ];
 const scripts = ["js/ui/popup-utils.js", "js/ui/person-popup-v2.js"];
 const fixture = [
-  '<!doctype html><html><head><meta charset="utf-8">',
+  '<!doctype html><html><head><meta charset="utf-8"><base href="/">',
   '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">',
   ...styles.map(file => '<link rel="stylesheet" href="/' + file + '">'),
   '<style>#mapLayer{position:fixed;inset:0;background:repeating-linear-gradient(45deg,#243d31 0 24px,#365a40 24px 48px)}</style>',
@@ -42,7 +42,13 @@ const fixture = [
   '</script>',
   '</body></html>'
 ].join("\n");
-const served = new Set([...styles, ...scripts].map(file => "/" + file));
+const portrait = JSON.parse(fs.readFileSync(path.join(root,
+  "data/runtime/place-open/holmenkollen_nasjonalanlegg.json"), "utf8")).people.find(
+  person => person.id === "petter_northug"
+);
+assert.equal(portrait.id, "petter_northug");
+assert.equal(portrait.image, "bilder/kort/people/petter_northug.jpg");
+const served = new Set([...styles, ...scripts, portrait.image].map(file => "/" + file));
 const server = http.createServer((req, res) => {
   const pathname = new URL(req.url, "http://localhost").pathname;
   if (pathname === "/__audit__/person-popup.html") {
@@ -50,7 +56,7 @@ const server = http.createServer((req, res) => {
     res.end(fixture);
   } else if (served.has(pathname)) {
     const file = pathname.slice(1);
-    res.writeHead(200, { "content-type": file.endsWith(".css") ? "text/css" : "text/javascript" });
+    res.writeHead(200, { "content-type": file.endsWith(".css") ? "text/css" : file.endsWith(".jpg") ? "image/jpeg" : "text/javascript" });
     res.end(fs.readFileSync(path.join(root, file)));
   } else {
     res.writeHead(404); res.end("not found");
@@ -127,6 +133,31 @@ try {
     assert.equal(await page.locator(".hg-popup.person-popup-v2").count(), 0,
       "popup close remains usable at " + width);
     console.log("People PlaceCard framing OK at " + width + "x" + height);
+
+    // Real canonical portrait with an existing human-named source and license
+    // link: both named links and the required author/license must survive.
+    await page.evaluate(person => window.showPersonPopup({
+      ...person,
+      externalLinks: [
+        { label: "Originalportrett", url: person.imageMeta.sourcePage },
+        { label: "Lisensvilkår", url: person.imageMeta.licenseUrl }
+      ]
+    }), portrait);
+    const image = page.locator("[data-person-hero-image]");
+    await image.waitFor({ state: "visible" });
+    await page.waitForFunction(() => document.querySelector("[data-person-hero-image]")?.naturalWidth > 0);
+    const links = page.locator(".hg-person-source-list a");
+    const credits = await links.evaluateAll(items => items.map(x => ({ href: x.getAttribute("href"), text: x.textContent })));
+    const sourceLinks = credits.filter(x => x.href === portrait.imageMeta.sourcePage);
+    const licenseLinks = credits.filter(x => x.href === portrait.imageMeta.licenseUrl);
+    assert.equal(sourceLinks.length, 1);
+    assert.equal(licenseLinks.length, 1);
+    assert.match(sourceLinks[0].text, /Originalportrett.*Bilde: Anders Martinsen\/Coop.*mynewsdesk/);
+    assert.match(licenseLinks[0].text, /Lisensvilkår.*CC BY 3.0/);
+    await page.locator(".hg-person-source-list").scrollIntoViewIfNeeded();
+    assert.equal(await links.first().isVisible(), true);
+    await page.locator(".hg-popup-close").click();
+    console.log("Real portrait and author/license visible at " + width + "x" + height);
     await page.close();
   }
 } finally {

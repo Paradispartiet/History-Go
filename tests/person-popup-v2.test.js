@@ -349,3 +349,132 @@ test("person surface follows PlaceCard framing while quiz stays compact", () => 
   assert.match(css, /hg-person-quiz-btn\.hg-quiz-btn\{[\s\S]*?width:\s*auto/);
   assert.doesNotMatch(css, /hg-person-quiz-btn\.hg-quiz-btn\{[\s\S]*?background:\s*#FFD600/);
 });
+
+test("keeps mandatory portrait credit and license when source links already have names", async () => {
+  const { window, captured } = createHarness({ hasQuiz: false });
+  const sourcePage = "https://commons.wikimedia.org/wiki/File:Portrait.jpg";
+  const licenseUrl = "https://creativecommons.org/licenses/by-sa/4.0/";
+  window.showPersonPopup({
+    id: "licensed_person",
+    name: "Kildeperson",
+    popupDesc: "Biografi.",
+    externalLinks: [
+      { label: "Originalportrett", url: sourcePage },
+      { label: "Lisensvilkår", url: licenseUrl }
+    ],
+    imageMeta: {
+      credit: "Harald Krichel / WikiPortraits",
+      creator: "Harald Krichel",
+      sourcePage,
+      license: "CC BY-SA 4.0",
+      licenseUrl,
+      modification: "Ingen endring"
+    }
+  });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal((captured.html.match(/https:\/\/commons.wikimedia.org\/wiki\/File:Portrait.jpg/g) || []).length, 1);
+  assert.equal((captured.html.match(/https:\/\/creativecommons.org\/licenses\/by-sa\/4.0\//g) || []).length, 1);
+  assert.match(captured.html, /Originalportrett.*Bilde: Harald Krichel \/ WikiPortraits.*Ingen endring/);
+  assert.match(captured.html, /Lisensvilkår.*CC BY-SA 4.0/);
+});
+
+test("portrait creator remains visible when credit is only a repository source label", async () => {
+  const { window, captured } = createHarness({ hasQuiz: false });
+  window.showPersonPopup({
+    id: "credited_person",
+    name: "Kildeperson",
+    popupDesc: "Biografi.",
+    imageMeta: {
+      credit: "mynewsdesk",
+      creator: "Anders Martinsen/Coop",
+      sourcePage: "https://commons.wikimedia.org/wiki/File:Another.jpg",
+      license: "CC BY 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0"
+    }
+  });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(captured.html, /Bilde: Anders Martinsen\/Coop.*mynewsdesk/);
+});
+
+test("R2 portrait candidates retain exact source bytes and visible canonical credit, not upload approval", async () => {
+  const { createHash } = require("node:crypto");
+  const root = path.join(__dirname, "..");
+  const proof = JSON.parse(fs.readFileSync(path.join(root, "docs/R2_PORTRAIT_ORIGINAL_CANDIDATES_20261227.json"), "utf8"));
+  const hash = (algorithm, bytes) => createHash(algorithm).update(bytes).digest("hex");
+  const normalize = value => String(value || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const htmlDecode = value => value.replace(/&amp;/g, "&").replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'");
+  const ids = new Set();
+  let bytes = 0;
+  const runtime = new Map();
+  const placeRuntime = new Map();
+  const expectedIds = new Set(proof.rows.map(row => row.person_id));
+  for (const [dir, target] of [["people-all", runtime], ["place-open", placeRuntime]]) {
+    const folder = path.join(root, "data/runtime", dir);
+    for (const file of fs.readdirSync(folder).filter(x => x.endsWith(".json"))) {
+      const document = JSON.parse(fs.readFileSync(path.join(folder, file), "utf8"));
+      const people = Array.isArray(document) ? document : (document.people || []);
+      for (const person of people) {
+        if (!expectedIds.has(person.id)) continue;
+        if (!target.has(person.id)) target.set(person.id, []);
+        target.get(person.id).push(person);
+      }
+    }
+  }
+  assert.equal(proof.upload_authorized, false);
+  assert.equal(proof.pages_exclusion_authorized, false);
+  assert.equal(proof.candidate_count, proof.rows.length);
+  assert.equal(proof.candidate_count, 61);
+  for (const row of proof.rows) {
+    assert.ok(!ids.has(row.path), row.path);
+    ids.add(row.path);
+    assert.equal(row.approved_for_upload, false);
+    assert.equal(row.approved_for_pages_exclusion, false);
+    assert.equal(row.source_restrictions, "");
+    const image = fs.readFileSync(path.join(root, row.path));
+    assert.equal(image.length, row.bytes, row.path);
+    assert.equal(hash("sha256", image), row.sha256, row.path);
+    assert.equal(hash("sha1", image), row.source_sha1, row.path);
+    assert.equal(hash("sha1", Buffer.concat([Buffer.from(`blob ${image.length}\0`), image])), row.git_blob, row.path);
+    bytes += image.length;
+    const document = JSON.parse(fs.readFileSync(path.join(root, row.canonical_person_file), "utf8"));
+    const people = Array.isArray(document) ? document : (document.people || [document]);
+    const person = people.find(x => x.id === row.person_id);
+    assert.ok(person && [person.image, person.cardImage].includes(row.path), row.person_id);
+    assert.equal(person.imageMeta.sourcePage, row.canonical_source_page);
+    assert.equal(person.imageMeta.licenseUrl, row.canonical_license_url);
+    assert.equal(person.imageMeta.license, row.license);
+    const projected = runtime.get(row.person_id) || [];
+    const placed = placeRuntime.get(row.person_id) || [];
+    assert.equal(projected.length, 1, row.person_id + " global runtime");
+    assert.ok(placed.length > 0, row.person_id + " PlaceCard runtime");
+    for (const variant of [...projected, ...placed]) {
+      assert.ok([variant.image, variant.cardImage].includes(row.path), row.person_id);
+      for (const field of ["sourcePage", "creator", "credit", "license", "licenseUrl"]) {
+        assert.equal(variant.imageMeta?.[field], person.imageMeta[field], row.person_id + " " + field);
+      }
+    }
+
+    const { window, captured } = createHarness({ hasQuiz: false });
+    window.showPersonPopup({
+      ...person,
+      externalLinks: [
+        { label: "Originalkilde", url: person.imageMeta.sourcePage },
+        { label: "Lisensvilkår", url: person.imageMeta.licenseUrl },
+        ...(person.externalLinks || [])
+      ]
+    });
+    await new Promise(resolve => setImmediate(resolve));
+    const linkRows = [...captured.html.matchAll(/<a href="([^"]+)"[^>]*><span>([\s\S]*?)<\/span>/g)]
+      .map(match => ({ href: htmlDecode(match[1]), label: htmlDecode(match[2]) }));
+    const source = linkRows.filter(link => link.href === person.imageMeta.sourcePage);
+    const license = linkRows.filter(link => link.href === person.imageMeta.licenseUrl);
+    assert.equal(source.length, 1, row.person_id + " source");
+    assert.equal(license.length, 1, row.person_id + " license");
+    assert.ok(normalize(source[0].label).includes(normalize(row.proposed_attribution)),
+      row.person_id + " missing required attribution: " + source[0].label);
+    assert.ok(normalize(license[0].label).includes(normalize(row.license)), row.person_id + " license label");
+  }
+  assert.equal(bytes, proof.candidate_bytes);
+  assert.equal(bytes, 59608072);
+});

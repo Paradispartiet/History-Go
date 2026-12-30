@@ -368,14 +368,29 @@
     list(person?.source_urls).forEach(url => entries.push({ label: text(url), url: text(url) }));
 
     const portrait = person?.imageMeta;
-    if (portrait?.credit && portrait?.sourcePage) {
-      const credit = [portrait.credit, portrait.modification].filter(Boolean).join(" · ");
-      const label = `Bilde: ${credit}`;
-      const existing = entries.find(entry => safeHttpUrl(entry.url) === safeHttpUrl(portrait.sourcePage));
-      if (!existing) entries.push({ label, url: portrait.sourcePage });
-      else if (text(existing.label) === text(existing.url)) existing.label = label;
+    const creator = text(portrait?.creator);
+    const credited = text(portrait?.credit);
+    if ((creator || credited) && portrait?.sourcePage) {
+      const addRequiredSourceLabel = (url, label) => {
+        // Use the same URL key as the deduplication below. A named
+        // source link must not suppress the required attribution.
+        const key = safeHttpUrl(url).replace(/\/+$/, "").toLowerCase();
+        const existing = key && entries.find(entry =>
+          safeHttpUrl(entry.url).replace(/\/+$/, "").toLowerCase() === key);
+        if (!existing) entries.push({ label, url });
+        else if (text(existing.label) === text(existing.url) || !text(existing.label)) existing.label = label;
+        else if (!text(existing.label).toLowerCase().includes(label.toLowerCase())) {
+          existing.label = `${existing.label} · ${label}`;
+        }
+      };
+      const credit = [
+        creator && !credited.toLowerCase().includes(creator.toLowerCase()) ? creator : "",
+        credited,
+        text(portrait.modification)
+      ].filter(Boolean).join(" · ");
+      addRequiredSourceLabel(portrait.sourcePage, `Bilde: ${credit}`);
       if (portrait.license && portrait.licenseUrl) {
-        entries.push({ label: portrait.license, url: portrait.licenseUrl });
+        addRequiredSourceLabel(portrait.licenseUrl, portrait.license);
       }
     }
 
