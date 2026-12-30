@@ -1,0 +1,311 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_edp_headquarters",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_edp_headquarters.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "EDP er et energiselskap med hovedsete fra 2015 i et særskilt hovedkontor på Avenida 24 de Julho, tegnet av Aires Mateus.",
+    "anchorType": "office",
+    "placeObjectDistinction": "Hovedkontoret fra 2015, ikke tidligere hovedsete ved Marquês de Pombal, nyere nabobygg eller strømnettets fysiske installasjoner.",
+    "temporalScope": {
+      "start": "1976",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Institusjonshistorie fra 1976 og omdanning 1991, hovedkontor under bygging i 2012 og hovedsetets flytting i 2015; digital kontroll av adresse i 2026."
+    },
+    "sourceIds": [
+      "source_edp_prospectus",
+      "source_edp_2012",
+      "source_edp_move",
+      "source_edp_sec_award",
+      "source_edp_contact"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Hovedsetets flytting til elvefronten og dokumentert arkitektonisk form viser romlig organisering av energiselskapet.",
+      "caseIds": [
+        "case_edp_hovedsete_og_energi"
+      ]
+    },
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Selskapets juridiske form og dokumenterte kontorprosjekt synliggjør organisatorisk arbeid, men gir ikke produksjons- eller produktivitetsmålinger.",
+      "caseIds": [
+        "case_edp_hovedsete_og_energi"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_edp_prospectus",
+      "url": "https://www.edp.com/sites/default/files/document/2025-04/prospecto_emtn_2006_-_eu_7.000.000.000_ingles_0.pdf#page=59",
+      "sourceLocation": "EDP 2006 EMTN-prospekt, s.59, EDP and the EDP Group",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Selskapets prospekt dokumenterer opprettelse 1976, juridisk endring 1991 og tidligere hovedsete.",
+      "limitations": "Historiske selskapsforhold; 2005 eierandel er ikke gjeldende."
+    },
+    {
+      "id": "source_edp_2012",
+      "url": "https://www.edp.com/sites/default/files/document/2025-04/Relatorio_sustentabilidade_2T_2012_EN_vf.pdf",
+      "sourceLocation": "EDP Sustainability Highlights 1st half 2012, 02 May – new EDP Group headquarters",
+      "sourceType": "annual_report",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Selskapets egen samtidige rapport om byggestart og arkitektprosjekt.",
+      "limitations": "Planopplysninger må skilles fra faktisk senere flytting."
+    },
+    {
+      "id": "source_edp_move",
+      "url": "https://edp.com/pt/investidores/informacao-investidor/comunicados-ao-mercado/alteracao-da-sede-social-da-edp",
+      "sourceLocation": "EDP market communication 6.08.2015, Alteração da sede social da EDP",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Selskapets markedsmelding om styrevedtak og registrert adresse.",
+      "limitations": "Dokumenterer selskapsbeslutning, ikke arbeidstakerantall eller energiproduksjon."
+    },
+    {
+      "id": "source_edp_sec_award",
+      "url": "https://www.secil-group.com/en/secil/secil-awards/national-awards/edp-corporate-headquarters",
+      "sourceLocation": "Secil Architecture Award, EDP Corporate Headquarters",
+      "sourceType": "technical_documentation",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Prisutgiverens faglige prosjektbeskrivelse av Aires Mateus og byggets form.",
+      "limitations": "Ingen verifisert solenergi-, arbeidsplass- eller effektmåling; datointervall for bygging er ikke entydig."
+    },
+    {
+      "id": "source_edp_contact",
+      "url": "https://edp.com/pt/contact",
+      "sourceLocation": "EDP offisiell kontaktside, hovedadresse",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Selskapets offentlige kontaktopplysninger kontrollert digitalt.",
+      "limitations": "Ikke adgang til kontorer eller verifisert besøksinngang."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_edp_hovedsete_og_energi",
+      "claim": "EDPs historiske organisasjonsendring og flytting av hovedsetet i 2015 synliggjør endret organisering av det portugisiske energiselskapet og ny kontorbruk på elvefronten.",
+      "unitOfAnalysis": {
+        "unit": "EDP og hovedkontoret ved Avenida 24 de Julho",
+        "boundary": "Selskapets historiske juridiske form, styrevedtak og konkret arkitektur; ikke produksjon eller energinett.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1976",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Institusjonshistorie fra 1976 og omdanning 1991, hovedkontor under bygging i 2012 og hovedsetets flytting i 2015; digital kontroll av adresse i 2026."
+        },
+        "sourceIds": [
+          "source_edp_prospectus",
+          "source_edp_2012",
+          "source_edp_move",
+          "source_edp_sec_award",
+          "source_edp_contact"
+        ]
+      },
+      "actors": [
+        {
+          "name": "EDP",
+          "roleOrInterest": "Etablert som offentlig selskap 1976, omdannet 1991, flyttet registrert hovedsete etter styrevedtak i 2015.",
+          "economicPosition": "Energiselskap med dokumentert endring i juridisk form; nåværende eierskap er ikke vurdert.",
+          "sourceIds": [
+            "source_edp_prospectus",
+            "source_edp_move"
+          ]
+        },
+        {
+          "name": "Manuel og Francisco Aires Mateus",
+          "roleOrInterest": "Arkitektene tegnet hovedkontorets to volumer og fasadeelementer.",
+          "economicPosition": "Arkitektprosjektets rolle dokumentert, kontrakter og honorar ukjent.",
+          "sourceIds": [
+            "source_edp_sec_award"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Organisasjonens juridiske reform og hovedkontorets byggeprosjekt.",
+            "sourceIds": [
+              "source_edp_prospectus",
+              "source_edp_2012"
+            ]
+          },
+          {
+            "statement": "Areal ved elvefronten og arkitektonisk prosjekt med to bygningsvolumer.",
+            "sourceIds": [
+              "source_edp_sec_award"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Organisering av hovedkontor og dokumentert flytting av registrert adresse.",
+          "sourceIds": [
+            "source_edp_move",
+            "source_edp_sec_award"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Hovedsete ved Avenida 24 de Julho nr 12 og et distinkt kontorbygg med vertikale solskjermende elementer.",
+            "sourceIds": [
+              "source_edp_move",
+              "source_edp_sec_award"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Ny adresse og kontororganisering kan dokumenteres; verdiskaping, energibruk, arbeidstimer og lønnsomhet er ikke målt.",
+          "sourceIds": [
+            "source_edp_move",
+            "source_edp_sec_award"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_romlig_okonomisk_analyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Endret juridisk form, dokumentert byggeprosjekt, styrevedtak om hovedsete og arkitektonisk form.",
+        "unit": "Historiske hendelser, registrert adresse og dokumenterte byggvolumer.",
+        "period": "1976–2026",
+        "comparability": "Selskapets prospekt, historiske rapport, markedsmelding og faglig prosjektpresentasjon har ulike formål.",
+        "dataLimitations": "Ingen regnskaper for hovedkontorprosjektet, bemanning, energiforbruk eller sammenlignbar kontrollgruppe.",
+        "sourceIds": [
+          "source_edp_prospectus",
+          "source_edp_2012",
+          "source_edp_move",
+          "source_edp_sec_award",
+          "source_edp_contact"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Offentlig selskap fra 1976 og aksjeselskap fra 1991; styret vedtok adresseendringen i 2015. Nåværende eierfordeling påstås ikke.",
+        "laborPosition": "Hovedkontoret gir arbeidsplassstruktur; antall, lønn og avtaler er ikke dokumentert i kildene.",
+        "beneficiaries": [
+          "Selskapet har et dokumentert hovedsete; faktisk økonomisk gevinst av flyttingen er ukjent.",
+          "Arkitekturens plattform gir romlig kobling til byen, uten målt brukereffekt."
+        ],
+        "costRiskBearers": [
+          "Fordeling av investeringskostnader, vedlikehold og kontraktsrisiko er ikke dokumentert."
+        ],
+        "sourceIds": [
+          "source_edp_prospectus",
+          "source_edp_move",
+          "source_edp_sec_award"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Tidligere organisasjonsreform og senere byggeprosjekt dokumenteres; investeringens risiko og energiselskapets operative risiko er ikke vurdert.",
+          "sourceIds": [
+            "source_edp_prospectus",
+            "source_edp_2012"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Solskjerming og byrom dokumenterer prosjektert utforming, men ikke målt energibesparelse, utslipp eller økonomiske ringvirkninger."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Dokumentert tidligere selskapsform og hovedsetets flytting sammenholdt med arkitektenes romlige prosjektbeskrivelse.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Flyttingen og juridiske skifter er dokumentert, ikke årsaken til lønnsomhet eller endring av energisektorens ytelse.",
+        "alternativeExplanations": [
+          "Bredere konjunkturer og byutvikling kan påvirke kontorplassering og selskapsorganisasjon uavhengig av byggets form."
+        ],
+        "uncertainty": "Ingen målte før/etter-effekter som knytter arkitekturen til økonomisk resultat.",
+        "sourceIds": [
+          "source_edp_prospectus",
+          "source_edp_2012",
+          "source_edp_move",
+          "source_edp_sec_award",
+          "source_edp_contact"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "EDPs offisielle kontaktside og markedsmeldingen dokumenterer hovedsetets adresse; faktisk fysisk adgang eller bruk av enkelte rom er ikke kontrollert.",
+    "originalEconomicRoleRelationship": "Flyttet hovedsete til et nytt kontorbygg; ikke det samme som tidligere kontor ved Marquês de Pombal.",
+    "checkedAt": "2026-12-30",
+    "sourceIds": [
+      "source_edp_move",
+      "source_edp_contact",
+      "source_edp_prospectus"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset K1-revisjon; kildebasert quiz-readiness, ikke åpnet aktiv quiz."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID og relevant historisk rekkefølge gjennomgått; ikke ny aktiv kronologimotor eller quizsett."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Avgrenset K1-revisjon; ti kildebelagte v4.2 quizforberedelser, ingen ny aktiv quiz."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "Kildebelagt A–F faglig revisjon. Eksisterende emne-ID-er, GPS, kart, besøksadgang og aktiv quiz beholdt; ingen ferdig v1/vFerdig-påstand."
+  }
+}
