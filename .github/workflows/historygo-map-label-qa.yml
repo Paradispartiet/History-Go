@@ -74,6 +74,8 @@ jobs:
         run: node --test tests/historygo-map-label-dfds-browser.test.mjs
       - name: Sagene brannstasjon and Det Andre Teatret actual map click tests
         run: node --test tests/historygo-map-label-sagene-brannstasjon-browser.test.mjs
+      - name: Sagene folkebad and Sagene skole actual map click tests
+        run: node --test tests/historygo-map-label-sagene-folkebad-browser.test.mjs
       - name: Export regenerated map runtime
         if: always()
         uses: actions/upload-artifact@v4
