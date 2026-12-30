@@ -5,6 +5,7 @@ from typing import Protocol, cast
 from uuid import UUID
 
 from app.domains.social_meet.abuse_service import SocialMeetInviteAbuseService
+from app.domains.social_meet.friend_projection import FRIEND_INVITE_SURFACE
 from app.domains.social_meet.repository import SocialMeetIdentityRepository
 from app.domains.social_meet.service import SUPPORTED_CONSENT_VERSION, SocialMeetDomainError
 from app.domains.social_meet.spotmeeting_models import (
@@ -255,6 +256,10 @@ class SpotmeetingInviteService:
             next_state=next_state,
             expected_version=record.version,
             now=checked_at,
+            friend_acceptance=(
+                next_state is SpotmeetingInviteState.ACCEPTED
+                and record.source_surface == FRIEND_INVITE_SURFACE
+            ),
         )
         if updated is None:
             raise _conflict()

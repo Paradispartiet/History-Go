@@ -123,3 +123,37 @@ jobs:
           name: backend-pytest-diagnostics-${{ matrix.python-version }}-${{ github.run_id }}
           path: reports/backend-ci/pytest-${{ matrix.python-version }}.log
           if-no-files-found: error
+
+  postgres-filters:
+    name: Native PostgreSQL optional-state regression
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.12@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: hg-local-ci-fixture
+          POSTGRES_DB: hg_filter_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d hg_filter_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      HG_TEST_POSTGRES_URL: postgresql://postgres:hg-local-ci-fixture@127.0.0.1:5432/hg_filter_test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install backend dependencies
+        run: python -m pip install -e './backend[dev]'
+      - name: Native PostgreSQL role and nullable state checks
+        working-directory: backend
+        run: python -m pytest tests/test_social_meet_optional_filters_postgres.py

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from typing import cast
 from unittest.mock import MagicMock
@@ -245,6 +246,19 @@ def test_list_participant_invites_uses_monotonic_sync_cursor_and_lookahead() -> 
     assert params["cursor"] == 4
     assert params["fetch_limit"] == 2
     assert params["state"] == "pending"
+
+
+def test_unfiltered_inbox_binds_optional_state_as_text() -> None:
+    database, connection = _database_with_connect_results([_all_mapped_result([])])
+    repository = PostgresSpotmeetingInviteRepository(database)
+
+    assert repository.list_participant_invites(uuid4(), cursor=0, limit=10, state=None) == (
+        [],
+        False,
+    )
+    statement = str(connection.execute.call_args.args[0])
+    assert "cast(:state as text) is null" in statement.lower()
+    assert connection.execute.call_args.args[1]["state"] is None
 
 
 def test_get_participant_invite_returns_none_for_missing_record() -> None:
@@ -684,3 +698,63 @@ def test_friend_invite_keeps_canonical_preset_and_rechecks_both_rollout_gates(
         assert result.failure_code == "recipient_unavailable"
         fresh_friend.assert_not_called()
         assert not connection.execute.called
+
+
+@pytest.mark.parametrize(
+    ("gate_enabled", "friend_ok", "expected"),
+    [
+        (False, True, False),
+        (True, False, False),
+        (True, True, True),
+    ],
+)
+def test_friend_acceptance_rechecks_canonical_friend_and_both_gates(
+    monkeypatch: pytest.MonkeyPatch,
+    gate_enabled: bool,
+    friend_ok: bool,
+    expected: bool,
+) -> None:
+    from app.domains.social_meet.discovery_models import DiscoveryFeatureGate
+
+    pending = replace(_record(), source_surface="aha_friends")
+    accepted = replace(pending, state=SpotmeetingInviteState.ACCEPTED, version=2)
+    database = MagicMock(spec=Database)
+    connection = MagicMock()
+    database.engine.begin.return_value.__enter__.return_value = connection
+    connection.execute.return_value.scalar_one_or_none.return_value = pending.invite_id
+    repository = PostgresSpotmeetingInviteRepository(cast(Database, database), friends_enabled=True)
+    identities = MagicMock(side_effect=[pending, accepted])
+    monkeypatch.setattr(repository, "_get_participant_invite_on_connection", identities)
+    cohort = frozenset((pending.sender_profile_id, pending.recipient_profile_id))
+    gate = MagicMock(
+        side_effect=[
+            DiscoveryFeatureGate(True, 0, cohort),
+            DiscoveryFeatureGate(gate_enabled, 0, cohort),
+        ]
+    )
+    monkeypatch.setattr(repository_module, "read_discovery_feature_gate", gate)
+    projection = MagicMock(return_value=friend_ok)
+    monkeypatch.setattr(repository_module, "friend_allowed", projection)
+
+    result = repository.transition_invite(
+        auth_user_id=pending.recipient_auth_user_id,
+        invite_id=pending.invite_id,
+        current_state=SpotmeetingInviteState.PENDING,
+        next_state=SpotmeetingInviteState.ACCEPTED,
+        expected_version=1,
+        now=NOW,
+        friend_acceptance=True,
+    )
+
+    assert (result is not None) is expected
+    connection.exec_driver_sql.assert_called_once_with(
+        "SET TRANSACTION ISOLATION LEVEL SERIALIZABLE"
+    )
+    if gate_enabled:
+        projection.assert_called_once_with(
+            connection, pending.recipient_auth_user_id, pending.sender_profile_id
+        )
+    if expected:
+        assert connection.execute.call_count == 1
+    else:
+        connection.execute.assert_not_called()

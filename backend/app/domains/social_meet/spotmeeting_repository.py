@@ -324,7 +324,7 @@ class PostgresSpotmeetingInviteRepository:
                         join public.hg_profiles recipient on recipient.user_id = i.target_user_id
                         where (i.created_by = :user_id or i.target_user_id = :user_id)
                           and i.sync_version > :cursor
-                          and (:state is null or i.status = :state)
+                          and (cast(:state as text) is null or i.status = :state)
                         order by i.sync_version asc
                         limit :fetch_limit
                         """
@@ -351,36 +351,80 @@ class PostgresSpotmeetingInviteRepository:
         next_state: SpotmeetingInviteState,
         expected_version: int,
         now: datetime,
+        friend_acceptance: bool = False,
     ) -> SpotmeetingInviteRecord | None:
-        with self._database.engine.begin() as connection:
-            updated_id = connection.execute(
-                text(
-                    """
-                    update public.hg_spotmeeting_invites
-                    set status = :next_state, updated_at = :now
-                    where id = :invite_id
-                      and status = :current_state
-                      and version = :expected_version
-                      and (created_by = :user_id or target_user_id = :user_id)
-                    returning id
-                    """
-                ),
-                {
-                    "invite_id": invite_id,
-                    "user_id": auth_user_id,
-                    "current_state": current_state.value,
-                    "next_state": next_state.value,
-                    "expected_version": expected_version,
-                    "now": now,
-                },
-            ).scalar_one_or_none()
-            if updated_id is None:
+        try:
+            with self._database.engine.begin() as connection:
+                if friend_acceptance:
+                    # Friend acceptance can establish a new meeting. Recheck the
+                    # canonical friendship and both rollout gates atomically.
+                    # Cancel/decline and historical reads remain available.
+                    connection.exec_driver_sql("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")
+                    record = self._get_participant_invite_on_connection(
+                        connection, auth_user_id, invite_id
+                    )
+                    if (
+                        not self._friends_enabled
+                        or record is None
+                        or record.source_surface != FRIEND_INVITE_SURFACE
+                        or record.recipient_auth_user_id != auth_user_id
+                        or current_state is not SpotmeetingInviteState.PENDING
+                        or next_state is not SpotmeetingInviteState.ACCEPTED
+                    ):
+                        return None
+                    gate = read_discovery_feature_gate(connection)
+                    friend_gate = read_discovery_feature_gate(
+                        connection, feature_key=FRIEND_FEATURE_KEY
+                    )
+                    if not (
+                        discovery_gate_allows(gate, record.sender_profile_id)
+                        and discovery_gate_allows(gate, record.recipient_profile_id)
+                        and discovery_gate_allows(friend_gate, record.sender_profile_id)
+                        and discovery_gate_allows(friend_gate, record.recipient_profile_id)
+                        and friend_allowed(connection, auth_user_id, record.sender_profile_id)
+                    ):
+                        return None
+                updated_id = connection.execute(
+                    text(
+                        """
+                        update public.hg_spotmeeting_invites
+                        set status = :next_state, updated_at = :now
+                        where id = :invite_id
+                          and status = :current_state
+                          and version = :expected_version
+                          and (created_by = :user_id or target_user_id = :user_id)
+                          and (
+                            :accepting = false
+                            or (source_surface = :friend_surface) = :friend_acceptance
+                          )
+                        returning id
+                        """
+                    ),
+                    {
+                        "invite_id": invite_id,
+                        "user_id": auth_user_id,
+                        "current_state": current_state.value,
+                        "next_state": next_state.value,
+                        "expected_version": expected_version,
+                        "now": now,
+                        "accepting": next_state is SpotmeetingInviteState.ACCEPTED,
+                        "friend_surface": FRIEND_INVITE_SURFACE,
+                        "friend_acceptance": friend_acceptance,
+                    },
+                ).scalar_one_or_none()
+                if updated_id is None:
+                    return None
+                return self._get_participant_invite_on_connection(
+                    connection,
+                    auth_user_id,
+                    cast(UUID, updated_id),
+                )
+        except DBAPIError:
+            if friend_acceptance:
+                # Missing projection, revoked permissions or concurrent change
+                # must not create an accepted meeting or expose DB details.
                 return None
-            return self._get_participant_invite_on_connection(
-                connection,
-                auth_user_id,
-                cast(UUID, updated_id),
-            )
+            raise
 
     def _find_by_idempotency_key_on_connection(
         self,

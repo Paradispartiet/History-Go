@@ -85,6 +85,7 @@ class FakeInviteRepository:
         next_state: SpotmeetingInviteState,
         expected_version: int,
         now: datetime,
+        friend_acceptance: bool = False,
     ) -> SpotmeetingInviteRecord | None:
         self.last_transition = (current_state, next_state)
         if self.transition_returns_none:
