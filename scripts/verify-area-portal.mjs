@@ -241,6 +241,18 @@ assert.equal(central73.filter(e=>e.source==="Ticketmaster" && e.title==="SNL –
 assert.ok(central73.every(e=>e.place_id==="centralteatret" && e.start.endsWith("+01:00") && e.end===""));
 assert.equal(selectEvents(central73, new Date("2026-12-30T00:00:00Z"), ["centralteatret"]).length,14);
 
+// V74: corroborated March programme for Centralteatret.
+const central74 = canonical.filter(e=>e.place_id==="centralteatret" && e.start.startsWith("2027-03-") && e.verified_at==="2026-12-30");
+assert.deepEqual(central74.map(e=>e.id), ["evt_auto_centralteatret_knutsen_ludvigsen_20270302_1100","evt_auto_centralteatret_mysteriet_myrna_vep_20270303_1900","evt_auto_centralteatret_mysteriet_myrna_vep_20270304_1900","evt_auto_centralteatret_mysteriet_myrna_vep_20270305_1900","evt_auto_centralteatret_knutsen_ludvigsen_20270306_1500","evt_auto_centralteatret_mysteriet_myrna_vep_20270306_1900","evt_auto_centralteatret_the_one_where_everyone_drinks_2_20270306_2100","evt_auto_centralteatret_knutsen_ludvigsen_20270309_1100","evt_auto_centralteatret_mysteriet_myrna_vep_20270310_1900","evt_auto_centralteatret_mysteriet_myrna_vep_20270311_1900","evt_auto_centralteatret_mysteriet_myrna_vep_20270312_1900","evt_auto_centralteatret_knutsen_ludvigsen_20270313_1430","evt_auto_centralteatret_mysteriet_myrna_vep_20270313_1800","evt_auto_centralteatret_tipsy_ibsen_2_20270313_2030","evt_auto_centralteatret_knutsen_ludvigsen_20270316_1100","evt_auto_centralteatret_mysteriet_myrna_vep_20270317_1900","evt_auto_centralteatret_bestemorungen_20270317_2100","evt_auto_centralteatret_mysteriet_myrna_vep_20270318_1900","evt_auto_centralteatret_snl_sketchy_night_live_20270318_2100","evt_auto_centralteatret_mysteriet_myrna_vep_20270319_1900","evt_auto_centralteatret_kikis_burly_q_2_20270319_2100","evt_auto_centralteatret_knutsen_ludvigsen_20270320_1500","evt_auto_centralteatret_mysteriet_myrna_vep_20270320_1800","evt_auto_centralteatret_lys_i_forste_etasje_20270331_1900"]);
+assert.equal(central74.filter(e=>e.title==="Mysteriet Myrna Vep").length,12);
+assert.equal(filterCategory(central74,"family").length,6);
+assert.equal(central74.filter(e=>e.description.startsWith("Teaterkjelleren.")).length,6);
+assert.equal(central74.filter(e=>e.start.endsWith("+01:00")).length,23);
+assert.equal(central74.filter(e=>e.start.endsWith("+02:00")&&e.title==="Lys i første etasje").length,1);
+assert.equal(central74.filter(e=>e.source==="Ticketmaster").length,1);
+assert.ok(central74.every(e=>e.end===""));
+assert.equal(selectEvents(central74, new Date("2026-12-30T00:00:00Z"), ["centralteatret"]).length,24);
+
 // Legacy production baselines exclude new append-only intake; general parity above still tests every event.
 const original = canonical.filter(e=>!e.id.startsWith("evt_auto_"));
 const munch = original.filter(e => e.place_id === "munch_museet");
