@@ -21,3 +21,13 @@ test('unrelated place keeps the previous style and no feature source',async()=>{
 test('dedicated map loads real 73-vertex geometry and fits it',async()=>{let {api,maps,btns,note}=mock();assert.equal(await api.openPlace(place),true);let m=maps[0];assert.equal(m.o.style.sources['hg-place-river'].data.features[0].geometry.coordinates.length,73);m.fn();assert.ok(m.bounds);assert.match(note.textContent,/ikke en gangrute/);assert.equal(btns[2].hidden,false)});
 test('both line layers toggle together and other map gets no stale geometry',async()=>{let {api,maps,btns}=mock();await api.openPlace(place);btns[2].click();assert.equal(maps[0].visibility['hg-place-river-outline'],'none');assert.equal(maps[0].visibility['hg-place-river-line'],'none');btns[2].click();assert.equal(maps[0].visibility['hg-place-river-line'],'visible');api.close();assert.equal(maps[0].removed,true);assert.equal(api.getCurrentPlaceId(),'');await api.openPlace(other);assert.equal(maps[1].o.style.sources['hg-place-river'],undefined)});
 test('map preview file hash is correct',async()=>{const crypto=await import('node:crypto');const e=registry.places[place.id];const b=fs.readFileSync(new URL('../'+e.preview,import.meta.url));assert.equal(crypto.createHash('sha256').update(b).digest('hex'),e.previewSha256)});
+
+test('map cache chain retains established Lisboa/Pink Street terminal suffix',()=>{
+ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const index=read('index.html'),app=read('js/app.js'),loader=read('js/ui/place-card-status-surface.js');
+ assert.match(index,/js\/app\.js\?v=[^"]*lisboa-display-coordinate-v1[^"]*criciuma-header-pt-v1044-map-credit1-muzoo-v1077"/);
+ assert.match(index,/js\/app\.js\?v=[^"]*fossveien-river-v11[^"]*"/);
+ assert.match(app,/place-card-status-surface\.js\?v=[^"]*fossveien-river-v11"/);
+ assert.match(loader,/nature-detailed-map\.js\?v=[^"]*fossveien-river-v11"/);
+ assert.match(loader,/place-rounds-visual-collections\.js\?v=[^"]*fossveien-river-v11"/);
+});

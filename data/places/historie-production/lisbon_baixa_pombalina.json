@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_baixa_pombalina",
+  "placeFile": "data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_baixa_pombalina.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Baixa Pombalina er den regelmessige nedre byen mellom Tejo og Rossio, utviklet gjennom gjenoppbyggingen fra 1755.",
+    "placeRelationType": "historical_landscape",
+    "placeRelationStatement": "Rutenett, fasadeskjema, plasser og gatefunksjoner er stedlige spor etter planlegging og senere omforming.",
+    "temporalScope": {
+      "start": "1755",
+      "end": "2017",
+      "precision": "year",
+      "rationale": "1755 katastrofe, plan 1758 og senere bygge-, handels- og vernehistorie."
+    },
+    "sourceIds": [
+      "source_museum",
+      "source_unesco",
+      "source_heritage",
+      "source_streets"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Det historiske gatenettet viser hvordan en planlagt bystruktur får verdi og senere blir juridisk klassifisert som et større kulturminneområde.",
+      "caseIds": [
+        "case_baixa_reconstruction_plan",
+        "case_baixa_heritage_scope"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_museum",
+      "url": "https://baroqueart.museumwnf.org/database_item.php?id=monument%3BBAR%3Bpt%3BMon11%3B28%3Bpt",
+      "sourceLocation": "MWNF/CML, Historial, Descrição og Special features",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Dokumenterer katastrofen, seks planalternativer, Maia, dos Santos og Mardel samt monumentenes forskjellige dateringer og trerammeverk.",
+      "limitations": "Digital museumpresentasjon, ikke fullstendig så-bygget-dokumentasjon eller sikkerhetsattest."
+    },
+    {
+      "id": "source_unesco",
+      "url": "https://whc.unesco.org/en/tentativelists/6226/",
+      "sourceLocation": "UNESCO Tentative List 6226, Portugal, 2017",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Portugals tentative forslag beskriver 1758-plan, brannskiller, sanitærnett, eiendomsomfordeling og kulturhistorisk sammenheng.",
+      "limitations": "Tentativ kandidat, ikke innskrivning som verdensarv; påstander om absolutt forrang eller universell sikring ikke gjengitt."
+    },
+    {
+      "id": "source_heritage",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=10011325",
+      "sourceLocation": "Património Cultural 10011325, Proteção og Nota Histórico-Artística",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Nasjonal registrering av Lisboa Pombalina og utvidet kulturminneområde i 2012.",
+      "limitations": "Det større verneområdet er ikke identisk med den avgrensede nedre bydelen eller fysisk besøksanker."
+    },
+    {
+      "id": "source_streets",
+      "url": "https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planos_pormenor/baixa_pombalina/pecas_escritas/relatorio_anexos/pp_baixa_pombalina_relatorio_05_relatorio_setorial_carac_espaco_publico.pdf#page=39",
+      "sourceLocation": "CML, Caracterização do Espaço Público, 15.06.2009, printed pp5,38–39,50,52",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Dokumenterer 1760 navneregulering, Rua Augusta og daterte handelsfunksjoner.",
+      "limitations": "Direkte PDF403, originalens tekst gjennom dokumentvisning. Rapportens tilstand i 2009 er ikke dokumentasjon for dagens antall butikker eller trafikk."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_baixa_reconstruction_plan",
+      "claim": "Gjenoppbyggingen av Baixa omformet det ødelagte handels- og maktsentrum til et planlagt bymiljø med nye, sammenhengende byggeprinsipper.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1755",
+          "end": "1873",
+          "precision": "year",
+          "rationale": "1755 katastrofe, 1758 plan, 1760 gateordning, 1775 statue, 1873 bue."
+        },
+        "startPoint": "Katastrofen i 1755 ødela mye av det eldre elvenære sentrum.",
+        "endPoint": "Triumfbuen ble oppført i 1873, lenge etter planvedtaket.",
+        "breaks": [
+          "Seks alternative planer bestilt etter katastrofen.",
+          "Manuel da Maias forslag om ny monumental plass i desember 1755.",
+          "Godkjent plan 1758 og kongelig regulering av gatefunksjoner 1760."
+        ],
+        "continuities": [
+          "Rossio og det elvenære byrommet forble sentrale strukturer.",
+          "Handelsfunksjonen ble integrert i den nye bystrukturen."
+        ],
+        "sourceIds": [
+          "source_museum",
+          "source_unesco",
+          "source_streets",
+          "source_heritage"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Marquês de Pombal",
+          "roleOrInterest": "Bestilte alternativer og koordinerte gjenoppbyggingen.",
+          "powerPosition": "Statlig politisk beslutningsmakt.",
+          "sourceIds": [
+            "source_museum",
+            "source_heritage"
+          ]
+        },
+        {
+          "name": "Manuel da Maia",
+          "roleOrInterest": "Utformet forslag og byplan med Eugénio dos Santos.",
+          "powerPosition": "Militæringeniør med planansvar.",
+          "sourceIds": [
+            "source_museum"
+          ]
+        },
+        {
+          "name": "Eugénio dos Santos",
+          "roleOrInterest": "Deltok i utforming av rutenettet og monumentale byrom.",
+          "powerPosition": "Arkitekt- og ingeniørfaglig ansvar.",
+          "sourceIds": [
+            "source_museum"
+          ]
+        },
+        {
+          "name": "Carlos Mardel",
+          "roleOrInterest": "Deltok i fasadeskjema og de monumentale planene.",
+          "powerPosition": "Prosjekterende fagperson.",
+          "sourceIds": [
+            "source_museum"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Flere planforslag ble vurdert, og kongelig administrasjon organiserte eiendom og handelskorporasjoner. De tidlige monumentplanene ble ikke realisert fullt ut i sin første form.",
+        "sourceIds": [
+          "source_museum",
+          "source_unesco",
+          "source_streets",
+          "source_heritage"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_museum",
+          "source_unesco",
+          "source_streets",
+          "source_heritage"
+        ],
+        "comparison": "Museumsregistreringen daterer planalternativer og monumentene, mens UNESCO-forslaget beskriver strukturelle og administrative byggeprinsipper. Den kommunale byromsrapporten gir konkret gatenavn- og handelsbelegg.",
+        "contradictionsOrSilences": "Ingen av kildene dokumenterer alle enkeltbygningers opprinnelige utførelse, og planår er ikke ferdigstillelsesår.",
+        "conclusionLimits": "Bruk 1758 som planår; ikke påstå at alle bygg er jordskjelvsikre eller at alle var ferdigstilt samtidig."
+      },
+      "comparativeScale": {
+        "localFinding": "Det rettvinklede gatenettet, fasadeskjema og byrom kan leses som spor av planarbeidet.",
+        "widerContext": "Katastrofen, statsstyrt planlegging og bygningsteknikk inngår i opplysningstidens historie i Portugal.",
+        "scale": "national",
+        "sourceIds": [
+          "source_museum",
+          "source_unesco",
+          "source_streets",
+          "source_heritage"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Katastrofen utløste konkret bestilling av seks alternativer, og kildene dokumenterer en godkjent plan med omfordeling og nye tekniske rammer.",
+        "alternativeExplanations": [
+          "Statsadministrasjon og urban handel kan forklare funksjonell gateorganisering.",
+          "Sikkerhets- og sanitærhensyn kan forklare de nye byggeprinsippene."
+        ],
+        "uncertainty": "Grad av gjennomføring og sikkerhet i hvert nåværende bygg er ikke dokumentert.",
+        "sourceIds": [
+          "source_museum",
+          "source_unesco",
+          "source_streets",
+          "source_heritage"
+        ]
+      }
+    },
+    {
+      "id": "case_baixa_heritage_scope",
+      "claim": "Baixas kulturminneverdi består av et historisk bysystem, og den moderne vernede Lisboa Pombalina omfatter flere områder enn bare de nederste kvartalene.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1758",
+          "end": "2017",
+          "precision": "year",
+          "rationale": "1758 plan; handelshistorie; nasjonal klassifisering 1978 og utvidelse 2012; tentativ liste 2017."
+        },
+        "startPoint": "Den nye planen bandt handelsgater og monumentalrom sammen.",
+        "endPoint": "Portugal fremmet Lisboa Pombalina på UNESCOs tentative liste i 2017.",
+        "breaks": [
+          "Byrom og varehandel utviklet seg videre gjennom det 19. og 20. århundret.",
+          "Kulturminneområdet ble klassifisert i 1978 og utvidet i 2012."
+        ],
+        "continuities": [
+          "Det regulære gatenettet og samordnede fasader er del av kulturminneidentiteten.",
+          "Gate- og handelsnavn viser forbindelsen mellom plan og historisk bruk."
+        ],
+        "sourceIds": [
+          "source_museum",
+          "source_heritage",
+          "source_unesco",
+          "source_streets"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Portugisiske kulturminnemyndigheter",
+          "roleOrInterest": "Klassifiserte og senere utvidet det historiske området.",
+          "powerPosition": "Myndighet i kulturminneforvaltningen.",
+          "sourceIds": [
+            "source_heritage"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Dokumenterte byrom og handel i fagrapporten fra 2009.",
+          "powerPosition": "Kommunalt plan- og kunnskapsgrunnlag.",
+          "sourceIds": [
+            "source_streets"
+          ]
+        },
+        {
+          "name": "Portugal som statspart",
+          "roleOrInterest": "Sendte inn Lisboa Pombalina på tentativ liste.",
+          "powerPosition": "Ansvarlig for tentativ nominasjonsinnmelding.",
+          "sourceIds": [
+            "source_unesco"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Kulturminneavgrensningen omfatter mer enn ett gatebilde og mer enn den nederste bydelen. Dagens bruk må ikke utledes fra historiske oversikter alene.",
+        "sourceIds": [
+          "source_museum",
+          "source_heritage",
+          "source_unesco",
+          "source_streets"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_museum",
+          "source_heritage",
+          "source_unesco",
+          "source_streets"
+        ],
+        "comparison": "Den nasjonale verneoversikten fastslår juridisk omfang, UNESCO-forslaget har en annen formell status, og kommunens rapport beskriver byrom og handelsbruk på en datert måte.",
+        "contradictionsOrSilences": "Den tentative listen er ikke verdensarvinnskrivning. Ingen aktuell total handelsundersøkelse i kildene.",
+        "conclusionLimits": "Skill Baixa fra større Lisboa Pombalina og tentativ liste fra innskrevet verdensarv; ingen adgangs- eller GPS-konklusjon."
+      },
+      "comparativeScale": {
+        "localFinding": "Kulturminnet viser koblingen mellom gatenett, fasader, politisk historie og handel.",
+        "widerContext": "Vern av en sammenhengende bystruktur kan sammenlignes med vern av enkeltbygninger uten å blande avgrensninger.",
+        "scale": "national",
+        "sourceIds": [
+          "source_museum",
+          "source_heritage",
+          "source_unesco",
+          "source_streets"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Den juridiske utvidelsen dokumenterer hvilken sammenheng kulturminnemyndighetene ønsket å verne, men viser ikke at alle senere tiltak er gjennomført.",
+        "alternativeExplanations": [
+          "Et bymiljø kan vurderes gjennom historisk form og helhet.",
+          "Forvaltningsplaner kan også vurdere nye handelsfunksjoner og faktisk bruk."
+        ],
+        "uncertainty": "Ingen ny tilstandsundersøkelse eller fysisk tilgangskontroll.",
+        "sourceIds": [
+          "source_museum",
+          "source_heritage",
+          "source_unesco",
+          "source_streets"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Det regelmessige bymiljøet på hver side av Rua Augusta har senere endringer, men er et stedlig historisk planverk dokumentert av nasjonale og kommunale kilder.",
+    "originalSiteRelationship": "Dette er det historiske strøkets eksisterende bystruktur, ikke en ny rekonstruert stedspost eller besøksinngang.",
+    "sourceIds": [
+      "source_museum",
+      "source_unesco",
+      "source_heritage",
+      "source_streets"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset stedstekst, foto, historisk case og readiness; ingen ny aktiv quiz."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eldre Story-ID og 1758 planår beholdt, kildelinker og detaljer presisert. Ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID bevart, ingen ny episode."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke cases med kilder, skille 1755/1758 og tentative UNESCO-status; GPS uendret."
+  }
+}

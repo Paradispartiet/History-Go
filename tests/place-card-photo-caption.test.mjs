@@ -110,3 +110,68 @@ for (const [place,field,license,terms] of [
   assert.equal(viewerCredit(place,field,'https://history.invalid/other.webp'),null);
  });
 }
+
+// Source-verified Lisbon bridge original: CC BY 4.0, distinct from BY-SA 4.0.
+const lisbonBridge=JSON.parse(fs.readFileSync('data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_ponte_25_de_abril.json','utf8'));
+test('CC BY 4.0 documentary original exposes exact licence terms, and rejects mismatched provenance',()=>{
+ const meta=lisbonBridge.imageMeta;
+ assert.equal(meta.license,'CC BY 4.0');
+ const c=viewerCredit(lisbonBridge);
+ assert.ok(c);
+ assert.equal(c.source,new URL(meta.sourcePage).href);
+ assert.equal(c.licenseUrl,'https://creativecommons.org/licenses/by/4.0/');
+ assert.equal(c.license,meta.license);
+ assert.equal(c.transformation,meta.transformation);
+ for(const patch of [
+  {licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
+  {licenseUrl:'https://creativecommons.org/licenses/by/4.0/?fake=1'},
+  {sourcePage:'https://commons.wikimedia.org.evil.example/wiki/File:Fake.jpg'},
+  {sourcePage:meta.sourcePage+'?fake=1'},
+  {assetType:'illustration'}, {creator:''}, {credit:'unrelated'}, {transformation:''}
+ ]) assert.equal(viewerCredit({...lisbonBridge,imageMeta:{...meta,...patch}}),null,JSON.stringify(patch));
+ assert.equal(viewerCredit(lisbonBridge,'image','https://history.invalid/other.webp'),null);
+});
+
+// Verified original in Jardim do Príncipe Real: CC BY 3.0, not BY-SA 3.0.
+const lisbonPrincipe = JSON.parse(fs.readFileSync('data/places/natur/europe/portugal/lisbon/places_lisbon_natur/lisbon_jardim_do_principe_real.json','utf8'));
+test('CC BY 3.0 original must expose exact terms and reject mismatched attribution',()=>{
+ const meta=lisbonPrincipe.frontImageMeta;
+ assert.equal(meta.license,'CC BY 3.0');
+ assert.equal(meta.licenseUrl,'https://creativecommons.org/licenses/by/3.0/');
+ const c=viewerCredit(lisbonPrincipe,'frontImage');
+ assert.ok(c,'Missing exact CC BY 3.0 original and licence links');
+ assert.equal(c.source,new URL(meta.sourcePage).href);
+ assert.equal(c.licenseUrl,meta.licenseUrl);
+ assert.equal(c.license,meta.license);
+ assert.equal(c.transformation,meta.transformation);
+ for (const patch of [
+   {licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
+   {licenseUrl:meta.licenseUrl+'?fake=1'},
+   {sourcePage:'https://commons.wikimedia.org.evil.example/wiki/File:Fake.jpg'},
+   {sourcePage:meta.sourcePage+'?fake=1'}, {assetType:'illustration'},
+   {creator:''}, {credit:'unrelated'}, {transformation:''}
+ ]) assert.equal(viewerCredit({...lisbonPrincipe,frontImageMeta:{...meta,...patch}},'frontImage'),null,JSON.stringify(patch));
+ assert.equal(viewerCredit(lisbonPrincipe,'frontImage','https://history.invalid/other.webp'),null);
+});
+
+// Verified Camões portrait (Haydn Blackey), distinct exact CC BY-SA 2.0 terms.
+const lisbonCamoes = JSON.parse(fs.readFileSync('data/places/litteratur/europe/portugal/lisbon/places_lisbon_litteratur/lisbon_praca_luis_de_camoes.json','utf8'));
+test('CC BY-SA 2.0 original exposes exact licence terms and rejects mismatched attribution',()=>{
+ const meta=lisbonCamoes.frontImageMeta;
+ assert.equal(meta.license,'CC BY-SA 2.0');
+ assert.equal(meta.licenseUrl,'https://creativecommons.org/licenses/by-sa/2.0/');
+ const c=viewerCredit(lisbonCamoes,'frontImage');
+ assert.ok(c,'Missing exact CC BY-SA 2.0 original and licence links');
+ assert.equal(c.source,new URL(meta.sourcePage).href);
+ assert.equal(c.licenseUrl,meta.licenseUrl);
+ assert.equal(c.license,meta.license);
+ assert.equal(c.transformation,meta.transformation);
+ for(const patch of [
+   {licenseUrl:'https://creativecommons.org/licenses/by/2.0/'},
+   {licenseUrl:meta.licenseUrl+'?fake=1'},
+   {sourcePage:'https://commons.wikimedia.org.evil.example/wiki/File:Fake.jpg'},
+   {sourcePage:meta.sourcePage+'?fake=1'}, {assetType:'illustration'},
+   {creator:''}, {credit:'unrelated'}, {transformation:''}
+ ]) assert.equal(viewerCredit({...lisbonCamoes,frontImageMeta:{...meta,...patch}},'frontImage'),null,JSON.stringify(patch));
+ assert.equal(viewerCredit(lisbonCamoes,'frontImage','https://history.invalid/other.webp'),null);
+});

@@ -199,5 +199,17 @@
     "total": 25,
     "conclusion": "Pending full-app, mandatory CI and WebKit; not final approved."
   },
-  "source_backup": "https://drive.google.com/file/d/1cw45xosrwA9lnENU6HIWUMwRhdKZ4Yym/view"
+  "source_backup": "https://drive.google.com/file/d/1cw45xosrwA9lnENU6HIWUMwRhdKZ4Yym/view",
+  "v12_repair": {
+    "prior_head": "fb007253cd357aba3d2712abe243695f0f60808c",
+    "fresh_main": "434cd62a6e10cad72cbd91e4ff4e76c5b61f88ea",
+    "prior_ci": {
+      "success": 26,
+      "failure": 2,
+      "cancelled": 1
+    },
+    "root_cause": "Both TypeScript guard and Place-open payloads failed tests/lisboa-map-display-coordinate.test.mjs, terminal cache suffix assertion in index.html. Moved new token before stable terminal suffix. Existing test unchanged. New focused guard checks complete cache chain. Unrelated cancelled workflow not treated as pass.",
+    "evidence": "8/8 focused node tests; previous browser fixture 18/18 unchanged actual map/loader input. Full fresh-head CI pending.",
+    "fresh_main_check": "All five modified base blobs unchanged; four added paths absent. Original PR preserved, no unrelated tree changes."
+  }
 }

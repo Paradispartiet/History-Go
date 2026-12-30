@@ -1,0 +1,430 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_castelo_de_sao_jorge",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_castelo_de_sao_jorge.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Castelo de São Jorge er et lagdelt monument med festning, palassruiner, arkeologiske bosetningsspor og bymurer.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "De fysiske sporene består av strukturer og rekonstruert murverk på høyden; de representerer ikke en uendret borg fra 1147.",
+    "temporalScope": {
+      "start": "600-tallet f.v.t.",
+      "end": "2010",
+      "precision": "period",
+      "rationale": "Bosetning og keramikk, islamsk citadell, 1147 erobring, senere gotisk borg og formidling."
+    },
+    "sourceIds": [
+      "source_castle_history",
+      "source_castle_fort",
+      "source_castle_arch",
+      "source_castle_paper",
+      "source_castle_register",
+      "source_castle_monument",
+      "source_castle_brochure"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kongemakt_kirke_konflikt",
+      "siteSpecificRationale": "Erobringen, senere kongelig borgbygging og større ringmur viser hvordan kongemakt og kontroll av sted ble omformet.",
+      "caseIds": [
+        "case_castelo_citadel_layers"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Vern fra 1910, 1938–1940 restaurering og utgravninger viser flere former for kulturminnebevaring.",
+      "caseIds": [
+        "case_castelo_restoration_memory"
+      ]
+    },
+    {
+      "emneId": "em_his_nasjonal_identitet_fortellinger",
+      "siteSpecificRationale": "Moderne rekonstruksjon og kulturminneformidling synliggjør hvordan et monument kan bære en fortolkning av middelalderen.",
+      "caseIds": [
+        "case_castelo_restoration_memory"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Jernalderbosetning, islamske boliger, gotisk borg og nyere militære og museale lag dokumenterer ulike perioder på samme sted.",
+      "caseIds": [
+        "case_castelo_citadel_layers",
+        "case_castelo_restoration_memory"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_castle_history",
+      "url": "https://castelodesaojorge.pt/en/castle/national-monument/history/origins-and-development/",
+      "sourceLocation": "Origins and Development: usikker tidlig borg; 985; Afonso III/Dinis; militærbruk; 1755.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Monumentforvalterens faglige historieside, faktisk HTTP 200.",
+      "limitations": "Tidlige romerske strukturer og islamsk borggeometri er ikke endelig dokumentert."
+    },
+    {
+      "id": "source_castle_fort",
+      "url": "https://castelodesaojorge.pt/en/castle/national-monument/the-castelo-de-sao-jorge/",
+      "sourceLocation": "The Castelo de São Jorge: gotisk form, våpengårder, 1373.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Monumentforvalterens presentasjon av befestningen, faktisk HTTP 200.",
+      "limitations": "Ikke en undersøkelse av originaliteten til hvert murparti eller fysisk adgang."
+    },
+    {
+      "id": "source_castle_arch",
+      "url": "https://castelodesaojorge.pt/en/castle/archaeology/archaeological-centre/",
+      "sourceLocation": "Iron Age og Islamic Houses: keramikk, gårdsrom, lager og sanitær.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Monumentforvalterens presentasjon av arkeologien, faktisk HTTP 200.",
+      "limitations": "Jernalderens bosetning må ikke forveksles med selve middelalderborgen."
+    },
+    {
+      "id": "source_castle_paper",
+      "url": "https://museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_13/Vol_64_65/16_AH_vol64-65.pdf#page=3",
+      "sourceLocation": "Gaspar, Gomes, Oliveira og Serra, Arqueologia & História 64/65, s. 203–209: 1996 utgravninger, jernalder, muslimsk bykvarter, formidling.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Fagartikkel av DGPC- og EGEAC-forskere med faktisk PDF, SHA256 ea3b970ec29ca06055ff77304c35952eb78a1670855a13166fb52417888ef3e7.",
+      "limitations": "Artikkelens trykkfeil 1775 for jordskjelv brukes ikke; kildene fastslår ikke eksakt tidlig borggeometri."
+    },
+    {
+      "id": "source_castle_register",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70523",
+      "sourceLocation": "Património Cultural 70523: historisk-kunstnerisk note, kristen ombygging, Fernando og moderne rekonstruksjon.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Nasjonalt kulturminneregister, faktisk HTTP 200.",
+      "limitations": "Registrert verneverdi er ikke bevis for eksakt alder til hver mur eller nåværende besøksinngang."
+    },
+    {
+      "id": "source_castle_monument",
+      "url": "https://castelodesaojorge.pt/en/castle/national-monument/",
+      "sourceLocation": "National Monument: vernedekret, kompleks og forvaltning.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Monumentets gjeldende institusjonelle presentasjon, faktisk HTTP 200.",
+      "limitations": "Digital presentasjon, ingen fysisk tilstandsvurdering eller adgangskontroll."
+    },
+    {
+      "id": "source_castle_brochure",
+      "url": "https://egeac.pt/wp-content/uploads/2021/01/folheto-csj-eng.pdf",
+      "sourceLocation": "EGEAC brosjyre s.1–2: citadellets deler, 1147, 1938–1940 og Piranesi-pris.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Offisiell EGEAC-formidling, faktisk PDF, SHA256 9bf4f8ae71d964cca0e821c2ee354b1e36d5cbc297166e5be2d8063029de6d5c.",
+      "limitations": "Brosjyren omtaler besøksformidling, men brukes her ikke for aktuell adgang, arealmåling eller navigasjon."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_castelo_citadel_layers",
+      "claim": "Utgravingene viser flere bosetningsfaser på høyden, mens den kjente gotiske borgformen må skilles fra den tidligere islamske byen og erobringen i 1147.",
+      "temporalSequence": {
+        "scope": {
+          "start": "600-tallet f.v.t.",
+          "end": "1373",
+          "precision": "period",
+          "rationale": "Arkeologisk bosetning, 985 bymur, 1147 erobring, Afonso III og Dinis, 1373 ny bymur."
+        },
+        "startPoint": "Jernalderens bolig- og keramikkspor på høyden.",
+        "endPoint": "Fernando satte i gang en utvidet bymur i 1373.",
+        "breaks": [
+          "Innskrift i 985 dokumenterer befestet by.",
+          "Erobringen i 1147 og gotisk ombygging under Afonso III og Dinis.",
+          "Fernando igangsatte større ringmur for ekspanderende by."
+        ],
+        "continuities": [
+          "Høydens beliggenhet og utsyn.",
+          "Lagdelt boligbruk og murstruktur innenfor det historiske citadellet."
+        ],
+        "sourceIds": [
+          "source_castle_history",
+          "source_castle_fort",
+          "source_castle_arch",
+          "source_castle_paper",
+          "source_castle_register",
+          "source_castle_brochure"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Almanzor",
+          "roleOrInterest": "Knyttes til byggearbeid i innskriften fra 985.",
+          "powerPosition": "Politisk og militær makt i det islamske Iberia.",
+          "sourceIds": [
+            "source_castle_history"
+          ]
+        },
+        {
+          "name": "Afonso Henriques",
+          "roleOrInterest": "Inntok Lisboa med korsfarerstøtte i 1147.",
+          "powerPosition": "Portugisisk kongemakt i erobringen.",
+          "sourceIds": [
+            "source_castle_brochure"
+          ]
+        },
+        {
+          "name": "Afonso III og Dinis",
+          "roleOrInterest": "Monumentforvalter knytter borgens gotiske ombygging til deres regjeringstid.",
+          "powerPosition": "Kongelig myndighet og byggeinitiativ.",
+          "sourceIds": [
+            "source_castle_history",
+            "source_castle_fort"
+          ]
+        },
+        {
+          "name": "Fernando",
+          "roleOrInterest": "Igangsatte den større bymuren i 1373.",
+          "powerPosition": "Kongelig planlegging av byens befestning.",
+          "sourceIds": [
+            "source_castle_fort"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Den islamske byen og erobringen dokumenteres av skriftlige spor; ombyggingen av befestningen etter 1147 gir stedlig materiale for hvordan kontrollen av byen ble endret.",
+        "sourceIds": [
+          "source_castle_history",
+          "source_castle_fort",
+          "source_castle_arch",
+          "source_castle_paper",
+          "source_castle_register",
+          "source_castle_brochure"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_castle_history",
+          "source_castle_fort",
+          "source_castle_arch",
+          "source_castle_paper",
+          "source_castle_register",
+          "source_castle_brochure"
+        ],
+        "comparison": "Fagartikkelens utgravde jernalder- og boligstrukturer sammenholdes med monumenthistorikkens innskrift og usikre borgreferanser, og kulturminneregisterets gotiske plan.",
+        "contradictionsOrSilences": "En bymur fra islamsk tid er ikke bevis for at dagens borg var etablert i samme form. Presis opprinnelig borgplan er ikke kjent.",
+        "conclusionLimits": "Skill bosetning, citadell, bymur og senere borg; ingen eksakt dato for en uforandret borg."
+      },
+      "comparativeScale": {
+        "localFinding": "I den fysiske høyden kan arkeologiske boliger og gotisk murverk fortelle om forskjellige perioder.",
+        "widerContext": "Stedet viser omforming av politisk og religiøs makt i middelalderens Portugal.",
+        "scale": "national",
+        "sourceIds": [
+          "source_castle_history",
+          "source_castle_fort",
+          "source_castle_arch",
+          "source_castle_paper",
+          "source_castle_register",
+          "source_castle_brochure"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Erobringen i 1147 og kongelig byggevirksomhet er dokumentert; utvidelsen i 1373 knyttes eksplisitt til byens vekst. Ingen monokausal forklaring på hele middelalderanlegget.",
+        "alternativeExplanations": [
+          "Høyden, vann og utsyn bidro til den tidlige bosettingen.",
+          "Forskjellige militære og administrative behov kan forklare senere ombygginger."
+        ],
+        "uncertainty": "Uklar tidlig borgform, romersk arealbruk og grad av originalitet i nåværende murverk.",
+        "sourceIds": [
+          "source_castle_history",
+          "source_castle_fort",
+          "source_castle_arch",
+          "source_castle_paper",
+          "source_castle_register",
+          "source_castle_brochure"
+        ]
+      }
+    },
+    {
+      "id": "case_castelo_restoration_memory",
+      "claim": "Moderne restaurering og arkeologi har gjort synlige, men selektivt formidlede historiske lag til del av et vernet monument.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1580",
+          "end": "2010",
+          "precision": "period",
+          "rationale": "Militærbruk, 1755 skader, 1910 vern, 1938–1940 restaurering, 1996 utgravinger og moderne formidling."
+        },
+        "startPoint": "Etter 1580 fikk borgen militære og andre funksjoner.",
+        "endPoint": "Arkeologisk formidlingsprosjekt fikk Piranesi-pris i 2010.",
+        "breaks": [
+          "Jordskjelvskader og militærbase etter 1755.",
+          "Vern i 1910 og restaurering 1938–1940 med fjerning av militærbygninger.",
+          "Utgraving fra 1996 og oppgivelse av planlagt parkeringsanlegg i Praça Nova."
+        ],
+        "continuities": [
+          "Høyden og murstrukturen er et fortsatt historisk sted.",
+          "De arkeologiske funnene formidler hverdagsliv før den kristne erobringen."
+        ],
+        "sourceIds": [
+          "source_castle_history",
+          "source_castle_register",
+          "source_castle_monument",
+          "source_castle_paper",
+          "source_castle_brochure"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Portugisiske kulturminnemyndigheter",
+          "roleOrInterest": "Klassifiserte monumentet og dokumenterer rekonstruksjonen.",
+          "powerPosition": "Statlig kulturminneforvaltning.",
+          "sourceIds": [
+            "source_castle_register",
+            "source_castle_monument"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Utviklet det integrerte prosjektet der funnene stoppet en parkeringsplan.",
+          "powerPosition": "Kommunal planmyndighet.",
+          "sourceIds": [
+            "source_castle_paper"
+          ]
+        },
+        {
+          "name": "João Luís Carrilho da Graça",
+          "roleOrInterest": "Utformet formidlingen av arkeologiske rester.",
+          "powerPosition": "Arkitektfaglig ansvar for musealisering.",
+          "sourceIds": [
+            "source_castle_paper",
+            "source_castle_brochure"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Funnene under parkeringsplanleggingen viste en konflikt mellom nytt byromstiltak og bevaring; prosjektet ble oppgitt da ruinenes betydning var kjent.",
+        "sourceIds": [
+          "source_castle_history",
+          "source_castle_register",
+          "source_castle_monument",
+          "source_castle_paper",
+          "source_castle_brochure"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_castle_history",
+          "source_castle_register",
+          "source_castle_monument",
+          "source_castle_paper",
+          "source_castle_brochure"
+        ],
+        "comparison": "Kulturminneregisteret framhever modernitet i rekonstruksjonen, institusjonens historikk daterer militærbruk og restaurering, mens arkeologisk fagartikkel dokumenterer utgravninger og musealisering.",
+        "contradictionsOrSilences": "Ikke alle restaurerte partier er opprinnelige; den såkalte middelalderformen er delvis rekonstruert. Fagartikkelen har en åpenbar feilår for jordskjelvet, som ikke brukes.",
+        "conclusionLimits": "Ikke bland musealisering med selve opprinnelige borgens funksjon, eller formidling med fysisk tilgang."
+      },
+      "comparativeScale": {
+        "localFinding": "Dagens murer, palassruiner og utgravninger rommer både dokumentert gammelt materiale og restaurert utforming.",
+        "widerContext": "Vern, identitetsbygging og arkeologisk kunnskap kan endre måten et nasjonalt monument presenteres på.",
+        "scale": "national",
+        "sourceIds": [
+          "source_castle_history",
+          "source_castle_register",
+          "source_castle_monument",
+          "source_castle_paper",
+          "source_castle_brochure"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Utgravningene førte ifølge fagartikkelen til oppgivelse av en planlagt parkeringsplass og senere musealisering; vi påstår ikke at samme årsak forklarer den eldre rekonstruksjonen.",
+        "alternativeExplanations": [
+          "Restaureringsideal og politisk minnebruk kan ha påvirket den valgte formen.",
+          "Kulturminneforvaltning og arkeologiske funn kan ha gitt andre senere prioriteringer."
+        ],
+        "uncertainty": "Ingen måling av hele anleggets opprinnelige murverk, eller besøksinngang.",
+        "sourceIds": [
+          "source_castle_history",
+          "source_castle_register",
+          "source_castle_monument",
+          "source_castle_paper",
+          "source_castle_brochure"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Det eksisterende monumentet omfatter både bevarte spor og rekonstruert murverk med synlige og formidlede historiske lag.",
+    "originalSiteRelationship": "Fysisk historisk sted med endret befestning og musealisert arkeologi, ikke en kopi av hele den islamske borgen.",
+    "sourceIds": [
+      "source_castle_register",
+      "source_castle_monument",
+      "source_castle_fort",
+      "source_castle_paper"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende 1147-episode er gjennomgått. Den dokumenterer erobringen, ikke bevis for nåværende borgform. Historisk arkeologi og restaurering presisert, ingen aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, koblinger og episode bevart, og påstander gjennomgått. Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og fire språk. Ingen fysisk tilgang, GPS, aktiv quiz eller ny kronologi påstås."
+  }
+}

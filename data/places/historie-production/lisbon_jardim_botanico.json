@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_jardim_botanico",
+  "placeFile": "data/places/natur/europe/portugal/lisbon/places_lisbon_natur/lisbon_jardim_botanico.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Jardim Botânico de Lisboa er et vitenskapelig hageanlegg ved tidligere Escola Politécnica, påbegynt1873, åpnet1878, videreutviklet og vernet som nasjonalmonument2010.",
+    "placeRelationType": "historical_landscape",
+    "placeRelationStatement": "Den dokumenterte anleggelsen, museets bygninger og de levende plantesamlingene knytter stedet til universitetets tidligere undervisningsmiljø. Ikke påstand om fysisk besøksinngang.",
+    "temporalScope": {
+      "start": "1843",
+      "end": "2021",
+      "precision": "year",
+      "rationale": "Utkast1843, arbeid1873, åpning1878, endret planteorganisering1930–40, vern2010, tresamling2021."
+    },
+    "sourceIds": [
+      "source_botanic_research",
+      "source_botanic_univ",
+      "source_botanic_museum",
+      "source_botanic_building"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "Skolens vitenskapelige undervisningsformål, etableringsfaser og dokumenterte fagpersoner belyser utvikling av en offentlig kunnskapsinstitusjon.",
+      "caseIds": [
+        "case_botanico_institusjon"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Daterte endringer i plantesamlingen og nasjonalmonumentvernet for hage og vitenskapsbygninger viser levende kulturarv og kildekritikk.",
+      "caseIds": [
+        "case_botanico_vern_samlinger"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_botanic_research",
+      "url": "https://www.mdpi.com/2223-7747/10/7/1367",
+      "sourceLocation": "Natural and Historical Heritage of the Lisbon Botanical Gardens, Plants 2021 10(7)1367, §2.1.2, 2.2, 4.1.2",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Forskningsartikkelen dokumenterer historiske etableringsfaser, gartnere og planteorganisering, samt egne daterte data om tresamlingene.",
+      "limitations": "Studien registrerer tresamlinger i et avgrenset tidsrom; den gir ikke et nøyaktig nåværende artsinventar eller besøksanker."
+    },
+    {
+      "id": "source_botanic_univ",
+      "url": "https://www.ulisboa.pt/patrimonio/jardim-botanico-de-lisboa",
+      "sourceLocation": "Universitetets stedsside, historikk, samlinger og klassifisering",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Universitetets egen beskrivelse av forvaltning, arbeid påbegynt1873, åpning1878, mikroklima, samlinger og nasjonalmonument2010.",
+      "limitations": "Oppgir ikke et historisk fullstendig innkjøpsregister; oppgitte samlingstall er ikke det samme som et nytt feltinventar."
+    },
+    {
+      "id": "source_botanic_museum",
+      "url": "https://sharinghistory.museumwnf.org/database_item.php?ch=14&id=monuments%3BAWE%3Bpt%3B8%3Ben",
+      "sourceLocation": "Catarina Teixeira og David Felismino, Museu Nacional de História Natural e da Ciência, Lisbon Botanical Garden",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museumsforfatterne identifiserer den botaniske hagen, dens institusjonstilhørighet og Goëze/Daveaus ulike hagedeler.",
+      "limitations": "Oversiktsbeskrivelse, ikke detaljert måling av empiriske endringer i flora eller et fysisk besøksanker."
+    },
+    {
+      "id": "source_botanic_building",
+      "url": "https://www.ulisboa.pt/patrimonio/nucleo-principal-da-antiga-escola-politecnica",
+      "sourceLocation": "Universitetets kulturminneside om tidligere Escola Politécnica",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-29",
+      "temporalCoverage": "current",
+      "provenance": "Universitetets egen beskrivelse av den tilknyttede skolen og overgangen til dagens museumsinstitusjon.",
+      "limitations": "Bygningshistorien alene dokumenterer ikke alle daglige undervisningsaktiviteter i hagen."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_botanico_institusjon",
+      "claim": "Hagen ble etablert som et vitenskapelig undervisningsanlegg ved Escola Politécnica, med plantearbeid fra 1873 og åpning i 1878, etter at undervisningen tidligere hadde benyttet hagen i Ajuda.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1843",
+          "end": "1909",
+          "precision": "year",
+          "rationale": "Utkast1843, plantearbeid1873, åpning1878 og videre samlingsutvikling fram til1909."
+        },
+        "startPoint": "1843 utkast til regulering.",
+        "endPoint": "Cayeux videreførte planteutviklingen fra1892 til1909.",
+        "breaks": [
+          "Den tidligere hagen i Ajuda inngikk i undervisningen.",
+          "Plantingen ved Escola Politécnica begynte1873, åpning1878.",
+          "Goëze og Daveau fikk ulike oppgaver ved oppbyggingen."
+        ],
+        "continuities": [
+          "Vitenskapelig undervisning og levende samlinger knyttet institusjonen til det botaniske landskapet.",
+          "Hagen fortsatte å utvikles etter åpningen."
+        ],
+        "sourceIds": [
+          "source_botanic_research",
+          "source_botanic_univ",
+          "source_botanic_museum",
+          "source_botanic_building"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Conde de Ficalho og Andrade Corvo",
+          "roleOrInterest": "Undervisere og initiativtakere til plantingen fra1873.",
+          "powerPosition": "Institusjonell faglig rolle ved Escola Politécnica.",
+          "sourceIds": [
+            "source_botanic_research",
+            "source_botanic_univ"
+          ]
+        },
+        {
+          "name": "Edmund Goëze og Jules Daveau",
+          "roleOrInterest": "Organiserte respektive plantesamlingen Classe og Arboretum.",
+          "powerPosition": "Faglig forvaltning av botanisk samling og anlegg.",
+          "sourceIds": [
+            "source_botanic_research",
+            "source_botanic_museum"
+          ]
+        },
+        {
+          "name": "Henri Cayeux",
+          "roleOrInterest": "Videreutviklet planter og dyrkingsvarianter fra1892 til1909.",
+          "powerPosition": "Vitenskapelig og gartnerfaglig utviklingsrolle.",
+          "sourceIds": [
+            "source_botanic_research"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Et tidligere undervisningsopplegg ved Ajuda ble erstattet av en egen institusjonell hage ved skolen. Skaffingen av planter gjennom historiske nettverk må leses i sin samtidige koloniale og vitenskapelige sammenheng, ikke som et nøytralt naturfenomen.",
+        "sourceIds": [
+          "source_botanic_research",
+          "source_botanic_univ",
+          "source_botanic_museum",
+          "source_botanic_building"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_botanic_research",
+          "source_botanic_univ",
+          "source_botanic_museum",
+          "source_botanic_building"
+        ],
+        "comparison": "Universitetets egen stedsside skiller arbeid1873 og åpning1878; forskningsartikkelens historiske gjennomgang gir det tidligere utkastet og gartnernes ulike oppgaver, som også museumsteksten underbygger.",
+        "contradictionsOrSilences": "Kildene dekker ulike sider av institusjonen, men gir ikke fullstendig innkjøps- eller donorregister. At 1873 og 1878 omtales som etableringsår i ulike kontekster er ikke nødvendigvis en motstrid.",
+        "conclusionLimits": "Behold 1873 som dokumentert start for arbeidet og skille dette fra åpningen i1878. Ikke angi en bestemt enkelt motivasjon for alle planteanskaffelser."
+      },
+      "comparativeScale": {
+        "localFinding": "Hageanlegget ved den tidligere polytekniske skolen representerer et konkret vitenskapelig undervisningsmiljø.",
+        "widerContext": "Hagens dokumenterte utvikling viser hvordan universitetsinstitusjoner bygget levende samlinger som kunnskapsressurser med historiske internasjonale forbindelser.",
+        "scale": "national",
+        "sourceIds": [
+          "source_botanic_research",
+          "source_botanic_univ",
+          "source_botanic_museum",
+          "source_botanic_building"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene dokumenterer undervisningsformålet, behovet for et eget anlegg og konkrete aktører; de er ikke et komplett kausalt regnskap over alle kulturelle og økonomiske forhold.",
+        "alternativeExplanations": [
+          "Hagens utforming kan undersøkes som gartnerfaglig og landskapsarkitektonisk prosjekt.",
+          "Planteanskaffelser kan ha både undervisnings-, forsknings- og estetiske formål."
+        ],
+        "uncertainty": "Ingen full dokumentasjon av enkelte plantetransporter, individuelle arbeidsforhold eller dagens adgang.",
+        "sourceIds": [
+          "source_botanic_research",
+          "source_botanic_univ",
+          "source_botanic_museum",
+          "source_botanic_building"
+        ]
+      }
+    },
+    {
+      "id": "case_botanico_vern_samlinger",
+      "claim": "Det historiske hageanlegget har endret den faglige organiseringen av de levende samlingene, og det nasjonale vernet fra 2010 omfatter også vitenskapsbyggene.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1930",
+          "end": "2021",
+          "precision": "year",
+          "rationale": "Endret planteordning sent1930-tall/tidlig1940-tall, nasjonalmonument2010, datert studie2021."
+        },
+        "startPoint": "Ruy Telles Palhinha endret den opprinnelige systematiske planteordningen.",
+        "endPoint": "Forskningsstudie publisert2021 registrerte tresamlingens taxa.",
+        "breaks": [
+          "Omorganisering av øvre del i økologisk relaterte grupper.",
+          "Nasjonalmonumentstatus2010 knyttet til både hage og bygninger.",
+          "2021-studien registrerer 334 taxa i hagens tresamlinger."
+        ],
+        "continuities": [
+          "Den øvre delen Classe og arboretet i skråningen er fortsatt identifiserte hoveddeler i kildene.",
+          "Levende samlinger og vitenskapelig kunnskapsformidling fortsatte som sentrale funksjoner."
+        ],
+        "sourceIds": [
+          "source_botanic_research",
+          "source_botanic_univ",
+          "source_botanic_museum",
+          "source_botanic_building"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Ruy Telles Palhinha",
+          "roleOrInterest": "Direktør knyttet til omorganisering av plantesamlingen sent1930-/tidlig1940-tall.",
+          "powerPosition": "Faglig styringsrolle for samlingene.",
+          "sourceIds": [
+            "source_botanic_research"
+          ]
+        },
+        {
+          "name": "Universitetet i Lisboa / MUHNAC",
+          "roleOrInterest": "Forvalter hage og vitenskapelige samlinger.",
+          "powerPosition": "Institusjonell forvaltning og dokumentasjon.",
+          "sourceIds": [
+            "source_botanic_univ",
+            "source_botanic_museum",
+            "source_botanic_building"
+          ]
+        },
+        {
+          "name": "Portugisiske kulturminnemyndigheter",
+          "roleOrInterest": "Klassifisering som nasjonalmonument2010.",
+          "powerPosition": "Statlig verneautoritet.",
+          "sourceIds": [
+            "source_botanic_univ",
+            "source_botanic_research"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Vern av et levende kulturlandskap kan omfatte både endring og kontinuitet, ikke bare en uforanderlig samling. Daterte artsdata må skille fra beskyttelsen av bygningsmiljøet.",
+        "sourceIds": [
+          "source_botanic_research",
+          "source_botanic_univ",
+          "source_botanic_museum",
+          "source_botanic_building"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_botanic_research",
+          "source_botanic_univ",
+          "source_botanic_museum",
+          "source_botanic_building"
+        ],
+        "comparison": "Forskningsartikkelen dokumenterer den historiske omorganiseringen, anleggets hoveddeler og et datert treinventar; universitetet dokumenterer vernet og tilknyttede bygg. Museumsteksten underbygger historiske anleggsdeler.",
+        "contradictionsOrSilences": "334 taxa i tresamlingen er ikke antall arter av alle planter eller presis nåværende beholdning. Omfanget av alle individuelle endringer er ikke dokumentert i disse kildene.",
+        "conclusionLimits": "Formidle vitenskapelig og materiell kulturarv, daterte forskningsresultater og graden av dokumentert endring, ikke spekulativ nåværende artstilstedeværelse."
+      },
+      "comparativeScale": {
+        "localFinding": "Skråningen, plantesamlinger, herbarium, veksthus og historisk observatorium er sammenknyttede kulturminneelementer i universitetets beskrivelse.",
+        "widerContext": "Det lokale anlegget illustrerer hvordan levende vitenskapelige samlinger og vernet bygningsarv kan inngå i samme historiske sted.",
+        "scale": "national",
+        "sourceIds": [
+          "source_botanic_research",
+          "source_botanic_univ",
+          "source_botanic_museum",
+          "source_botanic_building"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene dokumenterer en faglig omorganisering og en senere vernebeslutning som separate hendelser. Det daterte treinventaret viser dokumentert mangfold, men er ikke et mål på effekten av vernet alene.",
+        "alternativeExplanations": [
+          "Vernets betydning kan også belyses gjennom arkitektur- eller bylandskapshistorie.",
+          "Tresamlingen kan endres gjennom skjøtsel, klima, tilvekst og tap uavhengig av kulturminnevedtaket."
+        ],
+        "uncertainty": "Ingen longitudinell måling av planter eller dokumenterte besøkskoordinater; ingen påstand om fysisk adgang.",
+        "sourceIds": [
+          "source_botanic_research",
+          "source_botanic_univ",
+          "source_botanic_museum",
+          "source_botanic_building"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Den historiske hagens Classe og Arboretum, vegeterte landskap og tilknyttede vitenskapsbygninger er dokumenterte materielle og levende spor med senere endringer.",
+    "originalSiteRelationship": "Hagen representerer den historiske etableringen ved Escola Politécnica. Ingen påstand om eksakt nåværende besøksinngang, fysisk tilgang eller alle levende planter.",
+    "sourceIds": [
+      "source_botanic_research",
+      "source_botanic_univ",
+      "source_botanic_museum",
+      "source_botanic_building"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset tekst-, kilde- og fotoproduksjon med ni kildebaserte readiness-spørsmål; ingen ny spillquiz eller materialisert quizåpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende episode, ID og øvrige Story-koblinger beholdes; ingen separat ny kronologi- eller episodeproduksjon."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning i avgrenset tekstpakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Kontrollert eksisterende episode og historiske tidslag; ingen ny full Story eller kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-29",
+    "notes": "Begge eksisterende Historie-emner og By-emne bevart, canon Natur beholdt. Ingen GPS/aktive quiz/Story-endringer."
+  }
+}
