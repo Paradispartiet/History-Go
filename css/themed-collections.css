@@ -22,6 +22,9 @@
 .hg-collector-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.75rem;}
 .hg-collector-place {display:flex;flex-direction:column;gap:.35rem;padding:.85rem;border:1px solid currentColor;border-radius:.75rem;text-decoration:none;color:inherit;}
 .hg-collector-place span {font-size:.85rem;opacity:.85;}
+.hg-collector-place-main {display:flex;flex-direction:column;gap:.35rem;color:inherit;text-decoration:none;}
+.hg-collector-snl {align-self:flex-start;font-size:.85rem;text-decoration:underline;}
+.hg-collector-place-main:focus-visible,.hg-collector-snl:focus-visible {outline:2px solid currentColor;outline-offset:3px;}
 
 /* Shared Explore and profile collection presentation. */
 .hg-collector-grid > [hidden] {display:none!important;}

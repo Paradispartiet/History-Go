@@ -6,6 +6,7 @@ import vm from 'node:vm';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const window = { addEventListener() {} };
 vm.runInNewContext(read('js/ui/personal-collection-v1.js'), { window, document: {readyState:'loading',addEventListener(){}}, URLSearchParams });
+vm.runInNewContext(read('js/place-snl-links.js'), {window});
 const api = window.HGPersonalCollectionV1;
 const defs = api.getCollectorDefinitions();
 const places = JSON.parse(read('data/places/places_index.json'));
@@ -58,6 +59,18 @@ test('national stave church target is 28, even before all places exist in runtim
   assert.ok(def.pendingEntries.some(row=>row.name==='Urnes stavkirke'));
   assert.equal(rows('stavkirker').length,17+def.pendingEntries.filter(row=>places.some(p=>p.id===row.id)).length);
   assert.match(def.source,/riksantikvaren\.no/);
+});
+test('all 28 stave churches have an explicit SNL link before and after activation',()=>{
+  const def=find('stavkirker'), get=window.HGPlaceSnlLinks.get;
+  const ids=[...def.ids,...def.pendingEntries.map(row=>row.id)];
+  assert.equal(new Set(ids.map(get)).size,28);
+  for(const id of ids) assert.match(get(id),/^https:\/\/snl\.no\//);
+  for(const entry of def.pendingEntries) assert.equal(get(entry.id),entry.source);
+  assert.equal(get('garmo_stavkirke_maihaugen'),'https://snl.no/Garmo_stavkirke');
+  assert.equal(get('gol_stavkirke_bygdoy'),'https://snl.no/Gol_stavkirke');
+  assert.equal(get('akerselva'),'https://snl.no/Akerselva');
+  assert.equal(get('vang_stavkirke_tomta_valdres'),null);
+  assert.equal(get('__proto__'),null);
 });
 test('railway and castle collectors exclude unrelated similarly named places',()=>{
   assert.equal(rows('jernbane').length,40);
