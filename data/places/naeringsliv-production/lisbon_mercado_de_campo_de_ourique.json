@@ -1,0 +1,320 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_mercado_de_campo_de_ourique",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_mercado_de_campo_de_ourique.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Overdekket nabolagsmarked med historisk konsesjons- og driftsutvikling og digitalt dokumentert kombinasjon av ferskvarer og servering.",
+    "anchorType": "market",
+    "placeObjectDistinction": "Markedshallen skilles fra Nobre som initiativtaker, de enkelte handelsforetakene, omkringliggende bydel og delkonsesjonen i 2013.",
+    "temporalScope": {
+      "start": "1926 initiativ; april 1934 åpning.",
+      "end": "Digital kildekontroll 30.12.2026.",
+      "precision": "period",
+      "rationale": "Skiller konsesjon, 1973 kommunal overgang, 1980 prosjekt, 1991 ombygging og 2013 ny konsesjon fra faktisk nåværende drift."
+    },
+    "sourceIds": [
+      "source_ourique_jf",
+      "source_ourique_research",
+      "source_ourique_cml",
+      "source_ourique_fcs"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_forbruk_marked",
+      "siteSpecificRationale": "Det dokumenterte ferskvaretilbudet og nye serveringsboder viser variasjon i varetilbud, men etterspørselen er ikke tallfestet.",
+      "caseIds": [
+        "case_lisbon_mercado_de_campo_de_ourique_handelsorganisering"
+      ]
+    },
+    {
+      "emneId": "em_naering_handel_butikk_byrom",
+      "siteSpecificRationale": "Markedets utforming, konsesjoner og reorganisering av handelsrom viser hvordan nabolagshandel er organisert i et konkret kvartal.",
+      "caseIds": [
+        "case_lisbon_mercado_de_campo_de_ourique_handelsorganisering"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_ourique_jf",
+      "url": "https://www.jf-campodeourique.pt/patrimony/5/mercado_municipal_de_campo_de_ourique",
+      "sourceLocation": "Património: tomt, arkitekt, 1973 overgang og 2013 modernisering.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Bydelsmyndighetens direkte kulturminneside.",
+      "limitations": "Historisk beskrivelse, ikke nåværende kontrakt, eierskap, omsetning eller adgang."
+    },
+    {
+      "id": "source_ourique_research",
+      "url": "https://repositorio.iscte-iul.pt/server/api/core/bitstreams/b2affbaa-6977-4372-9c4a-810018944b06/content",
+      "sourceLocation": "Pedro Miguel Fernandes Gomes, 2017, trykte s.63–69: utforming, konsesjonsmodell, 1980 prosjekt og fotografier av handel.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Faglig arkitekturstudie; direkte nedlastet original og ekstrakt kontrollert.",
+      "limitations": "Historisk dokumentasjon; ingen sammenlignbare regnskap eller målt effekt av ombyggingene."
+    },
+    {
+      "id": "source_ourique_cml",
+      "url": "https://comercio.lisboa.pt/feiras-e-mercados/",
+      "sourceLocation": "1926 initiativ; 40-års konsesjon og ny åpning november 2013, ca. 400 m² av frukt- og grønnsakshallen.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Kommunens handelsportal lest via web-open.",
+      "limitations": "Konsesjonen fra 2013 gjaldt et avgrenset areal, ikke hele markedet eller dagens ukontrollerte kontraktsvilkår."
+    },
+    {
+      "id": "source_ourique_fcs",
+      "url": "https://maislisboa.fcsh.unl.pt/campo-ourique-formou-um-bairro/",
+      "sourceLocation": "Opprinnelse, april 1934 og José Dionísio Nobre.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "NOVA FCSH, direkte kilde om bydelens utvikling.",
+      "limitations": "Historisk bydelstekst, ikke inntekter eller faktisk markedsdrift i 2026."
+    },
+    {
+      "id": "source_ourique_today",
+      "url": "https://gostodomeumercado.pt/mercado-municipal-de-campo-de-ourique/",
+      "sourceLocation": "Nåværende digital presentasjon av ferskvarer, gourmetbod og matservering.",
+      "sourceType": "industry",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Gosto do Meu Mercado, offentlig markedsprofil, kontrollert i søk 30.12.2026.",
+      "limitations": "Publisert tilbud er ikke stedlig kontroll av hver bod, åpningstid eller kontrakt."
+    },
+    {
+      "id": "source_ourique_local",
+      "url": "https://www.campodeourique.com/pt-PT/places/mercado-de-campo-de-ourique",
+      "sourceLocation": "Oppdatert lokal katalog beskriver ferskvarehandel og serveringsboder.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Lokal katalog, søkeindeksert 30.12.2026.",
+      "limitations": "Beskriver tilbud og rytme, ikke faktisk omsetning, kundestrøm eller fysisk adgang."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_lisbon_mercado_de_campo_de_ourique_handelsorganisering",
+      "claim": "Campo de Ourique viser en endring fra privat finansiert overdekket matmarked med driftskonsesjon til kommunal drift og senere ny kombinasjon av ferskvarehandel og servering i deler av hallen.",
+      "unitOfAnalysis": {
+        "unit": "Mercado Municipal de Campo de Ourique, den fysiske markedshallen og dokumenterte driftsmodeller.",
+        "boundary": "Markedshallen og særskilte konsesjonsperioder, ikke Cinema Europa, alle lokale butikker eller alle bedrifters regnskaper.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1926 initiativ; april 1934 åpning.",
+          "end": "Digital kildekontroll 30.12.2026.",
+          "precision": "period",
+          "rationale": "Skiller konsesjon, 1973 kommunal overgang, 1980 prosjekt, 1991 ombygging og 2013 ny konsesjon fra faktisk nåværende drift."
+        },
+        "sourceIds": [
+          "source_ourique_jf",
+          "source_ourique_research",
+          "source_ourique_cml",
+          "source_ourique_fcs"
+        ]
+      },
+      "actors": [
+        {
+          "name": "José Dionísio Nobre og arvingene",
+          "roleOrInterest": "Nobre tok initiativ på egen tomt og fikk tidsbegrenset driftsrett.",
+          "economicPosition": "Historisk privat finansiering og konsesjonsrett, ikke dokumentasjon av avkastning eller hele eierhistorikken.",
+          "sourceIds": [
+            "source_ourique_jf",
+            "source_ourique_research",
+            "source_ourique_cml"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Konsesjonsmyndighet og ifølge bydelen direkte drift fra 1973.",
+          "economicPosition": "Offentlig regulering og dokumentert driftsrolle, ikke fullstendige kontrakter eller kostnader.",
+          "sourceIds": [
+            "source_ourique_jf",
+            "source_ourique_cml"
+          ]
+        },
+        {
+          "name": "Ferskvarehandlere og serveringsboder",
+          "roleOrInterest": "Både historiske matboder og nyere servering vises i 2017-materialet og digital markedsprofil.",
+          "economicPosition": "Ulike handelsaktiviteter innen hallen; lønn, leie, marginer og forholdet mellom enkeltaktørene er ikke kjent.",
+          "sourceIds": [
+            "source_ourique_research",
+            "source_ourique_today"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Tomt og privat bygging i den opprinnelige konsesjonen; senere innendørs areal, salgsboder og spiseområde.",
+            "sourceIds": [
+              "source_ourique_research",
+              "source_ourique_cml"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Detaljhandel med matvarer supplert etter ombyggingen med serveringsmoduler og felles spiseplass.",
+          "sourceIds": [
+            "source_ourique_research",
+            "source_ourique_jf"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Ferskvarer, matservering og handelsplass dokumentert i historisk og aktuell presentasjon.",
+            "sourceIds": [
+              "source_ourique_research",
+              "source_ourique_today"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Sammenstillingen viser endret bruk av handelsareal og varetilbud, men netto verdiskaping eller meromsalg kan ikke beregnes.",
+          "sourceIds": [
+            "source_ourique_cml",
+            "source_ourique_research",
+            "source_ourique_today"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_byhistorisk_naeringsanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "Opprinnelig 40 års konsesjonsperiode oppgitt av kommunen; cirka 400 m² tilsvarende om lag halvparten av frukt- og grønnsakshallen under 2013-ordningen.",
+        "unit": "År, kvadratmeter av et avgrenset delareal og daterte kvalitative hendelser.",
+        "period": "1926–2026, særlig konsesjon og ombygging i 2013.",
+        "comparability": "Varighet og areal måler ulike sider av driftsmodellen. 400 m² er ikke hele hallen; 1980-prosjekt er ikke identisk med inngrepet i 1991.",
+        "dataLimitations": "Ingen kostnader, regnskap, prisserier, leie, total salgsflate eller kundetelling på sammenlignbart grunnlag.",
+        "sourceIds": [
+          "source_ourique_cml",
+          "source_ourique_research",
+          "source_ourique_jf"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Historisk drift ved Nobre og arvingene, kommunal drift fra 1973 ifølge bydelen, delarealkonsesjon i 2013. Dagens fullstendige kontrakter ikke dokumentert.",
+        "laborPosition": "Mat- og serveringsboder står for handelen; kildene belyser ikke ansattes lønn eller kontrakter.",
+        "beneficiaries": [
+          "Matkjøpere og serveringskunder samt de ulike handelsvirksomhetene, uten målt økonomisk gevinst."
+        ],
+        "costRiskBearers": [
+          "Nobre bekostet opprinnelig bygging ifølge studien; nåværende risiko- og kostnadsdeling er ukjent."
+        ],
+        "sourceIds": [
+          "source_ourique_research",
+          "source_ourique_jf",
+          "source_ourique_cml"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Konsesjonsmodellen inneholdt tidsbegrenset rett; endret disponering av handelsplass er dokumentert, men finansieringsrisiko, inntektstap og avkastning er ikke tallfestet.",
+          "sourceIds": [
+            "source_ourique_research",
+            "source_ourique_cml"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen kilde måler virkninger for nabobutikker, boliger, avfallsstrømmer eller lokal sysselsetting etter restaureringen."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Sammenholder bydelens historikk med arkitekturstudien og kommunens handelsportal; dagens markedsprofil brukes bare til beskrivelse av tilbud.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kilder viser flere driftsformer og nytt varetilbud, men kan ikke isolere effekten av 2013-ombyggingen på salg, nabolagsøkonomi eller etterspørsel.",
+        "alternativeExplanations": [
+          "Befolknings- og forbruksendringer, driftsavtaler og lokal vareprofil kan også påvirke utviklingen; ingen kontrollgruppe er dokumentert."
+        ],
+        "uncertainty": "Ingen økonomiske før- og etterdata eller endelig nåværende kontraktsoversikt.",
+        "sourceIds": [
+          "source_ourique_jf",
+          "source_ourique_research",
+          "source_ourique_cml",
+          "source_ourique_today"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "Digitale markedsprofiler beskriver både ferskvarer og servering i markedet. Kontroll av publisert tilbud, ikke fysisk besøk eller bekreftelse av hver enkelt bod.",
+    "originalEconomicRoleRelationship": "Den tradisjonelle ferskvarefunksjonen er videreført i den digitale presentasjonen sammen med servering; den konkrete nåværende kontraktsmodellen er ikke dokumentert.",
+    "checkedAt": "2026-12-30",
+    "sourceIds": [
+      "source_ourique_today",
+      "source_ourique_local"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen nye quizsett åpnes i denne revisjonen. Kildebaserte redaksjonelle spørsmål er readiness, ikke en endring av eksisterende quiz- eller besøkslogikk."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "1926 initiativ, 1934 åpning, 1973 kommunal overgang, 1980 prosjekt, 1991 inngrep og 2013 ny åpning kontrollert mot eksisterende Story og kildehistorikk. Ingen ny aktiv kronologi eller quiz åpnes."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen nye quizsett åpnes i denne revisjonen. Kildebaserte redaksjonelle spørsmål er readiness, ikke en endring av eksisterende quiz- eller besøkslogikk."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "Kilder, faglig avgrensning, emnekoblinger og eksisterende Story er kontrollert. Ingen fysiske besøk, GPS, åpning av quiz eller målte økonomiske virkninger påstås."
+  }
+}
