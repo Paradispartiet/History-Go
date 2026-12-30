@@ -24,18 +24,24 @@ test("actual History Go Bislett PlaceCard and footer share one effective bottom 
   await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true&&window.HGMap?.getMap?.(),null,{timeout:60000});
   await page.evaluate(()=>window.HGAppRouter.toPlace("bislett_stadion",{replace:true}));
   await page.waitForFunction(()=>document.getElementById("placeCard")?.dataset.currentPlaceId==="bislett_stadion"&&document.getElementById("placeCard").getAttribute("aria-hidden")!=="true",null,{timeout:30000});
+  // Opening the PlaceCard animates from below the viewport (280 ms).
+  // Measure the settled visible card, not its intermediate translated bounds.
+  await page.waitForFunction(()=>{
+   const card=document.getElementById("placeCard"),style=getComputedStyle(card);
+   return !card.classList.contains("is-hidden")&&!card.classList.contains("is-collapsed")&&style.transform==="none"&&card.getBoundingClientRect().height>0;
+  },null,{timeout:30000});
   for(const [reported,expected] of [[0,0],[20,20],[56,34],[0,0]]){
    const x=await page.evaluate(value=>{
     document.documentElement.style.setProperty("--hg-reported-safe-area-bottom",value+"px");
     const footer=document.querySelector(".app-footer"),f=footer.getBoundingClientRect(),a=footer.querySelector(".app-actions").getBoundingClientRect(),c=document.getElementById("placeCard").getBoundingClientRect();
     const controls=Array.from(footer.querySelectorAll("button")).filter(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return s.display!=="none"&&s.visibility!=="hidden"&&r.height>0&&r.width>0}).map(el=>{const r=el.getBoundingClientRect();return {id:el.id,top:r.top,bottom:r.bottom,height:r.height}});
-    return {phone:document.body.classList.contains("hg-phone"),runtimeHeight:window.HGViewport.footerHeight,footer:{top:f.top,bottom:f.bottom,height:f.height},actions:{top:a.top,bottom:a.bottom,height:a.height},cardBottom:c.bottom,viewportBottom:window.innerHeight,controls,style:getComputedStyle(footer).paddingBottom};
+    return {phone:document.body.classList.contains("hg-phone"),runtimeHeight:window.HGViewport.footerHeight,footer:{top:f.top,bottom:f.bottom,height:f.height},actions:{top:a.top,bottom:a.bottom,height:a.height},cardBottom:c.bottom,cardTop:c.top,cardHeight:c.height,cardTransform:getComputedStyle(document.getElementById("placeCard")).transform,cardMaxHeight:getComputedStyle(document.getElementById("placeCard")).maxHeight,viewportBottom:window.innerHeight,controls,style:getComputedStyle(footer).paddingBottom};
    },reported);
    assert.equal(x.phone,true);
    assert.equal(x.runtimeHeight,55);
    assert.ok(Math.abs(x.footer.height-(55+expected))<1.5,"one row + only effective inset "+JSON.stringify(x));
    assert.ok(Math.abs(x.footer.bottom-x.viewportBottom)<1.5,"footer anchored");
-   assert.ok(x.cardBottom<=x.footer.top+1,"PlaceCard must not be covered by footer");
+   assert.ok(x.cardBottom<=x.footer.top+1,"PlaceCard must not be covered by footer "+JSON.stringify(x));
    assert.ok(x.controls.filter(c=>c.id==="pcQuiz"||c.id==="pcVisit"||c.id==="hgAreaPortalButton").every(c=>c.height>=44),"existing control hit targets");
    assert.ok(x.footer.bottom-x.actions.bottom-expected<=8,"no surplus black row");
    console.log("ACTUAL_BISLETT_FOOTER_PASS",reported,x.footer.height,x.cardBottom,x.footer.top,x.style);
