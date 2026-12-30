@@ -1,0 +1,290 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_conserveira_de_lisboa",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_conserveira_de_lisboa.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Historisk spesialisert butikk for portugisisk fiskehermetikk ved Rua dos Bacalhoeiros, med dokumentert dagligvareopphav i 1930.",
+    "anchorType": "shop",
+    "placeObjectDistinction": "Butikkdrift og handelsmiljø, ikke selve fiskehermetikkfabrikken, fiskeriene eller den fysiske inngangen; kartpunkt ikke endret.",
+    "temporalScope": {
+      "start": "1930 dagligvarebutikk",
+      "end": "2026-12-30 digital kildekontroll",
+      "precision": "period",
+      "rationale": "Skiller 1930 dagligvarer, navneendring og spesialisering i 1942, kulturelt prosjekt 2013 og dagens registrerte handelsprofil."
+    },
+    "sourceIds": [
+      "source_municipal",
+      "source_national",
+      "source_trienal"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Handelsbutikken samler fiskekonserver og tilbyr en dokumentert produktprofil; den er ikke belegg for egen fabrikkproduksjon eller beregnet verdiskaping.",
+      "caseIds": [
+        "case_conserveira_hermetikk_og_emballasje"
+      ]
+    },
+    {
+      "emneId": "em_naering_merkevare_og_status",
+      "siteSpecificRationale": "Tre merker og 2013-prosjektet med spesialemballasje viser en konkret forbindelse mellom profilert vareutvalg og kulturell formidling.",
+      "caseIds": [
+        "case_conserveira_hermetikk_og_emballasje"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_municipal",
+      "url": "https://lojascomhistoria.pt/lojas/conserveira-de-lisboa?lang=pt",
+      "sourceLocation": "A Loja: 1930, tolv år senere, tre merker, benk, produkter og Música Com Lata 2013.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Lisboas offentlig forvaltede Lojas com História-register.",
+      "limitations": "Digital registerbeskrivelse med historiske episoder; ingen salgs- eller lønnsdata og ingen fysisk kontroll."
+    },
+    {
+      "id": "source_national",
+      "url": "https://www.comerciocomhistoria.gov.pt/listings/conserveira-de-lisboa-3243/",
+      "sourceLocation": "Nasjonalt register: tradisjonell matvarehandel, åpning 1930, Rua dos Bacalhoeiros 34–34A.",
+      "sourceType": "registry",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Comércio com História, gjengir kommunal butikkhistorie.",
+      "limitations": "Deler opplysninger med kommunekilden; ikke uavhengig regnskaps- eller fabrikkregistrering."
+    },
+    {
+      "id": "source_trienal",
+      "url": "https://www.trienaldelisboa.com/ohl/en/espaco/conserveira-de-lisboa/",
+      "sourceLocation": "Open House Lisboa, stedets trehyller, disk, merkenavn og handelsadresse.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Lisboa Architecture Triennale, kuratert stedspresentasjon.",
+      "limitations": "Beskriver historisk interiør; ingen eiendomsgrenser, økonomiske nøkkeltall eller adgangsgaranti."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_conserveira_hermetikk_og_emballasje",
+      "claim": "Butikken gikk fra dagligvarer til spesialisert fiskehermetikk, med tre handelsmerker og dokumenterte kulturprosjekter; ingen påstand om målt økonomisk effekt.",
+      "unitOfAnalysis": {
+        "unit": "Conserveira de Lisboa, handelsbutikken Rua dos Bacalhoeiros 34/34A",
+        "boundary": "Dokumentert butikkdrift, vareprofil og kulturelle aktiviteter, ikke produksjonsleddene i alle fiskefabrikker eller portugisisk eksport som helhet.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1930 dagligvarebutikk",
+          "end": "2026-12-30 digital kildekontroll",
+          "precision": "period",
+          "rationale": "Skiller 1930 dagligvarer, navneendring og spesialisering i 1942, kulturelt prosjekt 2013 og dagens registrerte handelsprofil."
+        },
+        "sourceIds": [
+          "source_municipal",
+          "source_national",
+          "source_trienal"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Conserveira de Lisboa",
+          "roleOrInterest": "Spesialbutikk som tilbyr hermetikk og organiserte Música Com Lata i 2013.",
+          "economicPosition": "Detaljhandel og merkeprofil; verken regnskap eller leverandøravtaler dokumentert.",
+          "sourceIds": [
+            "source_municipal",
+            "source_national"
+          ]
+        },
+        {
+          "name": "Musikerne som deltok i Música Com Lata",
+          "roleOrInterest": "Utformet egne produktemballasjer og opptrådte ved lansering.",
+          "economicPosition": "Bidro til kulturtilbud og profilering; honorarer, salg og avtalevilkår er ukjent.",
+          "sourceIds": [
+            "source_municipal"
+          ]
+        },
+        {
+          "name": "Butikkens kunder og andre småbutikker",
+          "roleOrInterest": "Historisk benk og samarbeid rundt kasutera-oppskriften omtales i registeret.",
+          "economicPosition": "Brukere og samarbeidspartnere; kjøpsvolum og betaling ikke målt.",
+          "sourceIds": [
+            "source_municipal"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Fiskehermetikk, merkevareemballasje og historisk butikkinteriør med trehyller og disk.",
+            "sourceIds": [
+              "source_municipal",
+              "source_trienal"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Spesialisert salg av konserver, dokumentert kulturprosjekt med musikeremballasje og konserter.",
+          "sourceIds": [
+            "source_municipal",
+            "source_national"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Sortiment av Minor, Tricana og Prata do Mar og spesialutgivelser i 2013-prosjektet.",
+            "sourceIds": [
+              "source_municipal",
+              "source_trienal"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Varetilbudet og kulturformidlingen kan dokumenteres kvalitativt; inntektsvirkning, produksjonsverdi og lønnsomhet er ikke målt.",
+          "sourceIds": [
+            "source_municipal",
+            "source_national",
+            "source_trienal"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_byhistorisk_naeringsanalyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Registrert åpning 1930, spesialisering ved navneendring tolv år senere, tre navngitte merker og et konkret 2013-prosjekt.",
+        "unit": "Daterte hendelser, dokumenterte varegrupper og kulturtilbud.",
+        "period": "1930–2026",
+        "comparability": "Sammenholder kommunal/nasjonal butikkregistrering og Trienalens arkitekturpresentasjon. Registertekstene er avhengige av hverandre.",
+        "dataLimitations": "Ingen kjøpsstatistikk, omsetning, produktpriser, arbeidsdata eller eksportregnskap.",
+        "sourceIds": [
+          "source_municipal",
+          "source_national",
+          "source_trienal"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Registeret dokumenterer butikkdrift og samarbeid om en oppskrift, ikke eierandeler eller forholdet mellom butikk og produsentene bak merkene.",
+        "laborPosition": "Butikkarbeid, vareutvalg og musikerbidrag er dokumentert kvalitativt. Ingen lønns-, bemannings- eller honorardata.",
+        "beneficiaries": [
+          "Butikkens kunder fikk tilgang til dokumentert vareutvalg og konserter; økonomisk gevinst er ukjent.",
+          "Musikere fikk utforme emballasje og opptre; avtalene er ikke dokumentert."
+        ],
+        "costRiskBearers": [
+          "Kostnader ved varelager, lokaler og utgivelsene er ikke dokumentert.",
+          "Ingen opplysninger om fordeling av risiko mellom butikk, leverandører og kunstnere."
+        ],
+        "sourceIds": [
+          "source_municipal",
+          "source_national",
+          "source_trienal"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Spesialisering og kulturelle aktiviteter dokumenteres, men pris-, leverandør- eller driftsrisiko kan ikke tallfestes.",
+          "sourceIds": [
+            "source_municipal",
+            "source_national"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "documented",
+          "statement": "Kommunens register beskriver at musikkarrangementene i 2013 fylte gaten utenfor butikken. Ingen målt økonomisk ringvirkning.",
+          "sourceIds": [
+            "source_municipal"
+          ]
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Sammenholder kommunalt og nasjonalt handelsregister med separat Trienal-presentasjon av interiør og varemerker; de to registrene deler kildegrunnlag.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Vareprofil og Kulturprosjekt er dokumentert, men det er ikke fastslått at emballasje eller konserter økte salg eller endret betalingsvilje.",
+        "alternativeExplanations": [
+          "Utvalg og markedsprofil kan også ha blitt påvirket av leverandørforhold, byutvikling og etterspørsel; disse ikke målt."
+        ],
+        "uncertainty": "Manglende tidsserier, butikkundersøkelser og sammenlignbare kontrollsteder.",
+        "sourceIds": [
+          "source_municipal",
+          "source_national",
+          "source_trienal"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "Kommunalt og nasjonalt register presenterer Conserveira som en aktiv spesialforretning i Rua dos Bacalhoeiros. Digital kildekontroll, ikke besøksgaranti.",
+    "originalEconomicRoleRelationship": "Dagligvarebutikken ble en nesten rendyrket fiskekonservebutikk, med bevarte trehyller og handelsmerker i det samme historiske miljøet.",
+    "checkedAt": "2026-12-30",
+    "sourceIds": [
+      "source_municipal",
+      "source_national",
+      "source_trienal"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset K1-revisjon åpner ikke nye quizsett; ti v4.2-spørsmål er kildebelagt quiz-readiness, ikke full quizproduksjon."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Kontrollerte stedstekst og reviderte eksisterende Story om dagligvare fra 1930, spesialiseringen 1942 og kulturprosjektet 2013. Ingen utvidelse av chronology eller aktivt quizsett."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Avgrenset K1-revisjon åpner ikke nye quizsett; ti v4.2-spørsmål er kildebelagt quiz-readiness, ikke full quizproduksjon."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "Faglig A–F avgrenset til dokumentert butikk og handelsprofil. Bevarer begge eksisterende canonicale em_naering_*-koblinger og em_by. Ingen nye aktive quizsett, GPS eller fysisk adgang."
+  }
+}

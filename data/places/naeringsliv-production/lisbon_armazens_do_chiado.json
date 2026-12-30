@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_armazens_do_chiado",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_armazens_do_chiado.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Varehus og senere kjøpesenter i Chiado, med Nunes dos Santos sitt 1894-varehus og dokumentert ombygging etter brannen i 1988.",
+    "anchorType": "mixed_economic_site",
+    "placeObjectDistinction": "Den konkrete varehusbygningen og kjøpesenteret, ikke Grandellas separate varehus, hele Chiado eller et godkjent fysisk besøksanker.",
+    "temporalScope": {
+      "start": "1894 åpning av varehuset",
+      "end": "2026-12-30 digital kontroll av nåværende kjøpesenter",
+      "precision": "period",
+      "rationale": "Skiller varehuset, brannen 1988, gjenoppbygging 1995–1999 og nåværende handelsbruk fra eldre kloster- og palasshistorie."
+    },
+    "sourceIds": [
+      "source_heritage",
+      "source_manager",
+      "source_operator"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Varehusdrift, byggeledelse og ny handelsbruk dokumenterer arbeid og ombruk av næringseiendom; ingen kapital- eller produksjonsverdi målt.",
+      "caseIds": [
+        "case_chiado_varehus_rekonstruksjon"
+      ]
+    },
+    {
+      "emneId": "em_naering_forbruk_marked",
+      "siteSpecificRationale": "Varehuset etter parisisk forbilde og dagens fordeling av butikker viser endrede handelsformater; etterspørsel og prisvirkning kan ikke utledes.",
+      "caseIds": [
+        "case_chiado_varehus_rekonstruksjon"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_heritage",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70057",
+      "sourceLocation": "Nota Histórico-Artística (Sílvia Leite, DGPC, 2012): 1880, 1894 Nunes dos Santos, 1988 brann, Siza fra 1995.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Portugals offentlige kulturminneinventar, kode 70057.",
+      "limitations": "Identifiserer bygnings- og handelshistorie, ikke regnskaper eller juridisk eierskap i dag."
+    },
+    {
+      "id": "source_manager",
+      "url": "https://engexpor.com/en/project/armazens-do-chiado/",
+      "sourceLocation": "Prosjektfakta: Multi Development Corporation, prosjekt- og byggeledelse, shopkeepers’ committee, 1999 fullført.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Engexpor, deltaker i rekonstruksjonsprosjektet.",
+      "limitations": "Prosjektpresentasjon, ikke revidert regnskap, dokumenterte leiekontrakter eller effektmåling."
+    },
+    {
+      "id": "source_operator",
+      "url": "https://armazensdochiado.com/sobrenos/",
+      "sourceLocation": "Sobre Nós: hovedinngang, gårdsrom, gangbroer, butikketasjer, takvinduer.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Kjøpesenterets egen digitale stedspresentasjon.",
+      "limitations": "Offentlig digital beskrivelse; ikke fysisk inspeksjon, besøkstilgang, dokumentasjon på lønnsomhet eller leietall."
+    },
+    {
+      "id": "source_rtp",
+      "url": "https://arquivos.rtp.pt/conteudos/atrasos-na-reconstrucao-do-chiado/",
+      "sourceLocation": "RTP-reportasje 25.08.1994: forsinkelser og skader for områdets handelsfolk.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "RTPs samtidige audiovisuelle arkiv og reportasjebeskrivelse.",
+      "limitations": "Dokumenterer uttalte følger av forsinkelser, ikke beløp eller total effekt."
+    },
+    {
+      "id": "source_cca",
+      "url": "https://www.cca.qc.ca/en/search/details/collection/object/512279",
+      "sourceLocation": "Arkitektens arbeidstegninger for Block C, 1996–1999.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "historical",
+      "provenance": "Canadian Centre for Architecture, Álvaro Siza fonds.",
+      "limitations": "Arkivbeskrivelse og daterte tegninger, ikke målt økonomisk effekt eller besøkstilgang."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_chiado_varehus_rekonstruksjon",
+      "claim": "Rekonstruksjonen etter brannen 1988 bevarte fasader samtidig som et historisk varehus ble et kjøpesenter; dokumenterte endringer i organisering av handel, ikke kausal effekt på omsetning.",
+      "unitOfAnalysis": {
+        "unit": "Grandes Armazéns do Chiado og kjøpesenteret i samme eiendom",
+        "boundary": "Det konkrete anlegget og dokumentert ombyggingsprosjekt; ikke Grandella, alle butikker i Chiado eller handelssektoren generelt.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1894 åpning av varehuset",
+          "end": "2026-12-30 digital kontroll av nåværende kjøpesenter",
+          "precision": "period",
+          "rationale": "Skiller varehuset, brannen 1988, gjenoppbygging 1995–1999 og nåværende handelsbruk fra eldre kloster- og palasshistorie."
+        },
+        "sourceIds": [
+          "source_heritage",
+          "source_manager",
+          "source_operator",
+          "source_cca"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Nunes dos Santos",
+          "roleOrInterest": "Dokumentert eier og ombygger av bygningen til varehus i 1894.",
+          "economicPosition": "Næringseier i den historiske fasen; investeringsbeløp og lønnsforhold er ikke dokumentert.",
+          "sourceIds": [
+            "source_heritage"
+          ]
+        },
+        {
+          "name": "Engexpor og Multi Development Corporation",
+          "roleOrInterest": "Engexpor oppgir prosjekt- og byggeledelse og arbeidet med shopkeepers’ committee; Multi oppgis som prosjektaktør.",
+          "economicPosition": "Rollene er dokumentert, men kapitalinnsats, eierskapsfordeling og kontraktsvilkår er ukjent.",
+          "sourceIds": [
+            "source_manager"
+          ]
+        },
+        {
+          "name": "Handelsfolk i Chiado",
+          "roleOrInterest": "RTP dokumenterte hvordan forsinkelser rammet områdets handel i 1994.",
+          "economicPosition": "Næringsdrivende med dokumenterte ulemper; økonomiske tap per aktør ikke målt.",
+          "sourceIds": [
+            "source_rtp"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Bevarte vegger og fasader, byggeprosjekt og arbeidstegninger for rekonstruksjonen.",
+            "sourceIds": [
+              "source_heritage",
+              "source_manager",
+              "source_cca"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Gjenoppbygging og reorganisering av handelsrom under bevarte fasader, med prosjektledelse og butikkfordeling.",
+          "sourceIds": [
+            "source_heritage",
+            "source_manager",
+            "source_operator"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Ny innvendig handelsstruktur, gårdsrom, gangbroer og et kjøpesenter ferdigstilt i 1999.",
+            "sourceIds": [
+              "source_manager",
+              "source_operator"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Ombyggingen og vareformatet er dokumentert; økonomisk verdiskaping i penger, produktivitet og omsetning er ikke målt.",
+          "sourceIds": [
+            "source_manager",
+            "source_operator",
+            "source_rtp"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_byhistorisk_naeringsanalyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "Daterte endringer i bygningsbruk, dokumenterte handelsproblemer i 1994, ferdigstillelse i 1999 og dagens dokumenterte romstruktur.",
+        "unit": "Historiske hendelser, type handelslokale og dokumentert prosjektfase.",
+        "period": "1894–2026",
+        "comparability": "Sammenholder kulturminneinventar, samtidige nyheter, arkitektarkiv og prosjektpresentasjon. Ingen sammenlignbar regnskapsserie.",
+        "dataLimitations": "Ingen omsetnings-, leie-, lønns- eller tapsdata eller kontrollbutikk.",
+        "sourceIds": [
+          "source_heritage",
+          "source_rtp",
+          "source_manager",
+          "source_cca",
+          "source_operator"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Nunes dos Santos er dokumentert som historisk eier. Engexpor dokumenterer sin prosjektrolle; nåværende eierskaps- eller leiebetingelser kan ikke utledes.",
+        "laborPosition": "Varehus- og butikkarbeid samt prosjekt- og byggeledelse er dokumentert som aktivitet, men bemanning, lønn og avtaler mangler.",
+        "beneficiaries": [
+          "Kjøpesenterets nye handelsrom ble etablert etter brannen; faktisk økonomisk gevinst er ikke målt.",
+          "Handelsfolk har et nytt byrom og dokumentert tilbud, men ingen individdata om inntektsendringer."
+        ],
+        "costRiskBearers": [
+          "RTP dokumenterer at forsinkelser rammet handelsfolk i 1994; kostnader per aktør ukjent.",
+          "Finansiering og fordeling av bygge- og leiekostnader er ikke dokumentert."
+        ],
+        "sourceIds": [
+          "source_heritage",
+          "source_manager",
+          "source_rtp",
+          "source_operator"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Brannen og langvarig gjenoppbygging dokumenterer avbrutt handel og belastninger; kontraktens risikofordeling og beløp er ukjent.",
+          "sourceIds": [
+            "source_heritage",
+            "source_rtp"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "documented",
+          "statement": "RTPs samtidige reportasje beskriver følger av forsinket gjenoppbygging for handelsfolk i området, uten målte ringvirkninger.",
+          "sourceIds": [
+            "source_rtp"
+          ]
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Sammenholder bygningshistorisk inventar, arkitektarkiv, prosjektlederens ferdigopplysning og RTPs reportasje om forsinkelsene.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Rekkefølgen brann, forsinkelse og ny handelsbruk er belagt; den økonomiske effekten av Siza-prosjektet eller handelsmodellen er ikke identifisert.",
+        "alternativeExplanations": [
+          "Endringer i handelen kan også gjenspeile bredere konjunkturer, turisme, leievilkår eller endret etterspørsel; disse ikke målt."
+        ],
+        "uncertainty": "Ingen før/etter omsetningsdata, kontroller eller effektestimat.",
+        "sourceIds": [
+          "source_heritage",
+          "source_manager",
+          "source_rtp",
+          "source_cca"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "Kjøpesenterets egen nettstedspresentasjon omtaler virksomheten og dens butikklokaler, gårdsrom og inngang. Dette er digital kildekontroll, ikke fysisk besøk.",
+    "originalEconomicRoleRelationship": "Historisk varehus ble etter brannen et kjøpesenter i samme bygningsanlegg. Nytt handelsformat, ikke uforandret drift av det gamle varehuset.",
+    "checkedAt": "2026-12-30",
+    "sourceIds": [
+      "source_operator",
+      "source_heritage",
+      "source_manager"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset K1-revisjon åpner ikke nye quizsett; ti v4.2-spørsmål er kildebelagt quiz-readiness, ikke full quizproduksjon."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Stedets historiske tekst og eksisterende Story-ID kontrollert mot 1894, brannen 1988, 1994 reportasje, 1995 gjenoppbygging og 1999 ferdigstilling. Ingen ny chronology- eller quizmotor."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Avgrenset K1-revisjon åpner ikke nye quizsett; ti v4.2-spørsmål er kildebelagt quiz-readiness, ikke full quizproduksjon."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "Faglig A–F avgrenset til dokumentert handel og rekonstruksjon. To canonicale næringslivsemner opprettet for tidligere tom emne_ids; øvrige ID-er, GPS, fysisk adgang, aktiv quiz og map art er uendret. Ingen ferdig v1/vFerdig-påstand."
+  }
+}
