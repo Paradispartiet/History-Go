@@ -1518,32 +1518,228 @@ const CASES = [
     outsideLimit: 'KORUS-kartleggingen gir systematisk feltdata fra en avgrenset periode og kan ikke alene dokumentere alle endringer fram til 2026.'
   },
   {
-    placeId: 'lisbon_bairro_alto',
-    verifiedAt: '2026-08-04',
-    placeFile: 'data/places/subkultur/europe/portugal/lisbon/places_lisbon_subkultur/lisbon_bairro_alto.json',
-    anchorType: 'mixed_subcultural_site',
-    start: '1975',
-    emneIds: ['em_sub_grunnbegreper', 'em_sub_musikkscener', 'em_sub_stil_kropp_symboler'],
-    methodId: 'met_sub_sceneanalyse',
-    milieuUrl: 'https://www.thelisbonconnection.com/brief-introduction-to-gay-bars-in-bairro-alto-lisbon-gay-clubs-and-parties/',
-    milieuLocation: 'The Lisbon Connection; lokal LGBTQ+-orientert guide til barer, klubber, musikk og miljø i Bairro Alto',
-    outsideUrl: 'https://link.springer.com/article/10.1007/s41978-025-00186-4',
-    outsideLocation: 'Springer, 2025; etnografi av ny turistnattøkonomi i Bairro Alto, feltarbeid 2022–2024',
-    outsideSourceType: 'scholarly',
-    outsidePerspective: 'research',
-    identity: 'Bairro Alto rommer dokumenterte queer-, musikk- og nattmiljøer, samtidig som deler av nattelivet er blitt sterkt turist- og markedsorientert.',
-    relationship: 'Miljøer og lokale virksomheter deler gaterom med turistøkonomi, beboere, kommunal regulering og nye aktører som retter seg mot besøkende.',
-    claim: 'Dokumenterte queer- og musikkscener samt etnografisk kartlagt endring kvalifiserer bydelen som case; bar-tetthet og natteliv alene er ikke kvalifikasjonen.',
-    practices: ['queer sosialitet og klubbbruk', 'live musikk, DJ-er og nattlig møteaktivitet', 'gatebasert sosial bruk og lokal miljøsirkulasjon'],
-    organization: 'Miljøet består av flere uavhengige steder og nettverk uten én ledelse; den akademiske kilden dokumenterer samtidig nye turistrettede virksomheter.',
-    expressions: 'Musikk, klær, språk og queer synlighet inngår i miljøpraksis, men rapporten gjør ikke alle nattgjester til samme scene.',
-    access: 'Offentlige gater møter private dørregimer, betaling, kapasitet, kjønnet trygghet og uformelle miljøkoder.',
-    regulation: 'Kommunale nattlivsregler, skjenking, støy, turiststrategi og virksomhetenes dørpolitikk former bydelens natt.',
-    negotiation: 'Forskningen dokumenterer spenning mellom beboere, turistrettet nattliv, patriarkalsk festpraksis og kommunal håndheving.',
-    institutionalization: 'Tidligere marginale musikk- og nattmiljøer er delvis blitt kulturarv, turistprodukt og regulert nattøkonomi.',
-    stigmaRisk: 'Bairro Alto må ikke romantiseres som grenseløs bohemsone eller framstilles som ett queer miljø; turistifisering, kjønn, arbeid og lokale konflikter må med.',
-    current: 'Etnografien dokumenterer fortsatt nattlivsendring gjennom 2024, mens miljøkilden beskriver nåværende queer- og musikkinfrastruktur.',
-    outsideLimit: 'Studien dekker et avgrenset gateområde og nye turiststeder og kan ikke representere alle beboere, arbeidere eller queer miljøer.'
+    "placeId": "lisbon_bairro_alto",
+    "verifiedAt": "2026-12-30",
+    "placeFile": "data/places/subkultur/europe/portugal/lisbon/places_lisbon_subkultur/lisbon_bairro_alto.json",
+    "anchorType": "mixed_subcultural_site",
+    "start": "1982",
+    "end": "2024",
+    "identityTemporalPrecision": "period",
+    "emneIds": [
+      "em_sub_grunnbegreper",
+      "em_sub_musikkscener",
+      "em_sub_stil_kropp_symboler"
+    ],
+    "methodId": "met_sub_sceneanalyse",
+    "milieuUrl": "https://www.thelisbonconnection.com/brief-introduction-to-gay-bars-in-bairro-alto-lisbon-gay-clubs-and-parties/",
+    "milieuLocation": "Julie Kruijs, The Lisbon Connection, 27.10.2018, historisk LHBT+-orientert beskrivelse av Bairro Alto, Portas Largas og Frágil.",
+    "milieuSourceType": "reputable_secondary",
+    "milieuPerspective": "secondary",
+    "milieuVerifiedAt": "2026-12-30",
+    "milieuTemporal": "historical",
+    "milieuProvenance": "Direkte lest lokal guide med navngitt forfatter; eldre publisert miljøorientert framstilling, ikke arenaenes egenpresentasjon.",
+    "milieuLimit": "Utdatert som driftsinformasjon, ikke representativ undersøkelse av skeive personer; ingen generalisering av identitet, dørpraksis eller åpningstider.",
+    "outsideUrl": "https://repositorio.iscte-iul.pt/server/api/core/bitstreams/4c3a28f0-300d-4a75-bcec-684bf84b9626/content",
+    "outsideLocation": "Nofre, Garcia-Ruiz og Galavielle, 2025, International Journal of the Sociology of Leisure 8:293–312; DOI 10.1007/s41978-025-00186-4, særlig metode s.296–297 og konklusjon s.303–304.",
+    "outsideSourceType": "scholarly",
+    "outsidePerspective": "research",
+    "outsideTemporal": "mixed",
+    "outsideProvenance": "Direkte kontrollert fagfellevurdert artikkel i universitetsrepositorium; observasjoner av nyere nattøkonomi 2022–2024.",
+    "outsideLimit": "Over 30 helgebesøk av to forskere, fire arenaer i et avgrenset gateparti; uformelle samtaler ble ikke systematisk registrert underveis. Ikke representativ for hele bydelen, alle kjønn, skeive rom eller åpningstider i 2026.",
+    "additionalSources": [
+      {
+        "id": "source_lisbon_bairro_alto_fragil",
+        "url": "https://www.dn.pt/arquivo/diario-de-noticias/bar-fragil-festeja-30-anos.html",
+        "sourceLocation": "Diário de Notícias / Lusa, 14.06.2012, navngitt intervju med Rodrigo Leão og Ana Carolina om Frágil fra 1982 til 2012.",
+        "sourceType": "participant_archive",
+        "perspective": "participant",
+        "verifiedAt": "2026-12-30",
+        "temporalCoverage": "historical",
+        "provenance": "Direkte lest samtidige intervjuer på trettiårsjubileet; deltaker/medeier beskriver lokalet og møtene.",
+        "limitations": "Retrospektive minner og eierperspektiv fra 2012; dokumenterer ikke andre lokaler eller dagens drift, adgang og medlemskap."
+      },
+      {
+        "id": "source_lisbon_bairro_alto_ethnography",
+        "url": "https://www.scielo.pt/scielo.php?pid=S0873-65612014000100004&script=sci_arttext",
+        "sourceLocation": "Etnográfica 2014, fulltekst i SciELO; 1498/1513, fado og presse, 1980-tallets movida og beboernes hverdagsliv.",
+        "sourceType": "scholarly",
+        "perspective": "research",
+        "verifiedAt": "2026-12-30",
+        "temporalCoverage": "historical",
+        "provenance": "Direkte lest etnografisk bydelshistorie, med byhistorie, boligsituasjon og relasjon mellom beboere og besøkende.",
+        "limitations": "Feltarbeidet er historisk situert; ikke en måling av nåværende leiepriser, nattlivsaktører eller individuelle identiteter."
+      }
+    ],
+    "identity": "Bairro Alto er en boligbydel med dokumenterte musikk-, kunst- og skeive nattmiljøer, der nyere turistnattøkonomi også skaper særskilte spenninger. Frágil er ett navngitt historisk eksempel, ikke en definisjon av hele bydelen.",
+    "relationship": "Tidligere presse- og boligbydel, kunstnernettverk og skeive møteplasser deler gaterom med beboere, virksomheter, turistøkonomi og kommunal regulering.",
+    "placeObjectDistinction": "Bairro Alto er et geografisk område. Frágil i Rua da Atalaia 126 er ett historisk lokale, dets eiere, deltakere og arrangementer er forskjellige aktører; den avgrensede nyere studiegruppen er ikke hele bydelen.",
+    "temporalRationale": "1982 er Frágils dokumenterte åpning; feltarbeid i 2022–2024 er den siste avgrensede direkte kilden. Publikasjonsåret 2025 er ikke et ekstra observasjonsår.",
+    "identitySourceIds": [
+      "source_lisbon_bairro_alto_milieu",
+      "source_lisbon_bairro_alto_outside",
+      "source_lisbon_bairro_alto_fragil",
+      "source_lisbon_bairro_alto_ethnography"
+    ],
+    "topicRationaleByEmne": {
+      "em_sub_grunnbegreper": "Dokumenterte sosiale møteplasser som Frágil og lokale skeive rom må skilles fra senere turistrettet nattliv; stedlig nærhet gir ikke automatisk én subkultur.",
+      "em_sub_musikkscener": "Ved Frágil møttes navngitte musikere, kunstnere og andre kulturarbeidere; Rodrigo Leão forteller at ideen om Madredeus ble diskutert der.",
+      "em_sub_stil_kropp_symboler": "Den historiske LHBT+-guiden beskriver skeive møteplasser og musikkbruk; forskningen på nyere turistnattliv beskriver ulike kjønns- og rompraksiser, uten at dette representerer alle skeive personer."
+    },
+    "claim": "Frágil i en tidligere bakeributikk (åpnet 15.06.1982) dokumenterer et kulturelt møtested med konkrete musikerforbindelser; en eldre LHBT+-guide og avgrensede etnografier viser forskjellige former for lokal sosialitet og nyere turistpreg.",
+    "actors": [
+      {
+        "name": "Rodrigo Leão og Pedro Ayres Magalhães",
+        "roleOrInterest": "Musikere som ifølge Leão diskuterte Madredeus i Frágil; deltakerens erindring knytter et prosjekt til et konkret møtested.",
+        "positionOrPower": "Kunstnerisk nettverk og kontakt mellom prosjekter; Leãos medeierrolle var dokumentert i 2012, ikke en påstand om kontroll i dag.",
+        "sourceIds": [
+          "source_lisbon_bairro_alto_fragil"
+        ]
+      },
+      {
+        "name": "Manuel Reis og de senere eierne av Frágil",
+        "roleOrInterest": "Ga tidligere bakeri nytt kultur- og møtested; intervjuet i 2012 beskriver ombygging og ulike arrangementsformer.",
+        "positionOrPower": "Eiere og arrangører kontrollerte lokalets innredning, program og virksomhet; ikke alle deltakeres uttrykk.",
+        "sourceIds": [
+          "source_lisbon_bairro_alto_fragil"
+        ]
+      },
+      {
+        "name": "Skeive miljøer og lokale møteplasser",
+        "roleOrInterest": "Den eldre guiden beskriver klubber og barer som møtesteder og musikkmiljøer; ingen gjesters identitet registreres.",
+        "positionOrPower": "Synlighet, sosial trygghet og rammer for deltakelse kan variere; guide er historisk og ikke en representativ undersøkelse.",
+        "sourceIds": [
+          "source_lisbon_bairro_alto_milieu"
+        ]
+      },
+      {
+        "name": "Beboere, nattarbeidere, turistrettede virksomheter og kommunen",
+        "roleOrInterest": "Beboeres hverdagsliv og arbeidernes situasjon møter bruk av gater og lokaler som nattlig turistområde.",
+        "positionOrPower": "Forskerne beskriver asymmetriske maktforhold, kjønnet festpraksis og kommunal regulering i et avgrenset område.",
+        "sourceIds": [
+          "source_lisbon_bairro_alto_outside",
+          "source_lisbon_bairro_alto_ethnography"
+        ]
+      }
+    ],
+    "practices": [
+      "Frágil: DJ-kvelder, dans og i intervjuets samtid også poesi, boklanseringer og kulturarrangementer",
+      "Historisk beskrevne skeive møteplasser, blant annet Frágil og Portas Largas i den eldre guiden",
+      "Gaterom som sosial kontaktsone og nyere turistrettede festmiljøer i avgrenset etnografi"
+    ],
+    "belongingAndParticipation": "Leãos erindring gir et konkret eksempel på relasjoner gjennom gjentatt deltakelse, mens den historiske guiden omtaler egne sosiale møteplasser. Kildene dokumenterer ikke alles tilhørighet og gjesteidentitet.",
+    "organization": "Frágil har hatt eiere og et program, mens bydelen som område rommer mange uavhengige virksomheter og miljøer. Ingen felles organisasjon eller felles adgangsregler er dokumentert.",
+    "expressions": "Dokumenterte former omfatter DJ- og dansemusikk, poesi og kunstprogram, skeive møteplasser og nyere festpraksis. Dette er ulike uttrykk, ikke en påstand om felles stil eller identitet.",
+    "expressionSourceIds": [
+      "source_lisbon_bairro_alto_fragil",
+      "source_lisbon_bairro_alto_milieu",
+      "source_lisbon_bairro_alto_outside"
+    ],
+    "practicesSourceIds": [
+      "source_lisbon_bairro_alto_milieu",
+      "source_lisbon_bairro_alto_outside",
+      "source_lisbon_bairro_alto_fragil",
+      "source_lisbon_bairro_alto_ethnography"
+    ],
+    "access": "Frágil er et bestemt historisk lokale i Rua da Atalaia 126. Den nyere studien undersøkte et annet, avgrenset gateparti; offentlige gater og private virksomheter må skilles, uten adgangsløfter.",
+    "regulation": "Nofre mfl. omtaler kommunens regulering av nye nattlivsarenaer fra 2014 og senere politikk; konklusjoner om håndheving tilhører studien, ikke selvstendig juridisk verifisert nåstatus.",
+    "controlSourceIds": [
+      "source_lisbon_bairro_alto_outside"
+    ],
+    "conflictStatus": "documented",
+    "negotiation": "2014-etnografien omtaler motsetninger mellom beboere og uteliv, mens forskningen fra 2025 analyserer kjønnet festpraksis og nye turistrettede arenaer i den sørlige delen av Rua da Atalaia.",
+    "conflictSourceIds": [
+      "source_lisbon_bairro_alto_ethnography",
+      "source_lisbon_bairro_alto_outside"
+    ],
+    "institutionalization": "Artiklene beskriver historiske endringer i Bairro Altos natt- og boligøkonomi og nyere turistrettede virksomheter; de fastslår ikke at Frágil eller hele den tidligere subkulturen er fortrengt.",
+    "displacementSourceIds": [
+      "source_lisbon_bairro_alto_ethnography",
+      "source_lisbon_bairro_alto_outside"
+    ],
+    "spaceSourceIds": [
+      "source_lisbon_bairro_alto_milieu",
+      "source_lisbon_bairro_alto_outside",
+      "source_lisbon_bairro_alto_fragil",
+      "source_lisbon_bairro_alto_ethnography"
+    ],
+    "representationAndEthics": {
+      "selfDefinition": {
+        "status": "documented",
+        "statement": "I det navngitte 2012-intervjuet beskrev Rodrigo Leão Frágil som et sosialt og kulturelt møtepunkt; det er hans deltaker- og eiererindring, ikke et kollektivt mandat.",
+        "sourceIds": [
+          "source_lisbon_bairro_alto_fragil"
+        ]
+      },
+      "externalLabels": {
+        "status": "documented",
+        "statement": "Den eldre lokale guiden kategoriserer enkelte steder som skeive møteplasser; fagfellevurdert forskning analyserer nyere nattøkonomi med et kritisk blikk. Kategoriene holdes atskilt.",
+        "sourceIds": [
+          "source_lisbon_bairro_alto_milieu",
+          "source_lisbon_bairro_alto_outside",
+          "source_lisbon_bairro_alto_ethnography"
+        ]
+      },
+      "stigmaOrRomanticizationRisk": "Ikke romantiser hele området som ensartet bohemsone eller framstill skeive miljøer som ett publikum; avgrens kjønns- og turistfunn til kilden og studiens område.",
+      "editorialSafeguard": "Dater intervju, guide og undersøkelser. Skille kildenes vurderinger fra observerbare forhold, og ikke presentere historiske opplysninger som aktuell drifts- eller adgangsinformasjon.",
+      "privacySafeguard": "Kun navngitte offentlige kulturaktørers publiserte uttalelser og kollektive praksiser omtales; gjester, arbeidere og sårbare enkeltpersoner identifiseres ikke.",
+      "sourceIds": [
+        "source_lisbon_bairro_alto_milieu",
+        "source_lisbon_bairro_alto_outside",
+        "source_lisbon_bairro_alto_fragil",
+        "source_lisbon_bairro_alto_ethnography"
+      ]
+    },
+    "stigmaRisk": "Ikke romantiser hele området som ensartet bohemsone eller framstill skeive miljøer som ett publikum; avgrens kjønns- og turistfunn til kilden og studiens område.",
+    "methodObservation": "Kombinerer deltakerintervju i 2012, historisk guide og 2014-etnografi med Nofre mfl. sitt feltarbeid på fredags- og lørdagsnetter i 2022–2024. De to forskerne dokumenterer over 30 besøk i et avgrenset gateparti.",
+    "alternativeExplanations": [
+      "Beliggenhet, turistmarkedsføring, pris og eierskifter kan endre publikumsbruk uten at de eldre kreative nettverkene består.",
+      "Et minne om et kulturskapende møte kan være viktig uten å bevise at ett lokale forårsaket et helt musikalsk prosjekt."
+    ],
+    "reflexivity": "Rapporten skiller deltakeres erindringer, historiske guider og forskernes fortolkninger; ingen konklusjon trekkes om hele bydelens gjester eller identitet.",
+    "uncertainty": "De nyere uformelle samtalene var ikke systematisk registrerte i felt, og nyere studier er avgrenset til enkelte lokaler. Nåværende drift i historiske arenaer er ikke kontrollert.",
+    "methodSourceIds": [
+      "source_lisbon_bairro_alto_milieu",
+      "source_lisbon_bairro_alto_outside",
+      "source_lisbon_bairro_alto_fragil",
+      "source_lisbon_bairro_alto_ethnography"
+    ],
+    "changeScopeRationale": "Navngitt arena åpnet i 1982; feltperiode sluttet oktober 2024, publisert i 2025.",
+    "startingPoint": "Frágil åpnet i 1982, i et tidligere bakeri. Intervjuet dokumenterer forbindelser mellom musikere og kulturarbeidere.",
+    "changeOrTurningPoint": "Etnografien i 2014 omtaler endret byliv og beboertrykk; etnografien i 2025 analyserer nyere turistrettede nattarenaer og de tilknyttede sosiale spenningene i et begrenset gateparti.",
+    "currentOrEndPoint": "Siste dokumenterte feltobservasjoner i oktober 2024; det finnes ingen verifisert oversikt over nåværende åpningstider eller drift for de historiske møteplassene.",
+    "continuities": [
+      "Bairro Altos gater og lokaler har vært arenaer for sosialt og kulturelt samvær i dokumenterte perioder.",
+      "Ulike aktører har brukt byrommet under forskjellige økonomiske og kulturelle vilkår."
+    ],
+    "changeSourceIds": [
+      "source_lisbon_bairro_alto_milieu",
+      "source_lisbon_bairro_alto_outside",
+      "source_lisbon_bairro_alto_fragil",
+      "source_lisbon_bairro_alto_ethnography"
+    ],
+    "presentStatus": "mixed",
+    "current": "Historiske møtesteder og nyere turistnattøkonomi er dokumentert i samme bydel; siste direkte feltobservasjoner er fra 2024, ikke en oversikt over driftsstatus i 2026.",
+    "presentHistoricalRelationship": "Nattlig sosial bruk har over tid omfattet både alternative miljøer og turistrettede virksomheter; funksjon, eierskap og adgang for enkeltsteder kan ha endret seg.",
+    "presentCheckedAt": "2026-12-30",
+    "presentSourceIds": [
+      "source_lisbon_bairro_alto_outside",
+      "source_lisbon_bairro_alto_milieu",
+      "source_lisbon_bairro_alto_ethnography"
+    ],
+    "chronologyStories": {
+      "status": "PASS",
+      "chronologyReviewed": true,
+      "storiesReviewed": true,
+      "rationale": "Eksisterende Story med stabil ID er revidert med dokumentert presse-, Frágil- og studiehistorie. Canonical år og eksisterende chronology/epoke-relasjoner beholdes; ingen ny chronology-aktivering."
+    },
+    "chronologyEvidenceRefs": [
+      "data/stories/stories_lisbon_bairro_alto.json"
+    ],
+    "review": {
+      "reviewer": "Dot",
+      "reviewedAt": "2026-12-30",
+      "notes": "Kildebelegg, deltakerstemme, begrenset observasjonsområde, historisk driftsstatus, sceneanalyse og kildegrense kontrollert. Direkte PDF erstatter ikke-lesbar 2016 HTML; ingen GPS, adgang eller quiz aktiveres."
+    }
   },
   {
     placeId: 'lisbon_pink_street',
@@ -1597,7 +1793,7 @@ function report(config) {
       anchorType: config.anchorType,
       mainSocietyRelationship: config.relationship,
       placeObjectDistinction: config.placeObjectDistinction ?? 'Rapporten skiller det fysiske stedet, driftsorganisasjonen, arrangementene og miljøene som bruker tilbudet.',
-      temporalScope: { start: config.start, end: config.end ?? '2026', precision: 'year', rationale: config.temporalRationale ?? 'Startåret følger kildene; sluttpunktet følger kontroll av nåværende eller blandet funksjon.' },
+      temporalScope: { start: config.start, end: config.end ?? '2026', precision: config.identityTemporalPrecision ?? 'year', rationale: config.temporalRationale ?? 'Startåret følger kildene; sluttpunktet følger kontroll av nåværende eller blandet funksjon.' },
       sourceIds: identitySourceIds
     },
     subcultureTopics: config.emneIds.map((emneId) => ({
@@ -1633,7 +1829,7 @@ function report(config) {
     subcultureCases: [{
       id: caseId,
       claim: config.claim,
-      actors: [
+      actors: config.actors ?? [
         { name: config.participantActorName ?? 'Deltakere, arrangører og skapere', roleOrInterest: config.participantActorRole ?? 'Bygger aktivitet, uttrykk og gjentatt sosial bruk.', positionOrPower: config.participantActorPower ?? 'Former miljøet i praksis, men kontrollerer ikke nødvendigvis lokalet eller alle adgangsvilkår.', sourceIds: config.participantActorSourceIds ?? [milieu, outside] },
         { name: config.operatorActorName ?? 'Driftsorganisasjon, vertskap og eksterne rammesettere', roleOrInterest: config.operatorActorRole ?? 'Styrer program, lokaler, økonomi og formelle vilkår.', positionOrPower: config.operatorActorPower ?? 'Har større kontroll over kapasitet, booking, medlemskap eller arrangementssted.', sourceIds: config.operatorActorSourceIds ?? [milieu, outside] }
       ],
@@ -1641,7 +1837,7 @@ function report(config) {
         practices: config.practices,
         belongingAndParticipation: config.belongingAndParticipation ?? 'Gjentatt deltakelse skaper gjenkjennelse og sosial læring, men adgang og tilhørighet er ikke lik for alle.',
         organizationOrGovernance: config.organization,
-        codesOrExpressions: { status: 'documented', statement: config.expressions, sourceIds: [milieu, outside] },
+        codesOrExpressions: { status: 'documented', statement: config.expressions, sourceIds: config.expressionSourceIds ?? [milieu, outside] },
         sourceIds: config.practicesSourceIds ?? [milieu, outside]
       },
       spaceAndPower: {
@@ -1653,7 +1849,7 @@ function report(config) {
         displacementOrInstitutionalization: { status: 'documented', statement: config.institutionalization, sourceIds: config.displacementSourceIds ?? [milieu, outside] },
         sourceIds: config.spaceSourceIds ?? [milieu, outside]
       },
-      representationAndEthics: {
+      representationAndEthics: config.representationAndEthics ?? {
         selfDefinition: { status: 'documented', statement: config.identity, sourceIds: [milieu] },
         externalLabels: { status: 'documented', statement: config.externalLabels ?? 'Den uavhengige kilden beskriver aktiviteter og publikumsformat uten å være identisk med miljøets egenpresentasjon.', sourceIds: [outside] },
         stigmaOrRomanticizationRisk: config.stigmaRisk,

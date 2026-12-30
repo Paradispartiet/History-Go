@@ -15,14 +15,23 @@ test('caseprofilen lukker alle femti kandidater med førtito validerte og åtte 
 
 test('hver validert case har miljønær og uavhengig inspectable kilde', () => {
   const report = buildSubkulturCaseEvidenceReport();
-  assert.equal(report.totals.case_sources, 92);
+  assert.equal(report.totals.case_sources, 94);
   assert.equal(report.totals.environment_near_sources, 44);
-  assert.equal(report.totals.independent_control_sources, 48);
+  assert.equal(report.totals.independent_control_sources, 50);
   const byPlace = new Map(report.cases.map((entry) => [entry.place_id, entry]));
   assert.equal(byPlace.get('lisbon_crew_hassan').sources, 5);
   assert.equal(byPlace.get('lisbon_crew_hassan').independent_control_sources, 4);
   assert.equal(byPlace.get('lisbon_desterro').sources, 3);
   assert.equal(byPlace.get('lisbon_desterro').independent_control_sources, 2);
+  assert.equal(byPlace.get('lisbon_bairro_alto').sources, 4);
+  assert.equal(byPlace.get('lisbon_bairro_alto').environment_near_sources, 1);
+  assert.equal(byPlace.get('lisbon_bairro_alto').independent_control_sources, 3);
+  const bairroReport = JSON.parse(fs.readFileSync(new URL('../data/places/subkultur-production/lisbon_bairro_alto.json', import.meta.url), 'utf8'));
+  assert.equal(bairroReport.sources.find((source) => source.id === 'source_lisbon_bairro_alto_fragil').perspective, 'participant');
+  assert.equal(bairroReport.sources.find((source) => source.id === 'source_lisbon_bairro_alto_milieu').perspective, 'secondary');
+  assert.equal(bairroReport.sources.find((source) => source.id === 'source_lisbon_bairro_alto_milieu').temporalCoverage, 'historical');
+  assert.match(bairroReport.presentFunction.statement, /2024/);
+  assert.equal(bairroReport.subcultureCases[0].spaceAndPower.conflictOrNegotiation.status, 'documented');
   assert.ok(report.cases.every((entry) => entry.sources >= 2));
   assert.ok(report.cases.every((entry) => entry.environment_near_sources >= 1));
   assert.ok(report.cases.every((entry) => entry.independent_control_sources >= 1));
