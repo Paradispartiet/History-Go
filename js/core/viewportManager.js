@@ -17,7 +17,7 @@
   const COMPACT_HEADER_HEIGHT = 56;
   const COMPACT_HEADER_MAX_VW = 860;
   const FOOTER_HEIGHT = 72;
-  const PHONE_FOOTER_HEIGHT = 60; // 48px controls + 6px padding above/below
+  const PHONE_FOOTER_HEIGHT = 55; // 48px control + 3px padding above/below + 1px divider
   const NEARBY_HEIGHT_TABLET = 260;
   const NEARBY_HEIGHT_PHONE = 228;
 

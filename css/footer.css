@@ -58,7 +58,7 @@ body.hg-app .app-footer{
   border-top: 1px solid rgba(255,255,255,.10);
   box-shadow: 0 -3px 12px rgba(0,0,0,.16);
   pointer-events: none;
-  padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px));
+  padding: 7px 12px calc(7px + var(--hg-safe-area-bottom, 0px));
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -295,7 +295,14 @@ body.hg-app .app-footer .pc-onsite-footer .pc-onsite-action{
 /* Existing fixed footer height and single horizontally scrollable row stay put. */
 body.hg-app.hg-phone .app-footer{
   gap: 6px;
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  padding: 3px 8px calc(3px + var(--hg-safe-area-bottom, 0px));
+}
+body.hg-app.hg-phone .app-footer .pc-nextup-btn{
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
 }
 body.hg-app.hg-phone .pc-mini{
   width: 48px;

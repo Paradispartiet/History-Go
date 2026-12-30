@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { chromium } from "playwright";
+import { chromium, firefox } from "playwright";
 
 const root = process.cwd();
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -16,11 +16,13 @@ const fixture = [
   '<link rel="stylesheet" href="/css/base.css">',
   '<link rel="stylesheet" href="/css/layout.css">',
   '<link rel="stylesheet" href="/css/footer.css">',
+  '<link rel="stylesheet" href="/css/area-portal.css">',
+  '<link rel="stylesheet" href="/css/footer-nextup.css">',
   '</head><body class="hg-app">',
   '<header class="site-header"><button id="nearbyExploreToggle">Utforsk</button><a id="miniProfile" href="#">Profil</a><button class="iconbtn" type="button">☰</button></header>',
   '<div id="mapLayer"></div><div class="app-shell"></div>',
   '<div id="placeCard" class="is-open is-place-sheet-direct" data-current-place-id="test_place"><div class="pc-body"><div id="pcEventsBox"></div></div></div>',
-  footerMarkup,
+  footerMarkup.replace("</footer>", '<button id="footerNextUpButton" class="iconbtn pc-nextup-btn" type="button" aria-label="Neste">➜</button></footer>'),
   '<script>window.PLACES = [{id:"test_place", name:"Teststed"}, {id:"other_place", name:"Annet sted"}];',
   'window.HGEvents = {ready:true, getUpcomingByPlace: id => id === "test_place" ? [{title:"Historisk møte"}] : []};',
   'window.HG_SpotmeetingUI = {open: args => window.__meetOpened = args};',
@@ -33,7 +35,7 @@ const fixture = [
 ].join("\n");
 
 const allowed = new Set([
-  "/css/base.css", "/css/layout.css", "/css/footer.css",
+  "/css/base.css", "/css/layout.css", "/css/footer.css", "/css/area-portal.css", "/css/footer-nextup.css",
   "/js/core/viewportManager.js", "/js/ui/place-onsite-surface.js"
 ]);
 const server = http.createServer((req, res) => {
@@ -80,7 +82,7 @@ try {
       const footer = document.querySelector(".app-footer");
       const mini = document.querySelector("#pcMini");
       const actions = document.querySelector(".app-actions");
-      const buttons = [...actions.querySelectorAll("button")];
+      const buttons = [...actions.querySelectorAll("button"), document.getElementById("hgAreaPortalButton"), document.getElementById("footerNextUpButton")];
       const rect = el => {
         const r = el.getBoundingClientRect();
         return { top: r.top, bottom: r.bottom, height: r.height };
@@ -91,7 +93,7 @@ try {
         mini: rect(mini),
         buttons: buttons.map(rect),
         navHeight: getComputedStyle(footer).height,
-        safeBottom: parseFloat(getComputedStyle(footer).paddingBottom) - (innerWidth <= 520 ? 6 : 8),
+        safeBottom: parseFloat(getComputedStyle(footer).paddingBottom) - (innerWidth <= 520 ? 3 : 7),
         actionsScroll: { scrollWidth: actions.scrollWidth, clientWidth: actions.clientWidth, overflowX: getComputedStyle(actions).overflowX },
         footerBackground: getComputedStyle(footer).backgroundColor,
         footerImage: getComputedStyle(footer).backgroundImage,
@@ -126,9 +128,9 @@ try {
 
     const isPhone = width <= 520;
     assert.equal(actual.phone, isPhone, `mode at ${width}`);
-    assert.equal(actual.viewportFooter, isPhone ? 60 : 72, `runtime footer at ${width}`);
+    assert.equal(actual.viewportFooter, isPhone ? 55 : 72, `runtime footer at ${width}`);
     assert.ok(Math.abs(actual.footer.bottom - height) < 1, `footer anchored at ${width}`);
-    assert.ok(Math.abs(actual.footer.height - ((isPhone ? 60 : 72) + actual.safeBottom)) < 1.5,
+    assert.ok(Math.abs(actual.footer.height - ((isPhone ? 55 : 72) + actual.safeBottom)) < 1.5,
       `no unused extra footer height at ${width}`);
     assert.ok(actual.buttons.every(b => Math.abs(
       (b.top + b.bottom) / 2 - (actual.buttons[0].top + actual.buttons[0].bottom) / 2
@@ -194,6 +196,24 @@ try {
       assert.ok(scrolled > 0, `actions can actually scroll sideways at ${width}`);
     }
 
+    // The raw browser inset can be an already reserved toolbar. On Chromium
+    // retain a genuine small device inset and cap an implausibly large one.
+    if (isPhone) {
+      for (const [reported,expected] of [[0,0],[20,20],[56,34]]) {
+        const geometry = await page.evaluate(value => {
+          document.documentElement.style.setProperty("--hg-reported-safe-area-bottom", value + "px");
+          const f=document.querySelector(".app-footer"), a=document.querySelector(".app-actions");
+          return { height:f.getBoundingClientRect().height, bottom:f.getBoundingClientRect().bottom,
+            pad:parseFloat(getComputedStyle(f).paddingBottom), controls:a.getBoundingClientRect().height };
+        },reported);
+        assert.ok(Math.abs(geometry.height-(55+expected))<1, "effective height "+reported+" at "+width);
+        assert.equal(geometry.pad,3+expected);
+        assert.ok(Math.abs(geometry.bottom-height)<1, "bottom anchored");
+        assert.ok(geometry.controls>=44, "touch row remains usable");
+      }
+      await page.evaluate(()=>document.documentElement.style.removeProperty("--hg-reported-safe-area-bottom"));
+    }
+
     await page.locator('#pcOnSiteFooter [data-hg-onsite-action="events"]').evaluate(el => el.click());
     assert.match(await page.evaluate(() => window.__eventsOpened?.html || ""), /Historisk møte/,
       `Events button keeps its popup behavior at ${width}`);
@@ -215,6 +235,28 @@ try {
       `no stale place actions when the place is cleared at ${width}`);
     await page.close();
     console.log(`Mobile footer layout and on-site behavior OK at ${width}x${height}`);
+  }
+  // The focused footer workflow installs both browser engines. Other existing
+  // Chromium-only regression workflows reuse this fixture without Firefox.
+  if (process.env.HG_FOOTER_FIREFOX === "1") {
+  await browser.close();
+  browser=await firefox.launch({headless:true});
+  const ff=await browser.newPage({viewport:{width:390,height:844}});
+  await ff.goto("http://127.0.0.1:"+server.address().port+"/__audit__/footer.html",{waitUntil:"load"});
+  await ff.waitForFunction(()=>document.body.classList.contains("hg-phone"));
+  for(const reported of [0,20,56,80]){
+    const x=await ff.evaluate(value=>{
+      document.documentElement.style.setProperty("--hg-reported-safe-area-bottom", value+"px");
+      const f=document.querySelector(".app-footer"), b=f.getBoundingClientRect(),a=document.querySelector(".app-actions").getBoundingClientRect();
+      return {height:b.height,bottom:b.bottom,paddingBottom:parseFloat(getComputedStyle(f).paddingBottom),actionBottom:a.bottom,rootInset:getComputedStyle(document.documentElement).getPropertyValue("--hg-safe-area-bottom").trim()};
+    },reported);
+    assert.equal(x.rootInset,"0px", "Gecko phone does not add already-reserved toolbar inset");
+    assert.ok(Math.abs(x.height-55)<1 && Math.abs(x.bottom-844)<1, "one compact footer row at reported "+reported);
+    assert.equal(x.paddingBottom,3);
+    assert.ok(x.bottom-x.actionBottom<=7,"no black slab under controls");
+    console.log("GECKO_PHONE_SAFE_AREA_PASS",reported,x.height,x.paddingBottom);
+  }
+  await ff.close();
   }
 } finally {
   await browser?.close();
