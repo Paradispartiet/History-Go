@@ -119,6 +119,8 @@ jobs:
           # Derived data must ship with the canonical portraits, not in a
           # separate runtime production/CI cycle.
           npm run place-open:build
+          npm run civication:history-people:build
+          node dist/scripts/build-civication-history-people-index.mjs --check
           node scripts/people-image-apply-scope.mjs audit | tee "$REPORT_DIR/runtime-audit.txt"
 
       - name: Upload people image apply report
@@ -144,9 +146,10 @@ jobs:
           git switch -c "$branch"
           git add data/people/people_image_attributions.json bilder/kort/people
           git add data/runtime/people-all.json data/runtime/people-all data/runtime/place-open
+          git add data/Civication/historyPeople_index.json
           git add -f reports/people-image-apply
           node scripts/people-image-apply-scope.mjs stage-list | while IFS= read -r file; do git add -- "$file"; done
           if git diff --cached --quiet; then echo "No applied people image output changes to commit."; exit 0; fi
           git commit -m "chore(data): apply reviewed people images"
           git push --set-upstream origin HEAD
-          gh pr create --draft --base main --head "$branch" --title "People: reviewed portrait batch and runtime" --body "Reviewed Commons portraits for: $APPROVED_IDS. One production PR includes the local images, People JSON, media attribution and derived People/Place-open runtime. Global identities and all place-person links verified against the pre-apply snapshot. No quiz or Civication changes."
+          gh pr create --draft --base main --head "$branch" --title "People: reviewed portrait batch and runtime" --body "Reviewed Commons portraits for: $APPROVED_IDS. One production PR includes the local images, People JSON, media attribution and derived People/Place-open runtime and Civication index. Global identities, every place-person link and the full Civication index verified against the pre-apply snapshot. No quiz changes."
