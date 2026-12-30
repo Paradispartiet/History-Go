@@ -1,32 +1,28 @@
 {
   "schema": "history_go_people_image_batch_request_v1",
-  "request_id": "holmenkollen_remaining_22_deep_search_20261230",
+  "request_id": "holmenkollen_exact_archive_sources_20261230",
   "place_id": "",
-  "people_ids": "vladimir_smirnov,ingolf_mork,roger_ruud,raisa_smetanina,alevtina_koltsjina,galina_kulakova,klavdija_bojarskikh,ljubov_jegorova,per_bergerud,steinar_braten,andreas_felder,vladimir_podzimek,nils_karlsson,eero_kolehmainen,kalle_heikkinen,olav_okern,thorleif_vangen,paavo_lonkila,aarne_hiiva,kalevi_oikarainen,eero_mantyranta,bente_skari",
-  "limit": 22,
+  "people_ids": "nils_karlsson,alevtina_koltsjina",
+  "limit": 2,
   "max_candidates_per_person": 8,
   "candidate_mode": "preserve_existing_and_add_new",
   "publication": "draft_pr_candidates_only",
   "requested_at": "2026-12-30",
-  "purpose": "Second-pass expanded search for the remaining 22 Holmenkollen People cards, excluding the five in the reviewed in-flight import PR #8877. Search all eight candidates per person and preserve previous reviews. Raisa Smetanina has an additional verified caption and CC BY source (Commons: Trip to Komi 6 April 2006 07.jpg), which requires quality and crop assessment before approval. Candidate discovery only; no automatic approval.",
+  "purpose": "Targeted exact source search. Nils Karlsson: Vasaloppet original photo from the 1940s and derived cropped portrait were explicitly licensed CC BY 3.0; original Commons license review was confirmed and crop visually inspected. Reject 1952 image with U.S. restoration warning. Alevtina: seek higher-resolution 1966 alternative, not approved until source-specific rights independently verified. Candidate discovery only; no automatic approval.",
   "no_automatic_approval": true,
   "source_hints": {
-    "raisa_smetanina": {
-      "wikidataId": "Q464868",
+    "nils_karlsson": {
+      "wikidataId": "Q709832",
       "commonsFiles": [
-        "Trip to Komi 6 April 2006 07.jpg"
+        "Nils \"Mora-Nisse\" Karlsson 1940-talet 001 (cropped).jpg",
+        "Nils \"Mora-Nisse\" Karlsson 1940-talet 001.jpg"
       ]
     },
-    "ljubov_jegorova": {
-      "wikidataId": "Q239998",
+    "alevtina_koltsjina": {
+      "wikidataId": "Q260476",
       "commonsFiles": [
-        "Егорова Любовь Ивановна.jpg",
-        "Vladimir Putin in Saint Petersburg 15-16 June 2003 19.jpg"
+        "Alevtina Kolchina 1966.jpg"
       ]
-    },
-    "vladimir_smirnov": {
-      "wikidataId": "Q560383",
-      "commonsFiles": []
     }
   }
 }
