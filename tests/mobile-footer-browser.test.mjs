@@ -236,6 +236,9 @@ try {
     await page.close();
     console.log(`Mobile footer layout and on-site behavior OK at ${width}x${height}`);
   }
+  // The focused footer workflow installs both browser engines. Other existing
+  // Chromium-only regression workflows reuse this fixture without Firefox.
+  if (process.env.HG_FOOTER_FIREFOX === "1") {
   await browser.close();
   browser=await firefox.launch({headless:true});
   const ff=await browser.newPage({viewport:{width:390,height:844}});
@@ -254,6 +257,7 @@ try {
     console.log("GECKO_PHONE_SAFE_AREA_PASS",reported,x.height,x.paddingBottom);
   }
   await ff.close();
+  }
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
