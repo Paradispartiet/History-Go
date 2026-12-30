@@ -54,7 +54,11 @@ test("alle samlingspreviews finnes lokalt og frontbildet er fysisk stående",asy
 
 test("Fagverk v2, kronologi, Story, språk og Lesespor er stedseide og kildebårne",()=>{
   assert.equal(place.fagverk.schema,"history_go_place_fagverk_v2");
-  assert.equal(place.fagverk.level,"standard");
+  assert.equal(place.fagverk.level,"full");
+  assert.ok(place.fagverk.article.join(" ").trim().split(/\s+/u).length>=350);
+  assert.ok(place.fagverk.lenses.length>=5);
+  assert.ok(place.fagverk.guiding_questions.length>=6);
+  assert.ok(place.fagverk.observable_traces.length>=3);
   assert.equal(place.fagverk.status,"curated");
   assert.ok(place.fagverk.chapter_ids.length>=1);
   assert.equal(leksikon.entry.chronology.length,9);
@@ -63,7 +67,13 @@ test("Fagverk v2, kronologi, Story, språk og Lesespor er stedseide og kildebår
   assert.equal(stories[0].place_id,place.id);
   assert.equal(language.entries.length,6);
   const reading=read("data/lesespor/oslo/lesespor_oslo_historie.json");
-  assert.equal(reading.items.filter(item=>item.place_ids?.includes(place.id)).length,4);
+  const placeReading=reading.items.filter(item=>item.place_ids?.includes(place.id));
+  assert.equal(placeReading.length,9);
+  assert.equal(new Set(placeReading.map(item=>item.url)).size,9);
+  const sourceLinks=new Set(place.externalLinks.map(link=>link.url));
+  assert.ok(place.fagverk.source_urls.every(url=>sourceLinks.has(url)));
+  const runtimeReading=read("data/runtime/lesespor-all.json").filter(item=>item.place_ids?.includes(place.id));
+  assert.deepEqual(runtimeReading.map(item=>item.id).sort(),placeReading.map(item=>item.id).sort());
   assert.equal(place.module_audit.for_na.status,"source_bounded_holdback");
 });
 
