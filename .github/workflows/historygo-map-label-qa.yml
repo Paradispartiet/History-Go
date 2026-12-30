@@ -36,6 +36,8 @@ jobs:
         run: node --test tests/historygo-map-label-layout.test.mjs tests/place-map-logos.test.mjs
       - name: Install Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
+      - name: Domus Chemica and Historisk museum real map click tests
+        run: node --test tests/historygo-map-label-domus-chemica-browser.test.mjs
       - name: Phone and tablet geometry tests
         run: node --test tests/historygo-map-label-browser.test.mjs
       - name: Brannmuseet and Grønlandsleiret real map click tests
