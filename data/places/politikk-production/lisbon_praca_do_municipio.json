@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "politikk_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_praca_do_municipio",
+  "placeFile": "data/places/politikk/europe/portugal/lisbon/places_lisbon_politikk/lisbon_praca_do_municipio.json",
+  "status": "ready",
+  "primaryFunction": {
+    "statement": "Kommunalt rådhus og tilgrensende plass med dokumentert republikansk symbolbruk.",
+    "placeObjectDistinction": "Rådhuset er knyttet til det utøvende Câmara, mens Assembleia Municipal er et særskilt organ; plassen er ikke rådhusinngangen.",
+    "sourceIds": [
+      "source_m_brochure",
+      "source_m_plan",
+      "source_m_ceremony",
+      "source_m_exec",
+      "source_m_assembly",
+      "source_m_law"
+    ]
+  },
+  "politicsTopics": [
+    {
+      "emneId": "em_pol_kommune_byraadsmodell",
+      "siteSpecificRationale": "Budsjettkompetanse og forskjellige kommunale organer er stedets sentrale mandat.",
+      "evidenceChainIds": [
+        "chain_municipio_budget"
+      ]
+    },
+    {
+      "emneId": "em_pol_lokaldemokrati",
+      "siteSpecificRationale": "Kontroll, representasjon og petisjoner ved kommunal styring.",
+      "evidenceChainIds": [
+        "chain_municipio_budget"
+      ]
+    },
+    {
+      "emneId": "em_pol_symbolsk_makt",
+      "siteSpecificRationale": "1910-proklamasjonen, fasaden, plassen og dokumentert 2022-markering.",
+      "evidenceChainIds": [
+        "chain_municipio_public_symbol"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_m_brochure",
+      "url": "https://www.lisboa.pt/fileadmin/atualidade/noticias/Pacos_Concelho.pdf#page=1",
+      "sourceLocation": "CMLs arkitekturbrosjyre, første side: branner, Parente da Silva, Garcia, Calmels, Monteiro, Silva Dias, Nery.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_m_plan",
+      "url": "https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planos_pormenor/baixa_pombalina/pecas_escritas/relatorio_anexos/pp_baixa_pombalina_relatorio_05_relatorio_setorial_carac_espaco_publico.pdf#page=28",
+      "sourceLocation": "CML 2009 sektorrapport trykte sider 26–28: plassen, 1775, 1875, 1886, pelourinho, paving, 1998.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_m_ceremony",
+      "url": "https://www.lisboa.pt/cidade-informa/noticias/detalhe/lisboa-recebeu-as-comemoracoes-oficiais-do-5-de-outubro",
+      "sourceLocation": "CML 5. oktober 2022: José Relvas i 1910 og senere markering.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_m_exec",
+      "url": "https://www.lisboa.pt/municipio/camara-municipal/missao-e-composicao",
+      "sourceLocation": "Câmara Municipals offisielle side: utøvende organ, oppgaver og 17 medlemmer.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "source_m_assembly",
+      "url": "https://www.lisboa.pt/municipio/assembleia-municipal",
+      "sourceLocation": "Assembleia Municipals offisielle side: besluttende og kontrollerende organ, sammensetning, begjæringer.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "source_m_law",
+      "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2013-56366098",
+      "sourceLocation": "Diário da República, konsolidert Lei 75/2013, artikkel 25 og 33.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "current"
+    }
+  ],
+  "evidenceChains": [
+    {
+      "id": "chain_municipio_budget",
+      "claim": "Kommunal budsjettstyring fordeler oppgaver mellom utøvende og besluttende organ.",
+      "stages": {
+        "institutionActor": {
+          "status": "documented",
+          "statement": "Câmara Municipal og Assembleia Municipal er de to ulike kommunale organene.",
+          "sourceIds": [
+            "source_m_exec",
+            "source_m_assembly"
+          ]
+        },
+        "competenceRole": {
+          "status": "documented",
+          "statement": "Câmara har utøvende funksjon; Assembleia Municipal har besluttende og kontrollerende funksjoner.",
+          "sourceIds": [
+            "source_m_exec",
+            "source_m_assembly",
+            "source_m_law"
+          ]
+        },
+        "ruleDecision": {
+          "status": "documented",
+          "statement": "Lei 75/2013 artikkel 25 og 33 fordeler kompetansen ved plan og budsjett.",
+          "sourceIds": [
+            "source_m_law"
+          ]
+        },
+        "resourceInstrument": {
+          "status": "documented",
+          "statement": "Budsjettforslag, lokalplaner og bevilgninger er virkemidler for kommunale prioriteringer.",
+          "sourceIds": [
+            "source_m_law"
+          ]
+        },
+        "implementation": {
+          "status": "documented",
+          "statement": "Câmara utarbeider forslag og gjennomfører budsjettet; Assembleia godkjenner forslag og fører kontroll.",
+          "sourceIds": [
+            "source_m_law",
+            "source_m_assembly"
+          ]
+        },
+        "output": {
+          "status": "documented",
+          "statement": "Kommunen utvikler politikk innen blant annet bolig, byplanlegging, kultur og transport.",
+          "sourceIds": [
+            "source_m_exec"
+          ]
+        },
+        "outcomeEffect": {
+          "status": "documented",
+          "statement": "Rollefordelingen dokumenterer ulike former for ansvarliggjøring, ikke effekten av et bestemt budsjett eller partipolitisk resultat.",
+          "sourceIds": [
+            "source_m_assembly",
+            "source_m_law"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chain_municipio_public_symbol",
+      "claim": "Rådhuset og plassen fungerer som materiell representasjon av kommunal myndighet og republikansk erindring.",
+      "stages": {
+        "institutionActor": {
+          "status": "documented",
+          "statement": "José Relvas, den kommunale ledelsen og arkitektene og kunstnerne er dokumenterte aktører.",
+          "sourceIds": [
+            "source_m_ceremony",
+            "source_m_brochure"
+          ]
+        },
+        "competenceRole": {
+          "status": "documented",
+          "statement": "Kommunen har forvaltningsfunksjon; Relvas proklamerte republikken fra balkongen.",
+          "sourceIds": [
+            "source_m_ceremony",
+            "source_m_exec"
+          ]
+        },
+        "ruleDecision": {
+          "status": "documented",
+          "statement": "Etter brannen i 1996 ble en gjenoppbyggingsplan utformet for representasjonsrom og kommunale arbeidsfunksjoner.",
+          "sourceIds": [
+            "source_m_brochure"
+          ]
+        },
+        "resourceInstrument": {
+          "status": "documented",
+          "statement": "Planen brukte restaurering, arkitektur og overflateutforming som fysiske virkemidler, uten fullstendig kostnadsgrunnlag.",
+          "sourceIds": [
+            "source_m_brochure",
+            "source_m_plan"
+          ]
+        },
+        "implementation": {
+          "status": "documented",
+          "statement": "Silva Dias ledet gjenoppbyggingsplanen; Eduardo Nery utformet plassens overflate, og Jorge Vieiras skulpturer pryder anlegget fra 1998.",
+          "sourceIds": [
+            "source_m_brochure",
+            "source_m_plan"
+          ]
+        },
+        "output": {
+          "status": "documented",
+          "statement": "Den historiske fasaden, balkongen, pelourinho og calçada framstår som et sammenhengende politisk byrom.",
+          "sourceIds": [
+            "source_m_plan",
+            "source_m_ceremony"
+          ]
+        },
+        "outcomeEffect": {
+          "status": "documented",
+          "statement": "2022-markeringen dokumenterer at stedet brukes til republikansk erindring; den måler ikke innbyggernes tilslutning eller aktuell fysisk adgang.",
+          "sourceIds": [
+            "source_m_ceremony",
+            "source_m_plan"
+          ]
+        }
+      }
+    }
+  ],
+  "currentVerification": {
+    "status": "PASS",
+    "checkedAt": "2026-12-30",
+    "currentClaimIds": [
+      "chain_municipio_budget",
+      "chain_municipio_public_symbol"
+    ],
+    "sourceIds": [
+      "source_m_exec",
+      "source_m_assembly",
+      "source_m_law"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story med ID, år, type og relasjoner bevart. Ingen ny kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "primaryFunction"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "politicsTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "evidenceChains[0]"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "evidenceChains[1]"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "currentVerification"
+      ]
+    },
+    "F": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er forberedelse."
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story med ID, år, type og relasjoner bevart. Ingen ny kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-30",
+    "notes": "Dokumenterte institusjonelle roller og avgrenset historisk symbolbruk. Ingen GPS, fysisk adgang eller effektmåling."
+  }
+}
