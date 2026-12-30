@@ -127,14 +127,17 @@
   "cardImage": "bilder/places/grand-hotel-20261027/grand_hotel_card.webp",
   "fagverk": {
     "schema": "history_go_place_fagverk_v2",
-    "level": "standard",
+    "level": "full",
     "status": "curated",
-    "verified_at": "2026-10-27",
+    "verified_at": "2026-12-30",
     "intro": "Grand Hotel forener hotellhistorie, Grand Café som offentlig møtested og et bygningsmiljø der kulturpersoner og fredsprisvinnere er blitt synlige for byen. Bygningen og kafeen har forskjellige, men sammenvevde historier.",
     "article": [
       "I 1874 åpnet konditor Julius Fritzner Grand Hotel i den tidligere Heiberggården på Karl Johans gate 31. Grand Café åpnet på samme adresse og ble et møtested i en by som vokste og forandret seg. Hotellet var et kommersielt overnattingssted, mens kafeens bord og samtaler fikk en plass i norsk kulturhistorie. Det er viktig å skille bygningen, hotellvirksomheten og kafeen: de hører sammen, men er ikke identiske.",
       "På slutten av 1800-tallet samlet Grand Café forfattere, kunstnere og Kristiania-bohemen. Henrik Ibsen besøkte stedet regelmessig etter at han vendte tilbake til Norge i 1891, mens Christian Krohg var knyttet til bohemmiljøet. Det som skjedde ved kafébordene, kjenner vi gjennom senere nedtegnelser og samtidige spor, ikke ved å se inn gjennom vinduene i dag. Per Krohgs veggmalerier fra ombyggingen 1929–1930 gjenskaper deler av miljøet, men er kunstneriske fremstillinger laget lenge etter de tidlige bohemsamlingene.",
-      "Dagens lyse fasade og tårn kom med Ole Sverres store ombygging i 1911–1913; Grand Hotel hadde allerede eksistert i flere tiår. Senere har balkongen blitt en del av Nobels fredsprisritual: fredsprisvinnere har hilst fakkeltoget som passerer på Karl Johans gate. En hotellfasade kan dermed være både arkitektur og bakgrunn for offentlig mediedekning. Besøkende kan undersøke forholdet mellom balkongen, gaten og tilskuerplassen uten å forveksle slike synlige spor med selve prisutdelingen."
+      "Dagens lyse fasade og tårn kom med Ole Sverres store ombygging i 1911–1913; Grand Hotel hadde allerede eksistert i flere tiår. Senere har balkongen blitt en del av Nobels fredsprisritual: fredsprisvinnere har hilst fakkeltoget som passerer på Karl Johans gate. En hotellfasade kan dermed være både arkitektur og bakgrunn for offentlig mediedekning. Besøkende kan undersøke forholdet mellom balkongen, gaten og tilskuerplassen uten å forveksle slike synlige spor med selve prisutdelingen.",
+      "Gjennom Grand Cafés plass i bylivet kan man følge et skifte i Kristianias sosiale geografi. Oslo byleksikon beskriver hvordan populære serveringssteder fikk en ny tyngde langs Karl Johans gate etter at byens sentrum beveget seg ut av Kvadraturen. Kafébesøk kunne være både del av en næringsvirksomhet og en anledning til offentlig samtale. Det gjør ikke alle gjestene til en del av én kunstnerkrets; hvem som tilhørte miljøene må undersøkes gjennom konkrete kilder.",
+      "Grand Hotel har dessuten en mindre synlig plass i norsk mediehistorie. Nasjonalbiblioteket daterer de første kommersielle grammofoninnspillingene i Norge til desember 1904, på nettopp dette hotellet. Et hotellrom eller sal kunne brukes til mer enn overnatting og servering. Innspillingen var en handelssituasjon der musikk og teknologi ble gjort om til en vare. Kilden gir en datering og et sted for virksomheten, men identifiserer ikke nødvendigvis lokalet der hver innspilling fant sted.",
+      "Fakkeltoget til fredsprisvinnerne er en tradisjon som har utviklet seg over tid. Nobelinstituttets historikk daterer det første toget til 1954, til ære for Albert Schweitzer. Grand Hotels balkong fungerer som møtepunkt mellom prisvinneren og det offentlige gaterommet, mens den formelle utdelingen foregår i andre lokaler. Den offisielle arrangementsoversikten skiller også mellom seremonien og Nobelbanketten på hotellet. Et gatefotografi kan dokumentere hvordan publikum og fasade inngår i en bestemt hendelse, men tidspunkt og deltakere må underbygges med arrangements- eller arkivkilder."
     ],
     "subject_ids": [
       "naeringsliv",
@@ -187,13 +190,31 @@
         "source_urls": [
           "https://oslobyleksikon.no/side/Grand_Hotel"
         ]
+      },
+      {
+        "id": "grand-hotel-v1-lyd-og-medier",
+        "title": "Hotellet som mediehistorisk sted",
+        "prompt": "Hva kan en dokumentert grammofoninnspilling fortelle om nye næringer og teknologi rundt 1904?",
+        "subject_id": "media",
+        "emne_id": "em_media_hendelse_og_presse",
+        "evidence": "Nasjonalbibliotekets historikk daterer de første kommersielle opptakene i Norge til Grand Hotel i 1904; sammenhold med utviklingen av hotellets tjenester."
+      },
+      {
+        "id": "grand-hotel-v1-byrom-og-servering",
+        "title": "Byens serveringssteder flytter seg",
+        "prompt": "Hvordan kan nye møteplasser langs Karl Johans gate belyse endringer i Kristianias sentrum?",
+        "subject_id": "naeringsliv",
+        "emne_id": "em_naering_handel_butikk_byrom",
+        "evidence": "Sammenlign Grand Café med Oslo byleksikons bredere restaurant- og kaféhistorie; skill geografisk endring fra en enkelt kafés historie."
       }
     ],
     "guiding_questions": [
       "Hvordan viser forskjellen mellom Grand Hotels overnattingsdrift og Grand Cafés kafédrift at flere typer tjenesteyting kunne samles i samme bygning?",
       "Hvordan skilte Ibsens bruk av kafeen seg fra fredsprisvinnernes bruk av hotellet?",
       "Hvordan kan du skille hotellets etablering fra fasadens senere ombygging ved å sammenholde spor på stedet med historiske kilder?",
-      "Hva kan man observere av forholdet mellom balkong og gate, og hva krever historiske kilder?"
+      "Hva kan man observere av forholdet mellom balkong og gate, og hva krever historiske kilder?",
+      "Hva forteller Nasjonalbibliotekets kilde om hotellets plass i mediehistorien?",
+      "Hvorfor må vi skille hotellbalkongens tradisjon fra den formelle prisseremonien?"
     ],
     "concepts": [
       "kaféoffentlighet",
@@ -201,7 +222,10 @@
       "bygningshistorie",
       "historisk fremstilling",
       "seremoni",
-      "mediebegivenhet"
+      "mediebegivenhet",
+      "grammofoninnspilling",
+      "tjenesteyting",
+      "bygeografi"
     ],
     "observable_traces": [
       {
@@ -220,12 +244,25 @@
         "source_urls": [
           "https://oslobyleksikon.no/side/Grand_Hotel"
         ]
+      },
+      {
+        "title": "Kaféen mot Karl Johans gate",
+        "observation": "Observer hvordan kafé og hotell er integrert i det samme gaterommet, med separate bruksfunksjoner.",
+        "interpretation_boundary": "Det nåværende interiøret dokumenterer ikke alene gjestenes historiske samtaler eller plasseringen av opptaksrommet i 1904.",
+        "source_urls": [
+          "https://www.nb.no/pressemeldinger/20-000-historiske-lydspor-fra-78-plater-fritt-tilgjengelig-i-ny-strommetjeneste-fra-nb/",
+          "https://oslobyleksikon.no/side/Restauranter_og_kafeer"
+        ]
       }
     ],
     "source_urls": [
       "https://oslobyleksikon.no/side/Grand_Hotel",
       "https://grand.no/om-grand",
-      "https://www.grandcafeoslo.no/historien"
+      "https://www.grandcafeoslo.no/historien",
+      "https://www.nb.no/pressemeldinger/20-000-historiske-lydspor-fra-78-plater-fritt-tilgjengelig-i-ny-strommetjeneste-fra-nb/",
+      "https://www.nobelpeaceprize.org/nobels-fredspris/om-nobels-fredspris/slik-feires-fredsprisen/fakkeltog?instance=0",
+      "https://www.nobelpeaceprize.org/nobel-peace-prize/about-the-nobel-peace-prize/nobel-peace-prize-celebrations/?instance=0",
+      "https://oslobyleksikon.no/side/Restauranter_og_kafeer"
     ]
   },
   "externalLinks": [
@@ -246,6 +283,30 @@
       "label": "Grand Café – historien om kaféen",
       "url": "https://www.grandcafeoslo.no/historien",
       "verifiedAt": "2026-10-27"
+    },
+    {
+      "type": "source",
+      "label": "Historiske lydspor fra 78-plater",
+      "url": "https://www.nb.no/pressemeldinger/20-000-historiske-lydspor-fra-78-plater-fritt-tilgjengelig-i-ny-strommetjeneste-fra-nb/",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "type": "source",
+      "label": "Fakkeltog",
+      "url": "https://www.nobelpeaceprize.org/nobels-fredspris/om-nobels-fredspris/slik-feires-fredsprisen/fakkeltog?instance=0",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "type": "source",
+      "label": "Nobel Peace Prize celebrations",
+      "url": "https://www.nobelpeaceprize.org/nobel-peace-prize/about-the-nobel-peace-prize/nobel-peace-prize-celebrations/?instance=0",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "type": "source",
+      "label": "Restauranter og kafeer",
+      "url": "https://oslobyleksikon.no/side/Restauranter_og_kafeer",
+      "verifiedAt": "2026-12-30"
     }
   ]
 }
