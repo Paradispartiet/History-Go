@@ -33,6 +33,13 @@ test("Tøyen trafo Place-open displays the correct Brands without changing other
     "toyen_trafo_industri_til_kunstnerhus",
     "toyen_trafo_ots_oslo_fri_verkstedival_2026_12"
   ]);
-  assert.equal(payload.lesespor.length, 4);
+  assert.deepEqual(payload.lesespor.map(row => row.id), [
+    "lesespor_toyen_trafo_trafokunstnerhus_historie",
+    "lesespor_toyen_trafo_oslo_byleksikon",
+    "lesespor_toyen_trafo_oslo_kommune",
+    "lesespor_toyen_trafo_snl_thorvald_astrup",
+    "lesespor_toyen_trafo_atelier",
+    "lesespor_toyen_trafo_teatersenter",
+  ]);
   assert.equal(payload.language.entries.length, 6);
 });
