@@ -60,6 +60,8 @@ jobs:
         run: node --test tests/historygo-map-label-grenland-friteater-browser.test.mjs
       - name: Hamar Teater and Teater Innlandet actual map click tests
         run: node --test tests/historygo-map-label-hamar-theatres-browser.test.mjs
+      - name: Radmannsgarden and Gronland politistasjon actual map click tests
+        run: node --test tests/historygo-map-label-oslo-historic-buildings-browser.test.mjs
       - name: Export regenerated map runtime
         if: always()
         uses: actions/upload-artifact@v4
