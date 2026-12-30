@@ -9,6 +9,7 @@
   const PRESET_BY_ACTION = Object.freeze({
     here: 'compare_place_learning',
     match: 'compare_place_learning',
+    friends: 'compare_place_learning',
     place: 'compare_place_learning',
     quiz: 'quiz_together',
     observation: 'shared_observation',
@@ -20,6 +21,7 @@
   const CONTEXT_TYPE_BY_ACTION = Object.freeze({
     here: 'place',
     match: 'place',
+    friends: 'place',
     place: 'place',
     quiz: 'quiz',
     observation: 'observation',
@@ -31,6 +33,7 @@
   const ACTION_LABELS = Object.freeze({
     here: 'Folk her nå',
     match: 'Folk å møte',
+    friends: 'Møt venner',
     quiz: 'Inviter til quiz',
     observation: 'Inviter til observasjon',
     route: 'Inviter til rute',
@@ -40,13 +43,14 @@
   const ACTION_HELPERS = Object.freeze({
     here: 'Personer som selv har valgt å vise seg på dette stedet en kort stund.',
     match: 'Finn folk som matcher stedets tema og kunnskap.',
+    friends: 'Foreslå et møte med gjensidige AHA-venner som har valgt å delta i Møtes.',
     quiz: 'Foreslå å ta en quiz sammen senere.',
     observation: 'Foreslå en felles observasjon knyttet til stedet.',
     route: 'Foreslå å gå en historisk rute en dag.',
     topic: 'Foreslå å møtes rundt et felles tema.'
   });
 
-  const ACTIONS = Object.freeze(['here', 'match', 'quiz', 'observation', 'route']);
+  const ACTIONS = Object.freeze(['here', 'match', 'friends', 'quiz', 'observation', 'route']);
   let currentState = null;
   let renderSequence = 0;
 
@@ -250,6 +254,13 @@
 
   function createInviteWithBackendFallback(targetUserId, context, presetMessageId){
     const safeContext = inviteContextForBackend(context);
+    if (safeContext.sourceSurface === 'aha_friends') {
+      if (!canTryBackendInvite()) return { ok:false, reason:'backend_not_enabled' };
+      try {
+        return Promise.resolve(root.HG_SocialMeetBackend.createInvite(safeContext, targetUserId, presetMessageId))
+          .catch(() => ({ ok:false, reason:'backend_unavailable' }));
+      } catch { return { ok:false, reason:'backend_unavailable' }; }
+    }
     if (canTryBackendInvite()) {
       try {
         return Promise.resolve(root.HG_SocialMeetBackend.createInvite(safeContext, targetUserId, presetMessageId))
@@ -289,11 +300,12 @@
     };
   }
 
-  function renderSuggestionCards(suggestions, contextForAction, presetMessageId, label, { demoOnly = false, placeStatus = false } = {}){
+  function renderSuggestionCards(suggestions, contextForAction, presetMessageId, label, { demoOnly = false, placeStatus = false, friends = false } = {}){
     const note = demoOnly
       ? 'TEST_MODE: forhåndsmelding, lokalt og privat. Ingen fritekst.'
       : placeStatus
         ? 'Disse profilene har selv valgt å vise seg på dette History GO-stedet akkurat nå. Statusen utløper automatisk og er ikke GPS-verifisert.'
+        : friends ? 'Dette er gjensidige AHA-venner med aktiv Møtes-profil. Vennskap og sikkerhet kontrolleres på nytt når du sender; ingen posisjon deles.'
         : 'Dette er opt-in kunnskaps- og interessematcher. Sikkerhet revalideres når du sender.';
     return `<p class="hg-spotmeeting-status" data-hg-spotmeeting-state="ready">${escapeHTML(label)}</p><div class="hg-spotmeeting-candidates">${suggestions.slice(0, 4).map(candidate => {
       const duplicate = demoOnly ? getDuplicateInvite(candidate.targetUserId, contextForAction, presetMessageId) : null;
@@ -393,7 +405,7 @@
     const presetMessageId = PRESET_BY_ACTION[action] || PRESET_BY_ACTION.match;
     const label = presetLabel(presetMessageId);
 
-    if (isTestMode() && action !== 'here') {
+    if (isTestMode() && action !== 'here' && action !== 'friends') {
       const result = root.HG_Spotmeeting.getSpotmeetingSuggestions(contextForAction);
       const suggestions = Array.isArray(result?.suggestions) ? result.suggestions : [];
       if (!result?.ok) {
@@ -410,18 +422,18 @@
 
     if (!canTryBackendDiscovery()) {
       const readiness = root.HG_SocialMeetProfileBridge?.statusSummary?.();
-      const message = readiness?.label || 'Ekte personmatching er ikke koblet til server i denne versjonen ennå.';
+      const message = action === 'friends' ? 'Venner er ikke aktivert på møteserveren ennå.' : readiness?.label || 'Ekte personmatching er ikke koblet til server i denne versjonen ennå.';
       target.innerHTML = `${renderStatus(message, 'backendDisabled')}`;
       return;
     }
 
     const sequence = ++renderSequence;
-    target.innerHTML = renderStatus(action === 'here' ? 'Henter folk som har valgt å vise seg her …' : 'Henter trygge kunnskapsmatcher …', 'loading');
+    target.innerHTML = renderStatus(action === 'here' ? 'Henter folk som har valgt å vise seg her …' : action === 'friends' ? 'Henter bekreftede venner …' : 'Henter trygge kunnskapsmatcher …', 'loading');
     let result;
     try {
       result = await root.HG_SocialMeetBackend.discoverCandidates(contextForAction, {
-        mode: action === 'here' ? 'place_status' : 'match',
-        signals: action === 'here' ? {} : buildDiscoverySignals(contextForAction),
+        mode: action === 'here' ? 'place_status' : action === 'friends' ? 'friends' : 'match',
+        signals: action === 'here' || action === 'friends' ? {} : buildDiscoverySignals(contextForAction),
         limit: 8
       });
     } catch {
@@ -429,7 +441,8 @@
     }
     if (sequence !== renderSequence || !target.isConnected) return;
 
-    const suggestions = Array.isArray(result?.suggestions) ? result.suggestions : [];
+    if (action === 'friends' && result?.ok && result.mode !== 'friends') result = {ok:false, reason:'backend_not_enabled', suggestions:[]};
+    const suggestions = (Array.isArray(result?.suggestions) ? result.suggestions : []).filter(candidate => action !== 'friends' || candidate.matchReasons?.includes('aha_friend'));
     if (!result?.ok) {
       const reason = String(result?.reason || '');
       const message = reason === 'not_authenticated' || reason === 'supabase_auth_unavailable'
@@ -437,7 +450,7 @@
         : reason === 'profile_not_published'
           ? 'Møtes-profilen din må være oppdagbar før du kan finne andre matcher.'
           : reason === 'backend_not_enabled'
-            ? (action === 'here' ? 'Midlertidig stedsstatus er ikke aktivert på serveren ennå. Velg Folk å møte for kunnskapsmatching.' : 'Personmatching er ikke aktivert på serveren ennå.')
+            ? (action === 'friends' ? 'Venner er ikke aktivert på serveren ennå.' : action === 'here' ? 'Midlertidig stedsstatus er ikke aktivert på serveren ennå. Velg Folk å møte for kunnskapsmatching.' : 'Personmatching er ikke aktivert på serveren ennå.')
             : reason === 'database_unavailable'
               ? 'Møtes-serveren mangler databaseforbindelse. Prøv igjen senere.'
               : reason === 'network_error' || reason === 'backend_unavailable'
@@ -450,10 +463,10 @@
       return;
     }
     if (!suggestions.length) {
-      target.innerHTML = `${renderStatus(action === 'here' ? 'Ingen andre har valgt å vise seg her akkurat nå.' : 'Ingen trygge kunnskapsmatcher akkurat nå.', 'noCandidates')}`;
+      target.innerHTML = `${renderStatus(action === 'here' ? 'Ingen andre har valgt å vise seg her akkurat nå.' : action === 'friends' ? 'Ingen bekreftede AHA-venner med tilgjengelig Møtes-profil akkurat nå.' : 'Ingen trygge kunnskapsmatcher akkurat nå.', 'noCandidates')}`;
       return;
     }
-    target.innerHTML = renderSuggestionCards(suggestions, contextForAction, presetMessageId, action === 'here' ? 'Folk her nå' : label, { placeStatus: action === 'here' });
+    target.innerHTML = renderSuggestionCards(suggestions, contextForAction, presetMessageId, action === 'here' ? 'Folk her nå' : action === 'friends' ? 'Møt venner' : label, { placeStatus: action === 'here', friends: action === 'friends' });
   }
 
   function render(context, selectedAction = 'match'){
@@ -464,7 +477,7 @@
     const note = placeEntry
       ? 'Velg mellom selvoppgitt, tidsbegrenset stedsstatus og vanlige kunnskapsmatcher. Stedsstatus bruker bare dette History GO-stedet — ikke GPS, avstand eller bakgrunnssporing.'
       : 'Basert på tema og kunnskap. Kun forhåndsvalg.';
-    const visibleActions = placeEntry ? ACTIONS : ACTIONS.filter(action => action !== 'here');
+    const visibleActions = placeEntry ? ACTIONS : ACTIONS.filter(action => action !== 'here' && action !== 'friends');
     sheet.innerHTML = `<section class="hg-spotmeeting-panel"><header class="hg-spotmeeting-head"><div><h2>${escapeHTML(heading)}</h2><p class="hg-spotmeeting-context">${escapeHTML(context.title || 'Sted')}</p></div><button class="hg-spotmeeting-close" type="button" data-hg-spotmeeting-close="1" aria-label="Lukk">×</button></header><div class="hg-spotmeeting-body"><p class="hg-spotmeeting-note">${escapeHTML(note)}</p>${placeEntry ? '<div class="hg-place-status" data-hg-place-status><p>Henter din stedsstatus …</p></div>' : ''}<div class="hg-spotmeeting-actions" aria-label="Velg inngang til kunnskapsmøte">${visibleActions.map(action => actionButton(action, selectedAction, context)).join('')}</div>${socialMeetFollowUpButton(context, 'Mine møter')}<div data-hg-spotmeeting-candidates>${renderStatus('Henter folk å møte …', 'ready')}</div></div></section>`;
     if (placeEntry) void renderOwnPlaceStatus(context);
     void renderCandidates(context, selectedAction);
@@ -554,7 +567,8 @@
     const presetMessageId = String(button.getAttribute('data-hg-spotmeeting-preset') || PRESET_BY_ACTION[currentState.action] || PRESET_BY_ACTION.match);
     const targetUserId = String(button.getAttribute('data-hg-spotmeeting-target') || '').trim();
     const context = Object.assign({}, currentState.context, { contextType: CONTEXT_TYPE_BY_ACTION[currentState.action] || currentState.context.contextType || 'place' });
-    const duplicate = isTestMode() ? getDuplicateInvite(targetUserId, context, presetMessageId) : null;
+    if (currentState.action === 'friends') context.sourceSurface = 'aha_friends';
+    const duplicate = isTestMode() && currentState.action !== 'friends' ? getDuplicateInvite(targetUserId, context, presetMessageId) : null;
     if (duplicate) {
       root.showToast?.('Kunnskapsmøte er allerede foreslått.');
       button.textContent = 'Allerede sendt';

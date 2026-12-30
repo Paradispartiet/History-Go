@@ -211,3 +211,57 @@ test('production invite write gate leaves real candidate list intact and explain
     assert.match(candidates.textContent,/Forslag sendt/);
   } finally {dom.window.close();}
 });
+
+test('friends mode uses only explicit AHA friends and marks the invite for server recheck', async () => {
+  const { dom,win } = setup({ok:true,suggestions:[]});
+  try {
+    await settle();
+    let mode; let sent;
+    win.HG_SocialMeetBackend.discoverCandidates=async (_ctx,options)=>{
+      mode=options.mode;
+      return {ok:true,mode:'friends',suggestions:[
+        {targetUserId:'friend-public',displayName:'Bekreftet venn',matchReasons:['aha_friend']},
+        {targetUserId:'stranger-public',displayName:'Ikke venn',matchReasons:['shared_theme']}
+      ]};
+    };
+    win.HG_SocialMeetBackend.createInvite=async (ctx,target,preset)=>{
+      sent={ctx,target,preset};return {ok:true,invite:{inviteId:'fixture'}};
+    };
+    const sheet=win.document.querySelector('#hgSpotmeetingSheet');
+    const choice=sheet.querySelector('[data-hg-spotmeeting-action="friends"]');
+    assert.ok(choice,'explicit AHA friends action');
+    choice.click();await settle();
+    assert.equal(mode,'friends');
+    const panel=visibleCandidates(win);
+    assert.match(panel.textContent,/Bekreftet venn/);
+    assert.doesNotMatch(panel.textContent,/Ikke venn/);
+    const btn=panel.querySelector('[data-hg-spotmeeting-send]');
+    await win.HG_SpotmeetingUI.sendInvite(btn);
+    assert.equal(sent.ctx.sourceSurface,'aha_friends');
+    assert.equal(sent.target,'friend-public');
+    assert.equal(sent.preset,'compare_place_learning');
+  } finally { dom.window.close(); }
+});
+
+test('friends discovery refuses an ordinary or unavailable backend result, including test mode', async () => {
+  const { dom,win } = setup({ok:true,suggestions:[]});
+  try {
+    await settle();
+    win.localStorage.setItem('HG_TEST_MODE','1');
+    let calls=0;
+    win.HG_SocialMeetBackend.discoverCandidates=async ()=>{
+      calls++;
+      return {ok:true,mode:'match',suggestions:[{targetUserId:'not-a-friend',displayName:'Fake'}]};
+    };
+    const choice=win.document.querySelector('[data-hg-spotmeeting-action="friends"]');
+    assert.ok(choice);
+    choice.click();await settle();
+    assert.equal(calls,1);
+    assert.equal(visibleCandidates(win).querySelectorAll('[data-hg-spotmeeting-send]').length,0);
+    assert.doesNotMatch(visibleCandidates(win).textContent,/Fake/);
+    win.HG_SocialMeetBackend.discoverCandidates=async ()=>({ok:false,reason:'backend_not_enabled'});
+    win.document.querySelector('[data-hg-spotmeeting-action="friends"]').click();await settle();
+    assert.match(visibleCandidates(win).textContent,/Venner.*ikke aktivert/i);
+    assert.equal(visibleCandidates(win).querySelectorAll('[data-hg-spotmeeting-send]').length,0);
+  } finally { dom.window.close(); }
+});

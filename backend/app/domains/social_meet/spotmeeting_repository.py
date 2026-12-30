@@ -14,6 +14,11 @@ from app.domains.social_meet.abuse_models import evaluate_invite_abuse_snapshot
 from app.domains.social_meet.abuse_repository import PostgresSocialMeetAbuseRepository
 from app.domains.social_meet.discovery_models import discovery_gate_allows
 from app.domains.social_meet.discovery_repository import read_discovery_feature_gate
+from app.domains.social_meet.friend_projection import (
+    FRIEND_FEATURE_KEY,
+    FRIEND_INVITE_SURFACE,
+    friend_allowed,
+)
 from app.domains.social_meet.spotmeeting_models import (
     DEFAULT_INVITE_TTL,
     CreateSpotmeetingInviteRequest,
@@ -55,9 +60,16 @@ class InviteCreateResult:
 
 
 class PostgresSpotmeetingInviteRepository:
-    def __init__(self, database: Database, *, require_discovery_pilot: bool = True) -> None:
+    def __init__(
+        self,
+        database: Database,
+        *,
+        require_discovery_pilot: bool = True,
+        friends_enabled: bool = False,
+    ) -> None:
         self._database = database
         self._require_discovery_pilot = require_discovery_pilot
+        self._friends_enabled = friends_enabled
         self._abuse_repository = PostgresSocialMeetAbuseRepository(database)
 
     def find_by_idempotency_key(
@@ -85,6 +97,7 @@ class PostgresSpotmeetingInviteRepository:
         sender_display_name: str = "",
         recipient_display_name: str = "",
     ) -> InviteCreateResult:
+        is_friend_invite = request.context.source_surface == FRIEND_INVITE_SURFACE
         try:
             with self._database.engine.connect() as connection:
                 with connection.begin():
@@ -114,6 +127,9 @@ class PostgresSpotmeetingInviteRepository:
                             return InviteCreateResult(existing, replayed=True)
                         return InviteCreateResult(None, "idempotency_conflict")
 
+                    if is_friend_invite and not self._friends_enabled:
+                        return InviteCreateResult(None, "recipient_unavailable")
+
                     if self._active_block_exists(
                         connection,
                         sender_profile_id,
@@ -142,11 +158,25 @@ class PostgresSpotmeetingInviteRepository:
                     # same serializable transaction before creating any new invitation.
                     # A missing/disabled flag and an excluded recipient are deliberately
                     # indistinguishable to callers; existing invite replay is unaffected.
-                    if self._require_discovery_pilot:
+                    if self._require_discovery_pilot or is_friend_invite:
                         gate = read_discovery_feature_gate(connection)
                         if not (
                             discovery_gate_allows(gate, sender_profile_id)
                             and discovery_gate_allows(gate, recipient_profile_id)
+                        ):
+                            return InviteCreateResult(None, "recipient_unavailable")
+
+                    if is_friend_invite:
+                        friend_gate = read_discovery_feature_gate(
+                            connection, feature_key=FRIEND_FEATURE_KEY
+                        )
+                        if not (
+                            discovery_gate_allows(friend_gate, sender_profile_id)
+                            and discovery_gate_allows(friend_gate, recipient_profile_id)
+                        ):
+                            return InviteCreateResult(None, "recipient_unavailable")
+                        if not friend_allowed(
+                            connection, sender_auth_user_id, recipient_profile_id
                         ):
                             return InviteCreateResult(None, "recipient_unavailable")
 
@@ -243,6 +273,8 @@ class PostgresSpotmeetingInviteRepository:
         except DBAPIError as exc:
             if _is_serialization_failure(exc):
                 return InviteCreateResult(None, "conflict")
+            if is_friend_invite:
+                return InviteCreateResult(None, "recipient_unavailable")
             raise
 
     def expire_stale_for_participant(self, auth_user_id: UUID, now: datetime) -> int:

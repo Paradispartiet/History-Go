@@ -18,6 +18,7 @@ from app.domains.social_meet.discovery_models import (
     DiscoveryProfileRecord,
     RankedDiscoveryCandidate,
 )
+from app.domains.social_meet.friend_projection import bind_friend_actor
 
 
 def read_discovery_feature_gate(
@@ -74,7 +75,16 @@ class PostgresSocialMeetDiscoveryRepository:
         limit: int,
         place_status_consent_version: str = "social_meet_place_status_v1",
         mode: DiscoveryMode = DiscoveryMode.MATCH,
+        requester_auth_user_id: UUID | None = None,
     ) -> list[RankedDiscoveryCandidate]:
+        friends_only = mode is DiscoveryMode.FRIENDS
+        if friends_only and requester_auth_user_id is None:
+            raise ValueError("Friend discovery requires an authenticated requester")
+        friend_filter = (
+            "and hg_social_meet_friend_private.aha_friend_allowed(candidate.profile_id)"
+            if friends_only
+            else ""
+        )
         params: dict[str, object] = {
             "requester_profile_id": requester_profile_id,
             "context_id": context.context_id,
@@ -87,6 +97,7 @@ class PostgresSocialMeetDiscoveryRepository:
             "consent_version": supported_consent_version,
             "place_status_consent_version": place_status_consent_version,
             "place_status_only": mode is DiscoveryMode.PLACE_STATUS,
+            "friends_only": friends_only,
             "now": now,
             "block_start": now - BLOCK_COOLDOWN,
             "report_start": now - REPORT_COOLDOWN,
@@ -94,6 +105,8 @@ class PostgresSocialMeetDiscoveryRepository:
             "limit": limit,
         }
         with self._database.engine.connect() as connection:
+            if friends_only and requester_auth_user_id is not None:
+                bind_friend_actor(connection, requester_auth_user_id)
             rows = (
                 connection.execute(
                     text(
@@ -191,6 +204,7 @@ class PostgresSocialMeetDiscoveryRepository:
                             and candidate.consent_version = :consent_version
                             and candidate.deleted_at is null
                             and candidate.display_name is not null
+                            __AHA_FRIEND_FILTER__
                             and (
                               :place_status_only = false
                               or (
@@ -276,7 +290,7 @@ class PostgresSocialMeetDiscoveryRepository:
                           select
                             *,
                             case
-                              when :place_status_only then 1
+                              when :friends_only or :place_status_only then 1
                               else (
                                 case when context_interest_place then 12 else 0 end
                                 + case when context_theme then 6 else 0 end
@@ -290,7 +304,8 @@ class PostgresSocialMeetDiscoveryRepository:
                                 + case when shared_learning_goal then 4 else 0 end
                               )
                             end as compatibility_score,
-                            :place_status_only as place_status_only
+                            :place_status_only as place_status_only,
+                            :friends_only as friends_only
                           from compatible
                         )
                         select *
@@ -298,7 +313,7 @@ class PostgresSocialMeetDiscoveryRepository:
                         where compatibility_score > 0
                         order by compatibility_score desc, profile_id asc
                         limit :limit
-                        """
+                        """.replace("__AHA_FRIEND_FILTER__", friend_filter)
                     ),
                     params,
                 )
@@ -310,6 +325,9 @@ class PostgresSocialMeetDiscoveryRepository:
 
 def _map_ranked_candidate(row: RowMapping) -> RankedDiscoveryCandidate:
     reasons: list[DiscoveryMatchReason] = []
+    friends_only = bool(row.get("friends_only"))
+    if friends_only:
+        reasons.append(DiscoveryMatchReason.AHA_FRIEND)
     if bool(row.get("place_status_only")) and bool(row.get("current_place_status")):
         reasons.append(DiscoveryMatchReason.PLACE_STATUS)
 
@@ -326,7 +344,7 @@ def _map_ranked_candidate(row: RowMapping) -> RankedDiscoveryCandidate:
         ("shared_learning_goal", DiscoveryMatchReason.SHARED_LEARNING_GOAL),
     )
     for column, reason in reason_columns:
-        if bool(row[column]):
+        if not friends_only and bool(row[column]):
             reasons.append(reason)
 
     raw_fingerprint = row.get("knowledge_fingerprint_summary") or {}
