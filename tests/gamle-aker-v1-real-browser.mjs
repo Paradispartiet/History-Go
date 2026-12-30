@@ -53,7 +53,8 @@ try{
    assert.ok(image.src.includes(place.frontImage.split('/').at(-1))&&image.width===900&&image.height===1200,name+': independent licensed 900x1200 church portrait not decoded');
    await page.screenshot({path:folder+'/'+name+'-front.png',fullPage:true});
    const front=page.locator('#pcFrontCardFlip');
-   await front.click({position:{x:22,y:Math.max(24,(await front.boundingBox()).height-25)},timeout:8000});
+   const quizFlip=page.locator('#placeCard .pc-photo-quiz-flip');
+   if(mobile)await quizFlip.tap({timeout:12000});else await quizFlip.click({timeout:12000});
    await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:12000});
    await page.waitForTimeout(800);
    const flip=await page.locator('#pcQuizCardContent').evaluate(el=>{
@@ -111,15 +112,20 @@ try{
     renderedText:el.querySelector('.pc-rendered-quiz-card')?.innerText||''
    }));
    assert.ok(afterReopen.flipped&&afterReopen.reverseVisible==='visible'&&afterReopen.renderedText.length>120,name+': same-place hydration erased QuizCard reverse');
-   await front.click({position:{x:22,y:Math.max(24,(await front.boundingBox()).height-25)},timeout:8000});
+   const reversePosition={x:22,y:Math.max(24,(await front.boundingBox()).height-25)};
+   await page.waitForFunction(()=>!document.querySelector('#placeCard .pc-photo-quiz-flip')&&document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:12000});
+   if(mobile)await front.tap({position:reversePosition,timeout:12000});else await front.click({position:reversePosition,timeout:12000});
+   await page.waitForFunction(()=>!document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:12000});
    await page.locator('#pcQuiz').click({timeout:18000});
    await page.waitForFunction(id=>location.hash.startsWith('#/quiz/'+id),id,{timeout:18000});
    const quizRoute=await page.evaluate(()=>location.hash);
    await page.goto(base+'/fagverk-sted.html?place='+id,{waitUntil:'domcontentloaded',timeout:70000});
    await page.waitForFunction(()=>document.querySelector('#fagverkPlaceContent')?.hidden===false,null,{timeout:30000});
    assert.match(await page.locator('#fagverkPlaceTitle').innerText(),/Gamle Aker kirke/);
-   assert.ok((await page.locator('#fagverkPlaceQuestions li').count())>=4,name+': Fagverk investigation questions missing');
-   assert.ok((await page.locator('#fagverkPlaceLenses a').count())>=3,name+': Fagverk lenses missing');
+   assert.equal(await page.locator('#fagverkPlaceQuestions li').count(),6,name+': Fagverk investigation questions missing');
+   assert.equal(await page.locator('#fagverkPlaceLenses a').count(),5,name+': Fagverk lenses missing');
+   assert.match(await page.locator('#fagverkPlaceContent').innerText(),/Nonneseter/);
+   assert.match(await page.locator('#fagverkPlaceContent').innerText(),/bergvarme/i);
    assert.equal(await page.locator('#fagverkPlaceError').isHidden(),true);
    await page.screenshot({path:folder+'/'+name+'-fagverk.png',fullPage:true});
    assert.deepEqual(pageErrors,[],name+': app browser errors');
