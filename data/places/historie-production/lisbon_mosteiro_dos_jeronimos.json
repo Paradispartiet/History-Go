@@ -1,0 +1,399 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_mosteiro_dos_jeronimos",
+  "placeFile": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie/lisbon_mosteiro_dos_jeronimos.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Det tidligere kongelige hieronymitterklosteret ved Tejo i Belém, med kirke og klostergård.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Fysisk historisk anlegg med bevart og ombygd steinarkitektur; ikke et uendret bygg fra ett bestemt år.",
+    "temporalScope": {
+      "start": "1459",
+      "end": "1983",
+      "precision": "period",
+      "rationale": "Grunnleggelse, 1500-talls byggefaser, 1800-talls endringer og kulturminnevern."
+    },
+    "sourceIds": [
+      "source_j_operator",
+      "source_j_register",
+      "source_j_ecultura",
+      "source_j_funding",
+      "source_j_unesco"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kirke_kloster_middelalder",
+      "siteSpecificRationale": "Det eldre kapellet, hieronymittordenen og kongelig panteonfunksjon viser overgangen fra senmiddelalder til tidlig moderne tid.",
+      "caseIds": [
+        "case_jeronimos_foundation_patronage"
+      ]
+    },
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Det kongelige gravstedet samt de senere gravmonumentene og Pessoas plass i klostergården viser endrede former for minne.",
+      "caseIds": [
+        "case_jeronimos_layers_memory"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Lioz, marmorkor, 1800-talls endringer og UNESCO-innskriving viser en sammensatt kulturminnearv.",
+      "caseIds": [
+        "case_jeronimos_layers_memory"
+      ]
+    },
+    {
+      "emneId": "em_his_nasjonal_identitet_fortellinger",
+      "siteSpecificRationale": "Dynastiets patronasje, handel og senere nasjonal minnebruk gjør klosteret til et uttrykk for flere historiske fortellinger.",
+      "caseIds": [
+        "case_jeronimos_foundation_patronage",
+        "case_jeronimos_layers_memory"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_j_operator",
+      "url": "https://mosteirojeronimos.torrebelem.gov.pt/mosteiro-dos-jeronimos",
+      "sourceLocation": "Fundação: Restelo, 1459, 1495/1496, 1501 ou 1502, lioz e capela-mor.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "Offisiell forvalterhistorikk, direkte HTTP 200.",
+      "limitations": "Grunnsteinsåret er uttrykkelig angitt som alternativ; dateringen av koret avviker fra registerperioden."
+    },
+    {
+      "id": "source_j_register",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70631",
+      "sourceLocation": "Register 70631, História og Nota Histórico-Artística, fotografiregister for gravminner.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Nasjonalt kulturminneregister, faktisk HTTP 200.",
+      "limitations": "Kirkens byggeår angis som 1502 og senere korperiode skiller seg fra forvalterens datering. Registerets fotografier beviser ikke aktuell besøksadgang."
+    },
+    {
+      "id": "source_j_ecultura",
+      "url": "https://www.e-cultura.pt/patrimonio_item/2489",
+      "sourceLocation": "História: kongelig ansvar, arkitekter, Casa Pia, ombygginger, Vasco da Gama og Camões.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Centro Nacional de Cultura, direkte HTTP 200.",
+      "limitations": "Kronologien 1501–1604 er en faseinndeling, ikke sikker dato for første grunnstein eller hvert byggparti."
+    },
+    {
+      "id": "source_j_funding",
+      "url": "https://research.unl.pt/ws/portalfiles/portal/79914062/RUN_VIDE_2023_CONSTRUIR_online.pdf#page=89",
+      "sourceLocation": "Construir e Reconstruir na Europa Urbana Medieval (2023), s. 89 note 9, viser til Melo og Ribeiro 2015 s. 25.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "NOVA-forskningspublikasjon, faktisk PDF SHA256 7501644c5246fd056d1e138950d7f53711a2db4220b28171363bbafc1b55df07.",
+      "limitations": "Underbygger at en del av avgiftsinntektene finansierte byggearbeidene, ikke eksakt andel av total kostnad."
+    },
+    {
+      "id": "source_j_unesco",
+      "url": "https://whc.unesco.org/en/list/263/",
+      "sourceLocation": "World Heritage property 263: felles monumentkompleks, Avis-dynastiet, handelsruter og verdensarv.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "mixed",
+      "provenance": "UNESCOs direkte siden, faktisk HTTP 200.",
+      "limitations": "Verdensarvens historiske tolkning er ikke fysisk tilgangsbevis."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_jeronimos_foundation_patronage",
+      "claim": "Det kongelige klosteret uttrykker både religiøs patronasje, dynastisk minne og økonomiske ressurser fra oversjøisk handel.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1459",
+          "end": "1500-tallet",
+          "precision": "period",
+          "rationale": "Tidligere kapell, kongelig grunnleggelse, panteonbeslutning og byggefaser."
+        },
+        "startPoint": "Henrique utvider et eldre kapell ved Restelo i 1459.",
+        "endPoint": "João de Castilhos byggefase viderefører og endrer den kongelige planen fra 1517.",
+        "breaks": [
+          "Manuel I ber om tillatelse i 1495 og får den året etter.",
+          "Grunnsteinen legges 1501 eller 1502; klosteret overføres til hieronymittene.",
+          "Panteonbeslutningen i 1517 og endrede konstruktive og dekorative løsninger under Castilho."
+        ],
+        "continuities": [
+          "Den religiøse forbindelsen til Restelo og maritimt miljø.",
+          "Kongelig patronasje over flere byggefaser."
+        ],
+        "sourceIds": [
+          "source_j_operator",
+          "source_j_register",
+          "source_j_ecultura",
+          "source_j_funding",
+          "source_j_unesco"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Manuel I",
+          "roleOrInterest": "Tok initiativ til stiftelsen og kongelig gravsted.",
+          "powerPosition": "Monark med kontroll over kongelig finansiering.",
+          "sourceIds": [
+            "source_j_operator",
+            "source_j_register"
+          ]
+        },
+        {
+          "name": "Hieronymittordenen",
+          "roleOrInterest": "Mottok nettstedet og organiserte klosterlivet.",
+          "powerPosition": "Religiøs institusjon under kongelig patronasje.",
+          "sourceIds": [
+            "source_j_operator"
+          ]
+        },
+        {
+          "name": "Diogo Boitaca og João de Castilho",
+          "roleOrInterest": "Ledet ulike faser av byggingen.",
+          "powerPosition": "Arkitekt- og byggelederkompetanse under kongelig ansvar.",
+          "sourceIds": [
+            "source_j_register",
+            "source_j_ecultura"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Den kongelige beslutningen om panteon og arkitektskifte tydeliggjør skiftende prioriteringer; det finnes ikke grunnlag her for å rekonstruere personlige konflikter mellom arkitektene.",
+        "sourceIds": [
+          "source_j_operator",
+          "source_j_register",
+          "source_j_ecultura",
+          "source_j_funding",
+          "source_j_unesco"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_j_operator",
+          "source_j_register",
+          "source_j_ecultura",
+          "source_j_funding",
+          "source_j_unesco"
+        ],
+        "comparison": "Forvalterhistorikken skiller søknad 1495, konsesjon 1496 og usikkert grunnsteinsår; registeret daterer kirken 1502 og beskriver panteonbeslutningen. NOVA-forskningen dokumenterer delvis avgiftsfinansiering.",
+        "contradictionsOrSilences": "Kildene varierer mellom 1501 og 1502 for byggestart. Vi vet ikke totalfinansieringen eller eksakt oppstart for hvert byggparti.",
+        "conclusionLimits": "Skill grunnleggelsesvedtak, første stein og byggefaser; avgiftsinntekter var én dokumentert kilde, ikke alene hele finansieringen."
+      },
+      "comparativeScale": {
+        "localFinding": "Kirkens og klosterets monumentale form viser hvordan kongelig og religiøs institusjonsbygging fikk fysisk uttrykk.",
+        "widerContext": "Komplekset illustrerer Avis-dynastiets forhold til religiøse institusjoner og interkontinental handel.",
+        "scale": "national",
+        "sourceIds": [
+          "source_j_operator",
+          "source_j_register",
+          "source_j_ecultura",
+          "source_j_funding",
+          "source_j_unesco"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kongelig patronasje og delvis finansiering fra krydderavgift er dokumentert. Arkitektskiftet og panteonbeslutningen er konkrete, uten påstand om at alle estetiske valg skyldtes økonomien.",
+        "alternativeExplanations": [
+          "Tidligere kloster- og kirkebygg hadde betydning for arkitektenes valg.",
+          "Religiøse funksjoner og kongelig gravminne påvirket programmet."
+        ],
+        "uncertainty": "Usikkert grunnsteinsår og eksakt finansieringsfordeling.",
+        "sourceIds": [
+          "source_j_operator",
+          "source_j_register",
+          "source_j_ecultura",
+          "source_j_funding",
+          "source_j_unesco"
+        ]
+      }
+    },
+    {
+      "id": "case_jeronimos_layers_memory",
+      "claim": "Klosterets arkitektoniske lag, nyere ombygginger og plasseringen av ulike gravminner viser hvordan stedet har endret funksjon og blitt et nasjonalt minnested.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1517",
+          "end": "1983",
+          "precision": "period",
+          "rationale": "Senere byggefaser, marmorkor, 1800-talls ombygging og gravminner, nasjonalt og internasjonalt vern."
+        },
+        "startPoint": "Klosteret får kongelig panteonfunksjon i 1517.",
+        "endPoint": "Klosteret og Torre de Belém blir ett verdensarvsted i 1983.",
+        "breaks": [
+          "Klassisistisk fase under Torralva og manieristisk kor bestilt av Catarina.",
+          "Etter ordenenes avvikling på 1830-tallet følger Casa Pia-bruk og store ombygginger.",
+          "Gama og Camões får gravmonumenter i kirken på 1800-tallet; Pessoa har grav i vestre klostergang."
+        ],
+        "continuities": [
+          "Kirkerommet og klostergården viderefører historiske materialspor.",
+          "Gravminner og vern gjør stedet til et fysisk minnested for flere epoker."
+        ],
+        "sourceIds": [
+          "source_j_operator",
+          "source_j_register",
+          "source_j_ecultura",
+          "source_j_unesco"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Dronning Catarina",
+          "roleOrInterest": "Bestilte et nytt kor.",
+          "powerPosition": "Kongelig patronasje over kirkens senere utforming.",
+          "sourceIds": [
+            "source_j_operator",
+            "source_j_register"
+          ]
+        },
+        {
+          "name": "Jerónimo de Ruão",
+          "roleOrInterest": "Tegnet det manieristiske koret.",
+          "powerPosition": "Arkitektfaglig ansvar for ny utforming.",
+          "sourceIds": [
+            "source_j_register"
+          ]
+        },
+        {
+          "name": "Casa Pia de Lisboa",
+          "roleOrInterest": "Tok i bruk klosterområdet etter avviklingen av ordenene.",
+          "powerPosition": "Ny institusjonell bruk av historisk bygning.",
+          "sourceIds": [
+            "source_j_ecultura"
+          ]
+        },
+        {
+          "name": "Portugisiske kulturminnemyndigheter og UNESCO",
+          "roleOrInterest": "Nasjonal klassifisering og verdensarvinnskriving.",
+          "powerPosition": "Kulturminne- og formidlingsansvar.",
+          "sourceIds": [
+            "source_j_operator",
+            "source_j_unesco"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Endret institusjonell bruk og 1800-talls ombygginger dokumenterer at bevaring ikke alltid betyr å beholde et uforandret monument.",
+        "sourceIds": [
+          "source_j_operator",
+          "source_j_register",
+          "source_j_ecultura",
+          "source_j_unesco"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_j_operator",
+          "source_j_register",
+          "source_j_ecultura",
+          "source_j_unesco"
+        ],
+        "comparison": "Registeret identifiserer materialer, kor, klostergang og gravplassering; forvalteren beskriver lioz og Estremoz-marmor; Centro Nacional de Cultura beskriver nyere gravmonumenter og ombygging.",
+        "contradictionsOrSilences": "Forvalter og register oppgir ulike korfaser; eksakt dato på alt nyere steinarbeid er ikke kontrollert.",
+        "conclusionLimits": "Skill ulike byggefaser og gravplasseringer; ikke påstå at hele dagens fasade er opprinnelig eller at Pessoa er gravlagt i kirken."
+      },
+      "comparativeScale": {
+        "localFinding": "Materialskiftet, klostergårdens steindekor og gravminnenes plassering gir fysiske spor etter forskjellige epoker.",
+        "widerContext": "Kongelige gravsteder og senere nasjonal litterær og maritim minnekultur kan leses sammen med kulturminnevern.",
+        "scale": "national",
+        "sourceIds": [
+          "source_j_operator",
+          "source_j_register",
+          "source_j_ecultura",
+          "source_j_unesco"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Dronningens korbestilling og avviklingen av ordenene er dokumenterte endringer; den påfølgende ombyggingen skyldtes flere senere bruksmåter og restaureringsidealer.",
+        "alternativeExplanations": [
+          "Kongelig patronasje preget koret.",
+          "Institusjonell gjenbruk og 1800-tallets restaureringsideal påvirket dagens uttrykk."
+        ],
+        "uncertainty": "Ulik faseinndeling av kor og ukontrollert eksakt originalitet til enkelte byggpartier.",
+        "sourceIds": [
+          "source_j_operator",
+          "source_j_register",
+          "source_j_ecultura",
+          "source_j_unesco"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Kirkens og klostergårdens arkitektur omfatter stein fra 1500-tallet og dokumenterte senere ombygginger og gravmonumenter.",
+    "originalSiteRelationship": "Det eksisterende fysiske klosteranlegget på historisk sted, ikke et uendret 1500-talls monument.",
+    "sourceIds": [
+      "source_j_operator",
+      "source_j_register",
+      "source_j_ecultura",
+      "source_j_unesco"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID, år, type, relasjoner og score beholdt. Rettet 1495-søknad/1496-tillatelse, usikkert grunnsteinsår, Pessoas gravplass; finansiering er kildebelagt. Ingen aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, koblinger og episode bevart, og påstander gjennomgått. Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og fire språk. Ingen fysisk tilgang, GPS, aktiv quiz eller ny kronologi påstås."
+  }
+}
