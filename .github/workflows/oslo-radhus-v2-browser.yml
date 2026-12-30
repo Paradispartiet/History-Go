@@ -1,0 +1,47 @@
+name: Oslo rådhus v2 – real PlaceCard and fullquiz
+on:
+  pull_request:
+    paths:
+      - 'tests/oslo-radhus-v2-real-browser.mjs'
+      - '.github/workflows/oslo-radhus-v2-browser.yml'
+      - 'data/places/politikk/oslo/places_politikk/oslo_radhus.json'
+      - 'data/runtime/place-open/oslo_radhus.json'
+      - 'data/quiz/politikk/oslo_radhus_sets.json'
+      - 'bilder/places/oslo_radhus_front_hughes_2022.webp'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oslo-radhus-v2-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Find installed Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+      - name: Verify independent photos, expanded QuizCard and Fagverk on mobile and desktop
+        run: node tests/oslo-radhus-v2-real-browser.mjs
+      - name: Complete all 21 questions across desktop and mobile
+        run: node scripts/verify-place-quiz-browser.mjs oslo_radhus
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oslo-radhus-v2-real-browser-evidence
+          path: |
+            artifacts/oslo_radhus-browser/**
+            artifacts/place-quiz/oslo_radhus/**
+          if-no-files-found: ignore
+          retention-days: 14

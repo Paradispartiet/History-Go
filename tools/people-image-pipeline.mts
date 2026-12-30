@@ -203,6 +203,24 @@ export async function fetchJsonWithRetry(url: string, fetcher: Fetcher = fetch, 
   throw new Error(`Fetch failed after ${MAX_FETCH_ATTEMPTS} attempts: ${msg}`);
 }
 type WikidataCandidate = { qid: string; p18: string; files: { file: string; identity: Identity; sourceScore: number }[] };
+type CandidateSourceHint = { wikidataId: string; commonsFiles: string[] };
+async function loadBatchSourceHints(args: string[], selectedIds: Set<string> | null): Promise<Map<string, CandidateSourceHint>> {
+  const hints = new Map<string, CandidateSourceHint>();
+  if (!args.includes('--request-source-hints')) return hints;
+  if (!selectedIds?.size) throw new Error('--request-source-hints requires explicit --ids');
+  const request = await readJson(path.join(PEOPLE_DIR(), 'portrait_image_batch_request.json'));
+  if (!isObj(request)) throw new Error('Invalid portrait batch request');
+  const raw = request.source_hints;
+  if (raw === undefined) return hints;
+  if (!isObj(raw)) throw new Error('Invalid source_hints');
+  for (const [id, hint] of Object.entries(raw)) {
+    if (!selectedIds.has(id) || !isObj(hint) || !/^Q[1-9][0-9]*$/.test(reqStr(hint.wikidataId))) throw new Error(`Invalid or out-of-scope source hint: ${id}`);
+    const files = hint.commonsFiles === undefined ? [] : hint.commonsFiles;
+    if (!Array.isArray(files) || files.length > 8 || files.some(f => typeof f !== 'string' || !f.trim() || f.length > 240 || /[\x00-\x1f/\\]/.test(f) || f.includes(':'))) throw new Error(`Invalid Commons filenames in source hint: ${id}`);
+    hints.set(id, { wikidataId: reqStr(hint.wikidataId), commonsFiles: files.map(f => String(f).trim()) });
+  }
+  return hints;
+}
 function wikidataClaimValue(entity: any, property: string): unknown {
   return entity?.claims?.[property]?.[0]?.mainsnak?.datavalue?.value;
 }
@@ -228,15 +246,18 @@ async function wikidataEntity(qid: string, fetcher: Fetcher): Promise<any> {
   const j: any = await fetchJsonWithRetry(url, fetcher);
   return j.entities?.[qid];
 }
-async function wikidataImageCandidate(e: Entry, fetcher: Fetcher): Promise<WikidataCandidate | null> {
-  const explicitQid = reqStr(e.person.wikidataId);
+async function wikidataImageCandidate(e: Entry, fetcher: Fetcher, hint?: CandidateSourceHint): Promise<WikidataCandidate | null> {
+  const canonicalQid = reqStr(e.person.wikidataId);
+  if (hint && canonicalQid && canonicalQid !== hint.wikidataId) throw new Error('Source hint conflicts with canonical Wikidata identity');
+  const explicitQid = canonicalQid || hint?.wikidataId || '';
   const qids = explicitQid ? [explicitQid] : await wikidataSearchIds(reqStr(e.person.name), fetcher);
   for (const qid of qids) {
     const entity = await wikidataEntity(qid, fetcher);
-    if (!entity || (!explicitQid && !wikidataIsHuman(entity))) continue;
+    if (!entity || ((!explicitQid || hint) && !wikidataIsHuman(entity))) continue;
     const p18 = reqStr(wikidataClaimValue(entity, 'P18'));
-    if (p18) {
-      const files: WikidataCandidate['files'] = [{ file: p18, sourceScore: 40, identity: { status: 'strong' as const, source: 'wikidata_p18', wikidataId: qid, evidence: ['Wikidata P18 references this Commons file'] } }];
+    if (p18 || hint?.commonsFiles.length) {
+      const files: WikidataCandidate['files'] = (hint?.commonsFiles || []).map(file => ({ file, sourceScore: 45, identity: { status: 'review' as const, source: 'manual_source_hint', wikidataId: qid, evidence: ['Explicit Commons filename in scoped batch request; requires independent identity and licence review'] } }));
+      if (p18) files.push({ file: p18, sourceScore: 40, identity: { status: 'strong', source: 'wikidata_p18', wikidataId: qid, evidence: ['Wikidata P18 references this Commons file'] } });
       for (const file of await commonsFileSearch(reqStr(e.person.name), fetcher).catch(() => [])) files.push({ file, sourceScore: 0, identity: { status: 'review' as const, source: 'commons_name_search', wikidataId: qid, evidence: ['Conservative Commons filename search matched the person name; requires explicit manual confirmation'] } });
       return { qid, p18, files };
     }
@@ -341,9 +362,10 @@ export async function buildCandidates(args: string[], fetcher: Fetcher = fetch):
   if (!Number.isInteger(maxCandRaw) || maxCandRaw < 1 || maxCandRaw > 8) throw new Error('--max-candidates-per-person must be an integer from 1 to 8');
   const idsArg = args.find(a => a.startsWith('--ids=')); const ids = idsArg ? new Set(idsArg.split('=')[1].split(',').filter(Boolean)) : null; const include = args.includes('--include-existing');
   const entries = (await loadPeople()).filter(e => reqStr(e.person.id) && reqStr(e.person.name) && (include || !reqStr(e.person.image)) && (!ids || ids.has(reqStr(e.person.id))));
+  const sourceHints = await loadBatchSourceHints(args, ids);
   const candidates: Candidate[] = []; const lookupErrors: LookupError[] = []; let processedPeople = 0;
   const maxAttempts = ids ? entries.length : Math.min(entries.length, Math.max(limit * 20, limit));
-  for (const e of entries.slice(0, maxAttempts)) { if (processedPeople >= limit) break; try { const found = await wikidataImageCandidate(e, fetcher); if (!found) continue; const perPerson: Candidate[] = []; const seen = new Set<string>();
+  for (const e of entries.slice(0, maxAttempts)) { if (processedPeople >= limit) break; try { const found = await wikidataImageCandidate(e, fetcher, sourceHints.get(reqStr(e.person.id))); if (!found) continue; const perPerson: Candidate[] = []; const seen = new Set<string>();
       for (const src of found.files) { if (perPerson.length >= maxCandRaw) break; const norm = normalizeCommonsFileName(src.file).toLowerCase(); if (seen.has(norm)) continue; seen.add(norm); await sleep(120); const meta = await commonsMeta(src.file, fetcher); const c = candidateFromMeta(e, found.qid, src.file, meta, src.identity, src.sourceScore); if (c) perPerson.push(await analyzeCandidate(c, fetcher)); }
       if (perPerson.length) { candidates.push(...rankCandidates(perPerson)); processedPeople++; }
     } catch (err) { const message = (err as Error).message; lookupErrors.push({ personId: reqStr(e.person.id), personName: reqStr(e.person.name), message }); console.warn(`Skipping ${e.person.id}: ${message}`); } }
