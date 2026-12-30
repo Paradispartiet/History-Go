@@ -774,9 +774,16 @@
     if (!icon || !list) return;
     if (def.id === "map") {
       const preview = await Promise.resolve(global.HGNatureDetailedMap?.getPreview?.(place)).catch(() => "");
-      icon.innerHTML = preview ? `<img src="${esc(preview)}" class="pc-person-img" alt="Turkart">` : `<div class="pc-round-label"><span class="pc-round-emoji">${def.fallbackIcon}</span></div>`;
+      if (currentPlace()?.id !== place.id) return;
+      icon.innerHTML = preview ? `<img src="${esc(preview)}" class="pc-person-img" style="object-fit:contain" alt="Turkart for ${esc(place.name || place.title || "naturstedet")}">` : `<div class="pc-round-label"><span class="pc-round-emoji">${def.fallbackIcon}</span></div>`;
       icon.dataset.previewStatus = preview ? "member-image" : "missing";
       icon.dataset.collectionItemCount = preview ? "1" : "0";
+      if (preview) icon.querySelector("img")?.addEventListener("error", () => {
+        if (currentPlace()?.id !== place.id) return;
+        icon.innerHTML = `<div class="pc-round-label"><span class="pc-round-emoji">${def.fallbackIcon}</span></div>`;
+        icon.dataset.previewStatus = "error";
+        icon.dataset.collectionItemCount = "0";
+      }, { once: true });
       list.innerHTML = '<div class="pc-empty">Tur- og naturkart åpnes fra Kart-samlingen.</div>';
       return;
     }
