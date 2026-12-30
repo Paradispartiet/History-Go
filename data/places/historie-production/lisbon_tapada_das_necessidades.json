@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_tapada_das_necessidades",
+  "placeFile": "data/places/natur/europe/portugal/lisbon/places_lisbon_natur/lisbon_tapada_das_necessidades.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Tapada das Necessidades er den innmurede historiske parken bak Palácio das Necessidades i Estrela, med plan-/grunnerverv fra 1742 og flere senere botaniske og arkitektoniske lag.",
+    "placeRelationType": "historical_landscape",
+    "placeRelationStatement": "Hageanlegget, dammen, vegetasjonen og det vernede palasskomplekset knytter den eksisterende tapadaen til kongelig og klosterlig hagebruk, romantisk omforming og nyere botanisk forvaltning.",
+    "temporalScope": {
+      "start": "1742",
+      "end": "2023",
+      "precision": "year",
+      "rationale": "1742 tidlig plan, 1841 romantisk omforming, 1941 storm/1944 utstilling, 1983 og 2011 vern, 2021 faglig inventar og 2023 plan."
+    },
+    "sourceIds": [
+      "source_necessidades_plan",
+      "source_necessidades_heritage",
+      "source_necessidades_vegetation",
+      "source_necessidades_parish",
+      "source_necessidades_inventory"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Parken viser hvordan ulike tidslag og levende botanisk materiale blir dokumentert og vernet gjennom historisk kildesammenligning, juridisk kulturminneforvaltning og daterte inventarer.",
+      "caseIds": [
+        "case_necessidades_royal_garden_layers",
+        "case_necessidades_plant_heritage"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_necessidades_plan",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/dossies/tapada_necessidades/PSGRQN_0_RELATORIO.pdf#page=14",
+      "sourceLocation": "CML Plano de Salvaguarda e Gestão da Real Quinta das Necessidades, July 2023, pp11,18,30–31",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Offentlig fagplan med historisk kartanalyse, arkivnoter og tidslinje. Dokumenterer grunnerverv, José Custódio de Sá e Faria, omforming fra 1841, Casa do Regalo 1889, storm1941 og utstilling1944.",
+      "limitations": "Original PDF lest gjennom dokumentvisning; direkte GET403, ingen kildefoto gjengitt. Kronologi og figurtekst spriker om sirkulært veksthus; dato holdes åpen. Planlagte tiltak er ikke bekreftet utført."
+    },
+    {
+      "id": "source_necessidades_heritage",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=74982",
+      "sourceLocation": "Património Cultural 74982, Proteção/Nota Histórico-Artística",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Nasjonal kulturminnerekord identifiserer det sammensatte palass- og klosteranlegget med haver og park og klassifisering i 1983.",
+      "limitations": "Ikke et bevis på nøyaktig rom-/inngangsplassering, gjeldende adkomst, eller tilstand for alle anleggets deler."
+    },
+    {
+      "id": "source_necessidades_vegetation",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/dossies/tapada_necessidades/PSGRQN_Anexo1_RelatorioInventarioDiagnosticoVegetacao.pdf#page=5",
+      "sourceLocation": "ISA fagrapport til CML februar 2021, printed p4,10,15–16",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Vegetasjonsundersøkelse av Teresa Vasconcelos mfl. dokumenterer historiske landskapslag, 2011 vern av trebestanden og datert registrering av 134 taksa og om lag3670 kartfestede tre-/buskeksemplarer.",
+      "limitations": "Ingen ny 2026-undersøkelse; helsefordelingen summerer annerledes enn omtrent samlet tall, ikke gjengitt. Abstractet har åpenbar årstallfeil1972, innledningen og CMLs historiske plan angir1742. Direkte GET403; original lest i offentlig dokumentvisning."
+    },
+    {
+      "id": "source_necessidades_parish",
+      "url": "https://jf-estrela.pt/comunidade/locais-a-visitar/2-tapada-das-necessidades",
+      "sourceLocation": "Junta de Freguesia de Estrela, Tapada das Necessidades",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Den lokale offentlige presentasjonen identifiserer området som om lag10 hektar, innmuret, bak palasset, med skogpreg og lokal grøntromsfunksjon.",
+      "limitations": "Gjeldende koordinatfelt gjentar lengdegrad som breddegrad og er ikke brukt. Ingen verifisert besøksinngang, åpningstider eller GPS."
+    },
+    {
+      "id": "source_necessidades_inventory",
+      "url": "https://pdn-patrimonia.unicaen.fr/iejp/portugal/PTIEJP_Lisboa.xml/PTIEJP_Lisboa_J25.html",
+      "sourceLocation": "IEJP J25, Identificação e descrição",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Faglig inventar identifiserer Tapada das Necessidades i Estrela som hageanlegg med historiske lag fra 1700-, 1800- og 1900-tallet.",
+      "limitations": "Kort inventaroppføring gir ikke en komplett nåværende plantesurvey eller detaljert planhistorikk."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_necessidades_royal_garden_layers",
+      "claim": "Real Quinta das Necessidades viser hvordan et barokt kongelig og klosterlig brukslandskap ble omformet til en romantisk hage med botaniske samlinger, uten at alle de tidligere arealsporene forsvant.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1742",
+          "end": "1889",
+          "precision": "year",
+          "rationale": "1742 grunnerverv/plan, 1745 overdragelse, 1841 landskapshage, 1889 maleatelier."
+        },
+        "startPoint": "Kronen samlet arealet i 1742; José Custódio de Sá e Faria planla de barokke aksene fra sentraldammen.",
+        "endPoint": "Casa do Regalo ble oppført i 1889 som dronning Amélias maleatelier.",
+        "breaks": [
+          "Klosteret og innhegningen ble overdratt til Oratorianerne i 1745, mens kongefamilien beholdt palasset og palasshagen.",
+          "Bonnards engelske landskapshage fra 1841 endret den tidligere aksestrukturen og den visuelle opplevelsen.",
+          "Senere botaniske samlinger, vannsystem og atelier ga nye funksjoner."
+        ],
+        "continuities": [
+          "Det historiske sentrale vannrommet er fortsatt et bærende spor etter det barokke anlegget ifølge 2023-planen.",
+          "Hage, palass, dyrking og vegetasjon forble deler av den større eiendommen på tvers av stilskiftet."
+        ],
+        "sourceIds": [
+          "source_necessidades_plan",
+          "source_necessidades_heritage",
+          "source_necessidades_vegetation",
+          "source_necessidades_inventory"
+        ]
+      },
+      "actors": [
+        {
+          "name": "D. João V",
+          "roleOrInterest": "Kronens initiativ og overdragelse til klosterordenen.",
+          "powerPosition": "Royal beslutningsmakt over eiendommen og byggeprogrammet.",
+          "sourceIds": [
+            "source_necessidades_plan",
+            "source_necessidades_heritage"
+          ]
+        },
+        {
+          "name": "José Custódio de Sá e Faria",
+          "roleOrInterest": "Militæringeniør og planlegger av de barokke aksene.",
+          "powerPosition": "Faglig ansvar for den tidlige hageplanen.",
+          "sourceIds": [
+            "source_necessidades_plan"
+          ]
+        },
+        {
+          "name": "Oratorianer-kongregasjonen",
+          "roleOrInterest": "Forvaltet klosterets innhegning og nyttehage.",
+          "powerPosition": "Institusjonell mottaker av kongelig eiendom, adskilt fra palassområdet.",
+          "sourceIds": [
+            "source_necessidades_plan",
+            "source_necessidades_heritage"
+          ]
+        },
+        {
+          "name": "D. Fernando II og Jean Baptiste Désiré Bonnard",
+          "roleOrInterest": "Kongelig interesse for romantisk landskap og botanikk; landskapsgartneren ledet hagearbeid fra 1841.",
+          "powerPosition": "Hoffets beslutningsmakt og landskapsfaglig ansvar.",
+          "sourceIds": [
+            "source_necessidades_plan",
+            "source_necessidades_vegetation"
+          ]
+        },
+        {
+          "name": "D. Carlos I og D. Amélia",
+          "roleOrInterest": "Nye beplantninger, vann og atelier knyttet til hofffamiliens bruk.",
+          "powerPosition": "Royal bruk, bestilling og kulturpraksis.",
+          "sourceIds": [
+            "source_necessidades_plan",
+            "source_necessidades_vegetation"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Kildene dokumenterer ulike areal- og bruksmønstre innenfor den samme eiendommen: klosterets nyttehage, den kongelige hagen og senere romantisk natur- og samlingskultur. Omformingen var ikke én uforanderlig plan eller fullstendig sletting av eldre lag.",
+        "sourceIds": [
+          "source_necessidades_plan",
+          "source_necessidades_heritage",
+          "source_necessidades_vegetation"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_necessidades_plan",
+          "source_necessidades_heritage",
+          "source_necessidades_vegetation",
+          "source_necessidades_inventory"
+        ],
+        "comparison": "Den historiske fagplanen skiller grunnerverv og hageplan fra palassbygging og senere hageomforming. Det nasjonale verneinventaret avgrenser komplekset i sin helhet, mens den botaniske fagrapporten forklarer plantesamlingenes historiske utvikling.",
+        "contradictionsOrSilences": "Figur og kronologi gir ulike år for det sirkulære veksthuset. Abstractet i vegetasjonsrapporten har 1972, mens innledningen og historiplanen bekrefter 1742. Ingen kilde gir ett komplett forvaltningsregnskap.",
+        "conclusionLimits": "Bruk 1742 som dokumentert plan-/grunnervervsår, ikke som et ferdigstillelsesår for hele palasset. Ikke oppgi eksakt drivhusår uten ytterligere belegg; ingen adgang/GPS- eller tilstandskonklusjon."
+      },
+      "comparativeScale": {
+        "localFinding": "En sentral dam, akser, tidligere nyttehager og nyere romantisk hagestruktur viser arealets mange historiske lag.",
+        "widerContext": "Skiftet fra barokk til romantisk kongehage og samlingskultur gjør det mulig å sammenligne forskjellige europeiske landskapsidealer uten å redusere den lokale historien til en stilbetegnelse.",
+        "scale": "national",
+        "sourceIds": [
+          "source_necessidades_plan",
+          "source_necessidades_heritage",
+          "source_necessidades_vegetation"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene dokumenterer beslutninger og konkrete hagearbeider i flere regjeringsperioder. Den romantiske omformingen er knyttet til Fernando II og Bonnard, ikke til en enkelt generell politisk eller estetisk årsak.",
+        "alternativeExplanations": [
+          "Landskapsomformingen kan undersøkes i lys av kongelig bruk og samlerinteresse, eller som landskapsfaglig innovasjon.",
+          "Eldre vann- og dyrkingsstrukturer kan forklare hvorfor flere historiske rom ble beholdt."
+        ],
+        "uncertainty": "Kildene oppgir ikke eksakt år for alle anleggsdeler, deres fullstendige bestillerhistorikk eller dagens adgang.",
+        "sourceIds": [
+          "source_necessidades_plan",
+          "source_necessidades_vegetation",
+          "source_necessidades_heritage"
+        ]
+      }
+    },
+    {
+      "id": "case_necessidades_plant_heritage",
+      "claim": "Tapadaens levende kulturminne har blitt formet gjennom både skade og bevaring; dokumenterte historiske hendelser, juridisk vern og daterte inventarer gir ulike typer kunnskap om den samme parken.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1941",
+          "end": "2023",
+          "precision": "year",
+          "rationale": "1941 storm, 1944 utstilling, 1983 vern, 2011 trevern, 2021 inventar og 2023 fagplan."
+        },
+        "startPoint": "Stormen i februar 1941 ødela store deler av den historiske plantesamlingen.",
+        "endPoint": "Den kommunale fagplanen fra juli 2023 sammenstilte historiske lag og forvaltningskunnskap.",
+        "breaks": [
+          "I mai1944 ble den nasjonale blomsterutstillingen dokumentert på området.",
+          "I 1983 kom vern av det samlede palass-, hage- og parkmiljøet.",
+          "I 2011 ble trebestanden klassifisert som interesse offentlig ifølge fagrapporten.",
+          "2021-undersøkelsen registrerte plantegrupper og individuelle tre-/buskeksemplarer for skjøtsel."
+        ],
+        "continuities": [
+          "Hagen er fortsatt identifisert av den lokale offentlige presentasjonen som et innmuret grøntområde bak palasset.",
+          "Plante- og kulturminnehistorien gir et sammenhengende faglig grunnlag for forvaltning, selv om de levende individene endrer seg."
+        ],
+        "sourceIds": [
+          "source_necessidades_plan",
+          "source_necessidades_heritage",
+          "source_necessidades_vegetation",
+          "source_necessidades_parish"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Kommunal fagplan og dokumentert arrangør av blomsterutstillingen i 1944.",
+          "powerPosition": "Offentlig planlegging, kulturformidling og lokal forvaltning.",
+          "sourceIds": [
+            "source_necessidades_plan"
+          ]
+        },
+        {
+          "name": "Autoridade Florestal Nacional",
+          "roleOrInterest": "Klassifiserte det samlede trebestandet i 2011 ifølge ISA-rapporten.",
+          "powerPosition": "Faglig myndighetsgrunnlag for trevern.",
+          "sourceIds": [
+            "source_necessidades_vegetation"
+          ]
+        },
+        {
+          "name": "Teresa Vasconcelos og ISA-forskerteamet",
+          "roleOrInterest": "Kartla vegetasjonen og vurderte skjøtselsbehov i 2021.",
+          "powerPosition": "Faglig kunnskapsproduksjon for forvaltning.",
+          "sourceIds": [
+            "source_necessidades_vegetation"
+          ]
+        },
+        {
+          "name": "Património Cultural",
+          "roleOrInterest": "Dokumenterer vernet fra 1983 og det sammensatte historiske anlegget.",
+          "powerPosition": "Nasjonal kulturminneforvaltning.",
+          "sourceIds": [
+            "source_necessidades_heritage"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Et levende kulturminne må håndtere både historisk identitet og endring i plantenes tilstand. Vegetasjonsrapportens behovsvurderinger er ikke samme ting som utførte forvaltningstiltak eller en aktuell sikkerhetsrapport.",
+        "sourceIds": [
+          "source_necessidades_vegetation",
+          "source_necessidades_plan",
+          "source_necessidades_heritage"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_necessidades_plan",
+          "source_necessidades_heritage",
+          "source_necessidades_vegetation",
+          "source_necessidades_parish"
+        ],
+        "comparison": "1983-registreringen beskriver det juridisk vernede bygnings- og parkkomplekset, mens 2021-fagrapporten registrerer vegetasjon og 2011-trevern. Planen sammenholder historiske kart og arkivmateriale med senere hagehistorie; Estrela beskriver parkens lokalitet.",
+        "contradictionsOrSilences": "Den historiske stormen, senere plantedokumentasjon og klassifiseringen er kilder til ulike historiske lag. 2021-fagrapportens helsemålinger summerer ikke konsistent til det omtrentlige individtallet, og det finnes ingen ny 2026-telling i disse kildene.",
+        "conclusionLimits": "Bruk daterte funn: 134 taksa og rundt3670 registrerte tre-/buskeksemplarer i 2021, ikke som dagens bestand. Ikke gi nåværende risikovurdering, besøkstilråding eller påstå at planlagte tiltak er utført."
+      },
+      "comparativeScale": {
+        "localFinding": "Historisk storm, utstilling, juridisk vern og botanisk inventar inngår i parkens forvaltningshistorie.",
+        "widerContext": "Bevaring av levende historisk landskap krever både arkivforskning og feltkartlegging. Forvaltning av vegetasjon er annerledes enn vern av et uforanderlig bygg, men disse kildene hører sammen.",
+        "scale": "national",
+        "sourceIds": [
+          "source_necessidades_plan",
+          "source_necessidades_vegetation",
+          "source_necessidades_heritage",
+          "source_necessidades_parish"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene dokumenterer konkret stormødeleggelse i 1941 og senere vern, men etablerer ikke at én bestemt skade direkte forårsaket alle senere vernevedtak. De daterte undersøkelsene er separate belegg for senere tilstand og prioriteringer.",
+        "alternativeExplanations": [
+          "Vernet kan leses som anerkjennelse av den sammensatte hage-, bygnings- og botaniske kulturarven.",
+          "Vegetasjonskartleggingen kan forstås som tiltak for å gi faglig grunnlag for skjøtsel og videre forvaltning, ikke som et vedtak om alle konkrete tiltak."
+        ],
+        "uncertainty": "Ingen ny tilstandsmåling eller dokumentasjon av alle utførte restaureringsarbeider er verifisert.",
+        "sourceIds": [
+          "source_necessidades_plan",
+          "source_necessidades_vegetation",
+          "source_necessidades_heritage"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Det innmurede historiske parkmiljøet bak palasset er identifisert i lokal offentlig presentasjon og kulturminneregister. 2023-fagplanen beskriver sentraldammen som et historisk spor etter barokkplanen; levende plantebestand har endret seg.",
+    "originalSiteRelationship": "Dette er det historiske anleggets eget landskap med senere omforming, ikke en rekonstruert park eller ny stedspost. Ingen fysisk adgang, eksakt inngang eller GPS-innsjekk er kontrollert.",
+    "sourceIds": [
+      "source_necessidades_plan",
+      "source_necessidades_heritage",
+      "source_necessidades_vegetation",
+      "source_necessidades_parish"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset tekst, kilder og dokumentarfoto med ni readiness-kandidater; ingen ny aktiv quizåpning."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID og relasjoner er bevart. År korrigert til 1742 og fortellingen presisert ut fra historisk plan og vegetasjonsrapport. Ingen ny aktiv kronologi eller separat episode opprettet."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen aktiv ny quizåpning i avgrenset pakke."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende episode og tidslag kildekontrollert; år og direkte kilder rettet, ingen ny kronologi eller episode-ID."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-30",
+    "notes": "Bevarer em_his_kulturminner_bevaring og By-emner, to stedsspesifikke historiske cases. 1742 plan, ikke ferdig palass; 2021 datert plantesurvey, ikke nåtilstand. Ingen adgang/GPS/aktiv quiz-endring."
+  }
+}
