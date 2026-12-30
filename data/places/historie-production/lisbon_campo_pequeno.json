@@ -1,0 +1,340 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_campo_pequeno",
+  "placeFile": "data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_campo_pequeno.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Historisk arena i Avenidas Novas, arkitektonisk særpreg og dokumentert ombruk.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Arenaen er et fysisk originalsted med senere omforming, ikke hele området eller en bekreftet besøksinngang.",
+    "temporalScope": {
+      "start": "1888",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Byggeinitiativ, oppføring, kulturminneklassifisering og ombruk."
+    },
+    "sourceIds": [
+      "source_c_register",
+      "source_c_study",
+      "source_c_gardens"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Register og kommunal omformingsdokumentasjon viser bevaring og ny bruk av arena.",
+      "caseIds": [
+        "case_campo_pequeno_building",
+        "case_campo_pequeno_reuse"
+      ]
+    },
+    {
+      "emneId": "em_his_byhistorie_stedsendring_bydannelse_og_urban_morfologi",
+      "siteSpecificRationale": "Avenidas Novas, arena som sirkelformet byobjekt og omformet uterom.",
+      "caseIds": [
+        "case_campo_pequeno_building",
+        "case_campo_pequeno_reuse"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_c_register",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=74571",
+      "sourceLocation": "Kulturminneregister 74571: Imóvel de Interesse Público, dekret 8/83.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200, arkivert.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    },
+    {
+      "id": "source_c_study",
+      "url": "https://conservarpatrimonio.pt/article/download/21519/15860/83013",
+      "sourceLocation": "Silva og Elias, Conservar Património 37 (2021) s.44–56, DOI 10.14568/cp2020005: planlegging, utforming og bygging.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP 200, arkivert.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    },
+    {
+      "id": "source_c_gardens",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/ambiente/arvoredo_jardins_parques_publicos_lisboa.pdf",
+      "sourceLocation": "CML hageinventar 18CPE: Jardim Marquês de Marialva, ombruk av arena og omgivelsene.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200, arkivert.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_campo_pequeno_building",
+      "claim": "Campo Pequeno inngikk i Avenidas Novas og kombinerte historiserende arkitektur med samtidige byggematerialer.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1888",
+          "end": "1892",
+          "precision": "period",
+          "rationale": "Casa Pias initiativ, tomt, konkurranse, oppføring og åpning."
+        },
+        "startPoint": "Casa Pia ba om tomt til en ny arena i 1888.",
+        "endPoint": "Arenaen åpnet 18. august 1892 før byggearbeidene var ferdige.",
+        "breaks": [
+          "Kommunen overdro tomt i 1889",
+          "Planen for Avenidas Novas 1889",
+          "Byggearbeidene startet 1891"
+        ],
+        "continuities": [
+          "Casa Pia videreførte byggeinitiativet",
+          "Sirkelformet arenatypologi"
+        ],
+        "sourceIds": [
+          "source_c_study",
+          "source_c_register",
+          "source_c_gardens"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Casa Pia de Lisboa",
+          "roleOrInterest": "Initiativtaker og prosjektorganisering",
+          "powerPosition": "Institusjonell bestiller",
+          "sourceIds": [
+            "source_c_study"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Tomt og godkjenning",
+          "powerPosition": "Kommunal myndighet",
+          "sourceIds": [
+            "source_c_study"
+          ]
+        },
+        {
+          "name": "António José Dias da Silva",
+          "roleOrInterest": "Arkitekt",
+          "powerPosition": "Prosjektering og stilbearbeiding",
+          "sourceIds": [
+            "source_c_study"
+          ]
+        },
+        {
+          "name": "Émile Boussard",
+          "roleOrInterest": "Entreprenør",
+          "powerPosition": "Byggeutførelse",
+          "sourceIds": [
+            "source_c_study"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Kritikk fra samtidige skribenter og diskusjoner om murstein dokumenterer en omstridt arkitektonisk prosess.",
+        "sourceIds": [
+          "source_c_study",
+          "source_c_register",
+          "source_c_gardens"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_c_study",
+          "source_c_register",
+          "source_c_gardens"
+        ],
+        "comparison": "Forskningsartikkelen dokumenterer detaljert prosjekt og debatt; kulturminneregisteret bekrefter sirkelform, stil og Madrid-inspirasjon.",
+        "contradictionsOrSilences": "Ingen fullstendig påstand om kostnader eller publikums holdning.",
+        "conclusionLimits": "Åpningen 1892 var ikke fullstendig avslutning av byggearbeidet."
+      },
+      "comparativeScale": {
+        "localFinding": "Den synlige mursteinen og metallkuplene viser arenaens utforming i fotograferte motiv.",
+        "widerContext": "Avenidas Novas var en omfattende byutvidelse i Lisboa.",
+        "scale": "national",
+        "sourceIds": [
+          "source_c_study",
+          "source_c_register",
+          "source_c_gardens"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Tomtevedtak, prosjekt og materialvalg formet arenaen; stilvalget kan ikke reduseres til ett enkelt motiv.",
+        "alternativeExplanations": [
+          "Spansk forbilde og samtidens portugisiske historiserende arkitektur ga ulike referanser."
+        ],
+        "uncertainty": "Ingen sikker påstand om dagens arrangement, billettsalg eller inngang.",
+        "sourceIds": [
+          "source_c_study",
+          "source_c_register",
+          "source_c_gardens"
+        ]
+      }
+    },
+    {
+      "id": "case_campo_pequeno_reuse",
+      "claim": "Arenaen ble kulturminne og senere omformet med flerbruk og nye underjordiske funksjoner.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1983",
+          "end": "2000-tallet",
+          "precision": "period",
+          "rationale": "Klassifisering og senere omforming av bygning og uteområde."
+        },
+        "startPoint": "Klassifisert som Imóvel de Interesse Público i 1983.",
+        "endPoint": "Arena ombygd til flerbruk, underjordisk handel og parkering samt omformet uterom.",
+        "breaks": [
+          "Kulturminneklassifisering 1983",
+          "Ombygging tidlig på 2000-tallet"
+        ],
+        "continuities": [
+          "Det sirkelformede historiske bygget beholdt sin sentrale plass i hagens komposisjon."
+        ],
+        "sourceIds": [
+          "source_c_register",
+          "source_c_gardens",
+          "source_c_study"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Portugisisk kulturminnemyndighet",
+          "roleOrInterest": "Klassifiserte arenaen 1983",
+          "powerPosition": "Kulturminnebeskyttelse",
+          "sourceIds": [
+            "source_c_register"
+          ]
+        },
+        {
+          "name": "Sociedade de Renovação Urbana Campo Pequeno",
+          "roleOrInterest": "Fremmet omformingsprosjekt",
+          "powerPosition": "Prosjektaktør",
+          "sourceIds": [
+            "source_c_gardens"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Dokumenterer hagens omforming",
+          "powerPosition": "Kommunal dokumentasjon",
+          "sourceIds": [
+            "source_c_gardens"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Historisk bygning måtte integreres med nye funksjoner og uteområder; kilden viser fysisk omforming, ikke en fullstendig debattkartlegging.",
+        "sourceIds": [
+          "source_c_register",
+          "source_c_gardens",
+          "source_c_study"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_c_register",
+          "source_c_gardens",
+          "source_c_study"
+        ],
+        "comparison": "Kulturminneregisteret dokumenterer klassifiseringen, mens den kommunale hageoversikten beskriver endringer over og under bakken.",
+        "contradictionsOrSilences": "Ingen fullstendig vurdering av besøkskapasitet, dyrevelferdsdebatt eller dagens arrangementsprogram.",
+        "conclusionLimits": "Ikke likestill kulturminneklassifisering med offentlig besøksadgang."
+      },
+      "comparativeScale": {
+        "localFinding": "Fasaden og det omformede uteområdet er dokumentert i daterte fotografier.",
+        "widerContext": "Eksempel på ombruk av eldre institusjonell bygningsmasse i Lisboa.",
+        "scale": "national",
+        "sourceIds": [
+          "source_c_register",
+          "source_c_gardens",
+          "source_c_study"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Klassifisering og ombygging dokumenterer ulike styringsfaser; kildene gir ikke en fullstendig forklaring på økonomi eller samfunnseffekt.",
+        "alternativeExplanations": [
+          "Flerbruksarena og kommersiell tilrettelegging er dokumenterte funksjonsendringer."
+        ],
+        "uncertainty": "Ikke avlede GPS-anker, tilgang eller oppdatert program.",
+        "sourceIds": [
+          "source_c_register",
+          "source_c_gardens",
+          "source_c_study"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Arenaens mursteinsfasade og metallkupler står i et omformet uteområde.",
+    "originalSiteRelationship": "Det samme historiske arenaobjektet er senere ombygd og tilført nye funksjoner.",
+    "sourceIds": [
+      "source_c_register",
+      "source_c_study",
+      "source_c_gardens"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende story identitet og episode bevart; ingen ny kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, koblinger og episode bevart, og påstander gjennomgått. Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og fire språk. Ingen fysisk tilgang, GPS, aktiv quiz eller ny kronologi påstås."
+  }
+}

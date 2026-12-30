@@ -1,0 +1,351 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_rossio",
+  "placeFile": "data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_rossio.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Historisk torg, tidligere institusjoner, senere monumenter og reetablert steinbrolegging.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Torget er et offentlig byrom og historisk spor, ikke jernbanestasjonen eller en fysisk inngang til det tidligere hospitalet.",
+    "temporalScope": {
+      "start": "1400-tallet",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Historiske institusjoner, 1755 omforming, senere monumenter og 2001 reetablering."
+    },
+    "sourceIds": [
+      "source_r_edu",
+      "source_r_plan",
+      "source_r_calcada",
+      "source_r_sewers"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Statue, dokumentert historisk bruk og reetablert calçada viser ulike former for erindring.",
+      "caseIds": [
+        "case_rossio_historical_layers",
+        "case_rossio_paving_memory"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Hospital, Tribunal, teater, gjenoppbygging og plassfornyelse dokumenterer historiske lag.",
+      "caseIds": [
+        "case_rossio_historical_layers",
+        "case_rossio_paving_memory"
+      ]
+    },
+    {
+      "emneId": "em_his_nasjonal_identitet_fortellinger",
+      "siteSpecificRationale": "Pedro IV-monumentets prosess og allegorier gir dokumentert nasjonalt minne i byrom.",
+      "caseIds": [
+        "case_rossio_paving_memory"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_r_edu",
+      "url": "https://arquivomunicipal.lisboa.pt/fileadmin/arquivo_municipal/servicos/servico_educativo/explorar_a_cidade/baixa_pombalina_impressao.pdf",
+      "sourceLocation": "Arquivo Municipal: Baixa-veiledning s.15–16, marked, hospital, tribunal og statue.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Offisiell nettside/PDF åpnet og kontrollert i web; direkte terminal HTTP403.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    },
+    {
+      "id": "source_r_plan",
+      "url": "https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planos_pormenor/baixa_pombalina/pecas_escritas/relatorio_anexos/pp_baixa_pombalina_relatorio_05_relatorio_setorial_carac_espaco_publico.pdf",
+      "sourceLocation": "CML byromsplan for Baixa s.17–19: pombalinsk plan, 1800-tallsmonument, Mar Largo og 2001-tiltak.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Offisiell nettside/PDF åpnet og kontrollert i web; direkte terminal HTTP403.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    },
+    {
+      "id": "source_r_calcada",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/arquivo_municipal/Cadernos_Arquivo_Municipal_17.pdf",
+      "sourceLocation": "Cadernos Arquivo Municipal 17 (2022) s.159: arkivbelegg om steinlegging og fangearbeid.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Offisiell nettside/PDF åpnet og kontrollert i web; direkte terminal HTTP403.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    },
+    {
+      "id": "source_r_sewers",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/arquivo_municipal/Cadernos_Arquivo_Municipal_4.pdf",
+      "sourceLocation": "Cadernos Arquivo Municipal 4 s.91: arkeologiske undersøkelser i 1960 og 2000, offentlig avløpskanal ved hospitalområdet.",
+      "sourceType": "archaeological_report",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP 200, arkivert.",
+      "limitations": "Kilden dokumenterer de omtalte institusjonelle forholdene, ikke dagens adgang, GPS eller alle samfunnseffekter."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_rossio_historical_layers",
+      "claim": "Rossio hadde flere offentlige funksjoner før gjenoppbyggingen i 1755, med hospitalet og tribunalet i torgets nærområde.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1400-tallet",
+          "end": "1846",
+          "precision": "period",
+          "rationale": "Historisk hospital, inkvisisjon, gjenoppbygging og ny teaterfunksjon."
+        },
+        "startPoint": "Hospital bestilt mot slutten av 1400-tallet og åpen markedsplass.",
+        "endPoint": "Nasjonalteatret åpnet i 1846.",
+        "breaks": [
+          "Jordskjelvet i 1755",
+          "Brann i 1836",
+          "Teatret åpnet i 1846"
+        ],
+        "continuities": [
+          "Plassen beholdt en dokumentert rolle som offentlig møtested."
+        ],
+        "sourceIds": [
+          "source_r_edu",
+          "source_r_sewers",
+          "source_r_plan"
+        ]
+      },
+      "actors": [
+        {
+          "name": "João II",
+          "roleOrInterest": "Bestilte det kongelige hospitalet",
+          "powerPosition": "Kongelig myndighet",
+          "sourceIds": [
+            "source_r_edu"
+          ]
+        },
+        {
+          "name": "Tribunal do Santo Ofício",
+          "roleOrInterest": "Inkvisisjonens historiske tribunal",
+          "powerPosition": "Religiøs og rettslig institusjon",
+          "sourceIds": [
+            "source_r_edu"
+          ]
+        },
+        {
+          "name": "Lisboa kommune",
+          "roleOrInterest": "Dokumenterer senere byromsplan",
+          "powerPosition": "Kommunal forvaltning",
+          "sourceIds": [
+            "source_r_plan"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Det historiske torget rommet både handel og offentlige domsseremonier, ikke ett ensartet bruksformål.",
+        "sourceIds": [
+          "source_r_edu",
+          "source_r_sewers",
+          "source_r_plan"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_r_edu",
+          "source_r_sewers",
+          "source_r_plan"
+        ],
+        "comparison": "Kommunens arkivguide beskriver institusjoner; arkeologirapporten dokumenterer et materielt avløpsspor ved hospitalområdet.",
+        "contradictionsOrSilences": "Arkeologikilden dokumenterer ikke hele hospitalets konstruksjon eller besøkstilgang.",
+        "conclusionLimits": "Skille tomtene for hospital, Tribunal og dagens teater; ikke identifisere et arkeologisk funnsted som inngang."
+      },
+      "comparativeScale": {
+        "localFinding": "Torgets fysiske plassering binder sammen historiske institusjoner og gjenoppbygging.",
+        "widerContext": "Pombalinsk omforming etter jordskjelvet endret byens romlige ramme.",
+        "scale": "national",
+        "sourceIds": [
+          "source_r_edu",
+          "source_r_sewers",
+          "source_r_plan"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Jordskjelvet og brannen er dokumenterte brudd; teaterets etablering fulgte senere.",
+        "alternativeExplanations": [
+          "Byromsfunksjoner hadde flere politiske, sosiale og praktiske forklaringer."
+        ],
+        "uncertainty": "Ingen fullstendig påstand om middelalderlig grunnleggingsdato eller dagens adgang.",
+        "sourceIds": [
+          "source_r_edu",
+          "source_r_sewers",
+          "source_r_plan"
+        ]
+      }
+    },
+    {
+      "id": "case_rossio_paving_memory",
+      "claim": "Nittenhundretallets biltrafikk endret Rossios steinlegging; 2001-prosjektet gjeninnførte Mar Largo.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1840",
+          "end": "2001",
+          "precision": "period",
+          "rationale": "Historisk brolegging, monument, fontener og byromsomforming."
+        },
+        "startPoint": "Ornamental steinlegging utviklet ved slottet og overført til Rossio i 1840-årene.",
+        "endPoint": "Mar Largo-mønsteret gjeninnføres i 2001.",
+        "breaks": [
+          "Statuen innviet 1870",
+          "To fontener i 1889",
+          "Trafikk endrer eldre brolegging",
+          "Gjeninnføring 2001"
+        ],
+        "continuities": [
+          "Plassen beholdt funksjoner som symbolsk byrom og møtested."
+        ],
+        "sourceIds": [
+          "source_r_calcada",
+          "source_r_plan",
+          "source_r_edu"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Eusébio Cândido Cordeiro Pinheiro Furtado",
+          "roleOrInterest": "Utviklet tidlig ornamental calçada",
+          "powerPosition": "Teknisk og militær ledelse",
+          "sourceIds": [
+            "source_r_calcada"
+          ]
+        },
+        {
+          "name": "Reclusos",
+          "roleOrInterest": "Arbeidskraft ved tidlig steinlegging",
+          "powerPosition": "Fanger under institusjonell myndighet",
+          "sourceIds": [
+            "source_r_calcada"
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Lisboa",
+          "roleOrInterest": "Fornyelse og brolegging",
+          "powerPosition": "Kommunal planmyndighet",
+          "sourceIds": [
+            "source_r_plan"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Kildene dokumenterer spenning mellom trafikkbehov og historisk byrom, samt utnyttelse av fangearbeid i tidligere utvikling av calçada.",
+        "sourceIds": [
+          "source_r_calcada",
+          "source_r_plan",
+          "source_r_edu"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_r_calcada",
+          "source_r_plan",
+          "source_r_edu"
+        ],
+        "comparison": "CML rapport viser 1846, arkivartikkel oppgir beslutning 1848; behold 1840-årene og beskriv tydelig avgrenset beslutning.",
+        "contradictionsOrSilences": "Ikke samme eksakte dateringskontrakt i de to kildene.",
+        "conclusionLimits": "Ingen påstand om at den nåværende steinen er uendret original fra 1840-årene."
+      },
+      "comparativeScale": {
+        "localFinding": "Bølgebrolegging, statue og fontener er lesbare som forskjellige historiske lag i dokumentarfotoene.",
+        "widerContext": "Omforming og bevaring av sentrale byrom knyttes til kommunal samferdsels- og kulturminneforvaltning.",
+        "scale": "national",
+        "sourceIds": [
+          "source_r_calcada",
+          "source_r_plan",
+          "source_r_edu"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Trafikk endret eldre plassutforming; 2001-tiltaket gjeninnførte mønsteret, men må ikke tolkes som identisk original.",
+        "alternativeExplanations": [
+          "Estetikk, mobilitet og kommersiell bruk er forskjellige byromshensyn."
+        ],
+        "uncertainty": "Ikke utlede eksakt besøksrute eller dagens trafikksituasjon fra historiske kilder.",
+        "sourceIds": [
+          "source_r_calcada",
+          "source_r_plan",
+          "source_r_edu"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Rossios Mar Largo-mønster ble gjeninnført i 2001; statue og fontener dokumenterer eldre historiske lag.",
+    "originalSiteRelationship": "Samme torgrute, med senere gjeninnført brolegging og historiske monumenter; ikke den opprinnelige steinflate.",
+    "sourceIds": [
+      "source_r_plan",
+      "source_r_calcada",
+      "source_r_edu"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende story identitet og episode bevart; ingen ny kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, koblinger og episode bevart, og påstander gjennomgått. Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og fire språk. Ingen fysisk tilgang, GPS, aktiv quiz eller ny kronologi påstås."
+  }
+}
