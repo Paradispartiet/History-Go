@@ -36,7 +36,7 @@ function setup(mode, status) {
     const frame = win.document.querySelector(".hg-social-meet-chat-layer iframe");
     assert.ok(frame, "Chat must open within History Go Social Meet sheet");
     assert.equal(frame.src,
-      "https://paradispartiet.github.io/AHA-EchoNet/friend-chat.html?embed=1&meetInviteId="+id);
+      "https://echonetaha.github.io/AHA-EchoNet/friend-chat.html?embed=1&meetInviteId="+id);
     win.document.querySelector("[data-hg-social-meet-chat-close]").click();
     assert.equal(win.document.querySelector(".hg-social-meet-chat-layer"),null);
     win.close();
@@ -46,6 +46,33 @@ function setup(mode, status) {
     await win.HG_SocialMeetUI.open();
     assert.equal(win.document.querySelector("[data-hg-social-meet-chat]"),null,
       "Demo/fallback must not claim production chat");
+    win.close();
+  }
+  // AHA owns the ordinary friends surface, independent of a meeting acceptance.
+  for (const failing of [false, true]) {
+    const win = setup("fastapi","pending");
+    win.HG_SOCIAL_MEET_BACKEND = "fastapi";
+    if (failing) win.HG_SocialMeetBackend.listInvites = async () => ({ok:false,reason:"backend_not_enabled"});
+    await win.HG_SocialMeetUI.open({filter:"place",placeId:"secret-place"});
+    const button = win.document.querySelector("[data-hg-social-meet-friends]");
+    assert.ok(button, "Møtes must expose the canonical AHA friends surface");
+    assert.match(button.textContent,/Venner/);
+    assert.equal(win.document.querySelector("[data-hg-social-meet-chat]"),null);
+    button.click();
+    const frame = win.document.querySelector(".hg-social-meet-chat-layer iframe");
+    assert.ok(frame, "friends management is embedded in Møtes");
+    assert.equal(frame.src, "https://echonetaha.github.io/AHA-EchoNet/friend-chat.html?embed=1");
+    assert.equal(frame.referrerPolicy,"no-referrer");
+    const direct = win.document.querySelector(".hg-social-meet-chat-layer a");
+    assert.ok(direct, "AHA top-level login fallback is offered");
+    assert.equal(direct.href, frame.src);
+    assert.equal(direct.target,"_blank");
+    assert.match(direct.rel,/noopener/);
+    assert.equal(new URL(frame.src).searchParams.has("meetInviteId"),false);
+    assert.equal(frame.src.includes("secret-place"),false);
+    win.document.querySelector("[data-hg-social-meet-chat-close]").click();
+    assert.equal(win.document.querySelector(".hg-social-meet-chat-layer"),null);
+    assert.ok(win.document.querySelector("[data-hg-social-meet-friends]"));
     win.close();
   }
   const pending = setup("fastapi","pending");
