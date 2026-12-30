@@ -296,90 +296,116 @@ body.hg-app.map-only #nearbyExploreToggle{
    RAD 1 (tabs + søk + geo-status)
    ============================================================ */
 
+/* One toolbar, including the collection action. Use the drawer's actual
+   available inline size (safe areas and tablet split views included). */
 .nearby-row1{
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  flex-wrap: nowrap;
-
-  padding-bottom: 4px;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  width:100%;
+  min-width:0;
+  flex-wrap:nowrap;
+  padding-bottom:4px;
+  container-type:inline-size;
+  container-name:explore-toolbar;
 }
 
 .nearby-controls{
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: 0 0 auto;
-
-  margin-top: 8px;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex:0 0 auto;
+  margin:0;
 }
 
-/* Tabs som små buttons */
-.nearby-tabs{
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  align-content: center;
-  flex: 1 1 auto;
-  min-width: 0;
-  flex-wrap: wrap;
-  overflow: visible;
-
-  margin-top: 8px;
-  background: transparent;
-}
-
-/* Alle Utforsk-moduser skal være synlige uten skjult horisontal scrolling. */
 #nearbyListContainer .nearby-tabs{
-  margin-left: 0;
-  justify-content: flex-start;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex:0 1 auto;
+  min-width:0;
+  flex-wrap:nowrap;
+  margin:0;
+  background:transparent;
 }
 
-/* pill button */
+#nearbyListContainer .nearby-row1 .nearby-filter-icon{
+  width:34px;
+  height:36px;
+  min-height:36px;
+  flex:0 0 34px;
+  padding:0;
+  margin:0;
+}
+
 .nearby-tab{
   -webkit-appearance:none;
   appearance:none;
-
-  padding: 12px 18px;
-  border-radius: 999px;
-
-  border: 0;
-  background: rgb(18,18,18);
-  color: rgba(255,255,255,0.92);
-
-  font-weight: 800;
-  font-size: 18px;
-  line-height: 1;
-
-  min-height: 50px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  box-shadow: none;
-  outline: none;
+  padding:6px 10px;
+  border-radius:999px;
+  border:0;
+  background:rgb(18,18,18);
+  color:rgba(255,255,255,.92);
+  font-weight:750;
+  font-size:13px;
+  line-height:1.05;
+  min-height:36px;
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  box-shadow:none;
+  cursor:pointer;
 }
 
-/* Active: litt “trykket inn” */
+.nearby-tab-icon{display:none}
 .nearby-tab.is-active{
-  transform: translateY(0.5px);
-  box-shadow: inset 0 0 0 3px rgb(8,8,8);
+  box-shadow:inset 0 0 0 3px rgb(8,8,8);
 }
 
-body.hg-app.hg-phone .nearby-controls,
-body.hg-app.hg-phone .nearby-tabs{
-  margin-top: 6px;
+@container explore-toolbar (max-width:540px){
+  #nearbyListContainer .nearby-controls,
+  #nearbyListContainer .nearby-tabs{gap:2px;}
+  #nearbyListContainer .nearby-row1 .nearby-filter-icon{
+    width:28px;
+    flex-basis:28px;
+    height:34px;
+    min-height:34px;
+    font-size:14px;
+  }
+  #nearbyListContainer .nearby-tab{
+    min-height:34px;
+    padding:5px 4px;
+    font-size:11px;
+  }
 }
 
-body.hg-app.hg-phone .nearby-tabs{
-  gap: 6px;
+/* On the very narrowest screens (or with longer translated labels),
+   show the same four coloured tabs as icons. Text remains accessible. */
+@container explore-toolbar (max-width:303px){
+  #nearbyListContainer .nearby-tab{width:28px;padding:0;}
+  #nearbyListContainer .nearby-tab-icon{display:inline;font-size:16px;}
+  #nearbyListContainer .nearby-tab-label{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;
+  }
 }
-
-body.hg-app.hg-phone .nearby-tab{
-  padding: 9px 13px;
-  font-size: 15px;
-  min-height: 40px;
+@container explore-toolbar (max-width:355px){
+  html:is([lang="es"],[lang="pt"],[lang="pt-BR"]) #nearbyListContainer .nearby-tab{width:28px;padding:0;}
+  html:is([lang="es"],[lang="pt"],[lang="pt-BR"]) #nearbyListContainer .nearby-tab-icon{display:inline;font-size:16px;}
+  html:is([lang="es"],[lang="pt"],[lang="pt-BR"]) #nearbyListContainer .nearby-tab-label{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;
+  }
+}
+@container explore-toolbar (max-width:325px){
+  html[lang="en"] #nearbyListContainer .nearby-tab{width:28px;padding:0;}
+  html[lang="en"] #nearbyListContainer .nearby-tab-icon{display:inline;font-size:16px;}
+  html[lang="en"] #nearbyListContainer .nearby-tab-label{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;
+  }
 }
 
 body.hg-app.hg-phone #nearbyList:not(.nearby-strip) .nearby-item{
@@ -404,19 +430,6 @@ body.hg-app.hg-phone #nearbyList:not(.nearby-strip) .nearby-dist{
 }
 
 
-body.hg-app.hg-phone #nearbyListContainer .nearby-tabs{
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  overflow: visible;
-}
-
-body.hg-app.hg-phone #nearbyListContainer .nearby-tab{
-  padding: 8px 11px;
-  font-size: 14px;
-  min-height: 38px;
-  flex: 0 0 auto;
-}
-
 /* Farger per tab (bakgrunn = farge) */
 .nearby-tab[data-leftmode="nearby"]{ background: rgb(0,72,150); }  /* blå */
 .nearby-tab[data-leftmode="routes"]{ background: rgb(26,120,55); }  /* grønn */
@@ -435,11 +448,9 @@ body.hg-app.hg-phone #nearbyListContainer .nearby-tab{
 .nearby-tab.is-active[data-leftmode="events"]{ background: rgb(182,96,30); }
 .nearby-tab.is-active[data-leftmode="social"]{ background: rgb(139,72,163); }
 
-/* Ingen focus-ring */
-.nearby-tab:focus,
-.nearby-tab:focus-visible{
-  outline: none;
-  box-shadow: none;
+#nearbyListContainer .nearby-row1 button:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:-2px;
 }
 
 .nearby-searchwrap{

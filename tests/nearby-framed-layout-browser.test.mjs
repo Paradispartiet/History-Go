@@ -29,6 +29,7 @@ const fixture = [
   '<link rel="stylesheet" href="/css/layout.css">',
   '<link rel="stylesheet" href="/css/nearby.css">',
   '<link rel="stylesheet" href="/css/nearby-explore-guide.css">',
+  '<link rel="stylesheet" href="/css/themed-collections.css">',
   '<link rel="stylesheet" href="/css/miniProfile.css">',
   '<link rel="stylesheet" href="/css/people.css">',
   '<link rel="stylesheet" href="/css/nature.css">',
@@ -40,6 +41,9 @@ const fixture = [
   nearbyMarkup,
   '<footer class="app-footer"></footer>',
   '<script src="/js/ui/nearby-drawer.js"></script>',
+  '<script src="/dist/web/leftPanelMode.js"></script>',
+  '<script src="/dist/web/nearbyFilterControls.js"></script>',
+  '<script src="/dist/web/left-panel.js"></script>',
   '<script src="/js/ui/nearby-explore-guide.js"></script>',
   '<script>',
   'document.body.classList.toggle("hg-phone", innerWidth <= 520);',
@@ -55,7 +59,7 @@ const fixture = [
   '    list.appendChild(card);',
   '  }',
   '}',
-  'window.HGNearbyDrawer.bindInteractions();',
+  'window.initLeftPanel();',
   '</script>',
   '</body></html>'
 ].join("\n");
@@ -68,7 +72,8 @@ const server = http.createServer((request, response) => {
     return;
   }
   if (!["/css/theme.css", "/css/base.css", "/css/layout.css", "/css/nearby.css",
-    "/css/nearby-explore-guide.css", "/js/ui/nearby-explore-guide.js",
+    "/css/nearby-explore-guide.css", "/css/themed-collections.css", "/js/ui/nearby-explore-guide.js",
+    "/dist/web/leftPanelMode.js", "/dist/web/nearbyFilterControls.js", "/dist/web/left-panel.js",
     "/css/miniProfile.css", "/css/people.css", "/css/nature.css",
     "/js/ui/nearby-drawer.js"].includes(pathname)) {
     response.writeHead(404); response.end("not found"); return;
@@ -80,11 +85,53 @@ const server = http.createServer((request, response) => {
 
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 const { port } = server.address();
+async function assertCompactToolbar(page, width) {
+  const selector = "#nearbyListContainer .nearby-row1";
+  const controls = await page.locator(selector).evaluate(row => {
+    const elements = [...row.querySelectorAll("button")].filter(el => getComputedStyle(el).display !== "none");
+    const b = row.getBoundingClientRect();
+    return {left:b.left, right:b.right, scrollWidth:row.scrollWidth, clientWidth:row.clientWidth,
+      buttons:elements.map(el => {const r=el.getBoundingClientRect(); return {id:el.id||el.dataset.leftmode||
+        (el.hasAttribute("data-open-explore-collections")?"collections":""),left:r.left,right:r.right,
+        center:r.top+r.height/2,width:r.width,height:r.height, labelFits:!el.querySelector(".nearby-tab-label")||el.querySelector(".nearby-tab-label").getBoundingClientRect().width<=r.width+1, label:el.getAttribute("aria-label")||el.textContent.trim()};})};
+  });
+  assert.deepEqual(controls.buttons.map(el=>el.id),["nearbyFilterBtn","nearbyBadgeFilterBtn","nearbyFavoritesFilterBtn","nearbySortBtn","nearby","people","nature","routes","collections"],"All four filters, four tabs and Collections share the same toolbar at "+width);
+  assert.ok(controls.buttons.every(el=>el.left>=controls.left-1&&el.right<=controls.right+1&&el.width>=24&&el.height>=28&&el.labelFits&&el.label),"Every control must be visible, labelled and tappable at "+width+" "+JSON.stringify(controls));
+  assert.ok(controls.buttons.every(el=>Math.abs(el.center-controls.buttons[0].center)<=1.5),"All control centers occupy a single row at "+width);
+  assert.ok(controls.buttons.every((el,i)=>!i||el.left>=controls.buttons[i-1].right-1),"Controls never overlap at "+width);
+  assert.ok(controls.scrollWidth<=controls.clientWidth+1,"No horizontal toolbar scroll at "+width);
+  const collections=page.locator("[data-open-explore-collections]");
+  assert.equal(await collections.count(),1);
+  assert.equal(await collections.getAttribute("aria-haspopup"),"dialog");
+  assert.ok(await collections.getAttribute("aria-label"),"Collections has an accessible name");
+  assert.equal(await collections.locator("strong, small").count(),0,"Collections is an icon, not a card");
+}
+async function setToolbarLanguage(page,lang) {
+  const dict=JSON.parse(fs.readFileSync(path.join(root,"data/i18n/ui/"+lang+".json"),"utf8"));
+  await page.evaluate(({lang,dict})=>{
+    document.documentElement.lang=lang;
+    for(const el of document.querySelectorAll(".nearby-row1 [data-i18n]"))el.textContent=dict[el.dataset.i18n];
+    for(const el of document.querySelectorAll(".nearby-row1 [data-hg-i18n-aria-label]")){
+      const value=dict[el.getAttribute("data-hg-i18n-aria-label")];
+      if(value)el.setAttribute("aria-label",value);
+    }
+  },{lang,dict});
+}
+async function assertLanguagesFit(page,width) {
+  for(const lang of ["nb","en","es","pt"]) {
+    await setToolbarLanguage(page,lang);
+    await assertCompactToolbar(page,width+"/"+lang);
+  }
+  await setToolbarLanguage(page,"nb");
+  if(width>=360){
+    assert.ok(await page.locator(".nearby-tab-label").evaluateAll(labels=>labels.every(el=>el.getBoundingClientRect().width>1)),"Norwegian labels remain visible at "+width);
+  }
+}
 let browser;
 let safariBrowser;
 try {
-  browser = await chromium.launch({ headless: true });
-  for (const [width, height] of [[320, 700], [390, 844], [768, 1024], [1024, 900], [1440, 900]]) {
+  browser = await chromium.launch({ headless: true, ...(process.env.HG_CHROMIUM_EXECUTABLE ? { executablePath: process.env.HG_CHROMIUM_EXECUTABLE } : {}) });
+  for (const [width, height] of [[320, 700], [360, 780], [390, 844], [412, 915], [768, 1024], [1024, 900], [1440, 900]]) {
     const page = await browser.newPage({ viewport: { width, height } });
     await page.goto("http://127.0.0.1:" + port + "/__audit__/nearby.html", { waitUntil: "load" });
     assert.equal(await page.locator("#nearbyExploreToggle").count(), 1,
@@ -130,7 +177,9 @@ try {
     assert.equal(await page.locator("#nearbyExploreToggle").getAttribute("aria-expanded"), "true");
     // New toolbar must not push the classic drawer out of the map frame.
     const categoryTabs = page.locator("#nearbyListContainer .nearby-tab");
-    assert.equal(await categoryTabs.count(), 5, "Keep the five original tabs at " + width);
+    await assertLanguagesFit(page,width);
+    if(process.env.HG_TOOLBAR_SCREENSHOTS&&[320,360,390,412,768].includes(width)){fs.mkdirSync(process.env.HG_TOOLBAR_SCREENSHOTS,{recursive:true});await page.locator("#nearbyListContainer .nearby-row1").screenshot({path:path.join(process.env.HG_TOOLBAR_SCREENSHOTS,"toolbar-"+width+".png")});}
+    assert.equal(await categoryTabs.count(), 4, "Merker removed from header only at " + width);
     const tabMetrics = await categoryTabs.first().evaluate(el => ({
       height: el.getBoundingClientRect().height,
       fontSize: Number.parseFloat(getComputedStyle(el).fontSize)
@@ -149,7 +198,11 @@ try {
     await page.locator("#nearbyGuideToggle").click();
     assert.equal(await page.locator("#nearbyGuideToggle").getAttribute("aria-expanded"), "true");
     assert.equal(await page.locator("#nearbyGuidePanel").isVisible(), true);
-    await page.locator("#nearbyGuideToggle").click();
+    await page.locator('[data-hg-guide-action="badges"]').click();
+    assert.equal(await page.evaluate(()=>window.HGLeftPanelMode.getActiveMode()),"badges","Badges remain accessible through Veiviser after tab removal");
+    assert.equal(await page.locator("#leftBadgesList").isVisible(),true);
+    await page.locator('[data-leftmode="nearby"]').click();
+    assert.equal(await page.evaluate(()=>window.HGLeftPanelMode.getActiveMode()),"nearby");
     const state = await page.evaluate(() => {
       const rect = element => {
         const { x, y, right, bottom, width, height } = element.getBoundingClientRect();
@@ -213,7 +266,8 @@ try {
     const page = await safariBrowser.newPage({ viewport: { width, height } });
     await page.goto("http://127.0.0.1:" + port + "/__audit__/nearby.html", { waitUntil: "load" });
     await page.locator("#nearbyExploreToggle").click();
-    assert.equal(await page.locator("#nearbyListContainer .nearby-tab").count(), 5);
+    await assertLanguagesFit(page,width);
+    assert.equal(await page.locator("#nearbyListContainer .nearby-tab").count(),4);
     const sizes = await page.locator("#nearbyListContainer .nearby-tab").first().evaluate(el => ({
       height: el.getBoundingClientRect().height,
       fontSize: parseFloat(getComputedStyle(el).fontSize)
