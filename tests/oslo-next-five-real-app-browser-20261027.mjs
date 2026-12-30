@@ -78,13 +78,30 @@ const reportDir=path.join(ROOT,'artifacts','oslo-next-five-browser');
 fs.mkdirSync(reportDir,{recursive:true});
 let browser;
 const results=[];
+// A photo-sized transparent button can sit beneath a real title/favourite or
+// badge control. Find a genuinely exposed image point, then perform a normal
+// pointer action (not force-click or a synthetic DOM click).
+async function tapPhotoTarget(page,target,mobile){
+ await target.scrollIntoViewIfNeeded({timeout:15000});
+ const position=await target.evaluate(el=>{
+  const r=el.getBoundingClientRect();
+  const l=Math.max(r.left,0),t=Math.max(r.top,0),right=Math.min(r.right,innerWidth),bottom=Math.min(r.bottom,innerHeight);
+  for(const [xf,yf] of [[.12,.16],[.88,.16],[.12,.5],[.88,.5],[.5,.2],[.5,.5],[.2,.8],[.8,.8]]){
+   const x=l+(right-l)*xf,y=t+(bottom-t)*yf;
+   if(right>l&&bottom>t&&el.contains(document.elementFromPoint(x,y)))return {x:x-r.left,y:y-r.top};
+  }
+  return null;
+ });
+ assert.ok(position,'No genuine exposed photo hit point');
+ if(mobile)await target.tap({position,timeout:15000});else await target.click({position,timeout:15000});
+}
 // New regression coverage for the four independently corrected documentary
 // bindings. This extends the existing real-app suite; no gates are relaxed.
 async function checkTollpakkhusetPhotos(page,place,mobile,width){
  const expected=[['image','imageMeta','#pcHeaderImage',1536,1024,/^Forstørr toppbilde/],['frontImage','frontImageMeta','#pcFrontImage',1024,1536,/^Forstørr frontbilde/]];
  for(const [field,metadata,selector,w,h,label] of expected){
   await page.waitForFunction(({selector,src,w,h})=>{const img=document.querySelector(selector);return img?.complete&&img.naturalWidth===w&&img.naturalHeight===h&&img.currentSrc.endsWith('/'+src);},{selector,src:place[field],w,h},{timeout:20000});
-  await page.getByRole('button',{name:label}).click({timeout:15000});
+  await tapPhotoTarget(page,page.getByRole('button',{name:label}),mobile);
   const viewer=page.locator('#pcImageViewer[open]');await viewer.waitFor({state:'visible',timeout:15000});
   const cap=viewer.locator('#pcImageCaption'), meta=place[metadata];
   const text=await cap.innerText();assert.ok(text.includes(meta.caption)&&text.includes(meta.creator),field+' caption and author must be visible');
@@ -95,11 +112,13 @@ async function checkTollpakkhusetPhotos(page,place,mobile,width){
   await viewer.waitFor({state:'hidden',timeout:15000});
  }
  for(const [iconId,kind,item] of [['pcObjectsIcon','objects',place.objects[0]],['pcCategoryCollectionIcon','productions',place.productions[0]]]){
-  const actions=[`#placeCard [data-pc-editorial-round="${iconId}"] button`,`#placeCard [data-pc-round-gallery-item="${iconId}"]`,`#placeCard #${iconId}`];
+  const actions=[`#placeCard [data-pc-editorial-round="${iconId}"] .pc-editorial-round-button > span:last-child`,`#placeCard [data-pc-round-gallery-item="${iconId}"]`,`#placeCard #${iconId}`];
   // Both current editorial slots and legacy collection controls represent the
   // same real interaction. A hidden source node is not considered visible.
   await page.waitForFunction(selectors=>selectors.some(s=>[...document.querySelectorAll(s)].some(el=>{const r=el.getBoundingClientRect();return !el.hidden&&getComputedStyle(el).visibility==='visible'&&r.width>0&&r.height>0;})),actions,{timeout:30000});
-  const action=page.locator(actions.map(s=>s+':visible').join(',')).first();await action.click({timeout:18000});
+  const action=page.locator(actions.map(s=>s+':visible').join(',')).first();
+  // The visible label owns navigation; the photo itself opens its viewer.
+  if(mobile)await action.tap({timeout:18000});else await action.click({timeout:18000});
   const popup=page.locator('.hg-popup.placecard-round-popup.visible');await popup.waitFor({state:'visible',timeout:15000});
   await page.waitForFunction(({src})=>[...document.querySelectorAll('.hg-popup.placecard-round-popup.visible img')].some(img=>img.complete&&img.naturalWidth>0&&img.currentSrc.endsWith('/'+src)),{src:item.image},{timeout:20000});
   await popup.screenshot({path:path.join(reportDir,'tollpakkhuset-'+width+'-'+kind+'.png')});
@@ -140,7 +159,8 @@ try{
    await page.locator('#placeCard').screenshot({path:path.join(reportDir,id+'-'+width+'-placecard.png')});
    const flip=page.locator('#pcFrontCardFlip'),bb=await flip.boundingBox();
    assert.ok(bb,id+'/'+width+' flip control not visible');
-   await flip.click({position:{x:20,y:Math.min(bb.height-20,80)},timeout:14000});
+   const quizFlip=page.locator(".pc-photo-quiz-flip");
+   if(mobile)await quizFlip.tap({timeout:14000});else await quizFlip.click({timeout:14000});
    await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:15000});
    // Wait for the actual 420 ms CSS flip to complete before the real pointer click.
    await page.waitForTimeout(530);
