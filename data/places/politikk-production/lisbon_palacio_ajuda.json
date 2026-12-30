@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "politikk_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_palacio_ajuda",
+  "placeFile": "data/places/politikk/europe/portugal/lisbon/lisbon_palacio_ajuda/lisbon_palacio_ajuda.json",
+  "status": "ready",
+  "primaryFunction": {
+    "statement": "Historisk kongelig residens og arena for statsråd og representasjon, i dag offentlig palassmuseum med særskilt moderne skattkammermuseum i vestfløyen.",
+    "placeObjectDistinction": "Selve Ajuda er historisk kongepalass og museum, ikke dagens presidentresidens i Belém, og den fullførte vestfløyen skal skilles fra de historiske interiørene og opprinnelig uferdig prosjekt.",
+    "sourceIds": [
+      "source_a_register",
+      "source_a_operator",
+      "source_a_mmp",
+      "source_a_gov"
+    ]
+  },
+  "politicsTopics": [
+    {
+      "emneId": "em_pol_institusjonell_endring",
+      "siteSpecificRationale": "Endret politisk styring og finansiering, kongelig bolig og overgangen til republikkens kulturminneforvaltning dokumenterer institusjonelle endringer ved samme sted.",
+      "evidenceChainIds": [
+        "chain_ajuda_royal_institution",
+        "chain_ajuda_public_heritage_finance"
+      ]
+    },
+    {
+      "emneId": "em_pol_symbolsk_makt",
+      "siteSpecificRationale": "Representasjonsetasjen, hoffets interiører og nyere offentlig museumsbruk viser hvordan politisk symbolsk makt får fysisk uttrykk og senere omtolkning.",
+      "evidenceChainIds": [
+        "chain_ajuda_royal_institution",
+        "chain_ajuda_public_heritage_finance"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_a_register",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70252",
+      "sourceLocation": "Kulturminneregister 70252: brann, byggeplaner, avbrudd, Cortes, nyklassisistisk form, nasjonalt vern.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "source_a_raiz",
+      "url": "https://raiz.museusemonumentos.pt/DetalhesAutor?authorId=61688",
+      "sourceLocation": "RAIZ institusjonshistorie, grunnstein mai 1796 og første prosjekt.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_a_operator",
+      "url": "https://www.pnajuda.gov.pt/paginas/12becbfb-sobre-o-palacio-nacional-da-ajuda",
+      "sourceLocation": "Overordnet historie, regent og konger, romfunksjoner, museumsoppdrag.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "source_a_mmp",
+      "url": "https://www.museusemonumentos.pt/pt/museus-e-monumentos/palacio-nacional-da-ajuda",
+      "sourceLocation": "MMP institusjon: 1861 residens, Conselho de Estado, 1910 republikk, 1968 museum, samlinger.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "source_a_cml",
+      "url": "https://www.lisboa.pt/cidade-informa/noticias/detalhe/palacio-da-ajuda-pronto-para-acolher-futuro-museu-do-tesouro-real",
+      "sourceLocation": "CML datert 7. juni 2021: den nye vestfløyens innvielse og framtidig skattkammermuseum.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "source_a_gov",
+      "url": "https://portugal.gov.pt/gc23/comunicacao/noticias/inauguracao-do-museu-do-tesouro-real",
+      "sourceLocation": "Regjeringen 1.6.2022: åpning, 2016 prosjekt, João Carlos Santos, sluttkostnad og finansiering.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalStatus": "historical"
+    }
+  ],
+  "evidenceChains": [
+    {
+      "id": "chain_ajuda_royal_institution",
+      "claim": "Det kongelige palassprosjektet gir en materiell forbindelse mellom monarkisk representasjon, institusjonell ressursstyring og politiske avbrudd.",
+      "stages": {
+        "institutionActor": {
+          "status": "documented",
+          "statement": "Prinsregent João, senere regjeringer, Cortes, regenten Isabel Maria og hoffets arkitekter var aktører i bygge- og finansieringsprosjektet.",
+          "sourceIds": [
+            "source_a_register",
+            "source_a_raiz",
+            "source_a_operator"
+          ]
+        },
+        "competenceRole": {
+          "status": "documented",
+          "statement": "Regenten bestilte ny residens, arkitektene formet planene, og Cortes reagerte på offentlige utgifter.",
+          "sourceIds": [
+            "source_a_register",
+            "source_a_raiz"
+          ]
+        },
+        "ruleDecision": {
+          "status": "documented",
+          "statement": "Grunnsteinen ble lagt i 1796 og den reviderte planen fikk nyklassisistisk retning i 1802; Isabel Maria tok initiativ til å gjøre palasset beboelig i 1826.",
+          "sourceIds": [
+            "source_a_register",
+            "source_a_raiz",
+            "source_a_operator"
+          ]
+        },
+        "resourceInstrument": {
+          "status": "documented",
+          "statement": "Kulturminneregisteret dokumenterer pengemangel, politiske prioriteringer og Cortes reaksjon på byggeutgifter; ikke noe fullstendig regnskap for hele byggeperioden.",
+          "sourceIds": [
+            "source_a_register",
+            "source_a_raiz"
+          ]
+        },
+        "implementation": {
+          "status": "documented",
+          "statement": "Byggearbeidet ble gjennomført i flere faser og redusert i omfang; palasset ble innredet for Luís I og Maria Pia fra 1861–62.",
+          "sourceIds": [
+            "source_a_register",
+            "source_a_operator"
+          ]
+        },
+        "output": {
+          "status": "documented",
+          "statement": "Den historiske residensen fikk en nyklassisistisk form, særskilte private og offisielle rom og plass til statlige seremonier under monarkiet.",
+          "sourceIds": [
+            "source_a_register",
+            "source_a_operator",
+            "source_a_mmp"
+          ]
+        },
+        "outcomeEffect": {
+          "status": "documented",
+          "statement": "Palasset viser hvordan makt utøves og representeres i et fysisk byrom. Det fastslår ikke at bygningen alene endret monarkiets legitimitet eller at ett maktforhold forklarte alle byggevalg.",
+          "sourceIds": [
+            "source_a_register",
+            "source_a_operator",
+            "source_a_mmp"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chain_ajuda_public_heritage_finance",
+      "claim": "Et tidligere kongelig palass ble offentlig museum og fikk en moderne museumsfløy gjennom samarbeid mellom kultursektoren, kommunen og turistorganisasjonen.",
+      "stages": {
+        "institutionActor": {
+          "status": "documented",
+          "statement": "Museumsforvalteren, Lisboa kommune, Associação de Turismo de Lisboa, statens kultursektor og arkitekt João Carlos Santos er dokumenterte aktører i den nyere forvaltningen.",
+          "sourceIds": [
+            "source_a_mmp",
+            "source_a_operator",
+            "source_a_gov"
+          ]
+        },
+        "competenceRole": {
+          "status": "documented",
+          "statement": "Museet bevarer og formidler interiørene; kommunen, turistforeningen og staten finansierte prosjektet for fullføring og skattkammer, mens João Carlos Santos tegnet prosjektet.",
+          "sourceIds": [
+            "source_a_operator",
+            "source_a_gov"
+          ]
+        },
+        "ruleDecision": {
+          "status": "documented",
+          "statement": "Prosjektet for fullføring av vestfløyen ble lansert i 2016 og den nye fløyen ble innviet i juni 2021.",
+          "sourceIds": [
+            "source_a_gov",
+            "source_a_cml"
+          ]
+        },
+        "resourceInstrument": {
+          "status": "documented",
+          "statement": "Regjeringen oppgir 31,4 millioner euro som samlet kostnad ved 2022-åpningen, der 18 millioner kom fra kommunen, ni millioner fra turistavgift via turistforeningen og 4,4 millioner fra staten.",
+          "sourceIds": [
+            "source_a_gov"
+          ]
+        },
+        "implementation": {
+          "status": "documented",
+          "statement": "Den tidligere uavsluttede vestfløyen ble bygget som et moderne kulturprosjekt og innviet 7. juni 2021, før selve skattkammerets innvielse 1. juni 2022.",
+          "sourceIds": [
+            "source_a_cml",
+            "source_a_gov"
+          ]
+        },
+        "output": {
+          "status": "documented",
+          "statement": "Museu do Tesouro Real fikk lokaler i den nye vestfløyen, adskilt fra de historiske boliginteriørene i palassmuseet.",
+          "sourceIds": [
+            "source_a_mmp",
+            "source_a_operator",
+            "source_a_gov"
+          ]
+        },
+        "outcomeEffect": {
+          "status": "documented",
+          "statement": "Prosjektet gav en fysisk ramme for offentlig kulturarv og formidling; regjeringens omtale av forventede besøkstall er ikke en verifisert måling av realisert samfunnseffekt.",
+          "sourceIds": [
+            "source_a_gov",
+            "source_a_operator"
+          ]
+        }
+      }
+    }
+  ],
+  "currentVerification": {
+    "status": "PASS",
+    "checkedAt": "2026-12-30",
+    "currentClaimIds": [
+      "chain_ajuda_public_heritage_finance"
+    ],
+    "sourceIds": [
+      "source_a_operator",
+      "source_a_mmp",
+      "source_a_register"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID, år, type, relasjoner og score bevart; rettet byggefasene og 2021/2022-hendelsene. Ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "primaryFunction"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "politicsTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "evidenceChains[0]"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "evidenceChains[1]"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "currentVerification"
+      ]
+    },
+    "F": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, relasjoner og score bevart; rettet byggefasene og 2021/2022-hendelsene. Ingen ny aktiv kronologi."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-30",
+    "notes": "To kildebelagte institusjonelle evidenskjeder, konkret offentlig kulturfinansiering, skille 2021 fløy og 2022 museum. Ingen påstand om målt politisk eller økonomisk effekt, GPS eller adgang."
+  }
+}

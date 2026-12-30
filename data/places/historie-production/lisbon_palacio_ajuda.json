@@ -1,0 +1,406 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_palacio_ajuda",
+  "placeFile": "data/places/politikk/europe/portugal/lisbon/lisbon_palacio_ajuda/lisbon_palacio_ajuda.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Det historiske nyklassisistiske kongepalasset og museet på Ajuda-høyden, inkludert den moderne vestfløyen.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Fysisk historisk sted med bevarte kongelige rom, byggeendringer og nyere museumsbruk; ikke det gamle trepalasset eller aktiv presidentresidens.",
+    "temporalScope": {
+      "start": "1794",
+      "end": "2022",
+      "precision": "period",
+      "rationale": "Brann, byggeprosjekt og kongelig bruk, republikk og museum, moderne vestfløy."
+    },
+    "sourceIds": [
+      "source_a_register",
+      "source_a_raiz",
+      "source_a_operator",
+      "source_a_mmp",
+      "source_a_cml",
+      "source_a_gov"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_stat_institusjoner",
+      "siteSpecificRationale": "Regentens prosjekt, Cortes reaksjoner og skiftende bruk som kongebolig og offentlig museum viser utvikling i statlige institusjoner.",
+      "caseIds": [
+        "case_ajuda_royal_project_governance",
+        "case_ajuda_royal_memory_museum"
+      ]
+    },
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Kongelige interiører og skiftet til kulturarv og museum gir et fysisk minnested for monarki og republikk.",
+      "caseIds": [
+        "case_ajuda_royal_memory_museum"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_a_register",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70252",
+      "sourceLocation": "Kulturminneregister 70252: brann, byggeplaner, avbrudd, Cortes, nyklassisistisk form, nasjonalt vern.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte nasjonalt register, HTTP 200.",
+      "limitations": "Registrert byggestart 1796 skiller seg fra revidert 1802-plan; historisk byggeforløp ikke dagens adgang."
+    },
+    {
+      "id": "source_a_raiz",
+      "url": "https://raiz.museusemonumentos.pt/DetalhesAutor?authorId=61688",
+      "sourceLocation": "RAIZ institusjonshistorie, grunnstein mai 1796 og første prosjekt.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte museumskatalog, HTTP 200.",
+      "limitations": "Tidlig prosjektplan må ikke forveksles med dagens bygningsstørrelse."
+    },
+    {
+      "id": "source_a_operator",
+      "url": "https://www.pnajuda.gov.pt/paginas/12becbfb-sobre-o-palacio-nacional-da-ajuda",
+      "sourceLocation": "Overordnet historie, regent og konger, romfunksjoner, museumsoppdrag.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte egen museumsside, HTTP 200.",
+      "limitations": "Museum og historisk residens er ikke besøksgodkjenning for private rom eller seremonier."
+    },
+    {
+      "id": "source_a_mmp",
+      "url": "https://www.museusemonumentos.pt/pt/museus-e-monumentos/palacio-nacional-da-ajuda",
+      "sourceLocation": "MMP institusjon: 1861 residens, Conselho de Estado, 1910 republikk, 1968 museum, samlinger.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "current",
+      "provenance": "Direkte institusjonell museumsoppføring HTTP 200.",
+      "limitations": "Ikke en inventar- eller fysisk adgangsverifisering for hver gjenstand."
+    },
+    {
+      "id": "source_a_cml",
+      "url": "https://www.lisboa.pt/cidade-informa/noticias/detalhe/palacio-da-ajuda-pronto-para-acolher-futuro-museu-do-tesouro-real",
+      "sourceLocation": "CML datert 7. juni 2021: den nye vestfløyens innvielse og framtidig skattkammermuseum.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Offentlig CML artikkel webverifisert med 7.06.2021 og eksplisitt seremoni; direkte terminal 403.",
+      "limitations": "Tidligere forventet museumsstart og foreløpig finansiering brukes ikke."
+    },
+    {
+      "id": "source_a_gov",
+      "url": "https://portugal.gov.pt/gc23/comunicacao/noticias/inauguracao-do-museu-do-tesouro-real",
+      "sourceLocation": "Regjeringen 1.6.2022: åpning, 2016 prosjekt, João Carlos Santos, sluttkostnad og finansiering.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-30",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte regjeringsside, HTTP 200.",
+      "limitations": "Historiske prosjektkostnader og åpningsmelding, ikke dagens åpningstider eller fysisk adgang."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_ajuda_royal_project_governance",
+      "claim": "Palácio da Ajuda ble til gjennom et kongelig byggeprosjekt preget av skiftende politisk styring, arkitektvalg, krig og begrensede offentlige ressurser.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1794",
+          "end": "1862",
+          "precision": "period",
+          "rationale": "Brann, byggeplan 1796, omarbeiding 1802, 1807 avbrudd, 1826 gjenopptak og 1861–62 kongelig bolig."
+        },
+        "startPoint": "Brannen i Real Barraca i 1794 skapte behov for et nytt palass.",
+        "endPoint": "Palasset ble gjort klart til kongelig bolig under Luís I i 1861.",
+        "breaks": [
+          "Manuel Caetano de Sousa tegnet første prosjekt; grunnsteinen ble lagt i 1796.",
+          "Costa e Silva og Fabri forenklet prosjektet i nyklassisistisk retning i 1802.",
+          "Invasjonen i 1807 og pengemangel forsinket byggearbeidet; Cortes reagerte senere på utgiftene.",
+          "Isabel Maria satte i gang arbeidet i 1826, mens palassplanen senere ble redusert."
+        ],
+        "continuities": [
+          "Ajuda-høyden som sted for kongelig residens og representasjon.",
+          "Kongelig patronasje og skiftende politisk kontroll over ressurser."
+        ],
+        "sourceIds": [
+          "source_a_register",
+          "source_a_raiz",
+          "source_a_operator",
+          "source_a_mmp"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Prinsregent João",
+          "roleOrInterest": "Bestilte ny kongelig residens etter brannen.",
+          "powerPosition": "Monarkisk beslutningsmyndighet og kontroll over palassprosjekt.",
+          "sourceIds": [
+            "source_a_register",
+            "source_a_raiz"
+          ]
+        },
+        {
+          "name": "Manuel Caetano de Sousa",
+          "roleOrInterest": "Utformet det opprinnelige barokkprosjektet.",
+          "powerPosition": "Arkitektfaglig ansvar for første plan.",
+          "sourceIds": [
+            "source_a_raiz"
+          ]
+        },
+        {
+          "name": "Costa e Silva og Fabri",
+          "roleOrInterest": "Omarbeidet byggeplanen i klassisistisk retning.",
+          "powerPosition": "Arkitekt- og byggelederansvar.",
+          "sourceIds": [
+            "source_a_register",
+            "source_a_operator"
+          ]
+        },
+        {
+          "name": "Isabel Maria og Cortes",
+          "roleOrInterest": "Regenten videreførte arbeid, mens Cortes reagerte på utgifter.",
+          "powerPosition": "Institusjonelle roller i ressursbruk og styring.",
+          "sourceIds": [
+            "source_a_register",
+            "source_a_operator"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Kulturminneregisteret viser konkrete politiske og økonomiske spenninger ved palassprosjektet, blant annet reaksjonen fra Cortes og endret oppbygging under ulike maktforhold.",
+        "sourceIds": [
+          "source_a_register",
+          "source_a_raiz",
+          "source_a_operator",
+          "source_a_mmp"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_a_register",
+          "source_a_raiz",
+          "source_a_operator",
+          "source_a_mmp"
+        ],
+        "comparison": "RAIZ daterer grunnsteinen til mai 1796; kulturminneregisteret skiller 1796-arbeid fra ny plan 1802 og gjentatte avbrudd; forvalteren beskriver senere innflyttere og bruk.",
+        "contradictionsOrSilences": "Forvalteren framhever planen fra 1802, mens RAIZ bekrefter 1796 som grunnsteinsår. Ingen av kildene dokumenterer et enkelt årsaksforhold som forklarer hele prosjektets forsinkelse.",
+        "conclusionLimits": "Skill første byggeplan, revidert plan, palassets senere boligfunksjon og ny vestfløy. Bruk de konkrete dokumenterte politiske og økonomiske faktorene."
+      },
+      "comparativeScale": {
+        "localFinding": "De nyklassisistiske fasadene og de kongelige rommene er spor etter et omarbeidet og senere gjenbrukt byggeprosjekt.",
+        "widerContext": "Forholdet mellom hoffets representasjon, parlamentarisk kontroll og statens ressurser i Portugal på 1800-tallet.",
+        "scale": "national",
+        "sourceIds": [
+          "source_a_register",
+          "source_a_raiz",
+          "source_a_operator",
+          "source_a_mmp"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Registeret knytter ulike avbrudd til ressursmangel, invasjon og politiske omveltninger. Endret arkitekturspråk var også et resultat av nye prosjekter og faglige valg.",
+        "alternativeExplanations": [
+          "Endring av arkitektplaner og estetiske idealer påvirket prosjektets størrelse.",
+          "Krig, hoffets flytting og skiftende økonomisk og politisk prioritering påvirket byggeforløpet."
+        ],
+        "uncertainty": "Eksakt total opprinnelig prosjektkostnad, uthugging og alder til hvert steinparti er ikke fullstendig bestemt.",
+        "sourceIds": [
+          "source_a_register",
+          "source_a_raiz",
+          "source_a_operator",
+          "source_a_mmp"
+        ]
+      }
+    },
+    {
+      "id": "case_ajuda_royal_memory_museum",
+      "claim": "Palassets kongelige interiører og moderne museum viser hvordan politisk institusjonell bruk ble endret og kulturarven senere formidlet.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1861",
+          "end": "2022",
+          "precision": "period",
+          "rationale": "Residens og representasjon under Luís I, 1910 republikk, 1968 museum og 2021–2022 ny fløy og skattkammer."
+        },
+        "startPoint": "Luís I gjorde palasset til hovedresidens og Maria Pia preget innredningen.",
+        "endPoint": "Museu do Tesouro Real åpnet i den nye vestfløyen 1. juni 2022.",
+        "breaks": [
+          "Kongelige rom ble omorganisert etter nye idealer om komfort og privatliv.",
+          "Palasset var møtested for Conselho de Estado og arena for seremonier, mens private leiligheter ble skilt ut.",
+          "Etter 1910 ble palasset stengt; museum åpnet 1968.",
+          "Vestfløyen ble innviet i juni 2021, og skattkammermuseet åpnet separat i juni 2022."
+        ],
+        "continuities": [
+          "Interiører og samlinger fra kongelig tid er gjenstand for bevaring.",
+          "Palassets arkitektur gir materiell forbindelse mellom tidligere politisk makt og nåværende kulturarv."
+        ],
+        "sourceIds": [
+          "source_a_register",
+          "source_a_operator",
+          "source_a_mmp",
+          "source_a_cml",
+          "source_a_gov"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Luís I og Maria Pia",
+          "roleOrInterest": "Brukte palasset som kongelig hovedresidens og preget interiørene.",
+          "powerPosition": "Kongelig patronasje og representasjon.",
+          "sourceIds": [
+            "source_a_operator",
+            "source_a_mmp"
+          ]
+        },
+        {
+          "name": "Joaquim Possidónio Narciso da Silva",
+          "roleOrInterest": "Organiserte og dekorerte rommene.",
+          "powerPosition": "Arkitektfaglig ansvar for funksjon og representasjon.",
+          "sourceIds": [
+            "source_a_operator"
+          ]
+        },
+        {
+          "name": "João Carlos Santos",
+          "roleOrInterest": "Tilknyttet prosjektet for å fullføre vestfløyen.",
+          "powerPosition": "Arkitektfaglig rolle i moderne kulturminneprosjekt.",
+          "sourceIds": [
+            "source_a_gov"
+          ]
+        },
+        {
+          "name": "Lisboa kommune, Associação de Turismo de Lisboa og staten",
+          "roleOrInterest": "Finansierte prosjektet med offentlige og turistrelaterte midler.",
+          "powerPosition": "Institusjonell finansierings- og myndighetsrolle.",
+          "sourceIds": [
+            "source_a_gov"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Den kongelige boligen ble senere museum, og moderne vestfløy illustrerer forhandling mellom historisk representasjon, bevaring og offentlig kulturfinansiering. Ikke påstand om at den moderne bygningen er en fullført kopi av 1796-planen.",
+        "sourceIds": [
+          "source_a_register",
+          "source_a_operator",
+          "source_a_mmp",
+          "source_a_cml",
+          "source_a_gov"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_a_register",
+          "source_a_operator",
+          "source_a_mmp",
+          "source_a_cml",
+          "source_a_gov"
+        ],
+        "comparison": "Forvalteren og MMP beskriver rombruk og museumsåpning; CMLs daterte kunngjøring gjelder vestfløyen 2021, mens regjeringens 2022-melding dokumenterer museumsinnvielsen og faktiske finansieringsbeløp.",
+        "contradictionsOrSilences": "CMLs 2021 artikkel inneholder en tidligere forventet museumsdato og foreløpige beløp; den endelige museumsmeldingen er en annen hendelse.",
+        "conclusionLimits": "Behold skillet mellom palassmuseum/vestfløy/skattkammer; ikke hevde at palasset fortsatt har uferdig vestfasade eller at museet åpnet i 2021."
+      },
+      "comparativeScale": {
+        "localFinding": "De historiske interiørene, palassets ytre form og den moderne vestfløyen dokumenterer skiftende bruk og nyere byggearbeid.",
+        "widerContext": "Overgangen fra monarki til republikk og moderne offentlig kulturminneforvaltning.",
+        "scale": "national",
+        "sourceIds": [
+          "source_a_register",
+          "source_a_operator",
+          "source_a_mmp",
+          "source_a_cml",
+          "source_a_gov"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "MMP dokumenterer stengning etter republikken og museumsåpning i 1968. Regjeringens prosjektomtale knytter nybygget til museumsformål og bevaring, med konkret finansiering.",
+        "alternativeExplanations": [
+          "Ny institusjonell bruk førte til at historiske interiører ble bevart som samlinger.",
+          "Det moderne kulturprosjektet måtte balansere historisk form og nye museumsbehov."
+        ],
+        "uncertainty": "Ingen målt virkning på turisme, publikums oppfatning eller faktisk tilgjengelighet i dag.",
+        "sourceIds": [
+          "source_a_register",
+          "source_a_operator",
+          "source_a_mmp",
+          "source_a_cml",
+          "source_a_gov"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Det eksisterende palasset har nyklassisistisk historisk bygning, senere kongelige interiører og en moderne vestfløy med museum.",
+    "originalSiteRelationship": "Historisk bygg på Ajuda, endret gjennom flere faser; ikke den opprinnelige urealiserte planen.",
+    "sourceIds": [
+      "source_a_register",
+      "source_a_mmp",
+      "source_a_operator",
+      "source_a_gov"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID, år, type og relasjoner bevart; redaksjonell score beregnet deterministisk fra ny tekst. Eksakt 1796 grunnstein/1802 plan, 1968 museum, 2021 vestfløy/2022 separat museum. Ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; ni kildebaserte readiness-spørsmål er redaksjonell forberedelse."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type, koblinger og episode bevart, og påstander gjennomgått. Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-30",
+    "notes": "To stedsspesifikke case, kildekritisk avgrensning og fire språk. Ingen fysisk tilgang, GPS, aktiv quiz eller ny kronologi påstås."
+  }
+}
