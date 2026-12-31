@@ -11,7 +11,7 @@
     "schema": "history_go_fagverk_registry_v1",
     "version": "3.17.15",
     "updated_at": "2026-10-28",
-    "content_sha256": "99e5c70842ad977bef2d4f392d36adc4a18844de6c736693546d5b579aad6555"
+    "content_sha256": "4f96e8e6a5bed44b9fa689fefa3c94d2d44f997c4d825ea366fb972809af9067"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -40,7 +40,7 @@
     "chapter_referenced_file_count": 935,
     "referenced_file_count": 1503,
     "missing_file_count": 0,
-    "optional_gap_count": 2
+    "optional_gap_count": 1
   },
   "subjects": {
     "by": {
@@ -49,7 +49,7 @@
       "parent_subject_id": null,
       "schema_family": "by_compatibility",
       "pilot": true,
-      "package_status": "complete_with_optional_gaps",
+      "package_status": "complete",
       "chapter_status": "materialized",
       "required_manifest_fields": [
         "pensum",
@@ -1793,8 +1793,8 @@
           "key_paths": [
             "quizProduction.targets.tigeren.quiz_file"
           ],
-          "exists": false,
-          "content_sha256": null
+          "exists": true,
+          "content_sha256": "595bbd8634c9b7665abfbabd82df59a35895c8da0bdf73d2b8bb9422efe67ca5"
         },
         {
           "path": "scripts/build-quiz-production-context.mjs",
@@ -1809,7 +1809,7 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "366bca63dee14f31bb05fd97a0ec4c48c586aa5699ecd2d63cf0b101f511db87",
+      "package_content_sha256": "6623a3996635dbe3f58d3780ab56ef0c9b61ac24c9da7ae9532483500e6046e0",
       "chapter_count": 17,
       "module_file_count": 51,
       "brief_file_count": 17,
@@ -1818,15 +1818,11 @@
       "chapter_content_sha256": "38e5be5259e0aa3d733f4ddeeb46df87769c935ad9dd76cd175f8bb645ee79fa",
       "referenced_file_count": 246,
       "missing_required_files": [],
-      "missing_optional_files": [
-        "reports/quiz-production/tigeren-main-42-staged.json"
-      ],
+      "missing_optional_files": [],
       "missing_chapter_files": [],
-      "missing_files": [
-        "reports/quiz-production/tigeren-main-42-staged.json"
-      ],
+      "missing_files": [],
       "structure_sha256": "b4baf6845a655e4c561af7499cce594877471eba4256a76c34d52990f3642651",
-      "content_sha256": "1a189f4b4198ae306647fbde58f1701a1c67db4f988a51c9714a09b500422ea3",
+      "content_sha256": "f083c9398138700dd6a4aa71ea1635d7a30ecff41ec0c0f6f4ed4ffdb2c9aed3",
       "chapters": [
         {
           "chapter_id": "byliv-offentlige-rom",
@@ -10393,5 +10389,5 @@
       ]
     }
   },
-  "release_sha256": "c57581c7ef4e96034b8112fcffda4936b7e660d87ee7dcb5243e90c16a989d46"
+  "release_sha256": "b665db1eabe7117fe922d9d95cbe167c151d5b0dad6ea066a29168f8f55d4012"
 }

@@ -1,12 +1,9 @@
-name: Vøyenfallene og Sofienberg kirke Fagverk
+name: Vøyenfallene arbeiderhistorie Fagverk
 on:
   pull_request:
     paths:
       - 'data/places/natur/oslo/places_oslo_natur_akerselvarute/voienfossen.json'
       - 'data/runtime/place-open/voienfossen.json'
-      - 'data/places/by/oslo/sofienberg_kirke/sofienberg_kirke.json'
-      - 'data/runtime/place-open/sofienberg_kirke.json'
-      - 'tests/sofienberg-kirke-fagverk.test.mjs'
       - 'tests/voienfallene-fagverk.test.mjs'
       - '.github/workflows/voienfallene-fagverk.yml'
 permissions:
@@ -23,4 +20,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/sofienberg-kirke-fagverk.test.mjs tests/voienfallene-fagverk.test.mjs tests/akerselva-voien-vulkan-normal-quiz.test.mjs tests/oslo-vu-voien-victoria-parity.test.mjs tests/voienfossen-placecard-collections-v2.test.mjs
+      - run: node --test tests/voienfallene-fagverk.test.mjs tests/akerselva-voien-vulkan-normal-quiz.test.mjs tests/oslo-vu-voien-victoria-parity.test.mjs tests/voienfossen-placecard-collections-v2.test.mjs
