@@ -1,0 +1,26 @@
+// Run: node --test tests/civication-ai-integration-preflight.test.cjs
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const api=require('../js/Civication/systems/civicationAIIntegrationPreflight.js');
+const read=p=>JSON.parse(fs.readFileSync(path.join(__dirname,'..',p),'utf8'));
+const source=read('docs/civication/character-candidates-108.json');
+const bindings=read('docs/civication/character-candidates-108.actor-bindings.json');
+const friends=read('data/Civication/map/friends.json');
+const history=read('data/Civication/historyPeople_index.json');
+const existing=[...friends.friends,...Object.values(history.categories).flat()];
+const report=api.inspect(source,bindings,existing);
+const p=report.rows.find(x=>x.actorId),h=report.rows.find(x=>x.status==='held');
+test('all 108 candidates retained',()=>assert.equal(report.total,108));
+test('69 proposed role bindings',()=>assert.equal(report.bound,69));
+test('39 held, no actor invented',()=>{assert.equal(report.held,39);assert.equal(h.actorId,null);});
+test('zero collisions against staged existing identity sources',()=>assert.equal(report.collisions,0));
+test('nothing activated',()=>{assert.equal(report.activated,0);assert.ok(report.rows.every(x=>!x.activationAllowed));});
+test('collision remains held from projection',()=>{const r=api.inspect(source,bindings,[{id:p.actorId}]);assert.equal(r.collisions,1);assert.equal(r.rows.find(x=>x.actorId===p.actorId).status,'identity_collision');});
+test('missing partition fails closed',()=>assert.throws(()=>api.inspect(source,{...bindings,held:bindings.held.slice(1)})));
+test('duplicate binding fails closed',()=>assert.throws(()=>api.inspect(source,{...bindings,bindings:[...bindings.bindings,bindings.bindings[0]]})));
+test('minute snapshot projection is read only and exact ID matched',()=>{const s={authority:'minute-calendar',calendar:{minute:10,agents:{[p.actorId]:{placeId:'test',balanceOre:123},[h.candidateId]:{placeId:'test',balanceOre:100}}}};const before=JSON.stringify(s);const rows=api.project(s,report);assert.deepEqual(rows,[{actorId:p.actorId,name:p.name,placeId:'test',minute:10,balanceOre:123,simulated:true,readOnly:true}]);assert.equal(JSON.stringify(s),before);});
+test('wrong clock authority rejected',()=>assert.throws(()=>api.project({authority:'legacy',calendar:{}},report)));
+test('negative balances rejected',()=>assert.throws(()=>api.project({authority:'minute-calendar',calendar:{minute:0,agents:{[p.actorId]:{placeId:'test',balanceOre:-1}}}},report)));
+test('collision excluded from projection',()=>{const r=api.inspect(source,bindings,[{name:p.name}]);assert.deepEqual(api.project({authority:'minute-calendar',calendar:{minute:0,agents:{[p.actorId]:{placeId:'test',balanceOre:1}}}},r),[]);});

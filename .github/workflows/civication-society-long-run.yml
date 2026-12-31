@@ -1,0 +1,42 @@
+name: Civication society 30-day simulation
+
+# A separate, intentionally long integration run, not a fast PR gate.
+# Run on the working branch even when it needs reconciliation with main.
+on:
+  push:
+    branches:
+      - 'civication/**'
+    paths:
+      - 'scripts/civication-society-preview-long-run.mjs'
+      - '.github/workflows/civication-society-long-run.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: civication-society-long-run-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  continuous-society:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconcile 108 people over 30 uninterrupted days
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p reports/civication
+          node scripts/civication-society-preview-long-run.mjs 30 108 | tee reports/civication/society-30-days.jsonl
+      - name: Preserve daily measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: civication-society-30-days-${{ github.sha }}
+          path: reports/civication/society-30-days.jsonl
+          if-no-files-found: warn

@@ -1,0 +1,232 @@
+{
+  "schema": "civication_venue_coordinate_evidence_v1",
+  "status": "research_only_not_imported",
+  "preflight_blob": "b0c940a6d7fd44179f30ef31ec7699b2ea4d99d1",
+  "manifest_blob": "66017df472d03f72beb4793e2b6bd17b141e23b8",
+  "date": "2026-12-12",
+  "counts": {
+    "new_candidates": 9,
+    "named_osm_objects": 2,
+    "secondary_coordinate_only": 1,
+    "no_coordinate": 6,
+    "imported": 0,
+    "nearby_existing_records_checked": 10
+  },
+  "checks": {
+    "nine": true,
+    "unique": true,
+    "namedObjects": true,
+    "weakSeparate": true,
+    "coordinateRange": true,
+    "allGrounded": true,
+    "noActivation": true,
+    "noManifestPathExact": true,
+    "neighborSources": true
+  },
+  "limitations": [
+    "Geonorge address query inaccessible. Mapcarta reproduces OSM geometry and does not constitute direct OSM API verification.",
+    "Nearby comparison is limited to selected existing places; complete geographic identity audit remains outstanding.",
+    "No new canonical ID, marker, event, entitlement or production coordinate is assigned."
+  ],
+  "records": [
+    {
+      "proposal_id": "bjolsenhallen",
+      "name": "Bjølsenhallen",
+      "canonical_place_id": null,
+      "status": "named_osm_geometry_via_secondary_index",
+      "coordinate_evidence": {
+        "lat": 59.94322,
+        "lon": 10.76216,
+        "quality": "named_osm_geometry_via_secondary_index",
+        "object": "osm:way:67522794",
+        "source": "https://mapcarta.com/W67522794",
+        "official": "https://www.oslo.kommune.no/natur-kultur-og-fritid/idrett/idrettsanlegg/bjolsenhallen/",
+        "notes": "Kartobjekt for hallbygningen, ikke inngang. Kommunen oppgir Moldegata 1; driftsklubben oppgir Moldegata 7, 0445 Oslo. Behold begge kildebelagt; avklar inngang og postnummer.",
+        "additional": "https://sageneif.no/anlegg/bjolsenhallen-1"
+      },
+      "nearby_checked": [
+        {
+          "path": "data/places/sport/oslo/voldslokka_pumptrack/voldslokka_pumptrack.json",
+          "id": "voldslokka_pumptrack",
+          "name": "Voldsløkka pumptrack",
+          "lat": 59.943145607547194,
+          "lon": 10.754419844962298,
+          "sourceObjectId": "geonorge-adresser-v1:0301:16960:32",
+          "blob": "8641ba5c58124c59dfc1fe00fcd4e30e66495545",
+          "distance_m": 431
+        },
+        {
+          "path": "data/places/natur/oslo/places_oslo_natur_akerselvarute/bjoelsenparken_elvenaer.json",
+          "id": "bjoelsenparken_elvenaer",
+          "name": "Advokat Dehlis plass – grøntarealet",
+          "lat": 59.93914,
+          "lon": 10.75891,
+          "sourceObjectId": "osm-way:336602343",
+          "blob": "1f0f3b76bde3ef401c9f33a1144bf27e8c45125f",
+          "distance_m": 488
+        },
+        {
+          "path": "data/places/subkultur/oslo/places_subkultur/oslo_skatehall.json",
+          "id": "oslo_skatehall",
+          "name": "Oslo Skatehall",
+          "lat": 59.94192173205158,
+          "lon": 10.752505988709485,
+          "sourceObjectId": "geonorge-adresser-v1:0301:16960:28",
+          "blob": "bc498e984e8c0ad5827e5433f99fbe46c5669a6c",
+          "distance_m": 557
+        }
+      ],
+      "production_activation": false
+    },
+    {
+      "proposal_id": "loren_flerbrukshall",
+      "name": "Løren flerbrukshall",
+      "canonical_place_id": null,
+      "status": "coordinate_unresolved",
+      "coordinate_evidence": null,
+      "nearby_checked": [],
+      "production_activation": false
+    },
+    {
+      "proposal_id": "athletica_nydalen",
+      "name": "Athletica Nydalen",
+      "canonical_place_id": null,
+      "status": "coordinate_unresolved",
+      "coordinate_evidence": null,
+      "nearby_checked": [],
+      "production_activation": false
+    },
+    {
+      "proposal_id": "oslo_keramikkverksted",
+      "name": "Oslo Keramikkverksted",
+      "canonical_place_id": null,
+      "status": "secondary_directory_coordinate_needs_confirmation",
+      "coordinate_evidence": {
+        "lat": 59.92205,
+        "lon": 10.75138,
+        "quality": "secondary_directory_coordinate_needs_confirmation",
+        "object": null,
+        "source": "https://norgeguide.com/oslo/gave-og-suvenirbutikker/oslo-keramikkverksted/",
+        "official": "https://www.oslokeramikkverksted.no/kontakt",
+        "notes": "Katalogpunkt samsvarer med navn og Vulkan 22 i kontaktkilden. Uavhengig adresse- eller kartobjektkontroll gjenstår; ikke bruk som produksjonskoordinat."
+      },
+      "nearby_checked": [
+        {
+          "path": "data/places/by/oslo/places/vulkan_energisentral.json",
+          "id": "vulkan_energisentral",
+          "name": "Vulkan energisentral",
+          "lat": 59.92225253860743,
+          "lon": 10.751749415749577,
+          "sourceObjectId": "geonorge-adresser-v1:0301:21649:5",
+          "blob": "24b7195a53b3e95dd0ec464e04a961a2892d5ad6",
+          "distance_m": 31
+        },
+        {
+          "path": "data/places/musikk/oslo/places_musikk/blaa.json",
+          "id": "blaa",
+          "name": "Blå",
+          "lat": 59.920159,
+          "lon": 10.752843,
+          "sourceObjectId": "osm-node:4312299494",
+          "blob": "ac8c636ea177b951cd41c56d6d6ce5071d143cf5",
+          "distance_m": 226
+        },
+        {
+          "path": "data/places/by/oslo/places/akerselva.json",
+          "id": "akerselva",
+          "name": "Akerselva",
+          "lat": 59.9225,
+          "lon": 10.7572,
+          "sourceObjectId": "oslo-kommune:river:akerselva",
+          "blob": "8de29c9e7fd4bc140c62351a9019ee28e70c9bda",
+          "distance_m": 328
+        }
+      ],
+      "production_activation": false
+    },
+    {
+      "proposal_id": "frogner_frivilligsentral",
+      "name": "Frogner frivilligsentral",
+      "canonical_place_id": null,
+      "status": "coordinate_unresolved",
+      "coordinate_evidence": null,
+      "nearby_checked": [],
+      "production_activation": false
+    },
+    {
+      "proposal_id": "deichman_oppsal",
+      "name": "Deichman Oppsal",
+      "canonical_place_id": null,
+      "status": "coordinate_unresolved",
+      "coordinate_evidence": null,
+      "nearby_checked": [],
+      "production_activation": false
+    },
+    {
+      "proposal_id": "oslo_konserthus",
+      "name": "Oslo Konserthus",
+      "canonical_place_id": null,
+      "status": "named_osm_poi_via_secondary_index",
+      "coordinate_evidence": {
+        "lat": 59.91331,
+        "lon": 10.72909,
+        "quality": "named_osm_poi_via_secondary_index",
+        "object": "osm:node:3235098313",
+        "source": "https://mapcarta.com/36034118",
+        "official": "https://oslokonserthus.no/kontakt",
+        "notes": "Navngitt konsertsted, ikke verifisert publikumsinngang. Vika kino er et separat sted i samme nærområde; kontroller samlokalisering, ikke slå sammen."
+      },
+      "nearby_checked": [
+        {
+          "path": "data/places/film/oslo/places/vika_kino.json",
+          "id": "vika_kino",
+          "name": "Vika kino",
+          "lat": 59.913498581158905,
+          "lon": 10.7284586944203,
+          "sourceObjectId": "geonorge-adresser-v1:0301:16038:14",
+          "blob": "9d8a60401067fb21c7ffa0dcc91f8329deea9d10",
+          "distance_m": 41
+        },
+        {
+          "path": "data/places/kunst/oslo/places_kunst/nasjonalmuseet.json",
+          "id": "nasjonalmuseet",
+          "name": "Nasjonalmuseet",
+          "lat": 59.91149437954434,
+          "lon": 10.729109219868187,
+          "sourceObjectId": "geonorge-adresser-v1:0301:18199:3",
+          "blob": "1b179840b2b0244301129aa63cb55679190de847",
+          "distance_m": 202
+        },
+        {
+          "path": "data/places/scenekunst/oslo/places_scenekunst/nationaltheatret.json",
+          "id": "nationaltheatret",
+          "name": "Nationaltheatret",
+          "lat": 59.91456789100917,
+          "lon": 10.733617256734934,
+          "sourceObjectId": "geonorge-adresser-v1:0301:20681:1",
+          "blob": "e2a9884cd1fd4d6d3b8d34a677cc9ca25669859e",
+          "distance_m": 289
+        }
+      ],
+      "production_activation": false
+    },
+    {
+      "proposal_id": "kulinarisk_akademi_vulkan",
+      "name": "Kulinarisk Akademi, Vulkan",
+      "canonical_place_id": null,
+      "status": "coordinate_unresolved",
+      "coordinate_evidence": null,
+      "nearby_checked": [],
+      "production_activation": false
+    },
+    {
+      "proposal_id": "idrettens_helsesenter",
+      "name": "Idrettens Helsesenter",
+      "canonical_place_id": null,
+      "status": "coordinate_unresolved",
+      "coordinate_evidence": null,
+      "nearby_checked": [],
+      "production_activation": false
+    }
+  ]
+}

@@ -950,7 +950,33 @@
       '<ul class="civi-city-detail-list">' + items + "</ul></div>";
   }
 
+  function openPopulationDirectory(query="") {
+    const directory=window.CivicationPopulationDirectory;
+    const context=directory?.liveContext(window);
+    if(!context)return false;
+    const panel=detailEl();
+    if(!panel)return false;
+    showDetail(directory.render(directory.list(context,query)));
+    panel.querySelectorAll("[data-civi-population-friend]").forEach(button=>{
+      button.addEventListener("click",()=>openFriendDetail(button.getAttribute("data-civi-population-friend")));
+    });
+    return true;
+  }
+
+  function openPopulationFriendDetail(friendId) {
+    const directory=window.CivicationPopulationDirectory;
+    const context=directory?.liveContext(window);
+    if(!context)return false;
+    const card=directory.detail(context,friendId);
+    if(!card||!detailEl())return false;
+    showDetail(context.card.render(card)+'<button type="button" class="civi-btn secondary" data-civi-population-back>Tilbake til bekjentskaper</button>');
+    detailEl().querySelector("[data-civi-population-back]")?.addEventListener("click",()=>openPopulationDirectory());
+    return true;
+  }
+
   function openFriendDetail(friendId) {
+    // Candidate identities are never interpreted as existing demo friends.
+    if(String(friendId||"").startsWith("npc:candidate_"))return openPopulationFriendDetail(friendId);
     const eng = engine();
     if (!eng || !_model) return;
     const row = (_model.friends || []).find((r) => String(r.friend && r.friend.id) === String(friendId));
@@ -1489,6 +1515,8 @@
     scheduleRender,
     openPlaceDetail,
     openFriendDetail,
+    openPopulationDirectory,
+    openPopulationFriendDetail,
     buildFriendDetailHtml,
     buildLiveRelationshipHtml,
     buildPlaceEncountersHtml,

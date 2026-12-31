@@ -1,0 +1,1360 @@
+{
+  "schema": "civication_candidate_actor_bindings_v1",
+  "status": "staging_only_not_activated",
+  "sources": [
+    {
+      "path": "docs/civication/character-candidates-108.json",
+      "blob_sha": "4ea37a61cb574bf2c5c2d3f755b959e7e849ee47"
+    },
+    {
+      "path": "data/Civication/roleWorlds/index.json",
+      "blob_sha": "e42507177a1217bea9a5c754266a8aaacc2ccbcf"
+    },
+    {
+      "path": "data/Civication/careerGameplayMatrix.json",
+      "blob_sha": "2493975e8eca68285f943295433226123d248560"
+    },
+    {
+      "path": "data/Civication/historyPeople_index.json",
+      "blob_sha": "da658c17861eb7fd4dbca606b59291136ac38f31"
+    },
+    {
+      "path": "data/Civication/map/friends.json",
+      "blob_sha": "b88b0264a763fc190f36e6989f1b771a2a31f8dc"
+    }
+  ],
+  "counts": {
+    "candidates": 108,
+    "bound_specs": 69,
+    "held": 39,
+    "history_people_checked": 1453,
+    "demo_friends_checked": 4
+  },
+  "checks": {
+    "total_partition": true,
+    "unique_candidate_ids": true,
+    "unique_actor_ids": true,
+    "history_names_no_collision": true,
+    "history_ids_no_collision": true,
+    "all_bound_canonical": true,
+    "no_relationship_granted": true,
+    "held_unassigned_no_actor": true,
+    "canonical_index_unique": true
+  },
+  "bindings": [
+    {
+      "candidate_id": "candidate_academic_b03_001",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_001",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_assistent_og_laboratorium"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_assistent_og_laboratorium.json",
+      "occupation": "Studentassistent",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_002",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_002",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_assistent_og_laboratorium"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_assistent_og_laboratorium.json",
+      "occupation": "Laboratorieassistent",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_003",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_003",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_assistent_og_laboratorium"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_assistent_og_laboratorium.json",
+      "occupation": "Forskningsassistent",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_004",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_004",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_doktorlop_og_postdoktor"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_doktorlop_og_postdoktor.json",
+      "occupation": "Stipendiat (PhD)",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_005",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_005",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_doktorlop_og_postdoktor"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_doktorlop_og_postdoktor.json",
+      "occupation": "Stipendiat (PhD)",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_006",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_006",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_doktorlop_og_postdoktor"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_doktorlop_og_postdoktor.json",
+      "occupation": "Postdoktor",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_007",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_007",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_forskning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_forskning.json",
+      "occupation": "Forsker",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_008",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_008",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_forskning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_forskning.json",
+      "occupation": "Seniorforsker",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_009",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_009",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_forskning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_forskning.json",
+      "occupation": "Seniorforsker",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_010",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_010",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_undervisning_og_forskning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_undervisning_og_forskning.json",
+      "occupation": "Førsteamanuensis",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_011",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_011",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_undervisning_og_forskning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_undervisning_og_forskning.json",
+      "occupation": "Professor",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_012",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_012",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_undervisning_og_forskning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_undervisning_og_forskning.json",
+      "occupation": "Professor",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_013",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_013",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_forskningsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_forskningsledelse.json",
+      "occupation": "Forskningsleder",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_014",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_014",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_forskningsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_forskningsledelse.json",
+      "occupation": "Forskningsleder",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_015",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_015",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_forskningsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_forskningsledelse.json",
+      "occupation": "Forskningsleder",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_016",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_016",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_institusjonsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_institusjonsledelse.json",
+      "occupation": "Instituttleder",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_017",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_017",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_institusjonsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_institusjonsledelse.json",
+      "occupation": "Instituttleder",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_academic_b03_018",
+      "actor_spec": {
+        "actor_id": "npc:candidate_academic_b03_018",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "vitenskap",
+          "role_scope": "vitenskap_institusjonsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/vitenskap/vitenskap_institusjonsledelse.json",
+      "occupation": "Dekan",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_health_b04_011",
+      "actor_spec": {
+        "actor_id": "npc:candidate_health_b04_011",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "psykologi",
+          "role_scope": "psykologi_miljoarbeid"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/psykologi/psykologi_miljoarbeid.json",
+      "occupation": "Miljøassistent",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_health_b04_012",
+      "actor_spec": {
+        "actor_id": "npc:candidate_health_b04_012",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "psykologi",
+          "role_scope": "psykologi_miljoarbeid"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/psykologi/psykologi_miljoarbeid.json",
+      "occupation": "Miljøarbeider",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_health_b04_013",
+      "actor_spec": {
+        "actor_id": "npc:candidate_health_b04_013",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "psykologi",
+          "role_scope": "psykologi_miljoarbeid"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/psykologi/psykologi_miljoarbeid.json",
+      "occupation": "Aktivitetsleder (omsorgsarbeid)",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_health_b04_014",
+      "actor_spec": {
+        "actor_id": "npc:candidate_health_b04_014",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "psykologi",
+          "role_scope": "psykolog"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/psykologi/psykolog.json",
+      "occupation": "Psykolog",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_health_b04_015",
+      "actor_spec": {
+        "actor_id": "npc:candidate_health_b04_015",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "psykologi",
+          "role_scope": "psykolog"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/psykologi/psykolog.json",
+      "occupation": "Psykolog",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_health_b04_016",
+      "actor_spec": {
+        "actor_id": "npc:candidate_health_b04_016",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "psykologi",
+          "role_scope": "spesialistpsykolog"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/psykologi/spesialistpsykolog.json",
+      "occupation": "Spesialistpsykolog",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_health_b04_017",
+      "actor_spec": {
+        "actor_id": "npc:candidate_health_b04_017",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "psykologi",
+          "role_scope": "fagansvarlig"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/psykologi/fagansvarlig.json",
+      "occupation": "Fagansvarlig",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_health_b04_018",
+      "actor_spec": {
+        "actor_id": "npc:candidate_health_b04_018",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "psykologi",
+          "role_scope": "klinikkleder"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/psykologi/klinikkleder.json",
+      "occupation": "Klinikkleder",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_001",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_001",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "by",
+          "role_scope": "by_saksbehandler"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/by/by_saksbehandler.json",
+      "occupation": "Førstekonsulent",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_002",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_002",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "by",
+          "role_scope": "by_saksbehandler"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/by/by_saksbehandler.json",
+      "occupation": "Saksbehandler (plan/bygg)",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_003",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_003",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "historie",
+          "role_scope": "historie_forvaltning_og_radgivning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/historie/historie_forvaltning_og_radgivning.json",
+      "occupation": "Førstekonsulent",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_004",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_004",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "historie",
+          "role_scope": "historie_forvaltning_og_radgivning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/historie/historie_forvaltning_og_radgivning.json",
+      "occupation": "Rådgiver",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_005",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_005",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "historie",
+          "role_scope": "historie_forvaltning_og_radgivning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/historie/historie_forvaltning_og_radgivning.json",
+      "occupation": "Seniorrådgiver",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_006",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_006",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_organisasjonsarbeid"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_organisasjonsarbeid.json",
+      "occupation": "Organisasjonssekretær",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_007",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_007",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_organisasjonsarbeid"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_organisasjonsarbeid.json",
+      "occupation": "Organisasjonssekretær",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_008",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_008",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_politisk_radgivning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_politisk_radgivning.json",
+      "occupation": "Politisk rådgiver",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_009",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_009",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_politisk_radgivning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_politisk_radgivning.json",
+      "occupation": "Politisk rådgiver",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_010",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_010",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_politisk_radgivning"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_politisk_radgivning.json",
+      "occupation": "Politisk rådgiver",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_011",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_011",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_parlamentarisk_arbeid"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_parlamentarisk_arbeid.json",
+      "occupation": "Stortingsrepresentant",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_012",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_012",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_parlamentarisk_arbeid"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_parlamentarisk_arbeid.json",
+      "occupation": "Stortingsrepresentant",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_013",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_013",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_parlamentarisk_arbeid"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_parlamentarisk_arbeid.json",
+      "occupation": "Stortingsrepresentant",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_014",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_014",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_kommunal_ledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_kommunal_ledelse.json",
+      "occupation": "Ordfører",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_015",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_015",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_kommunal_ledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_kommunal_ledelse.json",
+      "occupation": "Ordfører",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_016",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_016",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_regjeringsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_regjeringsledelse.json",
+      "occupation": "Statssekretær",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_017",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_017",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_regjeringsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_regjeringsledelse.json",
+      "occupation": "Statsråd (minister)",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_public_b05_018",
+      "actor_spec": {
+        "actor_id": "npc:candidate_public_b05_018",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "politikk",
+          "role_scope": "politikk_regjeringsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/politikk/politikk_regjeringsledelse.json",
+      "occupation": "Statsminister",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_002",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_002",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "kunst",
+          "role_scope": "kunst_publikum_og_formidling"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/kunst/kunst_publikum_og_formidling.json",
+      "occupation": "Gallerimedarbeider",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_003",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_003",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "kunst",
+          "role_scope": "kunst_publikum_og_formidling"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/kunst/kunst_publikum_og_formidling.json",
+      "occupation": "Formidler",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_004",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_004",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "kunst",
+          "role_scope": "kunst_kuratering_og_program"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/kunst/kunst_kuratering_og_program.json",
+      "occupation": "Kuratorassistent",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_005",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_005",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "kunst",
+          "role_scope": "kunst_kuratering_og_program"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/kunst/kunst_kuratering_og_program.json",
+      "occupation": "Senior kurator",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_006",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_006",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "kunst",
+          "role_scope": "kunst_museumsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/kunst/kunst_museumsledelse.json",
+      "occupation": "Museumsdirektør",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_007",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_007",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "musikk",
+          "role_scope": "musikk_scene_og_produksjon"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/musikk/musikk_scene_og_produksjon.json",
+      "occupation": "Sceneassistent",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_008",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_008",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "musikk",
+          "role_scope": "musikk_scene_og_produksjon"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/musikk/musikk_scene_og_produksjon.json",
+      "occupation": "Tekniker (lys/lyd)",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_009",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_009",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "musikk",
+          "role_scope": "musikk_utoving_og_ensemble"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/musikk/musikk_utoving_og_ensemble.json",
+      "occupation": "Utøvende musiker",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_010",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_010",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "musikk",
+          "role_scope": "musikk_utoving_og_ensemble"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/musikk/musikk_utoving_og_ensemble.json",
+      "occupation": "Fast musiker (band/ensemble)",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_012",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_012",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "litteratur",
+          "role_scope": "redaksjonsmedarbeider"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/litteratur/redaksjonsmedarbeider.json",
+      "occupation": "Redaksjonsmedarbeider",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_013",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_013",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "litteratur",
+          "role_scope": "redaktor_bok"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/litteratur/redaktor_bok.json",
+      "occupation": "Redaktør (bok)",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_014",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_014",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "scenekunst",
+          "role_scope": "scenekunst_utoving_og_ensemble"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/scenekunst/scenekunst_utoving_og_ensemble.json",
+      "occupation": "Skuespiller / danser",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_015",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_015",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "scenekunst",
+          "role_scope": "scenekunst_dramaturgi_og_utvikling"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/scenekunst/scenekunst_dramaturgi_og_utvikling.json",
+      "occupation": "Dramaturg",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_016",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_016",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "scenekunst",
+          "role_scope": "scenekunst_institusjonsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/scenekunst/scenekunst_institusjonsledelse.json",
+      "occupation": "Teatersjef",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_017",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_017",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "film_tv",
+          "role_scope": "manusmedarbeider"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/film_tv/manusmedarbeider.json",
+      "occupation": "Manusmedarbeider",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_018",
+      "actor_spec": {
+        "actor_id": "npc:candidate_culture_b06_018",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "film_tv",
+          "role_scope": "regissor"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/film_tv/regissor.json",
+      "occupation": "Regissør",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_001",
+      "actor_spec": {
+        "actor_id": "npc:candidate_sport_b07_001",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "sport",
+          "role_scope": "sport_utover"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/sport/sport_utover.json",
+      "occupation": "Mosjonist",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_002",
+      "actor_spec": {
+        "actor_id": "npc:candidate_sport_b07_002",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "sport",
+          "role_scope": "sport_utover"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/sport/sport_utover.json",
+      "occupation": "Klubbspiller",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_003",
+      "actor_spec": {
+        "actor_id": "npc:candidate_sport_b07_003",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "sport",
+          "role_scope": "sport_utover"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/sport/sport_utover.json",
+      "occupation": "Konkurranseutøver",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_004",
+      "actor_spec": {
+        "actor_id": "npc:candidate_sport_b07_004",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "sport",
+          "role_scope": "sport_utover"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/sport/sport_utover.json",
+      "occupation": "Eliteseriespiller",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_005",
+      "actor_spec": {
+        "actor_id": "npc:candidate_sport_b07_005",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "sport",
+          "role_scope": "sport_utover"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/sport/sport_utover.json",
+      "occupation": "Landslagsutøver",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_006",
+      "actor_spec": {
+        "actor_id": "npc:candidate_sport_b07_006",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "sport",
+          "role_scope": "sport_utover"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/sport/sport_utover.json",
+      "occupation": "Profesjonell utøver",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_008",
+      "actor_spec": {
+        "actor_id": "npc:candidate_sport_b07_008",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "sport",
+          "role_scope": "sport_trener"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/sport/sport_trener.json",
+      "occupation": "Trener",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_009",
+      "actor_spec": {
+        "actor_id": "npc:candidate_sport_b07_009",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "sport",
+          "role_scope": "sport_trener"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/sport/sport_trener.json",
+      "occupation": "Hovedtrener",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_010",
+      "actor_spec": {
+        "actor_id": "npc:candidate_sport_b07_010",
+        "actor_type": "fictional_npc",
+        "role_ref": {
+          "category": "sport",
+          "role_scope": "sport_sportsledelse"
+        }
+      },
+      "expected_role_world_path": "data/Civication/roleWorlds/sport/sport_sportsledelse.json",
+      "occupation": "Sportssjef",
+      "initial_relationship": "unmet",
+      "activation_status": "pending_global_identity_reconciliation"
+    }
+  ],
+  "held": [
+    {
+      "candidate_id": "candidate_private_b02_001",
+      "name": "Nora Bakke",
+      "occupation": "Bibliotekar",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_002",
+      "name": "Yusuf Lind",
+      "occupation": "Elektriker",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_003",
+      "name": "Elena Stokke",
+      "occupation": "Regnskapsfører",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_004",
+      "name": "Henrik Abdi",
+      "occupation": "Lærling i medieproduksjon",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_005",
+      "name": "Ines Lunde",
+      "occupation": "Sykepleier",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_006",
+      "name": "Mikkel Okafor",
+      "occupation": "Selvstendig illustratør",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_007",
+      "name": "Liv Rahman",
+      "occupation": "Pensjonert lærer",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_008",
+      "name": "Sander Petrov",
+      "occupation": "Logistikkplanlegger",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_009",
+      "name": "Amalie Tesfaye",
+      "occupation": "Masterstudent i geografi",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_010",
+      "name": "Johan Duarte",
+      "occupation": "Bussjåfør",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_011",
+      "name": "Mina Eriksen",
+      "occupation": "Butikkmedarbeider",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_012",
+      "name": "Adrian Hassan",
+      "occupation": "Ingeniør",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_013",
+      "name": "Kaja Kowalska",
+      "occupation": "Prosjektleder",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_014",
+      "name": "Isak Farah",
+      "occupation": "Kokk",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_015",
+      "name": "Sofia Tran",
+      "occupation": "Advokat",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_016",
+      "name": "Elias Madsen",
+      "occupation": "Arbeidssøker",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_017",
+      "name": "Rania Vik",
+      "occupation": "Butikksjef",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_018",
+      "name": "Tobias Qureshi",
+      "occupation": "Lydtekniker",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_019",
+      "name": "Frida Almeida",
+      "occupation": "Barnehagelærer",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_020",
+      "name": "Daniel Hauge",
+      "occupation": "Pensjonert mekaniker",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_021",
+      "name": "Lea Nilsen",
+      "occupation": "Student i sosialt arbeid",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_022",
+      "name": "Markus Karimi",
+      "occupation": "Bygningsarbeider",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_023",
+      "name": "Eva Solheim",
+      "occupation": "Pensjonert forsker",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_private_b02_024",
+      "name": "Robin Shah",
+      "occupation": "Grafisk designer",
+      "role_scope": null,
+      "reason": "private_profile_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_health_b04_001",
+      "name": "Sigrid Mohan",
+      "occupation": "Helsefagarbeider",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_health_b04_002",
+      "name": "Thomas Varela",
+      "occupation": "Helsefagarbeider",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_health_b04_003",
+      "name": "Amir Foss",
+      "occupation": "Sykepleier",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_health_b04_004",
+      "name": "Kristin Amini",
+      "occupation": "Spesialsykepleier",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_health_b04_005",
+      "name": "Noah Berglund",
+      "occupation": "Bioingeniør",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_health_b04_006",
+      "name": "Maja Bektas",
+      "occupation": "Fysioterapeut",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_health_b04_007",
+      "name": "Eirik Salazar",
+      "occupation": "Fastlege",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_health_b04_008",
+      "name": "Leila Strand",
+      "occupation": "Lege i spesialisering",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_health_b04_009",
+      "name": "Bjørn Choudhury",
+      "occupation": "Overlege",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_health_b04_010",
+      "name": "Anita Novak",
+      "occupation": "Avdelingssykepleier",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_001",
+      "name": "Amalie Demir",
+      "occupation": "Billedkunstner",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_culture_b06_011",
+      "name": "Linn Haddad",
+      "occupation": "Forfatter",
+      "role_scope": null,
+      "reason": "profession_role_not_assigned"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_007",
+      "name": "Hedda Rahimi",
+      "occupation": "Kaptein",
+      "role_scope": "sport_kaptein",
+      "reason": "canonical_career_world_not_verified"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_011",
+      "name": "Sofia Madsen",
+      "occupation": "Idrettsstjerne",
+      "role_scope": "sport_legende",
+      "reason": "canonical_career_world_not_verified"
+    },
+    {
+      "candidate_id": "candidate_sport_b07_012",
+      "name": "Johan Bektas",
+      "occupation": "Idrettslegende",
+      "role_scope": "sport_legende",
+      "reason": "canonical_career_world_not_verified"
+    }
+  ],
+  "limitations": [
+    "Exact name and ID checks cover indexed History Go people and demo friends only; other fictional NPC sources and previous business branch remain unresolved.",
+    "No actor creation or permission, relationship, salary, invitation or location activation occurs automatically."
+  ]
+}

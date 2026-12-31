@@ -1,0 +1,44 @@
+name: Civication population pilot browser
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'js/Civication/**/CivicationPopulation*.js'
+      - 'js/Civication/**/civicationPopulation*.js'
+      - 'js/Civication/systems/civicationFriendMessages.js'
+      - 'js/Civication/civicationShellLoader.js'
+      - 'docs/civication/character-candidates-108*.json'
+      - 'scripts/verify-civication-population-browser.cjs'
+      - '.github/workflows/civication-population-pilot-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node tests/civication-population-pilot-lifecycle.test.js
+      - run: npx playwright install --with-deps chromium
+      - name: Run population browser regression
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/population-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/Civication.html >/dev/null && break; sleep 1; done
+          timeout 6m node scripts/verify-civication-population-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civication-population-browser
+          path: reports/civication-population-browser/
+          if-no-files-found: ignore
