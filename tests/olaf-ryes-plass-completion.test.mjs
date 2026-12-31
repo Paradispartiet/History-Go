@@ -90,7 +90,8 @@ test("content layers and date boundaries are complete", () => {
   assert.ok(news.every(item => item.status === "scheduled" && item.valid_through.startsWith("2026-")));
   assert.equal(events.length, 2);
   assert.ok(events.every(item => item.status === "upcoming" && /^2026-/.test(item.start) && /^https:\/\//.test(item.source_url)));
-  assert.equal(readings.length, 3);
+  assert.equal(readings.length, 7);
+  assert.deepEqual(readings.map(item => item.id).sort(), ["lesespor_olaf_ryes_plass_byleksikon","lesespor_olaf_ryes_plass_byokologi","lesespor_olaf_ryes_plass_oslobilder_1903","lesespor_olaf_ryes_plass_kommune","lesespor_olaf_ryes_plass_olaf_rye","lesespor_olaf_ryes_plass_eilert_sundt","lesespor_olaf_ryes_plass_foto_2009"].sort());
   assert.ok(readings.every(item => item.access === "open" && /^https:\/\//.test(item.url)));
   assert.deepEqual(language.entries.map(item => item.term), ["Olaf Ryes plass", "Olaf Ryes Plads", "løkke"]);
   assert.equal(place.for_na.beforeImageMeta.date, "1903");
