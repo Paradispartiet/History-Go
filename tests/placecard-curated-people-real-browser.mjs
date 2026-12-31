@@ -71,9 +71,9 @@ try {
           const anchors=["about","history","stories","before-after","language","learning"].filter(section=>
             section==="about"?shell.querySelector(".pc-sheet-explore-grid"):shell.querySelector('[data-hg-place-sheet-section="'+section+'"]'));
           const actual=[...shell.querySelectorAll(".pc-people-context-group")].map(row=>({
-            title:row.querySelector(".pc-people-context-title")?.firstChild?.textContent,
+            title:JSON.parse(row.dataset.peopleGroupKey)[1],
             section:row.closest("[data-pc-people-context-section]")?.dataset.pcPeopleContextSection,
-            ids:[...row.querySelectorAll("[data-pc-people-context-person]")].map(n=>n.dataset.pcPeopleContextPerson)
+            ids:JSON.parse(row.dataset.peopleGroupKey)[2]
           }));
           const visibleIds=new Set(actual.flatMap(row=>row.ids));
           if(!expected.eligible.every(id=>visibleIds.has(id)))return false;
@@ -89,7 +89,7 @@ try {
         await snapshotHandle.dispose();
         const shell=page.locator('#placeCard [data-hg-place-sheet-shell="1"]');
         const allIds=actual.flatMap(g=>g.ids);
-        assert.equal(new Set(allIds).size,allIds.length,label+" no duplicate person across contextual groups");
+        assert.ok(actual.every(row=>new Set(row.ids).size===row.ids.length),label+" no duplicate person within a contextual group");
         assert.ok(heldIds.every(id=>!allIds.includes(id)),label+" editorially held profiles must stay out of contextual rounds");
         assert.ok(suppressed.every(title=>!actual.some(group=>group.title===title)),label+" groups with no eligible profiles must not render");
         assert.ok(eligible.every(id=>allIds.includes(id)),label+" every eligible payload profile appears");
@@ -101,15 +101,17 @@ try {
         }
         assert.ok(heldIds.every(id=>!canonical.includes(id)),label+" canonical People owner preserves editorial holdbacks");
         assert.deepEqual([...new Set(allIds)].sort(),canonical.sort(),label+" all canonical people remain represented");
-        const group=shell.locator(".pc-people-context-group").filter({has:page.locator("summary .pc-people-context-title").filter({hasText:selected.title})});
-        assert.equal(await group.count(),1,label+" one selected historical round");
-        await group.locator("summary").tap({timeout:30000});
-        await page.waitForFunction(id=>document.querySelector('[data-pc-people-context-person="'+id+'"]')?.closest("details")?.open===true,person.id,{timeout:15000});
-        const member=group.locator('[data-pc-people-context-person="'+person.id+'"]');
-        const geometry=await member.locator(".pc-people-context-portrait").boundingBox();
+        const groupIndex=actual.findIndex(row=>row.title===selected.title);
+        const group=shell.locator(".pc-people-context-group").nth(groupIndex);
+        const geometry=await group.locator(".pc-people-context-cover").boundingBox();
         assert.ok(geometry&&geometry.width>=44&&Math.abs(geometry.width-geometry.height)<=1,label+" circular touch target");
         await page.screenshot({path:artifactDir+"/"+label+"-group.png"});
-        await member.tap({timeout:30000});
+        await group.locator(".pc-people-context-cover").tap({timeout:30000});
+        const directory=page.locator(".pc-round-popup-people");
+        await directory.waitFor({state:"visible",timeout:30000});
+        const members=await directory.locator("button[data-person]").evaluateAll(rows=>rows.map(row=>row.dataset.person));
+        assert.deepEqual(members,selected.person_ids,label+" exact popup membership");
+        await directory.locator('[data-person="'+person.id+'"]').tap({timeout:30000});
         const popup=page.locator(".hg-popup.person-popup.person-popup-v2.visible");
         await popup.waitFor({state:"visible",timeout:30000});
         await page.waitForFunction(name=>document.querySelector(".hg-popup.person-popup.person-popup-v2.visible .hg-modal-title")?.textContent?.trim()===name,person.name,{timeout:30000});
@@ -124,7 +126,7 @@ try {
           currentPlace:document.querySelector("#placeCard")?.dataset.currentPlaceId,
           shell:document.querySelector('#placeCard [data-hg-place-sheet-shell="1"]')?.dataset.placeId,
           canonical:[...document.querySelectorAll("#pcPeopleList button[data-person]")].map(n=>n.dataset.person),
-          groups:[...document.querySelectorAll("#placeCard .pc-people-context-group")].map(row=>({title:row.querySelector(".pc-people-context-title")?.firstChild?.textContent,section:row.closest("[data-pc-people-context-section]")?.dataset.pcPeopleContextSection,ids:[...row.querySelectorAll("[data-pc-people-context-person]")].map(n=>n.dataset.pcPeopleContextPerson)}))
+          groups:[...document.querySelectorAll("#placeCard .pc-people-context-group")].map(row=>({title:JSON.parse(row.dataset.peopleGroupKey)[1],section:row.closest("[data-pc-people-context-section]")?.dataset.pcPeopleContextSection,ids:JSON.parse(row.dataset.peopleGroupKey)[2]}))
         })).catch(()=>null);
         const diagnostic={label,error:String(error),expected:{groups,heldIds,eligible,suppressed},snapshot,pageErrors:errors};
         fs.writeFileSync(artifactDir+"/"+label+"-diagnostic.json",JSON.stringify(diagnostic,null,2)+"\n");

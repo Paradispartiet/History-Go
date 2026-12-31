@@ -23,6 +23,7 @@ for (const [name, engine] of [["Chromium", chromium], ["WebKit", webkit]]) {
       try {
         await page.setContent(fixture);
         await page.addStyleTag({path:"css/placeCard.css"});
+        await page.addStyleTag({path:"css/place-card-magazine.css"});
         // Isolate gallery geometry from the map/bottom-sheet controller:
         // this fixture tests the real gallery and CSS, not full app startup.
         await page.addStyleTag({content:"#placeCard{position:relative!important;inset:auto!important;transform:none!important;display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;box-sizing:border-box!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important}body{margin:0!important} [data-hg-place-sheet-shell]{padding:16px;box-sizing:border-box;width:100%}"});
@@ -34,6 +35,15 @@ for (const [name, engine] of [["Chromium", chromium], ["WebKit", webkit]]) {
             {title:"Faglig miljø",section:"learning",person_ids:["i"]}
           ]}];
           window.__opened = [];
+          window.showPlaceCardRoundPopup = ({title,html,kind}) => {
+            window.__opened.push({title,kind});
+            document.getElementById("fixturePeoplePopup")?.remove();
+            const popup=document.createElement("div");
+            popup.id="fixturePeoplePopup";
+            popup.innerHTML=html;
+            popup.style.cssText="position:fixed;inset:12px;z-index:99999;overflow:auto;background:white;color:black";
+            document.body.appendChild(popup);
+          };
           const list = document.getElementById("pcPeopleList");
           for(const id of "abcdefghi") {
             const row = document.createElement("button");
@@ -44,7 +54,10 @@ for (const [name, engine] of [["Chromium", chromium], ["WebKit", webkit]]) {
             const title = document.createElement("span");
             title.className = "pc-person-name";
             title.textContent = "Person " + id;
-            row.append(img,title);
+            const description=document.createElement("span");
+            description.className="pc-person-desc";
+            description.textContent="Kort biografi om person "+id;
+            row.append(img,title,description);
             row.onclick = () => window.__opened.push(id);
             list.append(row);
           }
@@ -54,25 +67,21 @@ for (const [name, engine] of [["Chromium", chromium], ["WebKit", webkit]]) {
         const learning = page.locator('[data-pc-people-context-section="learning"]');
         await history.waitFor();
         await learning.waitFor();
-        assert.equal(await page.locator("[data-pc-people-context-person]").count(),9);
-        await history.locator("summary").tap();
-        assert.equal(await history.locator("details").getAttribute("open"),"");
-        const target = history.locator('[data-pc-people-context-person="a"]');
-        const geometry = await target.locator(".pc-people-context-portrait").boundingBox();
+        assert.equal(await page.locator(".pc-people-context-group").count(),2);
+        const lead=history.locator(".pc-people-context-group");
+        assert.equal(await lead.locator(".pc-people-context-name").textContent(),"Person a");
+        assert.match(await lead.textContent(),/Kort biografi om person a/);
+        const geometry=await lead.locator(".pc-people-context-cover").boundingBox();
         assert.ok(geometry && geometry.width >= 44 && Math.abs(geometry.width-geometry.height) <= 1,
           name + " portrait must be circular and touch-sized at " + width);
-        await target.tap();
-        assert.deepEqual(await page.evaluate(() => window.__opened),["a"]);
-        const scrollState = await history.locator(".pc-people-context-members").evaluate(node => ({
-          width:node.clientWidth,scrollWidth:node.scrollWidth,overflow:getComputedStyle(node).overflowX
-        }));
-        assert.equal(scrollState.overflow,"auto");
-        if (width === 390) assert.ok(scrollState.scrollWidth > scrollState.width,"large group scrolls internally on phone");
-        const pageWidth = await page.evaluate(() => ({actual:document.documentElement.scrollWidth,viewport:innerWidth}));
-        assert.ok(pageWidth.actual <= pageWidth.viewport + 1, "no horizontal page overflow: " + name + " " + width + " " + JSON.stringify(pageWidth));
-        await learning.locator("summary").tap();
-        await learning.locator('[data-pc-people-context-person="i"]').tap();
-        assert.deepEqual(await page.evaluate(() => window.__opened),["a","i"]);
+        await lead.locator("img").tap();
+        assert.deepEqual(await page.locator("#fixturePeoplePopup [data-person]").evaluateAll(rows=>rows.map(row=>row.dataset.person)),[..."abcdefgh"]);
+        await page.locator("#fixturePeoplePopup").evaluate(node=>node.remove());
+        const pageWidth=await page.evaluate(()=>({actual:document.documentElement.scrollWidth,viewport:innerWidth}));
+        assert.ok(pageWidth.actual<=pageWidth.viewport+1,"no horizontal page overflow: "+name+" "+width+" "+JSON.stringify(pageWidth));
+        await learning.locator(".pc-people-context-cover").tap();
+        assert.deepEqual(await page.locator("#fixturePeoplePopup [data-person]").evaluateAll(rows=>rows.map(row=>row.dataset.person)),["i"]);
+        assert.deepEqual(await page.evaluate(()=>window.__opened),[{title:"Historisk miljø",kind:"people"},{title:"Faglig miljø",kind:"people"}]);
         assert.deepEqual(errors,[]);
         console.log(name + " contextual People touch and geometry OK at " + width + "x" + height);
       } finally {
