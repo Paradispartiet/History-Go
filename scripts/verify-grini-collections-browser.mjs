@@ -6,6 +6,7 @@ import http from 'node:http';
 import path from 'node:path';
 import process from 'node:process';
 import { chromium } from 'playwright';
+import { collectionPreviewEvidence } from './lib/grini-collection-preview.mjs';
 
 const root = process.cwd();
 const [placeId] = process.argv.slice(2);
@@ -240,7 +241,9 @@ try {
         inTitleRow: Boolean(el?.closest('.pc-title-row')),
         inCollectionGrid: Boolean(el?.closest('.pc-icons-quad')),
         itemCount: Number(el?.dataset?.collectionItemCount || 0),
-        previewLoaded: image instanceof HTMLImageElement ? image.complete && image.naturalWidth > 0 : false,
+        // Initial source state is useful for diagnostics but not the visible-preview gate.
+        previewSourceReadyAtPreflight: image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0,
+        previewLoaded: false,
         brandInEditorialAbout: id === 'brands' && Boolean(
           document.querySelector('#placeCard .pc-sheet-canonical-about [data-pc-editorial-round="pcBrandsIcon"] button.pc-editorial-round-button')?.getBoundingClientRect().width > 0
         ),
@@ -258,33 +261,33 @@ try {
       const gallerySelector = editorial
         ? '#placeCard [data-pc-editorial-round="'+expected.iconId+'"] button.pc-editorial-round-button'
         : null;
-      const action = page.locator(gallerySelector || `#${expected.iconId}`);
-      if (gallerySelector) {
-        // The gallery can be re-rendered during editorial section activation.
-        // Re-resolve the real locator after a transient DOM detach, rather
-        // than bypassing the visible button or forcing a click.
-        for (let attempt = 0; attempt < 3; attempt++) {
-          try {
-            await action.scrollIntoViewIfNeeded({timeout: 15000});
-            break;
-          } catch (error) {
-            if (!/not attached to the DOM/i.test(String(error)) || attempt === 2) throw error;
-            await action.waitFor({state:'visible',timeout:15000});
-          }
+      const selector = gallerySelector || `#${expected.iconId}`;
+      const action = page.locator(selector);
+      // Re-resolve after a transient editorial re-render. Always observe the
+      // real, visible representation at its popup step; never force a click.
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          await action.scrollIntoViewIfNeeded({timeout: 15000});
+          break;
+        } catch (error) {
+          if (!/not attached to the DOM/i.test(String(error)) || attempt === 2) throw error;
+          await action.waitFor({state:'visible',timeout:15000});
         }
-        await page.waitForFunction((selector) => {
-          const button = document.querySelector(selector);
-          const image = button?.querySelector('img');
-          const source = document.getElementById(button?.closest('[data-pc-editorial-round]')?.dataset.pcEditorialRound);
-          const sourceImage = source?.querySelector(':scope > img');
-          const rect = button?.getBoundingClientRect();
-          return button instanceof HTMLButtonElement
-            && rect?.width > 0 && rect?.height > 0
-            && image instanceof HTMLImageElement
-            && image.complete && image.naturalWidth > 0
-            && image.getAttribute('src') === sourceImage?.getAttribute('src');
-        }, gallerySelector, {timeout:30_000});
       }
+      // One browser-side observation proves actual decoded pixels AND exact
+      // canonical source identity. Retain that observation (rather than an
+      // earlier snapshot of the intentionally hidden, potentially lazy round).
+      const preview = await page.waitForFunction(
+        collectionPreviewEvidence,
+        {selector, iconId:expected.iconId, editorial},
+        {timeout:30_000}
+      );
+      const evidence = await preview.jsonValue();
+      await preview.dispose();
+      assert.equal(evidence?.loaded,true,`Visible preview must decode for ${expected.id}`);
+      const state = collectionState.find(item => item.id === expected.id);
+      state.previewLoaded = evidence.loaded;
+      state.previewEvidence = evidence;
       const labelAction=action.locator(":scope > .pc-round-gallery-label, :scope > span:last-child").first();
       await (await labelAction.isVisible()?labelAction:action).click();
       await page.waitForFunction(
