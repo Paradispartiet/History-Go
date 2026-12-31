@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_parque_das_nacoes",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_parque_das_nacoes.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Parque das Nações er et omformet havne- og industrilandskap med planlagt etterbruk av Expo 98 som blandet bydel med boliger, arbeidsplasser og kultur.",
+    "anchorType": "mixed_economic_site",
+    "placeObjectDistinction": "Omformingsområdet og den varige bydelen, ikke hele administrativ freguesia, ikke ett selskap, en bestemt arena eller et fysisk besøksanker.",
+    "temporalScope": {
+      "start": "1994",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Fra detaljplan og Expo 1998 til etterbruk og dokumentert historisk tilbakeblikk; ikke kontinuerlig måleserie."
+    },
+    "sourceIds": [
+      "source_expo_jf_history",
+      "source_expo_bie",
+      "source_expo_pp4",
+      "source_expo_jf_territory",
+      "source_expo_belonging",
+      "source_expo_2026"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Infrastruktur, blandede funksjoner og fasevis utvikling viser planlagt økonomisk geografi, uten at lønnsomheten eller samlet sysselsetting er beregnet.",
+      "caseIds": [
+        "case_lisbon_expo_infrastruktur_etterbruk"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_expo_jf_history",
+      "url": "https://www.jf-parquedasnacoes.pt/freguesia/historia",
+      "sourceLocation": "Junta de Freguesia, historikk om tidligere industri, 340 ha og 5 km, Expo 1998",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte lest historikk fra bydelsadministrasjonen.",
+      "limitations": "Retrospektivt perspektiv og promotering; ikke målt økonomisk avkastning."
+    },
+    {
+      "id": "source_expo_bie",
+      "url": "https://bie-expo.bie-paris.org/site/en/latest/infocus/entry/expo-1998-lisbon-the-impact-of-a-planned-legacy",
+      "sourceLocation": "Paulo Tormenta Pinto, Pedro Luz Pinto og Ana Brandão, BIE 28.06.2023, planned legacy",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte lest historisk fagframstilling om plan, styring og etterbruk.",
+      "limitations": "BIE er utstillingsinstitusjon; forfatterne behandler kritikk, ikke uavhengig kvantitativ effektmåling."
+    },
+    {
+      "id": "source_expo_pp4",
+      "url": "https://repositorio.iscte-iul.pt/server/api/core/bitstreams/c2173071-b8ce-467f-b4a7-cbefbf248cab/content#page=1",
+      "sourceLocation": "Pedro Luz Pinto, PP4 e a Vila Expo 98, s.1–4",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte PDF fra ISCTE, analyse av detaljplan og uteromsprosjekt.",
+      "limitations": "Avgrenset sone 4, ikke alle boliger eller hele investeringen."
+    },
+    {
+      "id": "source_expo_jf_territory",
+      "url": "https://www.jf-parquedasnacoes.pt/freguesia/4-o-territorio/0",
+      "sourceLocation": "Junta de Freguesia, Território, law 56/2012",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte lest administrativ redegjørelse for opprettelse.",
+      "limitations": "Ikke økonomisk resultat eller fysisk adgang."
+    },
+    {
+      "id": "source_expo_belonging",
+      "url": "https://repositorio.iscte-iul.pt/server/api/core/bitstreams/b41e1b8c-7343-4712-8b30-832b064fe917/content#page=2",
+      "sourceLocation": "Maria Assunção Gato 2014, Living in a (un)gated community, PDF s.2, 20 husholdninger 2009–2010",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte PDF fra ISCTE; avgrenset empirisk intervjuutvalg.",
+      "limitations": "Ikke representativt for dagens befolkning, ingen individuelle opplysninger gjengitt."
+    },
+    {
+      "id": "source_expo_2026",
+      "url": "https://www.jf-parquedasnacoes.pt/autarquia/noticias/1998-2026-28-anos-sobre-a-inauguracao-da-expo-98",
+      "sourceLocation": "Junta de Freguesia, 28-årsmarkering 2026",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte lest datert jubileumsomtale av videreførte anlegg.",
+      "limitations": "Jubileumsomtalen gir ikke aktuell drift, åpningstider, omsetning eller adgang."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_lisbon_expo_infrastruktur_etterbruk",
+      "claim": "Planlagt langsiktig bruk av den østlige elvefrontens Expo-infrastruktur og konkrete Vila Expo-boliger dokumenterer en byomformingsstrategi som overstiger det tidsavgrensede arrangementet.",
+      "unitOfAnalysis": {
+        "unit": "Parque das Nações, Expo-området og urban etterbruk inklusive Vila Expo",
+        "boundary": "Omtrent 340 hektar som omformingsprosjekt, ikke selve utstillingsområdet eller hele den senere freguesiaen; ingen bedriftsregnskap.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1994",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Fra detaljplan og Expo 1998 til etterbruk og dokumentert historisk tilbakeblikk; ikke kontinuerlig måleserie."
+        },
+        "sourceIds": [
+          "source_expo_jf_history",
+          "source_expo_bie",
+          "source_expo_pp4",
+          "source_expo_jf_territory",
+          "source_expo_belonging",
+          "source_expo_2026"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Parque Expo",
+          "roleOrInterest": "Offentlig kapitalforetak med ansvar for utstillingsproduksjon og videre byomforming.",
+          "economicPosition": "Prosjektkoordinering og planleggingskompetanse under særskilte rammer.",
+          "sourceIds": [
+            "source_expo_bie"
+          ]
+        },
+        {
+          "name": "Planleggere og boligaktører i PP4",
+          "roleOrInterest": "Prosjekterte Vila Expo for medarbeidere og senere salg.",
+          "economicPosition": "Boligproduksjon og kommersiell etterbruk; ingen beregnet fortjeneste.",
+          "sourceIds": [
+            "source_expo_pp4"
+          ]
+        },
+        {
+          "name": "Beboere og offentlige rammesettere",
+          "roleOrInterest": "Beboere benyttet det nye området; ny freguesia opprettet ved administrativ reform.",
+          "economicPosition": "20 husholdninger dokumenterer utvalgte opplevelser, ikke alle beboere eller nåværende markedsposisjon.",
+          "sourceIds": [
+            "source_expo_belonging",
+            "source_expo_jf_territory"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Tidligere industri-/havneareal, planleggingsmandat og ny infrastruktur.",
+            "sourceIds": [
+              "source_expo_jf_history",
+              "source_expo_bie"
+            ]
+          },
+          {
+            "statement": "Detaljplan PP4 og prosjekt for byrom 1994–1996.",
+            "sourceIds": [
+              "source_expo_pp4"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Omforming for Expo og planlagt fasevis etterbruk som boliger, offentlige rom, kultur og næring.",
+          "sourceIds": [
+            "source_expo_bie",
+            "source_expo_pp4"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Varig blandet bydel og anlegg knyttet til vannfronten.",
+            "sourceIds": [
+              "source_expo_bie",
+              "source_expo_jf_history"
+            ]
+          },
+          {
+            "statement": "Vila Expo planlagt som utstillingsboliger og senere ordinære salgsboliger.",
+            "sourceIds": [
+              "source_expo_pp4"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Prosjektert arealbruk, etterbruk og anlegg dokumenteres; ingen dokumenterte kostnader, avkastning, nettonytte eller produktivitetsmål.",
+          "sourceIds": [
+            "source_expo_bie",
+            "source_expo_pp4"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_infrastrukturanalyse",
+        "evidenceType": "qualitative",
+        "indicatorOrObservation": "340 hektar og cirka fem kilometer elvefront som planområde, datert Expo 1998, PP4 1994 og etterbruk.",
+        "unit": "Hektar, kilometer og dokumenterte funksjons- og planendringer.",
+        "period": "1994–2026",
+        "comparability": "Bydelsadministrasjonens tilbakeblikk sammenholdes med BIE-fagframstilling, planstudie av PP4, administrativt vedtak og avgrenset husholdningsstudie.",
+        "dataLimitations": "Ingen tidsserie om sysselsetting, investering, omsetning, boligpriser, besøk eller fordelingsvirkninger; ikke kontrollgruppe.",
+        "sourceIds": [
+          "source_expo_jf_history",
+          "source_expo_bie",
+          "source_expo_pp4",
+          "source_expo_jf_territory",
+          "source_expo_belonging",
+          "source_expo_2026"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Parque Expo hadde koordinert prosjektmandat etter særregler; senere bygging fulgte markedsetterspørsel. Freguesia 2012 er administrativ endring, ikke selskapseierskap.",
+        "laborPosition": "Vila Expo planla boliger for utstillingsmedarbeidere; ingen lønn, bemanning eller arbeidsvilkår dokumentert.",
+        "beneficiaries": [
+          "Varige offentlige rom og anlegg var planlagt til bruk etter arrangementet.",
+          "Boligområder ble utviklet for etterbruk; tilgang for ulike grupper er ikke målt."
+        ],
+        "costRiskBearers": [
+          "BIE omtaler kritikk av markedsorientering; eksakt risikofordeling mellom offentlig/privat og innbyggere er ikke dokumentert."
+        ],
+        "sourceIds": [
+          "source_expo_bie",
+          "source_expo_pp4",
+          "source_expo_belonging",
+          "source_expo_jf_territory"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Særregime, kapitalbehov og kritikk av markedsorientering er beskrevet, ikke prosjektets beregnede finansielle risiko.",
+          "sourceIds": [
+            "source_expo_bie"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Kildene viser endret arealbruk, offentlig rom og rapportert boligtillhørighet, men ingen målte utslipps-, fordelings- eller nettovirkninger."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Plan og etterbruk sammenholdt med faktisk historikk, en særskilt PP4-analyse og 20 husholdningers avgrensede erfaringer.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Expo var en uttalt ramme for omformingen; økonomiske og sosiale før/etter-effekter kan ikke isoleres fra annen byutvikling.",
+        "alternativeExplanations": [
+          "Infrastrukturinvesteringer, nasjonal økonomi og markedsetterspørsel kan bidra til utviklingen uavhengig av selve arrangementet."
+        ],
+        "uncertainty": "Ingen full kostnads-/nytteanalyse eller representativ sosial effektmåling.",
+        "sourceIds": [
+          "source_expo_jf_history",
+          "source_expo_bie",
+          "source_expo_pp4",
+          "source_expo_jf_territory",
+          "source_expo_belonging",
+          "source_expo_2026"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "mixed",
+    "statement": "Bydelsadministrasjonen omtaler i 2026 de varige Expo-anleggene og området; etterbrukens enkelte virksomheter og adgang er ikke verifisert her.",
+    "originalEconomicRoleRelationship": "Tidligere havne- og industriland omformet til blandede byfunksjoner, ikke uavbrutt drift av samme virksomheter.",
+    "checkedAt": "2026-12-31",
+    "sourceIds": [
+      "source_expo_jf_territory",
+      "source_expo_2026",
+      "source_expo_bie"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset kildebasert v4.2 quizforberedelse, ingen ny aktiv quiz."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID beholdt; plan, arrangement, etterbruk og administrativ opprettelse holdt atskilt."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "K1 revisjon, ingen aktiv quiz."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Kildebelegg A–F, avgrenset historisk og økonomisk funksjon; ingen nye GPS, kart, besøksadgang eller aktive quizsett."
+  }
+}
