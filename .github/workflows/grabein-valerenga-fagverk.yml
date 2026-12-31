@@ -1,0 +1,25 @@
+name: Gråbein og Vålerenga kirke Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/historie/oslo/places_historie/museumsleiligheten_grabein.json'
+      - 'data/places/historie/oslo/places_historie/valerenga_kirke.json'
+      - 'data/runtime/place-open/museumsleiligheten_grabein.json'
+      - 'data/runtime/place-open/valerenga_kirke.json'
+      - 'tests/grabein-valerenga-fagverk.test.mjs'
+      - '.github/workflows/grabein-valerenga-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/grabein-valerenga-fagverk.test.mjs
