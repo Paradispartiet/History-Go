@@ -1,0 +1,25 @@
+name: Stortinget og Slottet institusjonshistorie Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/politikk/oslo/places_politikk/stortinget.json'
+      - 'data/places/politikk/oslo/slottet/slottet.json'
+      - 'data/runtime/place-open/stortinget.json'
+      - 'data/runtime/place-open/slottet.json'
+      - 'tests/stortinget-slottet-fagverk.test.mjs'
+      - '.github/workflows/stortinget-slottet-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/stortinget-slottet-fagverk.test.mjs
