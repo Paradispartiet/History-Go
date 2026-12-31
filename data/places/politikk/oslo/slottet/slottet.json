@@ -330,6 +330,34 @@
       "label": "Oslo byleksikon – Karl Johan-statuen",
       "url": "https://oslobyleksikon.no/side/Karl_Johan-statuen",
       "verifiedAt": "2026-08-29"
+    },
+    {
+      "type": "reference",
+      "label": "Kongehuset – Byggingen av Slottet",
+      "url": "https://www.kongehuset.no/kongelige-eiendommer/det-kongelige-slott/byggingen-av-slottet",
+      "lang": "nb",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "type": "reference",
+      "label": "Kongehuset – Fugleværelset",
+      "url": "https://www.kongehuset.no/kongelige-eiendommer/det-kongelige-slott/fuglevaerelset",
+      "lang": "nb",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "type": "reference",
+      "label": "Kongehuset – Store festsal",
+      "url": "https://www.kongehuset.no/kongelige-eiendommer/det-kongelige-slott/store-festsal",
+      "lang": "nb",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "type": "reference",
+      "label": "Kongehuset – De kongelige eiendommer og parker",
+      "url": "https://www.kongehuset.no/det-kongelige-hoff/hoffets-avdelinger/de-kongelige-eiendommer-og-parker",
+      "lang": "nb",
+      "verifiedAt": "2026-12-31"
     }
   ],
   "production_status": "complete",
@@ -395,11 +423,14 @@
   },
   "fagverk": {
     "schema": "history_go_place_fagverk_v2",
-    "level": "standard",
+    "level": "full",
     "status": "curated",
     "intro": "Det kongelige slott viser hvordan monarki, statsforvaltning og offentlig representasjon møtes i én bygning. Stedet bør leses med et tydelig skille mellom kongebolig, Kongen i statsråd og regjeringens politiske arbeid – og mellom synlige symboler og den formelle myndigheten som dokumenteres i Grunnloven, regler og protokoller.",
     "article": [
       "Slottets byggeprosess viser tidlig at kongelig initiativ og statlig representasjon var avhengig av parlamentariske bevilgninger. Stortinget bevilget midler, avslo en ny bevilgning i 1827 og finansierte senere en redusert utgave. Bygningen kan derfor undersøkes som resultat av både arkitektonisk planlegging og en konkret makt- og budsjettforhandling.",
+      "Den 29. oktober 1822 bestemte Stortinget at det skulle bygges en kongebolig i Christiania, og tillot å utstede obligasjoner på inntil 150 000 spesidaler. Carl Johan la ned grunnsteinen i 1825, men pengebruken ble omstridt. Arbeidet stanset i flere år fra 1827. Linstows opprinnelige plan med et større H-formet bygg ble redusert. I 1845 kom en ny bevilgning på 108 000 spesidaler, og blant annet ble den planlagte søylefronten realisert. Da Oscar I innviet bygningen 26. juli 1849, var det resultatet av mange års forhandlinger mellom økonomiske rammer og ønsket om en representativ statsbolig. Ved å lese historiske vedtak sammen med byggets fasade kan man undersøke hvordan statens makt blir materialisert gjennom økonomiske beslutninger.",
+      "Det representative interiøret ble formet av håndverkere, kunstnere og arkitekter. Johannes Flintoe begynte utsmykningen av Fugleværelset i 1841; på veggene skapte han en illusjon av utsyn mot norske landskap. Rommet ble brukt som venteværelse for mennesker som skulle møte kongen. De malte fjellene og fossefallene knytter forestillinger om Norge til utformingen av et formelt møtested. Store festsal har en annen oppgave: her kan større gjestegrupper samles til måltider, mottakelser og fest. Forskjellen mellom rommene viser at politisk og kongelig representasjon også organiseres gjennom praktiske arkitektoniske valg, ikke bare gjennom symboler og taler.",
+      "Statsrådsalen har forandret seg når institusjonens behov har endret seg. På 1990-tallet ble den utvidet for å gi plass til en større regjering. De to delene av rommet har ulik takutsmykning fra Linstows opprinnelige anlegg og Arnstein Arnebergs arbeid på 1950-tallet. Bordet, stolene og rommet er fysiske spor etter en formell prosedyre som har måttet tilpasses, men det er de konstitusjonelle reglene og dokumentene som forteller hvilken betydning statsrådsbehandlingen har. Vedlikehold og forvaltning er på sin side fordelt mellom hoffet og Statsbygg. Slottet er således et offentlig eid bygg med flere former for bruk og forvaltning, ikke en bygning der alle statsorganer har samme myndighet.",
       "Etter 1905 ble Slottet permanent bolig for en norsk kongefamilie. Samtidig er Statsrådsalen et formelt møtested for Kongen i statsråd. Regjeringen forbereder sakene gjennom departementene, og monarken driver ikke partipolitikk eller daglig regjeringsledelse. Det institusjonelle språket må derfor leses presist: residens, statsoverhode og statsråd er forskjellige funksjoner som møtes på samme sted.",
       "Fasaden, flagget, audienser og seremonier gjør monarkiet synlig i byen. Slike symboler kan dokumenteres og analyseres, men de viser ikke alene politisk legitimitet, popularitet eller hvem som befinner seg i hvert rom. En faglig lesning kobler derfor arkitektur og ritual til de offentlige reglene som forklarer hva signalene faktisk betyr."
     ],
@@ -447,6 +478,14 @@
         "subject_id": "politikk",
         "emne_id": "em_pol_institusjoner_styring",
         "evidence": "Sammenhold Kongehusets beskrivelser av Slottet med Regjeringens beskrivelser av statsråd."
+      },
+      {
+        "id": "slottet-rom-og-ressurser",
+        "title": "Håndverk, rom og institusjon",
+        "prompt": "Hvordan gir Fugleværelset og Statsrådsalen ulike uttrykk for det samme slottets representative og konstitusjonelle rolle?",
+        "subject_id": "politikk",
+        "emne_id": "em_pol_symbolsk_makt",
+        "evidence": "Sammenlign dokumenterte romfunksjoner med bygge- og ombyggingshistorien; ikke anta adgang til private rom."
       }
     ],
     "guiding_questions": [
@@ -454,7 +493,8 @@
       "Hva er forskjellen mellom Slottet som residens og Slottet som møtested for Kongen i statsråd?",
       "Hvorfor betyr uttrykket Kongen i statsråd ikke at monarken driver daglig partipolitikk?",
       "Hva kan flagg, fasade og seremonier dokumentere, og hva kan de ikke bevise om politisk legitimitet?",
-      "Hvordan endret 1905 bruken av Slottet uten å oppheve skillet mellom monarki og folkevalgte organer?"
+      "Hvordan endret 1905 bruken av Slottet uten å oppheve skillet mellom monarki og folkevalgte organer?",
+      "Hvordan viser endringen fra Linstows opprinnelige plan til det ferdige slottet samspillet mellom arkitektur og parlamentariske bevilgninger?"
     ],
     "concepts": [
       "konstitusjonelt monarki",
@@ -483,6 +523,23 @@
         "source_urls": [
           "https://www.kongehuset.no/monarkiet/kongelige-symboler/flagging-fra-slottet"
         ]
+      },
+      {
+        "title": "Søylefront og revidert byggeplan",
+        "observation": "Hovedfasaden har en klassisk søylefront; samtidens planer og dokumenterte bevilgninger gir et historisk sammenligningsgrunnlag.",
+        "interpretation_boundary": "Utseendet alene forklarer ikke finansieringen eller de politiske motsetningene under byggingen.",
+        "source_urls": [
+          "https://www.kongehuset.no/kongelige-eiendommer/det-kongelige-slott/byggingen-av-slottet"
+        ]
+      },
+      {
+        "title": "Rom for ulike statsfunksjoner",
+        "observation": "Kongehusets offentlige dokumentasjon viser Fugleværelset som audienserom/venteområde og Statsrådsalen som formelt møtested.",
+        "interpretation_boundary": "Innvendig tilgang og dagens konkrete bruk kan ikke antas ut fra en historisk rombeskrivelse.",
+        "source_urls": [
+          "https://www.kongehuset.no/kongelige-eiendommer/det-kongelige-slott/fuglevaerelset",
+          "https://www.kongehuset.no/kongelige-eiendommer/det-kongelige-slott/statsradsalen"
+        ]
       }
     ],
     "source_urls": [
@@ -491,9 +548,13 @@
       "https://www.kongehuset.no/kongelige-eiendommer/det-kongelige-slott/statsradsalen",
       "https://www.regjeringen.no/no/dokumenter/om-statsrad/id593521/?ch=1",
       "https://www.regjeringen.no/no/dokumenter/om-statsrad/id593521/?ch=5",
-      "https://www.kongehuset.no/monarkiet/kongelige-symboler/flagging-fra-slottet"
+      "https://www.kongehuset.no/monarkiet/kongelige-symboler/flagging-fra-slottet",
+      "https://www.kongehuset.no/kongelige-eiendommer/det-kongelige-slott/byggingen-av-slottet",
+      "https://www.kongehuset.no/kongelige-eiendommer/det-kongelige-slott/fuglevaerelset",
+      "https://www.kongehuset.no/kongelige-eiendommer/det-kongelige-slott/store-festsal",
+      "https://www.kongehuset.no/det-kongelige-hoff/hoffets-avdelinger/de-kongelige-eiendommer-og-parker"
     ],
-    "verified_at": "2026-08-31"
+    "verified_at": "2026-12-31"
   },
   "people_groups": [
     {
