@@ -15,9 +15,9 @@ test('caseprofilen lukker alle femti kandidater med førtito validerte og åtte 
 
 test('hver validert case har miljønær og uavhengig inspectable kilde', () => {
   const report = buildSubkulturCaseEvidenceReport();
-  assert.equal(report.totals.case_sources, 94);
-  assert.equal(report.totals.environment_near_sources, 44);
-  assert.equal(report.totals.independent_control_sources, 50);
+  assert.equal(report.totals.case_sources, 96);
+  assert.equal(report.totals.environment_near_sources, 45);
+  assert.equal(report.totals.independent_control_sources, 51);
   const byPlace = new Map(report.cases.map((entry) => [entry.place_id, entry]));
   assert.equal(byPlace.get('lisbon_crew_hassan').sources, 5);
   assert.equal(byPlace.get('lisbon_crew_hassan').independent_control_sources, 4);
@@ -32,6 +32,14 @@ test('hver validert case har miljønær og uavhengig inspectable kilde', () => {
   assert.equal(bairroReport.sources.find((source) => source.id === 'source_lisbon_bairro_alto_milieu').temporalCoverage, 'historical');
   assert.match(bairroReport.presentFunction.statement, /2024/);
   assert.equal(bairroReport.subcultureCases[0].spaceAndPower.conflictOrNegotiation.status, 'documented');
+  assert.equal(byPlace.get('lisbon_fabrica_braco_de_prata').sources, 4);
+  assert.equal(byPlace.get('lisbon_fabrica_braco_de_prata').environment_near_sources, 2);
+  assert.equal(byPlace.get('lisbon_fabrica_braco_de_prata').independent_control_sources, 2);
+  const fbpReport = JSON.parse(fs.readFileSync(new URL('../data/places/subkultur-production/lisbon_fabrica_braco_de_prata.json', import.meta.url), 'utf8'));
+  assert.equal(fbpReport.sources.find((source) => source.id.endsWith('_assembly')).perspective, 'authority');
+  assert.equal(fbpReport.sources.find((source) => source.id.endsWith('_anniversary')).perspective, 'participant');
+  assert.match(fbpReport.subculturalIdentity.placeObjectDistinction, /Administrasjonsbygningen/);
+  assert.equal(fbpReport.subcultureCases[0].spaceAndPower.conflictOrNegotiation.status, 'documented');
   assert.ok(report.cases.every((entry) => entry.sources >= 2));
   assert.ok(report.cases.every((entry) => entry.environment_near_sources >= 1));
   assert.ok(report.cases.every((entry) => entry.independent_control_sources >= 1));
