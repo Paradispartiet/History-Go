@@ -2947,6 +2947,115 @@
 
   let directory = null;
   let directoryGroup = "all";
+
+  // Editorial reading collection: deliberately separate from physical visit collectors.
+  const PARADISAVISA_BASE = "https://paradispartiet.github.io/Paradisavisa/";
+  const PARADISAVISA_FALLBACK = [
+  {
+    "title": "Tap av persepsjoner",
+    "url": "artikler/2026-12-31-tap-av-persepsjoner.html"
+  },
+  {
+    "title": "Monopoliserte sosiale rom",
+    "url": "artikler/2026-12-31-monopoliserte-sosiale-rom.html"
+  },
+  {
+    "title": "Kjedsomhetens forsvinning",
+    "url": "artikler/2026-12-30-kjedsomhetens-forsvinning.html"
+  },
+  {
+    "title": "Musikk som følelsesmessig stabilisator",
+    "url": "artikler/2026-12-30-musikk-som-folelsesmessig-stabilisator.html"
+  },
+  {
+    "title": "Monokultur og amerikanisering",
+    "url": "artikler/2026-12-30-monokultur-og-amerikanisering.html"
+  },
+  {
+    "title": "Meritokratiets dom",
+    "url": "artikler/2026-12-30-meritokratiets-dom.html"
+  },
+  {
+    "title": "Det historieløse individet",
+    "url": "artikler/2026-12-28-det-historielose-individet.html"
+  },
+  {
+    "title": "Tingenes sosiale kapasitet",
+    "url": "artikler/2026-12-28-tingenes-sosiale-kapasitet.html"
+  },
+  {
+    "title": "Kapitalismen og familien",
+    "url": "artikler/2026-12-28-kapitalismen-og-familien.html"
+  },
+  {
+    "title": "Tvunget inn i konsumerismen",
+    "url": "artikler/2026-12-27-tvunget-inn-i-konsumerismen.html"
+  },
+  {
+    "title": "Hva skjer med kroppen når kjøttet forsvinner?",
+    "url": "artikler/2026-12-27-hva-skjer-med-kroppen-nar-kjottet-forsvinner.html"
+  },
+  {
+    "title": "Det standardiserte livet",
+    "url": "artikler/2026-12-27-det-standardiserte-livet.html"
+  },
+  {
+    "title": "Når kunnskapen blir underholdning",
+    "url": "artikler/2026-12-26-nar-kunnskapen-blir-underholdning.html"
+  },
+  {
+    "title": "Hvem bestemmer rytmen i livet ditt?",
+    "url": "artikler/2026-12-26-hvem-bestemmer-rytmen-i-livet-ditt.html"
+  },
+  {
+    "title": "Overflodens fattigdom",
+    "url": "artikler/2026-12-22-overflodens-fattigdom.html"
+  },
+  {
+    "title": "Byen under tak",
+    "url": "artikler/2026-12-27-byen-under-tak.html"
+  },
+  {
+    "title": "Byen som butikk",
+    "url": "artikler/2026-12-28-byen-som-butikk.html"
+  },
+  {
+    "title": "Da natten forsvant",
+    "url": "artikler/2026-12-28-da-natten-forsvant.html"
+  }
+];
+  function mergeParadisavisaArticles(feed, fallback = PARADISAVISA_FALLBACK) {
+    const items = new Map();
+    for (const row of [...(Array.isArray(feed) ? feed : []), ...fallback]) {
+      const title = s(row?.title), path = s(row?.url);
+      if (!title || !/^artikler\/[a-zA-Z0-9_-]+\.html$/.test(path) || items.has(path)) continue;
+      items.set(path, { title, url: PARADISAVISA_BASE + path });
+    }
+    return [...items.values()];
+  }
+  let readingArticles = mergeParadisavisaArticles([]);
+  let readingRefresh = null;
+  function refreshParadisavisaArticles() {
+    if (readingRefresh || typeof global.fetch !== "function") return;
+    readingRefresh = global.fetch(PARADISAVISA_BASE + "Forskningshjul.json", {credentials:"omit", cache:"no-cache"})
+      .then(response => { if (!response.ok) throw new Error("Article feed unavailable"); return response.json(); })
+      .then(feed => { if (Array.isArray(feed)) readingArticles = mergeParadisavisaArticles(feed); })
+      .catch(() => { /* Keep last verified article links if the publisher is unavailable. */ })
+      .finally(() => { readingRefresh = null; renderExploreDirectory(); });
+  }
+  function renderParadisavisaCollection(query, status, favoritesOnly) {
+    const section = directory?.querySelector("[data-paradisavisa-collection]");
+    if (!section) return;
+    const normalize = value => s(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("nb");
+    const matching = readingArticles.filter(row => !query || normalize("Paradisavisa Lesesamling "+row.title).includes(query));
+    section.hidden = (directoryGroup !== "all" && directoryGroup !== "kultur") || status !== "all" || favoritesOnly || !matching.length;
+    const summary=section.querySelector("summary");
+    const list=section.querySelector("[data-paradisavisa-articles]");
+    summary.textContent = "Paradisavisa – lesesamling · " + matching.length + " artikler";
+    const html=matching.map(row => '<li><a href="'+esc(row.url)+'" target="_blank" rel="noopener noreferrer">'+esc(row.title)+'</a></li>').join("");
+    if (collectorRendered.get(list)!==html) { list.innerHTML=html; collectorRendered.set(list,html); }
+  }
+
   function hideBrokenCollectorCover(event) {
     if(event.target instanceof HTMLImageElement && event.target.closest(".hg-collector-cover"))event.target.remove();
   }
@@ -2975,6 +3084,7 @@
     const status=directory.querySelector("[data-directory-progress]")?.value || "all";
     const sort=directory.querySelector("[data-directory-sort]")?.value || "default";
     const favoritesOnly=Boolean(directory.querySelector("[data-directory-favorites]")?.checked);
+    renderParadisavisaCollection(query, status, favoritesOnly);
     let count=0;
     const cards=Array.from(grid.querySelectorAll("[data-collector-id]")).filter(node=>node instanceof HTMLElement);
     const favorites=collectorFavorites();
@@ -3015,7 +3125,7 @@
       directory=document.createElement("dialog");
       directory.className="hg-collector-dialog hg-explore-directory";
       directory.setAttribute("aria-labelledby","hgExploreCollectionsTitle");
-      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><label class="hg-collection-search">Besøksprogresjon<select data-directory-progress><option value="all">Alle samlinger</option><option value="started">Påbegynt</option><option value="unstarted">Ikke påbegynt</option><option value="complete">Fullført</option></select></label><label class="hg-collection-search">Sorter etter<select data-directory-sort><option value="default">Opprinnelig rekkefølge</option><option value="name">Navn (A–Å)</option><option value="progress">Mest fullført</option><option value="size">Flest steder</option></select></label><label><input type="checkbox" data-directory-favorites> Bare favoritter</label><section data-directory-personal aria-label="Din samlingsoversikt"></section><button type="button" class="collection-action" data-open-favorite-map>★ Favorittkart – gjenstående steder</button><button type="button" class="collection-action" data-open-collector-intelligence>Samlerintelligens – ett besøk, flere samlinger</button><button type="button" class="collection-action" data-open-expedition>Samlerekspedisjon – planlegg flere besøksmål</button><button type="button" class="collection-action" data-open-active-expedition>Aktiv ekspedisjon – følg fremdriften</button><button type="button" class="collection-action" data-open-expedition-history>Ekspedisjonsdagbok – historikk og rekorder</button><button type="button" class="collection-action" data-open-collector-career>Min samlerkarriere – nivåer og milepæler</button><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
+      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><label class="hg-collection-search">Besøksprogresjon<select data-directory-progress><option value="all">Alle samlinger</option><option value="started">Påbegynt</option><option value="unstarted">Ikke påbegynt</option><option value="complete">Fullført</option></select></label><label class="hg-collection-search">Sorter etter<select data-directory-sort><option value="default">Opprinnelig rekkefølge</option><option value="name">Navn (A–Å)</option><option value="progress">Mest fullført</option><option value="size">Flest steder</option></select></label><label><input type="checkbox" data-directory-favorites> Bare favoritter</label><section data-directory-personal aria-label="Din samlingsoversikt"></section><button type="button" class="collection-action" data-open-favorite-map>★ Favorittkart – gjenstående steder</button><button type="button" class="collection-action" data-open-collector-intelligence>Samlerintelligens – ett besøk, flere samlinger</button><button type="button" class="collection-action" data-open-expedition>Samlerekspedisjon – planlegg flere besøksmål</button><button type="button" class="collection-action" data-open-active-expedition>Aktiv ekspedisjon – følg fremdriften</button><button type="button" class="collection-action" data-open-expedition-history>Ekspedisjonsdagbok – historikk og rekorder</button><button type="button" class="collection-action" data-open-collector-career>Min samlerkarriere – nivåer og milepæler</button><details class="hg-collector-card" data-paradisavisa-collection><summary></summary><p>Artikler og essay fra Paradisavisa. Lesesamlingen teller ikke som stedsbesøk.</p><ul data-paradisavisa-articles></ul></details><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
       const groups=directory.querySelector(".hg-directory-groups");
       if(groups)groups.innerHTML=COLLECTOR_GROUPS.map(group=>`<button type="button" data-directory-group="${esc(group.id)}" aria-pressed="${group.id==="all"}">${esc(group.label)}</button>`).join("");
       directory.addEventListener("input",renderExploreDirectory);
@@ -3040,6 +3150,7 @@
     }
     if(!directory.open) directory.showModal();
     renderExploreDirectory();
+    refreshParadisavisaArticles();
     if(!collectorState().places.length && !collectorLoading && global.DataHub?.loadPlacesBase){
       collectorLoading=Promise.resolve().then(()=>global.DataHub.loadPlacesBase()).then(rows=>{collectorPlaces=Array.isArray(rows)?rows:[];},()=>{collectorPlaces=[];}).finally(()=>{collectorLoading=null;renderExploreDirectory();});
     }
@@ -3123,7 +3234,7 @@
     global.setTimeout(renderAll, 1200);
   }
 
-  global.HGPersonalCollectionV1 = { collectionCounts, buildRelationshipPaths, renderAll, openAhaCollection, collectorRows, getCollectorDefinitions: () => COLLECTORS.map(def => ({...def, ids: def.ids?.slice(), pendingEntries: def.pendingEntries?.map(entry=>({...entry}))})) };
+  global.HGPersonalCollectionV1 = { mergeParadisavisaArticles, collectionCounts, buildRelationshipPaths, renderAll, openAhaCollection, collectorRows, getCollectorDefinitions: () => COLLECTORS.map(def => ({...def, ids: def.ids?.slice(), pendingEntries: def.pendingEntries?.map(entry=>({...entry}))})) };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
   else boot();
   global.addEventListener?.("updateProfile", () => global.setTimeout(()=>{renderAll();renderExploreDirectory();}, 0));
