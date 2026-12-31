@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_altice_arena_web_summit",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_altice_arena_web_summit.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "En flerbruksarena fra Expo 98 er blitt en del av konferanseinfrastrukturen rundt Web Summit, med faste hall- og scenefunksjoner samt midlertidige arrangementstjenester.",
+    "anchorType": "mixed_economic_site",
+    "placeObjectDistinction": "MEO Arena med dokumenterte funksjoner; Web Summit bruker også FIL, så konferansetotal kan ikke tilskrives arenaen alene. Ingen påstand om eierskap til hele området, aktuell besøksinngang eller GPS.",
+    "temporalScope": {
+      "start": "1996–1998 bygging og Expo 98",
+      "end": "2023 målt konferansedeltakelse og aktuell salspesifikasjon 2026",
+      "precision": "period",
+      "rationale": "Bygningshistorie og gjenbruk skilles fra Web Summit fra 2016, 2023 arrangement og aktuell salspesifikasjon."
+    },
+    "sourceIds": [
+      "source_arena",
+      "source_som",
+      "source_room",
+      "source_municipal_bid",
+      "source_websummit_2023",
+      "source_rtp_maintenance",
+      "source_municipal_2018",
+      "source_municipal_2023"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Flerbruksarenaen og FIL er to fysiske konferansearenaer; sal og lastetunnel dokumenterer konkrete arrangementsfunksjoner.",
+      "caseIds": [
+        "case_meo_arena_conference_infrastructure"
+      ]
+    },
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Teknisk rigging, vedlikehold og konferanseorganisering samt rapporterte deltakere, uten konstruert nettoeffekt.",
+      "caseIds": [
+        "case_meo_arena_conference_infrastructure"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_arena",
+      "url": "https://arena.meo.pt/meo-arena/",
+      "sourceLocation": "Operator venue history, Expo 98 Utopia, original and current event functions.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "mixed",
+      "provenance": "Direct HTTP200.",
+      "limitations": "Self-reported operations and show count; inconsistent Expo aggregate attendance, no financial records."
+    },
+    {
+      "id": "source_som",
+      "url": "https://www.som.com/projects/atlantico-pavilion/",
+      "sourceLocation": "Project team, Expo 98 venue, timber structure, glass/zinc shell.",
+      "sourceType": "technical_documentation",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direct HTTP200 design firm.",
+      "limitations": "Design description; no measured energy consumption or audited investment."
+    },
+    {
+      "id": "source_room",
+      "url": "https://arena.meo.pt/organizar-evento/corporate-e-congressos/espacos/sala-meo-arena/",
+      "sourceLocation": "Current main hall 5200m², 12500 seats, backstage load tunnel and technical rooms.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direct HTTP200 operator specification.",
+      "limitations": "Capacity by configuration, not actual attendance or public access."
+    },
+    {
+      "id": "source_municipal_bid",
+      "url": "https://www.lisboa.pt/cidade-informa/noticias/detalhe/web-summit-em-lisboa-nos-proximos-tres-anos",
+      "sourceLocation": "23 September 2015 municipality announced conference award, entities and two venues.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Official municipal page indexed and read; direct HTTP403, no bypass.",
+      "limitations": "Announcement not realized net economic impact or estimated future attendance."
+    },
+    {
+      "id": "source_websummit_2023",
+      "url": "https://websummit.com/wp-media/2024/09/Web-Summit-2023-Numbers.pdf#page=1",
+      "sourceLocation": "Organizer press release dated 14 Nov 2023 p1: 70,236 attendees, 153 countries, 2608 startups, opening arena crowd 11,000.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direct HTTP200 PDF, p1 extracted.",
+      "limitations": "Reported attendance; event-wide numbers not single-building capacity, not audited economic impact."
+    },
+    {
+      "id": "source_rtp_maintenance",
+      "url": "https://arquivos.rtp.pt/conteudos/o-pavilhao-atlantico-e-o-pavilhao-rosa-mota/",
+      "sourceLocation": "RTP 28 March 2008 archive description on maintenance/technical rooms/removable seating.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direct HTTP200 metadata only, original audiovisual work link-only.",
+      "limitations": "Archive description not current maintenance staffing, no copy of A/V."
+    },
+    {
+      "id": "source_municipal_2018",
+      "url": "https://www.lisboa.pt/cidade-informa/noticias/detalhe/terminou-a-web-summit-ate-2028-ha-mais",
+      "sourceLocation": "8 Nov 2018 municipality announced partnership extension and closing event.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Official indexed page; direct HTTP403, no bypass.",
+      "limitations": "Announcement of future extension, not proof of future scheduled events."
+    },
+    {
+      "id": "source_municipal_2023",
+      "url": "https://www.lisboa.pt/cidade-informa/noticias/detalhe/web-summit-2023-recebeu-em-lisboa-70-236-participantes",
+      "sourceLocation": "Municipality 2023 report identifies both sites and 70,236 attendees.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Official indexed page; direct HTTP403, no bypass.",
+      "limitations": "Reporting of conference-wide participation, not audited financial outcome."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_meo_arena_conference_infrastructure",
+      "claim": "En flerbruksarena fra Expo 98 er blitt en del av konferanseinfrastrukturen rundt Web Summit, med faste hall- og scenefunksjoner samt midlertidige arrangementstjenester.",
+      "unitOfAnalysis": {
+        "unit": "Arenaens flerbruksinfrastruktur og Web Summit arrangementssamarbeid",
+        "boundary": "MEO Arena med dokumenterte funksjoner; Web Summit bruker også FIL, så konferansetotal kan ikke tilskrives arenaen alene. Ingen påstand om eierskap til hele området, aktuell besøksinngang eller GPS.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1996–1998 bygging og Expo 98",
+          "end": "2023 målt konferansedeltakelse og aktuell salspesifikasjon 2026",
+          "precision": "period",
+          "rationale": "Bygningshistorie og gjenbruk skilles fra Web Summit fra 2016, 2023 arrangement og aktuell salspesifikasjon."
+        },
+        "sourceIds": [
+          "source_arena",
+          "source_som",
+          "source_room",
+          "source_municipal_bid",
+          "source_websummit_2023",
+          "source_rtp_maintenance",
+          "source_municipal_2018",
+          "source_municipal_2023"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Arena Atlântico / MEO Arena",
+          "roleOrInterest": "Arenadrift og tekniske tjenester",
+          "economicPosition": "Tilbyr sal, scenelogistikk og driftsfunksjoner; omsetning ikke dokumentert.",
+          "sourceIds": [
+            "source_arena",
+            "source_room",
+            "source_rtp_maintenance"
+          ]
+        },
+        {
+          "name": "Web Summit",
+          "roleOrInterest": "Internasjonal konferansearrangør",
+          "economicPosition": "Rapporterer deltaker- og startup-tall for hele konferansen, inkludert FIL.",
+          "sourceIds": [
+            "source_municipal_bid",
+            "source_websummit_2023",
+            "source_municipal_2023"
+          ]
+        },
+        {
+          "name": "Lisboa kommune, Turismo de Portugal, Associação Turismo de Lisboa og AICEP",
+          "roleOrInterest": "Vertsbysamarbeid og kandidatur",
+          "economicPosition": "Støttet kandidaturet og senere partnerskap; ingen kontraktsbeløp utledet.",
+          "sourceIds": [
+            "source_municipal_bid",
+            "source_municipal_2018"
+          ]
+        },
+        {
+          "name": "Tekniske operatører og vedlikeholdsarbeidere",
+          "roleOrInterest": "Gjennomføring, teknisk utstyr og romoppsett",
+          "economicPosition": "Leverer konkrete arbeidstjenester under arrangementsdrift; ikke målt arbeidsvilkår.",
+          "sourceIds": [
+            "source_room",
+            "source_rtp_maintenance"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Permanent arena med limtrestruktur, sal, tekniske rom og lastetunnel.",
+            "sourceIds": [
+              "source_arena",
+              "source_som",
+              "source_room"
+            ]
+          },
+          {
+            "statement": "Vertsbysamarbeid og flere konferansearenaer, med internasjonale deltakere.",
+            "sourceIds": [
+              "source_municipal_bid",
+              "source_websummit_2023",
+              "source_municipal_2023"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Tilrettelegging, rigging og endring av salleoppsett; konferanseprogram og møtevirksomhet mellom startups og investorer.",
+          "sourceIds": [
+            "source_room",
+            "source_websummit_2023",
+            "source_rtp_maintenance"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Konferanseåpning og øvrig program fordelt mellom arenaen og FIL.",
+            "sourceIds": [
+              "source_municipal_bid",
+              "source_websummit_2023",
+              "source_municipal_2023"
+            ]
+          },
+          {
+            "statement": "Rapportert 2023 konferansedeltakelse: 70 236, 2608 startups og åpningskveld 11 000.",
+            "sourceIds": [
+              "source_websummit_2023"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Kilden dokumenterer fysiske støttefunksjoner og rapportert arrangementsaktivitet; den måler ikke netto verdiskaping eller arenaens økonomiske resultat.",
+          "sourceIds": [
+            "source_room",
+            "source_websummit_2023",
+            "source_municipal_2023"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_infrastrukturanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "5200 m² hovedhall, 12 500 plasser sittende, lastetunnel; 11 000 åpningsdeltakere i arenaen og 70 236 konferansedeltakere totalt i 2023.",
+        "unit": "gulvareal m², sitteplasser, arrangementsdeltakere",
+        "period": "2023 og aktuell salspesifikasjon, kontrollert 2026",
+        "comparability": "Sitteplasskapasitet gjelder én konfigurasjon, åpningstall ett arrangement, total flere steder og dager. Ingen summering eller direkte kapasitetsutnyttelsesrate.",
+        "dataLimitations": "Ingen dokumentert netto samfunnsøkonomisk effekt, omsetning, prisserier, lønninger, driftskostnad eller revidert deltakerregnskap.",
+        "sourceIds": [
+          "source_room",
+          "source_websummit_2023",
+          "source_municipal_2023"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Operatøren beskriver arenaens saler og tjenester. Vertskapsavtale og faktisk eiendoms-/kontraktsvilkår ikke dokumentert i kildene.",
+        "laborPosition": "Rigging, vedlikehold, teknisk drift og konferanseorganisering er dokumenterte arbeidsfunksjoner; ingen målt lønn eller arbeidstid.",
+        "beneficiaries": [
+          "Arrangør og startups får arena for møtevirksomhet.",
+          "Arenaoperatør og arrangør leverer dokumenterte eventtjenester."
+        ],
+        "costRiskBearers": [
+          "Arenadrift og eventproduksjon krever tekniske ressurser; kostnadsfordeling og risiko ikke målt."
+        ],
+        "sourceIds": [
+          "source_arena",
+          "source_room",
+          "source_municipal_bid",
+          "source_websummit_2023",
+          "source_rtp_maintenance"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Flere arrangementstyper krever fleksibilitet og teknisk koordinering; arenaens sal- og lasteinfrastruktur dokumenterer tilrettelegging, ikke kvantifisert risikoreduksjon.",
+          "sourceIds": [
+            "source_room",
+            "source_rtp_maintenance"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen isolert måling av hotellinntekter, transportbelastning, energibruk, netto jobber eller annen lokal eksternalitet."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Sammenlign utstillingsbyggets design, RTPs vedlikeholdsbeskrivelse og dagens sal med Web Summit 2023 arrangementsrapport.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Dokumenterer overgangen til flerbruksarrangement og konferansedeltakelse, men ikke årsak eller størrelse på byens økonomiske utvikling.",
+        "alternativeExplanations": [
+          "FIL, byens øvrige transportsystem, turistmarked og teknologimiljø er også relevante rammevilkår."
+        ],
+        "uncertainty": "Arrangørtall er ikke revidert her og gjelder flere steder; bygningsspesifikasjon beskriver kapasitet under gitt oppsett.",
+        "sourceIds": [
+          "source_arena",
+          "source_som",
+          "source_room",
+          "source_municipal_bid",
+          "source_websummit_2023",
+          "source_rtp_maintenance",
+          "source_municipal_2018",
+          "source_municipal_2023"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "MEO Arena er nåværende operatørnavn; salspesifikasjonen dokumenterer flerbruk og teknisk infrastruktur.",
+    "originalEconomicRoleRelationship": "Fra Expo 98 forestillingspaviljong til flerbruksarena og konferansedrift; 2016 beholdes som Web Summit-anker.",
+    "checkedAt": "2026-12-31",
+    "sourceIds": [
+      "source_arena",
+      "source_som",
+      "source_room"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Kildebelagt stedsartikkel og readiness, ikke ny aktiv quiz eller Knowledge."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID og canonical årstall bevart, innholdet kildebelagt; epokeindeks uendret og ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; kun redaksjonell readiness."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Avgrenset Næringsliv-produksjonsrapport. Ingen påstand om dokumentert nettoeffekt, fysisk adgang, GPS, full stedssjekkliste eller aktiv quiz."
+  }
+}
