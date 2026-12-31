@@ -15,10 +15,21 @@ test('caseprofilen lukker alle femti kandidater med førtito validerte og åtte 
 
 test('hver validert case har miljønær og uavhengig inspectable kilde', () => {
   const report = buildSubkulturCaseEvidenceReport();
-  assert.equal(report.totals.case_sources, 96);
-  assert.equal(report.totals.environment_near_sources, 45);
+  assert.equal(report.totals.case_sources, 97);
+  assert.equal(report.totals.environment_near_sources, 46);
   assert.equal(report.totals.independent_control_sources, 51);
   const byPlace = new Map(report.cases.map((entry) => [entry.place_id, entry]));
+  assert.equal(byPlace.get('lisbon_anjos70').sources, 3);
+  assert.equal(byPlace.get('lisbon_anjos70').environment_near_sources, 2);
+  assert.equal(byPlace.get('lisbon_anjos70').independent_control_sources, 1);
+  const anjosReport = JSON.parse(fs.readFileSync(new URL('../data/places/subkultur-production/lisbon_anjos70.json', import.meta.url), 'utf8'));
+  const anjosHistory = anjosReport.sources.find((source) => source.id === 'source_lisbon_anjos70_history');
+  assert.equal(anjosHistory.url, 'https://anjos70.org/sobre');
+  assert.equal(anjosHistory.perspective, 'milieu');
+  assert.equal(anjosHistory.verifiedAt, '2026-12-31');
+  assert.match(anjosReport.presentFunction.statement, /2022–2025.*Arroios i 2026/);
+  assert.match(anjosReport.presentFunction.historicalRelationship, /ikke et nytt fysisk anker/);
+
   assert.equal(byPlace.get('lisbon_crew_hassan').sources, 5);
   assert.equal(byPlace.get('lisbon_crew_hassan').independent_control_sources, 4);
   assert.equal(byPlace.get('lisbon_desterro').sources, 3);
