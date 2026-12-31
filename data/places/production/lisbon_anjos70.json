@@ -27,7 +27,7 @@
   "textHashes": {
     "algorithm": "sha256",
     "desc": "ef1ba5ab67b1dc056d57f163cd6d2f0967e734028fc30f383b6dcd0d3759cc28",
-    "popupDesc": "2100dadb8098a73b725f6d73d209407493d5e1beacfa87c82652cf211e7199a5"
+    "popupDesc": "e3638eb24479740ec2257bf1e6ce5bf9c8b86c76d4329b6741f0657850614ffc"
   },
   "claims": [
     {
@@ -99,11 +99,11 @@
     },
     {
       "id": "claim_goods_and_locations",
-      "claim": "Markedet samler mat, økologiske produkter, håndverk og brukte gjenstander, og Visit Lisboa oppgir Marvila og Alvalade som markedssteder.",
+      "claim": "Visit Lisboa beskriver vareutvalget som mat, økologiske produkter, håndverk og brukte gjenstander.",
       "sourceUrl": "https://www.visitlisboa.com/en/places/anjos70-art-fleamarket",
-      "sourceLocation": "Details: vareutvalg, markedsformat og stedene Marvila og Alvalade",
+      "sourceLocation": "Details: vareutvalg og markedsformat, direkte HTTP200 kontrollert 31.12.2026.",
       "sourceType": "institutional",
-      "verifiedAt": "2026-08-04",
+      "verifiedAt": "2026-12-31",
       "status": "verified",
       "claimKind": "temporal",
       "evidenceMode": "direct",
@@ -123,51 +123,197 @@
         "https://www.visitlisboa.com/en/places/anjos70-art-fleamarket",
         "https://lisboasecreta.co/en/feira-das-almas-takes-over-the-legendary-largo-do-intendente/"
       ]
+    },
+    {
+      "id": "claim_anjos70_locations_2022_2026",
+      "claim": "Arrangøren oppgir faste lokaler i Marvila og Alvalade i perioden 2022–2025 og at virksomheten vendte tilbake til Arroios i 2026; dette bekrefter ikke ett nåværende fast lokale eller besøksinngang.",
+      "sourceUrl": "https://anjos70.org/sobre",
+      "sourceLocation": "Sobre nós, historien etter salget av bygningen og 2022–2026, direkte HTTP200 SHA256 0b1c9acfd489582e932e5721585e47dd9d312deeefe0a0a2acc119786cbd8352.",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "claimKind": "temporal",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
     }
   ],
   "sentenceCoverage": {
     "desc": [
-      { "sentence": 1, "claimIds": ["claim_identity_since_2012", "claim_origin_address_name"] },
-      { "sentence": 2, "claimIds": ["claim_lost_venue_mobile_continuity", "claim_participant_groups", "claim_place_model_analysis"] }
+      {
+        "sentence": 1,
+        "claimIds": [
+          "claim_identity_since_2012",
+          "claim_origin_address_name"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claimIds": [
+          "claim_lost_venue_mobile_continuity",
+          "claim_participant_groups",
+          "claim_place_model_analysis"
+        ]
+      }
     ],
     "popupDesc": [
-      { "sentence": 1, "claimIds": ["claim_origin_address_name"] },
-      { "sentence": 2, "claimIds": ["claim_origin_address_name"] },
-      { "sentence": 3, "claimIds": ["claim_initial_goods_community"] },
-      { "sentence": 4, "claimIds": ["claim_origin_address_name"] },
-      { "sentence": 5, "claimIds": ["claim_lost_venue_mobile_continuity"] },
-      { "sentence": 6, "claimIds": ["claim_lost_venue_mobile_continuity", "claim_place_model_analysis"] },
-      { "sentence": 7, "claimIds": ["claim_identity_since_2012", "claim_dates_registration_free_entry"] },
-      { "sentence": 8, "claimIds": ["claim_dates_registration_free_entry"] },
-      { "sentence": 9, "claimIds": ["claim_participant_groups", "claim_goods_and_locations"] },
-      { "sentence": 10, "claimIds": ["claim_goods_and_locations"] },
-      { "sentence": 11, "claimIds": ["claim_lost_venue_mobile_continuity", "claim_place_model_analysis"] },
-      { "sentence": 12, "claimIds": ["claim_origin_address_name", "claim_lost_venue_mobile_continuity"] },
-      { "sentence": 13, "claimIds": ["claim_place_model_analysis"] },
-      { "sentence": 14, "claimIds": ["claim_participant_groups", "claim_place_model_analysis"] },
-      { "sentence": 15, "claimIds": ["claim_dates_registration_free_entry", "claim_place_model_analysis"] },
-      { "sentence": 16, "claimIds": ["claim_initial_goods_community", "claim_goods_and_locations"] },
-      { "sentence": 17, "claimIds": ["claim_goods_and_locations"] },
-      { "sentence": 18, "claimIds": ["claim_lost_venue_mobile_continuity", "claim_place_model_analysis"] },
-      { "sentence": 19, "claimIds": ["claim_goods_and_locations", "claim_place_model_analysis"] },
-      { "sentence": 20, "claimIds": ["claim_place_model_analysis"] },
-      { "sentence": 21, "claimIds": ["claim_lost_venue_mobile_continuity"] },
-      { "sentence": 22, "claimIds": ["claim_lost_venue_mobile_continuity", "claim_place_model_analysis"] }
+      {
+        "sentence": 1,
+        "claimIds": [
+          "claim_origin_address_name"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claimIds": [
+          "claim_origin_address_name"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_initial_goods_community"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claimIds": [
+          "claim_origin_address_name"
+        ]
+      },
+      {
+        "sentence": 5,
+        "claimIds": [
+          "claim_lost_venue_mobile_continuity"
+        ]
+      },
+      {
+        "sentence": 6,
+        "claimIds": [
+          "claim_lost_venue_mobile_continuity",
+          "claim_place_model_analysis"
+        ]
+      },
+      {
+        "sentence": 7,
+        "claimIds": [
+          "claim_identity_since_2012",
+          "claim_dates_registration_free_entry"
+        ]
+      },
+      {
+        "sentence": 8,
+        "claimIds": [
+          "claim_dates_registration_free_entry"
+        ]
+      },
+      {
+        "sentence": 9,
+        "claimIds": [
+          "claim_participant_groups",
+          "claim_goods_and_locations"
+        ]
+      },
+      {
+        "sentence": 10,
+        "claimIds": [
+          "claim_anjos70_locations_2022_2026"
+        ]
+      },
+      {
+        "sentence": 11,
+        "claimIds": [
+          "claim_lost_venue_mobile_continuity",
+          "claim_place_model_analysis"
+        ]
+      },
+      {
+        "sentence": 12,
+        "claimIds": [
+          "claim_origin_address_name",
+          "claim_lost_venue_mobile_continuity"
+        ]
+      },
+      {
+        "sentence": 13,
+        "claimIds": [
+          "claim_place_model_analysis"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_participant_groups",
+          "claim_place_model_analysis"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_dates_registration_free_entry",
+          "claim_place_model_analysis"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_initial_goods_community",
+          "claim_goods_and_locations"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_goods_and_locations"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_lost_venue_mobile_continuity",
+          "claim_place_model_analysis"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_goods_and_locations",
+          "claim_place_model_analysis"
+        ]
+      },
+      {
+        "sentence": 20,
+        "claimIds": [
+          "claim_place_model_analysis"
+        ]
+      },
+      {
+        "sentence": 21,
+        "claimIds": [
+          "claim_lost_venue_mobile_continuity"
+        ]
+      },
+      {
+        "sentence": 22,
+        "claimIds": [
+          "claim_lost_venue_mobile_continuity",
+          "claim_place_model_analysis"
+        ]
+      }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-08-04",
-      "reviewer": "History Go source audit",
-      "notes": "Startår, opprinnelig adresse, navneutvikling, tap av fast lokale, flyttbar drift, deltakergrupper, vareutvalg og oppgitte markedssteder er kontrollert mot arrangøren, Visit Lisboa og en datert lokal sekundærkilde."
+      "reviewedAt": "2026-12-31",
+      "reviewer": "Dot",
+      "notes": "Tidligere kildekontroll bevares. Ny kontroll: arrangørens Sobre nós (direkte200), Visit Lisboa (direkte200), 2022–2025 og retur til Arroios i 2026 er arrangøropplysninger uten bestemt aktuell lokalitet. Vareutvalg kontrollert; ingen besøksadgang eller GPS endret."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-08-04",
-      "reviewer": "History Go editorial audit",
+      "reviewedAt": "2026-12-31",
+      "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Teksten skiller det historiske kartankeret fra den flyttbare virksomheten og unngår udokumenterte årsakspåstander om gentrifisering eller et permanent nåværende lokale."
+      "notes": "Skiller historisk sted, flyttbar aktivitet og begrenset 2026-kontekst. Tre foreldede oversettelser oppdatert med samme kildebaserte historikk. Hovedbilde er merket original KI-generert redaksjonell illustrasjon, ingen avbildning av reelt lokale."
     }
   },
   "quizReadiness": {
@@ -177,67 +323,85 @@
         "answer": "I 2012.",
         "type": "når",
         "normalKnowledgeQuestion": true,
-        "claimIds": ["claim_identity_since_2012", "claim_origin_address_name"]
+        "claimIds": [
+          "claim_identity_since_2012",
+          "claim_origin_address_name"
+        ]
       },
       {
         "question": "Hvor lå det opprinnelige markedslokalet?",
         "answer": "I Regueirão dos Anjos 70 i Lisboa.",
         "type": "hvor",
         "normalKnowledgeQuestion": true,
-        "claimIds": ["claim_origin_address_name"]
+        "claimIds": [
+          "claim_origin_address_name"
+        ]
       },
       {
         "question": "Hva het markedet før navnet Anjos70 ble brukt?",
         "answer": "Feira das Almas.",
         "type": "hva",
         "normalKnowledgeQuestion": true,
-        "claimIds": ["claim_origin_address_name"]
+        "claimIds": [
+          "claim_origin_address_name"
+        ]
       },
       {
         "question": "Hva skjedde etter at arrangørene mistet den faste basen?",
         "answer": "De fortsatte med markeder på skiftende steder i Lisboa.",
         "type": "hva_skjedde",
         "normalKnowledgeQuestion": true,
-        "claimIds": ["claim_lost_venue_mobile_continuity"]
+        "claimIds": [
+          "claim_lost_venue_mobile_continuity"
+        ]
       },
       {
         "question": "Hvem inviteres til å selge egne arbeider på Anjos70?",
         "answer": "Blant andre kunstnere, designere og håndverkere.",
         "type": "hvem",
         "normalKnowledgeQuestion": true,
-        "claimIds": ["claim_participant_groups"]
+        "claimIds": [
+          "claim_participant_groups"
+        ]
       },
       {
         "question": "Hva betaler publikum i inngang til markedet?",
         "answer": "Inngangen er gratis.",
         "type": "hva",
         "normalKnowledgeQuestion": true,
-        "claimIds": ["claim_dates_registration_free_entry"]
+        "claimIds": [
+          "claim_dates_registration_free_entry"
+        ]
       },
       {
-        "question": "Hvilke to områder oppgir Visit Lisboa for Anjos70-markeder?",
-        "answer": "Marvila og Alvalade.",
+        "question": "Hvilke områder oppgir arrangøren for 2022–2025 og 2026?",
+        "answer": "Marvila og Alvalade i 2022–2025, og Arroios i 2026.",
         "type": "hvor",
         "normalKnowledgeQuestion": true,
-        "claimIds": ["claim_goods_and_locations"]
+        "claimIds": [
+          "claim_anjos70_locations_2022_2026"
+        ]
       },
       {
-        "question": "Hva representerer koordinaten i kartet?",
-        "answer": "Den historiske starten i Regueirão dos Anjos, ikke en fast adresse for alle senere markeder.",
+        "question": "Hva er Regueirão dos Anjos i markedets historie?",
+        "answer": "Det historiske utgangspunktet for markedet, ikke en fast adresse for alle senere arrangementer.",
         "type": "hva",
         "normalKnowledgeQuestion": true,
-        "claimIds": ["claim_origin_address_name", "claim_lost_venue_mobile_continuity"]
+        "claimIds": [
+          "claim_origin_address_name",
+          "claim_lost_venue_mobile_continuity"
+        ]
       }
     ]
   },
-  "reviewsNotes": "Kildegrunnlaget bruker arrangørens egen side for identitet og drift, en institusjonell turistkilde for vareutvalg og steder, og en datert lokal sekundærkilde for overgangen fra fast lokale til flyttbar virksomhet.",
+  "reviewsNotes": "Faktagrunnlag: arrangørens direkte historikkside, Visit Lisboa og tidligere daterte sekundærkilder. Ingen ny fysisk påstand.",
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-08-04",
+    "sourceVerifiedAt": "2026-12-31",
     "claimsVerified": {
-      "verified": 8,
-      "total": 8
+      "verified": 9,
+      "total": 9
     },
     "factualReview": "passed",
     "editorialReview": "passed",
