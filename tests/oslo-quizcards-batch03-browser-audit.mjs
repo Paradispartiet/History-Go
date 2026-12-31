@@ -59,24 +59,22 @@ try {
         await page.waitForTimeout(250);
         const flip = page.locator("#pcFrontCardFlip");
         assert.equal(await flip.evaluate(el => el.classList.contains("is-flipped")), false);
-        await flip.scrollIntoViewIfNeeded();
-        // A tall portrait can extend below the viewport. Select a visible point
-        // that actually belongs to the card, then retain normal pointer checks.
-        const point = await flip.evaluate(el => {
-          const rect = el.getBoundingClientRect();
-          for (const fraction of [.5,.75,.25,.9,.1]) {
-            const y = Math.max(rect.top,0) + (Math.min(rect.bottom,innerHeight)-Math.max(rect.top,0))*fraction;
-            for (const x of [rect.left+20,rect.left+rect.width/2]) {
-              const hit = document.elementFromPoint(x,y);
-              if (hit && el.contains(hit)) return {x:x-rect.left,y:y-rect.top};
-            }
-          }
-          return null;
-        });
-        assert.ok(point, "PlaceCard has no unobstructed pointer target");
-        await flip.click({position:point});
-        assert.equal(await flip.evaluate(el => el.classList.contains("is-flipped")), true);
-        await page.locator("#pcQuizExpandBtn").click();
+        // The actual photo viewer has a sibling overlay for image zoom and a
+        // dedicated quiz button. Clicking arbitrary points on the portrait
+        // now opens the photo viewer, not the QuizCard.
+        await page.waitForFunction(() => {
+          const image = document.querySelector("#pcFrontImage");
+          return image?.complete && image.naturalWidth > 0 &&
+            document.querySelector("#placeCard .pc-photo-quiz-flip");
+        }, null, {timeout:50000});
+        const quizFlip = page.locator("#placeCard .pc-photo-quiz-flip");
+        await quizFlip.click({timeout:15000});
+        await page.waitForFunction(() =>
+          document.querySelector("#pcFrontCardFlip")?.classList.contains("is-flipped"),
+          null, {timeout:15000});
+        // The actual CSS rotation must finish before the pointer can expand it.
+        await page.waitForTimeout(530);
+        await page.locator("#pcQuizExpandBtn").click({timeout:15000});
         const expanded = page.locator("#pcQuizExpanded");
         assert.equal(await expanded.evaluate(el => el.hidden), false);
         const questions = await page.locator("#pcQuizExpandedContent .pc-rendered-quiz-list > li").allTextContents();
