@@ -2092,6 +2092,10 @@
     "group": "by_natur",
     "description": "Kuraterte utsiktspunkter og utsiktstårn. Bruk trygge og lovlige adkomstveier.",
     "ids": [
+      "st_hanshaugen_park",
+      "ekebergparken",
+      "holmenkollen_nasjonalanlegg",
+      "operahuset",
       "vettakollen",
       "stovnertarnet",
       "lisbon_miradouro_sao_pedro_de_alcantara",
