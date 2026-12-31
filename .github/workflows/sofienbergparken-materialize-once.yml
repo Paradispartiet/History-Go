@@ -1,0 +1,38 @@
+name: Sofienbergparken canonical Knowledge materialization (temporary branch)
+on:
+  push:
+    branches:
+      - dot/materialize-sofienbergparken-20261231
+    paths:
+      - '.github/workflows/sofienbergparken-materialize-once.yml'
+permissions:
+  contents: write
+jobs:
+  materialize:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/dot/materialize-sofienbergparken-20261231'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Generate existing canonical registry with unchanged generator
+        run: node --experimental-strip-types scripts/knowledge-canonical-data.mts --write
+      - name: Validate exact one-file output and materialize only on isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git diff --name-only)" = "data/knowledge/knowledge_units.generated.json"
+          test "$(git hash-object data/knowledge/knowledge_units.generated.json)" = "40b7e23004dd77f2621b338fe3b82492a8f0cf9c"
+          echo "fc9e5f641b4e7e6b48c699fa39df0e4f3f676698c15f02879c2fa227a55c7763  data/knowledge/knowledge_units.generated.json" | sha256sum -c -
+          node --experimental-strip-types scripts/knowledge-canonical-data.mts --check
+          node --test tests/sofienbergparken-parkfasene-fagverk.test.mjs tests/sofienbergparken-completion.test.mjs
+          git add data/knowledge/knowledge_units.generated.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Materialize three corrected Sofienbergparken Knowledge units"
+          git push origin HEAD:refs/heads/dot/materialize-sofienbergparken-20261231

@@ -22,8 +22,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "6274f95cf745b49ddc6ca003e9c630e9eb6c8db9c66e832b6c1010ead0ed3e8c",
-    "popupDesc": "d4a92fe579f2590aa0d29d99b8962a9ec6473a863463c78a4c75e34d9ff00645"
+    "desc": "94d8789aa3439f90758a332ed269e15302bd76d4a592975b24b3d877e9137cb6",
+    "popupDesc": "bb424d1469ae2863d97340b034ee41e653296bd4aade3e2fdc3782cd7b6e569a"
   },
   "claims": [
     {
@@ -40,11 +40,11 @@
     },
     {
       "id": "claim_sofienberg_cemetery_decision",
-      "claim": "Kommunen vedtok i 1918 å avvikle gravlunden og omforme arealet til park.",
-      "sourceUrl": "https://lokalhistoriewiki.no/wiki/Sofienberg_gravlund",
-      "sourceLocation": "Avsnitt om debatten 1915–1918",
-      "sourceType": "institutional",
-      "verifiedAt": "2026-08-26",
+      "claim": "Kommunen vedtok i 1918 å avvikle gravlunden vest for Rathkes gate.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Sofienbergparken",
+      "sourceLocation": "Avsnitt om vedtaket i 1918; kirkegården innviet 1858",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-31",
       "status": "verified",
       "claimKind": "ordinary",
       "evidenceMode": "direct",
@@ -52,26 +52,26 @@
     },
     {
       "id": "claim_sofienberg_gradual_conversion",
-      "claim": "De første parkdelene kom rundt 1920, og gravene ble fjernet fram til 1972.",
-      "sourceUrl": "https://lokalhistoriewiki.no/wiki/Parker_i_Oslo_kommune",
-      "sourceLocation": "Avsnitt om Sofienbergparken",
-      "sourceType": "institutional",
-      "verifiedAt": "2026-08-26",
+      "claim": "En parkstripe kom i 1920, resten av den ordinære gravlunden ble nedlagt i 1931, og parkomleggingen var fullført i 1972.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Sofienbergparken",
+      "sourceLocation": "Avsnitt om 1920, 1931 og 1972",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-31",
       "status": "verified",
       "claimKind": "strong",
       "evidenceMode": "explicit",
       "temporalStatus": "historical",
       "independentSourceUrls": [
-        "https://lokalhistoriewiki.no/wiki/Sofienberg_gravlund"
+        "https://oslobyleksikon.no/side/Sofienberg_kirkeg%C3%A5rd"
       ]
     },
     {
       "id": "claim_sofienberg_jewish_cemetery",
       "claim": "Den jødiske gravlunden ble bevart.",
-      "sourceUrl": "https://lokalhistoriewiki.no/wiki/Sofienberg_gravlund",
-      "sourceLocation": "Avsnitt om bevarte deler",
-      "sourceType": "institutional",
-      "verifiedAt": "2026-08-26",
+      "sourceUrl": "https://riksantikvaren.no/fredninger/sofienberg-jodiske-gravlund/",
+      "sourceLocation": "Om kulturminnet og omfanget av fredningen",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
       "status": "verified",
       "claimKind": "ordinary",
       "evidenceMode": "direct",
@@ -316,7 +316,7 @@
         ]
       },
       {
-        "question": "Når vedtok kommunen å omforme arealet til park?",
+        "question": "Når vedtok kommunen å avvikle gravlunden vest for Rathkes gate?",
         "answer": "1918",
         "type": "når",
         "normalKnowledgeQuestion": true,
@@ -325,9 +325,9 @@
         ]
       },
       {
-        "question": "Hva skjedde med gravene fram til 1972?",
-        "answer": "De ble gradvis fjernet",
-        "type": "hva_skjedde",
+        "question": "Når var parkomleggingen fullført?",
+        "answer": "1972",
+        "type": "når",
         "normalKnowledgeQuestion": true,
         "claimIds": [
           "claim_sofienberg_gradual_conversion"

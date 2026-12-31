@@ -1,0 +1,24 @@
+name: Sofienbergparken – parkfasene Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/by/oslo/sofienbergparken.json'
+      - 'data/quiz/by/sofienbergparken_sets.json'
+      - 'data/runtime/place-open/sofienbergparken.json'
+      - 'tests/sofienbergparken-parkfasene-fagverk.test.mjs'
+      - '.github/workflows/sofienbergparken-parkfasene-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/sofienbergparken-parkfasene-fagverk.test.mjs tests/sofienbergparken-completion.test.mjs tests/oslo-batch04-v1-quiz-parity.test.mjs
