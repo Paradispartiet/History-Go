@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_terminal_de_cruzeiros",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_terminal_de_cruzeiros.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Cruiseterminal ved Jardim do Tabaco og Santa Apolónia, med arkitektur, driftsinfrastruktur og dokumentert passasjersegment.",
+    "anchorType": "infrastructure",
+    "placeObjectDistinction": "Jardim do Tabaco-terminalen som bygg og anlegg; portens turnaround-tall er et rapportert segment, ikke bare bygget, hele havnen eller byens turistregnskap.",
+    "temporalScope": {
+      "start": "2010",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Arkitektkonkurranse, bygg 2017 og havnens 2025-rapporterte drifts- og miljøopplysninger."
+    },
+    "sourceIds": [
+      "source_cruise_eumies",
+      "source_cruise_material",
+      "source_cruise_port",
+      "source_cruise_turnaround"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Terminalen bygger på eksisterende fundamenter, materialvalg og sammenheng med passasjertransport.",
+      "caseIds": [
+        "case_cruise_terminal_infrastruktur_og_miljo"
+      ]
+    },
+    {
+      "emneId": "em_naering_baerekraft_eksternaliteter",
+      "siteSpecificRationale": "Portens dokumenterte miljøprogram og materialvalg er relevante for økonomiske eksternaliteter; ikke målt netto effekt.",
+      "caseIds": [
+        "case_cruise_terminal_infrastruktur_og_miljo"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_cruise_eumies",
+      "url": "https://eumiesawards.com/heritageobject/lisbon-cruise-terminal/",
+      "sourceLocation": "EUmies – arkitektenes prosjektbeskrivelse om Jardim do Tabaco, 2010-konkurransen, fundamenter og terrasse.",
+      "sourceType": "technical_documentation",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 f96716f396d74b0a63d511120ed1d7f7fd1d4b5d5b38f8bbe4b075fe777fc6f3.",
+      "limitations": "Prosjektintensjon, ikke dagens offentlig adgang, sosial effektmåling eller klimaregnskap."
+    },
+    {
+      "id": "source_cruise_material",
+      "url": "https://amorimcorksolutions.com/en-us/materials-applications/construction/projects/lisbon-cruise-terminal/",
+      "sourceLocation": "Amorim – utvikling og testing av lett hvit strukturell betong med resirkulert kork, 13 800 m2 og tre etasjer.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 c5099516145b362136ec8c267cf2c51ce552de5920f66847513c5032abd6cbd1.",
+      "limitations": "Prosjektpartnerens egen beskrivelse; ikke uavhengig livsløps- eller utslippsanalyse."
+    },
+    {
+      "id": "source_cruise_port",
+      "url": "https://www.portodelisboa.pt/en/terminal-de-cruzeiros-de-lisboa",
+      "sourceLocation": "Porto de Lisboa – terminalidentitet, åpnet 10.11.2017, Valmor og jernbaneforbindelse.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200; SHA256 8d07a07c9acb70d35009b35d51e504b01b3a2c66b7459a0b54bf5bf99c48dcdc.",
+      "limitations": "Offisiell anleggsbeskrivelse, ikke beleggsgrad, adgangsgaranti eller driftsresultat."
+    },
+    {
+      "id": "source_cruise_turnaround",
+      "url": "https://www.portodelisboa.pt/pt/-/porto-de-lisboa-regista-recordes-hist%C3%B3ricos-no-segmento-de-turnaround",
+      "sourceLocation": "Porto de Lisboa – 2025 turnaround-passasjerer, anløp og tiltak; kun avgrenset statistisk kategori.",
+      "sourceType": "statistics",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200; SHA256 c0f9dba6abe0363719f283842086a41812054bed2b6577bfeb604e8f31fd2696.",
+      "limitations": "Opplysninger fra havnemyndigheten, ikke all cruisetrafikk, unike personer, omsetning eller uavhengig målte miljøvirkninger."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_cruise_terminal_infrastruktur_og_miljo",
+      "claim": "Cruiseterminalens valgte materialer, eksisterende fundamenter og passasjeranlegg viser hvordan arkitektur og portdrift utgjør infrastruktur for en avgrenset cruiseøkonomi, der også miljøkostnader blir et styringstema.",
+      "unitOfAnalysis": {
+        "unit": "Lisbon Cruise Terminal, ny 2017 bygning og Santa Apolónia-terminalfunksjon",
+        "boundary": "Jardim do Tabaco-terminalen som bygg og anlegg; portens turnaround-tall er et rapportert segment, ikke bare bygget, hele havnen eller byens turistregnskap.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "2010",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Arkitektkonkurranse, bygg 2017 og havnens 2025-rapporterte drifts- og miljøopplysninger."
+        },
+        "sourceIds": [
+          "source_cruise_eumies",
+          "source_cruise_material",
+          "source_cruise_port",
+          "source_cruise_turnaround"
+        ]
+      },
+      "actors": [
+        {
+          "name": "João Luís Carrilho da Graça og prosjektgruppen",
+          "roleOrInterest": "Arkitektonisk løsning tilpasset tidligere dokk og fundamenter.",
+          "economicPosition": "Prosjektering av transportinfrastruktur, honorar og kontrakt ikke dokumentert.",
+          "sourceIds": [
+            "source_cruise_eumies",
+            "source_cruise_port"
+          ]
+        },
+        {
+          "name": "Amorim, Secil og ITeCons",
+          "roleOrInterest": "Utvikling og prøving av lett betong med korktilslag.",
+          "economicPosition": "Material- og forskningssamarbeid, ingen regneark om fortjeneste eller kostnad.",
+          "sourceIds": [
+            "source_cruise_material"
+          ]
+        },
+        {
+          "name": "Porto de Lisboa, terminaldrift og cruiseoperatører",
+          "roleOrInterest": "Passasjermottak, transportkoordinering, miljøsamarbeid og rapportering.",
+          "economicPosition": "Tjenesteyting og styring av havneaktivitet, ingen konsolidert økonomisk effektmåling.",
+          "sourceIds": [
+            "source_cruise_port",
+            "source_cruise_turnaround"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Tidligere dokk, gjenvunnet land og preeksisterende fundamenter.",
+            "sourceIds": [
+              "source_cruise_eumies"
+            ]
+          },
+          {
+            "statement": "Lett hvit strukturell betong med korkgranulater, test- og prosjekteringskompetanse.",
+            "sourceIds": [
+              "source_cruise_material"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Drift av passasjerterminal og koordinering av cruiseanløp; bygg åpnet i 2017.",
+          "sourceIds": [
+            "source_cruise_port",
+            "source_cruise_turnaround"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Terminal med tre etasjer og oppgitt areal 13 800 kvadratmeter.",
+            "sourceIds": [
+              "source_cruise_material"
+            ]
+          },
+          {
+            "statement": "206 226 turnaround-passasjerer, 121 anløp, 105 900 ombordstigninger i portens 2025 tall for segmentet.",
+            "sourceIds": [
+              "source_cruise_turnaround"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Infrastrukturen leverer passasjertjenester; aktivitetstall kan beskrive volum, ikke netto verdiskaping eller profitten til hver aktør.",
+          "sourceIds": [
+            "source_cruise_port",
+            "source_cruise_turnaround"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_infrastrukturanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "13 800 m² bygningsareal; portens 2025 turnaround-segment 206 226 passasjerer, 121 anløp, 105 900 ombordstigninger.",
+        "unit": "m², anløp og rapporterte passasjertall, ikke samme nevner.",
+        "period": "2010–2026, trafikktall kun 2025",
+        "comparability": "Arkitekturens tekniske beskrivelse, materialpartnerens forsøk og havnens daterte aktivitetsrapport sammenholdes.",
+        "dataLimitations": "Ikke samlet cruisepassasjertall, unike personer, forbruk eller uavhengig utslippsmåling.",
+        "sourceIds": [
+          "source_cruise_eumies",
+          "source_cruise_material",
+          "source_cruise_port",
+          "source_cruise_turnaround"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Havnemyndigheten beskriver operativ infrastruktur og samarbeid med aktører; eierskaps- eller kontraktsvariabler utover kildene er ikke vurdert.",
+        "laborPosition": "Ingen lønns-, arbeidsvilkårs- eller bemanningsdata; det dokumenterte arbeidet gjelder passasjerdrift og prosjektering.",
+        "beneficiaries": [
+          "Passasjerer og cruiseoperatører benytter terminalen og tilhørende transport.",
+          "Havneaktører får funksjonell infrastruktur, materialpartnere dokumenterer et prosjekt."
+        ],
+        "costRiskBearers": [
+          "Material- og byggeinvesteringer er ikke verdsatt; potensielle miljøkostnader og fordelingsvirkninger er ikke tallfestet."
+        ],
+        "sourceIds": [
+          "source_cruise_eumies",
+          "source_cruise_material",
+          "source_cruise_port",
+          "source_cruise_turnaround"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Fundamentenes bæreevne var et dokumentert prosjekteringshensyn, mens miljøtiltak er rapportert som eget styringsarbeid.",
+          "sourceIds": [
+            "source_cruise_eumies",
+            "source_cruise_material",
+            "source_cruise_turnaround"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "documented",
+          "statement": "Havnemyndigheten rapporterer Environmental Port Index og Cruzeiros pela Comunidade, og materialpartneren beskriver korkblandingen. Dette er rapporterte tiltak, ikke bevis på en målt netto utslippsreduksjon eller samlet klimaregnskap.",
+          "sourceIds": [
+            "source_cruise_turnaround",
+            "source_cruise_material"
+          ]
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Prosjektert fysisk infrastruktur og faktisk rapportert portaktivitet beskrives med forskjellige kildetyper og måleenheter.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Tidligere fundamenter satte konkrete rammer for materialvalg; passasjer- og miljøutvikling kan ikke kausalt tilskrives byggets utforming eller et enkelt tiltak.",
+        "alternativeExplanations": [
+          "Operatørstrategi, internasjonal reiseetterspørsel og transportnettverk kan påvirke passasjertall uavhengig av bygget.",
+          "Miljøresultat krever måling av fartøy, energikilder og driftsforhold, ikke bare omtale av programmer."
+        ],
+        "uncertainty": "Ingen samlet prisanalyse, kontrollgruppe eller uavhengig kvantitativ effektmåling.",
+        "sourceIds": [
+          "source_cruise_eumies",
+          "source_cruise_material",
+          "source_cruise_port",
+          "source_cruise_turnaround"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "Porto de Lisboa beskriver den aktive terminalfunksjonen og oppga 2025 turnaround-tall, ikke nåværende skipsskjema eller tilgang.",
+    "originalEconomicRoleRelationship": "Ny bygning fra 2017 på utfylt tidligere dokk, moderne passasjerfunksjon i havnen.",
+    "checkedAt": "2026-12-31",
+    "sourceIds": [
+      "source_cruise_port",
+      "source_cruise_turnaround"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "K1 kildebelagt stedstekst og quiz-readiness; ingen aktiv quizendring."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID beholdt, episode og kilder revidert innenfor stedets dokumenterte tidslag; ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Kildebelegg, klart skille mellom ulike terminaler og måleenheter, ingen aktiv quiz, GPS, kart eller adgangsendring."
+  }
+}
