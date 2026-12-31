@@ -1,0 +1,25 @@
+name: Criciúma coordinate evidence completeness
+on:
+  pull_request:
+    paths:
+      - 'data/cities/criciuma/manifest.json'
+      - 'data/places/by/america/brazil/criciuma/**'
+      - 'data/coordinate-evidence/brasil/santa-catarina/criciuma/**'
+      - 'tests/criciuma-coordinate-evidence-completeness.test.mjs'
+      - '.github/workflows/criciuma-coordinate-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: criciuma-coordinate-evidence-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  completeness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node --test tests/criciuma-coordinate-evidence-completeness.test.mjs
