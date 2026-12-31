@@ -1,0 +1,21 @@
+name: Den gamle Krigsskolen Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/historie/oslo/places_historie_oslo_oppdag_kvadraturen_batch_01/den_gamle_krigsskolen.json'
+      - 'data/runtime/place-open/den_gamle_krigsskolen.json'
+      - 'data/quiz/production_context/historie/den_gamle_krigsskolen.json'
+      - 'tests/den-gamle-krigsskolen-fagverk.test.mjs'
+      - '.github/workflows/den-gamle-krigsskolen-fagverk.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/den-gamle-krigsskolen-fagverk.test.mjs
