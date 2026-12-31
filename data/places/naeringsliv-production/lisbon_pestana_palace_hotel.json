@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_pestana_palace_hotel",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_pestana_palace_hotel.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Palácio Vale Flor ble til av kolonial formue og ble etter vern og restaurering utviklet til hotell med overnattings- og tilknyttede tjenester.",
+    "anchorType": "mixed_economic_site",
+    "placeObjectDistinction": "Palass, vern og dagens hotell på Santo Amaro; kolonial næringshistorie er kontekst med dokumentert eierforbindelse, ikke alle plantasjers regnskaper.",
+    "temporalScope": {
+      "start": "1890",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Tomtekjøp, bygging, 1990-talls restaurering og hotelldrift siden 2001."
+    },
+    "sourceIds": [
+      "source_pestana_heritage",
+      "source_pestana_story",
+      "source_pestana_hotel",
+      "source_pestana_trienal",
+      "source_rtp_contract",
+      "source_rocas_study"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Historisk roça-arbeid, restaureringsfag og dagens hotellservice avgrenses i tid og rolle.",
+      "caseIds": [
+        "case_pestana_palace_arbeid_og_hotell"
+      ]
+    },
+    {
+      "emneId": "em_naering_tjenesteyting_og_service",
+      "siteSpecificRationale": "Pestanas hotellkapasitet og tilknyttede tjenester, ikke målt belegg eller lønnsomhet.",
+      "caseIds": [
+        "case_pestana_palace_arbeid_og_hotell"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_pestana_heritage",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=71202",
+      "sourceLocation": "Nota Histórico-Artística, markien, arkitekter, 1890/1904 og restaurering, vern 1997.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte HTTP 200; SHA256 08d9793b030e2b8cf87ab9a8def464d802ee17c9a8cfbac4e70625151470df9a.",
+      "limitations": "1992 kjøp i registeret, hotellets egen kilde 1991; ingen ukjent økonomisk sum."
+    },
+    {
+      "id": "source_pestana_story",
+      "url": "https://stories.pestana.com/pestana-palace-lisboa-25-anos-do-palacio-como-hotel/",
+      "sourceLocation": "Hotellets jubileumshistorie, kakao, tidlig 1990-tall og åpning2001.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 ff588dfd12f197651f9c3427831e350381004a61e5946e3fa8ca21f0d3559082.",
+      "limitations": "Egen markedsorientert historie; dateringsavvik for kjøpet, ingen påstand om spesifikke arbeidskontrakter."
+    },
+    {
+      "id": "source_pestana_hotel",
+      "url": "https://www.pestana.com/pt/hotel/pestana-palace",
+      "sourceLocation": "Offisiell hotellpresentasjon, 194 rom og suiter, palass og nye fløyer.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200; SHA256 9f7fdc5001616e9ad824127ec97173af2ad6ed46ee5a668f8f2358c98ececbfe.",
+      "limitations": "Oppgitt kapasitet, ikke faktisk belegg, inntekter eller adgangsgaranti."
+    },
+    {
+      "id": "source_pestana_trienal",
+      "url": "https://www.trienaldelisboa.com/ohl/espaco/hotel-pestana-palace/",
+      "sourceLocation": "Uavhengig arkitekturformidling, palassinteriør og restaurering.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 a7af98680a0349c46b0eebf4d47d0b76a3cb19a3fdd5dc55997b321e07b68445.",
+      "limitations": "Prosjekt/fremvisning, ikke dagens besøksgaranti."
+    },
+    {
+      "id": "source_rtp_contract",
+      "url": "https://arquivos.rtp.pt/conteudos/o-contrato-parte-ii/",
+      "sourceLocation": "RTP dokumentararkiv, synopse og 45m41 om 1905 kampanje, Roça Rio do Ouro.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 670b8f88674225c7b61431360d11ee659c0d5b3e8e742a79090bb79754760ebd.",
+      "limitations": "Dokumentert eierskap og regional arbeidskontekst, ikke enkeltkontrakt eller tallfestet formue."
+    },
+    {
+      "id": "source_rocas_study",
+      "url": "https://www.scielo.br/scielo.php?pid=S0034-77012025000101100&script=sci_arttext",
+      "sourceLocation": "Revista de Antropologia, introduksjon 1940–1970, roças-sede og selskaper.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 5d3e16b3567fa160f45940fde850c8784e7a9ae2c7bec6e0e5c49eaede05eaf8.",
+      "limitations": "Senere kolonitid; vitnesbyrd og forskning, ikke alle enkeltgårders identiske arbeidsvilkår i palassperioden."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_pestana_palace_arbeid_og_hotell",
+      "claim": "Det historiske palasset knytter kolonial kapital til senere hotellarbeid og kommersiell tjenesteyting; kildegrunnlaget skiller historisk arbeidsregime fra dagens hotelloperasjon.",
+      "unitOfAnalysis": {
+        "unit": "Palácio Vale Flor og Pestana Palace Lisboa",
+        "boundary": "Palass, vern og dagens hotell på Santo Amaro; kolonial næringshistorie er kontekst med dokumentert eierforbindelse, ikke alle plantasjers regnskaper.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1890",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Tomtekjøp, bygging, 1990-talls restaurering og hotelldrift siden 2001."
+        },
+        "sourceIds": [
+          "source_pestana_heritage",
+          "source_pestana_story",
+          "source_pestana_hotel",
+          "source_pestana_trienal",
+          "source_rtp_contract",
+          "source_rocas_study"
+        ]
+      },
+      "actors": [
+        {
+          "name": "José Luís Constantino Dias",
+          "roleOrInterest": "Bestilte palasset; dokumentert plantasjeeier og kakaonæring.",
+          "economicPosition": "Historisk kapital- og eierposisjon; ikke eksakt formuesregnskap.",
+          "sourceIds": [
+            "source_pestana_heritage",
+            "source_pestana_story",
+            "source_rtp_contract"
+          ]
+        },
+        {
+          "name": "Kontraktsarbeidere i São Tomé og Príncipe",
+          "roleOrInterest": "Historisk arbeid i kolonienes roças, dokumentert i arkiv og senere vitnesbyrd.",
+          "economicPosition": "Ulik maktposisjon i koloniale arbeidsordninger; senere 1940–1970 vitnesbyrd er ikke individuelle kontrakter fra palassperioden.",
+          "sourceIds": [
+            "source_rtp_contract",
+            "source_rocas_study"
+          ]
+        },
+        {
+          "name": "Manuel Taínha, restaureringsfag og Pestana",
+          "roleOrInterest": "Restaurerte palass og utviklet to hotellfløyer.",
+          "economicPosition": "Investering, arkitektur og fagarbeid; kontraktsbeløp, ansatte og lønn ikke dokumentert.",
+          "sourceIds": [
+            "source_pestana_heritage",
+            "source_pestana_trienal"
+          ]
+        },
+        {
+          "name": "Hotellets ansatte, tjenestebrukere og operatør",
+          "roleOrInterest": "Overnatting og tilknyttede tjenester.",
+          "economicPosition": "Dagens arbeid og tjenesteyting; ingen målte arbeidsvilkår.",
+          "sourceIds": [
+            "source_pestana_hotel"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Historisk plantasjeformue og et dokumentert palassanlegg; restaurerte strukturer, nye hotellfløyer og faglig arbeid.",
+            "sourceIds": [
+              "source_pestana_heritage",
+              "source_pestana_story"
+            ]
+          },
+          {
+            "statement": "194 rom og suiter som hotellets oppgitte kapasitet, ikke beleggsgrad.",
+            "sourceIds": [
+              "source_pestana_hotel"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Overgang fra privat residens til kommersiell hotellvirksomhet med vern og restaurering.",
+          "sourceIds": [
+            "source_pestana_heritage",
+            "source_pestana_story",
+            "source_pestana_hotel"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Hotelltjenester i historisk palass og nye fløyer, med vernet bygningsarv som del av stedet.",
+            "sourceIds": [
+              "source_pestana_hotel",
+              "source_pestana_heritage"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Historisk kapitalforbindelse og tjenestekapasitet dokumentert; omsetning, lønn og kapitalavkastning ikke målt.",
+          "sourceIds": [
+            "source_pestana_heritage",
+            "source_pestana_hotel",
+            "source_rtp_contract"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_byhistorisk_naeringsanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "1890 tomtekjøp ifølge registeret; 1904 byggestart; 1997 vern; hotell fra 2001; 194 rom/suiter ifølge operatøren.",
+        "unit": "historiske hendelser og oppgitt kapasitet",
+        "period": "1890–2026",
+        "comparability": "Kulturminneregisteret, arkiv og akademisk kontekst, samt hotellkilder; kjøpsår 1991/1992 spriker.",
+        "dataLimitations": "Ingen tidsserie for inntekter, rombelegg, kapitalavkastning, lønn eller ansatte.",
+        "sourceIds": [
+          "source_pestana_heritage",
+          "source_pestana_story",
+          "source_pestana_hotel",
+          "source_pestana_trienal",
+          "source_rtp_contract",
+          "source_rocas_study"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Historisk markiens eiendom, senere Pestana-gruppens kjøp; eierforbindelse til Roça Rio do Ouro dokumentert i RTP arkiv.",
+        "laborPosition": "Kolonial tvang og senere kontraktarbeid kontekstualisert, dagens arbeidsvilkår og eksakte historiske personkontrakter ukjent.",
+        "beneficiaries": [
+          "Hotellgjester får overnattings- og servicetjenester.",
+          "Eier/operatør kan tilby tjenester; ingen tallverdi hevdes."
+        ],
+        "costRiskBearers": [
+          "Koloniale arbeidskostnader og tvang var ulikt fordelt; ingen enkel økonomisk kostnadsfordeling tallfestes.",
+          "Restaurerings- og vedlikeholdskostnader, investering og driftsrisiko er ikke målt."
+        ],
+        "sourceIds": [
+          "source_pestana_heritage",
+          "source_pestana_story",
+          "source_pestana_hotel",
+          "source_pestana_trienal",
+          "source_rtp_contract",
+          "source_rocas_study"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Vern, restaureringsbehov og hotelldrift er dokumenterte rammer for investering; ikke beregnet kapitalrisiko.",
+          "sourceIds": [
+            "source_pestana_heritage",
+            "source_pestana_story"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen målte miljø- eller samfunnseffekter av dagens hotell; historisk kolonial arbeidskontekst behandles særskilt og ikke som moderne regnskap."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Historiske eier-/kapitalforbindelser, bygge- og restaureringsfaser og dagens oppgitte hotellkapasitet holdes adskilt.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kildene viser kolonial kapital og senere ombruk, ikke målbar nettoeffekt eller eksakt finansieringskjede for hver byggetrinn.",
+        "alternativeExplanations": [
+          "Vern, arkitektonisk kvalitet, beliggenhet og kommersiell investering kan hver bidra til hotellbruk."
+        ],
+        "uncertainty": "Eksakte investeringer, inntekter og moderne arbeidsforhold mangler; kildenes kjøpsår avviker.",
+        "sourceIds": [
+          "source_pestana_heritage",
+          "source_pestana_story",
+          "source_pestana_hotel",
+          "source_pestana_trienal",
+          "source_rtp_contract",
+          "source_rocas_study"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "Pestana oppgir 194 rom og suiter i palasset og de nyere fløyene.",
+    "originalEconomicRoleRelationship": "Privat residens er omgjort til hotell; kolonial kapital- og arbeidskontekst adskilt fra dagens drift.",
+    "checkedAt": "2026-12-31",
+    "sourceIds": [
+      "source_pestana_hotel",
+      "source_pestana_heritage"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset kildebelagt stedstekst og quiz-readiness, ingen aktiv quizendring."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Stedets dokumenterte bygg- og næringsfaser vurdert; ingen eksisterende stedsspesifikk Story og ingen ny aktiv kronologi eller Story."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Kildebelegg, presise avgrensninger og klart skille mellom historisk kapital, restaurering og hotellservice. GPS, kart og adgang uendret."
+  }
+}
