@@ -1,0 +1,27 @@
+name: Botsfengselet og Prindsen Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/historie/oslo/places_historie_added_batch_01/botsfengselet.json'
+      - 'data/places/historie/oslo/places_historie_added_batch_01/prinds_christian_augusts_minde.json'
+      - 'data/runtime/place-open/botsfengselet.json'
+      - 'data/runtime/place-open/prinds_christian_augusts_minde.json'
+      - 'data/quiz/production_context/historie/botsfengselet.json'
+      - 'data/quiz/production_context/historie/prinds_christian_augusts_minde.json'
+      - 'tests/botsfengselet-prindsen-fagverk.test.mjs'
+      - '.github/workflows/botsfengselet-prindsen-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/botsfengselet-prindsen-fagverk.test.mjs
