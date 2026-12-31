@@ -55,3 +55,30 @@ test('Criciúma city manifest has exactly one evidence record for each canonical
   }
   assert.deepEqual(problems, []);
 });
+
+test('Criciúma manifest coordinate summary reflects all canonical places, including closed scope', () => {
+  const verifiedStatuses = new Set(['verified', 'verified_geometry']);
+  const unresolvedStatuses = new Set(['invalid', 'needs_source']);
+  let verified = 0;
+  let needsSource = 0;
+  for (const file of canonicalFiles) {
+    const place = readJson(file);
+    if (verifiedStatuses.has(place.coordStatus)) verified++;
+    else if (unresolvedStatuses.has(place.coordStatus)) needsSource++;
+    else assert.fail('Unclassified coordinate status: ' + place.id + ' / ' + place.coordStatus);
+  }
+  assert.equal(verified + needsSource, manifest.places.count);
+  assert.deepEqual(manifest.coordinateStatus, { needsSource, verified },
+    'The aggregate must include the actual status of every canonical leaf, not just open places');
+});
+
+test('Criciúma manifest category summary uses actual canonical categories', () => {
+  const byCategory = {};
+  for (const file of canonicalFiles) {
+    const place = readJson(file);
+    assert.equal(typeof place.category, 'string', place.id);
+    byCategory[place.category] = (byCategory[place.category] ?? 0) + 1;
+  }
+  assert.deepEqual(manifest.places.byCategory, byCategory,
+    'A normalized canonical category must not remain counted under its old alias');
+});
