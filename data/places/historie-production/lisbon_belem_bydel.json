@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_belem_bydel",
+  "placeFile": "data/places/by/europe/portugal/lisbon/places_lisbon_by/lisbon_belem_bydel.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Belém-bydelen ved Tejo: historisk bosettings-, sjøfarts- og monumentlandskap med senere statlig utstillingsakse.",
+    "placeRelationType": "historical_landscape",
+    "placeRelationStatement": "Historisk byområde med eldre monumenter og omformet byrom; ikke et enkelt hendelsessted, monument eller ny besøksinngang.",
+    "temporalScope": {
+      "start": "middelalderen",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Restelo, kongelig sjøfartsmiljø, 1852 kommune, Estado Novo og senere historiebruk."
+    },
+    "sourceIds": [
+      "source_parish",
+      "source_unesco",
+      "source_book",
+      "source_padrao",
+      "source_oral"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_minnesteder_historiebruk",
+      "siteSpecificRationale": "Praça do Império og Padrão fra 1940/1960 viser statlig historiebruk og senere muntlig historie i det samme minnelandskapet.",
+      "caseIds": [
+        "case_belem_exposition_memory"
+      ]
+    },
+    {
+      "emneId": "em_his_minoritetshistorie",
+      "siteSpecificRationale": "Beléms monumenter leses med dokumentert slavehandel i Lisboa og Ribeira Grande som bredere kontekst, uten å gjøre monumentet til et udokumentert handelssted.",
+      "caseIds": [
+        "case_belem_maritime_minorities"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_parish",
+      "url": "https://www.jf-belem.pt/historia/",
+      "sourceLocation": "Historikk: Restelo, sjøfart og 1852 kommune.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP 200; SHA256 6da10f2d151334576a0816b2fd00ffd5692129e46661ba71ffa9846a03ebc701.",
+      "limitations": "Historiske perioder; utelater sidens tvilsomme årstall for senere museer og Cabral."
+    },
+    {
+      "id": "source_unesco",
+      "url": "https://whc.unesco.org/en/list/263/",
+      "sourceLocation": "World Heritage 263, Outstanding Universal Value, Manuel I, kloster og tårn.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200; SHA256 9ac70c38a53af5d304f7d8fee729f898e0a11402228c29fa91ec935ad41f3cda.",
+      "limitations": "Verdensarvbeskrivelsen gir ikke adgang eller eksakt besøkskoordinat."
+    },
+    {
+      "id": "source_book",
+      "url": "https://padraodosdescobrimentos.pt/publicacao/livro-belem-e-a-exposicao-do-mundo-portugues/",
+      "sourceLocation": "Pedro Rito Nobres forskningspublikasjon: 1940-utstillingens urbanhistoriske spørsmål.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP 200; SHA256 f718f8393439a27bde72c93845e803c6a25164ed84335b443d64ddea4f4ce148.",
+      "limitations": "Kun institusjonens publikasjonsbeskrivelse, ikke fullstendig boktekst eller eksakte rivetall."
+    },
+    {
+      "id": "source_imperio",
+      "url": "https://padraodosdescobrimentos.pt/publicacao/catalogo-exposicao-sombras-do-imperio/",
+      "sourceLocation": "Sombras do Império, byrom, politisk og arkitektonisk omforming.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP 200; SHA256 c8d33b1e772ebfcdfd25641b037fddb810180131700853e0c002db7057f25ad4.",
+      "limitations": "Ingen tallfestet boligfortrengning eller dokumentert besøksadgang."
+    },
+    {
+      "id": "source_padrao",
+      "url": "https://padraodosdescobrimentos.pt/padrao-dos-descobrimentos/",
+      "sourceLocation": "A obra, 1940-utstillingsrom, opphavspersoner, 1960 ombygging.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200; SHA256 6a9de80ec439585b5079c0bf797f19dde215b94986ff9e1196b7c3dc2ec7e78f.",
+      "limitations": "Daterte historiske opplysninger og nåværende monument, ikke fysisk tilgangsbevis."
+    },
+    {
+      "id": "source_oral",
+      "url": "https://padraodosdescobrimentos.pt/evento/fora-do-padrao-lembrancas-da-exposicao-de-1940/",
+      "sourceLocation": "Fora do Padrão: kuratert muntlig historie, minner fra barn og unge som besøkte utstillingen.",
+      "sourceType": "oral_history",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP 200; SHA256 f799da4675082ab30cb253ec66f41f82078f9178082b84a6141d140fb2884329.",
+      "limitations": "Kuratert utvalgte erindringer, ikke representativ meningsmåling eller fullstendig intervjuarkiv."
+    },
+    {
+      "id": "source_capeverde",
+      "url": "https://whc.unesco.org/en/list/1310",
+      "sourceLocation": "UNESCO 1310: portugisisk kolonisering, Ribeira Grande og atlantisk slavehandel.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP 200; SHA256 572fa8eb34e641cbe2b8b815fc6d23d913f950166c8d5a50f2d7efdf1d468b93.",
+      "limitations": "Sammenligningssted på Santiago; ingen lokal Belém-transaksjon eller byggets finansiering utledes."
+    },
+    {
+      "id": "source_fonseca",
+      "url": "https://eve.fcsh.unl.pt/pt/temas-e-factos/lisboa-e-o-trafico-de-escravos",
+      "sourceLocation": "Jorge Fonseca, Lisboa e o tráfico de escravos, Enciclopédia Virtual da Expansão Portuguesa, 2015; 1512-alvará og Casa dos Escravos.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP 200; SHA256 28e307573205c5f2d29ec9149c295e71431b36322060671689216dee736a9c52.",
+      "limitations": "Byhistorisk kontekst, ikke dokumentasjon på at Belém-klosteret eller tårnet var slavehandelskontor."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_belem_exposition_memory",
+      "claim": "Belém ble formet som Estado Novos monumentale utstillingslandskap i 1940, med et varig byrom og et monument som ble gjenreist i 1960.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1940",
+          "end": "2016",
+          "precision": "period",
+          "rationale": "Utstilling, monumentets materialskifte og ettertidens muntlige historiefortelling."
+        },
+        "startPoint": "Exposição do Mundo Português åpnet 23. juni 1940.",
+        "endPoint": "Padrão ble gjenreist i 1960; Fora do Padrão brukte senere personlige minner i sin formidling.",
+        "breaks": [
+          "Utstillingspaviljongene ble ordnet rundt Praça do Império.",
+          "Det midlertidige monumentet fra 1940 ble gjenreist i betong og stein i 1960.",
+          "Senere muntlige minner ga perspektiver ved siden av den statlige monumenthistorien."
+        ],
+        "continuities": [
+          "Tejo og Jerónimos som visuelle rammer rundt byrommet.",
+          "Minnet om den maritime ekspansjonen som referanse for ettertidens historiebruk."
+        ],
+        "sourceIds": [
+          "source_book",
+          "source_imperio",
+          "source_padrao",
+          "source_oral"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Estado Novo-regimet",
+          "roleOrInterest": "Organiserte jubileumsutstillingen og den offisielle nasjonale fortellingen.",
+          "powerPosition": "Statlig politisk innflytelse over utstillingens budskap og byrom.",
+          "sourceIds": [
+            "source_book",
+            "source_imperio"
+          ]
+        },
+        {
+          "name": "Cottinelli Telmo og Leopoldo de Almeida",
+          "roleOrInterest": "Arkitekt og billedhugger knyttet til Padrão.",
+          "powerPosition": "Faglig utforming på oppdrag innenfor utstillingsprosjektet.",
+          "sourceIds": [
+            "source_padrao"
+          ]
+        },
+        {
+          "name": "Besøkende som barn og unge i 1940",
+          "roleOrInterest": "Egne minner, gjenstander og fotografier gjenfortalt i senere formidling.",
+          "powerPosition": "Individuelle erfaringer, andre perspektiver enn arrangørenes.",
+          "sourceIds": [
+            "source_oral"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Den offisielle utstillingsfortellingen og senere besøkendes minner viser ulike posisjoner; fattigdom og hverdagsliv kommer inn i den kuraterte muntlige historien uten at en representativ motstandsholdning kan utledes.",
+        "sourceIds": [
+          "source_book",
+          "source_imperio",
+          "source_oral"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_book",
+          "source_padrao",
+          "source_oral"
+        ],
+        "comparison": "Forskningspublikasjonens institusjonelle beskrivelse spør hva som fantes før og hvordan stedet ble endret; monumentforvalteren forklarer konkrete paviljonger og materialskifte; den muntlige historiefremstillingen åpner for personlige erfaringer.",
+        "contradictionsOrSilences": "Den offisielle arkitekturhistorien dokumenterer ikke alle innbyggernes erfaringshistorie. Muntlig minne kan ikke brukes som nøyaktig bygningsoppmåling.",
+        "conclusionLimits": "Ingen tall for fortrengning, enstemmig publikumsholdning eller dagens innganger avledes fra kildene."
+      },
+      "comparativeScale": {
+        "localFinding": "Praça do Império, Jerónimos og det gjenreiste Padrão viser det fysiske minnelandskapet.",
+        "widerContext": "Nasjonal jubileumsfeiring og statlig historiebruk under Estado Novo, senere gjenfortalt med andre kilder.",
+        "scale": "national",
+        "sourceIds": [
+          "source_book",
+          "source_imperio",
+          "source_padrao",
+          "source_oral"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Regimets jubileumsprosjekt dokumentert som årsak til konkret utstillingsplan. Monumentets senere gjenoppføring er en ny beslutning, ikke originalbyggets overlevelse.",
+        "alternativeExplanations": [
+          "Byrommets åpne plass og eldre kloster gav også praktiske og visuelle rammer.",
+          "Historisk minneformidling kan endres uten at det fysiske monumentet flyttes."
+        ],
+        "uncertainty": "Eksakte rivetall og hvert enkelt bygningsspor er ikke kontrollert.",
+        "sourceIds": [
+          "source_book",
+          "source_imperio",
+          "source_padrao",
+          "source_oral"
+        ]
+      }
+    },
+    {
+      "id": "case_belem_maritime_minorities",
+      "claim": "Beléms maritime monumenter tilhører den portugisiske ekspansjonens historie; samtidig organiserte Lisboa handel med slavegjorte mennesker, dokumentert uavhengig av monumentenes egne funksjoner.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1400-tallet",
+          "end": "1500-tallet",
+          "precision": "period",
+          "rationale": "Restelo, kongelig monumentbygging og Lisboa som regulert innførselshavn for slavegjorte mennesker."
+        },
+        "startPoint": "Restelo var en ankringsplass med sjøfarere og tidlige ekspedisjoner.",
+        "endPoint": "Manuel Is alvará fra 1512 kanaliserte innførsel fra Guinea til Lisboa; kloster og tårn er del av den samme overordnede maritime perioden.",
+        "breaks": [
+          "Kongelig oppføring av klosteret.",
+          "Lisboa ble gitt en sentral rolle i den regulerte innførselen av slavegjorte mennesker."
+        ],
+        "continuities": [
+          "Tejo som handels- og ferdselsåre.",
+          "Kongelig kontroll og forbindelser til afrikanske og andre regioner."
+        ],
+        "sourceIds": [
+          "source_parish",
+          "source_unesco",
+          "source_fonseca",
+          "source_capeverde"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Manuel I",
+          "roleOrInterest": "Kongelig grunnlegger og myndighet bak regulering av den maritime handelen.",
+          "powerPosition": "Kongelig makt over oppføring og fiskal regulering.",
+          "sourceIds": [
+            "source_unesco",
+            "source_fonseca"
+          ]
+        },
+        {
+          "name": "Sjøfolk fra Restelo",
+          "roleOrInterest": "Deltok i maritime ekspedisjoner.",
+          "powerPosition": "Bevegelighet og rolle i sjøfart, ikke samme status som monarkene.",
+          "sourceIds": [
+            "source_parish",
+            "source_unesco"
+          ]
+        },
+        {
+          "name": "Afrikanske mennesker gjort til slaver",
+          "roleOrInterest": "Ble innlemmet i tvungen handel og arbeid i det portugisiske imperiet.",
+          "powerPosition": "Tvang og manglende råderett over egen bevegelse og liv.",
+          "sourceIds": [
+            "source_fonseca",
+            "source_capeverde"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Offisiell monumenthistorie og dokumentert handel med mennesker belyser ulike sider av den samme ekspansjonsperioden. Lisboa-kildene gjelder byen og havnen, ikke bevis for at Jerónimos eller Torre administrerte slavehandelen.",
+        "sourceIds": [
+          "source_unesco",
+          "source_fonseca",
+          "source_capeverde"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_parish",
+          "source_unesco",
+          "source_fonseca",
+          "source_capeverde"
+        ],
+        "comparison": "Bydelsadministrasjonen beskriver Restelo og sjøfarten, UNESCO beskriver monumentkomplekset; Jorge Fonseca dokumenterer handelsregulering og Casa dos Escravos i Lisboa, UNESCOs Ribeira Grande-omtale dokumenterer kolonialt slavehandelsknutepunkt på Santiago.",
+        "contradictionsOrSilences": "Belém-monumentenes kilder beskriver ikke de slavegjortes konkrete liv eller handelsinstitusjonene i byen.",
+        "conclusionLimits": "Konteksten kan forbindes historisk, men gir ikke bevis for et konkret slavehandelssted inne i Beléms monumenter."
+      },
+      "comparativeScale": {
+        "localFinding": "Restelo, kloster og tårn er stedsbundne maritime spor.",
+        "widerContext": "Lisboa og Ribeira Grande inngikk i et portugisisk maritimt imperium med både sjøhandel og tvungen mobilitet.",
+        "scale": "global",
+        "sourceIds": [
+          "source_parish",
+          "source_unesco",
+          "source_fonseca",
+          "source_capeverde"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kongelige monumentbygg og fiskal regulering er selvstendig dokumenterte forhold; det er ikke grunnlag for å fastslå direkte finansiering fra slavehandel av hvert bygg.",
+        "alternativeExplanations": [
+          "Religiøs patronasje og sjøfartens åndelige støtte er eksplisitt beskrevet for klosteret.",
+          "Havnevern og minnet om ekspedisjoner var dokumenterte funksjoner for tårnet."
+        ],
+        "uncertainty": "Ingen eksakt lokal transaksjon eller finansieringskjede mellom handelen og monumentene er fastslått.",
+        "sourceIds": [
+          "source_unesco",
+          "source_fonseca",
+          "source_capeverde"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "landscape_trace",
+    "statement": "Jerónimos og Torre står i det historiske området, mens Padrão er den gjenreiste utgaven fra 1960 og Praça do Império har vært omformet etter 1940.",
+    "originalSiteRelationship": "Det eksisterende minnelandskapet rommer flere tidslag; den opprinnelige midlertidige utstillingen er ikke bevart som et uendret anlegg.",
+    "sourceIds": [
+      "source_unesco",
+      "source_padrao",
+      "source_imperio"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset historietekst, kildepakke, bilder og quiz-readiness; ingen ny aktiv quiz."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Konkrete tidslag Restelo, 1852, 1940 og 1960 kontrollert; eksisterende Story om utstillingsbyen er gjennomlest og uendret. Ingen ny aktiv kronologi eller Story."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Story og kronologi beholdt; ingen ny episode."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Begge canonical em_his-emner, to dokumenterte cases, kildesammenligning, brudd/kontinuitet og historiske avgrensninger. GPS, adgang og Story uendret."
+  }
+}
