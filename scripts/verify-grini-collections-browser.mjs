@@ -252,6 +252,7 @@ try {
     }), expectedUiCollections);
 
     const popupChecks = [];
+    const peopleContextEvidence = [];
     for (const expected of expectedUiCollections) {
       const before = await page.evaluate(() => window.__HG_PLACE_CLOSEOUT_POPUPS__?.length || 0);
       // The canonical source rounds are CSS-hidden under Place Sheet Direct.
@@ -314,6 +315,41 @@ try {
 
       const popupRoot = page.locator('.hg-popup.placecard-round-popup.visible');
       await page.waitForFunction(()=>[...document.querySelectorAll('.hg-popup.placecard-round-popup.visible img')].every(img=>img.complete&&img.naturalWidth>0),null,{timeout:30000});
+      if(expected.id === 'people') {
+        // Reviewed context rows should not create a second, redundant relation
+        // section. The canonical supplement still owns two source links.
+        assert.equal(await popupRoot.locator('.pc-relations-section').count(),0,'Duplicate legacy context relationship section');
+        const supplement=popupRoot.locator('[data-collection-supplement="people-relations"]');
+        assert.equal(await supplement.count(),1,'Canonical relation supplement must remain');
+        assert.equal(await supplement.locator('.hg-rel-source-link').count(),2,'Both documentary links must remain');
+        for(const id of ['einar_gerhardsen','frode_rinnan']){
+          const relationCard=supplement.locator('button.hg-relation-card-main[data-person="'+id+'"]');
+          assert.equal(await relationCard.count(),1,'Keep the sourced canonical relation card');
+          assert.equal(await relationCard.locator('.hg-relation-card-meta').count(),0,'Suppress unrelated primary-role metadata: '+id);
+        }
+        // A correct portrait is not enough: inspect the actual visible person
+        // rows, not the hidden source or a standalone synthetic DOM.
+        for(const [id, caption, portrait, wrong] of [
+          ['einar_gerhardsen','Satt på Grini fra 1944 til frigjøringen i 1945.','bilder/kort/people/einar_gerhardsen.jpg','Høyblokka'],
+          ['frode_rinnan','Arkitekt som var fange på Grini i 1941–42 og på nytt i 1943.','bilder/kort/people/frode_rinnan.webp','OBOS-anlegget']
+        ]){
+          const row=popupRoot.locator('button.pc-person[data-person="'+id+'"]');
+          await row.waitFor({state:'visible',timeout:10000});
+          const actual=await row.evaluate(el=>({
+            caption:(el.querySelector('.pc-person-desc')?.textContent||'').trim(),
+            year:el.querySelector('.pc-person-year')?.textContent||'',
+            name:el.querySelector('.pc-person-name')?.textContent||'',
+            portrait:el.querySelector('img')?.getAttribute('src')||'',
+            pixels:el.querySelector('img')?.naturalWidth||0,
+            text:el.textContent||''
+          }));
+          assert.equal(actual.caption,caption,'Place-context caption must be correct for '+id);
+          assert.equal(actual.year,'','Primary-place year must not be shown on Grini: '+id);
+          assert.equal(actual.portrait,portrait,'Canonical portrait must remain unchanged: '+id);
+          assert.ok(actual.pixels>0&&actual.name.trim()&&!actual.text.includes(wrong));
+          peopleContextEvidence.push({id,...actual});
+        }
+      }
       await page.screenshot({path:path.join(outDir,profile.name+'-collection-'+expected.id+'.png')});
       await popupRoot.locator('[data-close-popup]').click();
       await popupRoot.waitFor({ state: 'detached', timeout: 10_000 });
@@ -471,6 +507,7 @@ try {
       collectionItemsPresent: collectionState.every((item) => item.itemCount >= 1),
       collectionPreviewsLoaded: collectionState.every((item) => item.previewLoaded === true),
       collectionPopups: popupChecks.every((item) => item.hasContent && item.title.trim().length > 0),
+      peopleContextCorrect: peopleContextEvidence.length === 2,
       quizCardMaterialized: beforeFlipText.trim().length > 20,
       quizEntry: quizHash.startsWith(`#/quiz/${placeId}`),
       noHorizontalOverflow: base.horizontalOverflowPx <= 2,
@@ -488,6 +525,7 @@ try {
       base,
       collectionState,
       popupChecks,
+      peopleContextEvidence,
       quizHash,
       pageErrors,
     };
