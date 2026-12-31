@@ -1,0 +1,27 @@
+name: Paléhaven og Christiania Torv – fagverk og vandring
+on:
+  pull_request:
+    paths:
+      - 'data/places/historie/oslo/places_historie_oslo_oppdag_kvadraturen_batch_04/palehaven_paleet.json'
+      - 'data/places/by/oslo/places/christiania_torv.json'
+      - 'data/runtime/place-open/palehaven_paleet.json'
+      - 'data/runtime/place-open/christiania_torv.json'
+      - 'data/quiz/production_context/historie/palehaven_paleet.json'
+      - 'data/quiz/production_context/by/christiania_torv.json'
+      - 'tests/palehaven-christiania-walk.test.mjs'
+      - '.github/workflows/palehaven-christiania-walk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/palehaven-christiania-walk.test.mjs
