@@ -35,7 +35,7 @@ jobs:
             /tests/r2-front-3-credit.cjs
       - name: Fetch exact pinned source tree and reviewed file paths
         run: |
-          git fetch --depth=1 --filter=blob:none origin c9875c48b45d2ce97d8bac8b87cb20cfb97f3836
+          git fetch --depth=1 --filter=blob:none origin bbf6ce0a6cd4f288b1cf6279f555c059362b488e
           python3 scripts/r2-front-3-originals-20261228.py --sparse-paths > "$RUNNER_TEMP/r2-original-paths.txt"
           git sparse-checkout add --stdin < "$RUNNER_TEMP/r2-original-paths.txt"
       - name: Read-only exact combined originals validation
@@ -71,7 +71,7 @@ jobs:
             /docs/R2_FRONT_3_ORIGINALS_20261228.json
       - name: Fetch exact pinned source tree and reviewed file paths
         run: |
-          git fetch --depth=1 --filter=blob:none origin c9875c48b45d2ce97d8bac8b87cb20cfb97f3836
+          git fetch --depth=1 --filter=blob:none origin bbf6ce0a6cd4f288b1cf6279f555c059362b488e
           python3 scripts/r2-front-3-originals-20261228.py --sparse-paths > "$RUNNER_TEMP/r2-original-paths.txt"
           git sparse-checkout add --stdin < "$RUNNER_TEMP/r2-original-paths.txt"
       - name: Create only missing originals and verify all 3 public objects

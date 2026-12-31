@@ -4,9 +4,9 @@ import argparse,hashlib,importlib.util,json,re,subprocess
 from pathlib import Path,PurePosixPath
 from urllib.parse import urlsplit,unquote
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE='c9875c48b45d2ce97d8bac8b87cb20cfb97f3836'
+SOURCE='bbf6ce0a6cd4f288b1cf6279f555c059362b488e'
 MANIFEST='docs/R2_FRONT_3_ORIGINALS_20261228.json'
-MANIFEST_SHA='cfac89ff7b8596b488fc727373ef59e98033f3e6ef92ee1578f86d7521b1be04'
+MANIFEST_SHA='def6973e2f8bd7b9873d987f8af6e8c0e32f6f1d362ea7d8735398591a8116a3'
 HELPER='scripts/r2-nature-originals-20261227.py'
 _spec=importlib.util.spec_from_file_location('original_mirror',ROOT/HELPER)
 mirror=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(mirror)
