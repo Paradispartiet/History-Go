@@ -90,7 +90,12 @@ try{
    await page.locator('#placeCard').screenshot({path:path.join(reportDir,id+'-'+width+'-placecard.png')});
    const flip=page.locator('#pcFrontCardFlip'),bb=await flip.boundingBox();
    assert.ok(bb,id+'/'+width+' flip control not visible');
-   await flip.click({position:{x:20,y:Math.min(bb.height-20,80)},timeout:14000});
+   // The real visible QuizCard control is separate from the portrait lightbox.
+   // Keep unforced touch/pointer interaction and every downstream assertion.
+   const quizFlip=page.locator(".pc-photo-quiz-flip");
+   assert.equal(await quizFlip.count(),1,id+" visible quiz flip control identity");
+   assert.ok(await quizFlip.isVisible(),id+" QuizCard button not visible");
+   if(mobile)await quizFlip.tap({timeout:14000});else await quizFlip.click({timeout:14000});
    await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:15000});
    // Wait for the actual 420 ms CSS flip to complete before the real pointer click.
    await page.waitForTimeout(530);

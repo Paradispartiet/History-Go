@@ -1,0 +1,25 @@
+name: Vigelandmuseet og Villa Stenersen Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/kunst/oslo/places_kunst/vigelandmuseet.json'
+      - 'data/places/historie/oslo/places_historie_added_batch_01/villa_stenersen.json'
+      - 'data/runtime/place-open/vigelandmuseet.json'
+      - 'data/runtime/place-open/villa_stenersen.json'
+      - 'tests/vigeland-villa-fagverk.test.mjs'
+      - '.github/workflows/vigeland-villa-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/vigeland-villa-fagverk.test.mjs
