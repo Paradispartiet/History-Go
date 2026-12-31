@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_pestana_palace_hotel",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_pestana_palace_hotel.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Palácio Vale Flor på Santo Amaro, historisk privat residens finansiert av eierens koloniale formue, restaurert til hotell i nyere tid.",
+    "placeRelationType": "residence_or_workplace",
+    "placeRelationStatement": "Dokumentert originalt palassanlegg med restaurerte strukturer og to nye hotellfløyer; ikke fysisk inngang eller påstand om samme bruk i alle perioder.",
+    "temporalScope": {
+      "start": "1890",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Tomt, palassbygging, vernestatus, hotellrestaurering og senere bruk."
+    },
+    "sourceIds": [
+      "source_heritage",
+      "source_hotel_story",
+      "source_trienal",
+      "source_rtp"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Opprinnelig palass, dekorasjon og hage/staller, vern og nye hotellfløyer gir konkrete dokumenterte bygningslag; kolonial kapital kontekstualiseres i tid.",
+      "caseIds": [
+        "case_pestana_palace_historiske_lag"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_hotel_current",
+      "url": "https://www.pestana.com/pt/hotel/pestana-palace",
+      "sourceLocation": "Hotellpresentasjon, palass og nyere fløyer i dagens virksomhet.",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP200; SHA256 9f7fdc5001616e9ad824127ec97173af2ad6ed46ee5a668f8f2358c98ececbfe.",
+      "limitations": "Operatørens egen presentasjon; ikke fysisk adgangsgaranti."
+    },
+    {
+      "id": "source_heritage",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=71202",
+      "sourceLocation": "Nota Histórico-Artística og Proteção – Decreto 67/97.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP200; SHA256 08d9793b030e2b8cf87ab9a8def464d802ee17c9a8cfbac4e70625151470df9a.",
+      "limitations": "Registeret oppgir 1992 for kjøpet, hotellhistorikken 1991; dokumenterer ikke eksakt finansieringskjede eller adgang."
+    },
+    {
+      "id": "source_hotel_story",
+      "url": "https://stories.pestana.com/pestana-palace-lisboa-25-anos-do-palacio-como-hotel/",
+      "sourceLocation": "Jubileumshistorien om José Luís Constantino Dias, kakao og åpningen i 2001.",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP200; SHA256 ff588dfd12f197651f9c3427831e350381004a61e5946e3fa8ca21f0d3559082.",
+      "limitations": "Operatørens egen historie, 1991-datering av kjøp; ikke uavhengig arbeidslivshistorie."
+    },
+    {
+      "id": "source_trienal",
+      "url": "https://www.trienaldelisboa.com/ohl/espaco/hotel-pestana-palace/",
+      "sourceLocation": "Hotel Pestana Palace – arkitekter og restaurering.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP200; SHA256 a7af98680a0349c46b0eebf4d47d0b76a3cb19a3fdd5dc55997b321e07b68445.",
+      "limitations": "Formidlingsside om bygget, ikke dokumentasjon av fysisk adgang i dag."
+    },
+    {
+      "id": "source_rtp",
+      "url": "https://arquivos.rtp.pt/conteudos/o-contrato-parte-ii/",
+      "sourceLocation": "O Contrato, Parte II, synopse og analytisk sammendrag 45m41.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP200; SHA256 670b8f88674225c7b61431360d11ee659c0d5b3e8e742a79090bb79754760ebd.",
+      "limitations": "Regional plantasje- og arbeidskontekst samt navngitt eierskap, ikke eksakte personkontrakter."
+    },
+    {
+      "id": "source_rocas",
+      "url": "https://www.scielo.br/scielo.php?pid=S0034-77012025000101100&script=sci_arttext",
+      "sourceLocation": "Revista de Antropologia, 2025. Innledning 1940–1970, organisering roças-sede.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Direkte HTTP200; SHA256 5d3e16b3567fa160f45940fde850c8784e7a9ae2c7bec6e0e5c49eaede05eaf8.",
+      "limitations": "Senere kolonial tidsperiode, ikke belegg for palassets individuelle byggekontrakter."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_pestana_palace_historiske_lag",
+      "claim": "Palácio Vale Flor viser fysiske bygningslag fra kolonialt finansiert privat residens til vernet hotell, og knyttes gjennom dokumentert eierhistorie til en bredere kolonial kakaoøkonomi.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1890",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Tomt, palassbygging, vernestatus, hotellrestaurering og senere bruk."
+        },
+        "startPoint": "Kulturminneregisteret oppgir at tomten ble kjøpt i 1890 og byggingen startet 1904.",
+        "endPoint": "1997 nasjonalmonument; hotell fra 2001 i restaurert palass og nye fløyer.",
+        "breaks": [
+          "Bigaglia døde i 1908 og Ferreira da Costa videreførte prosjektet.",
+          "1990-tallet: kjøpet og restaureringsprosjektet for ny kommersiell bruk.",
+          "1997 vern og 2001 hotellåpning."
+        ],
+        "continuities": [
+          "Hovedpalassets struktur og dekorative program restaurert.",
+          "Arkitektonisk anlegg, tidligere stallbygning og hage som historiske lag."
+        ],
+        "sourceIds": [
+          "source_heritage",
+          "source_hotel_story",
+          "source_trienal"
+        ]
+      },
+      "actors": [
+        {
+          "name": "José Luís Constantino Dias, markien av Valle Flôr",
+          "roleOrInterest": "Bestilte palasset; dokumentert plantasjeeier.",
+          "powerPosition": "Historisk eier- og kapitalposisjon i kolonial kakaoøkonomi.",
+          "sourceIds": [
+            "source_heritage",
+            "source_hotel_story",
+            "source_rtp"
+          ]
+        },
+        {
+          "name": "Nicola Bigaglia, José Ferreira da Costa, Ventura Terra og interiørkunstnerne",
+          "roleOrInterest": "Utformet og videreførte palassprosjektet.",
+          "powerPosition": "Arkitekter og kunstnere på oppdrag; kontrakter ikke dokumentert.",
+          "sourceIds": [
+            "source_heritage",
+            "source_trienal"
+          ]
+        },
+        {
+          "name": "Kontraktsarbeidere på roças i São Tomé og Príncipe",
+          "roleOrInterest": "Historisk arbeidskontekst belyst i RTP og senere forskning.",
+          "powerPosition": "Tvang, asymmetrisk makt og kontraktsregimer; senere vitnesbyrd fra 1940–1970 gjelder ikke palassets byggeperiode direkte.",
+          "sourceIds": [
+            "source_rtp",
+            "source_rocas"
+          ]
+        },
+        {
+          "name": "Manuel Taínha og Pestana-gruppen",
+          "roleOrInterest": "Restaurering, to nye fløyer og hotellbruk.",
+          "powerPosition": "Ny kommersiell og arkitektonisk forvaltning under vern.",
+          "sourceIds": [
+            "source_heritage",
+            "source_hotel_story",
+            "source_trienal"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Kulturminneregisternes arkitekturhistorie, hotellets egen fortelling og arkiv-/forskningskildene til kolonial arbeidskraft viser ulike sider av stedets historiske kapitalforbindelse; nøyaktig individuell finansiering og arbeidsforhold kan ikke utledes.",
+        "sourceIds": [
+          "source_heritage",
+          "source_hotel_story",
+          "source_rtp",
+          "source_rocas"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_heritage",
+          "source_hotel_story",
+          "source_trienal",
+          "source_rtp",
+          "source_rocas"
+        ],
+        "comparison": "Kulturminneregister og Trienal knytter bygge- og restaureringslag til navngitte arkitekter. Hotellet oppgir kakaoformue og åpning2001. RTP oppgir Roça Rio do Ouro-eierskap og 1905-pressekampanjen. Nyere antropologisk forskning beskriver senere kontraktarbeid og selskapsstruktur.",
+        "contradictionsOrSilences": "1991 i hotellets egen historikk versus 1992 i kulturminneregisteret. Hotellets presentasjon gir ikke arbeidernes erfaringer. De nyere vitnesbyrdene gjelder en annen tidsperiode.",
+        "conclusionLimits": "Dokumentert kolonial kapitalforbindelse og ulike fysiske lag, ikke eksakte transaksjoner, enhver enkeltarbeiders vilkår eller dagens tilgang."
+      },
+      "comparativeScale": {
+        "localFinding": "Restaurert hovedpalass, tidligere staller, historisk hage og nyere hotellfløyer.",
+        "widerContext": "Lisboa, São Tomé og Príncipe og den koloniale kakaoøkonomiens makt- og arbeidskontekst, samt senere kommersielt ombruk.",
+        "scale": "global",
+        "sourceIds": [
+          "source_heritage",
+          "source_hotel_story",
+          "source_rtp",
+          "source_rocas"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene dokumenterer at markiens formue og eierskap var knyttet til kolonial plantasjeøkonomi og at restaurering la til rette for hotellbruk. Eksakt finansiering av hver bygningsdel og netto samfunnseffekt er ikke fastslått.",
+        "alternativeExplanations": [
+          "Arkitektenes designvalg, byggeperiodens kostnader og senere vern er selvstendige dokumenterte forhold.",
+          "Ny kommersiell bruk ble mulig gjennom både restaureringsarbeid og nye fløyer."
+        ],
+        "uncertainty": "Kjøpsår spriker mellom to kilder, ingen individuelle arbeids- eller finanskontrakter er undersøkt.",
+        "sourceIds": [
+          "source_heritage",
+          "source_hotel_story",
+          "source_rtp",
+          "source_rocas"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Hovedpalassets strukturer og dekorative programmer ble restaurert, to hotellfløyer ble lagt til; hage og tidligere staller inngår i det historiske anlegget.",
+    "originalSiteRelationship": "Palasset på det samme stedet, bevarte og omformede strukturer; ikke identisk med opprinnelig privat bruk.",
+    "sourceIds": [
+      "source_heritage",
+      "source_trienal",
+      "source_hotel_story",
+      "source_hotel_current"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset stedstekst og quiz-readiness, ingen aktiv quizendring."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Bygge-/restaureringsfaser dokumentert; ingen ny aktiv kronologi eller Story."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Kildebelagt bygningslag, kildeuenighet, kolonial arbeidskontekst nøyaktig tidsavgrenset. GPS, adgang og motor uendret."
+  }
+}

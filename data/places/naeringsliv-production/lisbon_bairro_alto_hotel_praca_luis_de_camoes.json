@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_bairro_alto_hotel_praca_luis_de_camoes",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_bairro_alto_hotel_praca_luis_de_camoes.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Bairro Alto Hotel er hotellvirksomhet i et ombygd pombalinsk kvartal, utvidet i 2019.",
+    "anchorType": "mixed_economic_site",
+    "placeObjectDistinction": "Hotellet og dokumenterte ombygginger i fire bygg; ikke hele Chiado, offentlig torg eller alle turistvirkninger.",
+    "temporalScope": {
+      "start": "2005",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Åpning i 2005, utvidelse 2019 og dokumenterte bygningslag som forutsetning."
+    },
+    "sourceIds": [
+      "source_bairro_chiado",
+      "source_bairro_nla",
+      "source_bairro_era",
+      "source_bairro_sotecnica",
+      "source_bairro_parquet",
+      "source_bairro_reopening"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Arkeologi, treverk, håndverk, teknisk drift og service er klart identifiserte bidrag til ombruket.",
+      "caseIds": [
+        "case_bairro_alto_hotel_ombruk_og_service"
+      ]
+    },
+    {
+      "emneId": "em_naering_tjenesteyting_og_service",
+      "siteSpecificRationale": "Overnatting, servering og teknisk drift i dokumentert hotellkvartal.",
+      "caseIds": [
+        "case_bairro_alto_hotel_ombruk_og_service"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_bairro_chiado",
+      "url": "https://www.e-chiado.pt/patrimonio/bairro-alto-hotel/",
+      "sourceLocation": "e-Chiado stedspresentasjon, fire bygninger, kunst og håndverk.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200; SHA256 4e1d43420f36d5c6b7b81fe392bea1663cb5f5fa039f91d9593d364d535ea74a.",
+      "limitations": "Formidling av stedets arkitektur og interiør, ikke arbeids-/inntektsdata."
+    },
+    {
+      "id": "source_bairro_nla",
+      "url": "https://www.nla.pt/documents/news/new_165_en.pdf",
+      "sourceLocation": "NLA prosjektblad, PDF s. 4, trestruktur, kjeller, romplan.",
+      "sourceType": "technical_documentation",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 36cb3659adee4b66efe1a6ca327253ad5668c885dfb8c69853d9934f0ce9bbcd.",
+      "limitations": "Arkitektkontorets prosjektpresentasjon, ikke dagens lønnsomhet."
+    },
+    {
+      "id": "source_bairro_era",
+      "url": "https://www.era-arqueologia.pt/projectos/1223",
+      "sourceLocation": "ERA arkeologisk diagnose, Rua do Alecrim 109/115.",
+      "sourceType": "technical_documentation",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 82d0d8496a57a7379bf395d296d203cab304a428ca43a826db3266d0041b03d1.",
+      "limitations": "Avgrensede sondasjer; eldste murens funksjon og datering usikker."
+    },
+    {
+      "id": "source_bairro_sotecnica",
+      "url": "https://www.sotecnica.pt/casos-de-sucesso/bairro-alto-hotel/",
+      "sourceLocation": "Leverandørens case – åpnet 2005, tekniske tjenester/vedlikehold.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte HTTP 200; SHA256 fce5e678ea93fd13dc04bf986424c10fd1b995db49ab080424ec9afb9ed3744d.",
+      "limitations": "Leverandørens egen dokumentasjon, ingen økonomisk kontraktssum."
+    },
+    {
+      "id": "source_bairro_parquet",
+      "url": "https://www.oparquet.pt/bairro-alto-hotel",
+      "sourceLocation": "O’Parquet 2019, Souto de Moura, gulv, 3000 m².",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 545b0d4eb955947c65dfce9b6b4c52e6a37b333d6279743011f23c2c752637f3.",
+      "limitations": "Leverandøroppgitt utført areal; ikke hele hotellets areal."
+    },
+    {
+      "id": "source_bairro_reopening",
+      "url": "https://diarioimobiliario.pt/Actualidade/Bairro-Alto-Hotel-renovado-com-assinatura-de-Eduardo-Souto-de-Moura",
+      "sourceLocation": "19.08.2019, utvidelse og 87 rom.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 0baf37cb41004c9f197949d9121e6d59dca813826ea3223d15ae121fd8e2699c.",
+      "limitations": "Datert samtidsomtale, ikke dagens rombelegg eller løpende resultat."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_bairro_alto_hotel_ombruk_og_service",
+      "claim": "Arkeologi, vern, håndverk og tekniske installasjoner viser hvordan eldre bygningsmasse ble omformet til hotellservice i to dokumenterte utbyggingsfaser.",
+      "unitOfAnalysis": {
+        "unit": "Bairro Alto Hotel, kvartalet ved Camões og Rua do Alecrim",
+        "boundary": "Hotellet og dokumenterte ombygginger i fire bygg; ikke hele Chiado, offentlig torg eller alle turistvirkninger.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "2005",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Åpning i 2005, utvidelse 2019 og dokumenterte bygningslag som forutsetning."
+        },
+        "sourceIds": [
+          "source_bairro_chiado",
+          "source_bairro_nla",
+          "source_bairro_era",
+          "source_bairro_sotecnica",
+          "source_bairro_parquet",
+          "source_bairro_reopening"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Nuno Leônidas og fagarbeidere",
+          "roleOrInterest": "Rehabiliterte pombalinsk trekonstruksjon, kjeller og romplan.",
+          "economicPosition": "Arkitektur, ingeniør- og fagarbeid; kontrakts- og lønnstall ukjent.",
+          "sourceIds": [
+            "source_bairro_nla"
+          ]
+        },
+        {
+          "name": "ERA-Arqueologia",
+          "roleOrInterest": "Undersøkte konkrete lokaler i Rua do Alecrim.",
+          "economicPosition": "Dokumenterte historisk grunnlag; funksjon til eldste mur ubestemt.",
+          "sourceIds": [
+            "source_bairro_era"
+          ]
+        },
+        {
+          "name": "Eduardo Souto de Moura, interiør- og gulvleverandørene og Sotécnica",
+          "roleOrInterest": "Utvidelse, interiør, håndverksproduksjon og tekniske tjenester.",
+          "economicPosition": "Prosjekt- og leverandørroller dokumentert, ikke økonomisk fordeling.",
+          "sourceIds": [
+            "source_bairro_parquet",
+            "source_bairro_sotecnica",
+            "source_bairro_chiado"
+          ]
+        },
+        {
+          "name": "Hotelloperatør og tjenestearbeidere",
+          "roleOrInterest": "Organiserer overnatting, servering og drift i historisk kvartal.",
+          "economicPosition": "Servicearbeid dokumentert som funksjon, ikke bemanning eller arbeidsvilkår.",
+          "sourceIds": [
+            "source_bairro_chiado",
+            "source_bairro_sotecnica",
+            "source_bairro_reopening"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Eldre bygningsmasse, pombalinsk treverk, kjellere og arkitektonisk fagkunnskap.",
+            "sourceIds": [
+              "source_bairro_nla",
+              "source_bairro_era"
+            ]
+          },
+          {
+            "statement": "Omtrent 3 000 m² parkett ifølge prosjektleverandøren, samt håndverks- og tekniske tjenester.",
+            "sourceIds": [
+              "source_bairro_parquet",
+              "source_bairro_sotecnica",
+              "source_bairro_chiado"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Ombygging og utvidelse av flere eldre bygg, med hotell- og serveringstjenester.",
+          "sourceIds": [
+            "source_bairro_chiado",
+            "source_bairro_nla",
+            "source_bairro_reopening"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "87 hotellrom oppgitt i 2019-omtalen, restaurert kvartal med fire bygninger i lokal stedspresentasjon.",
+            "sourceIds": [
+              "source_bairro_reopening",
+              "source_bairro_chiado"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Oppgitt romvolum og leverandørarbeider viser avgrensede innsats- og kapasitetsindikatorer, ikke netto verdiskaping.",
+          "sourceIds": [
+            "source_bairro_reopening",
+            "source_bairro_parquet"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_byhistorisk_naeringsanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "2005 åpning, 2019 utvidelse, 87 rom i den samtidige omtalen, ca. 3000 m² parkett hos leverandøren.",
+        "unit": "hendelser, rom og areal; ulike mål",
+        "period": "2005–2026 (2019-tall datert)",
+        "comparability": "Prosjektpresentasjon og arkeologisk undersøkelse sammenholdes med datert omtale og egne leverandøropplysninger.",
+        "dataLimitations": "Ingen konsistent tidsserie for rombelegg, omsetning, ansatte, lønn eller leiepriser.",
+        "sourceIds": [
+          "source_bairro_chiado",
+          "source_bairro_nla",
+          "source_bairro_era",
+          "source_bairro_sotecnica",
+          "source_bairro_parquet",
+          "source_bairro_reopening"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Hotellvirksomheten bestilte arkeologisk undersøkelse og ombygging; komplett eier-/kontraktsstruktur ikke dokumentert.",
+        "laborPosition": "Arkitekter, arkeologer, håndverkere og teknisk drift dokumentert; servicearbeid, lønn og organisering ikke tallfestet.",
+        "beneficiaries": [
+          "Hotellgjester får overnatting og tjenester.",
+          "Leverandører og operatør deltar i kommersiell aktivitet, uten tallfestet resultat."
+        ],
+        "costRiskBearers": [
+          "Investering, restaurerings- og vedlikeholdskostnader ikke tallfestet."
+        ],
+        "sourceIds": [
+          "source_bairro_chiado",
+          "source_bairro_nla",
+          "source_bairro_era",
+          "source_bairro_sotecnica",
+          "source_bairro_parquet",
+          "source_bairro_reopening"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Eldre konstruksjoner, tekniske krav og arkeologiske undersøkelser knytter ombyggingsarbeidet til dokumenterte prosjektbegrensninger.",
+          "sourceIds": [
+            "source_bairro_nla",
+            "source_bairro_era"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen målte fortrengnings-, boligmarkeds- eller utslippsvirkninger for dette hotellet; ikke utledet av oppgitt romvolum."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Forskjellige bygningsfaser og funksjoner sammenholdes med åpning og utvidelse; romtall og gulvareal har ulike måleenheter.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kildene dokumenterer ombygging til kommersiell tjenesteyting, men ikke nettoeffekten på turisme, bymiljø eller inntekter.",
+        "alternativeExplanations": [
+          "Beliggenhet, design, bygningsvern og hotellservice kan virke sammen; kausale virkninger ikke isolert."
+        ],
+        "uncertainty": "Ingen fullstendig økonomisk historikk eller bruker-/arbeidsmåling; arkeologenes eldste mur er usikker.",
+        "sourceIds": [
+          "source_bairro_chiado",
+          "source_bairro_nla",
+          "source_bairro_era",
+          "source_bairro_sotecnica",
+          "source_bairro_parquet",
+          "source_bairro_reopening"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "e-Chiado beskriver hotellkvartalet med fire rehabiliterte bygg og tilknyttede tjenestefunksjoner.",
+    "originalEconomicRoleRelationship": "Eldre bygningsmasse er omformet til hotell gjennom dokumentert rehabilitering og utvidelse.",
+    "checkedAt": "2026-12-31",
+    "sourceIds": [
+      "source_bairro_chiado",
+      "source_bairro_sotecnica",
+      "source_bairro_parquet"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Avgrenset kildebelagt stedstekst og quiz-readiness, ingen aktiv quizendring."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Stedets dokumenterte bygg- og næringsfaser vurdert; ingen eksisterende stedsspesifikk Story og ingen ny aktiv kronologi eller Story."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv kronologi eller Story."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Kildebelegg, presise avgrensninger og klart skille mellom historisk kapital, restaurering og hotellservice. GPS, kart og adgang uendret."
+  }
+}
