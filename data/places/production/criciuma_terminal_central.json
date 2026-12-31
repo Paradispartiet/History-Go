@@ -19,8 +19,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "4081555eab23d71e2cb757cea6280487930618aa6c4935268f506decacb0fa6e",
-    "popupDesc": "bb39db6919b4093eaf85e732197eccd29cd50837152af19b35ba67434f01d366"
+    "desc": "9d0813994d7bc3c5d5923780e4e108b6ba1a2053fd03f8e99f4132e021ddfcd7",
+    "popupDesc": "0f38525b4741deadacdf9e7ccb28de391c366c0144db4fcbe9e14574df98b025"
   },
   "claims": [
     {
@@ -154,6 +154,90 @@
       "claimKind": "ordinary",
       "evidenceMode": "explicit",
       "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_criciuma_terminal_central_v2_earlybus",
+      "claim": "Mobilitetsdiagnose2023 PDF159: busser var i drift ca1960 med endepunkter i tidligere togstasjon, vans i områder mindre dekket.",
+      "sourceUrl": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=159",
+      "sourceLocation": "Diagnóstico e Prognóstico da Mobilidade p159.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_criciuma_terminal_central_v2_transformation",
+      "claim": "Müller/Loch2004 beskriver tidligere Ângelo Guidi-terminal og ombygging1995 på tidligere stasjonsområde.",
+      "sourceUrl": "https://ojs.sites.ufsc.br/index.php/cobrac/article/download/9664/8159/36367#page=7",
+      "sourceLocation": "COBRAC2004 PDF7, seção 4.3.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_criciuma_terminal_central_v2_integration",
+      "claim": "Mobilitetsdiagnose2023 beskriver alimentadoras, expressa og troncal; datert rapport, ikke dagens ruteinstruks.",
+      "sourceUrl": "https://planodiretor.criciuma.sc.gov.br/pdf/REV00-Diagnostico-e-Prognostico-da-Mobilidade.pdf#page=160",
+      "sourceLocation": "Diagnóstico e Prognóstico da Mobilidade pp160–161.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_criciuma_terminal_central_v2_rodoviario",
+      "claim": "Kommunal plano diretor2023 conclusivo p7 beskriver separat Rodoviário fra1976 for interurbane reiser.",
+      "sourceUrl": "https://planodiretor.criciuma.sc.gov.br/pdf/20230809100359TEXTO-CONCLUSIVO-A-PARTIR-DOS-LEVANTAMENTOS-2023-03-08-23.pdf#page=6",
+      "sourceLocation": "Texto conclusivo dos levantamentos pp6–7.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_criciuma_terminal_central_v2_conservation",
+      "claim": "4oito2025 omtaler Reddig, Milak, Ghizzo og samarbeid; datert igangsatt/planlagt undersøkelse, ikke ferdig restaurering.",
+      "sourceUrl": "https://www.4oito.com.br/noticia/com-voluntarios-unesc-restaurara-obra-de-arte-no-terminal-cental-79261",
+      "sourceLocation": "Com voluntários, Unesc restaurará obra de arte no Terminal Cental, 2025.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_criciuma_terminal_central_v2_commission",
+      "claim": "4oito2025 oppgir kommunal bestilling gjennom Codepla, Fábio Carpes, under terminalarbeidene.",
+      "sourceUrl": "https://www.4oito.com.br/noticia/com-voluntarios-unesc-restaurara-obra-de-arte-no-terminal-cental-79261",
+      "sourceLocation": "Reportasje 2025, avsnitt om bestillingen.",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_criciuma_terminal_central_v2_demand",
+      "claim": "Kommunalt mobilitetsgrunnlag 2023 pp6–7 oppgir historiske passasjertall for hele kommunale bussnettet, 48k2008,34k2019,9.9k2020 og 26% forskjell2022 vs2019. Ikke terminalspesifikt eller dagens tall.",
+      "sourceUrl": "https://planodiretor.criciuma.sc.gov.br/pdf/20230809100359TEXTO-CONCLUSIVO-A-PARTIR-DOS-LEVANTAMENTOS-2023-03-08-23.pdf#page=6",
+      "sourceLocation": "Texto conclusivo dos levantamentos pp6–7.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
     }
   ],
   "sentenceCoverage": {
@@ -170,6 +254,12 @@
           "claim_criciuma_terminal_central_nett",
           "claim_criciuma_terminal_central_panel",
           "claim_criciuma_terminal_central_motiv"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_criciuma_terminal_central_v2_transformation"
         ]
       }
     ],
@@ -195,64 +285,142 @@
       {
         "sentence": 4,
         "claimIds": [
-          "claim_criciuma_terminal_central_panel",
-          "claim_criciuma_terminal_central_motiv"
+          "claim_criciuma_terminal_central_v2_earlybus"
         ]
       },
       {
         "sentence": 5,
         "claimIds": [
-          "claim_criciuma_terminal_central_panel",
-          "claim_criciuma_terminal_central_uenighet"
+          "claim_criciuma_terminal_central_v2_earlybus"
         ]
       },
       {
         "sentence": 6,
         "claimIds": [
-          "claim_criciuma_terminal_central_uenighet"
+          "claim_criciuma_terminal_central_v2_transformation"
         ]
       },
       {
         "sentence": 7,
         "claimIds": [
-          "claim_criciuma_terminal_central_vern"
+          "claim_criciuma_terminal_central_v2_integration"
         ]
       },
       {
         "sentence": 8,
+        "claimIds": [
+          "claim_criciuma_terminal_central_v2_rodoviario"
+        ]
+      },
+      {
+        "sentence": 9,
+        "claimIds": [
+          "claim_criciuma_terminal_central_panel",
+          "claim_criciuma_terminal_central_motiv"
+        ]
+      },
+      {
+        "sentence": 10,
+        "claimIds": [
+          "claim_criciuma_terminal_central_panel",
+          "claim_criciuma_terminal_central_uenighet"
+        ]
+      },
+      {
+        "sentence": 11,
+        "claimIds": [
+          "claim_criciuma_terminal_central_uenighet"
+        ]
+      },
+      {
+        "sentence": 12,
+        "claimIds": [
+          "claim_criciuma_terminal_central_vern"
+        ]
+      },
+      {
+        "sentence": 13,
         "claimIds": [
           "claim_criciuma_terminal_central_tilsyn",
           "claim_criciuma_terminal_central_kontrakt"
         ]
       },
       {
-        "sentence": 9,
+        "sentence": 14,
         "claimIds": [
           "claim_criciuma_terminal_central_kontrakt"
         ]
       },
       {
-        "sentence": 10,
+        "sentence": 15,
+        "claimIds": [
+          "claim_criciuma_terminal_central_v2_conservation"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_criciuma_terminal_central_v2_conservation"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_criciuma_terminal_central_v2_commission"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_criciuma_terminal_central_v2_conservation"
+        ]
+      },
+      {
+        "sentence": 19,
         "claimIds": [
           "claim_criciuma_terminal_central_kort"
         ]
       },
       {
-        "sentence": 11,
+        "sentence": 20,
         "claimIds": [
           "claim_criciuma_terminal_central_rulle"
         ]
       },
       {
-        "sentence": 12,
+        "sentence": 21,
         "claimIds": [
           "claim_criciuma_terminal_central_motiv"
         ]
       },
       {
-        "sentence": 13,
+        "sentence": 22,
         "claimIds": [
           "claim_criciuma_terminal_central_punkt"
+        ]
+      },
+      {
+        "sentence": 23,
+        "claimIds": [
+          "claim_criciuma_terminal_central_v2_demand"
+        ]
+      },
+      {
+        "sentence": 24,
+        "claimIds": [
+          "claim_criciuma_terminal_central_v2_demand"
+        ]
+      },
+      {
+        "sentence": 25,
+        "claimIds": [
+          "claim_criciuma_terminal_central_v2_demand"
+        ]
+      },
+      {
+        "sentence": 26,
+        "claimIds": [
+          "claim_criciuma_terminal_central_v2_demand"
         ]
       }
     ]
@@ -260,16 +428,16 @@
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-27",
+      "reviewedAt": "2026-12-31",
       "reviewer": "Dot",
-      "notes": "Terminalåpning, panelopplysning, vern, tilsyn og kontraktsutdrag holdt atskilt. Redaksjonell revisjon 27.12: verifisert mot eksisterende godkjente claim-tekster og kildeplasseringer; ingen ny ekstern faktadatering eller endrede claims. Setningskoblingene er fornyet."
+      "notes": "Terminalåpning, panelopplysning, vern, tilsyn og kontraktsutdrag holdt atskilt. Redaksjonell revisjon 27.12: verifisert mot eksisterende godkjente claim-tekster og kildeplasseringer; ingen ny ekstern faktadatering eller endrede claims. Setningskoblingene er fornyet. Tillegg 01.01: mobilitetsdiagnose2023, Müller/Loch2004, kommunal tekstkonklusjon2023, 4oito2025. Ikke dagsaktuell rute, adgang eller GPS."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-27",
+      "reviewedAt": "2026-12-31",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Viser betydningen av bussbytte, kunsten og billettsystemet. Ingen påstand om dagens gangrute. Revisjon 27.12: Samler terminalens transporthistorie, reisehverdagen og den konkrete keramikkunsten i samme stedshistorie. Bevarer quiz-readiness, identitet og kildeavgrensninger."
+      "notes": "Viser betydningen av bussbytte, kunsten og billettsystemet. Ingen påstand om dagens gangrute. Revisjon 27.12: Samler terminalens transporthistorie, reisehverdagen og den konkrete keramikkunsten i samme stedshistorie. Bevarer quiz-readiness, identitet og kildeavgrensninger. Utvidet NB/PT med transporthistorie og kunstbevaring. Ingen tilgangsendring. Ingen nye fakta utover kildekontrollerte claims. Eksisterende kartplassering, GPS, fysisk sperre og bilde/quiz uendret."
     }
   },
   "quizReadiness": {
@@ -369,10 +537,10 @@
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-17",
+    "sourceVerifiedAt": "2026-12-31",
     "claimsVerified": {
-      "verified": 11,
-      "total": 11
+      "verified": 18,
+      "total": 18
     },
     "factualReview": "passed",
     "editorialReview": "passed",
