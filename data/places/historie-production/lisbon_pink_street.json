@@ -1,0 +1,357 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_pink_street",
+  "placeFile": "data/places/subkultur/europe/portugal/lisbon/places_lisbon_subkultur/lisbon_pink_street.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Rua Nova do Carvalho i Cais do Sodré har en historisk havnetilknyttet nattøkonomi og et dokumentert skifte til rosa gågate og markedsført kultur- og natteliv, med ulike vilkår for arbeid og sosial tilhørighet.",
+    "placeRelationType": "historical_landscape",
+    "placeRelationStatement": "Den konkrete gatestrekningen og dens dokumenterte nattlige bruk; ikke hele Cais do Sodré, alle nattarbeidere eller en fysisk innsjekkingsplass.",
+    "temporalScope": {
+      "start": "tidlig 1900-tall",
+      "end": "2020",
+      "precision": "period",
+      "rationale": "Historisk havnearbeid, gatens prosjektfaser 2011–2013 og nyere feltstudie med aktuell institusjonell presentasjon."
+    },
+    "sourceIds": [
+      "source_pink_architect",
+      "source_pink_apap",
+      "source_pink_ethnography",
+      "source_pink_current"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_minoritetshistorie",
+      "siteSpecificRationale": "Studien av historisk havnearbeid og sexarbeid, samt feltobservasjoner av nyankomne uformelle selgere og ulike vilkår for lokale brukere, belyser arbeid, status, stigmatisering og tilhørighet. Kildene avgrenser konkrete miljøer og dokumenterer ikke etniske grupper som helhet eller nåværende status.",
+      "caseIds": [
+        "case_pink_harbour_belonging",
+        "case_pink_night_governance"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_pink_architect",
+      "url": "https://joseadriao.com/portfolio/rua-cor-de-rosa/",
+      "sourceLocation": "José Adrião Arquitectos, Rua Cor-de-Rosa: desember 2011, 2012 prosjekt, 2013 verk, foreslått gateplan og informasjonspaneler.",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Arkitektens egen prosjektside, direkte HTTP200; kildekvittering SHA1491d571ad890b58fbf5fa889393b2fec6551d9b34a7b805782a695c976ffe9b.",
+      "limitations": "Prosjektets egen fremstilling beskriver formål og forslag, ikke uavhengig kontroll av utført detaljutforming eller dagens adgang."
+    },
+    {
+      "id": "source_pink_apap",
+      "url": "https://apap.pt/wp-content/uploads/2017/09/2013_09.pdf#page=7",
+      "sourceLocation": "APAP 2013, José Adrião, Rua Cor-de-Rosa, PDF-side 7 / trykt side 12: sjøfolk, barer, midlertidig maling, konkurransevilkår.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Fagforeningspublikasjon med arkitektens prosjekttekst fra 2013; direkte PDF HTTP200, SHA80d9bfc6636a5dc7b85447683368aa0fcbac47464c42e2697d9f7544d04b3ef4.",
+      "limitations": "Arkitekten er også opphav til prosjektets nettside; de to er ikke uavhengige vitner. Beskriver historisk prosjekt, ikke alle arbeider, beboere eller dagens bruk."
+    },
+    {
+      "id": "source_pink_ethnography",
+      "url": "https://scielo.pt/scielo.php?pid=S0872-83802020000200039&script=sci_arttext",
+      "sourceLocation": "Jordi Nofre og João C. Martins, Liminal governance in the Lisbon night, Forum Sociológico 37 (2020), DOI 10.4000/sociologico.9266; historisk kontekst, figur 3 og avsnitt om utelivsstyring og feltarbeid.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "retrospective",
+      "provenance": "Fagartikkel i SciELO, direkte HTTP200; ny kontroll SHA d5507ffe685375468ff76d4599e6f52afaeae7eb95ac5073c37a8a233a9a523b.",
+      "limitations": "Feltstudie og historisk analyse av Cais do Sodré, ikke full folketelling eller representative data for hver gate. Ingen generalisering om etnisitet, migrasjonsstatus, lovlighet eller nåværende deltakerpraksis."
+    },
+    {
+      "id": "source_pink_current",
+      "url": "https://www.visitlisboa.com/pt-pt/locais/rua-cor-de-rosa-rua-nova-do-carvalho",
+      "sourceLocation": "Visit Lisboa, Rua Cor de Rosa / Rua Nova do Carvalho: eksisterende navngitt gate og kontekst i Cais do Sodré.",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Destinasjonsorganisasjonens aktuelle stedsside, direkte HTTP200; SHA c1a2c3ad35e69e5cda4bb5c92a2d5b1d011f655096cc9ebf2411d6ed809604fd.",
+      "limitations": "Reiselivsbeskrivelse er et uttrykk for dagens presentasjon, ikke nøytral sosialhistorie, byggeteknisk tilstand eller kontrollert fysisk adgang."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_pink_harbour_belonging",
+      "claim": "Arbeid og tilhørighet ved Rua Nova do Carvalho skiftet fra havnetilknyttet nattøkonomi til et markedsført kultur- og nattelivsmiljø, med ulike vilkår for gruppene som brukte gaten.",
+      "temporalSequence": {
+        "scope": {
+          "start": "tidlig 1900-tall",
+          "end": "2020",
+          "precision": "period",
+          "rationale": "Havnehandel, sjøfolk, nattarbeid, ombruk og forskningspublisering."
+        },
+        "startPoint": "Maritime virksomheter og serveringssteder etableres i Cais do Sodré.",
+        "endPoint": "Feltarbeid og artikkel 2020 drøfter nattøkonomi og endret sosial bruk.",
+        "breaks": [
+          "Sjøfolks bruk av rimeligere barer dokumentert på 1930- og 1940-tallet.",
+          "Kulturelle møtesteder fra 1970-tallet.",
+          "Pensão Amor ombruksprosjekt i 2011 og endret publikum."
+        ],
+        "continuities": [
+          "Fysisk gate og nærhet til det tidligere havnestrøket; nattøkonomi og sosial møteplass i forskjellige former."
+        ],
+        "sourceIds": [
+          "source_pink_apap",
+          "source_pink_ethnography"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Sjøfolk og arbeidere ved havna",
+          "roleOrInterest": "Brukte rimeligere serveringssteder i sidegatene.",
+          "powerPosition": "Kundebruk og arbeid, men ikke styring av eiendommene.",
+          "sourceIds": [
+            "source_pink_ethnography",
+            "source_pink_apap"
+          ]
+        },
+        {
+          "name": "Personer i sexarbeid og nattøkonomi",
+          "roleOrInterest": "Arbeid og livsgrunnlag i historisk nattmiljø.",
+          "powerPosition": "Ulik sosial og økonomisk stilling; individenes egne stemmer er sjelden dokumentert.",
+          "sourceIds": [
+            "source_pink_apap",
+            "source_pink_ethnography"
+          ]
+        },
+        {
+          "name": "Drivere av barer og kultursteder",
+          "roleOrInterest": "Utviklet program, lokaler og ny kundekrets.",
+          "powerPosition": "Råder over kommersielle lokaler og programmering, ikke byen som helhet.",
+          "sourceIds": [
+            "source_pink_apap",
+            "source_pink_ethnography"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Det tidlige nattarbeidet var del av en stigmatisert havneøkonomi; senere ombruk gjorde deler av denne historien til et kommersielt kulturuttrykk, uten at kildene gir ensartet selvrepresentasjon fra alle som arbeidet der.",
+        "sourceIds": [
+          "source_pink_apap",
+          "source_pink_ethnography"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_pink_apap",
+          "source_pink_ethnography"
+        ],
+        "comparison": "Arkitektens samtidige fagtekst beskriver havneby- og nattestetikk som utgangspunkt for omforming; forskerne undersøker endret økonomi, publikum og tilhørighet gjennom historisk analyse og feltarbeid.",
+        "contradictionsOrSilences": "Kildene gir ikke samlet selvbiografisk dokumentasjon fra sexarbeidere, sjøfolk eller migranter; designhistorien og forskernes problemstillinger er forskjellige.",
+        "conclusionLimits": "Beskriv konkrete dokumenterte arbeidsmiljøer og endringer; ikke behandle dem som en ensartet etnisk gruppe eller anslå representativ befolkningssammensetning."
+      },
+      "comparativeScale": {
+        "localFinding": "Den tidligere havnegaten fikk et nytt kommersielt og kulturelt preg, samtidig som enkelte spor av det gamle nattmiljøet forble synlige.",
+        "widerContext": "Studien setter Cais do Sodré i en europeisk kontekst av utvidet turist- og utelivsøkonomi, men sammenligningen er ikke en rangering.",
+        "scale": "european",
+        "sourceIds": [
+          "source_pink_apap",
+          "source_pink_ethnography"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Havnetilknytning, endrede lokaler, kulturprogram og senere markedsføring er dokumenterte medvirkende forhold; ingen enkeltfaktor er isolert som full forklaring.",
+        "alternativeExplanations": [
+          "Kommersiell ombruk, kommunal politikk og endrede publikumsbehov kan ha virket sammen."
+        ],
+        "uncertainty": "Uklart hvordan hvert enkelt yrkesmiljø opplevde endringen; ingen individuell status eller nåværende fysisk adgang utledes.",
+        "sourceIds": [
+          "source_pink_apap",
+          "source_pink_ethnography"
+        ]
+      }
+    },
+    {
+      "id": "case_pink_night_governance",
+      "claim": "Gateomformingen fra 2011–2013 synliggjorde forhandlinger om nattlig byrom, arbeid og tilhørighet; dokumentert feltarbeid belyser ujevne vilkår for beboere, nye selgere og kommersielle aktører.",
+      "temporalSequence": {
+        "scope": {
+          "start": "2010",
+          "end": "2020",
+          "precision": "period",
+          "rationale": "Kommunal støtte, gågate, midlertidig farge, konkurranse, senere samarbeid og feltstudie."
+        },
+        "startPoint": "Forskerne daterer kommunal støtte til private initiativ tidlig i 2010.",
+        "endPoint": "2020-artikkelen beskriver beboerprotester, endret publikum og uformell nattøkonomi.",
+        "breaks": [
+          "November 2011 gågate; desember 2011 midlertidig rosa maling.",
+          "Mai 2012 idékonkurranse; 2013 videre samarbeid og omforming.",
+          "Forskerne dokumenterer etterfølgende turisme- og støydebatt."
+        ],
+        "continuities": [
+          "Gaten er fortsatt en navngitt møteplass med natteliv i Cais do Sodré; kildene beskriver skiftende interesser mellom arbeid, fritid og bolig."
+        ],
+        "sourceIds": [
+          "source_pink_architect",
+          "source_pink_apap",
+          "source_pink_ethnography",
+          "source_pink_current"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Associação Cais do Sodré og lokale drivere",
+          "roleOrInterest": "Etterspurte re-kvalifisering og nye muligheter for blandet gatebruk.",
+          "powerPosition": "Organisasjon bak idékonkurranse og kommersiell aktør i prosjektet.",
+          "sourceIds": [
+            "source_pink_architect",
+            "source_pink_apap",
+            "source_pink_ethnography"
+          ]
+        },
+        {
+          "name": "José Adrião Arquitectos",
+          "roleOrInterest": "Utformet gateprosjekt og forslag til sammenhengende underlag og informasjonspaneler.",
+          "powerPosition": "Profesjonell prosjektutforming; forslag er ikke as-built bevis.",
+          "sourceIds": [
+            "source_pink_architect",
+            "source_pink_apap"
+          ]
+        },
+        {
+          "name": "Kommunen i Lisboa",
+          "roleOrInterest": "Støttet private initiativ og deltok i videre omforming.",
+          "powerPosition": "Planlegging og offentlig regulering.",
+          "sourceIds": [
+            "source_pink_ethnography"
+          ]
+        },
+        {
+          "name": "Beboere og lokale brukere",
+          "roleOrInterest": "Dokumenterte støy- og nærmiljøbekymringer, blant annet gjennom Aqui Mora Gente.",
+          "powerPosition": "Sosial deltakelse og protest, men ulike posisjoner og ressurser.",
+          "sourceIds": [
+            "source_pink_ethnography"
+          ]
+        },
+        {
+          "name": "Uformelle selgere, blant dem nyankomne som forskerne observerte",
+          "roleOrInterest": "Inntekt gjennom gatehandel i nattøkonomien, slik feltarbeidet beskrev det.",
+          "powerPosition": "Usikker økonomisk stilling i de observerte situasjonene; ingen allmenn påstand om opprinnelse eller rettslig status.",
+          "sourceIds": [
+            "source_pink_ethnography"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Konkurranseprogrammet etterspurte sameksistens mellom bolig, handel og uteliv; feltarbeidet beskriver protester over støy og forsøpling, endret kundekrets og uformelt arbeid. Dette belyser ulikt handlingsrom uten å tilskrive hele grupper samme erfaring.",
+        "sourceIds": [
+          "source_pink_apap",
+          "source_pink_ethnography"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_pink_architect",
+          "source_pink_apap",
+          "source_pink_ethnography",
+          "source_pink_current"
+        ],
+        "comparison": "Arkitektens egen prosjekttekst dokumenterer den midlertidige desembermalingen og 2012-planen; feltstudien daterer gågate i november 2011 og fornyet partnerskap i september 2013 og undersøker senere sosiale spenninger. Turismesiden viser en aktuell positiv presentasjon.",
+        "contradictionsOrSilences": "Første maling og senere partnerskap er faser, ikke nødvendigvis motstridende datoer. Arkitekten kan ikke bekrefte alle sosiale virkninger, og forskerne kartlegger ikke hvert individ. Turismekilden sier lite om nattarbeideres vilkår.",
+        "conclusionLimits": "Skille prosjektforslag fra observert bruk, konkrete feltobservasjoner fra befolkningsdata, digital stedbeskrivelse fra besøksadgang."
+      },
+      "comparativeScale": {
+        "localFinding": "Rua Nova do Carvalho ble omformet til et gjenkjennelig fargepreget byrom, med dokumentert debatt om nattbruk og tilhørighet.",
+        "widerContext": "Forskerne sammenholder utelivskommercialisering og reguleringsproblemer i europeiske turistbyer; påstandene gjelder Cais do Sodré-feltarbeidet.",
+        "scale": "european",
+        "sourceIds": [
+          "source_pink_apap",
+          "source_pink_ethnography",
+          "source_pink_current"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Feltarbeidet beskriver samtidige endringer i turisme, regulering og kommersielt natteliv; det dokumenterer sosiale spenninger, men isolerer ikke fargens kausale effekt på den enkelte arbeidstaker eller beboer.",
+        "alternativeExplanations": [
+          "Turistvekst, endret eiendoms- og serveringsøkonomi, åpningstidsregulering og investeringer kan gi ulike forklaringer."
+        ],
+        "uncertainty": "Uformell gatehandel er beskrevet i feltarbeidet; vi utleder ikke nåværende lovlighet, statsborgerskap, etnisitet eller sikkerhetsforhold.",
+        "sourceIds": [
+          "source_pink_apap",
+          "source_pink_ethnography"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Rua Nova do Carvalho er identifisert i den aktuelle Visit Lisboa-oppføringen som Rua Cor de Rosa, et byrom der reiselivspresentasjonen vektlegger eksisterende havnebarer og natteliv.",
+    "originalSiteRelationship": "Den navngitte gaten i Cais do Sodré er den dokumenterte historiske strekningen; kilder beskriver endret bruk og gateprosjekt, ikke eksakt besøksinngang, GPS eller nåværende drift ved enkelte lokaler.",
+    "sourceIds": [
+      "source_pink_architect",
+      "source_pink_apap",
+      "source_pink_ethnography",
+      "source_pink_current"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz eller quizåpning; 19 kildebelagte redaksjonelle readiness-spørsmål, ikke publisert spørsmålsbank."
+  },
+  "chronologyStories": {
+    "status": "N/A",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID, år, type og stedskobling bevart, fortellingen oppdatert med nye kontrollerte kilder. Eksisterende epoke/stedsindeks kontrollert; ingen ny aktiv kronologi eller ny Story-ID."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].temporalSequence",
+        "caseRealizations[1].temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].actors",
+        "caseRealizations[1].conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations[0].sourceComparison",
+        "caseRealizations[1].sourceComparison",
+        "caseRealizations[1].causationAndUncertainty"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz eller quizåpning; 19 kildebelagte redaksjonelle readiness-spørsmål, ikke publisert spørsmålsbank."
+    },
+    "H": {
+      "status": "N/A",
+      "rationale": "Eksisterende Story-ID, år, type og stedskobling bevart, fortellingen oppdatert med nye kontrollerte kilder. Eksisterende epoke/stedsindeks kontrollert; ingen ny aktiv kronologi eller ny Story-ID."
+    }
+  },
+  "review": {
+    "reviewer": "History Go – redaksjonell kildekontroll",
+    "reviewedAt": "2026-12-31",
+    "notes": "To emnespesifikke case; 19 tekstclaims, 19 readiness og faktisk kildekontroll av arkitekt, APAP, feltstudie og gjeldende Visit Lisboa-navn. Kildene er avgrenset i tid, sted og grupper. Ingen GPS, fysisk adgang, aktiv quiz eller ny kronologi."
+  }
+}
