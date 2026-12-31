@@ -17,9 +17,10 @@ Dette er et innholdstillegg for Criciúma; eksisterende globale kvalitetsporter 
 
 ## Sted-for-sted oppfølging
 
-Kartikonstatus skal kunne kontrolleres for samtlige 50 kanoniske Criciúma-eiere, også steder som ikke er digitalt åpnet. Den skrivebeskyttede rapporten skiller tekst-workcard, digitalt scope, koordinatstatus, registrert artwork, gjennomgått filhash og fysisk sperre. Den er **ikke** en test av faktisk kart- eller PlaceCard-visning, og endrer ikke den globale produksjonsporten.
+Kartikonstatus skal kunne kontrolleres for samtlige 51 kanoniske Criciúma-eiere, også steder som ikke er digitalt åpnet. Den skrivebeskyttede rapporten skiller tekst-workcard, digitalt scope, koordinatstatus, registrert artwork, gjennomgått filhash og fysisk sperre. Den er **ikke** en test av faktisk kart- eller PlaceCard-visning, og endrer ikke den globale produksjonsporten.
 
-- [Sted-for-sted-øyeblikksbilde 27.12.2026](../reports/criciuma-map-icon-checklist-2026-12-27.md)
+- [Samlet sted-for-sted-kvalitetskontroll 01.01.2027](../reports/criciuma-full-checklist-2027-01-01.md) (51 eiere, 43 digitalt åpne, 8 stengt; tekst, språk, bilder, quiz, Knowledge, kartmotiv og sperrer).
+- [Sted-for-sted-øyeblikksbilde 27.12.2026](../reports/criciuma-map-icon-checklist-2026-12-27.md) (historisk øyeblikksbilde før museumsdelingen).
 - Hent gjeldende maskinlesbar sjekkliste fra repo-roten: `node scripts/audit-criciuma-map-icon-checklist.mjs`
 - Kontroller rapportens kontrakt: `node --test tests/criciuma-map-icon-checklist.test.mjs`
 
