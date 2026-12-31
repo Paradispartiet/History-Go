@@ -65,3 +65,10 @@
 .hg-explore-directory .hg-collector-card progress {margin-top:auto;}
 @media(max-width:520px){.hg-directory-groups{gap:.35rem}.hg-directory-groups button{font-size:.8rem;padding:.45rem .7rem}.hg-explore-directory .hg-collector-cover{height:92px}}
 @media(prefers-reduced-motion:reduce){.hg-explore-directory .hg-collector-card{transition:none}}
+
+/* Editorial reading collections do not participate in visit progress or map filters. */
+[data-paradisavisa-collection][hidden] {display:none!important;}
+[data-paradisavisa-collection] {margin-block:1rem;min-height:0;cursor:default;}
+[data-paradisavisa-collection] summary {font-weight:700;cursor:pointer;}
+[data-paradisavisa-collection] ul {padding-inline-start:1.4rem;line-height:1.6;}
+[data-paradisavisa-collection] a {color:inherit;text-decoration:underline;}
