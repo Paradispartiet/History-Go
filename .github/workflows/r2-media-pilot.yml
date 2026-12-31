@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'scripts/r2-media-pilot.py'
+      - 'scripts/r2-capacity-preflight.py'
+      - 'tests/test_r2_capacity_preflight.py'
+      - 'docs/R2_CAPACITY_RECOVERY_20261227.md'
       - 'docs/R2_KUNST_SUBSET_REVIEW_20261215.json'
       - 'docs/R2_KUNST_PUBLIC_DISTRIBUTION_APPROVAL_20261215.json'
       - 'tests/test_r2_kunst_upload_approval.py'
@@ -210,12 +213,19 @@ jobs:
           python3 tests/test_r2_batch15_upload_approval.py
           python3 scripts/r2-badge-preflight.py --inventory-dir "$RUNNER_TEMP" --report "$RUNNER_TEMP/r2-badge-migration-preflight.json"
           git diff --exit-code
+      - name: Repository-wide capacity ledger (no network writes or release authority)
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 tests/test_r2_capacity_preflight.py
+          python3 scripts/r2-capacity-preflight.py --report "$RUNNER_TEMP/r2-capacity-ledger.json"
+          git diff --exit-code
       - uses: actions/upload-artifact@v4
         with:
           name: r2-media-inventory
           path: |
             ${{ runner.temp }}/r2-media-inventory*.json
             ${{ runner.temp }}/r2-badge-migration-preflight.json
+            ${{ runner.temp }}/r2-capacity-ledger.json
   mirror:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.upload && (inputs.category == 'musikk' || inputs.category == 'kunst-originalillustrasjoner' || inputs.category == 'litteratur-undermerker' || inputs.category == 'godkjente-15-20261217')
     needs: inventory
