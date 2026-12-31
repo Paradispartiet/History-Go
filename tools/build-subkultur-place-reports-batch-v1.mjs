@@ -837,30 +837,174 @@ const CASES = [
     outsideLimit: 'NAPHA-reportasjen ble publisert i 2015 og oppdatert i 2024; den gir historisk organisasjonsdybde, men ikke full kontroll av alle nåværende rutiner.'
   },
   {
-    placeId: 'lisbon_fabrica_braco_de_prata',
-    verifiedAt: '2026-08-04',
-    placeFile: 'data/places/subkultur/europe/portugal/lisbon/places_lisbon_subkultur/lisbon_fabrica_braco_de_prata.json',
-    anchorType: 'scene_or_venue',
-    start: '2007',
-    emneIds: ['em_sub_grunnbegreper', 'em_sub_musikkscener'],
-    methodId: 'met_sub_sceneanalyse',
-    milieuUrl: 'https://www.fabricabracodeprata.com/en',
-    milieuLocation: 'Fábrica Braço de Prata; nåværende egenpresentasjon av konsert-, utstillings-, bok- og arrangementsrom',
-    outsideUrl: 'https://lisbonconsortium.com/2026/06/15/fabrica-of-lived-art-practices-a-roundtable-on-art-institutions-and-alternative-economic-models-18-june-2026-1900-at-fabrica-braco-de-prata/',
-    outsideLocation: 'The Lisbon Consortium, rundebord om kunstinstitusjoner og alternative økonomiske modeller ved Fábrica, 18. juni 2026',
-    identity: 'Fábrica Braço de Prata er et flerroms kultursenter i en tidligere industribygning med gjentatt musikk-, kunst-, bok- og samtaleprogram og samarbeidende miljøer.',
-    relationship: 'Stedet tilbyr alternativ kulturproduksjon utenfor de store institusjonene, men drives som privat arena med servering, billetter, programvalg og økonomiske rammer.',
-    claim: 'Vedvarende tverrkunstnerisk program og samarbeidspraksis gjør Fábrica til sceneinfrastruktur; industriestetikk og mange rom alene er ikke subkulturbevis.',
-    practices: ['konserter og tverrkunstneriske forestillinger', 'utstillinger, bokvirksomhet og samtaler', 'verksteder, jamsesjoner og samarbeidende produksjon'],
-    organization: 'Fábrica publiserer program og romfunksjoner, mens Lisbon Consortium undersøker stedet som kunstinstitusjon og arena for alternative økonomiske modeller.',
-    expressions: 'Musikk, litteratur, performance og visuell kunst gir skiftende uttrykk; analysen tillegger ikke alle programdeltakere én identitet.',
-    access: 'Åpningstider, billettsalg, servering og programkuratering styrer adgang, mens enkelte aktiviteter har lavere terskel eller egne deltakerformater.',
-    regulation: 'Privat drift, arrangementsproduksjon, kuratering og økonomi regulerer hvilke miljøer og aktiviteter som får rom.',
-    negotiation: 'De valgte kildene åpner for analyse av alternative driftsmodeller, men dokumenterer ikke en bestemt pågående konflikt eller årsakskjede.',
-    institutionalization: 'En alternativ kulturarena fra 2007 er blitt et omfattende flerromssenter som også diskuteres som kunstinstitusjon og økonomisk modell.',
-    stigmaRisk: '«Alternativ fabrikk» kan bli en romantiserende merkevare som skjuler kommersiell drift, kuratering og ulik adgang til produksjonsrom.',
-    current: 'Fábrica publiserer fortsatt åpningstider og program, og Lisbon Consortium arrangerte i juni 2026 en samtale om stedets institusjonelle praksis.',
-    outsideLimit: 'Lisbon Consortium er en akademisk kulturplattform og arrangementspartner; omtalen gir institusjonell kontroll, men ikke deltakeretnografi.'
+    "placeId": "lisbon_fabrica_braco_de_prata",
+    "verifiedAt": "2026-12-30",
+    "placeFile": "data/places/subkultur/europe/portugal/lisbon/places_lisbon_subkultur/lisbon_fabrica_braco_de_prata.json",
+    "anchorType": "scene_or_venue",
+    "start": "2007",
+    "end": "2026",
+    "identityTemporalPrecision": "period",
+    "emneIds": [
+      "em_sub_grunnbegreper",
+      "em_sub_musikkscener"
+    ],
+    "methodId": "met_sub_sceneanalyse",
+    "milieuUrl": "https://www.fabricabracodeprata.com/fabrica/cronologia",
+    "milieuLocation": "Fábrica Braço de Prata, egen kronologi; bokhandlene (2001–2007), eierskifte 2008, barn, musikkskole, DESARMADA og pandemi.",
+    "milieuTemporal": "mixed",
+    "milieuProvenance": "Direkte lest datert egenhistorikk.",
+    "milieuLimit": "Deltakerorganisasjonens historikk dokumenterer praksis og selvforståelse, men ikke alle besøkendes erfaringer.",
+    "outsideUrl": "https://maislisboa.fcsh.unl.pt/fabrica-braco-de-prata-para-lisboa-ilegalmente/",
+    "outsideLocation": "NOVA FCSH +Lisboa 2018, forskningsformidling om Mariana Reis studie og samtaler med Nuno Nabais.",
+    "outsideSourceType": "reputable_secondary",
+    "outsidePerspective": "research",
+    "outsideTemporal": "historical",
+    "outsideProvenance": "Universitetets forskningsformidling, direkte lest, med intervju og historisk kontekst.",
+    "outsideLimit": "Formidling av forskning og deltakerutsagn i 2018; ikke den fullstendige studien eller dagens juridiske status.",
+    "additionalSources": [
+      {
+        "id": "source_lisbon_fabrica_braco_de_prata_assembly",
+        "url": "https://www.am-lisboa.pt/101000/1/026491%2C062025/index.htm",
+        "sourceLocation": "Assembleia Municipal de Lisboa, 24.06.2025, vedtak om forslag 294/CM/2025, kommunal eiendom og bruksrett.",
+        "sourceType": "official",
+        "perspective": "authority",
+        "verifiedAt": "2026-12-30",
+        "temporalCoverage": "historical",
+        "provenance": "Direkte lest kommunalt vedtaksreferat.",
+        "limitations": "Dokumenterer vedtaket, ikke signeringsdato, faktisk adgang eller alle kontraktsvilkår."
+      },
+      {
+        "id": "source_lisbon_fabrica_braco_de_prata_anniversary",
+        "url": "https://www.fabricabracodeprata.com/fabrica/publicacoes/19-anos",
+        "sourceLocation": "Nuno Nabais, Fábrica, 19-årsjubileumsomtale 2026: kontrakt for bruksrett signert august 2025.",
+        "sourceType": "participant_archive",
+        "perspective": "participant",
+        "verifiedAt": "2026-12-30",
+        "temporalCoverage": "mixed",
+        "provenance": "Direkte lest publikasjonsbeskrivelse på organisasjonens nettsted.",
+        "limitations": "Deltakerens jubileumsomtale, ikke kontraktsteksten eller uavhengig bekreftelse på hvert vilkår."
+      }
+    ],
+    "identity": "Fábrica Braço de Prata er et kulturprosjekt fra 2007 som tok i bruk det tidligere administrasjonsbygget i Marvila, med dokumentert bokvirksomhet, sceneprogram, undervisning og publisering.",
+    "relationship": "Kulturprosjektets alternative institusjonsmodell har hatt ulike materielle og juridiske vilkår; det opprinnelige lånet, eierskiftet og den kommunale bruksavtalen i 2025 er særskilte faser.",
+    "placeObjectDistinction": "Administrasjonsbygningen, tidligere industrivirksomhet, kulturforening, bokhandlere og deltakende kulturmiljøer er ulike objekter. Rapporten gjelder ikke hele industrikomplekset.",
+    "temporalRationale": "2007 er den dokumenterte kulturåpningen; den daterte jubileumsomtalen 2026 dokumenterer foreningens tilbakeblikk på avtalen i 2025.",
+    "identitySourceIds": [
+      "source_lisbon_fabrica_braco_de_prata_milieu",
+      "source_lisbon_fabrica_braco_de_prata_outside",
+      "source_lisbon_fabrica_braco_de_prata_assembly",
+      "source_lisbon_fabrica_braco_de_prata_anniversary"
+    ],
+    "topicRationaleByEmne": {
+      "em_sub_grunnbegreper": "Bokhandlenes samarbeid, fysisk rom og endrede bruksrettigheter viser organisering som kulturinfrastruktur, ikke at alle gjester deler identitet.",
+      "em_sub_musikkscener": "Tidslinjen dokumenterer sceneprogram, musikkskolen og et alternativt konsertformat under pandemien."
+    },
+    "claim": "Samarbeidet mellom bokhandlene Eterno Retorno og Ler Devagar i 2007, senere kulturprogram og dokumenterte forhandlinger om bruksrett viser et konkret kulturelt miljøanker.",
+    "actors": [
+      {
+        "name": "Nuno Nabais, Eterno Retorno og Ler Devagar",
+        "roleOrInterest": "Samarbeid om litteratur og kultur; etableringen 2007 er dokumentert.",
+        "positionOrPower": "Bokhandlere og arrangører fikk midlertidig bruksrett og tok ansvar for vedlikehold; Nabais’ syn er et deltakerperspektiv.",
+        "sourceIds": [
+          "source_lisbon_fabrica_braco_de_prata_milieu",
+          "source_lisbon_fabrica_braco_de_prata_outside"
+        ]
+      },
+      {
+        "name": "Fábrica Braço de Prata – Associação Cultural",
+        "roleOrInterest": "Organisering av scene, undervisning og publisering; mottaker av kommunal bruksrett.",
+        "positionOrPower": "Program, økonomi og lokaler reguleres av organisasjonen og avtalene, ikke av alle gjester i fellesskap.",
+        "sourceIds": [
+          "source_lisbon_fabrica_braco_de_prata_milieu",
+          "source_lisbon_fabrica_braco_de_prata_assembly",
+          "source_lisbon_fabrica_braco_de_prata_anniversary"
+        ]
+      },
+      {
+        "name": "Câmara og Assembleia Municipal de Lisboa",
+        "roleOrInterest": "Kommunale eiendoms- og bruksavtalevedtak i 2025.",
+        "positionOrPower": "Offentlige rammesettere for eiendommens bruk; vedtak og avtale må holdes atskilt.",
+        "sourceIds": [
+          "source_lisbon_fabrica_braco_de_prata_assembly",
+          "source_lisbon_fabrica_braco_de_prata_anniversary"
+        ]
+      }
+    ],
+    "practices": [
+      "Bok- og kulturarrangementer i samarbeid mellom navngitte bokhandlere",
+      "Bracinho de Prata og musikkskole som dokumenterte nye aktivitetsformer",
+      "Tidsskriftet DESARMADA og konserter i drive-in-format i 2020"
+    ],
+    "belongingAndParticipation": "Kildene viser samarbeids- og arrangementsformer, ikke representativ dokumentasjon av alle besøkendes tilhørighet.",
+    "organization": "Bokhandlenes samarbeid og vedlikeholdsansvaret er dokumentert historisk; Fábrica-foreningen fikk kommunalt vedtak om bruksrett i 2025.",
+    "expressions": "Litteratur, musikk, undervisning og tidsskriftet DESARMADA er dokumenterte uttrykk; ingen generalisering om alle gjesters politiske identitet.",
+    "expressionSourceIds": [
+      "source_lisbon_fabrica_braco_de_prata_milieu",
+      "source_lisbon_fabrica_braco_de_prata_outside"
+    ],
+    "practicesSourceIds": [
+      "source_lisbon_fabrica_braco_de_prata_milieu",
+      "source_lisbon_fabrica_braco_de_prata_outside"
+    ],
+    "access": "Historiske programformater og bruksavtale er dokumentert; inngang, åpningstider, individuell adgang eller GPS er ikke fastslått.",
+    "regulation": "Låneavtale med vedlikeholdsansvar, eierskifte og kommunal bruksrett regulerer bruken av huset.",
+    "controlSourceIds": [
+      "source_lisbon_fabrica_braco_de_prata_outside",
+      "source_lisbon_fabrica_braco_de_prata_assembly",
+      "source_lisbon_fabrica_braco_de_prata_anniversary"
+    ],
+    "conflictStatus": "documented",
+    "negotiation": "Kildene dokumenterer usikkerhet etter avsluttet opprinnelig avtale i 2008 og en senere kommunal regulering i 2025; ingen påstand om pågående konflikt.",
+    "conflictSourceIds": [
+      "source_lisbon_fabrica_braco_de_prata_milieu",
+      "source_lisbon_fabrica_braco_de_prata_outside",
+      "source_lisbon_fabrica_braco_de_prata_assembly",
+      "source_lisbon_fabrica_braco_de_prata_anniversary"
+    ],
+    "institutionalization": "Fra midlertidig kulturbruk i 2007 til kommunalt vedtak juni 2025 og foreningens daterte bekreftelse på signering august 2025.",
+    "displacementSourceIds": [
+      "source_lisbon_fabrica_braco_de_prata_milieu",
+      "source_lisbon_fabrica_braco_de_prata_outside",
+      "source_lisbon_fabrica_braco_de_prata_assembly",
+      "source_lisbon_fabrica_braco_de_prata_anniversary"
+    ],
+    "spaceSourceIds": [
+      "source_lisbon_fabrica_braco_de_prata_milieu",
+      "source_lisbon_fabrica_braco_de_prata_outside",
+      "source_lisbon_fabrica_braco_de_prata_assembly",
+      "source_lisbon_fabrica_braco_de_prata_anniversary"
+    ],
+    "stigmaRisk": "Romantiser ikke tidligere industribygg som friksjonsfritt alternativ eller tilskriv alle besøkende én politisk identitet.",
+    "privacySafeguard": "Kun navngitte offentlig dokumenterte kulturaktører og organisasjoner; ingen identifisering av gjester eller barn.",
+    "methodObservation": "Kombinerer egenhistorikk, universitetsformidling, kommunalt vedtak og deltakerens daterte jubileumsomtale.",
+    "methodSourceIds": [
+      "source_lisbon_fabrica_braco_de_prata_milieu",
+      "source_lisbon_fabrica_braco_de_prata_outside",
+      "source_lisbon_fabrica_braco_de_prata_assembly",
+      "source_lisbon_fabrica_braco_de_prata_anniversary"
+    ],
+    "changeSourceIds": [
+      "source_lisbon_fabrica_braco_de_prata_milieu",
+      "source_lisbon_fabrica_braco_de_prata_outside",
+      "source_lisbon_fabrica_braco_de_prata_assembly",
+      "source_lisbon_fabrica_braco_de_prata_anniversary"
+    ],
+    "current": "Organisasjonen publiserte i 2026 sin 19-årsjubileumsomtale med tilbakeblikk på bruksavtalen signert august 2025. Dette er dokumentasjon av kulturprosjektets videre historie, ikke verifiserte åpningstider.",
+    "presentSourceIds": [
+      "source_lisbon_fabrica_braco_de_prata_anniversary"
+    ],
+    "presentHistoricalRelationship": "Den daterte jubileumsomtalen bekrefter institusjonens fortsatte selvpresentasjon; aktivitet og fysisk adgang må kontrolleres separat.",
+    "uncertainty": "Kildene beskriver organisering og egenhistorikk, men ikke alle gjestenes erfaringer eller kontraktens eksakte vilkår.",
+    "chronologyStories": {
+      "status": "PASS",
+      "chronologyReviewed": true,
+      "storiesReviewed": true,
+      "rationale": "Stedets kanoniske tekst og eksisterende Story er revidert med kildenes eksplisitte skille mellom bokhandel, åpning, eierskifte, vedtak og signering."
+    },
+    "chronologyEvidenceRefs": [
+      "data/places/subkultur/europe/portugal/lisbon/places_lisbon_subkultur/lisbon_fabrica_braco_de_prata.json",
+      "data/stories/stories_lisbon_fabrica_braco_de_prata.json"
+    ]
   },
   {
     placeId: 'lisbon_musicbox',
