@@ -1,0 +1,27 @@
+name: Ankerbrua og Olaf Ryes plass Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/natur/oslo/places_oslo_natur_akerselvarute/ankerbrua.json'
+      - 'data/places/by/oslo/places/olaf_ryes_plass.json'
+      - 'data/runtime/place-open/ankerbrua.json'
+      - 'data/runtime/place-open/olaf_ryes_plass.json'
+      - 'data/quiz/production_context/by/ankerbrua.json'
+      - 'data/quiz/production_context/by/olaf_ryes_plass.json'
+      - 'tests/ankerbrua-olaf-ryes-fagverk.test.mjs'
+      - '.github/workflows/ankerbrua-olaf-ryes-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/ankerbrua-olaf-ryes-fagverk.test.mjs
