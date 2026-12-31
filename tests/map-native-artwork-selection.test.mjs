@@ -82,3 +82,48 @@ function cases(source) {
 for(const path of ["js/map.ts","js/map.js","dist/web/map.js"]) {
   test(path+" approved native artwork visibility and collision selection",()=>cases(readFileSync(new URL("../"+path,import.meta.url),"utf8")));
 }
+
+// Lisbon's public artwork is source-reviewed and credited; the approved
+// pointer must resolve to the exact reviewed derivative's attribution.
+test("every approved Lisboa illustration resolves its own registered credit", async () => {
+  const registry = JSON.parse(readFileSync(new URL("../data/places/map-logos.json", import.meta.url), "utf8"));
+  const resolverSource = readFileSync(new URL("../js/ui/place-map-logos.js", import.meta.url), "utf8");
+  const window = {};
+  runInNewContext(resolverSource, {
+    window, URL, document: {getElementById: () => null},
+    fetch: async () => ({ok: true, json: async () => registry})
+  });
+  const api = window.HGPlaceMapLogos;
+  await api.load();
+  const lisboa = registry.approved.filter(entry => entry.placeId?.startsWith("lisbon_"));
+  assert.ok(lisboa.length >= 128);
+  for (const entry of lisboa) {
+    const credit = api.getCredit(entry.placeId);
+    assert.equal(api.get(entry.placeId)?.src, entry.src, entry.placeId);
+    assert.ok(credit, "missing credit for " + entry.placeId);
+    assert.equal(credit.src, entry.src, entry.placeId);
+    const variant = [...(registry.intakeVariants ?? []), ...(registry.candidates ?? [])].find(
+      v => v.placeId === entry.placeId && v.src === entry.src
+    );
+    assert.equal(credit.creator, variant.creator.trim(), entry.placeId);
+    assert.equal(credit.license, variant.license, entry.placeId);
+    assert.equal(credit.licenseUrl, variant.licenseUrl ?? null, entry.placeId);
+  }
+});
+
+test("the four repaired Lisboa assets have exact reviewed gold variants", async () => {
+  const { createMapIconTierPolicy } = await import("../js/ui/place-map-icon-tiers.mjs");
+  const tiers = JSON.parse(readFileSync(new URL("../data/places/map-icon-tiers.json", import.meta.url), "utf8"));
+  const registry = JSON.parse(readFileSync(new URL("../data/places/map-logos.json", import.meta.url), "utf8"));
+  const policy = createMapIconTierPolicy(tiers);
+  for (const id of ["lisbon_casa_dos_bicos", "lisbon_elevador_de_santa_justa", "lisbon_padrao_dos_descobrimentos", "lisbon_torre_de_belem"]) {
+    const entry = registry.approved.find(v => v.placeId === id);
+    assert.ok(entry);
+    assert.equal(policy.classify(id, entry.src)?.tier, "gold", id);
+    const exact = tiers.variants.filter(v => v.placeId === id && v.src === entry.src);
+    const reviewed = registry.intakeVariants.find(v => v.placeId === id && v.src === entry.src);
+    assert.equal(exact.length, 1, id);
+    assert.equal(exact[0].gitBlob, reviewed.gitBlob, id);
+    assert.equal(exact[0].sha256, reviewed.sha256, id);
+  }
+});
