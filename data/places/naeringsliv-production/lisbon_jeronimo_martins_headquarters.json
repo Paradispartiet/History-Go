@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_jeronimo_martins_headquarters",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_jeronimo_martins_headquarters.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Fra kjøpmann i Chiado til en organisert matvaredistribusjonskjede: butikkonsept og grossist-/lagerinfrastruktur utvikles parallelt med internasjonal etablering.",
+    "anchorType": "economic_institution",
+    "placeObjectDistinction": "Konsernhistorien og dokumenterte butikk- og distribusjonsledd; registrert Lisboa-adresse er skilt fra historisk Rua Garrett og kontekstfoto Pingo Doce, ikke et bekreftet bygnings- eller besøksanker.",
+    "temporalScope": {
+      "start": "1792 Chiado",
+      "end": "2025 årsrapport, publisert 2026",
+      "precision": "period",
+      "rationale": "Fra handelslokale til matvaredistribusjon, lager og internasjonal kjedeekspansjon; ikke samme fysiske bygning."
+    },
+    "sourceIds": [
+      "source_history",
+      "source_timeline",
+      "source_annual2025",
+      "source_business_geography",
+      "source_slovakia",
+      "source_archive",
+      "source_colombian_ministry"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Historisk handel og butikkdrift, logistikkarbeid og dokumenterte kjeder uten antatt lokal nettoeffekt.",
+      "caseIds": [
+        "case_jeronimo_martins_matvaredistribusjon"
+      ]
+    },
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Azambuja og Voderady viser distribusjonens fysiske ledd; Lisboa registrert adresse er ikke bygningsbevis.",
+      "caseIds": [
+        "case_jeronimo_martins_matvaredistribusjon"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_history",
+      "url": "https://www.jeronimomartins.com/pt/sobre-nos/quem-somos/a-nossa-historia/",
+      "sourceLocation": "A Nossa História: 1792 Chiado, ung galicier.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte 200; selskapets egen historiefortelling.",
+      "limitations": "Ikke kilde for dagens antall land eller eierstruktur."
+    },
+    {
+      "id": "source_timeline",
+      "url": "https://2015inthegroup.jeronimomartins.com/pt/cronologia/",
+      "sourceLocation": "2015 jubileumstidslinje: 1980 Rebelva, 1982 Delhaize, 1994 Azambuja, 1997 Biedronka 243 butikker.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte 200; jubileumskronologi.",
+      "limitations": "Historiske milepæler, ikke fullstendig regnskap eller nettoeffekt."
+    },
+    {
+      "id": "source_annual2025",
+      "url": "https://www.reports.jeronimomartins.com/relatorio-contas/2025/demonstracoes-financeiras/demonstracoes-financeiras-consolidadas/notas-as-demonstracoes-financeiras-consolidadas/1-atividade.html",
+      "sourceLocation": "2025 konsoliderte regnskap, note 1: virksomhet, registrert adresse, sektor.",
+      "sourceType": "annual_report",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte 200, årsrapport godkjent 17.3.2026.",
+      "limitations": "Registrert adresse er ikke verifisert inngang eller bygningsidentitet."
+    },
+    {
+      "id": "source_business_geography",
+      "url": "https://www.jeronimomartins.com/pt/sobre-nos/onde-estamos/",
+      "sourceLocation": "Onde Estamos: Portugal, Polen, Colombia 2013, Slovakia og andre virksomheter.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte 200, konsernets driftsbeskrivelse.",
+      "limitations": "Fire primære matvaredistribusjonsland er ikke alle seks operasjonsland."
+    },
+    {
+      "id": "source_slovakia",
+      "url": "https://reports.jeronimomartins.com/relatorio-contas/2025/relatorio-de-gestao/desempenho-das-areas-de-negocio/distribuicao-alimentar/biedronka-eslovaquia.html",
+      "sourceLocation": "2025 rapport, Biedronka Slovakia: mars Miloslavov og Voderady, 15 butikker ved året slutt.",
+      "sourceType": "annual_report",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte 200, 2025 årsrapport.",
+      "limitations": "Historisk 2025 sluttall, ikke dagens butikkantall."
+    },
+    {
+      "id": "source_archive",
+      "url": "https://commons.wikimedia.org/wiki/File:Electro-Reclamo_Lda_008.jpg",
+      "sourceLocation": "Salazar Diniz, Rua Garrett, julen 1937, CFT181.I04.03.36.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Visuelt kontrollert metadata og arkivfoto, lenke-only.",
+      "limitations": "Ingen kopiering av foto; dokumenterer handelsfasade, ikke dagens juridiske hovedsete."
+    },
+    {
+      "id": "source_colombian_ministry",
+      "url": "https://www.cancilleria.gov.co/sala-de-prensa/noticias/canciller-holguin-asistio-la-inauguracion-de-la-primera-tienda-ara-del-grupo-empresarial-portugues-jeronimo-martins-en-pereira",
+      "sourceLocation": "Colombias utenriksdepartement: president ved åpning av Ara i Pereira 13.3.2013.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Web-indeksert offentlig pressemelding.",
+      "limitations": "Seremoni beviser åpning, ikke senere markedsandel eller lønnsomhet."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_jeronimo_martins_matvaredistribusjon",
+      "claim": "Fra kjøpmann i Chiado til en organisert matvaredistribusjonskjede: butikkonsept og grossist-/lagerinfrastruktur utvikles parallelt med internasjonal etablering.",
+      "unitOfAnalysis": {
+        "unit": "Jerónimo Martins matvaredistribusjon og hovedseteopplysninger",
+        "boundary": "Konsernhistorien og dokumenterte butikk- og distribusjonsledd; registrert Lisboa-adresse er skilt fra historisk Rua Garrett og kontekstfoto Pingo Doce, ikke et bekreftet bygnings- eller besøksanker.",
+        "scale": "value_chain",
+        "temporalScope": {
+          "start": "1792 Chiado",
+          "end": "2025 årsrapport, publisert 2026",
+          "precision": "period",
+          "rationale": "Fra handelslokale til matvaredistribusjon, lager og internasjonal kjedeekspansjon; ikke samme fysiske bygning."
+        },
+        "sourceIds": [
+          "source_history",
+          "source_timeline",
+          "source_annual2025",
+          "source_business_geography",
+          "source_slovakia",
+          "source_archive",
+          "source_colombian_ministry"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Jerónimo Martins og Pingo Doce",
+          "roleOrInterest": "Historisk handelsfirma og detaljhandel i Portugal",
+          "economicPosition": "Utviklet supermarkedkjede; oppgitt registrert konsernadresse er ikke eksakt bygningsbevis.",
+          "sourceIds": [
+            "source_history",
+            "source_timeline",
+            "source_annual2025"
+          ]
+        },
+        {
+          "name": "Delhaize",
+          "roleOrInterest": "Teknisk og strategisk samarbeidspartner i historisk Pingo Doce-fase",
+          "economicPosition": "Teknisk assistanse fra 1982, partnerskap i 1985; kostnadsfordeling ikke kjent.",
+          "sourceIds": [
+            "source_timeline"
+          ]
+        },
+        {
+          "name": "Biedronka og Ara",
+          "roleOrInterest": "Matvarekjeder i Polen, Slovakia og Colombia",
+          "economicPosition": "Egnes butikk- og distribusjonsledd, med dokumenterte historiske åpninger.",
+          "sourceIds": [
+            "source_timeline",
+            "source_annual2025",
+            "source_business_geography",
+            "source_slovakia",
+            "source_colombian_ministry"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Matvarer, varehus og distribusjonssentre som Azambuja og Voderady; teknisk samarbeid.",
+            "sourceIds": [
+              "source_timeline",
+              "source_slovakia"
+            ]
+          },
+          {
+            "statement": "Butikknett, forsyning og konsernledelse; kjøpet av 243 Biedronka-butikker i 1997.",
+            "sourceIds": [
+              "source_timeline",
+              "source_annual2025"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Organisere innkjøp, logistikk og butikkdrift samt åpne nye markeder gjennom ulike kjeder.",
+          "sourceIds": [
+            "source_timeline",
+            "source_annual2025",
+            "source_business_geography",
+            "source_slovakia"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Butikkonsepter, ferskvarehandel, grossist og nærbutikkjeder for forskjellige markeder.",
+            "sourceIds": [
+              "source_timeline",
+              "source_annual2025",
+              "source_business_geography"
+            ]
+          },
+          {
+            "statement": "Butikk og distribusjonssenter åpnet i Slovakia mars 2025.",
+            "sourceIds": [
+              "source_slovakia"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Åpninger og driftsledd dokumenteres; lønnsomhet på de konkrete stedene og kausale effekter kan ikke utledes fra disse kildene.",
+          "sourceIds": [
+            "source_timeline",
+            "source_annual2025",
+            "source_slovakia"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_infrastrukturanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "Første Pingo Doce 1980, Azambuja åpnet 1994, 243 butikker kjøpt i 1997, Slovakia butikk/lager mars 2025, 15 butikker ved slutten av 2025.",
+        "unit": "daterte hendelser og historiske butikkantall",
+        "period": "1980–2025",
+        "comparability": "Skiller oppkjøp, nyåpning, butikkantall og lager; de er ulike økonomiske hendelser.",
+        "dataLimitations": "Ingen målte driftskostnader per butikk, transporteffekt eller hovedkontorvirksomhet for dette konkrete byggobjektet.",
+        "sourceIds": [
+          "source_timeline",
+          "source_annual2025",
+          "source_slovakia"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Jerónimo Martins SGPS morselskap i årsrapporten; kjedene driver ulike markeder, historisk samarbeid med Delhaize.",
+        "laborPosition": "Butikker og lager krever ulike arbeidsoppgaver; rapportkildene dokumenterer ikke enkeltarbeideres arbeidsvilkår her.",
+        "beneficiaries": [
+          "Forbrukere får tilgang til butikknett og varer.",
+          "Grossist- og serveringskunder kan bruke ulike distribusjonsledd."
+        ],
+        "costRiskBearers": [
+          "Konsern og virksomheter bærer investerings- og driftsrisiko ved etablering, faktisk fordeling per lokalt bygg ikke målt."
+        ],
+        "sourceIds": [
+          "source_timeline",
+          "source_annual2025",
+          "source_business_geography",
+          "source_slovakia"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Etablering av butikk og distribusjonssenter innebærer investering og behov for vareflyt, men det gir ikke i seg selv dokumentert avkastning.",
+          "sourceIds": [
+            "source_timeline",
+            "source_slovakia"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen målte utslipps-, trafikk- eller arbeidsmarkedsvirkninger som gjelder den konkrete Lisboa-adressen."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Sammenlign historisk Chiado-butikk, portugisisk supermarked og nyåpnet distribusjonsnett Slovakia.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Arkiv og rapporter dokumenterer konkrete handelsfunksjoner; isolerer ikke effekten av den registrerte Lisboa-adressen på internasjonale resultater.",
+        "alternativeExplanations": [
+          "Markedsutvikling, lokal etterspørsel, oppkjøp og strategiske samarbeid påvirker konsernøkonomien."
+        ],
+        "uncertainty": "Ingen entydig hovedkontorbygning, leieavtale eller fysisk adgang; butikkbildet viser et utsalg, ikke hovedkontoret.",
+        "sourceIds": [
+          "source_history",
+          "source_timeline",
+          "source_annual2025",
+          "source_slovakia",
+          "source_archive",
+          "source_colombian_ministry"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "Årsrapport 2025 dokumenterer aktivt morselskap med registrert adresse Rua Actor António Silva 7 og matvaredistribusjon i fire land.",
+    "originalEconomicRoleRelationship": "Konsernhistorien videreføres i distribuert butikk- og lagerdrift; det gamle Chiado-lokalet og dagens registrerte adresse er forskjellige. Eksakt hovedkontor og inngang ikke verifisert.",
+    "checkedAt": "2026-12-31",
+    "sourceIds": [
+      "source_annual2025",
+      "source_business_geography"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Kildebelagt stedsartikkel og readiness, ikke ny aktiv quiz eller Knowledge."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID og canonical årstall bevart, innholdet kildebelagt; epokeindeks uendret og ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; kun redaksjonell readiness."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Avgrenset Næringsliv-produksjonsrapport. Ingen påstand om dokumentert nettoeffekt, fysisk adgang, GPS, full stedssjekkliste eller aktiv quiz."
+  }
+}
