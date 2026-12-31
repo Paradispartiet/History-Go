@@ -71,3 +71,14 @@ test('Criciúma manifest coordinate summary reflects all canonical places, inclu
   assert.deepEqual(manifest.coordinateStatus, { needsSource, verified },
     'The aggregate must include the actual status of every canonical leaf, not just open places');
 });
+
+test('Criciúma manifest category summary uses actual canonical categories', () => {
+  const byCategory = {};
+  for (const file of canonicalFiles) {
+    const place = readJson(file);
+    assert.equal(typeof place.category, 'string', place.id);
+    byCategory[place.category] = (byCategory[place.category] ?? 0) + 1;
+  }
+  assert.deepEqual(manifest.places.byCategory, byCategory,
+    'A normalized canonical category must not remain counted under its old alias');
+});
