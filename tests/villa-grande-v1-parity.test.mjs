@@ -37,8 +37,8 @@ test("Villa Grande: images and place location kept, Fagverk ready",()=>{
  assert.equal(place.id,"villa_grande");
  assert.equal(place.coordStatus,"verified");
  assert.equal(place.imageLicense,"CC BY-SA 3.0");
- assert.equal(place.fagverk?.article?.length,3);
- assert.equal(place.fagverk?.lenses?.length,3);
+ assert.equal(place.fagverk?.article?.length,6);
+ assert.equal(place.fagverk?.lenses?.length,5);
  assert.ok(place.fagverk?.source_urls?.some(url=>url.includes("lovdata.no")));
 });
 
