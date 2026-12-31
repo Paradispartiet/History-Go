@@ -1,0 +1,25 @@
+name: Akershus festning og Victoria terrasse Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/historie/oslo/places_historie/akershus_festning.json'
+      - 'data/places/politikk/oslo/places_politikk/victoria_terrasse.json'
+      - 'data/runtime/place-open/akershus_festning.json'
+      - 'data/runtime/place-open/victoria_terrasse.json'
+      - 'tests/akershus-victoria-fagverk.test.mjs'
+      - '.github/workflows/akershus-victoria-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/akershus-victoria-fagverk.test.mjs
