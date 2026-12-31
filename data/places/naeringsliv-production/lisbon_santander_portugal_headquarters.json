@@ -1,0 +1,360 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_santander_portugal_headquarters",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_santander_portugal_headquarters.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Bankbyggets publikums- og administrasjonsrom viser den historiske organiseringen av kommersiell bankvirksomhet; senere sammenslåinger endret institusjonen bak fasaden, uten at registrert hovedsete flyttet fra Rua do Ouro.",
+    "anchorType": "economic_institution",
+    "placeObjectDistinction": "Den identifiserte bankbygningen Edifício dos Leões og dokumentert institusjonell bankhistorie. Konsernets nasjonale balanse og historiske anskaffelser er ikke økonomiske effekter målt på bygningen; geografisk kandidat er ikke inngang.",
+    "temporalScope": {
+      "start": "1875 Banco Lisboa & Açores (Totta-linje fra 1843)",
+      "end": "30.09.2026 registrert hovedsete",
+      "precision": "period",
+      "rationale": "Historisk bankbygg 1905 og endringer 1937/1949–50, bankfusjon 1969–70, Santander BCI 1988 og senere oppkjøp; 1988 er ikke byggår."
+    },
+    "sourceIds": [
+      "source_building",
+      "source_archive",
+      "source_annual",
+      "source_city",
+      "source_period",
+      "source_iscte"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Samtidig skildring av bankens kundebetjening og administrativt arbeid; ingen kvantifisert produktivitet eller lokal økonomisk effekt.",
+      "caseIds": [
+        "case_santander_banking_infrastruktur"
+      ]
+    },
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Formaliserte bankrom i Baixa, historiske utvidelser og dokumentert adresse som skilt fra fusjonshistorie.",
+      "caseIds": [
+        "case_santander_banking_infrastruktur"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_building",
+      "url": "https://www.santander.pt/institucional/edificio-dos-leoes",
+      "sourceLocation": "Bankens bygnings- og institusjonshistorie: hovedsete, 1905 ombygging, 1937/1949–50, Totta-fusjoner og Santander 1988–2017.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte HTTP200, Edifício dos Leões.",
+      "limitations": "Institusjonens egen fremstilling; rangeringer og lønnsomhetspåstander ikke brukt. Kulturromsbeskrivelsen er ikke besøkstillatelse."
+    },
+    {
+      "id": "source_archive",
+      "url": "https://archeevo.amap.pt/descriptions/77861",
+      "sourceLocation": "Arkivenhet Banco Lisboa & Açores Fl.1875–1969, kapitalhistorie og 1969 fusjonsbeslutning.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Matosinhos arkiv, offentlig katalogbeskrivelse åpnet.",
+      "limitations": "Arkivopplysninger, ikke hele portaria eller regnskapsserier."
+    },
+    {
+      "id": "source_annual",
+      "url": "https://www.santander.pt/pdfs/investor-relations/santander-totta-sa/outras-publicacoes-obrigatorias/2026/DF_BST_202609_Consolidado_Individual.pdf#page=1",
+      "sourceLocation": "Konsolidert regnskapsoppstilling 30.09.2026, s.1, registrert juridisk adresse og balanse.",
+      "sourceType": "annual_report",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte PDF200, offentlig Santander-statements.",
+      "limitations": "Konsernoppstilling er ikke dokumentasjon på bankhallens nåværende bruk eller fysisk adgang."
+    },
+    {
+      "id": "source_city",
+      "url": "https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/patrimonio/oficio_predios_geminados_despacho_de_abertura_2024.pdf#page=29",
+      "sourceLocation": "Lisboa kommunal heritage assessment 2024 PDF p29: Banco Lisboa & Açores 1905 Rua do Ouro82–92.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Offisiell kommunal PDF via webindeks.",
+      "limitations": "Bygningsidentifikasjon, ikke målt økonomisk aktivitet eller inngang."
+    },
+    {
+      "id": "source_period",
+      "url": "https://hemerotecadigital.cm-lisboa.pt/OBRAS/IlustracaoPort/1907/N56/N56_master/N56.pdf#page=28",
+      "sourceLocation": "Ilustração Portugueza 1907 PDF s.28: samtidsskildring av hall, kuppel, kundelokaler, ledelse/regnskap.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Lisboas digitale hemerotek, original trykkside via webindeks.",
+      "limitations": "Samtidsbeskrivelse, ikke standardisert kapital- eller arbeidslivsstatistikk."
+    },
+    {
+      "id": "source_iscte",
+      "url": "https://repositorio.iscte-iul.pt/server/api/core/bitstreams/f54aabd0-c8fd-4229-80c2-3bb43463c487/content#page=161",
+      "sourceLocation": "Colunas em Lisboa PDF s.161: kommunale byggesaksdokumenter 1905 og senere utvidelse.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "ISCTE forskningsarkiv, tekstside åpnet.",
+      "limitations": "Historisk arkitekturforskning, ikke nåværende bygningsadgang eller drift."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_santander_banking_infrastruktur",
+      "claim": "Bankbyggets publikums- og administrasjonsrom viser den historiske organiseringen av kommersiell bankvirksomhet; senere sammenslåinger endret institusjonen bak fasaden, uten at registrert hovedsete flyttet fra Rua do Ouro.",
+      "unitOfAnalysis": {
+        "unit": "Edifício dos Leões og bankinstitusjonens historiske funksjoner",
+        "boundary": "Den identifiserte bankbygningen Edifício dos Leões og dokumentert institusjonell bankhistorie. Konsernets nasjonale balanse og historiske anskaffelser er ikke økonomiske effekter målt på bygningen; geografisk kandidat er ikke inngang.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1875 Banco Lisboa & Açores (Totta-linje fra 1843)",
+          "end": "30.09.2026 registrert hovedsete",
+          "precision": "period",
+          "rationale": "Historisk bankbygg 1905 og endringer 1937/1949–50, bankfusjon 1969–70, Santander BCI 1988 og senere oppkjøp; 1988 er ikke byggår."
+        },
+        "sourceIds": [
+          "source_building",
+          "source_archive",
+          "source_annual",
+          "source_city",
+          "source_period",
+          "source_iscte"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Banco Lisboa & Açores",
+          "roleOrInterest": "Historisk bank og oppdragsgiver for nytt hovedsete",
+          "economicPosition": "Flyttet fra Rua do Comércio og fikk bygget om til banklokaler på Rua do Ouro.",
+          "sourceIds": [
+            "source_building",
+            "source_archive",
+            "source_city",
+            "source_iscte"
+          ]
+        },
+        {
+          "name": "Miguel Ventura Terra og João Simões",
+          "roleOrInterest": "Arkitekter for bygget og senere påbygg",
+          "economicPosition": "Utformet henholdsvis den monumentale bankbygningen og en senere etasje; kontraktsvilkår ikke dokumentert.",
+          "sourceIds": [
+            "source_building",
+            "source_period",
+            "source_iscte"
+          ]
+        },
+        {
+          "name": "Banco Totta & Açores / Santander Totta",
+          "roleOrInterest": "Etterfølgende bankinstitusjoner og registrert konsernhovedsete",
+          "economicPosition": "Fusjon godkjent 1969, hovedsete 1970 og Santander-kontroll 2000; regnskap 2026 dokumenterer registrert adresse.",
+          "sourceIds": [
+            "source_building",
+            "source_archive",
+            "source_annual"
+          ]
+        },
+        {
+          "name": "Bankkunder og bankansatte",
+          "roleOrInterest": "Kunder i hallen og administrativt arbeid i etasjen over",
+          "economicPosition": "Samtidig dokumentasjon av rommenes arbeidsdeling, ikke lønnsdata.",
+          "sourceIds": [
+            "source_period"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Bygning, bankhall, kuppel og administrasjonsrom, samt historisk bankinstitusjon og kundetjenester.",
+            "sourceIds": [
+              "source_building",
+              "source_period",
+              "source_iscte"
+            ]
+          },
+          {
+            "statement": "Institusjonelle fusjoner og oppkjøp av bankvirksomhet, med oppgitt historisk kronologi.",
+            "sourceIds": [
+              "source_building",
+              "source_archive"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Kommersiell bankvirksomhet organisert med kundebetjening, regnskap og ledelse; senere samordnet bankstruktur.",
+          "sourceIds": [
+            "source_building",
+            "source_archive",
+            "source_period"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Dokumenterte kundelokaler og administrative rom, utvidet fasade og senere felles bankmerke.",
+            "sourceIds": [
+              "source_building",
+              "source_period",
+              "source_iscte"
+            ]
+          },
+          {
+            "statement": "Registrert hovedsete for Santander Totta ved balanseoppstilling 30.09.2026.",
+            "sourceIds": [
+              "source_annual"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Kildene viser institusjonell og fysisk infrastruktur, ikke netto lokal økonomisk effekt, avkastning på bygningen eller kunders vilkår.",
+          "sourceIds": [
+            "source_building",
+            "source_annual",
+            "source_period"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_infrastrukturanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "1905 kommunal byggetillatelse, 1907 rapportert hall/administrasjonsdeling, 1937/1949–50 utvidelser, 1969 fusjonsbeslutning og 2026 registrert adresse.",
+        "unit": "daterte dokumenter, funksjoner og adresse",
+        "period": "1905–2026",
+        "comparability": "Byggesak, rombruk, fusjon og finansregnskap er ulike observasjoner; ingen direkte kausal sammenligning.",
+        "dataLimitations": "Konsernregnskap identifiserer juridisk adresse, men ikke bygningens lønnsomhet, kundetrafikk, lønninger eller kostnadsfordeling.",
+        "sourceIds": [
+          "source_building",
+          "source_archive",
+          "source_annual",
+          "source_city",
+          "source_period",
+          "source_iscte"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Bankinstitusjonen var oppdragsgiver for bygget; fusjon 1969 og Santander-kontroll 2000 endret institusjonell organisering. Dagens bygningsrett og interne kontrakter ikke kartlagt.",
+        "laborPosition": "Samtidsreportasje skiller kundebetjening og ledelses-/regnskapsrom. Arbeidsvilkår, lønn og nåværende bemanning er ukjent.",
+        "beneficiaries": [
+          "Bankkunder benyttet kundehall historisk.",
+          "Ledelse og regnskap hadde egne arbeidsrom; dagens bank konsern drives som dokumentert juridisk institusjon."
+        ],
+        "costRiskBearers": [
+          "Banken og prosjektaktørene knyttet til ombygging og fusjoner; verken beløp, rentebetingelser eller faktisk risikofordeling dokumentert på stedet."
+        ],
+        "sourceIds": [
+          "source_building",
+          "source_archive",
+          "source_annual",
+          "source_period",
+          "source_iscte"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Kommersiell bankvirksomhet innebærer økonomisk risiko, mens dokumentert arkitektur og sammenslåinger ikke påviser en bestemt risikoreduksjon eller avkastning.",
+          "sourceIds": [
+            "source_building",
+            "source_annual",
+            "source_period"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen målt samfunnsøkonomisk, trafikk- eller lokal fordelingsvirkning av bygget. Bankens rangeringer brukes ikke som stedsbevis."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Sammenlign dokumentert fysisk bankhall og arbeidsdeling i 1907, historiske fusjonsdokumenter og registrert adresse i 2026.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kildene dokumenterer kontinuitet i bygningsidentiteten og endring i bankinstitusjonen. De kan ikke påvise at arkitektur eller kontoradresse forårsaket bankens vekst.",
+        "alternativeExplanations": [
+          "Endringer i finansmarked, bankregulering, forretningsstrategi og sammenslåinger."
+        ],
+        "uncertainty": "Registrert nåtidsadresse, historisk bygningsidentitet og offentlig kulturprogram er separate opplysninger og ikke bevis på GPS-besøk.",
+        "sourceIds": [
+          "source_building",
+          "source_archive",
+          "source_annual",
+          "source_city",
+          "source_period",
+          "source_iscte"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "Regnskapsoppstillingen 30.09.2026 oppgir Banco Santander Totta i Rua do Ouro 88. Banksiden beskriver også et kulturrom i hovedsetet.",
+    "originalEconomicRoleRelationship": "Hovedseteopplysning og kulturrom dokumenterer institusjonell videreføring og formidling av historisk funksjon. Ikke fysisk verifisering eller adgang.",
+    "checkedAt": "2026-12-31",
+    "sourceIds": [
+      "source_building",
+      "source_annual"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Kildebelagt stedsartikkel og readiness, ikke ny aktiv quiz eller Knowledge."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID og canonical årstall bevart, innholdet kildebelagt; epokeindeks uendret og ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; kun redaksjonell readiness."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Avgrenset Næringsliv-produksjonsrapport. Ingen påstand om dokumentert nettoeffekt, fysisk adgang, GPS, full stedssjekkliste eller aktiv quiz."
+  }
+}
