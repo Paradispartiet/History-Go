@@ -67,7 +67,7 @@ test("description, language, readings, Story and Subculture report are productio
   const result = validatePacket({ packet: production, place, packetFile: "data/places/production/sofienbergparken.json", now: new Date("2026-08-26T12:00:00Z") });
   assert.deepEqual(result.issues, []);
   assert.deepEqual(language.entries.map(entry => entry.term), ["Sofienbergparken", "gravlund", "friområde"]);
-  assert.equal(readings.length, 3);
+  assert.deepEqual(readings.map(item=>item.id).sort(), ["lesespor_sofienbergparken_gravlund", "lesespor_sofienbergparken_kommune", "lesespor_sofienbergparken_oppgradering", "sofienbergparken_lesespor_fredning", "sofienbergparken_lesespor_gravlund", "sofienbergparken_lesespor_kirkegaard", "sofienbergparken_lesespor_lokke", "sofienbergparken_lesespor_parkfasene"]);
   assert.equal(stories.length, 1);
   assert.equal(stories[0].quality_profile, "episode_v1");
   assert.equal(stories[0].score.total, 19);
@@ -103,7 +103,7 @@ test("place-open exposes every materialized phase surface", () => {
   assert.deepEqual(runtime.brands.map(brand => brand.id), ["piknik_i_parken"]);
   assert.equal(runtime.stories.length, 1);
   assert.equal(runtime.language.entries.length, 3);
-  assert.equal(runtime.lesespor.length, 3);
+  assert.deepEqual(runtime.lesespor.map(item=>item.id).sort(), ["lesespor_sofienbergparken_gravlund", "lesespor_sofienbergparken_kommune", "lesespor_sofienbergparken_oppgradering", "sofienbergparken_lesespor_fredning", "sofienbergparken_lesespor_gravlund", "sofienbergparken_lesespor_kirkegaard", "sofienbergparken_lesespor_lokke", "sofienbergparken_lesespor_parkfasene"]);
 });
 
 test("EN, ES and PT carry translated text and the canonical source hash", () => {
