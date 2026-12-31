@@ -121,7 +121,8 @@
       "temporalStatus": "historical",
       "independentSourceUrls": [
         "https://riksantikvaren.no/fredninger/vigelandmuseet/"
-      ]
+      ],
+      "timelineYear": 1929
     },
     {
       "id": "claim_vigelandmuseet_public",
@@ -194,6 +195,45 @@
       "independentSourceUrls": [
         "https://www.vigeland.museum.no/historie/leiligheten"
       ]
+    },
+    {
+      "id": "claim_vigelandmuseet_public1950",
+      "claim": "I 1950 ble Vigelandmuseet offisielt åpnet, etter at publikum hadde besøkt salene siden 1947.",
+      "sourceUrl": "https://www.mynewsdesk.com/no/kulturbyen-oslo/news/vigelandmuseet-gjenaapner-med-et-modernistisk-punktum-4-juni-2020-403747",
+      "sourceLocation": "Historikk om det offisielle åpningsarrangementet",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical",
+      "timelineYear": 1950
+    },
+    {
+      "id": "claim_vigelandmuseet_public1947",
+      "claim": "Publikum besøkte museets saler fra 1947.",
+      "sourceUrl": "https://www.mynewsdesk.com/no/kulturbyen-oslo/news/vigelandmuseet-gjenaapner-med-et-modernistisk-punktum-4-juni-2020-403747",
+      "sourceLocation": "Historikk om det offisielle åpningsarrangementet",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical",
+      "timelineYear": 1947
+    },
+    {
+      "id": "claim_vigelandmuseet_wing_ra",
+      "claim": "Riksantikvarens bygningsoversikt oppgir 1932 som år for ferdigstillelse av sørfløyen, mens museet oppgir 1929.",
+      "sourceUrl": "https://riksantikvaren.no/fredninger/vigelandmuseet/",
+      "sourceLocation": "Museumsbygningen, datering av sørfløyen",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-31",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical",
+      "timelineYear": 1932
     }
   ],
   "sentenceCoverage": {
@@ -203,13 +243,17 @@
         "claimIds": [
           "claim_vigelandmuseet_address",
           "claim_vigelandmuseet_atelier",
-          "claim_vigelandmuseet_public"
+          "claim_vigelandmuseet_public",
+          "claim_vigelandmuseet_public1947",
+          "claim_vigelandmuseet_public1950"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
-          "claim_vigelandmuseet_public"
+          "claim_vigelandmuseet_public",
+          "claim_vigelandmuseet_public1947",
+          "claim_vigelandmuseet_public1950"
         ]
       },
       {
@@ -280,33 +324,40 @@
       {
         "sentence": 10,
         "claimIds": [
-          "claim_vigelandmuseet_wing"
+          "claim_vigelandmuseet_wing",
+          "claim_vigelandmuseet_wing_ra"
         ]
       },
       {
         "sentence": 11,
         "claimIds": [
-          "claim_vigelandmuseet_wing"
+          "claim_vigelandmuseet_wing",
+          "claim_vigelandmuseet_wing_ra"
         ]
       },
       {
         "sentence": 12,
         "claimIds": [
           "claim_vigelandmuseet_wing",
-          "claim_vigelandmuseet_architects"
+          "claim_vigelandmuseet_architects",
+          "claim_vigelandmuseet_wing_ra"
         ]
       },
       {
         "sentence": 13,
         "claimIds": [
           "claim_vigelandmuseet_death",
-          "claim_vigelandmuseet_public"
+          "claim_vigelandmuseet_public",
+          "claim_vigelandmuseet_public1947",
+          "claim_vigelandmuseet_public1950"
         ]
       },
       {
         "sentence": 14,
         "claimIds": [
-          "claim_vigelandmuseet_public"
+          "claim_vigelandmuseet_public",
+          "claim_vigelandmuseet_public1947",
+          "claim_vigelandmuseet_public1950"
         ]
       },
       {
@@ -474,8 +525,8 @@
     "currentStatus": "current",
     "sourceVerifiedAt": "2026-12-31",
     "claimsVerified": {
-      "verified": 12,
-      "total": 12
+      "verified": 15,
+      "total": 15
     },
     "factualReview": "passed",
     "editorialReview": "passed",
