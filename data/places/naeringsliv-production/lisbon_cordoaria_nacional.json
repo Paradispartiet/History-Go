@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_cordoaria_nacional",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_cordoaria_nacional.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Marinens historiske forsyningsfabrikk for tauverk og tekstiler, med navngitte verksteder, arbeid og senere ombruk.",
+    "anchorType": "factory",
+    "placeObjectDistinction": "Det navngitte fabrikkanlegget og marinens dokumenterte forsyningsrolle; ikke alle kongelige arsenaler eller et samlet statsregnskap.",
+    "temporalScope": {
+      "start": "1771",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Grunnleggelsen, lærlingspor, mekanisering, vern, 1998 fabrikkavslutning og maritimt arkiv."
+    },
+    "sourceIds": [
+      "source_cordoaria_heritage",
+      "source_cordoaria_catalog",
+      "source_cordoaria_industry",
+      "source_cordoaria_trienal",
+      "source_cordoaria_navy",
+      "source_cordoaria_archive"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Lærlinghenvisninger, fagarbeid, teknisk personale og vareproduksjon er avgrensede arbeids- og verdiskapingsspor, ikke økonomisk totalregnskap.",
+      "caseIds": [
+        "case_cordoaria_nacional_arbeid_infrastruktur"
+      ]
+    },
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Marinens plassbehov, flytting til Junqueira og langstrakt modulplan viser plasseringen av forsyningsinfrastruktur.",
+      "caseIds": [
+        "case_cordoaria_nacional_arbeid_infrastruktur"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_cordoaria_heritage",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70634",
+      "sourceLocation": "Nota Histórico-Artística, 3 corpos, marinens verksteder, branner og vern.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte HTTP 200; SHA256 015ecc2ad9cb71fda6e8b5799ecae880287e3f77b708318b3fae7bb02eac1325.",
+      "limitations": "Sannsynlig arkitekt, ikke eksakt finansierings- eller produksjonsregnskap."
+    },
+    {
+      "id": "source_cordoaria_catalog",
+      "url": "https://www.apa.pt/images/feiras/catalogos/cata%CC%81logo%20feira%20APA2017-net.pdf",
+      "sourceLocation": "Museu de Marinhas direktør, APA2017 trykt s.7 (PDF9), vareliste1802, dampmaskiner1877/1885 og fabrikkavslutning1998.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 7078637beb1b1c26b191aff07dc9340b2d912a114eef7916f82da03e9b2e75f4.",
+      "limitations": "Historisk tilbakeblikk, teknologidata og liste, ikke produksjonsvolum eller arbeidsvilkår."
+    },
+    {
+      "id": "source_cordoaria_industry",
+      "url": "https://chi.guimaraes.pt/actas/1CHI/vol3_1/1chi-vol3_1-007.pdf",
+      "sourceLocation": "Milene Alves, trykt 163,165–170,173, Santa Casa de Misericórdia og lærlinghenvisninger.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 556a03d50f487ebc9eef3feb0b6a788592962dcc7bc39e60539035aa88fd450d.",
+      "limitations": "18 daterte henvisninger+én udatert; ikke total arbeidsstyrke eller enkeltpersoners senere skjebner."
+    },
+    {
+      "id": "source_cordoaria_trienal",
+      "url": "https://www.trienaldelisboa.com/ohl/espaco/torreao-nascente-da-cordoaria-nacional/",
+      "sourceLocation": "Torreão Nascente, modulplan og 1995 avtale.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte HTTP 200; SHA256 9f0b939553cd563ae27076e59dfa651af0a13ef8ffba620e5edf06cdab6caf20.",
+      "limitations": "Arkitekturformidling, ikke aktuell besøksadgang."
+    },
+    {
+      "id": "source_cordoaria_navy",
+      "url": "https://cultura.marinha.pt/pt/biblioteca/sobrenos/oarquivohistorico",
+      "sourceLocation": "O Arquivo Histórico – flytting1997/98 og fagområder.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200; SHA256 2bf406a477d109930eaa88af6ca230d9ee3d50fa968f524f92a14ce9a21800b4.",
+      "limitations": "Arkivets egen beskrivelse, ikke samlet inntekts- eller besøksregnskap."
+    },
+    {
+      "id": "source_cordoaria_archive",
+      "url": "https://arquivohistorico.marinha.pt/details?id=58239",
+      "sourceLocation": "Arkivets katalog PT/BCM-AH, fotografi av velame/cordame, 1963–2004.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 8a4888557f7c8717f434963aa1228d04335ecf7a8bd534c5602c56ee2b93e641.",
+      "limitations": "Katalogoppføring; fotografier og reproduksjonsvilkår er lenket, ikke gjengitt."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_cordoaria_nacional_arbeid_infrastruktur",
+      "claim": "Marinens tau- og tekstilforsyning på Junqueira dokumenterer sammenhengen mellom verkstedinfrastruktur, fagkunnskap, lærlingarbeid og senere mekanisering.",
+      "unitOfAnalysis": {
+        "unit": "Real Fábrica da Cordoaria og senere Cordoaria Nacional",
+        "boundary": "Det navngitte fabrikkanlegget og marinens dokumenterte forsyningsrolle; ikke alle kongelige arsenaler eller et samlet statsregnskap.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1771",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Grunnleggelsen, lærlingspor, mekanisering, vern, 1998 fabrikkavslutning og maritimt arkiv."
+        },
+        "sourceIds": [
+          "source_cordoaria_heritage",
+          "source_cordoaria_catalog",
+          "source_cordoaria_industry",
+          "source_cordoaria_trienal",
+          "source_cordoaria_navy",
+          "source_cordoaria_archive"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Marinen, kongelig administrasjon og Marquês de Pombal",
+          "roleOrInterest": "Statlig beslutning, forsyningsbehov og organisering av fabrikk.",
+          "economicPosition": "Institusjonell kontroll og mottaker; kontrakts-/budsjettfordeling ukjent.",
+          "sourceIds": [
+            "source_cordoaria_heritage",
+            "source_cordoaria_catalog",
+            "source_cordoaria_industry"
+          ]
+        },
+        {
+          "name": "António Baptista de Sá og fagarbeiderne",
+          "roleOrInterest": "Tauverkskunnskap og verkstedorganisering.",
+          "economicPosition": "Faglig arbeid og overføring av teknikk; lønnstall ikke dokumentert.",
+          "sourceIds": [
+            "source_cordoaria_industry",
+            "source_cordoaria_catalog"
+          ]
+        },
+        {
+          "name": "Santa Casa da Misericórdia, Julião og andre henviste unge",
+          "roleOrInterest": "Henvisninger til opplæring i verksteder.",
+          "economicPosition": "Omsorgs-, makt- og opplæringsrelasjon, ikke total arbeidsstyrke eller alle enkeltoppgaver.",
+          "sourceIds": [
+            "source_cordoaria_industry"
+          ]
+        },
+        {
+          "name": "José António da Silva og teknisk personale",
+          "roleOrInterest": "Utviklet og bygde spesialredskaper i fabrikkens mekaniserte fase.",
+          "economicPosition": "Dokumentert maskin- og fagarbeid, ikke kvantifisert produktivitet.",
+          "sourceIds": [
+            "source_cordoaria_catalog"
+          ]
+        },
+        {
+          "name": "Marinens arkiv og kommunen",
+          "roleOrInterest": "Ombruk til arkiv og utstilling i deler av anlegget.",
+          "economicPosition": "Forvaltning og kulturformidling; ikke privat hotell- eller industriell inntekt.",
+          "sourceIds": [
+            "source_cordoaria_trienal",
+            "source_cordoaria_navy"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Langstrakt modulbygg, verksteder, råmaterialer og fagkunnskap knyttet til tauverk, seil og tekstiler.",
+            "sourceIds": [
+              "source_cordoaria_heritage",
+              "source_cordoaria_trienal",
+              "source_cordoaria_catalog"
+            ]
+          },
+          {
+            "statement": "Registrerte lærlinghenvisninger og teknisk personale, dampmaskiner og redskaper.",
+            "sourceIds": [
+              "source_cordoaria_industry",
+              "source_cordoaria_catalog"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Produksjon til marinens forsyning, med separate verksteder og senere mekanisering.",
+          "sourceIds": [
+            "source_cordoaria_catalog",
+            "source_cordoaria_heritage"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Tauverk, seiltråd, lerret, tekstiler og andre dokumenterte varer i 1802.",
+            "sourceIds": [
+              "source_cordoaria_catalog"
+            ]
+          },
+          {
+            "statement": "Et historisk vernet bygg med kultur- og arkivfunksjoner etter fabrikkens avslutning.",
+            "sourceIds": [
+              "source_cordoaria_heritage",
+              "source_cordoaria_navy",
+              "source_cordoaria_trienal"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Kilder dokumenterer funksjoner og enkelte indikatorer for arbeid/teknologi; omsetning, produksjonsvolum og produktivitet kan ikke beregnes.",
+          "sourceIds": [
+            "source_cordoaria_industry",
+            "source_cordoaria_catalog"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_arbeidsprosessanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "18 daterte henvisninger i studien1777–1812,13 i1801, én udatert; 45 dampmaskiner i1885, fabrikkavslutning1998.",
+        "unit": "henvisninger, maskiner og daterte hendelser; ulike mål.",
+        "period": "1771–2026",
+        "comparability": "Arkivbasert historisk forskning sammenholdt med kulturminne-/museumskilder, ulike måleenheter.",
+        "dataLimitations": "Ingen totale arbeidstall eller produksjon per ansatt; registreringer sier ikke at alle lærlinger fikk et fagbrev.",
+        "sourceIds": [
+          "source_cordoaria_heritage",
+          "source_cordoaria_catalog",
+          "source_cordoaria_industry",
+          "source_cordoaria_trienal",
+          "source_cordoaria_navy",
+          "source_cordoaria_archive"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Marinen og kongelig administrasjon kontrollerte forsyningsvirksomheten; senere marine- og kommunal forvaltning av deler av bygget.",
+        "laborPosition": "Henviste unge under offentlig omsorg hadde en asymmetrisk opplæringsrelasjon, fagarbeidere utviklet redskap; eksakte lønns-/ansettelsesvilkår er fraværende.",
+        "beneficiaries": [
+          "Marinen fikk dokumenterte forsyningsvarer.",
+          "Fabrikkens arbeidsmiljø omfattet både ungdom under omsorg og teknisk kompetanse, men individuelt utbytte ukjent.",
+          "Arkiv og utstillinger formidler bygnings- og maritim historie."
+        ],
+        "costRiskBearers": [
+          "Arbeidsbyrde, ombyggingskostnader og investeringer tallfestes ikke."
+        ],
+        "sourceIds": [
+          "source_cordoaria_heritage",
+          "source_cordoaria_catalog",
+          "source_cordoaria_industry",
+          "source_cordoaria_trienal",
+          "source_cordoaria_navy",
+          "source_cordoaria_archive"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Branner og ombygginger, plassbehov og senere mekanisering viser konkrete produksjonsvilkår; risiko og tap ikke målt.",
+          "sourceIds": [
+            "source_cordoaria_heritage",
+            "source_cordoaria_industry",
+            "source_cordoaria_catalog"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen målte miljø- eller fordelingsvirkninger i gjennomgåtte kilder; opplærings- og maktrelasjon behandles særskilt."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Skille mellom historisk arbeiderhenvisning, maskinantall og senere ny bruk av bygget.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kildene dokumenterer arbeids-/produksjonsmåter, men ikke direkte årsak til målt verdiskaping eller produktivitetsvekst.",
+        "alternativeExplanations": [
+          "Marinens etterspørsel, tilbud av fagarbeid og teknologisk utvikling kan bidra hver på sin måte."
+        ],
+        "uncertainty": "Daterte hendelser og varer er dokumentert, totale arbeidstall og økonomiske resultater mangler.",
+        "sourceIds": [
+          "source_cordoaria_heritage",
+          "source_cordoaria_catalog",
+          "source_cordoaria_industry",
+          "source_cordoaria_trienal",
+          "source_cordoaria_navy",
+          "source_cordoaria_archive"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "mixed",
+    "statement": "Fabrikkvirksomheten opphørte i 1998; deler av anlegget har arkiv- og kulturfunksjoner.",
+    "originalEconomicRoleRelationship": "Marinens historiske arkiv i et tidligere maritimt forsyningsanlegg er ny bruk, ikke fortsatt tauproduksjon.",
+    "checkedAt": "2026-12-31",
+    "sourceIds": [
+      "source_cordoaria_navy",
+      "source_cordoaria_catalog",
+      "source_cordoaria_trienal"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Kildebelagt tekst og quiz-readiness, ingen ny aktiv quiz."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Bevarer eksisterende Story-ID, ny episode med navngitte og daterte lærlinghenvisninger; ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Avgrenset historisk arbeids- og forsyningsanalyse, ingen GPS, kart eller adgangsendring."
+  }
+}
