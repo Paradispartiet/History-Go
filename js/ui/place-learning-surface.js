@@ -156,6 +156,13 @@
     const why = view?.why || relationWhy(relation);
     const source = relationSource(relation);
     const target = targetDescriptor(relation);
+    // A reviewed, place-scoped teaser describes the relation itself; the
+    // person's canonical primary role can describe an entirely different place.
+    const contextualPerson = target.kind === 'person' &&
+      relation?.ui?.contextualTeaser === true &&
+      text(relation.place) && text(relation.person) === target.id &&
+      isHttpUrl(source) && text(why);
+    const targetMeta = contextualPerson ? '' : target.meta;
     const targetAttr = target.kind === 'person'
       ? ` data-person="${escapeAttr(target.id)}"`
       : target.kind === 'place'
@@ -173,7 +180,7 @@
       <${tag} class="hg-relation-card-main"${buttonType}${targetAttr}>
         <span class="hg-relation-card-type">${escapeHtml(type)}</span>
         <strong>${escapeHtml(target.title)}</strong>
-        ${target.meta ? `<span class="hg-relation-card-meta">${escapeHtml(target.meta)}</span>` : ''}
+        ${targetMeta ? `<span class="hg-relation-card-meta">${escapeHtml(targetMeta)}</span>` : ''}
         ${why ? `<span class="hg-relation-card-why">${escapeHtml(why)}</span>` : ''}
         ${target.action ? `<span class="hg-relation-card-open">${escapeHtml(target.action)}</span>` : ''}
       </${tag}>

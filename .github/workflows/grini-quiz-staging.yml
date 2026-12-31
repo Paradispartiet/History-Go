@@ -35,6 +35,10 @@ on:
       - 'scripts/verify-grini-collections-browser.mjs'
       - 'scripts/lib/grini-collection-preview.mjs'
       - 'tests/grini-visible-collection-preview.test.mjs'
+      - 'tests/place-card-person-context.test.mjs'
+      - 'data/runtime/place-open/grini_fangeleir.json'
+      - 'js/ui/place-card.js'
+      - 'js/ui/place-learning-surface.js'
   workflow_dispatch:
 
 permissions:
@@ -63,7 +67,7 @@ jobs:
       - name: Verify PlaceCard, portraits, QuizCard and Fagverk
         run: node scripts/verify-grini-place-browser.mjs
       - name: Verify visible collection preview evidence contract
-        run: node --test tests/grini-visible-collection-preview.test.mjs
+        run: node --test tests/grini-visible-collection-preview.test.mjs tests/place-card-person-context.test.mjs
       - name: Verify collections, knowledge tabs, language and favorites
         run: node scripts/verify-grini-collections-browser.mjs grini_fangeleir
       - name: Play all 70 questions on desktop and mobile

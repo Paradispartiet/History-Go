@@ -1927,6 +1927,10 @@ if (peopleEl) {
     const relationSeen = new Set();
 
     curatedPlaceRels.forEach(r => {
+      // The canonical People supplement owns the sourced relation card.
+      // Avoid an extra legacy copy only when this exact edge already supplies
+      // a person caption and the canonical supplement is installed.
+      if (contextualEdgesShown.has(r.id) && typeof window.HGPlaceCollectionKnowledgeRouting?.peopleSupplement === "function") return;
       const display = getRelationDisplayModel(r);
       if (!display.key || relationSeen.has(display.key) || !display.title) return;
       relationSeen.add(display.key);
@@ -1945,13 +1949,30 @@ if (peopleEl) {
   };
 
   const allPeopleRows = [...popupPersons];
+  const contextualEdgesShown = new Set();
 
   const peopleHtml = allPeopleRows
     .map(p => {
       // Rundingen er en kort inngang til personprofilen. Den fulle popupDesc-en
       // eies av personpopupen og skal ikke brukes som teaser her.
       const personView = window.HG_I18N?.localizePerson?.(p) || p;
+      // Use a reviewed, explicit person–place teaser only on its exact place.
+      // The canonical biography, primary year and click target stay unchanged.
+      const contextualEdges = curatedPlaceRels.filter(r =>
+        typeof r?.id === "string" && !r.id.startsWith("mig_") &&
+        r.place === placeId && r.person === p.id &&
+        r.ui?.contextualTeaser === true &&
+        typeof r.source === "string" && /^https:\/\/[^\s]+$/u.test(r.source) &&
+        typeof r.why === "string" && r.why.trim()
+      );
+      const contextualEdge = contextualEdges.length === 1 ? contextualEdges[0] : null;
+      if (contextualEdge) contextualEdgesShown.add(contextualEdge.id);
+      const localizedContext = contextualEdge ? window.HG_I18N?.personRelationDisplay?.(contextualEdge) : null;
       const personDesc = String(personView.desc || "").trim();
+      const displayedPersonDesc = contextualEdge ? String(localizedContext?.why || contextualEdge.why).trim() : personDesc;
+      // A primary-anchor year is not the date of the current place's relation.
+      // An opted-in contextual teaser carries its own verified time wording.
+      const personYear = contextualEdge ? "" : p.year;
       const personImage = String(p.cardImage || p.imageCard || p.image || "").trim();
       const isIllustration = Boolean(personImage) && (p?.imageMeta?.assetKind === "illustration" || p?.imageKind === "illustration" || p?.imageMeta?.mediaType === "editorial_illustration" || p?.imageMeta?.source === "history_go_editorial_illustration");
       const imageAlt = isIllustration ? `Illustrasjon av ${p.name || "person"}` : (p.name || "");
@@ -1962,10 +1983,10 @@ if (peopleEl) {
           <div class="pc-person-meta">
             <div class="pc-person-name-row">
               <span class="pc-person-name">${escapePlaceCardHTML(p.name || "")}</span>
-              ${p.year ? `<span class="pc-person-year">${escapePlaceCardHTML(p.year)}</span>` : ""}
+              ${personYear ? `<span class="pc-person-year">${escapePlaceCardHTML(personYear)}</span>` : ""}
             </div>
             ${isIllustration ? `<div class="pc-person-image-kind">Illustrasjon</div>` : ""}
-            ${personDesc ? `<div class="pc-person-desc">${escapePlaceCardHTML(personDesc)}</div>` : ""}
+            ${displayedPersonDesc ? `<div class="pc-person-desc">${escapePlaceCardHTML(displayedPersonDesc)}</div>` : ""}
           </div>
         </button>
       `;
