@@ -40,7 +40,7 @@
     "chapter_referenced_file_count": 935,
     "referenced_file_count": 1503,
     "missing_file_count": 0,
-    "optional_gap_count": 2
+    "optional_gap_count": 1
   },
   "subjects": {
     "by": {
@@ -49,7 +49,7 @@
       "parent_subject_id": null,
       "schema_family": "by_compatibility",
       "pilot": true,
-      "package_status": "complete_with_optional_gaps",
+      "package_status": "complete",
       "chapter_status": "materialized",
       "required_manifest_fields": [
         "pensum",
@@ -1793,8 +1793,8 @@
           "key_paths": [
             "quizProduction.targets.tigeren.quiz_file"
           ],
-          "exists": false,
-          "content_sha256": null
+          "exists": true,
+          "content_sha256": "595bbd8634c9b7665abfbabd82df59a35895c8da0bdf73d2b8bb9422efe67ca5"
         },
         {
           "path": "scripts/build-quiz-production-context.mjs",
@@ -1809,7 +1809,7 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "e02abf42ea4370129f97f7aabef751b2ac12a951de61b170fa408dab32fa4462",
+      "package_content_sha256": "51eb96375247e3efa0fb1d00d3939e452b8c64f21aa768ab95be054ddd6a1014",
       "chapter_count": 17,
       "module_file_count": 51,
       "brief_file_count": 17,
@@ -1818,15 +1818,11 @@
       "chapter_content_sha256": "38e5be5259e0aa3d733f4ddeeb46df87769c935ad9dd76cd175f8bb645ee79fa",
       "referenced_file_count": 246,
       "missing_required_files": [],
-      "missing_optional_files": [
-        "reports/quiz-production/tigeren-main-42-staged.json"
-      ],
+      "missing_optional_files": [],
       "missing_chapter_files": [],
-      "missing_files": [
-        "reports/quiz-production/tigeren-main-42-staged.json"
-      ],
+      "missing_files": [],
       "structure_sha256": "b4baf6845a655e4c561af7499cce594877471eba4256a76c34d52990f3642651",
-      "content_sha256": "44d32ea02a2c6671eff62610c2b309db1e0e73f88e034bf647da4a4d7d68ab77",
+      "content_sha256": "2eb6896b4b06dae4dded09f3e6d8a8beff1ba1b5492f064fe42bc51284995485",
       "chapters": [
         {
           "chapter_id": "byliv-offentlige-rom",
@@ -10393,5 +10389,5 @@
       ]
     }
   },
-  "release_sha256": "2cfd159e802c21d2aaf342e645c1b0f893554a213873b9cf86b95739f6fbd642"
+  "release_sha256": "88324dca3f2c308c43158b7dd071177412d3fe2104dad27ac043fdaa46515637"
 }
