@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_aeroporto_humberto_delgado_tap_headquarters",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_aeroporto_humberto_delgado_tap_headquarters.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Portela-flyplassen samler internasjonal flytransport og dokumentert teknisk vedlikehold; kildebelagte ruter, verksteder og trafikktall viser ulike deler av næringslivsinfrastrukturen.",
+    "anchorType": "mixed_economic_site",
+    "placeObjectDistinction": "Flyplassen som fysisk transportinfrastruktur, med TAPs dokumenterte historiske ruter og vedlikeholdsanlegg. Hele flyplassens trafikk er ikke TAPs omsetning eller produksjon. Ingen verifisering av hovedkontorets bygningsplassering eller besøksinngang.",
+    "temporalScope": {
+      "start": "1929 lokaliseringsdiskusjon og flyplass 1942",
+      "end": "2025 rapportert trafikk, teknisk infrastruktur kontrollert 2026",
+      "precision": "period",
+      "rationale": "Historisk etablering, TAPs ruter og vedlikehold, eierskapsendringer 1953/1975 og nåværende kildeoppgitte areal og trafikktall skilles."
+    },
+    "sourceIds": [
+      "source_ana_history",
+      "source_tap_annual_report",
+      "source_ana_2012",
+      "source_ana_2025",
+      "source_tap_maintenance",
+      "source_ana_2016"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Flyplassens lokalisering og senere byvekst, fysisk infrastruktur og internasjonalt rutenett.",
+      "caseIds": [
+        "case_lisboa_airport_tap_transport_maintenance"
+      ]
+    },
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Dokumentert teknisk vedlikehold og flytransport, atskilt fra mål på faktisk netto verdiskaping.",
+      "caseIds": [
+        "case_lisboa_airport_tap_transport_maintenance"
+      ]
+    },
+    {
+      "emneId": "em_naering_tjenesteyting_og_service",
+      "siteSpecificRationale": "TAPs dokumenterte tekniske bistand til andre flyselskaper siden 1950 og vedlikeholdsverksteder i dag.",
+      "caseIds": [
+        "case_lisboa_airport_tap_transport_maintenance"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_ana_history",
+      "url": "https://www.ana.pt/pt/institucional/ambiente-e-sustentabilidade/ruido",
+      "sourceLocation": "ANA noise FAQ, history of site selection from 1929 and rural airport in 1942.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Official ANA direct HTTP200.",
+      "limitations": "Airport operator historical narrative, not an independent causal study."
+    },
+    {
+      "id": "source_tap_annual_report",
+      "url": "https://help.flytap.com/safety/pdfs/2014/TAP_Annual_Report_2013_EN.pdf#page=108",
+      "sourceLocation": "TAP annual report 2013, pp108–109 timeline of foundation, network, repair services, ownership changes, Hangar 6.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direct PDF HTTP200, pages extracted.",
+      "limitations": "Historical corporate chronology; no present ownership or cost estimate inferred."
+    },
+    {
+      "id": "source_ana_2012",
+      "url": "https://webresources.ana.pt/Sobre_a_ANA/Relatorio_Gestao_2012/files/assets/basic-html/page48.html",
+      "sourceLocation": "ANA 2012 annual report p48, milestone 15 million passengers.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direct HTTP200 report page.",
+      "limitations": "Airport-wide count; not TAP count."
+    },
+    {
+      "id": "source_ana_2025",
+      "url": "https://www.ana.pt/pt/negocios/aviacao/os-nossos-aeroportos",
+      "sourceLocation": "Official ANA airport overview, Lisbon section full indexed line56 2025 traffic: 36.1m passengers and 226990 commercial movements.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Indexed official operator text, direct HTTP503 on 2026-12-31, no bypass.",
+      "limitations": "Airport aggregate; no audited net value added or TAP-specific share."
+    },
+    {
+      "id": "source_tap_maintenance",
+      "url": "https://www.tapme.pt/pt/quem-somos/tap-me",
+      "sourceLocation": "TAP M&E Centros de Manutenção: 71,200 square metres of building area, hangars, workshops, laboratories.",
+      "sourceType": "technical_documentation",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direct HTTP200; 111259 B SHA256 4f28e16702a8f26342a179fc2461889f42629b0a7e629981d7e81a3d94aac779.",
+      "limitations": "Operator-reported footprint and services, not repairs completed, employment or site entrance."
+    },
+    {
+      "id": "source_ana_2016",
+      "url": "https://pt.newsroom.ana.pt/news/aeroporto-humberto-delgado-mudanca-de-nome-assinalada-com-cerimonia-e-exposicao-20ab-4a6c7.html",
+      "sourceLocation": "ANA naming ceremony 20 May 2016, Humberto Delgado.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direct ANA newsroom HTTP200.",
+      "limitations": "Name and historical association, not visitor access."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_lisboa_airport_tap_transport_maintenance",
+      "claim": "Portela-flyplassen samler internasjonal flytransport og dokumentert teknisk vedlikehold; kildebelagte ruter, verksteder og trafikktall viser ulike deler av næringslivsinfrastrukturen.",
+      "unitOfAnalysis": {
+        "unit": "Lisboa-flyplassens transportinfrastruktur og TAPs dokumenterte rute- og vedlikeholdsvirksomhet",
+        "boundary": "Flyplassen som fysisk transportinfrastruktur, med TAPs dokumenterte historiske ruter og vedlikeholdsanlegg. Hele flyplassens trafikk er ikke TAPs omsetning eller produksjon. Ingen verifisering av hovedkontorets bygningsplassering eller besøksinngang.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "1929 lokaliseringsdiskusjon og flyplass 1942",
+          "end": "2025 rapportert trafikk, teknisk infrastruktur kontrollert 2026",
+          "precision": "period",
+          "rationale": "Historisk etablering, TAPs ruter og vedlikehold, eierskapsendringer 1953/1975 og nåværende kildeoppgitte areal og trafikktall skilles."
+        },
+        "sourceIds": [
+          "source_ana_history",
+          "source_tap_annual_report",
+          "source_ana_2012",
+          "source_ana_2025",
+          "source_tap_maintenance",
+          "source_ana_2016"
+        ]
+      },
+      "actors": [
+        {
+          "name": "ANA",
+          "roleOrInterest": "Flyplassoperatør",
+          "economicPosition": "Oppgir flyplassens samlede trafikk og historiske lokalisering.",
+          "sourceIds": [
+            "source_ana_history",
+            "source_ana_2012",
+            "source_ana_2025"
+          ]
+        },
+        {
+          "name": "TAP",
+          "roleOrInterest": "Flyselskap og tekniske tjenester",
+          "economicPosition": "Dokumenterer rutenett, historisk statlig kontroll og vedlikehold.",
+          "sourceIds": [
+            "source_tap_annual_report",
+            "source_tap_maintenance"
+          ]
+        },
+        {
+          "name": "TAP Maintenance & Engineering",
+          "roleOrInterest": "Vedlikeholdsvirksomhet",
+          "economicPosition": "Beskriver hangarer, motor- og komponentverksteder og laboratorier.",
+          "sourceIds": [
+            "source_tap_annual_report",
+            "source_tap_maintenance"
+          ]
+        },
+        {
+          "name": "Portugisiske staten",
+          "roleOrInterest": "Historisk eier og politisk styring",
+          "economicPosition": "Flertall i blandet aksjeselskap 1953 og nasjonalisering 1975; ingen påstand om nåværende eierskap.",
+          "sourceIds": [
+            "source_tap_annual_report"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Flyplassanlegg og rutenett; tekniske hangarer, verksteder og laboratorier.",
+            "sourceIds": [
+              "source_ana_history",
+              "source_tap_annual_report",
+              "source_tap_maintenance"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Kommersielle flyruter og siden 1950 tekniske tjenester også for andre flyselskaper; operatøren beskriver tekniske anlegg i 2026.",
+          "sourceIds": [
+            "source_tap_annual_report",
+            "source_tap_maintenance"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "ANA-rapportert passasjertrafikk: passerte 15 millioner i 2012, 36,1 millioner i 2025 og 226 990 kommersielle flybevegelser i 2025.",
+            "sourceIds": [
+              "source_ana_2012",
+              "source_ana_2025"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Dokumenterer konkrete transport- og vedlikeholdsfunksjoner og rapportert trafikk; ikke netto verdiskaping, lønn eller TAP-spesifikk omsetning.",
+          "sourceIds": [
+            "source_tap_annual_report",
+            "source_ana_2012",
+            "source_ana_2025",
+            "source_tap_maintenance"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_infrastrukturanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "ANA 2012 passerte 15 millioner passasjerer; 2025 36,1 millioner og 226 990 kommersielle flybevegelser; TAP M&E oppgir 71 200 m² bygningsareal.",
+        "unit": "passasjerer, kommersielle flybevegelser, bygningsareal m²",
+        "period": "2012, 2025, operatørside kontrollert 2026",
+        "comparability": "Passasjertall for flyplassen, ikke TAP; rapporterte volumer og areal er ulike enheter og kan ikke summeres.",
+        "dataLimitations": "Ingen passasjerfordeling etter flyselskap, netto verdiskaping, revidert omsetning, reparasjonsvolum eller arbeidstimer. ANA 2025 lesbar i offentlig indeks, direkte nettside utilgjengelig.",
+        "sourceIds": [
+          "source_ana_2012",
+          "source_ana_2025",
+          "source_tap_maintenance"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Historisk blandet TAP-kapital med staten som majoritetseier 1953 og nasjonalisering i 1975, ikke dokumentasjon av dagens eierfordeling.",
+        "laborPosition": "Teknisk vedlikehold, motor- og komponentverksteder og lufttransport er dokumenterte arbeidstjenester; ingen tall for lønn eller bemanning.",
+        "beneficiaries": [
+          "Flypassasjerer bruker transportinfrastrukturen.",
+          "Flyselskaper kan motta teknisk bistand og vedlikehold."
+        ],
+        "costRiskBearers": [
+          "Teknisk infrastruktur krever anlegg og vedlikehold; ansvar og kostnadsnivå ikke tallfestet."
+        ],
+        "sourceIds": [
+          "source_ana_history",
+          "source_tap_annual_report",
+          "source_ana_2012",
+          "source_tap_maintenance"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Flyplassens nærhet til bebyggelse er dokumentert av ANA i støyhistorikken. Vedlikeholdsanlegg dokumenterer tekniske funksjoner, ikke beregnet risikoreduksjon.",
+          "sourceIds": [
+            "source_ana_history",
+            "source_tap_maintenance"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen måling av støybelastning, utslipp, turistinntekter, netto jobber eller andre lokale nettoeffekter i denne analysen."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Sammenlign TAPs historiske rutenett og anleggsutvidelse med ANAs flyplassaggregater og nåværende TAP M&E-anleggsbeskrivelse.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Dokumenterer historiske endringer og rapportert trafikk, men ikke årsaksvirkning av en bestemt investering eller TAPs bidrag til samlet vekst.",
+        "alternativeExplanations": [
+          "Andre flyselskaper, etterspørsel etter flyreiser og Lisboas øvrige transport- og turistinfrastruktur."
+        ],
+        "uncertainty": "Virksomhetenes egne opplysninger er ikke uavhengig revidert i denne pakka; samlet flyplasstrafikk er ikke selskapets individuelle trafikk.",
+        "sourceIds": [
+          "source_ana_history",
+          "source_tap_annual_report",
+          "source_ana_2012",
+          "source_ana_2025",
+          "source_tap_maintenance",
+          "source_ana_2016"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "active",
+    "statement": "ANA beskriver samlet 2025-trafikk; TAP M&E beskriver tekniske bygg og tjenester 2026.",
+    "originalEconomicRoleRelationship": "Flyplasstransport og vedlikehold har utviklet seg fra TAPs tidlige ruter og tekniske tjenester.",
+    "checkedAt": "2026-12-31",
+    "sourceIds": [
+      "source_ana_2025",
+      "source_tap_maintenance"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Ingen ny aktiv quiz eller Knowledge."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID, 1942 og emne-ID-er beholdt; Storyens kildegrunnlag erstattet med operatørkilder. Epokeindeks og aktiv kronologi beholdt."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz; kun kildebelagt readiness."
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Avgrenset Næringsliv-rapport; ingen påstand om økonomisk nettoeffekt, fysisk adgang, GPS eller hovedkontorinngang."
+  }
+}
