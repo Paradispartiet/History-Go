@@ -89,7 +89,21 @@ try{
    await page.locator('#placeCard').screenshot({path:path.join(reportDir,id+'-'+width+'-placecard.png')});
    const flip=page.locator('#pcFrontCardFlip'),bb=await flip.boundingBox();
    assert.ok(bb,id+'/'+width+' flip control not visible');
-   await flip.click({position:{x:20,y:Math.min(bb.height-20,80)},timeout:14000});
+   // Front image itself now opens the dedicated viewer, while the explicit
+   // visible quiz button flips the card. Exercise BOTH real pointer routes.
+   const expectedPhoto=await page.locator('#pcFrontImage').evaluate(img=>new URL(img.dataset.fullSrc||img.dataset.fullImage||img.currentSrc||img.src,document.baseURI).href);
+   const photo=page.getByRole('button',{name:/^Forstørr frontbilde/});
+   await photo.click({timeout:14000});
+   const viewer=page.locator('#pcImageViewer[open]');
+   await viewer.waitFor({state:'visible',timeout:15000});
+   await page.waitForFunction(src=>{
+     const img=document.querySelector('#pcImageViewer[open] .pc-photo-stage img');
+     return img?.complete&&img.naturalWidth>0&&(img.currentSrc||img.src)===src;
+   },expectedPhoto,{timeout:20000});
+   assert.equal(await flip.evaluate(el=>el.classList.contains('is-flipped')),false,'Photo tap must not flip the quiz');
+   await viewer.getByRole('button',{name:'Lukk',exact:true}).click();
+   await viewer.waitFor({state:'hidden',timeout:15000});
+   await page.locator('.pc-photo-quiz-flip').click({timeout:14000});
    await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:15000});
    // Wait for the actual 420 ms CSS flip to complete before the real pointer click.
    await page.waitForTimeout(530);

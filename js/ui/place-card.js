@@ -1968,7 +1968,8 @@ if (peopleEl) {
       const contextualEdge = contextualEdges.length === 1 ? contextualEdges[0] : null;
       if (contextualEdge) contextualEdgesShown.add(contextualEdge.id);
       const localizedContext = contextualEdge ? window.HG_I18N?.personRelationDisplay?.(contextualEdge) : null;
-      const personDesc = String(contextualEdge ? (localizedContext?.why || contextualEdge.why) : (personView.desc || "")).trim();
+      const personDesc = String(personView.desc || "").trim();
+      const displayedPersonDesc = contextualEdge ? String(localizedContext?.why || contextualEdge.why).trim() : personDesc;
       // A primary-anchor year is not the date of the current place's relation.
       // An opted-in contextual teaser carries its own verified time wording.
       const personYear = contextualEdge ? "" : p.year;
@@ -1985,7 +1986,7 @@ if (peopleEl) {
               ${personYear ? `<span class="pc-person-year">${escapePlaceCardHTML(personYear)}</span>` : ""}
             </div>
             ${isIllustration ? `<div class="pc-person-image-kind">Illustrasjon</div>` : ""}
-            ${personDesc ? `<div class="pc-person-desc">${escapePlaceCardHTML(personDesc)}</div>` : ""}
+            ${displayedPersonDesc ? `<div class="pc-person-desc">${escapePlaceCardHTML(displayedPersonDesc)}</div>` : ""}
           </div>
         </button>
       `;
