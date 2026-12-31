@@ -21,7 +21,7 @@ test("Trefoldighetskirken is a complete Religion Place with preserved identity a
   assert.deepEqual(place.related_people_ids, ["alexis_de_chateauneuf"]);
   assert.deepEqual(place.related_place_ids, ["hammersborg_torg", "mollergata_19", "regjeringskvartalet", "oslo_domkirke"]);
   assert.equal(place.fagverk.schema, "history_go_place_fagverk_v2");
-  assert.equal(place.fagverk.level, "standard");
+  assert.equal(place.fagverk.level, "full");
   assert.equal(place.module_audit.stories.status, "not_applicable");
   for (const file of [place.image, place.cardImage, place.frontImage, place.for_na.beforeImage]) assert.equal(exists(file), true, file);
 });
