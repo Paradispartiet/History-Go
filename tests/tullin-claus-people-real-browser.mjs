@@ -41,13 +41,20 @@ try{
    await page.screenshot({path:'artifacts/tullin-claus-people/'+label+'-front.png'});
    const card=page.locator('#pcFrontCardFlip');
    await card.scrollIntoViewIfNeeded();
-   await card.click();
+   const flipButton=page.locator('#placeCard .pc-photo-quiz-flip');
+   if(mobile)await flipButton.tap({timeout:12000});else await flipButton.click({timeout:12000});
+   await page.waitForFunction(()=>document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:12000});
    assert.equal(await card.evaluate(e=>e.classList.contains('is-flipped')),true,label+' QuizCard flip');
    await page.locator('#pcQuizExpandBtn').click();
    assert.equal(await page.locator('#pcQuizExpanded').evaluate(e=>e.hidden),false);
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#pcQuizExpanded').evaluate(e=>e.hidden),true);
-   await card.click();
+   await page.waitForFunction(()=>!document.querySelector('#placeCard .pc-photo-quiz-flip')&&document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:12000});
+   const reverse=await card.boundingBox();
+   assert.ok(reverse,label+' QuizCard reverse bounding box');
+   const reversePosition={x:22,y:Math.max(24,reverse.height-25)};
+   if(mobile)await card.tap({position:reversePosition,timeout:12000});else await card.click({position:reversePosition,timeout:12000});
+   await page.waitForFunction(()=>!document.querySelector('#pcFrontCardFlip')?.classList.contains('is-flipped'),null,{timeout:12000});
    assert.equal(await card.evaluate(e=>e.classList.contains('is-flipped')),false);
    const state=await page.evaluate(()=>{
     const place=window.PLACES.find(p=>p.id==='tullin');
