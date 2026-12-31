@@ -156,11 +156,99 @@
     };
   }
 
+  // Upcoming bookings use game dates, never the device's current date.
+  // Strictly after the booking day so an evening choice cannot schedule
+  // a meeting retroactively for the same evening.
+  function nextWeekdayAfter(dayIndex, weekday) {
+    const iso = getGameDate(dayIndex);
+    if (!iso || !Number.isInteger(weekday) || weekday < 0 || weekday > 6) return null;
+    const actual = new Date(iso + "T00:00:00.000Z").getUTCDay();
+    const next = dayIndex + ((weekday - actual + 7) % 7 || 7);
+    return getGameDate(next) ? next : null;
+  }
+
+  // Only an actual, resolved Ekspeditør position can generate work evidence.
+  function snapshotThursdayEmployment() {
+    const app = /** @type {any} */ (window);
+    if (app.CIVICATION_TEST_MODE || app.OPEN_MODE || app.CivicationState?.isTestMode?.()) return null;
+    const active = app.CivicationState?.getActivePosition?.();
+    if (!active?.career_id || app.CivicationCareerRoleResolver?.resolveCareerRoleScope?.(active) !== "ekspeditor") return null;
+    const key = JSON.stringify([active.career_id, active.brand_id ?? null, active.role_id ?? null,
+      active.role_key ?? null, active.hired_at ?? active.accepted_at ?? active.started_at ?? null]);
+    const contract = active.nok_salary_contract;
+    return { key, careerId: String(active.career_id),
+      contract: contract ? { jobId: contract.jobId, sourceId: contract.sourceId,
+        employmentPercent: contract.employmentPercent } : null };
+  }
+
+  /** @param {any} [story] */
+  function getThursdayWorkProof(story = /** @type {any} */ (window).CivicationLifestoryState?.load?.()) {
+    const rows = Array.isArray(story?.arkiv) ? story.arkiv : [];
+    const booking = rows.find(row => row.sceneId === "d3_kveld_jonas_fast_greie" && row.valgId === "avtal_torsdag_seks");
+    const offer = rows.find(row => row.sceneId === "wave_e_c01_torsdag_butikk");
+    const played = rows.find(row => row.sceneId === "wave_e_c01_torsdag_vakt");
+    const dayIndex = booking?.torsdagKalenderDag;
+    if (!Number.isSafeInteger(dayIndex) || !offer || !played || !(rows.indexOf(booking) < rows.indexOf(offer)
+        && rows.indexOf(offer) < rows.indexOf(played)) || !["varsle", "ikke_varsle"].includes(offer.valgId)
+        || played.valgId !== "jobb_og_overlever" || offer.rolle !== "ekspeditor" || played.rolle !== "ekspeditor"
+        || offer.torsdagArbeidsdag !== dayIndex || played.torsdagArbeidsdag !== dayIndex
+        || !offer.torsdagArbeidsforhold?.key || offer.torsdagArbeidsforhold.key !== played.torsdagArbeidsforhold?.key
+        || offer.torsdagArbeidsforhold.careerId !== played.torsdagArbeidsforhold.careerId
+        || !getGameDate(dayIndex)) return null;
+    return { id: "torsdag_ekstravakt:" + dayIndex, dayIndex, minutes: 120,
+      employment: played.torsdagArbeidsforhold };
+  }
+
+  // The signed-in Life Story archive is the source of this calendar
+  // projection. Do not duplicate the booking into another local save.
+  function getThursdayAgenda(story = /** @type {any} */ (window).CivicationLifestoryState?.load?.()) {
+    const items = story?.arkiv || [];
+    const booking = items.find((/** @type {any} */ e) => e.sceneId === "d3_kveld_jonas_fast_greie"
+      && e.valgId === "avtal_torsdag_seks");
+    const dayIndex = booking?.torsdagKalenderDag;
+    if (!Number.isSafeInteger(dayIndex) || !getGameDate(dayIndex)) return [];
+    const choice = items.find((/** @type {any} */ e) => e.sceneId === "wave_e_c01_torsdag_butikk")?.valgId;
+    const outcome = items.find((/** @type {any} */ e) => /^wave_e_c01_torsdag_(motes|forsinket|varslet|ikke_varslet)$/.test(e.sceneId))?.sceneId;
+    const acceptedShift = choice === "varsle" || choice === "ikke_varsle";
+    const late = getClock().dayIndex > dayIndex;
+    const dateISO = getGameDate(dayIndex);
+    const meetStatus = outcome?.endsWith("_motes") || outcome?.endsWith("_forsinket") ? "gjennomfort"
+      : choice === "varsle" ? "avlyst"
+      : outcome?.endsWith("_ikke_varslet") || late ? "ikke_gjennomfort" : "avtalt";
+    const entries = [{ id: "torsdag_jonas", dayIndex, dateISO, startMinutes: 18 * 60,
+      endMinutes: null, status: meetStatus }];
+    if (acceptedShift) {
+      const worked = getThursdayWorkProof(story);
+      const check = /** @type {any} */ (window).CivicationState?.getWallet?.()?.thursday_shift_v1;
+      const cancelled = items.some((/** @type {any} */ row) => row.sceneId === "wave_e_c01_torsdag_vakt" && row.valgId === "meld_forfall");
+      const shiftStatus = cancelled ? "avlyst"
+        : worked ? (check?.id === worked.id
+          ? (check.paidDayIndex ? "utbetalt" : "opptjent") : "gjennomfort")
+        : late ? "ikke_bekreftet_utfort" : "avtalt";
+      entries.push({ id: "torsdag_ekstravakt", dayIndex, dateISO,
+        startMinutes: 18 * 60, endMinutes: 20 * 60, status: shiftStatus });
+    }
+    const agreedSunday = items.some((/** @type {any} */ row) =>
+      (row.sceneId === "wave_e_c01_torsdag_varslet" && row.valgId === "svar")
+      || (row.sceneId === "wave_e_c01_torsdag_fredag" && row.valgId === "foresla_sondag"));
+    const sunday = dayIndex + 3;
+    const sundayISO = getGameDate(sunday);
+    if (agreedSunday && story?.tidligereValg?.wa_e_c01_torsdag_sondag_avtalt === true && sundayISO) {
+      const result = items.find((/** @type {any} */ row) => row.sceneId === "wave_e_c01_torsdag_sondag");
+      entries.push({ id: "sondag_jonas", dayIndex: sunday, dateISO: sundayISO, startMinutes: 16 * 60,
+        endMinutes: null, status: result?.valgId === "mot" ? "gjennomfort"
+          : result?.valgId === "avlys" ? "avlyst"
+          : getClock().dayIndex > sunday ? "ikke_gjennomfort" : "avtalt" });
+    }
+    return entries;
+  }
+
   function getDisplayModel() {
     const c = getClock();
 
     return {
       ...c,
+      thursdayAgenda: getThursdayAgenda(),
       currentLabel: minutesToLabel(c.currentMinutes),
       shiftStartLabel: minutesToLabel(c.shiftStartMinutes),
       shiftEndLabel: minutesToLabel(c.shiftEndMinutes)
@@ -196,6 +284,10 @@
     setClock,
     getDisplayModel,
     getGameDate,
+    nextWeekdayAfter,
+    getThursdayAgenda,
+    getThursdayWorkProof,
+    snapshotThursdayEmployment,
     getMonthPeriod,
     minutesToLabel,
     getWindow,

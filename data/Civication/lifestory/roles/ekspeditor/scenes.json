@@ -6767,6 +6767,121 @@
           }
         }
       ]
+    },
+    {
+      "id": "wave_e_c01_torsdag_butikk",
+      "threadId": "wave_e_torsdag",
+      "fase": "ettermiddag",
+      "dag": 4,
+      "livsdagFra": 4,
+      "etterValgDager": {
+        "flagg": "wa_e_c01_torsdag_avtalt",
+        "dager": 1
+      },
+      "visningstype": "melding",
+      "avsender": "butikksjef",
+      "tilgjengelighet": "start",
+      "prioritet": 13,
+      "conditions": {
+        "flagg": {
+          "wa_e_c01_torsdag_avtalt": true,
+          "wa_e_c01_torsdag_plan": {
+            "finnes": false
+          }
+        },
+        "shell": {
+          "harJobb": true
+        }
+      },
+      "tittel": "Lene trenger noen fra seks",
+      "tekst": "Amir må gå klokka seks. Lene holder opp vaktlista. «Jeg trenger noen i kassa fra seks til åtte. Hvis du ikke kan, ringer jeg videre.» Jonas skal stå ved kiosken når vakta begynner.",
+      "valg": [
+        {
+          "id": "varsle",
+          "tekst": "Si ja til vakta og gi Jonas beskjed før han går hjemmefra.",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_plan": "varslet",
+              "wa_e_c01_torsdag_vakt_avtalt": true
+            }
+          },
+          "konsekvensTekst": "Lene skriver 18–20 ved navnet ditt. Du skriver til Jonas før han går hjemmefra."
+        },
+        {
+          "id": "behold",
+          "tekst": "Si nei til ekstravakta og behold avtalen.",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_plan": "motes"
+            }
+          },
+          "konsekvensTekst": "«Da ringer jeg neste på lista», sier Lene. Hun legger pennen fra seg for å finne telefonen."
+        },
+        {
+          "id": "ikke_varsle",
+          "tekst": "Si ja til vakta og legg bort telefonen uten å sende beskjed.",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_plan": "ikke_varslet",
+              "wa_e_c01_torsdag_vakt_avtalt": true
+            }
+          },
+          "konsekvensTekst": "Lene setter navnet ditt på lista. Meldingen til Jonas blir stående som utkast."
+        }
+      ]
+    },
+    {
+      "id": "wave_e_c01_torsdag_vakt",
+      "threadId": "wave_e_torsdag",
+      "fase": "kveld",
+      "dag": 4,
+      "livsdagFra": 4,
+      "etterValgDager": {
+        "flagg": "wa_e_c01_torsdag_avtalt",
+        "dager": 1
+      },
+      "visningstype": "samtale",
+      "avsender": "butikksjef",
+      "tilgjengelighet": "start",
+      "prioritet": 14,
+      "conditions": {
+        "flagg": {
+          "wa_e_c01_torsdag_vakt_avtalt": true
+        },
+        "shell": {
+          "harJobb": true
+        }
+      },
+      "tittel": "Lene legger kassenøkkelen på disken",
+      "tekst": "Det er klokka seks. Amir står med jakka på. Kvinnen foran kassa har lagt én pose kaffe på båndet, men kvitteringen hun holder, viser to. Lene legger vaktlista ved siden av nøkkelen. «Jeg er her hvis noe må godkjennes.»",
+      "valg": [
+        {
+          "id": "jobb_og_overlever",
+          "tekst": "Overta kassa, sjekk kvitteringen med Lene og jobb fram til åtte.",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_vakt_utfort": true
+            },
+            "meters": {
+              "energi": -6
+            }
+          },
+          "konsekvensTekst": "Lene godkjenner returen for den ekstra posen. Kunden legger den nye kvitteringen i lomma. Klokka åtte gir du Lene nøkkelen og viser henne returen i kassalogen. Hun fører to timer på lista."
+        },
+        {
+          "id": "meld_forfall",
+          "tekst": "Si fra før du tar over at du ikke kan jobbe vakta.",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_vakt_avlyst": true
+            },
+            "meters": {
+              "psyke": -1
+            }
+          },
+          "konsekvensTekst": "«Da blir jeg ved kassa,» sier Lene og tar nøkkelen tilbake. Hun stryker navnet ditt fra vakta. Telefonen ligger fortsatt i jakkelomma."
+        }
+      ]
     }
   ]
 }
