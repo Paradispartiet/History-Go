@@ -202,6 +202,8 @@ Regler:
 - direkte arbeid, opphold, rolle, verk, hendelse, institusjonstilknytning eller dokumentert biografisk forbindelse må kunne forklares;
 - formelle relasjoner skal ligge i relations-systemet, ikke kopieres inn som fritekst i popupkoden.
 
+For en kildebevist, entydig person–sted-relasjon kan den kuraterte relasjonen eksplisitt angi `ui.contextualTeaser: true`. Bare når nøyaktig én slik kildebelagt relasjon matcher både person-ID og gjeldende sted-ID, brukes dens `why` (eventuelt den eksakte eksisterende relasjonsoversettelsen) som stedskortets korte persontekst. Da skjules personens primærankers årstall; det dokumenterte tidsrommet skal stå i relasjonsteksten. Andre steder, relasjoner uten opt-in, migrerte og tvetydige relasjoner beholder eksisterende presentasjon. Personens canonical identitet, biografi, portrett og klikkmål endres ikke. Når den canonical People-supplementen er installert, vises samme relasjon der med kildelenke uten en ekstra duplisert legacy-relasjonsseksjon eller irrelevant primærstedsrolle. Dette er et avgrenset presentasjonsvalg, ikke en ny personmodell.
+
 `getPlacesForPerson` og `getRelationsForPerson` er runtime-sannheten for visningen. Place-seeds og rapporter er ikke parallelle personregistre.
 
 ### 3.8 Kilder
