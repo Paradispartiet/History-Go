@@ -297,3 +297,54 @@ try {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
 }
+
+
+// Paradisavisa reading directory: real browser, publisher success and offline fallback.
+async function auditParadisavisaReading(engine, width, feedWorks) {
+  const testBrowser = await engine.launch({headless:true});
+  try {
+    const page = await testBrowser.newPage({viewport:{width,height:900}});
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.setContent('<!doctype html><html><head></head><body><button data-open-explore-collections>Samlinger</button></body></html>');
+    await page.addStyleTag({path:path.join(root,"css/themed-collections.css")});
+    await page.evaluate(works => {
+      window.PLACES=[{id:"nore_stavkirke",name:"Nore stavkirke"}];
+      window.fetch=async () => {
+        if(!works) throw Error("offline");
+        return {ok:true,json:async()=>[{title:"Ny prøveartikkel",url:"artikler/ny-proveartikkel.html"}]};
+      };
+    },feedWorks);
+    await page.addScriptTag({path:path.join(root,"js/ui/personal-collection-v1.js")});
+    await page.locator("[data-open-explore-collections]").click();
+    const section=page.locator("[data-paradisavisa-collection]");
+    const placeCount=await page.evaluate(()=>window.HGPersonalCollectionV1.getCollectorDefinitions().length);
+    const fallbackCount=await page.evaluate(()=>window.HGPersonalCollectionV1.mergeParadisavisaArticles([]).length);
+    assert.equal(await page.locator("[data-explore-collector-grid] [data-collector-id]").count(),placeCount);
+    await section.locator("summary").click();
+    await page.waitForFunction(n=>document.querySelectorAll("[data-paradisavisa-articles] li").length===n,fallbackCount+(feedWorks?1:0));
+    const article=section.getByText("Tap av persepsjoner",{exact:true});
+    assert(await article.isVisible());
+    assert.equal(await article.getAttribute("href"),"https://paradispartiet.github.io/Paradisavisa/artikler/2026-12-31-tap-av-persepsjoner.html");
+    const search=page.locator(".hg-collection-search input[type=search]");
+    await search.fill("persepsjoner");
+    assert.equal(await section.locator("li").count(),1);
+    await search.fill("stadioner");
+    assert.equal(await section.isVisible(),false);
+    await search.fill("");
+    await page.locator("[data-directory-progress]").selectOption("started");
+    assert.equal(await section.isVisible(),false);
+    await page.locator("[data-directory-progress]").selectOption("all");
+    assert(await section.isVisible());
+    await page.locator("[data-directory-favorites]").check();
+    assert.equal(await section.isVisible(),false);
+    await page.locator("[data-directory-favorites]").uncheck();
+    assert(await section.isVisible());
+    await page.locator("[data-close-directory]").click();
+    assert.equal(await page.locator(".hg-explore-directory").isVisible(),false);
+    assert.deepEqual(errors,[]);
+    console.log("Paradisavisa reading collection OK at "+width+"px ("+(feedWorks?"fresh feed":"offline fallback")+")");
+  } finally {await testBrowser.close();}
+}
+await auditParadisavisaReading(chromium,375,false);
+await auditParadisavisaReading(webkit,1280,true);
