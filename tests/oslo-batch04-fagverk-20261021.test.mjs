@@ -36,6 +36,6 @@ test("Oslo-bolk 04: 12 new pages reuse approved source packets and keep v1 gates
   const packet=read("data/places/production/"+id+".json");
   assert.equal(packet.status,"ready_v4_2");
   assert.ok(place.fagverk?.article?.length>=3,id);
-  assert.equal(place.fagverk?.verified_at,"2026-10-21");
+  assert.equal(place.fagverk?.verified_at, ["sagene_skole","christiania_seildugsfabrik"].includes(id) ? "2026-12-31" : "2026-10-21", id+" exact source review date");
  }
 });
