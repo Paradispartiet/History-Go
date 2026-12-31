@@ -1,12 +1,12 @@
 # People image candidate verification
 
-- Selected people: birger_ruud, thorleif_haug, maren_lundby, petter_northug, gjermund_eggen, lauritz_bergendahl, matti_nykanen, anette_sagen, johannes_thingnes_bo, ole_einar_bjorndalen, vegard_ulvang, oddvar_bra
-- Processed people: 12
-- Candidates: 56
+- Selected people: martin_koch, matti_hautamaki, helmut_recknagel, ernst_vettori, armin_kogler, toni_nieminen, bjorn_wirkola, toralf_engan, hallgeir_brenden, arne_hoel
+- Processed people: 10
+- Candidates: 58
 - Lookup errors: 0
-- Wikidata IDs: Q126005, Q1334428, Q1346577, Q16849, Q180749, Q189408, Q269020, Q358213, Q370499, Q511003, Q6517188, Q729348
-- Licenses: CC BY, CC BY-SA, CC0, Public Domain
-- Pixel analysis: complete 56, unavailable 0, failed 0
+- Wikidata IDs: Q139833, Q14702, Q16845, Q382445, Q455791, Q526316, Q540073, Q692481, Q714558, Q740695
+- Licenses: CC BY, CC BY-SA, Public Domain
+- Pixel analysis: complete 58, unavailable 0, failed 0
 - New candidates have no auto-approval; previous approvals preserved: yes
 
 ## Errors
