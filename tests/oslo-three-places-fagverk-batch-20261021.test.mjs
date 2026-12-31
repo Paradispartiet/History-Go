@@ -19,7 +19,12 @@ test("three different Oslo Places have canonical, publicly routable Fagverk",()=
     assert.equal(live.id,id);
     assert.deepEqual(live.fagverk,fag,"Place-open Fagverk must match canonical "+id);
     assert.equal(fag.schema,"history_go_place_fagverk_v2");
-    assert.equal(fag.level,"standard");
+    const expectedLevel=id==="havnelageret"?"full":"standard";
+    assert.equal(fag.level,expectedLevel);
+    if(expectedLevel==="full"){
+      assert.ok(fag.article.join(" ").split(/\s+/).length>=400);
+      assert.ok(fag.lenses.length>=5&&fag.guiding_questions.length>=6&&fag.observable_traces.length>=4);
+    }
     assert.equal(fag.status,"curated");
     assert.deepEqual(fag.subject_ids,["naeringsliv"]);
     assert.ok(fag.intro.length>150);
@@ -33,7 +38,7 @@ test("three different Oslo Places have canonical, publicly routable Fagverk",()=
     assert.ok(fag.lenses.every(x=>x.subject_id==="naeringsliv"&&x.emne_id&&x.evidence.length>45));
     assert.ok(fag.observable_traces.every(x=>x.observation&&x.interpretation_boundary&&x.source_urls?.every(url=>url.startsWith("https://"))));
     assert.equal(registry.placeLinks[id]?.sourceFile,"places/naeringsliv/oslo/places_naeringsliv/"+id+".json");
-    assert.equal(registry.placeLinks[id]?.level,"standard");
+    assert.equal(registry.placeLinks[id]?.level,expectedLevel);
     assert.equal(registry.placeLinks[id]?.status,"curated");
     assert.ok(original.image&&original.frontImage,"Do not publish text-only pretending image readiness");
     assert.ok(original.imageMeta?.sourcePage&&original.frontImageMeta?.sourcePage,"Retain already verified photographic provenance");
