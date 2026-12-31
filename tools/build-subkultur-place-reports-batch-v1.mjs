@@ -269,7 +269,32 @@ const CASES = [
     negotiation: 'Flytting mellom lokasjoner viser avhengighet av tilgjengelige rom, men de valgte kildene dokumenterer ikke årsaken til hver flytting.',
     institutionalization: 'Et tidligere fast miljø videreføres som en mobil arrangementsorganisasjon med kalender, selgerordning og gjentatt publikumsmøte.',
     stigmaRisk: 'Merkeordet «alternativt marked» kan bli ren livsstilsbranding dersom arbeid, seleksjon, økonomi og stedsavhengighet ikke synliggjøres.',
-    current: 'Anjos70 publiserer fortsatt kommende markeder og beskriver virksomheten som et møtested for kreative siden 2012.',
+    current: "Arrangøren oppgir at Anjos70 hadde faste lokaler i Marvila og Alvalade 2022–2025 og vendte tilbake til Arroios i 2026. Markedsvirksomheten er et flyttbart arrangement, ikke én fast besøksadresse.",
+    currentOrEndPoint: "Anjos70 publiserer fortsatt kommende markeder og beskriver virksomheten som et møtested for kreative siden 2012.",
+    presentHistoricalRelationship: "Organisasjon og deltakerfellesskap videreføres etter salget av det opprinnelige lokalet. Arrangørens 2026-opplysning fastslår ikke et nytt fysisk anker.",
+    presentCheckedAt: "2026-12-31",
+    presentSourceIds: [
+      "source_lisbon_anjos70_milieu",
+      "source_lisbon_anjos70_history"
+    ],
+    additionalSources: [
+      {
+        "id": "source_lisbon_anjos70_history",
+        "url": "https://anjos70.org/sobre",
+        "sourceLocation": "Sobre nós, arrangørens egen daterte historikk fra Feira das Almas 2012 til 2026-aktivitet, direkte HTTP200 31.12.2026.",
+        "sourceType": "community_primary",
+        "perspective": "milieu",
+        "verifiedAt": "2026-12-31",
+        "temporalCoverage": "mixed",
+        "provenance": "Arrangørens egen offentlige historikk, 2022–2025 i Marvila og Alvalade, rapportert retur til Arroios i 2026.",
+        "limitations": "Oppgir bydel, ikke nåværende besøksadresse, bestemt arrangement, faktisk deltakerantall eller besøksinngang."
+      }
+    ],
+    review: {
+      "reviewer": "Dot",
+      "reviewedAt": "2026-12-31",
+      "notes": "Bevart subkulturfaglig rammeverk; ny direkte arrangørhistorikk og avgrenset tidslinje, ikke ny fysisk kartplassering eller adkomst."
+    },
     outsideLimit: 'Visit Lisboa er en offisiell reiselivskilde og beskriver publikumsformatet bedre enn interne konflikter eller organisering.'
   },
   {

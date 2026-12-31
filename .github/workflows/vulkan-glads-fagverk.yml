@@ -1,0 +1,25 @@
+name: Vulkan og Glads mølle Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/natur/oslo/places_oslo_natur_akerselvarute/vulkan_industriomrade.json'
+      - 'data/places/natur/oslo/places_oslo_natur_akerselvarute/glads_molle.json'
+      - 'data/runtime/place-open/vulkan_industriomrade.json'
+      - 'data/runtime/place-open/glads_molle.json'
+      - 'tests/vulkan-glads-fagverk.test.mjs'
+      - '.github/workflows/vulkan-glads-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/vulkan-glads-fagverk.test.mjs tests/oslo-vu-vulkan-parity.test.mjs tests/akerselva-glads-vaterland-v1-quiz-qa.test.mjs
