@@ -75,7 +75,7 @@ test("description, History report and every runtime surface are ready", () => {
   assert.equal(runtime.leksikon.length, 1);
   assert.equal(runtime.stories.length, 1);
   assert.equal(runtime.language.entries.length, 4);
-  assert.equal(runtime.lesespor.length, 4);
+  assert.equal(runtime.lesespor.length, 10);
   assert.equal(stories[0].quality_profile, "episode_v1");
   assert.equal(stories[0].score.total, 16);
   assert.deepEqual(stories[0].related_people, ["per_horn"]);
