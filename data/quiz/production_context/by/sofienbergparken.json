@@ -68,27 +68,27 @@
   "source_files": {
     "brief": {
       "path": "data/quiz/production_briefs/by/sofienbergparken.json",
-      "bytes": 17458,
-      "sha256": "362e1d840a83173301892662df8bf516099641442aa04383fa82c5b547036214"
+      "bytes": 17811,
+      "sha256": "dd199ba51ef755a9e32448d2f70bc21c0cc3fcf0e0a679639d9f703342be0093"
     },
     "target": {
       "path": "data/places/by/oslo/sofienbergparken.json",
-      "bytes": 23401,
-      "sha256": "4aa6fefb309cf4999c0b34ec290ea7e4e3f2d5a4a1898322590bfcd26f5f2dba"
+      "bytes": 28522,
+      "sha256": "5630ba5c8f1a72a0dac733d6c691d6429c3ee7ebbc6d1a9b8822b9d191d5ec71"
     },
     "target_index": {
       "path": "data/places/places_index.json",
       "matches": 1,
-      "selection_bytes": 1439,
-      "selection_sha256": "d494227ab0db94c23aad6989ab5ae36f06c0b7544cd23e80f729cfe9186c9362"
+      "selection_bytes": 1482,
+      "selection_sha256": "41d0962c2f9679551e4bbee1b1e689e4ba3a3999992154e1c0bee9775f9387c4"
     },
     "relations": [],
     "stories": [
       {
         "path": "data/stories/stories_sofienbergparken_subkultur.json",
         "matches": 1,
-        "selection_bytes": 2294,
-        "selection_sha256": "165baf992781deb2480798e94ad9f90a74e3b517c535b7dbca189883f219b98f"
+        "selection_bytes": 2596,
+        "selection_sha256": "4eaeb90b55c5ac0d828f16186d1c7ed7e75a098efb758e8fe0df25b582c327a9"
       }
     ]
   },
@@ -147,6 +147,12 @@
       "source_type": "institutional_or_primary",
       "review_status": "reviewed",
       "review_note": "Kilde kontrollert for now."
+    },
+    "park_history": {
+      "url": "https://oslobyleksikon.no/side/Sofienbergparken",
+      "source_type": "recognized_reference",
+      "review_status": "reviewed",
+      "review_note": "Oslo byleksikon, parkens etapper 1918–1972; kontrollert 2026-12-31."
     }
   },
   "source_review_status": "reviewed",
@@ -359,9 +365,9 @@
       "order": 5,
       "planned_phase": "opening",
       "family": "fact",
-      "statement": "Det kommunale vendepunktet kom i 1918.",
+      "statement": "Kommunen vedtok i 1918 å avvikle gravlunden vest for Rathkes gate.",
       "source_ids": [
-        "cemetery"
+        "park_history"
       ],
       "source_origin": "external",
       "emne_id": "em_by_historiske_lag_i_hverdagsrom"
@@ -395,9 +401,9 @@
       "order": 8,
       "planned_phase": "middle",
       "family": "fact",
-      "statement": "Parkomformingen strakte seg over flere tiår, med gravfjerning fram til 1972.",
+      "statement": "En parkstripe kom i 1920, resten av den ordinære gravlunden ble nedlagt i 1931, og parkomleggingen var fullført i 1972.",
       "source_ids": [
-        "parks"
+        "park_history"
       ],
       "source_origin": "external",
       "emne_id": "em_by_historiske_lag_i_hverdagsrom"
@@ -479,9 +485,9 @@
       "order": 15,
       "planned_phase": "middle",
       "family": "context",
-      "statement": "Vedtaket i 1918 og avslutningen i 1972 viser en lang gjennomføringsperiode.",
+      "statement": "Fra vestvedtaket i 1918 til parkutleggingen i 1972 gikk det flere tiår.",
       "source_ids": [
-        "parks"
+        "park_history"
       ],
       "source_origin": "external",
       "emne_id": "em_by_historiske_lag_i_hverdagsrom"
@@ -732,7 +738,7 @@
       "type": "story",
       "id": "st_sofienbergparken_parkvedtak_1918",
       "source_file": "data/stories/stories_sofienbergparken_subkultur.json",
-      "summary": "Etter en offentlig strid vedtok kommunen i 1918 å avvikle Sofienberg gravlund og gradvis gjøre arealet til park."
+      "summary": "Etter en offentlig strid vedtok kommunen i 1918 å avvikle den vestlige delen av Sofienberg gravlund."
     }
   ],
   "set_plan": [
