@@ -22,9 +22,10 @@
   "businessTopics": [
     {
       "emneId": "em_naering_byens_okonomiske_rom",
-      "siteSpecificRationale": "Kildene viser hvordan gjenbrukte containere og busser organiserer arbeidsplasser, verksteder, butikker, servering og arrangementer i ett avgrenset byrom.",
+      "siteSpecificRationale": "Kildene viser hvordan gjenbrukte containere og busser organiserer arbeidsplasser, verksteder, butikker, servering og arrangementer i ett avgrenset byrom. Village Yard fra 2015 dokumenterer også materialombruk og deltakende arbeid i utearealene.",
       "caseIds": [
-        "case_creative_cowork_cluster"
+        "case_creative_cowork_cluster",
+        "case_village_urban_creative_services"
       ]
     }
   ],
@@ -34,9 +35,9 @@
       "url": "https://lisboainnovation.com/hubs/village-underground-lisboa/",
       "sourceLocation": "Hubbens beskrivelse, tjenesteliste, kontaktfelt og adresse",
       "sourceType": "official",
-      "verifiedAt": "2026-08-04",
+      "verifiedAt": "2026-12-31",
       "temporalCoverage": "current",
-      "provenance": "Lisboa Innovation er Lisboa kommunes plattform for entreprenørskap, innovasjon og teknologimiljøer.",
+      "provenance": "Direkte HTTP 200; SHA256 151e6c1957c2c626acec30633ed18a4e9c948ea0d16ff4b769b9cdfee119f5df.",
       "limitations": "Oppføringen beskriver tilbud og fasiliteter, men publiserer ikke regnskap, leievilkår eller sammenlignbare sysselsettingstall."
     },
     {
@@ -58,6 +59,66 @@
       "temporalCoverage": "current",
       "provenance": "Village Underground Lisboas egen virksomhetsnettside.",
       "limitations": "Egenpresentasjonen dokumenterer tilbud og kontakt, men er ikke en uavhengig vurdering av økonomisk effekt eller arbeidsvilkår."
+    },
+    {
+      "id": "source_village_official",
+      "url": "https://vulisboa.com/about/",
+      "sourceLocation": "O Village, arkitektur, Metalbox, Village People/Market.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200; SHA256 a6da61a9a10c52943457989722862e8f47ad9125f2fb85b6e8abe2b17a262cc9.",
+      "limitations": "Egen presentasjon av dagens tjenester, ikke uavhengig besøk-/resultatmåling."
+    },
+    {
+      "id": "source_village_architects",
+      "url": "https://www.archilovers.com/projects/141273/village-underground-lisboa.html",
+      "sourceLocation": "Arte Tectónica prosjektbeskrivelse november2014, dokumenterte opprinnelige brukere.",
+      "sourceType": "technical_documentation",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 a16d644302c875b78b2fbafcd40a035ce49365143504d2b235bbfd76d00b3488.",
+      "limitations": "Deltakerbeskrivelse av byggeår og opprinnelig program; ikke alle brukere i dag."
+    },
+    {
+      "id": "source_village_astolfi",
+      "url": "https://www.studioastolfi.pt/projects/village-underground-lisboa",
+      "sourceLocation": "Studio Astolfi, 14 containere, to busser og interiør.",
+      "sourceType": "technical_documentation",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 2346f60e8752d5a8c988bcb5a5066c9b1e870b488b80e0702b32609d8652b79b.",
+      "limitations": "Prosjektpartnerens dokumenterte løsning, ikke målte samfunnsvirkninger."
+    },
+    {
+      "id": "source_village_london",
+      "url": "https://villageunderground.co.uk/about/village-underground-international/",
+      "sourceLocation": "Village Underground International, eco-design, kork og fellesrom.",
+      "sourceType": "primary_business",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte HTTP 200; SHA256 7c5893ff2565c0863ab990d0f6ffedd02e33e70e87e27ac72570b4edc9a77e07.",
+      "limitations": "Beskrivelse av designvalg, ikke måling av faktisk energiforbruk."
+    },
+    {
+      "id": "source_village_iscte_book",
+      "url": "https://repositorio.iscte-iul.pt/server/api/core/bitstreams/495c506d-6011-4f1a-9f68-6ecfecb04c98/content",
+      "sourceLocation": "Antologia de ensaios, s.20–21, Alcântara postindustrielt bymiljø.",
+      "sourceType": "scholarly",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 970952442b0c4b32f0eba0c1fe358719d7ff4294f70694a0cd7372b8bfa9668e.",
+      "limitations": "Forskningsformidling med 2016 foto; foto lenket, ikke publisert. Tidsavgrensede funn, ingen årsakstest."
+    },
+    {
+      "id": "source_village_yard",
+      "url": "https://divisare.com/projects/310901-colectivo-warehouse-village-yard-2015",
+      "sourceLocation": "Colectivo Warehouse, Village Yard 2015, Divisare.",
+      "sourceType": "technical_documentation",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 0ba266595800e2768cb32fc0cab018a46cdf7565feed17474c16cc602e4aae29.",
+      "limitations": "Gjennomført møbellakkering/planting skilt fra planlagt avgrensningsforslag; foto er lenket, ikke gjengitt."
     }
   ],
   "economicCases": [
@@ -210,16 +271,199 @@
           "source_meetings_portugal"
         ]
       }
+    },
+    {
+      "id": "case_village_urban_creative_services",
+      "claim": "Village Yard fra februar 2015 dokumenterer deltakende arbeid med uteområder og gjenbruksmaterialer i det eksisterende kreative transportkomplekset.",
+      "unitOfAnalysis": {
+        "unit": "Village Underground Lisboa ved Estação de Santo Amaro",
+        "boundary": "Det dokumenterte container-/busskomplekset og Village Yard, ikke hele Museu da Carris, LX Factory eller byens samlede kreativøkonomi.",
+        "scale": "site",
+        "temporalScope": {
+          "start": "2014",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Etablering 2014, Village Yard fra 2015, forskningsformidling og dagens tjenester."
+        },
+        "sourceIds": [
+          "source_village_official",
+          "source_village_architects",
+          "source_village_astolfi",
+          "source_village_london",
+          "source_village_iscte_book",
+          "source_lisboa_innovation",
+          "source_village_yard"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Arte Tectónica og Joana Astolfi",
+          "roleOrInterest": "Design og ombruk av containere og autocarros.",
+          "economicPosition": "Arkitektur-/interiørkompetanse, arbeids- og kontraktskostnader ikke oppgitt.",
+          "sourceIds": [
+            "source_village_architects",
+            "source_village_astolfi"
+          ]
+        },
+        {
+          "name": "Village Underground Lisboa og London-nettverket",
+          "roleOrInterest": "Etablering og organisering av coworking og kulturprogram.",
+          "economicPosition": "Virksomhetsorganisering, utleie og tjenester; eksakte regnskap ikke dokumentert.",
+          "sourceIds": [
+            "source_village_architects",
+            "source_village_london",
+            "source_village_official"
+          ]
+        },
+        {
+          "name": "Colectivo Warehouse, Carris og deltakere",
+          "roleOrInterest": "Village Yard, materialleveranser og felles arbeid med møbler og planting.",
+          "economicPosition": "Dokumentert prosjekt- og deltakelsesarbeid; ikke tallfestet frivillig innsats eller lønn.",
+          "sourceIds": [
+            "source_village_yard"
+          ]
+        },
+        {
+          "name": "Kulturaktører, kreative arbeidere og gjester",
+          "roleOrInterest": "Daterte 2014 eksempler på teaterproduksjon, juridisk støtte, design og kulturprogram.",
+          "economicPosition": "Tjenestebruk og skapende arbeid; opprinnelige aktørers nåværende posisjon ukjent.",
+          "sourceIds": [
+            "source_village_architects",
+            "source_village_official"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "14 bruktcontainere og 2 uttjente Carris-busser, tekniske designvalg med blant annet korkisolasjon.",
+            "sourceIds": [
+              "source_village_architects",
+              "source_village_astolfi",
+              "source_village_london"
+            ]
+          },
+          {
+            "statement": "Tidligere transportområde, gjenbruks- og nyinnkjøpte materialer samt arbeid på Village Yard.",
+            "sourceIds": [
+              "source_village_yard",
+              "source_village_iscte_book"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Bygningsombruk, organisering av arbeidsrom, møte-/kaféfunksjoner og kulturprogram.",
+          "sourceIds": [
+            "source_village_architects",
+            "source_village_astolfi",
+            "source_village_official"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Coworking, møterom og kafé i det dokumenterte prosjektet; i egenpresentasjonen dagens lydstudio og musikkprogram.",
+            "sourceIds": [
+              "source_village_architects",
+              "source_village_official"
+            ]
+          },
+          {
+            "statement": "Deltakerprosjekt med terrasse, møbler og planting i Village Yard.",
+            "sourceIds": [
+              "source_village_yard"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Kildene viser fysisk kapasitet i form av ombrukte objekter og dokumenterte tjenester; ingen måling av økonomisk verdiskaping eller sysselsettingsgevinst.",
+          "sourceIds": [
+            "source_village_architects",
+            "source_village_official",
+            "source_lisboa_innovation"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_byhistorisk_naeringsanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "14 containere,2 busser; 2014 etablert, 2015 Village Yard. Dokumentert kvalitativt ombruk og tjenestetilbud.",
+        "unit": "antall ombrukte transportobjekter og daterte funksjoner",
+        "period": "2014–2026",
+        "comparability": "2014/2015 prosjektbeskrivelser, forskningskapittel med 2016 foto og dagens institusjonelle/operatørbeskrivelse.",
+        "dataLimitations": "Ingen målt belegg, leievilkår, inntekt, driftskostnader, arbeidsforhold eller energisparing.",
+        "sourceIds": [
+          "source_village_official",
+          "source_village_architects",
+          "source_village_astolfi",
+          "source_village_london",
+          "source_village_iscte_book",
+          "source_lisboa_innovation",
+          "source_village_yard"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Organisering ved Village Underground Lisboa på tidligere depotområde; eierskap-/leiekontraktsvilkår ikke dokumentert i gjennomgått materiale.",
+        "laborPosition": "Arkitekter, kreative arbeidere og lokale prosjektdeltakere har dokumenterte roller; lønn, timebruk og kontrakter mangler.",
+        "beneficiaries": [
+          "Arbeidere og prosjekter kan benytte felles kontor- og møterom.",
+          "Kulturpublikum kan delta i oppgitt kulturprogram; ingen adgangsgaranti eller økonomisk effekt tallfestes."
+        ],
+        "costRiskBearers": [
+          "Prosjektering, investering, nye/gjenbrukte materialer, vedlikehold og kommersiell risiko er ikke målt."
+        ],
+        "sourceIds": [
+          "source_village_official",
+          "source_village_architects",
+          "source_village_astolfi",
+          "source_village_london",
+          "source_village_iscte_book",
+          "source_lisboa_innovation",
+          "source_village_yard"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Gjenbruk og stedstilpasning, korkisolasjon og forslag til avgrensning mot transportområdet er dokumenterte design-/prosjektrammer, ikke beregnet risiko.",
+          "sourceIds": [
+            "source_village_london",
+            "source_village_astolfi",
+            "source_village_yard"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen målte energibesparelser, utslipp, fortrengning eller annen økonomisk nettoeffekt; designvalg er ikke resultatmåling."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Ombruksarkitektur, deltakerprosjekt og tjenestekombinasjon sammenholdes i postindustriell sammenheng.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Kildene dokumenterer designvalg og tjenester, men ikke kausal økonomisk gevinst i området.",
+        "alternativeExplanations": [
+          "Beliggenhet, samarbeid, kulturprogram og entreprenørskapsmiljø kan hver bidra til opplevd attraktivitet."
+        ],
+        "uncertainty": "Dagens aktørmiks, økonomi og målte miljøvirkninger ikke dokumentert.",
+        "sourceIds": [
+          "source_village_official",
+          "source_village_architects",
+          "source_village_astolfi",
+          "source_village_london",
+          "source_village_iscte_book",
+          "source_lisboa_innovation",
+          "source_village_yard"
+        ]
+      }
     }
   ],
   "presentOperation": {
     "operationalStatus": "active",
-    "statement": "Village Underground Lisboa er oppført med aktiv coworking-, verksted-, butikk- og arrangementsvirksomhet på Avenida da Índia 52 i Alcântara.",
-    "originalEconomicRoleRelationship": "Dagens drift viderefører modellen fra etableringen i 2014: ombygde containere og busser brukes til kombinerte arbeids- og arrangementsfunksjoner.",
-    "checkedAt": "2026-08-04",
+    "statement": "Egenpresentasjonen beskriver coworking, ombrukte busser, Metalbox og musikkprogram i dag.",
+    "originalEconomicRoleRelationship": "Tidligere transportområde og utrangerte transportobjekter er ombrukt til kreativ tjenesteyting, ikke fortsatt kollektivtransportdrift.",
+    "checkedAt": "2026-12-31",
     "sourceIds": [
+      "source_village_official",
       "source_lisboa_innovation",
-      "source_village_primary"
+      "source_village_architects"
     ]
   },
   "quizOpening": {
@@ -227,48 +471,65 @@
     "rationale": "Ingen stedquiz produseres eller revideres i denne klassifiseringsrapporten."
   },
   "chronologyStories": {
-    "status": "N/A",
+    "status": "PASS",
     "chronologyReviewed": true,
     "storiesReviewed": true,
-    "rationale": "Omklassifiseringen krever ingen ny chronology-post eller selvstendig Story i denne pakken."
+    "rationale": "Eksisterende Story-ID beholdt; kildebelagt 2015 Village Yard-episode, ingen ny aktiv kronologi."
   },
   "gates": {
     "A": {
       "status": "PASS",
-      "evidenceRefs": ["economicIdentity"]
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
     },
     "B": {
       "status": "PASS",
-      "evidenceRefs": ["businessTopics[0]"]
+      "evidenceRefs": [
+        "businessTopics[0]"
+      ]
     },
     "C": {
       "status": "PASS",
-      "evidenceRefs": ["case_creative_cowork_cluster.valueCreation"]
+      "evidenceRefs": [
+        "case_creative_cowork_cluster.valueCreation"
+      ]
     },
     "D": {
       "status": "PASS",
-      "evidenceRefs": ["case_creative_cowork_cluster.actors", "case_creative_cowork_cluster.distributionAndPower"]
+      "evidenceRefs": [
+        "case_creative_cowork_cluster.actors",
+        "case_creative_cowork_cluster.distributionAndPower"
+      ]
     },
     "E": {
       "status": "PASS",
-      "evidenceRefs": ["case_creative_cowork_cluster.measurement"]
+      "evidenceRefs": [
+        "case_creative_cowork_cluster.measurement"
+      ]
     },
     "F": {
       "status": "PASS",
-      "evidenceRefs": ["case_creative_cowork_cluster.riskAndExternalities", "case_creative_cowork_cluster.comparisonAndCausality", "presentOperation"]
+      "evidenceRefs": [
+        "case_creative_cowork_cluster.riskAndExternalities",
+        "case_creative_cowork_cluster.comparisonAndCausality",
+        "presentOperation"
+      ]
     },
     "G": {
       "status": "N/A",
       "rationale": "Ingen stedquiz produseres eller revideres i denne klassifiseringsrapporten."
     },
     "H": {
-      "status": "N/A",
-      "rationale": "Ingen chronology eller Story produseres eller revideres i denne pakken."
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
     }
   },
   "review": {
-    "reviewer": "History Go Næringsliv source audit",
-    "reviewedAt": "2026-08-04",
-    "notes": "Identitet, romlig verdiskapingskjede, aktører, funksjoner, målegrenser, fordeling, risiko og nåværende drift er kontrollert. Rapporten påstår ikke dokumentert lønnsomhet, sysselsettingseffekt eller miljøgevinst."
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Avgrenset ombruk og kreativ næring, historiske aktører skilt fra dagens funksjoner. GPS, kart og adgang uendret."
   }
 }
