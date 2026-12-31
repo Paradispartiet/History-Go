@@ -34,12 +34,15 @@ test("Rockefeller story distinguishes Torggata bad from Folkets Hus and preserve
 test("Story manifest, sharded runtime and Place-open retain the same single corrected Story", () => {
   const s = loadStory();
   const manifest = load("data/stories/stories_manifest_music_batch_01.json");
-  const shard = load("data/runtime/stories-all/part-005.json");
+  const runtimeManifest = load("data/runtime/stories-all.json");
+  assert.equal(runtimeManifest.schema, "history-go-runtime-shards-v1");
+  assert.equal(new Set(runtimeManifest.files).size, runtimeManifest.files.length);
+  const shards = runtimeManifest.files.flatMap(file => load(file));
   const open = load("data/runtime/place-open/rockefeller.json");
   const registry = manifest.files.filter(e => e.path === "data/stories/stories_rockefeller.json");
   assert.equal(registry.length, 1);
   assert.equal(registry[0].entity_id, "rockefeller");
-  const stored = shard.filter(x => x.id === storyId);
+  const stored = shards.filter(x => x.id === storyId);
   assert.equal(stored.length, 1);
   assert.deepEqual(stored[0], s);
   assert.equal(open.stories.length, 1);
