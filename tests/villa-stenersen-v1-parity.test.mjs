@@ -46,8 +46,17 @@ test("Villa Stenersen: QuizCard reuses exactly 10 original fullquiz questions", 
 
 test("Villa Stenersen: Fagverk and licensed image are retained", () => {
   assert.equal(place.year, 1939);
-  assert.equal(place.fagverk?.article?.length, 3);
-  assert.equal(place.fagverk?.lenses?.length, 3);
+  assert.equal(place.fagverk?.level, "full");
+  assert.equal(place.fagverk?.article?.length, 5);
+  assert.deepEqual(place.fagverk?.lenses?.map((lens) => lens.id), [
+    "villa-stenersen-modernismen-som-bolig",
+    "villa-stenersen-tegninger-og-spor",
+    "villa-stenersen-fredning-og-bruk",
+    "villa-stenersen-arkivkatalog",
+    "villa-stenersen-materialvern",
+  ]);
+  assert.equal(place.fagverk?.guiding_questions?.length, 6);
+  assert.equal(place.fagverk?.observable_traces?.length, 4);
   assert.match(place.imageMeta?.license || "", /CC BY-SA/u);
   assert.match(place.frontImageMeta?.license || "", /CC BY-SA/u);
   assert.match(place.image || "", /villa_stenersen_hero\.webp/u);
