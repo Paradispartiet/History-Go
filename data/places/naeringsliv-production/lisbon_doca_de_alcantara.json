@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "naeringsliv_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lisbon_doca_de_alcantara",
+  "placeFile": "data/places/naeringsliv/europe/portugal/lisbon/places_lisbon_naeringsliv/lisbon_doca_de_alcantara.json",
+  "status": "ready",
+  "economicIdentity": {
+    "statement": "Doca de Alcântara som historisk dokk og del av havnemiljø med atskilte operasjoner.",
+    "anchorType": "harbor",
+    "placeObjectDistinction": "Historisk dokk og lokale havnefunksjoner; dagens lystbåtdokk, Liscont og cruiseterminal er adskilte, ikke ett foretak eller én omsetningsenhet.",
+    "temporalScope": {
+      "start": "1887",
+      "end": "2026",
+      "precision": "period",
+      "rationale": "Historisk modernisering, dokumentert persontrafikk, aktuelle maritime funksjoner."
+    },
+    "sourceIds": [
+      "source_port_history",
+      "source_doca_cais",
+      "source_doca_passagens",
+      "source_doca_arrivals",
+      "source_doca_marina",
+      "source_doca_container",
+      "source_cruise_port"
+    ]
+  },
+  "businessTopics": [
+    {
+      "emneId": "em_naering_felt_arbeid_verdiskaping",
+      "siteSpecificRationale": "Historisk arbeid rundt dokken, passasjertrafikk og ulike tjenestefunksjoner, uten påstand om beregnet netto verdiskaping.",
+      "caseIds": [
+        "case_doca_alcantara_logistikk"
+      ]
+    },
+    {
+      "emneId": "em_naering_geografi_infrastruktur",
+      "siteSpecificRationale": "Kai, dokk, jernbaneforbindelse og tydelig atskilte logistikkfunksjoner dokumenterer økonomisk geografi.",
+      "caseIds": [
+        "case_doca_alcantara_logistikk"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_port_history",
+      "url": "https://www.portodelisboa.pt/memoria-institucional",
+      "sourceLocation": "As grandes obras da 1.ª secção, Alcântara 1912, Gares Marítimas, contentorização 1970.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 bb0e9637a73fb0ec788ff0d0d01cddba6e2fb2731ac29cbdd02a0ca25399f567.",
+      "limitations": "Historisk tilbakeblikk; ingen isolert økonomisk avkastning eller dagens besøksforhold."
+    },
+    {
+      "id": "source_doca_cais",
+      "url": "https://muraisalmadagaresmaritimas.pt/cais",
+      "sourceLocation": "Centro Interpretativo, Cais: 1940 forsinkelse, 1943/1948 stasjoner, emigrasjon og kolonifart.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 27e0940a775f4a8a5ae921ac8d013065936e7f0730af8e3c66b8ea5cf0f82d3e.",
+      "limitations": "Kuratorisk historiefortelling; ingen statistisk tidsserie eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_doca_passagens",
+      "url": "https://www.muraisalmadagaresmaritimas.pt/passagens",
+      "sourceLocation": "Centro Interpretativo, Passagens, ANTT/USHMM fotografi SS Mouzinho 20.08.1941.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 bb50f5bf7cd543bac90f6fabc847e7b2dd025ea9dd2031bbfb1d6f0caf81f07c.",
+      "limitations": "Fotografiets datert bildetekst dokumenterer den konkrete situasjonen, ikke individuelle videre skjebner; kildefoto er kun lenket."
+    },
+    {
+      "id": "source_doca_arrivals",
+      "url": "https://www.muraisalmadagaresmaritimas.pt/en/arrivals",
+      "sourceLocation": "Centro Interpretativo, Arrivals, Gouveia ANTT foto 1975 av bagasjekasser på Alcântara-kaien.",
+      "sourceType": "archive",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 103f767efac1d0fea2c426f1268a5c56e236c725310f0b9812e928c5c0ae6f4b.",
+      "limitations": "Daterte arkivspor; ingen oppdiktet biografi eller målt flyttetall."
+    },
+    {
+      "id": "source_doca_murais_home",
+      "url": "https://muraisalmadagaresmaritimas.pt/",
+      "sourceLocation": "O Centro Interpretativo, navn på arkitekt og kunstner, de to gares.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "mixed",
+      "provenance": "Direkte HTTP 200; SHA256 ba0d40ec82be2e3a42b8db14d1a0e91420937ecbbfc1b355507acacbb64b3db7.",
+      "limitations": "Institusjonens forklaring av historien, ikke fysisk adgangsgaranti eller tillatelse til å gjengi moderne kunst."
+    },
+    {
+      "id": "source_doca_marina",
+      "url": "https://www.portodelisboa.pt/pt/doca-de-alcantara",
+      "sourceLocation": "Doca de Alcântara, register for lystbåtdokker, kapasitetsangivelser og fasiliteter.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200; SHA256 92183add740f4cb0b11d3867fdbfa78f13a831338eb91da4d03292042867cba9.",
+      "limitations": "420 plasser er oppgitt kapasitet, ikke daglig belegg, omsetning eller besøksgodkjenning."
+    },
+    {
+      "id": "source_doca_container",
+      "url": "https://www.portodelisboa.pt/en/web/guest/terminal-de-contentores-de-alcantara",
+      "sourceLocation": "Alcântara Container Terminal (Liscont), internasjonal sjøtransport og jernbanetilknytning via Campolide.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200; SHA256 03bc9040bd3cf2ac6cd316581bfe5096d5dd8d9afdfde16a48090229bc3587a7.",
+      "limitations": "Operatørens kapasitet er ikke målt utnyttelse; containerterminalen er en annen funksjon enn lystbåtdokken."
+    },
+    {
+      "id": "source_cruise_port",
+      "url": "https://www.portodelisboa.pt/en/terminal-de-cruzeiros-de-lisboa",
+      "sourceLocation": "Lisbon Cruise Terminal, ny terminal og Santa Apolónia, åpnet 2017.",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "current",
+      "provenance": "Direkte HTTP 200; SHA256 8d07a07c9acb70d35009b35d51e504b01b3a2c66b7459a0b54bf5bf99c48dcdc.",
+      "limitations": "Cruiseterminalen er ikke det samme anlegget som Doca de Alcântara."
+    },
+    {
+      "id": "source_cruise_eumies",
+      "url": "https://eumiesawards.com/heritageobject/lisbon-cruise-terminal/",
+      "sourceLocation": "Arkitektenes prosjektbeskrivelse, Jardim do Tabaco tidligere utfylt dokk.",
+      "sourceType": "museum_or_heritage",
+      "verifiedAt": "2026-12-31",
+      "temporalCoverage": "historical",
+      "provenance": "Direkte HTTP 200; SHA256 f96716f396d74b0a63d511120ed1d7f7fd1d4b5d5b38f8bbe4b075fe777fc6f3.",
+      "limitations": "Prosjektbeskrivelse, ikke dagens fysiske tilgang."
+    }
+  ],
+  "economicCases": [
+    {
+      "id": "case_doca_alcantara_logistikk",
+      "claim": "Doca de Alcântara og det nærliggende havnemiljøet viser hvordan investering i kaier, dokker, transport og passasjeranlegg organiserer arbeid og ulike havnetjenester over tid.",
+      "unitOfAnalysis": {
+        "unit": "Doca de Alcântara og tilgrensende maritime stasjoner/terminalfunksjoner",
+        "boundary": "Historisk dokk og lokale havnefunksjoner; dagens lystbåtdokk, Liscont og cruiseterminal er adskilte, ikke ett foretak eller én omsetningsenhet.",
+        "scale": "network",
+        "temporalScope": {
+          "start": "1887",
+          "end": "2026",
+          "precision": "period",
+          "rationale": "Historisk modernisering, dokumentert persontrafikk, aktuelle maritime funksjoner."
+        },
+        "sourceIds": [
+          "source_port_history",
+          "source_doca_cais",
+          "source_doca_passagens",
+          "source_doca_arrivals",
+          "source_doca_marina",
+          "source_doca_container",
+          "source_cruise_port"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Havnemyndigheten og historiske utbyggere",
+          "roleOrInterest": "Store havnearbeider, infrastrukturbeslutninger og nåværende havnetjenester.",
+          "economicPosition": "Offentlig havneforvaltning, kontrakter og koordinering, kostnader ikke kvantifisert.",
+          "sourceIds": [
+            "source_port_history",
+            "source_doca_marina",
+            "source_doca_container"
+          ]
+        },
+        {
+          "name": "Pierre Hersent og prosjektets ingeniører",
+          "roleOrInterest": "Prosjektering og entreprenøroppdrag i den tidlige moderniseringen.",
+          "economicPosition": "Dokumentert entreprenør- og ingeniørfunksjon, kontraktsfortjeneste ukjent.",
+          "sourceIds": [
+            "source_port_history"
+          ]
+        },
+        {
+          "name": "Kaidrift, båteiere, sjø- og passasjertransport",
+          "roleOrInterest": "Arbeid og transport knyttet til kaianlegg, jernbane og havnets tjenester.",
+          "economicPosition": "Arbeidsdeling, båtplasser, regionale og internasjonale transportforbindelser; lønnsforhold ukjente.",
+          "sourceIds": [
+            "source_port_history",
+            "source_doca_cais",
+            "source_doca_marina",
+            "source_doca_container"
+          ]
+        }
+      ],
+      "valueCreation": {
+        "inputs": [
+          {
+            "statement": "Havneareal, kaier, dokker, verksteder og logistiske forbindelser i flere utviklingsfaser.",
+            "sourceIds": [
+              "source_port_history"
+            ]
+          },
+          {
+            "statement": "Båtplassinfrastruktur, jernbanetilknytning og sjøtransport som ulike nåværende driftsmidler.",
+            "sourceIds": [
+              "source_doca_marina",
+              "source_doca_container"
+            ]
+          }
+        ],
+        "activity": {
+          "statement": "Havneopprustning, passasjertransport, og senere særskilte lystbåt- og godstjenester.",
+          "sourceIds": [
+            "source_port_history",
+            "source_doca_cais",
+            "source_doca_marina",
+            "source_doca_container"
+          ]
+        },
+        "outputs": [
+          {
+            "statement": "Historisk reise- og arbeidsmiljø, dokumentert med blant annet flyktningbarn og tilbakevendende bagasje.",
+            "sourceIds": [
+              "source_doca_passagens",
+              "source_doca_arrivals"
+            ]
+          },
+          {
+            "statement": "Lystbåthavn med 420 plasser og containerterminal med internasjonal sjø- og baneforbindelse.",
+            "sourceIds": [
+              "source_doca_marina",
+              "source_doca_container"
+            ]
+          }
+        ],
+        "valueCreationAssessment": {
+          "statement": "Funksjoner og kapasitet er dokumentert; ingen estimater for omsetning, produktivitet eller netto nytte.",
+          "sourceIds": [
+            "source_doca_marina",
+            "source_doca_container"
+          ]
+        }
+      },
+      "measurement": {
+        "methodId": "met_naering_infrastrukturanalyse",
+        "evidenceType": "mixed",
+        "indicatorOrObservation": "1887 store havnearbeider, 1912 endringer, 1943/1948 passasjerstasjoner, 420 oppgitte båtplasser nå; forskjellig måleenhet og tid.",
+        "unit": "Daterte hendelser, båtplasser og navngitte infrastrukturforbindelser.",
+        "period": "1887–2026",
+        "comparability": "Sammenholdt havnemyndighetenes historiske og nåværende oversikter med kuraterte og daterte arkivspor.",
+        "dataLimitations": "Ingen direkte regnskap, lønn, anløpsserie for historisk dokk, faktisk belegg eller årsakskontroll.",
+        "sourceIds": [
+          "source_port_history",
+          "source_doca_cais",
+          "source_doca_passagens",
+          "source_doca_arrivals",
+          "source_doca_marina",
+          "source_doca_container",
+          "source_cruise_port"
+        ]
+      },
+      "distributionAndPower": {
+        "ownershipOrControl": "Historisk offentlig utbygging og entreprenørarbeid; dagens portmyndighet beskriver separate havnetjenester.",
+        "laborPosition": "Ingen lønns- eller bemanningsdata; dokumentert arbeid og transportfunksjon, personreisende er ikke en økonomisk aktørgruppe med ensartet posisjon.",
+        "beneficiaries": [
+          "Båteiere og sjøtransport benytter oppgitt havneinfrastruktur.",
+          "Passasjerer hadde ulike muligheter under historiske migrasjons- og flyktningsituasjoner."
+        ],
+        "costRiskBearers": [
+          "Offentlig og privat finansieringsdeling, kostnader og arbeidsrisiko er ikke målt."
+        ],
+        "sourceIds": [
+          "source_port_history",
+          "source_doca_cais",
+          "source_doca_passagens",
+          "source_doca_arrivals",
+          "source_doca_marina",
+          "source_doca_container",
+          "source_cruise_port"
+        ]
+      },
+      "riskAndExternalities": {
+        "riskAssessment": {
+          "statement": "Utskifting av infrastruktur og forskjellige havnefunksjoner dokumenterer behov for investering; eksakt kapitalrisiko eller kontraktsvilkår er ikke oppgitt.",
+          "sourceIds": [
+            "source_port_history",
+            "source_doca_marina",
+            "source_doca_container"
+          ]
+        },
+        "externalityAssessment": {
+          "status": "not_applicable",
+          "rationale": "Ingen målte utslipp, avfallsvolum, fordelings- eller nettoeffekter for avgrenset dokkområde. Oppgitt avfallsinnsamling er ikke effektbevis."
+        }
+      },
+      "comparisonAndCausality": {
+        "comparisonBasis": "Historisk infrastrukturarv, kuratert passasjerhistorie og nåværende navngitte havnetjenester sammenlignes uten å slå sammen ulike anlegg.",
+        "causalStatus": "descriptive_only",
+        "causalAssessment": "Endringene er dokumentert, men kausal nettoeffekt på verdiskaping og samfunn kan ikke identifiseres.",
+        "alternativeExplanations": [
+          "Teknologisk utvikling, havnestyring og internasjonalt transportbehov kan bidra til funksjonsendringene uavhengig av én byggeetappe."
+        ],
+        "uncertainty": "Ikke et konsolidert bedriftsregnskap; eksakte arbeids- og fordelingsvirkninger ukjent.",
+        "sourceIds": [
+          "source_port_history",
+          "source_doca_cais",
+          "source_doca_passagens",
+          "source_doca_arrivals",
+          "source_doca_marina",
+          "source_doca_container",
+          "source_cruise_port"
+        ]
+      }
+    }
+  ],
+  "presentOperation": {
+    "operationalStatus": "mixed",
+    "statement": "Havnemyndigheten oppgir lystbåtdokk med 420 plasser og separat containerterminal, og en ny cruiseinfrastruktur ved Jardim do Tabaco/Santa Apolónia.",
+    "originalEconomicRoleRelationship": "Historiske dokker og passasjeranlegg har endret funksjoner; dagens havnetjenester er adskilte, ikke samme virksomhet.",
+    "checkedAt": "2026-12-31",
+    "sourceIds": [
+      "source_doca_marina",
+      "source_doca_container",
+      "source_cruise_port"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "K1 kildebelagt stedstekst og quiz-readiness; ingen aktiv quizendring."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende Story-ID beholdt, episode og kilder revidert innenfor stedets dokumenterte tidslag; ingen ny aktiv kronologi."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "businessTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].valueCreation"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].distributionAndPower"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "economicCases[0].measurement"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "presentOperation"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Ingen ny aktiv quiz."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "Dot",
+    "reviewedAt": "2026-12-31",
+    "notes": "Kildebelegg, klart skille mellom ulike terminaler og måleenheter, ingen aktiv quiz, GPS, kart eller adgangsendring."
+  }
+}
