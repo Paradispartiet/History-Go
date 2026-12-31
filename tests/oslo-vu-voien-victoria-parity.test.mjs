@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const read = p => JSON.parse(readFileSync(p, 'utf8'));
 
 const places = [
-  {id:'voienfossen', name:'Vøyenfallene', place:'data/places/natur/oslo/places_oslo_natur_akerselvarute/voienfossen.json',quiz:'data/quiz/historie/voienfossen_sets.json',card:'data/quizcards/historie/voienfossen_quizcard_v1.json',manifest:'data/quizcards/historie/manifest.json',count:28,fag:5},
+  {id:'voienfossen', name:'Vøyenfallene', place:'data/places/natur/oslo/places_oslo_natur_akerselvarute/voienfossen.json',quiz:'data/quiz/historie/voienfossen_sets.json',card:'data/quizcards/historie/voienfossen_quizcard_v1.json',manifest:'data/quizcards/historie/manifest.json',count:28,fag:7},
   {id:'victoria_terrasse', name:'Victoria terrasse', place:'data/places/politikk/oslo/places_politikk/victoria_terrasse.json',quiz:'data/quiz/politikk/victoria_terrasse_sets.json',card:'data/quizcards/politikk/topp10_politikk_oslo_sentrum_six_pr6579.json',manifest:'data/quizcards/politikk/manifest.json',count:21,fag:5}
 ];
 for (const spec of places) {
