@@ -79,7 +79,7 @@
     const senderProfileId = row.sender_profile_id || row.senderProfileId || row.created_by || row.createdByUserId;
     const recipientProfileId = row.recipient_profile_id || row.recipientProfileId || row.target_user_id || row.targetUserId;
     return {
-      inviteId: row.id || row.inviteId,
+      inviteId: row.id || row.inviteId || row.invite_id,
       createdByUserId: senderProfileId || '',
       targetUserId: recipientProfileId || '',
       senderProfileId: senderProfileId || '',
@@ -264,7 +264,9 @@
     if (!result?.ok) return { ok:false, reason:result?.reason || 'backend_error', status:result?.status, detail:result?.detail, suggestions:[] };
     const data = result.data || {};
     if (payload.mode === 'friends' && data.mode !== 'friends') return {ok:false,reason:'backend_not_enabled',suggestions:[]};
-    const suggestions = list(data.candidates).map(candidate => {
+    // A structured but incomplete response is not an authoritative empty list.
+    if (!Array.isArray(data.candidates)) return {ok:false,reason:'backend_unavailable',status:result.status,suggestions:[]};
+    const suggestions = data.candidates.map(candidate => {
       const profile = candidate?.profile || {};
       const profileId = str(profile.profileId || profile.profile_id);
       return {
@@ -326,7 +328,17 @@
       presetMessageId,
       idempotencyKey:createIdempotencyKey()
     });
-    return apiResult(result, 'invite', mapInvite);
+    if (!result?.ok) return apiResult(result, 'invite', mapInvite);
+    const invite = mapInvite(result.data);
+    // A successful write must carry a receipt for this particular request.
+    // Never report a malformed/unrelated response as a sent invitation.
+    if (!str(invite?.inviteId) || str(invite.recipientProfileId) !== target ||
+        str(invite.context?.contextType) !== normalized.context.contextType ||
+        str(invite.context?.contextId) !== normalized.context.contextId ||
+        invite.presetMessageId !== presetMessageId) {
+      return {ok:false,reason:'backend_unavailable',status:result.status};
+    }
+    return {ok:true,invite};
   }
 
   async function listInvites(options = {}){
