@@ -11,7 +11,8 @@
     "excludes": [
       "Casa Capitão som samme fysiske sted",
       "Nåværende konsertprogram i den nedlagte Musicbox",
-      "Ny fysisk besøksinngang"
+      "Ny fysisk besøksinngang",
+      "Den nåværende klubben Loucura som samme kulturvirksomhet."
     ]
   },
   "metadataSnapshot": {
@@ -21,8 +22,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "733460c6c2030aed43a0343147b46ca3e666a49c5111eaac47bd4bf9b8b70f80",
-    "popupDesc": "d64b7cdbd8fb8618c6ead5a4b86e33c92246230d719ff649b827c45a678d784d"
+    "desc": "9f14a9aad2b82bfd61075f907b0910943a0a093a52e20c60dacba4aee6f43a1e",
+    "popupDesc": "5ee0f3000fb8f0815a6e58b0c5b8f87d79a0f51801e84c121d7eb4f9c873ecc7"
   },
   "claims": [
     {
@@ -252,6 +253,42 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_musicbox_old_arch",
+      "claim": "I reportasjen fra august 2025 beskrives Musicbox sin mørke tredør under steinbuen mellom Rua do Alecrim og Rua Nova do Carvalho.",
+      "sourceUrl": "https://amensagem.pt/2025/08/12/goncalo-riscado-noite-cultura-musicbox-lisboa/",
+      "sourceLocation": "A Mensagem, innledningen til reportasjen/intervjuet med Gonçalo Riscado 12.08.2025.",
+      "sourceType": "reputable_secondary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_musicbox_address24",
+      "claim": "Musicbox lå i Rua Nova do Carvalho nummer 24.",
+      "sourceUrl": "https://lisboaparapessoas.pt/2025/08/21/musicbox-lisboa-fecho/",
+      "sourceLocation": "LPP, 21.08.2025, historisk adresse.",
+      "sourceType": "reputable_secondary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_musicbox_loucura_address",
+      "claim": "I januar 2027 oppga den separate nattklubben Loucura Rua Nova do Carvalho 24 som adresse.",
+      "sourceUrl": "https://www.loucurabarlisbon.com/",
+      "sourceLocation": "Loucura, offisiell presentasjon, Find us / R Nova do Carvalho 24, kontrollert 01.01.2027.",
+      "sourceType": "primary",
+      "temporalStatus": "current",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -259,21 +296,21 @@
       {
         "sentence": 1,
         "claimIds": [
-          "claim_lisbon_musicbox_identity",
+          "claim_lisbon_musicbox_old_arch",
           "claim_lisbon_musicbox_opening"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
-          "claim_lisbon_musicbox_closure"
+          "claim_lisbon_musicbox_program",
+          "claim_lisbon_musicbox_principe"
         ]
       },
       {
         "sentence": 3,
         "claimIds": [
-          "claim_lisbon_musicbox_program",
-          "claim_lisbon_musicbox_principe"
+          "claim_lisbon_musicbox_closure"
         ]
       }
     ],
@@ -392,6 +429,26 @@
         "sentence": 19,
         "claimIds": [
           "claim_lisbon_musicbox_capitao_transition"
+        ]
+      },
+      {
+        "sentence": 20,
+        "claimIds": [
+          "claim_lisbon_musicbox_old_arch",
+          "claim_lisbon_musicbox_address24"
+        ]
+      },
+      {
+        "sentence": 21,
+        "claimIds": [
+          "claim_lisbon_musicbox_loucura_address"
+        ]
+      },
+      {
+        "sentence": 22,
+        "claimIds": [
+          "claim_lisbon_musicbox_closure",
+          "claim_lisbon_musicbox_loucura_address"
         ]
       }
     ]
@@ -559,31 +616,40 @@
           "claim_lisbon_musicbox_capitao_transition"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hva kjennetegnet den gamle inngangen til Musicbox?",
+        "answer": "En mørk tredør under steinbuen ved Rua do Alecrim.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_musicbox_old_arch"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Ti nye kildebelegg fra Liveurope, Príncipes egne daterte arkiver og CTL-avskjedsmelding gjengitt av Arte Sonora. Programannonsering skilt fra dokumentert gjennomføring. Stengt historisk klubb, Casa Capitão annen lokasjon."
+      "notes": "Tidligere 19 claims bevart. A Mensagem 12.08.2025 (tredør/steinbue), LPP 21.08.2025 (adresse 24), Loucura egen offentlige nettside (samme adresse, direkte HTTP200 01.01.2027). Historisk Musicbox og dagens Loucura er ikke samme kulturvirksomhet. Ingen adkomst- eller GPS-påstand."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, konkret scene- og organisasjonshistorie; tidligere originalillustrasjon bevart. Ingen lyd, plakater, GPS-, kart-, besøkstilgangs- eller quizaktivering."
+      "notes": "Fire språk; ingressen får konkret stedlig særpreg og teksten skiller historisk klubbliv fra dagens virksomhet. Alle nye fakta er kildebelagt før redaksjonell gjennomgang. Ingen bilde-, quiz-, kart-, radius- eller GPS-aktivering."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 19,
-      "total": 19
+      "verified": 22,
+      "total": 22
     },
     "factualReview": "passed",
     "editorialReview": "passed",
