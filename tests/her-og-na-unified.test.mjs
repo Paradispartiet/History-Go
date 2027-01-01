@@ -101,3 +101,32 @@ test('Kloden Pilotscenen cold event card displays explicitly marked original ill
   assert.equal(w.getGeoCalls(),0);
  }finally{dom.window.close();}
 });
+
+test('last two Oslo venues use dated, source-licensed original place photographs and retain event links',async()=>{
+ const {w,doc,dom}=setup();
+ try{
+  const {createHash}=await import('node:crypto');
+  const index=JSON.parse(fs.readFileSync('data/places/places_index.json','utf8'));
+  const ids=['grusomhetens_teater','spikersuppa'];
+  w.PLACES=ids.map(id=>index.find(p=>p.id===id));assert(w.PLACES.every(Boolean));
+  w.HGPlaceOpen={getPlace:()=>null};
+  w.HGEvents.all=w.PLACES.map(p=>({id:'fixture-final-'+p.id,place_id:p.id,title:'Arrangement '+p.name,start:future,end:'',status:'upcoming',category:'stage',source_url:'https://example.com/program'}));
+  w.HGEvents.byPlace=Object.fromEntries(w.PLACES.map(p=>[p.id,w.HGEvents.all.filter(e=>e.place_id===p.id)]));
+  for(const p of w.PLACES){
+   const m=p.imageMeta;
+   assert.equal(m?.assetType,'documentary_place_photo');
+   assert.match(m.license,/^CC BY(?:-SA)? 4\.0$/);
+   assert.match(m.credit,/2017|2025/);
+   assert.equal(createHash('sha256').update(fs.readFileSync(p.image)).digest('hex'),m.sourceSha256);
+   assert.equal(m.assetSha256,m.sourceSha256);
+   w.HGAreaPortal.open({placeId:p.id});await pause();
+   const card=doc.querySelector('.hg-area-event');
+   assert.equal(card.querySelector('img').getAttribute('src'),p.image);
+   assert(card.querySelector('figcaption').textContent.includes(m.credit));
+   assert(card.querySelector('figcaption').textContent.includes(m.license));
+   assert(card.querySelector('a[href="https://example.com/program"]'));
+   doc.getElementById('hgAreaPortal').close();
+  }
+  assert.equal(w.getGeoCalls(),0);
+ }finally{dom.window.close();}
+});
