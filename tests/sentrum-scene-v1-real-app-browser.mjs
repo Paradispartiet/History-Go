@@ -49,26 +49,17 @@ try {
    await page.evaluate(place=>window.openPlaceCard(place),data.place);
    await page.waitForFunction(()=>document.getElementById('pcFrontImage')?.complete && document.getElementById('pcFrontImage')?.naturalWidth>0,null,{timeout:25000});
    const photo=await page.locator('#pcFrontImage').evaluate(img=>({src:img.currentSrc||img.src,width:img.naturalWidth,height:img.naturalHeight}));
-   assert.ok(photo.src.includes('sentrum_scene_front_portrait.webp'),'Wrong Sentrum Scene portrait');
-   entry.checks.push('Portrait WebP decoded in real PlaceCard');
+   assert.ok(photo.src.includes('sentrum-scene-front-2024-original.jpg'),'Wrong Sentrum Scene portrait');
+   entry.checks.push('Independent original front photograph decoded in real PlaceCard');
 
    await page.waitForFunction(title=>{const el=document.getElementById('pcQuizCardContent');return !el?.hidden && el?.querySelector('h3')?.textContent===title && el.querySelectorAll('.pc-rendered-quiz-list > li').length===10},card.title,{timeout:20000});
    const flip=page.locator('#pcFrontCardFlip');
    await page.evaluate(()=>document.querySelector('#hgOnboardingModal .hg-onb-close')?.click());
-   await flip.scrollIntoViewIfNeeded();
-   // The card may extend beyond a mobile viewport; click the first unobstructed point.
-   const point=await flip.evaluate(el=>{
-     const r=el.getBoundingClientRect(),minY=Math.max(r.top,0),maxY=Math.min(r.bottom,innerHeight);
-     for(const fraction of [0.5,0.75,0.25,0.9,0.1]){
-       const y=minY+(maxY-minY)*fraction;
-       for(const x of [r.left+20,r.left+r.width/2]){
-         if(el.contains(document.elementFromPoint(x,y)))return {x:x-r.left,y:y-r.top};
-       }
-     }
-     return null;
-   });
-   assert.ok(point,'PlaceCard flip not clickable');
-   await flip.click({position:point,timeout:20000});
+   // Direct photo viewing now has a separate visible QuizCard button.
+   // Exercise the public user control, then assert the canonical flip owner.
+   const publicFlip=page.locator('#placeCard .pc-photo-quiz-flip');
+   await publicFlip.waitFor({state:'visible',timeout:20000});
+   await publicFlip.click({timeout:20000});
    assert.equal(await flip.evaluate(el=>el.classList.contains('is-flipped')),true);
    await page.locator('#pcQuizExpandBtn').click({timeout:20000});
    const expanded=page.locator('#pcQuizExpanded');
