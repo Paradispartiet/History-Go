@@ -379,6 +379,30 @@ async function loadPlacesBase(opts = {}) {
     return people;
   }
 
+  // The canonical badge JSON registry owns artwork. Never guess a filename
+  // from a category ID (several current badges are WebP, not legacy PNG).
+  // Until loadBadges resolves, consumers can show text/icon without issuing
+  // a broken request. No second image catalog or filename migration table.
+  function getBadgeImagePath(category) {
+    const raw = String(category || "").trim();
+    if (!raw) return "";
+    const normalize = value => {
+      const id = String(value || "").trim();
+      if (!id) return "";
+      try {
+        const canonical = window.DomainRegistry?.toRuntimeCategoryId?.(id);
+        if (canonical) return String(canonical).trim();
+      } catch {}
+      return String(window.catIdFromDisplay?.(id) || id).trim();
+    };
+    const id = normalize(raw);
+    const badge = (Array.isArray(window.BADGES) ? window.BADGES : [])
+      .find(row => normalize(row?.id) === id);
+    const path = String(badge?.image || badge?.icon || "").trim();
+    return /^(https?:)?\/\//i.test(path) || /\.(png|jpe?g|webp|gif|svg)(?:[?#].*)?$/i.test(path)
+      ? path : "";
+  }
+
   async function loadBadges(opts = {}) {
     if (Array.isArray(window.BADGES) && window.BADGES.length && !opts?.bust) {
       return window.BADGES;
@@ -414,6 +438,7 @@ async function loadPlacesBase(opts = {}) {
 
       const badges = [...byId.values()];
       window.BADGES = badges;
+      try { window.dispatchEvent?.(new Event("hg:badgeCatalogReady")); } catch {}
       return badges;
     })().catch((e) => {
       console.warn("[DataHub.loadBadges] kunne ikke laste badge-index", e?.message || e);
@@ -806,6 +831,7 @@ async function loadPlacesBase(opts = {}) {
     loadPlaces,
     loadPeople,
     loadBadges,
+    getBadgeImagePath,
     loadRoutes,
     loadHistoricalRoutes,
     loadFullPlace,

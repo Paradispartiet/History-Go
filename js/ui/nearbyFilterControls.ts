@@ -18,6 +18,7 @@ type RuntimeI18n = {
 
 type RuntimeWindow = Window & typeof globalThis & {
   HG_I18N?: RuntimeI18n;
+  DataHub?: { getBadgeImagePath?: (category: unknown) => string };
   HGNearbyFilters?: NearbyFiltersApi;
   HGLeftPanelMode?: LeftPanelModeApi;
   HGNearbyFilterControls?: NearbyFilterControlsApi;
@@ -159,7 +160,17 @@ function updateBadgeFilterButton(): void {
     return;
   }
 
-  badgeFilterButton.innerHTML = `<img src="bilder/merker/${category.id}.PNG" alt="" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;display:block;">`;
+  const badgeImage = win.DataHub?.getBadgeImagePath?.(category.id) || "";
+  badgeFilterButton.textContent = category.icon || "🏅";
+  if (badgeImage) {
+    const img = document.createElement("img");
+    img.src = badgeImage;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.style.cssText = "width:22px;height:22px;object-fit:contain;display:block;";
+    badgeFilterButton.replaceChildren(img);
+  }
   const label = tfUI(
     "ui.badges.badgeFilterCategory",
     "Badgefilter: {category}",
@@ -294,5 +305,6 @@ const api: NearbyFilterControlsApi = {
 win.HGNearbyFilterControls = api;
 win.updateNearbyFilterButton = updateFilterButton;
 win.updateNearbyBadgeFilterButton = updateBadgeFilterButton;
+win.addEventListener("hg:badgeCatalogReady", updateBadgeFilterButton);
 win.updateNearbyFavoritesFilterButton = updateFavoritesFilterButton;
 win.updateNearbySortButton = updateSortButton;

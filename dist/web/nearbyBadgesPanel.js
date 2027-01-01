@@ -80,15 +80,14 @@
       return;
     }
     box.innerHTML = summaryHtml + categories.map((category) => {
+      var _a2, _b2;
       const id = escapeHTML(category.id);
       const name = escapeHTML(category.name);
+      const badgeImage = ((_b2 = (_a2 = win.DataHub) == null ? void 0 : _a2.getBadgeImagePath) == null ? void 0 : _b2.call(_a2, category.id)) || "";
       return `
       <button class="chip ghost" data-badge-id="${id}" style="justify-content:flex-start;width:100%;">
-        <img src="bilder/merker/${id}.PNG"
-             alt=""
-             loading="lazy"
-             decoding="async"
-             style="width:18px;height:18px;margin-right:8px;border-radius:4px;">
+        ${badgeImage ? `<img src="${escapeHTML(badgeImage)}" alt="" loading="lazy" decoding="async"
+             style="width:18px;height:18px;margin-right:8px;border-radius:4px;">` : `<span aria-hidden="true" style="margin-right:8px;">${escapeHTML(category.icon || "\u{1F3C5}")}</span>`}
         ${name}
       </button>
     `;
@@ -97,4 +96,5 @@
   var api = { render };
   win.HGNearbyBadgesPanel = api;
   win.renderLeftBadges = render;
+  win.addEventListener("hg:badgeCatalogReady", render);
 })();
