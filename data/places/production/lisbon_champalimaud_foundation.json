@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "072d99528b576202d49d031b24032ffb566f4515ee3858c39fdc61a56682e8b0",
-    "popupDesc": "3740420452f98fc9c8eb7899ef0f7d5bb77e0083a7866dc7614ab9ad20fd6d13"
+    "desc": "f47bd8d338d2f4a483f625a4ad1ce81094fc8b6ac8855f8db44aebe012bca65d",
+    "popupDesc": "1f16a20b87a3c211be6e050b9c9358a4cc4b93cf7f8d073d16d3917befcd84e1"
   },
   "claims": [
     {
@@ -171,6 +171,66 @@
       "verifiedAt": "2026-12-30",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_champalimaud_foundation_york",
+      "claim": "Mainen beskriver sommermøtet 2006 med Moita og Costa på York House i Lisboa om forskningsprogrammets mål.",
+      "sourceUrl": "https://www.fchampalimaud.org/sites/default/files/pdf/Relatorio_Anual_FC_2017.pdf",
+      "sourceLocation": "Fundação Champalimaud, Relatório Anual 2017, pp.52–53, Mensagem da Direção",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_champalimaud_foundation_milestones",
+      "claim": "Flyttingen fra IGC begynte januar 2011; en studie helt ved instituttet publisert 2012, doktorgradsstudent fullførte 2013.",
+      "sourceUrl": "https://www.fchampalimaud.org/sites/default/files/pdf/Relatorio_Anual_FC_2017.pdf",
+      "sourceLocation": "Fundação Champalimaud, Relatório Anual 2017, pp.52–53, Mensagem da Direção",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_champalimaud_foundation_research_2014",
+      "claim": "Champalimaud Research ble opprettet 2014 for å kombinere nevrovitenskap og biologi av systemer/metastaser.",
+      "sourceUrl": "https://www.fchampalimaud.org/sites/default/files/pdf/Relatorio_Anual_FC_2017.pdf",
+      "sourceLocation": "Fundação Champalimaud, Relatório Anual 2017, pp.52–53, Mensagem da Direção",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_champalimaud_foundation_correa",
+      "claim": "Charles Correa tegnet Gandhi-minnestedet i Sabarmati Ashram og var hovedarkitekt for Navi Mumbai.",
+      "sourceUrl": "https://fchampalimaud.org/pt-pt/fundacao-champalimaud/centro-champalimaud",
+      "sourceLocation": "Fundação Champalimaud, Centro Champalimaud, O Arquiteto",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_champalimaud_foundation_architecture",
+      "claim": "Anlegget opptar 60 000 m² vendt mot Tejo; hovedbygget forbinder administrasjon, klinikk og forskning, og mottak vender mot tropisk hage.",
+      "sourceUrl": "https://fchampalimaud.org/pt-pt/fundacao-champalimaud/centro-champalimaud",
+      "sourceLocation": "Fundação Champalimaud, Centro Champalimaud, Complexo og Centro Clínico",
+      "sourceType": "primary",
+      "temporalStatus": "current",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -179,12 +239,19 @@
         "sentence": 1,
         "claimIds": [
           "claim_lisbon_champalimaud_foundation_s01",
-          "claim_lisbon_champalimaud_foundation_s06",
-          "claim_lisbon_champalimaud_foundation_s07"
+          "claim_lisbon_champalimaud_foundation_s02",
+          "claim_lisbon_champalimaud_foundation_s12"
         ]
       },
       {
         "sentence": 2,
+        "claimIds": [
+          "claim_lisbon_champalimaud_foundation_s07",
+          "claim_lisbon_champalimaud_foundation_s08"
+        ]
+      },
+      {
+        "sentence": 3,
         "claimIds": [
           "claim_lisbon_champalimaud_foundation_s09",
           "claim_lisbon_champalimaud_foundation_s11"
@@ -262,6 +329,36 @@
         "sentence": 12,
         "claimIds": [
           "claim_lisbon_champalimaud_foundation_s12"
+        ]
+      },
+      {
+        "sentence": 13,
+        "claimIds": [
+          "claim_lisbon_champalimaud_foundation_york"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_lisbon_champalimaud_foundation_milestones"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_champalimaud_foundation_research_2014"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_champalimaud_foundation_correa"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_champalimaud_foundation_architecture"
         ]
       }
     ]
@@ -357,31 +454,40 @@
         "claimIds": [
           "claim_lisbon_champalimaud_foundation_s12"
         ]
+      },
+      {
+        "question": "Hvor møttes forskere for å diskutere nevrovitenskapsprogrammets mål i 2006?",
+        "answer": "På hotellet York House i Lisboa.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_champalimaud_foundation_york"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte Fundação Champalimaud, Aravind, ULisboa, MUHNAC og NOVA; kildebevis, sikre årstall, arkitektur og konkrete hendelser. Fotografier visuelt kontrollert og originalbytes bevart."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, stedsspesifikk historisk fortelling og kildebasert quiz-readiness; ingen metatekst, aktive quizsett, kartillustrasjoner eller GPS-endringer."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-30",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 12,
-      "total": 12
+      "verified": 17,
+      "total": 17
     },
     "factualReview": "passed",
     "editorialReview": "passed",
