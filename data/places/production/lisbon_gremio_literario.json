@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "b7ac1d45f92149e7fd5e7a7cff8b48b613435263364867aa3e0d7e990e5384c3",
-    "popupDesc": "eb868e22f70423be2e4f2e480a05d5c6399e2b670147e4f47ceb5d8063b786c9"
+    "desc": "3ffeb97e4e83b0b0d6e145bcc7875246a6e3673ed9e2661684c806b6afcef0a1",
+    "popupDesc": "c095a912de8196139ed5a075ad1a0fef77415cebe0ea5aabd99d39bdb1923219"
   },
   "claims": [
     {
@@ -183,6 +183,66 @@
       "verifiedAt": "2026-12-30",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_gremio_literario_library",
+      "claim": "Foreningens bibliotek presenteres med omkring 13 000 bind, sentrert om grunnsamlingen fra 1800-tallet.",
+      "sourceUrl": "https://www.gremioliterario.pt/instalacoes.php",
+      "sourceLocation": "Grémio Literário, Instalações, Biblioteca",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_gremio_literario_donation",
+      "claim": "Bibliotekets historiske gaver omfatter grunnleggeren markien av Valdemars donasjon.",
+      "sourceUrl": "https://www.gremioliterario.pt/instalacoes.php",
+      "sourceLocation": "Grémio Literário, Instalações, Biblioteca",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_gremio_literario_stained_glass",
+      "claim": "Boiserie-rommet beskrives med to glassmalerier laget av Jacques Gruber.",
+      "sourceUrl": "https://www.gremioliterario.pt/instalacoes.php",
+      "sourceLocation": "Grémio Literário, Instalações, Boiserie",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_gremio_literario_garden",
+      "claim": "Foreningens rombeskrivelse tilskriver hagens utforming Gonçalo Ribeiro Telles.",
+      "sourceUrl": "https://www.gremioliterario.pt/instalacoes.php",
+      "sourceLocation": "Grémio Literário, Instalações, Jardim",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_gremio_literario_orthography",
+      "claim": "I 1985 oppstod Movimento Contra o Acordo Ortográfico i biblioteket, med Gerald Salles Lane sentralt.",
+      "sourceUrl": "https://www.gremioliterario.pt/instalacoes.php",
+      "sourceLocation": "Grémio Literário, Instalações, Biblioteca",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -198,7 +258,8 @@
         "sentence": 2,
         "claimIds": [
           "claim_lisbon_gremio_literario_s03",
-          "claim_lisbon_gremio_literario_s04"
+          "claim_lisbon_gremio_literario_s04",
+          "claim_lisbon_gremio_literario_library"
         ]
       }
     ],
@@ -279,6 +340,26 @@
         "sentence": 13,
         "claimIds": [
           "claim_lisbon_gremio_literario_s13"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_lisbon_gremio_literario_library",
+          "claim_lisbon_gremio_literario_donation"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_gremio_literario_stained_glass",
+          "claim_lisbon_gremio_literario_garden"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_gremio_literario_orthography"
         ]
       }
     ]
@@ -374,31 +455,40 @@
         "claimIds": [
           "claim_lisbon_gremio_literario_s12"
         ]
+      },
+      {
+        "question": "Hvilken landskapsarkitekt står bak Grémio Literários hageutforming?",
+        "answer": "Gonçalo Ribeiro Telles.",
+        "type": "hvem",
+        "claimIds": [
+          "claim_lisbon_gremio_literario_garden"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Técnico/NOVA, RTP, Casa Fernando Pessoa, UFPE, Panteão, Grémio og Diário da República; direkte kildebevis og originalfoto med eksakt SHA. Fotografier visuelt kontrollert og originalbytes bevart."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, stedsspesifikk historisk fortelling og kildebasert quiz-readiness; ingen metatekst, aktive quizsett, kartillustrasjoner eller GPS-endringer."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-30",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 13,
-      "total": 13
+      "verified": 18,
+      "total": 18
     },
     "factualReview": "passed",
     "editorialReview": "passed",
