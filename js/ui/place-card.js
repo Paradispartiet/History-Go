@@ -1637,7 +1637,7 @@ if (!card) return;
     }
     headerHeroEl.classList.remove("has-image");
     headerHeroEl.classList.toggle("has-photo-source", Boolean(String(place.image || "").trim()));
-    if (heroPath !== place.image) setPlaceCardImgSrcStable(headerImgEl, heroPath || "", undefined, place.image);
+    if (heroPath !== place.image) setPlaceCardImgSrcStable(headerImgEl, heroPath || "", undefined, String(place.image || ""));
     else setPlaceCardImgSrcStable(headerImgEl, place.image || "");
     if (headerImgEl.complete && headerImgEl.naturalWidth > 0) {
       headerHeroEl.classList.add("has-image");
@@ -1662,7 +1662,7 @@ if (!card) return;
     headerImgEl.style.objectPosition = mediaPosition(imageComposition.heroPosition);
     headerImgEl.style.setProperty("--hg-place-media-position", mediaPosition(imageComposition.heroPosition));
   }
-  if (displayFront !== canonicalFront) setPlaceCardImgSrcStable(frontImgEl, displayFront, undefined, canonicalFront);
+  if (displayFront !== canonicalFront) setPlaceCardImgSrcStable(frontImgEl, displayFront, undefined, String(canonicalFront || ""));
   else setPlaceCardImgSrcStable(frontImgEl, place.frontImage || place.cardImage || place.image || "");
   setPlaceCardQuizImage(frontCardFlipEl, quizCardImgEl, place);
   const quizStart = performance.now();
@@ -1678,7 +1678,7 @@ if (!card) return;
   const miniPath = frontImgEl?.getAttribute("src") || String(heroPath ?? "");
   const miniFallback = displayFront !== canonicalFront && miniPath === displayFront ? canonicalFront
     : heroPath !== place.image && miniPath === heroPath ? place.image : "";
-  setPlaceCardImgSrcStable(miniImgEl, miniPath, undefined, miniFallback);
+  setPlaceCardImgSrcStable(miniImgEl, miniPath, undefined, String(miniFallback || ""));
   
   if (titleEl) {
     titleEl.textContent = String(place.name || "");
