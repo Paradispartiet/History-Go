@@ -9,7 +9,7 @@ const all=j('data/runtime/lesespor-all.json');
 const maps=j('data/places/map-logos.json');
 const specs=[
  {id:'universitetsplassen',cat:'by',coord:[59.9154,10.7355,150],hashes:['3f90db83180aa6cdfd4d031858f92293e32171b79cdfc8f024c325965d9f992d','5b1a85ead0501d89eec1d92c81016a44b51e8feaafa5497845187448e25a24b6'],newCount:8,total:12,words:611,article:/1837.*1852.*1851.*Gamle festsal.*1911.*1916.*1930–31.*1933.*ikke.*tilgang/s},
- {id:'var_frelsers_gravlund',cat:'historie',coord:[59.9215,10.7435,220],hashes:['1f4fc3e84bff91bd3af4743eea640c0f3b7335425f3d40d21b636a7dc1136b15'],newCount:5,total:8,words:601,article:/1805.*1807.*1808.*1881.*1897.*1903.*1981.*1864.*2003.*2009.*midlertidig.*respekt/s}
+ {id:'var_frelsers_gravlund',cat:'historie',coord:[59.9215,10.7435,220],hashes:['1f4fc3e84bff91bd3af4743eea640c0f3b7335425f3d40d21b636a7dc1136b15'],newCount:5,total:8,words:603,article:/1805.*1807.*1808.*1881.*1897.*1903.*1981.*1864.*2003.*2009.*midlertidig.*respekt/s}
 ];
 for (const s of specs){
  test(s.id+' full Fagverk with source-backed place history and exact projection',()=>{
@@ -35,3 +35,11 @@ for (const s of specs){
   for(const key of ['lat','lon','r','image','frontImage','imageMeta','frontImageMeta','coordStatus','coordRole'])assert.deepEqual(r.place[key],p[key]);
  });
 }
+
+test('Vår Frelsers editorial text passes native placeholder guard, retaining exact named URLs',()=>{
+ const p=j('data/'+registry.var_frelsers_gravlund.sourceFile);
+ const editorialPayload=JSON.stringify(p.fagverk,(_key,value)=>typeof value==='string'&&/^https?:\/\/\S+$/iu.test(value)?'':value);
+ assert.doesNotMatch(editorialPayload,/(?:lorem|todo|tbd|kommer senere|fyll inn|generisk|standardspørsmål|eksempeltekst)/iu);
+ assert.ok(p.fagverk.source_urls.includes('https://oslobyleksikon.no/side/V%C3%A5r_Frelsers_ortodokse_kirke'));
+ assert.match(p.fagverk.article.join(' '),/Moskvapatriarkatet/);
+});
