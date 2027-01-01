@@ -205,13 +205,25 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<ApiResu
       }
     }
 
+    const structuredPayload = payload !== null && typeof payload === "object";
     if (!response.ok) {
+      // A proxy or free-instance wake-up page is not an API error object.
+      if (!structuredPayload && [502, 503, 504].includes(response.status)) {
+        return { ok: false, status: response.status, reason: "backend_unavailable" };
+      }
       return {
         ok: false,
         status: response.status,
         reason: errorReason(payload, `http_${response.status}`),
         detail: payload
       };
+    }
+
+    // All Social Meet success models are JSON objects or arrays. In particular,
+    // a 200 HTML loading page must not report an invitation as sent or an empty
+    // discovery as confirmed. Do not retry writes or expose the interstitial.
+    if (!structuredPayload) {
+      return { ok: false, status: response.status, reason: "backend_unavailable" };
     }
 
     return {

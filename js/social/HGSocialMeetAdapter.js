@@ -127,7 +127,7 @@
 
     fastApiLoadPromise = new Promise(resolve => {
       const script = root.document.createElement('script');
-      script.src = 'dist/web/hgSocialMeetFastApiClient.js?v=20261225-motes-alias1';
+      script.src = 'dist/web/hgSocialMeetFastApiClient.js?v=20270101-motes-json1-motes-alias1';
       script.async = true;
       script.dataset.hgSocialMeetFastapiClient = '1';
       const finish = () => resolve(root.HG_SocialMeetFastApiClient || null);

@@ -211,7 +211,7 @@ async function testLazyLoadsTypedClientOnce() {
     if (node?.dataset?.hgSocialMeetFastapiClient === '1') {
       scriptLoads += 1;
       assert(new URL(node.src).pathname.endsWith('/dist/web/hgSocialMeetFastApiClient.js'));
-      assert.equal(new URL(node.src).searchParams.get('v'),'20261225-motes-alias1');
+      assert.equal(new URL(node.src).searchParams.get('v'),'20270101-motes-json1-motes-alias1');
       window.HG_SocialMeetFastApiClient = fakeFastApiClient();
       queueMicrotask(() => node.dispatchEvent(new window.Event('load')));
     }
@@ -344,7 +344,43 @@ async function testFriendAdapterRejectsFallbackAndNonFriendRows() {
   window.close();
 }
 
+async function testRenderInterstitialIsNotAConfirmedMeetResponse(){
+  const window=makeWindow();
+  window.HG_SOCIAL_MEET_BACKEND='fastapi';
+  window.HG_SOCIAL_MEET_API={enabled:true,baseUrl:'https://api.example.test'};
+  window.HG_SocialMeetSupabaseClient={getClient:()=>({ok:true,client:{auth:{
+    getSession:async()=>({data:{session:{access_token:'fixture-token'}}})
+  }}})};
+  window.Headers=global.Headers;
+  let status=200, body='<html><title>Service is spinning up</title></html>', calls=0;
+  window.fetch=async()=>{calls+=1;return {ok:status>=200&&status<300,status,text:async()=>body};};
+  runScript(window,'dist/web/hgSocialMeetFastApiClient.js');
+  const api=window.HG_SocialMeetFastApiClient;
+  try{
+    for (const invoke of [()=>api.discoverCandidates({}),()=>api.createInvite({}),()=>api.getMe()]){
+      const before=calls;
+      const result=await invoke();
+      assert.strictEqual(result.ok,false,'HTML 200 must never confirm a discovery, invitation or profile');
+      assert.strictEqual(result.reason,'backend_unavailable');
+      assert.strictEqual(calls,before+1,'do not automatically retry a request or a mutation');
+      assert(!JSON.stringify(result).includes('<html>'),'do not pass interstitial HTML through result');
+    }
+    status=503;
+    const unavailable=await api.getMe();assert.strictEqual(unavailable.ok,false);
+    assert.strictEqual(unavailable.reason,'backend_unavailable');
+    status=200;
+    for(const malformed of ['', 'null', 'true', '42', '"success"']){
+      body=malformed;assert.strictEqual((await api.getMe()).ok,false,'success requires JSON object or array');
+    }
+    body=JSON.stringify({profileId:'fixture-profile'});assert.strictEqual((await api.getMe()).ok,true);
+    body=JSON.stringify([]);assert.deepStrictEqual(JSON.parse(JSON.stringify((await api.listPresets()).data)),[]);
+    status=429;body=JSON.stringify({detail:{code:'rate_limited'}});
+    assert.equal((await api.createInvite({})).reason,'rate_limited','known JSON error codes survive');
+  }finally{window.close();}
+}
+
 (async () => {
+  await testRenderInterstitialIsNotAConfirmedMeetResponse();
   await testCompiledNameClientRequiresAuthAndUsesNarrowRoute();
   await testDisplayNameUsesOnlyExplicitOwnAliasContract();
   await testAdapterUsesPublicProfileIdsAndFastApiPayloads();

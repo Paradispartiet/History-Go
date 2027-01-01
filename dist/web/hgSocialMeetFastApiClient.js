@@ -112,13 +112,20 @@
           payload = text;
         }
       }
+      const structuredPayload = payload !== null && typeof payload === "object";
       if (!response.ok) {
+        if (!structuredPayload && [502, 503, 504].includes(response.status)) {
+          return { ok: false, status: response.status, reason: "backend_unavailable" };
+        }
         return {
           ok: false,
           status: response.status,
           reason: errorReason(payload, `http_${response.status}`),
           detail: payload
         };
+      }
+      if (!structuredPayload) {
+        return { ok: false, status: response.status, reason: "backend_unavailable" };
       }
       return {
         ok: true,
