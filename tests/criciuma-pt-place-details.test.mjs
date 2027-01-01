@@ -83,9 +83,9 @@ test('all 43 canonical runtime places localize every approved display field with
    assert.deepEqual(localizePlaceDetails(view,'pt',pack),expected,id+' repeated PT localization');
  }
  assert.equal(taskCount,68);
- // Paço added one and Mina added three source-bound labels, not task fields.
- assert.equal(count-taskCount,2570);
- assert.equal(count,2638);
+ // Paço added one, Mina three and Ghisi one source-bound labels; no new task fields.
+ assert.equal(count-taskCount,2571);
+ assert.equal(count,2639);
 });
 
 test('Paço Municipal gallery source label localizes without changing its URL or physical-visit lock',async()=>{
@@ -124,6 +124,23 @@ test('Mina concession-history links retain exact source URLs and invalid physica
  assert.equal(view.coordStatus,'invalid');
  assert.equal(place.physicalVisitDisabled,true);
  assert.equal(view.physicalVisitDisabled,true);
+ assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
+});
+
+test('Ghisi related bridge source remains an exact localized reference without activating a new place',async()=>{
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const id='criciuma_memorial_agente_ferroviario_mario_ghisi';
+ const place=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8')).place;
+ const url='https://repositorio.unesc.net/server/api/core/bitstreams/74b3b21e-18fe-40a4-9b51-eb432037dde5/content#page=133';
+ const nb=place.externalLinks.find(x=>x.url===url);
+ assert.equal(nb?.label,'UNESC: Oliveira om den flyttede gangbroen, 2011');
+ const view=localizePlaceDetails(place,'pt',pack);
+ assert.deepEqual(view.externalLinks.find(x=>x.url===url),{...nb,label:'UNESC: Oliveira sobre a passarela transferida, 2011'});
+ assert.equal(place.physicalVisitDisabled,true);
+ assert.equal(view.physicalVisitDisabled,true);
+ assert.equal(Object.keys(pack.entries).length,43);
+ assert.ok(!Object.keys(pack.entries).some(x=>x.includes('passarela')));
  assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
 });
 
