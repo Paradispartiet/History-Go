@@ -1,0 +1,25 @@
+name: Universitetsplassen og Vår Frelsers gravlund Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/by/oslo/places/universitetsplassen.json'
+      - 'data/places/historie/oslo/places_historie/var_frelsers_gravlund.json'
+      - 'data/runtime/place-open/universitetsplassen.json'
+      - 'data/runtime/place-open/var_frelsers_gravlund.json'
+      - 'tests/universitetsplassen-gravlund-fagverk.test.mjs'
+      - '.github/workflows/universitetsplassen-gravlund-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/universitetsplassen-gravlund-fagverk.test.mjs
