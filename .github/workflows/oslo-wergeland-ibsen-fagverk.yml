@@ -1,0 +1,27 @@
+name: Oslo Wergeland and Ibsen Fagverk source QA
+on:
+  pull_request:
+    paths:
+      - 'data/places/litteratur/oslo/places_litteratur/henrik_wergeland_statue.json'
+      - 'data/places/litteratur/oslo/places_litteratur/ibsen_quotes.json'
+      - 'data/runtime/place-open/henrik_wergeland_statue.json'
+      - 'data/runtime/place-open/ibsen_quotes.json'
+      - 'bilder/places/litteratur/wergeland-statue-2019-original.jpg'
+      - 'bilder/places/litteratur/wergeland-statue-2025-original.jpg'
+      - 'tests/oslo-wergeland-ibsen-fagverk.test.mjs'
+      - '.github/workflows/oslo-wergeland-ibsen-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/oslo-wergeland-ibsen-fagverk.test.mjs
