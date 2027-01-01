@@ -83,9 +83,9 @@ test('all 43 canonical runtime places localize every approved display field with
    assert.deepEqual(localizePlaceDetails(view,'pt',pack),expected,id+' repeated PT localization');
  }
  assert.equal(taskCount,68);
- // Paço added one, Mina three, Ghisi one and MuZoo Park three source-bound labels; no new task fields.
- assert.equal(count-taskCount,2574);
- assert.equal(count,2642);
+ // Paço added one, Mina three, Ghisi one and MuZoo Park three and coal-memory five source-bound labels; no new task fields.
+ assert.equal(count-taskCount,2579);
+ assert.equal(count,2647);
 });
 
 test('Paço Municipal gallery source label localizes without changing its URL or physical-visit lock',async()=>{
@@ -327,4 +327,28 @@ test('MuZoo Parque das Nações distinguishes dated visit counts and future exhi
  assert.equal(view.physicalVisitDisabled,true);
  assert.equal(Object.keys(pack.entries).length,43);
  assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
+});
+
+test('Criciúma coal memory histories include attributed education, preservation and dated visitor evidence in both languages',async()=>{
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const locale=JSON.parse(readFileSync(new URL('../data/i18n/content/places/pt.json',import.meta.url),'utf8'));
+ const cases=[
+  ['criciuma_mina_octavio_fontana',/19 800 besøk/,/19,8 mil visitas/,'https://engeplus.com.br/noticia/mina-de-visitacao-octavio-fontana-registra-quase-20-mil-visitantes-em-2026','Engeplus: besøkstall til 15. desember 2026','Engeplus: números de visitas até 15 de dezembro de 2026'],
+  ['criciuma_caixa_de_embarque',/mer enn 35 grupper/,/mais de 35 conjuntos/,'https://rhhj.anpuh.org/RHHJ/article/download/746/387/2776#page=4','Cardoso og Coelho: kullminner og kulturvern, s. 105–106','Cardoso e Coelho: memórias do carvão e patrimônio, p. 105–106'],
+  ['criciuma_cedoc_unesc',/åttende og niende skoletrinn/,/8º e 9º anos/,'https://rhhj.anpuh.org/RHHJ/article/download/746/387/2776#page=9','Cardoso og Coelho: CEDOCs verksteder fra 2016, s. 110–113','Cardoso e Coelho: oficinas do CEDOC de 2016, p. 110–113']
+ ];
+ for (const [id,nb,pt,url,nbLabel,ptLabel] of cases){
+  const place=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8')).place;
+  assert.match(place.popupDesc,nb,id);
+  assert.match(locale[id].popupDesc,pt,id);
+  const oldLink=place.externalLinks.find(x=>x.url===url);
+  assert.equal(oldLink?.label,nbLabel,id);
+  const view=localizePlaceDetails(place,'pt',pack);
+  assert.deepEqual(view.externalLinks.find(x=>x.url===url),{...oldLink,label:ptLabel});
+  assert.equal(place.physicalVisitDisabled,true);
+  assert.equal(view.physicalVisitDisabled,true);
+  assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
+ }
+ assert.equal(Object.keys(pack.entries).length,43);
 });
