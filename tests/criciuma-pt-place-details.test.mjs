@@ -83,9 +83,9 @@ test('all 43 canonical runtime places localize every approved display field with
    assert.deepEqual(localizePlaceDetails(view,'pt',pack),expected,id+' repeated PT localization');
  }
  assert.equal(taskCount,68);
- // Paço Municipal added one source-bound external-link label, not a task field.
- assert.equal(count-taskCount,2567);
- assert.equal(count,2635);
+ // Paço added one and Mina added three source-bound labels, not task fields.
+ assert.equal(count-taskCount,2570);
+ assert.equal(count,2638);
 });
 
 test('Paço Municipal gallery source label localizes without changing its URL or physical-visit lock',async()=>{
@@ -99,6 +99,29 @@ test('Paço Municipal gallery source label localizes without changing its URL or
  const view=localizePlaceDetails(place,'pt',pack);
  const pt=view.externalLinks.find(x=>x.url===url);
  assert.deepEqual(pt,{...nb,label:'CNV Mais: Itamar da Silva sobre a galeria dos ex-prefeitos, 2025'});
+ assert.equal(place.physicalVisitDisabled,true);
+ assert.equal(view.physicalVisitDisabled,true);
+ assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
+});
+
+test('Mina concession-history links retain exact source URLs and invalid physical-visit lock in both languages',async()=>{
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const id='criciuma_mina_octavio_fontana';
+ const place=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8')).place;
+ const labels=[
+  ['https://portal.doe.sea.sc.gov.br/repositorio/2012/20120217/Jornal/377.pdf#page=73','Diário Oficial SC: konsesjonskonkurranse 2012','Diário Oficial SC: licitação para concessão em 2012'],
+  ['https://apoio.criciuma.sc.gov.br/files/2026-05-26-1779828138-26-05-2026.html','Criciúma: kommunal oppfølging av driftskontrakten 2026','Criciúma: acompanhamento municipal do contrato de concessão em 2026'],
+  ['https://portal.doe.sea.sc.gov.br/repositorio/2022/20220707/Jornal/2936.pdf#page=105','Diário Oficial SC: trukket utvidelseskonkurranse 2022','Diário Oficial SC: revogação da licitação de ampliação em 2022']
+ ];
+ const view=localizePlaceDetails(place,'pt',pack);
+ for(const [url,nbLabel,ptLabel] of labels){
+  const nb=place.externalLinks.find(x=>x.url===url);
+  assert.equal(nb?.label,nbLabel);
+  assert.deepEqual(view.externalLinks.find(x=>x.url===url),{...nb,label:ptLabel});
+ }
+ assert.equal(place.coordStatus,'invalid');
+ assert.equal(view.coordStatus,'invalid');
  assert.equal(place.physicalVisitDisabled,true);
  assert.equal(view.physicalVisitDisabled,true);
  assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
