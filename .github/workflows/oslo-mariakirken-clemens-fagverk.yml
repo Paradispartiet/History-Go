@@ -1,0 +1,27 @@
+name: Oslo Mariakirken and Clemenskirken Fagverk source QA
+on:
+  pull_request:
+    paths:
+      - 'data/places/historie/oslo/places_historie/mariakirken_ruin_oslo.json'
+      - 'data/places/historie/oslo/places_historie/clemenskirken_ruin_oslo.json'
+      - 'data/runtime/place-open/mariakirken_ruin_oslo.json'
+      - 'data/runtime/place-open/clemenskirken_ruin_oslo.json'
+      - 'bilder/places/historie/mariakirken-*-original.jpg'
+      - 'bilder/places/historie/clemenskirken-*-original.jpg'
+      - 'tests/oslo-mariakirken-clemens-fagverk.test.mjs'
+      - '.github/workflows/oslo-mariakirken-clemens-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/oslo-mariakirken-clemens-fagverk.test.mjs
