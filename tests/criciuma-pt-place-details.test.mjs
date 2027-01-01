@@ -83,9 +83,9 @@ test('all 43 canonical runtime places localize every approved display field with
    assert.deepEqual(localizePlaceDetails(view,'pt',pack),expected,id+' repeated PT localization');
  }
  assert.equal(taskCount,68);
- // Paço added one, Mina three and Ghisi one source-bound labels; no new task fields.
- assert.equal(count-taskCount,2571);
- assert.equal(count,2639);
+ // Paço added one, Mina three, Ghisi one and MuZoo Park three source-bound labels; no new task fields.
+ assert.equal(count-taskCount,2574);
+ assert.equal(count,2642);
 });
 
 test('Paço Municipal gallery source label localizes without changing its URL or physical-visit lock',async()=>{
