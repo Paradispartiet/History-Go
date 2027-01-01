@@ -379,7 +379,55 @@ async function testRenderInterstitialIsNotAConfirmedMeetResponse(){
   }finally{window.close();}
 }
 
+
+async function testStructuredResponseNeedsCorrelatedInviteAndCandidateList(){
+  const window=makeWindow();
+  window.HG_SOCIAL_MEET_BACKEND='fastapi';
+  window.HG_SOCIAL_MEET_API={enabled:true,baseUrl:'https://api.example.test'};
+  window.HG_SocialMeetSupabaseClient={getClient:()=>({ok:true,client:{auth:{
+    getSession:async()=>({data:{session:{access_token:'fixture-token'}}})
+  }}})};
+  window.Headers=global.Headers;
+  let status=201, body={}, calls=0;
+  window.fetch=async()=>{calls++;return {ok:status>=200&&status<300,status,text:async()=>JSON.stringify(body)};};
+  runScript(window,'dist/web/hgSocialMeetFastApiClient.js');
+  runScript(window,'js/social/HGSocialMeetAdapter.js');
+  const api=window.HG_SocialMeetAdapter;
+  const context={contextType:'place',contextId:'akershus_festning',title:'Akershus',reason:'Møte',sourceSurface:'placeCardPeople'};
+  const target='11111111-1111-4111-8111-111111111111';
+  const preset='compare_place_learning';
+  const valid={inviteId:'22222222-2222-4222-8222-222222222222',
+    recipientProfileId:target,senderProfileId:'33333333-3333-4333-8333-333333333333',
+    context,presetMessageId:preset,state:'pending',version:1};
+  try{
+    for(const malformed of [{},[],{...valid,inviteId:''},{...valid,recipientProfileId:'44444444-4444-4444-8444-444444444444'},{...valid,context:{...context,contextId:'other'}},{...valid,presetMessageId:'quiz_together'}]){
+      body=malformed;
+      const before=calls;
+      const result=await api.createInvite(context,target,preset);
+      assert.strictEqual(result.ok,false,'structured HTTP success is not proof of a matching invite receipt');
+      assert.strictEqual(result.reason,'backend_unavailable');
+      assert.strictEqual(calls,before+1,'no duplicate write');
+    }
+    body=valid;const receipt=await api.createInvite(context,target,preset);
+    assert.strictEqual(receipt.ok,true);assert.strictEqual(receipt.invite.inviteId,valid.inviteId);
+    status=200;
+    for(const malformed of [{},[],{candidates:null},{candidates:{}}]){
+      body=malformed;
+      const result=await api.discoverCandidates(context,{mode:'match'});
+      assert.strictEqual(result.ok,false,'missing candidate list must not masquerade as confirmed empty results');
+      assert.strictEqual(result.reason,'backend_unavailable');
+    }
+    body={mode:'match',contextType:'place',contextId:context.contextId,candidates:[]};
+    const empty=await api.discoverCandidates(context,{mode:'match'});
+    assert.strictEqual(empty.ok,true);
+    assert.strictEqual(empty.suggestions.length,0,'explicit empty list remains a valid result');
+    status=409;body={detail:{code:'duplicate_active_invite'}};
+    assert.strictEqual((await api.createInvite(context,target,preset)).reason,'duplicate_active_invite');
+  }finally{window.close();}
+}
+
 (async () => {
+  await testStructuredResponseNeedsCorrelatedInviteAndCandidateList();
   await testRenderInterstitialIsNotAConfirmedMeetResponse();
   await testCompiledNameClientRequiresAuthAndUsesNarrowRoute();
   await testDisplayNameUsesOnlyExplicitOwnAliasContract();
