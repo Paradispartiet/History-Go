@@ -30,6 +30,12 @@ for (const s of specs){
   const ctxt=j('data/quiz/production_context/politikk/'+s.id+'.json');
   assert.equal(ctxt.source_files.target.sha256,sha(pth));assert.equal(ctxt.source_files.target.bytes,fs.statSync(pth).size);
  });
+ test(s.id+' every Fagverk source has an exact named operational link',()=>{
+  const p=j('data/'+registry[s.id].sourceFile),r=j('data/runtime/place-open/'+s.id+'.json');
+  const byUrl=new Map(p.externalLinks.map(link=>[link.url,link]));
+  for(const url of p.fagverk.source_urls){assert.ok(byUrl.get(url)?.label,'missing exact named externalLinks source: '+url);}
+  assert.deepEqual(r.place.externalLinks,p.externalLinks);
+ });
  test(s.id+' existing hero/front and inactive map preserved',()=>{
   const p=j('data/'+registry[s.id].sourceFile),r=j('data/runtime/place-open/'+s.id+'.json'),m=maps.intakeVariants.find(x=>x.placeId===s.id&&x.variantId===s.id+'-v1');
   assert.deepEqual([p.lat,p.lon,p.r],s.coord);assert.equal(p.imageMeta.credit,s.credit);
