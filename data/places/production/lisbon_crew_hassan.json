@@ -22,8 +22,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "6340027a2a8bb7096c8a964f74988fbdec871e0432010ec3d47bc4ba59f9a026",
-    "popupDesc": "e57563c445d95444c7cb3dd73ecf98ed719fa18f6b57251c6358f7def1bdc465"
+    "desc": "cf7cb5b2b480abda87c02ebd8b17c6bea28e4de107899b52611986646446f318",
+    "popupDesc": "be1dcd255150bae18ca129ab78e209ccc1f1f39a42f16907d9feaa24eacf0d0c"
   },
   "claims": [
     {
@@ -241,6 +241,42 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_crew_association_form",
+      "claim": "Intervju med Renato i januar 2016 beskrev musikk- og scratchingmiljøets utvikling til kooperativ og senere forening.",
+      "sourceUrl": "https://diferencial.tecnico.ulisboa.pt/wp-content/uploads/2019/06/05.diferencial.jan_.2016.pdf",
+      "sourceLocation": "Diferencial, janeiro 2016, Anjos, o bairro mais colectivista da capital, p. 8 (PDF)",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_crew_door2016",
+      "claim": "Reportasjen beskrev inngang på hjørnet av Rua Andrade og Rua Maria, med diskret skilt på glassdøren, i 2016.",
+      "sourceUrl": "https://diferencial.tecnico.ulisboa.pt/wp-content/uploads/2019/06/05.diferencial.jan_.2016.pdf",
+      "sourceLocation": "Diferencial, janeiro 2016, p. 8 (PDF)",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_crew_daily_program",
+      "claim": "Magasinet Agenda Cultural de Lisboa april 2018 beskrev daglig program, yoga, tai chi og intime konserter.",
+      "sourceUrl": "https://www.agendalx.pt/content/uploads/2018/06/2018_04_Issuu.pdf",
+      "sourceLocation": "Agenda Cultural de Lisboa, abril 2018, trykt s. 17 (PDF s. 19)",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -250,19 +286,22 @@
         "claimIds": [
           "claim_lisbon_crew_identity",
           "claim_lisbon_crew_start",
-          "claim_lisbon_crew_move"
+          "claim_lisbon_crew_association_form"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
-          "claim_lisbon_crew_culture"
+          "claim_lisbon_crew_move",
+          "claim_lisbon_crew_culture",
+          "claim_lisbon_crew_daily_program"
         ]
       },
       {
         "sentence": 3,
         "claimIds": [
-          "claim_lisbon_crew_closure"
+          "claim_lisbon_crew_closure",
+          "claim_lisbon_crew_limit"
         ]
       }
     ],
@@ -365,6 +404,24 @@
         "sentence": 16,
         "claimIds": [
           "claim_lisbon_crew_limit"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_crew_association_form"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_lisbon_crew_door2016"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_crew_daily_program"
         ]
       }
     ]
@@ -523,31 +580,40 @@
           "claim_lisbon_crew_cultural_context"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hvilke organisasjonsformer beskrev et medlem i intervjuet fra 2016?",
+        "answer": "Først kooperativ, senere forening.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_crew_association_form"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte kontrollerte akademiske, organisasjons- og programkilder. Historiske lokaler, annonsert program og faktisk drift skilt. Ingen nye nåværende adgangspåstander eller fysiske kartankre."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, konkret organisasjons- og programhistorie; bilde- og kartstatus beholdt, ingen GPS/adgang/quizaktivering."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 18,
-      "total": 18
+      "verified": 21,
+      "total": 21
     },
     "factualReview": "passed",
     "editorialReview": "passed",
