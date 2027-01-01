@@ -19,7 +19,7 @@ test('Litteratur har synkronisert oversiktslag og kildeførte full-dybde-kapitle
     expandedContractFulfilledCount: 18,
     conceptCount: 804,
     moduleCount: 84,
-    sourceCount: 384,
+    sourceCount: 385,
     claimCount: 1344
   });
 });
