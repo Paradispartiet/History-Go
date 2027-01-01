@@ -33,9 +33,30 @@ try{
    await page.waitForFunction(()=>{const card=document.querySelector('#pcFrontCardFlip'),content=document.querySelector('#pcQuizCardContent');return !!card?.classList.contains('has-quiz-card')&&!!content?.querySelector('.pc-rendered-quiz-card');},null,{timeout:80000});
    await page.screenshot({path:'artifacts/tronsmo-people-editorial/'+label+'-front.png'});
    const card=page.locator('#pcFrontCardFlip');
-   await card.scrollIntoViewIfNeeded();await card.click();
+   // The front image is intentionally an independent photo-viewer hit area.
+   // Use the real, visible QuizCard action rather than the occupied image center.
+   const flip=page.locator('button.pc-photo-quiz-flip:visible');
+   await flip.waitFor({state:'visible',timeout:20000});
+   assert.equal(await flip.count(),1,label+' single visible QuizCard flip control');
+   await flip.click();
    assert.equal(await card.evaluate(e=>e.classList.contains('is-flipped')),true,label+' QuizCard flip');
-   await card.click();assert.equal(await card.evaluate(e=>e.classList.contains('is-flipped')),false);
+   // The back retains its original pointer/touch operation as well as keyboard access.
+   if(mobile) await card.tap();
+   else await card.click();
+   assert.equal(await card.evaluate(e=>e.classList.contains('is-flipped')),false,label+' pointer return to front');
+   await flip.waitFor({state:'visible',timeout:20000});
+   await flip.click();
+   assert.equal(await card.evaluate(e=>e.classList.contains('is-flipped')),true,label+' QuizCard can be reopened');
+   await card.press('Enter');
+   assert.equal(await card.evaluate(e=>e.classList.contains('is-flipped')),false,label+' keyboard return to front');
+   const frontPhoto=page.locator('button.pc-photo-expand[aria-label*="frontbilde"]:visible');
+   await frontPhoto.waitFor({state:'visible',timeout:20000});
+   await frontPhoto.click();
+   const viewer=page.locator('#pcImageViewer[open]');
+   await viewer.waitFor({state:'visible',timeout:20000});
+   assert.equal(await card.evaluate(e=>e.classList.contains('is-flipped')),false,label+' photo viewer must not flip quiz');
+   await page.keyboard.press('Escape');
+   await viewer.waitFor({state:'hidden',timeout:20000});
    const source=page.locator('#pcPeopleIcon');
    await source.waitFor({state:'attached',timeout:30000});
    const people=page.locator('[data-hg-place-sheet-shell="1"] [data-pc-editorial-round="pcPeopleIcon"] button.pc-editorial-round-button');
