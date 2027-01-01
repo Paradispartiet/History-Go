@@ -72,7 +72,11 @@
     const asset = image.id === "pcHeaderImage" ? "image" : image.id === "pcFrontImage" ? "frontImage" : "";
     let exactAsset = false;
     if (asset && place?.id === card.dataset.currentPlaceId && place[asset]) {
-      try { exactAsset = new URL(place[asset], document.baseURI).href === (image.currentSrc || image.src); }
+      try {
+        const shown = image.currentSrc || image.src;
+        const variant = window.HG_I18N?.localizeMediaAsset?.(place, asset);
+        exactAsset = [place[asset], variant].filter(Boolean).some(path => new URL(path, document.baseURI).href === shown);
+      }
       catch { /* Leave unrelated and stale images unchanged. */ }
     }
     const canonicalCredit = exactAsset ? place[asset + "Meta"]?.credit : "";

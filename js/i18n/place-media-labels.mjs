@@ -1,4 +1,4 @@
-// Renderer-only strings. The canonical metadata and image asset are never replaced.
+// Renderer-only labels and five reviewed PT diagram variants. Canonical media objects are never replaced.
 const ASSETS=new Set(['image','frontImage']);
 const FIELDS=new Set(['transformation','disclosure','representationScope','credit']);
 const GENERIC_CREDIT='History Go · originalillustrasjon, ikke foto';
@@ -35,4 +35,24 @@ export function mediaLabel(place,asset,field,lang,pack){
 }
 export function hasMediaLabels(place,lang,pack){
   return [...ASSETS].some(asset=>Boolean(matchingFields(place,asset,lang,pack)));
+}
+
+// The five original vectors have Norwegian labels embedded in the image.
+// Only their exact reviewed canonical source/pack may select a localized variant.
+const PT_DIAGRAMS = new Map([
+  ["criciuma_rio_criciuma/image", ["bilder/illustrasjoner/places/criciuma_rio_criciuma_2012_oksygen_hero.svg", "98da5b95afc43e258339471ff0bdf981bed6d69a8ab5373dd06b01a628de8f0b", "bilder/illustrasjoner/places/criciuma_rio_criciuma_2012_oksygen_hero_pt_br.svg"]],
+  ["criciuma_parque_ecologico_jose_milanese/image", ["bilder/illustrasjoner/places/criciuma_parque_ecologico_jose_milanese_bromelia_hero.svg", "7951e2371f35ecec739fe7a3a2d997f751e1b107f607af4d30b3c1191580adf7", "bilder/illustrasjoner/places/criciuma_parque_ecologico_jose_milanese_bromelia_hero_pt_br.svg"]],
+  ["criciuma_parque_ecologico_jose_milanese/frontImage", ["bilder/illustrasjoner/places/criciuma_parque_ecologico_jose_milanese_bromelia_front.svg", "102ea946eccc0b81faaf4ab878f8ecdd256c041377df50cbf0e0500d101ca96b", "bilder/illustrasjoner/places/criciuma_parque_ecologico_jose_milanese_bromelia_front_pt_br.svg"]],
+  ["criciuma_cruz_sao_paulo_apostolo/image", ["bilder/illustrasjoner/places/criciuma_cruz_sao_paulo_apostolo_hero_v667.svg", "316ac262d362b1884a7c028670466ad9539224c40affbc734ac2c970ace165f6", "bilder/illustrasjoner/places/criciuma_cruz_sao_paulo_apostolo_hero_v667_pt_br.svg"]],
+  ["criciuma_cruz_sao_paulo_apostolo/frontImage", ["bilder/illustrasjoner/places/criciuma_cruz_sao_paulo_apostolo_front_v673.svg", "9c1ca893239438aa07a1525e40dce0b7d3473f997bac0072e6dbf0b7f537eabf", "bilder/illustrasjoner/places/criciuma_cruz_sao_paulo_apostolo_front_v673_pt_br.svg"]],
+]);
+export function mediaAsset(place,asset,lang,pack){
+  const canonical=place?.[asset];
+  if(lang!=='pt'||!ASSETS.has(asset))return canonical;
+  const row=PT_DIAGRAMS.get(String(place?.id||'')+'/'+asset);
+  const meta=place?.[asset+'Meta'];
+  if(!row||canonical!==row[0]||meta?.assetSha256!==row[1]||
+     meta.creator!=='History Go'||meta.imageKind!=='illustration'||
+     meta.rightsBasis!=='original_editorial_vector_art_no_third_party_photo'||!matchingFields(place,asset,lang,pack))return canonical;
+  return row[2];
 }

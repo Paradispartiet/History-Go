@@ -725,16 +725,28 @@ function resolveQuizCardImage(place) {
   return "";
 }
 
-function setPlaceCardImgSrcStable(img, src, alt) {
+function restorePlaceCardCanonicalImage(img) {
+  const fallback = img?.dataset.pcLocalizedFallback;
+  if (!fallback) return false;
+  delete img.dataset.pcLocalizedFallback;
+  img.src = fallback;
+  return true;
+}
+
+function setPlaceCardImgSrcStable(img, src, alt, fallbackSrc = "") {
   if (!img) return;
 
   const next = String(src || "").trim();
+  const fallback = String(fallbackSrc || "").trim();
+  if (fallback && fallback !== next) img.dataset.pcLocalizedFallback = fallback;
+  else delete img.dataset.pcLocalizedFallback;
   const frontFace = img.closest?.(".pc-card-face-front");
 
   if (frontFace && img.dataset.pcFrontFallbackBound !== "1") {
     img.dataset.pcFrontFallbackBound = "1";
     img.addEventListener("load", () => { frontFace.dataset.mediaState = "ready"; });
     img.addEventListener("error", () => {
+      if (restorePlaceCardCanonicalImage(img)) return;
       img.removeAttribute("src");
       frontFace.dataset.mediaState = "fallback";
     });
@@ -1604,7 +1616,13 @@ if (!card) return;
   // Smooth “skifte sted”
   if (!samePlace) card.classList.add("is-switching");
 
-  // Basic content: place.image is the landscape place photo; frontImage stays the collectible card art.
+  // Canonical image fields remain unchanged. Only the reviewed PT diagram
+  // variants may alter display URLs; the original is the load-error fallback.
+  const mediaI18n = /** @type {any} */ (window.HG_I18N);
+  const heroPath = mediaI18n?.localizeMediaAsset?.(place, "image") ?? place.image;
+  const frontPath = mediaI18n?.localizeMediaAsset?.(place, "frontImage") ?? place.frontImage;
+  const canonicalFront = place.frontImage || place.cardImage || place.image || "";
+  const displayFront = frontPath || place.cardImage || heroPath || "";
   if (headerHeroEl && headerImgEl) {
     if (headerImgEl.dataset.pcHeaderEventsBound !== "1") {
       headerImgEl.dataset.pcHeaderEventsBound = "1";
@@ -1612,13 +1630,15 @@ if (!card) return;
         headerHeroEl.classList.toggle("has-image", headerImgEl.naturalWidth > 0);
       });
       headerImgEl.addEventListener("error", () => {
+        if (restorePlaceCardCanonicalImage(headerImgEl)) return;
         headerHeroEl.classList.remove("has-image", "has-photo-source");
         headerImgEl.removeAttribute("src");
       });
     }
     headerHeroEl.classList.remove("has-image");
     headerHeroEl.classList.toggle("has-photo-source", Boolean(String(place.image || "").trim()));
-    setPlaceCardImgSrcStable(headerImgEl, place.image || "");
+    if (heroPath !== place.image) setPlaceCardImgSrcStable(headerImgEl, heroPath || "", undefined, String(place.image || ""));
+    else setPlaceCardImgSrcStable(headerImgEl, place.image || "");
     if (headerImgEl.complete && headerImgEl.naturalWidth > 0) {
       headerHeroEl.classList.add("has-image");
     }
@@ -1642,7 +1662,8 @@ if (!card) return;
     headerImgEl.style.objectPosition = mediaPosition(imageComposition.heroPosition);
     headerImgEl.style.setProperty("--hg-place-media-position", mediaPosition(imageComposition.heroPosition));
   }
-  setPlaceCardImgSrcStable(frontImgEl, place.frontImage || place.cardImage || place.image || "");
+  if (displayFront !== canonicalFront) setPlaceCardImgSrcStable(frontImgEl, displayFront, undefined, String(canonicalFront || ""));
+  else setPlaceCardImgSrcStable(frontImgEl, place.frontImage || place.cardImage || place.image || "");
   setPlaceCardQuizImage(frontCardFlipEl, quizCardImgEl, place);
   const quizStart = performance.now();
   void setPlaceCardQuizBack(frontCardFlipEl, quizCardImgEl, quizCardContentEl, place)
@@ -1650,7 +1671,14 @@ if (!card) return;
     .catch((e) => console.warn("[openPlaceCard.quiz]", e));
   // ---- MINI PREVIEW BILDE ----
   const miniImgEl = /** @type {HTMLImageElement|null} */ (document.getElementById("pcMiniImg"));
-  setPlaceCardImgSrcStable(miniImgEl, frontImgEl?.getAttribute("src") || String(place.image ?? ""));
+  if (miniImgEl && miniImgEl.dataset.pcLocalizedFallbackBound !== "1") {
+    miniImgEl.dataset.pcLocalizedFallbackBound = "1";
+    miniImgEl.addEventListener("error", () => { restorePlaceCardCanonicalImage(miniImgEl); });
+  }
+  const miniPath = frontImgEl?.getAttribute("src") || String(heroPath ?? "");
+  const miniFallback = displayFront !== canonicalFront && miniPath === displayFront ? canonicalFront
+    : heroPath !== place.image && miniPath === heroPath ? place.image : "";
+  setPlaceCardImgSrcStable(miniImgEl, miniPath, undefined, String(miniFallback || ""));
   
   if (titleEl) {
     titleEl.textContent = String(place.name || "");
