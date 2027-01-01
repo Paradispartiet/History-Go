@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "7276c3ca801c1855364f9bf36e51f358175b5c8fb54b46e16ac9f5a0b90c7442",
-    "popupDesc": "fcec4b363da0a2fc5da4aa495745634c193689d42a303a50e67441b865802c7e"
+    "desc": "96a665c721bc353d25fb292b3d167ddeaf6a18f5f9126089f30f6fd51bacee1d",
+    "popupDesc": "9b54afbb3121465629dad965ce33ba609c61e7897ad1cd0c8ddd8e20351eb1aa"
   },
   "claims": [
     {
@@ -192,6 +192,54 @@
       "verifiedAt": "2026-12-30",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_conserveira_de_lisboa_competition",
+      "claim": "Kommunens magasin beskriver Mercearia do Minho, konkurranse fra frossen fisk og store dagligvarekjeder.",
+      "sourceUrl": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/revista_lisboa/Revista_Lisboa_01.pdf",
+      "sourceLocation": "Câmara Municipal de Lisboa, Revista Lisboa 01, PDF s.22, Lojas com Alma",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_conserveira_de_lisboa_labels",
+      "claim": "Historisk inspirerte etiketter var ny grafikk, ikke nødvendigvis originale eldre etiketter.",
+      "sourceUrl": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/revista_lisboa/Revista_Lisboa_01.pdf",
+      "sourceLocation": "Câmara Municipal de Lisboa, Revista Lisboa 01, PDF s.22, Lojas com Alma",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_conserveira_de_lisboa_products",
+      "claim": "Utvidet sortiment med sardinerogn og mousser fra sardin og tunfisk.",
+      "sourceUrl": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/revista_lisboa/Revista_Lisboa_01.pdf",
+      "sourceLocation": "Câmara Municipal de Lisboa, Revista Lisboa 01, PDF s.22, Lojas com Alma",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_conserveira_de_lisboa_cetariae",
+      "claim": "Open House Lisboa beskriver arkeologiske rester av romerske cetariae til salting og fermentering av fisk under butikken, del av romersk industrimiljø langs elven fra Casa dos Bicos til Baixa.",
+      "sourceUrl": "https://www.trienaldelisboa.com/ohl/en/espaco/conserveira-de-lisboa/",
+      "sourceLocation": "Trienal de Arquitectura de Lisboa, Open House Lisboa, About the Place",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -201,8 +249,7 @@
         "claimIds": [
           "claim_lisbon_conserveira_de_lisboa_shop",
           "claim_lisbon_conserveira_de_lisboa_grocer",
-          "claim_lisbon_conserveira_de_lisboa_specialty",
-          "claim_lisbon_conserveira_de_lisboa_fish"
+          "claim_lisbon_conserveira_de_lisboa_specialty"
         ]
       },
       {
@@ -210,8 +257,13 @@
         "claimIds": [
           "claim_lisbon_conserveira_de_lisboa_layout",
           "claim_lisbon_conserveira_de_lisboa_brands",
-          "claim_lisbon_conserveira_de_lisboa_bench",
           "claim_lisbon_conserveira_de_lisboa_music"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_lisbon_conserveira_de_lisboa_cetariae"
         ]
       }
     ],
@@ -299,6 +351,36 @@
         "claimIds": [
           "claim_lisbon_conserveira_de_lisboa_street",
           "claim_lisbon_conserveira_de_lisboa_concerts"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_conserveira_de_lisboa_competition"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_conserveira_de_lisboa_labels"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_conserveira_de_lisboa_products"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_lisbon_conserveira_de_lisboa_cetariae"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_conserveira_de_lisboa_cetariae"
         ]
       }
     ]
@@ -394,31 +476,40 @@
         "claimIds": [
           "claim_lisbon_conserveira_de_lisboa_concerts"
         ]
+      },
+      {
+        "question": "Hva ble de romerske anleggene under Conserveira brukt til?",
+        "answer": "Å salte og fermentere fisk.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_conserveira_de_lisboa_cetariae"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte kildegrunnlag med identitetskontroll og historisk tidsavgrensning; eksplisitt kildebelagte kildeutsagn og konkrete dokumenterte forhold. Ingen endring av fysisk adgang eller GPS."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Sammenhengende fortelling med kildekoblede setninger på fire språk. Spørsmålene er kun quiz-readiness; eksisterende aktive sett, ID-er og undermerker er uendret."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-30",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 14,
-      "total": 14
+      "verified": 18,
+      "total": 18
     },
     "factualReview": "passed",
     "editorialReview": "passed",
