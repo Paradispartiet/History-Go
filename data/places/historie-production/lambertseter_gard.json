@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "lambertseter_gard",
+  "placeFile": "data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_10/lambertseter_gard.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Det bevarte våningshuset på Lambertseter gård, omkring 1825, seinere samfunnshus.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Hovedbygningen er et fysisk spor etter gården, ikke hele jordbrukseiendommen og ikke drabantbyen; adresseoppføringene krever geografisk avklaring.",
+    "temporalScope": {
+      "start": "1825",
+      "end": "2027-01-01",
+      "precision": "period",
+      "rationale": "Våningshusets datering og kildekontroll."
+    },
+    "sourceIds": [
+      "source_lambert_city",
+      "source_lambert_owner_about",
+      "source_lambert_byleks"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Våningshuset er det fysiske sporet under nyere boligbygging.",
+      "caseIds": [
+        "case_lambert_jordbruk_boligby"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Gårdsdrift, arealomforming og ny foreningsbruk danner ulike historiske lag.",
+      "caseIds": [
+        "case_lambert_jordbruk_boligby",
+        "case_lambert_samfunnshus"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Dugnad og kommunal forvaltning ga huset ny funksjon.",
+      "caseIds": [
+        "case_lambert_samfunnshus"
+      ]
+    },
+    {
+      "emneId": "em_his_samtid_ettertid_fortelling",
+      "siteSpecificRationale": "Motstridende salgsdateringer og innvielse versus tidlig bruk må avgrenses.",
+      "caseIds": [
+        "case_lambert_jordbruk_boligby",
+        "case_lambert_samfunnshus"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_lambert_city",
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/lambertseter-gard/",
+      "sourceLocation": "Om kultureiendommen og oppgitt besøksadresse",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "current",
+      "provenance": "Kommunens egen eiendoms- og historikkoppføring.",
+      "limitations": "Adresse 2B avviker fra foreningens 2C; salgsdatering avviker fra andre kilder."
+    },
+    {
+      "id": "source_lambert_owner_history",
+      "url": "https://lambertsetergaard.no/historie/",
+      "sourceLocation": "Vår historie, gård, husmannsplasser og eiendomsoverføring",
+      "sourceType": "primary",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "retrospective",
+      "provenance": "Driftsforeningens egen historiefortelling.",
+      "limitations": "Salg etter første verdenskrig avviker fra kommunen; ikke original grunnbok."
+    },
+    {
+      "id": "source_lambert_owner_about",
+      "url": "https://lambertsetergaard.no/om-garden/",
+      "sourceLocation": "Om gården, foreningshistorie, sitert arkiv og kontakt",
+      "sourceType": "primary",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "mixed",
+      "provenance": "Driftsforeningen formidler egen institusjonshistorie og arkiv om åpningen i 1958.",
+      "limitations": "Arkivgjengivelse, ikke originaldokument kontrollert separat; besøk ikke verifisert."
+    },
+    {
+      "id": "source_lambert_byleks",
+      "url": "https://oslobyleksikon.no/side/Lambertseter_g%C3%A5rd",
+      "sourceLocation": "Lambertseter gård, eierskap, våningshus og adresse",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "retrospective",
+      "provenance": "Redaksjonelt byleksikon med gårds-/bruksnummer 159/1 og eierskifte 1932.",
+      "limitations": "Ulike dateringstradisjoner; ikke selvstendig juridisk eiendomsavklaring."
+    },
+    {
+      "id": "source_lambert_local",
+      "url": "https://lokalhistoriewiki.no/wiki/Lambertseter_%28g%C3%A5rd%29",
+      "sourceLocation": "Lambertseter (gård), innledende gårdshistorie",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "retrospective",
+      "provenance": "Lokalhistorisk kunnskapsbase med henvisning til trykte kilder og kulturminne.",
+      "limitations": "Sammenfatter historikk, ikke uavhengig garanti for inngang eller tilgang."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_lambert_jordbruk_boligby",
+      "claim": "Det bevarte våningshuset fra 1825 er et spor etter gårdsmiljøet som ble omskapt under boligbyggingen i etterkrigstiden.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1825",
+          "end": "1950-årene",
+          "precision": "period",
+          "rationale": "Våningshuset og omformingen fra gårdsdrift til planlagt boligområde."
+        },
+        "startPoint": "Hovedhuset stammer fra omkring 1825.",
+        "endPoint": "Gårdsdriften opphørte i forbindelse med blokkutbyggingen tidlig på 1950-tallet.",
+        "breaks": [
+          "Planer om boligbygging før krigen",
+          "Utbygging skjøt fart etter 1948",
+          "Jordbruksdriften ble avviklet"
+        ],
+        "continuities": [
+          "Gårdsnavnet overlevde i bydelen",
+          "Det bevarte våningshuset"
+        ],
+        "sourceIds": [
+          "source_lambert_city",
+          "source_lambert_owner_history",
+          "source_lambert_byleks"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Gårdens eiere og husmannsfamilier",
+          "roleOrInterest": "Brukere av gård og underliggende plasser",
+          "powerPosition": "Ulikt eierskap og bruksrett, dokumentert som flere hushold",
+          "sourceIds": [
+            "source_lambert_city",
+            "source_lambert_owner_history"
+          ]
+        },
+        {
+          "name": "Kommunale og andre eiendomsaktører",
+          "roleOrInterest": "Planlegging og overføring av eiendomsarealer",
+          "powerPosition": "Eiendoms- og planleggingsrolle",
+          "sourceIds": [
+            "source_lambert_city",
+            "source_lambert_byleks"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Omlegging fra jordbruk til boligområde endrer arealbruk og gårdsbebyggelse. Kildene beskriver omleggingen, men ikke alle de konkrete avtalene eller beboernes erfaringer.",
+        "sourceIds": [
+          "source_lambert_city",
+          "source_lambert_owner_history"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_lambert_city",
+          "source_lambert_owner_history",
+          "source_lambert_byleks"
+        ],
+        "comparison": "Kommunen, foreningen og byleksikonet gir forskjellige salgs-/overtakelsesdateringer. Folketellingstallene gjelder gård og husmannsplasser, ikke drabantbyen.",
+        "contradictionsOrSilences": [
+          "Salg etter andre verdenskrig hos kommunen, etter første verdenskrig hos foreningen, overtakelse i 1932 hos byleksikonet.",
+          "Kildene kan beskrive ulike deler av eiendommen, men dette er ikke dokumentert."
+        ],
+        "conclusionLimits": "Ingen entydig salgsdato velges uten primærkilder eller full eiendomsavgrensning."
+      },
+      "comparativeScale": {
+        "localFinding": "Et bevart gårdshus med navnekontinuitet i en ny boligby.",
+        "widerContext": "Boligbygging etter kommunesammenslåingen er en lokal del av utbygging av Oslo; gårdens konkrete plasshistorie ligner ikke nødvendigvis andre gårders.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_lambert_city",
+          "source_lambert_byleks"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kildene dokumenterer forbindelse mellom etterkrigsplanlegging, nye boligblokker og avvikling av gårdsdrift; juridisk eierskifte er ikke endelig avklart.",
+        "alternativeExplanations": [
+          "Ulike dateringer kan gjelde forskjellige eiendomsdeler eller overføringstrinn."
+        ],
+        "uncertainty": "Grunnbok, matrikkel og samtidige avtaler kreves for å løse den faktiske kronologien av overføringer.",
+        "sourceIds": [
+          "source_lambert_city",
+          "source_lambert_owner_history",
+          "source_lambert_byleks"
+        ]
+      }
+    },
+    {
+      "id": "case_lambert_samfunnshus",
+      "claim": "Våningshuset ble gitt ny betydning som lokalt samfunns- og foreningshus gjennom beboernes organiserte arbeid.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1956",
+          "end": "2027-01-01",
+          "precision": "period",
+          "rationale": "Foreningen stiftet 1956 og dens egen institusjonsomtale kontrollert på rapportdato."
+        },
+        "startPoint": "Lokale organisasjoner dannet Foreningen for Lambertseter gård 1956.",
+        "endPoint": "Foreningen beskriver fortsatt drift av det kommunale huset.",
+        "breaks": [
+          "Formell innvielse i 1958 etter dugnad og innsamling",
+          "Nytt kulturformål, forskjellig fra tidligere jordbruksdrift"
+        ],
+        "continuities": [
+          "Det bevarte våningshuset",
+          "Navn og lokalt foreningsliv"
+        ],
+        "sourceIds": [
+          "source_lambert_owner_about",
+          "source_lambert_byleks",
+          "source_lambert_city"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Foreningen for Lambertseter gård",
+          "roleOrInterest": "Satte huset i stand og driver det",
+          "powerPosition": "Organisert frivillig arbeid og lokal bruk",
+          "sourceIds": [
+            "source_lambert_owner_about"
+          ]
+        },
+        {
+          "name": "Rolf Stranger",
+          "roleOrInterest": "Ordfører ved den formelle åpningen 1958",
+          "powerPosition": "Kommunal representasjon ved innvielsen",
+          "sourceIds": [
+            "source_lambert_owner_about"
+          ]
+        },
+        {
+          "name": "Oslo kommune",
+          "roleOrInterest": "Eier og kultureiendomsforvaltning",
+          "powerPosition": "Utleie og eiendomsforvaltning",
+          "sourceIds": [
+            "source_lambert_city",
+            "source_lambert_owner_about"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Frivillig innsats og kommunal eiendom møtes i bruken av våningshuset. Bevaring og ny sosial funksjon er dokumentert, men deltakerkonflikter eller økonomiske detaljer mangler.",
+        "sourceIds": [
+          "source_lambert_owner_about",
+          "source_lambert_city"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_lambert_owner_about",
+          "source_lambert_byleks",
+          "source_lambert_city"
+        ],
+        "comparison": "Driftsforeningens arkivgjengivelse tidfester innvielsen til 3. juni 1958; byleksikonet omtaler foreningsbruk fra 1957. Adresseoppføringene varierer også.",
+        "contradictionsOrSilences": [
+          "Foreningsbruk kan ha startet før formell innvielse.",
+          "2B og 2C er ulike adresseangivelser."
+        ],
+        "conclusionLimits": "Formell innvielse og tidlig bruk skilles; ingen påstand om nåværende fysisk inngang."
+      },
+      "comparativeScale": {
+        "localFinding": "Våningshuset viser ny sosial funksjon i et boligområde med eldre gårdshistorie.",
+        "widerContext": "Lokale foreninger formet sosiale møtesteder i den nye drabantbyen, men materialet gjelder denne foreningen og dette huset.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_lambert_owner_about",
+          "source_lambert_city"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Foreningens egen kilde beskriver to års arbeid og innsamling før den daterte innvielsen.",
+        "alternativeExplanations": [
+          "Kommunale eiendoms- og støtteordninger og lokale rombehov kan ha formet utfallet."
+        ],
+        "uncertainty": "Ikke kartfestet adgang eller målt omfang av dagens bruk.",
+        "sourceIds": [
+          "source_lambert_owner_about",
+          "source_lambert_city"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "original",
+    "statement": "Hovedhuset fra omkring 1825 står bevart som kultureiendom og lokalt foreningshus.",
+    "originalSiteRelationship": "Det navngitte våningshuset, ikke hele området. Kommunen oppgir 2B og foreningen 2C; kart-/GPS-/adgangsendring utelates.",
+    "sourceIds": [
+      "source_lambert_city",
+      "source_lambert_owner_about",
+      "source_lambert_byleks"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Eksisterende aktive quizsett er bevart uendret. Beskrivelsespakken inneholder bare kildebasert quiz-readiness, ikke nye aktive quizsett."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Stedlig år 1825 og foreningens formelle innvielse 1958 skilt fra institusjonell gårds- og bydelshistorie. PlaceOpen har ingen eksisterende Stories. Ingen Story- eller aktiv quizendring."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.actors",
+        "caseRealizations.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.comparativeScale",
+        "caseRealizations.causationAndUncertainty",
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Eksisterende aktive quizsett er bevart uendret. Beskrivelsespakken inneholder bare kildebasert quiz-readiness, ikke nye aktive quizsett."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go redaksjonell kildekontroll",
+    "reviewedAt": "2027-01-01",
+    "notes": "A–F kildebelagt og gjennomgått med identitet, spor, tidsforløp, aktører, kildetyper og inferensgrenser. H er kontrollert mot de nye stedlige epoch-claimene og eksisterende native PlaceOpen Stories; ingen ny aktiv quiz eller ubegrunnet besøks-/GPS-endring."
+  }
+}
