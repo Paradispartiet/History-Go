@@ -57,3 +57,8 @@ test('existing Vestre gravlund quiz context registers the new source-backed rela
  assert.deepEqual(q.source_files.relations,[{path:'data/relations.json',matches:1,selection_bytes:Buffer.byteLength(selection,'utf8'),selection_sha256:crypto.createHash('sha256').update(selection).digest('hex')}]);
  assert.deepEqual(q.story_units,[{type:'relation',id:r[0].id,source_file:'data/relations.json',summary:r[0].why}]);
 });
+
+test('Civication literature scenario pool follows the same corrected People place links',()=>{
+ const d=j('data/Civication/scenarioPeople/generated/litteratur.json'),pool=d.people_pool.existing_place_people;
+ for(const id of ['andre_bjerke','henrik_wergeland','inger_hagerup','jon_fosse'])assert.equal(pool.find(x=>x.person_id===id).place_id,p(id).placeId);
+});
