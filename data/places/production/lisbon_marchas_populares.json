@@ -20,8 +20,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "774e4f961fb078be3e601eeb90733f97eb3a826ff1cfb300c5e4428a8da28713",
-    "popupDesc": "790f6959c8f8daa8330e2e7f54844571f7fdca89948e959fb421acca63de265e"
+    "desc": "ed49e231d93d7094745e8c35cd14d06979b61dc026fb609959875e01a9355ea6",
+    "popupDesc": "85550b0a474c8e71735fe52a78482bf790ce74413534d76a5a0841e9065d34b9"
   },
   "claims": [
     {
@@ -165,6 +165,54 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_marchas_populares_return1947",
+      "claim": "Konkurransen returnerte i 1947; gruppene opptrådte også i det daværende Pavilhão dos Desportos, nå Pavilhão Carlos Lopes.",
+      "sourceUrl": "https://www.patrimoniocultural.gov.pt/wp-content/uploads/2025/02/ficha-inventario_AnexoI_-Marchas-de-Lisboa.pdf",
+      "sourceLocation": "Pedido de Inventariação das Marchas Populares de Lisboa, Anexo I, pp. 72–73",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_marchas_populares_electric1950",
+      "claim": "I 1950 erstattet elektrisk lys stearinlys som opplysning av buene.",
+      "sourceUrl": "https://www.patrimoniocultural.gov.pt/wp-content/uploads/2025/02/ficha-inventario_AnexoI_-Marchas-de-Lisboa.pdf",
+      "sourceLocation": "Anexo I, p. 73",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_marchas_populares_route1952",
+      "claim": "I 1952 ble retningen på opptoget snudd, ned Avenida fra Marquês de Pombal til Restauradores.",
+      "sourceUrl": "https://www.patrimoniocultural.gov.pt/wp-content/uploads/2025/02/ficha-inventario_AnexoI_-Marchas-de-Lisboa.pdf",
+      "sourceLocation": "Anexo I, p. 73",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_marchas_populares_associations",
+      "claim": "Inventaret identifiserer de lokale arrangørforeningene for Graça, Campo de Ourique og Alfama.",
+      "sourceUrl": "https://www.patrimoniocultural.gov.pt/wp-content/uploads/2025/02/ficha-inventario_AnexoI_-Marchas-de-Lisboa.pdf",
+      "sourceLocation": "Anexo I, pp. 3–4",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -178,7 +226,14 @@
       {
         "sentence": 2,
         "claimIds": [
-          "claim_lisbon_marchas_populares_c02"
+          "claim_lisbon_marchas_populares_c02",
+          "claim_lisbon_marchas_populares_associations"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_lisbon_marchas_populares_route1952"
         ]
       }
     ],
@@ -259,6 +314,25 @@
         "sentence": 13,
         "claimIds": [
           "claim_lisbon_marchas_populares_c11"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_lisbon_marchas_populares_return1947"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_marchas_populares_electric1950",
+          "claim_lisbon_marchas_populares_route1952"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_marchas_populares_associations"
         ]
       }
     ]
@@ -363,31 +437,40 @@
           "claim_lisbon_marchas_populares_c11"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hva erstattet stearinlysene i de dekorative buene i 1950?",
+        "answer": "Elektrisk lys.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_marchas_populares_electric1950"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "RTPs katalog for 1981-samtalen med Norberto Lopes og Irene Fonseca; 1932,1934,1935 er tilskrevet erindringen, ikke uavhengig arkivtelling. Direkte RTP/Lusa 2023 og Antena1 2025 tekstomtale, ingen musikk, lyd, video eller sangtekst kopiert. Kommunal Revelar-side tidligere indeksert men direkte403, brukt kun som supplement. Juni2009-kildedato og EXIF avviker på dag; angi måned, ingen identifisert bydel eller hovedgate. Eksakt opphavskreditering og synlig opphavslenke."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Fire språk; kildebelagt stedshistorie. Gamle emne-/badge-ID-er, quiz, GPS og kart beholdes; eksisterende Story-ID beholdes og faktisk feil rettes separat.",
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret.",
       "introducedNewFacts": false
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 11,
-      "total": 11
+      "verified": 15,
+      "total": 15
     },
     "factualReview": "passed",
     "editorialReview": "passed",
