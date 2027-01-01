@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "6b7cb8676347e330002a09b23642d1e9d2b9bfbb0e66431911b87a4ee0aef5c0",
-    "popupDesc": "7f9488cbe010f7be1416f4950f2122711aeb4d76ef2918c6f00bf247290b096e"
+    "desc": "6623458fa342f2dd31b2065e276f5e048288d77c5e00813c4bcae062cc3bd5cd",
+    "popupDesc": "959e30df4eb9f3c11a2899bb7b8e646a1e96043bc84aaab66c0862b9a11a98f9"
   },
   "claims": [
     {
@@ -252,6 +252,42 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_hemeroteca_municipal_acquisitions",
+      "claim": "Det historiske fondet ble samlet fra eldre kommunale fond, nasjonalbibliotekets dubletter, private gaver, antikvariater og Biblioteca Popular de Lisboa som ble nedlagt i 2001.",
+      "sourceUrl": "https://blx.cm-lisboa.pt/colecoes-especiais/colecoes-especiais-hemeroteca/",
+      "sourceLocation": "BLX, Fundo Histórico da Hemeroteca Municipal de Lisboa",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_hemeroteca_municipal_historic_fund",
+      "claim": "Det historiske fondet omfatter aviser, gazetter, tidsskrifter, almanakker og årbøker fra inn- og utland, 1715–1931.",
+      "sourceUrl": "https://blx.cm-lisboa.pt/colecoes-especiais/colecoes-especiais-hemeroteca/",
+      "sourceLocation": "BLX, Fundo Histórico da Hemeroteca Municipal de Lisboa",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_hemeroteca_municipal_rights_selection",
+      "claim": "2015-fagartikkelen beskriver prioritering av titler med utløpt vern, kommunale rettigheter eller tillatelse til publisering.",
+      "sourceUrl": "https://publicacoes.bad.pt/revistas/index.php/cadernos/article/download/1167/pdf_18/3437",
+      "sourceLocation": "Cadernos BAD 2015, artikkel om Hemeroteca, avsnitt om Código de Direitos de Autor e Direitos Conexos",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -273,8 +309,9 @@
         "sentence": 3,
         "claimIds": [
           "claim_lisbon_hemeroteca_municipal_microfilm",
-          "claim_lisbon_hemeroteca_municipal_digital",
-          "claim_lisbon_hemeroteca_municipal_ocr"
+          "claim_lisbon_hemeroteca_municipal_ocr",
+          "claim_lisbon_hemeroteca_municipal_historic_fund",
+          "claim_lisbon_hemeroteca_municipal_types"
         ]
       }
     ],
@@ -380,6 +417,24 @@
         "sentence": 17,
         "claimIds": [
           "claim_lisbon_hemeroteca_municipal_ocr"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_lisbon_hemeroteca_municipal_acquisitions"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_hemeroteca_municipal_historic_fund"
+        ]
+      },
+      {
+        "sentence": 20,
+        "claimIds": [
+          "claim_lisbon_hemeroteca_municipal_rights_selection"
         ]
       }
     ]
@@ -538,31 +593,40 @@
           "claim_lisbon_hemeroteca_municipal_ocr"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Fra hvilke kilder ble det historiske fondet blant annet bygget opp?",
+        "answer": "Fra eldre kommunale samlinger, dubletter fra nasjonalbiblioteket, private gaver, antikvariater og Biblioteca Popular de Lisboa.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_hemeroteca_municipal_acquisitions"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Ni nye tidsavgrensede, kildebelagte opplysninger fra direkte originalartikkel skrevet av Hemeroteca-medarbeidere i Cadernos BAD 2015. Eksisterende adresse og besøksstatus bevart; direkte kommunale sider 403 er ikke omtalt som nyverifisert."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk. Digitalisering og praktisk arkivarbeid konkretisert; tidligere bilde, aktive quiz og GPS uendret."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 19,
-      "total": 19
+      "verified": 22,
+      "total": 22
     },
     "factualReview": "passed",
     "editorialReview": "passed",
