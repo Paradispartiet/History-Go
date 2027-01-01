@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 const j=p=>JSON.parse(fs.readFileSync(p)),sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),ids=['tronsmo_bokhandel','ruth_maier_minne'],owner=id=>'data/places/litteratur/oslo/places_litteratur/'+id+'.json',run=id=>'data/runtime/place-open/'+id+'.json',reg=j('data/fagverk/fagverk_registry.json'),idx=j('data/places/places_index.json'),les=j('data/runtime/lesespor-all.json'),ownerLes=j('data/lesespor/oslo/lesespor_oslo_litteratur.json').items,words=v=>String(v??'').trim().split(/\s+/u).filter(Boolean).length;
 for(const id of ids)test(id+' full Fagverk and source-bound Lesespor projected into runtime',()=>{
  const p=j(owner(id)),r=j(run(id)),f=p.fagverk;assert.equal(f?.level,'full');assert.equal(reg.placeLinks[id]?.level,'full');assert.deepEqual(r.place.fagverk,f);
- assert(words(f.article.join(' '))>=500);assert(f.lenses.length>=5&&f.guiding_questions.length>=6&&f.observable_traces.length>=4);
+ assert(words(f.article.join(' '))>=500);assert(f.lenses.length===5&&f.guiding_questions.length===6&&f.observable_traces.length>=4);
  assert(f.source_urls.every(u=>p.externalLinks.some(x=>x.url===u&&x.label)));assert.deepEqual(r.place.externalLinks,p.externalLinks);
  const l=les.filter(x=>x.place_ids.includes(id)&&x.id.startsWith('lesespor_'+id+'_20270101_'));assert(l.length>=3);assert.deepEqual(r.lesespor.filter(x=>x.id.startsWith('lesespor_'+id+'_20270101_')),l);
  for(const x of l){assert.equal(x.rights,'link_only');assert.equal(x.curation_status,'approved');assert(f.source_urls.includes(x.url));assert.deepEqual(ownerLes.find(y=>y.id===x.id),x);}
