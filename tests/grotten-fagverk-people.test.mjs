@@ -40,3 +40,20 @@ test('existing Grotten images, approved map, identity and display anchor unchang
  const maps=j('data/places/map-logos.json');assert.ok(maps.approved.some(x=>x.placeId===pid&&x.src===images[2][0]));
  assert.equal(place.image,images[0][0]);assert.equal(place.cardImage,images[1][0]);for(const k of ['id','lat','lon','r','coordRole','coordStatus','image','cardImage'])assert.equal(full.place[k],place[k]);
 });
+
+test('source-backed Bjerke archive relation is projected in every existing Nasjonalbiblioteket epoch row',()=>{
+ const e=j('data/epoker/epoke-place-index.json');
+ const rows=['epochs','parallel_tracks'].flatMap(k=>Object.values(e.domains.historie[k]).flatMap(g=>g.places)).filter(p=>p.place_id==='nasjonalbiblioteket');
+ assert.ok(rows.length>=5);assert(rows.every(p=>p.connections.person_ids.includes('andre_bjerke')));
+});
+
+test('Civication light People projection matches corrected catalogue entries',()=>{
+ const c=j('data/Civication/historyPeople_index.json').categories.litteratur;
+ for(const id of ['andre_bjerke','jon_fosse','henrik_wergeland','inger_hagerup']){const q=c.find(x=>x.id===id),s=p(id);assert.equal(q.placeId,s.placeId);assert.equal(q.desc,s.desc);assert.equal(q.image,s.image);assert.equal(q.cardImage,s.cardImage);}
+});
+test('existing Vestre gravlund quiz context registers the new source-backed relation, without changing question plan',()=>{
+ const q=j('data/quiz/production_context/historie/vestre_gravlund.json'),r=rels.filter(x=>x.place==='vestre_gravlund');
+ assert.equal(r.length,1);assert.equal(r[0].person,'andre_bjerke');const selection=JSON.stringify(r);
+ assert.deepEqual(q.source_files.relations,[{path:'data/relations.json',matches:1,selection_bytes:Buffer.byteLength(selection,'utf8'),selection_sha256:crypto.createHash('sha256').update(selection).digest('hex')}]);
+ assert.deepEqual(q.story_units,[{type:'relation',id:r[0].id,source_file:'data/relations.json',summary:r[0].why}]);
+});
