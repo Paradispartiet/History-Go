@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "97b557553e244274979077abddd06f01c8c7f34800c70cf6ed1dd44e876e8359",
-    "popupDesc": "85074bdc27b16bb7a24dced7cb8a7f476db74ba883df946bff0d653d7c9cac8c"
+    "desc": "6c57fa301139a677749a05e95c1033d4427d0df103fd6b230fdc3dadcba31707",
+    "popupDesc": "c3baad74b497853aa0c271aace9e55ef196263f70df41f9af7f96f70859749ba"
   },
   "claims": [
     {
@@ -193,6 +193,54 @@
       "independentSourceUrls": [
         "https://repositorio.uel.br/srv-c0003-s01/api/core/bitstreams/843d3825-12f6-46dd-b91c-29f112b4d89e/content#page=25"
       ]
+    },
+    {
+      "id": "claim_lisbon_cemiterio_dos_prazeres_critique",
+      "claim": "1842 kritiserte anonym skribent i Diário do Governo den symmetriske ordningen, mens António Feliciano de Castilho foretrakk romantisk estetikk.",
+      "sourceUrl": "https://maislisboa.fcsh.unl.pt/cemiterio-dos-prazeres-cidade-dos-mortos-muros-dos-vivos/",
+      "sourceLocation": "NOVA FCSH, Cemitério dos Prazeres: a cidade dos mortos a muros com a dos vivos, 31.05.2017",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_cemiterio_dos_prazeres_burnay",
+      "claim": "Ernesto Korrodi tegnet gravbygget grevinnen av Burnay bestilte i 1910, areal 25 m².",
+      "sourceUrl": "https://maislisboa.fcsh.unl.pt/cemiterio-dos-prazeres-cidade-dos-mortos-muros-dos-vivos/",
+      "sourceLocation": "NOVA FCSH, 31.05.2017, arkitektoniske bestillinger",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_cemiterio_dos_prazeres_frontages",
+      "claim": "Avlange kvartaler skapte mest mulig gatefront til gravkapeller.",
+      "sourceUrl": "https://fenix.tecnico.ulisboa.pt/downloadFile/395139492013/Cemit%C3%A9rios%20Municipais%20de%20Lisboa.pdf",
+      "sourceLocation": "Cemitérios Municipais de Lisboa, 2009, p. 73",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_cemiterio_dos_prazeres_museum",
+      "claim": "2009-undersøkelsen beskrev et museum i kapellet med gjenstander fra forlatte gravkapeller.",
+      "sourceUrl": "https://fenix.tecnico.ulisboa.pt/downloadFile/395139492013/Cemit%C3%A9rios%20Municipais%20de%20Lisboa.pdf",
+      "sourceLocation": "Cemitérios Municipais de Lisboa, 2009, p. 72",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -206,7 +254,13 @@
       {
         "sentence": 2,
         "claimIds": [
-          "claim_lisbon_cemiterio_dos_prazeres_s03",
+          "claim_lisbon_cemiterio_dos_prazeres_s02",
+          "claim_lisbon_cemiterio_dos_prazeres_s03"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
           "claim_lisbon_cemiterio_dos_prazeres_s09",
           "claim_lisbon_cemiterio_dos_prazeres_s10",
           "claim_lisbon_cemiterio_dos_prazeres_s11"
@@ -290,6 +344,25 @@
         "sentence": 13,
         "claimIds": [
           "claim_lisbon_cemiterio_dos_prazeres_s13"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_lisbon_cemiterio_dos_prazeres_critique"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_cemiterio_dos_prazeres_burnay"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_cemiterio_dos_prazeres_frontages",
+          "claim_lisbon_cemiterio_dos_prazeres_museum"
         ]
       }
     ]
@@ -385,31 +458,40 @@
         "claimIds": [
           "claim_lisbon_cemiterio_dos_prazeres_s11"
         ]
+      },
+      {
+        "question": "Hvilken arkitekt tegnet gravbygget bestilt av grevinnen av Burnay i 1910?",
+        "answer": "Ernesto Korrodi.",
+        "type": "hvem",
+        "claimIds": [
+          "claim_lisbon_cemiterio_dos_prazeres_burnay"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Técnico/NOVA, RTP, Casa Fernando Pessoa, UFPE, Panteão, Grémio og Diário da República; direkte kildebevis og originalfoto med eksakt SHA. Fotografier visuelt kontrollert og originalbytes bevart."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, stedsspesifikk historisk fortelling og kildebasert quiz-readiness; ingen metatekst, aktive quizsett, kartillustrasjoner eller GPS-endringer."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-30",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 13,
-      "total": 13
+      "verified": 17,
+      "total": 17
     },
     "factualReview": "passed",
     "editorialReview": "passed",
