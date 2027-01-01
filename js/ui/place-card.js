@@ -1637,7 +1637,8 @@ if (!card) return;
     }
     headerHeroEl.classList.remove("has-image");
     headerHeroEl.classList.toggle("has-photo-source", Boolean(String(place.image || "").trim()));
-    setPlaceCardImgSrcStable(headerImgEl, heroPath || "", undefined, place.image);
+    if (heroPath !== place.image) setPlaceCardImgSrcStable(headerImgEl, heroPath || "", undefined, place.image);
+    else setPlaceCardImgSrcStable(headerImgEl, place.image || "");
     if (headerImgEl.complete && headerImgEl.naturalWidth > 0) {
       headerHeroEl.classList.add("has-image");
     }
@@ -1661,7 +1662,8 @@ if (!card) return;
     headerImgEl.style.objectPosition = mediaPosition(imageComposition.heroPosition);
     headerImgEl.style.setProperty("--hg-place-media-position", mediaPosition(imageComposition.heroPosition));
   }
-  setPlaceCardImgSrcStable(frontImgEl, displayFront, undefined, canonicalFront);
+  if (displayFront !== canonicalFront) setPlaceCardImgSrcStable(frontImgEl, displayFront, undefined, canonicalFront);
+  else setPlaceCardImgSrcStable(frontImgEl, place.frontImage || place.cardImage || place.image || "");
   setPlaceCardQuizImage(frontCardFlipEl, quizCardImgEl, place);
   const quizStart = performance.now();
   void setPlaceCardQuizBack(frontCardFlipEl, quizCardImgEl, quizCardContentEl, place)
