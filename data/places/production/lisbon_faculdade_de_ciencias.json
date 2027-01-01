@@ -20,8 +20,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "fe75940e91edd7966be3b8dde1c09f58fd554e6bc6332069f4c133d46e8fef79",
-    "popupDesc": "382e43bb7adcf3c558603ed5a515b443080c0a3ad23c10e8d07ee8fd3f2b1f9b"
+    "desc": "f0cf9af6a4944a8445d4863df75c4acf12843cbb68b90ce7845c9880e331b716",
+    "popupDesc": "cc04ee05c73cc6b11a8881d5ccadd7ddc8c60d56afa741af4b251b15e92869d3"
   },
   "claims": [
     {
@@ -179,6 +179,54 @@
       "verifiedAt": "2026-12-30",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_faculdade_de_ciencias_isotope",
+      "claim": "C2 huser LIE, et laboratorium for stabile isotoper med massespektrometri og analyse av organisk, uorganisk og totalt karbon i vann.",
+      "sourceUrl": "https://ciencias.ulisboa.pt/investigacao-e-inovacao/infraestruturas-de-id",
+      "sourceLocation": "Ciências ULisboa, Infraestruturas de I&D, Laboratório de Isótopos Estáveis",
+      "sourceType": "primary",
+      "temporalStatus": "current",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_faculdade_de_ciencias_greenhouses",
+      "claim": "Fakultetets Parque de Estufas har to drivhus med to dyrkingsrom hver, brukt til undervisning og miljøtilpasningsforskning.",
+      "sourceUrl": "https://ciencias.ulisboa.pt/investigacao-e-inovacao/infraestruturas-de-id",
+      "sourceLocation": "Ciências ULisboa, Infraestruturas de I&D, Parque de Estufas",
+      "sourceType": "primary",
+      "temporalStatus": "current",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_faculdade_de_ciencias_field",
+      "claim": "Herdade da Ribeira Abaixo i Serra de Grândola er over 221 hektar, med midlertidige bekker og korkeikeskog, brukt som økologisk feltstasjon.",
+      "sourceUrl": "https://ciencias.ulisboa.pt/investigacao-e-inovacao/infraestruturas-de-id",
+      "sourceLocation": "Ciências ULisboa, Infraestruturas de I&D, Herdade da Ribeira Abaixo",
+      "sourceType": "primary",
+      "temporalStatus": "current",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_faculdade_de_ciencias_marine",
+      "claim": "Laboratório Marítimo da Guia i Cascais har kontrollerte akvarier og fasiliteter for kyst- og laboratorieforskning.",
+      "sourceUrl": "https://ciencias.ulisboa.pt/investigacao-e-inovacao/infraestruturas-de-id",
+      "sourceLocation": "Ciências ULisboa, Infraestruturas de I&D, Laboratório Marítimo da Guia",
+      "sourceType": "primary",
+      "temporalStatus": "current",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -187,15 +235,22 @@
         "sentence": 1,
         "claimIds": [
           "claim_lisbon_faculdade_de_ciencias_s01",
-          "claim_lisbon_faculdade_de_ciencias_s02"
+          "claim_lisbon_faculdade_de_ciencias_s02",
+          "claim_lisbon_faculdade_de_ciencias_s03"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
           "claim_lisbon_faculdade_de_ciencias_s04",
-          "claim_lisbon_faculdade_de_ciencias_s06",
-          "claim_lisbon_faculdade_de_ciencias_s10"
+          "claim_lisbon_faculdade_de_ciencias_s06"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_lisbon_faculdade_de_ciencias_greenhouses",
+          "claim_lisbon_faculdade_de_ciencias_isotope"
         ]
       }
     ],
@@ -276,6 +331,30 @@
         "sentence": 13,
         "claimIds": [
           "claim_lisbon_faculdade_de_ciencias_s13"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_lisbon_faculdade_de_ciencias_isotope"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_faculdade_de_ciencias_greenhouses"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_faculdade_de_ciencias_field"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_faculdade_de_ciencias_marine"
         ]
       }
     ]
@@ -371,31 +450,40 @@
         "claimIds": [
           "claim_lisbon_faculdade_de_ciencias_s12"
         ]
+      },
+      {
+        "question": "Hvilken analysemetode brukes ved fakultetets laboratorium for stabile isotoper?",
+        "answer": "Massespektrometri.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_faculdade_de_ciencias_isotope"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte institusjons- og kulturminnekilder, president-/direktør-/arkivopplysninger, kildebevis og rettighetskontroll. Historiske og nåværende forhold adskilt."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, konkrete historiske forløp og kildebasert quiz-readiness. Ingen endring av aktive quizsett, GPS eller fysisk adgang."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-30",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 13,
-      "total": 13
+      "verified": 17,
+      "total": 17
     },
     "factualReview": "passed",
     "editorialReview": "passed",
