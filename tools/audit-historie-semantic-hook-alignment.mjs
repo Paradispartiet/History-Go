@@ -149,17 +149,20 @@ export function auditHistorySemanticHookAlignment() {
   const curatedDomains = new Set([
     'his_byhistorie_stedsendring',
     'his_industri_arbeid_sosialhistorie',
-    'his_velferd_rett_hverdagsliv'
+    'his_velferd_rett_hverdagsliv',
+    'his_kilder_arkiv_spor',
+    'his_makt_stat_institusjoner',
+    'his_migrasjon_minoritet_tilhorighet'
   ]);
   const expectedEditorialEmneIds = new Set(list(pensum.domains)
     .filter((domain) => curatedDomains.has(domain.domain_id))
     .flatMap((domain) => list(domain.emne_ids)));
-  assert.equal(expectedEditorialEmneIds.size, 30, 'Tre kuraterte Historie-domener skal dekke 30 aktive emner');
+  assert.equal(expectedEditorialEmneIds.size, 60, 'Seks kuraterte Historie-domener skal dekke 60 aktive emner');
   const coveredEditorialEmneIds = new Set([
     ...activeBlueprintRows.map((row) => row.emne_id),
     ...overrides.map((row) => row.emne_id)
   ]);
-  assert.deepEqual(sorted(coveredEditorialEmneIds), sorted(expectedEditorialEmneIds), 'Editorial blueprint + override skal dekke nøyaktig 30/30 aktive emner');
+  assert.deepEqual(sorted(coveredEditorialEmneIds), sorted(expectedEditorialEmneIds), 'Editorial blueprint + override skal dekke nøyaktig 60/60 aktive emner');
 
   return {
     status: 'PASS',

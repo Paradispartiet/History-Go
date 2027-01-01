@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "1d714741f33b2569534b40338c83b4f1cd5a3f22a2acf91408e0a80b05ba67d9",
-    "popupDesc": "d77ed8e83e33707488b584adf0f1047f8d6d7e259cfbc8473f2e0a1f282132eb"
+    "desc": "b72b493519b237348d447b832fa4580a52e0cfcb3ae412f79ecaf99a6fd99d7b",
+    "popupDesc": "6573f0feefabc907edb53bf93f175087dfbc9c0c41a60e635140afda8e653497"
   },
   "claims": [
     {
@@ -228,6 +228,42 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_darc_name_study",
+      "claim": "2023-artikkelen kartla ti kulturrom rundt Anjos, og analyserte navnet Desterro som både stedsnavn og ord for eksil.",
+      "sourceUrl": "https://www.scielo.pt/scielo.php?pid=S0873-65612023000100193&script=sci_arttext",
+      "sourceLocation": "Associações e democracia cultural, 2023, Resultados e discussão og avsnitt om nomes das organizações",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_darc_fieldwork",
+      "claim": "Studien gjennomførte feltarbeid andre halvdel 2019 med observasjoner, intervjuer og dokumentanalyse, inkludert plakater og nettsider.",
+      "sourceUrl": "https://www.scielo.pt/scielo.php?pid=S0873-65612023000100193&script=sci_arttext",
+      "sourceLocation": "Associações e democracia cultural, 2023, Técnicas de recolha de dados",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_darc_neighbourhood_table",
+      "claim": "Tabell 1 kartlegger Desterro (2014), Casa Independente/Sirigaita (2012) og BUS-Paragem Cultural (2013) som kulturrom i Anjos.",
+      "sourceUrl": "https://www.scielo.pt/scielo.php?pid=S0873-65612023000100193&script=sci_arttext",
+      "sourceLocation": "Associações e democracia cultural, 2023, Quadro 1",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -244,6 +280,13 @@
         "sentence": 2,
         "claimIds": [
           "claim_lisbon_darc_address"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_lisbon_darc_desterronics_series",
+          "claim_lisbon_darc_collective_method"
         ]
       }
     ],
@@ -346,6 +389,24 @@
         "sentence": 16,
         "claimIds": [
           "claim_lisbon_darc_check"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_darc_name_study"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_lisbon_darc_fieldwork"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_darc_neighbourhood_table"
         ]
       }
     ]
@@ -504,31 +565,40 @@
           "claim_lisbon_darc_weekend_extension"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hva betyr det portugisiske ordet desterro, ifølge studien av kulturforeningene?",
+        "answer": "Eksil.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_darc_name_study"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte kontrollerte akademiske, organisasjons- og programkilder. Historiske lokaler, annonsert program og faktisk drift skilt. Ingen nye nåværende adgangspåstander eller fysiske kartankre."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, konkret organisasjons- og programhistorie; bilde- og kartstatus beholdt, ingen GPS/adgang/quizaktivering."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 17,
-      "total": 17
+      "verified": 20,
+      "total": 20
     },
     "factualReview": "passed",
     "editorialReview": "passed",

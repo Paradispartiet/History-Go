@@ -20,8 +20,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "0ac7e65be9223d0e1bccc05749075032337b3dd7ec08e497a5778a459a5e17c9",
-    "popupDesc": "8bb86ba4729f410b14e404f7c9691eace798ec5e254924aef4e1e71f60836bd7"
+    "desc": "05e32bf9d88152d6fcd22f220cbdb66da7fa37b9c0413017e0553b16d0b7af91",
+    "popupDesc": "df76a97c8a6c85983418aeb9cb4e21aa3fbddadd0066baab1dff56e930d26cb6"
   },
   "claims": [
     {
@@ -183,6 +183,66 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_santo_antonio_festival_trono_origin",
+      "claim": "EGEAC gjenforteller tradisjonen om små troner etter jordskjelvet 1755 og barnas pengebidrag til kirkens gjenreisning; dette er en opphavsfortelling.",
+      "sourceUrl": "https://egeac.pt/tronos-de-santo-antonio-animam-ruas-de-lisboa/",
+      "sourceLocation": "EGEAC, Tronos de Santo António animam ruas de Lisboa",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_santo_antonio_festival_trono1949",
+      "claim": "Inventarbeskrivelsen dokumenterer kommunens 1949-initiativ med konkurranse for barn for å gjenopplive tradisjonen.",
+      "sourceUrl": "https://www.patrimoniocultural.gov.pt/wp-content/uploads/2025/02/ficha-inventario_AnexoI_-Marchas-de-Lisboa.pdf",
+      "sourceLocation": "Pedido de Inventariação das Marchas Populares de Lisboa, Anexo I, p. 73",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_santo_antonio_festival_trono_revival",
+      "claim": "Museu de Lisboa – Santo António gjenopplivet gateutstillingen i 2015.",
+      "sourceUrl": "https://egeac.pt/tronos-de-santo-antonio-animam-ruas-de-lisboa/",
+      "sourceLocation": "EGEAC, Tronos de Santo António animam ruas de Lisboa",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_santo_antonio_festival_trono_catalogues",
+      "claim": "Museets 2016-katalog dokumenterer mer enn 200 troner, laget av butikkdrivere, foreninger, skoler og idrettsgrupper.",
+      "sourceUrl": "https://loja.museudelisboa.pt/produtos/pp00536-tronos-de-santo-antonio-2016",
+      "sourceLocation": "Museu de Lisboa, Tronos de Santo António 2016",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_santo_antonio_festival_trono_2015",
+      "claim": "Museets 2015-katalog dokumenterer 66 troner i byrommet.",
+      "sourceUrl": "https://loja.museudelisboa.pt/produtos/pp00535-tronos-de-santo-antonio-2015",
+      "sourceLocation": "Museu de Lisboa, Tronos de Santo António 2015",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -196,7 +256,9 @@
       {
         "sentence": 2,
         "claimIds": [
-          "claim_lisbon_santo_antonio_festival_c02"
+          "claim_lisbon_santo_antonio_festival_c02",
+          "claim_lisbon_santo_antonio_festival_trono_revival",
+          "claim_lisbon_santo_antonio_festival_trono_catalogues"
         ]
       }
     ],
@@ -283,6 +345,26 @@
         "sentence": 14,
         "claimIds": [
           "claim_lisbon_santo_antonio_festival_c12"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_santo_antonio_festival_trono_origin"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_santo_antonio_festival_trono1949",
+          "claim_lisbon_santo_antonio_festival_trono_revival"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_santo_antonio_festival_trono_2015",
+          "claim_lisbon_santo_antonio_festival_trono_catalogues"
         ]
       }
     ]
@@ -396,31 +478,40 @@
           "claim_lisbon_santo_antonio_festival_c12"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hvilken institusjon gjenopplivet gateutstillingen av Santo António-troner i 2015?",
+        "answer": "Museu de Lisboa – Santo António.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_santo_antonio_festival_trono_revival"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "RTP historisk arkiv med metadata, EGEAC 2022/2024 (direkte200), RTP/Lusa 2023 og kildebasert kirkested. 1958 avisen Diário Popular, 1997 kommunen, 2019 EGEAC-organisering; motstridende førsteårstall utelatt. Senere program er ikke påstand om faktisk tilstedeværelse, nåværende åpning eller tilgang."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Fire språk; kildebelagt stedshistorie. Gamle emne-/badge-ID-er, quiz, GPS og kart beholdes; eksisterende Story-ID beholdes og faktisk feil rettes separat.",
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret.",
       "introducedNewFacts": false
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 12,
-      "total": 12
+      "verified": 17,
+      "total": 17
     },
     "factualReview": "passed",
     "editorialReview": "passed",

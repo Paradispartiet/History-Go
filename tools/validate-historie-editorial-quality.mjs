@@ -81,7 +81,7 @@ export function validateHistoryEditorialQuality({ root = DEFAULT_ROOT } = {}) {
       source: 'explicit_override'
     });
   }
-  assert(editorialPathByEmneId.size === 30, 'Editorial blueprint + override skal dekke nøyaktig 30 aktive emner');
+  assert(editorialPathByEmneId.size === 60, 'Editorial blueprint + override skal dekke nøyaktig 60 aktive emner');
 
   const generatorOwnedDomains = new Set();
   for (const chapterMeta of registry.subjects.historie.chapters) {
