@@ -1019,6 +1019,15 @@ function getPlaceCardQuizTargetIds(place) {
   push(quizProfile?.targetId);
   push(quizProfile?.personId);
 
+  return [...new Set(ids)];
+}
+
+function getPlaceCardLinkedPersonQuizIds(place) {
+  const ids = [];
+  const push = value => {
+    const id = String(value ?? "").trim();
+    if (id) ids.push(id);
+  };
   if (Array.isArray(place?.people)) {
     for (const person of place.people) {
       if (person && typeof person === "object") {
@@ -1031,6 +1040,12 @@ function getPlaceCardQuizTargetIds(place) {
     }
   }
 
+  const placeId = String(place?.id || "").trim();
+  const payload = window.HGPlaceOpen?.get?.(placeId);
+  if (placeId && String(payload?.place?.id || "").trim() === placeId && Array.isArray(payload.people) && !resolveQuizCardImage(place)) {
+    for (const person of payload.people) push(person?.id);
+  }
+
   return [...new Set(ids)];
 }
 
@@ -1041,8 +1056,9 @@ function getPlaceCardQuizTargetIds(place) {
 async function resolvePlaceCardQuizData(place) {
   if (!place) return null;
 
-  const targetIds = new Set(getPlaceCardQuizTargetIds(place));
-  if (!targetIds.size) return null;
+  const directIds = new Set(getPlaceCardQuizTargetIds(place));
+  const linkedIds = new Set(getPlaceCardLinkedPersonQuizIds(place));
+  if (!directIds.size && !linkedIds.size) return null;
 
   let collections;
   try {
@@ -1051,11 +1067,13 @@ async function resolvePlaceCardQuizData(place) {
     return null;
   }
 
-  for (const collection of collections) {
-    const cards = Array.isArray(collection?.cards) ? collection.cards : [];
-    for (const card of cards) {
-      const cardTarget = String(card?.targetId ?? "").trim();
-      if (cardTarget && targetIds.has(cardTarget)) return card;
+  for (const targetIds of [directIds, linkedIds]) {
+    for (const collection of collections) {
+      const cards = Array.isArray(collection?.cards) ? collection.cards : [];
+      for (const card of cards) {
+        const cardTarget = String(card?.targetId ?? "").trim();
+        if (cardTarget && targetIds.has(cardTarget)) return card;
+      }
     }
   }
 
