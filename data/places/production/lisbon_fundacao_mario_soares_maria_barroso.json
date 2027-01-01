@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "e6110cb9f102a6e5bf38c1bd7bfe17931129953dd6329bde646e637cc66bb6d0",
-    "popupDesc": "d319064f68dd3936a3374ccad1c41b13334d20be32fe7647ffd4ec8919c6b6a0"
+    "desc": "cb5f2ae9cd6ab79cc77c9c2bed72113b7199f02313088c04a9ac84467fde193f",
+    "popupDesc": "18e819d7b08d6f40ef0ab3319c1ab0659bb5a0031a70b8d45b911485179b5bc4"
   },
   "claims": [
     {
@@ -255,6 +255,42 @@
       "independentSourceUrls": [
         "https://fmsoaresbarroso.pt/eventos/inauguracao-da-exposicao-nos-50-anos-da-aprovacao-da-constituicao"
       ]
+    },
+    {
+      "id": "claim_lisbon_fundacao_mario_soares_maria_barroso_correspondence",
+      "claim": "Årsrapport 2022, omorganisering, katalogisering og digitalisering av Mário Soares’ korrespondanse med 4965 registreringer.",
+      "sourceUrl": "https://fmsoaresbarroso.pt/uploads/2022_relatorio_e_contas_compressed_eed3259522.pdf",
+      "sourceLocation": "Relatório e Contas 2022, p. 16",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_fundacao_mario_soares_maria_barroso_oceans",
+      "claim": "I 2022 reviderte stiftelsen beskrivelsen av CMIO-arkivet, gjorde dokumenter tilgjengelige i Casa Comum og arbeidet med guide og inventar.",
+      "sourceUrl": "https://fmsoaresbarroso.pt/uploads/2022_relatorio_e_contas_compressed_eed3259522.pdf",
+      "sourceLocation": "Relatório e Contas 2022, p. 16",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_fundacao_mario_soares_maria_barroso_digitised",
+      "claim": "Årsrapporten oppgir 31 115 digitaliserte dokumenter og fotografier i 2022, inkludert svar på eksterne forespørsler.",
+      "sourceUrl": "https://fmsoaresbarroso.pt/uploads/2022_relatorio_e_contas_compressed_eed3259522.pdf",
+      "sourceLocation": "Relatório e Contas 2022, p. 17",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -269,14 +305,16 @@
       {
         "sentence": 2,
         "claimIds": [
+          "claim_lisbon_fundacao_mario_soares_maria_barroso_archives",
           "claim_lisbon_fundacao_mario_soares_maria_barroso_themes",
-          "claim_lisbon_fundacao_mario_soares_maria_barroso_plural_collections"
+          "claim_lisbon_fundacao_mario_soares_maria_barroso_daily_press"
         ]
       },
       {
         "sentence": 3,
         "claimIds": [
-          "claim_lisbon_fundacao_mario_soares_maria_barroso_digital_platform"
+          "claim_lisbon_fundacao_mario_soares_maria_barroso_digital_platform",
+          "claim_lisbon_fundacao_mario_soares_maria_barroso_library"
         ]
       }
     ],
@@ -388,6 +426,24 @@
         "sentence": 18,
         "claimIds": [
           "claim_lisbon_fundacao_mario_soares_maria_barroso_address_distinction"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_fundacao_mario_soares_maria_barroso_correspondence"
+        ]
+      },
+      {
+        "sentence": 20,
+        "claimIds": [
+          "claim_lisbon_fundacao_mario_soares_maria_barroso_oceans"
+        ]
+      },
+      {
+        "sentence": 21,
+        "claimIds": [
+          "claim_lisbon_fundacao_mario_soares_maria_barroso_digitised"
         ]
       }
     ]
@@ -555,31 +611,40 @@
           "claim_lisbon_fundacao_mario_soares_maria_barroso_address_distinction"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hva heter den digitale plattformen der stiftelsen tilgjengeliggjør arkivmateriale?",
+        "answer": "Casa Comum.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_fundacao_mario_soares_maria_barroso_digital_platform"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Ni nye kildebelegg fra direkte HTTP200 institusjonelle nettsider. Kontakt 176 og annonsert utstilling 160 holdt atskilt. Ingen nåværende fysisk adgang verifisert."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, dokumenthistorie og arkivarbeid konkretisert. 2026-program omtalt som annonsert. Bilde og GPS uendret."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 19,
-      "total": 19
+      "verified": 22,
+      "total": 22
     },
     "factualReview": "passed",
     "editorialReview": "passed",
