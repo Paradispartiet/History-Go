@@ -2089,6 +2089,37 @@
     "id": "utsiktspunkter",
     "label": "Utsiktspunktsamler",
     "icon": "🔭",
+    "target": 15,
+    "pendingEntries": [
+    {
+        "id": "grefsenkollen",
+        "name": "Grefsenkollen",
+        "municipality": "Oslo",
+        "county": "Oslo",
+        "source": "https://www.visitnorway.no/listings/outtt/182186/"
+    },
+    {
+        "id": "havnabakken",
+        "name": "Havnabakken",
+        "municipality": "Oslo",
+        "county": "Oslo",
+        "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/havnabakken"
+    },
+    {
+        "id": "roverkollen",
+        "name": "Røverkollen",
+        "municipality": "Oslo",
+        "county": "Oslo",
+        "source": "https://www.dnt.no/en/DNT-where-you-are/dnt-oslo-og-omegn/turforslag/lette-toppturer-i-oslomarka/"
+    },
+    {
+        "id": "mellomkollen",
+        "name": "Mellomkollen",
+        "municipality": "Oslo",
+        "county": "Oslo",
+        "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/mellomkollen/"
+    }
+],
     "group": "by_natur",
     "description": "Kuraterte utsiktspunkter og utsiktstårn. Bruk trygge og lovlige adkomstveier.",
     "ids": [
