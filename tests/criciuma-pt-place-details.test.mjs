@@ -56,7 +56,7 @@ test('non-PT and unlisted places preserve object identity, and prior base proven
  assert.deepEqual(localizePlaceDetails(view,'nb',null).fagverk,input.fagverk);
 });
 
-test('all 42 canonical runtime places localize every approved display field with metadata preserved',async()=>{
+test('all 43 canonical runtime places localize every approved display field with metadata preserved',async()=>{
  const {localizePlaceDetails}=await load();
  const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
  const actualIds=Object.keys(pack.entries);
@@ -83,8 +83,25 @@ test('all 42 canonical runtime places localize every approved display field with
    assert.deepEqual(localizePlaceDetails(view,'pt',pack),expected,id+' repeated PT localization');
  }
  assert.equal(taskCount,68);
- assert.equal(count-taskCount,2566);
- assert.equal(count,2634);
+ // Paço Municipal added one source-bound external-link label, not a task field.
+ assert.equal(count-taskCount,2567);
+ assert.equal(count,2635);
+});
+
+test('Paço Municipal gallery source label localizes without changing its URL or physical-visit lock',async()=>{
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const id='criciuma_paco_municipal';
+ const place=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8')).place;
+ const url='https://cnvmais.com/artigo/no-centenario-de-criciuma-itamar-cobra-reparo-historico-em-galeria-de-ex-prefeitos';
+ const nb=place.externalLinks.find(x=>x.url===url);
+ assert.equal(nb?.label,'CNV Mais: Itamar da Silva om ordførergalleriet, 2025');
+ const view=localizePlaceDetails(place,'pt',pack);
+ const pt=view.externalLinks.find(x=>x.url===url);
+ assert.deepEqual(pt,{...nb,label:'CNV Mais: Itamar da Silva sobre a galeria dos ex-prefeitos, 2025'});
+ assert.equal(place.physicalVisitDisabled,true);
+ assert.equal(view.physicalVisitDisabled,true);
+ assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
 });
 
 test('rejects missing display row and out-of-city forged entry',async()=>{
