@@ -5,6 +5,9 @@
   "use strict";
 
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const MAP_RETURN_KEY = "hg_civi_map_return_v1";
+  const MAP_RETURN_MAX_AGE = 30 * 60 * 1000;
+  const MAP_RETURN_ENTRY_KEY = "civicationMapReturnEntry";
   const LAYER_ID = "civi-map-hg-places";
 
   const OSLO_BOUNDS = { minLat: 59.80, maxLat: 60.02, minLon: 10.55, maxLon: 10.90 };
@@ -294,6 +297,22 @@
 
   function visitHistoryGoPlace(placeId) {
     if (placeId == null) return;
+    // Viewing History Go is a map detour, not a physical journey or mission.
+    // Keep only route context in the current tab; never save it to player/cloud state.
+    const place = _activeMenuPlace?.id === placeId ? _activeMenuPlace : placeFromInput(placeId);
+    const minute = window.CivicationCalendar?.getClock?.()?.currentMinutes;
+    const token = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
+    try {
+      const returnUrl = new URL(window.location.href);
+      returnUrl.searchParams.delete("civiReturnPlace");
+      window.sessionStorage.setItem(MAP_RETURN_KEY, JSON.stringify({
+        entry_token: token, place_id: String(placeId), place_name: String(place?.name || placeId),
+        category: String(place?.category || ""), started_ts: Date.now(),
+        return_href: "Civication.html" + returnUrl.search + returnUrl.hash,
+        ...(Number.isInteger(minute) && minute >= 0 && minute < 1440 ? {clock_minute: minute} : {})
+      }));
+      window.history.replaceState({ ...window.history.state, [MAP_RETURN_ENTRY_KEY]: token }, "");
+    } catch {}
     window.location.href = `index.html#/place/${encodeURIComponent(placeId)}`;
   }
 
@@ -653,6 +672,7 @@
     });
     _places = out;
     scheduleRender();
+    restoreMapReturn();
   }
 
   function ensureLoaded() {
@@ -666,10 +686,7 @@
         .catch((error) => {
           console.warn("[CivicationHistoryGoPlaceLayer] loadPlacesBase feilet:", error && error.message || error);
           if (Array.isArray(window.PLACES)) setPlaces(window.PLACES);
-          else {
-            _places = [];
-            scheduleRender();
-          }
+          else setPlaces([]);
         });
       return;
     }
@@ -680,14 +697,53 @@
     }
 
     console.warn("[CivicationHistoryGoPlaceLayer] DataHub.loadPlacesBase mangler og window.PLACES finnes ikke – tegner tomt lag.");
-    _places = [];
-    scheduleRender();
+    setPlaces([]);
+  }
+
+  function restoreMapReturn(event) {
+    if (!window.CivicationSystemMap || !document.getElementById("civiMapWorld") || !document.body?.classList.contains("civi-app")) return;
+    try {
+      const url = new URL(window.location.href);
+      const ticket = JSON.parse(window.sessionStorage.getItem(MAP_RETURN_KEY) || "null");
+      const age = Date.now() - Number(ticket?.started_ts);
+      if (!ticket?.entry_token || typeof ticket.place_id !== "string" || !Number.isFinite(age) || age < 0 || age >= MAP_RETURN_MAX_AGE) return;
+      const explicit = url.searchParams.get("civiReturnPlace");
+      const navigation = window.performance?.getEntriesByType?.("navigation")?.[0];
+      const back = (event?.type === "pageshow" && event.persisted === true) || navigation?.type === "back_forward";
+      const historyToken = window.history.state?.[MAP_RETURN_ENTRY_KEY];
+      if (explicit !== null) {
+        if (ticket.returning !== true || explicit !== ticket.place_id) return;
+      } else if (!back || ticket.returning === true || historyToken !== ticket.entry_token) return;
+      // Rich maps draw their own markers and do not normally load this SVG
+      // layer's catalog. Load the existing catalog for the same return menu.
+      if (!_places) { ensureLoaded(); return; }
+
+      document.body.classList.add("civi-mapmode");
+      window.CivicationSystemMap?.scheduleRender?.();
+      const place = (_places || []).find(p => String(p.id) === ticket.place_id)
+        || (Array.isArray(window.PLACES) && window.PLACES.find(p => String(p.id) === ticket.place_id))
+        || { id: ticket.place_id, name: ticket.place_name, category: ticket.category };
+      if (!_activeMenuPlace || String(_activeMenuPlace.id) !== ticket.place_id || _placeMenu?.root.hidden) {
+        openPlaceMenu(place);
+      }
+      window.sessionStorage.removeItem(MAP_RETURN_KEY);
+      url.searchParams.delete("civiReturnPlace");
+      const nextState = { ...window.history.state };
+      delete nextState[MAP_RETURN_ENTRY_KEY];
+      window.history.replaceState(nextState, "", url.pathname + url.search + url.hash);
+      scheduleRender();
+    } catch {}
   }
 
   document.addEventListener("DOMContentLoaded", scheduleRender);
+  document.addEventListener("DOMContentLoaded", restoreMapReturn);
+  window.addEventListener("pageshow", restoreMapReturn);
+  window.addEventListener("civi:booted", restoreMapReturn);
+  window.addEventListener("civi:dataReady", restoreMapReturn);
   ["civi:dataReady", "civi:booted", "civi:mapRendered", "resize", "storage"]
     .forEach((eventName) => window.addEventListener(eventName, scheduleRender));
   window.addEventListener("civi:mapZoomChanged", scheduleZoomRender);
+  if (document.readyState !== "loading") restoreMapReturn();
 
   window.CivicationHistoryGoPlaceLayer = {
     render: scheduleRender,

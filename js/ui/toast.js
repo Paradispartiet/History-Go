@@ -5,6 +5,7 @@ const HG_TOAST_NEXT_DELAY_MS = 120;
 const pendingToasts = [];
 let toastReadyListenerBound = false;
 let toastActive = false;
+let activeToastKey = null;
 let toastQueueTimer = null;
 
 function getToastDuration(msg) {
@@ -87,6 +88,7 @@ function finishToast() {
     t.style.display = "none";
   }
   toastActive = false;
+  activeToastKey = null;
   flushPendingToasts(HG_TOAST_NEXT_DELAY_MS);
 }
 
@@ -115,6 +117,8 @@ function showToastNow(msg, ms = null, options = {}) {
     compact: options.compact === true || (options.compact !== false && compactByDuration)
   });
   t.style.display = "block";
+  // A queued handoff is only acknowledged after its actual toast is visible.
+  try { options.onShown?.(); } catch (error) { console.warn("[HGToastRuntime]", error); }
 
   const duration = Number.isFinite(ms) ? Number(ms) : getToastDuration(msg);
   if (duration > 0) t._hide = setTimeout(finishToast, duration);
@@ -146,6 +150,7 @@ function flushPendingToasts(delay = HG_TOAST_READY_DELAY_MS) {
     const item = pendingToasts.shift();
     if (!item) return;
     toastActive = true;
+    activeToastKey = item.options?.key ?? null;
     if (item.kind === "reward") {
       try { item.render(finishToast); }
       catch (error) {
@@ -162,6 +167,15 @@ function showToast(msg, ms = null, options = null) {
   const normalized = normalizeToastArgs(ms, options);
   pendingToasts.push({ msg, ms: normalized.ms, options: normalized.options });
   flushPendingToasts();
+}
+
+// A route-specific reminder can be dropped without interrupting any other
+// queued message or reward.
+function dismissToastByKey(key) {
+  for (let i = pendingToasts.length - 1; i >= 0; i--) {
+    if (pendingToasts[i].options?.key === key) pendingToasts.splice(i, 1);
+  }
+  if (activeToastKey === key) finishToast();
 }
 
 // Reward cards use the same display slot and sequence as ordinary messages.
@@ -200,6 +214,7 @@ earlyToastQueue.forEach((args) => {
 (function () {
   "use strict";
   const W = /** @type {any} */ (window), KEY = "hg_civication_mode_v1", ROOT = "hgCivicationModeToast";
+  const MAP_RETURN_KEY = "hg_civi_map_return_v1", MAP_RETURN_MAX_AGE = 30 * 60 * 1000;
   const s = (v) => v == null ? "" : String(v).trim();
   const j = (k, f = {}) => { try { return JSON.parse(localStorage.getItem(k) || "") ?? f; } catch { return f; } };
   const a = (v) => Array.isArray(v) ? v.map(s).filter(Boolean) : (s(v) ? [s(v)] : []);
@@ -254,15 +269,78 @@ earlyToastQueue.forEach((args) => {
   const card=()=>document.getElementById("placeCard")||document.querySelector(".place-card"), cardOpen=()=>{const c=card();return!!(c&&c.getAttribute("aria-hidden")!=="true")};
   const goPlace=(id)=>W.HGAppRouter?.toPlace?.(id)??(location.hash=`#/place/${encodeURIComponent(id)}`,true), goQuiz=(id)=>W.HGAppRouter?.toQuiz?.(id)??(location.hash=`#/quiz/${encodeURIComponent(id)}`,true);
   function primary(v){const x=norm(v);if(!x)return false;if(x.place_id)return goPlace(x.place_id);if(x.quiz_id)return goQuiz(x.quiz_id);if(x.debate_id||x.conflict_id)return W.HGAppRouter?.toDebate?.(x.debate_id||x.conflict_id)??false;return W.HGAppRouter?.toMap?.()??false;}
+  function getMapReturn() {
+    try {
+      const ticket = JSON.parse(W.sessionStorage.getItem(MAP_RETURN_KEY) || "null");
+      const age = Date.now() - Number(ticket?.started_ts);
+      return ticket?.entry_token && typeof ticket.place_id === "string" && ticket.place_id && ticket.returning !== true &&
+        Number.isFinite(age) && age >= 0 && age < MAP_RETURN_MAX_AGE ? ticket : null;
+    } catch { return null; }
+  }
+  function backToMap(ticket = getMapReturn()) {
+    if (!ticket) return false;
+    try {
+      const href = /^Civication\.html(?:[?#].*)?$/i.test(ticket.return_href || "") ? ticket.return_href : "Civication.html";
+      const target = new URL(href, W.location.href);
+      target.searchParams.set("civiReturnPlace", ticket.place_id);
+      W.sessionStorage.setItem(MAP_RETURN_KEY, JSON.stringify({...ticket, returning:true}));
+      location.href = target.pathname + target.search + target.hash;
+      return true;
+    } catch { return false; }
+  }
+  const MAP_CLOCK_TOAST_KEY = "civication:map-clock";
+  let queuedClockToken = "";
+  function notifyMapArrival(ticket, clock) {
+    if (/^#\/quiz\/[^/?#]+/.test(W.location?.hash || "")) {
+      dismissToastByKey(MAP_CLOCK_TOAST_KEY);
+      queuedClockToken = "";
+      return;
+    }
+    if (!clock || ticket.clock_notice_shown === true || queuedClockToken === ticket.entry_token || isWaitingForIndexAppReady()) return;
+    const route = (W.location?.hash || "").match(/^#\/place\/([^/?#]+)$/);
+    try {
+      if (!route || decodeURIComponent(route[1]) !== ticket.place_id) return;
+      queuedClockToken = ticket.entry_token;
+      showToast(`Spillklokka i Civication står på ${clock}. Denne avstikkeren bruker ikke spilltid.`, { key: MAP_CLOCK_TOAST_KEY, onShown() {
+        const current = getMapReturn();
+        if (current?.entry_token === ticket.entry_token) {
+          W.sessionStorage.setItem(MAP_RETURN_KEY, JSON.stringify({...current, clock_notice_shown:true}));
+        }
+      } });
+    } catch {}
+  }
+  function renderMapReturn(ticket) {
+    css();
+    let n = document.getElementById(ROOT);
+    if (!n) {
+      n = document.createElement("aside");
+      n.id = ROOT;
+      document.body.appendChild(n);
+    }
+    const minute = ticket.clock_minute;
+    const clock = Number.isInteger(minute) && minute >= 0 && minute < 1440
+      ? String(Math.floor(minute/60)).padStart(2,"0") + ":" + String(minute%60).padStart(2,"0") : "";
+    notifyMapArrival(ticket, clock);
+    const focused = n.contains?.(document.activeElement);
+    n.classList.remove("open","pc");
+    n.setAttribute("aria-label","Tilbake fra History Go");
+    n.setAttribute("data-map-return","true");
+    n.innerHTML = `<div class="top"><div class="toggle"><span class="mark">C</span><span class="copy"><small>${clock ? `<span class="map-return-origin">Fra Civication-kartet · </span><span class="map-return-clock">Spilltid ${clock}</span>` : "Fra Civication-kartet"}</small><strong>${esc(ticket.place_name || ticket.place_id)}</strong></span></div><button type="button" class="return" data-return-map>Tilbake til Civication</button></div>`;
+    if (focused) n.querySelector("[data-return-map]")?.focus({preventScroll:true});
+    n.style.bottom = "var(--hg-map-return-bottom, calc(env(safe-area-inset-bottom,0px) + 86px))";
+    const top = n.getBoundingClientRect?.().top;
+    if (Number.isFinite(top)) document.body?.style?.setProperty?.("--hg-mission-notification-bottom",`${Math.ceil(innerHeight-top+12)}px`);
+    return n;
+  }
   function back(){const x=get(),raw=s(x?.return_href)||"Civication.html",href=/^Civication\.html(?:[?#].*)?$/i.test(raw)?raw:"Civication.html";location.href=href;return true;}
-  function render(){if(typeof document==="undefined"||!document.body)return null;const x=get();if(!x){remove();return null;}css();const st=state(),d=done(x,st),p=progress(x,st),S=suggestions(x),first=S[0],label=s(x.role_label||x.life_role_label||x.role_id||x.life_role_id)||"oppdrag";let n=document.getElementById(ROOT);if(!n){n=document.createElement("aside");n.id=ROOT;n.setAttribute("aria-label","Civication-modus");document.body.appendChild(n);}n.classList.toggle("open",x.expanded&&!cardOpen());n.classList.toggle("pc",cardOpen());const rows=S.length?S.map(r=>`<button class="place" data-place="${esc(r.place.id)}"><span>${esc(r.place.name||r.place.title||r.place.id)}</span><span class="muted">${esc(fd(r.distance))}</span></button>`).join(""):`<div class="row"><span>Ingen sikre stedsforslag ennå</span><span class="muted">Bruk kartet</span></div>`,next=x.completion_mode==="explore_category"?(x.category_id?`Du har ${Number(st.merits?.[x.category_id]?.points||0)} poeng i ${x.category_id}. Se videre krav i Civication.`:"Utforsk History Go, og se livsposisjoner i Civication.") :x.completion_mode==="badge_points"?(()=>{const points=Number(st.merits?.[x.category_id]?.points||0),needed=Number(x.required_points||x.payload.required_points);return d.completed?`Du har ${points} av ${needed} poeng. Tilbake i Civication kan du velge livsposisjonen.`:`${points} av ${needed} poeng i ${x.category_id}. Ta relevante quizer i History Go.`;})():d.completed?"Oppgaven er registrert. Du kan gå tilbake til Civication.":first?`Neste relevante sted: ${s(first.place.name||first.place.title||first.place.id)}`:"Fortsett oppgaven i History Go.";n.innerHTML=`<div class="top"><button class="toggle" data-toggle><span class="mark">C</span><span class="copy"><small>Civication · ${esc(label)} · ${p.current}/${p.total}</small><strong>${d.completed?"✓ ":""}${esc(x.title)}</strong></span></button><button class="return" data-return>Tilbake til Civication</button></div><div class="body">${x.description?`<p>${esc(x.description)}</p>`:""}<div class="row"><strong>${esc(next)}</strong>${first?`<span class="muted">${esc(fd(first.distance))}</span>`:""}</div><div class="places">${rows}</div><div class="actions">${x.quiz_id?`<button class="action" data-quiz="${esc(x.quiz_id)}">Ta quiz</button>`:""}${x.place_id?`<button class="action" data-primary>Vis målsted</button>`:""}<button class="action" data-map>Vis kart</button></div></div>`;const c=card();// A full-screen PlaceCard must not push the mission strip beyond the viewport.
+  function render(){if(typeof document==="undefined"||!document.body||document.body.classList?.contains?.("civi-app"))return null;const x=get();if(!x){const ticket=getMapReturn();if(ticket)return renderMapReturn(ticket);remove();return null;}const detour=getMapReturn();css();const st=state(),d=done(x,st),p=progress(x,st),S=suggestions(x),first=S[0],label=s(x.role_label||x.life_role_label||x.role_id||x.life_role_id)||"oppdrag";let n=document.getElementById(ROOT);if(!n){n=document.createElement("aside");n.id=ROOT;n.setAttribute("aria-label","Civication-modus");document.body.appendChild(n);}n.removeAttribute("data-map-return");n.classList.toggle("open",x.expanded&&!cardOpen());n.classList.toggle("pc",cardOpen());const rows=S.length?S.map(r=>`<button class="place" data-place="${esc(r.place.id)}"><span>${esc(r.place.name||r.place.title||r.place.id)}</span><span class="muted">${esc(fd(r.distance))}</span></button>`).join(""):`<div class="row"><span>Ingen sikre stedsforslag ennå</span><span class="muted">Bruk kartet</span></div>`,next=x.completion_mode==="explore_category"?(x.category_id?`Du har ${Number(st.merits?.[x.category_id]?.points||0)} poeng i ${x.category_id}. Se videre krav i Civication.`:"Utforsk History Go, og se livsposisjoner i Civication.") :x.completion_mode==="badge_points"?(()=>{const points=Number(st.merits?.[x.category_id]?.points||0),needed=Number(x.required_points||x.payload.required_points);return d.completed?`Du har ${points} av ${needed} poeng. Tilbake i Civication kan du velge livsposisjonen.`:`${points} av ${needed} poeng i ${x.category_id}. Ta relevante quizer i History Go.`;})():d.completed?"Oppgaven er registrert. Du kan gå tilbake til Civication.":first?`Neste relevante sted: ${s(first.place.name||first.place.title||first.place.id)}`:"Fortsett oppgaven i History Go.";n.innerHTML=`<div class="top"><button class="toggle" data-toggle><span class="mark">C</span><span class="copy"><small>Civication · ${esc(label)} · ${p.current}/${p.total}</small><strong>${d.completed?"✓ ":""}${esc(x.title)}</strong></span></button><button class="return" data-return>Tilbake til Civication</button></div>${detour ? '<div class="row" style="padding:0 9px 8px"><small>Avstikker fra kartet</small><button type="button" class="action" data-return-map>Tilbake til kartet</button></div>' : ""}<div class="body">${x.description?`<p>${esc(x.description)}</p>`:""}<div class="row"><strong>${esc(next)}</strong>${first?`<span class="muted">${esc(fd(first.distance))}</span>`:""}</div><div class="places">${rows}</div><div class="actions">${x.quiz_id?`<button class="action" data-quiz="${esc(x.quiz_id)}">Ta quiz</button>`:""}${x.place_id?`<button class="action" data-primary>Vis målsted</button>`:""}<button class="action" data-map>Vis kart</button></div></div>`;const c=card();// A full-screen PlaceCard must not push the mission strip beyond the viewport.
   n.style.bottom=cardOpen()&&c?`${Math.min(Math.round(innerHeight*0.55),Math.max(12,Math.round(innerHeight-c.getBoundingClientRect().top+8)))}px`:"calc(env(safe-area-inset-bottom,0px) + 86px)";
   const top = n.getBoundingClientRect?.().top;
   if (Number.isFinite(top)) {
     document.body?.style?.setProperty?.("--hg-mission-notification-bottom", `${Math.ceil(innerHeight - top + 12)}px`);
   }
   return n;}
-  function click(e){const t=e?.target;if(!t?.closest||!t.closest(`#${ROOT}`))return;if(t.closest("[data-return]")){e.preventDefault();back();return;}if(t.closest("[data-toggle]")){e.preventDefault();const x=get();x.expanded=!x.expanded;save(x);render();return;}const p=t.closest("[data-place]");if(p){e.preventDefault();goPlace(p.getAttribute("data-place"));return;}const q=t.closest("[data-quiz]");if(q){e.preventDefault();goQuiz(q.getAttribute("data-quiz"));return;}if(t.closest("[data-primary]")){e.preventDefault();primary(get());return;}if(t.closest("[data-map]")){e.preventDefault();W.HGAppRouter?.toMap?.();}}
+  function click(e){const t=e?.target;if(!t?.closest||!t.closest(`#${ROOT}`))return;if(t.closest("[data-return-map]")){e.preventDefault();backToMap();return;}if(t.closest("[data-return]")){e.preventDefault();back();return;}if(t.closest("[data-toggle]")){e.preventDefault();const x=get();x.expanded=!x.expanded;save(x);render();return;}const p=t.closest("[data-place]");if(p){e.preventDefault();goPlace(p.getAttribute("data-place"));return;}const q=t.closest("[data-quiz]");if(q){e.preventDefault();goQuiz(q.getAttribute("data-quiz"));return;}if(t.closest("[data-primary]")){e.preventDefault();primary(get());return;}if(t.closest("[data-map]")){e.preventDefault();W.HGAppRouter?.toMap?.();}}
   function remove(){
     try { document.getElementById(ROOT)?.remove(); } catch {}
     document.body?.style?.removeProperty?.("--hg-mission-notification-bottom");

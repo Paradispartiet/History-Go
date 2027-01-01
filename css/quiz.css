@@ -505,3 +505,38 @@ button.quiz-done.blink{
     transition: none;
   }
 }
+
+/* A Civication map detour keeps a way back without covering quiz choices.
+   Quiz and summary use the same reserved space; ordinary History Go is unchanged. */
+body.hg-app:has(> #hgCivicationModeToast[data-map-return="true"]):has(> :is(#quizModal, #quizSummaryModal)){
+  --hg-map-return-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  --hg-map-return-quiz-space: calc(env(safe-area-inset-bottom, 0px) + 76px);
+}
+
+body.hg-app:has(> #hgCivicationModeToast[data-map-return="true"]) > :is(#quizModal, #quizSummaryModal){
+  padding-bottom: calc(10px + var(--hg-map-return-quiz-space));
+}
+
+body.hg-app:has(> #hgCivicationModeToast[data-map-return="true"]) > :is(#quizModal, #quizSummaryModal) .modal-body{
+  max-height: min(82vh, 760px, calc(100dvh - 28px - var(--hg-map-return-quiz-space)));
+}
+
+body.hg-app:has(> :is(#quizModal, #quizSummaryModal)) > #hgCivicationModeToast[data-map-return="true"] .return{
+  min-height: 44px;
+}
+
+body.hg-app:has(> :is(#quizModal, #quizSummaryModal)) > #hgCivicationModeToast[data-map-return="true"] small{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.hg-app:has(> :is(#quizModal, #quizSummaryModal)) > #hgCivicationModeToast[data-map-return="true"] .map-return-origin{
+  display: none;
+}
+
+@media (max-width: 640px){
+  body.hg-app:has(> #hgCivicationModeToast[data-map-return="true"]) > :is(#quizModal, #quizSummaryModal) .modal-body{
+    max-height: calc(100dvh - 20px - var(--hg-map-return-quiz-space));
+  }
+}
