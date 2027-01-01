@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "1c7ac051a8339682f9721849faea01ed236f554b7eea796193275b451bafc463",
-    "popupDesc": "5a46bd594af6cc29f5637e732cf4a8a0ee4c9061bea8fca4014dac432045f80a"
+    "desc": "8693ec8f720834ad9ba716a7bfe0de336312ff8c27c4721f5714d4d9df4e3cfc",
+    "popupDesc": "4443edb7aebf2492c5978e016993031f9d7e30cc1e2930f706d604ecaa666f65"
   },
   "claims": [
     {
@@ -252,6 +252,42 @@
       "verifiedAt": "2026-12-30",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_estadio_universitario_planting",
+      "claim": "Landskapsarkitekt António Viana Barreto planla arborisering med samordnet artssammensetning og tilsynelatende uformell grønnstruktur.",
+      "sourceUrl": "https://repositorio.iscte-iul.pt/bitstream/10071/23095/1/conferenceobject_29422.pdf",
+      "sourceLocation": "PNUM 2016, Como o espaço pode influenciar a rápida decisão sobre os percursos a tomar, PDF s.2 (trykt s.590)",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_estadio_universitario_unbuilt",
+      "claim": "Planlagt inngangsplass Praça da Maratona ble ikke bygget; studien beskriver åtte idrettsskulpturer rundt hovedbanen.",
+      "sourceUrl": "https://repositorio.iscte-iul.pt/bitstream/10071/23095/1/conferenceobject_29422.pdf",
+      "sourceLocation": "PNUM 2016, Como o espaço pode influenciar a rápida decisão sobre os percursos a tomar, PDF s.2",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_estadio_universitario_sampaio",
+      "claim": "Museu da Presidência arkivfoto datert 7.5.1962 viser Jorge Sampaio på studentplenum ved EUL under krisen etter forbudet mot studentdagen.",
+      "sourceUrl": "https://www.arquivo.museu.presidencia.pt/details?detailsType=Description&id=179645",
+      "sourceLocation": "Museu da Presidência da República, arquivo registo 179645, âmbito e conteúdo",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -266,10 +302,15 @@
       {
         "sentence": 2,
         "claimIds": [
+          "claim_lisbon_estadio_universitario_planting"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
           "claim_lisbon_estadio_universitario_campuses",
           "claim_lisbon_estadio_universitario_community",
-          "claim_lisbon_estadio_universitario_studentteams",
-          "claim_lisbon_estadio_universitario_turf"
+          "claim_lisbon_estadio_universitario_studentteams"
         ]
       }
     ],
@@ -380,6 +421,30 @@
         "claimIds": [
           "claim_lisbon_estadio_universitario_vaccination"
         ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_lisbon_estadio_universitario_planting"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_estadio_universitario_unbuilt"
+        ]
+      },
+      {
+        "sentence": 20,
+        "claimIds": [
+          "claim_lisbon_estadio_universitario_sampaio"
+        ]
+      },
+      {
+        "sentence": 21,
+        "claimIds": [
+          "claim_lisbon_estadio_universitario_sampaio"
+        ]
       }
     ]
   },
@@ -474,31 +539,40 @@
         "claimIds": [
           "claim_lisbon_estadio_universitario_hospital"
         ]
+      },
+      {
+        "question": "Hva het den planlagte, men aldri bygde inngangsplassen ved Estádio Universitário?",
+        "answer": "Praça da Maratona.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_estadio_universitario_unbuilt"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte universitet, offisiell tidslinje, arkitektur, anleggsdata og kulturarv. Historiske flater skilt fra dagens dokumenterte anlegg. Ingen besøksgaranti."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk og konkret historiefortelling med setningsdekning. Ingen aktiv quiz- eller GPS-aktivering. Bevarte kanoniske ID-er, badge og undertemaer."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-30",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 19,
-      "total": 19
+      "verified": 22,
+      "total": 22
     },
     "factualReview": "passed",
     "editorialReview": "passed",
