@@ -1,0 +1,27 @@
+name: Oslo Collett and Undset Fagverk source QA
+on:
+  pull_request:
+    paths:
+      - 'data/places/litteratur/oslo/places_litteratur/camilla_collett_statue.json'
+      - 'data/places/litteratur/oslo/places_litteratur/sigrid_undset_statue.json'
+      - 'data/runtime/place-open/camilla_collett_statue.json'
+      - 'data/runtime/place-open/sigrid_undset_statue.json'
+      - 'bilder/places/litteratur/collett-2018-overview-original.jpg'
+      - 'bilder/places/litteratur/collett-2018-front-original.jpg'
+      - 'tests/oslo-collett-undset-fagverk.test.mjs'
+      - '.github/workflows/oslo-collett-undset-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/oslo-collett-undset-fagverk.test.mjs
